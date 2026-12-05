@@ -11,14 +11,14 @@
   "return_question": "conversations.cat.village",
   "leave_lines": {
     "en": [
-      "We can leave it there.",
-      "That gives us something to think about.",
-      "All right. Let's get back to the day."
+      "Enough talk about borders and crowns for now.",
+      "Let's drop the politics before my head starts spinning.",
+      "Alright, let's get back to our day."
     ],
     "pt": [
-      "Podemos deixar por aqui.",
-      "Já temos algo em que pensar.",
-      "Certo. Vamos voltar ao nosso dia."
+      "Chega de falar de coroas e fronteiras por hoje.",
+      "Vamos deixar a política de lado antes que dê dor de cabeça.",
+      "Certo, vamos voltar ao nosso dia."
     ]
   },
   "ages": [
@@ -26,17 +26,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Thanks for the conversation.",
-    "pt": "Agradeço a conversa."
+    "en": "Good talking with you.",
+    "pt": "Foi bom conversar com você."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about the realm?",
-      "pt": "Mais alguma coisa sobre o reino?"
+      "en": "More on the realm?",
+      "pt": "Mais sobre o reino?"
     },
     "leave": {
-      "en": "That is the realm, then.",
-      "pt": "É esse o reino, então."
+      "en": "Enough about the realm.",
+      "pt": "Chega de falar do reino."
     }
   },
   "scenes": [
@@ -75,17 +75,17 @@
         "rival_capital_name"
       ],
       "prompt": {
-        "en": "The war we are in.",
-        "pt": "A guerra em que estamos."
+        "en": "This war we're in.",
+        "pt": "Essa guerra em que estamos."
       },
       "lines": {
         "en": [
-          "We're at war with %2$s. I'd rather hear a careful account than a brave-sounding guess.",
-          "The relation with %2$s is war. That tells us the state of things, not what has happened on every road."
+          "So we're at war with %2$s. Half the village has a cousin swearing they saw smoke on the ridge, and the other half says nothing's moved.",
+          "%2$s and us are at war now. Mostly it just means jumpy patrols and rumors flying faster than riders."
         ],
         "pt": [
-          "Estamos em guerra com %2$s. Prefiro um relato cuidadoso a um palpite que pareça corajoso.",
-          "A relação com %2$s é de guerra. Isso diz como as coisas estão, não o que aconteceu em cada estrada."
+          "Então estamos em guerra com %2$s. Metade da vila jura que viu fumaça na serra, e a outra metade diz que não tem nada lá.",
+          "Agora estamos em guerra com %2$s. Por aqui, isso só tem rendido patrulha nervosa e boato correndo mais rápido que cavaleiro."
         ]
       },
       "replies": [
@@ -98,8 +98,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What started the war?",
-            "pt": "O que começou a guerra?"
+            "en": "Do you know what started it?",
+            "pt": "Você sabe o que começou isso?"
           },
           "phrases": [
             "what started the war",
@@ -115,10 +115,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I don't have a confirmed cause. I won't invent an insult or a battle to make the answer sound complete."
+                "Not a clue, honestly. Somebody important got insulted, or somebody wanted a bridge, and now the rest of us get to worry about it."
               ],
               "pt": [
-                "Não tenho uma causa confirmada. Não vou inventar uma ofensa ou uma batalha só para completar a resposta."
+                "Nem ideia, sinceramente. Alguém importante se ofendeu, ou quis tomar uma ponte, e agora sobrou pra gente ficar se preocupando."
               ]
             },
             "predicate": "opinion",
@@ -140,8 +140,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I hope it ends soon.",
-            "pt": "Espero que termine logo."
+            "en": "Hopefully it blows over fast.",
+            "pt": "Tomara que isso acabe logo."
           },
           "phrases": [
             "i hope it ends soon",
@@ -159,10 +159,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "So do I. I'd welcome a real peace, even if the talks to reach it were painfully dull."
+                "From your mouth to whoever's in charge. I'd take a boring truce over a glorious campaign any day."
               ],
               "pt": [
-                "Eu também. Uma paz de verdade seria bem-vinda, mesmo que as negociações fossem tediosas."
+                "Que quem manda te ouça. Eu trocava qualquer campanha gloriosa por uma trégua bem sem graça."
               ]
             },
             "predicate": "opinion",
@@ -175,7 +175,8 @@
             "soon",
             "espero",
             "termine",
-            "logo"
+            "logo",
+            "hopefully"
           ]
         }
       ],
@@ -216,17 +217,17 @@
         "ally_capital_name"
       ],
       "prompt": {
-        "en": "Who we are sworn beside.",
-        "pt": "Com quem estamos jurados."
+        "en": "Our allies abroad.",
+        "pt": "Nossos aliados lá fora."
       },
       "lines": {
         "en": [
-          "We have an alliance with %2$s. I hope it gives both sides a reason to keep talking.",
-          "%2$s is an ally. I'd still ask what a particular agreement says before promising anyone a benefit."
+          "We're allied with %2$s, at least on parchment. Let's see if they actually show up if things get rough.",
+          "Supposedly %2$s is on our side. Sounds nice when everyone's shaking hands, though alliances always look cleaner from a distance."
         ],
         "pt": [
-          "Temos uma aliança com %2$s. Espero que isso dê aos dois lados um motivo para continuar conversando.",
-          "%2$s é uma capital aliada. Ainda assim, eu conferiria os termos antes de prometer alguma vantagem."
+          "Temos aliança com %2$s, pelo menos no papel. Quero ver se aparecem mesmo quando a coisa apertar.",
+          "Em tese, %2$s está do nosso lado. Fica bonito na hora do aperto de mão, mas aliança sempre parece mais firme de longe."
         ]
       },
       "replies": [
@@ -239,8 +240,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Does the alliance make us safe?",
-            "pt": "A aliança nos deixa em segurança?"
+            "en": "Think they'd actually help if needed?",
+            "pt": "Acha que eles ajudariam se precisasse?"
           },
           "phrases": [
             "does the alliance make us safe",
@@ -257,10 +258,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "It gives us an ally. Safety is a bigger promise than I can make from that alone."
+                "Maybe, if it lines up with what they already want. A signed pact isn't the same thing as having guards at your gate."
               ],
               "pt": [
-                "Ela nos dá uma capital aliada. Segurança é uma promessa maior do que posso fazer só com isso."
+                "Talvez, se for conveniente pra eles. Um papel assinado não é a mesma coisa que ter guarda no portão."
               ]
             },
             "predicate": "opinion",
@@ -274,7 +275,8 @@
             "safe",
             "alianca",
             "deixa",
-            "seguranca"
+            "seguranca",
+            "actually"
           ]
         },
         {
@@ -286,8 +288,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "It is worth keeping the friendship.",
-            "pt": "Vale a pena manter a amizade."
+            "en": "Still good to keep friends nearby.",
+            "pt": "Mesmo assim, bom ter aliados."
           },
           "phrases": [
             "it is worth keeping the friendship",
@@ -303,10 +305,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I think so. Being able to disagree without ending every conversation seems like a useful start."
+                "Can't argue with that. Better to argue over dinner with neighbors than over a fence with strangers."
               ],
               "pt": [
-                "Acho que sim. Poder discordar sem encerrar toda conversa me parece um bom começo."
+                "Nisso você tem razão. Melhor discutir à mesa com vizinho do que brigar por cerca com desconhecido."
               ]
             },
             "predicate": "opinion",
@@ -320,7 +322,8 @@
             "vale",
             "pena",
             "manter",
-            "amizade"
+            "amizade",
+            "friends"
           ]
         }
       ],
@@ -364,17 +367,17 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "How things stand abroad.",
-        "pt": "Como estão as coisas lá fora."
+        "en": "Quiet times outside.",
+        "pt": "Tempos calmos lá fora."
       },
       "lines": {
         "en": [
-          "We're not at war with another capital at the moment. I'd like that to last.",
-          "No current war between our capital and another. That's welcome, even if it doesn't answer every worry."
+          "No wars going on right now, thank goodness. I like being able to complain about bad weather instead of marching orders.",
+          "Things are quiet between us and the other capitals for once. Won't solve a leaky roof, but I'll still take it."
         ],
         "pt": [
-          "No momento, não estamos em guerra com outra capital. Gostaria que continuasse assim.",
-          "Não há guerra atual entre nossa capital e outra. Isso é bom, mesmo sem resolver toda preocupação."
+          "Sem guerra por enquanto, ainda bem. Prefiro reclamar do tempo ruim do que de ordem de marcha.",
+          "As coisas estão calmas entre a gente e as outras capitais, por enquanto. Não conserta goteira, mas já ajuda bastante."
         ]
       },
       "replies": [
@@ -387,8 +390,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What helps keep it that way?",
-            "pt": "O que ajuda a manter isso?"
+            "en": "What keeps the peace from slipping?",
+            "pt": "O que mantém essa paz de pé?"
           },
           "phrases": [
             "what helps keep it that way",
@@ -405,10 +408,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I'd start with asking what the other side actually said. It's hard to mend an argument built around a guess."
+                "Mostly people checking before they swing. Half the messes out there start because someone heard a rumor crooked and ran with it."
               ],
               "pt": [
-                "Eu começaria conferindo o que o outro lado disse de verdade. É difícil resolver uma briga construída sobre um palpite."
+                "Mais gente conferindo as coisas antes de reagir. Metade das encrencas começa porque alguém ouviu um boato torto e saiu espalhando."
               ]
             },
             "predicate": "opinion",
@@ -421,7 +424,8 @@
             "that",
             "ajuda",
             "manter",
-            "isso"
+            "isso",
+            "slipping"
           ]
         },
         {
@@ -433,8 +437,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "A dull peace sounds good to me.",
-            "pt": "Uma paz sem novidades me parece boa."
+            "en": "A quiet season sounds great.",
+            "pt": "Uma época calma parece ótima."
           },
           "phrases": [
             "a dull peace sounds good to me",
@@ -450,10 +454,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "To me too. I'd happily find something less dramatic to complain about."
+                "Right? Give me dull days and predictable bread prices any year."
               ],
               "pt": [
-                "Para mim também. Eu acharia com prazer algo menos dramático para reclamar."
+                "Pois é! Me dê dias sem graça e preço de pão estável que eu já fico feliz."
               ]
             },
             "predicate": "opinion",
@@ -466,7 +470,8 @@
             "sounds",
             "good",
             "novidades",
-            "parece"
+            "parece",
+            "season"
           ]
         }
       ],
@@ -507,17 +512,17 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "The letters I carry.",
-        "pt": "As cartas que eu levo."
+        "en": "Carrying letters for the capital.",
+        "pt": "Levando cartas pela capital."
       },
       "lines": {
         "en": [
-          "I'm an ambassador. I'd rather ask an awkward question than come home with a comfortable misunderstanding.",
-          "Being an ambassador means the distinction between my opinion and my capital's position matters."
+          "I'm an ambassador, which mostly means carrying stiff letters and asking blunt questions before people pretend they agreed.",
+          "Being an ambassador is tricky. Everyone tries to read your face for what the capital wants, even when you're just tired."
         ],
         "pt": [
-          "Sou embaixador. Prefiro fazer uma pergunta incômoda a voltar com um mal-entendido confortável.",
-          "Como embaixador, preciso distinguir bem a minha opinião da posição da minha capital."
+          "Sou embaixador, o que na prática significa carregar carta formal e fazer pergunta direta antes que todo mundo finja que concordou.",
+          "Ser embaixador cansa a cabeça. O pessoal fica tentando adivinhar o que a capital quer pela sua cara, mesmo quando você só está com sono."
         ]
       },
       "replies": [
@@ -530,8 +535,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How do you avoid misunderstandings?",
-            "pt": "Como você evita mal-entendidos?"
+            "en": "How do you keep wires uncrossed?",
+            "pt": "Como você evita que entendam errado?"
           },
           "phrases": [
             "how do you avoid misunderstandings",
@@ -547,10 +552,10 @@
             "shape": "teach_back",
             "lines": {
               "en": [
-                "Ask them to say what they mean, then check I've understood. Guessing from the seating plan isn't diplomacy."
+                "Repeat what they said back to them, plain as day. If they flinch, you caught the lie before it left the room."
               ],
               "pt": [
-                "Peço que expliquem e depois confiro se entendi. Adivinhar pelo lugar de cada um à mesa não é diplomacia."
+                "Repito na cara o que a pessoa acabou de dizer, bem direto. Se ela se mexer estranho, já peguei o problema ali mesmo."
               ]
             },
             "predicate": "opinion",
@@ -563,7 +568,8 @@
             "como",
             "voce",
             "evita",
-            "malentendidos"
+            "malentendidos",
+            "uncrossed"
           ]
         },
         {
@@ -575,8 +581,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "That sounds like patient work.",
-            "pt": "Parece um trabalho que exige paciência."
+            "en": "Takes real patience doing that work.",
+            "pt": "Exige muita paciência esse trabalho."
           },
           "phrases": [
             "that sounds like patient work",
@@ -593,10 +599,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "It is the sort of work where one useful question can beat a very fine speech."
+                "More than I started with, that's for sure. One plain question saves three months of grand speeches."
               ],
               "pt": [
-                "É o tipo de trabalho em que uma pergunta útil pode valer mais que um discurso muito bonito."
+                "Mais paciência do que eu tinha no começo, pode apostar. Uma pergunta simples economiza meses de discurso bonito."
               ]
             },
             "predicate": "opinion",
@@ -652,17 +658,17 @@
       "max_mentions_per_7_days": 2,
       "vars_used": [],
       "prompt": {
-        "en": "Where your loyalty lies.",
-        "pt": "Onde está a sua lealdade."
+        "en": "Where you owe loyalty.",
+        "pt": "A quem você deve lealdade."
       },
       "lines": {
         "en": [
-          "Your declared allegiance is to another capital. I'm interested in what you think, if you want to talk.",
-          "You've declared for somewhere else. I don't take that as an answer to every question about you."
+          "You're sworn to another capital, right? Doesn't bother me much, long as we can still talk like neighbors.",
+          "So your banner hangs somewhere else. That tells me where you send taxes, not what kind of person you are."
         ],
         "pt": [
-          "Sua lealdade declarada é a outra capital. Tenho interesse no que você pensa, se quiser conversar.",
-          "Você declarou apoio a outro lugar. Não acho que isso responda a toda pergunta sobre você."
+          "Você jurou lealdade a outra capital, né? Por mim tudo bem, desde que dê pra conversar numa boa.",
+          "Então sua bandeira é de outro lugar. Isso diz pra onde vai seu apoio, não diz quem você é no dia a dia."
         ]
       },
       "replies": [
@@ -675,8 +681,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Is that a problem for you?",
-            "pt": "Isso é um problema para você?"
+            "en": "Does that bother you at all?",
+            "pt": "Isso te incomoda de algum jeito?"
           },
           "phrases": [
             "is that a problem for you",
@@ -692,10 +698,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Not by itself. I'd rather judge this conversation by what we actually say to each other."
+                "Not unless you give me a reason. I've met plenty of local fools and plenty of decent outsiders."
               ],
               "pt": [
-                "Por si só, não. Prefiro avaliar esta conversa pelo que dissermos um ao outro."
+                "Só se você me der motivo. Já vi muito sujeito complicado daqui mesmo e muita gente boa de fora."
               ]
             },
             "predicate": "opinion",
@@ -720,8 +726,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "I want this village to do well.",
-            "pt": "Quero que esta vila vá bem."
+            "en": "I want to see this place thrive.",
+            "pt": "Quero ver esta vila indo bem."
           },
           "phrases": [
             "i want this village to do well",
@@ -737,10 +743,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Then we have something to talk about. Caring about one place needn't mean wishing another harm."
+                "Good enough for me. Liking one town doesn't mean you have to wish mud on the next one over."
               ],
               "pt": [
-                "Então temos assunto. Gostar de um lugar não precisa significar desejar mal a outro."
+                "Pra mim já basta. Gostar de um lugar não obriga ninguém a torcer contra o outro."
               ]
             },
             "predicate": "opinion",
@@ -794,17 +800,17 @@
       "max_mentions_per_7_days": 1,
       "vars_used": [],
       "prompt": {
-        "en": "That you are sworn here.",
-        "pt": "Que você é jurado aqui."
+        "en": "Sworn to our capital.",
+        "pt": "Lealdade à nossa capital."
       },
       "lines": {
         "en": [
-          "You've declared for this capital. What made you choose it?",
-          "Your allegiance is here. I'd be interested in the reason, beyond the name on the declaration."
+          "You threw in with our capital, didn't you? What actually sold you on the place?",
+          "I heard you declared for us. Always curious what makes someone pick one banner over another."
         ],
         "pt": [
-          "Você declarou apoio a esta capital. O que fez você escolher?",
-          "Sua lealdade é daqui. Gostaria de saber o motivo, além do nome na declaração."
+          "Você se juntou à nossa capital, né? O que foi que te convenceu a ficar do nosso lado?",
+          "Ouvi dizer que declarou apoio aqui. Sempre fico curioso pra saber o que faz alguém escolher uma bandeira."
         ]
       },
       "replies": [
@@ -817,8 +823,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What does that declaration give me?",
-            "pt": "O que essa declaração me dá?"
+            "en": "Does declaring here get me anything?",
+            "pt": "Declarar apoio aqui traz alguma vantagem?"
           },
           "phrases": [
             "what does that declaration give me",
@@ -834,10 +840,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "It records which capital you've chosen. I won't promise free grain, open gates, or a title on the strength of it."
+                "Puts your name on the right list, mostly. Don't go expecting free bread or a title just for signing on."
               ],
               "pt": [
-                "Ela registra a capital que você escolheu. Não vou prometer comida de graça, portões abertos ou um título só por isso."
+                "Coloca seu nome do lado certo da lista, basicamente. Não espere pão de graça nem título só por causa disso."
               ]
             },
             "predicate": "opinion",
@@ -862,8 +868,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I like the people here.",
-            "pt": "Gosto das pessoas daqui."
+            "en": "Mostly I just like the folks here.",
+            "pt": "Mais porque gosto do pessoal daqui."
           },
           "phrases": [
             "i like the people here",
@@ -879,10 +885,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "That's a reason I understand. A capital is easier to care about when it has faces, not just a crown."
+                "Now that makes sense to me. Easier to back a town when you actually know the people walking its streets."
               ],
               "pt": [
-                "Esse motivo eu entendo. É mais fácil gostar de uma capital quando ela tem rostos, não só uma coroa."
+                "Aí sim faz sentido. Fica bem mais fácil defender um lugar quando você conhece quem mora nele."
               ]
             },
             "predicate": "opinion",
@@ -934,17 +940,17 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "That you are sworn nowhere.",
-        "pt": "Que você não é jurado a lugar nenhum."
+        "en": "Sworn to nowhere yet.",
+        "pt": "Sem bandeira por enquanto."
       },
       "lines": {
         "en": [
-          "You haven't declared for a capital. Taking your time seems sensible to me.",
-          "No declared allegiance, then. You don't owe me a hurried decision."
+          "You haven't picked a capital yet. Honestly, smart move, no rush to tie yourself down.",
+          "Not sworn anywhere, huh? Can't blame you for watching how things shake out before signing up."
         ],
         "pt": [
-          "Você não declarou apoio a uma capital. Ir com calma me parece sensato.",
-          "Então, sem lealdade declarada. Você não me deve uma decisão apressada."
+          "Ainda não escolheu capital nenhuma. Olha, não está errado, ninguém precisa sair se amarrando às pressas.",
+          "Sem lealdade declarada ainda? Não tiro sua razão de olhar bem antes de fechar com alguém."
         ]
       },
       "replies": [
@@ -957,8 +963,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Would you advise choosing a capital?",
-            "pt": "Você aconselharia escolher uma capital?"
+            "en": "Should I pick one eventually?",
+            "pt": "Você acha que vale escolher uma?"
           },
           "phrases": [
             "would you advise choosing a capital",
@@ -975,10 +981,10 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "I'd advise getting to know the place first. A declaration should follow a reason, not replace one."
+                "Only once you've seen how they treat folks on a bad week. Don't swear to a banner just because the paint looks fresh."
               ],
               "pt": [
-                "Eu aconselharia conhecer o lugar primeiro. Uma declaração deveria ter um motivo, não substituir um."
+                "Só depois de ver como tratam as pessoas numa semana difícil. Não jure lealdade só porque a bandeira parece bonita."
               ]
             },
             "predicate": "opinion",
@@ -991,7 +997,8 @@
             "capital",
             "voce",
             "aconselharia",
-            "escolher"
+            "escolher",
+            "eventually"
           ]
         },
         {
@@ -1003,8 +1010,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "I would rather wait.",
-            "pt": "Prefiro esperar."
+            "en": "I'd rather wait and see.",
+            "pt": "Prefiro esperar pra ver."
           },
           "phrases": [
             "i would rather wait",
@@ -1020,10 +1027,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Fair enough. We can have a perfectly good conversation while you think about it."
+                "Fair enough. No rule says you need a crest on your sleeve just to pass the time here."
               ],
               "pt": [
-                "Tudo bem. Podemos conversar normalmente enquanto você pensa nisso."
+                "Justo. Ninguém precisa de brasão na camisa só pra bater papo por aqui."
               ]
             },
             "predicate": "opinion",
@@ -1076,17 +1083,17 @@
       "max_mentions_per_7_days": 1,
       "vars_used": [],
       "prompt": {
-        "en": "Your standing with the Crown.",
-        "pt": "Sua situação com a Coroa."
+        "en": "Standing with the Crown.",
+        "pt": "Sua encrenca com a Coroa."
       },
       "lines": {
         "en": [
-          "I'm marked as an enemy of the Crown. That's my standing, not a judgment I get to make about you.",
-          "The Crown counts me an enemy. I'd rather we didn't turn that into a story about things neither of us knows."
+          "Look, the Crown put my name down as an enemy. That's my mess to deal with, not yours.",
+          "Yeah, I'm marked as an enemy of the Crown. Doesn't mean I'm going to drag you into the mud with me."
         ],
         "pt": [
-          "Estou marcado como inimigo da Coroa. É a minha situação, não um julgamento que me cabe fazer sobre você.",
-          "A Coroa me considera inimigo. Prefiro que não inventemos uma história sobre coisas que não sabemos."
+          "Olha, a Coroa me marcou como inimigo. Esse problema é meu, não vou jogar nas suas costas.",
+          "É, estou na lista de inimigos da Coroa. Mas não vou ficar inventando história nem te puxar pra confusão."
         ]
       },
       "replies": [
@@ -1099,8 +1106,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How do you want me to treat you?",
-            "pt": "Como você quer que eu trate você?"
+            "en": "How should I act around you?",
+            "pt": "Como devo agir perto de você?"
           },
           "phrases": [
             "how do you want me to treat you",
@@ -1117,10 +1124,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "As someone you can ask a question. If I don't want to answer, I'll say so."
+                "Just talk normal. If you ask something I'd rather keep to myself, I'll tell you straight."
               ],
               "pt": [
-                "Como alguém a quem pode fazer uma pergunta. Se eu não quiser responder, vou dizer."
+                "Fala normal comigo. Se perguntar algo que eu não queira responder, eu aviso na hora."
               ]
             },
             "predicate": "opinion",
@@ -1133,7 +1140,8 @@
             "como",
             "voce",
             "quer",
-            "trate"
+            "trate",
+            "should"
           ]
         },
         {
@@ -1145,8 +1153,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "I will make up my own mind.",
-            "pt": "Vou formar minha própria opinião."
+            "en": "I'll judge you for myself.",
+            "pt": "Vou tirar minhas próprias conclusões."
           },
           "phrases": [
             "i will make up my own mind",
@@ -1163,10 +1171,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "That's all I can fairly ask. You don't have to borrow the Crown's opinion, or mine."
+                "That's fair. You don't have to take the Crown's word for it, or mine either."
               ],
               "pt": [
-                "É o que posso pedir. Você não precisa adotar a opinião da Coroa, nem a minha."
+                "Justo. Você não precisa engolir a versão da Coroa, nem a minha."
               ]
             },
             "predicate": "opinion",
@@ -1179,7 +1187,8 @@
             "formar",
             "minha",
             "propria",
-            "opiniao"
+            "opiniao",
+            "myself"
           ]
         }
       ],
@@ -1216,15 +1225,15 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "A farmer's capital.",
-        "pt": "A capital de quem planta."
+        "en": "Feeding the capital.",
+        "pt": "Quem alimenta a capital."
       },
       "lines": {
         "en": [
-          "A capital still needs feeding. I'd want any grand plan to leave room for the work that gets food onto a table."
+          "Grand capitals look nice on maps, sure, until everybody gets hungry. Whatever they build, somebody still has to haul grain and tend the dirt."
         ],
         "pt": [
-          "Uma capital ainda precisa comer. Eu gostaria que qualquer grande plano reservasse espaço ao trabalho que põe comida na mesa."
+          "Capital chique fica linda no mapa até bater a fome. Podem construir o que quiserem, mas alguém ainda tem que puxar saco de grão e cuidar da terra."
         ]
       },
       "replies": [
@@ -1237,8 +1246,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What would you put first in a plan?",
-            "pt": "O que você colocaria primeiro num plano?"
+            "en": "What would you protect first?",
+            "pt": "O que você garantiria primeiro?"
           },
           "phrases": [
             "what would you put first in a plan",
@@ -1256,10 +1265,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "Access to the work, enough room to do it, and someone willing to ask the people doing it. I'd start with those questions."
+                "Clear paths to the fields and dry storage for the harvest. And maybe someone in charge who asks the farmers before redrawing the roads."
               ],
               "pt": [
-                "Acesso ao trabalho, espaço para fazê-lo e disposição para perguntar a quem trabalha. Eu começaria por essas questões."
+                "Estrada boa até a roça e lugar seco pra guardar a colheita. Já ajudava se quem manda perguntasse pra quem planta antes de mudar os caminhos."
               ]
             },
             "obligations": [
@@ -1276,8 +1285,8 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "Should a celebration wait for the work?",
-                  "pt": "Uma celebração deveria esperar o trabalho?"
+                  "en": "Should festivals wait on the harvest?",
+                  "pt": "As festas deviam esperar a colheita?"
                 },
                 "phrases": [
                   "should a celebration wait for the work",
@@ -1295,10 +1304,10 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "I'd ask what work needs doing before picking a day. A calendar can look clear from one end of a village and full from the other."
+                      "Check what needs bringing in before picking a feast day. A week that looks empty from a balcony can be neck-deep in work out here."
                     ],
                     "pt": [
-                      "Eu perguntaria que trabalho precisa ser feito antes de escolher o dia. O calendário pode parecer vazio num lado da vila e cheio no outro."
+                      "Olha o que falta colher antes de marcar festa. Uma semana que parece folgada da sacada pode estar atolada de serviço aqui fora."
                     ]
                   },
                   "min_variants": 1
@@ -1322,8 +1331,8 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "I would ask the farmers before setting the date.",
-                  "pt": "Eu perguntaria a quem planta antes de marcar a data."
+                  "en": "Ask the farmers before setting dates.",
+                  "pt": "Eu perguntaria a quem planta antes."
                 },
                 "phrases": [
                   "i would ask the farmers before setting the date",
@@ -1341,10 +1350,10 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Then you'd get a useful answer, even if it isn't the convenient one."
+                      "Then you'd get an honest answer, even if it ruins someone's neat little schedule."
                     ],
                     "pt": [
-                      "Assim você teria uma resposta útil, mesmo que não fosse a mais conveniente."
+                      "Aí sim você ouviria a real, mesmo que atrapalhe a agenda bonitinha de alguém."
                     ]
                   },
                   "min_variants": 1
@@ -1365,8 +1374,8 @@
             ],
             "min_variants": 1,
             "prompt": {
-              "en": "How would you fit village work into the plans?",
-              "pt": "Como você incluiria o trabalho da vila nos planos?"
+              "en": "Fitting farm work into plans.",
+              "pt": "Encaixar a roça nos planos."
             }
           },
           "requires_any": [
@@ -1387,8 +1396,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "A fine capital can make people proud.",
-            "pt": "Uma bela capital pode dar orgulho às pessoas."
+            "en": "A grand capital brings people pride.",
+            "pt": "Uma bela capital dá orgulho."
           },
           "phrases": [
             "a fine capital can make people proud",
@@ -1406,10 +1415,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "It can. I'd like the pride to include the fields as well as the entrance."
+                "Nothing wrong with pride, long as folks remember the barns count just as much as the front gates."
               ],
               "pt": [
-                "Pode. Eu gostaria que esse orgulho incluísse os campos, além da entrada."
+                "Orgulho não faz mal nenhum, desde que lembrem que o celeiro vale tanto quanto o portão principal."
               ]
             },
             "min_variants": 1
@@ -1459,15 +1468,15 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "Building a useful capital.",
-        "pt": "Construir uma capital útil."
+        "en": "Stone before statues.",
+        "pt": "Pedra antes de estátua."
       },
       "lines": {
         "en": [
-          "As a mason, I'd rather be asked what a building needs to do before being told how impressive it must look."
+          "Before anyone tells me how tall the pillars ought to be, tell me what the building's actually for. My chisel works better with a straight answer."
         ],
         "pt": [
-          "Como pedreiro, prefiro ouvir para que um prédio precisa servir antes de saber o quanto ele deve impressionar."
+          "Antes de mandarem fazer pilar enorme, me digam pra que o prédio vai servir. A marreta trabalha bem melhor quando o plano faz sentido."
         ]
       },
       "replies": [
@@ -1480,8 +1489,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Can a useful building still be beautiful?",
-            "pt": "Um prédio útil ainda pode ser bonito?"
+            "en": "Can useful buildings still look good?",
+            "pt": "Prédio útil ainda pode ser bonito?"
           },
           "phrases": [
             "can a useful building still be beautiful",
@@ -1499,10 +1508,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "Of course. A good doorway can be handsome and easy to use. Beauty doesn't require making every errand difficult."
+                "Sure they can. You can carve a handsome arch without making people haul crates up thirty crooked stairs."
               ],
               "pt": [
-                "Claro. Uma boa entrada pode ser bonita e fácil de usar. Beleza não exige tornar cada tarefa difícil."
+                "Claro que pode. Dá pra fazer um arco bonito sem obrigar ninguém a subir trinta degraus tortos carregando caixa."
               ]
             },
             "obligations": [
@@ -1519,8 +1528,8 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "Would you ask ordinary residents about the design?",
-                  "pt": "Você perguntaria aos moradores sobre o projeto?"
+                  "en": "Would you ask locals about designs?",
+                  "pt": "Ouviria os moradores sobre a obra?"
                 },
                 "phrases": [
                   "would you ask ordinary residents about the design",
@@ -1538,10 +1547,10 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Especially the ones who would use it every day. They may notice something a fine drawing leaves out."
+                      "Start with the folks who'll walk through the door every morning. They spot dumb layouts faster than any fancy sketch."
                     ],
                     "pt": [
-                      "Principalmente a quem usaria o lugar todo dia. Essas pessoas podem notar algo que um desenho bonito deixou de fora."
+                      "Começaria por quem vai passar pela porta todo santo dia. Eles enxergam erro de projeto mais rápido que qualquer desenho caro."
                     ]
                   },
                   "min_variants": 1
@@ -1554,7 +1563,8 @@
                   "perguntaria",
                   "moradores",
                   "sobre",
-                  "projeto"
+                  "projeto",
+                  "designs"
                 ]
               },
               {
@@ -1566,8 +1576,8 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "I still want a place that looks like a capital.",
-                  "pt": "Ainda quero um lugar com aparência de capital."
+                  "en": "It should still look like a capital.",
+                  "pt": "Ainda tem que parecer uma capital."
                 },
                 "phrases": [
                   "i still want a place that looks like a capital",
@@ -1585,10 +1595,10 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Fair. Give it a good shape and a reason to be there. Those ambitions can fit together."
+                      "Fair enough. Give it good lines and solid stone, just make sure the roof doesn't leak while you're showing off."
                     ],
                     "pt": [
-                      "Justo. Dê a ele uma boa forma e uma razão para existir. Essas vontades podem combinar."
+                      "Tudo bem. Capricha no desenho e na pedra firme, só garante que o teto não pingue na hora de exibir."
                     ]
                   },
                   "min_variants": 1
@@ -1609,8 +1619,8 @@
             ],
             "min_variants": 1,
             "prompt": {
-              "en": "Who should help shape the building?",
-              "pt": "Quem deveria ajudar a planejar o prédio?"
+              "en": "Who should shape the building?",
+              "pt": "Quem deveria opinar na obra?"
             }
           },
           "requires_any": [
@@ -1633,8 +1643,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "I would start with something the village needs.",
-            "pt": "Eu começaria por algo de que a vila precisa."
+            "en": "Start with what people actually need.",
+            "pt": "Comece pelo que a vila precisa."
           },
           "phrases": [
             "i would start with something the village needs",
@@ -1652,10 +1662,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "Then ask people what that is before choosing the stone. Plans are cheaper to change than walls."
+                "Right. Figure that out before you cut the first block. Charcoal lines are way cheaper to scrub out than stone walls."
               ],
               "pt": [
-                "Então pergunte às pessoas o que seria isso antes de escolher a pedra. É mais barato mudar planos que paredes."
+                "Isso. Descubra isso antes de cortar a primeira pedra. Risco de carvão sai muito mais barato de apagar do que parede pronta."
               ]
             },
             "min_variants": 1
@@ -1699,15 +1709,15 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "Loyalty and disagreement.",
-        "pt": "Lealdade e discordância."
+        "en": "Loyalty and speaking up.",
+        "pt": "Lealdade e falar a verdade."
       },
       "lines": {
         "en": [
-          "I think loyalty can include an awkward question. Caring about a capital ought to give you a reason to speak when something seems wrong."
+          "Being loyal shouldn't mean shutting your eyes. If you actually care about a place, you speak up when something's going sideways."
         ],
         "pt": [
-          "Acho que lealdade pode incluir uma pergunta incômoda. Gostar de uma capital deveria dar motivo para falar quando algo parece errado."
+          "Ser leal não devia significar fechar os olhos. Se você gosta mesmo de um lugar, abre a boca quando vê algo desandando."
         ]
       },
       "replies": [
@@ -1720,8 +1730,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Where would you draw the line?",
-            "pt": "Onde você colocaria o limite?"
+            "en": "Where do you draw the line?",
+            "pt": "Qual é o limite pra você?"
           },
           "phrases": [
             "where would you draw the line",
@@ -1739,10 +1749,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "At inventing a charge, or treating a neighbour as an enemy because they disagree. Criticism should have something real to point to."
+                "Don't make things up, and don't treat a neighbor like a traitor just because they disagree. Point at the actual mess you want fixed."
               ],
               "pt": [
-                "Em inventar uma acusação ou tratar um vizinho como inimigo por discordar. A crítica deveria apontar para algo real."
+                "Não invente história e não chame vizinho de traidor só porque discordou. Aponte logo o problema real que precisa de jeito."
               ]
             },
             "obligations": [
@@ -1759,8 +1769,8 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "Would you say that in front of the sovereign?",
-                  "pt": "Você diria isso diante de quem governa?"
+                  "en": "Would you tell the ruler directly?",
+                  "pt": "Diria isso na frente de quem manda?"
                 },
                 "phrases": [
                   "would you say that in front of the sovereign",
@@ -1778,10 +1788,10 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "I'd try to choose a useful moment and a clear question. I can't promise courage for every situation before I'm in it."
+                      "I'd try to pick my moment and say it plain. Won't brag about how brave I'd be before my knees are actually shaking."
                     ],
                     "pt": [
-                      "Tentaria escolher um momento útil e uma pergunta clara. Não posso prometer coragem em toda situação antes de vivê-la."
+                      "Tentaria escolher a hora certa e falar direto. Não vou pagar de corajoso antes de estar lá com a perna tremendo."
                     ]
                   },
                   "min_variants": 1
@@ -1795,7 +1805,8 @@
                   "isso",
                   "diante",
                   "quem",
-                  "governa"
+                  "governa",
+                  "directly"
                 ]
               },
               {
@@ -1807,8 +1818,8 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "I prefer practical criticism to insults.",
-                  "pt": "Prefiro críticas práticas a insultos."
+                  "en": "Practical feedback beats cheap insults.",
+                  "pt": "Crítica prática vale mais que xingamento."
                 },
                 "phrases": [
                   "i prefer practical criticism to insults",
@@ -1826,10 +1837,10 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "So do I. 'This needs fixing' gives someone work to do. An insult usually just gives them an insult back."
+                      "Exactly. Saying 'this hinge is broken' gets a hammer out. Calling someone useless just starts a shouting match."
                     ],
                     "pt": [
-                      "Eu também. “Isto precisa de conserto” dá trabalho para alguém fazer. Um insulto costuma render só outro insulto."
+                      "Com certeza. Dizer que a dobradiça quebrou resolve o problema. Xingar o outro só rende gritaria."
                     ]
                   },
                   "min_variants": 1
@@ -1848,8 +1859,8 @@
             ],
             "min_variants": 1,
             "prompt": {
-              "en": "How would you raise the concern?",
-              "pt": "Como você levantaria essa preocupação?"
+              "en": "Raising a tough concern.",
+              "pt": "Como cobrar uma mudança."
             }
           },
           "requires_any": [
@@ -1870,8 +1881,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Loyalty also means sticking around when things are difficult.",
-            "pt": "Lealdade também é ficar quando as coisas ficam difíceis."
+            "en": "Loyalty also means sticking around.",
+            "pt": "Lealdade também é não sumir."
           },
           "phrases": [
             "loyalty also means sticking around when things are difficult",
@@ -1889,10 +1900,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "Yes. Staying and asking for better can belong in the same sentence."
+                "True enough. Staying put and demanding better aren't opposites."
               ],
               "pt": [
-                "Sim. Ficar e cobrar melhorias podem caber na mesma frase."
+                "Verdade. Ficar firme e cobrar melhora andam juntos."
               ]
             },
             "min_variants": 1
@@ -1951,15 +1962,15 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "Disagreeing with an ally.",
-        "pt": "Discordar de uma capital aliada."
+        "en": "Saying no to allies.",
+        "pt": "Discordar de um aliado."
       },
       "lines": {
         "en": [
-          "We have an alliance. I'd like it to be strong enough for an honest disagreement, not just pleasant words."
+          "If an alliance falls apart the second someone says 'no,' it wasn't worth much to begin with."
         ],
         "pt": [
-          "Temos uma aliança. Gostaria que fosse forte o bastante para uma discordância sincera, não só palavras agradáveis."
+          "Se uma aliança racha na primeira vez que alguém diz não, é porque nunca valeu grande coisa."
         ]
       },
       "replies": [
@@ -1972,8 +1983,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What if the other capital asks too much?",
-            "pt": "E se a outra capital pedir demais?"
+            "en": "What if they ask too much?",
+            "pt": "E se eles pedirem demais?"
           },
           "phrases": [
             "what if the other capital asks too much",
@@ -1991,10 +2002,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "Then I'd want a clear answer about what we can offer. An impossible promise doesn't become kinder because it's made to an ally."
+                "Then say what we can spare and stop there. Promising grain you don't have doesn't make you a better friend."
               ],
               "pt": [
-                "Eu gostaria de uma resposta clara sobre o que podemos oferecer. Uma promessa impossível não fica mais gentil por ser feita a uma capital aliada."
+                "Então diga até onde dá pra ir e pare por aí. Prometer o que não tem não faz ninguém ser melhor aliado."
               ]
             },
             "obligations": [
@@ -2011,8 +2022,8 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "Would refusing one request end the alliance?",
-                  "pt": "Recusar um pedido encerraria a aliança?"
+                  "en": "Could saying no break the pact?",
+                  "pt": "Recusar um pedido quebraria o acordo?"
                 },
                 "phrases": [
                   "would refusing one request end the alliance",
@@ -2030,10 +2041,10 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "I can't predict another capital's decision. I'd hope an honest limit would be better than a broken promise."
+                      "Who knows what another capital will do. Still better to give a blunt 'no' today than a broken promise next month."
                     ],
                     "pt": [
-                      "Não posso prever a decisão de outra capital. Esperaria que um limite sincero fosse melhor que uma promessa quebrada."
+                      "Vai saber como outra capital reage. Ainda assim, melhor um não seco hoje do que promessa furada mês que vem."
                     ]
                   },
                   "min_variants": 1
@@ -2045,7 +2056,8 @@
                   "recusar",
                   "pedido",
                   "encerraria",
-                  "alianca"
+                  "alianca",
+                  "saying"
                 ]
               },
               {
@@ -2057,8 +2069,8 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "I would explain the limit before offering help.",
-                  "pt": "Eu explicaria o limite antes de oferecer ajuda."
+                  "en": "State your limits before offering help.",
+                  "pt": "Deixe o limite claro antes."
                 },
                 "phrases": [
                   "i would explain the limit before offering help",
@@ -2076,10 +2088,10 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "That gives the other side something real to work with. It's less grand, and more useful."
+                      "Right. Saves everybody guessing, and nobody feels cheated when the wagons stop coming."
                     ],
                     "pt": [
-                      "Isso dá ao outro lado algo concreto com que trabalhar. É menos grandioso e mais útil."
+                      "Isso. Poupa todo mundo de ficar adivinhando e ninguém se sente passado pra trás depois."
                     ]
                   },
                   "min_variants": 1
@@ -2100,8 +2112,8 @@
             ],
             "min_variants": 1,
             "prompt": {
-              "en": "How would you explain a limit to an ally?",
-              "pt": "Como você explicaria um limite a uma capital aliada?"
+              "en": "Explaining limits to allies.",
+              "pt": "Explicar limites a aliados."
             }
           },
           "requires_any": [
@@ -2123,8 +2135,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Sometimes you help first and argue later.",
-            "pt": "Às vezes é melhor ajudar e discutir depois."
+            "en": "Sometimes you help first, argue later.",
+            "pt": "Às vezes se ajuda e discute depois."
           },
           "phrases": [
             "sometimes you help first and argue later",
@@ -2142,10 +2154,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "Sometimes. I'd still want us to know what we're agreeing to, especially if others will do the work."
+                "True enough. Just make sure everybody knows what's actually being promised before folks start hauling the load."
               ],
               "pt": [
-                "Às vezes. Ainda gostaria que soubéssemos com o que concordamos, principalmente se outras pessoas farão o trabalho."
+                "Faz sentido. Só é bom todo mundo saber o que foi combinado antes de botarem o pessoal pra puxar carroça."
               ]
             },
             "min_variants": 1
@@ -2200,15 +2212,15 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "After news of peace.",
-        "pt": "Depois da notícia de paz."
+        "en": "After word of peace.",
+        "pt": "Com a notícia da paz."
       },
       "lines": {
         "en": [
-          "There's word of peace. I welcome that, but I wouldn't pretend one announcement settles how every neighbour feels."
+          "I'm glad they signed a peace, really. Still, a piece of parchment won't wipe out old grudges overnight."
         ],
         "pt": [
-          "Há notícia de paz. Fico contente, mas não fingiria que um anúncio resolve o que cada vizinho sente."
+          "Que bom que assinaram a paz, de verdade. Só não dá pra fingir que um papel apaga mágoa antiga da noite pro dia."
         ]
       },
       "replies": [
@@ -2221,8 +2233,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What would help after the announcement?",
-            "pt": "O que ajudaria depois do anúncio?"
+            "en": "What helps right after the announcement?",
+            "pt": "O que ajuda logo depois do anúncio?"
           },
           "phrases": [
             "what would help after the announcement",
@@ -2240,10 +2252,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "Clear information and ordinary, dependable contact. I'd rather have small promises kept than a speech promising we all trust each other now."
+                "Keep the roads open and stick to small deals you can actually keep. Folks trust steady carts a lot faster than big speeches."
               ],
               "pt": [
-                "Informações claras e contato comum, confiável. Prefiro pequenas promessas cumpridas a um discurso dizendo que agora todos confiam em todos."
+                "Manter as estradas abertas e cumprir combinados simples. O povo confia bem mais em carroça chegando no prazo do que em discurso bonito."
               ]
             },
             "obligations": [
@@ -2260,8 +2272,8 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "Does caution mean you doubt the peace?",
-                  "pt": "Ter cautela significa duvidar da paz?"
+                  "en": "Does caution mean doubting the peace?",
+                  "pt": "Ter cuidado significa duvidar da paz?"
                 },
                 "phrases": [
                   "does caution mean you doubt the peace",
@@ -2279,10 +2291,10 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "It means I want it to last. Hoping for something and paying attention to it aren't opposites."
+                      "Not at all. Watching the locks doesn't mean you want the door kicked in, it just means you're paying attention."
                     ],
                     "pt": [
-                      "Significa que quero que dure. Ter esperança e prestar atenção não são coisas opostas."
+                      "De jeito nenhum. Conferir a tranca não quer dizer que você quer briga, só que não está dormindo no ponto."
                     ]
                   },
                   "min_variants": 1
@@ -2307,8 +2319,8 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "Small promises sound like a useful beginning.",
-                  "pt": "Pequenas promessas parecem um começo útil."
+                  "en": "Small promises are a good start.",
+                  "pt": "Pequenas promessas já são um começo."
                 },
                 "phrases": [
                   "small promises sound like a useful beginning",
@@ -2326,10 +2338,10 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "They give people something they can actually check. That's a beginning I can take seriously."
+                      "Exactly. You can actually tell when somebody keeps a small promise, and that's worth something."
                     ],
                     "pt": [
-                      "Elas dão às pessoas algo que dá para conferir. É um começo que levo a sério."
+                      "Isso mesmo. Promessa pequena dá pra ver na prática se foi cumprida, e isso já vale muito."
                     ]
                   },
                   "min_variants": 1
@@ -2351,8 +2363,8 @@
             ],
             "min_variants": 1,
             "prompt": {
-              "en": "What would make the peace feel dependable?",
-              "pt": "O que faria a paz parecer confiável?"
+              "en": "Making peace feel real.",
+              "pt": "Fazendo a paz parecer real."
             }
           },
           "requires_any": [
@@ -2373,8 +2385,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "I would rather celebrate the good news first.",
-            "pt": "Prefiro celebrar a boa notícia primeiro."
+            "en": "Let's enjoy the good news first.",
+            "pt": "Prefiro comemorar a boa notícia antes."
           },
           "phrases": [
             "i would rather celebrate the good news first",
@@ -2392,10 +2404,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "I can understand that. Relief deserves some room, too."
+                "Fair enough. Nothing wrong with catching your breath when bad news finally stops coming."
               ],
               "pt": [
-                "Entendo. O alívio também merece um espaço."
+                "Justo. Ninguém é de ferro, dá pra respirar aliviado quando a notícia ruim finalmente para."
               ]
             },
             "min_variants": 1

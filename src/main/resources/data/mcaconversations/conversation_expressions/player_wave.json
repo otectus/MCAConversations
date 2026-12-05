@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:player_wave",
+  "enabled": true,
+  "comment": "An acquaintance or a reserved villager answers a player's own Emotecraft wave with a nod. Strangers and villagers in a quarrel never answer (a code gate, not this rule). Only with [expressions] playerEmoteResponses on.",
+  "trigger": "player_emote_observed",
+  "when": {
+    "player_emote": [
+      "33b912f8-0aa0-45e6-a2d4-9b5677e6f35c"
+    ]
+  },
+  "priority": 40,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:greet_nod",
+      "weight": 1
+    }
+  ]
+}

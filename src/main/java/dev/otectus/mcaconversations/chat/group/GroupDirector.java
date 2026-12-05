@@ -110,7 +110,7 @@ public final class GroupDirector {
                 // No contracted beat means no prior line to answer, and §11.6 has no shape for that.
                 return Optional.empty();
             }
-            GroupConversationSession group = new GroupConversationSession(lead.getUUID(), leadBeat.get());
+            GroupConversationSession group = session.get().groupSession(lead.getUUID(), leadBeat.get());
             if (group.isFull()) {
                 return Optional.empty();
             }

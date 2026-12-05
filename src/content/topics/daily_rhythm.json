@@ -1,707 +1,994 @@
 {
- "_comment": [
-  "Townstead shift schedules as a person lives them: at work, off work, the hour kept back. No appointment is ever promised."
- ],
- "topic": "daily_rhythm",
- "repeatable": true,
- "townstead": true,
- "entry": {
-  "question": "conversations.cat.townstead",
-  "answer": "daily_rhythm"
- },
- "return_question": "conversations.cat.townstead",
- "leave_lines": {
-  "en": [
-   "Back to it, then.",
-   "Same time tomorrow, near enough.",
-   "The day keeps its own pace."
+  "_comment": [
+    "Townstead shift schedules as a person lives them: at work, off work, the hour kept back. No appointment is ever promised."
   ],
-  "pt": [
-   "De volta ao trabalho, então.",
-   "Amanhã no mesmo horário, mais ou menos.",
-   "O dia tem seu próprio ritmo."
-  ]
- },
- "ages": [
-  "teen",
-  "adult"
- ],
- "leave_label": {
-  "en": "I'll let you get back to it.",
-  "pt": "Vou deixar você voltar ao que fazia."
- },
- "followup": {
-  "prompt": {
-   "en": "Anything else about your day?",
-   "pt": "Mais alguma coisa sobre seu dia?"
+  "topic": "daily_rhythm",
+  "repeatable": true,
+  "townstead": true,
+  "entry": {
+    "question": "conversations.cat.townstead",
+    "answer": "daily_rhythm"
   },
-  "leave": {
-   "en": "Back to it, then.",
-   "pt": "De volta ao trabalho, então."
-  }
- },
- "funnel": {
-  "legacy_lines": {
-   "en": [
-    "Work, a meal, a bit of company, sleep. Round it goes.",
-    "My days have a shape to them. I like knowing it.",
-    "Busy, then less busy. That's most days."
-   ],
-   "pt": [
-    "Trabalho, uma refeição, um pouco de companhia, sono. E assim vai.",
-    "Meus dias têm um formato. Gosto de conhecer esse formato.",
-    "Correria, depois menos correria. É assim a maioria dos dias."
-   ]
-  },
-  "open": {
-   "subject": "daily_rhythm.the_shape",
-   "act": "report",
-   "polarity": "positive",
-   "predicate": "observation",
-   "temporal": "current",
-   "shape": "observe",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "prompt": {
-    "en": "How your days run.",
-    "pt": "Como correm seus dias."
-   },
-   "lines": {
+  "return_question": "conversations.cat.townstead",
+  "leave_lines": {
     "en": [
-     "There's a time for work and a time for people, and I try not to mix them up.",
-     "Mornings are for the job. Evenings are for whoever wants to talk.",
-     "I know where I'll be at most hours. It's restful, oddly."
+      "Back to the grind, then.",
+      "Catch you around the same time tomorrow.",
+      "Day's moving along either way."
     ],
     "pt": [
-     "Tem hora pro trabalho e hora pras pessoas, e tento não misturar.",
-     "As manhãs são do serviço. As noites são de quem quiser conversar.",
-     "Sei onde vou estar na maior parte das horas. Descansa, de um jeito estranho."
+      "Hora de voltar ao batente, então.",
+      "A gente se vê nesse mesmo horário amanhã.",
+      "O dia segue o rumo dele de qualquer jeito."
     ]
-   },
-   "replies": [
-    {
-     "name": "ask_best_hour",
-     "stance": "curiosity",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "plain",
-     "outcome": "engaged",
-     "label": {
-      "en": "Which part of the day do you like best?",
-      "pt": "Que parte do dia você mais gosta?"
-     },
-     "phrases": [
-      "which part of the day do you like best"
-     ],
-     "phrases_pt": [
-      "que parte do dia voce mais gosta"
-     ],
-     "requires_any": [
-      "part",
-      "best",
-      "parte",
-      "gosta"
-     ],
-     "disposition": {
-      "familiarity": 2
-     },
-     "reaction": {
-      "id": "named",
-      "act": "explain",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "The hour after work, before supper. Nothing's asked of me then.",
-        "Early morning, before anyone needs anything."
-       ],
-       "pt": [
-        "A hora depois do trabalho, antes do jantar. Ninguém me pede nada nessa hora.",
-        "De manhãzinha, antes de alguém precisar de algo."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "I'll let you get back to your day.",
+    "pt": "Vou deixar você seguir com o seu dia."
+  },
+  "followup": {
+    "prompt": {
+      "en": "More about your routine?",
+      "pt": "Mais alguma coisa da sua rotina?"
     },
-    {
-     "name": "ask_when_free",
-     "stance": "practical_help",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "When are you free to talk properly?",
-      "pt": "Quando você tem tempo pra conversar direito?"
-     },
-     "phrases": [
-      "when are you free to talk properly"
-     ],
-     "phrases_pt": [
-      "quando voce tem tempo pra conversar direito"
-     ],
-     "requires_any": [
-      "free",
-      "properly",
-      "tempo",
-      "direito"
-     ],
-     "disposition": {
-      "warmth": 2
-     },
-     "affection": {
-      "decision": "topic.daily_rhythm.asked_when",
-      "delta": 1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "agreed",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "Evenings, when the work's put away. Find me then.",
-        "After the shift. I'm better company when I'm not counting things."
-       ],
-       "pt": [
-        "À noite, quando o trabalho fica pra trás. Me procure nessa hora.",
-        "Depois do turno. Sou companhia melhor quando não estou contando coisas."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "call_it_dreary",
-     "stance": "dismissal",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "blunt",
-     "outcome": "rebuffed",
-     "label": {
-      "en": "Same thing every day sounds dreary.",
-      "pt": "A mesma coisa todo dia parece monótono."
-     },
-     "phrases": [
-      "same thing every day sounds dreary"
-     ],
-     "phrases_pt": [
-      "a mesma coisa todo dia parece monotono"
-     ],
-     "requires_any": [
-      "dreary",
-      "monotono"
-     ],
-     "disposition": {
-      "warmth": -2,
-      "tension": 1
-     },
-     "affection": {
-      "decision": "topic.daily_rhythm.dismissed",
-      "delta": -1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "closed",
-      "act": "qualify",
-      "polarity": "negative",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "It's steady. Steady isn't the same as dreary.",
-        "Maybe to you. I like knowing what comes next."
-       ],
-       "pt": [
-        "É estável. Estável não é o mesmo que monótono.",
-        "Pra você, talvez. Eu gosto de saber o que vem depois."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+    "leave": {
+      "en": "Anyway, I should get moving.",
+      "pt": "Bom, vou indo nessa."
     }
-   ],
-   "epistemic": "inferred"
   },
-  "more": {
-   "subject": "daily_rhythm.the_hour_i_keep",
-   "act": "disclose",
-   "polarity": "positive",
-   "predicate": "disclosure",
-   "temporal": "current",
-   "privacy": "discreet",
-   "shape": "confide",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "prompt": {
-    "en": "The hour you keep for yourself.",
-    "pt": "A hora que você guarda pra si."
-   },
-   "lines": {
-    "en": [
-     "There's one hour I don't give to anyone. I sit, and I don't plan anything.",
-     "When my shift ends I walk the long way home. Nobody knows that but you now.",
-     "I keep a little time before sleep that belongs to nobody else."
-    ],
-    "pt": [
-     "Tem uma hora que não dou pra ninguém. Sento e não planejo nada.",
-     "Quando meu turno acaba, volto pra casa pelo caminho mais longo. Agora você sabe disso.",
-     "Guardo um pouco de tempo antes de dormir que não pertence a mais ninguém."
-    ]
-   },
-   "replies": [
-    {
-     "name": "ask_what_you_do",
-     "stance": "curiosity",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "gentle",
-     "outcome": "engaged",
-     "label": {
-      "en": "What do you do with that time?",
-      "pt": "O que você faz com esse tempo?"
-     },
-     "phrases": [
-      "what do you do with that time"
-     ],
-     "phrases_pt": [
-      "o que voce faz com esse tempo"
-     ],
-     "requires_any": [
-      "time",
-      "tempo"
-     ],
-     "disposition": {
-      "familiarity": 3,
-      "trust": 1
-     },
-     "affection": {
-      "decision": "topic.daily_rhythm.asked_after",
-      "delta": 1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "told",
-      "act": "explain",
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Up early, get the chores done, wind down once it gets dark.",
+        "I like having a set routine. Keeps my head from spinning.",
+        "Some days drag and some fly by, mostly depending on the work."
+      ],
+      "pt": [
+        "Acordo cedo, resolvo as tarefas e sossego quando escurece.",
+        "Gosto de ter um horário certo pras coisas. Evita dor de cabeça.",
+        "Tem dia que se arrasta e tem dia que voa, depende muito do serviço."
+      ]
+    },
+    "open": {
+      "subject": "daily_rhythm.the_shape",
+      "act": "report",
       "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "How your days go",
+        "pt": "Como anda o seu dia"
+      },
+      "lines": {
+        "en": [
+          "Work gets the daylight hours. People get whatever's left after that.",
+          "Morning is for getting things done, and evening is for catching up.",
+          "Having a set schedule makes it easier to breathe, honestly."
+        ],
+        "pt": [
+          "O serviço fica com a luz do dia. As pessoas ficam com o resto.",
+          "De manhã eu resolvo o que precisa, e à noite eu converso com calma.",
+          "Saber a hora de cada coisa me dá um respiro, pra falar a verdade."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_best_hour",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What's your favorite time of day?",
+            "pt": "Qual parte do dia você prefere?"
+          },
+          "phrases": [
+            "which part of the day do you like best"
+          ],
+          "phrases_pt": [
+            "que parte do dia voce mais gosta"
+          ],
+          "requires_any": [
+            "part",
+            "best",
+            "parte",
+            "gosta",
+            "favorite"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "named",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Right after I clock out, before dinner. Nobody's asking me for anything.",
+                "First thing in the morning, while the streets are still quiet."
+              ],
+              "pt": [
+                "Logo que largo o serviço, antes da janta. Ninguém me cobra nada nessa hora.",
+                "Bem cedinho, antes de o movimento começar na vila."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_when_free",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "When's a good time to actually talk?",
+            "pt": "Que horas você fica livre pra bater papo?"
+          },
+          "phrases": [
+            "when are you free to talk properly"
+          ],
+          "phrases_pt": [
+            "quando voce tem tempo pra conversar direito"
+          ],
+          "requires_any": [
+            "free",
+            "properly",
+            "tempo",
+            "direito",
+            "actually"
+          ],
+          "disposition": {
+            "warmth": 2
+          },
+          "affection": {
+            "decision": "topic.daily_rhythm.asked_when",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "agreed",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Come find me after sundown once everything's put away.",
+                "Once the shift wraps up. I'm much nicer when I'm not watching the clock."
+              ],
+              "pt": [
+                "Me procura depois que o sol baixar e eu já tiver guardado tudo.",
+                "Assim que eu sair do turno. Fico bem mais paciente sem ter horário pra cumprir."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "call_it_dreary",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "Doing the same thing daily sounds dull.",
+            "pt": "Fazer a mesma coisa todo dia parece bem chato."
+          },
+          "phrases": [
+            "same thing every day sounds dreary"
+          ],
+          "phrases_pt": [
+            "a mesma coisa todo dia parece monotono"
+          ],
+          "requires_any": [
+            "dreary",
+            "monotono",
+            "sounds"
+          ],
+          "disposition": {
+            "warmth": -2,
+            "tension": 1
+          },
+          "affection": {
+            "decision": "topic.daily_rhythm.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "closed",
+            "act": "qualify",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Predictable isn't the same as dull.",
+                "Sure, if you hate peace and quiet. Suits me fine."
+              ],
+              "pt": [
+                "Ter rotina não é o mesmo que ser chato.",
+                "Talvez pra você. Eu gosto de saber o que me espera."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred"
+    },
+    "more": {
+      "subject": "daily_rhythm.the_hour_i_keep",
+      "act": "disclose",
+      "polarity": "positive",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "privacy": "discreet",
       "shape": "confide",
-      "lines": {
-       "en": [
-        "Nothing useful. That's rather the point.",
-        "I watch the light go. It's the only thing I don't try to improve."
-       ],
-       "pt": [
-        "Nada de útil. É justamente essa a graça.",
-        "Fico vendo a luz ir embora. É a única coisa que não tento melhorar."
-       ]
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Time you keep for yourself",
+        "pt": "Tempo só pra você"
       },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2,
-      "privacy": "discreet"
-     }
-    },
-    {
-     "name": "keep_that_hour",
-     "stance": "encouragement",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "Keep that hour. It sounds like it matters.",
-      "pt": "Guarde essa hora. Parece que ela importa."
-     },
-     "phrases": [
-      "keep that hour it sounds like it matters"
-     ],
-     "phrases_pt": [
-      "guarde essa hora parece que ela importa"
-     ],
-     "requires_any": [
-      "keep",
-      "hour",
-      "guarde",
-      "hora"
-     ],
-     "disposition": {
-      "warmth": 3
-     },
-     "reaction": {
-      "id": "acknowledged",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
       "lines": {
-       "en": [
-        "I will. It's good to hear someone say so.",
-        "It does. Thank you for not laughing."
-       ],
-       "pt": [
-        "Vou guardar. É bom ouvir alguém dizer isso.",
-        "Importa sim. Agradeço por não rir."
-       ]
+        "en": [
+          "I carve out one hour every day where I don't answer to anybody.",
+          "After work I usually take the long loop home just to clear my head.",
+          "Before bed, I keep a quiet stretch that's strictly mine."
+        ],
+        "pt": [
+          "Eu separo uma hora por dia em que não dou satisfação pra ninguém.",
+          "Quando largo o serviço, dou uma volta maior pra casa só pra esfriar a cabeça.",
+          "Antes de dormir, tiro um tempinho quieto que é só meu."
+        ]
       },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "wasted_time",
-     "stance": "dismissal",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "blunt",
-     "outcome": "rebuffed",
-     "label": {
-      "en": "Sounds like wasted time to me.",
-      "pt": "Pra mim parece tempo perdido."
-     },
-     "phrases": [
-      "sounds like wasted time to me"
-     ],
-     "phrases_pt": [
-      "pra mim parece tempo perdido"
-     ],
-     "requires_any": [
-      "wasted",
-      "perdido"
-     ],
-     "disposition": {
-      "warmth": -2,
-      "tension": 1
-     },
-     "affection": {
-      "decision": "topic.daily_rhythm.scoffed",
-      "delta": -1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "closed",
-      "act": "deflect",
-      "polarity": "negative",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "Then it's lucky it's mine to waste.",
-        "We'll count time differently, you and I."
-       ],
-       "pt": [
-        "Então sorte que o tempo é meu pra perder.",
-        "A gente conta o tempo de jeitos diferentes, você e eu."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+      "replies": [
+        {
+          "name": "ask_what_you_do",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "How do you usually spend that hour?",
+            "pt": "E o que você faz nessa hora livre?"
+          },
+          "phrases": [
+            "what do you do with that time"
+          ],
+          "phrases_pt": [
+            "o que voce faz com esse tempo"
+          ],
+          "requires_any": [
+            "time",
+            "tempo",
+            "usually"
+          ],
+          "disposition": {
+            "familiarity": 3,
+            "trust": 1
+          },
+          "affection": {
+            "decision": "topic.daily_rhythm.asked_after",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "told",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Nothing productive at all. That's the whole point.",
+                "I just sit outside and watch the sky turn dark. No chores, no plans."
+              ],
+              "pt": [
+                "Nada de útil. É exatamente essa a graça.",
+                "Só sento lá fora e fico olhando o céu escurecer. Sem tarefa nenhuma."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2,
+            "privacy": "discreet"
+          }
+        },
+        {
+          "name": "keep_that_hour",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Good on you for protecting that time.",
+            "pt": "Faz bem de guardar esse tempo pra você."
+          },
+          "phrases": [
+            "keep that hour it sounds like it matters"
+          ],
+          "phrases_pt": [
+            "guarde essa hora parece que ela importa"
+          ],
+          "requires_any": [
+            "keep",
+            "hour",
+            "guarde",
+            "hora",
+            "protecting"
+          ],
+          "disposition": {
+            "warmth": 3
+          },
+          "reaction": {
+            "id": "acknowledged",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Glad you get it. Not everyone around here does.",
+                "Thanks for not calling it lazy. I really need that break."
+              ],
+              "pt": [
+                "Bom saber que você entende. Nem todo mundo por aqui pensa assim.",
+                "Valeu por não achar que é preguiça. Eu preciso mesmo dessa pausa."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "wasted_time",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "Just sitting around sounds like wasted time.",
+            "pt": "Ficar parado assim parece perda de tempo."
+          },
+          "phrases": [
+            "sounds like wasted time to me"
+          ],
+          "phrases_pt": [
+            "pra mim parece tempo perdido"
+          ],
+          "requires_any": [
+            "wasted",
+            "perdido"
+          ],
+          "disposition": {
+            "warmth": -2,
+            "tension": 1
+          },
+          "affection": {
+            "decision": "topic.daily_rhythm.scoffed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "closed",
+            "act": "deflect",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Good thing it's my time to waste, then.",
+                "Guess we measure a good day differently."
+              ],
+              "pt": [
+                "Ainda bem que o tempo que eu perco é meu, né.",
+                "Pelo visto a gente mede o dia de jeitos bem diferentes."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred"
     }
-   ],
-   "epistemic": "inferred"
-  }
- },
- "scenes": [
-  {
-   "name": "on_shift",
-   "subject": "daily_rhythm.on_shift",
-   "shape": "observe",
-   "act": "report",
-   "polarity": "neutral",
-   "predicate": "observation",
-   "temporal": "current",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "conditions": [
-    {
-     "field": "townstead.activity",
-     "is": "work",
-     "unknown": "fail"
-    }
-   ],
-   "integrations": [
-    "townstead"
-   ],
-   "base_priority": 40,
-   "cooldown_days": 1,
-   "max_mentions_per_7_days": 2,
-   "vars_used": [],
-   "prompt": {
-    "en": "Mid-shift.",
-    "pt": "No meio do turno."
-   },
-   "lines": {
-    "en": [
-     "I'm on shift, so I'll talk and work at once, if you don't mind.",
-     "Can't stop long — the work doesn't wait. But go on.",
-     "My hands are busy, but my mouth isn't. Walk with me."
-    ],
-    "pt": [
-     "Estou no turno, então vou conversar e trabalhar ao mesmo tempo, se não se importar.",
-     "Não posso parar muito — o trabalho não espera. Mas fale.",
-     "As mãos estão ocupadas, mas a boca está livre. Vem comigo."
-    ]
-   },
-   "replies": [
-    {
-     "name": "walk_with_them",
-     "stance": "practical_help",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "I'll walk with you while you work.",
-      "pt": "Eu te acompanho enquanto você trabalha."
-     },
-     "phrases": [
-      "ill walk with you while you work"
-     ],
-     "phrases_pt": [
-      "eu te acompanho enquanto voce trabalha"
-     ],
-     "requires_any": [
-      "walk",
-      "acompanho"
-     ],
-     "disposition": {
-      "warmth": 2
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "Company makes the hours shorter. Mind the tools.",
-        "Kind of you. I'll talk, you keep up."
-       ],
-       "pt": [
-        "Companhia encurta as horas. Cuidado com as ferramentas.",
-        "Gentileza sua. Eu falo, você acompanha."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "ask_when_done",
-     "stance": "curiosity",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "plain",
-     "outcome": "engaged",
-     "label": {
-      "en": "When does your shift end?",
-      "pt": "Quando acaba seu turno?"
-     },
-     "phrases": [
-      "when does your shift end"
-     ],
-     "phrases_pt": [
-      "quando acaba seu turno"
-     ],
-     "requires_any": [
-      "shift",
-      "end",
-      "acaba",
-      "turno"
-     ],
-     "disposition": {
-      "familiarity": 1
-     },
-     "reaction": {
-      "id": "explained",
-      "act": "explain",
-      "polarity": "neutral",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "Not soon enough. Come find me after — I'll be better company.",
-        "When the work's done, which keeps its own clock."
-       ],
-       "pt": [
-        "Não tão cedo quanto eu queria. Me procure depois — vou ser companhia melhor.",
-        "Quando o trabalho acabar, que tem seu próprio relógio."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    }
-   ],
-   "epistemic": "inferred",
-   "min_variants": 3
   },
-  {
-   "name": "off_duty",
-   "subject": "daily_rhythm.off_duty",
-   "shape": "observe",
-   "act": "report",
-   "polarity": "positive",
-   "predicate": "observation",
-   "temporal": "current",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "conditions": [
+  "scenes": [
     {
-     "field": "townstead.activity",
-     "any_of": [
-      "meet",
-      "rest"
-     ],
-     "unknown": "fail"
-    }
-   ],
-   "integrations": [
-    "townstead"
-   ],
-   "base_priority": 36,
-   "cooldown_days": 2,
-   "max_mentions_per_7_days": 2,
-   "vars_used": [],
-   "prompt": {
-    "en": "Off duty.",
-    "pt": "Fora do turno."
-   },
-   "lines": {
-    "en": [
-     "Work's done for now. I've got time, if you have.",
-     "This is my hour for company. Good timing."
-    ],
-    "pt": [
-     "O trabalho acabou por ora. Tenho tempo, se você tiver.",
-     "Esta é minha hora de companhia. Chegou na hora certa."
-    ]
-   },
-   "replies": [
-    {
-     "name": "ask_about_the_day",
-     "stance": "curiosity",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "plain",
-     "outcome": "engaged",
-     "label": {
-      "en": "How was the work today?",
-      "pt": "Como foi o trabalho hoje?"
-     },
-     "phrases": [
-      "how was the work today"
-     ],
-     "phrases_pt": [
-      "como foi o trabalho hoje"
-     ],
-     "requires_any": [
-      "work",
-      "today",
-      "trabalho",
-      "hoje"
-     ],
-     "disposition": {
-      "familiarity": 2
-     },
-     "reaction": {
-      "id": "told",
-      "act": "explain",
-      "polarity": "mixed",
+      "name": "on_shift",
+      "subject": "daily_rhythm.on_shift",
       "shape": "observe",
-      "lines": {
-       "en": [
-        "Long, but honest. I've no complaints I'd bother you with.",
-        "Better than yesterday. That's all I ask of a day."
-       ],
-       "pt": [
-        "Comprido, mas honesto. Não tenho queixa que valha te incomodar.",
-        "Melhor que ontem. É tudo que peço de um dia."
-       ]
-      },
-      "epistemic": "inferred",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
       "temporal": "current",
-      "min_variants": 2
-     }
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.activity",
+          "is": "work",
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 40,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "In the middle of work",
+        "pt": "No meio do serviço"
+      },
+      "lines": {
+        "en": [
+          "I'm still on the clock, so I'll have to talk while I work.",
+          "Can't stop right now or I'll fall behind. What's up?",
+          "My hands are tied up, but I can still listen. Walk along with me."
+        ],
+        "pt": [
+          "Ainda estou no horário, então vou ter que falar trabalhando mesmo.",
+          "Não posso parar agora senão atrasa tudo. O que houve?",
+          "Tô com as mãos ocupadas, mas dá pra conversar. Vem andando comigo."
+        ]
+      },
+      "replies": [
+        {
+          "name": "walk_with_them",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "I'll walk along while you work.",
+            "pt": "Eu vou andando com você enquanto trabalha."
+          },
+          "phrases": [
+            "ill walk with you while you work"
+          ],
+          "phrases_pt": [
+            "eu te acompanho enquanto voce trabalha"
+          ],
+          "requires_any": [
+            "walk",
+            "acompanho"
+          ],
+          "disposition": {
+            "warmth": 2
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Appreciated. Just watch where you step around the gear.",
+                "Makes the shift go faster, honestly. Keep up."
+              ],
+              "pt": [
+                "Valeu. Só toma cuidado onde pisa perto das ferramentas.",
+                "Faz o turno passar mais rápido, sério mesmo. Acompanha aí."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_when_done",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What time are you done here?",
+            "pt": "Que horas você larga hoje?"
+          },
+          "phrases": [
+            "when does your shift end"
+          ],
+          "phrases_pt": [
+            "quando acaba seu turno"
+          ],
+          "requires_any": [
+            "shift",
+            "end",
+            "acaba",
+            "turno",
+            "time"
+          ],
+          "disposition": {
+            "familiarity": 1
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "neutral",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Later than I'd like. Catch me once I'm off and I'll actually have time.",
+                "Whenever the last job's finished. Hard to put a minute on it."
+              ],
+              "pt": [
+                "Mais tarde do que eu queria. Me procura depois que eu sair, aí converso direito.",
+                "Só quando eu terminar a última tarefa. Difícil cravar a hora."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 3
     },
     {
-     "name": "enjoy_it",
-     "stance": "encouragement",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "Enjoy it — you've earned it.",
-      "pt": "Aproveite — você mereceu."
-     },
-     "phrases": [
-      "enjoy it youve earned it"
-     ],
-     "phrases_pt": [
-      "aproveite voce mereceu"
-     ],
-     "requires_any": [
-      "enjoy",
-      "earned",
-      "aproveite",
-      "mereceu"
-     ],
-     "disposition": {
-      "warmth": 2
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
-      "polarity": "positive",
+      "name": "off_duty",
+      "subject": "daily_rhythm.off_duty",
       "shape": "observe",
-      "lines": {
-       "en": [
-        "I mean to. Sit a while, if you like.",
-        "Thank you. It's nicer with someone to share it."
-       ],
-       "pt": [
-        "É o plano. Sente um pouco, se quiser.",
-        "Agradeço. É melhor com alguém pra dividir."
-       ]
-      },
-      "epistemic": "inferred",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
       "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.activity",
+          "any_of": [
+            "meet",
+            "rest"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 36,
+      "cooldown_days": 2,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Done for the day",
+        "pt": "Fim de expediente"
+      },
+      "lines": {
+        "en": [
+          "Wrapped up for now. Got a minute if you want to chat.",
+          "Clocked out just in time. What's going on?"
+        ],
+        "pt": [
+          "Terminei por hoje. Tô livre se quiser trocar uma ideia.",
+          "Acabei de largar o serviço. E aí, tudo certo?"
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_about_the_day",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How'd the shift go today?",
+            "pt": "Como foi o turno hoje?"
+          },
+          "phrases": [
+            "how was the work today"
+          ],
+          "phrases_pt": [
+            "como foi o trabalho hoje"
+          ],
+          "requires_any": [
+            "work",
+            "today",
+            "trabalho",
+            "hoje"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "told",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Tiring, nothing too crazy though. Not going to bore you with the details.",
+                "Better than yesterday, at least. I'll take that."
+              ],
+              "pt": [
+                "Cansativo, mas nada fora do normal. Nem vou te alugar com os detalhes.",
+                "Pelo menos foi melhor que ontem. Já tá valendo."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "enjoy_it",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Take it easy, you earned the break.",
+            "pt": "Descansa bastante, você mereceu essa folga."
+          },
+          "phrases": [
+            "enjoy it youve earned it"
+          ],
+          "phrases_pt": [
+            "aproveite voce mereceu"
+          ],
+          "requires_any": [
+            "enjoy",
+            "earned",
+            "aproveite",
+            "mereceu"
+          ],
+          "disposition": {
+            "warmth": 2
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Planning on it. Pull up a spot if you're sticking around.",
+                "Thanks. It's nicer winding down with some company."
+              ],
+              "pt": [
+                "Com certeza. Puxa um banco aí se não estiver com pressa.",
+                "Valeu. É bem melhor descansar batendo um papo."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
       "min_variants": 2
-     }
+    },
+    {
+      "name": "on_the_way_out",
+      "subject": "daily_rhythm.hangout_traveling",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.hangout",
+          "any_of": [
+            "traveling"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 41,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Heading out to meet people",
+        "pt": "Saindo pra encontrar o pessoal"
+      },
+      "lines": {
+        "en": [
+          "I'm heading over to meet a few friends. Walk with me for a bit?",
+          "Just on my way out to see the group. Told them I'd show up.",
+          "Trying to get out the door before it gets late. They're waiting on me."
+        ],
+        "pt": [
+          "Tô indo encontrar uns amigos ali. Quer vir andando comigo um pedaço?",
+          "Já tô de saída pra ver a turma. Prometi que ia aparecer.",
+          "Saindo correndo antes que fique tarde. Já tão me esperando."
+        ]
+      },
+      "replies": [
+        {
+          "name": "enjoy_it",
+          "stance": "restraint",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Go ahead, have a good time.",
+            "pt": "Vai lá, aproveita bastante."
+          },
+          "phrases": [
+            "off you go then enjoy it"
+          ],
+          "phrases_pt": [
+            "pode ir entao aproveite"
+          ],
+          "requires_any": [
+            "enjoy",
+            "aproveite",
+            "ahead"
+          ],
+          "disposition": {
+            "respect": 2
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Thanks. I'll catch up with you later.",
+                "Appreciate it. Let's talk properly tomorrow."
+              ],
+              "pt": [
+                "Valeu. Depois a gente se fala melhor.",
+                "Agradeço. Amanhã a gente conversa com calma."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_who_meeting",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Who are you meeting up with?",
+            "pt": "Você vai encontrar quem?"
+          },
+          "phrases": [
+            "who are you meeting"
+          ],
+          "phrases_pt": [
+            "vai encontrar quem"
+          ],
+          "requires_any": [
+            "meeting",
+            "encontrar"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Just the usual crowd. Nobody causing trouble.",
+                "A couple friends from around the village. Good to check in."
+              ],
+              "pt": [
+                "O pessoal de sempre. Ninguém arranjando confusão.",
+                "Uns amigos aqui da vila mesmo. Bom pra botar o papo em dia."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 2
+    },
+    {
+      "name": "among_friends",
+      "subject": "daily_rhythm.hangout_present",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.hangout",
+          "any_of": [
+            "present"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 41,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Hanging out with friends",
+        "pt": "Com os amigos"
+      },
+      "lines": {
+        "en": [
+          "Just taking a breather with everyone. Feels good to sit still.",
+          "Honestly, this is the best hour of my whole day.",
+          "Nothing beats a little company after being on my feet all day."
+        ],
+        "pt": [
+          "Só dando uma respirada aqui com o pessoal. Bom demais parar um pouco.",
+          "Pra falar a verdade, essa é a melhor hora do meu dia.",
+          "Nada melhor que uma boa companhia depois de passar o dia inteiro em pé."
+        ]
+      },
+      "replies": [
+        {
+          "name": "earned_rest",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "You definitely earned the rest.",
+            "pt": "Esse descanso foi bem merecido."
+          },
+          "phrases": [
+            "youve earned the rest"
+          ],
+          "phrases_pt": [
+            "voce mereceu o descanso"
+          ],
+          "requires_any": [
+            "earned",
+            "rest",
+            "mereceu",
+            "descanso"
+          ],
+          "disposition": {
+            "warmth": 2
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "I'd hope so after today.",
+                "Good, because I'm not moving for at least an hour."
+              ],
+              "pt": [
+                "Depois de hoje, tomara que sim.",
+                "Ainda bem, porque não pretendo levantar daqui tão cedo."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "leave_to_friends",
+          "stance": "restraint",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "I'll let you get back to your friends.",
+            "pt": "Vou deixar você curtir com seus amigos."
+          },
+          "phrases": [
+            "ill leave you to your friends"
+          ],
+          "phrases_pt": [
+            "vou te deixar com seus amigos"
+          ],
+          "requires_any": [
+            "friends",
+            "amigos"
+          ],
+          "disposition": {
+            "respect": 2
+          },
+          "reaction": {
+            "id": "warmed",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Thanks. You should pull up a seat with us next time.",
+                "Appreciate you stopping by. Say hi earlier next time so they can't talk over you."
+              ],
+              "pt": [
+                "Valeu. Da próxima vez senta aqui com a gente.",
+                "Agradeço pela consideração. Na próxima chega mais cedo antes que o pessoal domine a conversa."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 2
     }
-   ],
-   "epistemic": "inferred",
-   "min_variants": 2
-  }
- ]
+  ]
 }

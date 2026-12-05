@@ -10,14 +10,14 @@
   "return_question": "conversations.cat.personal",
   "leave_lines": {
     "en": [
-      "That is enough of that.",
-      "Right. Back to the day.",
-      "I have said more than I meant to."
+      "Anyway, chores don't wait around for daydreamers.",
+      "That's probably more talk than I owed you.",
+      "Look at the time. Better get moving again."
     ],
     "pt": [
-      "Já chega disso.",
-      "Certo. De volta ao dia.",
-      "Falei mais do que pretendia."
+      "Enfim, o serviço não espera quem fica sonhando acordado.",
+      "Acho que já falei até demais da conta.",
+      "Olha a hora. Melhor eu ir andando."
     ]
   },
   "ages": [
@@ -25,17 +25,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Thanks for telling me.",
-    "pt": "Obrigado por contar."
+    "en": "Appreciate you telling me.",
+    "pt": "Valeu por me contar."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about it?",
-      "pt": "Mais alguma coisa sobre isso?"
+      "en": "More on your mind?",
+      "pt": "Tem mais alguma coisa?"
     },
     "leave": {
-      "en": "We'll leave it there for now.",
-      "pt": "Vamos deixar assim por ora."
+      "en": "We can pick this up later.",
+      "pt": "A gente continua isso depois."
     }
   },
   "scenes": [
@@ -87,19 +87,19 @@
       "cooldown_days": 5,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "What you want.",
-        "pt": "O que você quer."
+        "en": "Something you want to master.",
+        "pt": "Onde você quer chegar."
       },
       "lines": {
         "en": [
-          "I'd like to get properly good at something. Good enough that the work speaks for itself.",
-          "My grand ambition? Learn a skill well enough to pass it on. That would be something.",
-          "I'd like to learn one skill well enough to share it with someone else."
+          "I'd love to get genuinely good at one craft. Good enough that people don't have to ask who made it.",
+          "Sounds silly out loud, maybe, but I want to know a trade inside and out. Well enough to teach somebody else someday.",
+          "If I'm honest, I'm tired of just getting by on half-learned tricks. I want one skill I actually own."
         ],
         "pt": [
-          "Quero aprender a fazer algo muito bem. Bem o bastante para o trabalho falar por si.",
-          "Minha grande ambição? Aprender uma habilidade bem o bastante para ensinar. Já seria muita coisa.",
-          "Quero aprender uma habilidade bem o bastante para compartilhar com alguém."
+          "Queria ficar bom de verdade em um ofício. Bom a ponto de ninguém precisar perguntar quem fez.",
+          "Talvez pareça bobagem falando alto, mas quero conhecer um trabalho de cabo a rabo. A ponto de ensinar outra pessoa um dia.",
+          "Falando sério, cansei de me virar só com gambiarra e meia-boca. Quero uma habilidade que seja minha mesmo."
         ]
       },
       "replies": [
@@ -112,8 +112,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What's the next step?",
-            "pt": "Qual é o próximo passo?"
+            "en": "Where would you even start?",
+            "pt": "Por onde você começaria?"
           },
           "phrases": [
             "what is the next step",
@@ -121,7 +121,8 @@
           ],
           "requires_any": [
             "step",
-            "next"
+            "next",
+            "where"
           ],
           "disposition": {
             "familiarity": 2,
@@ -135,19 +136,19 @@
             "shape": "plan",
             "lines": {
               "en": [
-                "Choose one part to practise. Wanting to be good at everything is a fine way to start nothing.",
-                "Find something small I can try without pretending I know it already.",
-                "Find a small exercise and give it a fair try."
+                "Pick one small piece and repeat it till my hands stop fighting me. Trying to learn everything at once is a fast way to quit.",
+                "Probably just swallow my pride, ask someone who knows, and practice the boring basics first.",
+                "Start with something small enough that ruining it won't cost me a week of supplies."
               ],
               "pt": [
-                "Escolher uma parte para praticar. Querer fazer tudo bem é um ótimo jeito de não começar nada.",
-                "Encontrar algo pequeno que eu possa tentar sem fingir que já sei.",
-                "Encontrar um exercício pequeno e tentar de verdade."
+                "Escolher uma parte pequena e repetir até a mão pegar o jeito. Tentar aprender tudo de uma vez é receita para desistir.",
+                "Acho que engolir o orgulho, perguntar para quem entende e treinar o básico chato primeiro.",
+                "Começar por algo pequeno o bastante para que, se eu estragar, não perca uma semana de material."
               ]
             },
             "prompt": {
-              "en": "Learning a little at a time.",
-              "pt": "Aprender um pouco de cada vez."
+              "en": "Taking it bit by bit.",
+              "pt": "Indo um pouco por vez."
             },
             "obligations": [
               "clarify",
@@ -170,21 +171,21 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Try the same small task again and compare. I don't need to be the best to notice progress.",
-                      "I'd look for one part that feels less clumsy. That's a start worth keeping.",
-                      "By what I can do with a little less help. Slowly still counts."
+                      "Doing the exact same job twice and seeing fewer mistakes the second time. Nothing dramatic, just less wasted effort.",
+                      "When I stop dreading the tricky part and my shoulders don't tense up before I start.",
+                      "Hard to say until you're in it. Probably the day someone asks me for a hand instead of the other way around."
                     ],
                     "pt": [
-                      "Tentaria a mesma tarefa pequena e compararia. Não preciso superar todo mundo para notar progresso.",
-                      "Procuraria uma parte que saia com menos dificuldade. É um começo que vale manter.",
-                      "Pelo que consigo fazer com um pouco menos de ajuda. Devagar também conta."
+                      "Fazendo o mesmo trabalho duas vezes e errando menos na segunda. Nada grandioso, só menos retrabalho.",
+                      "Quando eu parar de temer a parte difícil e não travar antes mesmo de começar.",
+                      "Difícil saber antes de tentar. Talvez no dia em que alguém me pedir ajuda, e não o contrário."
                     ]
                   },
                   "temporal": "current"
                 },
                 "label": {
-                  "en": "How would you know you're getting better?",
-                  "pt": "Como saberia que está melhorando?"
+                  "en": "How will you tell it's working?",
+                  "pt": "Como vai saber que está melhorando?"
                 },
                 "phrases": [
                   "how would you know youre getting better"
@@ -193,7 +194,8 @@
                   "know",
                   "youre",
                   "getting",
-                  "better"
+                  "better",
+                  "working"
                 ]
               },
               {
@@ -212,21 +214,21 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "I could. I'd just want a small first step into it.",
-                      "True. A large aim and a manageable start can go together.",
-                      "I like that thought. Ambitious doesn't have to mean rushing."
+                      "Maybe, once I've got my footing. Big plans are fun until they fall apart in your hands.",
+                      "Sure, if I work up to it. Jumping straight to the hard stuff usually just ends in a mess.",
+                      "I'm not against aiming high. I just don't want to talk big and end up with nothing to show for it."
                     ],
                     "pt": [
-                      "Poderia. Só gostaria de um primeiro passo pequeno para começar.",
-                      "É verdade. Um objetivo grande pode combinar com um começo viável.",
-                      "Gosto dessa ideia. Ter ambição não precisa significar correr."
+                      "Talvez, depois que eu pegar firmeza. Plano grande é bonito até desmanchar na sua mão.",
+                      "Claro, se eu for chegando lá aos poucos. Pular direto para o difícil quase sempre dá ruim.",
+                      "Não sou contra mirar alto. Só não quero falar bonito e terminar sem nada para mostrar."
                     ]
                   },
                   "temporal": "current"
                 },
                 "label": {
-                  "en": "You could still try something ambitious.",
-                  "pt": "Você ainda poderia tentar algo ambicioso."
+                  "en": "Why not aim a bit higher?",
+                  "pt": "Por que não mirar mais alto?"
                 },
                 "phrases": [
                   "you could still try something ambitious"
@@ -235,7 +237,8 @@
                   "still",
                   "try",
                   "something",
-                  "ambitious"
+                  "ambitious",
+                  "why"
                 ]
               }
             ],
@@ -251,8 +254,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "Start with something small, then.",
-            "pt": "Então comece por algo pequeno."
+            "en": "Starting small makes sense to me.",
+            "pt": "Começar pequeno faz todo sentido."
           },
           "phrases": [
             "start with something small then"
@@ -280,14 +283,14 @@
             "shape": "plan",
             "lines": {
               "en": [
-                "Yes. A first try doesn't have to be impressive.",
-                "That's a manageable thought. I can think about the next step after the first.",
-                "That sounds sensible. A modest start is still a start."
+                "Right. No one's hanging my first try on a wall anyway.",
+                "Feels a lot less daunting when you put it like that. Just one thing at a time.",
+                "Glad you think so too. Better a crooked first try than another month of just thinking about it."
               ],
               "pt": [
-                "Sim. A primeira tentativa não precisa impressionar.",
-                "Assim parece possível. Posso pensar no próximo passo depois do primeiro.",
-                "Parece sensato. Um começo modesto ainda é um começo."
+                "Pois é. Ninguém vai pendurar minha primeira tentativa na parede mesmo.",
+                "Fica bem menos pesado falando assim. Uma coisa de cada vez.",
+                "Bom saber que concorda. Melhor uma primeira tentativa torta do que mais um mês só na ideia."
               ]
             },
             "epistemic": "inferred"
@@ -302,8 +305,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I'm glad you said it out loud.",
-            "pt": "Que bom que você disse em voz alta."
+            "en": "Good to hear you say it.",
+            "pt": "Bom ouvir você falar disso."
           },
           "phrases": [
             "i am glad you said it out loud",
@@ -312,7 +315,8 @@
           "requires_any": [
             "loud",
             "aloud",
-            "glad"
+            "glad",
+            "good"
           ],
           "disposition": {
             "warmth": 3,
@@ -326,14 +330,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "So am I. It's an ambition, though, not a promise that I'll be brilliant by next week.",
-                "Thank you. I like being able to say it without being asked for a timetable.",
-                "It feels good to name an ambition without turning it into a deadline."
+                "Thanks for not asking when I'll be done. Half the reason I keep quiet is people wanting a schedule.",
+                "Feels lighter saying it to someone who doesn't immediately turn it into a chore list.",
+                "Yeah, well. Just don't hold me to it by next Tuesday."
               ],
               "pt": [
-                "Eu também. Mas é uma ambição, não uma promessa de genialidade até a semana que vem.",
-                "Valeu. Gosto de poder falar disso sem ter que apresentar um cronograma.",
-                "É bom dar nome a uma ambição sem transformar isso num prazo."
+                "Valeu por não perguntar quando fica pronto. Metade do motivo de eu ficar quieto é o povo cobrando prazo.",
+                "Dá um alívio falar com alguém que não transforma tudo em lista de tarefas na hora.",
+                "Pois é. Só não vem me cobrar resultado já na terça que vem."
               ]
             },
             "epistemic": "inferred",
@@ -379,19 +383,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "Anything you're after?",
-        "pt": "Está atrás de alguma coisa?"
+        "en": "What are you hoping for?",
+        "pt": "O que você anda querendo?"
       },
       "lines": {
         "en": [
-          "I'd like more time to learn, and fewer things left half done. Two fairly ordinary wishes.",
-          "Two things come to mind: learning something useful and finishing what I start.",
-          "More time to learn, fewer unfinished things. Those would be my two wishes."
+          "Nothing dramatic. Just two small wishes I've been carrying around lately.",
+          "I keep coming back to two pretty ordinary wants. Nothing anyone writes stories about.",
+          "Only two simple things on my list right now, if I could ever make room for them."
         ],
         "pt": [
-          "Quero mais tempo para aprender e menos coisas pela metade. Dois desejos bem comuns.",
-          "Duas coisas me vêm à cabeça: aprender algo útil e terminar o que eu começo.",
-          "Mais tempo para aprender, menos coisas inacabadas. Esses seriam meus dois desejos."
+          "Nada de mais. Só dois desejos pequenos que ando carregando ultimamente.",
+          "Sempre acabo voltando para duas vontades bem comuns. Nada que vire história.",
+          "Só duas coisas simples na minha lista agora, se eu conseguisse arranjar espaço para elas."
         ]
       },
       "replies": [
@@ -404,8 +408,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Which two things?",
-            "pt": "Quais duas coisas?"
+            "en": "Which two are those?",
+            "pt": "Quais são essas duas coisas?"
           },
           "phrases": [
             "which two things",
@@ -425,14 +429,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Time to learn, and a habit of finishing. They ought to help each other.",
-                "Learn a little, finish a little. I don't need to turn either into a heroic undertaking.",
-                "Learning and finishing. I think a little of each would do me good."
+                "Time to actually learn something new, and the sense to finish what I already started. One ought to help the other.",
+                "Learning a bit, and wrapping up half-done chores. Neither needs to be grand.",
+                "A free hour to practice a craft, and fewer unfinished things cluttering up my workbench."
               ],
               "pt": [
-                "Tempo para aprender e o hábito de terminar. Uma coisa deve ajudar a outra.",
-                "Aprender um pouco, terminar um pouco. Não preciso transformar nenhum dos dois numa missão heroica.",
-                "Aprender e terminar. Acho que um pouco de cada me faria bem."
+                "Tempo para aprender algo novo, e juízo para terminar o que já comecei. Uma coisa deve ajudar a outra.",
+                "Aprender um pouco e fechar o que ficou pela metade. Nenhuma das duas precisa ser grandiosa.",
+                "Uma hora livre para treinar um ofício e menos coisa inacabada entulhando minha bancada."
               ]
             },
             "epistemic": "inferred",
@@ -448,8 +452,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "I hope you get both.",
-            "pt": "Espero que consiga as duas."
+            "en": "Hope you get both of them.",
+            "pt": "Tomara que consiga as duas."
           },
           "phrases": [
             "i hope you get both",
@@ -469,14 +473,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Thank you. I'd be happy with a small start on each.",
-                "So do I. Though wanting them is easier than making room for them.",
-                "That's kind. Neither needs to happen all at once."
+                "Thanks. Even getting halfway there would feel pretty good.",
+                "I hope so too, though wanting is always easier than clearing the time.",
+                "Kind of you. If even one sticks this season, I'll count it a win."
               ],
               "pt": [
-                "Valeu. Um pequeno começo em cada um já me deixaria contente.",
-                "Eu também. Mas querer é mais fácil que arranjar espaço para isso.",
-                "Gentileza sua. Nenhum dos dois precisa acontecer de uma vez."
+                "Valeu. Se eu chegar pelo menos na metade, já fico contente.",
+                "Também espero, embora querer seja bem mais fácil que arrumar tempo.",
+                "Gentileza sua. Se pelo menos uma vingar nesta temporada, já saio no lucro."
               ]
             },
             "epistemic": "inferred",

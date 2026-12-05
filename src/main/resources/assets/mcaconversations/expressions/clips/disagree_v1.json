@@ -1,0 +1,64 @@
+{
+  "version": 3,
+  "name": "Disagree",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A gentle shake of the head, without hostility.",
+  "uuid": "44d821d2-410f-3319-ad44-838b258afb7c",
+  "emote": {
+    "beginTick": 3,
+    "endTick": 17,
+    "stopTick": 21,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 3,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 6,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": -14.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 14.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 14,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": -8.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 17,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      }
+    ]
+  }
+}

@@ -42,6 +42,13 @@ public enum CommitmentResolver {
     EVENT_OBSERVED("event_observed", false),
 
     /**
+     * A realm's commitment in MCA: Kingdoms (1.8.4): a court's promise to decide a petition, or the player's promise to
+     * do a realm job. Kingdoms answers kept or broken from its own records, through its versioned political
+     * conversation contract; only available while that contract is.
+     */
+    KINGDOMS_COMMITMENT("kingdoms_commitment", false),
+
+    /**
      * Acknowledged and never judged.
      *
      * <p>The honest escape hatch, and the only legal resolver for prose that cannot claim success or
@@ -75,6 +82,9 @@ public enum CommitmentResolver {
         }
         if (this == QUEST_STATE) {
             return dev.otectus.mcaconversations.compat.QuestsBridge.isAvailable();
+        }
+        if (this == KINGDOMS_COMMITMENT) {
+            return dev.otectus.mcaconversations.compat.RealmBridge.isAvailable();
         }
         return false;
     }

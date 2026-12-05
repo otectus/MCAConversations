@@ -111,3 +111,11 @@ description='''${mod_description}'''
     versionRange="[0.7.5,0.9)"
     ordering="AFTER"
     side="BOTH"
+
+# MCA: Crime - OPTIONAL. When absent, wanted/heat/jail conditions score 0 and crime voice is silent.
+[[dependencies.${mod_id}]]
+    modId="mcacrime"
+    type="optional"
+    versionRange="[0.7,)"
+    ordering="AFTER"
+    side="BOTH"

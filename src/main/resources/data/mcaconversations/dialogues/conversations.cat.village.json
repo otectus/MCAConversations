@@ -5994,7 +5994,270 @@
       ]
     },
     {
+      "name": "realm_court",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.realm_court.petition_ready"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.realm_court.petition_ready",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "realm_court",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "realm_court.petition_ready.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.realm_court",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.realm_court.petition_ready.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.realm_court.petition_ready"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.realm_court.audience_ready"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.realm_court.audience_ready",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "realm_court",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "realm_court.audience_ready.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.realm_court",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.realm_court.audience_ready.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.realm_court.audience_ready"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.realm_court.work_ready"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.realm_court.work_ready",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "realm_court",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "realm_court.work_ready.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.realm_court",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.realm_court.work_ready.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.realm_court.work_ready"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.realm_court.favour_ready"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.realm_court.favour_ready",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "realm_court",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "realm_court.favour_ready.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.realm_court",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.realm_court.favour_ready.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.realm_court.favour_ready"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.realm_court.petition_ready"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.realm_court.audience_ready"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.realm_court.work_ready"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.realm_court.favour_ready"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "realm_court",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "realm_court.open"
+            },
+            "next": "conversations.topic.realm_court.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.realm_court.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.realm_court.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "back",
+      "priority": 1000,
       "results": [
         {
           "baseChance": 1,

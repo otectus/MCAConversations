@@ -217,6 +217,23 @@ public final class VillagerAttention {
     }
 
     /**
+     * {@link #holdsMovement} for the {@code InteractTask.followPlayer} mixins, which hand over MCA's villager
+     * untyped (1.8.4). Fails open: a villager that follows is a cosmetic disappointment, a brain task that
+     * throws every tick is not.
+     */
+    public static boolean holdsFollow(Object villager) {
+        if (!(villager instanceof net.minecraft.world.entity.Entity entity)) {
+            return false;
+        }
+        try {
+            return holdsMovement(entity.getUUID());
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("movement hold check failed; letting MCA follow", t);
+            return false;
+        }
+    }
+
+    /**
      * Server-tick driver for the holds this class owns: sweep expiries, then face (and, for an
      * exchange rather than a glance, pin) each live one.
      *

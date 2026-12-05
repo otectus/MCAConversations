@@ -1,0 +1,69 @@
+{
+  "answers": [
+    {
+      "name": "enjoy_it",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "daily_rhythm.on_the_way_out.open.thanked"
+            },
+            "conversations_disposition_apply": {
+              "topic": "daily_rhythm.hangout_traveling",
+              "deltas": {
+                "respect": 2
+              }
+            },
+            "next": "conversations.scene.daily_rhythm.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.daily_rhythm.on_the_way_out.thanked"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_who_meeting",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "daily_rhythm.on_the_way_out.open.explained"
+            },
+            "conversations_disposition_apply": {
+              "topic": "daily_rhythm.hangout_traveling",
+              "deltas": {
+                "familiarity": 2
+              }
+            },
+            "next": "conversations.scene.daily_rhythm.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.daily_rhythm.on_the_way_out.explained"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.townstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.daily_rhythm.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

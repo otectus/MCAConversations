@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:player_clap",
+  "enabled": true,
+  "comment": "A villager who knows the player claps along when the player claps (Emotecraft's built-in 'Clap' emote, by UUID); with full hands, the profile's own fallback nods. Only with [expressions] playerEmoteResponses on.",
+  "trigger": "player_emote_observed",
+  "when": {
+    "player_emote": [
+      "96506a5e-a69c-4a18-9add-d43dfd272fa6"
+    ]
+  },
+  "priority": 50,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:congratulate",
+      "weight": 1
+    }
+  ]
+}

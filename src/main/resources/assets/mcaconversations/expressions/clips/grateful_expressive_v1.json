@@ -1,0 +1,95 @@
+{
+  "version": 3,
+  "name": "Grateful (expressive)",
+  "author": "otectus (MCA: Conversations)",
+  "description": "Both hands to the chest and a deeper bow of the head.",
+  "uuid": "26ec4e1e-22d8-342d-928c-cd2213df77b5",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 31,
+    "stopTick": 36,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 5.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -42.0,
+          "yaw": -40.0,
+          "roll": 0.0
+        },
+        "leftArm": {
+          "pitch": -42.0,
+          "yaw": 40.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 11,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 14.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -50.0,
+          "yaw": -48.0,
+          "roll": 0.0
+        },
+        "leftArm": {
+          "pitch": -50.0,
+          "yaw": 48.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 25,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 12.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -50.0,
+          "yaw": -48.0,
+          "roll": 0.0
+        },
+        "leftArm": {
+          "pitch": -50.0,
+          "yaw": 48.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 31,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 4.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -42.0,
+          "yaw": -40.0,
+          "roll": 0.0
+        },
+        "leftArm": {
+          "pitch": -42.0,
+          "yaw": 40.0,
+          "roll": 0.0
+        }
+      }
+    ]
+  }
+}

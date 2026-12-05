@@ -1,564 +1,568 @@
 {
- "_comment": [
-  "Townstead registered buildings and the village as a place lived in. The building name is MCA's or Townstead's own translation."
- ],
- "topic": "home_and_place",
- "townstead": true,
- "entry": {
-  "question": "conversations.cat.townstead",
-  "answer": "home_and_place"
- },
- "return_question": "conversations.cat.townstead",
- "leave_lines": {
-  "en": [
-   "Mind the step on your way out.",
-   "Every corner has a story.",
-   "Come back and see the place again."
+  "_comment": [
+    "Townstead registered buildings and the village as a place lived in. The building name is MCA's or Townstead's own translation."
   ],
-  "pt": [
-   "Cuidado com o degrau na saída.",
-   "Cada canto tem uma história.",
-   "Volte pra ver o lugar de novo."
-  ]
- },
- "ages": [
-  "teen",
-  "adult"
- ],
- "leave_label": {
-  "en": "I'll let you get on.",
-  "pt": "Vou deixar você seguir."
- },
- "followup": {
-  "prompt": {
-   "en": "Anything else about the place?",
-   "pt": "Mais alguma coisa sobre o lugar?"
+  "topic": "home_and_place",
+  "townstead": true,
+  "entry": {
+    "question": "conversations.cat.townstead",
+    "answer": "home_and_place"
   },
-  "leave": {
-   "en": "Come back and see it again.",
-   "pt": "Volte pra ver de novo."
-  }
- },
- "funnel": {
-  "legacy_lines": {
-   "en": [
-    "Every corner of this village has a story. Some of them are even mine.",
-    "I have my places here. Everyone does.",
-    "Home's where your feet stop aching. Mostly."
-   ],
-   "pt": [
-    "Cada canto deste vilarejo tem uma história. Algumas até são minhas.",
-    "Tenho meus lugares aqui. Todo mundo tem.",
-    "Lar é onde os pés param de doer. Quase sempre."
-   ]
-  },
-  "open": {
-   "subject": "home_and_place.my_places",
-   "act": "report",
-   "polarity": "positive",
-   "predicate": "observation",
-   "temporal": "current",
-   "shape": "observe",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "prompt": {
-    "en": "Your places here.",
-    "pt": "Seus lugares aqui."
-   },
-   "lines": {
+  "return_question": "conversations.cat.townstead",
+  "leave_lines": {
     "en": [
-     "There's a bench by the well that's more or less mine now. Nobody's argued.",
-     "I know which floorboards creak in every building I've worked in.",
-     "Some places here feel like mine even though they belong to everyone."
+      "Watch that loose stone by the door.",
+      "Don't be a stranger around here.",
+      "Stop by again whenever you're passing through."
     ],
     "pt": [
-     "Tem um banco perto do poço que é mais ou menos meu agora. Ninguém discutiu.",
-     "Sei quais tábuas rangem em cada construção onde já trabalhei.",
-     "Alguns lugares aqui parecem meus, mesmo sendo de todo mundo."
+      "Cuidado com a pedra solta ali na porta.",
+      "Não suma daqui, apareça mais vezes.",
+      "Quando passar por aqui de novo, dá uma chegada."
     ]
-   },
-   "replies": [
-    {
-     "name": "ask_favourite_spot",
-     "stance": "curiosity",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "plain",
-     "outcome": "engaged",
-     "label": {
-      "en": "Where's your favourite spot in the village?",
-      "pt": "Qual é seu lugar preferido no vilarejo?"
-     },
-     "phrases": [
-      "wheres your favourite spot in the village",
-      "where is your favorite spot in the village"
-     ],
-     "phrases_pt": [
-      "qual e seu lugar preferido no vilarejo"
-     ],
-     "requires_any": [
-      "favourite",
-      "favorite",
-      "spot",
-      "preferido"
-     ],
-     "disposition": {
-      "familiarity": 2
-     },
-     "reaction": {
-      "id": "told",
-      "act": "explain",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "The edge of the fields at dusk. You can hear the whole village settle.",
-        "Wherever the bread is warm. I'm simple that way."
-       ],
-       "pt": [
-        "A beira dos campos ao anoitecer. Dá pra ouvir o vilarejo inteiro se acalmar.",
-        "Onde o pão estiver quente. Sou simples assim."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "I'll leave you to your day.",
+    "pt": "Te deixo cuidar das suas coisas."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Still curious about this place?",
+      "pt": "Quer saber mais do lugar?"
     },
-    {
-     "name": "admire_the_village",
-     "stance": "encouragement",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "It's a good village you've all built.",
-      "pt": "Vocês construíram um bom vilarejo."
-     },
-     "phrases": [
-      "its a good village youve all built"
-     ],
-     "phrases_pt": [
-      "voces construiram um bom vilarejo"
-     ],
-     "requires_any": [
-      "built",
-      "construiram"
-     ],
-     "disposition": {
-      "warmth": 2,
-      "respect": 1
-     },
-     "affection": {
-      "decision": "topic.home_and_place.admired",
-      "delta": 1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "We have, haven't we? A stone at a time.",
-        "Thank you. Stay long enough and you'll have built some of it too."
-       ],
-       "pt": [
-        "Construímos, não é? Uma pedra de cada vez.",
-        "Agradeço. Fique tempo suficiente e vai ter construído um pedaço também."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "any_other_village",
-     "stance": "dismissal",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "blunt",
-     "outcome": "rebuffed",
-     "label": {
-      "en": "Looks like any other village to me.",
-      "pt": "Pra mim parece qualquer outro vilarejo."
-     },
-     "phrases": [
-      "looks like any other village to me"
-     ],
-     "phrases_pt": [
-      "pra mim parece qualquer outro vilarejo"
-     ],
-     "requires_any": [
-      "looks",
-      "qualquer",
-      "outro"
-     ],
-     "disposition": {
-      "warmth": -2
-     },
-     "affection": {
-      "decision": "topic.home_and_place.belittled",
-      "delta": -1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "closed",
-      "act": "qualify",
-      "polarity": "negative",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "Then you haven't looked properly yet.",
-        "From the road, maybe. Not from in here."
-       ],
-       "pt": [
-        "Então você ainda não olhou direito.",
-        "Da estrada, talvez. Não daqui de dentro."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+    "leave": {
+      "en": "Drop by again sometime.",
+      "pt": "Apareça outra hora pra dar uma olhada."
     }
-   ],
-   "epistemic": "inferred"
   },
-  "more": {
-   "subject": "home_and_place.what_i_miss",
-   "act": "disclose",
-   "polarity": "mixed",
-   "predicate": "disclosure",
-   "temporal": "current",
-   "privacy": "discreet",
-   "shape": "confide",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "prompt": {
-    "en": "A place you miss.",
-    "pt": "Um lugar do qual você sente falta."
-   },
-   "lines": {
-    "en": [
-     "There was a house here once, before the new ones. I still walk around where it stood.",
-     "I miss the old path to the river. They paved it, and it's easier, and I miss it.",
-     "The first room I ever had to myself is someone's storeroom now. I don't go in."
-    ],
-    "pt": [
-     "Tinha uma casa aqui, antes das novas. Ainda dou a volta onde ela ficava.",
-     "Sinto falta do caminho antigo até o rio. Calçaram, ficou mais fácil, e eu sinto falta.",
-     "O primeiro quarto que tive só pra mim hoje é depósito de alguém. Eu não entro."
-    ]
-   },
-   "replies": [
-    {
-     "name": "ask_back_then",
-     "stance": "curiosity",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "gentle",
-     "outcome": "engaged",
-     "label": {
-      "en": "What was it like, back then?",
-      "pt": "Como era naquela época?"
-     },
-     "phrases": [
-      "what was it like back then"
-     ],
-     "phrases_pt": [
-      "como era naquela epoca"
-     ],
-     "requires_any": [
-      "back",
-      "then",
-      "naquela",
-      "epoca"
-     ],
-     "disposition": {
-      "familiarity": 3,
-      "trust": 1
-     },
-     "affection": {
-      "decision": "topic.home_and_place.asked_after",
-      "delta": 1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "told",
-      "act": "explain",
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Give it a few seasons and you learn which walls keep out the wind.",
+        "Everyone around here claims a patch of shade sooner or later.",
+        "You don't really pick a home. You just wake up one day and realize your boots know the mud."
+      ],
+      "pt": [
+        "Depois de umas temporadas aqui, você decora até que parede segura melhor o vento.",
+        "Todo mundo acaba adotando um cantinho de sombra por aqui.",
+        "A gente não escolhe muito onde finca pé. Um dia só percebe que já conhece cada buraco da rua."
+      ]
+    },
+    "open": {
+      "subject": "home_and_place.my_places",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Spots you know best.",
+        "pt": "Cantos que você conhece."
+      },
+      "lines": {
+        "en": [
+          "That low wall out by the well is basically my seat after dusk. Nobody's fought me for it yet.",
+          "Spend enough mornings sweeping the same porch and you start noticing every crooked nail.",
+          "Half the village shares the square, sure, though one corner of it still feels like my own backyard."
+        ],
+        "pt": [
+          "Aquele murinho perto do poço já virou praticamente meu banco no fim da tarde. Até hoje ninguém reclamou.",
+          "Depois de varrer a mesma varanda tanta manhã seguida, você decora até os pregos tortos.",
+          "A praça é de todo mundo, claro, mas tem um canto ali que eu trato como quintal meu."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_favourite_spot",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Which spot around here do you like best?",
+            "pt": "Qual canto daqui você prefere?"
+          },
+          "phrases": [
+            "wheres your favourite spot in the village",
+            "where is your favorite spot in the village"
+          ],
+          "phrases_pt": [
+            "qual e seu lugar preferido no vilarejo"
+          ],
+          "requires_any": [
+            "favourite",
+            "favorite",
+            "spot",
+            "preferido"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "told",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Out by the fence line when the sun drops. Everything quiets down except the crickets.",
+                "Honestly, anywhere out of the draft with something warm on the stove."
+              ],
+              "pt": [
+                "Lá na cerca do pasto quando o sol baixa. O barulho todo some e só sobra grilo.",
+                "Sinceramente, qualquer lugar longe do vento frio e perto de um fogão aceso."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "admire_the_village",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "You folks have made a nice home here.",
+            "pt": "Vocês levantaram um lugar bom de viver."
+          },
+          "phrases": [
+            "its a good village youve all built"
+          ],
+          "phrases_pt": [
+            "voces construiram um bom vilarejo"
+          ],
+          "requires_any": [
+            "built",
+            "construiram",
+            "folks"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "respect": 1
+          },
+          "affection": {
+            "decision": "topic.home_and_place.admired",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Took plenty of sore backs, I'll tell you that. Glad it shows.",
+                "Nice of you to say. Stick around a while and you'll end up fixing half of it with us."
+              ],
+              "pt": [
+                "Deu trabalho e dor nas costas, viu. Bom saber que dá pra notar.",
+                "Valeu mesmo. Se ficar por aqui um tempo, logo ajuda a remendar parede com a gente."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "any_other_village",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "Doesn't look much different from anywhere else.",
+            "pt": "Não parece muito diferente de outros lugares."
+          },
+          "phrases": [
+            "looks like any other village to me"
+          ],
+          "phrases_pt": [
+            "pra mim parece qualquer outro vilarejo"
+          ],
+          "requires_any": [
+            "looks",
+            "qualquer",
+            "outro",
+            "anywhere"
+          ],
+          "disposition": {
+            "warmth": -2
+          },
+          "affection": {
+            "decision": "topic.home_and_place.belittled",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "closed",
+            "act": "qualify",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Sure, if you only glance from the gate.",
+                "Easy to say when you didn't haul the timber for it."
+              ],
+              "pt": [
+                "De passagem pela porteira tudo parece igual mesmo.",
+                "Fácil falar quando não foi você que carregou a madeira."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred"
+    },
+    "more": {
+      "subject": "home_and_place.what_i_miss",
+      "act": "disclose",
       "polarity": "mixed",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "privacy": "discreet",
       "shape": "confide",
-      "lines": {
-       "en": [
-        "Smaller. Louder. Everybody knew whose goat was loose.",
-        "Rougher, but you could see the stars better. Fewer lanterns."
-       ],
-       "pt": [
-        "Menor. Mais barulhento. Todo mundo sabia de quem era a cabra solta.",
-        "Mais rústico, mas dava pra ver melhor as estrelas. Menos lanternas."
-       ]
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "A spot you still miss.",
+        "pt": "Um lugar que faz falta."
       },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2,
-      "privacy": "discreet"
-     }
-    },
-    {
-     "name": "still_there",
-     "stance": "empathy",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "It's still there as long as you remember it.",
-      "pt": "Continua existindo enquanto você lembrar."
-     },
-     "phrases": [
-      "its still there as long as you remember it"
-     ],
-     "phrases_pt": [
-      "continua existindo enquanto voce lembrar"
-     ],
-     "requires_any": [
-      "remember",
-      "lembrar"
-     ],
-     "disposition": {
-      "warmth": 3
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
       "lines": {
-       "en": [
-        "That's a kind way to put it. I'll hold on to that.",
-        "Maybe. I'll try to remember it properly, then."
-       ],
-       "pt": [
-        "É um jeito gentil de dizer. Vou guardar isso.",
-        "Talvez. Então vou tentar lembrar direito."
-       ]
+        "en": [
+          "An old timber cottage used to sit over by the oak. Even with the grass grown back, I catch myself walking around the yard.",
+          "We had a dirt track down to the creek before they laid gravel. Muddy as anything, and I still preferred it.",
+          "My old loft above the shed holds hay bales and tools now. Haven't climbed up that ladder in years."
+        ],
+        "pt": [
+          "Tinha uma casa de madeira antiga ali perto do carvalho. Mesmo com o mato cobrindo tudo, ainda dou a volta onde ficava o quintal.",
+          "Antes de jogarem cascalho na trilha do riacho, era só barro puro. Fazia sujeira, mas eu gostava mais daquele jeito.",
+          "O quartinho que era meu em cima do galpão virou depósito de feno e ferramenta. Faz anos que não subo aquela escada."
+        ]
       },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "new_is_better",
-     "stance": "dismissal",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "blunt",
-     "outcome": "rebuffed",
-     "label": {
-      "en": "New is better. Let it go.",
-      "pt": "O novo é melhor. Deixe pra lá."
-     },
-     "phrases": [
-      "new is better let it go"
-     ],
-     "phrases_pt": [
-      "o novo e melhor deixe pra la"
-     ],
-     "requires_any": [
-      "better",
-      "novo",
-      "melhor"
-     ],
-     "disposition": {
-      "warmth": -1,
-      "tension": 1
-     },
-     "affection": {
-      "decision": "topic.home_and_place.dismissed",
-      "delta": -1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "closed",
-      "act": "resist",
-      "polarity": "negative",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "Sometimes. Not always. Not this time.",
-        "You weren't here for the old. That's the difference."
-       ],
-       "pt": [
-        "Às vezes. Nem sempre. Não desta vez.",
-        "Você não viu o antigo. Essa é a diferença."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+      "replies": [
+        {
+          "name": "ask_back_then",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "What did it look like back then?",
+            "pt": "Como era tudo por aqui naquela época?"
+          },
+          "phrases": [
+            "what was it like back then"
+          ],
+          "phrases_pt": [
+            "como era naquela epoca"
+          ],
+          "requires_any": [
+            "back",
+            "then",
+            "naquela",
+            "epoca"
+          ],
+          "disposition": {
+            "familiarity": 3,
+            "trust": 1
+          },
+          "affection": {
+            "decision": "topic.home_and_place.asked_after",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "told",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Draftier roofs and crooked fences, mostly. Though if a pig got out, three neighbors chased it before you even noticed.",
+                "Harder winters without good shutters, that's for sure. Still, nights were quieter when fewer torches burned."
+              ],
+              "pt": [
+                "Tinha mais goteira e cerca torta. Em compensação, se fugia um porco, três vizinhos já saíam correndo atrás antes de você ver.",
+                "O frio batia bem mais forte sem janela boa. Mesmo assim, o céu escuro à noite era outra coisa sem tanta tocha acesa."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2,
+            "privacy": "discreet"
+          }
+        },
+        {
+          "name": "still_there",
+          "stance": "empathy",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "At least you still remember it clearly.",
+            "pt": "Pelo menos você ainda lembra bem de como era."
+          },
+          "phrases": [
+            "its still there as long as you remember it"
+          ],
+          "phrases_pt": [
+            "continua existindo enquanto voce lembrar"
+          ],
+          "requires_any": [
+            "remember",
+            "lembrar"
+          ],
+          "disposition": {
+            "warmth": 3
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Fair enough. Funny how clear the small stuff stays.",
+                "Appreciate that. Makes me want to walk past the old spot again."
+              ],
+              "pt": [
+                "Pois é. Engraçado como os detalhes pequenos ficam na cabeça.",
+                "Bom ouvir isso. Dá até vontade de passar lá na frente de novo."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "new_is_better",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "Better off with the new buildings anyway.",
+            "pt": "As construções novas são bem melhores mesmo."
+          },
+          "phrases": [
+            "new is better let it go"
+          ],
+          "phrases_pt": [
+            "o novo e melhor deixe pra la"
+          ],
+          "requires_any": [
+            "better",
+            "novo",
+            "melhor"
+          ],
+          "disposition": {
+            "warmth": -1,
+            "tension": 1
+          },
+          "affection": {
+            "decision": "topic.home_and_place.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "closed",
+            "act": "resist",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Newer doesn't always mean better, not to everyone.",
+                "Easy to write off things you never lived in."
+              ],
+              "pt": [
+                "Ser novo não quer dizer que presta mais pra todo mundo.",
+                "Fácil falar isso de um lugar onde você nem chegou a morar."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred"
     }
-   ],
-   "epistemic": "inferred"
-  }
- },
- "scenes": [
-  {
-   "name": "this_building",
-   "subject": "home_and_place.this_building",
-   "shape": "observe",
-   "act": "report",
-   "polarity": "positive",
-   "predicate": "observation",
-   "temporal": "current",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "conditions": [
+  },
+  "scenes": [
     {
-     "field": "townstead.building",
-     "is": "none",
-     "not": true,
-     "unknown": "fail"
-    }
-   ],
-   "integrations": [
-    "townstead"
-   ],
-   "base_priority": 36,
-   "cooldown_days": 3,
-   "max_mentions_per_7_days": 2,
-   "vars_used": [
-    "townstead_building"
-   ],
-   "prompt": {
-    "en": "This place.",
-    "pt": "Este lugar."
-   },
-   "lines": {
-    "en": [
-     "The %2$s is where I spend most of my hours. I know every corner of it.",
-     "You've caught me at the %2$s. It's half my home, some weeks."
-    ],
-    "pt": [
-     "É aqui que passo a maior parte das horas: %2$s. Conheço cada canto.",
-     "Você me pegou aqui, %2$s. Em algumas semanas é metade da minha casa."
-    ]
-   },
-   "replies": [
-    {
-     "name": "tell_about_this_place",
-     "stance": "curiosity",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "plain",
-     "outcome": "engaged",
-     "label": {
-      "en": "Tell me about this place.",
-      "pt": "Me fale deste lugar."
-     },
-     "phrases": [
-      "tell me about this place"
-     ],
-     "phrases_pt": [
-      "me fale deste lugar"
-     ],
-     "requires_any": [
-      "place",
-      "lugar"
-     ],
-     "disposition": {
-      "familiarity": 2
-     },
-     "reaction": {
-      "id": "told",
-      "act": "explain",
-      "polarity": "positive",
+      "name": "this_building",
+      "subject": "home_and_place.this_building",
       "shape": "observe",
-      "lines": {
-       "en": [
-        "It was built with more care than it looks. The corners are square, which is rarer than you'd think.",
-        "Everyone passes through here eventually. You hear all the news."
-       ],
-       "pt": [
-        "Foi construído com mais cuidado do que parece. Os cantos estão no esquadro, o que é mais raro do que se pensa.",
-        "Todo mundo passa por aqui um dia. A gente ouve todas as notícias."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "well_kept",
-     "stance": "encouragement",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "It's well kept.",
-      "pt": "Isto aqui está bem cuidado."
-     },
-     "phrases": [
-      "its well kept"
-     ],
-     "phrases_pt": [
-      "isto aqui esta bem cuidado"
-     ],
-     "requires_any": [
-      "kept",
-      "cuidado"
-     ],
-     "disposition": {
-      "warmth": 2
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
+      "act": "report",
       "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "We try. Somebody always tracks mud in anyway.",
-        "Thank you. I'll tell the others."
-       ],
-       "pt": [
-        "A gente tenta. Alguém sempre entra com lama mesmo assim.",
-        "Agradeço. Vou contar pros outros."
-       ]
-      },
-      "epistemic": "inferred",
+      "predicate": "observation",
       "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.building",
+          "is": "none",
+          "not": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 36,
+      "cooldown_days": 3,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [
+        "townstead_building"
+      ],
+      "prompt": {
+        "en": "Inside this building.",
+        "pt": "Sobre este lugar."
+      },
+      "lines": {
+        "en": [
+          "I spend half my week inside the %2$s. Could find the door blindfolded by now.",
+          "Funny seeing you at the %2$s. Feels like I practically sleep here some days."
+        ],
+        "pt": [
+          "Passo metade do meu tempo aqui: %2$s. Conheço até onde o teto pinga.",
+          "Você me achou bem aqui: %2$s. Tem dia que passo mais tempo aqui dentro que em casa."
+        ]
+      },
+      "replies": [
+        {
+          "name": "tell_about_this_place",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What's the story with this building?",
+            "pt": "Qual é a história desse lugar aqui?"
+          },
+          "phrases": [
+            "tell me about this place"
+          ],
+          "phrases_pt": [
+            "me fale deste lugar"
+          ],
+          "requires_any": [
+            "place",
+            "lugar",
+            "building"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "told",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "The framing's sturdier than it looks from outside. Keeps the rain out better than half the houses.",
+                "People drift in and out all afternoon, so you catch every bit of gossip without even trying."
+              ],
+              "pt": [
+                "A estrutura é mais firme do que parece de fora. Segura a chuva melhor que metade das casas daqui.",
+                "Passa gente o dia inteiro entrando e saindo, então você acaba sabendo da fofoca toda sem nem procurar."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "well_kept",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "You folks keep this place in good shape.",
+            "pt": "Vocês mantêm tudo aqui bem arrumado."
+          },
+          "phrases": [
+            "its well kept"
+          ],
+          "phrases_pt": [
+            "isto aqui esta bem cuidado"
+          ],
+          "requires_any": [
+            "kept",
+            "cuidado",
+            "folks"
+          ],
+          "disposition": {
+            "warmth": 2
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Takes constant sweeping, mostly because someone always forgets to wipe their boots.",
+                "Glad you noticed. I'll pass that along to everyone else who scrubs the floors."
+              ],
+              "pt": [
+                "Dá trabalho varrer todo dia, ainda mais quando o pessoal entra de bota suja.",
+                "Bom que deu pra reparar. Vou contar pro resto do pessoal que ajuda a limpar."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
       "min_variants": 2
-     }
     }
-   ],
-   "epistemic": "inferred",
-   "min_variants": 2
-  }
- ]
+  ]
 }

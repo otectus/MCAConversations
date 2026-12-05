@@ -36,7 +36,7 @@ public final class ChatDelivery {
     /** As above, with the audience the caller has already classified this utterance for. */
     public static void villagerSays(Entity villager, ServerPlayer player, Component line,
                                     UtteranceAudience audience) {
-        villagerSays(villager, player, line, 0, null, audience);
+        villagerSays(villager, player, line, 0, (ChatModeSession.Scope) null, audience);
     }
 
     /**
@@ -44,13 +44,13 @@ public final class ChatDelivery {
      * of the humanized reply delay — the stagger offset for ambient multi-responder replies (spec §12.3).
      */
     public static void villagerSays(Entity villager, ServerPlayer player, Component line, int extraDelayTicks) {
-        villagerSays(villager, player, line, extraDelayTicks, null, null);
+        villagerSays(villager, player, line, extraDelayTicks, (ChatModeSession.Scope) null, (UtteranceAudience) null);
     }
 
     /** As above, with an explicit audience. */
     public static void villagerSays(Entity villager, ServerPlayer player, Component line,
                                     int extraDelayTicks, UtteranceAudience audience) {
-        villagerSays(villager, player, line, extraDelayTicks, null, audience);
+        villagerSays(villager, player, line, extraDelayTicks, (ChatModeSession.Scope) null, audience);
     }
 
     /**
@@ -70,11 +70,31 @@ public final class ChatDelivery {
      */
     static void villagerSays(Entity villager, ServerPlayer player, Component line, int extraDelayTicks,
                              ChatModeSession.Scope feedback, UtteranceAudience audience) {
+        villagerSays(villager, player, line, extraDelayTicks, feedback, audience,
+                dev.otectus.mcaconversations.conversation.DeliveryIntent.NONE);
+    }
+
+    /**
+     * As {@link #villagerSays(Entity, ServerPlayer, Component, int, UtteranceAudience)}, naming what
+     * the line is for. {@code intent}'s follow-up runs only if the line is actually delivered.
+     */
+    public static void villagerSays(Entity villager, ServerPlayer player, Component line, int extraDelayTicks,
+                                    UtteranceAudience audience,
+                                    dev.otectus.mcaconversations.conversation.DeliveryIntent intent) {
+        villagerSays(villager, player, line, extraDelayTicks, null, audience, intent);
+    }
+
+    /**
+     * Full form. The line's context — its reply, topic, beat and audience — is frozen here, beside the
+     * stamping that names it, and carried to delivery (handoff §4.1): read later, the session could
+     * already describe another turn.
+     */
+    static void villagerSays(Entity villager, ServerPlayer player, Component line, int extraDelayTicks,
+                             ChatModeSession.Scope feedback, UtteranceAudience audience,
+                             dev.otectus.mcaconversations.conversation.DeliveryIntent intent) {
         McaConversationsConfig.Common cfg = McaConversationsConfig.COMMON;
         String name = McaCompat.getVillagerName(villager).filter(n -> !n.isBlank()).orElse("Villager");
-        MutableComponent coloredName = Component.literal(name).withStyle(style -> style
-                .withColor(0xFFC34D)
-                .withBold(true));
+        MutableComponent speakerName = nameComponent(name);
         // Choose the pooled variant here, once, rather than letting every recipient's client roll
         // its own — see VariantPools. Also yields the sentence length the delay is scaled from.
         Voiced voiced = voice(line, villager, player);
@@ -84,7 +104,7 @@ public final class ChatDelivery {
                 dev.otectus.mcaconversations.conversation.UtteranceTag.Kind.NPC_LINE,
                 dev.otectus.mcaconversations.conversation.ConversationSession.Frontend.CHAT,
                 villager == null ? null : villager.getUUID());
-        MutableComponent rendered = applyFormat(cfg.chatModeMessageFormat.get(), coloredName, spoken);
+        MutableComponent rendered = applyFormat(cfg.chatModeMessageFormat.get(), speakerName, lineComponent(spoken));
 
         MinecraftServer server = player.getServer();
         long now = server != null ? server.overworld().getGameTime() : 0L;
@@ -97,8 +117,44 @@ public final class ChatDelivery {
         double radius = McaConversationsConfig.chatModeAddressedRadius();
 
         int lineIndex = feedback == null ? 0 : ++feedback.linesScheduled;
+        dev.otectus.mcaconversations.conversation.LineContext context =
+                dev.otectus.mcaconversations.conversation.LineContext.capture(villager, player, classified, intent);
         ChatModeScheduler.scheduleOrdered(player.getUUID(), now + delay,
-                () -> deliver(villager, player, rendered, publicReplies, radius, feedback, lineIndex));
+                () -> deliver(villager, player, rendered, spoken, publicReplies, radius, feedback, lineIndex, context));
+    }
+
+    /**
+     * Delivers a standalone options block when a turn opens a silent question/menu without
+     * emitting any villager speech line (such as an external datapack sub-hub with {@code "silent": true}).
+     */
+    static void scheduleOptionsOnly(Entity villager, ServerPlayer player, Component options,
+                                    long optionsRevision, int extraDelayTicks) {
+        if (player == null || options == null) {
+            return;
+        }
+        MinecraftServer server = player.getServer();
+        long now = server != null ? server.overworld().getGameTime() : 0L;
+        int delay = Math.max(0, extraDelayTicks);
+        double radius = McaConversationsConfig.chatModeAddressedRadius();
+        ChatModeScheduler.scheduleOrdered(player.getUUID(), now + delay, () -> {
+            if (!EngagementPolicy.evaluate(player, villager, radius * radius).ok()) {
+                return;
+            }
+            boolean stillValid = dev.otectus.mcaconversations.conversation.ConversationSessions
+                    .raw(player.getUUID())
+                    .flatMap(dev.otectus.mcaconversations.conversation.ConversationSession::currentOffer)
+                    .filter(offer -> !offer.consumed() && offer.revision() == optionsRevision)
+                    .isPresent();
+            if (!stillValid) {
+                return;
+            }
+            Component stamped = dev.otectus.mcaconversations.conversation.UtteranceStamp.stamp(
+                    player, options,
+                    dev.otectus.mcaconversations.conversation.UtteranceTag.Kind.FEEDBACK,
+                    dev.otectus.mcaconversations.conversation.ConversationSession.Frontend.CHAT,
+                    villager == null ? null : villager.getUUID());
+            player.sendSystemMessage(stamped);
+        });
     }
 
     /**
@@ -108,9 +164,9 @@ public final class ChatDelivery {
      * Bystanders are gated by the same policy one at a time, and a bystander who has walked off only
      * misses the overheard copy; the speaker's own delivery is what the result reports.
      */
-    private static boolean deliver(Entity villager, ServerPlayer speaker, Component rendered,
+    private static boolean deliver(Entity villager, ServerPlayer speaker, Component rendered, Component spoken,
                                    boolean publicReplies, double radius, ChatModeSession.Scope feedback,
-                                   int lineIndex) {
+                                   int lineIndex, dev.otectus.mcaconversations.conversation.LineContext context) {
         EngagementPolicy.Verdict verdict = EngagementPolicy.evaluate(speaker, villager, radius * radius);
         if (!verdict.ok()) {
             // Routine: players walk away mid-sentence. Never a warning.
@@ -146,7 +202,7 @@ public final class ChatDelivery {
             forSpeaker = personal;
         }
         speaker.sendSystemMessage(forSpeaker);
-        int overheard = 0;
+        java.util.List<java.util.UUID> overheard = new java.util.ArrayList<>();
         if (feedback != null) {
             // The player has now heard this turn: run whatever was waiting on that (see
             // ChatModeSession#deferUntilDelivered). Once per turn, on the first line that lands.
@@ -159,14 +215,27 @@ public final class ChatDelivery {
                 // same stated reason rather than by a second, differently-worded distance test.
                 if (other != speaker && EngagementPolicy.evaluate(other, villager, r2).ok()) {
                     other.sendSystemMessage(rendered); // relationship feedback is personal — speaker only
-                    overheard++;
+                    overheard.add(other.getUUID());
                 }
             }
         }
         // Recorded after the fact, from who was actually sent the line: an intended audience is not
         // a delivery, and a dropped or out-of-range recipient must never be counted as one.
-        McaConversations.LOGGER.debug("chat-mode line delivered to the speaker and {} bystander(s)", overheard);
+        McaConversations.LOGGER.debug("chat-mode line delivered to the speaker and {} bystander(s)", overheard.size());
+        // The one point at which this line counts as heard: its intent's follow-up, its gesture and
+        // any bubble it answers are all decided from here, never from the scheduling above.
+        dev.otectus.mcaconversations.conversation.DeliveryReceipts.chatDelivered(villager, speaker, overheard,
+                spoken, context, villager == null ? 0L : villager.level().getGameTime());
         return true;
+    }
+
+    /** The audience {@link #classify} gives a line nobody classified; the graphical receipt uses it. */
+    public static UtteranceAudience audienceOf(Entity villager, ServerPlayer player) {
+        try {
+            return classify(villager, player);
+        } catch (Throwable t) {
+            return UtteranceAudience.participantOnly("unclassifiable");
+        }
     }
 
     /**
@@ -245,6 +314,16 @@ public final class ChatDelivery {
             return "";
         }
         return delta > 0 ? " (+" + delta + " ♥)" : " (−" + (-delta) + " ♥)";
+    }
+
+    /** Builds the unstyled villager name component so proximity chat matches MCA's plain white villager names. */
+    static MutableComponent nameComponent(String name) {
+        return Component.literal(name);
+    }
+
+    /** Applies default grey styling to villager-spoken chat text while keeping existing colors and translatable contents intact. */
+    static MutableComponent lineComponent(Component line) {
+        return line.copy().withStyle(style -> style.getColor() == null ? style.withColor(ChatFormatting.GRAY) : style);
     }
 
     /**

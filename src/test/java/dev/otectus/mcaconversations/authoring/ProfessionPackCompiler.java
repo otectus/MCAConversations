@@ -378,6 +378,7 @@ final class ProfessionPackCompiler {
         beat.addProperty("response_question", reactionQuestion);
         beat.addProperty("npc_act",
                 checkedAct(ContentCompiler.require(reaction, "act", where), reactionBeat));
+        ContentCompiler.expression(beat, reaction, where);
         beat.addProperty("subject", subject);
         beat.addProperty("polarity",
                 reaction.has("polarity") ? reaction.get("polarity").getAsString() : "mixed");
@@ -608,6 +609,7 @@ final class ProfessionPackCompiler {
             beat.addProperty("response_question", followupQuestionId());
             beat.addProperty("npc_act",
                     checkedAct(ContentCompiler.require(inner, "act", where), innerBeat));
+            ContentCompiler.expression(beat, inner, where);
             beat.addProperty("subject", subject);
             beat.addProperty("polarity",
                     inner.has("polarity") ? inner.get("polarity").getAsString() : "mixed");

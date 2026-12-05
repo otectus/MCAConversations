@@ -1,0 +1,46 @@
+{
+  "version": 3,
+  "name": "Greet nod",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A small dip of the head: a reserved, a formal or a first greeting.",
+  "uuid": "b86556cc-5499-34d5-8911-d2061c7b885a",
+  "emote": {
+    "beginTick": 3,
+    "endTick": 13,
+    "stopTick": 18,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 3,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 8,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 14.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 13,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 2.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      }
+    ]
+  }
+}

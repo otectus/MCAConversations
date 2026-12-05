@@ -245,6 +245,35 @@ public final class ContextKeys {
     public static final ContextKey<Integer> TOWNSTEAD_MONTH = ContextKey.of("townstead.month", Integer.class);
     public static final ContextKey<Integer> TOWNSTEAD_WEEKDAY = ContextKey.of("townstead.weekday", Integer.class);
 
+    // --- Townstead API v1 (1.8.2; written only by TownsteadContextSource) -------------------------
+    // Each is UNAVAILABLE without Townstead 0.8.0's public API or with the feature switched off, and
+    // UNKNOWN when Townstead could not say. A need switched off for this villager reads "disabled".
+    /** Body-temperature band: {@code freezing} … {@code sweltering}, or {@code disabled}. Never a degree. */
+    public static final ContextKey<String> TOWNSTEAD_TEMPERATURE = ContextKey.volatileOf("townstead.temperature", String.class);
+    /** {@code cold}, {@code hot} or {@code comfortable}: which way the temperature band leans. */
+    public static final ContextKey<String> TOWNSTEAD_THERMAL = ContextKey.volatileOf("townstead.thermal", String.class);
+    /** Townstead's own tier in the current trade, one-based; the clear name for {@code profession_level}. */
+    public static final ContextKey<Integer> TOWNSTEAD_PROFESSION_TIER = ContextKey.of("townstead.profession_tier", Integer.class);
+    /** The trade's own top tier, never an assumed five. */
+    public static final ContextKey<Integer> TOWNSTEAD_MAX_TIER = ContextKey.of("townstead.max_tier", Integer.class);
+    /** {@code training}, {@code mastered}, {@code untracked} (a trade with no progression) or {@code none}. */
+    public static final ContextKey<String> TOWNSTEAD_TRAINING = ContextKey.of("townstead.training", String.class);
+    /** {@code active}, {@code paused}, {@code idle} or {@code unassigned}: the worksite this villager runs. */
+    public static final ContextKey<String> TOWNSTEAD_WORK = ContextKey.volatileOf("townstead.work", String.class);
+    /** {@code none}, {@code traveling}, {@code present}, {@code complete} or {@code interrupted}. */
+    public static final ContextKey<String> TOWNSTEAD_HANGOUT = ContextKey.volatileOf("townstead.hangout", String.class);
+    /** The hangout venue's path ({@code tavern}) while visiting one. */
+    public static final ContextKey<String> TOWNSTEAD_VENUE = ContextKey.volatileOf("townstead.venue", String.class);
+    /** The settlement's registered Townstead culture id; the settlement's, never the villager's upbringing. */
+    public static final ContextKey<String> TOWNSTEAD_CULTURE = ContextKey.of("townstead.culture", String.class);
+    /** {@code resented} … {@code beloved}: how firmly Townstead's own government holds, where it governs. */
+    public static final ContextKey<String> TOWNSTEAD_LEGITIMACY = ContextKey.of("townstead.legitimacy", String.class);
+    /**
+     * {@code none}, {@code some} or {@code many}: how much this villager has heard, from Townstead's
+     * belief side. Wording only — never a gate on anything mechanical.
+     */
+    public static final ContextKey<String> TOWNSTEAD_HEARD = ContextKey.volatileOf("townstead.heard", String.class);
+
     // --- Civic network (MCA: Kingdoms; written only by CivicContextSource) ---------------------
     /** True only when the actual speaker is an authored civic contact visible to this requester. */
     public static final ContextKey<Boolean> CIVIC_CONTACT = ContextKey.of("civic.contact", Boolean.class);
@@ -265,6 +294,18 @@ public final class ContextKeys {
             ContextKey.generic("civic.commission_reasons", List.class);
     public static final ContextKey<Long> CIVIC_STATE_REVISION = ContextKey.of("civic.state_revision", Long.class);
     public static final ContextKey<Long> CIVIC_POLICY_REVISION = ContextKey.of("civic.policy_revision", Long.class);
+
+    // --- MCA: Kingdoms realms (1.8.4), from Kingdoms' political conversation contract, filtered by viewer. ---
+    /** True only when the speaker serves an MCA: Kingdoms realm that hears this viewer (the viewer is no outlaw there). */
+    public static final ContextKey<Boolean> REALM_CONTACT = ContextKey.of("realm.contact", Boolean.class);
+    public static final ContextKey<String> REALM_NAME = ContextKey.of("realm.name", String.class);
+    /** {@code ruler}, {@code regent}, {@code official:<role>} or {@code resident}. */
+    public static final ContextKey<String> REALM_ROLE = ContextKey.of("realm.role", String.class);
+    public static final ContextKey<Boolean> REALM_RESIDENT = ContextKey.of("realm.resident", Boolean.class);
+    public static final ContextKey<Boolean> REALM_CAN_PETITION = ContextKey.of("realm.can_petition", Boolean.class);
+    public static final ContextKey<Boolean> REALM_CAN_AUDIENCE = ContextKey.of("realm.can_audience", Boolean.class);
+    public static final ContextKey<Boolean> REALM_CAN_FAVOUR = ContextKey.of("realm.can_favour", Boolean.class);
+    public static final ContextKey<Boolean> REALM_CAN_WORK = ContextKey.of("realm.can_work", Boolean.class);
 
     /**
      * Forces this class to initialise.

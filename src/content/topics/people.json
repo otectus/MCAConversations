@@ -10,14 +10,14 @@
   "return_question": "conversations.cat.village",
   "leave_lines": {
     "en": [
-      "They are what they are.",
-      "Right. That is the lot of them.",
-      "You will make your own mind up."
+      "Anyway, that's the folks around here.",
+      "Stick around a week and you'll see for yourself.",
+      "You'll figure out who's who soon enough."
     ],
     "pt": [
-      "São o que são.",
-      "Certo. É essa a turma.",
-      "Você vai formar sua própria opinião."
+      "Enfim, é esse o pessoal aqui da vila.",
+      "Fica por aqui uma semana que você vê com os próprios olhos.",
+      "Logo você mesmo saca quem é quem."
     ]
   },
   "ages": [
@@ -25,17 +25,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Fair enough.",
-    "pt": "Justo."
+    "en": "Makes sense enough.",
+    "pt": "Faz bastante sentido."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about them?",
-      "pt": "Mais alguma coisa sobre eles?"
+      "en": "Anyone else in mind?",
+      "pt": "Mais alguém em mente?"
     },
     "leave": {
-      "en": "That's the people, then.",
-      "pt": "É o pessoal, então."
+      "en": "We can leave it there.",
+      "pt": "Podemos parar por aqui."
     }
   },
   "scenes": [
@@ -66,19 +66,19 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Somebody you misjudged.",
-        "pt": "Alguém que você julgou mal."
+        "en": "Someone you got wrong.",
+        "pt": "Alguém que você julgou errado."
       },
       "lines": {
         "en": [
-          "I try to leave people room to surprise me. A first impression can be wrong.",
-          "I'd rather change my mind about someone than keep an opinion just because it was mine first.",
-          "A first impression should leave space for a second look."
+          "I used to write folks off fast, and I've eaten my words more than once.",
+          "Sometimes you think you've got someone pegged, then a rough week shows a different side.",
+          "Half the people I trust now are ones I couldn't stand at first."
         ],
         "pt": [
-          "Tento deixar as pessoas me surpreenderem. A primeira impressão pode estar errada.",
-          "Prefiro mudar de ideia sobre alguém a manter uma opinião só porque foi a primeira que tive.",
-          "Uma primeira impressão deve deixar espaço para olhar de novo."
+          "Eu costumava julgar as pessoas rápido demais, e já quebrei a cara por isso.",
+          "Às vezes você acha que conhece alguém, aí acontece um aperto e a pessoa mostra outro lado.",
+          "Metade do pessoal em quem confio hoje eu não suportava no começo."
         ]
       },
       "replies": [
@@ -91,14 +91,15 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What would change your mind?",
-            "pt": "O que faria você mudar de ideia?"
+            "en": "What usually makes you rethink someone?",
+            "pt": "O que costuma fazer você repensar?"
           },
           "phrases": [
             "what would change your mind"
           ],
           "requires_any": [
-            "change"
+            "change",
+            "usually"
           ],
           "disposition": {
             "familiarity": 2,
@@ -113,14 +114,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "Seeing something that doesn't fit what I thought. Then I'd need to listen.",
-                "A good reason. Preferably one that comes from the person, rather than their neighbours.",
-                "Learning something that gives me reason to reconsider. I'd want to be open to it."
+                "Watching what they actually do when nothing's on the line. Talk is cheap.",
+                "Hearing their side directly instead of catching it secondhand down the road.",
+                "Catching them doing a quiet favor or owning up to a mess without excuses."
               ],
               "pt": [
-                "Ver algo que não combina com o que eu pensava. Aí eu precisaria ouvir.",
-                "Um bom motivo. De preferência vindo da própria pessoa, não dos vizinhos.",
-                "Aprender algo que me dê motivo para reconsiderar. Quero ter abertura para isso."
+                "Ver o que a pessoa faz de verdade quando não ganha nada com isso. Falar é fácil.",
+                "Ouvir direto dela, em vez de pegar história atravessada na rua.",
+                "Pegar alguém fazendo um favor quieto ou assumindo uma besteira sem inventar desculpa."
               ]
             },
             "epistemic": "inferred"
@@ -135,8 +136,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Changing your mind takes something.",
-            "pt": "Mudar de ideia exige algo."
+            "en": "Not everyone owns up to being wrong.",
+            "pt": "Nem todo mundo assume quando erra."
           },
           "phrases": [
             "changing your mind takes something",
@@ -145,7 +146,8 @@
           "requires_any": [
             "changing",
             "doing",
-            "takes"
+            "takes",
+            "being"
           ],
           "disposition": {
             "respect": 3,
@@ -158,14 +160,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Admitting I might be wrong, mostly. Uncomfortable, but useful.",
-                "It does. Being certain is easier than being fair.",
-                "It does. I'd rather admit uncertainty than defend a mistake forever."
+                "Feels awkward in the moment, sure, though it beats holding a grudge over nothing.",
+                "Easier to stay stubborn, I guess, just not worth the trouble.",
+                "Well, nobody likes looking foolish, but digging your heels in only makes it worse."
               ],
               "pt": [
-                "Admitir que posso estar errado, principalmente. Não é confortável, mas ajuda.",
-                "Exige sim. Ter certeza é mais fácil que ser justo.",
-                "Exige sim. Prefiro admitir a dúvida a defender um erro para sempre."
+                "Na hora dá uma vergonha, claro, mas é melhor que guardar mágoa à toa.",
+                "Teimar é mais fácil, eu sei, só que não vale a dor de cabeça.",
+                "Ninguém gosta de pagar de bobo, mas bater o pé só piora as coisas."
               ]
             },
             "epistemic": "inferred",
@@ -201,19 +203,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "The new one.",
-        "pt": "A pessoa nova."
+        "en": "Someone new moving in.",
+        "pt": "Gente nova na vila."
       },
       "lines": {
         "en": [
-          "If someone new arrives, I'd like us to make room without questioning them all at once.",
-          "A new neighbour shouldn't have to give their life story before being offered company.",
-          "I'd want a new arrival to find company without having to explain everything first."
+          "When someone new moves in, half the village wants their whole life story before they've even unpacked.",
+          "New folks need breathing room first. Nobody settles in fast with ten neighbors peering over the fence.",
+          "I hate seeing a newcomer cornered with questions on day one. Let them catch their breath."
         ],
         "pt": [
-          "Se alguém novo chegar, quero que a gente dê espaço sem encher a pessoa de perguntas de uma vez.",
-          "Um vizinho novo não deveria precisar contar a vida inteira antes de receber companhia.",
-          "Quero que quem chega encontre companhia sem ter que explicar tudo primeiro."
+          "Quando chega gente nova, metade da vila já quer saber da vida toda antes mesmo da pessoa desarrumar as malas.",
+          "Quem chega agora precisa de sossego primeiro. Ninguém se ajeita com dez vizinhos espiando por cima da cerca.",
+          "Não gosto de ver morador novo cercado de pergunta logo no primeiro dia. Deixa a pessoa respirar."
         ]
       },
       "replies": [
@@ -226,8 +228,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "An invitation to supper could help.",
-            "pt": "Um convite para jantar poderia ajudar."
+            "en": "Could always ask them over for dinner.",
+            "pt": "Dá para chamar a pessoa para jantar."
           },
           "phrases": [
             "an invitation to supper could help"
@@ -235,7 +237,8 @@
           "requires_any": [
             "invitation",
             "supper",
-            "help"
+            "help",
+            "always"
           ],
           "disposition": {
             "respect": 3,
@@ -255,14 +258,14 @@
             "shape": "plan",
             "lines": {
               "en": [
-                "It could. An invitation, though, not an obligation to entertain us.",
-                "Yes. Something ordinary, with room to decline if they'd rather settle in first.",
-                "It might. An ordinary invitation can be kinder than a grand welcome."
+                "Fair point, as long as they don't feel stuck making small talk all night.",
+                "Good idea. Just a casual plate of food, with an easy out if they're tired.",
+                "Yeah, a simple meal beats a big noisy welcome committee any day."
               ],
               "pt": [
-                "Poderia. Um convite, mas sem obrigação de nos entreter.",
-                "Sim. Algo simples, com espaço para recusar se preferir se acomodar primeiro.",
-                "Poderia. Um convite simples pode ser mais gentil que uma grande recepção."
+                "Faz sentido, desde que a pessoa não se sinta obrigada a ficar fazendo sala.",
+                "Boa ideia. Um prato simples de comida, e sem peso se quiserem recusar por cansaço.",
+                "Sim, uma janta tranquila vale bem mais que uma festa cheia de curioso."
               ]
             },
             "epistemic": "inferred"
@@ -277,15 +280,16 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How would you get to know them?",
-            "pt": "Como você tentaria conhecer a pessoa?"
+            "en": "How would you break the ice?",
+            "pt": "Como você puxaria assunto com ela?"
           },
           "phrases": [
             "how would you get to know them"
           ],
           "requires_any": [
             "get",
-            "know"
+            "know",
+            "break"
           ],
           "disposition": {
             "familiarity": 2
@@ -297,14 +301,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Let them talk about what they want. There's time for questions later.",
-                "Start with something small. You can learn a lot without asking everything.",
-                "Leave room for an easy conversation. No need to begin with an interview."
+                "Offer a hand carrying crates or point out where the water's good. The rest comes later.",
+                "Chat about the weather or the road in, nothing heavy. People open up at their own pace.",
+                "Lend a tool or drop off some bread, then let them steer the talk."
               ],
               "pt": [
-                "Deixaria falar do que quisesse. Dá para fazer perguntas depois.",
-                "Começaria por algo pequeno. Dá para conhecer bastante sem perguntar tudo.",
-                "Daria espaço para uma conversa tranquila. Não precisa começar por uma entrevista."
+                "Ajudaria a carregar umas caixas ou mostraria onde fica a água boa. O resto vem depois.",
+                "Conversaria sobre o tempo ou a estrada, nada pesado. Cada um se solta no seu ritmo.",
+                "Emprestaria uma ferramenta ou levaria um pão, e deixaria a pessoa puxar o assunto."
               ]
             },
             "epistemic": "inferred",

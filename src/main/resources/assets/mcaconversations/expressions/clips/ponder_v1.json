@@ -1,0 +1,75 @@
+{
+  "version": 3,
+  "name": "Ponder",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A brief hand to the chin while thinking; never used for network waiting.",
+  "uuid": "9254ac1b-34d9-3272-b23e-137146580a0d",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 36,
+    "stopTick": 41,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 4.0,
+          "yaw": 0.0,
+          "roll": -6.0
+        },
+        "rightArm": {
+          "pitch": -100.0,
+          "yaw": -35.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 12,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 8.0,
+          "yaw": 0.0,
+          "roll": -10.0
+        },
+        "rightArm": {
+          "pitch": -108.0,
+          "yaw": -40.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 30,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 8.0,
+          "yaw": 4.0,
+          "roll": -10.0
+        },
+        "rightArm": {
+          "pitch": -108.0,
+          "yaw": -40.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 36,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 4.0,
+          "yaw": 0.0,
+          "roll": -6.0
+        },
+        "rightArm": {
+          "pitch": -100.0,
+          "yaw": -35.0,
+          "roll": 0.0
+        }
+      }
+    ]
+  }
+}

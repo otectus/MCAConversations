@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:greeting_reserved",
+  "enabled": true,
+  "comment": "Strangers, acquaintances and reserved villagers: a nod.",
+  "trigger": "greeting_delivered",
+  "priority": 50,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:greet_nod",
+      "weight": 1
+    }
+  ]
+}

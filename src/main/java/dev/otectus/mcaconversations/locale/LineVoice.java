@@ -301,9 +301,14 @@ public final class LineVoice {
         return entity == null ? "-" : entity.getUUID().toString();
     }
 
+    /** Drops every remembered voice-variant pass (server stop and tests). */
+    public static void reset() {
+        STATE.clear();
+    }
+
     /** Test seam: drops every remembered pass. */
     public static void resetForTesting() {
-        STATE.clear();
+        reset();
     }
 
     /** Test seam: how many passes are currently remembered. */

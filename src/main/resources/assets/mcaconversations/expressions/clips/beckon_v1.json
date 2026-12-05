@@ -1,0 +1,89 @@
+{
+  "version": 3,
+  "name": "Beckon",
+  "author": "otectus (MCA: Conversations)",
+  "description": "One modest 'over here'; rare, budgeted, and never repeated while a signal is unread.",
+  "uuid": "581f1d35-968b-344e-9f53-04568db05264",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 24,
+    "stopTick": 29,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 4.0
+        },
+        "rightArm": {
+          "pitch": -70.0,
+          "yaw": -10.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 9,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 4.0
+        },
+        "rightArm": {
+          "pitch": -85.0,
+          "yaw": -12.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 14,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 4.0
+        },
+        "rightArm": {
+          "pitch": -60.0,
+          "yaw": -8.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 19,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 4.0
+        },
+        "rightArm": {
+          "pitch": -85.0,
+          "yaw": -12.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 24,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 2.0
+        },
+        "rightArm": {
+          "pitch": -70.0,
+          "yaw": -10.0,
+          "roll": 0.0
+        }
+      }
+    ]
+  }
+}

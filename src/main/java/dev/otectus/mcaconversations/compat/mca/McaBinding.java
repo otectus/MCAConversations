@@ -162,6 +162,11 @@ public final class McaBinding {
         return new Member(Kind.STATIC, ownerRelative, name, ret, arity, null, true);
     }
 
+    /** As {@link #statik}, but a miss is recorded and tolerated instead of failing the probe test. */
+    private static Member optionalStatik(String ownerRelative, String name, Class<?> ret, int arity) {
+        return new Member(Kind.STATIC, ownerRelative, name, ret, arity, null, false);
+    }
+
     private static Member getter(String ownerRelative, String field) {
         return new Member(Kind.GETTER, ownerRelative, field, Object.class, 0, null, true);
     }
@@ -426,7 +431,12 @@ public final class McaBinding {
     public static final Member BRAIN_GET_CURRENT_JOB = virtual(C_BRAIN, "getCurrentJob", Object.class, 0);
     /** Panic and grief are the two states that must silence ordinary initiative (spec §11.2). */
     public static final Member BRAIN_IS_PANICKING = virtual(C_BRAIN, "isPanicking", boolean.class, 0);
-    public static final Member BRAIN_SHOULD_GRIEVE = virtual(C_BRAIN, "shouldGrieve", boolean.class, 0);
+    /**
+     * Gone in MCA 7.8.0-beta.1, where mourning moved to {@code entity.ai.Mourning}; optional since 1.8.4.
+     * {@code McaHandles.isGrieving} reads MCA's {@code mca:grieve} brain activity first and this only
+     * where it bound.
+     */
+    public static final Member BRAIN_SHOULD_GRIEVE = optionalVirtual(C_BRAIN, "shouldGrieve", boolean.class, 0);
 
     /** {@code BlockPos} of the assigned workplace; compared against the villager's own position. */
     public static final Member RESIDENCY_GET_WORKPLACE = virtual(C_RESIDENCY, "getWorkplace", Object.class, 0);
@@ -496,6 +506,9 @@ public final class McaBinding {
     //   entity.CommonSpeechManager: public static final INSTANCE; public String lastResolvedKey;
     //     public final LimitedLinkedHashMap<ComponentContents, String> translations (a LinkedHashMap)
     //   entity.ai.DialogueType: public static String applyFallback(String)
+    //     (7.8.0-beta.1: applyFallback(String, BooleanSupplier), MCA passing
+    //     MCAClient::useExpandedPersonalityTranslations; both shapes optional since 1.8.4, and
+    //     McaBindingProbeTest requires one of them per probed jar)
     //   client.tts.SpeechManager: public static final INSTANCE; public void onChatMessage(Component, UUID)
     // ---------------------------------------------------------------------------------------------
 
@@ -507,7 +520,12 @@ public final class McaBinding {
     public static final Member SPEECH_LAST_RESOLVED_KEY = getter(C_COMMON_SPEECH, "lastResolvedKey");
     public static final Member SPEECH_LAST_RESOLVED_KEY_SET = setter(C_COMMON_SPEECH, "lastResolvedKey");
     public static final Member SPEECH_TRANSLATIONS = getter(C_COMMON_SPEECH, "translations");
-    public static final Member DIALOGUE_APPLY_FALLBACK = statik(C_DIALOGUE_TYPE, "applyFallback", Object.class, 1);
+    public static final Member DIALOGUE_APPLY_FALLBACK = optionalStatik(C_DIALOGUE_TYPE, "applyFallback", Object.class, 1);
+    public static final Member DIALOGUE_APPLY_FALLBACK_GATED =
+            optionalStatik(C_DIALOGUE_TYPE, "applyFallback", Object.class, 2);
+    /** The gate MCA 7.8 hands {@link #DIALOGUE_APPLY_FALLBACK_GATED}; false where it does not bind. */
+    public static final Member CLIENT_EXPANDED_PERSONALITY =
+            optionalStatik("MCAClient", "useExpandedPersonalityTranslations", boolean.class, 0);
     public static final Member SPEECH_MANAGER_INSTANCE = staticGetter(C_SPEECH_MANAGER, "INSTANCE");
     public static final Member SPEECH_ON_CHAT_MESSAGE = virtual(C_SPEECH_MANAGER, "onChatMessage", void.class, 2);
     /** Read only by {@code /conversations client diagnose}; optional, so a rename costs a diagnostic line. */
@@ -516,7 +534,8 @@ public final class McaBinding {
     /** Every client-only member, in declaration order. Resolved only on the physical client. */
     public static final List<Member> CLIENT_MANIFEST = List.of(
             SPEECH_COMMON_INSTANCE, SPEECH_LAST_RESOLVED_KEY, SPEECH_LAST_RESOLVED_KEY_SET,
-            SPEECH_TRANSLATIONS, DIALOGUE_APPLY_FALLBACK, SPEECH_MANAGER_INSTANCE, SPEECH_ON_CHAT_MESSAGE,
+            SPEECH_TRANSLATIONS, DIALOGUE_APPLY_FALLBACK, DIALOGUE_APPLY_FALLBACK_GATED,
+            CLIENT_EXPANDED_PERSONALITY, SPEECH_MANAGER_INSTANCE, SPEECH_ON_CHAT_MESSAGE,
             CONFIG_ONLINE_TTS_MODEL);
 
     // ---------------------------------------------------------------------------------------------

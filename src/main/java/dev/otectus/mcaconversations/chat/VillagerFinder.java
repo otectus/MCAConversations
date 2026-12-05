@@ -1,6 +1,7 @@
 package dev.otectus.mcaconversations.chat;
 
 import dev.otectus.mcaconversations.compat.McaCompat;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,7 +16,8 @@ import java.util.UUID;
 
 /**
  * Proximity query for chat-mode targeting: the loaded, awake MCA villagers within a radius of a player,
- * nearest first. There is no existing spatial utility in the mod, so this is the one AABB query chat
+ * nearest first -- never a raider's hidden person (MCA: Mob Compatibility; see {@link MobCompatPersons}).
+ * There is no existing spatial utility in the mod, so this is the one AABB query chat
  * mode runs per processed message (chat is a low-frequency event, so the cost is negligible).
  *
  * <p>MCA types stay behind {@code compat/}: candidates carry only the vanilla {@link Entity} plus the
@@ -48,7 +50,13 @@ public final class VillagerFinder {
         List<LivingEntity> found = player.serverLevel().getEntitiesOfClass(
                 LivingEntity.class,
                 player.getBoundingBox().inflate(radius),
-                e -> McaCompat.isMcaVillager(e) && e.isAlive() && !e.isSleeping());
+                e -> McaCompat.isMcaVillager(e) && e.isAlive() && !e.isSleeping()
+                        // A Pillager's, Witch's or Illager's hidden person is an MCA villager to MCA, but never one
+                        // to greet, raise something with, reply to or overhear: a raider is no villager to talk to.
+                        && !MobCompatPersons.isHostilePerson(e)
+                        // A Townstead Persona keeps its own authored interaction: typed chat, ambient
+                        // replies and greetings never pick one as a generic partner.
+                        && dev.otectus.mcaconversations.compat.TownsteadStoryPolicy.genericAllowed(e, player));
         Map<UUID, Entity> byId = new HashMap<>(found.size());
         List<Ranked> gathered = new ArrayList<>(found.size());
         for (LivingEntity e : found) {

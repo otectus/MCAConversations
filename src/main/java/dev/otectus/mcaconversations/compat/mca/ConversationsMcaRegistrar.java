@@ -101,6 +101,47 @@ import net.minecraft.network.chat.Component;
 public final class ConversationsMcaRegistrar {
 
     /**
+     * Parses {@code conversations_expression}: a namespaced profile id or a semantic key, bare or in an
+     * object with exactly one of {@code profile} / {@code semantic}. An unknown semantic or a malformed
+     * id is refused; whether a named profile exists is the expression catalog's question, answered when
+     * the event plays, so a pack may name a profile another pack supplies.
+     */
+    static dev.otectus.mcaconversations.conversation.ConversationOutcomes.ExpressionRequest expressionRequest(
+            com.google.gson.JsonElement json) {
+        String value;
+        boolean profile;
+        if (json != null && json.isJsonPrimitive()) {
+            value = json.getAsString().trim();
+            profile = value.contains(":");
+        } else if (json != null && json.isJsonObject()) {
+            var object = json.getAsJsonObject();
+            for (String key : object.keySet()) {
+                if (!key.equals("profile") && !key.equals("semantic")) {
+                    throw new IllegalArgumentException("unknown conversations_expression field: " + key);
+                }
+            }
+            if (object.has("profile") == object.has("semantic")) {
+                throw new IllegalArgumentException("conversations_expression needs exactly one of profile, semantic");
+            }
+            profile = object.has("profile");
+            value = (profile ? object.get("profile") : object.get("semantic")).getAsString().trim();
+        } else {
+            throw new IllegalArgumentException("conversations_expression needs a profile or a semantic");
+        }
+        if (profile) {
+            if (!dev.otectus.mcaconversations.expression.ExpressionJson.isId(value)) {
+                throw new IllegalArgumentException("conversations_expression profile is not a namespaced id: " + value);
+            }
+            return new dev.otectus.mcaconversations.conversation.ConversationOutcomes.ExpressionRequest(
+                    java.util.Optional.of(value), java.util.Optional.empty());
+        }
+        var semantic = dev.otectus.mcaconversations.conversation.ReactionSemantic.byKey(value)
+                .orElseThrow(() -> new IllegalArgumentException("unknown expression semantic: " + json));
+        return new dev.otectus.mcaconversations.conversation.ConversationOutcomes.ExpressionRequest(
+                java.util.Optional.empty(), java.util.Optional.of(semantic.key()));
+    }
+
+    /**
      * Parses {@code conversations_townstead_react}: a shipped semantic by key, or an explicit reaction
      * id with an optional semantic for its tag. An unknown semantic is refused rather than dropped.
      */
@@ -397,6 +438,20 @@ public final class ConversationsMcaRegistrar {
                     }
                 });
 
+        // MCA: Kingdoms realms (1.8.4): reflection-only, scores 0 without Kingdoms' political conversation contract.
+        McaHandles.registerCondition("conversations_realm",
+                (json, name) -> SafeParse.orNull("conversations_realm", json,
+                        () -> dev.otectus.mcaconversations.compat.RealmDialogue.condition(json)),
+                query -> (villager, stack, player) -> {
+                    try {
+                        return query != null && player != null
+                                && dev.otectus.mcaconversations.compat.RealmDialogue.test(query, player, villager) ? 1.0f : 0.0f;
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_realm failed; defaulting 0", t);
+                        return 0.0f;
+                    }
+                });
+
         // --- Townstead (1.8.0). Registered whether or not Townstead is installed, so a pack using
         // them loads everywhere; each scores 0 unless Townstead is live and its context conditions
         // are switched on. Parsing is strict: a malformed query is refused, never read as "true".
@@ -405,7 +460,7 @@ public final class ConversationsMcaRegistrar {
                     (json, name) -> SafeParse.orNull(type, json,
                             () -> dev.otectus.mcaconversations.compat.TownsteadConditions.parse(type, json)),
                     query -> (villager, stack, player) -> townsteadScore(() ->
-                            dev.otectus.mcaconversations.compat.TownsteadConditions.test(query, villager)));
+                            dev.otectus.mcaconversations.compat.TownsteadConditions.test(query, villager, player)));
         }
 
         // --- RPG layer (1.0.0): disposition vector + dialogue checks ---
@@ -690,6 +745,19 @@ public final class ConversationsMcaRegistrar {
                     }
                 });
 
+        // A native expression for this reply (1.8.3, handoff §4.1): a profile id ("mcaconversations:grateful")
+        // or a semantic the expression rules map ("grateful"), bare or as {"profile": ...} / {"semantic": ...}.
+        // Recorded only; the reply settles once, and the gesture plays when its line is delivered.
+        McaHandles.registerAction("conversations_expression",
+                (json, name) -> SafeParse.orNull("conversations_expression", json, () -> expressionRequest(json)),
+                request -> (villager, player) -> {
+                    try {
+                        dev.otectus.mcaconversations.conversation.ConversationOutcomes.requestExpression(request);
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_expression failed; ignoring", t);
+                    }
+                });
+
         // The one guarded route from authored content to a visible heart change. Runs the full chain:
         // duplicate-transaction refusal, replay policy, per-conversation budget, per-day budget, then
         // MCA's own rewardHearts. Content must never use native positive/negative inside a branch.
@@ -745,6 +813,28 @@ public final class ConversationsMcaRegistrar {
                     }
                 });
 
+        // 1.8.3: the hub's "Something on your mind?" entry. Re-validates this player's current attention
+        // signal for this villager and drives that topic's real entry, exactly as its own button would;
+        // a stale signal gets one brief ordinary line and opens nothing (handoff §5.7).
+        McaHandles.registerAction("conversations_open_attention",
+                (json, name) -> Boolean.TRUE,
+                ignored -> (villager, player) -> {
+                    try {
+                        var entry = dev.otectus.mcaconversations.attention.AttentionService
+                                .resolveForOpening(villager, player);
+                        if (entry.isEmpty()) {
+                            McaCompat.sayInDialogue(villager, player, "conversations.attention.stale");
+                            return;
+                        }
+                        dev.otectus.mcaconversations.scene.ConversationPlanner.onAnswerSubmitted(villager, player,
+                                entry.get().entryQuestion(), entry.get().entryAnswer());
+                        McaCompat.selectAnswer(villager, player, entry.get().entryQuestion(),
+                                entry.get().entryAnswer());
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_open_attention failed; ignoring", t);
+                    }
+                });
+
         // Revalidates against Kingdoms' server-owned policy with the actual requester and speaker.
         // The provider owns any destination message; this adapter returns only its requester-scoped
         // reason and never serializes the hidden settlement from CivicActionResult.
@@ -783,6 +873,18 @@ public final class ConversationsMcaRegistrar {
          * decision whose deed this one replaces rather than stacks. See
          * {@code ReputationQueryJson#signal} for the whole shape.
          */
+        // Petitions, audiences, favours and realm jobs through MCA: Kingdoms' political conversation contract (1.8.4).
+        McaHandles.registerAction("conversations_realm",
+                (json, name) -> SafeParse.orNull("conversations_realm", json,
+                        () -> dev.otectus.mcaconversations.compat.RealmDialogue.action(json)),
+                action -> (villager, player) -> {
+                    try {
+                        if (action != null) dev.otectus.mcaconversations.compat.RealmDialogue.perform(action, villager, player);
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_realm failed closed", t);
+                    }
+                });
+
         McaHandles.registerAction("conversations_reputation_signal",
                 (json, name) -> SafeParse.orNull("conversations_reputation_signal", json,
                         () -> dev.otectus.mcaconversations.compat.ReputationQueryJson
@@ -806,7 +908,7 @@ public final class ConversationsMcaRegistrar {
                 + "/conversations_check/conversations_progress/conversations_kingdom/conversations_townstead*/conversations_quest_* and actions conversations_record/conversations_say"
                 + "/conversations_gossip_say/conversations_disposition_apply/conversations_session"
                 + "/conversations_affection_apply/conversations_progress_apply/conversations_quest_open"
-                + "/conversations_civic"
+                + "/conversations_civic/conversations_realm"
                 + "; reputation conditions conversations_reputation/conversations_reputation_incident"
                 + "/conversations_reputation_profile and action conversations_reputation_signal");
     }

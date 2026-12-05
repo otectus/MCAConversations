@@ -32,9 +32,20 @@ public final class TownsteadCompat {
 
     private static final String MOD_ID = "townstead";
 
-    /** Dotted on purpose. See the class javadoc. */
-    private static final String IMPLEMENTATION =
+    /** The legacy (0.7.x facade) adapter. Dotted on purpose. See the class javadoc. */
+    private static final String LEGACY_IMPLEMENTATION =
             "dev.otectus.mcaconversations.compat.townstead.ReflectiveTownsteadBridge";
+
+    /** The public API v1 adapter (Townstead 0.8.0 and later). Dotted on purpose. */
+    private static final String V1_IMPLEMENTATION =
+            "dev.otectus.mcaconversations.compat.townstead.v1.ApiV1TownsteadBridge";
+
+    /**
+     * The class whose presence means this Townstead publishes API v1. Its presence alone picks the v1
+     * adapter: a v1 entry point that then fails to bind, or reports an unsupported generation, is a
+     * degraded v1 bridge with a precise reason, never a silent fall-back onto the legacy adapter.
+     */
+    private static final String V1_ENTRY = "com.aetherianartificer.townstead.api.v1.TownsteadApiV1";
 
     private static boolean initialised;
 
@@ -50,9 +61,9 @@ public final class TownsteadCompat {
         if (initialised) {
             return;
         }
-        initialised = true;
 
         if (!ModList.get().isLoaded(MOD_ID)) {
+            initialised = true;
             McaConversations.LOGGER.debug("Townstead is not installed; its conditions score 0, its "
                     + "template variables use their neutral fallbacks, and no Townstead state is read.");
             return;
@@ -62,9 +73,10 @@ public final class TownsteadCompat {
                     + "(townstead.enabled=false); Conversations behaves as though it were absent.");
             return;
         }
+        initialised = true;
 
         try {
-            Class<?> implementation = Class.forName(IMPLEMENTATION);
+            Class<?> implementation = Class.forName(selectImplementation());
             TownsteadBridge candidate =
                     (TownsteadBridge) implementation.getDeclaredConstructor().newInstance();
             TownsteadBridge.Holder.set(candidate);
@@ -76,28 +88,47 @@ public final class TownsteadCompat {
         }
     }
 
+    /**
+     * One adapter per runtime, chosen by the contract the installed jar actually carries: API v1 when
+     * its entry point is present, the legacy facade adapter otherwise. Version strings are reported,
+     * never consulted.
+     */
+    static String selectImplementation() {
+        return v1Present(TownsteadCompat.class.getClassLoader()) ? V1_IMPLEMENTATION : LEGACY_IMPLEMENTATION;
+    }
+
+    /** {@code initialize = false}: nothing of Townstead's runs to answer this. */
+    static boolean v1Present(ClassLoader loader) {
+        try {
+            Class.forName(V1_ENTRY, false, loader);
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     /** One line, chosen by outcome. Never more: this runs once, and nobody wants a wall of it. */
     private static void report(TownsteadBridge bridge) {
         String version = bridge.detectedVersion();
-        String variant = bridge.variant().orElse("unknown");
+        String generation = "api-v1".equals(bridge.adapter())
+                ? "API v" + bridge.apiVersion() + " revision " + bridge.apiRevision()
+                : "legacy facade, MCA root " + bridge.variant().orElse("unknown");
         switch (bridge.status()) {
             case FULL -> McaConversations.LOGGER.info(
-                    "Townstead {} detected (MCA root: {}); {} capabilities bound. Needs, schedules, "
-                            + "calendar, roots, professions, skills, buildings, village spirit and "
-                            + "context tags are now conversation state.",
-                    version, variant, bridge.capabilities().size());
+                    "Townstead {} detected ({}); {} capabilities bound. Needs, schedules, calendar, roots, "
+                            + "professions, skills, buildings, village spirit and context tags are now "
+                            + "conversation state.",
+                    version, generation, bridge.capabilities().size());
             case PARTIAL -> McaConversations.LOGGER.warn(
-                    "Townstead {} detected (MCA root: {}) but only {} of {} capabilities bound. Content "
-                            + "needing the rest stays unavailable. Run '/conversations compat townstead "
-                            + "status' to see which, and report it with your Townstead version. "
-                            + "Unresolved: {}",
-                    version, variant, bridge.capabilities().size(),
-                    TownsteadCapability.serverSide().size(), bridge.unresolvedMembers());
+                    "Townstead {} detected ({}) but only {} of {} capabilities bound. Content needing the "
+                            + "rest stays unavailable. Run '/conversations compat townstead status' to see "
+                            + "which, and report it with your Townstead version. Unresolved: {}",
+                    version, generation, bridge.capabilities().size(),
+                    bridge.declaredCapabilities().size(), bridge.unresolvedMembers());
             case INCOMPATIBLE -> McaConversations.LOGGER.warn(
-                    "Townstead {} is installed but none of its API could be bound, so the integration "
-                            + "is off. This usually means an unsupported Townstead version. Run "
-                            + "'/conversations compat townstead status' for details.",
-                    version);
+                    "Townstead {} is installed ({}) but its API could not be bound, so the integration is "
+                            + "off{}. Run '/conversations compat townstead status' for details.",
+                    version, generation, bridge.degradedReason().map(reason -> ": " + reason).orElse(""));
             default -> McaConversations.LOGGER.debug(
                     "Townstead bridge reported {} after binding.", bridge.status());
         }

@@ -23,7 +23,17 @@ class PresentationSettingsTest {
         boolean hints = true;
         boolean legacy;
         boolean townstead;
+        McaConversationsConfig.VillagerGestures gestures = McaConversationsConfig.VillagerGestures.FOLLOW_MOTION;
+        boolean signals = true;
+        boolean spoken;
         int saves;
+
+        @Override public McaConversationsConfig.VillagerGestures gestures() { return gestures; }
+        @Override public void gestures(McaConversationsConfig.VillagerGestures value) { gestures = value; }
+        @Override public boolean signals() { return signals; }
+        @Override public void signals(boolean value) { signals = value; }
+        @Override public boolean spokenLines() { return spoken; }
+        @Override public void spokenLines(boolean value) { spoken = value; }
 
         @Override public DialogueMenuStyle style() { return style; }
         @Override public void style(DialogueMenuStyle value) { style = value; }
@@ -81,6 +91,15 @@ class PresentationSettingsTest {
         assertEquals(McaConversationsConfig.DEFAULT_MOTION_MODE, store.motion);
         assertTrue(settings.recommendedChanges().isEmpty());
         assertFalse(settings.applyRecommended(), "nothing to change is not a change");
+
+        store.gestures = McaConversationsConfig.VillagerGestures.OFF;
+        store.signals = false;
+        assertEquals(2, settings.recommendedChanges().size(),
+                "non-default gestures and signals belong in recommended reset");
+        assertTrue(settings.applyRecommended());
+        assertEquals(McaConversationsConfig.VillagerGestures.FOLLOW_MOTION, store.gestures);
+        assertTrue(store.signals);
+        assertTrue(settings.recommendedChanges().isEmpty());
     }
 
     @Test
@@ -112,6 +131,21 @@ class PresentationSettingsTest {
         store.townstead = true;
         assertEquals("gui.mcaconversations.settings.townstead",
                 key(new PresentationSettings(store).townsteadNote()));
+    }
+
+    @Test
+    void spokenLineBubblesAreAnOffByDefaultRowThatTogglesAndSaves() {
+        FakeStore store = new FakeStore();
+        PresentationSettings settings = new PresentationSettings(store);
+        int row = rowIndex(settings, "spoken_lines");
+        assertEquals("gui.mcaconversations.settings.spoken_lines", key(settings.rows().get(row).label()));
+        assertEquals("gui.mcaconversations.settings.off", key(settings.rows().get(row).value()));
+        assertTrue(settings.cycle(row, 1));
+        assertTrue(store.spoken);
+        assertEquals(1, store.saves);
+        assertEquals("gui.mcaconversations.settings.on", key(settings.rows().get(row).value()));
+        assertTrue(new PresentationSettings(store).recommendedChanges().isEmpty(),
+                "a cosmetic opt-in is not something 'reset to recommended' undoes");
     }
 
     private static int rowIndex(PresentationSettings settings, String id) {

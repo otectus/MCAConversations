@@ -37,6 +37,7 @@ public final class ContextSources {
         register(new ReputationContextSource());
         register(new CrimeContextSource());
         register(new CivicContextSource());
+        register(new RealmContextSource());
         register(new TownsteadContextSource());
     }
 

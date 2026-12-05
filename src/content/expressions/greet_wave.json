@@ -1,0 +1,85 @@
+{
+  "profile": "greet_wave",
+  "name": "Greet wave",
+  "description": "A small one-hand wave beside the head; the legs and the walk are untouched.",
+  "intensity": "restrained",
+  "target_seconds": [
+    1.4,
+    2.2
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 4,
+      "head": [
+        0,
+        0,
+        3
+      ],
+      "right_arm": [
+        -150,
+        0,
+        -20
+      ]
+    },
+    {
+      "t": 10,
+      "right_arm": [
+        -152,
+        0,
+        -34
+      ],
+      "head": [
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "t": 16,
+      "right_arm": [
+        -152,
+        0,
+        -14
+      ],
+      "head": [
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "t": 22,
+      "right_arm": [
+        -152,
+        0,
+        -34
+      ],
+      "head": [
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "t": 28,
+      "right_arm": [
+        -150,
+        0,
+        -20
+      ],
+      "head": [
+        0,
+        0,
+        3
+      ]
+    }
+  ],
+  "references": [
+    "Emotecraft waving.json (KosmX, 33b912f8-0aa0-45e6-a2d4-9b5677e6f35c): communicative purpose only; no keyframes copied"
+  ],
+  "fallback": "greet_nod",
+  "requires_free_hands": [
+    "right"
+  ]
+}

@@ -28,13 +28,24 @@ import java.util.regex.Pattern;
  * @param endorsedBy   identity token ids whose holders are for it
  * @param questionedBy identity token ids whose holders have a reservation about it
  * @param integrations optional mods that must be present for this token to be drawn at all
+ * @param townsteadCultures Townstead settlement-culture ids this token belongs to (1.8.2). When set,
+ *                     the token is drawn only for a village whose registered Townstead culture is one
+ *                     of them, and an already-drawn token whose village no longer has such a culture
+ *                     is hidden rather than replaced: nothing is rerolled, no history is invented.
  */
 public record CultureToken(String id,
                            CultureFamily family,
                            int weight,
                            Set<String> endorsedBy,
                            Set<String> questionedBy,
-                           Set<String> integrations) {
+                           Set<String> integrations,
+                           Set<String> townsteadCultures) {
+
+    /** The pre-1.8.2 shape: no Townstead culture mapping. */
+    public CultureToken(String id, CultureFamily family, int weight, Set<String> endorsedBy,
+                        Set<String> questionedBy, Set<String> integrations) {
+        this(id, family, weight, endorsedBy, questionedBy, integrations, Set.of());
+    }
 
     public static final Pattern ID = Pattern.compile("[a-z0-9_]+(\\.[a-z0-9_]+)*");
     public static final int MAX_WEIGHT = 100;
@@ -45,11 +56,27 @@ public record CultureToken(String id,
         endorsedBy = Set.copyOf(endorsedBy == null ? Set.of() : endorsedBy);
         questionedBy = Set.copyOf(questionedBy == null ? Set.of() : questionedBy);
         integrations = Set.copyOf(integrations == null ? Set.of() : integrations);
+        townsteadCultures = Set.copyOf(townsteadCultures == null ? Set.of() : townsteadCultures);
     }
 
     public boolean isWellFormed() {
         return family != null && ID.matcher(id).matches()
-                && java.util.Collections.disjoint(endorsedBy, questionedBy);
+                && java.util.Collections.disjoint(endorsedBy, questionedBy)
+                && townsteadCultures.stream().allMatch(CultureToken::isNamespacedId);
+    }
+
+    /**
+     * Whether this token may stand for a village whose registered Townstead culture is
+     * {@code culture} (empty when the village has none known). An unmapped token always may.
+     */
+    public boolean suitsTownsteadCulture(String culture) {
+        return townsteadCultures.isEmpty() || (culture != null && townsteadCultures.contains(culture));
+    }
+
+    private static boolean isNamespacedId(String id) {
+        int colon = id == null ? -1 : id.indexOf(':');
+        return colon > 0 && colon < id.length() - 1
+                && net.minecraft.resources.ResourceLocation.tryParse(id) != null;
     }
 
     /** The lang key the token speaks through. Content never writes the English itself. */
@@ -92,7 +119,8 @@ public record CultureToken(String id,
                 json.has("weight") ? json.get("weight").getAsInt() : 10,
                 strings(json, "endorsed_by"),
                 strings(json, "questioned_by"),
-                strings(json, "integrations"));
+                strings(json, "integrations"),
+                strings(json, "townstead_cultures"));
     }
 
     private static Set<String> strings(JsonObject json, String field) {

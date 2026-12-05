@@ -1,0 +1,85 @@
+{
+  "profile": "explain_point",
+  "name": "Explain",
+  "description": "An open hand that moves with the explanation; no direction is pointed at.",
+  "intensity": "restrained",
+  "target_seconds": [
+    1.4,
+    2.0
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 4,
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "right_arm": [
+        -50,
+        0,
+        -2
+      ]
+    },
+    {
+      "t": 10,
+      "head": [
+        -2,
+        0,
+        0
+      ],
+      "right_arm": [
+        -72,
+        4,
+        -5
+      ]
+    },
+    {
+      "t": 16,
+      "head": [
+        -2,
+        0,
+        0
+      ],
+      "right_arm": [
+        -65,
+        4,
+        -5
+      ]
+    },
+    {
+      "t": 22,
+      "head": [
+        -2,
+        0,
+        0
+      ],
+      "right_arm": [
+        -72,
+        4,
+        -5
+      ]
+    },
+    {
+      "t": 28,
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "right_arm": [
+        -55,
+        2,
+        -3
+      ]
+    }
+  ],
+  "references": [
+    "Emotecraft point.json (KosmX, 931b2bda-a25e-4e55-957a-88c46f5e9a7b): communicative purpose only; no keyframes copied"
+  ],
+  "fallback": "acknowledge",
+  "requires_free_hands": [
+    "right"
+  ]
+}

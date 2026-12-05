@@ -10,31 +10,31 @@
   "return_question": "conversations.family",
   "leave_lines": {
     "en": [
-      "That is the household.",
-      "Right. They will keep.",
-      "Enough about them."
+      "Well, that's my lot. Let's talk about something else.",
+      "Anyway, they're doing fine without us dissecting them.",
+      "That's enough looking backward for one day."
     ],
     "pt": [
-      "É a casa.",
-      "Certo. Eles ficam para depois.",
-      "Chega de falar deles."
+      "Bom, é essa a turma lá de casa. Vamos mudar de assunto.",
+      "Enfim, eles se viram bem sem a gente ficar falando deles.",
+      "Já chega de revirar o passado por hoje."
     ]
   },
   "ages": [
     "adult"
   ],
   "leave_label": {
-    "en": "Thanks for telling me.",
-    "pt": "Obrigado por contar."
+    "en": "Good of you to tell me.",
+    "pt": "Valeu por me contar isso."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about them?",
-      "pt": "Mais alguma coisa sobre eles?"
+      "en": "Anyone else come to mind?",
+      "pt": "Lembrou de mais alguém?"
     },
     "leave": {
-      "en": "We'll leave them be.",
-      "pt": "Vamos deixar eles em paz."
+      "en": "Better let them be for now.",
+      "pt": "Melhor deixar eles quietos por ora."
     }
   },
   "scenes": [
@@ -71,19 +71,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "The household, as it was.",
-        "pt": "A casa, como era."
+        "en": "How the house used to run.",
+        "pt": "Como a casa funcionava antes."
       },
       "lines": {
         "en": [
-          "Family life can be a mixture of company and getting in each other's way.",
-          "With family, even ordinary routines can mean a lot. They can also be noisy.",
-          "Family routines can be full of small comforts and small frictions."
+          "Too many boots by the door, never enough hot water. Still, the kitchen never felt empty.",
+          "Half the time we were tripping over each other in the hallway. Funny how quiet feels stranger now.",
+          "You learn who steals the last piece of bread and who leaves the kettle on. Keeps things lively, at least."
         ],
         "pt": [
-          "A vida em família pode misturar companhia e um atrapalhando o outro.",
-          "Com a família, até a rotina pode significar muito. E também pode fazer bastante barulho.",
-          "As rotinas familiares podem ter pequenos confortos e pequenos atritos."
+          "Muita bota jogada perto da porta, pouca água quente para todo mundo. Mesmo assim, a cozinha nunca ficava vazia.",
+          "Metade do tempo a gente esbarrava um no outro no corredor. Engraçado como o silêncio estranha mais agora.",
+          "Você logo descobre quem pega o último pedaço de pão e quem esquece a chaleira no fogo. Pelo menos não tinha monotonia."
         ]
       },
       "replies": [
@@ -96,8 +96,8 @@
           "tone": "playful",
           "outcome": "engaged",
           "label": {
-            "en": "What makes family mornings easier?",
-            "pt": "O que facilita as manhãs em família?"
+            "en": "Who survived the morning rush in your house?",
+            "pt": "Quem sobrevivia à correria da manhã lá?"
           },
           "phrases": [
             "what makes family mornings easier"
@@ -106,7 +106,8 @@
             "makes",
             "family",
             "mornings",
-            "easier"
+            "easier",
+            "survived"
           ],
           "disposition": {
             "familiarity": 2,
@@ -119,14 +120,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "A little patience, I'd say. And room for someone who wakes up slowly.",
-                "Taking turns. It helps if breakfast doesn't feel like a contest.",
-                "Sharing the space without expecting everyone to wake at the same speed."
+                "Whoever got to the stove first had the upper hand. The sleepy ones just stayed out of reach until their tea cooled.",
+                "Keep your elbows tucked at the table and don't talk before the bread's toasted. That was the unwritten law.",
+                "Honestly, a second pot of porridge. Nobody argues quite as loud with a full bowl in front of them."
               ],
               "pt": [
-                "Um pouco de paciência, eu diria. E espaço para quem demora a despertar.",
-                "Esperar a vez. Ajuda se o café da manhã não parecer uma competição.",
-                "Dividir o espaço sem esperar que todo mundo desperte no mesmo ritmo."
+                "Quem chegava primeiro no fogão mandava no pedaço. Os sonolentos só ficavam longe até o café esfriar.",
+                "Encolher os cotovelos na mesa e não puxar assunto antes de passar o pão. Era a lei sem escrita.",
+                "Sendo bem sincero, fazer logo uma panela grande de mingau. Ninguém discute tão alto de barriga cheia."
               ]
             },
             "epistemic": "inferred",
@@ -142,8 +143,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Company and a little space, then.",
-            "pt": "Companhia e um pouco de espaço, então."
+            "en": "Sounds like a full house in the best way.",
+            "pt": "Parece uma casa cheia do jeito bom."
           },
           "phrases": [
             "company and a little space then"
@@ -151,7 +152,8 @@
           "requires_any": [
             "company",
             "little",
-            "space"
+            "space",
+            "sounds"
           ],
           "disposition": {
             "warmth": 3
@@ -163,14 +165,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "That's a fair balance. Being close doesn't mean wanting company every moment.",
-                "Yes. I'd call both of those important.",
-                "Exactly. Both company and a little privacy have their place."
+                "It drove me up the wall some days, won't lie. Still glad I had it.",
+                "Yeah, for all the bickering, you never had to sit through supper alone.",
+                "It really was. Chaotic when you're in it, hard to beat looking back."
               ],
               "pt": [
-                "É uma boa medida. Ter intimidade não é querer companhia a cada instante.",
-                "Sim. Eu diria que os dois são importantes.",
-                "Exatamente. Tanto a companhia quanto um pouco de privacidade têm seu lugar."
+                "Me tirava do sério em certos dias, não vou mentir. Mesmo assim, ainda bem que tive isso.",
+                "Pois é, apesar das implicâncias, ninguém precisava jantar sozinho.",
+                "Era mesmo. Dá trabalho na hora, mas olhando para trás faz falta."
               ]
             },
             "epistemic": "inferred",
@@ -227,19 +229,19 @@
       "cooldown_days": 7,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Somebody who isn't here.",
-        "pt": "Alguém que não está aqui."
+        "en": "Someone far from here.",
+        "pt": "Alguém longe daqui."
       },
       "lines": {
         "en": [
-          "I think about what it's like to miss someone. You can't decide for them when to return.",
-          "Missing someone and wanting them to have their own life can sit side by side.",
-          "I think missing someone needn't mean wishing to choose their life for them."
+          "One of mine packed up for another town years ago. You want them happy out there, even if the road back looks long.",
+          "Every time a cart rattles past the gate, part of me still glances up. Stupid habit, really, since I know they've got their own life now.",
+          "Leaving wasn't a mistake on their part. Doesn't stop the spare mug from sitting on the shelf untouched."
         ],
         "pt": [
-          "Penso em como é sentir falta de alguém. Não dá para decidir pela pessoa quando ela deve voltar.",
-          "Sentir saudade e querer que a pessoa tenha a própria vida podem andar juntos.",
-          "Acho que sentir saudade não precisa significar querer escolher a vida de alguém."
+          "Uma pessoa da minha casa juntou as coisas e foi para outra cidade faz anos. A gente quer ver bem lá fora, mesmo quando a estrada de volta parece comprida.",
+          "Toda vez que passa uma carroça no portão, eu ainda olho sem querer. Costume bobo, já que quem partiu seguiu a própria vida.",
+          "Ir embora não foi erro nenhum. Só não impede a caneca sobrando de continuar parada na prateleira."
         ]
       },
       "replies": [
@@ -252,8 +254,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Both of those feelings can be true.",
-            "pt": "Os dois sentimentos podem ser verdadeiros."
+            "en": "Hard not to miss them, even so.",
+            "pt": "Normal sentir falta, mesmo sabendo disso."
           },
           "phrases": [
             "both of those feelings can be true"
@@ -262,7 +264,8 @@
             "both",
             "those",
             "feelings",
-            "true"
+            "true",
+            "hard"
           ],
           "disposition": {
             "trust": 4,
@@ -282,14 +285,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Yes. I don't think one makes the other dishonest.",
-                "That's how I see it. Care doesn't have to come with a demand.",
-                "That's how I see it. Affection can leave room."
+                "Suppose so. You get used to the quiet after a while, mostly.",
+                "Right. I wouldn't call them back just to keep me company anyway.",
+                "Thank you for not making a speech about it. Days go by without me thinking of it, then something small trips it."
               ],
               "pt": [
-                "Sim. Não acho que um torne o outro falso.",
-                "É assim que vejo. Carinho não precisa vir com uma cobrança.",
-                "É assim que vejo. O carinho pode dar espaço."
+                "Acho que sim. Com o tempo a gente até acostuma com o silêncio, na maior parte.",
+                "Pois é. Também não ia chamar de volta só para me fazer companhia.",
+                "Obrigado por não fazer discurso sobre isso. Tem semana que nem lembro, até qualquer bobagem puxar o assunto."
               ]
             },
             "epistemic": "inferred",
@@ -305,8 +308,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Would keeping in touch help?",
-            "pt": "Manter contato ajudaria?"
+            "en": "Do they still send word sometimes?",
+            "pt": "Vocês ainda trocam cartas de vez em quando?"
           },
           "phrases": [
             "would keeping in touch help"
@@ -314,7 +317,8 @@
           "requires_any": [
             "keeping",
             "touch",
-            "help"
+            "help",
+            "sometimes"
           ],
           "disposition": {
             "familiarity": 3,
@@ -329,14 +333,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "It might, if both people want it. A message shouldn't become a test.",
-                "Often, I think. But I'd ask what suits them rather than set a rule.",
-                "Perhaps. I'd let the people involved choose what contact suits them."
+                "Once in a blue moon, usually when winter's about to hit. Better than nothing, even if half the page is just weather and work.",
+                "Sometimes a trader passes a folded note along. I write back when I've got something real to say, not just to nag.",
+                "Now and then. Long gaps between, though neither of us is much good with ink and paper."
               ],
               "pt": [
-                "Pode ajudar, se os dois quiserem. Uma mensagem não deve virar uma prova.",
-                "Muitas vezes, eu acho. Mas perguntaria o que funciona para a pessoa em vez de impor uma regra.",
-                "Talvez. Eu deixaria os envolvidos escolherem o contato que funciona para eles."
+                "De vez em quando, quase sempre antes do inverno apertar. Já ajuda, mesmo que metade da folha seja só sobre o tempo e serviço.",
+                "Às vezes algum mascate traz um bilhete dobrado. Respondo quando tenho algo de verdade para contar, não só para cobrar notícia.",
+                "De tempos em tempos. Fica um vão grande entre uma carta e outra, mas nenhum de nós leva muito jeito com papel e tinta."
               ]
             },
             "epistemic": "inferred"

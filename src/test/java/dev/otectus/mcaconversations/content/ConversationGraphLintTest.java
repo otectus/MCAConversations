@@ -1010,7 +1010,7 @@ class ConversationGraphLintTest {
             // A civic contact dispatches institutional services. Treating either service choice as
             // interpersonal praise or insult would turn public qualification into villager warmth,
             // so these explicitly gated service topics must remain affection-neutral.
-            if (!isConverted(topic) || topic.civicContact()) {
+            if (!isConverted(topic) || topic.civicContact() || topic.realmContact()) {
                 continue;
             }
             boolean positive = false;

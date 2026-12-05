@@ -1,0 +1,70 @@
+{
+  "profile": "boundary",
+  "name": "Boundary",
+  "description": "A controlled open palm: a boundary or a refusal, without theatrical anger.",
+  "intensity": "restrained",
+  "target_seconds": [
+    1.0,
+    1.6
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 4,
+      "head": [
+        -2,
+        0,
+        0
+      ],
+      "right_arm": [
+        -70,
+        6,
+        0
+      ]
+    },
+    {
+      "t": 9,
+      "head": [
+        -3,
+        0,
+        0
+      ],
+      "right_arm": [
+        -82,
+        8,
+        0
+      ]
+    },
+    {
+      "t": 18,
+      "head": [
+        -3,
+        0,
+        0
+      ],
+      "right_arm": [
+        -82,
+        8,
+        0
+      ]
+    },
+    {
+      "t": 22,
+      "head": [
+        -1,
+        0,
+        0
+      ],
+      "right_arm": [
+        -70,
+        6,
+        0
+      ]
+    }
+  ],
+  "references": [],
+  "fallback": "disagree",
+  "requires_free_hands": [
+    "right"
+  ]
+}

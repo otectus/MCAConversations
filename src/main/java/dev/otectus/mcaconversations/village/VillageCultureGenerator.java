@@ -32,11 +32,24 @@ public final class VillageCultureGenerator {
     private VillageCultureGenerator() {
     }
 
-    /** The stable seed for one village. */
+    /** The stable seed for one Overworld village. */
     public static long seedFor(long worldSeed, int villageId) {
         long hash = 0xcbf29ce484222325L ^ worldSeed;
         hash = mix(hash, "village/" + villageId);
         hash = mix(hash, "culture/v" + SCHEMA_VERSION);
+        return hash;
+    }
+
+    /**
+     * The stable seed for one village in {@code dimension}. Preserves the pre-1.8.6 Overworld
+     * seed bit-for-bit while keeping same-numbered villages in other dimensions distinct.
+     */
+    public static long seedFor(String dimension, long worldSeed, int villageId) {
+        long hash = seedFor(worldSeed, villageId);
+        String norm = VillageCultureRecord.normalizeDimension(dimension);
+        if (!VillageCultureRecord.DEFAULT_DIMENSION.equals(norm)) {
+            hash = mix(hash, "dim/" + norm);
+        }
         return hash;
     }
 
@@ -52,19 +65,41 @@ public final class VillageCultureGenerator {
                                                           int villageId,
                                                           long day,
                                                           Predicate<String> modPresent) {
+        return generate(catalog, seed, villageId, day, modPresent, "");
+    }
+
+    /** As above, for a village with a registered Townstead culture ({@code ""} when none is known). */
+    public static Optional<VillageCultureRecord> generate(VillageCultureCatalog catalog,
+                                                          long seed,
+                                                          int villageId,
+                                                          long day,
+                                                          Predicate<String> modPresent,
+                                                          String townsteadCulture) {
+        return generate(catalog, seed, VillageCultureRecord.DEFAULT_DIMENSION, villageId, day,
+                modPresent, townsteadCulture);
+    }
+
+    /** Generates a dimension-scoped village culture record. */
+    public static Optional<VillageCultureRecord> generate(VillageCultureCatalog catalog,
+                                                          long seed,
+                                                          String dimension,
+                                                          int villageId,
+                                                          long day,
+                                                          Predicate<String> modPresent,
+                                                          String townsteadCulture) {
         if (catalog == null || catalog.isEmpty()) {
             return Optional.empty();
         }
         Map<CultureFamily, String> tokens = new EnumMap<>(CultureFamily.class);
         int draw = 0;
         for (CultureFamily family : CultureFamily.values()) {
-            List<CultureToken> candidates = catalog.candidates(family, modPresent);
+            List<CultureToken> candidates = catalog.candidates(family, modPresent, townsteadCulture);
             if (candidates.isEmpty()) {
                 return Optional.empty();
             }
             tokens.put(family, weighted(candidates, next(seed, draw++)).id());
         }
-        return Optional.of(new VillageCultureRecord(villageId, tokens, day, java.util.Set.of()));
+        return Optional.of(new VillageCultureRecord(dimension, villageId, tokens, day, java.util.Set.of()));
     }
 
     /** Picks one candidate proportionally to its weight, from one drawn value. */

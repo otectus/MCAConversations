@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:reply_warm",
+  "enabled": true,
+  "comment": "An ordinary positive exchange: warm, never romantic by itself.",
+  "trigger": "dialogue_delivered",
+  "when": {
+    "semantic": "warm",
+    "submission_succeeded": true,
+    "utterance_kind": "npc_line"
+  },
+  "priority": 50,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:warm",
+      "weight": 1
+    }
+  ]
+}

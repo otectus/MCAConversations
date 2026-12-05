@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:player_wave_familiar",
+  "enabled": true,
+  "comment": "A friend, confidant, partner or relative waves back at a player's own Emotecraft wave (its built-in 'Waving' emote, by UUID); reserved personalities keep to a nod. Only with [expressions] playerEmoteResponses on.",
+  "trigger": "player_emote_observed",
+  "when": {
+    "player_emote": [
+      "33b912f8-0aa0-45e6-a2d4-9b5677e6f35c"
+    ],
+    "band": [
+      "friend",
+      "confidant",
+      "partner",
+      "family"
+    ],
+    "personality_not": [
+      "introverted",
+      "anxious",
+      "gloomy"
+    ]
+  },
+  "priority": 60,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:greet_wave",
+      "weight": 1
+    }
+  ]
+}

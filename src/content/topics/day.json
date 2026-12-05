@@ -11,14 +11,14 @@
   "return_question": "conversations.cat.chitchat",
   "leave_lines": {
     "en": [
-      "Take care.",
-      "I'll let you get on.",
-      "Until next time."
+      "Don't let me hold you up.",
+      "Catch you later.",
+      "I won't keep you any longer."
     ],
     "pt": [
-      "Vá com cuidado.",
-      "Vou deixar você seguir.",
-      "Até a próxima."
+      "Vai com calma por aí.",
+      "Até mais tarde.",
+      "Não vou te segurar mais."
     ]
   },
   "ages": [
@@ -26,17 +26,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Right you are.",
-    "pt": "Certo."
+    "en": "Talk to you later.",
+    "pt": "Até mais, então."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else?",
-      "pt": "Mais alguma coisa?"
+      "en": "Anything else on your mind?",
+      "pt": "Mais alguma coisa em mente?"
     },
     "leave": {
-      "en": "I'll let you get on with yours.",
-      "pt": "Vou deixar você seguir com o seu."
+      "en": "I'll let you get back to it.",
+      "pt": "Vou deixar você voltar às suas coisas."
     }
   },
   "scenes": [
@@ -69,19 +69,19 @@
       "cooldown_days": 1,
       "max_mentions_per_7_days": 3,
       "prompt": {
-        "en": "Your morning.",
-        "pt": "Sua manhã."
+        "en": "Early in the day.",
+        "pt": "Logo no começo do dia."
       },
       "lines": {
         "en": [
-          "Morning. I'm trying to leave a little room before the day gets busy.",
-          "The day's still getting started. I like having a moment to myself first.",
-          "A little quiet before things get busy would suit me."
+          "Barely awake yet, honestly. Trying to enjoy five minutes of peace before chores start piling up.",
+          "Still got a cool breeze out here. Best time to be up, before everyone starts shouting across the yard.",
+          "I'm moving slow on purpose this morning. Once the sun climbs higher, nobody lets you sit still."
         ],
         "pt": [
-          "Bom dia. Quero aproveitar um pouco antes da correria.",
-          "O dia ainda está começando. Gosto de ter um momento só meu antes.",
-          "Um pouco de sossego antes da correria cairia bem."
+          "Mal acordei direito ainda. Quero aproveitar uns minutos de sossego antes que o movimento comece.",
+          "Ainda está fresquinho lá fora. Melhor hora para ficar de pé, antes da gritaria do povo.",
+          "Estou indo devagar de propósito hoje cedo. Depois que o sol esquenta, ninguém deixa a gente parar."
         ]
       },
       "replies": [
@@ -94,8 +94,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How would you spend a quiet morning?",
-            "pt": "Como você passaria uma manhã tranquila?"
+            "en": "What does a good quiet morning look like?",
+            "pt": "Como seria uma manhã tranquila para você?"
           },
           "phrases": [
             "how would you spend a quiet morning"
@@ -114,14 +114,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "A short walk, perhaps. Somewhere I can hear myself think.",
-                "I'd sit for a bit. A morning doesn't need a job in every corner.",
-                "I'd take my time over breakfast, given the chance."
+                "A quick walk by the water before anyone else is out. Just boots on dirt and birds waking up.",
+                "Porch steps, a warm mug, and mist lifting off the fields. No rush to grab a tool.",
+                "I'd eat breakfast without checking the clock once. Just warm bread and nowhere to be."
               ],
               "pt": [
-                "Talvez uma caminhada curta. Num lugar onde dê para pensar.",
-                "Eu ficaria um pouco sem fazer nada. A manhã não precisa ser só tarefa.",
-                "Eu tomaria o café da manhã sem pressa, se pudesse."
+                "Uma volta perto da água antes de todo mundo sair. Só o som dos passos e dos passarinhos.",
+                "Na varanda com uma caneca quente, vendo a neblina sumir do campo. Sem pressa de pegar ferramenta.",
+                "Eu tomaria café sem olhar a hora nenhuma vez. Só pão quentinho e nenhum compromisso marcado."
               ]
             },
             "epistemic": "inferred",
@@ -137,8 +137,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Make it a good one.",
-            "pt": "Que seja um bom dia."
+            "en": "Hope you get your quiet morning.",
+            "pt": "Tomara que tenha uma manhã tranquila."
           },
           "phrases": [
             "make it a good one",
@@ -159,14 +159,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I'll do my best. Hope yours goes well too.",
-                "That's the plan. Let's see what the day has to say about it.",
-                "That's a pleasant wish. Same to you."
+                "Thanks. Fingers crossed nobody needs anything fixed before noon.",
+                "That'd be nice. Watch yourself out there today too.",
+                "Appreciate that. Might actually steal ten extra minutes before I head over."
               ],
               "pt": [
-                "Vou fazer o possível. Tomara que o seu dia também seja bom.",
-                "Esse é o plano. Vamos ver se o dia colabora.",
-                "É um desejo bom. Para você também."
+                "Valeu. Tomara que ninguém apareça precisando de conserto antes do meio-dia.",
+                "Seria ótimo mesmo. Se cuida por aí hoje também.",
+                "Agradeço. Acho que vou até roubar mais uns dez minutos de folga antes de ir."
               ]
             },
             "epistemic": "inferred",
@@ -204,19 +204,19 @@
       "cooldown_days": 1,
       "max_mentions_per_7_days": 3,
       "prompt": {
-        "en": "The day you've had.",
-        "pt": "O dia que você teve."
+        "en": "Calling it a day.",
+        "pt": "Encerrando o dia por hoje."
       },
       "lines": {
         "en": [
-          "Night already. I'm ready for a slower pace.",
-          "That's another day nearly over. A little rest sounds good.",
-          "I'd call this a good hour to start winding down."
+          "Dark snuck up fast tonight. My legs are definitely ready to stop moving.",
+          "Finally past sundown. One more sweep of the place and I'm done for the night.",
+          "Good time to drop the work. Everything left over can wait until morning."
         ],
         "pt": [
-          "Já é noite. Quero diminuir o ritmo.",
-          "Mais um dia quase no fim. Um pouco de descanso cairia bem.",
-          "Eu diria que é uma boa hora para começar a desacelerar."
+          "Escureceu rápido hoje. Minhas pernas já estão pedindo para parar.",
+          "Finalmente o sol baixou. Só mais uma olhada nas coisas e por hoje chega.",
+          "Boa hora para largar o serviço. O que sobrou fica para amanhã cedo."
         ]
       },
       "replies": [
@@ -229,8 +229,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What's a good way to end a day?",
-            "pt": "Qual é um bom jeito de terminar o dia?"
+            "en": "How do you usually unwind at night?",
+            "pt": "Como você costuma descansar no fim do dia?"
           },
           "phrases": [
             "whats a good way to end a day"
@@ -240,7 +240,8 @@
             "good",
             "way",
             "end",
-            "day"
+            "day",
+            "usually"
           ],
           "disposition": {
             "familiarity": 2,
@@ -254,14 +255,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "Something warm to eat, then a bit of quiet. I don't need much more.",
-                "A pleasant conversation helps. Though I wouldn't object to a pillow next.",
-                "A dry place to sit and nothing urgent left to discuss."
+                "Hot soup and kicking my boots off by the hearth. Doesn't take much more than that.",
+                "Trading a few stories with neighbors before hitting the pillow. Clears your head better than staring at the ceiling.",
+                "Sitting somewhere dry with nothing leaking or needing a patch. Best feeling there is."
               ],
               "pt": [
-                "Algo quente para comer, depois um pouco de sossego. Não preciso de muito mais.",
-                "Uma conversa agradável ajuda. Mas depois eu aceitaria um travesseiro.",
-                "Um lugar seco para sentar e nada urgente para discutir."
+                "Uma sopa quente e tirar as botas perto do fogo. Não precisa de muito mais.",
+                "Jogar conversa fora com os vizinhos antes de deitar. Limpa a cabeça bem melhor do que ficar olhando pro teto.",
+                "Sentar num lugar seco sem nada vazando nem precisando de remendo. Não tem sensação melhor."
               ]
             },
             "epistemic": "inferred"
@@ -276,8 +277,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Get some rest.",
-            "pt": "Vá descansar."
+            "en": "Go get some real rest.",
+            "pt": "Vá descansar um pouco agora."
           },
           "phrases": [
             "get some rest",
@@ -297,14 +298,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I think I will. Take care on your way.",
-                "You too. Tomorrow can wait until tomorrow.",
-                "Rest does sound tempting. I hope you get some too."
+                "Won't have to tell me twice. Watch your footing in the dark.",
+                "Yeah, I'm heading inside soon. Don't stay up all night yourself.",
+                "Sounds good to me. Have a quiet night."
               ],
               "pt": [
-                "Acho que vou mesmo. Vá com cuidado.",
-                "Você também. Amanhã pode esperar até amanhã.",
-                "Descanso parece tentador. Espero que você também consiga descansar."
+                "Não precisa nem pedir duas vezes. Olha onde pisa no escuro.",
+                "Vou entrar já já mesmo. Vê se não vira a noite acordado também.",
+                "Boa ideia. Tenha uma noite sossegada."
               ]
             },
             "epistemic": "inferred",
@@ -341,19 +342,19 @@
       "max_mentions_per_7_days": 2,
       "vars_used": [],
       "prompt": {
-        "en": "Mid-shift.",
-        "pt": "No meio do turno."
+        "en": "Halfway through the shift.",
+        "pt": "Na metade do turno."
       },
       "lines": {
         "en": [
-          "Mid-shift, and the day's only half done. Ask me again at supper.",
-          "Work's going. Slowly, but it's going. That's a day.",
-          "I'm on shift — the day's mostly been the job so far."
+          "Halfway through and my back already knows it. Ask me how I'm doing after supper.",
+          "Plodding right along. Not exciting, just steady work till sundown.",
+          "Been on my feet since dawn. Feels like this shift has stretched into two."
         ],
         "pt": [
-          "No meio do turno, e o dia só está na metade. Pergunte de novo no jantar.",
-          "O trabalho está andando. Devagar, mas andando. Isso é um dia.",
-          "Estou no turno — o dia até agora foi quase só serviço."
+          "Metade do turno e minhas costas já estão sentindo. Pergunta de novo depois da janta.",
+          "Seguindo no passo de sempre. Nada empolgante, só serviço firme até o fim da tarde.",
+          "De pé desde que clareou. Parece que esse turno hoje virou dois."
         ]
       },
       "replies": [
@@ -366,8 +367,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What's left to do today?",
-            "pt": "O que ainda falta fazer hoje?"
+            "en": "Much left on your plate today?",
+            "pt": "Ainda falta muita coisa para hoje?"
           },
           "phrases": [
             "whats left to do today"
@@ -389,12 +390,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "The hard part, naturally. It always saves itself for last.",
-                "Less than this morning. That's the best I can say."
+                "Only the heavy hauling, of course. Funny how the annoying jobs always wait for when you're tired.",
+                "Less than what I started with at dawn. Could be worse, I suppose."
               ],
               "pt": [
-                "A parte difícil, claro. Sempre fica pro final.",
-                "Menos que de manhã. É o melhor que posso dizer."
+                "Só a parte pesada, claro. Engraçado como o trabalho chato sempre sobra para quando a gente já está cansado.",
+                "Menos do que tinha de manhã cedo. Já dá para ver o fim, pelo menos."
               ]
             },
             "epistemic": "inferred",
@@ -411,8 +412,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "You're nearly there.",
-            "pt": "Você já está quase lá."
+            "en": "Hang in there, almost done.",
+            "pt": "Aguenta firme, falta pouco agora."
           },
           "phrases": [
             "youre nearly there"
@@ -422,7 +423,8 @@
           ],
           "requires_any": [
             "nearly",
-            "quase"
+            "quase",
+            "almost"
           ],
           "disposition": {
             "warmth": 1
@@ -434,12 +436,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Nearly. Say it again in an hour.",
-                "Kind of you. I'll hold on to that."
+                "Tell my shoulders that. Maybe in another hour I'll believe you.",
+                "Thanks for the push. Counting down the minutes now."
               ],
               "pt": [
-                "Quase. Diga de novo daqui a uma hora.",
-                "Gentileza sua. Vou me agarrar nisso."
+                "Avisa meus ombros disso. Daqui a uma hora talvez eu acredite.",
+                "Valeu pela força. Agora já estou contando os minutos."
               ]
             },
             "epistemic": "inferred",

@@ -32,26 +32,39 @@ class TownsteadUiMixinProbeTest {
         // for the MCA types in Townstead's signatures; the probe jars still supply their own.
         try (URLClassLoader loader = new URLClassLoader(urls.toArray(URL[]::new),
                 new McaHidingClassLoader(getClass().getClassLoader()))) {
-            Class<?> panel = Class.forName(
-                    "com.aetherianartificer.townstead.client.gui.dialogue.ChoicePanel", false, loader);
-            for (String field : List.of("displayEntries", "visible", "hoveredIndex", "selectedIndex",
-                    "scrollOffset", "entryHeights", "x", "y", "width", "height")) {
-                if (!declaresField(panel, field)) problems.add("ChoicePanel field " + field + " is missing");
-            }
-            for (String method : List.of("render", "select", "isVisible", "setVisible", "tick")) {
-                if (!declaresMethod(panel, method)) problems.add("ChoicePanel method " + method + " is missing");
-            }
-
             Class<?> screen = Class.forName(
                     "com.aetherianartificer.townstead.client.gui.dialogue.RpgDialogueScreen", false, loader);
-            if (!declaresField(screen, "choicePanel")) problems.add("RpgDialogueScreen.choicePanel is missing");
-            // 1.21.1 is mojmap, so the key handler is declared as keyPressed; the legacy 1.20.1 jar
-            // this probe may also be pointed at still carries the SRG name. Either satisfies it.
+            // Both generations keep the one input shim on the screen's key handler. 1.21.1 is mojmap, so
+            // it is declared as keyPressed; the legacy 1.20.1 jar this probe may also be pointed at still
+            // carries the SRG name. Either satisfies it.
             if (!declaresMethod(screen, "keyPressed") && !declaresMethod(screen, "m_7933_")) {
                 problems.add("RpgDialogueScreen method keyPressed (or m_7933_) is missing");
             }
-            if (!declaresMethod(screen, "handleChoiceSelection")) {
-                problems.add("RpgDialogueScreen method handleChoiceSelection is missing");
+            boolean clientApi;
+            try {
+                Class.forName("com.aetherianartificer.townstead.api.v1.client.TownsteadClientApiV1", false, loader);
+                clientApi = true;
+            } catch (ClassNotFoundException absent) {
+                clientApi = false;
+            }
+            if (clientApi) {
+                // Townstead 0.8.0+: the panel decoration is never applied (MixinTargetPlugin), selection goes
+                // through the public API (TownsteadApiV1ProbeTest pins it), and no private layout is needed.
+                System.out.println("[probe] Townstead client API v1 present: legacy panel shadows not required");
+            } else {
+                Class<?> panel = Class.forName(
+                        "com.aetherianartificer.townstead.client.gui.dialogue.ChoicePanel", false, loader);
+                for (String field : List.of("displayEntries", "visible", "hoveredIndex", "selectedIndex",
+                        "scrollOffset", "entryHeights", "x", "y", "width", "height")) {
+                    if (!declaresField(panel, field)) problems.add("ChoicePanel field " + field + " is missing");
+                }
+                for (String method : List.of("render", "select", "isVisible", "setVisible", "tick")) {
+                    if (!declaresMethod(panel, method)) problems.add("ChoicePanel method " + method + " is missing");
+                }
+                if (!declaresField(screen, "choicePanel")) problems.add("RpgDialogueScreen.choicePanel is missing");
+                if (!declaresMethod(screen, "handleChoiceSelection")) {
+                    problems.add("RpgDialogueScreen method handleChoiceSelection is missing");
+                }
             }
         }
         assertTrue(problems.isEmpty(), String.join(System.lineSeparator(), problems));

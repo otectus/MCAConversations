@@ -54,18 +54,46 @@ public final class VillageCulture {
         if (villageId.isEmpty()) {
             return Optional.empty();
         }
-        return forVillage(server, villageId.getAsInt(), dayOf(server));
+        String dimension = villager.level().dimension().location().toString();
+        return forVillage(server, dimension, villageId.getAsInt(), dayOf(server), townsteadCulture(villager));
     }
 
-    /** The culture in force for one village id, generating it if this is the first time. */
+    /**
+     * The registered Townstead culture of this villager's settlement, when Townstead's culture system
+     * runs and its culture topics are on; empty otherwise. The settlement's, never the villager's own.
+     */
+    static String townsteadCulture(Entity villager) {
+        try {
+            return dev.otectus.mcaconversations.compat.Townstead.cultureTopicsEnabled()
+                    ? dev.otectus.mcaconversations.compat.Townstead.village(villager).knownCulture() : "";
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
+    /** The culture in force for one Overworld village id, generating it if this is the first time. */
     public static Optional<VillageCultureRecord> forVillage(MinecraftServer server, int villageId,
                                                             long day) {
+        return forVillage(server, VillageCultureRecord.DEFAULT_DIMENSION, villageId, day, "");
+    }
+
+    /** As above, drawing Townstead-culture-mapped tokens only for a settlement of that culture. */
+    public static Optional<VillageCultureRecord> forVillage(MinecraftServer server, int villageId,
+                                                            long day, String townsteadCulture) {
+        return forVillage(server, VillageCultureRecord.DEFAULT_DIMENSION, villageId, day, townsteadCulture);
+    }
+
+    /** Dimension-scoped village culture lookup/generation. */
+    public static Optional<VillageCultureRecord> forVillage(MinecraftServer server, String dimension,
+                                                            int villageId, long day,
+                                                            String townsteadCulture) {
         if (!enabled() || server == null) {
             return Optional.empty();
         }
+        String normDim = VillageCultureRecord.normalizeDimension(dimension);
         try {
             VillageCultureSavedData data = VillageCultureSavedData.get(server);
-            Optional<VillageCultureRecord> existing = data.peek(villageId);
+            Optional<VillageCultureRecord> existing = data.peek(normDim, villageId);
             if (existing.isPresent()) {
                 return existing;
             }
@@ -73,8 +101,9 @@ public final class VillageCulture {
             long worldSeed = overworld == null ? 0L : overworld.getSeed();
             return VillageCultureGenerator.generate(
                             VillageCultureCatalogLoader.active(),
-                            VillageCultureGenerator.seedFor(worldSeed, villageId),
-                            villageId, day, VillageCulture::modPresent)
+                            VillageCultureGenerator.seedFor(normDim, worldSeed, villageId),
+                            normDim, villageId, day, VillageCulture::modPresent,
+                            townsteadCulture == null ? "" : townsteadCulture)
                     // putIfAbsent rather than put: two conversations in the same tick must agree on
                     // one culture, and the one that loses the race takes what was persisted.
                     .map(data::putIfAbsent);
@@ -84,9 +113,16 @@ public final class VillageCulture {
         }
     }
 
-    /** The token ids of this villager's village, for the context snapshot. Empty for a wanderer. */
+    /**
+     * The token ids of this villager's village, for the context snapshot. Empty for a wanderer. A
+     * stored token mapped to Townstead cultures the settlement no longer has is hidden, not replaced.
+     */
     public static Set<String> tokensOf(Entity villager) {
-        return of(villager).map(VillageCultureRecord::tokenIds).orElse(Set.of());
+        String culture = townsteadCulture(villager);
+        return of(villager).map(VillageCultureRecord::tokenIds).orElse(Set.of()).stream()
+                .filter(id -> VillageCultureCatalogLoader.active().token(id)
+                        .map(token -> token.suitsTownsteadCulture(culture)).orElse(true))
+                .collect(java.util.stream.Collectors.toCollection(java.util.LinkedHashSet::new));
     }
 
     /**
@@ -97,9 +133,11 @@ public final class VillageCulture {
      * guessing one would be exactly the "specificity without a source" the plan forbids.
      */
     public static CultureStance stanceOf(Entity villager, CultureFamily family) {
+        String culture = townsteadCulture(villager);
         Optional<CultureToken> token = of(villager)
                 .flatMap(record -> record.token(family))
-                .flatMap(id -> VillageCultureCatalogLoader.active().token(id));
+                .flatMap(id -> VillageCultureCatalogLoader.active().token(id))
+                .filter(candidate -> candidate.suitsTownsteadCulture(culture));
         if (token.isEmpty()) {
             return CultureStance.IGNORE;
         }
@@ -113,11 +151,16 @@ public final class VillageCulture {
      * remembers the merge, so the absorbed id keeps resolving for residents who came across.
      */
     public static boolean merge(MinecraftServer server, int absorbedId, int survivingId) {
+        return merge(server, VillageCultureRecord.DEFAULT_DIMENSION, absorbedId, survivingId);
+    }
+
+    /** Dimension-scoped merge of two village cultures. */
+    public static boolean merge(MinecraftServer server, String dimension, int absorbedId, int survivingId) {
         if (!enabled() || server == null) {
             return false;
         }
         try {
-            return VillageCultureSavedData.get(server).merge(absorbedId, survivingId);
+            return VillageCultureSavedData.get(server).merge(dimension, absorbedId, survivingId);
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("village culture merge failed; ignoring", t);
             return false;

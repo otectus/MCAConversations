@@ -1,12 +1,26 @@
 # MCA: Conversations — Configuration
 
-File: `config/mcaconversations-common.toml` (generated on first run).
+Three files, generated on first run:
 
-## Client-side display settings
+| File | Scope | Holds |
+|---|---|---|
+| `config/mcaconversations-common.toml` | per installation, not synchronised | feature switches and debug flags |
+| `<world>/serverconfig/mcaconversations-server.toml` | per world, **synchronised to every client** | gameplay values: hearing distance, the heart economy, disposition movement, villager initiative, history caps |
+| `config/mcaconversations-client.toml` | per player, client only | presentation |
 
-File: `config/mcaconversations-client.toml` (generated on first run).
+### Moved in 1.5.0
 
-These are local player preferences: how the dialogue interface looks, feels, and responds. They are never sent to the server, and changing them does not affect your world or other players.
+The values in the third column used to live in `mcaconversations-common.toml`. A common file is
+loaded on both sides of a connection and synchronised on neither, so a client and a server could
+disagree about how far a villager hears, how many hearts a day a conversation may pay, or how often
+a villager may speak first — none of which is a decision a client gets to make. They now live in a
+server file, which Forge stores per world and sends to every client on connect.
+
+**If you had customised any of them**, copy your value into the new
+`<world>/serverconfig/mcaconversations-server.toml`. The old entries are ignored and can be deleted;
+nothing breaks if you leave them there. Everything you did not customise keeps the same default, so
+an untouched install behaves identically. Where a section below spans two files, a note under its
+heading says which of its options went where.
 
 ## `[display]` (client)
 
@@ -17,7 +31,7 @@ numbered menu, drawn flat, with motion limited to a fade when it opens and close
 presentation is unchanged and one setting away (`dialogueMenuStyle = "RESPONSIVE"`,
 `motionMode = "FULL"`).
 
-**Upgrading changes nothing you have already set.** NeoForge writes every option into
+**Upgrading changes nothing you have already set.** Forge writes every option into
 `mcaconversations-client.toml` the first time it saves the file, so an existing installation states
 these keys explicitly and keeps its own values — a stored `RESPONSIVE` or `FULL` is treated as a
 choice, never as a leftover default. Only a key that is absent from the file (a new installation, or
@@ -123,7 +137,7 @@ is the server thinking, and the card waits rather than closing and opening again
 
 #### Resource pack behavior
 
-**`RESPONSIVE`** draws with the vanilla menu background texture and the vanilla button sprites, so a resource pack that retextures those changes the card.
+**`RESPONSIVE`** draws the card body as a flat, translucent dark backing that resource packs do not change. Number badges and page buttons are drawn from the vanilla `widgets.png` texture and follow resource packs that retexture it. The selection frames and scrollbar are flat colours that resource packs do not change.
 
 **`MINIMAL`** uses flat primitives and is mostly independent of GUI textures. It still honors the active font, language, and text styling from resource packs.
 
@@ -140,7 +154,29 @@ spoken too, and each listening client sends its own request to an online backend
 interaction screen do not depend on this option: since 1.8.0 MCA's speech is given the sentence this
 mod delivered there, rather than whichever pooled line MCA resolved last.
 
----
+## `[expressions]` and `[signals]` (client) — 1.8.3
+
+What this client draws of villager gestures and attention signals. None of it changes what the server
+decides, and turning either off tells the server, which then stops sending it to this client.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `[expressions] villagerGestures` | `FOLLOW_MOTION` | `FOLLOW_MOTION` follows `[display] motionMode`: `FULL` plays gestures as authored, `REDUCED` (the default motion) plays a smaller version, `OFF` plays none. `ON` and `OFF` decide regardless of motion. `motionMode` itself is never changed by this |
+| `[signals] attentionBubbles` | `true` | Draw the bubbles over villagers who have something new for you. The conversation menu still marks the matching entry when this is off |
+| `[signals] bubbleDistance` | `12` | Blocks within which bubbles are drawn (4–32); they fade over the last two. Server interest distance and entity tracking limit it further |
+| `[signals] maxVisibleBubbles` | `8` | Most bubbles at once (0–16). The villager you look at or talk to comes first, then urgency, then distance |
+| `[signals] bubbleScale` | `1.0` | Size (0.5–2.0) |
+| `[signals] bubbleOpacity` | `1.0` | Opacity (0.2–1.0) |
+| `[signals] highContrast` | `false` | The white, heavy-outlined bubble frame |
+| `[signals] mutedCategories` | `[]` | Categories never drawn on this client: `warning`, `follow_up`, `romance`, `friendship`, `family`, `gratitude`, `concern`, `food`, `drink`, `rest`, `temperature`, `quest`, `work`, `news`, `general` |
+| `[signals] spokenLineBubbles` | `false` | Also show a villager's typed-chat line, briefly, in their bubble: up to three short wrapped lines (the rest ends in "…"), in place of their attention icon, which returns afterwards — never two bubbles over one villager. Only lines that already reached your chat (replies, greetings, farewells, public replies you overheard), and never options, heart changes or a private line the server did not send you; the full line stays in chat. Lines shown in the dialogue screen are not repeated, and a bubble is never narrated or spoken |
+| `[signals] spokenLineTicks` | `120` | How long a spoken-line bubble stays (40–400 client ticks); it fades out over the last 10 under `FULL` and `REDUCED` motion |
+
+The card's settings pane carries the everyday switches — villager gestures, attention bubbles, spoken lines in bubbles — and,
+while you are talking to a villager who is showing you a signal, *remind me later* (hides that signal
+for the server's snooze interval; it stays new), *hide this villager's signals* (until
+`/conversations attention clear-snooze`) and *hide signals like this* (adds the category to
+`mutedCategories`). All three are cosmetic and change nothing about the villager or the conversation.
 
 ## `[features]`
 
@@ -154,13 +190,6 @@ mod delivered there, rather than whichever pooled line MCA resolved last.
 | `enableCrime` | `true` | MCA: Crime integration is inert: the four `conversations_crime_*` conditions score 0, the `crime.*` context fields read UNAVAILABLE, witnesses write no memory and Crime's guard lines are not voiced. Only ever active when the `mcacrime` mod is installed (1.8.0). |
 | `enableWeatherLines` | `true` | weather-aware lines are off; the `conversations_weather` condition and the `world` feature flag score as disabled |
 | `enableBranching` | `true` | converted topics fall back to their 1.0.0 one-line result and return to the category, payout and all. Nothing is ever left as an empty page: each starter carries an explicit legacy fallback |
-
-Content and these options both name features through one closed registry, `FeatureId`. A
-`conversations_enabled`/`conversations_disabled` condition (or a direct
-`McaConversationsConfig.isFeatureEnabled(String)` call) that names an id `FeatureId` does not
-recognise — a typo, or a feature this build has since renamed — is treated as **disabled**, logged
-once at WARN, and never as enabled: content that names an unknown feature id is invalidated rather
-than switched on.
 
 ### `hubEntryMode` (default `ADDITIVE`)
 
@@ -186,6 +215,68 @@ reproduce the old behaviour exactly.
 
 Feature toggles act through the `conversations_enabled`/`conversations_disabled` dialogue conditions and
 server-side early-outs — content degrades to fallback lines rather than disappearing mid-tree.
+
+An id neither condition recognises does not count as enabled or as a working kill-switch: it resolves
+to no feature at all, so both `conversations_enabled` and `conversations_disabled` score 0 on it.
+Content that names a misspelled id is therefore invalidated rather than switched on, and the mistake
+is logged once at WARN naming the raw id (`FeatureId`, `McaConversationsConfig.warnUnknownFeature`;
+see DATAPACK.md for the full id list).
+
+## `[dynamic]` — living histories
+
+> `maxInitiativesPerVillagerPlayerDay`, `initiativeCooldownTicks` and `dynamicTopicSlots` live in the **server** file; the switches and `debugDirector` live in the **common** file.
+
+Every switch here has an off state that reproduces the static conversation exactly. The layer is
+additive: with `enabled = false` the complete hand-authored corpus is selected by the same static
+routers it always was, and
+nothing new is read, written or generated.
+
+| Option | Default | Effect |
+|---|---|---|
+| `enabled` | `true` | Master switch. Off means no scene is ever planned, every `conversations_scene` condition scores 0, and every dynamic route takes its sink. |
+| `identityEnabled` | `true` | Two interests, two values, a comfort, an aversion and three styles per villager, generated once from the world seed and their UUID and never rerolled. Off means no profile is generated or persisted and selection is identity-neutral. |
+| `episodesEnabled` | `true` | Villagers carry concrete situations between conversations with states that change. Off means only evergreen scenes are selected and no promise is ever created. |
+| `socialOpinionsEnabled` | `true` | Bounded, *caused* social knowledge: opinions of named neighbours and the observed roles they hold — coworker, mentor, customer, someone avoided. Never a resident-by-resident graph: an edge needs a family tie, shared work or an observed event. |
+| `villageCultureEnabled` | `true` | Shared village tokens residents can agree or disagree about. |
+| `maxInitiativesPerVillagerPlayerDay` | `1` | How often one villager may open a *decision page* unprompted, per player per day. A passing hello is not counted against it; an emergency and a genuine change in something you already know about are not rationed by it either, though both still wait out `initiativeCooldownTicks`. `0` disables villager initiative entirely. |
+| `initiativeCooldownTicks` | `300` | Real-time floor between two unprompted lines from the same villager to the same player, whatever the daily budget still allows (300 = 15 s). This is the backstop that stops a villager talking at somebody standing next to them; the daily budget is what keeps the day quiet. Range 20–24000. |
+| `dynamicTopicSlots` | `3` | Context-specific entries above the six fixed hub categories. `0` keeps the six fixed categories alone. |
+| `debugDirector` | `false` | Log why each scene was chosen. Verbose; for authoring. |
+
+## `[topics]`
+
+Server file. Which catalog topics a villager still offers a player.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `hideExhaustedTopics` | `true` | Hide a catalog topic from a villager's list once **this player** has discussed it with **this villager** to the end. "To the end" means the villager answered at least one real reply inside the topic and the player then left it through the dialogue — the leave answer, or an answer that returns to the category. Leaving on the opening page, closing the screen, walking away, disconnecting, or being brushed off by a guarded villager does not count. Tracked per player and per villager: other villagers still offer the topic, and other players still get it from this villager. Completion is always recorded, so switching this back on hides topics finished while it was off. Topics flagged `repeatable` in the conversation catalog (check-ins, news, rumours, what they noticed, weather, season, the day, shared history, work offers, standing and the Capitals and Townstead topics) are never hidden. When a category has nothing left the villager says so once and the page keeps its Back entry. The record lives in the progress ledger (`data/mcaconversations_progress.dat`), so it goes with the villager on death and follows `rpg.dispositionStaleDays` pruning like milestones do. |
+
+## `[history]`
+
+> `enabled` lives in the **common** file; every cap below it lives in the **server** file.
+
+| Option | Default | Effect |
+|---|---|---|
+| `enabled` | `true` | Persist episodes, threads, promises, claims and opinions to `data/mcaconversations_history.dat`. Off means nothing new is written and the existing arcs, milestones, affection budgets and disposition vectors are untouched. |
+| `episodeRetentionDays` | `32` | Days a resolved episode stays callable before it is compressed and pruned. |
+| `activeEpisodeCap` | `6` | Simultaneous live episodes per villager. Over the cap the least salient is *abandoned* — a state a scene can speak from — never silently deleted. |
+| `resolvedEpisodeCap` | `24` | Resolved episodes kept as remembered history. |
+| `openThreadCapPerPair` | `8` | Storage bound, not a menu size: only the highest-priority item in each category is ever offered. |
+| `commitmentCapPerPair` | `8` | An outstanding promise is never evicted to make room. |
+| `playerClaimCapPerPair` | `16` | Things the player has told one villager about themselves. |
+| `socialEdgeCapPerVillager` | `16` | Opinions one villager may hold about named neighbours, and separately the observed roles they may hold. |
+| `topicRecencyCapPerPair` | `32` | Entries per repetition-suppression level. |
+
+Every cap is clamped to a hard ceiling the store enforces whatever the file says, so a mis-set value
+can make the mod remember *less* but never make a save grow without bound. The configured and hard
+numbers are both printed in `reports/memory-schema.md`.
+
+## `[group]`
+
+| Option | Default | Effect |
+|---|---|---|
+| `enabled` | `false` | Allow a second and third villager to join with a contracted interjection. Off by default: group scenes are chat-only for now, and every interjection must answer the beat just spoken and rest on a footing its speaker actually has. Five shapes exist and nothing else is allowed — corroborate something public, differ about a preference, add a detail from the same trade, remember a family event differently, or say that a thing is not yours to tell. |
+| `maxSpeakers` | `3` | Hard cap including the lead villager. |
 
 ## `[gift]`
 
@@ -230,7 +321,7 @@ gates on them with a plain `{"memory": {"id": "mcaconversations.state.<name>"}}`
 
 Scan cost: one nearest village per online player per interval, deduplicated. Relationship detection reads
 loaded residents only; arrival/departure reads the village's stored residency set (load-independent) and
-diffs it against a persisted snapshot — both negligible on `/neoforge tps`.
+diffs it against a persisted snapshot — both negligible on `/forge tps`.
 
 **`gossipScanIntervalTicks` sets the period of all of this mod's maintenance (1.8.0).** Until 1.8.0
 the gossip scan, the three store prunes, the rumour sweep, the session sweep and the court poll all ran
@@ -257,6 +348,8 @@ costs per tick over the last minute (p50, p95, max) and how many items the bound
 
 ## `[rpg]`
 
+> The three `enable*` toggles and `debugRpg` live in the **common** file; the four `disposition*` numbers live in the **server** file.
+
 The 0.7.0+ RPG layer: an internal per-(villager, player) **disposition vector** (trust, respect,
 warmth, attraction, tension, familiarity) that gates and voices dialogue, and **dialogue checks**
 with crit/success/partial/rebuff outcomes. Hearts remain MCA's only visible relationship number —
@@ -275,6 +368,8 @@ off is exactly the 0.6.0 experience. See DATAPACK.md → *The disposition vector
 | `debugRpg` | `false` | | INFO-level logs for disposition reads/writes, check inputs, tier selection |
 
 ## `[conversation]`
+
+> Everything here except `debugBranching` lives in the **server** file.
 
 The branching-conversation economy. Hearts move on what you **say back** — never on asking,
 navigating, or leaving. Every conversation-sourced heart change passes through a guarded ledger:
@@ -329,14 +424,6 @@ The heartbeat cadence the lease is renewed on is an internal constant (20 ticks)
 setting: it is an implementation detail of the window, and the lease above is the number that
 decides anything.
 
-## `[topics]`
-
-Server file. Which catalog topics a villager still offers a player.
-
-| Key | Default | Meaning |
-|---|---|---|
-| `hideExhaustedTopics` | `true` | Hide a catalog topic from a villager's list once **this player** has discussed it with **this villager** to the end. "To the end" means the villager answered at least one real reply inside the topic and the player then left it through the dialogue — the leave answer, or an answer that returns to the category. Leaving on the opening page, closing the screen, walking away, disconnecting, or being brushed off by a guarded villager does not count. Tracked per player and per villager: other villagers still offer the topic, and other players still get it from this villager. Completion is always recorded, so switching this back on hides topics finished while it was off. Topics flagged `repeatable` in the conversation catalog (check-ins, news, rumours, what they noticed, weather, season, the day, shared history, work offers, standing and the Capitals and Townstead topics) are never hidden. When a category has nothing left the villager says so once and the page keeps its Back entry. The record lives in the progress ledger (`data/mcaconversations_progress.dat`), so it goes with the villager on death and follows `rpg.dispositionStaleDays` pruning like milestones do. |
-
 ## `[social]`
 
 > Server file. New in 1.8.0.
@@ -366,6 +453,8 @@ someone you are on bad terms with ×0.25, a hostile villager ×0.1.
 
 ## `[chat]`
 
+> `chatModeRadius`, `chatModeAddressedRadius`, `chatModeStickinessTicks`, `chatModeGreetChance` and `chatModeAttentionTicks` live in the **server** file — they decide whether a villager answers at all. The rest lives in the **common** file.
+
 Chat mode (since 0.8.0): talk to villagers by typing in the vanilla chat box; they answer in chat through
 the same dialogue engine as the GUI. **On by default.** Per-player opt-out: `/conversations chat off`.
 Ops can inspect matching live with `/conversations chat debug <message>`.
@@ -385,7 +474,7 @@ Ops can inspect matching live with `/conversations chat debug <message>`.
 | `chatModeCooldownTicks` | `40` | 0–1200 | per-player floor between processed messages (anti-spam) |
 | `chatModePublicReplies` | `true` | | villager replies are shown to other players within the addressed radius (everyone in range reads the same wording — the line's variant is chosen once, server-side) |
 | `chatModeShowHeartChanges` | `true` | | subtle `(+2 ♥)` feedback, once per exchange, speaker-only |
-| `chatModeMessageFormat` | `<%1$s> %2$s` | | chat line template (`%1$s` villager name, `%2$s` line) |
+| `chatModeMessageFormat` | `%1$s: %2$s` | | chat line template (`%1$s` villager name, `%2$s` line) |
 | `chatModeMuteTicks` | `6000` | 200–72000 | duration of a "stop talking" mute, per villager↔player pairing |
 | `chatModeInsultDetection` | `true` | | obvious insults get an in-character rebuke + ANNOYED (never censors) |
 | `chatModeLocalChat` | `false` | | **EXPERIMENTAL** — proximity/RP chat: opted-in players' chat becomes radius-local unsigned text and global chat effectively goes away for them (still logged to console). Default flipped to `false` in 0.8.1 — safe for solo/RP packs; on public servers understand the chat-signing and moderation implications first |
@@ -401,17 +490,32 @@ Townstead not installed, none of this does anything and nothing changes**: every
 condition scores `0`, every Townstead template variable falls back to its neutral wording, no
 Townstead class is ever loaded, and every existing seeded check resolves exactly as it does today.
 
-Supported Townstead range: `[0.7.5,0.9)`, gated on `0.7.6`. Conversations reads Townstead state and
-never writes it — needs, schedules, professions, skills, roots, genes, the calendar, buildings and
-village spirit all stay Townstead's to own. The three things Conversations does tell Townstead are a
-measured heart change, a typed-chat conversation opening and closing, and an authored, heart-neutral
-reaction.
+Supported Townstead range: `[0.7.5,0.9)`. Verified by binding probes against the published jars of
+`0.7.6` (legacy facade) and `0.8.0` (public API v1, with MCA `7.7.1-beta.5`, the build 0.8.0 pins);
+`0.7.5`, `0.7.7` and any `0.8.x` after `0.8.0` are admitted by the range but were not probed for this
+release. Conversations reads Townstead state and never writes it — needs, schedules, professions,
+skills, roots, genes, the calendar, buildings, village spirit, work orders, hangouts and the
+Switchboard all stay Townstead's to own. The things Conversations does tell Townstead are a measured
+heart change, a typed-chat conversation opening and closing, an authored, heart-neutral reaction and,
+on 0.8.0, a committed milestone (a kept promise, a reconciliation) as a Chronicle moment.
 
-**Everything below is live.** With Townstead installed, one startup log line names its version and
-how many of its fourteen capabilities bound, or lists the members that did not, and
-`/conversations compat townstead status` shows the same at any time (`probe`, `snapshot` and
-`explain` go deeper for operators). Townstead's own RPG dialogue screen gains numbered choices. What
-each switch governs is described in [`DATAPACK.md`](DATAPACK.md) under *Townstead*.
+**Two adapters, one per runtime.** A Townstead that publishes its versioned API (`api.v1`, 0.8.0 and
+later) is bound through that public API only; an older one through the 0.7.x facade adapter, as before.
+The startup log line names which, Townstead's version, the API revision, and how many of that adapter's
+capabilities bound (14 for the legacy facade, 26 for API v1), or lists the members that did not.
+`/conversations compat townstead status` shows the same at any time, plus the world's Switchboard, the
+event feed, dialogue ownership and Chronicle counters; `topics` explains why each *Life here* topic is or
+is not offered to the villager in front of you (`probe`, `snapshot` and `explain` go deeper for operators).
+
+**The world's Switchboard is respected.** On 0.8.0 a Townstead system a world switches off (careers,
+work, shifts, hangouts, reactions, roots, cultures, chronicles, politics, spirit, calendar…) turns off
+only what depends on it here — its topic, its context fields, its conditions — never the whole
+integration, and a change takes effect for the next choice without a restart. The switches below are
+combined with it: each feature runs only when both this file and the world allow it.
+
+Townstead's own RPG dialogue screen gains numbered choices: drawn by Townstead itself on 0.8.0 (at
+`numberedResponses`), and only selectable by number key when `numericResponseShortcuts` also allows it.
+What each switch governs is described in [`DATAPACK.md`](DATAPACK.md) under *Townstead*.
 
 | Option | Default | Range | Meaning |
 |---|---|---|---|
@@ -419,20 +523,72 @@ each switch governs is described in [`DATAPACK.md`](DATAPACK.md) under *Townstea
 | `contentEnabled` | `true` | | offer the *Life here* hub category and its eight topics (wellbeing, daily rhythm, work and mastery, age and life, roots, home and place, community, calendar), the Townstead-aware scenes in existing topics, and the `townstead.*` context fields |
 | `contextConditionsEnabled` | `true` | | let the `conversations_townstead*` dialogue conditions read Townstead state. Off, they score `0` and authored fallback branches fire instead |
 | `contextCheckFitEnabled` | `true` | | let an authored `townstead_fit` block colour a dialogue check. Off, the term is exactly `0` |
-| `reactionsEnabled` | `true` | | fire Townstead reactions on conversation outcomes. Every bundled reaction is heart-neutral. **Townstead can only play a reaction through Emotecraft**, so without that mod this degrades to no reaction rather than to an error |
+| `reactionsEnabled` | `true` | | fire Townstead reactions on conversation outcomes. Every bundled reaction is heart-neutral. **Townstead can only play a reaction through Emotecraft**, so without that mod this degrades to no reaction rather than to an error. Since 1.8.3 this governs explicit `conversations_townstead_react` directives and the `TOWNSTEAD_LEGACY` expression backend; this mod's own gestures follow it through `[expressions] outcomeExpressions` |
 | `emotionEffectsEnabled` | `true` | | supply Conversations emotion tags inside Townstead's RPG dialogue typewriter. Client side only; never leaks markup into chat mode, system chat, TTS or base MCA UI |
 | `scheduleRespectEnabled` | `true` | | let a villager's Townstead shift affect greetings, ambient replies, deep-topic availability and how firmly chat mode holds their attention. Off, a working villager is interrupted exactly as before |
 | `typedChatDialogueTrackingEnabled` | `true` | | tell Townstead when a typed-chat conversation opens and closes, so its `in_dialogue_with_player` and `dialogue_just_ended` tags are true for chat mode as well as the RPG screen |
 | `giftNeedObservationEnabled` | `true` | | after an accepted gift, re-read the villager's needs a tick later and only then let gratitude lines claim it helped. Conversations never fills a need itself |
 | `gossipEnabled` | `true` | | let the existing village gossip sweep also notice Townstead changes: need crises and recoveries, profession progress, newly learned skills, life-stage and birthday milestones, buildings appearing and disappearing, and village spirit shifting |
 | `customPersonalityProfilesEnabled` | `true` | | match a Townstead custom personality to its exact interiority profile before falling back to the MCA personality it is based on |
+| `workTopicsEnabled` | `true` | | Townstead 0.8.0+: let a villager talk about the worksite they run and its orders — what they are making, whether the work is paused. Only what Townstead's read-only work API establishes is said: never a progress count or a missing ingredient. Also needs the world's `careers` and `work` systems |
+| `hangoutContextEnabled` | `true` | | Townstead 0.8.0+: let a hangout visit (on the way, there, interrupted) shape what a villager says. Chat attention never stops a visiting villager or takes their seat whatever this switch says; that follows the world's `hangouts` system alone. Also needs the world's `hangouts` system |
+| `cultureTopicsEnabled` | `true` | | Townstead 0.8.0+: let the settlement's registered Townstead culture inform village-culture talk and the `townstead_cultures` token mapping. The settlement's culture, never a villager's upbringing. Also needs the world's `cultures` system |
+| `thermalDialogueEnabled` | `true` | | Townstead 0.8.0+: cold and heat check-ins from Townstead's own body-temperature band, for villagers whose temperature it simulates. Never claims a coat, fire, drink or building will help |
+| `chronicleImportsEnabled` | `true` | | Townstead 0.8.0+: let what a villager has heard (Townstead's belief-side known stories) colour a line. Wording only: never satisfies anything that decides rewards, quests or crime. Read in the background in small pages; dialogue never waits for the archive. Also needs the world's `chronicles` system |
+| `chroniclePublicationsEnabled` | `true` | | Townstead 0.8.0+: record a committed milestone — a kept promise, a repaired quarrel — as a Chronicle moment, at most once each, through the external templates this mod ships. Also needs the world's `chronicles` system |
 | `calendarSource` | `AUTO` | `AUTO`, `TOWNSTEAD`, `SERENE_SEASONS`, `BUILTIN` | which mod decides the narrative date and season. `AUTO` prefers Townstead when healthy, then Serene Seasons, then the built-in calendar. Exactly one source ever answers, so two installed calendars cannot contradict each other in one conversation |
 | `useLegacyHolidayFallbackWithTownstead` | `false` | | when Townstead owns the calendar and no `townstead_holidays` mapping matches today, fall back to the built-in fixed festival cycle. Off by default because that cycle is keyed to Conversations' own year length and would land on unrelated dates in a Townstead calendar |
 | `maxCheckFit` | `8` | 0–14 | hard clamp on the `townstead_fit` dialogue-check term, in points. Kept below the 15-point tier margin so Townstead state can colour a borderline exchange without deciding one |
 | `contextCacheTicks` | `20` | 1–100 | how long a Townstead context read is reused by the chat scans. Dialogue evaluation always caches for exactly one tick regardless, because MCA scores many candidate results for a single click |
 | `needCrisisCooldownDays` | `2` | 0–60 | days before the same villager can produce another need-crisis rumour |
 | `buildingRemovalConfirmScans` | `2` | 1–10 | how many consecutive sweeps must agree a known building is gone before that becomes news. Guards against a reload transient reading as a demolition |
-| `debug` | `false` | | log every Townstead reaction attempt (played or declined, with its tags) and every gift observation |
+| `debug` | `false` | | log every Townstead reaction attempt (played or declined, with its tags), every gift observation and every Chronicle publication |
+
+Persona protection and duplicate prevention have no switch: they are correctness, not options. A
+villager Townstead recognises as one of its authored Personas keeps its own screen, menus and stories,
+and Conversations offers it nothing generic by any route (see *Townstead* in `DATAPACK.md`).
+
+## `[expressions]` and `[attention]` (common) — 1.8.3
+
+Server-side decisions: whether villagers gesture and signal at all, and how often. Clients can draw less,
+never more.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `[expressions] enabled` | `true` | Master switch for villager gestures. Off sends no expression events; dialogue is unaffected |
+| `[expressions] backend` | `NATIVE` | `NATIVE`: this mod plays its own gestures (no Emotecraft needed); Townstead's own poses keep priority, and an explicit `conversations_townstead_react` is still delegated to Townstead when the moment is public. `TOWNSTEAD_LEGACY`: the pre-1.8.3 routing — derived reactions go to Townstead for public moments only (never `hurt`, whose bundled reaction is a crying clip), nothing plays natively. `NONE`: no gestures from either |
+| `[expressions] outcomeExpressions` | `FOLLOW_LEGACY_SWITCH` | Whether reply, greeting and farewell gestures play. `FOLLOW_LEGACY_SWITCH` plays them only while `[townstead] reactionsEnabled` is `true` — its default — so a server that switched the old reactions off is not switched back on under a new name. `ON` / `OFF` decide here |
+| `[expressions] intensity` | `RESTRAINED` | `EXPRESSIVE` lets the shipped rules choose the fuller variants for warm, outgoing personalities; reserved personalities stay restrained either way |
+| `[expressions] ambientExpressions` | `true` | Greetings, farewells, gift gratitude and attention invitations may gesture |
+| `[expressions] directedCooldownTicks` | `40` | Minimum ticks between two reply gestures from one villager |
+| `[expressions] ambientCooldownTicks` | `120` | Minimum ticks between two ambient gestures from one villager |
+| `[expressions] invitationCooldownTicks` | `600` | Minimum ticks between two invitations from one villager toward the same player |
+| `[expressions] ambientBudgetPerMinute` | `6` | Ambient gestures one player is shown per 1,200 ticks, across all villagers |
+| `[expressions] playerEmoteResponses` | `false` | Let one idle villager who knows a player answer an Emotecraft emote that player plays nearby — a wave back or a nod, a clap — through the `player_emote_observed` rules (`DATAPACK.md`). Needs Emotecraft on the server; only emotes a rule names by UUID are answered, never one recognised by its name, and never one another mod forced on the player. An ambient gesture (the cooldown and budget above); cosmetic only. Without `backend = NATIVE`, `enabled` and `ambientExpressions` nothing answers |
+| `[expressions] playerEmoteRadius` | `8` | Blocks (2–16) within which a villager may answer; it must also see the player |
+| `[expressions] playerEmoteCooldownTicks` | `100` | Minimum ticks (20–1200) between two of one player's emotes that villagers consider at all |
+| `[expressions] debug` | `false` | Log each started gesture |
+| `[attention] enabled` | `true` | Master switch for attention signals. Off computes and sends nothing, and clears every client's bubbles |
+| `[attention] interestDistance` | `16` | Blocks around each player within which villagers are considered (4–48). Never changes interaction reach |
+| `[attention] snoozeTicks` | `6000` | Length of *remind me later* (five minutes at 20 TPS). A signal rule may set its own |
+| `[attention] unresolvedReminders` | `false` | After a promise's or need's current line was heard, keep a quiet, non-new bubble while it is unresolved |
+| `[attention] invitations` | `true` | Let a villager with an eligible signal make one modest "over here" toward a nearby player looking their way, at most once per invitation cooldown |
+| `[attention] debug` | `false` | Log candidate decisions. `/conversations attention inspect` and `/conversations expressions status` show the counters either way |
+
+**Upgrading.** A world created before 1.8.3 starts with an empty attention ledger and tracks from that
+day: a thread, an arc stage or a promise that already existed is not new until it next changes, so an
+established village does not open with a bubble over every resident. Existing conversation saves are
+untouched; the ledger is its own file, `data/mcaconversations_attention.dat`.
+
+**Troubleshooting.** No gestures: check `/conversations expressions status` (backend, `outcome gestures
+on`, the counters' `suppressed_*` and `limited_*` reasons), then the client's `/conversations client
+diagnose` line `gestures:` (amplitude 0 means motion or the gesture switch is off). No bubbles: check
+`[attention] enabled`, the client's `attentionBubbles` and `mutedCategories`, and `/conversations
+attention inspect` while looking at the villager, which lists every candidate with its rule, whether it
+is new, and why its route is or is not available. Villagers never answer emotes: check
+`playerEmoteResponses`, then the `emotes` line of `/conversations expressions status`, which says whether
+Emotecraft's server emote event is bound (it is not without Emotecraft on the server) and counts the
+emotes it received; the counters' `emote_*` entries name the gate each one stopped at.
 
 ## `[capitals]`
 
@@ -464,4 +620,4 @@ Run `/conversations context capabilities` in game to see the live context fields
 
 An unanswered GUI page retains its response offer, context, and spent heart budget while it remains active. The chat inactivity timeout continues to apply to chat offers. Reopening the same active topic does not reset the per-conversation budget. Reconnecting starts a new transient session; durable daily and one-shot guards remain in saved data.
 
-Optional API build overrides (`mcaQuestsApiPath`, `mcaReputationApiPath`) are Gradle properties, not in-game configuration options. See [validation and production checks](docs/STABILIZATION-2026-09.md).
+Optional API build overrides (`mcaQuestsApiPath`, `mcaReputationApiPath`) are Gradle properties, not in-game configuration options. See [Compatibility and integrations](docs/COMPATIBILITY.md) and [PACK_AUTHORS.md](docs/PACK_AUTHORS.md).

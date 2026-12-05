@@ -1,0 +1,46 @@
+{
+  "version": 3,
+  "name": "Acknowledge",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A single nod: agreement and attentive listening.",
+  "uuid": "9465876b-c828-3749-8594-13aab725626c",
+  "emote": {
+    "beginTick": 3,
+    "endTick": 12,
+    "stopTick": 16,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 3,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 7,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 12.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 12,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      }
+    ]
+  }
+}

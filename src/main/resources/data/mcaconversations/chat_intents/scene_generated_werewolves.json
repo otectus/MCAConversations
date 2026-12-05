@@ -14,6 +14,7 @@
       "keywords": {
         "help": 1.8,
         "kind": 1.8,
+        "need": 0.8,
         "does": 0.8,
         "look": 0.8,
         "like": 0.8,
@@ -24,10 +25,10 @@
         "kind"
       ],
       "phrases": [
-        "what does the help look like",
+        "what kind of help do they need",
         "what does the help look like",
         "what kind of help do you give",
-        "como e essa ajuda"
+        "que tipo de ajuda e essa"
       ],
       "category": "topics"
     },
@@ -39,7 +40,10 @@
         "name": 1.8,
         "yours": 1.8,
         "yourself": 1.8,
-        "keep": 0.8
+        "keep": 0.8,
+        "their": 0.8,
+        "wont": 0.8,
+        "pry": 0.8
       },
       "requiresAny": [
         "name",
@@ -47,10 +51,10 @@
         "yourself"
       ],
       "phrases": [
-        "that name is yours to keep",
+        "keep their name i wont pry",
         "the name is yours to keep",
         "keep the name to yourself",
-        "esse nome e seu para guardar"
+        "guarde esse nome nao vou bisbilhotar"
       ],
       "category": "topics"
     },
@@ -63,6 +67,9 @@
         "achievement": 1.8,
         "years": 1.8,
         "two": 0.8,
+        "quiet": 0.8,
+        "means": 0.8,
+        "nailed": 0.8,
         "whole": 0.8,
         "point": 0.8,
         "stretch": 0.8
@@ -73,10 +80,10 @@
         "years"
       ],
       "phrases": [
-        "two uneventful years is the whole point",
+        "two quiet years means you nailed it",
         "two uneventful years is the whole point",
         "the uneventful stretch is the achievement",
-        "dois anos sem incidente sao o objetivo inteiro"
+        "dois anos sem susto ja provam tudo"
       ],
       "category": "topics"
     },
@@ -87,8 +94,7 @@
       "keywords": {
         "hardest": 1.8,
         "moon": 1.8,
-        "whats": 0.8,
-        "part": 0.8,
+        "hits": 0.8,
         "bad": 0.8
       },
       "requiresAny": [
@@ -96,7 +102,7 @@
         "moon"
       ],
       "phrases": [
-        "whats the hardest part of a bad moon",
+        "what hits hardest on a bad moon",
         "what is the hardest part of a bad moon",
         "hardest thing about those nights"
       ],
@@ -109,7 +115,12 @@
       "keywords": {
         "pressure": 1.8,
         "stand": 1.8,
-        "thats": 0.8,
+        "sounds": 1.8,
+        "like": 0.8,
+        "heavy": 0.8,
+        "weight": 0.8,
+        "carry": 0.8,
+        "alone": 0.8,
         "lot": 0.8,
         "under": 0.8,
         "great": 0.8,
@@ -117,13 +128,14 @@
       },
       "requiresAny": [
         "pressure",
-        "stand"
+        "stand",
+        "sounds"
       ],
       "phrases": [
-        "thats a lot of pressure to stand under",
+        "sounds like a heavy weight to carry alone",
         "that is a lot of pressure to stand under",
         "you are under a great deal of pressure",
-        "e muita pressao para suportar"
+        "e uma pressao pesada demais pra aguentar"
       ],
       "category": "topics"
     },
@@ -135,6 +147,7 @@
         "name": 1.8,
         "giving": 1.8,
         "why": 0.8,
+        "give": 0.8,
         "wrong": 0.8,
         "answer": 0.8,
         "actually": 0.8
@@ -144,10 +157,10 @@
         "giving"
       ],
       "phrases": [
-        "why is a name the wrong answer",
+        "why not just give them a name",
         "why is a name the wrong answer",
         "what would giving a name actually do",
-        "por que um nome e a resposta errada"
+        "por que nao dar logo um nome"
       ],
       "category": "topics"
     },
@@ -159,6 +172,11 @@
         "hold": 1.8,
         "refusing": 1.8,
         "reasonable": 1.8,
+        "get": 1.8,
+        "dont": 0.8,
+        "budge": 0.8,
+        "matter": 0.8,
+        "polite": 0.8,
         "however": 0.8,
         "ask": 0.8,
         "keep": 0.8,
@@ -167,13 +185,14 @@
       "requiresAny": [
         "hold",
         "refusing",
-        "reasonable"
+        "reasonable",
+        "get"
       ],
       "phrases": [
-        "hold to that however they ask",
+        "dont budge no matter how polite they get",
         "hold to that however they ask",
         "keep refusing however reasonable they sound",
-        "mantenha isso pecam como pedirem"
+        "nao cede nao pecam do jeito que for"
       ],
       "category": "topics"
     },
@@ -185,6 +204,9 @@
         "writing": 1.8,
         "written": 1.8,
         "outlasts": 1.8,
+        "putting": 0.8,
+        "ink": 0.8,
+        "all": 0.8,
         "down": 0.8,
         "page": 0.8,
         "outlast": 0.8
@@ -195,10 +217,10 @@
         "outlasts"
       ],
       "phrases": [
-        "writing it down outlasts you",
+        "putting it in ink outlasts us all",
         "writing it down outlasts you",
         "the written page will outlast you",
-        "escrever sobrevive a voce"
+        "no papel a regra dura mais"
       ],
       "category": "topics"
     },
@@ -210,11 +232,15 @@
         "supper": 1.8,
         "comparison": 1.8,
         "meeting": 1.8,
+        "cheaper": 1.8,
+        "tell": 0.8,
+        "its": 0.8,
+        "than": 0.8,
+        "harvest": 0.8,
+        "feast": 0.8,
         "say": 0.8,
         "costs": 0.8,
         "less": 0.8,
-        "than": 0.8,
-        "harvest": 0.8,
         "make": 0.8,
         "out": 0.8,
         "loud": 0.8
@@ -222,13 +248,14 @@
       "requiresAny": [
         "supper",
         "comparison",
-        "meeting"
+        "meeting",
+        "cheaper"
       ],
       "phrases": [
-        "say it costs less than the harvest supper",
+        "tell them its cheaper than the harvest feast",
         "say it costs less than the harvest supper",
         "make the comparison out loud at the meeting",
-        "diga que custa menos que a ceia da colheita"
+        "fala que sai mais barato que a ceia"
       ],
       "category": "topics"
     },
@@ -239,6 +266,7 @@
       "keywords": {
         "cost": 1.8,
         "much": 1.8,
+        "even": 0.8,
         "work": 0.8,
         "come": 0.8
       },
@@ -247,10 +275,10 @@
         "much"
       ],
       "phrases": [
-        "what would it cost to do",
+        "how much would it even cost",
         "what would it cost to do",
         "how much would the work come to",
-        "quanto custaria fazer"
+        "e quanto custaria pra fazer isso"
       ],
       "category": "topics"
     },
@@ -261,7 +289,6 @@
       "keywords": {
         "bars": 1.8,
         "shutters": 1.8,
-        "ill": 0.8,
         "bring": 0.8,
         "iron": 0.8,
         "let": 0.8,
@@ -272,10 +299,10 @@
         "shutters"
       ],
       "phrases": [
-        "ill bring you iron bars for the shutters",
+        "i can bring you iron bars for it",
         "i can bring you iron bars for the shutters",
         "let me fetch bars for that",
-        "vou trazer grades de ferro para as venezianas"
+        "posso te trazer umas barras de ferro"
       ],
       "category": "topics"
     },
@@ -286,6 +313,7 @@
       "keywords": {
         "sheet": 1.8,
         "else": 0.8,
+        "keep": 0.8,
         "does": 0.8,
         "rest": 0.8,
         "say": 0.8
@@ -294,10 +322,10 @@
         "sheet"
       ],
       "phrases": [
-        "what else is on that sheet",
+        "what else do you keep on that sheet",
         "what else is on that sheet",
         "what does the rest of the sheet say",
-        "o que mais tem nessa folha"
+        "o que mais tem anotado nessa folha"
       ],
       "category": "topics"
     }

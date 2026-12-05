@@ -24,8 +24,8 @@
     "coastline"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the sheet.",
-    "pt": "Vou deixar você voltar à folha."
+    "en": "I'll let you get back to your maps.",
+    "pt": "Vou deixar você voltar pros mapas."
   },
   "slot_lang": {
     "car_the_east_marsh": {
@@ -123,19 +123,19 @@
             "curiosity"
           ],
           "prompt": {
-            "en": "The survey.",
-            "pt": "O levantamento."
+            "en": "About that survey.",
+            "pt": "E aquele levantamento?"
           },
           "lines": {
             "en": [
-              "I have walked all of %2$s and I have %3$s, so it exists only in my head and my head is not a document.",
-              "%3$s. Four weeks of pacing %2$s is sitting in a notebook getting less trustworthy every day I do not draw it.",
-              "The measurements for %2$s are good. They are also fading, because %3$s, and a fading measurement is a rumour."
+              "My boots are still caked from pacing %2$s, and now I'm stuck with %3$s. Might as well have stayed home.",
+              "%3$s. Four weeks of field notes on %2$s are sitting in my pocket getting smudged by sweat.",
+              "I paced all of %2$s for nothing if I'm stuck with %3$s. Give it a week and half my notes turn to guesswork."
             ],
             "pt": [
-              "Percorri %2$s inteiro e tenho %3$s, então aquilo só existe na minha cabeça, e minha cabeça não é um documento.",
-              "%3$s. Quatro semanas caminhando %2$s estão num caderno ficando menos confiáveis a cada dia que eu não desenho.",
-              "As medidas de %2$s estão boas. Também estão sumindo, porque %3$s, e medida que some é boato."
+              "Minhas costas doem de tanto medir %2$s, e na hora de passar a limpo esbarro nisso: %3$s. Toda a caminhada fica só na cabeça.",
+              "%3$s. Quatro semanas de rascunho sobre %2$s estão no meu bolso, borrando com o suor.",
+              "Medir %2$s quase acabou com as minhas pernas, e agora travou tudo: %3$s. Mais uns dias e tudo vira chute."
             ]
           },
           "replies": [
@@ -148,8 +148,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Why does waiting make it worse?",
-                "pt": "Por que esperar piora?"
+                "en": "The notes can wait a bit, right?",
+                "pt": "As notas podem esperar um pouco, né?"
               },
               "phrases": [
                 "why does waiting make it worse",
@@ -158,7 +158,9 @@
               "requires_any": [
                 "waiting",
                 "delay",
-                "measurements"
+                "measurements",
+                "notes",
+                "wait"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -175,14 +177,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Because half of surveying is what you remember and only half is what you wrote. In a fortnight I will be guessing which bend came first.",
-                    "The notebook says two hundred paces. It does not say that I stopped for water in the middle, and by winter I will not remember that either.",
-                    "%2$s itself moves. Water shifts, paths close. A survey is only true on the day, and the day is getting further away."
+                    "Paper holds ink, not what my eyes saw. Wait ten days and I'll be squinting at my own squiggles wondering which fork went left.",
+                    "My scratchbook says ninety paces, not that I tripped in mud halfway or took a shortcut around brambles. Winter comes, that context is gone.",
+                    "Land doesn't sit still for lazy drafters. Streams cut new banks, and %2$s won't look the same next month."
                   ],
                   "pt": [
-                    "Porque metade do levantamento é o que você lembra e só metade é o que você escreveu. Em duas semanas vou estar chutando qual curva vinha primeiro.",
-                    "O caderno diz duzentos passos. Não diz que eu parei para beber água no meio, e até o inverno eu também não vou lembrar disso.",
-                    "%2$s em si se move. A água muda, trilhas fecham. Um levantamento só é verdade no dia, e o dia está ficando cada vez mais longe."
+                    "O caderno guarda risco, não o que eu vi na hora. Daqui a dez dias vou ficar olhando pro meu próprio rabisco sem saber qual bifurcação ia pra esquerda.",
+                    "Meu caderninho diz noventa passos, mas não diz que escorreguei na lama ou cortei caminho por causa de espinho. Quando esfriar, já esqueci.",
+                    "A terra não espera quem tem preguiça de desenhar. Água muda de curso, e %2$s já não vai estar igual mês que vem."
                   ]
                 }
               }
@@ -198,8 +200,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring you paper.",
-                "pt": "Vou te trazer papel."
+                "en": "I can fetch you good paper.",
+                "pt": "Posso te arrumar papel bom."
               },
               "phrases": [
                 "i can bring you paper",
@@ -234,14 +236,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then %2$s becomes a thing that exists outside me, which is the entire point of the trade.",
-                    "Bring it and I will draw for two days without speaking to anybody, and you should take that as thanks rather than rudeness.",
-                    "Yes. And I will put a note in the corner saying who made the sheet possible, because a map is a record of more than land."
+                    "Dry sheets? Then %2$s finally gets out of my head and onto a table where folks can actually use it.",
+                    "Drop it by the bench and don't take it personal if I barely look up for two days. Straight lines hate interruptions.",
+                    "Bring a decent stack and I'll owe you one. Might even tuck your name in the border if there's room left."
                   ],
                   "pt": [
-                    "Então %2$s vira uma coisa que existe fora de mim, que é o objetivo inteiro do ofício.",
-                    "Traga e eu desenho dois dias sem falar com ninguém, e você deve tomar isso como agradecimento, não como grosseria.",
-                    "Sim. E vou pôr uma nota no canto dizendo quem tornou a folha possível, porque um mapa é registro de mais coisas do que terra."
+                    "Folha seca mesmo? Então %2$s finalmente sai da minha cabeça e vai pra mesa, onde serve pra alguma coisa.",
+                    "Deixa na bancada e não liga se eu mal olhar na tua cara por dois dias. Traço reto odeia conversa fiada.",
+                    "Traz um maço firme que fico te devendo essa. Capaz até de eu pôr teu nome na borda, se sobrar espaço."
                   ]
                 }
               }
@@ -255,8 +257,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Sketch it rough on anything to hand.",
-                "pt": "Rascunhe em qualquer coisa que tiver."
+                "en": "Scratch it onto scrap wood for now.",
+                "pt": "Risca numa tábua qualquer por enquanto."
               },
               "phrases": [
                 "sketch it rough on anything to hand",
@@ -283,14 +285,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "On a board with charcoal, yes. It is not a map. It is a way of keeping the memory from rotting, and that is worth doing tonight.",
-                    "You are right and I have been precious about it. A bad record beats a perfect intention every single time.",
-                    "I resisted that for a week because I did not want to see my own work look shabby. Which is vanity dressed as standards."
+                    "Charcoal on a plank? Ugly as sin, won't sell for a copper, and keeps the numbers alive till morning. Fair point.",
+                    "Yeah, I've been stubborn about it. Better an ugly rough draft tonight than neat guesses next week.",
+                    "Held off all week because I hated seeing sloppy work on my own desk. Foolish pride, nothing more."
                   ],
                   "pt": [
-                    "Numa tábua com carvão, sim. Não é um mapa. É um jeito de impedir a memória de apodrecer, e vale a pena fazer hoje à noite.",
-                    "Você tem razão e eu andei preciosista. Um registro ruim vence uma intenção perfeita todas as vezes.",
-                    "Resisti a isso por uma semana porque não queria ver meu próprio trabalho parecendo pobre. O que é vaidade fantasiada de padrão."
+                    "Carvão numa tábua? Fica feio que dói, não vale um cobre, mas segura as medidas vivas até amanhã. Você tem razão.",
+                    "É, andei teimando à toa. Melhor um rascunho porco hoje à noite do que um mapa bonitinho e chutado semana que vem.",
+                    "Segurei a semana inteira só porque não queria ver trabalho mal-acabado na minha mesa. Puro orgulho besta."
                   ]
                 }
               }
@@ -308,19 +310,19 @@
             "region"
           ],
           "prompt": {
-            "en": "The survey, drawn.",
-            "pt": "O levantamento, desenhado."
+            "en": "Got that survey inked.",
+            "pt": "Passei o levantamento a limpo."
           },
           "lines": {
             "en": [
-              "%2$s is on paper. Two days of drawing and it came out closer to what I walked than I had dared expect.",
-              "It is finished, and I have marked the parts I am unsure of with a lighter hand, which almost nobody does and everybody should.",
-              "The sheet for %2$s is done. A carter has already used it and come back to argue about one bend, which is exactly what I wanted."
+              "My fingers are stained black to the knuckles, but %2$s is finally on paper. Came out truer to the dirt than I hoped.",
+              "Finished the whole sheet last night. Every shaky stretch got a faint line, because guessing in bold ink gets people lost.",
+              "Hung %2$s up to dry this morning. A wagon driver already squinted at it and picked a fight over one bend, which tells me it's useful."
             ],
             "pt": [
-              "%2$s está no papel. Dois dias desenhando e saiu mais perto do que eu percorri do que eu ousava esperar.",
-              "Está pronto, e marquei com traço mais leve as partes de que não tenho certeza, coisa que quase ninguém faz e todo mundo deveria.",
-              "A folha de %2$s está pronta. Um carroceiro já usou e voltou para discutir uma curva, que é exatamente o que eu queria."
+              "Tô com os dedos pretos de tinta até a junta, mas %2$s enfim foi pro papel. Ficou mais fiel ao chão do que eu esperava.",
+              "Fechei a folha ontem à noite. Todo trecho duvidoso ficou num traço bem clarinho, porque chutar com tinta forte faz gente se perder.",
+              "Pendurei %2$s pra secar hoje cedo. Um carroceiro já passou, franziu a testa e brigou comigo por causa de uma curva. Sinal de que presta."
             ]
           },
           "replies": [
@@ -333,8 +335,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Why draw the doubtful parts faintly?",
-                "pt": "Por que desenhar leve as partes duvidosas?"
+                "en": "Why keep the uncertain lines pale?",
+                "pt": "Por que deixar os trechos incertos clarinhos?"
               },
               "phrases": [
                 "why draw the doubtful parts faintly",
@@ -343,7 +345,8 @@
               "requires_any": [
                 "faintly",
                 "faint",
-                "doubtful"
+                "doubtful",
+                "uncertain"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -358,14 +361,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "So the person holding it knows which lines to trust. A map that looks equally certain everywhere is lying in the places it is wrong.",
-                    "Because somebody will one day walk into the marsh on my authority, and I want them to be able to see how much authority I actually had.",
-                    "It costs me nothing and it has saved two people a wet night. I would rather look uncertain on paper than confident and wrong."
+                    "So the poor soul reading it in the rain knows where to trust me and where to keep their eyes peeled. Thick ink everywhere is just a polite lie.",
+                    "If somebody steps knee-deep into bog because I drew a bold line, that's on my head. Faint ink tells them how thin my footing was.",
+                    "Costs me zero extra ink and already saved two travellers a miserable night. Rather look unsure on parchment than dead wrong in the dark."
                   ],
                   "pt": [
-                    "Para quem segura saber em quais linhas confiar. Um mapa que parece igualmente certo em tudo mente exatamente onde está errado.",
-                    "Porque um dia alguém vai entrar no pântano sob a minha autoridade, e quero que consiga ver quanta autoridade eu de fato tinha.",
-                    "Não me custa nada e já poupou uma noite molhada a duas pessoas. Prefiro parecer incerta no papel a parecer confiante e estar errada."
+                    "Pra quem abrir isso na chuva saber onde confiar em mim e onde redobrar o cuidado. Traço grosso em tudo é mentira educada.",
+                    "Se alguém atolar até o joelho por causa de uma linha firme minha, a culpa é minha. O risco fraco avisa até onde eu pisei firme.",
+                    "Não gasta nada de tinta a mais e já poupou dois viajantes de passar noite ruim. Prefiro parecer sem certeza no papel do que errar feio."
                   ]
                 }
               }
@@ -406,19 +409,19 @@
             "precision"
           ],
           "prompt": {
-            "en": "The map you sold.",
-            "pt": "O mapa que você vendeu."
+            "en": "Trouble with a sold map.",
+            "pt": "Problema num mapa vendido."
           },
           "lines": {
             "en": [
-              "There is %2$s on a sheet I sold to four people, and I did not find out until one of them came back cross.",
-              "%2$s. My sheet says otherwise, in ink, in my hand, and there are four of those sheets out in the world.",
-              "I have been wrong before and corrected it quietly. This one is %2$s, which is the sort of wrong that gets somebody soaked or worse."
+              "Sold four copies of my local sheet before finding out about %2$s. First buyer marched back in soaked and furious.",
+              "%2$s. My ink shows clear passage right there, signed with my own mark, and four people are walking around with those sheets.",
+              "Overlooking %2$s isn't a harmless slip. That leaves a buyer stranded out past dark."
             ],
             "pt": [
-              "Tem %2$s numa folha que vendi para quatro pessoas, e eu só descobri quando uma delas voltou irritada.",
-              "%2$s. Minha folha diz outra coisa, a tinta, da minha mão, e existem quatro dessas folhas por aí.",
-              "Já errei antes e corrigi em silêncio. Este erro é %2$s, do tipo que deixa alguém encharcado ou pior."
+              "Vendi quatro cópias do mapa daqui antes de saber de %2$s. O primeiro comprador voltou ensopado e bufando.",
+              "%2$s. Minha folha mostra passagem livre bem ali, com a minha marca no canto, e tem quatro dessas rodando por aí.",
+              "Já cometi errinho bobo antes e arrumei quieto. Ignorar %2$s já é outra história, deixa gente perdida longe de casa."
             ]
           },
           "replies": [
@@ -431,8 +434,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Go and correct all four sheets.",
-                "pt": "Vá corrigir as quatro folhas."
+                "en": "Track down all four and fix them.",
+                "pt": "Vai atrás das quatro e corrige."
               },
               "phrases": [
                 "go and correct all four sheets",
@@ -441,7 +444,8 @@
               "requires_any": [
                 "correct",
                 "sheets",
-                "amend"
+                "amend",
+                "track"
               ],
               "disposition": {
                 "respect": 4,
@@ -466,14 +470,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "All four. I know where three of them are and the fourth went downriver, so I will be writing a letter I do not want to write.",
-                    "Yes. And I will do it before I fix the master sheet, because the master sheet is for me and the four are for people who are walking.",
-                    "That is the answer. It is also four separate conversations in which I say I was wrong, and I am dreading the second one particularly."
+                    "Every last one. Three are in the parish, and the fourth went downriver with a peddler, so I owe somebody an ugly letter tonight.",
+                    "Yeah, and before I touch my master copy. My bench sheet can wait; the folks actually walking those trails can't.",
+                    "Means four separate doorsteps where I swallow my pride and admit I botched it. Not looking forward to the second house at all."
                   ],
                   "pt": [
-                    "Todas as quatro. Sei onde estão três, e a quarta foi rio abaixo, então vou escrever uma carta que não quero escrever.",
-                    "Sim. E vou fazer isso antes de corrigir a folha-mestra, porque a folha-mestra é para mim e as quatro são para gente que está caminhando.",
-                    "É a resposta. Também são quatro conversas separadas em que eu digo que errei, e estou temendo a segunda em especial."
+                    "Todas elas. Três estão aqui pela vila, e a quarta desceu o rio com um mascate, então hoje à noite tem carta difícil pra escrever.",
+                    "Vou sim, e antes mesmo de mexer na matriz. Minha folha da mesa pode esperar, quem está botando o pé na estrada não pode.",
+                    "São quatro portas onde vou ter que engolir o orgulho e dizer que errei feio. A segunda casa já tá me dando dor de estômago."
                   ]
                 }
               }
@@ -487,8 +491,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How did the error get in?",
-                "pt": "Como o erro entrou?"
+                "en": "How'd you miss that in the first place?",
+                "pt": "Como você deixou isso passar?"
               },
               "phrases": [
                 "how did the error get in",
@@ -496,7 +500,8 @@
               ],
               "requires_any": [
                 "error",
-                "mistake"
+                "mistake",
+                "first"
               ],
               "disposition": {
                 "familiarity": 2
@@ -509,14 +514,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "I took somebody's word for it. He was confident and it was raining and I did not want to walk another two miles. That is the whole story.",
-                    "I drew it from an older sheet without checking, which is how every wrong map in history has been made.",
-                    "It was true when I drew it. That is the honest defence and it is not much of one, because I have not been back in three years."
+                    "Took a woodcutter's word for it. He sounded sure, drizzle was soaking my collar, and I skipped the extra two-mile walk.",
+                    "Copied it straight off an old yellowed sheet without checking the ground. Half the bad maps in history start with laziness like that.",
+                    "Used to be right when I first sketched it. Thin excuse, though, seeing as I haven't set foot out there in three years."
                   ],
                   "pt": [
-                    "Aceitei a palavra de alguém. Ele estava confiante, chovia, e eu não queria andar mais três quilômetros. É a história inteira.",
-                    "Desenhei a partir de uma folha antiga sem conferir, que é como todo mapa errado da história foi feito.",
-                    "Era verdade quando desenhei. É a defesa honesta e não é grande coisa, porque faz três anos que eu não volto lá."
+                    "Fui na conversa de um lenhador. Ele falou cheio de certeza, a garoa tava me molhando inteiro, e eu cortei caminho em vez de andar mais.",
+                    "Copiei direto de uma folha velha sem conferir no chão. Metade dos mapas errados do mundo começa exatamente nessa preguiça.",
+                    "Era verdade na época em que risquei. Desculpa esfarrapada, já que faz três anos que nem passo perto de lá."
                   ]
                 }
               }
@@ -530,19 +535,19 @@
             "acknowledge"
           ],
           "prompt": {
-            "en": "Those four sheets.",
-            "pt": "Aquelas quatro folhas."
+            "en": "All four sheets fixed.",
+            "pt": "As quatro folhas corrigidas."
           },
           "lines": {
             "en": [
-              "All four are corrected. The fourth took a letter and six weeks and a reply that was kinder than I deserved.",
-              "Done. Two of them thanked me. One had already found out the hard way and was gracious about it, which I am still thinking about.",
-              "Corrected, and I have started dating every sheet, so that the next person knows how old my confidence is."
+              "Fixed all four. That fourth one took six weeks of letters and came back with a reply far kinder than I earned.",
+              "Sorted at last. Two buyers thanked me, and one had already gotten mud to the knees and still shook my hand.",
+              "Every sheet's amended, and now I stamp the month and year on every margin. People deserve to know how stale my ink is."
             ],
             "pt": [
-              "As quatro foram corrigidas. A quarta levou uma carta, seis semanas e uma resposta mais gentil do que eu merecia.",
-              "Feito. Duas pessoas me agradeceram. Uma já tinha descoberto do jeito difícil e foi generosa, e eu ainda penso nisso.",
-              "Corrigidas, e passei a datar todas as folhas, para que a próxima pessoa saiba a idade da minha confiança."
+              "Corrigi as quatro. A última levou seis semanas de ida e volta por carta, com uma resposta bem mais educada do que eu merecia.",
+              "Tudo resolvido. Dois compradores agradeceram, e um que já tinha atolado até o joelho ainda apertou minha mão sem rancor.",
+              "Folhas acertadas, e agora coloco mês e ano na margem de tudo. Quem compra merece saber quão velha está a minha tinta."
             ]
           },
           "replies": [
@@ -555,8 +560,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Dating them is a good habit.",
-                "pt": "Datá-las é um bom hábito."
+                "en": "Stamping dates on them makes sense.",
+                "pt": "Botar a data faz todo sentido."
               },
               "phrases": [
                 "dating them is a good habit",
@@ -564,7 +569,8 @@
               ],
               "requires_any": [
                 "dating",
-                "date"
+                "date",
+                "stamping"
               ],
               "disposition": {
                 "respect": 3,
@@ -579,14 +585,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It cost one embarrassing autumn to learn and it will save every year after this one, which is a fair exchange.",
-                    "Thank you. Nobody taught it to me. I suspect every cartographer invents it separately, after their own bad sheet.",
-                    "It also admits that a map has an age, which some of my customers find unsettling and all of them need to know."
+                    "Took one humiliating autumn to figure out, and it'll save me headaches every year after. Cheap lesson, all things considered.",
+                    "Appreciate that. Nobody in the guild taught me, though I bet every mapmaker invents it right after their first big blunder.",
+                    "Makes buyers nervous when they see a map grows old like bread, but they need the truth more than comfort."
                   ],
                   "pt": [
-                    "Custou um outono constrangedor para aprender e vai poupar todos os anos daqui em diante, o que é uma troca justa.",
-                    "Obrigada. Ninguém me ensinou. Desconfio que todo cartógrafo inventa isso sozinho, depois da própria folha ruim.",
-                    "Também admite que um mapa tem idade, o que incomoda alguns clientes e todos precisam saber."
+                    "Custou um outono passando vergonha pra aprender, mas vai me poupar dor de cabeça todo ano daqui pra frente. Saiu barato.",
+                    "Valeu. Ninguém me ensinou isso, mas aposto que todo cartógrafo inventa sozinho logo depois da primeira mancada.",
+                    "Deixa alguns clientes meio desconfiados ver que mapa envelhece feito pão, só que precisam da verdade mais do que de conforto."
                   ]
                 }
               }
@@ -627,19 +633,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The account.",
-            "pt": "O relato."
+            "en": "Word of a new lake.",
+            "pt": "Conversa de um lago."
           },
           "lines": {
             "en": [
-              "%2$s described a lake three days east and I cannot check it, and a lake is a large thing to take on trust.",
-              "I have %2$s telling me about country I have never walked. Half of what travellers say is true and I cannot tell which half.",
-              "%2$s gave me distances that are too round. Two days, four days, a week. Nobody walks in round numbers."
+              "Had %2$s come in swearing there's a whole lake three days east. Can't walk out to check, and a lake isn't some puddle you ink on a whim.",
+              "Listening to %2$s describe country I've never set eyes on makes my head hurt. Half of travellers' tales are solid gold and half are pure wind.",
+              "Got distances from %2$s that came out way too clean. Three days, five days. Real walking never adds up that neat."
             ],
             "pt": [
-              "%2$s descreveu um lago a três dias a leste e eu não consigo conferir, e um lago é coisa grande para se aceitar de boa-fé.",
-              "Tenho %2$s me contando de uma região que eu nunca percorri. Metade do que viajantes dizem é verdade e eu não sei qual metade.",
-              "%2$s me deu distâncias redondas demais. Dois dias, quatro dias, uma semana. Ninguém caminha em números redondos."
+              "Apareceu %2$s jurando que tem um lago inteiro a três dias daqui pra leste. Não dá pra ir lá conferir, e lago não é poça pra riscar no chute.",
+              "Ouvir %2$s falar de uma região onde nunca pisei dá nó na cabeça. Metade do que contam na estrada presta, e a outra metade é vento.",
+              "Ouvi umas distâncias de %2$s que vieram redondas demais. Três dias, cinco dias. Pé cansado nunca conta viagem assim tão certinha."
             ]
           },
           "replies": [
@@ -652,8 +658,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How do you judge an account?",
-                "pt": "Como você julga um relato?"
+                "en": "How do you tell truth from tall tales?",
+                "pt": "Como você separa verdade de história inventada?"
               },
               "phrases": [
                 "how do you judge an account",
@@ -662,7 +668,8 @@
               "requires_any": [
                 "judge",
                 "believable",
-                "account"
+                "account",
+                "truth"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -676,14 +683,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "I ask about the boring parts. Where did you sleep, what did you eat, was there wood. Liars have scenery and no supper.",
-                    "I ask twice, a week apart. A walked road comes back the same and an invented one improves.",
-                    "The best sign is somebody saying they do not know. A traveller who admits one gap is worth four who are certain about everything."
+                    "Ask about the dull bits. Where'd you sleep, and what'd you eat. Liars bring big scenery and forget supper.",
+                    "Wait a week and ask again. An honest trail stays the same shape; a made-up one grows steeper and prettier every telling.",
+                    "Best proof is hearing someone admit they didn't look. One traveller who owns a blind spot beats four who claim they saw every ditch."
                   ],
                   "pt": [
-                    "Pergunto sobre as partes chatas. Onde dormiu, o que comeu, se havia lenha. Mentiroso tem paisagem e não tem janta.",
-                    "Pergunto duas vezes, com uma semana de intervalo. Uma estrada percorrida volta igual e uma inventada melhora.",
-                    "O melhor sinal é alguém dizer que não sabe. Um viajante que admite uma lacuna vale por quatro que têm certeza de tudo."
+                    "Pergunto das coisas sem graça. Onde dormiu e o que comeu. Mentiroso capricha na paisagem e esquece a janta.",
+                    "Espero uma semana e pergunto de novo. Estrada de verdade continua igual, já a inventada fica maior e mais bonita a cada vez.",
+                    "O melhor sinal é alguém falar que não viu direito. Um viajante que assume uma falha vale por quatro que juram ter visto cada vala."
                   ]
                 }
               }
@@ -697,8 +704,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Draw it, but mark it as hearsay.",
-                "pt": "Desenhe, mas marque como relato."
+                "en": "Ink it lightly and note it's secondhand.",
+                "pt": "Risca leve e anota que foi de ouvido."
               },
               "phrases": [
                 "draw it but mark it as hearsay",
@@ -707,7 +714,8 @@
               "requires_any": [
                 "hearsay",
                 "reported",
-                "record"
+                "record",
+                "secondhand"
               ],
               "disposition": {
                 "respect": 3
@@ -725,14 +733,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "In a dotted hand, with the teller's name in the margin. Then it is evidence rather than a claim, and the next surveyor can settle it.",
-                    "Yes. Leaving it blank is its own kind of lie, because a blank says nothing is there and I have been told something is.",
-                    "That is what I will do, and I will feel uneasy every time I look at that corner of the sheet, which is probably correct."
+                    "Dotted line, plus the teller's name tucked in the margin. Makes it a lead instead of a promise, till somebody actually walks it.",
+                    "Suppose leaving empty parchment lies too, in its own way. Blank space says there's nothing out there when somebody swears there is.",
+                    "That's what I'll do, even if that corner of the sheet gives me an itch every time I unroll it."
                   ],
                   "pt": [
-                    "Em traço pontilhado, com o nome de quem contou na margem. Aí vira prova em vez de alegação, e o próximo topógrafo resolve.",
-                    "Sim. Deixar em branco é um tipo de mentira, porque branco diz que não há nada ali, e me disseram que há.",
-                    "É o que vou fazer, e vou me sentir desconfortável toda vez que olhar aquele canto da folha, o que provavelmente é o certo."
+                    "Linha pontilhada e o nome de quem contou na margem. Assim fica como pista, não promessa, até alguém botar o pé lá.",
+                    "É, deixar o papel branco também engana do seu jeito. Espaço vazio diz que não tem nada lá quando alguém jura que tem.",
+                    "Vou fazer isso mesmo, embora aquele canto da folha vá me dar coceira toda vez que eu desenrolar."
                   ]
                 }
               }
@@ -749,19 +757,19 @@
             "teller"
           ],
           "prompt": {
-            "en": "That lake.",
-            "pt": "Aquele lago."
+            "en": "About that eastern lake.",
+            "pt": "Sobre aquele lago."
           },
           "lines": {
             "en": [
-              "Somebody else came through and described the same lake, from the other side, without knowing about %2$s.",
-              "Two accounts that agree and have never met. It is on the sheet in a firmer hand now, and I have kept both names.",
-              "%2$s was telling the truth. I would like to say I never doubted it. I did doubt it, properly, and that is why the mark can be firm now."
+              "Another stranger rolled into town talking about that exact lake from the far bank, never having met %2$s.",
+              "Two separate stories lining up with zero contact between them. Went over the dotted mark in solid black this morning and kept both names.",
+              "Turns out %2$s wasn't spinning yarn after all. Glad I waited to be sure before pressing down with the pen."
             ],
             "pt": [
-              "Outra pessoa passou por aqui e descreveu o mesmo lago, do outro lado, sem saber de %2$s.",
-              "Dois relatos que concordam e nunca se encontraram. Está na folha com traço mais firme agora, e guardei os dois nomes.",
-              "%2$s estava dizendo a verdade. Eu gostaria de dizer que nunca duvidei. Duvidei, com razão, e é por isso que a marca pode ser firme agora."
+              "Outro viajante apareceu contando do mesmo lago pelo outro lado da margem, sem nunca ter cruzado com %2$s.",
+              "Duas histórias batendo certinho de gente que nunca se viu. Passei tinta firme por cima do pontilhado hoje cedo e deixei os dois nomes lá.",
+              "No fim, %2$s não estava inventando moda. Ainda bem que segurei a mão antes de firmar a pena."
             ]
           },
           "replies": [
@@ -774,8 +782,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Two independent accounts is proper work.",
-                "pt": "Dois relatos independentes é trabalho sério."
+                "en": "Waiting for a second witness paid off.",
+                "pt": "Esperar uma segunda palavra valeu a pena."
               },
               "phrases": [
                 "two independent accounts is proper work",
@@ -799,14 +807,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It is the only method I have. I cannot walk everywhere, so I have to be good at deciding whom to believe.",
-                    "Thank you. It took eleven months of leaving a corner of the sheet unfinished, and I was asked about it four times.",
-                    "And if the second account had contradicted the first, I would have drawn nothing and been right to. That is the part people find frustrating."
+                    "Only way I know how to work. Can't walk every ridge myself, so I've got to be stingy with my trust.",
+                    "Thanks. Left that corner blank for eleven whole months, and had folks nagging me about it four different times.",
+                    "Had the second story clashed with the first, I'd have scrapped the mark altogether. Drives buyers crazy, but ink stays honest."
                   ],
                   "pt": [
-                    "É o único método que tenho. Não posso caminhar por toda parte, então preciso ser boa em decidir em quem acreditar.",
-                    "Obrigada. Custou onze meses com um canto da folha inacabado, e me perguntaram sobre ele quatro vezes.",
-                    "E se o segundo relato tivesse contradito o primeiro, eu não teria desenhado nada, e estaria certa. É a parte que as pessoas acham irritante."
+                    "É o único jeito que sei trabalhar. Não dá pra bater perna em cada morro por conta própria, então economizo confiança.",
+                    "Valeu. Aquele canto ficou vazio onze meses inteiros, e ainda tive que aguentar gente me cobrando quatro vezes.",
+                    "Se o segundo relato tivesse batido de frente com o primeiro, eu não riscava nada. Irrita quem compra, mas a tinta segue honesta."
                   ]
                 }
               }
@@ -818,17 +826,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Was there more?",
-      "pt": "Tinha mais?"
+      "en": "Need something else?",
+      "pt": "Precisa de mais alguma coisa?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of drawing a coast?",
-        "pt": "Qual é a parte mais difícil de desenhar uma costa?"
+        "en": "What gives you trouble drawing coastlines?",
+        "pt": "O que mais dá trabalho desenhando litoral?"
       },
       "requires_any": [
         "hardest",
-        "coast"
+        "coast",
+        "coastlines"
       ],
       "phrases": [
         "what is the hardest part of drawing a coast",
@@ -836,8 +845,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the sheet.",
-      "pt": "Vou deixar você com a folha."
+      "en": "Carry on with your ink then.",
+      "pt": "Pode seguir aí com a tinta."
     }
   }
 }

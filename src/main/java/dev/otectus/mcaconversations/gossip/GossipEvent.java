@@ -29,6 +29,18 @@ public record GossipEvent(UUID id, GossipEventType type, int villageId, long cre
                           UUID aUuid, String aName, Optional<UUID> bUuid, String bName,
                           Map<String, String> attributes) {
 
+    /**
+     * The dimension the event's village is in. MCA allocates village ids per dimension, so an event
+     * that names its dimension is told only in that dimension's village of that id. Events recorded
+     * before 1.8.2 carry none and keep matching their village id anywhere, as they always did.
+     */
+    public static final String ATTR_DIMENSION = "dim";
+    /**
+     * Where an imported or event-driven item came from (for example a Townstead transition key), so the
+     * same origin is never recorded twice, across restarts included.
+     */
+    public static final String ATTR_ORIGIN = "origin";
+
     /** At most this many attributes, keys of this shape, values this long: a save never grows unbounded. */
     public static final int MAX_ATTRIBUTES = 8;
     public static final int MAX_ATTRIBUTE_LENGTH = 128;
@@ -51,6 +63,27 @@ public record GossipEvent(UUID id, GossipEventType type, int villageId, long cre
 
     public Optional<String> attribute(String key) {
         return Optional.ofNullable(attributes.get(key));
+    }
+
+    /** The village's dimension id, or empty for an event recorded before dimensions were kept. */
+    public String dimension() {
+        return attributes.getOrDefault(ATTR_DIMENSION, "");
+    }
+
+    /** True unless both events name a dimension and the names differ. */
+    public boolean sameDimension(String other) {
+        String mine = dimension();
+        return mine.isEmpty() || other == null || other.isEmpty() || mine.equals(other);
+    }
+
+    /** This event with its village's dimension recorded. */
+    public GossipEvent inDimension(String dimension) {
+        if (dimension == null || dimension.isEmpty()) {
+            return this;
+        }
+        Map<String, String> attrs = new java.util.HashMap<>(attributes);
+        attrs.put(ATTR_DIMENSION, dimension);
+        return new GossipEvent(id, type, villageId, created, aUuid, aName, bUuid, bName, attrs);
     }
 
     public CompoundTag toNbt() {

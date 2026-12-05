@@ -1,0 +1,75 @@
+{
+  "version": 3,
+  "name": "Reassure",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A calm open hand and a nod, for a supportive line actually offered.",
+  "uuid": "15acd7fe-6e7f-3aec-a796-455a36e340d2",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 26,
+    "stopTick": 31,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -40.0,
+          "yaw": -8.0,
+          "roll": 8.0
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 10.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -55.0,
+          "yaw": -12.0,
+          "roll": 10.0
+        }
+      },
+      {
+        "tick": 16,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 2.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -55.0,
+          "yaw": -12.0,
+          "roll": 10.0
+        }
+      },
+      {
+        "tick": 26,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -42.0,
+          "yaw": -8.0,
+          "roll": 8.0
+        }
+      }
+    ]
+  }
+}

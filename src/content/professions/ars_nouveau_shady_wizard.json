@@ -27,8 +27,8 @@
     "doubt"
   ],
   "leave_label": {
-    "en": "I'll let you get back to your workings.",
-    "pt": "Vou deixar você voltar aos seus trabalhos."
+    "en": "I'll let you get back to it.",
+    "pt": "Vou te deixar voltar ao trabalho."
   },
   "slot_lang": {
     "wiz_a_binding": {
@@ -122,19 +122,19 @@
             "curiosity"
           ],
           "prompt": {
-            "en": "The shed.",
-            "pt": "O galpão."
+            "en": "Trouble in the shed.",
+            "pt": "Problema no galpão."
           },
           "lines": {
             "en": [
-              "%2$s went wrong on Tuesday and left me %3$s, and I have stopped work until I understand why.",
-              "%3$s. That is what %2$s did instead of what it was supposed to do, and the gap between those two is the entire problem.",
-              "I have written down everything I did before %2$s, in order, twice, and the two lists do not quite agree."
+              "Tried %2$s on Tuesday, ended up with %3$s. Everything's on hold till I figure out why.",
+              "Supposed to be %2$s, got %3$s instead. Somewhere in between, something slipped.",
+              "Wrote down every step I took for %2$s, twice over. The two lists still don't match."
             ],
             "pt": [
-              "%2$s deu errado na terça e me deixou %3$s, e eu parei o trabalho até entender por quê.",
-              "%3$s. Foi isso que %2$s fez em vez do que deveria, e a distância entre as duas coisas é o problema inteiro.",
-              "Anotei tudo o que fiz antes de %2$s, em ordem, duas vezes, e as duas listas não batem exatamente."
+              "Tentei fazer %2$s na terça e só arrumei %3$s. Parei tudo até descobrir o motivo.",
+              "Era pra sair %2$s, mas ganhei %3$s de brinde. Alguma coisa desandou no meio.",
+              "Anotei cada passo antes de %2$s, duas vezes seguidas. As duas listas ainda não batem."
             ]
           },
           "replies": [
@@ -147,8 +147,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Why stop instead of trying again?",
-                "pt": "Por que parar em vez de tentar de novo?"
+                "en": "Why stop instead of running it again?",
+                "pt": "Por que não tenta de novo logo?"
               },
               "phrases": [
                 "why halt instead of trying again",
@@ -174,14 +174,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Because a working I do not understand is one I cannot repeat and cannot avoid, and both halves of that are dangerous.",
-                    "Trying again is how a small surprise becomes a large one. I have watched a man in the next valley do exactly that.",
-                    "%2$s is not urgent. Nothing I do is urgent. That is the one advantage of an unregulated trade and I intend to use it."
+                    "If I can't tell why it broke, I can't keep it from happening worse next time.",
+                    "Guessing and retrying is how a small scorch turns into a missing roof. Saw a guy two valleys over learn that hard.",
+                    "Nobody's dying waiting on %2$s. No guild breathing down my neck, so I'm taking my time."
                   ],
                   "pt": [
-                    "Porque um trabalho que eu não entendo é um que eu não sei repetir nem evitar, e as duas metades disso são perigosas.",
-                    "Tentar de novo é como uma surpresa pequena vira uma grande. Já vi um homem no vale vizinho fazer exatamente isso.",
-                    "%2$s não é urgente. Nada do que eu faço é urgente. É a única vantagem de um ofício sem regras e eu pretendo usá-la."
+                    "Se eu não sei por que deu errado, também não sei evitar que piore da próxima vez.",
+                    "Ir tentando no chute é como um chamuscado vira um telhado arrancado. Vi um sujeito dois vales pra lá aprender isso feio.",
+                    "Ninguém vai morrer esperando %2$s. Não tem guilda nenhuma no meu pé, então vou no meu tempo."
                   ]
                 }
               }
@@ -197,8 +197,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring you lapis for the work.",
-                "pt": "Vou trazer lápis-lazúli para o trabalho."
+                "en": "I can bring you lapis for more tests.",
+                "pt": "Posso te trazer lápis-lazúli pros testes."
               },
               "phrases": [
                 "i can bring you lapis",
@@ -230,14 +230,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then I can run it four times at a quarter strength and find out which step is the liar.",
-                    "Four small tests instead of one large one. That is what the material buys, and it is the difference between method and gambling.",
-                    "Yes. And you may watch, from the doorway, with the door open, which is how I would want to watch somebody else."
+                    "Good. With that, I can run it four times at quarter strength and catch which step's lying.",
+                    "Four small runs beat one big mess. Proper stock is what keeps this from turning into guesswork.",
+                    "Deal. You can watch from the doorway too, door wide open, just how I'd want it if someone else held the wand."
                   ],
                   "pt": [
-                    "Então eu posso rodar quatro vezes a um quarto da força e descobrir qual passo é o mentiroso.",
-                    "Quatro testes pequenos em vez de um grande. É isso que o material compra, e é a diferença entre método e aposta.",
-                    "Sim. E você pode assistir, da porta, com a porta aberta, que é como eu gostaria de assistir a outra pessoa."
+                    "Ótimo. Com isso eu rodo quatro vezes a um quarto da força e pego qual passo tá mentindo.",
+                    "Quatro testes curtos valem mais que um estrago grande. Material decente é o que separa método de chute.",
+                    "Fechado. Pode até assistir da porta, com ela escancarada, do jeito que eu ia querer se fosse outra pessoa mexendo."
                   ]
                 }
               }
@@ -251,8 +251,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Halting there was the right call.",
-                "pt": "Interromper ali foi a decisão certa."
+                "en": "Good call shutting it down there.",
+                "pt": "Fez bem em parar por ali."
               },
               "phrases": [
                 "halting there was the right call",
@@ -261,7 +261,8 @@
               "requires_any": [
                 "halting",
                 "pausing",
-                "correct"
+                "correct",
+                "shutting"
               ],
               "disposition": {
                 "respect": 4,
@@ -275,14 +276,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "It is the only rule I have that has never let me down, and it is also the rule that makes me look slow and evasive.",
-                    "Thank you. Everybody in this village would rather I were reckless and cheerful about it. Reckless and cheerful is what they think a wizard is.",
-                    "I have a shelf of workings I stopped and never went back to. It is the most useful shelf in the shed."
+                    "Only rule I've got that hasn't burned me yet. Makes me look slow to folks outside, though.",
+                    "Appreciate that. Folks around here want fireworks and a grin, like every wizard's supposed to be half-mad.",
+                    "Got a whole shelf of half-done jobs I walked away from. Best shelf in this shed."
                   ],
                   "pt": [
-                    "É a única regra minha que nunca me decepcionou, e é também a regra que me faz parecer lenta e evasiva.",
-                    "Obrigada. Todo mundo nesta vila preferiria que eu fosse imprudente e alegre a respeito. Imprudente e alegre é o que acham que uma maga é.",
-                    "Tenho uma prateleira de trabalhos que eu interrompi e nunca retomei. É a prateleira mais útil do galpão."
+                    "É a única regra que nunca me deixou na mão. Pena que pro povo de fora parece enrolação.",
+                    "Valeu. O pessoal daqui queria ver faísca e sorriso largo, como se toda maga tivesse que ser meio inconsequente.",
+                    "Tenho uma prateleira inteira de trabalhos que larguei pela metade. É a prateleira que mais me salvou nesse galpão."
                   ]
                 }
               }
@@ -303,19 +304,19 @@
             "working"
           ],
           "prompt": {
-            "en": "That working.",
-            "pt": "Aquele trabalho."
+            "en": "About that misfire.",
+            "pt": "Sobre aquele trabalho."
           },
           "lines": {
             "en": [
-              "Four quarter-strength runs and the third one told me. %2$s was fine; the bench under it was damp.",
-              "It was the material all along. I had been suspecting my own hands for eleven days, which is its own kind of exhausting.",
-              "%2$s runs clean now, and I have added a line to the notes about checking the bench, which nobody taught me and which everybody apparently knows."
+              "Third quarter-strength run gave it away. Nothing wrong with %2$s, just a damp bench soaking up the draw.",
+              "Bad stock the whole time. Spent eleven days blaming my own hands, and my wrists are still sore from gripping too tight.",
+              "%2$s runs clean now. Wrote \"check the wood first\" in the margin, apparently something everyone else already knew."
             ],
             "pt": [
-              "Quatro execuções a um quarto da força e a terceira me disse. %2$s estava bem; a bancada embaixo estava úmida.",
-              "Era o material o tempo todo. Eu vinha desconfiando das minhas próprias mãos por onze dias, o que é um cansaço à parte.",
-              "%2$s roda limpo agora, e acrescentei uma linha às notas sobre conferir a bancada, coisa que ninguém me ensinou e que aparentemente todo mundo sabe."
+              "Na terceira tentativa a um quarto da força apareceu. Não era %2$s, era a bancada úmida puxando tudo errado.",
+              "Era o material desde o começo. Passei onze dias culpando minhas próprias mãos, e ainda tô com o pulso doendo da tensão.",
+              "%2$s tá rodando limpo agora. Anotei \"conferir a madeira antes\" na margem, coisa que pelo visto todo mundo já sabia."
             ]
           },
           "replies": [
@@ -328,8 +329,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What goes in your notes?",
-                "pt": "O que vai nas suas anotações?"
+                "en": "What do you put in those notes?",
+                "pt": "O que você anota nesse caderno?"
               },
               "phrases": [
                 "what goes in your notes",
@@ -352,14 +353,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Everything, including the weather and what I had eaten, because the third time something goes wrong the pattern is always in the boring column.",
-                    "Failures at the front, successes at the back. Anybody who reads it will see the failures first, and that is deliberate.",
-                    "The things I do not understand get a mark in the margin. There are nineteen marks. I would be worried about a practitioner with none."
+                    "Everything, even rain and what I ate for lunch. Come the third screw-up, the answer's always hiding in the dull column.",
+                    "Blowups in the front pages, clean runs in the back. Anyone flipping it open hits my mistakes first, by design.",
+                    "Anything I can't explain gets a little scratch in the margin. Up to nineteen scratches now, and I wouldn't trust a caster with zero."
                   ],
                   "pt": [
-                    "Tudo, inclusive o tempo e o que eu tinha comido, porque na terceira vez que algo dá errado o padrão está sempre na coluna chata.",
-                    "Fracassos na frente, acertos no fim. Quem ler vai ver os fracassos primeiro, e isso é de propósito.",
-                    "O que eu não entendo ganha uma marca na margem. São dezenove marcas. Eu me preocuparia com uma praticante que não tivesse nenhuma."
+                    "Tudo, até chuva e o que comi no almoço. Quando dá errado pela terceira vez, a pista sempre tá na coluna sem graça.",
+                    "As lambanças vão na frente, os acertos lá atrás. Quem abrir dá de cara com meus erros primeiro, de propósito.",
+                    "O que eu não entendo leva um risco na margem. Já tem dezenove riscos ali, e eu não confiaria em quem não tem nenhum."
                   ]
                 }
               }
@@ -402,19 +403,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "What they call you.",
-            "pt": "Como te chamam."
+            "en": "Talk around town.",
+            "pt": "O falatório na vila."
           },
           "lines": {
             "en": [
-              "They call me shady at %2$s, and they buy from me anyway, and both of those happen in the same afternoon.",
-              "%2$s has decided what I am. The word arrived before I did and I have spent four years failing to be interesting enough to keep it.",
-              "The people who come to the shed at night are the ones who called me that at %2$s in the morning. I sell to them at the same price."
+              "Folks at %2$s call me shady, then turn right around and buy my charms before supper.",
+              "Word around %2$s had me pegged before I even unpacked. Four years here and I still haven't done anything half as wild as the gossip.",
+              "Funny how the same people whispering at %2$s by daylight knock on my shed door after dark. Same price for everybody, though."
             ],
             "pt": [
-              "Me chamam de suspeita em %2$s, e compram de mim assim mesmo, e as duas coisas acontecem na mesma tarde.",
-              "%2$s já decidiu o que eu sou. A palavra chegou antes de mim e passei quatro anos falhando em ser interessante o bastante para merecê-la.",
-              "Quem aparece no galpão à noite é quem me chamou disso em %2$s de manhã. Vendo pelo mesmo preço."
+              "O povo em %2$s me chama de suspeita e, na mesma tarde, vem aqui comprar minhas coisas.",
+              "Lá em %2$s já tinham decidido quem eu era antes mesmo de eu desfazer as malas. Quatro anos aqui e nunca fiz metade do que inventam.",
+              "Engraçado que quem fala baixo em %2$s de manhã bate no meu galpão de madrugada. Mas o preço continua igual pra todo mundo."
             ]
           },
           "replies": [
@@ -427,8 +428,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Where did the word come from?",
-                "pt": "De onde veio essa palavra?"
+                "en": "How'd that nickname start?",
+                "pt": "De onde saiu essa fama?"
               },
               "phrases": [
                 "where did the word come from",
@@ -436,7 +437,8 @@
               ],
               "requires_any": [
                 "word",
-                "calling"
+                "calling",
+                "nickname"
               ],
               "disposition": {
                 "familiarity": 2
@@ -449,14 +451,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "From the trade, mostly. There is no guild and no examination, so anybody with a shed can call themselves what I call myself.",
-                    "From one man, eleven years ago, in another village, who took money and left. Every one of us has been paying for him since.",
-                    "It is not unearned by the trade as a whole. That is the part I cannot argue with and the reason I keep such careful notes."
+                    "Comes with the territory. No guild, no test, so any idiot with a crooked shed can hang out a sign.",
+                    "One slick bastard eleven years back in the next valley took folks' coin and vanished. Rest of us are still paying his tab.",
+                    "Honestly, half of us earned the name. That's the part I can't argue with, and it's why every scrap gets written down."
                   ],
                   "pt": [
-                    "Do ofício, principalmente. Não há guilda nem exame, então qualquer um com um galpão pode se chamar do que eu me chamo.",
-                    "De um homem, onze anos atrás, em outra vila, que pegou dinheiro e sumiu. Todos nós vimos pagando por ele desde então.",
-                    "Não é imerecido pelo ofício como um todo. É a parte que eu não consigo contestar e o motivo de eu manter notas tão cuidadosas."
+                    "Vem com o ramo. Não tem guilda nem prova, então qualquer um com um galpão torto pode se dizer praticante.",
+                    "Um malandro onze anos atrás, na outra vila, pegou a grana do povo e sumiu. Até hoje o resto de nós paga essa conta.",
+                    "Falando sério, metade do ramo fez por merecer. É a parte que não dá pra rebater, por isso anoto cada detalhe."
                   ]
                 }
               }
@@ -470,8 +472,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Show somebody the notebook.",
-                "pt": "Mostre o caderno a alguém."
+                "en": "Let someone see your notebook.",
+                "pt": "Mostra seu caderno pra alguém."
               },
               "phrases": [
                 "show somebody the notebook",
@@ -504,14 +506,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "One person. The cleric, probably, who will not understand a word of it and will understand exactly what it is.",
-                    "That had not occurred to me because the notebook is for me. It has never been evidence before and I dislike that it has to be.",
-                    "Yes. And the failures are at the front, which means the first thing they read is nineteen things I got wrong. That is either brave or foolish."
+                    "Maybe just the cleric. She won't follow the arcane math, but she'll know straight away what kind of work went into it.",
+                    "Never crossed my mind. That book's for keeping my fingers attached, not proving myself to neighbors, and I hate needing proof.",
+                    "Alright. Though with my screw-ups right on page one, they'll read nineteen mistakes before they see a single thing go right."
                   ],
                   "pt": [
-                    "Uma pessoa. A clériga, provavelmente, que não vai entender uma palavra e vai entender exatamente o que aquilo é.",
-                    "Isso não tinha me ocorrido porque o caderno é para mim. Nunca foi prova antes e eu não gosto que tenha que ser.",
-                    "Sim. E os fracassos estão na frente, então a primeira coisa que vão ler são dezenove erros meus. Isso é corajoso ou tolo."
+                    "Talvez só pra clériga. Ela não vai entender a parte arcana, mas vai sacar na hora o tipo de cuidado que tem ali.",
+                    "Nunca pensei nisso. Esse caderno é pra manter meus dedos inteiros, não pra dar satisfação, e me irrita ter que provar nada.",
+                    "Tá. Só que com meus erros logo na capa, vão ler dezenove tropeços antes de ver uma coisa dar certo."
                   ]
                 }
               }
@@ -531,19 +533,19 @@
             "place"
           ],
           "prompt": {
-            "en": "The lane, lately.",
-            "pt": "A viela, ultimamente."
+            "en": "Word around the lane.",
+            "pt": "Como anda o pessoal."
           },
           "lines": {
             "en": [
-              "The cleric read the notebook and said one sentence about it at the well, and %2$s has been different since.",
-              "Not fixed. Different. Two households ask me questions now instead of asking somebody else about me.",
-              "Somebody at %2$s called me careful last week. I would like that word on my door and I am not going to put it there."
+              "Cleric looked through my notes, dropped one remark by the well, and %2$s cooled right down.",
+              "Wouldn't call us friends now, just quieter. Two families actually asked me straight out this week instead of gossiping behind fences.",
+              "Someone over by %2$s called me careful on Thursday. Feels weird wanting that carved on a sign, so I'm leaving the door blank."
             ],
             "pt": [
-              "A clériga leu o caderno e disse uma frase sobre isso no poço, e %2$s está diferente desde então.",
-              "Não resolvido. Diferente. Duas casas agora me fazem perguntas em vez de perguntar sobre mim a outra pessoa.",
-              "Alguém em %2$s me chamou de cuidadosa semana passada. Eu queria essa palavra na minha porta e não vou colocar lá."
+              "A clériga deu uma olhada no caderno, soltou um comentário no poço e o clima em %2$s mudou.",
+              "Não virou amizade, só deu uma aliviada. Duas famílias vieram me perguntar direto essa semana em vez de cochichar na cerca.",
+              "Alguém ali por %2$s me chamou de cuidadosa na quinta. Dá até vontade de pendurar na porta, mas vou deixar sem placa mesmo."
             ]
           },
           "replies": [
@@ -556,8 +558,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Careful is the right word for you.",
-                "pt": "Cuidadosa é a palavra certa para você."
+                "en": "Careful fits you better anyway.",
+                "pt": "Cuidadosa combina bem mais com você."
               },
               "phrases": [
                 "careful is the right word for you",
@@ -580,14 +582,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It is the only word I have ever wanted and it took a notebook full of failures to get it, which is a joke I enjoy.",
-                    "Thank you. Careful is a slower reputation than shady and it is the only one that survives being checked.",
-                    "One person said it once. I am aware of exactly how thin that is and I have thought about it every day since."
+                    "Funny thing is, it took a whole book of botched spells just to earn a decent word.",
+                    "Thanks. \"Careful\" takes years to stick, unlike \"shady,\" but at least it holds up when folks look close.",
+                    "Only one person said it once. I know it's not much, still caught myself grinning about it all week."
                   ],
                   "pt": [
-                    "É a única palavra que eu sempre quis, e precisou de um caderno cheio de fracassos para consegui-la, o que é uma piada de que eu gosto.",
-                    "Obrigada. Cuidadosa é uma reputação mais lenta que suspeita e é a única que sobrevive a ser conferida.",
-                    "Uma pessoa disse uma vez. Sei exatamente o quanto isso é pouco e penso nisso todo dia desde então."
+                    "O engraçado é que precisei de um caderno inteiro de fiascos pra ganhar uma palavra decente.",
+                    "Obrigada. \"Cuidadosa\" demora bem mais pra pegar que \"suspeita\", mas pelo menos se sustenta quando olham de perto.",
+                    "Foi uma pessoa só, uma vez. Sei que é pouco, mas me peguei sorrindo por causa disso a semana toda."
                   ]
                 }
               }
@@ -630,19 +632,19 @@
             "precision"
           ],
           "prompt": {
-            "en": "The page you can't read.",
-            "pt": "A página que você não lê."
+            "en": "That unreadable page.",
+            "pt": "Aquela página antiga."
           },
           "lines": {
             "en": [
-              "I have %2$s that came with the shed and I have been looking at it for two years without getting anywhere.",
-              "%2$s. Somebody knew something and wrote it down badly, and now it is mine and it is useless and I cannot throw it away.",
-              "The tempting thing about %2$s is to try what I think it says. I have not, and the not-trying is the whole of my professional discipline."
+              "Found %2$s tucked in this shed when I moved in. Two years of squinting at it and I've got nothing.",
+              "Stuck with %2$s. Somebody scribbled down something sharp in a hurry, left me a useless scrap I still can't stand to burn.",
+              "Every week I look at %2$s and think about just testing my best guess. Not touching it is about all the restraint I have."
             ],
             "pt": [
-              "Tenho %2$s que veio junto com o galpão e faz dois anos que eu olho aquilo sem chegar a lugar nenhum.",
-              "%2$s. Alguém sabia alguma coisa e anotou mal, e agora é minha, é inútil e eu não consigo jogar fora.",
-              "O tentador em %2$s é testar o que eu acho que diz. Eu não testei, e esse não-testar é a minha disciplina profissional inteira."
+              "Achei %2$s quando peguei esse galpão. Faz dois anos que olho praquilo e não sai nada.",
+              "Tô empacada com %2$s. Alguém anotou algo às pressas, virou um papel inútil e eu ainda não tenho coragem de queimar.",
+              "Toda semana olho pra %2$s com vontade de testar no chute. Segurar a mão é praticamente toda a disciplina que eu tenho."
             ]
           },
           "replies": [
@@ -655,8 +657,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What do you think it says?",
-                "pt": "O que você acha que diz?"
+                "en": "Any guess what it says?",
+                "pt": "Tem palpite do que diz?"
               },
               "phrases": [
                 "what do you think it says",
@@ -677,14 +679,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "I am not going to say, and that is not mystery-making. A half-read instruction repeated out loud is how somebody else tries it.",
-                    "Three things, and the three contradict, and saying the most plausible one aloud would make it the one I remember.",
-                    "Ask me when I know. It has been two years and I would rather it were twenty than be the person who guessed."
+                    "Not saying it out loud, and not to act mysterious either. Half-baked guesses spoken out loud have a habit of turning into bad ideas.",
+                    "Got three different readings and none of them agree. If I say the neatest one out loud, my brain's gonna lock onto it.",
+                    "Ask me once I actually know. Already waited two years, I'll wait twenty before I blow my eyebrows off on a hunch."
                   ],
                   "pt": [
-                    "Não vou dizer, e isso não é mistério. Uma instrução lida pela metade e repetida em voz alta é como outra pessoa acaba testando.",
-                    "Três coisas, e as três se contradizem, e dizer a mais plausível em voz alta faria dela a que eu lembro.",
-                    "Me pergunte quando eu souber. Já são dois anos e eu prefiro que sejam vinte a ser a pessoa que chutou."
+                    "Nem vou falar em voz alta, e não é pra fazer mistério. Palpite pela metade vira ideia ruim rápido demais.",
+                    "Tirei três leituras diferentes e nenhuma bate com a outra. Se eu falar a mais bonita em voz alta, vou acabar acreditando nela.",
+                    "Me pergunta quando eu souber direito. Já esperei dois anos, espero vinte antes de queimar as sobrancelhas no chute."
                   ]
                 }
               }
@@ -698,8 +700,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Find somebody who reads that hand.",
-                "pt": "Ache alguém que leia essa letra."
+                "en": "Get someone else to read it.",
+                "pt": "Pede pra alguém ler essa letra."
               },
               "phrases": [
                 "find somebody who reads that hand",
@@ -707,7 +709,8 @@
               ],
               "requires_any": [
                 "hand",
-                "scribe"
+                "scribe",
+                "someone"
               ],
               "disposition": {
                 "respect": 3
@@ -725,14 +728,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "A copyist would read the letters without knowing what they mean, which is exactly the help I need and I had not thought of it.",
-                    "Yes. It means handing my strangest possession to somebody who will tell the village about it, and that is a price I can now afford.",
-                    "Two years of staring and the answer is somebody with a different skill. I am going to be annoyed about that for a while."
+                    "A plain scribe could read the ink without knowing a lick of magic. Honest to goodness, never even crossed my mind.",
+                    "Suppose I can. Means handing my weirdest scrap to a loudmouth, though I guess my name can survive a little chatter now.",
+                    "Two years staring at ink, and all it needed was someone with better eyes. Gonna be sore about that one for a week."
                   ],
                   "pt": [
-                    "Um copista leria as letras sem saber o que significam, que é exatamente a ajuda de que eu preciso e eu não tinha pensado nisso.",
-                    "Sim. Significa entregar meu bem mais estranho a alguém que vai contar à vila, e é um preço que agora eu posso pagar.",
-                    "Dois anos encarando e a resposta é alguém com outra habilidade. Vou ficar irritada com isso por um tempo."
+                    "Um escriba comum leria a tinta sem entender nada de magia. Que coisa, não tinha me passado pela cabeça.",
+                    "Até dá. Significa entregar meu papel mais esquisito pra alguém fofocar, mas hoje em dia eu já aguento o falatório.",
+                    "Dois anos encarando tinta à toa, e só precisava de alguém com olho treinado. Vou ficar remoendo essa raiva por uma semana."
                   ]
                 }
               }
@@ -752,19 +755,19 @@
             "page"
           ],
           "prompt": {
-            "en": "That page.",
-            "pt": "Aquela página."
+            "en": "About that page.",
+            "pt": "Sobre aquela página."
           },
           "lines": {
             "en": [
-              "A copyist read %2$s in an afternoon. It is a shopping list. Two years, and it is a shopping list.",
-              "%2$s turned out to be notes on where to buy good glass, in an old hand, from somebody who was as careful as I am.",
-              "It is read. I have kept it, framed, over the bench, as a permanent reminder of what two years of assuming looks like."
+              "Scribe cracked %2$s before supper. It's a supply list. Two whole years guarding a damn grocery list.",
+              "Turns out %2$s is just notes on where to buy clean glass, written by someone just as stubborn as me.",
+              "Got it read, framed it right over my bench. Good reminder of how dumb two years of guessing can look."
             ],
             "pt": [
-              "Um copista leu %2$s numa tarde. É uma lista de compras. Dois anos, e é uma lista de compras.",
-              "%2$s acabou sendo anotações sobre onde comprar bom vidro, em letra antiga, de alguém tão cuidadoso quanto eu.",
-              "Está lida. Guardei, emoldurada, sobre a bancada, como lembrete permanente do que dois anos de suposição parecem."
+              "O escriba decifrou %2$s numa tarde. Era uma lista de compras. Dois anos guardando uma maldita lista de feira.",
+              "No fim %2$s era só um guia de onde comprar vidro bom, anotado por alguém tão teimoso quanto eu.",
+              "Li tudo e até emoldurei em cima da bancada. Bom lembrete da cara de idiota que dois anos de suposição têm."
             ]
           },
           "replies": [
@@ -777,8 +780,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "You held off for two whole years.",
-                "pt": "Você se conteve por dois anos inteiros."
+                "en": "At least you didn't risk it.",
+                "pt": "Pelo menos você não arriscou."
               },
               "phrases": [
                 "the restraint was the point",
@@ -787,7 +790,8 @@
               "requires_any": [
                 "restraint",
                 "held",
-                "years"
+                "years",
+                "least"
               ],
               "disposition": {
                 "respect": 4,
@@ -802,14 +806,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Two years of not doing a thing, and the reward is finding out it would have been harmless. That is how it always goes and it proves nothing.",
-                    "Thank you. The version where it was not a shopping list is the version I was actually preparing for, and it cost me nothing to prepare.",
-                    "It is the only discipline in this trade and it is invisible. There is no praise anywhere for a working somebody declined to attempt."
+                    "Two years biting my tongue, all to learn it wouldn't have hurt a fly. Still better than the alternative, I guess.",
+                    "Fair enough. I was bracing for the version where it blew the roof off, and staying cautious didn't cost a copper.",
+                    "You don't get a pat on the back for the fires you didn't start. Still counts in my book, though."
                   ],
                   "pt": [
-                    "Dois anos sem fazer uma coisa, e o prêmio é descobrir que teria sido inofensivo. É sempre assim e não prova nada.",
-                    "Obrigada. A versão em que não era lista de compras é a versão para a qual eu estava me preparando, e me preparar não custou nada.",
-                    "É a única disciplina deste ofício e é invisível. Não existe elogio em lugar nenhum para um trabalho que alguém deixou de tentar."
+                    "Dois anos segurando a mão pra descobrir que não fazia mal a uma mosca. Ainda assim, melhor que o contrário.",
+                    "Isso é. Eu tava me preparando pro caso de arrancar o telhado, e não custou nada ir com calma.",
+                    "Ninguém bate palma pro incêndio que você não causou. Mas pra mim ainda conta."
                   ]
                 }
               }
@@ -821,13 +825,13 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Anything else, then?",
-      "pt": "Mais alguma coisa, então?"
+      "en": "Need something else?",
+      "pt": "Mais alguma coisa?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of a working that misfires?",
-        "pt": "Qual é a parte mais difícil de um trabalho que falha?"
+        "en": "What's worst when a spell misfires?",
+        "pt": "O que pega mais quando um trabalho falha?"
       },
       "requires_any": [
         "hardest",
@@ -839,8 +843,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to your notes.",
-      "pt": "Vou deixar você com suas anotações."
+      "en": "I'll leave you to your notebook.",
+      "pt": "Vou te deixar com seu caderno."
     }
   }
 }

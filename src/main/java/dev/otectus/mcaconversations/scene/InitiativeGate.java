@@ -8,10 +8,11 @@ import dev.otectus.mcaconversations.history.PairHistory;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
+import java.util.Collections;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * The single place that decides whether a villager may open a conversation (spec §11.2).
@@ -51,8 +52,14 @@ public final class InitiativeGate {
         return McaConversationsConfig.initiativeCooldownTicks();
     }
 
-    /** (villager, player) -> the game tick an initiative last landed. */
-    private static final Map<String, Long> LAST_INITIATIVE = new ConcurrentHashMap<>();
+    /** (villager, player) -> the game tick an initiative last landed (bounded LRU). */
+    private static final Map<String, Long> LAST_INITIATIVE = Collections.synchronizedMap(
+            new LinkedHashMap<>(128, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, Long> eldest) {
+                    return size() > MAX_TRACKED_PAIRS;
+                }
+            });
 
     /** Bound on the cooldown map, so a long-running server cannot accumulate pairs forever. */
     private static final int MAX_TRACKED_PAIRS = 8192;
@@ -166,9 +173,14 @@ public final class InitiativeGate {
         FULL
     }
 
+    /** Clears every remembered real-time cooldown (server stop and tests). */
+    public static void reset() {
+        LAST_INITIATIVE.clear();
+    }
+
     /** Test seam: forgets every real-time cooldown. */
     public static void clearCooldownsForTesting() {
-        LAST_INITIATIVE.clear();
+        reset();
     }
 
     /** Test seam: the cooldown state for one pair, in ticks, when one is held. */
@@ -214,9 +226,6 @@ public final class InitiativeGate {
     }
 
     private static void touch(Entity villager, ServerPlayer player, long now) {
-        if (LAST_INITIATIVE.size() >= MAX_TRACKED_PAIRS) {
-            LAST_INITIATIVE.clear();
-        }
         LAST_INITIATIVE.put(key(villager, player), now);
     }
 

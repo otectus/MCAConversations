@@ -1,0 +1,72 @@
+{
+  "profile": "ponder",
+  "name": "Ponder",
+  "description": "A brief hand to the chin while thinking; never used for network waiting.",
+  "intensity": "restrained",
+  "target_seconds": [
+    1.6,
+    2.2
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 4,
+      "head": [
+        4,
+        0,
+        -6
+      ],
+      "right_arm": [
+        -100,
+        -35,
+        0
+      ]
+    },
+    {
+      "t": 12,
+      "head": [
+        8,
+        0,
+        -10
+      ],
+      "right_arm": [
+        -108,
+        -40,
+        0
+      ]
+    },
+    {
+      "t": 30,
+      "head": [
+        8,
+        4,
+        -10
+      ],
+      "right_arm": [
+        -108,
+        -40,
+        0
+      ]
+    },
+    {
+      "t": 36,
+      "head": [
+        4,
+        0,
+        -6
+      ],
+      "right_arm": [
+        -100,
+        -35,
+        0
+      ]
+    }
+  ],
+  "references": [
+    "Emotecraft palm.json (KosmX, 0de63fbe-2f20-44e0-8969-479b76ceeb6b): communicative purpose only; no keyframes copied"
+  ],
+  "fallback": "acknowledge",
+  "requires_free_hands": [
+    "right"
+  ]
+}

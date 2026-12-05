@@ -52,6 +52,52 @@ public final class PresentationSettings {
         /** True when Townstead is present and owns a dialogue presentation of its own. */
         boolean townsteadPresent();
 
+        // --- 1.8.3: villager gestures and attention signals. Defaults keep older stores working. ---
+
+        default McaConversationsConfig.VillagerGestures gestures() {
+            return McaConversationsConfig.VillagerGestures.FOLLOW_MOTION;
+        }
+
+        default void gestures(McaConversationsConfig.VillagerGestures value) {
+        }
+
+        default boolean signals() {
+            return true;
+        }
+
+        default void signals(boolean value) {
+        }
+
+        /** {@code [signals] spokenLineBubbles}: a villager's chat line shown briefly in their bubble. */
+        default boolean spokenLines() {
+            return false;
+        }
+
+        default void spokenLines(boolean value) {
+        }
+
+        /** The category key of the current partner's signal for this player, when they have one. */
+        default java.util.Optional<String> partnerSignal() {
+            return java.util.Optional.empty();
+        }
+
+        /** The label key of that signal, for the row that names it. */
+        default java.util.Optional<String> partnerSignalLabel() {
+            return java.util.Optional.empty();
+        }
+
+        /** "Remind me later", or with {@code mute} "hide this villager's signals". True when sent. */
+        default boolean snoozePartner(boolean mute) {
+            return false;
+        }
+
+        default boolean categoryMuted(String category) {
+            return false;
+        }
+
+        default void muteCategory(String category, boolean muted) {
+        }
+
         /** Persists whatever was changed. */
         void save();
     }
@@ -80,6 +126,25 @@ public final class PresentationSettings {
                 Component.literal(Math.round(store.volume() * 100.0D) + "%")));
         rows.add(new Row("hints", Component.translatable("gui.mcaconversations.settings.hints"),
                 onOff(store.hints())));
+        rows.add(new Row("gestures", Component.translatable("gui.mcaconversations.settings.gestures"),
+                gesturesName(store.gestures())));
+        rows.add(new Row("signals", Component.translatable("gui.mcaconversations.settings.signals"),
+                onOff(store.signals())));
+        rows.add(new Row("spoken_lines", Component.translatable("gui.mcaconversations.settings.spoken_lines"),
+                onOff(store.spokenLines())));
+        // The current partner's signal, if any: cosmetic preferences only. None of these changes the
+        // villager, the relationship, a quest or anybody else's signals.
+        java.util.Optional<String> signal = store.partnerSignal();
+        if (signal.isPresent()) {
+            Component label = Component.translatable(store.partnerSignalLabel()
+                    .orElse("gui.mcaconversations.signal.generic"));
+            rows.add(new Row("remind_later", Component.translatable("gui.mcaconversations.settings.remind_later"), label));
+            rows.add(new Row("mute_villager", Component.translatable("gui.mcaconversations.settings.mute_villager"),
+                    Component.empty()));
+            rows.add(new Row("mute_category", Component.translatable(store.categoryMuted(signal.get())
+                    ? "gui.mcaconversations.settings.unmute_category" : "gui.mcaconversations.settings.mute_category"),
+                    label));
+        }
         return List.copyOf(rows);
     }
 
@@ -121,12 +186,38 @@ public final class PresentationSettings {
                 store.volume(wanted);
             }
             case "hints" -> store.hints(!store.hints());
+            case "gestures" -> store.gestures(next(McaConversationsConfig.VillagerGestures.values(), store.gestures(),
+                    direction));
+            case "signals" -> store.signals(!store.signals());
+            case "spoken_lines" -> store.spokenLines(!store.spokenLines());
+            case "remind_later" -> {
+                return store.snoozePartner(false);
+            }
+            case "mute_villager" -> {
+                return store.snoozePartner(true);
+            }
+            case "mute_category" -> {
+                java.util.Optional<String> signal = store.partnerSignal();
+                if (signal.isEmpty()) {
+                    return false;
+                }
+                store.muteCategory(signal.get(), !store.categoryMuted(signal.get()));
+            }
             default -> {
                 return false;
             }
         }
         store.save();
         return true;
+    }
+
+    public static Component gesturesName(McaConversationsConfig.VillagerGestures gestures) {
+        return Component.translatable(switch (gestures == null
+                ? McaConversationsConfig.VillagerGestures.FOLLOW_MOTION : gestures) {
+            case FOLLOW_MOTION -> "gui.mcaconversations.settings.gestures.follow_motion";
+            case ON -> "gui.mcaconversations.settings.on";
+            case OFF -> "gui.mcaconversations.settings.off";
+        });
     }
 
     /**
@@ -150,6 +241,14 @@ public final class PresentationSettings {
         if (!store.hints()) {
             changes.add(change("gui.mcaconversations.settings.hints", onOff(false), onOff(true)));
         }
+        if (store.gestures() != McaConversationsConfig.VillagerGestures.FOLLOW_MOTION) {
+            changes.add(change("gui.mcaconversations.settings.gestures",
+                    gesturesName(store.gestures()),
+                    gesturesName(McaConversationsConfig.VillagerGestures.FOLLOW_MOTION)));
+        }
+        if (!store.signals()) {
+            changes.add(change("gui.mcaconversations.settings.signals", onOff(false), onOff(true)));
+        }
         return List.copyOf(changes);
     }
 
@@ -165,6 +264,8 @@ public final class PresentationSettings {
         store.motion(McaConversationsConfig.DEFAULT_MOTION_MODE);
         store.reveal(QuestionReveal.OFF);
         store.hints(true);
+        store.gestures(McaConversationsConfig.VillagerGestures.FOLLOW_MOTION);
+        store.signals(true);
         store.save();
         return true;
     }

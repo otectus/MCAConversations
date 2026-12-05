@@ -1,5 +1,7 @@
 package dev.otectus.mcaconversations.content;
 
+import dev.otectus.mcaconversations.FeatureId;
+import dev.otectus.mcaconversations.compat.TownsteadConditions;
 import dev.otectus.mcaconversations.support.TestPaths;
 
 import dev.otectus.mcaconversations.conversation.TopicExhaustion;
@@ -50,27 +52,32 @@ class ContentLintTest {
     private static final Path LANG = TestPaths.of("src/main/resources/assets/mca_dialogue/lang/en_us.json");
 
     /** MCA 7.6.23 condition vocabulary (from GiftPredicate registrations) + ours. */
-    private static final Set<String> CONDITION_KEYS = Set.of(
-            "chance", "personality", "mood", "age_group", "profession", "rank", "constraints",
-            "time_min", "time_max", "advancement", "has_item", "item", "tag", "biome", "emeralds",
-            "gender", "has_home", "has_village", "hearts", "hearts_min", "hearts_max", "is_married",
-            "is_pregnant", "trait", "village_has_building", "current_chore", "min_health",
-            "min_infection_progress", "min_pregnancy_progress", "pregnancy_child_gender", "memory",
-            "conversations_enabled", "conversations_disabled", "conversations_gossip", "conversations_weather",
-            "conversations_season", "conversations_holiday", "conversations_personality",
-            "conversations_disposition", "conversations_check", "conversations_progress",
-            "conversations_relationship", "conversations_family",
-            "conversations_quest_available", "conversations_quest_active", "conversations_quest_ready",
-            "conversations_quest_completed",
-            "conversations_reputation", "conversations_reputation_incident",
-            "conversations_reputation_profile",
-            "conversations_kingdom",
-            "conversations_session", "conversations_budget",
-            // Living histories, registered by LivingHistoriesRegistrar.
-            "conversations_profile", "conversations_context", "conversations_episode",
-            "conversations_thread", "conversations_commitment", "conversations_claim",
-            "conversations_opinion", "conversations_recent", "conversations_scene",
-            "conversations_exchange");
+    private static final Set<String> CONDITION_KEYS = java.util.stream.Stream.concat(
+            Set.of(
+                    "chance", "personality", "mood", "age_group", "profession", "rank", "constraints",
+                    "time_min", "time_max", "advancement", "has_item", "item", "tag", "biome", "emeralds",
+                    "gender", "has_home", "has_village", "hearts", "hearts_min", "hearts_max", "is_married",
+                    "is_pregnant", "trait", "village_has_building", "current_chore", "min_health",
+                    "min_infection_progress", "min_pregnancy_progress", "pregnancy_child_gender", "memory",
+                    "conversations_enabled", "conversations_disabled", "conversations_gossip", "conversations_weather",
+                    "conversations_season", "conversations_holiday", "conversations_personality",
+                    "conversations_disposition", "conversations_check", "conversations_progress",
+                    "conversations_relationship", "conversations_family",
+                    "conversations_quest_available", "conversations_quest_active", "conversations_quest_ready",
+                    "conversations_quest_completed",
+                    "conversations_reputation", "conversations_reputation_incident",
+                    "conversations_reputation_profile",
+                    "conversations_crime_wanted", "conversations_crime_band",
+                    "conversations_crime_jailed", "conversations_crime_heat",
+                    "conversations_kingdom", "conversations_realm", "conversations_civic",
+                    "conversations_session", "conversations_budget",
+                    // Living histories, registered by LivingHistoriesRegistrar.
+                    "conversations_profile", "conversations_context", "conversations_episode",
+                    "conversations_thread", "conversations_commitment", "conversations_claim",
+                    "conversations_opinion", "conversations_role", "conversations_culture",
+                    "conversations_recent", "conversations_scene", "conversations_exchange").stream(),
+            TownsteadConditions.TYPES.stream())
+            .collect(java.util.stream.Collectors.toUnmodifiableSet());
 
     /** MCA 7.6.23 action vocabulary (from Actions registrations) + ours. */
     private static final Set<String> ACTION_KEYS = Set.of(
@@ -78,11 +85,14 @@ class ContentLintTest {
             "conversations_record", "conversations_say", "conversations_gossip_say",
             "conversations_disposition_apply", "conversations_quest_open",
             "conversations_session", "conversations_affection_apply", "conversations_progress_apply",
-            "conversations_reputation_signal", "conversations_civic",
+            "conversations_reputation_signal", "conversations_civic", "conversations_realm",
+            "conversations_townstead_react",
+            // 1.8.3: the hub's attention entry and explicit expression metadata on a result.
+            "conversations_open_attention", "conversations_expression",
             // Living histories. Every one instantiates an authored template rather than a
             // shape, so a result can never invent an episode kind or an unregistered promise.
             "conversations_episode", "conversations_thread", "conversations_commitment",
-            "conversations_claim", "conversations_opinion");
+            "conversations_claim", "conversations_opinion", "conversations_role");
 
     /** The four quest-aware condition keys, whose values are objects ({scope,min}), not MCA enum strings. */
     private static final Set<String> QUEST_CONDITION_KEYS = Set.of(
@@ -138,17 +148,7 @@ class ContentLintTest {
     private static final Set<String> RANKS = Set.of("outlaw", "peasant", "merchant", "noble", "mayor", "monarch");
     /** MCA's real constraint vocabulary; see {@link NativeConstraintTokens} for where it comes from. */
     private static final Set<String> CONSTRAINTS = Set.copyOf(NativeConstraintTokens.BASE);
-    private static final Set<String> FEATURES = Set.of(
-            "topics", "states", "templates", "gossip", "quests", "world", "dispositions", "checks",
-            // "world" gates weather only; seasons and holidays have their own flags, and until
-            // McaConversationsConfig.isFeatureEnabled learned them they fell through its default
-            // and scored as permanently enabled, so a sink on either could never fire.
-            "seasons", "holidays",
-            "branching", "chat",
-            // Living-histories switches. Each is gated by dynamic.enabled as well as its own, so
-            // a sink on "dynamic" silences the whole layer and one on "episodes" silences a part.
-            "dynamic", "identity", "episodes", "history", "social_opinions", "village_culture",
-            "group");
+    private static final Set<String> FEATURES = FeatureId.ids();
 
     /** Weather buckets the {@code conversations_weather} condition matches (see {@code WorldContext}). */
     private static final Set<String> WEATHERS = Set.of("clear", "rain", "storm");
@@ -729,6 +729,28 @@ class ContentLintTest {
                         "question '" + e.getKey() + "' needs prompt text dialogue." + e.getKey()));
     }
 
+    @Test
+    void everyCatalogTopicHasLocalizedTitleInModLang() throws IOException {
+        JsonObject topics = JsonParser.parseString(Files.readString(
+                TestPaths.of("src/main/resources/data/mcaconversations/conversation_catalog/topics.json")))
+                .getAsJsonObject().getAsJsonObject("topics");
+        JsonObject modEn = JsonParser.parseString(Files.readString(
+                TestPaths.of("src/main/resources/assets/mcaconversations/lang/en_us.json"))).getAsJsonObject();
+        JsonObject modPt = JsonParser.parseString(Files.readString(
+                TestPaths.of("src/main/resources/assets/mcaconversations/lang/pt_br.json"))).getAsJsonObject();
+        List<String> missing = new ArrayList<>();
+        for (String id : topics.keySet()) {
+            String key = "mcaconversations.topic." + id;
+            if (!modEn.has(key)) {
+                missing.add(key + " (en_us)");
+            }
+            if (!modPt.has(key)) {
+                missing.add(key + " (pt_br)");
+            }
+        }
+        assertTrue(missing.isEmpty(), "missing topic names: " + missing);
+    }
+
     /**
      * Every lang key must trace back to something that can display it — a say/conversations_say
      * reference, a gossip type line, a question prompt, an answer button, a follow-up button, or a
@@ -765,6 +787,8 @@ class ContentLintTest {
         // Quest lifecycle lines are referenced by the MCA: Quests voice resolver (Java), not by JSON.
         referenced.addAll(QUEST_VOICE_KEYS);
         referenced.addAll(CRIME_VOICE_KEYS);
+        // 1.8.3: the brief line a stale attention entry gets, said from ConversationsMcaRegistrar.
+        referenced.add("dialogue.conversations.attention.stale");
         // Intentional extensions of MCA's own dialogue pools (their bases live in MCA's lang),
         // plus dialogue.chat: MCA's next-action builds the header prompt from the raw next string,
         // so the Chat->Conversations redirect displays "dialogue.chat" as the hub entry header even
@@ -1389,6 +1413,15 @@ class ContentLintTest {
                         || babble == null || !babble.startsWith("conversations.babble.")) {
                     problems.add("conversations/babble: must say a conversations.babble.* line and "
                             + "return to 'main', got " + actions);
+                }
+                continue;
+            }
+            if (name.equals("attention")) {
+                // 1.8.3: the hub's attention entry. Not navigation either: it re-validates this player's
+                // current signal and drives that topic's own entry, so it carries exactly one action.
+                if (!actions.keySet().equals(Set.of("conversations_open_attention"))) {
+                    problems.add("conversations/attention: must carry exactly conversations_open_attention, got "
+                            + actions);
                 }
                 continue;
             }

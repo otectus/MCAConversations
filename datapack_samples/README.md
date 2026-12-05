@@ -1,7 +1,8 @@
 # MCA: Conversations — sample datapacks
 
-Ten worked examples of what a datapack can do to this mod, from adding a single new question to
-taking shipped content back out again. Each folder is a complete, installable pack with a long
+Eleven worked examples of what a datapack can do to this mod, from adding a single new question to
+taking shipped content back out again (01–10 teach datapack + resource-pack authoring, and 11
+demonstrates 1.8.3's gestures and attention-signal rules). Each folder is a complete, installable pack with a long
 `README.md` explaining not just what each file says but **why it is written that way** — most of the
 mistakes available here produce content that loads cleanly and behaves strangely, so the reasoning
 is the part worth reading.
@@ -74,7 +75,7 @@ Nothing inside `data/` or `assets/` changed because of this — it is purely whe
 
 ---
 
-## The ten packs
+## The eleven packs
 
 | # | Pack | Namespace | What it is for |
 |---|---|---|---|
@@ -88,8 +89,10 @@ Nothing inside `data/` or `assets/` changed because of this — it is purely whe
 | 08 | [`08-profession-pack`](08-profession-pack/) | `sample_chandler` | Work-talk for a trade another mod supplies. |
 | 09 | [`09-modify-native`](09-modify-native/) | `sample_retune` | Five ways to change what the mod already ships, and what each costs. |
 | 10 | [`10-remove-native`](10-remove-native/) | `sample_trim` | Taking content back out — safest technique first, and what is simply not possible. |
+| 11 | [`11-gestures-and-signals`](11-gestures-and-signals/) | `mcaconversations` | Villager gestures and attention signals (1.8.3): remap one gesture, recategorise one signal, switch off one shipped rule. |
 
-Every pack uses a distinct namespace, so all ten can be installed at once without colliding.
+Packs 01–10 each use a distinct namespace, so all ten can be installed at once without colliding; 11
+overrides three shipped `mcaconversations` entries by path, which is how gesture and signal entries are changed.
 
 ### Suggested reading order
 
@@ -139,6 +142,7 @@ you did not have before.
 | `conversations_context` and the `capital.*` fields | 07 |
 | Quests and Reputation compat, and graceful degradation | 07 |
 | `profession_profiles` and third-party trades | 08 |
+| `conversation_expressions`, `conversation_expression_profiles`, `conversation_attention` | 11 |
 | Chat-mode intents and synonym packs | 01–08 (every pack), 09, 10 |
 | Overriding a shipped file at its exact path | 09, 10 |
 | Redefining a shipped id | 09, 10 |
@@ -188,15 +192,14 @@ disabled gate rather than an error**:
 and nothing is logged. (Verified in `Constraint.class` in `mca-neoforge-7.7.33+1.21.1.jar`, where
 the registry is token-for-token what the 1.20.1 Forge jar shipped.)
 
-**An unrecognised feature id scores as *enabled*.** `isFeatureEnabled` ends in `default -> true`, so
-a misspelt `{"chance": -2000, "conversations_disabled": "gossipp"}` sink never fires, and a misspelt
-`conversations_enabled` gate always fires. The complete set is closed — check a spelling against it
-before trusting a sink:
+**An unrecognised feature id reads as *disabled*.** `FeatureId` is a closed registry: an unknown id
+never falls through to "enabled" — both `conversations_enabled` and `conversations_disabled` score `0`
+and log a one-time `WARN`. Check a spelling against the complete set before trusting a gate or sink:
 
-`topics`, `states`, `templates`, `gossip`, `quests`, `world`, `seasons`, `holidays`, `dispositions`,
-`checks`, `branching`, `chat`, `townstead`, `capitals`, `capital_topics`, `capital_news`,
-`capital_diplomacy`, `dynamic`, `identity`, `episodes`, `history`, `social_opinions`,
-`village_culture`, `group`.
+`topics`, `states`, `templates`, `gossip`, `quests`, `crime`, `world`, `seasons`, `holidays`,
+`dispositions`, `checks`, `branching`, `chat`, `townstead`, `capitals`, `capital_topics`,
+`capital_news`, `capital_diplomacy`, `dynamic`, `identity`, `episodes`, `history`,
+`social_opinions`, `village_culture`, `group`, `expressions`, `attention`.
 
 Note that `world` covers **weather only** — seasons and festivals have their own ids — and that
 there is no feature id for check-tier collapsing, which is config-only.
@@ -205,8 +208,9 @@ there is no feature id for check-tier collapsing, which is config-only.
 
 ## Proving it worked
 
-Every pack's README ends with in-game steps. These are the commands they use — all op-only except
-`chat status`:
+Every pack's README ends with in-game steps. These are the key commands — `chat on|off`,
+`chat status`, `attention snooze|clear-snooze`, and `compat namespace|townstead status` are open to
+all players; diagnostics and inspection subcommands are operator-only:
 
 | Command | What it tells you |
 |---|---|

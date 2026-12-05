@@ -24,8 +24,8 @@
     "the_one_that_got_away"
   ],
   "leave_label": {
-    "en": "I'll let you pack.",
-    "pt": "Vou deixar você arrumar as coisas."
+    "en": "I'll let you get packed.",
+    "pt": "Vou deixar você arrumar a mochila."
   },
   "slot_lang": {
     "adv_flooded_stair": {
@@ -138,19 +138,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The ruin.",
-            "pt": "A ruína."
+            "en": "Back from the ruin",
+            "pt": "De volta da ruína"
           },
           "lines": {
             "en": [
-              "I got as far as %2$s and turned round, because there was %3$s and I would rather be embarrassed than dead.",
-              "%2$s stopped me. Not dramatically. I stood there for a while, worked out that %3$s made it a bad idea, and walked home.",
-              "There is %3$s past %2$s, and I have been arguing with myself about it for four days."
+              "I reached %2$s, found %3$s, and turned tail. Laugh all you want, I'm still in one piece.",
+              "Everything past %2$s is dead weight when there's %3$s in the way. Took me an hour of staring at it to admit defeat.",
+              "Four days I've been kicking myself over %2$s. Between the dark and %3$s, pushing further was just asking for it."
             ],
             "pt": [
-              "Cheguei até %2$s e voltei, porque havia %3$s e eu prefiro passar vergonha a morrer.",
-              "%2$s me barrou. Nada dramático. Fiquei ali um tempo, concluí que %3$s tornava aquilo má ideia, e voltei para casa.",
-              "Tem %3$s depois de %2$s, e faz quatro dias que eu discuto isso comigo mesma."
+              "Cheguei até %2$s, tinha %3$s ali e dei meia-volta. Pode rir, mas voltei sem nenhum osso quebrado.",
+              "Não dá para avançar por %2$s quando tem %3$s no caminho. Fiquei uma hora encarando aquilo antes de aceitar a derrota.",
+              "Faz quatro dias que me xingo por causa de %2$s. Com %3$s ali na frente, insistir seria pedir para dar errado."
             ]
           },
           "replies": [
@@ -163,8 +163,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Any guess what is further in?",
-                "pt": "Algum palpite do que tem mais para dentro?"
+                "en": "Any idea what's actually past it?",
+                "pt": "Faz ideia do que tem lá dentro?"
               },
               "phrases": [
                 "what do you reckon is further in",
@@ -173,7 +173,8 @@
               "requires_any": [
                 "further",
                 "beyond",
-                "guess"
+                "guess",
+                "actually"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -190,14 +191,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Rooms. That is the honest answer. Everyone wants me to say treasure and what is actually past %2$s is rooms, and one of them will have something in it.",
-                    "I have a guess and I am not going to say it out loud, because I have heard what happens to a guess once it has been repeated at the well four times.",
-                    "Air moves through there, which means it goes somewhere. That is all I actually know, and I would rather bring back one certain thing than four stories."
+                    "Dust and empty rooms, probably. Folk around here hear %2$s and picture gold, not three damp cellars.",
+                    "I have a guess, and I'm keeping it to myself. Rumors at the well grow teeth faster than I can walk.",
+                    "There's a cold draft coming through, so the place goes deeper. Beyond that, I don't trade in tall tales."
                   ],
                   "pt": [
-                    "Salas. Essa é a resposta honesta. Todo mundo quer que eu diga tesouro, e o que existe depois de %2$s são salas, e uma delas vai ter alguma coisa dentro.",
-                    "Tenho um palpite e não vou dizer em voz alta, porque já vi o que acontece com um palpite depois de repetido quatro vezes no poço.",
-                    "O ar se move por ali, o que significa que aquilo leva a algum lugar. É tudo o que eu realmente sei, e prefiro trazer uma certeza a trazer quatro histórias."
+                    "Poeira e sala vazia, provavelmente. O pessoal ouve falar de %2$s e já imagina ouro, nunca três porões úmidos.",
+                    "Tenho um palpite, mas guardo para mim. Boatos no poço ganham perna mais rápido do que eu ando.",
+                    "Passa um vento frio por ali, então o lugar continua. Fora isso, não vendo história inventada."
                   ]
                 }
               }
@@ -213,8 +214,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring you torches for it.",
-                "pt": "Vou te trazer tochas para isso."
+                "en": "I can fetch you some torches.",
+                "pt": "Posso te arrumar umas tochas."
               },
               "phrases": [
                 "i can bring you torches",
@@ -250,14 +251,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then I go back. Light is the whole argument — take it away and %2$s is a wall, put it back and it is a stair again.",
-                    "Yes. And I will tell you what is down there rather than telling the tavern, because you will have paid for the seeing of it.",
-                    "That is the cheapest solution anyone has offered and it is also the correct one. I will wait until you have them in hand."
+                    "Deal. Without light, %2$s is a dead end. With a bundle of pitch, I'm back in business.",
+                    "You've got yourself a deal. You pay for the light, you get the honest report before the tavern hears a word.",
+                    "Best offer I've had all week, and the only sensible one. Drop them in my hands and I'll pack my bag."
                   ],
                   "pt": [
-                    "Então eu volto. A luz é o argumento inteiro — tire ela e %2$s é uma parede, devolva e volta a ser uma escada.",
-                    "Sim. E vou contar a você o que tem lá embaixo em vez de contar à taverna, porque você terá pago pela visão.",
-                    "É a solução mais barata que alguém me ofereceu e também é a certa. Espero até você ter isso em mãos."
+                    "Fechado. Sem luz, %2$s é só um paredão. Com um feixe de tochas, volto para a briga.",
+                    "Negócio fechado. Você banca a luz, e eu te conto o que achei antes de a taverna saber de qualquer coisa.",
+                    "Melhor oferta da semana, e a única que faz sentido. Quando estiver com elas na mão, eu parto."
                   ]
                 }
               }
@@ -271,8 +272,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Turning back was the right call.",
-                "pt": "Voltar foi a decisão certa."
+                "en": "Smart move turning back.",
+                "pt": "Fez bem em voltar."
               },
               "phrases": [
                 "turning back was correct",
@@ -295,14 +296,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "It was, and you are the second person to say so, and the first one was me at three in the morning being unconvincing.",
-                    "Thank you. The village version has me heroic and reckless, and the true version has me standing in the dark doing arithmetic about torches.",
-                    "I know. I still resent it. Both of those are allowed to be true at once, apparently."
+                    "Tell that to my sore knees. Good to hear it from someone else instead of muttering it to my ceiling at midnight.",
+                    "Appreciate that. Folks around here expect tall tales, not someone standing in the mud counting stubs of wax.",
+                    "I know it was, still ticks me off. Funny how being smart feels identical to chickening out."
                   ],
                   "pt": [
-                    "Foi, e você é a segunda pessoa a dizer isso, e a primeira fui eu às três da manhã, sem convencer ninguém.",
-                    "Obrigada. A versão da vila me pinta heroica e imprudente, e a versão verdadeira me tem parada no escuro fazendo contas sobre tochas.",
-                    "Eu sei. Ainda assim me incomoda. Aparentemente as duas coisas podem ser verdade ao mesmo tempo."
+                    "Fala isso para os meus joelhos. Bom ouvir de outra boca em vez de ficar repetindo isso pro teto de madrugada.",
+                    "Valeu por dizer. Aqui o povo espera façanha de livro, não alguém parado na lama contando toco de vela.",
+                    "Eu sei que foi, mas ainda me dá raiva. Engraçado como ter juízo parece igualzinho a amarelar."
                   ]
                 }
               }
@@ -322,19 +323,19 @@
             "site"
           ],
           "prompt": {
-            "en": "The ruin, again.",
-            "pt": "A ruína, de novo."
+            "en": "Heading back down",
+            "pt": "Voltando para lá"
           },
           "lines": {
             "en": [
-              "I am going back to %2$s. Not today. But the deciding part is finished, which was the hard part.",
-              "%2$s is on my list now rather than on my conscience, and those are very different weights.",
-              "I have the light for %2$s. Now I am doing the boring half, which is choosing a morning nobody needs me."
+              "Going back to %2$s soon. Not this morning, my pack straps are still frayed, but the dithering is over.",
+              "My head's clear on %2$s now. Once it's on the schedule instead of eating at me, the job gets a lot lighter.",
+              "Got the torches packed for %2$s. Just waiting on a slow morning when nobody needs me hauling water or chasing stray sheep."
             ],
             "pt": [
-              "Vou voltar a %2$s. Não hoje. Mas a parte de decidir acabou, e essa era a parte difícil.",
-              "%2$s agora está na minha lista em vez de estar na minha consciência, e são pesos muito diferentes.",
-              "Tenho luz para %2$s. Agora falta a metade chata, que é escolher uma manhã em que ninguém precise de mim."
+              "Vou voltar a %2$s em breve. Não hoje, que as alças da mochila ainda estão desfiando, mas a dúvida acabou.",
+              "Agora %2$s virou tarefa marcada, não remorso. Só de tirar da cabeça já fica bem mais leve.",
+              "Já separei as tochas para %2$s. Só esperando uma manhã calma em que ninguém precise de mim carregando água ou atrás de ovelha fujona."
             ]
           },
           "replies": [
@@ -347,8 +348,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Which day do you leave?",
-                "pt": "Que dia você parte?"
+                "en": "When are you heading out?",
+                "pt": "Quando você vai partir?"
               },
               "phrases": [
                 "when are you setting off",
@@ -357,7 +358,8 @@
               "requires_any": [
                 "setting",
                 "day",
-                "leave"
+                "leave",
+                "heading"
               ],
               "disposition": {
                 "familiarity": 2
@@ -371,14 +373,14 @@
                 "shape": "plan",
                 "lines": {
                   "en": [
-                    "The first clear morning after the harvest rush. I have learned to go when the village is busy, so that leaving is not an event.",
-                    "Soon, and I am deliberately not naming a day, because a named day gets a send-off and a send-off makes it harder to come back early.",
-                    "When I have slept properly two nights running. That is a real condition, not an excuse. Tired is how people fall down stairs."
+                    "First dry morning after harvest settles down. Slip out while everyone's busy and nobody makes a fuss.",
+                    "Soon, and I'm not naming a date. Give folks a departure day and they throw a farewell, which makes coming back empty-handed miserable.",
+                    "After two solid nights of sleep. Not stalling, just honest. Half the folks who break ankles down there went in half-asleep."
                   ],
                   "pt": [
-                    "Na primeira manhã limpa depois da correria da colheita. Aprendi a ir quando a vila está ocupada, para que partir não vire um acontecimento.",
-                    "Em breve, e estou deliberadamente não marcando um dia, porque dia marcado vira despedida, e despedida dificulta voltar cedo.",
-                    "Quando eu tiver dormido bem duas noites seguidas. É uma condição de verdade, não desculpa. É cansada que a gente cai de escada."
+                    "Na primeira manhã seca depois da correria da colheita. Saio quando todo mundo está ocupado, assim ninguém faz alarde.",
+                    "Logo, mas sem marcar data. Se o povo sabe o dia, inventa despedida, e aí voltar de mão abanando fica péssimo.",
+                    "Depois de duas noites bem dormidas. Não é corpo mole, é regra. Metade de quem torce o pé lá embaixo entrou morrendo de sono."
                   ]
                 }
               }
@@ -392,8 +394,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Come back with all your fingers.",
-                "pt": "Volte com todos os dedos."
+                "en": "Just bring all ten fingers back.",
+                "pt": "Volte com os dez dedos inteiros."
               },
               "phrases": [
                 "come back with all your fingers",
@@ -415,14 +417,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "All ten, that is the plan. It is a lower bar than the songs set and a much more useful one.",
-                    "I will try. The people who say that are the reason coming back is worth doing, so thank you.",
-                    "That is the correct thing to wish an adventurer and almost nobody says it. They wish me glory, which is heavier to carry."
+                    "All ten and both boots, that's the goal. Beats chasing glory with half a hand missing.",
+                    "I'll do my best. Knowing someone cares whether I make it up the road makes the dark a lot easier to stomach.",
+                    "Best wish anyone's given me all month. Everyone else wants big stories; I just want supper waiting."
                   ],
                   "pt": [
-                    "Todos os dez, esse é o plano. É uma meta mais baixa que a das canções e bem mais útil.",
-                    "Vou tentar. As pessoas que dizem isso são o motivo de valer a pena voltar, então obrigada.",
-                    "É a coisa certa de se desejar a uma aventureira e quase ninguém diz. Me desejam glória, que é mais pesada de carregar."
+                    "Os dez e as duas botas, essa é a meta. Bem melhor do que buscar glória faltando pedaço.",
+                    "Vou caprichar. Saber que tem gente querendo me ver voltar já alivia o peso da caminhada.",
+                    "Melhor desejo que ouvi no mês inteiro. O resto só pede história bonita; eu só quero voltar para a janta."
                   ]
                 }
               }
@@ -440,19 +442,19 @@
             "site"
           ],
           "prompt": {
-            "en": "You went back.",
-            "pt": "Você voltou lá."
+            "en": "Back from the delve",
+            "pt": "De volta da descida"
           },
           "lines": {
             "en": [
-              "I got past %2$s. It took forty minutes and eleven torches and it was, in the end, a corridor.",
-              "%2$s is behind me now, in both senses. I have been back, I have seen it, and the thing I feared was a draught.",
-              "Past %2$s there were three rooms and one of them had been slept in, a long time ago, by somebody careful."
+              "Cleared %2$s. Burned through eleven torches and forty minutes of sweating just to find a plain stone hallway.",
+              "Done with %2$s for good. Turned out the big scary noise I dreaded all spring was just wind whistling through cracks.",
+              "Behind %2$s I found three side rooms. One had an old camp swept neat as a pin, left there decades before I was born."
             ],
             "pt": [
-              "Passei de %2$s. Levou quarenta minutos e onze tochas e, no fim, era um corredor.",
-              "%2$s ficou para trás agora, nos dois sentidos. Voltei, vi, e a coisa que eu temia era uma corrente de ar.",
-              "Depois de %2$s havia três salas, e em uma delas alguém tinha dormido, faz muito tempo, alguém cuidadoso."
+              "Passei de %2$s. Gastei onze tochas e quarenta minutos de suor para dar num corredor vazio de pedra.",
+              "Resolvi %2$s de vez. No fim, o barulho que me deu frio na espinha era só vento passando por uma fresta.",
+              "Depois de %2$s achei três salinhas. Numa delas alguém dormiu faz décadas e deixou tudo varrido antes de ir embora."
             ]
           },
           "replies": [
@@ -465,8 +467,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Was it worth the trouble?",
-                "pt": "Valeu o trabalho?"
+                "en": "Worth all the hassle?",
+                "pt": "Valeu o esforço todo?"
               },
               "phrases": [
                 "was it worth the trouble",
@@ -489,14 +491,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Not in trade goods. In the other currency, yes: I no longer wonder, and I had been wondering every night since the spring.",
-                    "It paid for the torches and about a third of my nerve. I count that as a profit, narrowly.",
-                    "Somebody had been there before me and left it tidy. I did not expect to be moved by tidiness, and I was."
+                    "In coin? Barely. In sleep? Worth every copper. I can finally walk past that hill without wondering.",
+                    "Covered the cost of my torches and half a pair of worn soles. Slim profit, still counts as a win.",
+                    "Seeing someone's old camp left tidy hit me harder than I expected. Like shaking hands across fifty years."
                   ],
                   "pt": [
-                    "Em mercadoria, não. Na outra moeda, sim: parei de me perguntar, e eu vinha me perguntando toda noite desde a primavera.",
-                    "Pagou as tochas e cerca de um terço da minha coragem. Conto isso como lucro, por pouco.",
-                    "Alguém esteve lá antes de mim e deixou tudo arrumado. Eu não esperava me emocionar com arrumação, e me emocionei."
+                    "Em moeda? Quase nada. Em sossego? Pagou cada centavo. Agora passo por aquela ladeira sem ficar matutando.",
+                    "Pagou as tochas e meia sola gasta. Lucro magro, mas ainda é lucro.",
+                    "Ver aquele acampamento antigo todo arrumado mexeu comigo. Deu um aperto bom, coisa de gente cuidadosa."
                   ]
                 }
               }
@@ -510,8 +512,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "You finished it. That counts.",
-                "pt": "Você terminou. Isso conta."
+                "en": "You saw it through. Good on you.",
+                "pt": "Você foi até o fim. Isso vale."
               },
               "phrases": [
                 "you finished what you started",
@@ -520,7 +522,8 @@
               "requires_any": [
                 "finished",
                 "started",
-                "counts"
+                "counts",
+                "through"
               ],
               "disposition": {
                 "warmth": 3,
@@ -535,14 +538,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It does. I have finished about half the things I have started, and this one is in the good half.",
-                    "Thank you. The finishing is the part nobody watches, and it is the only part that was ever hard.",
-                    "I wrote it down when I got back, which I have started doing, because otherwise a finished thing feels the same as an abandoned one by winter."
+                    "Thanks. Half the jobs I start fizzle out halfway, so putting one in the win column feels pretty good.",
+                    "Glad someone noticed. Nobody cheers when you just sweep up an old loose end, but it sure clears the air.",
+                    "Even wrote it in my ledger when I got home. If you don't mark it done, by winter your brain swears you chickened out."
                   ],
                   "pt": [
-                    "Conta. Terminei mais ou menos metade do que comecei, e essa está na metade boa.",
-                    "Obrigada. Terminar é a parte que ninguém assiste, e é a única que sempre foi difícil.",
-                    "Anotei quando voltei, coisa que passei a fazer, porque senão até o inverno uma coisa terminada parece igual a uma abandonada."
+                    "Valeu. Metade do que eu começo morre na praia, então fechar uma dessas dá gosto.",
+                    "Bom que reparou. Ninguém bate palma para ponta solta fechada, mas tira um peso enorme das costas.",
+                    "Até anotei no caderno quando cheguei. Se não registrar, até o inverno a cabeça esquece que você deu conta."
                   ]
                 }
               }
@@ -583,19 +586,19 @@
             "precision"
           ],
           "prompt": {
-            "en": "The road out.",
-            "pt": "A estrada de saída."
+            "en": "Bad directions",
+            "pt": "Caminho errado"
           },
           "lines": {
             "en": [
-              "I was told %2$s was three days. It is five, and the person who told me has never walked it.",
-              "%2$s costs me two extra days every time, and I keep taking it, because the alternative is admitting I was sold a story.",
-              "There is a version of %2$s in everybody's head that is shorter and flatter than the actual one."
+              "Some fool swore %2$s takes three days. Took me five, blistered heels and all, and I bet he's never stepped past the gate.",
+              "Every time I take %2$s I lose two extra days to mud and detours. Still keep going back, stubborn as a mule.",
+              "Everyone in the tavern talks about %2$s like it's flat as a kitchen table. Out in the rain, it's ankle-deep ruts."
             ],
             "pt": [
-              "Me disseram que %2$s eram três dias. São cinco, e quem me disse nunca a percorreu.",
-              "%2$s me custa dois dias a mais toda vez, e eu continuo pegando, porque a alternativa é admitir que me venderam uma história.",
-              "Existe uma versão de %2$s na cabeça de todo mundo que é mais curta e mais plana do que a de verdade."
+              "Um sabichão jurou que %2$s levava três dias. Levei cinco, com o pé cheio de bolha, e aposto que ele nunca pisou lá fora.",
+              "Toda vez que pego %2$s perco dois dias extras na lama e nos desvios. E mesmo assim continuo teimando.",
+              "Na taverna falam de %2$s como se fosse reta e lisa. Na prática, debaixo de chuva, é só buraco até a canela."
             ]
           },
           "replies": [
@@ -608,8 +611,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Is there a better way round?",
-                "pt": "Tem um caminho melhor?"
+                "en": "Is there a faster route?",
+                "pt": "Tem um atalho mais rápido?"
               },
               "phrases": [
                 "is there a better way round",
@@ -634,14 +637,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "There is one, and it is longer on the map and shorter on the feet, which is a sentence nobody believes until they have done both.",
-                    "Water. Go by water where you can. %2$s exists because somebody once owned a cart and everybody copied them for two hundred years.",
-                    "I am drawing one. Badly. I can walk a country and I cannot draw it, and those turn out to be separate skills."
+                    "Yeah, though nobody believes me. Looks longer on parchment, takes half the effort on your legs.",
+                    "Follow the creek when it's low. %2$s only exists because one guy hauled a heavy wagon through there two centuries ago.",
+                    "Trying to sketch a better trail myself. Turns out walking ten leagues is easy; drawing straight lines with frozen fingers is awful."
                   ],
                   "pt": [
-                    "Existe, e é mais longo no mapa e mais curto nos pés, uma frase em que ninguém acredita antes de ter feito os dois.",
-                    "Água. Vá pela água quando der. %2$s existe porque alguém teve uma carroça um dia e todo mundo copiou por duzentos anos.",
-                    "Estou desenhando um. Mal. Sei andar por um país e não sei desenhá-lo, e parece que são talentos separados."
+                    "Tem, mas ninguém acredita. Parece mais comprido no papel e cansa metade nas pernas.",
+                    "Siga o riacho na seca. %2$s só existe porque um teimoso passou de carroça por ali faz duzentos anos.",
+                    "Estou rabiscando um trajeto melhor. Andar léguas é fácil; desenhar mapa com a mão dura de frio é um desastre."
                   ]
                 }
               }
@@ -655,8 +658,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Tell people it's five days.",
-                "pt": "Diga às pessoas que são cinco dias."
+                "en": "Just tell folks it's five days.",
+                "pt": "Fala logo que são cinco dias."
               },
               "phrases": [
                 "tell people the true number of days",
@@ -678,14 +681,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "You are right and I have avoided it, because correcting a man about a road he is proud of costs more than two days does.",
-                    "Fine. I will say five. And when somebody argues, I will say five again, in the same voice, until it is boring.",
-                    "The awkward part is that I have repeated the three-day figure myself, to sound like I belong. So I have to correct me first."
+                    "Easier said than done. Bruising some loudmouth's pride over his favorite shortcut starts a bigger fight than a two-day delay.",
+                    "Alright, five days it is. And when the tavern experts argue, I'll just repeat five until they get tired.",
+                    "Worst part? I used to brag about making it in three myself just to fit in. Now I look like a liar either way."
                   ],
                   "pt": [
-                    "Você tem razão e eu evitei, porque corrigir um homem sobre uma estrada de que ele se orgulha custa mais do que dois dias.",
-                    "Certo. Vou dizer cinco. E quando alguém discutir, digo cinco de novo, no mesmo tom, até ficar chato.",
-                    "O constrangedor é que eu mesma já repeti o número de três dias, para parecer do meio. Então tenho que me corrigir primeiro."
+                    "Falar é fácil. Cutucar o orgulho de quem se acha dono do atalho dá mais dor de cabeça do que dois dias de atraso.",
+                    "Está certo, cinco dias então. E quando os sabichões discutirem, só repito cinco até eles cansarem.",
+                    "O pior é que eu já repeti essa lorota dos três dias para pagar de experiente. Agora tenho que engolir o orgulho."
                   ]
                 }
               }
@@ -702,19 +705,19 @@
             "route"
           ],
           "prompt": {
-            "en": "The road.",
-            "pt": "A estrada."
+            "en": "Setting the record straight",
+            "pt": "Acertando o trajeto"
           },
           "lines": {
             "en": [
-              "I said five days about %2$s, out loud, twice, and the second time somebody thanked me.",
-              "%2$s is five days and the village now knows it is five days, and the sky did not fall.",
-              "The map I drew of %2$s is ugly and correct. Two carters have copied it, ugliness and all."
+              "Finally told the square %2$s takes five days. Twice. Second guy actually bought me a cider for saving his knees.",
+              "Word's out that %2$s is a five-day slog, not three. Turns out nobody died of shame when I said it.",
+              "Finished my crooked little sketch of %2$s. Looks like a chicken scratched it, yet two carters already copied every line."
             ],
             "pt": [
-              "Eu disse cinco dias sobre %2$s, em voz alta, duas vezes, e na segunda alguém me agradeceu.",
-              "%2$s são cinco dias e a vila agora sabe que são cinco dias, e o céu não caiu.",
-              "O mapa que desenhei de %2$s é feio e certo. Dois carroceiros já copiaram, feiura e tudo."
+              "Falei em voz alta que %2$s leva cinco dias. Duas vezes. Na segunda, ganhei até uma sidra por poupar as pernas de alguém.",
+              "Agora todo mundo sabe que %2$s leva cinco dias, não três. E olha só, ninguém morreu de vergonha por eu falar a verdade.",
+              "Terminei meu rascunho torto de %2$s. Parece rabisco de criança, mas dois carroceiros já copiaram tudo igualzinho."
             ]
           },
           "replies": [
@@ -727,8 +730,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "That saves someone a bad week.",
-                "pt": "Isso poupa uma semana ruim de alguém."
+                "en": "Saved somebody a miserable trip.",
+                "pt": "Poupou uma viagem ruim de alguém."
               },
               "phrases": [
                 "that saves somebody a bad week",
@@ -737,7 +740,8 @@
               "requires_any": [
                 "saves",
                 "avoids",
-                "week"
+                "week",
+                "miserable"
               ],
               "disposition": {
                 "warmth": 3,
@@ -751,14 +755,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "That is why I said it. Two days of somebody else's life, bought with one awkward conversation.",
-                    "It does, and I had to be told that before I would do it, which is worth remembering about myself.",
-                    "Somebody will curse the road anyway. But they will curse it having packed for five days, and that is the whole difference."
+                    "That was the whole point. Two days of someone else's sweat spared for the price of one awkward chat.",
+                    "Funny I needed you to push me into saying it. Gonna try speaking up sooner next time.",
+                    "They'll still cuss the mud every step of the way. At least they'll have enough jerky packed for day four."
                   ],
                   "pt": [
-                    "Foi por isso que eu disse. Dois dias da vida de outra pessoa, comprados com uma conversa constrangedora.",
-                    "Poupa, sim, e precisaram me dizer isso antes de eu fazer, o que vale lembrar a meu respeito.",
-                    "Alguém vai xingar a estrada de qualquer jeito. Mas vai xingar tendo se preparado para cinco dias, e a diferença é toda essa."
+                    "Era essa a ideia. Dois dias de suor alheio economizados com uma conversa chata.",
+                    "Engraçado eu precisar de empurrão para falar o óbvio. Da próxima vez abro a boca mais cedo.",
+                    "Vão continuar xingando a lama a viagem inteira. Pelo menos não vão ficar sem pão no quarto dia."
                   ]
                 }
               }
@@ -800,19 +804,19 @@
             "tradition"
           ],
           "prompt": {
-            "en": "That thing on your shelf.",
-            "pt": "Aquilo na sua prateleira."
+            "en": "Odd shelf trophy",
+            "pt": "Achado na prateleira"
           },
           "lines": {
             "en": [
-              "%2$s. I carried it eleven days and I still cannot tell you what it was for.",
-              "I brought back %2$s and no explanation, which is the least satisfying kind of trophy.",
-              "%2$s came out of a room that had been shut longer than this village has stood. I have stopped guessing and started just looking at it."
+              "Hauled %2$s eleven days through mud and rain, and I still haven't got a clue what it's for.",
+              "Came home with %2$s and zero answers. Worst kind of souvenir, just sits there staring back at me.",
+              "Pulled %2$s out of a sealed cellar older than our well. Gave up guessing what it means and just dust it off once a month."
             ],
             "pt": [
-              "%2$s. Carreguei isso por onze dias e ainda não sei dizer para que servia.",
-              "Trouxe %2$s e nenhuma explicação, que é o tipo menos satisfatório de troféu.",
-              "%2$s saiu de uma sala fechada há mais tempo do que esta vila existe. Parei de adivinhar e passei só a olhar."
+              "Carreguei %2$s por onze dias na lama e na chuva, e até hoje não faço ideia de para que serve.",
+              "Voltei com %2$s e nenhuma resposta. Pior tipo de lembrança, fica aí me encarando da prateleira.",
+              "Tirei %2$s de um porão lacrado mais velho que a nossa vila. Parei de tentar decifrar e só tiro o pó de vez em quando."
             ]
           },
           "replies": [
@@ -825,8 +829,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What's your best theory?",
-                "pt": "Qual é a sua melhor teoria?"
+                "en": "Got any wild guesses?",
+                "pt": "Qual é o seu melhor chute?"
               },
               "phrases": [
                 "what is your best theory about it",
@@ -834,7 +838,8 @@
               ],
               "requires_any": [
                 "theory",
-                "best"
+                "best",
+                "guesses"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -852,14 +857,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Somebody made %2$s for a person they liked. Everything about the finish says so and none of it proves it.",
-                    "That it was ordinary. That %2$s was to its owner what a spoon is to me, and the strangeness is entirely mine.",
-                    "I have four theories and I rotate them by mood, which tells you they are all decoration on the same shrug."
+                    "My bet? Someone made %2$s for somebody they cared about. You don't spend that much time on clean edges for a stranger.",
+                    "Probably nothing fancy at all. To whoever owned %2$s, it was likely as everyday as a chipped soup spoon.",
+                    "Got four different stories for it depending on my mood. Which just means I'm making it all up as I go."
                   ],
                   "pt": [
-                    "Alguém fez %2$s para uma pessoa de quem gostava. Todo o acabamento diz isso e nada disso prova.",
-                    "Que era comum. Que %2$s era para o dono o que uma colher é para mim, e a estranheza é inteiramente minha.",
-                    "Tenho quatro teorias e as revezo conforme o humor, o que já mostra que são todas enfeite do mesmo dar de ombros."
+                    "Meu chute? Alguém fez %2$s para uma pessoa querida. Ninguém capricha tanto no acabamento para um estranho.",
+                    "Chuto que era coisa bem comum. Para quem tinha %2$s, devia valer o mesmo que uma colher lascada vale para mim.",
+                    "Invento uma história diferente conforme o humor do dia. Sinal claro de que estou só chutando no escuro."
                   ]
                 }
               }
@@ -873,8 +878,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Somebody made that by hand.",
-                "pt": "Alguém fez isso à mão."
+                "en": "Takes real work to make that.",
+                "pt": "Deu trabalho fazer isso à mão."
               },
               "phrases": [
                 "somebody made that by hand",
@@ -883,7 +888,8 @@
               "requires_any": [
                 "hand",
                 "shaped",
-                "made"
+                "made",
+                "takes"
               ],
               "disposition": {
                 "warmth": 3
@@ -897,14 +903,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "They did. There is a thumbprint on the underside and I have put my thumb next to it more often than I would admit in company.",
-                    "That is the part that gets me. Not that it is old — that somebody sat down and finished it.",
-                    "Yes. And they were better at it than I am at anything, which I find I do not mind at all."
+                    "Right? There's a thumbprint baked into the bottom. Caught myself pressing my own thumb into it when nobody's looking.",
+                    "That's what gets me too. Forget how old it is; somebody actually sat down, took their time, and got it right.",
+                    "Better craft than anything I'll ever turn out. Doesn't even make me jealous, just nice knowing someone cared that much."
                   ],
                   "pt": [
-                    "Fizeram. Tem uma marca de polegar embaixo, e eu já pus o meu ao lado mais vezes do que admitiria em público.",
-                    "É essa a parte que me pega. Não que seja antigo — que alguém sentou e terminou.",
-                    "Sim. E eram melhores nisso do que eu sou em qualquer coisa, e descobri que isso não me incomoda nem um pouco."
+                    "Pois é. Tem uma marca de dedo embaixo. Já me peguei encostando o polegar ali quando ninguém está olhando.",
+                    "É o que mais me pega também. Nem ligo para a idade; alguém sentou com calma e fez direito.",
+                    "Mais bem feito do que qualquer coisa que eu vá produzir na vida. E nem dá inveja, só respeito."
                   ]
                 }
               }
@@ -916,17 +922,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Was there something else?",
-      "pt": "Tinha mais alguma coisa?"
+      "en": "Need anything else?",
+      "pt": "Queria mais alguma coisa?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of coming home?",
-        "pt": "Qual é a parte mais difícil de voltar para casa?"
+        "en": "What's toughest about getting back?",
+        "pt": "O que pega mais quando você volta?"
       },
       "requires_any": [
         "hardest",
-        "coming"
+        "coming",
+        "toughest"
       ],
       "phrases": [
         "what is the hardest part about coming back",
@@ -934,8 +941,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to your packing.",
-      "pt": "Vou deixar você com a mochila."
+      "en": "I'll let you get back to your gear.",
+      "pt": "Vou deixar você mexer nas suas coisas."
     }
   }
 }

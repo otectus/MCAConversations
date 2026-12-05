@@ -23,8 +23,8 @@
     "iteration"
   ],
   "leave_label": {
-    "en": "I'll leave you to the bench.",
-    "pt": "Vou deixar você com a bancada."
+    "en": "I'll leave you to your tools.",
+    "pt": "Deixo você com suas ferramentas."
   },
   "slot_lang": {
     "the_water_lift": {
@@ -128,19 +128,19 @@
             "ambition"
           ],
           "prompt": {
-            "en": "The bench.",
-            "pt": "A bancada."
+            "en": "Trouble on the bench.",
+            "pt": "Enrosco na bancada."
           },
           "lines": {
             "en": [
-              "%2$s works four times out of five and I have not found the fifth. It is %3$s, and I can make it happen, and I cannot make it stop.",
-              "Do not lean on the bench. %2$s is in pieces because of %3$s, and I have the pieces in the order I took them off.",
-              "I have been at %2$s since first light. %3$s. I know that much and I have known that much since Tuesday, which is the frustrating part."
+              "%2$s runs fine four times out of five, then chokes on the fifth. Keeps coming back to %3$s, and I still haven't pinned down why.",
+              "Hands off the bench for a second. I've got %2$s stripped down over %3$s, and every bolt is sitting in the exact order it came out.",
+              "My knuckles are raw from fighting %2$s since dawn. Same stubborn problem: %3$s, same as Tuesday."
             ],
             "pt": [
-              "%2$s funciona quatro vezes em cinco e eu não achei a quinta. É %3$s, e eu consigo reproduzir, e não consigo fazer parar.",
-              "Não encoste na bancada. %2$s está em pedaços por causa de %3$s, e eu tenho as peças na ordem em que tirei.",
-              "Estou n%2$s desde o raiar do dia. %3$s. Sei isso e sei isso desde terça, que é a parte frustrante."
+              "%2$s funciona quatro vezes em cinco e trava na quinta. O enrosco é %3$s, e até agora não achei o motivo.",
+              "Não encoste na bancada agora. Tirei %2$s do lugar por causa disso: %3$s, e cada parafuso está na ordem exata em que saiu.",
+              "Estou com as mãos moídas brigando com %2$s desde cedo. Mesmo problema teimoso: %3$s, igualzinho desde terça."
             ]
           },
           "replies": [
@@ -153,8 +153,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Can you make it fail on purpose?",
-                "pt": "Você consegue fazer falhar de propósito?"
+                "en": "Can you make it fail on command?",
+                "pt": "Consegue fazer falhar na hora que quer?"
               },
               "phrases": [
                 "can you reproduce the fault",
@@ -180,14 +180,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Every time, which is the only good news I have. A fault you can summon is a fault you can corner. %2$s only hides from people who are not looking properly.",
-                    "Now I can. It took two days to get there and everybody thinks those two days were wasted, and they were the entire job.",
-                    "That is the right question and almost nobody asks it. Yes — six times running this morning, same conditions, same failure. Now it is arithmetic."
+                    "Every single time, thank goodness. At least %2$s doesn't hide once you put real load on it.",
+                    "Finally, yes. Folks think spending two days breaking my own work is wasted time, when that's half the repair.",
+                    "Smart question. Six test runs this morning, exact same jam every time, so at least now I've got something solid to measure."
                   ],
                   "pt": [
-                    "Toda vez, que é a única boa notícia que eu tenho. Falha que se consegue invocar é falha que se consegue encurralar. %2$s só se esconde de quem não olha direito.",
-                    "Agora consigo. Levei dois dias para chegar aí, e todo mundo acha que esses dois dias foram desperdiçados, e eram o trabalho inteiro.",
-                    "Essa é a pergunta certa e quase ninguém faz. Sim — seis vezes seguidas esta manhã, mesmas condições, mesma falha. Agora é aritmética."
+                    "Todas as vezes, ainda bem. Pelo menos %2$s não se esconde quando você põe peso de verdade.",
+                    "Agora sim. O pessoal acha que passar dois dias quebrando o próprio serviço é perda de tempo, mas é metade do conserto.",
+                    "Boa pergunta. Seis testes seguidos hoje cedo, o mesmo tranco em todos, então pelo menos agora tenho algo concreto para medir."
                   ]
                 }
               }
@@ -203,8 +203,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I can bring you iron for the part.",
-                "pt": "Posso trazer ferro para a peça."
+                "en": "Need me to haul you some iron?",
+                "pt": "Quer que eu traga ferro pra peça?"
               },
               "phrases": [
                 "let me bring you iron",
@@ -239,14 +239,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then I can cut the part properly instead of shimming it, and %2$s stops being a thing I apologise for.",
-                    "You have just moved this from next month to this week. I am going to be insufferable about %2$s when it works.",
-                    "Yes. Bring it and stay ten minutes — I would like somebody to watch the first run who will tell me if it looks wrong."
+                    "If you do, I can file a real bracket instead of wedging wood scraps in %2$s. Might actually trust it to hold.",
+                    "That saves me a week of scavenging. Watch, I'll be bragging about %2$s to half the village once it's running.",
+                    "Drop it right on the corner there. Stick around ten minutes if you can, I want fresh eyes on the first test run."
                   ],
                   "pt": [
-                    "Então posso usinar a peça direito em vez de calçar, e %2$s deixa de ser uma coisa pela qual eu peço desculpas.",
-                    "Você acabou de trazer isso do mês que vem para esta semana. Vou ser insuportável sobre %2$s quando funcionar.",
-                    "Sim. Traga e fique dez minutos — quero alguém assistindo à primeira volta que me diga se parecer errado."
+                    "Se trouxer, eu limo uma peça de ferro de verdade em vez de calçar %2$s com lasca de madeira. Aí sim vai aguentar.",
+                    "Você acabou de me poupar uma semana de garimpo. Espere só, ainda vou exibir %2$s pra vila inteira quando rodar.",
+                    "Pode largar ali no canto. Fique uns dez minutos se puder, quero alguém de fora olhando o primeiro teste."
                   ]
                 }
               }
@@ -260,8 +260,8 @@
               "tone": "plain",
               "outcome": "resisted",
               "label": {
-                "en": "Build a simpler one that always works.",
-                "pt": "Faça um mais simples que sempre funcione."
+                "en": "Why not build something simpler instead?",
+                "pt": "Por que não faz algo mais simples?"
               },
               "phrases": [
                 "make something simpler instead",
@@ -269,7 +269,8 @@
               ],
               "requires_any": [
                 "simpler",
-                "simple"
+                "simple",
+                "instead"
               ],
               "disposition": {
                 "respect": 2,
@@ -286,14 +287,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "The simple one exists. It is a rope and two people, and it costs the village two people every day for ever. %2$s costs me a fortnight once.",
-                    "You are describing giving up in a way that sounds like sense, and I have talked myself into it twice already this year.",
-                    "I will grant that the simple one would be working now. I will not grant that it would be better in five years, and I am building for five years."
+                    "Sure, a rope and two aching backs work every time. %2$s costs me two miserable weeks once, then saves everybody's shoulders for years.",
+                    "You sound like the voice in my head at midnight. I've nearly scrapped it for a plain lever twice this month already.",
+                    "Simple would be done by supper, I'll give you that. It'd also be worn to splinters by next spring."
                   ],
                   "pt": [
-                    "O simples existe. É uma corda e duas pessoas, e custa à vila duas pessoas por dia para sempre. %2$s me custa quinze dias uma vez.",
-                    "Você está descrevendo desistir de um jeito que soa como bom senso, e eu já me convenci disso duas vezes este ano.",
-                    "Admito que o simples estaria funcionando agora. Não admito que seria melhor em cinco anos, e eu construo para cinco anos."
+                    "Claro, uma corda e dois pares de braços moídos sempre funcionam. %2$s me custa duas semanas ruins uma vez, e poupa as costas de todo mundo por anos.",
+                    "Você fala igualzinho à voz na minha cabeça de madrugada. Já quase joguei tudo fora pra pôr uma alavanca simples duas vezes este mês.",
+                    "O simples ficaria pronto antes da janta, nisso você tem razão. Mas na primavera que vem já estaria só o pó."
                   ]
                 }
               }
@@ -312,19 +313,19 @@
             "device"
           ],
           "prompt": {
-            "en": "It runs.",
-            "pt": "Está rodando."
+            "en": "Running smooth now.",
+            "pt": "Rodando liso."
           },
           "lines": {
             "en": [
-              "%2$s has run forty times without stopping. I counted all forty. I am aware of what that says about me.",
-              "It works. Not because I was clever — because I was slow, and stayed with it after the point where being clever had stopped helping.",
-              "Fixed. And the fix was two lines of file work in a place I had looked at nine times, which is exactly how it always is."
+              "%2$s just cleared forty straight cycles without a single hitch. Yes, I stood here and counted every last one.",
+              "It holds. Not out of any flash of genius, just pure stubbornness after my eyes went blurry.",
+              "Sorted it out. Two strokes with a fine file in a groove I'd stared straight past nine times."
             ],
             "pt": [
-              "%2$s rodou quarenta vezes sem parar. Contei as quarenta. Tenho noção do que isso diz sobre mim.",
-              "Funciona. Não porque eu fui esperta — porque fui lenta, e continuei depois do ponto em que ser esperta parou de ajudar.",
-              "Resolvido. E o conserto foram duas passadas de lima num lugar que eu já tinha olhado nove vezes, que é exatamente como sempre é."
+              "%2$s acabou de passar por quarenta voltas seguidas sem um engasgo. Sim, fiquei aqui contando uma por uma.",
+              "Aguentou. Não por algum estalo de gênio, só pura teimosia depois que minha vista já estava turva.",
+              "Resolvido. Duas passadas de lima num encaixe que eu tinha olhado de frente nove vezes sem ver."
             ]
           },
           "replies": [
@@ -337,8 +338,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What was actually wrong with it?",
-                "pt": "O que estava errado de verdade?"
+                "en": "What ended up being the trouble?",
+                "pt": "Qual era o defeito afinal?"
               },
               "phrases": [
                 "what was the real fault",
@@ -346,7 +347,8 @@
               ],
               "requires_any": [
                 "wrong",
-                "fault"
+                "fault",
+                "trouble"
               ],
               "disposition": {
                 "familiarity": 3,
@@ -362,14 +364,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "A gap the width of a hair that only opened when the wood swelled. So %2$s was fine in the workshop and wrong in the rain, and I test in the workshop.",
-                    "I had the load in the wrong place by about a thumb. Everything downstream of that was me solving problems I had made.",
-                    "Nothing clever. It was assembled in the wrong order, and it had been assembled in the wrong order since the first day, by me."
+                    "A gap no thicker than a fingernail that pinched shut whenever the damp hit. %2$s ran clean in my dry shed and jammed outside in the drizzle.",
+                    "Had the weight sitting half a thumb too far left. Every rattle after that was just me patching my own mistake.",
+                    "Nothing fancy at all. Put two collars on backwards the first morning and blamed the wood for a week."
                   ],
                   "pt": [
-                    "Uma folga da largura de um fio de cabelo que só abria quando a madeira inchava. Então %2$s estava bom na oficina e errado na chuva, e eu testo na oficina.",
-                    "Eu tinha posto a carga fora de lugar por uns dois centímetros. Tudo depois disso era eu resolvendo problemas que eu mesma criei.",
-                    "Nada engenhoso. Estava montado na ordem errada, e estava na ordem errada desde o primeiro dia, por minha causa."
+                    "Uma folga da finura de uma unha que travava assim que pegava umidade. %2$s rodava liso na oficina seca e emperrava lá fora na garoa.",
+                    "Deixei o peso meio dedo torto para a esquerda. Tudo que chacoalhou depois era eu remendando erro meu.",
+                    "Nada complicado. Montei dois anéis invertidos logo no primeiro dia e fiquei uma semana botando a culpa na madeira."
                   ]
                 }
               }
@@ -383,8 +385,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "You stayed with it after it stopped being interesting.",
-                "pt": "Você continuou depois de deixar de ser interessante."
+                "en": "You stuck with it through the dull part.",
+                "pt": "Você segurou firme até na parte chata."
               },
               "phrases": [
                 "you kept at it past the interesting part",
@@ -393,7 +395,8 @@
               "requires_any": [
                 "stayed",
                 "kept",
-                "staying"
+                "staying",
+                "through"
               ],
               "disposition": {
                 "respect": 4,
@@ -412,14 +415,14 @@
                 "shape": "celebrate",
                 "lines": {
                   "en": [
-                    "That is the whole trade and it is never what anybody praises. They praise the idea. The idea took an afternoon.",
-                    "I nearly did not. Day nine I put the tools down and went for a walk that lasted until dark.",
-                    "Thank you. Write that on my headstone rather than anything about being inventive."
+                    "Funny how folks only clap for the big idea. Drawing it up took one afternoon; grinding out the burrs took two weeks.",
+                    "Almost walked away on day nine. Dropped my hammer in the mud and wandered past the fields till dark just to cool off.",
+                    "Now that's a compliment worth keeping. Forget clever, I'll take stubborn any day."
                   ],
                   "pt": [
-                    "Isso é o ofício inteiro e nunca é o que elogiam. Elogiam a ideia. A ideia levou uma tarde.",
-                    "Quase não continuei. No nono dia larguei as ferramentas e fui caminhar até escurecer.",
-                    "Obrigada. Escreva isso na minha lápide, em vez de qualquer coisa sobre ser inventiva."
+                    "Engraçado que só batem palma pra ideia bonita. Desenhar levou uma tarde; tirar as rebarbas levou duas semanas.",
+                    "Quase larguei tudo no nono dia. Joguei o martelo no chão e fui andar pelo pasto até escurecer só pra esfriar a cabeça.",
+                    "Esse aí é elogio que vale guardar. Esquece esperteza, eu fico com a teimosia qualquer dia."
                   ]
                 }
               }
@@ -440,19 +443,19 @@
             "fault"
           ],
           "prompt": {
-            "en": "You gave it up.",
-            "pt": "Você desistiu."
+            "en": "Scrapped the build.",
+            "pt": "Desmontou o projeto."
           },
           "lines": {
             "en": [
-              "I have taken %2$s apart. %3$s was never going to be solved with what I have, and pretending otherwise was costing the village a working bench.",
-              "It is off the bench. I kept the drawings and the good bearings and I burned the rest, which was more satisfying than it should have been.",
-              "%2$s is finished, in the sense of stopped. I got two useful things out of it and neither is the thing I was trying to make."
+              "Tore %2$s back down for parts. %3$s wasn't going to bend to what I've got in stock, and keeping a dead frame on the bench helps nobody.",
+              "Cleared the bench. Saved the iron pins and my sketches, then tossed the warped timber straight into the stove.",
+              "Done with %2$s for good. Got two decent lessons out of the mess, even if neither one is what I set out to build."
             ],
             "pt": [
-              "Desmontei %2$s. %3$s nunca ia se resolver com o que eu tenho, e fingir o contrário custava à vila uma bancada funcionando.",
-              "Saiu da bancada. Guardei os desenhos e os bons mancais e queimei o resto, o que foi mais satisfatório do que deveria.",
-              "%2$s acabou, no sentido de parou. Tirei duas coisas úteis disso e nenhuma é a coisa que eu tentava fazer."
+              "Desmanchei %2$s pra aproveitar as peças. %3$s não ia ceder com o material que eu tenho aqui, e projeto morto na bancada não ajuda ninguém.",
+              "Limpei a bancada. Guardei os pinos de ferro e os rascunhos, e joguei a madeira empenada direto pro fogão.",
+              "Encerrei %2$s de vez. Tirei duas lições boas dessa bagunça, mesmo que nenhuma seja a peça que eu queria fazer."
             ]
           },
           "replies": [
@@ -465,8 +468,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What did you keep out of it?",
-                "pt": "O que você aproveitou disso?"
+                "en": "Anything worth saving from the wreck?",
+                "pt": "Deu pra salvar alguma coisa?"
               },
               "phrases": [
                 "what came out of it",
@@ -475,7 +478,8 @@
               "requires_any": [
                 "keep",
                 "salvage",
-                "came"
+                "came",
+                "anything"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -489,14 +493,14 @@
                 "temporal": "past",
                 "lines": {
                   "en": [
-                    "A way of holding two shafts true that I will use for the rest of my life, and a very clear sense of what I cannot do with wood.",
-                    "The knowledge that I will not try that again, which sounds like nothing and is worth a year.",
-                    "Two bearings and an apology I owe the miller. In that order of usefulness, sadly."
+                    "A cleaner way to brace twin axles that I'll use for years, plus hard proof of where oak gives out.",
+                    "Knowing I won't waste another month on that gear layout. Sounds thin, saves me a whole season later.",
+                    "Two good brass sleeves and an apology I owe the miller for borrowing his good oil."
                   ],
                   "pt": [
-                    "Um jeito de manter dois eixos alinhados que vou usar pelo resto da vida, e uma noção bem clara do que eu não consigo fazer com madeira.",
-                    "A certeza de que não vou tentar aquilo de novo, o que parece nada e vale um ano.",
-                    "Dois mancais e um pedido de desculpas que devo ao moleiro. Nessa ordem de utilidade, infelizmente."
+                    "Um jeito mais firme de travar eixo duplo que vou usar por anos, e a prova na marra de onde o carvalho cede.",
+                    "A certeza de que não gasto mais um mês naquele arranjo de engrenagem. Parece pouco, mas me poupa uma estação inteira lá na frente.",
+                    "Duas buchas boas de latão e um pedido de desculpas que devo ao moleiro pelo óleo bom que peguei emprestado."
                   ]
                 }
               }
@@ -510,8 +514,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Knowing when to walk away is a skill too.",
-                "pt": "Saber a hora de largar também é habilidade."
+                "en": "Knowing when to quit takes nerve too.",
+                "pt": "Saber a hora de parar também exige pulso."
               },
               "phrases": [
                 "walking away is a skill as well",
@@ -520,7 +524,8 @@
               "requires_any": [
                 "walking",
                 "abandon",
-                "skill"
+                "skill",
+                "knowing"
               ],
               "disposition": {
                 "respect": 3,
@@ -539,14 +544,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It is, and it is the one I am worst at. I have been stopping this for six weeks and only actually stopped on Tuesday.",
-                    "I would like to believe that. Some days I do. Today I mostly notice the bench being empty.",
-                    "The difficult bit is that stopping and giving up look identical from outside, and about eighty per cent identical from inside."
+                    "If it's a skill, I'm terrible at it. Should've pulled the pins a month ago instead of nursing it till Tuesday.",
+                    "Maybe tomorrow I'll feel smart about it. Right now all I see is a bare tabletop and sore thumbs.",
+                    "Hard part is, smart stopping and plain quitting feel almost the same in your gut."
                   ],
                   "pt": [
-                    "É, e é a que eu faço pior. Venho parando isso há seis semanas e só parei de verdade na terça.",
-                    "Eu gostaria de acreditar nisso. Em alguns dias acredito. Hoje eu reparo principalmente na bancada vazia.",
-                    "A parte difícil é que parar e desistir são idênticos vistos de fora, e uns oitenta por cento idênticos vistos de dentro."
+                    "Se isso é talento, eu sou muito ruim. Devia ter tirado os pinos um mês atrás em vez de ficar remendando até terça.",
+                    "Amanhã talvez eu ache que foi esperteza. Hoje só enxergo uma bancada vazia e os dedos doendo.",
+                    "O duro é que parar na hora certa e desistir por fraqueza dão quase a mesma sensação no estômago."
                   ]
                 }
               }
@@ -590,19 +595,19 @@
             "pragmatic"
           ],
           "prompt": {
-            "en": "About the rounds.",
-            "pt": "Sobre as rondas."
+            "en": "Grease and checkups.",
+            "pt": "Graxa e vistoria."
           },
           "lines": {
             "en": [
-              "%2$s wants greasing every eleven days and gets it every twenty, because nobody sends for me until it squeals.",
-              "I have a list. %2$s is on it three times, which means three times I went and it was fine, and the fourth time is the one I will miss.",
-              "Half my week is %2$s and the other three like it. It is not what anyone thinks I do and it is what keeps the village standing up."
+              "%2$s needs fresh grease every ten days, yet I'm lucky if I get to it every twenty. Nobody yells until metal starts screaming.",
+              "Got %2$s written down three times on my slate. Means three quiet trips where nothing broke, and the fourth one I skip is when it snaps.",
+              "Half my week goes to %2$s and three more joints just like it. Doesn't look like grand building, just keeps roofs from sagging."
             ],
             "pt": [
-              "%2$s precisa de graxa a cada onze dias e recebe a cada vinte, porque ninguém me chama até guinchar.",
-              "Tenho uma lista. %2$s aparece três vezes, o que significa três vezes que fui e estava bem, e a quarta é a que eu vou perder.",
-              "Metade da minha semana é %2$s e as outras três iguais a ele. Não é o que as pessoas acham que eu faço e é o que mantém a vila de pé."
+              "%2$s precisa de graxa nova a cada dez dias, mas com sorte eu chego lá a cada vinte. Ninguém chama até o ferro começar a chiar.",
+              "Anotei %2$s três vezes na lousa. Quer dizer três viagens quietas sem nada quebrado, e na quarta que eu pular é quando estoura.",
+              "Metade da minha semana vai com %2$s e outras três peças iguais. Não dá fama, mas é o que segura a vila em pé."
             ]
           },
           "replies": [
@@ -616,8 +621,8 @@
               "outcome": "accepted",
               "advance": "succeeded",
               "label": {
-                "en": "Set a fixed round and tell people it's fixed.",
-                "pt": "Faça uma ronda fixa e avise que é fixa."
+                "en": "Pick a fixed day and post it.",
+                "pt": "Marque um dia fixo e avise."
               },
               "phrases": [
                 "set a regular round",
@@ -645,14 +650,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Announced, so that it is theirs and not a favour. Yes. I have been treating %2$s as something I do quietly and that is why it gets forgotten.",
-                    "Every eleven days, on the same day, whether or not anything squeals. Written up at the well. I will feel ridiculous doing it and it will work.",
-                    "That takes the deciding out of it, which is the part that actually costs me. Right."
+                    "Make it plain village business instead of me sneaking out with an oil can. You're right, folks forget %2$s because I treat it like a secret.",
+                    "Same morning every week, creaking or not. I'll nail the slate right by the well, even if people tease me for it.",
+                    "Saves me arguing with myself every dawn about whether it can wait another day. Done, I'm doing that."
                   ],
                   "pt": [
-                    "Anunciada, para ser deles e não um favor. Sim. Venho tratando %2$s como coisa que faço em silêncio, e é por isso que esquecem.",
-                    "A cada onze dias, no mesmo dia, guinche ou não. Afixado no poço. Vou me sentir ridícula fazendo isso e vai funcionar.",
-                    "Isso tira o decidir do meio, que é a parte que de fato me custa. Certo."
+                    "Tratar como serviço oficial em vez de sair escondido com a almotolia. Tem razão, esquecem %2$s porque eu faço como se fosse segredo.",
+                    "Mesma manhã toda semana, rangendo ou não. Vou pregar a lista lá no poço, nem que tirem sarro de mim.",
+                    "Me poupa de ficar brigando comigo de manhã pra saber se aguenta mais um dia. Fechado, vou fazer isso."
                   ]
                 }
               }
@@ -666,8 +671,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What breaks first when you're late?",
-                "pt": "O que quebra primeiro quando você atrasa?"
+                "en": "What wears out first when you skip?",
+                "pt": "O que estraga primeiro quando atrasa?"
               },
               "phrases": [
                 "what fails first if you are late",
@@ -677,7 +682,8 @@
                 "breaks",
                 "fails",
                 "late",
-                "overdue"
+                "overdue",
+                "wears"
               ],
               "disposition": {
                 "familiarity": 2
@@ -692,14 +698,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Nothing, and then everything. %2$s runs dry for a week without complaint and then eats a bearing in an afternoon.",
-                    "The quiet parts go first — the ones nobody hears fail. By the time something squeals, the squealing is the second problem.",
-                    "Whatever is carrying the most load and getting the least attention, which in this village is almost always the same object."
+                    "Nothing at all, right up until everything goes. %2$s runs bone dry for six days, then chews a bushing to dust in an hour.",
+                    "The buried pins you can't hear. By the time something shrieks loud enough to wake the street, you're already buying new iron.",
+                    "Whatever takes the heaviest beating and gets the least thanks. Usually the exact spot covered in mud."
                   ],
                   "pt": [
-                    "Nada, e depois tudo. %2$s roda seco uma semana sem reclamar e aí come um mancal numa tarde.",
-                    "As partes silenciosas vão primeiro — aquelas que ninguém ouve falhar. Quando algo guincha, o guincho já é o segundo problema.",
-                    "O que estiver carregando mais carga e recebendo menos atenção, que nesta vila é quase sempre o mesmo objeto."
+                    "Nada de nada, até que vai tudo de uma vez. %2$s roda seco seis dias e depois mói uma bucha em pó numa hora.",
+                    "Os pinos escondidos que não fazem barulho. Quando alguma coisa chia alto a ponto de acordar a rua, já é hora de comprar ferro novo.",
+                    "A peça que aguenta mais tranco e recebe menos cuidado. Quase sempre o canto mais enterrado na lama."
                   ]
                 }
               }
@@ -718,19 +724,19 @@
             "fixture"
           ],
           "prompt": {
-            "en": "The round is running.",
-            "pt": "A ronda está funcionando."
+            "en": "The checkups are sticking.",
+            "pt": "As rondas pegaram ritmo."
           },
           "lines": {
             "en": [
-              "Three rounds in and nothing has squealed once. %2$s got its grease on the day, and I have started to enjoy the boredom of it.",
-              "It is written up at the well and two people have already asked me to add things to it, which I am counting as a triumph.",
-              "The round works. I fixed nothing this week. That is the whole point and it took me four years to understand it."
+              "Three weeks straight without a single screech out of %2$s. Starting to like how dull my mornings got.",
+              "Posted the schedule by the well and two neighbors already asked to get their gates on it. Call that a win.",
+              "Fixed zero snapped axles this week. Took me four years of skinned knuckles to realize a quiet week is the whole job."
             ],
             "pt": [
-              "Três rondas e nada guinchou nenhuma vez. %2$s recebeu graxa no dia, e comecei a gostar do tédio disso.",
-              "Está afixado no poço e duas pessoas já me pediram para incluir coisas, o que estou contando como triunfo.",
-              "A ronda funciona. Não consertei nada esta semana. É esse o objetivo e levei quatro anos para entender."
+              "Três semanas seguidas sem %2$s chiar uma vez. Estou começando a gostar da paz das minhas manhãs.",
+              "Preguei os horários no poço e dois vizinhos já pediram pra botar os portões na lista. Já conto como vitória.",
+              "Não consertei nenhum eixo partido esta semana. Levei quatro anos ralando os dedos pra entender que semana sem susto é o trabalho de verdade."
             ]
           },
           "replies": [
@@ -743,8 +749,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "The better it works, the less anyone sees you.",
-                "pt": "Quanto melhor funciona, menos te enxergam."
+                "en": "Do it right and nobody notices you.",
+                "pt": "Quando dá certo, ninguém nem te vê."
               },
               "phrases": [
                 "the better it works the less anyone sees",
@@ -754,7 +760,8 @@
                 "works",
                 "sees",
                 "invisible",
-                "maintenance"
+                "maintenance",
+                "right"
               ],
               "disposition": {
                 "warmth": 2,
@@ -767,14 +774,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Not one. The better I am at this the less evidence there is that I exist, and I chose the trade knowing that, and it still stings on a Thursday.",
-                    "That is the arrangement. I get a village that works and they get to never think about me. On balance I would take it again.",
-                    "You noticed, which is annoying of you, because I had a whole speech about being unappreciated ready."
+                    "Funny deal, isn't it? When everything runs quiet, folks forget I even have a trade, and yet it still pinches a bit on rain days.",
+                    "Fair trade, honestly. Their wagons roll clean and I don't get dragged out of bed at midnight.",
+                    "Look at you noticing. Careful, you're ruining my favorite excuse to grumble at the tavern."
                   ],
                   "pt": [
-                    "Nem uma. Quanto melhor eu sou nisso, menos prova existe de que eu existo, e escolhi o ofício sabendo disso, e ainda arde numa quinta-feira.",
-                    "É o acordo. Eu fico com uma vila que funciona e eles ficam com nunca pensar em mim. No fim das contas, eu escolheria de novo.",
-                    "Você reparou, o que é chato da sua parte, porque eu tinha um discurso inteiro sobre não ser reconhecida pronto."
+                    "Acordo esquisito, né? Quando tudo roda quieto, o povo esquece até que eu trabalho aqui, e mesmo assim às vezes ainda dá uma pontada.",
+                    "Troca justa, na real. Os carros deles rodam bem e ninguém me arranca da cama de madrugada.",
+                    "Olha só você reparando. Cuidado que assim estraga minha desculpa favorita pra resmungar na taverna."
                   ]
                 }
               }
@@ -788,8 +795,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What else should be on the round?",
-                "pt": "O que mais deveria estar na ronda?"
+                "en": "Anything else need checking next?",
+                "pt": "Tem mais algo precisando entrar?"
               },
               "phrases": [
                 "what else belongs on the list",
@@ -815,14 +822,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Everything with a hinge, eventually. I am adding one thing a month so that the round stays a round rather than becoming my whole life.",
-                    "The bell frame, which nobody has looked at since it was hung and which I think about at night.",
-                    "Ask me what should not be on it — that is the shorter list, and keeping it short is the actual discipline."
+                    "Every hinge in town, eventually. Adding one stop a month so I still have time to eat supper.",
+                    "The bell tower bolts. Nobody's climbed up there since it was raised, and I hear it creak in high wind.",
+                    "Keeping things off the list is the real trick. Let everybody add their crooked fence and I'll never see my own bench."
                   ],
                   "pt": [
-                    "Tudo que tem dobradiça, com o tempo. Estou acrescentando uma coisa por mês para que a ronda continue uma ronda e não vire a minha vida inteira.",
-                    "A estrutura do sino, que ninguém olha desde que foi pendurada e na qual eu penso à noite.",
-                    "Me pergunte o que não deveria estar nela — essa lista é mais curta, e mantê-la curta é a disciplina de verdade."
+                    "Toda dobradiça da vila, com o tempo. Estou botando uma parada por mês pra ainda sobrar tempo de jantar.",
+                    "Os parafusos do campanário. Ninguém sobe lá desde que ergueram a torre, e eu ouço ranger quando venta forte.",
+                    "O segredo mesmo é saber o que deixar de fora. Se eu puser toda cerca torta do povo, nunca mais vejo minha bancada."
                   ]
                 }
               }
@@ -869,19 +876,19 @@
             "curiosity"
           ],
           "prompt": {
-            "en": "About the doubters.",
-            "pt": "Sobre os que duvidam."
+            "en": "Nobody buys it.",
+            "pt": "Ninguém põe fé."
           },
           "lines": {
             "en": [
-              "Half the village thinks %2$s is a toy. They are polite about it, which is worse than if they said so.",
-              "I asked for two days of help with %2$s and was told, kindly, that people have real work. I have been chewing on that for a week.",
-              "Nobody will use %2$s until it is finished and I cannot finish %2$s without somebody using it. That is the whole difficulty and it is not technical."
+              "Half the street thinks %2$s is just me playing with scrap wood. They smile and nod like I'm a kid with a toy boat.",
+              "Asked for two hands to lift %2$s into place, and got told folks have real chores to do. Been chewing on that one all week.",
+              "Nobody'll touch %2$s till it's proven, and I can't prove %2$s until somebody puts weight on it. Pure stalemate."
             ],
             "pt": [
-              "Metade da vila acha que %2$s é brinquedo. São educados quanto a isso, o que é pior do que se dissessem.",
-              "Pedi dois dias de ajuda com %2$s e me disseram, com gentileza, que as pessoas têm trabalho de verdade. Faz uma semana que eu remoo isso.",
-              "Ninguém vai usar %2$s até estar pronto, e eu não consigo terminar %2$s sem alguém usando. É essa a dificuldade inteira, e não é técnica."
+              "Metade da rua acha que %2$s é só brincadeira minha com sobra de madeira. Dão sorrisinho educado como se eu estivesse fazendo barquinho.",
+              "Pedi dois braços pra ajudar a erguer %2$s e ouvi que o pessoal tem serviço de verdade. Estou engolindo essa faz uma semana.",
+              "Ninguém quer usar %2$s até estar pronto, e não dá pra acertar %2$s sem alguém botando mão na massa. Empacou bem aí."
             ]
           },
           "replies": [
@@ -895,8 +902,8 @@
               "outcome": "accepted",
               "advance": "succeeded",
               "label": {
-                "en": "Show me. I'll use it and tell you what's wrong.",
-                "pt": "Me mostre. Eu uso e digo o que está errado."
+                "en": "Let me run it. I'll tell you what breaks.",
+                "pt": "Deixa comigo. Eu testo e te falo."
               },
               "phrases": [
                 "show me and ill use it",
@@ -905,7 +912,8 @@
               "requires_any": [
                 "show",
                 "use",
-                "try"
+                "try",
+                "breaks"
               ],
               "disposition": {
                 "trust": 4,
@@ -933,14 +941,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then %2$s has a user, and a thing with a user is not a toy. That is not flattery, it is the actual definition I have been failing to reach.",
-                    "Come at noon and I will not hover. Use it wrong. Please use it wrong — that is worth more to me than using it right.",
-                    "You will find three things I have stopped being able to see. Everybody does, in the first ten minutes, every time."
+                    "Then %2$s finally has one real pair of hands on it. Beats a hundred compliments from people who never touch a lever.",
+                    "Come by around noon and I'll stay out of your way. Pull it hard, pull it sloppy, I want to see what complains.",
+                    "Fair warning, you'll spot three flaws I've gone blind to in ten minutes flat. Fresh hands always do."
                   ],
                   "pt": [
-                    "Então %2$s tem um usuário, e uma coisa com usuário não é brinquedo. Não é lisonja, é a definição que eu venho falhando em alcançar.",
-                    "Venha ao meio-dia e eu não fico em cima. Use errado. Por favor, use errado — vale mais para mim do que usar certo.",
-                    "Você vai achar três coisas que eu já não consigo enxergar. Todo mundo acha, nos primeiros dez minutos, todas as vezes."
+                    "Aí sim %2$s ganha um par de mãos de verdade. Vale mais que cem elogios de quem nunca encostou numa alavanca.",
+                    "Passa lá pelo meio-dia que eu saio da frente. Puxe forte, puxe torto, quero ver onde reclama.",
+                    "Já aviso que em dez minutos você vai achar três defeitos que eu já nem enxergo mais. Olho descansado sempre acha."
                   ]
                 }
               }
@@ -954,8 +962,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What would convince them?",
-                "pt": "O que os convenceria?"
+                "en": "What'll change their minds?",
+                "pt": "O que faz eles mudarem?"
               },
               "phrases": [
                 "what would change their minds",
@@ -980,14 +988,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "One harvest where %2$s saves somebody a day. Not an argument, not a drawing. One person with a day back who tells somebody else.",
-                    "Nothing I say. That is the lesson of four years and I keep having to learn it again every time I have a good idea.",
-                    "Being wrong loudly, once, and admitting it. They do not distrust the machine. They distrust somebody who has never said 'that did not work'."
+                    "One busy harvest where %2$s spares somebody's back before dusk. No speeches, just one tired farmer going home early.",
+                    "Nothing out of my mouth, that's for sure. Four years here and I still forget talking never sold a single gear.",
+                    "Seeing me admit when a joint snaps. They don't hate new tools, they hate somebody pretending nothing ever goes wrong."
                   ],
                   "pt": [
-                    "Uma colheita em que %2$s poupe um dia de alguém. Não um argumento, não um desenho. Uma pessoa com um dia a mais que conte para outra.",
-                    "Nada que eu diga. É a lição de quatro anos e eu preciso reaprender toda vez que tenho uma boa ideia.",
-                    "Errar em voz alta, uma vez, e admitir. Eles não desconfiam da máquina. Desconfiam de quem nunca disse 'aquilo não deu certo'."
+                    "Uma colheita corrida em que %2$s poupe as costas de alguém antes de escurecer. Sem discurso, só um lavrador indo dormir mais cedo.",
+                    "Nada que saia da minha boca, com certeza. Quatro anos aqui e eu ainda esqueço que conversa fiada nunca vendeu engrenagem.",
+                    "Me ver assumir na cara quando uma junta quebra. Eles não têm raiva de ferramenta nova, têm raiva de quem finge que nunca erra."
                   ]
                 }
               }
@@ -1006,19 +1014,19 @@
             "device"
           ],
           "prompt": {
-            "en": "They came round.",
-            "pt": "Eles mudaram de ideia."
+            "en": "Changed their tune.",
+            "pt": "Mudaram o discurso."
           },
           "lines": {
             "en": [
-              "The miller used %2$s twice this week without being asked. He has not said anything about it, which is how you know it has worked.",
-              "Somebody else asked me to build one. Not admire one. Build one. I had to go and stand outside for a minute.",
-              "%2$s is on the list of things the village has, rather than the list of things I am doing. Those are very different lists."
+              "Caught the miller running %2$s twice this week without asking me first. Didn't say a word about it, which is high praise from him.",
+              "Someone just asked for a price to build a second one. Not to look at it, to buy one. Nearly dropped my calipers.",
+              "Folks stopped calling %2$s my project and started calling it the town's. Funny how quick that flips."
             ],
             "pt": [
-              "O moleiro usou %2$s duas vezes esta semana sem que eu pedisse. Não comentou nada, que é como se sabe que funcionou.",
-              "Outra pessoa me pediu para construir um. Não admirar um. Construir. Tive de sair e ficar um minuto lá fora.",
-              "%2$s está na lista de coisas que a vila tem, em vez da lista de coisas que eu estou fazendo. São listas muito diferentes."
+              "Peguei o moleiro usando %2$s duas vezes esta semana sem nem me avisar. Não deu um pio a respeito, o que vindo dele é quase abraço.",
+              "Acabaram de me pedir orçamento pra fazer um segundo. Não pra ficar olhando, pra comprar mesmo. Quase derrubei o compasso.",
+              "O pessoal parou de chamar %2$s de projeto meu e já chama de coisa da vila. Engraçado como isso vira rápido."
             ]
           },
           "replies": [
@@ -1031,8 +1039,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "You were right and you waited it out.",
-                "pt": "Você estava certa e soube esperar."
+                "en": "Turns out you were right all along.",
+                "pt": "No fim você tinha razão."
               },
               "phrases": [
                 "you were right all along",
@@ -1059,14 +1067,14 @@
                 "shape": "celebrate",
                 "lines": {
                   "en": [
-                    "I was right about the machine. I was wrong about how to convince anybody, for four years, and that cost more than the machine did.",
-                    "Waiting it out is a generous word for what I did, which was sulk in a workshop and occasionally file something.",
-                    "Say it once more and then let us never mention it, because I would like to still be liveable-with next month."
+                    "Right about the iron, dead wrong about how to talk people into it. That stubbornness cost me longer than the build did.",
+                    "Call it patience if you're feeling kind. Mostly I just sat in the sawdust muttering and filing brass.",
+                    "Say it quiet, please. If my head swells any bigger I won't fit through the workshop door."
                   ],
                   "pt": [
-                    "Eu estava certa sobre a máquina. Estava errada sobre como convencer alguém, por quatro anos, e isso custou mais que a máquina.",
-                    "Esperar é uma palavra generosa para o que eu fiz, que foi emburrar numa oficina e vez ou outra limar alguma coisa.",
-                    "Diga mais uma vez e depois nunca mais falemos disso, porque eu gostaria de continuar suportável mês que vem."
+                    "Tinha razão sobre o ferro, mas errei feio no jeito de convencer o povo. Essa teimosia me atrasou mais que a própria obra.",
+                    "Chama de paciência se quiser ser gentil. Na real eu só fiquei no meio da serragem resmungando e limando latão.",
+                    "Fale baixo, por favor. Se eu me achar mais um pouco, não passo nem na porta da oficina."
                   ]
                 }
               }
@@ -1080,8 +1088,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What will you build next?",
-                "pt": "O que você vai construir agora?"
+                "en": "What's next on the bench?",
+                "pt": "Qual vai ser a próxima?"
               },
               "phrases": [
                 "what is the next build",
@@ -1106,14 +1114,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Something small and dull that four people need, on purpose, before I am allowed anything interesting again.",
-                    "Nothing, for a month. I have a bench full of half-things and a reputation I would like to keep for more than a fortnight.",
-                    "There is a thing about water and winter that I am refusing to think about, and I have been refusing for six days, and I will lose."
+                    "Something plain and useful that four houses actually need. No fancy tricks till winter.",
+                    "Nothing big for a month. Got half a dozen crooked latches waiting and sore palms that could use a break.",
+                    "Trying not to think about frozen mill sluices yet. Give me three more days before that itch wins."
                   ],
                   "pt": [
-                    "Algo pequeno e sem graça de que quatro pessoas precisem, de propósito, antes de eu ter direito a algo interessante de novo.",
-                    "Nada, por um mês. Tenho uma bancada cheia de meias-coisas e uma reputação que eu gostaria de manter por mais de quinze dias.",
-                    "Tem uma coisa sobre água e inverno que eu me recuso a pensar, e me recuso há seis dias, e eu vou perder."
+                    "Algo simples e útil de que quatro casas precisem de verdade. Sem invenção de moda até o inverno.",
+                    "Nada grande por um mês. Tenho meia dúzia de trincos tortos esperando e as mãos pedindo descanso.",
+                    "Tentando não pensar ainda em comporta congelada no moinho. Me dê só mais três dias antes dessa coceira vencer."
                   ]
                 }
               }
@@ -1125,13 +1133,13 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Anything else?",
-      "pt": "Mais alguma coisa?"
+      "en": "What else?",
+      "pt": "Precisa de mais algo?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of building something new?",
-        "pt": "Qual é a parte mais difícil de construir algo novo?"
+        "en": "What's the hardest part of inventing things?",
+        "pt": "O que mais dá trabalho ao criar algo?"
       },
       "requires_any": [
         "hardest",
@@ -1144,8 +1152,8 @@
       ]
     },
     "leave": {
-      "en": "I'll let you get back to it.",
-      "pt": "Vou deixar você voltar ao trabalho."
+      "en": "I'll let you get back to work.",
+      "pt": "Deixo você voltar ao serviço."
     }
   }
 }

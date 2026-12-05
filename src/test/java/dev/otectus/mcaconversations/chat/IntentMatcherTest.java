@@ -174,6 +174,21 @@ class IntentMatcherTest {
         t.put("how have you been", "greeting.checkin");
         t.put("how are you holding up", "greeting.checkin");
         t.put("how have things been lately", "greeting.checkin");
+        // additional global catalog starters
+        t.put("what is your daily routine", "chitchat.routine");
+        t.put("remember what we have been through", "events.shared_history");
+        t.put("what do you do for fun", "personal.interests");
+        t.put("where did you grow up", "personal.origin");
+        t.put("what do you think of me", "personal.player");
+        t.put("what matters most to you", "personal.values");
+        t.put("got a favorite spot around here", "village.place");
+        t.put("any work on the guild board", "village.guild_contact");
+        t.put("who represents the realm around here", "village.realm_court");
+        // capitals public-state starters (global, runtime-gated by MCA Capitals state)
+        t.put("who rules here now", "capitals.crown");
+        t.put("what is the court like", "capitals.court");
+        t.put("do you belong to a house", "capitals.house");
+        t.put("how do things stand beyond the walls", "capitals.realm");
         return t;
     }
 
@@ -3552,7 +3567,8 @@ class IntentMatcherTest {
     void globallyReachableStancesAreDeclaredSo() {
         List<String> problems = new ArrayList<>();
         for (String id : new String[]{"us.happy", "us.firstmet", "us.future", "us.worries",
-                "family.checkin_child", "family.ask_parent", "family.memories"}) {
+                "family.checkin_child", "family.ask_parent", "family.memories",
+                "capitals.crown", "capitals.court", "capitals.house", "capitals.realm"}) {
             if (isContextScoped(id)) {
                 problems.add(id + " is context-scoped; it should be globally reachable");
             }

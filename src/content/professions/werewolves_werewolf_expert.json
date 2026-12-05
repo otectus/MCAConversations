@@ -27,8 +27,8 @@
     "confidence"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the calendar.",
-    "pt": "Vou deixar você voltar ao calendário."
+    "en": "Better let you get back to those dates.",
+    "pt": "Melhor te deixar voltar pro calendário."
   },
   "slot_lang": {
     "wex_the_barn_shutters": {
@@ -121,19 +121,19 @@
             "precision"
           ],
           "prompt": {
-            "en": "The precautions.",
-            "pt": "As precauções."
+            "en": "Those overdue precautions.",
+            "pt": "Essas precauções pendentes."
           },
           "lines": {
             "en": [
-              "%2$s wants doing before %3$s, and the village will not pay for it because nothing has happened yet.",
-              "%3$s. I have the dates for the next four years on a sheet and the sheet has been on the headman's table since spring.",
-              "The whole of my work is %2$s and a calendar. It is dull, it is cheap, and it is impossible to get anybody excited about."
+              "We still need to reinforce %2$s for %3$s, and the council won't pay a copper till something actually gets clawed.",
+              "Four years of dates for %3$s are sitting right there on my chart, and that sheet's been gathering dust on the headman's desk since spring.",
+              "Half my job is just checking %2$s against a dog-eared calendar. Nobody wants to hear about cheap maintenance till the wood gives way."
             ],
             "pt": [
-              "%2$s precisa ser feito antes de %3$s, e a vila não paga porque nada aconteceu ainda.",
-              "%3$s. Tenho as datas dos próximos quatro anos numa folha e a folha está na mesa do chefe desde a primavera.",
-              "Meu trabalho inteiro é %2$s e um calendário. É monótono, é barato, e é impossível empolgar alguém com isso."
+              "Ainda falta reforçar %2$s pra aguentar %3$s, mas a vila não paga enquanto nada acontecer.",
+              "Tenho quatro anos de datas cobrindo %3$s numa folha, e esse papel tá mofando na mesa do chefe desde a primavera.",
+              "Metade do meu serviço é conferir %2$s com um calendário surrado na mão. Ninguém liga pra manutenção barata até a madeira ceder."
             ]
           },
           "replies": [
@@ -146,8 +146,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What would it cost to do?",
-                "pt": "Quanto custaria fazer?"
+                "en": "How much would it even cost?",
+                "pt": "E quanto custaria pra fazer isso?"
               },
               "phrases": [
                 "what would it cost to do",
@@ -171,14 +171,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "A day's iron and two afternoons. %2$s would be finished before the week is out and the whole argument is about the day's iron.",
-                    "Less than the village spends on the harvest supper. I have written that comparison down four times and never said it out loud.",
-                    "Nothing, if we do it before something happens. Everything, and a family blamed for it, if we do it after."
+                    "One day's iron and two afternoons of work. We'd finish %2$s before Saturday, yet they're haggling over scrap iron.",
+                    "Less than the village blows on the harvest feast. I've scribbled that math in the margin four times and bit my tongue every time.",
+                    "Pennies now, before anything breaks. After a bad night, it'll cost twice as much and somebody's family will take the blame."
                   ],
                   "pt": [
-                    "Um dia de ferro e duas tardes. %2$s ficaria pronto antes de a semana acabar, e a discussão inteira é sobre o dia de ferro.",
-                    "Menos do que a vila gasta na ceia da colheita. Já escrevi essa comparação quatro vezes e nunca disse em voz alta.",
-                    "Nada, se fizermos antes de acontecer algo. Tudo, e uma família culpada por isso, se fizermos depois."
+                    "Um dia de ferro e duas tardes de serviço. A gente terminava %2$s antes do fim da semana, mas ficam chorando por causa do ferro.",
+                    "Menos do que a vila torra na ceia da colheita. Já anotei essa conta na margem quatro vezes e engoli seco em todas.",
+                    "Quase nada, se a gente fizer antes do estrago. Depois, custa tudo, e ainda escolhem uma família pra levar a culpa."
                   ]
                 }
               }
@@ -194,8 +194,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring you iron bars for the shutters.",
-                "pt": "Vou trazer grades de ferro para as venezianas."
+                "en": "I can bring you iron bars for it.",
+                "pt": "Posso te trazer umas barras de ferro."
               },
               "phrases": [
                 "i can bring you iron bars for the shutters",
@@ -231,14 +231,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then %2$s is done this week and the argument is over, and I will never get to find out whether I would have won it.",
-                    "You should know that if this works nothing will happen and nobody will thank either of us, and that is the outcome I am asking for.",
-                    "Yes. And I will put it on the sheet as done, with the date, because the sheet is the only thing that will outlast the current headman."
+                    "Then we'll get %2$s done this week and drop the whole row. Guess I'll never know if I could've worn them down.",
+                    "Fair warning, if we do this right, nothing happens and nobody thanks us. That's a win in my book.",
+                    "Deal. I'll log the date in ink too, since that ledger's going to outlast the current headman."
                   ],
                   "pt": [
-                    "Então %2$s fica pronto esta semana e a discussão acaba, e eu nunca vou descobrir se teria ganhado.",
-                    "Você deve saber que, se isso funcionar, nada vai acontecer e ninguém vai agradecer a nenhum de nós dois, e é esse o resultado que eu peço.",
-                    "Sim. E vou marcar na folha como feito, com a data, porque a folha é a única coisa que vai sobreviver ao chefe atual."
+                    "Então a gente resolve %2$s esta semana e encerra a briga. Pelo jeito nunca vou saber se ia ganhar no grito.",
+                    "Já te aviso: se funcionar direito, nada acontece e ninguém agradece. Pra mim, esse é o melhor resultado.",
+                    "Fechado. Vou marcar a data a tinta na folha, porque esse registro vai durar bem mais que o chefe atual."
                   ]
                 }
               }
@@ -252,8 +252,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Say it costs less than the harvest supper.",
-                "pt": "Diga que custa menos que a ceia da colheita."
+                "en": "Tell them it's cheaper than the harvest feast.",
+                "pt": "Fala que sai mais barato que a ceia."
               },
               "phrases": [
                 "say it costs less than the harvest supper",
@@ -262,7 +262,8 @@
               "requires_any": [
                 "supper",
                 "comparison",
-                "meeting"
+                "meeting",
+                "cheaper"
               ],
               "disposition": {
                 "respect": 3
@@ -280,14 +281,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Out loud, at the meeting, where the supper is being planned. It is slightly cruel and it is entirely true.",
-                    "I have been avoiding it because it makes me the person who begrudges everybody a supper. That is a small price and I have been treating it as a large one.",
-                    "Yes. A number nobody can picture is an argument nobody can have. A number next to a supper is a decision."
+                    "Right there at the hall while they're picking the roast. A bit sharp, sure, and dead accurate.",
+                    "I kept quiet because nobody likes the wet blanket spoiling supper. Dumb reason to stall, honestly.",
+                    "You're right. People glaze over at coin totals, put it next to a feast table and they actually listen."
                   ],
                   "pt": [
-                    "Em voz alta, na reunião, onde a ceia está sendo planejada. É um pouco cruel e é inteiramente verdade.",
-                    "Eu venho evitando porque isso me torna a pessoa que inveja a ceia de todo mundo. É um preço pequeno e eu venho tratando como grande.",
-                    "Sim. Um número que ninguém consegue imaginar é uma discussão que ninguém consegue ter. Um número ao lado de uma ceia é uma decisão."
+                    "Na cara dura, bem na reunião em que tão planejando a festa. É meio duro, mas é a pura verdade.",
+                    "Evitei falar pra não parecer quem quer estragar a festa de todo mundo. Besteira minha dar tanto peso pra isso.",
+                    "Faz sentido. Número solto ninguém enxerga, mas compara com a mesa da ceia pra ver se não decidem na hora."
                   ]
                 }
               }
@@ -308,19 +309,19 @@
             "place"
           ],
           "prompt": {
-            "en": "The precautions, since.",
-            "pt": "As precauções, depois disso."
+            "en": "How those repairs held up.",
+            "pt": "Como ficaram aquelas medidas."
           },
           "lines": {
             "en": [
-              "%2$s is done. Two afternoons, and the sheet has its first tick on it in three years.",
-              "I made the comparison at the meeting and there was a silence and then somebody said fine, and that was the whole battle.",
-              "Nothing has happened since, which is what I wanted and is impossible to point at."
+              "Got %2$s finished in two afternoons. First real check mark on my sheet in three years.",
+              "Brought up the supper cost at the hall. Dead silence for five seconds, then someone muttered fine, and that settled it.",
+              "Quiet ever since. Hard to brag about an empty incident log, even when that's the whole goal."
             ],
             "pt": [
-              "%2$s está feito. Duas tardes, e a folha ganhou o primeiro visto em três anos.",
-              "Fiz a comparação na reunião, houve um silêncio e depois alguém disse tudo bem, e a batalha inteira foi essa.",
-              "Nada aconteceu desde então, que é o que eu queria e é impossível de apontar."
+              "Terminei %2$s em duas tardes. Primeiro visto de verdade na minha folha em três anos.",
+              "Joguei a conta da ceia na reunião. Ficou aquele silêncio pesado, alguém resmungou um 'tá bom', e acabou a briga.",
+              "Tudo calmo desde então. Difícil mostrar serviço quando o resultado é justamente não acontecer nada."
             ]
           },
           "replies": [
@@ -333,8 +334,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What else is on that sheet?",
-                "pt": "O que mais tem nessa folha?"
+                "en": "What else do you keep on that sheet?",
+                "pt": "O que mais tem anotado nessa folha?"
               },
               "phrases": [
                 "what else is on that sheet",
@@ -356,14 +357,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Eleven items, four years of dates, and a column for who agreed to each one, which is the column that actually does the work.",
-                    "Two of the eleven are about lighting a lane, which has nothing to do with my field and everything to do with people being less frightened.",
-                    "The last line says what to do if I am not here. That took me longer to write than the other ten put together."
+                    "Eleven jobs across four years of lunar dates, plus a column showing whose name's on the hook. That last column does the heavy lifting.",
+                    "Two entries are just putting lanterns down a back lane. Not strictly wolf business, just keeps folks from panicking in the dark.",
+                    "Bottom line spells out what to do if I'm gone. Took me longer to ink that one sentence than the other ten."
                   ],
                   "pt": [
-                    "Onze itens, quatro anos de datas, e uma coluna para quem concordou com cada um, que é a coluna que de fato faz o trabalho.",
-                    "Dois dos onze são sobre iluminar uma viela, o que não tem nada a ver com a minha área e tudo a ver com as pessoas ficarem menos assustadas.",
-                    "A última linha diz o que fazer se eu não estiver aqui. Levei mais tempo para escrever isso do que as outras dez juntas."
+                    "Onze tarefas ao longo de quatro anos de luas, com uma coluna mostrando quem se comprometeu com cada uma. É essa coluna que resolve.",
+                    "Dois itens são só pra iluminar uma viela escura. Nem é coisa de lobisomem, é só pro pessoal não entrar em pânico no breu.",
+                    "A última linha explica o que fazer se eu faltar. Demorei mais pra escrever ela do que as outras dez juntas."
                   ]
                 }
               }
@@ -407,19 +408,19 @@
             "mercy"
           ],
           "prompt": {
-            "en": "Somebody came to you.",
-            "pt": "Alguém te procurou."
+            "en": "Someone reached out privately.",
+            "pt": "Alguém te procurou escondido."
           },
           "lines": {
             "en": [
-              "There is %2$s, and that is the whole of what I am going to tell you or anybody, ever.",
-              "%2$s. They came for help and the help is practical and boring and it works, and none of it requires the village to know.",
-              "I am carrying something for %2$s and it is not heavy. What is heavy is being asked about it four times a week by people who mean well."
+              "I'm helping %2$s, and that's every scrap of detail you or anyone else is getting out of me.",
+              "Look, %2$s asked for practical help. Nothing flashy, just solid habits that keep everyone whole without the whole village gossiping.",
+              "Keeping quiet for %2$s isn't the hard part. What wears me down is well-meaning neighbors poking around for clues four times a week."
             ],
             "pt": [
-              "Existe %2$s, e é tudo o que eu vou contar a você ou a quem quer que seja, nunca.",
-              "%2$s. Vieram por ajuda, e a ajuda é prática, chata e funciona, e nada disso exige que a vila saiba.",
-              "Estou carregando algo por %2$s e não é pesado. Pesado é ser perguntada sobre isso quatro vezes por semana por gente bem-intencionada."
+              "Tô ajudando %2$s, e isso é tudo o que você ou qualquer outra pessoa vai arrancar de mim.",
+              "Olha, %2$s pediu ajuda prática. Nada mirabolante, só rotina firme que funciona sem precisar virar fofoca na vila.",
+              "Guardar segredo pra %2$s nem pesa tanto. O que cansa é vizinho bem-intencionado tentando pescar pista quatro vezes por semana."
             ]
           },
           "replies": [
@@ -432,8 +433,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What does the help look like?",
-                "pt": "Como é essa ajuda?"
+                "en": "What kind of help do they need?",
+                "pt": "Que tipo de ajuda é essa?"
               },
               "phrases": [
                 "what does the help look like",
@@ -455,14 +456,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Dates, a room with a good door, and somebody who knows where they are. That is the entire arrangement and it has never once failed.",
-                    "Mostly it is logistics. Three nights a month, arranged four years in advance, and the arranging is what stops it being frightening.",
-                    "And somebody to talk to on the fourth day, which is the part that is not logistics and is the part they came for."
+                    "Just exact dates and a stout oak door with someone nearby who knows the latch. Never failed once.",
+                    "Mostly dull planning. Three nights a month mapped out years ahead, so nobody panics when the sky clears.",
+                    "Plus a hot mug and someone steady to talk to the morning after. That's the part they really come for."
                   ],
                   "pt": [
-                    "Datas, um quarto com uma boa porta, e alguém que saiba onde estão. É o arranjo inteiro e nunca falhou uma vez.",
-                    "Na maior parte é logística. Três noites por mês, combinadas com quatro anos de antecedência, e é o combinar que impede de ser assustador.",
-                    "E alguém para conversar no quarto dia, que é a parte que não é logística e é a parte pela qual vieram."
+                    "Só datas certas e uma porta de carvalho firme, com alguém de confiança por perto. Nunca falhou.",
+                    "Na maior parte é organização pura. Três noites por mês marcadas com anos de frente, porque o combinado tira o pavor.",
+                    "E alguém calmo pra conversar no quarto dia, depois que passa. Essa parte não tá na planilha, mas é o que traz a pessoa."
                   ]
                 }
               }
@@ -476,8 +477,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "That name is yours to keep.",
-                "pt": "Esse nome é seu para guardar."
+                "en": "Keep their name. I won't pry.",
+                "pt": "Guarde esse nome. Não vou bisbilhotar."
               },
               "phrases": [
                 "the name is yours to keep",
@@ -506,14 +507,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Thank you. You are the fourth person this month to be told there is somebody, and the first not to spend ten minutes guessing.",
-                    "It matters more than you think. If the guessing ever lands, that person leaves the village, and the arrangement that keeps everybody safe leaves with them.",
-                    "I will remember that. Not warmly — usefully. It tells me what I can say in front of you, and that is a short list and you are now on it."
+                    "Appreciate that. You're the fourth person to hear there's a case this month, and the first who didn't start guessing names.",
+                    "Good call. One lucky guess and they bolt from the village, taking the only safe setup we have right out the gate.",
+                    "Noted. Doesn't make us pals, just tells me I can speak plainly around you. That's a short list."
                   ],
                   "pt": [
-                    "Obrigada. Você é a quarta pessoa neste mês a saber que existe alguém, e a primeira a não passar dez minutos adivinhando.",
-                    "Importa mais do que você imagina. Se o palpite acertar, essa pessoa vai embora da vila, e o arranjo que mantém todo mundo seguro vai junto.",
-                    "Vou lembrar disso. Não com carinho — com utilidade. Me diz o que eu posso falar na sua frente, e essa é uma lista curta e você agora está nela."
+                    "Valeu por isso. Você é a quarta pessoa este mês a saber que existe alguém, e a primeira que não ficou tentando adivinhar quem é.",
+                    "Importa mais do que parece. Se um palpite acertar, a pessoa foge da vila, e o único acordo que mantém todo mundo seguro vai junto.",
+                    "Vou lembrar disso. Não por gentileza, por confiança prática. Já sei o que dá pra falar na sua frente, e pouca gente tem esse crédito."
                   ]
                 }
               }
@@ -530,19 +531,19 @@
             "werewolves"
           ],
           "prompt": {
-            "en": "That arrangement.",
-            "pt": "Aquele arranjo."
+            "en": "Your quiet arrangement.",
+            "pt": "Aquele acordo reservado."
           },
           "lines": {
             "en": [
-              "Two years of it now, and it has never once been a problem for anybody, and nobody in this village knows it exists.",
-              "They have started helping me with the calendar. It turns out the person who most needs the dates right is also the best at checking them.",
-              "It is the most successful thing I have ever done and I will never be able to describe it to anybody, which is exactly the arrangement."
+              "Two full years without a single scratch or rumor. Half the village sleeps soundly thanks to something they'll never know exists.",
+              "They actually double-check my moon tables now. Turns out nobody catches a sloppy date faster than the one living by it.",
+              "Best work I've ever pulled off, and I can never put my name on it. Suits me fine."
             ],
             "pt": [
-              "Dois anos disso agora, e nunca foi problema para ninguém, e ninguém nesta vila sabe que existe.",
-              "Começaram a me ajudar com o calendário. Acontece que quem mais precisa das datas certas é também quem melhor as confere.",
-              "É a coisa mais bem-sucedida que eu já fiz e eu nunca vou poder descrever a ninguém, que é exatamente o arranjo."
+              "Dois anos nisso sem um arranhão nem boato. A vila inteira dorme tranquila por causa de um acordo que ninguém sabe que existe.",
+              "Agora essa pessoa até confere meu calendário. Quem mais depende das datas certas acaba tendo o olho mais afiado pra erro.",
+              "Foi o melhor trabalho que já fiz na vida e nunca vou poder contar pra ninguém. É exatamente assim que tem que ser."
             ]
           },
           "replies": [
@@ -555,8 +556,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Two uneventful years is the whole point.",
-                "pt": "Dois anos sem incidente são o objetivo inteiro."
+                "en": "Two quiet years means you nailed it.",
+                "pt": "Dois anos sem susto já provam tudo."
               },
               "phrases": [
                 "two uneventful years is the whole point",
@@ -580,14 +581,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It is, and it means my trade looks from outside like somebody with a calendar being fussy about shutters, and I have made peace with that.",
-                    "Thank you. The version of this work that gets talked about is the version where somebody is dramatic and late. This is the other version.",
-                    "Two years, thirty-six arrangements, and the only record is a column of dates with no names against them. That is deliberate to the last detail."
+                    "Exactly. Folks look at me and just see a crank fussing over calendars and shutters, and I'm fine with that.",
+                    "Glad someone gets it. People only brag about chases and silver blades when somebody screwed up the prep months earlier.",
+                    "Thirty-six full moons logged, zero names written down. Every blank space on that page is there on purpose."
                   ],
                   "pt": [
-                    "É, e significa que o meu ofício parece de fora alguém com um calendário implicando com venezianas, e eu fiz as pazes com isso.",
-                    "Obrigada. A versão deste trabalho de que se fala é a versão em que alguém é dramático e chega tarde. Esta é a outra versão.",
-                    "Dois anos, trinta e seis arranjos, e o único registro é uma coluna de datas sem nomes ao lado. É deliberado até o último detalhe."
+                    "Pois é. De fora, parece que sou só alguém chato implicando com folhinha e tranca de madeira, e por mim tudo bem.",
+                    "Bom ouvir isso. O pessoal só conta história de correria quando alguém dormiu no ponto. O meu serviço é evitar a história.",
+                    "Dois anos, trinta e seis noites cobertas, e só uma coluna de datas sem um único nome do lado. Cada espaço vazio ali é de propósito."
                   ]
                 }
               }
@@ -632,19 +633,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "What you're being asked.",
-            "pt": "O que estão te perguntando."
+            "en": "Pressing you for names.",
+            "pt": "Estão cobrando um nome."
           },
           "lines": {
             "en": [
-              "%2$s has asked me for a name three times this month, in increasingly reasonable voices.",
-              "%2$s. They are not being cruel. They are frightened and they have decided that a name is the same thing as safety, and it is the opposite.",
-              "I have said no to %2$s and I will keep saying no, and the fourth time will be harder than the first three put together."
+              "Three times this month %2$s has cornered me for a name, sounding calmer and more polite every single time.",
+              "It's hard to stay mad at %2$s. They're scared stiff and convinced pointing a finger buys safety, when it does the exact opposite.",
+              "I've turned %2$s down three times already. Holding the line a fourth time is going to take everything I've got."
             ],
             "pt": [
-              "%2$s me pediu um nome três vezes este mês, em vozes cada vez mais razoáveis.",
-              "%2$s. Não estão sendo cruéis. Estão com medo e decidiram que um nome é a mesma coisa que segurança, e é o oposto.",
-              "Eu disse não a %2$s e vou continuar dizendo não, e a quarta vez vai ser mais difícil que as três primeiras juntas."
+              "Já é a terceira vez neste mês que %2$s me pede um nome, sempre com a voz mais calma e educada possível.",
+              "O pior com %2$s é que nem é maldade. É medo puro, achando que ter um nome pra apontar traz segurança, quando só piora.",
+              "Já falei não pra %2$s três vezes e vou manter. Só que a quarta vez vai pesar mais do que as outras três juntas."
             ]
           },
           "replies": [
@@ -657,8 +658,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Why is a name the wrong answer?",
-                "pt": "Por que um nome é a resposta errada?"
+                "en": "Why not just give them a name?",
+                "pt": "Por que não dar logo um nome?"
               },
               "phrases": [
                 "why is a name the wrong answer",
@@ -680,14 +681,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Because the arrangement only exists while people come to me. Give one name and nobody comes again, and then there is no calendar and no shutters and no warning.",
-                    "Because a village with a name in it stops doing precautions and starts doing surveillance, and surveillance has never once protected a barn.",
-                    "And because I would be wrong sometimes. Not often. Sometimes. And a wrong name is a family gone by the spring."
+                    "Give up one name and nobody ever knocks on my door again. Then we lose the calendar, and the shutters stay unbarred with zero warning.",
+                    "Once folks have a name to whisper, they quit barring doors and start peeking through curtains. Gossip never saved a single barn.",
+                    "Plus, I'd get it wrong sooner or later. Doesn't take many mistakes to ruin a good family before spring."
                   ],
                   "pt": [
-                    "Porque o arranjo só existe enquanto as pessoas me procuram. Dê um nome e ninguém procura mais, e aí não há calendário, nem venezianas, nem aviso.",
-                    "Porque uma vila com um nome dentro para de fazer precaução e começa a fazer vigilância, e vigilância nunca protegeu um celeiro.",
-                    "E porque eu erraria às vezes. Não muito. Às vezes. E um nome errado é uma família que some até a primavera."
+                    "Se eu entregar um nome, ninguém mais me procura. E aí a gente perde o controle das datas e fica sem aviso nenhum.",
+                    "Vila que ganha um nome pra vigiar para de trancar porta e começa a espiar janela. Fofoca nunca protegeu celeiro nenhum.",
+                    "E tem outra: uma hora eu ia errar. Não precisa errar muito pra expulsar uma família inteira até a primavera."
                   ]
                 }
               }
@@ -701,8 +702,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Hold to that, however they ask.",
-                "pt": "Mantenha isso, peçam como pedirem."
+                "en": "Don't budge, no matter how polite they get.",
+                "pt": "Não cede não, peçam do jeito que for."
               },
               "phrases": [
                 "hold to that however they ask",
@@ -711,7 +712,8 @@
               "requires_any": [
                 "hold",
                 "refusing",
-                "reasonable"
+                "reasonable",
+                "get"
               ],
               "disposition": {
                 "respect": 4,
@@ -736,14 +738,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "I will, and it may cost me the position, and the person who takes it after me will give them a name inside a year.",
-                    "Yes. And I am going to write down why, and give it to two people, so that the reasoning survives whatever happens to my nerve.",
-                    "Thank you. Reasonable voices are the hard ones. Anybody can refuse a mob; refusing a decent man asking politely for the fourth time is the actual job."
+                    "I won't. Might cost me this post, though, and whoever replaces me will probably fold inside a year.",
+                    "Right. I'm putting my reasons on paper and handing copies to two folks I trust, in case my nerve wears thin.",
+                    "Needed that. Anyone can stare down an angry crowd. Saying no to a decent neighbor asking nicely for the fourth time, that's the rough part."
                   ],
                   "pt": [
-                    "Vou, e pode me custar o cargo, e quem assumir depois de mim vai dar um nome a eles dentro de um ano.",
-                    "Sim. E vou escrever o motivo e entregar a duas pessoas, para que o raciocínio sobreviva ao que acontecer com a minha coragem.",
-                    "Obrigada. Vozes razoáveis são as difíceis. Qualquer um recusa uma multidão; recusar um homem decente pedindo com educação pela quarta vez é o trabalho de verdade."
+                    "Vou segurar. Pode até me custar o posto, e quem entrar no meu lugar capaz de entregar um nome antes de completar um ano.",
+                    "Certo. Vou botar o porquê no papel e entregar pra duas pessoas, pro argumento não sumir se a minha coragem falhar.",
+                    "Bom ouvir isso. Enfrentar gente gritando é fácil. Dizer não pra alguém decente pedindo com jeitinho pela quarta vez é que é o osso."
                   ]
                 }
               }
@@ -757,8 +759,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "That's a lot of pressure to stand under.",
-                "pt": "É muita pressão para suportar."
+                "en": "Sounds like a heavy weight to carry alone.",
+                "pt": "É uma pressão pesada demais pra aguentar."
               },
               "phrases": [
                 "that is a lot of pressure to stand under",
@@ -766,7 +768,8 @@
               ],
               "requires_any": [
                 "pressure",
-                "stand"
+                "stand",
+                "sounds"
               ],
               "disposition": {
                 "warmth": 4
@@ -779,14 +782,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "It is, and it is the reason the position exists. If it were easy the village would not need somebody to hold it.",
-                    "Thank you. I would like to be able to say I find it straightforward. I lie awake about it and I still say no in the morning.",
-                    "The hardest part is that they are right about being frightened. I am not refusing because their fear is silly. I am refusing because the remedy is worse."
+                    "Sure is, and that's why the job exists. If it took no backbone, they wouldn't need me sitting in this chair.",
+                    "Appreciate it. Truth is, I lose sleep over it half the week, then get up and tell them no anyway.",
+                    "Worst part is they have every right to be scared. I'm not brushing off their fear, their cure is just worse than the bite."
                   ],
                   "pt": [
-                    "É, e é o motivo de o cargo existir. Se fosse fácil, a vila não precisaria de alguém para sustentar isso.",
-                    "Obrigada. Eu gostaria de poder dizer que acho simples. Fico acordada por causa disso e continuo dizendo não de manhã.",
-                    "A parte mais difícil é que eles têm razão em estar com medo. Não estou recusando porque o medo deles é bobo. Estou recusando porque o remédio é pior."
+                    "É sim, mas é pra isso que o cargo serve. Se fosse moleza, a vila não precisava de ninguém segurando essa ponta.",
+                    "Valeu. Não vou mentir dizendo que é fácil. Passo a noite em claro pensando nisso, mas de manhã continuo dizendo não.",
+                    "O mais duro é que eles têm motivo pra ter medo. Não tô recusando porque é bobagem, tô recusando porque o remédio deles mata mais."
                   ]
                 }
               }
@@ -806,19 +809,19 @@
             "asker"
           ],
           "prompt": {
-            "en": "That pressure, since.",
-            "pt": "Aquela pressão, depois disso."
+            "en": "How the naming pressure went.",
+            "pt": "Como ficou aquela cobrança."
           },
           "lines": {
             "en": [
-              "I wrote down why and gave it to two people, and %2$s read it and has not asked since.",
-              "Four refusals and then a written page. The page did what four conversations could not, which I should have worked out three refusals ago.",
-              "%2$s told me last week that they had been glad I said no, which took a year and is the only apology I am ever likely to get."
+              "Wrote out my reasoning and passed it around. Once %2$s read it in black and white, the nagging stopped.",
+              "Four stubborn nos and finally one written page. Should've saved my breath and handed over the ink three arguments ago.",
+              "Last week %2$s actually admitted I'd made the right call. Took a whole year, and that's as close to sorry as folks get here."
             ],
             "pt": [
-              "Escrevi o motivo e entreguei a duas pessoas, e %2$s leu e não pediu mais.",
-              "Quatro recusas e depois uma página escrita. A página fez o que quatro conversas não fizeram, o que eu deveria ter concluído três recusas antes.",
-              "%2$s me disse semana passada que ficou feliz de eu ter dito não, o que levou um ano e é a única desculpa que eu provavelmente vou receber."
+              "Botei tudo por escrito e passei pra duas pessoas. Depois que %2$s leu no papel, nunca mais voltou a pedir nome.",
+              "Quatro recusas na conversa e uma folha escrita. O papel resolveu o que quatro bate-bocas não resolveram.",
+              "Semana passada %2$s acabou admitindo que foi melhor eu ter dito não. Levou um ano, e é o mais perto de pedido de desculpa que vou ter."
             ]
           },
           "replies": [
@@ -831,8 +834,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Writing it down outlasts you.",
-                "pt": "Escrever sobrevive a você."
+                "en": "Putting it in ink outlasts us all.",
+                "pt": "No papel, a regra dura mais."
               },
               "phrases": [
                 "writing it down outlasts you",
@@ -856,14 +859,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "That is why I did it. Whoever holds this position in twenty years will inherit the reasoning instead of having to find it under pressure.",
-                    "Thank you. A refusal in a doorway is a mood. A refusal on a page with reasons is a policy, and policies survive people losing their nerve.",
-                    "I have added a line about what to do if I am ever the one being asked about. It was the least comfortable sentence I have ever written down."
+                    "That was the whole plan. Whoever takes my desk in twenty years gets the logic ready-made instead of learning the hard way.",
+                    "Right. Saying no on a doorstep sounds like stubbornness. Writing the reason down turns it into a rule that holds when folks get shaky.",
+                    "Even added a note at the bottom on what to do if people ever start asking about me. Hardest line I ever had to ink."
                   ],
                   "pt": [
-                    "Foi por isso que eu fiz. Quem ocupar este cargo daqui a vinte anos vai herdar o raciocínio em vez de ter que descobrir sob pressão.",
-                    "Obrigada. Uma recusa numa porta é um humor. Uma recusa numa página com motivos é uma política, e políticas sobrevivem a gente perder a coragem.",
-                    "Acrescentei uma linha sobre o que fazer se um dia eu for a pessoa sobre quem perguntam. Foi a frase mais desconfortável que eu já escrevi."
+                    "Foi pensando nisso mesmo. Quem assumir daqui a vinte anos já pega o raciocínio pronto, sem ter que apanhar pra aprender.",
+                    "Pois é. Recusar na porta parece teimosia. Recusar por escrito vira regra, e regra aguenta firme mesmo quando alguém treme na base.",
+                    "Até botei uma linha no fim sobre o que fazer se um dia começarem a perguntar de mim. Foi a frase mais amarga que já escrevi."
                   ]
                 }
               }
@@ -875,13 +878,13 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Anything else before the moon?",
-      "pt": "Mais alguma coisa antes da lua?"
+      "en": "Anything else before moonrise?",
+      "pt": "Mais algo antes da lua subir?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of a bad moon?",
-        "pt": "Qual é a parte mais difícil de uma lua ruim?"
+        "en": "What hits hardest on a bad moon?",
+        "pt": "O que mais pesa numa lua ruim?"
       },
       "requires_any": [
         "hardest",
@@ -893,8 +896,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the calendar.",
-      "pt": "Vou deixar você com o calendário."
+      "en": "I'll leave you with your charts.",
+      "pt": "Vou te deixar aí com suas tabelas."
     }
   }
 }

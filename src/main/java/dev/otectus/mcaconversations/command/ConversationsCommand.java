@@ -66,6 +66,9 @@ public final class ConversationsCommand {
         dispatcher.register(Commands.literal("conversations").then(SocialCommand.subtree()));
         // Operator-only tick cost, live counts and chunk tickets (feedback remediation WP0, WP-D1).
         dispatcher.register(Commands.literal("conversations").then(PerfCommand.subtree()));
+        // 1.8.3: villager gestures and attention signals (diagnostics level 2; snoozes are each player's own).
+        dispatcher.register(Commands.literal("conversations").then(PresentationCommand.expressions()));
+        dispatcher.register(Commands.literal("conversations").then(PresentationCommand.attention()));
     }
 
     // --- gossip (op) ----------------------------------------------------------

@@ -8,6 +8,7 @@
     "BreedableRelationshipMixin",
     "DialoguesMixin",
     "InteractTaskMovementMixin",
+    "InteractTaskMovementTimedMixin",
     "InteractionDialogueMessageMixin",
     "McaInteractionCloseMixin",
     "NetworkHandlerMixin",
@@ -17,8 +18,10 @@
   "client": [
     "client.ChatListenerSpeechMixin",
     "client.ChatScreenChoiceMixin",
+    "client.HumanoidModelExpressionMixin",
     "client.InteractScreenChoiceMixin",
     "client.MCAClientMixin",
+    "client.TownsteadAnimationBridgeMixin",
     "client.TownsteadChoicePanelMixin",
     "client.TownsteadEmotionTagOverridesMixin",
     "client.TownsteadRpgDialogueScreenMixin",

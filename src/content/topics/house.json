@@ -11,14 +11,14 @@
   "return_question": "conversations.cat.village",
   "leave_lines": {
     "en": [
-      "We can leave it there.",
-      "That gives us something to think about.",
-      "All right. Let's get back to the day."
+      "Anyway, I should get back to it.",
+      "Good talking for a minute. Catch you later.",
+      "Right, better not let the day slip away."
     ],
     "pt": [
-      "Podemos deixar por aqui.",
-      "Já temos algo em que pensar.",
-      "Certo. Vamos voltar ao nosso dia."
+      "Bom, preciso voltar pras minhas coisas.",
+      "Foi bom prosear um pouco. Até mais.",
+      "Certo, melhor não deixar o dia passar à toa."
     ]
   },
   "ages": [
@@ -26,17 +26,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Thanks for the conversation.",
-    "pt": "Agradeço a conversa."
+    "en": "Thanks for talking. See you around.",
+    "pt": "Valeu pela conversa. Até logo."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about the house?",
-      "pt": "Mais alguma coisa sobre a casa?"
+      "en": "More about your house?",
+      "pt": "Mais sobre a sua casa?"
     },
     "leave": {
-      "en": "That is the house, then.",
-      "pt": "É essa a casa, então."
+      "en": "That's enough on houses for now.",
+      "pt": "Chega de falar de casa por hoje."
     }
   },
   "scenes": [
@@ -78,17 +78,17 @@
         "house_name"
       ],
       "prompt": {
-        "en": "The house I belong to.",
-        "pt": "A casa a que pertenço."
+        "en": "The house I belong to",
+        "pt": "A casa a que pertenço"
       },
       "lines": {
         "en": [
-          "I belong to %2$s. I'd like that to tell you something about me without pretending it tells you everything.",
-          "%2$s is my house. A shared name doesn't mean we have to share every opinion."
+          "I'm with %2$s. People hear the name and think they already know my whole story.",
+          "%2$s is my house, though we still argue around the table like anyone else."
         ],
         "pt": [
-          "Faço parte de %2$s. Gostaria que isso dissesse algo sobre mim sem fingir que diz tudo.",
-          "Minha casa é %2$s. Um nome em comum não obriga todo mundo a pensar igual."
+          "Eu sou de %2$s. Muita gente ouve esse nome e já acha que sabe minha história inteira.",
+          "%2$s é a minha casa, mas a gente ainda discorda na mesa que nem qualquer família."
         ]
       },
       "replies": [
@@ -101,8 +101,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What does belonging mean to you?",
-            "pt": "O que fazer parte dela significa para você?"
+            "en": "What does that name actually expect of you?",
+            "pt": "O que esse nome cobra de você?"
           },
           "phrases": [
             "what does belonging mean to you",
@@ -118,10 +118,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "A connection worth looking after. I don't think it should excuse bad behaviour, mine or anyone else's."
+                "Show up when things get messy, mostly. I'll back my kin, just not when they're clearly in the wrong."
               ],
               "pt": [
-                "Um vínculo que vale cuidar. Não acho que deva servir de desculpa para mau comportamento, meu ou de outra pessoa."
+                "Aparecer quando a coisa aperta, na maior parte. Eu defendo os meus, só não cubro erro de ninguém."
               ]
             },
             "predicate": "opinion",
@@ -149,8 +149,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "It seems good to have that connection.",
-            "pt": "Parece bom ter esse vínculo."
+            "en": "Must be nice having people in your corner.",
+            "pt": "Deve ser bom ter gente do seu lado."
           },
           "phrases": [
             "it seems good to have that connection",
@@ -166,10 +166,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "It can be. I want room to be myself inside it, too."
+                "Yeah, it's steady ground to stand on. As long as they still let me breathe a little."
               ],
               "pt": [
-                "Pode ser. Também quero espaço para ser eu mesmo dentro dele."
+                "É bom sim, dá um chão firme. Desde que ainda me deixem respirar um pouco."
               ]
             },
             "predicate": "opinion",
@@ -183,7 +183,8 @@
             "connection",
             "parece",
             "esse",
-            "vinculo"
+            "vinculo",
+            "having"
           ]
         }
       ],
@@ -234,17 +235,17 @@
         "house_words"
       ],
       "prompt": {
-        "en": "The words of my house.",
-        "pt": "As palavras da minha casa."
+        "en": "Our house words",
+        "pt": "O lema da casa"
       },
       "lines": {
         "en": [
-          "Our house words are: %2$s. I like asking what we intend to do with words like that.",
-          "%2$s. That's our motto. It gives us something to think about; it doesn't do the thinking for us."
+          "Our motto is %2$s. Sounds grand carved in stone, harder to live up to before breakfast.",
+          "People in my house say %2$s. Half of us mean it, and the other half just like how it sounds."
         ],
         "pt": [
-          "O lema da nossa casa é: %2$s. Gosto de pensar no que pretendemos fazer com palavras assim.",
-          "%2$s. Esse é nosso lema. Ele dá assunto para pensar; não pensa por nós."
+          "Nosso lema é %2$s. Fica bonito na pedra, mas é bem mais difícil de cumprir antes do café.",
+          "Na minha casa costumam dizer %2$s. Metade leva a sério, a outra metade só gosta do som da frase."
         ]
       },
       "replies": [
@@ -257,8 +258,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Do those words mean the same thing to everyone?",
-            "pt": "Essas palavras significam o mesmo para todos?"
+            "en": "Do you all take those words the same way?",
+            "pt": "Todo mundo lá entende esse lema igual?"
           },
           "phrases": [
             "do those words mean the same thing to everyone",
@@ -275,10 +276,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "I wouldn't assume so. I'd rather ask someone what they hear in them than insist on my reading."
+                "Not even close. Put three of us in a room and you'll get four different speeches about what it means."
               ],
               "pt": [
-                "Eu não presumiria isso. Prefiro perguntar o que alguém entende a impor minha interpretação."
+                "Nem de longe. Junta três da casa numa sala e saem quatro explicações diferentes pro mesmo lema."
               ]
             },
             "predicate": "opinion",
@@ -308,8 +309,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "A motto should leave room for thought.",
-            "pt": "Um lema deveria dar espaço para pensar."
+            "en": "Still, they're good words to keep in mind.",
+            "pt": "Mesmo assim, é uma boa frase pra lembrar."
           },
           "phrases": [
             "a motto should leave room for thought",
@@ -325,10 +326,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Yes. Otherwise it becomes something to repeat when you'd rather avoid a question."
+                "Fair enough. When things get loud, having a reminder like that actually helps."
               ],
               "pt": [
-                "Sim. Senão vira uma frase para repetir quando a pessoa quer fugir de uma pergunta."
+                "Faz sentido. Quando o dia fica agitado, lembrar disso até que ajuda."
               ]
             },
             "predicate": "opinion",
@@ -343,7 +344,8 @@
             "lema",
             "deveria",
             "espaco",
-            "pensar"
+            "pensar",
+            "theyre"
           ]
         }
       ],
@@ -386,17 +388,17 @@
         "house_name"
       ],
       "prompt": {
-        "en": "What a great house is like inside.",
-        "pt": "Como uma casa grande é por dentro."
+        "en": "Life in a great house",
+        "pt": "Vida numa grande casa"
       },
       "lines": {
         "en": [
-          "%2$s is a great house. I think influence ought to come with a willingness to hear inconvenient things.",
-          "Being part of a great house doesn't make my opinion worth more just because it's mine."
+          "%2$s carries a lot of weight around here. Funny how fast people start agreeing with you once they hear the name.",
+          "Coming from a great house opens doors, sure. Still doesn't mean I know how to fix a leaky roof any better than you."
         ],
         "pt": [
-          "%2$s é uma grande casa. Acho que influência deveria vir com disposição para ouvir coisas incômodas.",
-          "Fazer parte de uma grande casa não torna minha opinião mais valiosa só porque é minha."
+          "%2$s tem bastante peso por aqui. É curioso como o povo concorda rápido só de ouvir o nome.",
+          "Vir de uma casa grande abre portas, claro. Mas não me faz saber consertar telhado melhor que ninguém."
         ]
       },
       "replies": [
@@ -409,8 +411,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What should a great house owe its neighbours?",
-            "pt": "O que uma grande casa deveria aos vizinhos?"
+            "en": "What does a big house owe its neighbours?",
+            "pt": "O que uma casa grande deve aos vizinhos?"
           },
           "phrases": [
             "what should a great house owe its neighbours",
@@ -426,10 +428,10 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "A fair hearing, at least. I'd be wary of anyone who thinks their name settles the argument."
+                "Listening first, for one thing. Too many folks with big names think being loud counts as leading."
               ],
               "pt": [
-                "No mínimo, ouvir com justiça. Eu desconfiaria de quem acha que o sobrenome encerra a discussão."
+                "Saber ouvir, pra começar. Muita gente de sobrenome pesado acha que mandar alto já basta."
               ]
             },
             "predicate": "opinion",
@@ -455,8 +457,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Having influence sounds like a responsibility.",
-            "pt": "Ter influência parece uma responsabilidade."
+            "en": "All that weight must get tiring to carry.",
+            "pt": "Esse peso todo deve cansar às vezes."
           },
           "phrases": [
             "having influence sounds like a responsibility",
@@ -473,10 +475,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "It should be. I'd rather call it that than pretend it's a reason to get my own way."
+                "It does, honestly. Nice to hear someone call it work instead of acting like it's all silver plates."
               ],
               "pt": [
-                "Deveria ser. Prefiro chamar assim a fingir que é motivo para tudo ser do meu jeito."
+                "Cansa mesmo, pra falar a verdade. É bom ouvir alguém dizer isso em vez de achar que é só regalia."
               ]
             },
             "predicate": "opinion",
@@ -491,7 +493,8 @@
             "responsibility",
             "influencia",
             "parece",
-            "responsabilidade"
+            "responsabilidade",
+            "weight"
           ]
         }
       ],
@@ -531,17 +534,17 @@
       "max_mentions_per_7_days": 1,
       "vars_used": [],
       "prompt": {
-        "en": "What the royal name costs.",
-        "pt": "O que o nome real custa."
+        "en": "The royal name",
+        "pt": "O peso do nome real"
       },
       "lines": {
         "en": [
-          "I'm part of the royal house. I'd still like a conversation where that isn't my whole introduction.",
-          "My house is royal. That doesn't mean I can speak for everyone in it."
+          "Yes, I'm of the royal house. Can we skip the bowing and just talk like regular people?",
+          "People hear royal blood and suddenly forget how to finish a normal sentence around me. Gets old fast."
         ],
         "pt": [
-          "Faço parte da casa real. Ainda gostaria de uma conversa em que isso não fosse minha apresentação inteira.",
-          "Minha casa é real. Isso não significa que eu fale por todas as pessoas dela."
+          "Sim, sou da casa real. Podemos pular as formalidades e conversar como gente comum?",
+          "O pessoal ouve falar em sangue real e logo trava na hora de conversar comigo. Cansa rápido."
         ]
       },
       "replies": [
@@ -554,8 +557,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Would you choose a quieter place for yourself?",
-            "pt": "Você escolheria um lugar mais tranquilo para si?"
+            "en": "Do you ever wish you had a quieter life?",
+            "pt": "Você já quis ter uma vida mais quieta?"
           },
           "phrases": [
             "would you choose a quieter place for yourself",
@@ -572,10 +575,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Sometimes the idea appeals. I can want a quiet afternoon without wanting to abandon everyone."
+                "Some mornings, yeah. Wouldn't trade my family away, though I'd happily trade the staring."
               ],
               "pt": [
-                "Às vezes a ideia agrada. Posso querer uma tarde tranquila sem querer abandonar todo mundo."
+                "Em certas manhãs, sim. Não abriria mão da minha família, mas trocaria fácil esse monte de olhares."
               ]
             },
             "predicate": "opinion",
@@ -604,8 +607,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "We can talk without the titles.",
-            "pt": "Podemos conversar sem os títulos."
+            "en": "Fine by me. No titles between us.",
+            "pt": "Combinado. Sem títulos entre nós."
           },
           "phrases": [
             "we can talk without the titles",
@@ -622,10 +625,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "I'd like that. Tell me something you'd ask if we hadn't mentioned the house at all."
+                "Good. You've no idea how nice it is to just shoot the breeze for once."
               ],
               "pt": [
-                "Eu gostaria. Faça uma pergunta que faria se nem tivéssemos mencionado a casa."
+                "Ótimo. Você não imagina como é bom poder jogar conversa fora em paz."
               ]
             },
             "predicate": "opinion",
@@ -637,7 +640,8 @@
             "titles",
             "podemos",
             "conversar",
-            "titulos"
+            "titulos",
+            "fine"
           ]
         }
       ],
@@ -685,17 +689,17 @@
       "cooldown_days": 5,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Rank without a house.",
-        "pt": "Posto sem casa."
+        "en": "Title without a house",
+        "pt": "Título sem casa"
       },
       "lines": {
         "en": [
-          "I hold a title without belonging to a noble house. Rank and a house name aren't quite the same thing.",
-          "There's a title, but no noble house behind my name. I'm still deciding how much importance to give that."
+          "I've got a title, just no grand house backing it up. Feels a bit like wearing a heavy coat with nothing underneath.",
+          "Rank without a house name confuses folks. They keep looking over my shoulder for some lineage that isn't there."
         ],
         "pt": [
-          "Tenho um título sem pertencer a uma casa nobre. Posição e nome de casa não são bem a mesma coisa.",
-          "Há um título, mas nenhuma casa nobre por trás do meu nome. Ainda penso na importância que quero dar a isso."
+          "Tenho um título, só não tenho nenhuma casa grande por trás. Parece vestir um casaco pesado sem nada por baixo.",
+          "Ter posto sem nome de casa confunde o povo. Ficam procurando uma linhagem atrás de mim que não existe."
         ]
       },
       "replies": [
@@ -708,8 +712,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Does that feel lonely?",
-            "pt": "Isso dá uma sensação de solidão?"
+            "en": "Does it feel lonely standing without one?",
+            "pt": "Dá solidão ficar assim sem uma casa?"
           },
           "phrases": [
             "does that feel lonely",
@@ -726,10 +730,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "It can be a reason to wonder where I fit. It isn't proof that nobody would welcome me."
+                "Sometimes at big gatherings, sure. Day to day, though, I've got enough neighbours to keep me company."
               ],
               "pt": [
-                "Pode me fazer pensar em onde me encaixo. Não prova que ninguém me acolheria."
+                "Às vezes nas reuniões grandes, sim. No dia a dia, porém, tenho vizinhos de sobra pra fazer companhia."
               ]
             },
             "predicate": "opinion",
@@ -755,8 +759,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "A house name is not the whole of your worth.",
-            "pt": "O nome de uma casa não define o seu valor."
+            "en": "Sounds like you earned your place yourself.",
+            "pt": "Parece que você conquistou isso por conta própria."
           },
           "phrases": [
             "a house name is not the whole of your worth",
@@ -772,10 +776,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I agree. Neither does a title, though it's easy to remember only one half of that."
+                "Appreciate that. Had to work twice as hard for half the credit, so it means something."
               ],
               "pt": [
-                "Concordo. Um título também não, embora seja fácil lembrar só de metade disso."
+                "Valeu por dizer isso. Tive que ralar o dobro pra ganhar metade do respeito, então faz diferença."
               ]
             },
             "predicate": "opinion",
@@ -837,17 +841,17 @@
       "max_mentions_per_7_days": 1,
       "vars_used": [],
       "prompt": {
-        "en": "The name of your house.",
-        "pt": "O nome da sua casa."
+        "en": "Living with a house name",
+        "pt": "Viver com esse sobrenome"
       },
       "lines": {
         "en": [
-          "A house name gives people something to recognise. I'd rather it also made them curious about the person using it.",
-          "Belonging to a house can be important without explaining how every member got there."
+          "They handed me a house surname, and suddenly everyone has a guess about where I came from. Usually they're way off.",
+          "Took me a while to get used to signing a house name that wasn't mine at birth. Still feels borrowed on quiet days."
         ],
         "pt": [
-          "O nome de uma casa dá às pessoas algo para reconhecer. Preferia que também despertasse curiosidade sobre quem o usa.",
-          "Fazer parte de uma casa pode ser importante sem explicar como cada pessoa chegou até ela."
+          "Me deram o sobrenome de uma casa, e de repente todo mundo acha que sabe de onde vim. Quase sempre erram.",
+          "Demorei pra me acostumar a assinar o nome de uma casa que não era minha de berço. Nos dias quietos ainda parece emprestado."
         ]
       },
       "replies": [
@@ -860,8 +864,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What would you want someone to ask instead?",
-            "pt": "O que você gostaria que alguém perguntasse?"
+            "en": "When did the name stop feeling strange?",
+            "pt": "Quando esse nome parou de parecer estranho?"
           },
           "phrases": [
             "what would you want someone to ask instead",
@@ -878,10 +882,10 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "What I care about, perhaps. That's more interesting to me than guessing my life from a surname."
+                "The winter our barn roof caved in and three cousins showed up before dawn with timber. After that, it felt real."
               ],
               "pt": [
-                "Do que eu gosto, talvez. Isso me interessa mais que adivinhar minha vida pelo sobrenome."
+                "No inverno em que o telhado do celeiro caiu e três primos chegaram antes do sol nascer com madeira. Depois daquilo, passei a sentir que era meu mesmo."
               ]
             },
             "predicate": "opinion",
@@ -894,7 +898,8 @@
             "instead",
             "gostaria",
             "alguem",
-            "perguntasse"
+            "perguntasse",
+            "feeling"
           ]
         },
         {
@@ -906,8 +911,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Then I will get to know you on your own terms.",
-            "pt": "Então vou conhecer você pelo que quiser contar."
+            "en": "From what I see, the name suits you.",
+            "pt": "Pelo que vejo, esse nome combina com você."
           },
           "phrases": [
             "then i will get to know you on your own terms",
@@ -923,10 +928,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "That sounds like a good start. No family examination required."
+                "Well, thank you. Glad somebody thinks I'm wearing it properly."
               ],
               "pt": [
-                "Parece um bom começo. Sem prova de conhecimentos da família."
+                "Olha, agradeço. Bom saber que alguém acha que estou honrando o nome."
               ]
             },
             "predicate": "opinion",
@@ -943,7 +948,8 @@
             "conhecer",
             "pelo",
             "quiser",
-            "contar"
+            "contar",
+            "suits"
           ]
         }
       ],

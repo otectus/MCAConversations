@@ -209,6 +209,9 @@ public final class ConversationLifecycle {
             // 5. Chat stickiness and the dynamic hub are this player's view of the discussion.
             stage(handle, why, "chat", () -> ChatModeSession.detach(handle.playerId()));
             stage(handle, why, "hub", () -> dev.otectus.mcaconversations.hub.DynamicHub.clear(handle.playerId()));
+            // 5b. 1.8.3: no gesture half pending for this player may join a later conversation.
+            stage(handle, why, "expressions", () -> dev.otectus.mcaconversations.expression.ExpressionDirector
+                    .conversationEnded(handle.playerId()));
             // 6-8. Native close and the terminal packet, when those layers have registered.
             for (TeardownHook hook : HOOKS) {
                 stage(handle, why, "hook", () -> hook.onTerminate(handle, why));

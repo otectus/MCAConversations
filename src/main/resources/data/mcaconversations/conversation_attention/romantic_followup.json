@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:romantic_followup",
+  "enabled": true,
+  "comment": "The next authored stage of your conversations as a couple. Adult, partner and no rupture are enforced.",
+  "provider": "mcaconversations:arc_followup",
+  "opportunity": "us",
+  "category": "mcaconversations:romance",
+  "priority": 65,
+  "preview_disclosure": "category",
+  "audience": "eligible_player",
+  "requirements": {
+    "available_route": true,
+    "adult_speaker": true,
+    "romantic_eligibility": true
+  },
+  "novelty": "source_semantic_revision",
+  "consume_on": "matching_line_delivered",
+  "invitation_profile": "mcaconversations:romantic_shy",
+  "urgency": 1
+}

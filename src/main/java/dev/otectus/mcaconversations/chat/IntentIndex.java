@@ -138,6 +138,11 @@ public final class IntentIndex {
         return out;
     }
 
+    /** True when {@code question} has at least one context-scoped intent bound to it. */
+    public boolean hasContextScopedIntents(String question) {
+        return question != null && !byContext.getOrDefault(question, List.of()).isEmpty();
+    }
+
     public List<CompiledIntent> all() {
         return Collections.unmodifiableList(all);
     }

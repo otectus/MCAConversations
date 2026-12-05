@@ -11,14 +11,14 @@
   "return_question": "conversations.cat.village",
   "leave_lines": {
     "en": [
-      "You did not hear it from me.",
-      "Right. That is as far as it goes.",
-      "Let it die where it is."
+      "Keep my name out of it, all right?",
+      "Anyway, that's enough talk about other folks.",
+      "Drop it here before someone overhears."
     ],
     "pt": [
-      "Você não ouviu de mim.",
-      "Certo. É até aí que vai.",
-      "Deixe morrer onde está."
+      "Deixa meu nome fora disso, tá?",
+      "Enfim, chega de falar da vida dos outros.",
+      "Para por aqui antes que alguém escute."
     ]
   },
   "ages": [
@@ -26,17 +26,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Understood.",
-    "pt": "Entendido."
+    "en": "Say no more.",
+    "pt": "Não digo mais nada."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else going round?",
-      "pt": "Mais alguma coisa circulando?"
+      "en": "Any other talk around town?",
+      "pt": "Tem mais fofoca por aí?"
     },
     "leave": {
-      "en": "That's the talk, then.",
-      "pt": "É essa a conversa, então."
+      "en": "I've heard plenty for one day.",
+      "pt": "Já ouvi o bastante por hoje."
     }
   },
   "scenes": [
@@ -68,19 +68,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "What's going round.",
-        "pt": "O que está circulando."
+        "en": "Talk I won't repeat",
+        "pt": "Conversa que não repasso"
       },
       "lines": {
         "en": [
-          "I'm careful with rumours. Hearing something more than once doesn't make it true.",
-          "If the only source is someone repeating someone else, I'd rather pause before passing it on.",
-          "A repeated guess is still a guess. I'd want more before passing it along."
+          "Just because three people say the same thing doesn't mean any of them saw it happen.",
+          "Someone told me something earlier, and I'm sitting on it. Half this village couldn't spot the truth if it walked past them.",
+          "Until I hear it straight from someone who was there, it stays with me."
         ],
         "pt": [
-          "Tenho cuidado com boatos. Ouvir uma coisa mais de uma vez não faz dela verdade.",
-          "Se a única fonte é alguém repetindo outra pessoa, prefiro pensar antes de espalhar.",
-          "Um palpite repetido ainda é palpite. Eu precisaria de mais antes de passar adiante."
+          "Só porque três pessoas repetiram a mesma coisa não quer dizer que alguma delas viu acontecer.",
+          "Me contaram um negócio mais cedo e eu vou guardar comigo. Metade da vila não confere nada antes de sair falando.",
+          "Enquanto eu não ouvir de quem estava lá na hora, isso morre aqui."
         ]
       },
       "replies": [
@@ -93,8 +93,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "Then let it end with you.",
-            "pt": "Então deixe acabar com você."
+            "en": "Good call. Let it stop here.",
+            "pt": "Fez bem. Deixa morrer por aí."
           },
           "phrases": [
             "then let it end with you",
@@ -102,7 +102,8 @@
           ],
           "requires_any": [
             "end",
-            "spread"
+            "spread",
+            "good"
           ],
           "disposition": {
             "respect": 4,
@@ -122,14 +123,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "A sensible place to stop. Curiosity won't suffer much from waiting.",
-                "Yes. I don't need to add another voice just because the story is interesting.",
-                "Agreed. A story doesn't become my duty just because I've heard it."
+                "Yeah. People can survive a little mystery without me stirring the pot.",
+                "Glad you see it that way. Too many folks talk just to fill the quiet.",
+                "Right? Knowing a juicy story doesn't mean I have to be the town crier."
               ],
               "pt": [
-                "É um bom ponto para parar. A curiosidade pode esperar um pouco.",
-                "Sim. Não preciso acrescentar minha voz só porque a história é interessante.",
-                "Concordo. Uma história não vira obrigação minha só porque ouvi."
+                "Pois é. O povo sobrevive sem saber de tudo só para matar a curiosidade.",
+                "Que bom que você pensa assim. Muita gente aqui fala só para não ficar quieta.",
+                "Né? Só porque a história é boa não quer dizer que eu tenha que sair espalhando."
               ]
             },
             "epistemic": "inferred",
@@ -145,8 +146,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How do you judge whether a rumour could hurt?",
-            "pt": "Como você avalia se um boato pode fazer mal?"
+            "en": "How do you tell when gossip crosses a line?",
+            "pt": "Como você sabe quando um boato faz estrago?"
           },
           "phrases": [
             "how do you judge whether a rumour could hurt"
@@ -155,7 +156,8 @@
             "judge",
             "whether",
             "rumour",
-            "hurt"
+            "hurt",
+            "crosses"
           ],
           "disposition": {
             "familiarity": 2
@@ -168,14 +170,14 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "I ask who would pay for it if it's wrong. Usually not the person enjoying the telling.",
-                "If it names someone or puts them under suspicion, I'd want more than a confident storyteller.",
-                "I'd consider whose life could become harder because someone enjoyed a story."
+                "Easy. Think about who gets the blame if it turns out to be nonsense. Never the person laughing while they tell it.",
+                "If it puts a neighbour's name in a bad light, I need real proof, not just someone talking loud.",
+                "Look at who has to live with the mess afterward. Usually it's not the one spreading it."
               ],
               "pt": [
-                "Penso em quem pagaria o preço se fosse mentira. Geralmente não é quem se diverte contando.",
-                "Se aponta alguém ou levanta suspeitas, eu precisaria de mais que alguém contando com convicção.",
-                "Pensaria em quem pode ter a vida dificultada porque alguém gostou de uma história."
+                "Simples. Pensa em quem paga o pato se for mentira. Nunca é quem se diverte contando.",
+                "Se joga o nome de um vizinho na fogueira, eu quero prova de verdade, não só alguém falando com pose.",
+                "É só olhar quem fica com o problema depois. Quase nunca é quem espalhou."
               ]
             },
             "epistemic": "inferred",
@@ -211,19 +213,19 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Something that turned out wrong.",
-        "pt": "Algo que se mostrou errado."
+        "en": "Taking back a bad rumour",
+        "pt": "Desmentindo uma história errada"
       },
       "lines": {
         "en": [
-          "If I passed on something false, I'd owe the correction the same effort as the story.",
-          "A rumour needs correcting where it was heard. Quietly changing your mind isn't enough.",
-          "If I spread a mistake, I'd want to correct it where people could hear me."
+          "If I ever get caught repeating garbage, I'm going right back out and setting it straight.",
+          "You can't whisper an apology under your breath after shouting a rumour across the square.",
+          "Whenever I mess up and repeat something false, I feel like I owe people the fix out loud too."
         ],
         "pt": [
-          "Se eu espalhasse algo falso, deveria dedicar à correção o mesmo esforço que dei à história.",
-          "Um boato precisa ser corrigido onde foi ouvido. Mudar de ideia em silêncio não basta.",
-          "Se eu espalhasse um erro, iria querer corrigir onde as pessoas pudessem me ouvir."
+          "Se eu repetir besteira por aí, tenho que ter a mesma cara de pau de voltar e desmentir.",
+          "Não adianta se arrepender quietinho no canto depois de espalhar boato pela praça inteira.",
+          "Quando eu erro e passo história falsa para frente, sinto que preciso corrigir em voz alta também."
         ]
       },
       "replies": [
@@ -236,8 +238,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How would you get the correction heard?",
-            "pt": "Como você faria a correção chegar às pessoas?"
+            "en": "How do you even walk that back?",
+            "pt": "Como você faz para o povo ouvir o desmentido?"
           },
           "phrases": [
             "how would you get the correction heard"
@@ -245,7 +247,8 @@
           "requires_any": [
             "get",
             "correction",
-            "heard"
+            "heard",
+            "even"
           ],
           "disposition": {
             "familiarity": 2,
@@ -259,19 +262,19 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Start with everyone I told. Say plainly what I got wrong.",
-                "Use the same channels as the rumour, if possible. The correction deserves to be easy to find.",
-                "Tell the people who heard my version, plainly and without excuses."
+                "Go straight back to everyone I told and admit I got it wrong. No excuses.",
+                "Talk at the same places where I ran my mouth the first time. Folks shouldn't have to hunt for the truth.",
+                "Own up to the exact people who heard it from me, plain and simple."
               ],
               "pt": [
-                "Começaria por todos a quem contei. Diria claramente o que entendi errado.",
-                "Usaria os mesmos caminhos do boato, se possível. A correção merece ser fácil de encontrar.",
-                "Contaria a quem ouviu minha versão, com clareza e sem desculpas."
+                "Vou direto em todo mundo para quem contei e digo que errei. Sem inventar desculpa.",
+                "Falo nos mesmos lugares onde abri a boca antes. Ninguém devia ter que caçar a verdade.",
+                "Procuro exatamente quem ouviu da minha boca e explico direito, sem rodeio."
               ]
             },
             "prompt": {
-              "en": "Making a correction heard.",
-              "pt": "Fazer uma correção chegar."
+              "en": "Setting the record straight",
+              "pt": "Passando a história a limpo"
             },
             "obligations": [
               "clarify",
@@ -294,21 +297,21 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Only what's needed to correct it. I'd be careful not to spread the harm further.",
-                      "I'd say what was wrong without making a fresh performance of the story.",
-                      "Enough to be clear, without entertaining a new audience with it."
+                      "Only enough so they know what wasn't true. No sense dragging the whole mess back into the spotlight.",
+                      "No, I wouldn't make a show of it. Just fix the part I broke.",
+                      "Just the bare facts, not a fresh round of gossip for people who missed it the first time."
                     ],
                     "pt": [
-                      "Só o necessário para corrigir. Eu teria cuidado para não espalhar ainda mais o dano.",
-                      "Diria o que estava errado sem transformar a história em outro espetáculo.",
-                      "O suficiente para ser claro, sem divertir uma nova plateia com isso."
+                      "Só o bastante para saberem o que era mentira. Não faz sentido reviver a confusão inteira.",
+                      "Não, não ia fazer espetáculo disso. Só consertar o que eu estraguei.",
+                      "Apenas o essencial para esclarecer, sem dar assunto novo para quem nem tinha ouvido."
                     ]
                   },
                   "temporal": "current"
                 },
                 "label": {
-                  "en": "Would you repeat the whole rumour again?",
-                  "pt": "Você repetiria o boato inteiro de novo?"
+                  "en": "Would you bring up the whole story again?",
+                  "pt": "Você contaria o boato inteiro de novo?"
                 },
                 "phrases": [
                   "would you repeat the whole rumour again"
@@ -336,21 +339,21 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Agreed. Correcting myself shouldn't mean taking over their story again.",
-                      "Yes. I'd want to ask what would actually help them.",
-                      "That's a good point. An apology isn't an excuse for another public scene."
+                      "Fair enough. Last thing they need is me making their bad week all about my guilt.",
+                      "True. I'd check with them first to see what actually fixes things for them.",
+                      "You're right there. Saying sorry doesn't give me the right to stir everything up a second time."
                     ],
                     "pt": [
-                      "Concordo. Me corrigir não deve significar tomar conta da história dela de novo.",
-                      "Sim. Quero perguntar o que realmente ajudaria.",
-                      "É um bom ponto. Pedir desculpas não é desculpa para outra cena pública."
+                      "Tem razão. O que menos precisam é que eu transforme o problema deles em drama meu.",
+                      "Verdade. Eu perguntaria antes o que realmente ajuda no caso deles.",
+                      "Bem lembrado. Pedir desculpa não me dá direito de fazer outra cena pública."
                     ]
                   },
                   "temporal": "current"
                 },
                 "label": {
-                  "en": "The person harmed should have a say too.",
-                  "pt": "A pessoa prejudicada também deve poder opinar."
+                  "en": "Ask the person you hurt first, though.",
+                  "pt": "Mas quem saiu prejudicado devia opinar primeiro."
                 },
                 "phrases": [
                   "the person harmed should have a say too"
@@ -375,8 +378,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Owning the mistake seems important.",
-            "pt": "Assumir o erro parece importante."
+            "en": "At least you'd own up to it.",
+            "pt": "Pelo menos você assumiria o erro."
           },
           "phrases": [
             "owning the mistake seems important"
@@ -385,7 +388,8 @@
             "owning",
             "mistake",
             "seems",
-            "important"
+            "important",
+            "least"
           ],
           "disposition": {
             "respect": 3,
@@ -399,14 +403,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "Yes. Blaming whoever told me wouldn't undo my part in spreading it.",
-                "I think so. An honest correction should name the error, not hide behind vague regret.",
-                "Yes. Correcting a mistake means being clear that it was a mistake."
+                "You have to. Pointing fingers at whoever told me first doesn't erase what I said.",
+                "Has to be done. Saying 'sorry if anyone got upset' isn't the same as admitting I was wrong.",
+                "Yeah, otherwise what's the point? If I messed up, I should just say I messed up."
               ],
               "pt": [
-                "Sim. Culpar quem me contou não desfaria minha parte em espalhar.",
-                "Também acho. Uma correção honesta deve dizer qual foi o erro, sem se esconder num arrependimento vago.",
-                "Sim. Corrigir um erro exige deixar claro que foi um erro."
+                "Tem que assumir. Jogar a culpa em quem me contou não apaga o que eu falei.",
+                "Com certeza. Ficar dando desculpa vaga não vale nada se eu não admitir onde errei.",
+                "Claro, senão nem adianta. Se eu falei bobagem, tenho que dizer com todas as letras."
               ]
             },
             "epistemic": "inferred"
@@ -442,17 +446,17 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "What the hall is whispering.",
-        "pt": "O que o salão está sussurrando."
+        "en": "Whispers about the hall",
+        "pt": "Cochichos sobre o salão"
       },
       "lines": {
         "en": [
-          "A court is an easy place to invent a rumour about. I don't have a confirmed private story to offer.",
-          "People can make a court sound mysterious with very little evidence. I'd rather keep track of what we know."
+          "Folks love making up wild stories about the hall, mostly because they aren't inside it. I don't have any secret dirt for you.",
+          "Half the whispers about the court start from somebody seeing a closed door and guessing the rest. I stick to what actually happened."
         ],
         "pt": [
-          "É fácil inventar um boato sobre uma corte. Não tenho uma história particular confirmada para contar.",
-          "Dá para fazer uma corte parecer misteriosa com bem pouca prova. Prefiro cuidar do que sabemos."
+          "O povo adora inventar história sobre o salão só porque não vive lá dentro. Não tenho nenhum segredo para te contar.",
+          "Metade dos cochichos da corte nasce porque alguém viu uma porta fechada e inventou o resto. Prefiro ficar no que é fato."
         ]
       },
       "replies": [
@@ -465,8 +469,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What would count as evidence?",
-            "pt": "O que serviria como confirmação?"
+            "en": "What does it take to convince you?",
+            "pt": "O que seria prova de verdade para você?"
           },
           "phrases": [
             "what would count as evidence",
@@ -483,10 +487,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "A public record or a direct account of the actual event. A clever theory about a missing chair isn't enough."
+                "Someone who was actually in the room, or something written in the ledger. Not a wild guess because an empty chair looked suspicious."
               ],
               "pt": [
-                "Um registro público ou um relato direto do acontecimento. Uma teoria esperta sobre uma cadeira vazia não basta."
+                "Alguém que estava mesmo na sala, ou algo anotado no registro. Não um chute qualquer só porque faltou uma cadeira na mesa."
               ]
             },
             "predicate": "opinion",
@@ -498,7 +502,8 @@
             "evidence",
             "serviria",
             "como",
-            "confirmacao"
+            "confirmacao",
+            "convince"
           ]
         },
         {
@@ -510,8 +515,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "Then let us leave the rumours alone.",
-            "pt": "Então vamos deixar os boatos de lado."
+            "en": "Fair enough, forget the rumours.",
+            "pt": "Tudo bem, vamos esquecer esses boatos."
           },
           "phrases": [
             "then let us leave the rumours alone",
@@ -528,10 +533,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Gladly. We can talk about the court without inventing someone to blame."
+                "Sounds good to me. Plenty to talk about at court without making up villains."
               ],
               "pt": [
-                "Com prazer. Podemos falar da corte sem inventar alguém para culpar."
+                "Ótimo. Tem assunto de sobra na corte sem precisar inventar culpado."
               ]
             },
             "predicate": "opinion",
@@ -586,17 +591,17 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "What we hear indoors.",
-        "pt": "O que se ouve lá dentro."
+        "en": "Talk inside the household",
+        "pt": "O que dizem na casa"
       },
       "lines": {
         "en": [
-          "I'm part of the royal household. That isn't permission to turn someone's private life into a story for visitors.",
-          "A household role tells you where I belong. It doesn't make me a source for every secret you can imagine."
+          "Working in the royal household doesn't mean I'm going to spill family business to anyone who asks.",
+          "Sure, I work indoors for the household. That doesn't turn me into your personal source for palace secrets."
         ],
         "pt": [
-          "Faço parte da casa real. Isso não me dá permissão para transformar a vida particular de alguém em história para visitantes.",
-          "Meu papel na casa diz onde pertenço. Não me torna fonte de todo segredo que alguém imagine."
+          "Trabalhar na casa real não me dá o direito de sair contando a vida íntima de ninguém para visitante.",
+          "Eu faço parte da equipe da casa, sim, mas isso não me transforma em fonte de segredo do palácio."
         ]
       },
       "replies": [
@@ -609,8 +614,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Is there anything public you can talk about?",
-            "pt": "Há algo público de que você possa falar?"
+            "en": "What parts are safe to talk about?",
+            "pt": "O que dá para comentar sem problema?"
           },
           "phrases": [
             "is there anything public you can talk about",
@@ -627,10 +632,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "The offices, the named heir, the public record. We have enough to discuss without borrowing anyone's privacy."
+                "Who holds which post, who's been named heir, what's on the public books. Plenty there without poking into closed rooms."
               ],
               "pt": [
-                "Os cargos, a pessoa indicada para a sucessão, o registro público. Temos assunto suficiente sem invadir a privacidade de ninguém."
+                "Quem ocupa cada cargo, quem foi indicado para a sucessão, o que está nos registros públicos. Já rende conversa sem bisbilhotar quarto fechado."
               ]
             },
             "predicate": "opinion",
@@ -644,7 +649,8 @@
             "publico",
             "voce",
             "possa",
-            "falar"
+            "falar",
+            "parts"
           ]
         },
         {
@@ -656,8 +662,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I will leave private matters alone.",
-            "pt": "Vou deixar os assuntos particulares de lado."
+            "en": "I won't pry into private business.",
+            "pt": "Não vou mexer em assunto particular."
           },
           "phrases": [
             "i will leave private matters alone",
@@ -674,10 +680,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Thank you. That's a boundary I appreciate having understood."
+                "Appreciate that. Makes my job a whole lot easier when folks don't fish for dirt."
               ],
               "pt": [
-                "Agradeço por entender esse limite."
+                "Agradeço. Fica bem mais fácil trabalhar quando ninguém fica pescando fofoca."
               ]
             },
             "predicate": "opinion",
@@ -692,7 +698,8 @@
             "deixar",
             "assuntos",
             "particulares",
-            "lado"
+            "lado",
+            "business"
           ]
         }
       ],
@@ -733,17 +740,17 @@
       "max_mentions_per_7_days": 1,
       "vars_used": [],
       "prompt": {
-        "en": "What people say about the heir.",
-        "pt": "O que dizem sobre o herdeiro."
+        "en": "Talk about the heir",
+        "pt": "O que falam do herdeiro"
       },
       "lines": {
         "en": [
-          "There's a named heir. That fact doesn't tell us whether every flattering or unkind story about them is true.",
-          "I'd be careful about judging an heir from rumours. A title attracts guesses very easily."
+          "Everyone has an opinion on the named heir, half of it praise and half of it spite. Doesn't mean any of it holds water.",
+          "I wouldn't size up an heir based on tavern talk. Put a title on someone and people start inventing stories overnight."
         ],
         "pt": [
-          "Há um nome indicado para a sucessão. Isso não diz se cada história bonita ou cruel sobre essa pessoa é verdadeira.",
-          "Eu teria cuidado ao julgar pela fofoca quem vai herdar o trono. Um título atrai palpites com facilidade."
+          "Todo mundo tem palpite sobre quem foi indicado para a sucessão, metade elogio e metade veneno. Não quer dizer que seja verdade.",
+          "Eu não julgaria quem vai herdar o trono por conversa de esquina. Basta ter um título para o povo inventar história da noite para o dia."
         ]
       },
       "replies": [
@@ -756,8 +763,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What can you actually say about the heir?",
-            "pt": "O que você pode dizer de fato sobre essa pessoa?"
+            "en": "What do we actually know about them?",
+            "pt": "O que dá para saber de verdade?"
           },
           "phrases": [
             "what can you actually say about the heir",
@@ -773,10 +780,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "That someone is named to succeed. I'd rather leave their character for actions and proper acquaintance to show."
+                "Only that they're the one named to take over. As for what kind of person they are, time and their own deeds will tell."
               ],
               "pt": [
-                "Que há uma pessoa indicada para suceder. Prefiro deixar que atitudes e convivência mostrem o caráter."
+                "Só que essa pessoa foi escolhida para suceder. Quanto ao caráter, o tempo e as atitudes vão mostrar."
               ]
             },
             "predicate": "opinion",
@@ -804,8 +811,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "That seems a fair limit.",
-            "pt": "Parece um limite justo."
+            "en": "Makes sense not to judge early.",
+            "pt": "Faz sentido esperar para ver."
           },
           "phrases": [
             "that seems a fair limit",
@@ -821,10 +828,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I think so. Being curious doesn't oblige us to pretend we know the answer."
+                "Exactly. It's fine to be curious without pretending we've got someone all figured out."
               ],
               "pt": [
-                "Acho que sim. Ter curiosidade não nos obriga a fingir que sabemos a resposta."
+                "Exato. Tudo bem ter curiosidade, só não precisa fingir que já conhece a pessoa por inteiro."
               ]
             },
             "predicate": "opinion",
@@ -837,7 +844,8 @@
             "limit",
             "parece",
             "limite",
-            "justo"
+            "justo",
+            "makes"
           ]
         }
       ],

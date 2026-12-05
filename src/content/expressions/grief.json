@@ -1,0 +1,72 @@
+{
+  "profile": "grief",
+  "name": "Grief",
+  "description": "A subdued, lowered head and a hand toward the face; explicit grief only.",
+  "intensity": "restrained",
+  "target_seconds": [
+    2.0,
+    3.0
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 5,
+      "head": [
+        10,
+        0,
+        0
+      ],
+      "right_arm": [
+        -60,
+        -20,
+        0
+      ]
+    },
+    {
+      "t": 14,
+      "head": [
+        22,
+        0,
+        0
+      ],
+      "right_arm": [
+        -118,
+        -36,
+        0
+      ]
+    },
+    {
+      "t": 40,
+      "head": [
+        22,
+        0,
+        0
+      ],
+      "right_arm": [
+        -118,
+        -36,
+        0
+      ]
+    },
+    {
+      "t": 48,
+      "head": [
+        10,
+        0,
+        0
+      ],
+      "right_arm": [
+        -60,
+        -20,
+        0
+      ]
+    }
+  ],
+  "references": [
+    "Emotecraft crying.json (KosmX, a2969c42-520f-4c5c-a024-a7d0a2b7b4d1): communicative purpose only; no keyframes copied"
+  ],
+  "fallback": "hurt",
+  "requires_free_hands": [
+    "right"
+  ]
+}

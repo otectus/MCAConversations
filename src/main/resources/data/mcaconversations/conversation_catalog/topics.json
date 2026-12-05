@@ -1184,6 +1184,25 @@
         "id": "us",
         "max_stage": 2
       }
+    },
+    "realm_court": {
+      "entry": {
+        "question": "conversations.cat.village",
+        "answer": "realm_court"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.village",
+      "ages": [
+        "adult"
+      ],
+      "required_stance_families": [
+        "practical_help",
+        "candor",
+        "exit"
+      ],
+      "chat_required": true,
+      "realm_contact": true,
+      "repeatable": true
     }
   }
 }

@@ -64,7 +64,7 @@ public final class CheckContextFactory {
         // allows it; read from the same one-tick snapshot the Townstead conditions use.
         int townsteadFit = check.townsteadFit()
                 .filter(fit -> dev.otectus.mcaconversations.compat.Townstead.checkFitEnabled())
-                .map(fit -> fit.score(dev.otectus.mcaconversations.compat.Townstead.snapshot(villager).tags(),
+                .map(fit -> fit.score(dev.otectus.mcaconversations.compat.Townstead.tagsFor(villager, player),
                         dev.otectus.mcaconversations.compat.Townstead.maxCheckFit()))
                 .orElse(0);
         return Optional.of(new CheckInputs(axisValue, hearts, personalityFit, publicStandingFit,

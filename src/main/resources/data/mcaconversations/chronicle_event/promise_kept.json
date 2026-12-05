@@ -1,0 +1,48 @@
+{
+  "schema": "townstead:chronicle_event/v1",
+  "category": "social.promise",
+  "weight": 10,
+  "rarity": "common",
+  "keep": false,
+  "contexts": [
+    "live"
+  ],
+  "trigger": {
+    "type": "external",
+    "key": "mcaconversations:promise_kept"
+  },
+  "reach": "witnesses",
+  "news_value": 1.0,
+  "roles": [
+    {
+      "id": "subject",
+      "kind": "villager"
+    },
+    {
+      "id": "player",
+      "kind": "player"
+    }
+  ],
+  "witnesses": {
+    "radius": 10.0,
+    "max": 4
+  },
+  "display": {
+    "headline": {
+      "translate": "chronicle.mcaconversations.promise_kept"
+    },
+    "params": [
+      "subject",
+      "player"
+    ]
+  },
+  "impact": {
+    "subject": {
+      "mood": 1.0,
+      "memory": {
+        "valence": 0.6,
+        "strength": 0.8
+      }
+    }
+  }
+}

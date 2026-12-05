@@ -11,14 +11,14 @@
   "return_question": "conversations.cat.events",
   "leave_lines": {
     "en": [
-      "I will leave it there.",
-      "Right. I have said my piece.",
-      "That is all I meant by it."
+      "Anyway, that's all I had on my mind.",
+      "That was it, really. Just wanted to mention it.",
+      "Alright, I won't keep harping on it."
     ],
     "pt": [
-      "Vou parar por aqui.",
-      "Certo. Já disse o que tinha.",
-      "Era só isso que eu queria dizer."
+      "Enfim, era só isso que eu tinha para dizer.",
+      "Só queria comentar mesmo. Não vou me alongar.",
+      "Bom, não vou ficar batendo nessa tecla."
     ]
   },
   "ages": [
@@ -26,17 +26,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Thanks for noticing.",
-    "pt": "Obrigado por reparar."
+    "en": "Thanks for pointing that out.",
+    "pt": "Valeu por ter notado."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else you've noticed?",
-      "pt": "Mais alguma coisa que você reparou?"
+      "en": "Notice anything else lately?",
+      "pt": "Reparou em mais alguma coisa?"
     },
     "leave": {
-      "en": "We'll leave it there.",
-      "pt": "Vamos deixar assim."
+      "en": "That's plenty for now.",
+      "pt": "Por hoje já está bom."
     }
   },
   "scenes": [
@@ -81,19 +81,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Something you've noticed.",
-        "pt": "Algo que você reparou."
+        "en": "Looking a bit banged up.",
+        "pt": "Parece que se machucou."
       },
       "lines": {
         "en": [
-          "You look hurt. Is there something you want to talk about?",
-          "I can see you're injured. We can keep this brief if you need to go.",
-          "You seem injured. We can talk briefly if that suits you."
+          "You took a rough hit somewhere. Want a minute to catch your breath?",
+          "Look, I can tell you're banged up. Keep it short if you've got somewhere to be.",
+          "Did something get the jump on you? We don't have to make a whole thing of it if you'd rather not."
         ],
         "pt": [
-          "Você parece ter se machucado. Quer conversar sobre alguma coisa?",
-          "Dá para ver que você se feriu. Podemos conversar rapidinho, se precisar ir.",
-          "Você parece ter se ferido. Podemos conversar brevemente, se ajudar."
+          "Você levou um tranco feio em algum lugar. Quer um minuto para recuperar o fôlego?",
+          "Olha, dá para ver que você se machucou. Se estiver com pressa, a gente fala rápido.",
+          "Alguma coisa te pegou de jeito? Se não quiser render assunto, por mim tudo certo."
         ]
       },
       "replies": [
@@ -106,8 +106,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Yes, I could use a quiet moment.",
-            "pt": "Sim, um momento tranquilo ajudaria."
+            "en": "Yeah, I could use a breather.",
+            "pt": "É, um minuto de sossego ajuda."
           },
           "phrases": [
             "yes i could use a quiet moment"
@@ -134,14 +134,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "All right. Take a moment; you don't owe me an explanation.",
-                "Of course. We can talk about something easy.",
-                "Take a breath. We can keep this simple."
+                "Pull up a spot then. You don't have to explain a thing.",
+                "Sure. No rush, just catch your wind.",
+                "Go ahead and rest your feet. We can talk about whatever, or nothing at all."
               ],
               "pt": [
-                "Tudo bem. Fique um pouco; não precisa me dar uma explicação.",
-                "Claro. Podemos falar de alguma coisa leve.",
-                "Respire um pouco. Podemos manter a conversa simples."
+                "Encosta aí então. Não precisa me dar satisfação de nada.",
+                "Claro. Sem pressa, só puxa o ar.",
+                "Pode descansar um pouco as pernas. A gente conversa de bobagem, ou nem precisa falar nada."
               ]
             },
             "epistemic": "inferred",
@@ -157,8 +157,8 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "I would rather leave that where it is.",
-            "pt": "Prefiro deixar isso onde está."
+            "en": "I'd rather not get into it.",
+            "pt": "Prefiro não entrar nesse assunto."
           },
           "phrases": [
             "i would rather leave that where it is",
@@ -180,14 +180,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Understood. Take care of yourself.",
-                "Fair enough. I'll leave it there.",
-                "Of course. Your choice; I won't press."
+                "Fair enough. Just watch yourself out there.",
+                "Say no more. Wasn't trying to pry.",
+                "Got it. I'll drop it."
               ],
               "pt": [
-                "Entendo. Cuide de você.",
-                "Tudo bem. Vamos deixar por aí.",
-                "Claro. A escolha é sua; não vou insistir."
+                "Justo. Só toma cuidado por aí.",
+                "Nem falo mais nada. Não quis me meter.",
+                "Beleza. Deixo para lá."
               ]
             },
             "epistemic": "inferred",
@@ -225,19 +225,19 @@
       "cooldown_days": 2,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "Something you've spotted.",
-        "pt": "Algo que você notou."
+        "en": "Something caught your eye.",
+        "pt": "Algo que chamou atenção."
       },
       "lines": {
         "en": [
-          "I try to keep observation separate from guessing. A quiet lane can mean all sorts of things.",
-          "You can notice a small thing without knowing the story behind it.",
-          "A small observation is only a start. The explanation still needs care."
+          "Funny what you catch if you stand still a minute. Doesn't mean you know why it's like that, though.",
+          "Half the time a door left open just means someone forgot the latch, not some grand secret.",
+          "I saw something off over there earlier, but I've learned not to spin a whole story out of one odd detail."
         ],
         "pt": [
-          "Tento separar o que vejo do que imagino. Uma rua quieta pode significar muita coisa.",
-          "Dá para perceber um detalhe sem conhecer a história por trás dele.",
-          "Perceber um detalhe é só o começo. A explicação ainda exige cuidado."
+          "Engraçado o que a gente repara quando para um minuto. Só não quer dizer que já sabe o motivo.",
+          "Metade das vezes uma porta encostada é só alguém que esqueceu o trinco, não mistério nenhum.",
+          "Vi uma coisa meio estranha mais cedo, mas já aprendi a não inventar história inteira por causa de um detalhe."
         ]
       },
       "replies": [
@@ -250,8 +250,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What do you make of it?",
-            "pt": "O que você acha disso?"
+            "en": "What's your read on it?",
+            "pt": "E qual é o seu palpite?"
           },
           "phrases": [
             "what do you make of it",
@@ -260,7 +260,8 @@
           "requires_any": [
             "make",
             "reckon",
-            "means"
+            "means",
+            "whats"
           ],
           "disposition": {
             "familiarity": 2
@@ -272,14 +273,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I'd ask before deciding what it means. A guess is easy to dress up as a fact.",
-                "Usually that I don't know enough yet. That's a useful thing to remember.",
-                "I'd keep the possibilities open until I knew more."
+                "Could be nothing at all. Better to ask around than jump to conclusions.",
+                "Hard to say yet. I'd rather wait and see what turns up.",
+                "Honestly, it just tells me I'm missing half the picture. Easy enough to get burned by a bad guess."
               ],
               "pt": [
-                "Eu perguntaria antes de decidir o que significa. É fácil fazer um palpite parecer um fato.",
-                "Em geral, que ainda não sei o suficiente. É bom lembrar disso.",
-                "Eu manteria as possibilidades em aberto até saber mais."
+                "Pode não ser nada demais. Melhor perguntar por aí do que sair tirando conclusão.",
+                "Difícil dizer ainda. Prefiro esperar e ver o que aparece.",
+                "Sinceramente, só me mostra que falta metade da história. É fácil queimar a língua no chute."
               ]
             },
             "epistemic": "inferred",
@@ -295,8 +296,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "You pay close attention.",
-            "pt": "Você presta muita atenção."
+            "en": "You've got a sharp eye.",
+            "pt": "Você tem olho bom para essas coisas."
           },
           "phrases": [
             "you pay close attention",
@@ -304,7 +305,8 @@
           ],
           "requires_any": [
             "attention",
-            "notice"
+            "notice",
+            "youve"
           ],
           "disposition": {
             "respect": 2,
@@ -317,14 +319,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I try. Getting the explanation right is the harder part.",
-                "Sometimes. I can still get the wrong end of things.",
-                "I try to. Remembering what I haven't seen matters too."
+                "Comes with hanging around here long enough. Still miss plenty, though.",
+                "When I'm paying mind, sure. Doesn't stop me from reading things wrong now and then.",
+                "Used to miss everything. You learn to look twice after a few surprises."
               ],
               "pt": [
-                "Eu tento. Entender a explicação é a parte mais difícil.",
-                "Às vezes. Ainda posso entender tudo errado.",
-                "Eu tento. Lembrar do que eu não vi também importa."
+                "Costume de ficar por aqui tempo demais. Mesmo assim, deixo passar muita coisa.",
+                "Quando estou atento, até vai. Não me impede de entender errado de vez em quando.",
+                "Antes eu não reparava em nada. A gente aprende a olhar duas vezes depois de uns sustos."
               ]
             },
             "epistemic": "inferred",

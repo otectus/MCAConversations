@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /**
  * The half of a promise that was missing: somebody actually watching.
@@ -47,6 +48,17 @@ public final class CommitmentObserver {
      * should too. Three days is long enough that only genuine neglect reaches it.
      */
     public static final long BROKEN_AFTER_GRACE_DAYS = 3L;
+
+    private static final ResourceLocation EMERALD_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "emerald");
+    private static final Set<ResourceLocation> COIN_TAG_IDS = Set.of(
+            ResourceLocation.fromNamespaceAndPath("runecraft", "coins"),
+            ResourceLocation.fromNamespaceAndPath("numismaticoverhaul", "coins"),
+            ResourceLocation.fromNamespaceAndPath("forge", "coins"),
+            ResourceLocation.fromNamespaceAndPath("c", "coins"));
+    private static final Set<ResourceLocation> COIN_ITEM_IDS = Set.of(
+            ResourceLocation.fromNamespaceAndPath("numismaticoverhaul", "bronze_coin"),
+            ResourceLocation.fromNamespaceAndPath("numismaticoverhaul", "silver_coin"),
+            ResourceLocation.fromNamespaceAndPath("numismaticoverhaul", "gold_coin"));
 
     private CommitmentObserver() {
     }
@@ -103,7 +115,10 @@ public final class CommitmentObserver {
         try {
             List<CommitmentRecord> changed = new ArrayList<>();
             for (CommitmentRecord commitment : outstanding(villager, player)) {
-                CommitmentRecord.State outcome = outcomeOnMeeting(commitment, today);
+                CommitmentRecord.State outcome = commitment.resolver() == CommitmentResolver.KINGDOMS_COMMITMENT
+                        ? outcomeOnRealm(commitment, dev.otectus.mcaconversations.compat.RealmBridge.commitment(
+                                villager.getServer(), realmReference(commitment)), today)
+                        : outcomeOnMeeting(commitment, today);
                 if (outcome != null) {
                     History.settle(villager, player, commitment.id(), outcome, today)
                             .ifPresent(changed::add);
@@ -140,6 +155,28 @@ public final class CommitmentObserver {
         return today > commitment.dueDay().getAsLong() + BROKEN_AFTER_GRACE_DAYS
                 ? CommitmentRecord.State.BROKEN
                 : null;
+    }
+
+    /**
+     * A realm commitment (1.8.4), for either party: Kingdoms' answer decides it. {@code KEPT} and {@code BROKEN} settle it,
+     * {@code VOID} (withdrawn on the realm's side) settles it as {@code UNOBSERVABLE}, and anything else, including an
+     * unavailable contract, leaves it outstanding.
+     */
+    static CommitmentRecord.State outcomeOnRealm(CommitmentRecord commitment, String realmState, long today) {
+        if (commitment == null || !commitment.isOutstanding() || today < commitment.createdDay()) return null;
+        return switch (realmState == null ? "" : realmState) {
+            case "KEPT" -> CommitmentRecord.State.KEPT;
+            case "BROKEN" -> CommitmentRecord.State.BROKEN;
+            case "VOID" -> CommitmentRecord.State.UNOBSERVABLE;
+            default -> null;
+        };
+    }
+
+    /** {@code kingdoms.petition.<uuid>} with a uuid target -> {@code petition:<uuid>}. */
+    public static String realmReference(CommitmentRecord commitment) {
+        String[] parts = commitment.id().split("\\.");
+        if (parts.length < 2 || commitment.target().kind() != NarrativeValue.Kind.UUID_REF) return "";
+        return parts[1] + ":" + commitment.target().raw();
     }
 
     /** Observes the exact quest named by a player's promise, at the quest lifecycle event. */
@@ -184,8 +221,20 @@ public final class CommitmentObserver {
         if (wanted == null) {
             return false;
         }
-        if (wanted.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()))) {
+        ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (wanted.equals(itemKey) || isCoinEquivalent(wanted, itemKey)) {
             return true;
+        }
+        if (isCoinCommitment(wanted)) {
+            for (ResourceLocation coinTag : COIN_TAG_IDS) {
+                try {
+                    if (stack.is(TagKey.create(Registries.ITEM, coinTag))) {
+                        return true;
+                    }
+                } catch (Throwable ignored) {
+                    // Tag absent or unreadable in this pack — continue to remaining coin tags/target check.
+                }
+            }
         }
         try {
             return stack.is(TagKey.create(Registries.ITEM, wanted));
@@ -196,6 +245,20 @@ public final class CommitmentObserver {
                     target.raw(), t);
             return false;
         }
+    }
+
+    /** Coin-economy packs satisfy legacy {@code minecraft:emerald} commitments with coin items too. */
+    static boolean isCoinEquivalent(ResourceLocation wanted, ResourceLocation itemKey) {
+        return EMERALD_ID.equals(wanted) && itemKey != null && COIN_ITEM_IDS.contains(itemKey);
+    }
+
+    /** True when the commitment target is the shipped currency placeholder ({@code minecraft:emerald}). */
+    static boolean isCoinCommitment(ResourceLocation wanted) {
+        return EMERALD_ID.equals(wanted);
+    }
+
+    static Set<ResourceLocation> coinTagIds() {
+        return COIN_TAG_IDS;
     }
 
     /**

@@ -28,8 +28,8 @@
     "what_i_wont_say"
   ],
   "leave_label": {
-    "en": "I'll let you get back to your records.",
-    "pt": "Vou deixar você voltar aos seus registros."
+    "en": "I'll let you get back to your notes.",
+    "pt": "Vou deixar você voltar às anotações."
   },
   "slot_lang": {
     "vex_a_mother_of_three": {
@@ -123,19 +123,19 @@
             "mercy"
           ],
           "prompt": {
-            "en": "The case.",
-            "pt": "O caso."
+            "en": "This week's case.",
+            "pt": "O caso desta semana."
           },
           "lines": {
             "en": [
-              "%2$s came to me about %3$s and what they want is a yes or a no, and what I have is four possibilities and a waiting period.",
-              "%3$s. It is consistent with the thing they are afraid of and with three duller things, and the three duller ones are far more likely.",
-              "%2$s asked me to be certain. I cannot be certain in under six weeks and I have said so, and six weeks is a very long time to be frightened."
+              "Got %2$s in here over %3$s. They want a straight yes or no, and all I've got are four guesses and a six-week wait.",
+              "Sure, %3$s fits the nightmare they're picturing. It also fits three ordinary ailments that turn up ten times more often.",
+              "Told %2$s I can't rule anything out before six weeks are up. Six weeks is a rough stretch when you're scared out of your wits."
             ],
             "pt": [
-              "%2$s me procurou por causa de %3$s, e o que querem é um sim ou um não, e o que eu tenho são quatro possibilidades e um período de espera.",
-              "%3$s. É compatível com a coisa que temem e com três coisas mais banais, e as três banais são muito mais prováveis.",
-              "%2$s me pediu certeza. Eu não consigo ter certeza em menos de seis semanas e eu disse isso, e seis semanas é muito tempo para se ficar com medo."
+              "Recebi %2$s por causa de %3$s. Querem um sim ou não na hora, e eu só tenho quatro suspeitas e seis semanas de espera.",
+              "Olha, %3$s até bate com o bicho-papão que estão imaginando. Só que também bate com três problemas banais bem mais comuns.",
+              "Já avisei %2$s que não cravo nada antes de seis semanas. É tempo demais para passar morrendo de medo."
             ]
           },
           "replies": [
@@ -148,8 +148,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What do the tests involve?",
-                "pt": "O que os testes envolvem?"
+                "en": "How do you actually test for it?",
+                "pt": "Como você testa isso na prática?"
               },
               "phrases": [
                 "what do the tests involve",
@@ -157,7 +157,8 @@
               ],
               "requires_any": [
                 "tests",
-                "testing"
+                "testing",
+                "actually"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -174,14 +175,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Time, mostly. %2$s that is one of the dull four resolves within six weeks, and one that is not does not, and that is the whole of the test.",
-                    "Observation and elimination. I rule out the ordinary things one at a time, and each one takes as long as it takes.",
-                    "There is no single test that answers it in a morning. Everybody wants there to be, and the people who claim to have one are the reason this field has a bad name."
+                    "Mostly waiting. With %2$s, the harmless stuff clears up inside six weeks, and the real trouble doesn't.",
+                    "Blood draws and lamp checks, mostly. I cross off the mundane causes one by one until only one holds up.",
+                    "Nobody gets a clean answer by noon. Folks selling instant cures are half the reason people think I'm a charlatan."
                   ],
                   "pt": [
-                    "Tempo, principalmente. %2$s que seja uma das quatro banais se resolve em seis semanas, e a que não for, não se resolve, e é esse o teste inteiro.",
-                    "Observação e eliminação. Eu descarto as coisas comuns uma por vez, e cada uma leva o tempo que leva.",
-                    "Não existe um teste único que responda numa manhã. Todo mundo quer que exista, e quem alega ter um é o motivo de esta área ter má fama."
+                    "Esperando, basicamente. Em casos de %2$s, o que é banal passa em seis semanas, e o resto não.",
+                    "Amostras e checagem na luz, basicamente. Vou riscando as causas comuns uma a uma até sobrar a certa.",
+                    "Não tem exame que resolva isso numa manhã. Quem promete resposta na hora é o motivo de olharem torto pro meu trabalho."
                   ]
                 }
               }
@@ -197,8 +198,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring you bottles for the samples.",
-                "pt": "Vou trazer frascos para as amostras."
+                "en": "Need clean glass vials for the samples?",
+                "pt": "Quer que eu traga frascos limpos pras amostras?"
               },
               "phrases": [
                 "i can bring you bottles for samples",
@@ -206,7 +207,8 @@
               ],
               "requires_any": [
                 "bottles",
-                "bottle"
+                "bottle",
+                "samples"
               ],
               "disposition": {
                 "trust": 4,
@@ -234,14 +236,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then I can run the eliminations properly instead of by memory, and %2$s gets an answer six weeks from Tuesday rather than never.",
-                    "It sounds like a small thing to bring. It is the difference between a record and a recollection, and only one of those can be checked.",
-                    "Yes. And I will label every one with a date, so that if I am wrong somebody can find out exactly where I was wrong."
+                    "That'd save my memory from doing the heavy lifting. Means I can give %2$s real proof six weeks from Tuesday.",
+                    "Sounds minor, I know. Still, clean glass is the gap between hard notes and guesswork.",
+                    "Gladly. I'll wax-seal and date every last one, so any mistake leaves a trail."
                   ],
                   "pt": [
-                    "Então eu posso fazer as eliminações direito em vez de de memória, e %2$s tem uma resposta seis semanas a partir de terça, em vez de nunca.",
-                    "Parece pouca coisa de se trazer. É a diferença entre um registro e uma lembrança, e só uma das duas pode ser conferida.",
-                    "Sim. E vou etiquetar cada um com data, para que, se eu errar, alguém possa descobrir exatamente onde eu errei."
+                    "Aí não fico dependendo só da memória. Dá para entregar uma resposta firme para %2$s daqui a seis semanas.",
+                    "Parece pouca coisa, né? Mas vidro limpo é o que separa um registro sério de um chute.",
+                    "Aceito sim. Vou lacrar e datar cada um, que aí se der erro dá para achar onde foi."
                   ]
                 }
               }
@@ -255,8 +257,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Make them wait the six weeks.",
-                "pt": "Faça-os esperar as seis semanas."
+                "en": "Stick to the six weeks. Don't budge.",
+                "pt": "Segura as seis semanas. Não cede."
               },
               "phrases": [
                 "make them wait the six weeks",
@@ -283,14 +285,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Six weeks, and I will visit every week so that the waiting has a shape and is not just a hole they are sitting in.",
-                    "Yes. The one time I shortened it, to be kind, I was wrong, and being kind for four days cost a family eleven years.",
-                    "Thank you. Holding a waiting period against a frightened family is the hardest thing this work asks and nobody who has not done it believes that."
+                    "I'm holding firm, and I'll walk out there every week. Gives them something solid to count on instead of staring at the door.",
+                    "Good call. Last time I shaved four days off out of pity, I blew the call and cost a household eleven years.",
+                    "Appreciate the backup. Saying wait to terrified folks is the worst part of this job, bar none."
                   ],
                   "pt": [
-                    "Seis semanas, e eu visito toda semana para que a espera tenha um formato e não seja só um buraco em que estão sentados.",
-                    "Sim. A única vez em que eu encurtei, por bondade, eu errei, e ser bondosa por quatro dias custou onze anos a uma família.",
-                    "Obrigada. Sustentar um período de espera diante de uma família assustada é a coisa mais difícil que este trabalho pede, e quem nunca fez não acredita."
+                    "Vou manter o prazo e passar lá toda semana. Assim a espera tem ritmo em vez de virar desespero.",
+                    "É o certo. A única vez que cortei quatro dias por pena, errei feio e custei onze anos a uma família.",
+                    "Bom ouvir isso. Mandar uma família apavorada esperar é a parte mais pesada desse ofício."
                   ]
                 }
               }
@@ -311,19 +313,19 @@
             "family"
           ],
           "prompt": {
-            "en": "That case.",
-            "pt": "Aquele caso."
+            "en": "Update on that case.",
+            "pt": "Sobre aquele caso."
           },
           "lines": {
             "en": [
-              "Six weeks and it was the dullest of the four. %2$s is well and I have never seen anybody so tired by good news.",
-              "It resolved. I visited every week and by the fourth week we had stopped talking about it and started talking about the roof.",
-              "%2$s got an answer that was worth having because it took six weeks. A four-day answer would have been a guess with a confident face on it."
+              "Six weeks out, and it turned out to be the mildest bug on the list. Checked on %2$s this morning, worn flat out by relief.",
+              "Cleared right up. By week four we'd quit fretting over bloodwork and spent the visit arguing about leaky shingles.",
+              "At least %2$s walked away with real certainty. Anything faster would've just been a confident lie."
             ],
             "pt": [
-              "Seis semanas e era a mais banal das quatro. %2$s está bem e eu nunca vi ninguém tão cansada por uma boa notícia.",
-              "Se resolveu. Visitei toda semana e na quarta a gente tinha parado de falar disso e começado a falar do telhado.",
-              "%2$s recebeu uma resposta que valia a pena porque levou seis semanas. Uma resposta em quatro dias teria sido um palpite com cara de confiança."
+              "Deu seis semanas e era a coisa mais boba da lista. Passei lá para ver %2$s hoje cedo, todo mundo lá exausto de alívio.",
+              "Sumiu tudo. Na quarta visita a gente já tinha largado os exames de lado para reclamar de telha furada.",
+              "Pelo menos %2$s saiu com uma resposta de verdade. Qualquer coisa mais rápida seria só palpite disfarçado de certeza."
             ]
           },
           "replies": [
@@ -336,8 +338,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "Why visit every week?",
-                "pt": "Por que visitar toda semana?"
+                "en": "Why go out there every week?",
+                "pt": "Por que ir lá toda semana?"
               },
               "phrases": [
                 "why visit every week",
@@ -346,7 +348,8 @@
               "requires_any": [
                 "visit",
                 "visits",
-                "weekly"
+                "weekly",
+                "every"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -361,14 +364,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Because a waiting period without visits is abandonment with a technical name on it, and I have been on the receiving end of that once.",
-                    "It also lets me see the change week by week instead of at the end, which is better diagnosis as well as better manners.",
-                    "And it stops them going to somebody who will give them an answer in a morning. There is always somebody who will."
+                    "Telling folks to wait without showing your face is just abandoning them politely. Been on the receiving end of that myself.",
+                    "Lets me spot small shifts while they happen instead of squinting at the aftermath. Better medicine, and better manners.",
+                    "Keeps them away from peddlers promising overnight answers, too. There's always some crook waiting by the road."
                   ],
                   "pt": [
-                    "Porque um período de espera sem visitas é abandono com nome técnico, e eu já estive do lado de quem recebe isso uma vez.",
-                    "Também me deixa ver a mudança semana a semana em vez de só no fim, o que é diagnóstico melhor além de educação melhor.",
-                    "E impede que procurem alguém que dê uma resposta numa manhã. Sempre tem alguém que dá."
+                    "Mandar esperar sem dar as caras é só abandono com nome bonito. Já estive do outro lado disso uma vez.",
+                    "Dá para notar cada mudancinha na hora em vez de adivinhar no fim. Melhora o diagnóstico e mostra respeito.",
+                    "E evita que corram atrás de charlatão prometendo resposta num dia. Sempre tem um esperando na esquina."
                   ]
                 }
               }
@@ -411,19 +414,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "The one you got wrong.",
-            "pt": "O que você errou."
+            "en": "The call you missed.",
+            "pt": "O caso que você errou."
           },
           "lines": {
             "en": [
-              "There was %2$s. I shortened the waiting period because a family was suffering, and I was wrong, and they left the village.",
-              "%2$s. Nobody died. I want to say that first and it does not do the work I want it to do.",
-              "I was certain. That is the part I go back to — not that I was wrong, that I sounded certain, and certainty is what they acted on."
+              "Still think about %2$s. I cut the wait short because the family was falling apart, blew the call, and they packed up and left.",
+              "Take %2$s. Nobody died, I always lead with that, and it never takes the sting out.",
+              "What gets me isn't the bad call. It's how sure I sounded when I said it, because that's what they bet their house on."
             ],
             "pt": [
-              "Teve %2$s. Encurtei o período de espera porque uma família estava sofrendo, e eu errei, e eles deixaram a vila.",
-              "%2$s. Ninguém morreu. Quero dizer isso primeiro e isso não faz o trabalho que eu queria que fizesse.",
-              "Eu estava certa disso. É essa a parte à qual eu volto — não que eu errei, mas que eu soei certa, e foi na certeza que eles agiram."
+              "Ainda me pesa %2$s. Encurtei a espera porque a família estava no limite, errei feio, e eles juntaram as coisas e foram embora.",
+              "Lembro de %2$s. Ninguém morreu, sempre começo dizendo isso, mas nunca alivia nada.",
+              "O que pega não é nem o erro em si. É o tom de certeza que eu usei, porque foi nisso que eles apostaram tudo."
             ]
           },
           "replies": [
@@ -436,8 +439,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "What changed in your practice?",
-                "pt": "O que mudou na sua prática?"
+                "en": "How'd you change things after that?",
+                "pt": "O que mudou no seu trabalho depois disso?"
               },
               "phrases": [
                 "what changed in your practice",
@@ -445,7 +448,8 @@
               ],
               "requires_any": [
                 "practice",
-                "differently"
+                "differently",
+                "change"
               ],
               "disposition": {
                 "familiarity": 3,
@@ -460,14 +464,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "I say the number now. Not likely — four in five, or one in nine. A number can be argued with and a certainty cannot.",
-                    "The waiting period stopped being negotiable, and I lost two clients over it in the first year and have lost none since.",
-                    "I wrote it in the front of the book, with their name and mine. Every apprentice reads it before they read anything else."
+                    "I give odds out loud now. Four in five, one in nine, never probably. Numbers leave room to push back.",
+                    "The wait stopped being up for debate. Lost two households that first year, haven't lost one since.",
+                    "Wrote the whole mess on page one of my ledger, their names right next to mine. Every apprentice reads it day one."
                   ],
                   "pt": [
-                    "Agora eu digo o número. Não provável — quatro em cinco, ou um em nove. Um número pode ser contestado e uma certeza não.",
-                    "O período de espera deixou de ser negociável, e eu perdi dois clientes por isso no primeiro ano e nenhum desde então.",
-                    "Escrevi na frente do livro, com o nome deles e o meu. Toda aprendiz lê isso antes de ler qualquer outra coisa."
+                    "Agora eu falo em números. Quatro em cinco, um em nove, nunca um talvez vago. Número dá margem para questionar.",
+                    "O prazo parou de ser negociável. Perdi duas famílias no primeiro ano por causa disso, e nenhuma depois.",
+                    "Anotei tudo na primeira folha do caderno, o nome deles junto do meu. Todo aprendiz lê aquilo antes de tocar num frasco."
                   ]
                 }
               }
@@ -481,8 +485,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "You've carried that a long time.",
-                "pt": "Você carrega isso há muito tempo."
+                "en": "You've held onto that for years.",
+                "pt": "Você carrega esse peso faz tempo."
               },
               "phrases": [
                 "you have carried that a long time",
@@ -512,14 +516,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "I intend to. Putting it down would mean the waiting period is negotiable again, and it is the only thing keeping it fixed.",
-                    "Thank you. People either tell me it was a long time ago or that anybody would have done the same, and neither of those is a thing I want.",
-                    "I wrote to them once, four years after. There was no reply and there did not need to be. The letter was for the record, not for an answer."
+                    "Plan to keep carrying it. The day I shrug it off is the day I start bending the rules again.",
+                    "Thanks for not brushing it off. Folks always say anyone would've done it, and that excuses nothing.",
+                    "Sent them a letter four years later. Never got a reply, didn't expect one, just owed them the truth on paper."
                   ],
                   "pt": [
-                    "Pretendo carregar. Largar significaria que o período de espera volta a ser negociável, e é a única coisa que o mantém firme.",
-                    "Obrigada. As pessoas me dizem que foi há muito tempo ou que qualquer um teria feito o mesmo, e eu não quero nenhuma das duas.",
-                    "Escrevi a eles uma vez, quatro anos depois. Não houve resposta e não precisava haver. A carta era para o registro, não para uma resposta."
+                    "E pretendo continuar. No dia em que eu deixar de lado, começo a afrouxar o prazo de novo.",
+                    "Valeu por não passar pano. Todo mundo diz que qualquer um faria igual, mas isso não apaga nada.",
+                    "Mandei uma carta quatro anos depois. Não responderam e nem precisava, era só para colocar a verdade no papel."
                   ]
                 }
               }
@@ -536,19 +540,19 @@
             "vampirism"
           ],
           "prompt": {
-            "en": "That case, looking back.",
-            "pt": "Aquele caso, olhando para trás."
+            "en": "Looking back at it.",
+            "pt": "Olhando para aquele erro."
           },
           "lines": {
             "en": [
-              "Two people in this field now hold a fixed waiting period because of a story I tell about myself, and that is the only good that has come of it.",
-              "The family are well, four valleys over. I know because I asked, once, through somebody else, and then stopped asking.",
-              "It is in the front of the book and it is the first thing anybody reads, and I have stopped flinching when I turn to that page."
+              "Two other investigators won't budge on their waiting times now because I told them how I blew it. Small comfort, though it's something.",
+              "Word is the family landed fine four valleys over. Asked a trader once to check on them, then left them in peace.",
+              "Front page of the ledger still has my ink all over it. Least I don't flinch anymore when I flip past it."
             ],
             "pt": [
-              "Duas pessoas desta área hoje mantêm um período de espera fixo por causa de uma história que eu conto sobre mim, e é o único bem que veio disso.",
-              "A família está bem, a quatro vales daqui. Eu sei porque perguntei, uma vez, por intermédio de outra pessoa, e depois parei de perguntar.",
-              "Está na frente do livro e é a primeira coisa que qualquer um lê, e eu parei de me encolher quando abro naquela página."
+              "Dois colegas da área agora não abrem mão do prazo por causa desse meu tombo. É pouco, mas já serve de freio.",
+              "Soube que a família está bem, quatro vales daqui. Perguntei uma vez por um mascate e depois parei de mexer nisso.",
+              "Aquela primeira página do caderno continua ali bem na entrada. Ao menos parei de travar toda vez que abro o livro."
             ]
           },
           "replies": [
@@ -561,8 +565,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Two others hold the line because of you.",
-                "pt": "Duas outras pessoas mantêm isso por sua causa."
+                "en": "Two others learned the lesson from you.",
+                "pt": "Dois colegas aprenderam com o seu relato."
               },
               "phrases": [
                 "two others hold the line because of you",
@@ -586,14 +590,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Two, that I know of. It is a poor exchange for one family and it is the only exchange that was ever on offer.",
-                    "Thank you. I tell it badly on purpose, without any lesson at the end, because a tidy story is easier to forget than an awkward one.",
-                    "The useful part is the four days. Not the diagnosis, not the family leaving — the four days I took off the waiting because somebody cried."
+                    "Two that I know about. Lousy trade for one ruined move, still better than letting the mistake go to waste.",
+                    "Appreciate it. I tell the story ugly on purpose, no neat moral attached, so it sticks in people's ribs.",
+                    "The part that matters is those four shaved days. Not the symptoms, just me folding because someone wept at my table."
                   ],
                   "pt": [
-                    "Duas, que eu saiba. É uma troca ruim por uma família e é a única troca que jamais esteve em oferta.",
-                    "Obrigada. Conto mal de propósito, sem lição no fim, porque uma história bem-arrumada é mais fácil de esquecer do que uma constrangedora.",
-                    "A parte útil são os quatro dias. Não o diagnóstico, não a família indo embora — os quatro dias que eu tirei da espera porque alguém chorou."
+                    "Dois que eu saiba. Troca ruim por uma família deslocada, mas é o único jeito de o erro servir para algo.",
+                    "Pois é. Conto a história sem floreio de propósito, sem moral bonitinha, que é para incomodar e ninguém esquecer.",
+                    "O que importa ali são aqueles quatro dias cortados. Não foi falta de estudo, foi eu amolecer porque choraram na minha frente."
                   ]
                 }
               }
@@ -636,19 +640,19 @@
             "curiosity"
           ],
           "prompt": {
-            "en": "Your method.",
-            "pt": "Seu método."
+            "en": "Testing your own method.",
+            "pt": "Seu método novo."
           },
           "lines": {
             "en": [
-              "I am trying to shorten %2$s honestly rather than kindly, and honestly means four years of records before I change anything.",
-              "%2$s is six weeks because that is what I inherited. I have never seen the evidence for six and I have started collecting it.",
-              "If %2$s could be four weeks and be as good, that is two weeks off every frightened family for the rest of my life. That is worth four years."
+              "Trying to trim %2$s with hard proof instead of wishful thinking. That means four years of ink before I touch the rule.",
+              "We run %2$s for six weeks because my teacher said so. Nobody ever showed me the ledger behind it, so I'm building one.",
+              "If %2$s holds up at four weeks, every scared household saves a fortnight of dread. Worth four years of sore wrists."
             ],
             "pt": [
-              "Estou tentando encurtar %2$s com honestidade e não com bondade, e honestidade significa quatro anos de registros antes de mudar qualquer coisa.",
-              "%2$s são seis semanas porque foi o que eu herdei. Nunca vi a prova a favor de seis e comecei a reunir.",
-              "Se %2$s pudesse ser quatro semanas e ser igualmente bom, são duas semanas a menos para toda família assustada pelo resto da minha vida. Isso vale quatro anos."
+              "Estou tentando encurtar %2$s com prova no papel, não com pena. Isso pede quatro anos de registro antes de mudar uma vírgula.",
+              "A gente faz %2$s durar seis semanas porque sempre foi assim. Nunca vi a prova disso no papel, então comecei a juntar.",
+              "Se %2$s funcionar bem em quatro semanas, cada família assustada ganha quinze dias de paz. Vale quatro anos de pulso doendo."
             ]
           },
           "replies": [
@@ -661,8 +665,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How would you know it was safe?",
-                "pt": "Como você saberia que é seguro?"
+                "en": "How can you be sure it's safe?",
+                "pt": "Como vai ter certeza de que é seguro?"
               },
               "phrases": [
                 "how would you know it was safe",
@@ -685,14 +689,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Forty cases where I recorded the four-week reading and then waited the full six anyway. If the four-week reading was right every time, I have something.",
-                    "It has to be forty and it has to include the ones I expect to be dull, because a test that only looks at frightening cases learns nothing.",
-                    "And if it is right thirty-nine times out of forty, the answer is still six weeks. One in forty is a family."
+                    "Forty cases. I log the call at week four, keep quiet, and wait the full six anyway to see if it holds.",
+                    "Every dull cough and rash goes in the count, too. Cherry-picking the scary ones proves nothing.",
+                    "Even thirty-nine out of forty isn't good enough, so six weeks stays. That fortieth miss is somebody's kin."
                   ],
                   "pt": [
-                    "Quarenta casos em que eu anotei a leitura de quatro semanas e esperei as seis completas mesmo assim. Se a leitura de quatro semanas estiver certa toda vez, eu tenho algo.",
-                    "Tem que ser quarenta e tem que incluir os que eu espero que sejam banais, porque um teste que só olha casos assustadores não aprende nada.",
-                    "E se estiver certa trinta e nove vezes em quarenta, a resposta continua sendo seis semanas. Um em quarenta é uma família."
+                    "Quarenta casos. Anoto o parecer na quarta semana, guardo a leitura e espero as seis do mesmo jeito para conferir.",
+                    "Tem que contar os quarenta, até os casos bobos. Só testar quando o caso assusta não prova nada.",
+                    "Se acertar trinta e nove em quarenta, ainda fico nas seis semanas. Esse um em quarenta é gente de carne e osso."
                   ]
                 }
               }
@@ -706,8 +710,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Collect the forty first.",
-                "pt": "Reúna os quarenta primeiro."
+                "en": "Get all forty cases down first.",
+                "pt": "Junta os quarenta casos primeiro."
               },
               "phrases": [
                 "collect the forty cases first",
@@ -734,14 +738,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Four years at ten cases a year. I will be fifty-one when I know, and the alternative is guessing at forty-seven.",
-                    "Yes. And I will publish it either way, including if it says six weeks was right all along, which is the outcome I am quietly expecting.",
-                    "Everybody in this field shortens the period at some point on a feeling. I am trying to be the one who does it on a record, and it is much slower."
+                    "Ten cases a year puts me at fifty-one when the book closes. Beats guessing wrong at forty-seven.",
+                    "That's the plan. I'll share the numbers either way, even if they just prove the old six-week rule right.",
+                    "Plenty of folks in my boots cut corners on a hunch. Trying to do it by ink and tally takes ages."
                   ],
                   "pt": [
-                    "Quatro anos a dez casos por ano. Vou ter cinquenta e um quando souber, e a alternativa é chutar aos quarenta e sete.",
-                    "Sim. E vou publicar de qualquer jeito, inclusive se disser que seis semanas estava certo desde sempre, que é o resultado que eu discretamente espero.",
-                    "Todo mundo nesta área encurta o período em algum momento por pressentimento. Eu tento ser quem faz isso com registro, e é muito mais lento."
+                    "Dez casos por ano dá cinquenta e um anos quando eu fechar a conta. Melhor que chutar errado aos quarenta e sete.",
+                    "É isso aí. Vou passar os números adiante de qualquer jeito, mesmo que provem que as seis semanas estavam certas.",
+                    "Quase todo mundo nessa área encurta o prazo no achismo. Fazer isso no papel e na conta leva uma eternidade."
                   ]
                 }
               }
@@ -761,19 +765,19 @@
             "work"
           ],
           "prompt": {
-            "en": "Your records.",
-            "pt": "Seus registros."
+            "en": "Four years of notes.",
+            "pt": "Os quarenta registros."
           },
           "lines": {
             "en": [
-              "Forty cases. %2$s stays at six weeks, because two of the forty would have been called wrong at four, and two is two families.",
-              "Four years and the answer is that I was already doing it correctly. I have never been so pleased to have wasted my time.",
-              "I sent the forty to the two others in the field. One of them had been quietly using four weeks and has stopped."
+              "Hit forty cases, and %2$s stays right at six weeks. Two calls would've flipped at week four, and two misses is two too many.",
+              "Four years of candlelight just to learn I had it right from the start. Best waste of ink I've ever pulled off.",
+              "Sent the tally to my two peers across the valley. One had been sneaking four-week calls and quit on the spot."
             ],
             "pt": [
-              "Quarenta casos. %2$s fica em seis semanas, porque dois dos quarenta teriam sido julgados errado aos quatro, e dois são duas famílias.",
-              "Quatro anos e a resposta é que eu já estava fazendo certo. Nunca fiquei tão contente de ter perdido meu tempo.",
-              "Mandei os quarenta às duas outras pessoas da área. Uma delas vinha usando quatro semanas em silêncio e parou."
+              "Fechei os quarenta casos, e %2$s continua em seis semanas. Dois teriam dado resultado errado na quarta semana, e dois já é gente demais.",
+              "Quatro anos queimando vela para descobrir que o jeito antigo já era o certo. Nunca fiquei tão feliz por perder tempo.",
+              "Mandei a lista pros dois colegas da região. Um deles andava usando quatro semanas na surdina e parou na hora."
             ]
           },
           "replies": [
@@ -786,8 +790,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "A result that changes nothing is still a result.",
-                "pt": "Um resultado que não muda nada ainda é resultado."
+                "en": "Proving the old rule still counts.",
+                "pt": "Provar que a regra funciona também vale."
               },
               "phrases": [
                 "a result that changes nothing is still a result",
@@ -796,7 +800,8 @@
               "requires_any": [
                 "result",
                 "confirming",
-                "method"
+                "method",
+                "proving"
               ],
               "disposition": {
                 "respect": 4,
@@ -811,14 +816,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It is the result that never gets written down anywhere, which is why every generation shortens the period again and finds out the hard way.",
-                    "Thank you. Four years to prove that nothing should change is a difficult thing to be proud of and I have decided to be proud of it.",
-                    "The person who stopped using four weeks is the entire return on it. One colleague, one habit, and a number of families who will never know."
+                    "Nobody bothers writing down a non-change. That's why every fresh batch of rookies cuts the clock and learns by bleeding.",
+                    "Hard to brag about four years of work changing zero habits. Still, my boots are muddy and the rule held, so I'll take it.",
+                    "Getting that one colleague to stop cutting corners paid for the whole thing. Dozens of folks saved who'll never hear my name."
                   ],
                   "pt": [
-                    "É o resultado que nunca é anotado em lugar nenhum, e por isso cada geração encurta o período de novo e descobre do jeito difícil.",
-                    "Obrigada. Quatro anos para provar que nada deve mudar é uma coisa difícil de se ter orgulho, e eu decidi ter orgulho.",
-                    "A pessoa que parou de usar quatro semanas é o retorno inteiro. Uma colega, um hábito, e um número de famílias que nunca vão saber."
+                    "Ninguém anota quando nada muda. Por isso toda turma nova corta o prazo e aprende quebrando a cara.",
+                    "Difícil ter orgulho de trabalhar quatro anos para não mudar nada. Mesmo assim, a regra parou de pé e eu fico com isso.",
+                    "Só de fazer aquele colega parar de cortar caminho já pagou o esforço. Muita família vai dormir segura sem nem saber."
                   ]
                 }
               }
@@ -830,17 +835,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Another question?",
-      "pt": "Outra pergunta?"
+      "en": "Anything else on your mind?",
+      "pt": "Mais alguma dúvida?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of a wrong diagnosis?",
-        "pt": "Qual é a parte mais difícil de um diagnóstico errado?"
+        "en": "What's worst about missing a call?",
+        "pt": "O que mais pesa quando você erra?"
       },
       "requires_any": [
         "hardest",
-        "diagnosis"
+        "diagnosis",
+        "missing"
       ],
       "phrases": [
         "what is the hardest part of a wrong diagnosis",
@@ -848,8 +854,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to your records.",
-      "pt": "Vou deixar você com os registros."
+      "en": "I'll let you get back to your desk.",
+      "pt": "Vou deixar você voltar pro seu caderno."
     }
   }
 }

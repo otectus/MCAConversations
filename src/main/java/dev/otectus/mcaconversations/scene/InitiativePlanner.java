@@ -198,16 +198,39 @@ public final class InitiativePlanner {
     }
 
     /**
-     * Finds, gates and speaks — the whole attempt.
+     * Ticks a queued initiative may wait for delivery before its pending mark lapses. Longer than the
+     * typed-chat delay cap (60 ticks) plus the scheduler's ordering slack, so a line that is still on
+     * its way is never raised twice, and a line that was dropped frees the pair again soon after.
+     */
+    static final long PENDING_TTL_TICKS = 200L;
+    static final int MAX_PENDING = 1024;
+
+    /** villager|player -> tick the queued initiative lapses; transient, bounded. */
+    private static final java.util.Map<String, Long> PENDING = new java.util.LinkedHashMap<>(16, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(java.util.Map.Entry<String, Long> eldest) {
+            return size() > MAX_PENDING;
+        }
+    };
+
+    /**
+     * Finds, gates and queues — the whole attempt.
      *
-     * <p>The order is load-bearing: the gate is asked before anything is said, and the budget is spent
-     * only after something has been. A villager that has something to raise but is asleep, muted or
-     * inside its cooldown says nothing and keeps its budget for when it can.
+     * <p>The order is load-bearing: the gate is asked before anything is said, and everything the line
+     * uses up — the daily budget, the cooldown, a court or standing remark, the attention hold — is
+     * spent only when the line is <em>delivered</em>. Before 1.8.3 it was spent when the line was
+     * queued, so a player who walked out of earshot during the typing delay lost a remark they never
+     * heard (handoff §2.1). A villager that has something to raise but is asleep, muted or inside its
+     * cooldown says nothing and keeps its budget for when it can; one whose line is dropped keeps it too.
      *
-     * @return true when a line was actually spoken, so the caller knows not to also greet
+     * @return true when a line was queued, so the caller knows not to also greet
      */
     public static boolean tryRaise(Entity villager, ServerPlayer player, long today, long now) {
         try {
+            String pendingKey = villager.getUUID() + "|" + player.getUUID();
+            if (pending(pendingKey, now)) {
+                return true;
+            }
             Optional<Opening> opening = find(villager, player, today);
             if (opening.isEmpty()) {
                 return false;
@@ -217,26 +240,58 @@ public final class InitiativePlanner {
                     InitiativeGate.Weight.FULL, today, now).refused()) {
                 return false;
             }
-            if (!speak(villager, player, opening.get())) {
+            Runnable onDelivered = () -> {
+                PENDING.remove(pendingKey);
+                long deliveredAt = villager.getServer() == null ? now
+                        : villager.getServer().overworld().getGameTime();
+                commit(villager, player, purpose, today, deliveredAt);
+            };
+            if (!speak(villager, player, opening.get(), onDelivered)) {
                 return false;
             }
-            if (purpose == ScenePurpose.COURT_REMARK) {
-                // Spent the moment it is said: one promotion is remarked on once, to whoever was
-                // there to hear it, and never again by the same villager.
-                markCourtRemarked(villager);
-            }
-            if (purpose == ScenePurpose.STANDING_REMARK) {
-                // Spent the moment it is said, so the next resident the player walks past does not
-                // congratulate them on the same thing. Untaken notes time out on their own.
-                ReputationBridge.consumeStandingRemark(player.getUUID(), now);
-            }
-            InitiativeGate.record(villager, player, purpose, InitiativeGate.Weight.FULL, today, now);
-            attend(villager, player, now);
+            PENDING.put(pendingKey, now + PENDING_TTL_TICKS);
             return true;
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("initiative delivery failed; villager stays quiet", t);
             return false;
         }
+    }
+
+    /** True while an initiative for this pair is queued and not yet delivered or lapsed. */
+    static boolean pending(String key, long now) {
+        Long until = PENDING.get(key);
+        if (until == null) {
+            return false;
+        }
+        if (now >= until) {
+            PENDING.remove(key);
+            return false;
+        }
+        return true;
+    }
+
+    /** Test seam and server-stop path. */
+    public static void resetPending() {
+        PENDING.clear();
+    }
+
+    /**
+     * What a delivered initiative spends. Runs once, from the line's delivery receipt, and never for a
+     * line that was dropped on its way.
+     */
+    static void commit(Entity villager, ServerPlayer player, ScenePurpose purpose, long today, long now) {
+        if (purpose == ScenePurpose.COURT_REMARK) {
+            // Spent the moment it is heard: one promotion is remarked on once, to whoever was
+            // there to hear it, and never again by the same villager.
+            markCourtRemarked(villager);
+        }
+        if (purpose == ScenePurpose.STANDING_REMARK) {
+            // Spent the moment it is heard, so the next resident the player walks past does not
+            // congratulate them on the same thing. Untaken notes time out on their own.
+            ReputationBridge.consumeStandingRemark(player.getUUID(), now);
+        }
+        InitiativeGate.record(villager, player, purpose, InitiativeGate.Weight.FULL, today, now);
+        attend(villager, player, now);
     }
 
     /**
@@ -247,7 +302,7 @@ public final class InitiativePlanner {
      * villagers raising the same kind of thing do not read as one narrator, and the same villager does
      * not use the same wording twice running.
      */
-    private static boolean speak(Entity villager, ServerPlayer player, Opening opening) {
+    private static boolean speak(Entity villager, ServerPlayer player, Opening opening, Runnable onDelivered) {
         List<Object> args = new ArrayList<>(1);
         opening.slot().ifPresent(value -> args.add(render(value, villager)));
         Optional<Component> line = McaCompat
@@ -256,7 +311,9 @@ public final class InitiativePlanner {
         if (line.isEmpty()) {
             return false;
         }
-        ChatDelivery.villagerSays(villager, player, line.get());
+        ChatDelivery.villagerSays(villager, player, line.get(), 0,
+                (dev.otectus.mcaconversations.chat.UtteranceAudience) null,
+                dev.otectus.mcaconversations.conversation.DeliveryIntent.initiative(onDelivered));
         return true;
     }
 

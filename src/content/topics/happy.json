@@ -10,14 +10,14 @@
   "return_question": "conversations.us",
   "leave_lines": {
     "en": [
-      "Anyway. There it is.",
-      "Right. Enough of that.",
-      "Off you go before I say more."
+      "Better get back to it before my luck runs out.",
+      "That's the whole story. Don't look so surprised.",
+      "Go on then, I won't keep you."
     ],
     "pt": [
-      "Enfim. É isso.",
-      "Certo. Chega disso.",
-      "Vá antes que eu fale mais."
+      "Melhor eu voltar logo antes que essa sorte passe.",
+      "É isso aí. Nem precisa fazer essa cara de surpresa.",
+      "Pode ir indo, não vou te segurar aqui."
     ]
   },
   "ages": [
@@ -25,17 +25,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Glad to hear it.",
-    "pt": "Que bom ouvir isso."
+    "en": "Good to see you doing well.",
+    "pt": "Que bom ver você bem assim."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else good?",
-      "pt": "Mais alguma coisa boa?"
+      "en": "What else is going right?",
+      "pt": "O que mais vai bem?"
     },
     "leave": {
-      "en": "That's the good of it.",
-      "pt": "É o que tem de bom."
+      "en": "I'll let you enjoy the day.",
+      "pt": "Vou deixar você aproveitar o dia."
     }
   },
   "scenes": [
@@ -79,19 +79,19 @@
       "cooldown_days": 2,
       "max_mentions_per_7_days": 3,
       "prompt": {
-        "en": "Something going well.",
-        "pt": "Algo indo bem."
+        "en": "In a noticeably good mood.",
+        "pt": "De bom humor hoje."
       },
       "lines": {
         "en": [
-          "I'm in a good mood. No need to pick it apart.",
-          "Feeling rather cheerful, actually. I'll enjoy it while it's here.",
-          "A cheerful mood today. I'd rather enjoy it than question it."
+          "Woke up feeling light for once, and I'm not questioning it.",
+          "Nothing special happened, I just feel good today. Weirdly nice, honestly.",
+          "My head's clear and my feet don't hurt. That counts as a great day."
         ],
         "pt": [
-          "Estou de bom humor. Não preciso ficar procurando explicação.",
-          "Estou com uma alegria boa, na verdade. Vou aproveitar.",
-          "Um humor alegre hoje. Prefiro aproveitar a ficar questionando."
+          "Acordei leve hoje, e nem vou ficar caçando motivo.",
+          "Não aconteceu nada demais, só estou num dia bom mesmo.",
+          "Sem dor nas costas e sem pressa. Por aqui isso já é um dia ótimo."
         ]
       },
       "replies": [
@@ -104,8 +104,8 @@
           "tone": "playful",
           "outcome": "appreciated",
           "label": {
-            "en": "Enjoy the good mood.",
-            "pt": "Aproveite esse bom humor."
+            "en": "Just enjoy the good mood.",
+            "pt": "Só aproveita o bom humor."
           },
           "phrases": [
             "enjoy the good mood"
@@ -125,14 +125,14 @@
             "shape": "celebrate",
             "lines": {
               "en": [
-                "I intend to. You can borrow a little if you need it.",
-                "Gladly. Though I'm making no promises about my singing.",
-                "That's the intention. I won't argue with a pleasant mood."
+                "Count on it. Might even take the long way home later.",
+                "No complaints from me. Fair warning though, I might start humming.",
+                "You can have whatever's left over if your day turns sour."
               ],
               "pt": [
-                "É o que vou fazer. Pode pegar um pouco emprestado se precisar.",
-                "Com prazer. Mas não garanto nada se eu começar a cantar.",
-                "Essa é a intenção. Não vou discutir com um bom humor."
+                "Pode deixar comigo. Capaz até de eu dar uma volta maior antes de ir para casa.",
+                "Sem reclamação nenhuma. Só não garanto que eu não comece a cantarolar.",
+                "Se o seu dia azedar, te passo um pouco desse humor."
               ]
             },
             "epistemic": "inferred",
@@ -148,8 +148,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Does it need a reason?",
-            "pt": "Precisa ter um motivo?"
+            "en": "Did something specific happen today?",
+            "pt": "Aconteceu alguma coisa específica hoje?"
           },
           "phrases": [
             "does it need a reason"
@@ -157,7 +157,8 @@
           "requires_any": [
             "does",
             "need",
-            "reason"
+            "reason",
+            "something"
           ],
           "disposition": {
             "familiarity": 2
@@ -169,14 +170,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I don't think so. A good mood can stand on its own.",
-                "Probably not. I'd rather enjoy it than conduct an investigation.",
-                "Not every good feeling needs an explanation before it's allowed to stay."
+                "Just slept well and didn't burn breakfast, honestly.",
+                "Nothing dramatic. Sometimes a quiet morning is all it takes.",
+                "Couldn't point to one thing. Everything just lined up for a change."
               ],
               "pt": [
-                "Acho que não. Bom humor já vale por si só.",
-                "Provavelmente não. Prefiro aproveitar a abrir uma investigação.",
-                "Nem toda sensação boa precisa de explicação para poder ficar."
+                "Só dormi direito e não queimei o café.",
+                "Nenhuma novidade grande. Às vezes uma manhã tranquila já resolve.",
+                "Nem sei apontar uma coisa só. Hoje tudo resolveu encaixar."
               ]
             },
             "epistemic": "inferred",
@@ -222,19 +223,19 @@
       "cooldown_days": 8,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Something she wants to say.",
-        "pt": "Algo que ela quer dizer."
+        "en": "A quiet word with you.",
+        "pt": "Uma palavrinha com você."
       },
       "lines": {
         "en": [
-          "I'm glad we're close enough to talk like this.",
-          "It's good having you here for a conversation. I wanted to say that plainly.",
-          "I'm pleased we can enjoy each other's company like this."
+          "Don't make a big thing of it, I just like when you stop by.",
+          "This place gets loud fast. Talking with you takes the edge off.",
+          "I realize I never really say it, so here. You're good company."
         ],
         "pt": [
-          "Que bom que a gente tem proximidade para conversar assim.",
-          "É bom ter você aqui para conversar. Queria dizer isso sem rodeios.",
-          "Fico contente que a gente possa aproveitar a companhia assim."
+          "Não precisa fazer cerimônia, só gosto mesmo quando você aparece para conversar.",
+          "Aqui tudo vira barulho rápido. Conversar com você dá uma acalmada.",
+          "Fui perceber agora que nunca digo isso, então pronto. É muito bom ter você por perto."
         ]
       },
       "replies": [
@@ -247,8 +248,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "The same is true from here.",
-            "pt": "O mesmo vale daqui."
+            "en": "I feel the same way, honestly.",
+            "pt": "Eu sinto a mesma coisa, de verdade."
           },
           "phrases": [
             "the same is true from here",
@@ -276,14 +277,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Then I'm glad I said it. That would've been awkward otherwise.",
-                "Good. We can enjoy the company without making a speech about it.",
-                "Then we understand each other. That's nice to know."
+                "Alright, good. Glad I didn't just make things awkward.",
+                "Good to hear. Now neither of us has to bring it up again for a while.",
+                "Stop by whenever you feel like talking. Door's open."
               ],
               "pt": [
-                "Que bom que eu falei. Senão ia ser um pouco sem graça.",
-                "Que bom. Podemos aproveitar a companhia sem fazer um discurso.",
-                "Então a gente se entende. É bom saber."
+                "Ainda bem. Já estava achando que ia ficar um clima estranho.",
+                "Ótimo. Agora a gente não precisa repetir isso tão cedo.",
+                "Aparece sempre que quiser bater papo. Sem formalidade."
               ]
             },
             "epistemic": "inferred",
@@ -299,8 +300,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What brought that on?",
-            "pt": "O que trouxe isso?"
+            "en": "Where did that come from?",
+            "pt": "De onde veio isso agora?"
           },
           "phrases": [
             "what brought that on",
@@ -308,7 +309,8 @@
           ],
           "requires_any": [
             "brought",
-            "prompted"
+            "prompted",
+            "where"
           ],
           "disposition": {
             "familiarity": 3,
@@ -322,14 +324,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Just this conversation. It doesn't need a special occasion.",
-                "Nothing dramatic. I like talking with you, and this seemed a good time to say so.",
-                "I wanted to say something kind without waiting for an occasion."
+                "Nowhere specific. Just occurred to me while we were standing here.",
+                "Nothing happened, if that's what you're wondering. Just felt like saying it.",
+                "You hear plenty of complaints all day. Figured you deserved a decent word for once."
               ],
               "pt": [
-                "Esta conversa mesmo. Não precisa de uma ocasião especial.",
-                "Nada dramático. Gosto de conversar com você e achei que era uma boa hora para dizer.",
-                "Queria dizer algo gentil sem esperar uma ocasião."
+                "De lugar nenhum. Só me deu na telha agora, conversando aqui.",
+                "Não aconteceu nada, se é isso que você está pensando. Só deu vontade de falar.",
+                "Você já ouve reclamação o dia inteiro. Achei justo ouvir algo bom de vez em quando."
               ]
             },
             "epistemic": "inferred",

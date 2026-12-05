@@ -1,0 +1,75 @@
+{
+  "version": 3,
+  "name": "Grateful",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A hand to the chest and a slight inclination of the head.",
+  "uuid": "e76530d1-359c-34bd-8bcc-c80991806f35",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 30,
+    "stopTick": 35,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 4.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -40.0,
+          "yaw": -38.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 10.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -48.0,
+          "yaw": -46.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 24,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 8.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -48.0,
+          "yaw": -46.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 30,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 3.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -40.0,
+          "yaw": -38.0,
+          "roll": 0.0
+        }
+      }
+    ]
+  }
+}

@@ -47,7 +47,8 @@ public record BeatContract(String id,
                            Optional<OutcomeFamily> outcome,
                            BeatContext context,
                            Optional<Callback> callback,
-                           DiscourseSpec frame) {
+                           DiscourseSpec frame,
+                           Optional<String> expression) {
 
     /** Beat and subject ids: dotted lowercase, same shape the catalog already uses for everything else. */
     public static final Pattern ID = Pattern.compile("[a-z0-9_]+(\\.[a-z0-9_]+)*");
@@ -156,6 +157,7 @@ public record BeatContract(String id,
 
     public BeatContract {
         frame = frame == null ? DiscourseSpec.V1_DEFAULT : frame;
+        expression = expression == null ? Optional.empty() : expression;
         facts = Set.copyOf(new TreeSet<>(facts));
         allowedStances = Set.copyOf(allowedStances);
         forbiddenStances = Set.copyOf(forbiddenStances);
@@ -280,8 +282,27 @@ public record BeatContract(String id,
                 ? DiscourseSpec.fromJson(json.getAsJsonObject("frame"), id)
                 : DiscourseSpec.V1_DEFAULT;
 
+        // 1.8.3: explicit expression metadata, the strongest information a gesture can have (handoff
+        // §4.1). A semantic key the expression rules map, or a namespaced profile id; never prose.
+        Optional<String> expression = Optional.empty();
+        if (json.has("expression")) {
+            String value = json.get("expression").getAsString().trim();
+            if (value.contains(":")) {
+                if (!dev.otectus.mcaconversations.expression.ExpressionJson.isId(value)) {
+                    throw new IllegalArgumentException("beat '" + id + "' expression '" + value
+                            + "' is not a namespaced profile id");
+                }
+            } else if (ReactionSemantic.byKey(value).isEmpty()) {
+                throw new IllegalArgumentException("beat '" + id + "' expression '" + value
+                        + "' is neither a profile id nor a known semantic");
+            } else {
+                value = value.toLowerCase(Locale.ROOT);
+            }
+            expression = Optional.of(value);
+        }
+
         return new BeatContract(id, topic, say, responseQuestion, act, subject, polarity, openness,
-                facts, allowed, forbidden, outcome, context, callback, frame);
+                facts, allowed, forbidden, outcome, context, callback, frame, expression);
     }
 
     // --- Parsing helpers ---------------------------------------------------------

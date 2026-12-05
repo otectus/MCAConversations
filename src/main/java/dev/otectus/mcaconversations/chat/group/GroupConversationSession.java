@@ -27,7 +27,7 @@ public final class GroupConversationSession {
     public static final int MAX_SPEAKERS = 3;
 
     private final UUID lead;
-    private final String leadBeat;
+    private String leadBeat;
     private final List<GroupInterjection> interjections = new ArrayList<>();
     private final Set<UUID> spoken = new LinkedHashSet<>();
 
@@ -45,6 +45,13 @@ public final class GroupConversationSession {
 
     public String leadBeat() {
         return leadBeat;
+    }
+
+    /** Moves the session forward to the lead's latest beat while retaining speakers and cap. */
+    public void advanceLeadBeat(String nextLeadBeat) {
+        if (nextLeadBeat != null && !nextLeadBeat.isEmpty()) {
+            this.leadBeat = nextLeadBeat;
+        }
     }
 
     /** Speakers allowed in this session, including the lead. */

@@ -48,10 +48,40 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
         return null;
     }
 
+    /**
+     * The legacy number-badge decoration of Townstead's choice panel (shadows of private layout
+     * fields). It is kept only for Townstead builds without the public client API: on 0.8.0 and later
+     * Townstead draws its own numbers at Conversations' request, and a second set of badges, or a
+     * marker interface that turns Townstead's native numbering off, must not be added.
+     */
+    static final String LEGACY_PANEL_MIXIN = "dev.otectus.mcaconversations.mixin.client.TownsteadChoicePanelMixin";
+    /** The class whose presence in Townstead's jar means it publishes the v1 client API. */
+    static final String CLIENT_API_V1 = "com.aetherianartificer.townstead.api.v1.client.TownsteadClientApiV1";
+
+    /** The two movement holds, one per shape of {@code InteractTask.followPlayer} (1.8.4). */
+    static final String MOVEMENT_MIXIN = "dev.otectus.mcaconversations.mixin.InteractTaskMovementMixin";
+    static final String MOVEMENT_TIMED_MIXIN = "dev.otectus.mcaconversations.mixin.InteractTaskMovementTimedMixin";
+
+    /** The shapes of {@code followPlayer} this mod has a handler for. */
+    public enum FollowShape { VILLAGER, VILLAGER_AND_TIME }
+
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         String owner = ownerOf(targetClassName);
-        return owner == null || applies(present(owner, targetClassName));
+        if (owner == null) {
+            return true;
+        }
+        if (!applies(present(owner, targetClassName))) {
+            return false;
+        }
+        if (MOVEMENT_MIXIN.equals(mixinClassName) || MOVEMENT_TIMED_MIXIN.equals(mixinClassName)) {
+            // A handler that does not match its target's parameters is a startup crash, not a no-op, so
+            // only the mixin written for the installed shape applies; an unknown or unreadable shape
+            // applies neither and the villager follows, as it does without this mod.
+            FollowShape shape = followShape(classBytes(owner, targetClassName));
+            return shape != null && mixinClassName.equals(shape == FollowShape.VILLAGER ? MOVEMENT_MIXIN : MOVEMENT_TIMED_MIXIN);
+        }
+        return !LEGACY_PANEL_MIXIN.equals(mixinClassName) || !Boolean.TRUE.equals(present("townstead", CLIENT_API_V1));
     }
 
     /** The mod that ships this target, or null when it is not one this plugin knows how to check. */
@@ -87,6 +117,52 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
                 return Boolean.FALSE;
             }
             return Files.exists(file.getFile().findResource(targetClassName.replace('.', '/') + ".class"));
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** The bytes of a class in the owning mod's jar, or null when they cannot be read. */
+    static byte[] classBytes(String ownerModId, String targetClassName) {
+        try {
+            LoadingModList mods = LoadingModList.get();
+            ModFileInfo file = mods == null ? null : mods.getModFileById(ownerModId);
+            if (file == null) {
+                return null;
+            }
+            return Files.readAllBytes(file.getFile().findResource(targetClassName.replace('.', '/') + ".class"));
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /**
+     * The shape of {@code followPlayer} in these class bytes: the villager alone, the villager and a
+     * {@code long}, or null for anything else (absent, overloaded, reshaped again, unreadable). Read with
+     * ASM from the bytes alone; no class is loaded and no MCA type is named.
+     */
+    public static FollowShape followShape(byte[] bytes) {
+        if (bytes == null) {
+            return null;
+        }
+        try {
+            ClassNode node = new ClassNode();
+            new org.objectweb.asm.ClassReader(bytes).accept(node, org.objectweb.asm.ClassReader.SKIP_CODE);
+            FollowShape found = null;
+            for (org.objectweb.asm.tree.MethodNode method : node.methods) {
+                if (!"followPlayer".equals(method.name)
+                        || (method.access & org.objectweb.asm.Opcodes.ACC_STATIC) != 0
+                        || org.objectweb.asm.Type.getReturnType(method.desc) != org.objectweb.asm.Type.VOID_TYPE) {
+                    continue;
+                }
+                org.objectweb.asm.Type[] args = org.objectweb.asm.Type.getArgumentTypes(method.desc);
+                FollowShape shape = args.length == 1 && args[0].getSort() == org.objectweb.asm.Type.OBJECT ? FollowShape.VILLAGER
+                        : args.length == 2 && args[0].getSort() == org.objectweb.asm.Type.OBJECT
+                                && args[1].getSort() == org.objectweb.asm.Type.LONG ? FollowShape.VILLAGER_AND_TIME : null;
+                if (shape == null || found != null) return null;
+                found = shape;
+            }
+            return found;
         } catch (Throwable t) {
             return null;
         }

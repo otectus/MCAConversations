@@ -57,20 +57,62 @@ public enum TownsteadCapability {
     /** Reading Townstead's reaction lock, so chat attention never fights a playing animation. */
     REACTION_LOCK,
     /** Supplying Conversations-owned emotion tags inside Townstead's RPG typewriter. Client only. */
-    RPG_EMOTION_TAGS;
+    RPG_EMOTION_TAGS,
+
+    // --- Townstead API v1 (0.8.0 and later). The legacy adapter never declares these. ------------
+
+    /** Every need reading with its own scale, band, crisis and enabled flag, temperature included. */
+    READ_DYNAMIC_NEEDS,
+    /** The world's effective Townstead Switchboard: which systems run here, and NPC conversations. */
+    READ_SETTINGS,
+    /** Context tags computed for one viewing player rather than for everyone nearby. */
+    VIEWER_CONTEXT_TAGS,
+    /** Profession definitions, real tier limits, careers held and acquired, skill choices. */
+    READ_CAREER,
+    /** Worksites and their production orders. Read-only, always. */
+    READ_WORK,
+    /** A villager's current hangout visit: venue, phase and posture. */
+    READ_HANGOUTS,
+    /** Village identity by dimension and id, with its settlement culture and the culture registry. */
+    READ_VILLAGE,
+    /** Factions, governance and legitimacy. */
+    READ_POLITICS,
+    /** The Chronicles archive: counters, truth pages and the belief side. Narrative only. */
+    READ_CHRONICLES,
+    /** Recording a committed Conversations milestone as a Chronicle moment. */
+    PUBLISH_CHRONICLE,
+    /** Townstead's event feed, for immediate invalidation and milestone ingestion. */
+    EVENTS,
+    /**
+     * Recognising a Persona and masking a told-only family name. Townstead 0.8.0 publishes no story
+     * policy, so this binds an isolated, exact-signature fallback to accessible Townstead methods.
+     */
+    STORY_POLICY,
+    /** Townstead's public dialogue-screen choice API (rows, native selection, numbering). Client only. */
+    CLIENT_CHOICE_API;
 
     private static final Map<String, TownsteadCapability> BY_NAME = Arrays.stream(values())
             .collect(Collectors.toUnmodifiableMap(TownsteadCapability::key, Function.identity()));
 
     /**
-     * The capabilities the server-side binding measures itself against: every one except
-     * {@link #RPG_EMOTION_TAGS}, which is a client mixin rather than a method handle and never
-     * appears in a server bridge's bound set. Status and diagnostics count against these.
+     * Every capability a server-side bridge can bind: all except the client-only
+     * {@link #RPG_EMOTION_TAGS} and {@link #CLIENT_CHOICE_API}, which never appear in a server
+     * bridge's bound set. What one adapter actually declares is {@code TownsteadBridge#declaredCapabilities}.
      */
     public static java.util.Set<TownsteadCapability> serverSide() {
         java.util.EnumSet<TownsteadCapability> set = java.util.EnumSet.allOf(TownsteadCapability.class);
         set.remove(RPG_EMOTION_TAGS);
+        set.remove(CLIENT_CHOICE_API);
         return java.util.Collections.unmodifiableSet(set);
+    }
+
+    /** The fourteen capabilities the legacy (0.7.x) adapter declares, in declaration order. */
+    public static java.util.Set<TownsteadCapability> legacy() {
+        return java.util.Collections.unmodifiableSet(java.util.EnumSet.range(READ_VILLAGER, REACTION_LOCK));
+    }
+
+    public boolean clientOnly() {
+        return this == RPG_EMOTION_TAGS || this == CLIENT_CHOICE_API;
     }
 
     /** The lowercase id a datapack writes. */

@@ -1,0 +1,75 @@
+{
+  "version": 3,
+  "name": "Romantic (warm)",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A gentle tilt of the head and a welcoming hand; an existing romance only.",
+  "uuid": "bd4b696e-9c2a-301b-93a9-b12c8a71cd43",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 30,
+    "stopTick": 35,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 2.0,
+          "yaw": 0.0,
+          "roll": 5.0
+        },
+        "rightArm": {
+          "pitch": -30.0,
+          "yaw": -4.0,
+          "roll": 12.0
+        }
+      },
+      {
+        "tick": 12,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 4.0,
+          "yaw": 0.0,
+          "roll": 10.0
+        },
+        "rightArm": {
+          "pitch": -45.0,
+          "yaw": -6.0,
+          "roll": 18.0
+        }
+      },
+      {
+        "tick": 24,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 4.0,
+          "yaw": 0.0,
+          "roll": 10.0
+        },
+        "rightArm": {
+          "pitch": -45.0,
+          "yaw": -6.0,
+          "roll": 18.0
+        }
+      },
+      {
+        "tick": 30,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 2.0,
+          "yaw": 0.0,
+          "roll": 5.0
+        },
+        "rightArm": {
+          "pitch": -30.0,
+          "yaw": -4.0,
+          "roll": 12.0
+        }
+      }
+    ]
+  }
+}

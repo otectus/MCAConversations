@@ -5,6 +5,7 @@ import dev.otectus.mcaconversations.locale.LineVoice;
 import dev.otectus.mcaconversations.compat.mca.McaHandles;
 import dev.otectus.mcaconversations.conversation.AgeGroup;
 import dev.otectus.mcaconversations.personality.Personalities;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -208,11 +209,21 @@ public final class McaCompat {
                         : dev.otectus.mcaconversations.conversation.ConversationSession.Frontend.GUI,
                 chat && villager != null ? villager.getUUID() : null));
         if (McaHandles.sendDialogueLine(player, line.get())) {
+            if (!chat) {
+                // A graphical line is delivered the moment MCA's network takes it; a chat-mode one is
+                // redirected into ChatDelivery, which reports its own delivery after its typing delay.
+                dev.otectus.mcaconversations.conversation.DeliveryReceipts.guiDelivered(villager, player, line.get(),
+                        dev.otectus.mcaconversations.conversation.DeliveryIntent.NONE);
+            }
             return;
         }
         McaConversations.LOGGER.debug("MCA sayInDialogue({}) failed; falling back to chat", phrase);
         try {
-            player.sendSystemMessage(line.get());
+            Component fallback = villager == null ? line.get()
+                    : Component.empty().append(villager.getDisplayName()).append(": ")
+                            .append(line.get().copy().withStyle(style -> style.getColor() == null
+                                    ? style.withColor(ChatFormatting.GRAY) : style));
+            player.sendSystemMessage(fallback);
         } catch (Throwable t2) {
             McaConversations.LOGGER.debug("Chat fallback failed too; dropping line", t2);
         }

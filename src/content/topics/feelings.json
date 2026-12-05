@@ -10,14 +10,14 @@
   "return_question": "conversations.cat.personal",
   "leave_lines": {
     "en": [
-      "That is where I am, anyway.",
-      "Right. Enough of that.",
-      "It passes. Most of it passes."
+      "Anyway, that's about where I'm at.",
+      "That's enough mood talk for one afternoon.",
+      "Things usually settle on their own after a bit."
     ],
     "pt": [
-      "É onde eu estou, pelo menos.",
-      "Certo. Chega disso.",
-      "Passa. Quase tudo passa."
+      "Enfim, é mais ou menos assim que estou.",
+      "Já falei de humor demais por hoje.",
+      "Daqui a pouco as coisas se ajeitam."
     ]
   },
   "ages": [
@@ -25,17 +25,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Thanks for saying.",
-    "pt": "Obrigado por dizer."
+    "en": "Thanks for telling me.",
+    "pt": "Valeu por me contar."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else?",
-      "pt": "Mais alguma coisa?"
+      "en": "Still want to talk?",
+      "pt": "Quer falar de mais algo?"
     },
     "leave": {
-      "en": "We'll leave it there.",
-      "pt": "Vamos deixar assim."
+      "en": "Let's leave it at that.",
+      "pt": "Por hoje ficamos por aqui."
     }
   },
   "scenes": [
@@ -96,19 +96,19 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "How you are.",
-        "pt": "Como você está."
+        "en": "How you're holding up.",
+        "pt": "Como você anda hoje."
       },
       "lines": {
         "en": [
-          "I'm not feeling great. I'd rather keep the conversation gentle.",
-          "A bit low, honestly. I haven't got a neat explanation for it.",
-          "Not my brightest mood. Something gentle would suit me."
+          "Running a little flat today, so let's keep things easy.",
+          "Not really feeling up to much right now. Nothing big, just tired of my own thoughts.",
+          "I'm a bit worn thin. Keep the talk light if you don't mind."
         ],
         "pt": [
-          "Não estou muito bem. Prefiro conversar com calma.",
-          "Um pouco para baixo, para falar a verdade. Não tenho uma explicação pronta.",
-          "Não estou no melhor humor. Algo tranquilo me cairia bem."
+          "Estou meio sem energia hoje, então vamos com calma.",
+          "Não estou num dia muito bom. Nada grave, só a cabeça pesada.",
+          "Ando meio esgotado. Se puder, prefiro uma conversa bem leve."
         ]
       },
       "replies": [
@@ -121,8 +121,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "That sounds wearing.",
-            "pt": "Isso parece desgastante."
+            "en": "Sounds like a heavy kind of day.",
+            "pt": "Parece que o dia está pesado mesmo."
           },
           "phrases": [
             "that sounds wearing",
@@ -130,7 +130,8 @@
           ],
           "requires_any": [
             "wearing",
-            "days"
+            "days",
+            "sounds"
           ],
           "disposition": {
             "trust": 4,
@@ -150,14 +151,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "It is. A bit of company is welcome, though.",
-                "Yes. We can talk without making a whole project of it.",
-                "Yes. I'd welcome a conversation without a lot of demands."
+                "Pretty much. Still, having someone around helps a bit.",
+                "Yeah, it wears on you. Nice to just stand and talk without fixing anything.",
+                "Can't argue with that. Good company takes the edge off, at least."
               ],
               "pt": [
-                "É cansativo. Mas um pouco de companhia é bem-vindo.",
-                "É. Podemos conversar sem transformar isso numa grande tarefa.",
-                "Sim. Uma conversa sem muita cobrança seria bem-vinda."
+                "Bem isso. Mesmo assim, ter alguém por perto já ajuda.",
+                "Pois é, cansa. Bom poder só conversar sem ter que resolver nada.",
+                "É verdade. Uma boa companhia alivia um pouco o peso."
               ]
             },
             "epistemic": "inferred",
@@ -173,8 +174,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What helps, when it's like this?",
-            "pt": "O que ajuda quando está assim?"
+            "en": "What usually helps on days like this?",
+            "pt": "O que costuma ajudar num dia assim?"
           },
           "phrases": [
             "what helps when it is like this",
@@ -196,14 +197,14 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "Something simple. A quiet chat, or a change of subject.",
-                "I'd rather talk about something ordinary for a bit. Food, perhaps.",
-                "A lighter subject, I think. We could start there."
+                "Changing the subject, mostly. Tell me something completely ordinary.",
+                "Fresh air and not dwelling on it. Talking about dinner works too.",
+                "Busy hands help more than thinking. Or just hearing what everyone else is up to."
               ],
               "pt": [
-                "Algo simples. Uma conversa tranquila, ou mudar de assunto.",
-                "Prefiro falar de algo comum por um tempo. Comida, talvez.",
-                "Um assunto mais leve, eu acho. Podemos começar por aí."
+                "Mudar de assunto ajuda bastante. Me conta qualquer coisa do dia a dia.",
+                "Tomar um ar e não ficar remoendo. Falar de comida também resolve.",
+                "Ficar ocupado funciona melhor do que pensar demais. Ou só ouvir novidades da vila."
               ]
             },
             "epistemic": "inferred",
@@ -259,19 +260,19 @@
       "cooldown_days": 2,
       "max_mentions_per_7_days": 3,
       "prompt": {
-        "en": "How are you?",
-        "pt": "Como você está?"
+        "en": "How are things going?",
+        "pt": "Como vão as coisas?"
       },
       "lines": {
         "en": [
-          "I'm all right. A quiet conversation suits me.",
-          "Well enough. Happy to talk for a little while.",
-          "I'm doing all right. Happy to have a little company."
+          "Doing alright today. Got a few minutes to spare if you want to talk.",
+          "Can't complain much. Always good to catch a neighbor for a minute.",
+          "Steady enough. Nothing exciting going on, which suits me fine."
         ],
         "pt": [
-          "Estou bem. Uma conversa tranquila me agrada.",
-          "Estou bem. Podemos conversar um pouco.",
-          "Estou bem. É bom ter um pouco de companhia."
+          "Tudo certo por aqui. Tenho uns minutos livres se quiser conversar.",
+          "Sem muito do que reclamar. Bom cruzar com alguém pra bater papo.",
+          "Levando o dia na boa. Nada de mais acontecendo, e pra mim está ótimo."
         ]
       },
       "replies": [
@@ -284,8 +285,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What makes an ordinary day pleasant?",
-            "pt": "O que torna um dia comum agradável?"
+            "en": "What makes a normal day good for you?",
+            "pt": "O que faz um dia comum valer a pena?"
           },
           "phrases": [
             "what makes an ordinary day pleasant"
@@ -307,14 +308,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "A little room to breathe between things. And a meal that doesn't need rescuing.",
-                "Finishing something small, perhaps. It doesn't have to impress anyone.",
-                "A little peace and something enjoyable to do. That's enough for me."
+                "Getting my chores done early and sitting down with hot food that didn't burn.",
+                "When nobody's rushing me and the weather holds long enough to finish outside.",
+                "Crossing one nagging job off my list, then having the evening to myself."
               ],
               "pt": [
-                "Um pouco de folga entre as tarefas. E uma refeição que não precise ser salva.",
-                "Talvez terminar uma coisa pequena. Não precisa impressionar ninguém.",
-                "Um pouco de paz e algo agradável para fazer. Para mim, basta."
+                "Terminar as tarefas cedo e comer alguma coisa quente que não queimou na panela.",
+                "Quando ninguém fica me apressando e o tempo ajuda a trabalhar lá fora.",
+                "Resolver uma pendência chata logo cedo e ficar com o fim de tarde livre."
               ]
             },
             "epistemic": "inferred",
@@ -330,8 +331,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "Glad to hear it.",
-            "pt": "Fico feliz em saber."
+            "en": "Good to hear you're doing well.",
+            "pt": "Que bom saber que está tudo bem."
           },
           "phrases": [
             "glad to hear it",
@@ -351,14 +352,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Thank you. I hope you're doing all right too.",
-                "It's nice to be asked. We can leave it at that if you like.",
-                "I appreciate you asking. How's your side of things?"
+                "Thanks. Hope your day's treating you halfway decent too.",
+                "Appreciate it. Always nice when someone actually stops to check in.",
+                "Same to you. You look like you've got plenty keeping you busy."
               ],
               "pt": [
-                "Valeu. Espero que você também esteja bem.",
-                "É bom que você pergunte. Podemos ficar por aí, se quiser.",
-                "Agradeço por perguntar. E como vão as coisas por aí?"
+                "Valeu. Espero que o seu dia também esteja correndo bem.",
+                "Obrigado. Sempre bom quando alguém para um segundo pra perguntar.",
+                "Igualmente. Parece que você também tem bastante coisa pra fazer hoje."
               ]
             },
             "epistemic": "inferred",

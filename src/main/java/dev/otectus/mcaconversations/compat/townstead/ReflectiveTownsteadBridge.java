@@ -69,6 +69,12 @@ public final class ReflectiveTownsteadBridge implements TownsteadBridge {
         return variant;
     }
 
+    /** The 0.7.x facade adapter; {@code api-v1} is the other generation. */
+    @Override
+    public String adapter() {
+        return "legacy";
+    }
+
     @Override
     public List<String> unresolvedMembers() {
         return TownsteadHandles.resolution().unresolved();

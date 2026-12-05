@@ -8,8 +8,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalLong;
 import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
+import java.util.function.UnaryOperator;
 
 /**
  * The seam to the optional Townstead integration (Townstead spec 5.1), built to the discipline
@@ -57,10 +63,53 @@ public interface TownsteadBridge {
         return List.of();
     }
 
+    /**
+     * Which adapter generation this bridge is: {@code none} when Townstead is absent, {@code legacy}
+     * for the 0.7.x facade adapter, {@code api-v1} for Townstead's public versioned API. One adapter
+     * is selected per runtime by detected contract, never both.
+     */
+    default String adapter() {
+        return "none";
+    }
+
+    /** Townstead's API generation as it reported itself, or 0 for the legacy facade. */
+    default int apiVersion() {
+        return 0;
+    }
+
+    /** Townstead's additive API revision as it reported itself, or 0 for the legacy facade. */
+    default int apiRevision() {
+        return 0;
+    }
+
+    /**
+     * Every capability this adapter declares, so status is measured against what this generation can
+     * bind rather than against every constant: the legacy adapter declares the fourteen original ones.
+     */
+    default Set<TownsteadCapability> declaredCapabilities() {
+        return TownsteadCapability.legacy();
+    }
+
+    /**
+     * Why this bridge is degraded when it is: an unsupported API generation, a failed entry point.
+     * Empty when it bound as intended. Diagnostics only.
+     */
+    default Optional<String> degradedReason() {
+        return Optional.empty();
+    }
+
     // ---------------------------------------------------------------------------------- reads
 
     /** Everything Townstead knows about this villager, or {@link TownsteadVillagerView#EMPTY}. */
     TownsteadVillagerView villager(Entity entity);
+
+    /**
+     * Just this villager's needs, cheaper than {@link #villager} where the adapter can read them alone
+     * (API v1 {@code VillagersApi.needs}); attention and gift checks use this.
+     */
+    default TownsteadNeedsView needs(Entity villager) {
+        return villager(villager).needs();
+    }
 
     /** The server's Townstead calendar, or {@link TownsteadCalendarView#EMPTY}. */
     TownsteadCalendarView calendar(MinecraftServer server);
@@ -92,6 +141,122 @@ public interface TownsteadBridge {
      * held-item tags from its own scan, so two players talking to one villager see the same set.
      */
     Set<String> contextTags(Entity villager);
+
+    /**
+     * The same tags with the player-relationship and held-item tags computed for {@code viewer} alone
+     * (API v1 {@code SocialApi.contextTags(level, villager, viewer)}), so two players beside one
+     * villager each see their own. Bound only with {@link TownsteadCapability#VIEWER_CONTEXT_TAGS}.
+     */
+    default Set<String> contextTags(Entity villager, ServerPlayer viewer) {
+        return Set.of();
+    }
+
+    // --- API v1 reads. Each answers its view's not-known value unless its capability bound. --------
+
+    /** The world's effective Switchboard. {@link TownsteadSettingsView#NONE} without a settings API. */
+    default TownsteadSettingsView settings(MinecraftServer server) {
+        return TownsteadSettingsView.NONE;
+    }
+
+    /** Profession, real tier limits and career history ({@link TownsteadCapability#READ_CAREER}). */
+    default TownsteadCareerView career(Entity villager) {
+        return TownsteadCareerView.EMPTY;
+    }
+
+    /** The worksite this villager drives and its orders ({@link TownsteadCapability#READ_WORK}). */
+    default TownsteadWorkView work(Entity villager) {
+        return TownsteadWorkView.EMPTY;
+    }
+
+    /** The villager's current hangout visit ({@link TownsteadCapability#READ_HANGOUTS}). */
+    default TownsteadHangoutView hangout(Entity villager) {
+        return TownsteadHangoutView.EMPTY;
+    }
+
+    /**
+     * The villager's own home village by dimension and id, with its culture
+     * ({@link TownsteadCapability#READ_VILLAGE}). Townstead's {@code homeOf} falls back to the nearest
+     * village; that fallback is reported with {@code resident == false} rather than as belonging.
+     */
+    default TownsteadVillageView village(Entity villager) {
+        return TownsteadVillageView.EMPTY;
+    }
+
+    /** Who governs one settlement ({@link TownsteadCapability#READ_POLITICS}). */
+    default TownsteadGovernanceView governance(ServerLevel level, int villageId) {
+        return TownsteadGovernanceView.EMPTY;
+    }
+
+    /** Culture ids Townstead's registry knows, for validating a village's culture. */
+    default Set<String> cultureIds() {
+        return Set.of();
+    }
+
+    /** True when Townstead has an animation backend, so a reaction can actually play. */
+    default boolean reactionsPlayable() {
+        return reactionBackendCount() > 0;
+    }
+
+    // --- Chronicles (API v1). Truth may drive mechanics; belief only ever drives narrative. --------
+
+    /** True when the Chronicles archive can be read at all. */
+    default boolean archiveAvailable() {
+        return false;
+    }
+
+    /**
+     * Stories {@code knower} has heard, newest first, one page from {@code cursor} ({@code null} for the
+     * first page, then a page's {@code next} unchanged). Completes on a Townstead reader thread;
+     * the caller must hop back to the server thread before touching game state. Completes
+     * exceptionally when the archive cannot be read, which is not the same as an empty page.
+     */
+    default CompletableFuture<TownsteadPage<TownsteadStoryView>> knownStories(UUID knower, Object cursor, int limit) {
+        return CompletableFuture.failedFuture(new IllegalStateException("Chronicles are not bound"));
+    }
+
+    /**
+     * Records a committed Conversations milestone as a Chronicle moment under {@code triggerKey}
+     * (which must be in the {@code mcaconversations:} namespace). Townstead 0.8.0 increments the
+     * named counter before it tries to produce a story, so an empty result is <em>not</em> proof that
+     * nothing was recorded and must never be retried. At-most-once per call.
+     */
+    default OptionalLong emitChronicle(ServerLevel level, Entity actor, Entity other, String triggerKey,
+                                       float magnitude, Map<String, String> params) {
+        return OptionalLong.empty();
+    }
+
+    // --- Events (API v1) -------------------------------------------------------------------------
+
+    /**
+     * Subscribes {@code sink} to Townstead's event feed, each event already copied into a
+     * {@link TownsteadSignal}. Listeners run synchronously on the server thread right after the change
+     * commits, so the sink must only record and invalidate. Closing the result releases every
+     * subscription; it is idempotent. A no-op handle when events are not bound.
+     */
+    default AutoCloseable subscribeEvents(Consumer<TownsteadSignal> sink) {
+        return () -> {
+        };
+    }
+
+    // --- Persona and story policy (exact-signature fallback; see TownsteadCapability#STORY_POLICY) --
+
+    /** Whether this villager is an authored Persona. {@link TownsteadPersonaView#UNKNOWN} when unbound. */
+    default TownsteadPersonaView persona(Entity villager) {
+        return TownsteadPersonaView.UNKNOWN;
+    }
+
+    /**
+     * Rewrites a told-only Persona's full name to their given name wherever {@code viewer} has not
+     * been told the family name. Identity when unbound.
+     */
+    default UnaryOperator<String> nameMask(ServerPlayer viewer) {
+        return UnaryOperator.identity();
+    }
+
+    /** As {@link #nameMask}, for text that can reach anyone: every told-only family name is hidden. */
+    default UnaryOperator<String> publicNameMask(MinecraftServer server) {
+        return UnaryOperator.identity();
+    }
 
     /** The skills this villager has learned, as namespaced id strings. Never {@code null}. */
     Set<String> learnedSkills(Entity villager);

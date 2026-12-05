@@ -51,6 +51,8 @@ public abstract class QuestionMixin {
     /** The hub page, and the Townstead category on it (1.8.0). */
     private static final String HUB_QUESTION = "conversations";
     private static final String TOWNSTEAD_CATEGORY = "townstead";
+    /** The hub's attention entry (1.8.3). */
+    private static final String ATTENTION_ANSWER = "attention";
 
     @Shadow
     public abstract String getName();
@@ -79,6 +81,34 @@ public abstract class QuestionMixin {
             }
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("Hub-button visibility filter failed; leaving answer visible", t);
+        }
+        // 1.8.3: "Something on your mind?" is listed only while this player has a new attention signal
+        // for this villager; opening it re-validates and drives that signal's real entry. Fails closed.
+        if (HUB_QUESTION.equals(getName()) && answers.contains(ATTENTION_ANSWER)) {
+            boolean visible = false;
+            try {
+                visible = villager instanceof Entity entity
+                        && dev.otectus.mcaconversations.attention.AttentionService.guiEntryVisible(player, entity);
+            } catch (Throwable t) {
+                McaConversations.LOGGER.debug("Attention entry check failed; the entry is hidden", t);
+            }
+            if (!visible) {
+                answers.remove(ATTENTION_ANSWER);
+            }
+        }
+        try {
+            // A Townstead Persona keeps its authored interaction: none of this mod's entries are
+            // offered for one, so hidden actions cannot come back through the hub.
+            if (villager instanceof Entity entity
+                    && !dev.otectus.mcaconversations.compat.TownsteadStoryPolicy.genericAllowed(entity, player)) {
+                if (MAIN_QUESTION.equals(getName())) {
+                    answers.remove(CONVERSATIONS_ANSWER);
+                } else if (dev.otectus.mcaconversations.conversation.ConversationGuard.isOurQuestion(getName())) {
+                    answers.clear();
+                }
+            }
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("Persona filter failed; the selection guard still refuses", t);
         }
         mcaconversations$filterTopicAnswers(player, villager, answers);
     }
@@ -111,7 +141,7 @@ public abstract class QuestionMixin {
             try {
                 String question = getName();
                 answers.removeIf(answer -> ConversationCatalogLoader.active().byStarter(question, answer)
-                        .map(entry -> entry.kingdomGate().isPresent() || entry.civicContact()
+                        .map(entry -> entry.kingdomGate().isPresent() || entry.civicContact() || entry.realmContact()
                                 || entry.townstead() || entry.familyGated()).orElse(false));
                 if (!mcaconversations$topicFilterWarned) {
                     mcaconversations$topicFilterWarned = true;

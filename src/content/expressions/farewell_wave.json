@@ -1,0 +1,72 @@
+{
+  "profile": "farewell_wave",
+  "name": "Farewell wave",
+  "description": "A brief outward movement of the hand on parting.",
+  "intensity": "restrained",
+  "target_seconds": [
+    1.2,
+    1.8
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 4,
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "right_arm": [
+        -120,
+        0,
+        -25
+      ]
+    },
+    {
+      "t": 10,
+      "head": [
+        4,
+        0,
+        0
+      ],
+      "right_arm": [
+        -125,
+        0,
+        -45
+      ]
+    },
+    {
+      "t": 16,
+      "head": [
+        2,
+        0,
+        0
+      ],
+      "right_arm": [
+        -125,
+        0,
+        -20
+      ]
+    },
+    {
+      "t": 22,
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "right_arm": [
+        -118,
+        0,
+        -30
+      ]
+    }
+  ],
+  "references": [
+    "Emotecraft waving.json (KosmX, 33b912f8-0aa0-45e6-a2d4-9b5677e6f35c): communicative purpose only; no keyframes copied"
+  ],
+  "fallback": "greet_nod",
+  "requires_free_hands": [
+    "right"
+  ]
+}

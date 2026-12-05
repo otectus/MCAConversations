@@ -40,6 +40,8 @@ public enum FeatureId {
     BRANCHING("branching", () -> McaConversationsConfig.COMMON.enableBranching.get()),
     CHAT("chat", () -> McaConversationsConfig.COMMON.enableChatMode.get()),
     TOWNSTEAD("townstead", () -> McaConversationsConfig.COMMON.townsteadEnabled.get()),
+    EXPRESSIONS("expressions", () -> McaConversationsConfig.COMMON.expressionsEnabled.get()),
+    ATTENTION("attention", () -> McaConversationsConfig.COMMON.attentionEnabled.get()),
 
     // MCA Capitals. Each sub-feature is gated by the master switch as well as its own.
     CAPITALS("capitals", () -> McaConversationsConfig.COMMON.capitalsEnabled.get()),

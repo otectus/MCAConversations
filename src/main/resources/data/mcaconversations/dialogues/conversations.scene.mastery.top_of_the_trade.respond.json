@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "ask_apprentices",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "mastery.top_of_the_trade.open.explained"
+            },
+            "conversations_disposition_apply": {
+              "topic": "mastery.mastered",
+              "deltas": {
+                "familiarity": 2
+              }
+            },
+            "next": "conversations.scene.mastery.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.mastery.top_of_the_trade.explained"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "admire_mastery",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "mastery.top_of_the_trade.open.thanked"
+            },
+            "conversations_disposition_apply": {
+              "topic": "mastery.mastered",
+              "deltas": {
+                "warmth": 2,
+                "respect": 1
+              }
+            },
+            "next": "conversations.scene.mastery.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.mastery.top_of_the_trade.thanked"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.townstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.mastery.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

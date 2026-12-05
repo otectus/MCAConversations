@@ -80,7 +80,7 @@ public final class GossipConditionLogic {
         }
         NormalizedGossip gossip = next.get();
         McaCompat.sayInDialogue(villager, player, gossip.phraseKey(directive.phrasePrefix()),
-                gossip.arguments());
+                gossip.arguments(name -> dev.otectus.mcaconversations.compat.Townstead.nameFor(player, name)));
         // The same told-memory for both sources: this is what makes each story once-per-teller,
         // and what nextGossip's contract says Reputation never tracks itself (§30.4).
         McaCompat.rememberForever(villager,
@@ -113,7 +113,8 @@ public final class GossipConditionLogic {
         long maxAge = Math.min(query.maxAgeTicks(), retentionTicks);
 
         List<NormalizedGossip> candidates = new ArrayList<>();
-        data.log().query(villageId.getAsInt(), query.types(), now, maxAge, villager.getUUID(),
+        data.log().query(villageId.getAsInt(), villager.level().dimension().location().toString(),
+                        query.types(), now, maxAge, villager.getUUID(),
                         e -> McaCompat.hasMemory(villager,
                                 MemoryIds.playerScoped(MemoryIds.gossipTold(e.id()), player.getUUID())))
                 .map(NormalizedGossip::ofNative)

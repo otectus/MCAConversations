@@ -139,6 +139,12 @@ public final class ChoiceSelectionService {
         }
         Entity villager = resolution.villager();
 
+        // The last word on authored Townstead content: whatever button, link or packet carried this
+        // selection, a Persona's interaction is not Conversations' to drive.
+        if (!dev.otectus.mcaconversations.compat.TownsteadStoryPolicy.genericAllowed(villager, player)) {
+            return reject(player, revision, ChoiceOutcome.REQUIREMENTS_CHANGED);
+        }
+
         if (offer.frontend() == ConversationSession.Frontend.CHAT
                 && !ChatModeDispatcher.canSelectOfferedChoice(villager, player, now)) {
             return reject(player, revision, ChoiceOutcome.SPEAKER_UNAVAILABLE);

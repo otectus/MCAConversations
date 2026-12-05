@@ -1,0 +1,98 @@
+{
+  "profile": "greet_wave_expressive",
+  "name": "Greet wave (expressive)",
+  "description": "A fuller wave held higher, with a tilt of the head.",
+  "intensity": "expressive",
+  "target_seconds": [
+    1.4,
+    2.2
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 4,
+      "head": [
+        -3,
+        0,
+        5
+      ],
+      "right_arm": [
+        -165,
+        0,
+        -25
+      ]
+    },
+    {
+      "t": 9,
+      "head": [
+        -4,
+        0,
+        6
+      ],
+      "right_arm": [
+        -168,
+        0,
+        -45
+      ]
+    },
+    {
+      "t": 14,
+      "head": [
+        -4,
+        0,
+        6
+      ],
+      "right_arm": [
+        -168,
+        0,
+        -10
+      ]
+    },
+    {
+      "t": 19,
+      "head": [
+        -4,
+        0,
+        6
+      ],
+      "right_arm": [
+        -168,
+        0,
+        -45
+      ]
+    },
+    {
+      "t": 24,
+      "head": [
+        -4,
+        0,
+        6
+      ],
+      "right_arm": [
+        -168,
+        0,
+        -10
+      ]
+    },
+    {
+      "t": 30,
+      "head": [
+        -2,
+        0,
+        4
+      ],
+      "right_arm": [
+        -160,
+        0,
+        -25
+      ]
+    }
+  ],
+  "references": [
+    "Emotecraft waving.json (KosmX, 33b912f8-0aa0-45e6-a2d4-9b5677e6f35c): communicative purpose only; no keyframes copied"
+  ],
+  "fallback": "greet_wave",
+  "requires_free_hands": [
+    "right"
+  ]
+}

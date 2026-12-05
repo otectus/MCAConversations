@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:reply_repair",
+  "enabled": true,
+  "comment": "Only after a reconciliation that was accepted.",
+  "trigger": "dialogue_delivered",
+  "when": {
+    "semantic": "repair",
+    "submission_succeeded": true,
+    "utterance_kind": "npc_line"
+  },
+  "priority": 50,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:repair",
+      "weight": 1
+    }
+  ]
+}

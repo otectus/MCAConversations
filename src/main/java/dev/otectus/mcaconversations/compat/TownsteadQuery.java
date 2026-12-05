@@ -30,7 +30,15 @@ import java.util.function.Function;
 public record TownsteadQuery(Source source, Field field, Op op, List<JsonPrimitive> values, boolean allowBare) {
 
     public enum Source {
-        VILLAGER, CALENDAR, BUILDING, ORIGIN, SPIRIT;
+        VILLAGER, CALENDAR, BUILDING, ORIGIN, SPIRIT,
+        /** Townstead API v1 (0.8.0+): the villager's career and real tier limits. */
+        CAREER,
+        /** Townstead API v1: the worksite the villager runs and its orders. */
+        WORK,
+        /** Townstead API v1: the villager's hangout visit. */
+        HANGOUT,
+        /** Townstead API v1: the villager's home village by dimension and id. */
+        VILLAGE;
 
         static Source parse(String raw) {
             for (Source source : values()) {
@@ -39,7 +47,7 @@ public record TownsteadQuery(Source source, Field field, Op op, List<JsonPrimiti
                 }
             }
             throw new IllegalArgumentException("unknown conversations_townstead source '" + raw
-                    + "' (villager, calendar, building, origin, spirit)");
+                    + "' (villager, calendar, building, origin, spirit, career, work, hangout, village)");
         }
     }
 
@@ -58,31 +66,53 @@ public record TownsteadQuery(Source source, Field field, Op op, List<JsonPrimiti
         }
     }
 
-    /** One allow-listed field: its source, dotted path, type, and how it is read from a snapshot. */
-    public record Field(Source source, String path, Type type, Function<TownsteadSnapshot, Object> read) {
+    /**
+     * One allow-listed field: its source, dotted path, type, how it is read from a snapshot, and the
+     * Townstead system it depends on ({@code null} for none). A field whose system the world switched
+     * off is not read at all: every comparison on it is false, and {@code exists} is false.
+     */
+    public record Field(Source source, String path, Type type, Function<TownsteadSnapshot, Object> read,
+                        String system) {
     }
 
     private static final Map<String, Field> FIELDS = new LinkedHashMap<>();
 
     static {
         // --- villager ---------------------------------------------------------------------------
-        field(Source.VILLAGER, "needs.hunger", Type.INT, s -> s.villager().needs().hunger());
-        field(Source.VILLAGER, "needs.thirst", Type.INT, s -> s.villager().needs().thirst());
-        field(Source.VILLAGER, "needs.fatigue", Type.INT, s -> s.villager().needs().fatigue());
-        field(Source.VILLAGER, "needs.energy", Type.INT, s -> s.villager().needs().energy());
-        field(Source.VILLAGER, "needs.collapsed", Type.BOOL, s -> s.villager().needs().collapsed());
-        field(Source.VILLAGER, "needs.in_crisis", Type.BOOL, s -> s.villager().needs().inCrisis());
-        field(Source.VILLAGER, "needs.thirst_active", Type.BOOL, s -> s.villager().needs().thirstActive());
-        field(Source.VILLAGER, "needs.hunger_state", Type.STRING, s -> s.villager().needs().hungerBucket());
-        field(Source.VILLAGER, "needs.thirst_state", Type.STRING, s -> s.villager().needs().thirstBucket());
-        field(Source.VILLAGER, "needs.fatigue_state", Type.STRING, s -> s.villager().needs().fatigueBucket());
-        field(Source.VILLAGER, "needs.primary", Type.STRING, s -> s.villager().needs().primaryNeed());
+        // Needs: an unreadable need is missing, never healthy; a switched-off one reads "disabled".
+        field(Source.VILLAGER, "needs.hunger", Type.INT, s -> known(s) ? s.villager().needs().hunger() : null);
+        field(Source.VILLAGER, "needs.thirst", Type.INT, s -> known(s) ? s.villager().needs().thirst() : null);
+        field(Source.VILLAGER, "needs.fatigue", Type.INT, s -> known(s) ? s.villager().needs().fatigue() : null);
+        field(Source.VILLAGER, "needs.energy", Type.INT, s -> known(s) ? s.villager().needs().energy() : null);
+        field(Source.VILLAGER, "needs.collapsed", Type.BOOL, s -> known(s) ? s.villager().needs().collapsed() : null);
+        field(Source.VILLAGER, "needs.in_crisis", Type.BOOL, s -> known(s) ? s.villager().needs().inCrisis() : null);
+        field(Source.VILLAGER, "needs.thirst_active", Type.BOOL, s -> known(s) ? s.villager().needs().thirstActive() : null);
+        field(Source.VILLAGER, "needs.hunger_state", Type.STRING, s -> s.villager().needs().hungerState());
+        field(Source.VILLAGER, "needs.thirst_state", Type.STRING, s -> s.villager().needs().thirstState());
+        field(Source.VILLAGER, "needs.fatigue_state", Type.STRING, s -> s.villager().needs().fatigueState());
+        field(Source.VILLAGER, "needs.primary", Type.STRING, s -> blankUnknown(s.villager().needs().primaryNeed()));
+        field(Source.VILLAGER, "needs.known", Type.BOOL, s -> s.villager().needs().known());
+        // API v1 per-need readings (1.8.2).
+        field(Source.VILLAGER, "needs.temperature", Type.STRING, s -> s.villager().needs().temperatureState());
+        field(Source.VILLAGER, "needs.thermal", Type.STRING, s -> s.villager().needs().thermalSide());
+        field(Source.VILLAGER, "needs.thermal_crisis", Type.BOOL,
+                s -> dynamic(s) ? s.villager().needs().thermalCrisis() : null);
+        field(Source.VILLAGER, "needs.hunger_enabled", Type.BOOL,
+                s -> known(s) ? s.villager().needs().needEnabled(TownsteadNeedLevel.HUNGER) : null);
+        field(Source.VILLAGER, "needs.thirst_enabled", Type.BOOL,
+                s -> known(s) ? s.villager().needs().needEnabled(TownsteadNeedLevel.THIRST) : null);
+        field(Source.VILLAGER, "needs.energy_enabled", Type.BOOL,
+                s -> known(s) ? s.villager().needs().needEnabled(TownsteadNeedLevel.ENERGY) : null);
+        field(Source.VILLAGER, "needs.temperature_enabled", Type.BOOL,
+                s -> dynamic(s) ? s.villager().needs().needEnabled(TownsteadNeedLevel.TEMPERATURE) : null);
+        system(TownsteadSystems.SHIFTS);
         field(Source.VILLAGER, "schedule.activity", Type.STRING, s -> s.villager().schedule().currentActivity());
         field(Source.VILLAGER, "schedule.planned", Type.STRING, s -> s.villager().schedule().plannedActivity());
         field(Source.VILLAGER, "schedule.on_schedule", Type.BOOL, s -> s.villager().schedule().onSchedule());
         field(Source.VILLAGER, "schedule.template", Type.STRING, s -> s.villager().schedule().currentTemplateId());
         field(Source.VILLAGER, "schedule.custom", Type.BOOL, s -> s.villager().schedule().customShifts());
         field(Source.VILLAGER, "schedule.hour", Type.INT, s -> s.villager().schedule().currentDisplayHour());
+        system(null);
         field(Source.VILLAGER, "life.root", Type.STRING, s -> s.villager().life().rootId());
         field(Source.VILLAGER, "life.stage", Type.STRING, s -> s.villager().life().lifeStage());
         field(Source.VILLAGER, "life.age_days", Type.INT, s -> s.villager().life().biologicalAgeDays());
@@ -91,11 +121,15 @@ public record TownsteadQuery(Source source, Field field, Op op, List<JsonPrimiti
         field(Source.VILLAGER, "life.senior", Type.BOOL, s -> s.villager().life().senior());
         field(Source.VILLAGER, "life.ageless", Type.BOOL, s -> s.villager().life().ageless());
         field(Source.VILLAGER, "life.immortal", Type.BOOL, s -> s.villager().life().immortal());
+        system(TownsteadSystems.CAREERS);
         field(Source.VILLAGER, "profession.id", Type.STRING, s -> s.villager().profession().professionId());
         field(Source.VILLAGER, "profession.employed", Type.BOOL, s -> s.villager().profession().employed());
+        // "level" is the pre-1.8.2 name; "tier" is the same number under the clearer word.
         field(Source.VILLAGER, "profession.level", Type.INT, s -> s.villager().profession().level());
+        field(Source.VILLAGER, "profession.tier", Type.INT, s -> s.villager().profession().level());
         field(Source.VILLAGER, "profession.xp", Type.INT, s -> s.villager().profession().xp());
         field(Source.VILLAGER, "profession.skills", Type.SET, s -> s.villager().profession().skills());
+        system(null);
         field(Source.VILLAGER, "personality.id", Type.STRING, s -> s.villager().personality().id());
         field(Source.VILLAGER, "personality.custom", Type.BOOL, s -> s.villager().personality().custom());
         field(Source.VILLAGER, "personality.base", Type.STRING, s -> s.villager().personality().baseId());
@@ -121,11 +155,13 @@ public record TownsteadQuery(Source source, Field field, Op op, List<JsonPrimiti
         field(Source.BUILDING, "level", Type.INT, s -> s.building().present() ? s.building().level() : 0);
         field(Source.BUILDING, "size", Type.INT, s -> s.building().size());
         // --- origin -----------------------------------------------------------------------------
+        system(TownsteadSystems.ROOTS);
         field(Source.ORIGIN, "id", Type.STRING, s -> s.origin().id());
         field(Source.ORIGIN, "species", Type.STRING, s -> s.origin().effectiveSpecies());
         field(Source.ORIGIN, "ancestry", Type.STRING, s -> s.origin().ancestry());
         field(Source.ORIGIN, "lineage", Type.STRING, s -> s.origin().lineage());
         // --- spirit -----------------------------------------------------------------------------
+        system(TownsteadSystems.SPIRIT);
         field(Source.SPIRIT, "tier", Type.INT, s -> s.spirit().tier());
         field(Source.SPIRIT, "total", Type.INT, s -> s.spirit().total());
         field(Source.SPIRIT, "buildings", Type.INT, s -> s.spirit().contributingBuildings());
@@ -133,10 +169,65 @@ public record TownsteadQuery(Source source, Field field, Op op, List<JsonPrimiti
         field(Source.SPIRIT, "primary", Type.STRING, s -> s.spirit().primaryId());
         field(Source.SPIRIT, "secondary", Type.STRING, s -> s.spirit().secondaryId());
         field(Source.SPIRIT, "points", Type.MAP, s -> s.spirit().perSpirit());
+        // --- career (API v1) --------------------------------------------------------------------
+        // A trade with no progression track has no tier: tier and max_tier are missing, never 1.
+        system(TownsteadSystems.CAREERS);
+        field(Source.CAREER, "training", Type.STRING, s -> s.career().trainingState());
+        field(Source.CAREER, "progressive", Type.BOOL, s -> s.career().progressive());
+        field(Source.CAREER, "tier", Type.INT, s -> s.career().progressive() ? s.career().tier() : null);
+        field(Source.CAREER, "max_tier", Type.INT, s -> s.career().progressive() ? s.career().maxTier() : null);
+        field(Source.CAREER, "at_max_tier", Type.BOOL, s -> s.career().progressive() ? s.career().atMaxTier() : null);
+        field(Source.CAREER, "level_name", Type.STRING, s -> s.career().levelName());
+        field(Source.CAREER, "vocation", Type.STRING, s -> s.career().primaryVocation());
+        field(Source.CAREER, "acquired", Type.SET, s -> s.career().acquiredCareers());
+        field(Source.CAREER, "history", Type.SET, s -> s.career().careerHistory());
+        field(Source.CAREER, "skills", Type.SET, s -> s.career().learnedSkills());
+        // --- work (API v1, read-only) -----------------------------------------------------------
+        system(TownsteadSystems.WORK);
+        field(Source.WORK, "state", Type.STRING, s -> s.work().orderState());
+        field(Source.WORK, "assigned", Type.BOOL, s -> s.work().assigned());
+        field(Source.WORK, "product", Type.STRING,
+                s -> s.work().currentOrder().map(TownsteadWorkView.Order::output).orElse(""));
+        // --- hangout (API v1) -------------------------------------------------------------------
+        system(TownsteadSystems.HANGOUTS);
+        field(Source.HANGOUT, "state", Type.STRING, s -> s.hangout().state());
+        field(Source.HANGOUT, "visiting", Type.BOOL, s -> s.hangout().visiting());
+        field(Source.HANGOUT, "venue", Type.STRING, s -> s.hangout().venue());
+        // --- village (API v1) -------------------------------------------------------------------
+        system(null);
+        field(Source.VILLAGE, "resident", Type.BOOL, s -> s.village().resident());
+        field(Source.VILLAGE, "player_founded", Type.BOOL, s -> s.village().playerFounded());
+        system(TownsteadSystems.CULTURES);
+        field(Source.VILLAGE, "culture", Type.STRING, s -> s.village().knownCulture());
+        system(null);
+    }
+
+    /** The Townstead system the next declared fields depend on; reset to null after each group. */
+    private static String declaring;
+
+    private static void system(String system) {
+        declaring = system;
     }
 
     private static void field(Source source, String path, Type type, Function<TownsteadSnapshot, Object> read) {
-        FIELDS.put(key(source, path), new Field(source, path, type, read));
+        FIELDS.put(key(source, path), new Field(source, path, type, read, declaring));
+    }
+
+    private static boolean known(TownsteadSnapshot snapshot) {
+        return snapshot.villager().needs().known();
+    }
+
+    private static boolean dynamic(TownsteadSnapshot snapshot) {
+        return snapshot.villager().needs().known() && snapshot.villager().needs().dynamic();
+    }
+
+    private static String blankUnknown(String value) {
+        return "unknown".equals(value) ? "" : value;
+    }
+
+    /** False when the field depends on a Townstead system that {@code systemOn} says is off. */
+    public boolean systemAllowed(java.util.function.Predicate<String> systemOn) {
+        return field.system() == null || systemOn.test(field.system());
     }
 
     private static String key(Source source, String path) {
@@ -242,6 +333,10 @@ public record TownsteadQuery(Source source, Field field, Op op, List<JsonPrimiti
             case BUILDING -> !snapshot.villager().isEmpty() || snapshot.building().present();
             case ORIGIN -> !snapshot.origin().isEmpty();
             case SPIRIT -> !snapshot.spirit().isEmpty();
+            case CAREER -> snapshot.career().known();
+            case WORK -> snapshot.work().known();
+            case HANGOUT -> snapshot.hangout().known();
+            case VILLAGE -> snapshot.village().known();
         };
     }
 

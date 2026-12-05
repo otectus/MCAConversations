@@ -3,6 +3,7 @@ package dev.otectus.mcaconversations.gossip;
 import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.McaConversationsConfig;
 import dev.otectus.mcaconversations.compat.McaCompat;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons;
 import dev.otectus.mcaconversations.state.ConversationState;
 import dev.otectus.mcaconversations.state.StateRules;
 import dev.otectus.mcaconversations.state.StateTracker;
@@ -44,7 +45,9 @@ public final class GossipDetectors {
 
     /** Called from {@code LivingDeathEvent} for a confirmed MCA villager. */
     public static void onVillagerDeath(Entity villager) {
-        if (!McaConversationsConfig.COMMON.enableGossip.get() || !McaConversationsConfig.COMMON.detectDeath.get()) {
+        if (villager == null || MobCompatPersons.isHostilePerson(villager)
+                || !McaConversationsConfig.COMMON.enableGossip.get()
+                || !McaConversationsConfig.COMMON.detectDeath.get()) {
             return;
         }
         MinecraftServer server = villager.getServer();
@@ -66,12 +69,33 @@ public final class GossipDetectors {
                 .orElse("");
         long now = level.getGameTime();
         GossipEvent event = new GossipEvent(UUID.randomUUID(), GossipEventType.DEATH,
-                villageId.getAsInt(), now, villager.getUUID(), name, Optional.empty(), "");
+                villageId.getAsInt(), now, villager.getUUID(), name, Optional.empty(), "")
+                .inDimension(level.dimension().location().toString());
         if (data.addEvent(event, McaConversationsConfig.COMMON.maxEventsPerVillage.get())) {
             StateTracker.applyAmbient(level, villageId.getAsInt(), ConversationState.GRIEVING);
             if (McaConversationsConfig.COMMON.debugLogging.get()) {
                 McaConversations.LOGGER.info("Gossip: death of {} ({}) in village {}", name, villager.getUUID(), villageId.getAsInt());
             }
+        }
+    }
+
+    /**
+     * Clears any pending death-prune and stale {@link GossipEventType#DEATH} gossip for {@code villager}
+     * when it is observed alive again (for example after revival by a corpse mod or MCA's Staff of Life).
+     */
+    public static void onVillagerAlive(MinecraftServer server, Entity villager) {
+        if (server == null || villager == null || !villager.isAlive()
+                || !McaCompat.isMcaVillager(villager) || MobCompatPersons.isHostilePerson(villager)) {
+            return;
+        }
+        UUID id = villager.getUUID();
+        GossipSavedData data = GossipSavedData.get(server);
+        boolean cancelled = data.cancelDeathPrune(id);
+        int removed = data.removeEventsOfTypeForSubject(id, GossipEventType.DEATH);
+        if ((cancelled || removed > 0) && McaConversationsConfig.COMMON.debugLogging.get()) {
+            McaConversations.LOGGER.info(
+                    "Gossip: villager {} is alive again; cancelled pending prune={}, removed {} death event(s)",
+                    id, cancelled, removed);
         }
     }
 
@@ -155,11 +179,16 @@ public final class GossipDetectors {
                 dev.otectus.mcaconversations.debug.PerfCounters.Count.RESIDENTS_EXAMINED, residents.size());
         List<GossipDiff.Observation> observations = new ArrayList<>(residents.size());
         for (Entity resident : residents) {
-            if (!McaCompat.isMcaVillager(resident)) {
+            if (!McaCompat.isMcaVillager(resident) || MobCompatPersons.isHostilePerson(resident)) {
                 continue;
             }
+            UUID residentId = resident.getUUID();
+            if (resident.isAlive() && (data.hasPendingDeathPrune(residentId) || recentlyDead.contains(residentId))) {
+                onVillagerAlive(level.getServer(), resident);
+                recentlyDead.remove(residentId);
+            }
             observations.add(new GossipDiff.Observation(
-                    resident.getUUID(),
+                    residentId,
                     McaCompat.getVillagerName(resident).orElse(""),
                     McaCompat.getPartnerUuid(resident),
                     McaCompat.isBaby(resident)));
@@ -194,7 +223,8 @@ public final class GossipDetectors {
                 return;
             }
             GossipEvent event = new GossipEvent(UUID.randomUUID(), d.type(), villageId, now,
-                    d.aUuid(), d.aName(), Optional.empty(), d.bName(), d.attributes());
+                    d.aUuid(), d.aName(), Optional.empty(), d.bName(), d.attributes())
+                    .inDimension(level.dimension().location().toString());
             if (data.addEvent(event, McaConversationsConfig.COMMON.maxEventsPerVillage.get())
                     && McaConversationsConfig.COMMON.debugLogging.get()) {
                 McaConversations.LOGGER.info("Gossip: {} in village {}: {} {}", d.type(), villageId, d.aName(),
@@ -215,10 +245,11 @@ public final class GossipDetectors {
         if (!detectArrival && !detectDeparture) {
             return;
         }
+        String dimension = level.dimension().location().toString();
         Set<UUID> current = McaCompat.villageResidentUuids(level, villageId);
-        Set<UUID> prior = data.getResidency(villageId);
+        Set<UUID> prior = data.getResidency(dimension, villageId);
         if (prior == null) {
-            data.putResidency(villageId, current); // seed; emit nothing on first sighting
+            data.putResidency(dimension, villageId, current); // seed; emit nothing on first sighting
             return;
         }
         if (current.equals(prior)) {
@@ -230,7 +261,8 @@ public final class GossipDetectors {
         for (UUID u : current) {
             if (!prior.contains(u) && !births.contains(u) && data.snapshots().get(u) == null) {
                 Entity newcomer = level.getEntity(u);
-                if (newcomer != null && McaCompat.isMcaVillager(newcomer) && McaCompat.isBaby(newcomer)) {
+                if (newcomer != null && McaCompat.isMcaVillager(newcomer)
+                        && !MobCompatPersons.isHostilePerson(newcomer) && McaCompat.isBaby(newcomer)) {
                     births.add(u);
                 }
             }
@@ -251,14 +283,15 @@ public final class GossipDetectors {
                 current, prior, names, recentlyDead, births, detectArrival, detectDeparture)) {
             emit(data, level, villageId, now, d, false);
         }
-        data.putResidency(villageId, current);
+        data.putResidency(dimension, villageId, current);
     }
 
     /** Records one derived event; when {@code applyState} is set, applies its ambient village mood (if any). */
     private static void emit(GossipSavedData data, ServerLevel level, int villageId, long now,
                              GossipDiff.Derived d, boolean applyState) {
         GossipEvent event = new GossipEvent(UUID.randomUUID(), d.type(), villageId, now,
-                d.aUuid(), d.aName(), d.bUuid(), d.bName());
+                d.aUuid(), d.aName(), d.bUuid(), d.bName())
+                .inDimension(level.dimension().location().toString());
         if (data.addEvent(event, McaConversationsConfig.COMMON.maxEventsPerVillage.get())) {
             if (applyState) {
                 StateRules.forGossip(d.type()).ifPresent(st -> StateTracker.applyAmbient(level, villageId, st));

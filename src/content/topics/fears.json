@@ -10,14 +10,14 @@
   "return_question": "conversations.cat.personal",
   "leave_lines": {
     "en": [
-      "That is enough of that for one evening.",
-      "Right. It looks smaller now it is said.",
-      "I will leave it there."
+      "I think I've talked about that enough for tonight.",
+      "Weirdly, saying it out loud takes some of the sting out. Let's leave it there.",
+      "Anyway. No sense dwelling on it any longer."
     ],
     "pt": [
-      "Já basta disso por uma noite.",
-      "Certo. Parece menor agora que foi dito.",
-      "Vou parar por aqui."
+      "Acho que já falei disso o bastante por hoje.",
+      "Estranho, mas botar pra fora até alivia um pouco. Vamos parar por aqui.",
+      "Enfim. Não adianta ficar remoendo isso."
     ]
   },
   "ages": [
@@ -25,17 +25,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Thank you for trusting me.",
-    "pt": "Obrigado por confiar em mim."
+    "en": "I appreciate you telling me that.",
+    "pt": "Agradeço por me contar isso."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else on that?",
-      "pt": "Mais alguma coisa sobre isso?"
+      "en": "Anything else on your mind?",
+      "pt": "Mais alguma coisa te preocupando?"
     },
     "leave": {
-      "en": "We'll leave it there.",
-      "pt": "Vamos deixar assim."
+      "en": "Let's drop it for now.",
+      "pt": "Melhor parar por aqui mesmo."
     }
   },
   "scenes": [
@@ -93,19 +93,19 @@
       "cooldown_days": 6,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "What keeps you up.",
-        "pt": "O que te tira o sono."
+        "en": "What hits hardest at night",
+        "pt": "O que pesa mais à noite"
       },
       "lines": {
         "en": [
-          "At night, the thought of losing the people I'm close to feels harder to set aside.",
-          "Being left without anyone to turn to is a frightening thought. Especially at this hour.",
-          "The thought of being left without close company is harder to ignore at night."
+          "Everything goes quiet after midnight, and my head starts running through everyone I could lose.",
+          "I don't usually dwell on it during the day. Once the lanterns go out, though, ending up alone here scares me.",
+          "Losing the people I care about. Easy enough to push aside in daylight, harder at night."
         ],
         "pt": [
-          "À noite, é mais difícil afastar a ideia de perder quem é próximo de mim.",
-          "Ficar sem ninguém a quem recorrer é uma ideia assustadora. Ainda mais a esta hora.",
-          "É mais difícil ignorar à noite a ideia de ficar sem companhia próxima."
+          "Depois da meia-noite tudo fica quieto demais, e eu começo a pensar em quem eu posso perder.",
+          "De dia eu até disfarço, mas quando as luzes se apagam, o medo de ficar sem ninguém bate forte.",
+          "Perder quem eu amo. Com o sol alto dá pra empurrar essa ideia pro lado, mas de noite ela volta."
         ]
       },
       "replies": [
@@ -118,8 +118,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "That's a real thing to be afraid of.",
-            "pt": "É uma coisa real de se temer."
+            "en": "Makes sense that hits hard at night.",
+            "pt": "Faz sentido isso apertar mais à noite."
           },
           "phrases": [
             "that is a real thing to be afraid of",
@@ -128,7 +128,8 @@
           "requires_any": [
             "afraid",
             "fear",
-            "real"
+            "real",
+            "makes"
           ],
           "disposition": {
             "trust": 4,
@@ -148,14 +149,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Yes. I don't need you to promise it can't happen.",
-                "It is. Still, we're talking now. That counts for something.",
-                "Yes. I'm glad I can say it without needing to make it sound smaller."
+                "Thanks for not shrugging it off. Just having someone listen helps.",
+                "Right? At least tonight I'm not keeping all of it to myself.",
+                "I know nobody can promise it won't happen. Even so, it helps to talk about it."
               ],
               "pt": [
-                "É. Não preciso que você prometa que isso nunca vai acontecer.",
-                "É sim. Mas estamos conversando agora. Isso já vale alguma coisa.",
-                "Sim. Que bom poder dizer sem ter que fazer parecer menor."
+                "Valeu por não fazer pouco caso. Só de ter alguém ouvindo já ajuda.",
+                "Pois é. Pelo menos hoje não estou guardando isso só pra mim.",
+                "Sei que ninguém pode prometer nada. Mesmo assim, ajuda conversar sobre isso."
               ]
             },
             "epistemic": "inferred",
@@ -171,8 +172,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Would you rather change the subject?",
-            "pt": "Prefere mudar de assunto?"
+            "en": "Want to talk about something lighter?",
+            "pt": "Quer falar de outra coisa agora?"
           },
           "phrases": [
             "would you rather change the subject"
@@ -180,7 +181,8 @@
           "requires_any": [
             "rather",
             "change",
-            "subject"
+            "subject",
+            "something"
           ],
           "disposition": {
             "familiarity": 3,
@@ -195,14 +197,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Yes, for a bit. Tell me about something ordinary.",
-                "I think so. I've said enough about it for tonight.",
-                "I'd welcome that. Something lighter for the rest of the evening."
+                "Yeah, please. Tell me whatever boring thing happened in your day.",
+                "Probably for the best. My head's already spun on this enough.",
+                "Sure. Pick anything else and I'll gladly listen."
               ],
               "pt": [
-                "Sim, por um tempo. Vamos falar de alguma coisa comum.",
-                "Acho que sim. Já falei o bastante disso por esta noite.",
-                "Eu gostaria. Algo mais leve para o resto da noite."
+                "Por favor. Me conta qualquer coisa boba que aconteceu no seu dia.",
+                "Acho melhor. Já fiquei tempo demais com a cabeça nisso.",
+                "Pode ser. Escolhe qualquer outro assunto que eu escuto."
               ]
             },
             "epistemic": "inferred"
@@ -247,19 +249,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "Anything frighten you?",
-        "pt": "Alguma coisa te assusta?"
+        "en": "What actually scares you?",
+        "pt": "O que te dá medo?"
       },
       "lines": {
         "en": [
-          "Deep water deserves respect. I'd rather be cautious than have someone fish me out.",
-          "With deep water, my advice is to know your limits before you find the bottom.",
-          "I'd take care around deep water. Confidence isn't the same as being able to swim."
+          "Deep water. You don't see what's under the surface, and once your boots fill up, pride won't keep you afloat.",
+          "I stay back from deep rivers. Seen too many people think they can swim until the current grabs them.",
+          "Dark, deep water gives me the creeps. Call it caution, I just like knowing where the bottom is."
         ],
         "pt": [
-          "Água funda merece respeito. Prefiro ter cuidado a precisar que alguém me tire de lá.",
-          "Com água funda, meu conselho é conhecer seus limites antes de conhecer o fundo.",
-          "Eu teria cuidado com água funda. Confiança não é saber nadar."
+          "Água funda. A gente não vê o que tem embaixo, e se a corrente puxar, coragem não segura ninguém.",
+          "Eu mantenho distância de rio fundo. Já vi gente demais achar que sabe nadar até perder o pé.",
+          "Água escura e funda me dá arrepio. Pode chamar de medo, eu prefiro saber onde o pé encosta."
         ]
       },
       "replies": [
@@ -272,8 +274,8 @@
           "tone": "playful",
           "outcome": "engaged",
           "label": {
-            "en": "Is there a story behind that advice?",
-            "pt": "Tem alguma história por trás desse conselho?"
+            "en": "Did you learn that the hard way?",
+            "pt": "Aprendeu isso do jeito difícil?"
           },
           "phrases": [
             "is there a story behind that advice"
@@ -281,7 +283,8 @@
           "requires_any": [
             "story",
             "behind",
-            "advice"
+            "advice",
+            "learn"
           ],
           "disposition": {
             "familiarity": 2
@@ -294,14 +297,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "No particular story I need to tell. You can be careful without a disaster to prove the point.",
-                "Just caution. Not every sensible fear needs an exciting beginning.",
-                "It's advice, rather than a tale about something that happened."
+                "Not really. You don't have to nearly drown to figure out water can kill you.",
+                "Wish it were a better story, honestly. Mostly I just watched other people do dumb things near the bank.",
+                "Nope, just common sense. Some lessons are better learned dry."
               ],
               "pt": [
-                "Nenhuma história que eu precise contar. Dá para ter cuidado sem uma tragédia para provar o motivo.",
-                "Só cautela. Nem todo receio sensato precisa de um começo emocionante.",
-                "É um conselho, não uma história sobre algo que aconteceu."
+                "Nem tem história. Não precisa quase se afogar pra entender que água mata.",
+                "Queria até ter um caso bom pra contar, mas foi só vendo os outros fazerem besteira na beira do rio.",
+                "Nada disso, é só bom senso. Tem lição que é melhor aprender enxuto."
               ]
             },
             "epistemic": "inferred"
@@ -316,8 +319,8 @@
           "tone": "playful",
           "outcome": "appreciated",
           "label": {
-            "en": "Careful beats brave and sinking.",
-            "pt": "Melhor ter cuidado que coragem e afundar."
+            "en": "Staying dry beats looking brave any day.",
+            "pt": "Melhor ficar no seco que pagar de valente."
           },
           "phrases": [
             "careful beats brave and sinking"
@@ -339,14 +342,14 @@
             "shape": "celebrate",
             "lines": {
               "en": [
-                "Exactly. A sensible shore is nothing to be ashamed of.",
-                "That's the version I'd put on a sign. Short enough to read before jumping.",
-                "Exactly. Coming back dry is a respectable ambition."
+                "Finally, someone with sense. Keep your boots on dry land.",
+                "Put that on a wooden sign by the dock, honestly.",
+                "You get it. Coming home breathing beats a heroic story every time."
               ],
               "pt": [
-                "Exatamente. Ficar na margem não é motivo de vergonha.",
-                "Essa é a versão que eu poria numa placa. Curta o bastante para ler antes de pular.",
-                "Exatamente. Voltar sem se molhar é uma ambição respeitável."
+                "Finalmente alguém com juízo. Pé firme no chão seco.",
+                "Dá pra pregar essa frase numa placa perto do píer.",
+                "Falou tudo. Voltar pra casa em segurança vale mais que qualquer história heroica."
               ]
             },
             "epistemic": "inferred",

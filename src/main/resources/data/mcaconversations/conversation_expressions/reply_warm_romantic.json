@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:reply_warm_romantic",
+  "enabled": true,
+  "comment": "Warmth from a spouse or partner, in an eligible romantic context only. Positive hearts alone never reach here.",
+  "trigger": "dialogue_delivered",
+  "when": {
+    "semantic": "warm",
+    "submission_succeeded": true,
+    "utterance_kind": "npc_line",
+    "romantic": true
+  },
+  "priority": 60,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:romantic_warm",
+      "weight": 1
+    }
+  ]
+}

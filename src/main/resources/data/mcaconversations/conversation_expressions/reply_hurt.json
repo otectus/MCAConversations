@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:reply_hurt",
+  "enabled": true,
+  "comment": "The actual failed or hurtful outcome; laughter never plays here.",
+  "trigger": "dialogue_delivered",
+  "when": {
+    "semantic": "hurt",
+    "submission_succeeded": true,
+    "utterance_kind": "npc_line"
+  },
+  "priority": 50,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:hurt",
+      "weight": 1
+    }
+  ]
+}

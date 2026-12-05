@@ -25,7 +25,11 @@ public final class PerfCounters {
     /** The timed sections of {@code ConversationsEvents.onServerTick}, in the order they run. */
     public enum Section {
         CHAT_DRAIN, ATTENTION, DISCUSSIONS, GREET_SCAN, TOWNSTEAD_SWEEP, COURT_POLL, GOSSIP_SCAN,
-        RUMOURS, PRUNE_DISPOSITION, PRUNE_PROGRESS, PRUNE_HISTORY, SESSION_SWEEP
+        RUMOURS, PRUNE_DISPOSITION, PRUNE_PROGRESS, PRUNE_HISTORY, SESSION_SWEEP,
+        /** 1.8.3: the expression join, queue and stops. */
+        EXPRESSIONS,
+        /** 1.8.3: attention refresh scheduling and the bounded pair evaluations. */
+        ATTENTION_SIGNALS
     }
 
     /** Running counts of work examined, since the last reset. */

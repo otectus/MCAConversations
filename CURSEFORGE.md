@@ -13,6 +13,40 @@ what you've talked about before.
 
 ---
 
+## New in 1.8.6
+
+- **Multi-dimension & revival safety.** Villages in different dimensions no longer collide on gossip residency, court news, or culture, and a revived villager (`MCACorpses` / Staff of Life) keeps their memories and dispositions during a 14-day grace period.
+- **Modpack, chat, & Kingdoms parity.** Brings MCA: Kingdoms `realm_court` petitions/audiences/favours/work (`0.4.0+`) to NeoForge 1.21.1 alongside coin-tag promise equivalence (`#runecraft:coins`, `#numismaticoverhaul:coins`, `#forge:coins`, `#c:coins`), coin-neutral prose, `LocalizedChat` / proximity-chat support, and full `MCA: Mob Compatibility` hostile-raider exclusion.
+- **Smoother Chat Mode & presentation.** Every `chat_required` topic (including `capitals.*`, `realm_court`, `guild_contact`, and `place`) responds directly in Chat Mode, animations and Townstead overhead bubbles stay properly aligned, and disabling overhead bubbles avoids unnecessary packets while keeping the menu indicator accurate.
+
+## New in 1.8.4
+
+**Works with MCA 7.8.0-beta.1.** That MCA build changed how a villager follows you, and 1.8.3 crashed the world as
+villagers loaded. 1.8.4 holds a villager still while you talk on both the old and the new MCA, and reads grief and
+dialogue variants the way MCA 7.8 does. Nothing else changes; a 1.8.3 client can join a 1.8.4 server.
+
+## New in 1.8.3
+
+**Villagers gesture.** When a villager's line actually reaches you, they may nod, wave, shrug or put a
+hand to their chest — a reply, a greeting, a farewell, thanks for a gift that helped — chosen from what
+the line means, never from its words. It is all drawn by this mod, so no Emotecraft is needed. A
+villager with a tool in hand only nods, nobody gestures in danger, a private conversation stays private,
+and reduced motion plays a smaller version.
+
+**Something on their mind.** A small bubble over a villager tells you they have something new for you:
+a conversation you left open, a promise come due, news, or with Townstead a need they are struggling
+with. It only shows when that conversation can really open, it is gone once you have heard it, and
+*Something on your mind?* in the menu takes you straight there. Remind me later and muting a villager or
+a category are in the dialogue settings; size, opacity, distance and high contrast are in the client
+config.
+
+**Optional, off by default.** Show a villager's chat line for a few seconds in their bubble (turn it on in
+the dialogue settings), and, with Emotecraft on the server, let a villager who knows you wave back when
+you wave or clap along when you clap (a server setting). Both are cosmetic only.
+
+Client and server both need 1.8.3.
+
+
 ## New in 1.8.0
 
 ### 🤝 Strangers are strangers, friends have to be made
@@ -32,6 +66,12 @@ the years, their people, their places, what the village is becoming and the cale
 work put off long talks in chat, a gift only counts as having helped when it really did, the village gossips
 about crises, promotions, birthdays and new buildings, and with Emotecraft a good reply can earn a
 wave, a clap or a tear. Without Townstead none of this appears.
+
+With **Townstead 0.8.0** (1.8.2) villagers also feel the cold and the heat, talk about their training and
+what is on the order board, head off to meet friends at a hangout, speak of their settlement's customs
+and how well it is run, and pass on what they have heard — only where Townstead says it is so. A system
+your world switches off in Townstead's World Setup takes its talk with it, and Townstead's own Personas
+keep their stories to themselves. (On NeoForge this needs a Townstead 0.8.0 build for 1.21.1.)
 
 ---
 
@@ -189,41 +229,34 @@ about our future? Is anything weighing on you?*
 
 ## Requirements
 
-**Languages:** English and Brazilian Portuguese, both complete — menus, dialogue, every personality voice and the whole chat-mode vocabulary (2,453 translated strings).
+**Languages:** English and Brazilian Portuguese, both complete — menus, dialogue, every personality voice and the whole chat-mode vocabulary (40,939 key/value entries per locale across 23 namespaces).
 
 | | |
 |---|---|
 | **Minecraft** | 1.21.1 |
 | **Mod loader** | NeoForge 21.1.234+ |
 | **Java** | 21 |
-| **Required** | [MCA Reborn](https://www.curseforge.com/minecraft/mc-mods/minecraft-comes-alive-reborn) `7.7.36-beta.3` for NeoForge |
-| **Optional** | Serene Seasons — villagers track the real season when installed (calendar fallback otherwise) |
+| **Required** | [MCA Reborn](https://www.curseforge.com/minecraft/mc-mods/minecraft-comes-alive-reborn) `[7.7.13,8)` for NeoForge (verified on `7.7.33`, `7.7.36-beta.3`, `7.8.0-beta.1`) |
+| **Optional** | **MCA: Quests** `[0.8,)` — quest-aware conversation lines |
+| **Optional** | **MCA: Reputation** `[0.2,)` — public standing, and villagers telling each other what you've done |
+| **Optional** | **MCA Capitals** `[1.3,)` — capitals talk about their sovereign, heirs, houses and court |
+| **Optional** | **MCA: Kingdoms** `[0.1,)` (formerly Ultima Kingdoms) — kingdom-specific topics, guild contacts, and `realm_court` petitions/work (`0.4.0+`) |
+| **Optional** | **MCA: Crime** `[0.7,)` — wanted/heat/jail awareness, witnesses, and guard challenge lines |
+| **Optional** | **MCA: Mob Compatibility** `0.3.4+` — excludes hostile raider/illager persons from village conversation |
 | **Optional** | **Townstead** `[0.7.5,0.9)` — the *Life here* topics, needs, schedules, trades, calendar and village spirit in conversation, reactions (with **Emotecraft**), gossip, and numbered choices in its RPG dialogue screen |
-| **Temporarily unavailable** | MCA: Quests and MCA: Reputation integrations — neither sibling has a 1.21.1 NeoForge release yet |
+| **Optional** | **Serene Seasons** — villagers track the real season when installed (calendar fallback otherwise) |
 
-> This is an **add-on** — MCA Reborn must be installed for it to do anything.
+> This is an **add-on** — MCA Reborn must be installed for it to do anything. Every optional mod above is a soft dependency: install any, all, or none of them.
 
-> **Not the same file as the 1.20.1 download.** This is
-> `mcaconversations-neoforge-2.0.0+1.21.1.jar` and will not load on Forge; the Forge 1.20.1 line
-> stays on `mcaconversations-1.2.1.jar`. Architectury is not required by either — MCA's 1.21.1
-> NeoForge build dropped it entirely.
+> **Not the same file as the 1.20.1 download.** Use the `-neoforge-...+1.21.1.jar` build for NeoForge 1.21.1 and the 1.20.1 build for Forge 1.20.1. Architectury is not required on either loader.
 
-> **Back up your world before upgrading from 1.20.1.** Conversations imports your remembered gifts
-> and chat-mode choice automatically on first load, and the three world data files keep their names
-> and contents. MCA 7.7.36 separately changes how it stores personalities and traits, and that part
-> is not ours to undo.
+> **Back up your world before upgrading from 1.20.1.** Conversations imports your remembered gifts and chat-mode choice automatically on first load, and world data files keep compatible names and contents (multi-dimension `1.8.6` stores automatically migrate pre-1.8.6 Overworld records).
 
 ---
 
 ## Optional: MCA: Quests integration
 
-If you also run **MCA: Quests**, villagers become quest-aware in conversation: they'll mention work
-that needs doing, react to quests you have active or ready to turn in, and the whole village hears
-about a finished quest as fresh gossip. Everything degrades cleanly if Quests isn't installed —
-*MCA: Conversations* works fully on its own.
-
-> On 1.21.1 this is dormant for now: MCA: Quests has no NeoForge release yet. The conversation
-> lines that ask about quests simply never fire, exactly as on an install without the mod.
+If you also run **MCA: Quests**, villagers become quest-aware in conversation: they'll mention work that needs doing, react to quests you have active or ready to turn in, and the whole village hears about a finished quest as fresh gossip. Everything degrades cleanly if Quests isn't installed — *MCA: Conversations* works fully on its own.
 
 ---
 

@@ -166,6 +166,11 @@ public final class Progress {
                 if (target != current) {
                     int applied = data.setArcStage(villager.getUUID(), player.getUUID(),
                             arc.arcId(), target, maxStage, now);
+                    if (applied > current) {
+                        // 1.8.3: the next authored stage is new to this player (attention follow-up).
+                        dev.otectus.mcaconversations.attention.AttentionService.arcAdvanced(villager, player,
+                                arc.arcId(), current);
+                    }
                     if (debug) {
                         McaConversations.LOGGER.info("[branch] arc {} {} {} -> {} (max {}) villager={} player={}",
                                 arc.arcId(), arc.op(), current, applied, maxStage,

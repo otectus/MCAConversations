@@ -58,4 +58,38 @@ class MixinTargetPluginTest {
         assertTrue(new MixinTargetPlugin().shouldApplyMixin("net.minecraft.client.gui.screens.ChatScreen",
                 "dev.otectus.mcaconversations.mixin.client.ChatScreenChoiceMixin"));
     }
+
+    @Test
+    @DisplayName("followShape ignores static and non-void followPlayer methods and accepts instance void signatures")
+    void followShapeChecksModifiersAndReturnType() {
+        byte[] staticOrNonVoidOnly = buildClassBytes(writer -> {
+            writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PUBLIC | org.objectweb.asm.Opcodes.ACC_STATIC,
+                    "followPlayer", "(Lnet/minecraft/world/entity/player/Player;)V", null, null).visitEnd();
+            writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PUBLIC,
+                    "followPlayer", "(Lnet/minecraft/world/entity/player/Player;)Z", null, null).visitEnd();
+        });
+        assertNull(MixinTargetPlugin.followShape(staticOrNonVoidOnly));
+
+        byte[] instanceVoidWithIgnoredStatic = buildClassBytes(writer -> {
+            writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PUBLIC | org.objectweb.asm.Opcodes.ACC_STATIC,
+                    "followPlayer", "(Lnet/minecraft/world/entity/player/Player;J)V", null, null).visitEnd();
+            writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PUBLIC,
+                    "followPlayer", "(Lnet/minecraft/world/entity/player/Player;)V", null, null).visitEnd();
+        });
+        assertEquals(MixinTargetPlugin.FollowShape.VILLAGER, MixinTargetPlugin.followShape(instanceVoidWithIgnoredStatic));
+
+        byte[] timedVoid = buildClassBytes(writer ->
+                writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PUBLIC,
+                        "followPlayer", "(Lnet/minecraft/world/entity/player/Player;J)V", null, null).visitEnd());
+        assertEquals(MixinTargetPlugin.FollowShape.VILLAGER_AND_TIME, MixinTargetPlugin.followShape(timedVoid));
+    }
+
+    private static byte[] buildClassBytes(java.util.function.Consumer<org.objectweb.asm.ClassWriter> body) {
+        org.objectweb.asm.ClassWriter writer = new org.objectweb.asm.ClassWriter(0);
+        writer.visit(org.objectweb.asm.Opcodes.V17, org.objectweb.asm.Opcodes.ACC_PUBLIC,
+                "example/FakeInteractTask", null, "java/lang/Object", null);
+        body.accept(writer);
+        writer.visitEnd();
+        return writer.toByteArray();
+    }
 }

@@ -58,6 +58,11 @@ public final class DialogueResourceIndex {
         this.problems = List.copyOf(problems);
     }
 
+    /** Test seam: constructs an in-memory dialogue index. */
+    public static DialogueResourceIndex forTests(Map<String, IndexedQuestion> questions) {
+        return new DialogueResourceIndex(questions, Set.of(), List.of());
+    }
+
     /** The index of a world with no dialogue resources at all. */
     public static DialogueResourceIndex empty() {
         return EMPTY;
@@ -206,6 +211,12 @@ public final class DialogueResourceIndex {
     public boolean declaresAnswer(String question, String answer) {
         IndexedQuestion indexed = questions.get(question);
         return indexed != null && indexed.answers().stream().anyMatch(a -> a.name().equals(answer));
+    }
+
+    /** True when the named question declares {@code "silent": true} (with answers and no page speech). */
+    public boolean isSilentQuestion(String question) {
+        IndexedQuestion indexed = questions.get(question);
+        return indexed != null && indexed.silent();
     }
 
     // --- Internals -----------------------------------------------------------------------------

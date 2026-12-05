@@ -924,9 +924,26 @@ public final class McaHandles {
         return isVillager(villager) && boolOf(H_IS_PANICKING, brain(villager));
     }
 
-    /** True while MCA's brain says the villager is grieving. */
+    /** MCA's grieve activity ({@code ActivitiesMCA.GRIEVE}, built from {@code MCA.locate("grieve")}). */
+    private static final String GRIEVE_ACTIVITY = "mca:grieve";
+
+    /**
+     * True while MCA's brain says the villager is grieving: its grieve activity is running, or, on an MCA
+     * that still has it, {@code VillagerBrain.shouldGrieve()} (removed in 7.8.0-beta.1).
+     */
     public static boolean isGrieving(Object villager) {
-        return isVillager(villager) && boolOf(H_SHOULD_GRIEVE, brain(villager));
+        if (!isVillager(villager) || !(villager instanceof net.minecraft.world.entity.LivingEntity living)) {
+            return false;
+        }
+        try {
+            if (living.getBrain().getActiveNonCoreActivity()
+                    .map(activity -> GRIEVE_ACTIVITY.equals(activity.getName())).orElse(false)) {
+                return true;
+            }
+        } catch (Throwable ignored) {
+            // An unreadable brain is not grief; fall through to MCA's own answer.
+        }
+        return boolOf(H_SHOULD_GRIEVE, brain(villager)); // an unbound member is a stub returning false
     }
 
     /** The assigned workplace block, if MCA has one for this villager. */
@@ -1216,6 +1233,8 @@ public final class McaHandles {
         private static final MethodHandle H_SET_LAST_KEY = C.handle(McaBinding.SPEECH_LAST_RESOLVED_KEY_SET);
         private static final MethodHandle H_TRANSLATIONS = C.handle(McaBinding.SPEECH_TRANSLATIONS);
         private static final MethodHandle H_APPLY_FALLBACK = C.handle(McaBinding.DIALOGUE_APPLY_FALLBACK);
+        private static final MethodHandle H_APPLY_FALLBACK_GATED = C.handle(McaBinding.DIALOGUE_APPLY_FALLBACK_GATED);
+        private static final MethodHandle H_EXPANDED_PERSONALITY = C.handle(McaBinding.CLIENT_EXPANDED_PERSONALITY);
         private static final MethodHandle H_MANAGER = C.handle(McaBinding.SPEECH_MANAGER_INSTANCE);
         private static final MethodHandle H_ON_CHAT_MESSAGE = C.handle(McaBinding.SPEECH_ON_CHAT_MESSAGE);
         private static final MethodHandle H_TTS_MODEL = C.handle(McaBinding.CONFIG_ONLINE_TTS_MODEL);
@@ -1239,7 +1258,8 @@ public final class McaHandles {
         /** True when the association can be read and written at all. */
         public static boolean available() {
             return C.has(McaBinding.SPEECH_COMMON_INSTANCE) && C.has(McaBinding.SPEECH_TRANSLATIONS)
-                    && C.has(McaBinding.SPEECH_LAST_RESOLVED_KEY_SET) && C.has(McaBinding.DIALOGUE_APPLY_FALLBACK);
+                    && C.has(McaBinding.SPEECH_LAST_RESOLVED_KEY_SET)
+                    && (C.has(McaBinding.DIALOGUE_APPLY_FALLBACK) || C.has(McaBinding.DIALOGUE_APPLY_FALLBACK_GATED));
         }
 
         private static Object common() {
@@ -1278,12 +1298,27 @@ public final class McaHandles {
                     ? (Map<Object, String>) map : null;
         }
 
-        /** {@code DialogueType.applyFallback(key)}: the variant this client resolves the key to. */
+        /**
+         * {@code DialogueType.applyFallback(key)}: the variant this client resolves the key to. MCA 7.8.0-beta.1
+         * added a gate, {@code applyFallback(key, MCAClient::useExpandedPersonalityTranslations)}; this passes
+         * MCA's own gate so the key resolved here is the one MCA's language hook resolved (1.8.4).
+         */
         public static String applyFallback(String key) {
             try {
-                return H_APPLY_FALLBACK.invoke(key) instanceof String resolved ? resolved : null;
+                Object resolved = C.has(McaBinding.DIALOGUE_APPLY_FALLBACK_GATED)
+                        ? H_APPLY_FALLBACK_GATED.invoke(key, (java.util.function.BooleanSupplier) Speech::expandedPersonality)
+                        : H_APPLY_FALLBACK.invoke(key);
+                return resolved instanceof String text ? text : null;
             } catch (Throwable t) {
                 return null;
+            }
+        }
+
+        private static boolean expandedPersonality() {
+            try {
+                return (boolean) H_EXPANDED_PERSONALITY.invoke();
+            } catch (Throwable t) {
+                return false;
             }
         }
 

@@ -36,16 +36,19 @@ public final class GossipLog {
         if (event == null || maxPerVillage <= 0) {
             return false;
         }
+        String origin = event.attribute(GossipEvent.ATTR_ORIGIN).orElse("");
         boolean duplicate = events.stream().anyMatch(e ->
-                e.type() == event.type()
+                (!origin.isEmpty() && origin.equals(e.attribute(GossipEvent.ATTR_ORIGIN).orElse("")))
+                        || (e.type() == event.type()
                         && e.villageId() == event.villageId()
-                        && sameSubjects(e, event));
+                        && e.sameDimension(event.dimension())
+                        && sameSubjects(e, event)));
         if (duplicate) {
             return false;
         }
         events.add(event);
         List<GossipEvent> village = events.stream()
-                .filter(e -> e.villageId() == event.villageId())
+                .filter(e -> e.villageId() == event.villageId() && e.sameDimension(event.dimension()))
                 .sorted(Comparator.comparingLong(GossipEvent::created))
                 .toList();
         for (int i = 0; i < village.size() - maxPerVillage; i++) {
@@ -81,8 +84,17 @@ public final class GossipLog {
      */
     public Optional<GossipEvent> query(int villageId, Set<GossipEventType> types, long now, long maxAgeTicks,
                                        UUID tellerUuid, Predicate<GossipEvent> alreadyTold) {
+        return query(villageId, "", types, now, maxAgeTicks, tellerUuid, alreadyTold);
+    }
+
+    /**
+     * As above, in one dimension's village: an event recorded in another dimension's village of the
+     * same id is never told here. Events recorded before dimensions were kept match any dimension.
+     */
+    public Optional<GossipEvent> query(int villageId, String dimension, Set<GossipEventType> types, long now,
+                                       long maxAgeTicks, UUID tellerUuid, Predicate<GossipEvent> alreadyTold) {
         return events.stream()
-                .filter(e -> e.villageId() == villageId)
+                .filter(e -> e.villageId() == villageId && e.sameDimension(dimension))
                 .filter(e -> types.isEmpty() || types.contains(e.type()))
                 .filter(e -> e.created() <= now && now - e.created() <= maxAgeTicks)
                 .filter(e -> !e.involves(tellerUuid))
@@ -93,6 +105,25 @@ public final class GossipLog {
 
     public void clear() {
         events.clear();
+    }
+
+    /**
+     * Removes all events of {@code type} whose subjects include {@code subjectId}. Used when a
+     * villager who was presumed dead turns out to be alive again (e.g. revived via a corpse mod).
+     */
+    public int removeTypeForSubject(UUID subjectId, GossipEventType type) {
+        if (subjectId == null || type == null) {
+            return 0;
+        }
+        int before = events.size();
+        events.removeIf(e -> e.type() == type && e.involves(subjectId));
+        return before - events.size();
+    }
+
+    /** True when an event from this origin is already recorded. */
+    public boolean hasOrigin(String origin) {
+        return origin != null && !origin.isEmpty() && events.stream()
+                .anyMatch(e -> origin.equals(e.attribute(GossipEvent.ATTR_ORIGIN).orElse("")));
     }
 
     /** Restores from persisted order (used by SavedData load). */

@@ -110,8 +110,16 @@ public final class UtteranceStamp {
             boolean silent = dev.otectus.mcaconversations.compat.mca.McaHandles.isSilentQuestion(message);
             Component tagged = managedRetag(player.getUUID(),
                     dev.otectus.mcaconversations.compat.mca.McaHandles.questionText(message), silent);
-            return tagged != null
+            boolean sent = tagged != null
                     && dev.otectus.mcaconversations.compat.mca.McaHandles.sendDialogueLine(player, tagged, silent);
+            if (sent && !silent) {
+                // MCA's own line in a managed graphical discussion: delivered now, by the discussion's villager.
+                ConversationPresence.ofPlayer(player.getUUID())
+                        .map(handle -> player.serverLevel().getEntity(handle.villagerId()))
+                        .ifPresent(villager -> DeliveryReceipts.guiDelivered(villager, player, tagged,
+                                DeliveryIntent.NONE));
+            }
+            return sent;
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("could not re-send MCA's line with its utterance tag", t);
             return false;
@@ -164,9 +172,14 @@ public final class UtteranceStamp {
         }
     }
 
-    /** Test seam and server-stop path. */
-    public static void resetForTesting() {
+    /** Drops every remembered ambient utterance sequence/nonce (server stop and tests). */
+    public static void reset() {
         AMBIENT_SEQ.clear();
         AMBIENT_NONCE.clear();
+    }
+
+    /** Test seam and server-stop path. */
+    public static void resetForTesting() {
+        reset();
     }
 }

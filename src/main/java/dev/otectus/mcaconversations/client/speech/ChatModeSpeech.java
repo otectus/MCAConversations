@@ -46,6 +46,9 @@ public final class ChatModeSpeech {
             long tick = clientTick();
             ClientUtteranceLedger ledger = ClientUtteranceLedger.get();
             ledger.record(id, carrier, ClientUtteranceLedger.Surface.CHAT, tick);
+            // The optional spoken-line bubble reads the same located line, once per identity; it never
+            // speaks and never narrates, so speech below stays the one reading of this line.
+            dev.otectus.mcaconversations.client.ClientPresentation.spokenLine(id, carrier);
             if (!McaConversationsConfig.chatModeSpeech() || !speakable(id) || townsteadScreenOpen()) {
                 return;
             }

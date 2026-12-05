@@ -20,6 +20,10 @@ import java.util.UUID;
  *   3 * interval / 4           history prune (a new pass only when the in-game day changed)
  *   7 (court interval)         court news poll
  *   every tick, by player      greeting scan and Townstead dialogue sweep: one player in forty per tick
+ *   every tick, by player      attention refresh (1.8.3): one player in forty per tick, twenty slots
+ *                              away from the greeting scan; at most sixteen villager pairs evaluated
+ *                              per tick from a fair queue (AttentionService)
+ *   every tick                 expression joins, queued gestures and expiries (ExpressionDirector)
  * </pre>
  *
  * <p>Pure arithmetic, so the table is a unit test rather than a profiler session.

@@ -1,9 +1,9 @@
-> **Current release: 1.7.1.** See [the current parity report](docs/PARITY-1.7.1.md).
-> The older release inventory below is retained as historical port documentation.
+> **Current release: 1.8.6.** Verified against Forge `1.8.6` via [parity-1.8.6-adaptations.json](tools/parity/parity-1.8.6-adaptations.json) and [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+> The older 1.6.0 port record below is retained as historical port documentation.
 
 # PORT_STATUS.md — 1.21.1 NeoForge parity port
 
-> Historical 1.6.0 port record. For changes since, see the top entry of [CHANGELOG.md](CHANGELOG.md); for stabilization validation and remaining gameplay checks, see [the stabilization report](docs/STABILIZATION-2026-09.md).
+> Historical 1.6.0 port record. For changes since, see the top entry of [CHANGELOG.md](CHANGELOG.md) and [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 Resume-from-here file. If you are a fresh session: read this, then `PARITY.md`, then the approved plan
 if one exists. SOURCE `C:\Projects\MCAConversations` @ SOURCE HEAD `7d5dc29` plus its uncommitted 1.6.0 working tree (2026-09-05) is read-only truth. TARGET was cut from SOURCE
@@ -15,7 +15,7 @@ if one exists. SOURCE `C:\Projects\MCAConversations` @ SOURCE HEAD `7d5dc29` plu
 
 F4 landed: the three hand-registered `Test` tasks (`townsteadProbeTest`, `verifyGeneratedConversationContent`, `verifyVoiceOverlays`) now inherit the ModDevGradle `test` task's fork options (working dir `build/minecraft-junit`, JVM args, arg-file providers, system properties) via `ext.inheritUnitTestWiring` and depend on the plugin's prepare tasks, because NeoForge's JUnit launcher on the test classpath needs `mainargs.txt`. Results: `townsteadProbeTest` = TownsteadBindingProbeTest 5 + TownsteadUiMixinProbeTest 1, all pass with both the 1.21.1 and 1.20.1 jars supplied (`Townstead bound; MCA root = net.conczin.mca`); `verifyGeneratedConversationContent` (ContentCompilerTest 1) and `verifyVoiceOverlays` (VoiceFamilyCompilerTest 5) pass.
 
-**To resume** (next session): read this file's history section, `PARITY.md`, and the two `docs/` files; build with `./gradlew build`; run the Townstead probe with `-PtownsteadModernJar=<path to townstead-0.7.6+1.21.1.jar>`; then walk `docs/ACCEPTANCE-1.21.1.md` in-game before tagging a release. No open code items remain.
+**To resume** (next session): read this file's history section, `PARITY.md`, and `docs/COMPATIBILITY.md`; build with `./gradlew build`; run the Townstead probe with `-PtownsteadModernJar=<path to townstead-0.7.6+1.21.1.jar>`. No open code items remain.
 
 ### History of completed runs
 

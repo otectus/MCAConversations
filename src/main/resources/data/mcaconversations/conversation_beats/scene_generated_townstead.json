@@ -1802,6 +1802,150 @@
       },
       "min_variants": 2
     },
+    "community.our_ways.open": {
+      "topic": "community",
+      "say": "conversations.scene.community.our_ways",
+      "response_question": "conversations.scene.community.our_ways.respond",
+      "npc_act": "report",
+      "subject": "community.culture",
+      "polarity": "positive",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:community"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "encouragement",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "community.our_ways.open.agreed": {
+      "topic": "community",
+      "say": "conversations.scene.community.our_ways.agreed",
+      "response_question": "conversations.scene.community.followup",
+      "npc_act": "accept",
+      "subject": "community.culture",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:community"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "community.our_ways.open.explained": {
+      "topic": "community",
+      "say": "conversations.scene.community.our_ways.explained",
+      "response_question": "conversations.scene.community.followup",
+      "npc_act": "explain",
+      "subject": "community.culture",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:community"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
     "community.scene.leaving": {
       "topic": "community",
       "say": "conversations.scene.community.leaving",
@@ -1813,6 +1957,438 @@
       "allowed_stances": [
         "exit"
       ]
+    },
+    "community.things_heard.open": {
+      "topic": "community",
+      "say": "conversations.scene.community.things_heard",
+      "response_question": "conversations.scene.community.things_heard.respond",
+      "npc_act": "report",
+      "subject": "community.hearsay",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:community"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "social_report",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "community.things_heard.open.agreed": {
+      "topic": "community",
+      "say": "conversations.scene.community.things_heard.agreed",
+      "response_question": "conversations.scene.community.followup",
+      "npc_act": "accept",
+      "subject": "community.hearsay",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:community"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "community.things_heard.open.explained": {
+      "topic": "community",
+      "say": "conversations.scene.community.things_heard.explained",
+      "response_question": "conversations.scene.community.followup",
+      "npc_act": "explain",
+      "subject": "community.hearsay",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:community"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "community.those_who_lead_doubted.open": {
+      "topic": "community",
+      "say": "conversations.scene.community.those_who_lead_doubted",
+      "response_question": "conversations.scene.community.those_who_lead_doubted.respond",
+      "npc_act": "report",
+      "subject": "community.leadership_doubted",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:community"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "restraint",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "social_report",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "community.those_who_lead_doubted.open.agreed": {
+      "topic": "community",
+      "say": "conversations.scene.community.those_who_lead_doubted.agreed",
+      "response_question": "conversations.scene.community.followup",
+      "npc_act": "accept",
+      "subject": "community.leadership_doubted",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:community"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "community.those_who_lead_doubted.open.explained": {
+      "topic": "community",
+      "say": "conversations.scene.community.those_who_lead_doubted.explained",
+      "response_question": "conversations.scene.community.followup",
+      "npc_act": "explain",
+      "subject": "community.leadership_doubted",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:community"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "community.those_who_lead_trusted.open": {
+      "topic": "community",
+      "say": "conversations.scene.community.those_who_lead_trusted",
+      "response_question": "conversations.scene.community.those_who_lead_trusted.respond",
+      "npc_act": "report",
+      "subject": "community.leadership_trusted",
+      "polarity": "positive",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:community"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "encouragement",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "social_report",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "community.those_who_lead_trusted.open.agreed": {
+      "topic": "community",
+      "say": "conversations.scene.community.those_who_lead_trusted.agreed",
+      "response_question": "conversations.scene.community.followup",
+      "npc_act": "accept",
+      "subject": "community.leadership_trusted",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:community"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "community.those_who_lead_trusted.open.explained": {
+      "topic": "community",
+      "say": "conversations.scene.community.those_who_lead_trusted.explained",
+      "response_question": "conversations.scene.community.followup",
+      "npc_act": "explain",
+      "subject": "community.leadership_trusted",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:community"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
     },
     "community.what_they_call_us.open": {
       "topic": "community",
@@ -1920,6 +2496,150 @@
       "openness": "permits_followup",
       "facts": [
         "topic:community"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "daily_rhythm.among_friends.open": {
+      "topic": "daily_rhythm",
+      "say": "conversations.scene.daily_rhythm.among_friends",
+      "response_question": "conversations.scene.daily_rhythm.among_friends.respond",
+      "npc_act": "report",
+      "subject": "daily_rhythm.hangout_present",
+      "polarity": "positive",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:daily_rhythm"
+      ],
+      "allowed_stances": [
+        "encouragement",
+        "restraint",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "daily_rhythm.among_friends.open.thanked": {
+      "topic": "daily_rhythm",
+      "say": "conversations.scene.daily_rhythm.among_friends.thanked",
+      "response_question": "conversations.scene.daily_rhythm.followup",
+      "npc_act": "accept",
+      "subject": "daily_rhythm.hangout_present",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:daily_rhythm"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "daily_rhythm.among_friends.open.warmed": {
+      "topic": "daily_rhythm",
+      "say": "conversations.scene.daily_rhythm.among_friends.warmed",
+      "response_question": "conversations.scene.daily_rhythm.followup",
+      "npc_act": "accept",
+      "subject": "daily_rhythm.hangout_present",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:daily_rhythm"
       ],
       "allowed_stances": [
         "curiosity",
@@ -2360,6 +3080,150 @@
       "response_question": "conversations.scene.daily_rhythm.followup",
       "npc_act": "accept",
       "subject": "daily_rhythm.on_shift",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:daily_rhythm"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "daily_rhythm.on_the_way_out.open": {
+      "topic": "daily_rhythm",
+      "say": "conversations.scene.daily_rhythm.on_the_way_out",
+      "response_question": "conversations.scene.daily_rhythm.on_the_way_out.respond",
+      "npc_act": "report",
+      "subject": "daily_rhythm.hangout_traveling",
+      "polarity": "positive",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:daily_rhythm"
+      ],
+      "allowed_stances": [
+        "restraint",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "daily_rhythm.on_the_way_out.open.explained": {
+      "topic": "daily_rhythm",
+      "say": "conversations.scene.daily_rhythm.on_the_way_out.explained",
+      "response_question": "conversations.scene.daily_rhythm.followup",
+      "npc_act": "explain",
+      "subject": "daily_rhythm.hangout_traveling",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:daily_rhythm"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "daily_rhythm.on_the_way_out.open.thanked": {
+      "topic": "daily_rhythm",
+      "say": "conversations.scene.daily_rhythm.on_the_way_out.thanked",
+      "response_question": "conversations.scene.daily_rhythm.followup",
+      "npc_act": "accept",
+      "subject": "daily_rhythm.hangout_traveling",
       "polarity": "positive",
       "openness": "permits_followup",
       "facts": [
@@ -3749,6 +4613,150 @@
       },
       "min_variants": 2
     },
+    "mastery.orders_on_hold.open": {
+      "topic": "mastery",
+      "say": "conversations.scene.mastery.orders_on_hold",
+      "response_question": "conversations.scene.mastery.orders_on_hold.respond",
+      "npc_act": "report",
+      "subject": "mastery.order_paused",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:mastery"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "encouragement",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "mastery.orders_on_hold.open.agreed": {
+      "topic": "mastery",
+      "say": "conversations.scene.mastery.orders_on_hold.agreed",
+      "response_question": "conversations.scene.mastery.followup",
+      "npc_act": "accept",
+      "subject": "mastery.order_paused",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:mastery"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "mastery.orders_on_hold.open.explained": {
+      "topic": "mastery",
+      "say": "conversations.scene.mastery.orders_on_hold.explained",
+      "response_question": "conversations.scene.mastery.followup",
+      "npc_act": "explain",
+      "subject": "mastery.order_paused",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:mastery"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
     "mastery.recognised.open": {
       "topic": "mastery",
       "say": "conversations.scene.mastery.recognised",
@@ -3850,6 +4858,7 @@
       "say": "conversations.scene.mastery.recognised.thanked",
       "response_question": "conversations.scene.mastery.followup",
       "npc_act": "accept",
+      "expression": "grateful",
       "subject": "mastery.rank",
       "polarity": "positive",
       "openness": "permits_followup",
@@ -4007,6 +5016,582 @@
       "response_question": "conversations.scene.mastery.followup",
       "npc_act": "accept",
       "subject": "mastery.learning",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:mastery"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "mastery.top_of_the_trade.open": {
+      "topic": "mastery",
+      "say": "conversations.scene.mastery.top_of_the_trade",
+      "response_question": "conversations.scene.mastery.top_of_the_trade.respond",
+      "npc_act": "report",
+      "subject": "mastery.mastered",
+      "polarity": "positive",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:mastery"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "encouragement",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "mastery.top_of_the_trade.open.explained": {
+      "topic": "mastery",
+      "say": "conversations.scene.mastery.top_of_the_trade.explained",
+      "response_question": "conversations.scene.mastery.followup",
+      "npc_act": "explain",
+      "subject": "mastery.mastered",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:mastery"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "mastery.top_of_the_trade.open.thanked": {
+      "topic": "mastery",
+      "say": "conversations.scene.mastery.top_of_the_trade.thanked",
+      "response_question": "conversations.scene.mastery.followup",
+      "npc_act": "accept",
+      "subject": "mastery.mastered",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:mastery"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "mastery.training_going.open": {
+      "topic": "mastery",
+      "say": "conversations.scene.mastery.training_going",
+      "response_question": "conversations.scene.mastery.training_going.respond",
+      "npc_act": "report",
+      "subject": "mastery.training",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:mastery"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "encouragement",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "mastery.training_going.open.explained": {
+      "topic": "mastery",
+      "say": "conversations.scene.mastery.training_going.explained",
+      "response_question": "conversations.scene.mastery.followup",
+      "npc_act": "explain",
+      "subject": "mastery.training",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:mastery"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "mastery.training_going.open.thanked": {
+      "topic": "mastery",
+      "say": "conversations.scene.mastery.training_going.thanked",
+      "response_question": "conversations.scene.mastery.followup",
+      "npc_act": "accept",
+      "subject": "mastery.training",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:mastery"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "mastery.whats_on_the_board.open": {
+      "topic": "mastery",
+      "say": "conversations.scene.mastery.whats_on_the_board",
+      "response_question": "conversations.scene.mastery.whats_on_the_board.respond",
+      "npc_act": "report",
+      "subject": "mastery.current_order",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:mastery"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "restraint",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "mastery.whats_on_the_board.open.explained": {
+      "topic": "mastery",
+      "say": "conversations.scene.mastery.whats_on_the_board.explained",
+      "response_question": "conversations.scene.mastery.followup",
+      "npc_act": "explain",
+      "subject": "mastery.current_order",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:mastery"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "mastery.whats_on_the_board.open.thanked": {
+      "topic": "mastery",
+      "say": "conversations.scene.mastery.whats_on_the_board.thanked",
+      "response_question": "conversations.scene.mastery.followup",
+      "npc_act": "accept",
+      "subject": "mastery.current_order",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:mastery"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "mastery.work_without_ranks.open": {
+      "topic": "mastery",
+      "say": "conversations.scene.mastery.work_without_ranks",
+      "response_question": "conversations.scene.mastery.work_without_ranks.respond",
+      "npc_act": "report",
+      "subject": "mastery.untracked",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:mastery"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "encouragement",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "mastery.work_without_ranks.open.explained": {
+      "topic": "mastery",
+      "say": "conversations.scene.mastery.work_without_ranks.explained",
+      "response_question": "conversations.scene.mastery.followup",
+      "npc_act": "explain",
+      "subject": "mastery.untracked",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:mastery"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "mastery.work_without_ranks.open.thanked": {
+      "topic": "mastery",
+      "say": "conversations.scene.mastery.work_without_ranks.thanked",
+      "response_question": "conversations.scene.mastery.followup",
+      "npc_act": "accept",
+      "subject": "mastery.untracked",
       "polarity": "positive",
       "openness": "permits_followup",
       "facts": [
@@ -4661,6 +6246,294 @@
       "openness": "permits_followup",
       "facts": [
         "topic:season"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "wellbeing.feeling_the_cold.open": {
+      "topic": "wellbeing",
+      "say": "conversations.scene.wellbeing.feeling_the_cold",
+      "response_question": "conversations.scene.wellbeing.feeling_the_cold.respond",
+      "npc_act": "complain",
+      "subject": "wellbeing.cold",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:wellbeing"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "curiosity",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "wellbeing.feeling_the_cold.open.agreed": {
+      "topic": "wellbeing",
+      "say": "conversations.scene.wellbeing.feeling_the_cold.agreed",
+      "response_question": "conversations.scene.wellbeing.followup",
+      "npc_act": "accept",
+      "subject": "wellbeing.cold",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:wellbeing"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "wellbeing.feeling_the_cold.open.thanked": {
+      "topic": "wellbeing",
+      "say": "conversations.scene.wellbeing.feeling_the_cold.thanked",
+      "response_question": "conversations.scene.wellbeing.followup",
+      "npc_act": "accept",
+      "subject": "wellbeing.cold",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:wellbeing"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "wellbeing.feeling_the_heat.open": {
+      "topic": "wellbeing",
+      "say": "conversations.scene.wellbeing.feeling_the_heat",
+      "response_question": "conversations.scene.wellbeing.feeling_the_heat.respond",
+      "npc_act": "complain",
+      "subject": "wellbeing.heat",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:wellbeing"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "curiosity",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "wellbeing.feeling_the_heat.open.agreed": {
+      "topic": "wellbeing",
+      "say": "conversations.scene.wellbeing.feeling_the_heat.agreed",
+      "response_question": "conversations.scene.wellbeing.followup",
+      "npc_act": "accept",
+      "subject": "wellbeing.heat",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:wellbeing"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "wellbeing.feeling_the_heat.open.thanked": {
+      "topic": "wellbeing",
+      "say": "conversations.scene.wellbeing.feeling_the_heat.thanked",
+      "response_question": "conversations.scene.wellbeing.followup",
+      "npc_act": "accept",
+      "subject": "wellbeing.heat",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:wellbeing"
       ],
       "allowed_stances": [
         "curiosity",
@@ -5545,6 +7418,142 @@
         "acknowledge"
       ]
     },
+    "conversations.scene.community.our_ways.respond/ask_custom": {
+      "stance": "curiosity",
+      "responds_to": [
+        "community.our_ways.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.community.our_ways.respond/keep_customs": {
+      "stance": "encouragement",
+      "responds_to": [
+        "community.our_ways.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.community.our_ways.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "community.our_ways.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.community.things_heard.respond/ask_worth_repeating": {
+      "stance": "curiosity",
+      "responds_to": [
+        "community.things_heard.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.community.things_heard.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "community.things_heard.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.community.things_heard.respond/rumours_are_cheap": {
+      "stance": "candor",
+      "responds_to": [
+        "community.things_heard.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.community.those_who_lead_doubted.respond/ask_objection": {
+      "stance": "curiosity",
+      "responds_to": [
+        "community.those_who_lead_doubted.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.community.those_who_lead_doubted.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "community.those_who_lead_doubted.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.community.those_who_lead_doubted.respond/stay_out_politics": {
+      "stance": "restraint",
+      "responds_to": [
+        "community.those_who_lead_doubted.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.community.those_who_lead_trusted.respond/ask_what_works": {
+      "stance": "curiosity",
+      "responds_to": [
+        "community.those_who_lead_trusted.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.community.those_who_lead_trusted.respond/good_to_hear_leadership": {
+      "stance": "encouragement",
+      "responds_to": [
+        "community.those_who_lead_trusted.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.community.those_who_lead_trusted.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "community.those_who_lead_trusted.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
     "conversations.scene.community.what_they_call_us.respond/it_suits_the_place": {
       "stance": "encouragement",
       "responds_to": [
@@ -5574,6 +7583,40 @@
       "tone": "plain",
       "outcomes": [
         "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.daily_rhythm.among_friends.respond/earned_rest": {
+      "stance": "encouragement",
+      "responds_to": [
+        "daily_rhythm.among_friends.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.daily_rhythm.among_friends.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "daily_rhythm.among_friends.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.daily_rhythm.among_friends.respond/leave_to_friends": {
+      "stance": "restraint",
+      "responds_to": [
+        "daily_rhythm.among_friends.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
       ],
       "answers_obligation": [
         "clarify"
@@ -5654,6 +7697,40 @@
       "answers_obligation": [
         "clarify"
       ]
+    },
+    "conversations.scene.daily_rhythm.on_the_way_out.respond/ask_who_meeting": {
+      "stance": "curiosity",
+      "responds_to": [
+        "daily_rhythm.on_the_way_out.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.daily_rhythm.on_the_way_out.respond/enjoy_it": {
+      "stance": "restraint",
+      "responds_to": [
+        "daily_rhythm.on_the_way_out.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.daily_rhythm.on_the_way_out.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "daily_rhythm.on_the_way_out.open"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.day.a_long_shift.respond/ask_whats_left": {
       "stance": "curiosity",
@@ -5789,6 +7866,40 @@
       "tone": "plain",
       "exit": true
     },
+    "conversations.scene.mastery.orders_on_hold.respond/ask_why_stopped": {
+      "stance": "curiosity",
+      "responds_to": [
+        "mastery.orders_on_hold.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.mastery.orders_on_hold.respond/enjoy_the_lull": {
+      "stance": "encouragement",
+      "responds_to": [
+        "mastery.orders_on_hold.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.mastery.orders_on_hold.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "mastery.orders_on_hold.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
     "conversations.scene.mastery.recognised.respond/ask_whats_next": {
       "stance": "curiosity",
       "responds_to": [
@@ -5855,6 +7966,142 @@
       ],
       "answers_obligation": [
         "clarify"
+      ]
+    },
+    "conversations.scene.mastery.top_of_the_trade.respond/admire_mastery": {
+      "stance": "encouragement",
+      "responds_to": [
+        "mastery.top_of_the_trade.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.mastery.top_of_the_trade.respond/ask_apprentices": {
+      "stance": "curiosity",
+      "responds_to": [
+        "mastery.top_of_the_trade.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.mastery.top_of_the_trade.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "mastery.top_of_the_trade.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.mastery.training_going.respond/ask_hardest": {
+      "stance": "curiosity",
+      "responds_to": [
+        "mastery.training_going.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.mastery.training_going.respond/encourage_training": {
+      "stance": "encouragement",
+      "responds_to": [
+        "mastery.training_going.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.mastery.training_going.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "mastery.training_going.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.mastery.whats_on_the_board.respond/ask_who_for": {
+      "stance": "curiosity",
+      "responds_to": [
+        "mastery.whats_on_the_board.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.mastery.whats_on_the_board.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "mastery.whats_on_the_board.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.mastery.whats_on_the_board.respond/let_them_work": {
+      "stance": "restraint",
+      "responds_to": [
+        "mastery.whats_on_the_board.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.mastery.work_without_ranks.respond/ask_doing_well": {
+      "stance": "curiosity",
+      "responds_to": [
+        "mastery.work_without_ranks.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.mastery.work_without_ranks.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "mastery.work_without_ranks.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.mastery.work_without_ranks.respond/respect_the_work": {
+      "stance": "encouragement",
+      "responds_to": [
+        "mastery.work_without_ranks.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
       ]
     },
     "conversations.scene.roots.a_long_line.respond/ask_names": {
@@ -5940,6 +8187,74 @@
       ],
       "tone": "plain",
       "exit": true
+    },
+    "conversations.scene.wellbeing.feeling_the_cold.respond/ask_after_cold": {
+      "stance": "empathy",
+      "responds_to": [
+        "wellbeing.feeling_the_cold.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.wellbeing.feeling_the_cold.respond/keep_moving": {
+      "stance": "practical_help",
+      "responds_to": [
+        "wellbeing.feeling_the_cold.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.wellbeing.feeling_the_cold.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "wellbeing.feeling_the_cold.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.wellbeing.feeling_the_heat.respond/ask_after_heat": {
+      "stance": "empathy",
+      "responds_to": [
+        "wellbeing.feeling_the_heat.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.wellbeing.feeling_the_heat.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "wellbeing.feeling_the_heat.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.wellbeing.feeling_the_heat.respond/take_it_slow": {
+      "stance": "practical_help",
+      "responds_to": [
+        "wellbeing.feeling_the_heat.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
     },
     "conversations.scene.wellbeing.followup/leave": {
       "stance": "exit",

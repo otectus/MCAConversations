@@ -1,0 +1,58 @@
+{
+  "answers": [
+    {
+      "name": "call_in_favour",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "realm_court.favour_ready.open.favour_called"
+            },
+            "conversations_realm": "redeem_favor:grievance",
+            "next": "conversations.scene.realm_court.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.realm_court.favour_ready.favour_called"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "keep_favour",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "realm_court.favour_ready.open.favour_kept"
+            },
+            "next": "conversations.scene.realm_court.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.realm_court.favour_ready.favour_kept"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.scene.realm_court.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "answers": [
+    {
+      "name": "petition_relief",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "realm_court.petition_ready.open.relief_filed"
+            },
+            "conversations_realm": "petition:relief",
+            "next": "conversations.scene.realm_court.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.realm_court.petition_ready.relief_filed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "petition_lower_tax",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "realm_court.petition_ready.open.tax_filed"
+            },
+            "conversations_realm": "petition:lower_tax",
+            "next": "conversations.scene.realm_court.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.realm_court.petition_ready.tax_filed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.scene.realm_court.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

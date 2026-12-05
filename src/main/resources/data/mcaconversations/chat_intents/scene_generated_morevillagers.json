@@ -14,18 +14,23 @@
       "keywords": {
         "easier": 1.8,
         "helps": 1.8,
+        "anything": 1.8,
+        "makes": 0.8,
+        "less": 0.8,
+        "awkward": 0.8,
         "make": 0.8,
         "actually": 0.8
       },
       "requiresAny": [
         "easier",
-        "helps"
+        "helps",
+        "anything"
       ],
       "phrases": [
-        "what would make it easier",
+        "anything that makes it less awkward",
         "what would make it easier",
         "what actually helps with that",
-        "o que tornaria isso mais facil"
+        "o que ajudaria nisso ai"
       ],
       "category": "topics"
     },
@@ -37,8 +42,9 @@
         "discomfort": 1.8,
         "awkwardness": 1.8,
         "job": 1.8,
+        "nerves": 1.8,
+        "manage": 0.8,
         "their": 0.8,
-        "shouldnt": 0.8,
         "should": 0.8,
         "managing": 0.8,
         "falls": 0.8
@@ -46,13 +52,14 @@
       "requiresAny": [
         "discomfort",
         "awkwardness",
-        "job"
+        "job",
+        "nerves"
       ],
       "phrases": [
-        "their discomfort shouldnt be your job",
+        "not your job to manage their nerves",
         "their discomfort should not be your job",
         "managing their awkwardness falls on you",
-        "o desconforto deles nao e servico seu"
+        "voce nao tem que segurar a barra deles"
       ],
       "category": "topics"
     },
@@ -64,9 +71,11 @@
         "arguing": 1.8,
         "prices": 1.8,
         "haggling": 1.8,
+        "means": 0.8,
+        "theyre": 0.8,
+        "comfortable": 0.8,
         "good": 0.8,
         "sign": 0.8,
-        "means": 0.8,
         "belong": 0.8
       },
       "requiresAny": [
@@ -75,10 +84,10 @@
         "haggling"
       ],
       "phrases": [
-        "arguing about prices is a good sign",
+        "haggling with you means theyre comfortable",
         "arguing about prices is a good sign",
         "haggling with you means you belong",
-        "discutir preco e bom sinal"
+        "se tao pechinchando e bom sinal"
       ],
       "category": "topics"
     },
@@ -90,7 +99,8 @@
         "hardest": 1.8,
         "far": 1.8,
         "whats": 0.8,
-        "part": 0.8,
+        "toughest": 0.8,
+        "those": 0.8,
         "places": 0.8
       },
       "requiresAny": [
@@ -98,7 +108,7 @@
         "far"
       ],
       "phrases": [
-        "whats the hardest part of the far places",
+        "whats toughest about those far places",
         "what is the hardest part of the far places",
         "hardest thing about travelling that far"
       ],
@@ -112,19 +122,22 @@
         "fetch": 1.8,
         "journey": 1.8,
         "collect": 1.8,
+        "why": 1.8,
+        "haul": 0.8,
         "yourself": 0.8,
         "make": 0.8
       },
       "requiresAny": [
         "fetch",
         "journey",
-        "collect"
+        "collect",
+        "why"
       ],
       "phrases": [
-        "go and fetch it yourself",
+        "why not go haul it yourself",
         "go and fetch it yourself",
         "make the journey and collect it",
-        "va buscar voce mesma"
+        "por que nao vai buscar voce mesma"
       ],
       "category": "topics"
     },
@@ -136,6 +149,9 @@
         "buys": 1.8,
         "market": 1.8,
         "who": 0.8,
+        "even": 0.8,
+        "stuff": 0.8,
+        "like": 0.8,
         "sort": 0.8,
         "thing": 0.8
       },
@@ -144,10 +160,10 @@
         "market"
       ],
       "phrases": [
-        "who buys that sort of thing",
+        "who even buys stuff like that",
         "who buys that sort of thing",
         "what is the market for it",
-        "quem compra esse tipo de coisa"
+        "quem e que compra uma coisa dessas"
       ],
       "category": "topics"
     },
@@ -158,7 +174,9 @@
       "keywords": {
         "pearls": 1.8,
         "pearl": 1.8,
-        "ill": 0.8,
+        "track": 0.8,
+        "down": 0.8,
+        "some": 0.8,
         "bring": 0.8,
         "let": 0.8
       },
@@ -167,10 +185,10 @@
         "pearl"
       ],
       "phrases": [
-        "ill bring you pearls",
+        "i can track down some pearls for you",
         "i can bring you pearls",
         "let me fetch pearls for that",
-        "vou te trazer perolas"
+        "posso te trazer umas perolas"
       ],
       "category": "topics"
     },
@@ -181,19 +199,23 @@
       "keywords": {
         "walk": 1.8,
         "journey": 1.8,
+        "treat": 1.8,
+        "howd": 0.8,
+        "road": 0.8,
         "like": 0.8,
         "out": 0.8,
         "back": 0.8
       },
       "requiresAny": [
         "walk",
-        "journey"
+        "journey",
+        "treat"
       ],
       "phrases": [
-        "what was the walk like",
+        "howd the road treat you",
         "what was the walk like",
         "how was the journey out and back",
-        "como foi a caminhada"
+        "como foi a viagem a pe"
       ],
       "category": "topics"
     },
@@ -205,19 +227,23 @@
         "get": 1.8,
         "give": 1.8,
         "hour": 1.8,
+        "whats": 1.8,
+        "draw": 0.8,
+        "out": 0.8,
         "from": 0.8,
         "does": 0.8
       },
       "requiresAny": [
         "get",
         "give",
-        "hour"
+        "hour",
+        "whats"
       ],
       "phrases": [
-        "what do you get from it",
+        "whats the draw out there",
         "what do you get from it",
         "what does that hour give you",
-        "o que voce tira disso"
+        "o que voce ganha indo la"
       ],
       "category": "topics"
     },
@@ -229,8 +255,8 @@
         "explanation": 1.8,
         "yourself": 1.8,
         "withhold": 1.8,
-        "yours": 0.8,
         "keep": 0.8,
+        "yours": 0.8,
         "want": 0.8
       },
       "requiresAny": [
@@ -239,10 +265,10 @@
         "withhold"
       ],
       "phrases": [
-        "that explanation is yours to keep",
+        "keep your explanation to yourself",
         "an explanation is yours to withhold",
         "keep that to yourself if you want",
-        "essa explicacao e sua para guardar"
+        "guarda a explicacao pra voce"
       ],
       "category": "topics"
     },
@@ -254,6 +280,7 @@
         "convince": 1.8,
         "convinces": 1.8,
         "minds": 1.8,
+        "whatll": 0.8,
         "change": 0.8,
         "their": 0.8,
         "people": 0.8,
@@ -266,10 +293,10 @@
         "minds"
       ],
       "phrases": [
-        "what would convince them",
+        "whatll change their minds",
         "what would change their minds",
         "what convinces people around here",
-        "o que os convenceria"
+        "o que faz eles mudarem"
       ],
       "category": "topics"
     },
@@ -281,24 +308,25 @@
         "show": 1.8,
         "use": 1.8,
         "try": 1.8,
+        "breaks": 1.8,
+        "let": 0.8,
+        "run": 0.8,
         "ill": 0.8,
         "tell": 0.8,
-        "whats": 0.8,
-        "wrong": 0.8,
-        "let": 0.8,
         "report": 0.8,
         "back": 0.8
       },
       "requiresAny": [
         "show",
         "use",
-        "try"
+        "try",
+        "breaks"
       ],
       "phrases": [
-        "show me ill use it and tell you whats wrong",
+        "let me run it ill tell you what breaks",
         "show me and ill use it",
         "let me try it and report back",
-        "me mostre eu uso e digo o que esta errado"
+        "deixa comigo eu testo e te falo"
       ],
       "category": "topics"
     },
@@ -309,18 +337,19 @@
       "keywords": {
         "build": 1.8,
         "next": 1.8,
-        "comes": 0.8,
-        "bench": 0.8
+        "whats": 0.8,
+        "bench": 0.8,
+        "comes": 0.8
       },
       "requiresAny": [
         "build",
         "next"
       ],
       "phrases": [
-        "what will you build next",
+        "whats next on the bench",
         "what is the next build",
         "what comes next on the bench",
-        "o que voce vai construir agora"
+        "qual vai ser a proxima"
       ],
       "category": "topics"
     },
@@ -331,8 +360,9 @@
       "keywords": {
         "right": 1.8,
         "waited": 1.8,
-        "were": 0.8,
+        "turns": 0.8,
         "out": 0.8,
+        "were": 0.8,
         "all": 0.8,
         "along": 0.8
       },
@@ -341,10 +371,10 @@
         "waited"
       ],
       "phrases": [
-        "you were right and you waited it out",
+        "turns out you were right all along",
         "you were right all along",
         "you waited them out and were right",
-        "voce estava certa e soube esperar"
+        "no fim voce tinha razao"
       ],
       "category": "topics"
     },
@@ -358,8 +388,8 @@
         "difficult": 1.8,
         "whats": 0.8,
         "part": 0.8,
-        "something": 0.8,
-        "new": 0.8
+        "inventing": 0.8,
+        "things": 0.8
       },
       "requiresAny": [
         "hardest",
@@ -367,7 +397,7 @@
         "difficult"
       ],
       "phrases": [
-        "whats the hardest part of building something new",
+        "whats the hardest part of inventing things",
         "hardest part of building something",
         "what is difficult about making new things"
       ],
@@ -382,9 +412,11 @@
         "fails": 1.8,
         "late": 1.8,
         "overdue": 1.8,
+        "wears": 1.8,
+        "out": 0.8,
         "first": 0.8,
         "when": 0.8,
-        "youre": 0.8,
+        "skip": 0.8,
         "goes": 0.8,
         "wrong": 0.8
       },
@@ -392,13 +424,14 @@
         "breaks",
         "fails",
         "late",
-        "overdue"
+        "overdue",
+        "wears"
       ],
       "phrases": [
-        "what breaks first when youre late",
+        "what wears out first when you skip",
         "what fails first if you are late",
         "what goes wrong when it is overdue",
-        "o que quebra primeiro quando voce atrasa"
+        "o que estraga primeiro quando atrasa"
       ],
       "category": "topics"
     },
@@ -410,12 +443,13 @@
         "round": 1.8,
         "fixed": 1.8,
         "schedule": 1.8,
+        "pick": 0.8,
+        "day": 0.8,
+        "post": 0.8,
         "set": 0.8,
-        "tell": 0.8,
-        "people": 0.8,
-        "its": 0.8,
         "regular": 0.8,
         "make": 0.8,
+        "people": 0.8,
         "know": 0.8
       },
       "requiresAny": [
@@ -424,10 +458,10 @@
         "schedule"
       ],
       "phrases": [
-        "set a fixed round and tell people its fixed",
+        "pick a fixed day and post it",
         "set a regular round",
         "make it a fixed schedule people know about",
-        "faca uma ronda fixa e avise que e fixa"
+        "marque um dia fixo e avise"
       ],
       "category": "topics"
     },
@@ -439,9 +473,12 @@
         "else": 1.8,
         "list": 1.8,
         "add": 1.8,
-        "should": 0.8,
-        "round": 0.8,
-        "belongs": 0.8
+        "anything": 0.8,
+        "need": 0.8,
+        "checking": 0.8,
+        "next": 0.8,
+        "belongs": 0.8,
+        "should": 0.8
       },
       "requiresAny": [
         "else",
@@ -449,10 +486,10 @@
         "add"
       ],
       "phrases": [
-        "what else should be on the round",
+        "anything else need checking next",
         "what else belongs on the list",
         "what should you add to it",
-        "o que mais deveria estar na ronda"
+        "tem mais algo precisando entrar"
       ],
       "category": "topics"
     },
@@ -465,6 +502,9 @@
         "sees": 1.8,
         "invisible": 1.8,
         "maintenance": 1.8,
+        "right": 1.8,
+        "nobody": 0.8,
+        "notices": 0.8,
         "better": 0.8,
         "less": 0.8,
         "anyone": 0.8,
@@ -475,13 +515,14 @@
         "works",
         "sees",
         "invisible",
-        "maintenance"
+        "maintenance",
+        "right"
       ],
       "phrases": [
-        "the better it works the less anyone sees you",
+        "do it right and nobody notices you",
         "the better it works the less anyone sees",
         "good maintenance stays invisible",
-        "quanto melhor funciona menos te enxergam"
+        "quando da certo ninguem nem te ve"
       ],
       "category": "topics"
     },
@@ -492,23 +533,24 @@
       "keywords": {
         "simpler": 1.8,
         "simple": 1.8,
+        "instead": 1.8,
+        "why": 0.8,
         "build": 0.8,
-        "one": 0.8,
-        "always": 0.8,
-        "works": 0.8,
         "something": 0.8,
-        "instead": 0.8,
-        "version": 0.8
+        "version": 0.8,
+        "always": 0.8,
+        "works": 0.8
       },
       "requiresAny": [
         "simpler",
-        "simple"
+        "simple",
+        "instead"
       ],
       "phrases": [
-        "build a simpler one that always works",
+        "why not build something simpler instead",
         "make something simpler instead",
         "a simple version that always works",
-        "faca um mais simples que sempre funcione"
+        "por que nao faz algo mais simples"
       ],
       "category": "topics"
     },
@@ -520,6 +562,7 @@
         "purpose": 1.8,
         "reproduce": 1.8,
         "fail": 1.8,
+        "command": 0.8,
         "fault": 0.8,
         "does": 0.8,
         "when": 0.8,
@@ -531,10 +574,10 @@
         "fail"
       ],
       "phrases": [
-        "can you make it fail on purpose",
+        "can you make it fail on command",
         "can you reproduce the fault",
         "does it fail when you want it to",
-        "voce consegue fazer falhar de proposito"
+        "consegue fazer falhar na hora que quer"
       ],
       "category": "topics"
     },
@@ -544,19 +587,21 @@
       "context": "conversations.scene.work.engineer.prototype_fault.blocked.respond",
       "keywords": {
         "iron": 1.8,
-        "bring": 0.8,
-        "part": 0.8,
+        "need": 0.8,
+        "haul": 0.8,
+        "some": 0.8,
         "let": 0.8,
+        "bring": 0.8,
         "fetch": 0.8
       },
       "requiresAny": [
         "iron"
       ],
       "phrases": [
-        "i can bring you iron for the part",
+        "need me to haul you some iron",
         "let me bring you iron",
         "i will fetch iron for it",
-        "posso trazer ferro para a peca"
+        "quer que eu traga ferro pra peca"
       ],
       "category": "topics"
     },
@@ -568,18 +613,24 @@
         "keep": 1.8,
         "salvage": 1.8,
         "came": 1.8,
+        "anything": 1.8,
+        "worth": 0.8,
+        "saving": 0.8,
+        "from": 0.8,
+        "wreck": 0.8,
         "out": 0.8
       },
       "requiresAny": [
         "keep",
         "salvage",
-        "came"
+        "came",
+        "anything"
       ],
       "phrases": [
-        "what did you keep out of it",
+        "anything worth saving from the wreck",
         "what came out of it",
         "what did you salvage",
-        "o que voce aproveitou disso"
+        "deu pra salvar alguma coisa"
       ],
       "category": "topics"
     },
@@ -591,26 +642,28 @@
         "walking": 1.8,
         "abandon": 1.8,
         "skill": 1.8,
-        "knowing": 0.8,
+        "knowing": 1.8,
         "when": 0.8,
-        "walk": 0.8,
-        "away": 0.8,
+        "quit": 0.8,
+        "takes": 0.8,
+        "nerve": 0.8,
         "too": 0.8,
+        "away": 0.8,
         "well": 0.8,
         "thing": 0.8,
-        "takes": 0.8,
         "judgement": 0.8
       },
       "requiresAny": [
         "walking",
         "abandon",
-        "skill"
+        "skill",
+        "knowing"
       ],
       "phrases": [
-        "knowing when to walk away is a skill too",
+        "knowing when to quit takes nerve too",
         "walking away is a skill as well",
         "knowing when to abandon a thing takes judgement",
-        "saber a hora de largar tambem e habilidade"
+        "saber a hora de parar tambem exige pulso"
       ],
       "category": "topics"
     },
@@ -621,20 +674,23 @@
       "keywords": {
         "wrong": 1.8,
         "fault": 1.8,
-        "actually": 0.8,
+        "trouble": 1.8,
+        "ended": 0.8,
+        "being": 0.8,
         "real": 0.8,
         "turned": 0.8,
         "out": 0.8
       },
       "requiresAny": [
         "wrong",
-        "fault"
+        "fault",
+        "trouble"
       ],
       "phrases": [
-        "what was actually wrong with it",
+        "what ended up being the trouble",
         "what was the real fault",
         "what turned out to be wrong",
-        "o que estava errado de verdade"
+        "qual era o defeito afinal"
       ],
       "category": "topics"
     },
@@ -646,24 +702,25 @@
         "stayed": 1.8,
         "kept": 1.8,
         "staying": 1.8,
-        "after": 0.8,
-        "stopped": 0.8,
-        "being": 0.8,
-        "interesting": 0.8,
-        "past": 0.8,
+        "through": 1.8,
+        "stuck": 0.8,
+        "dull": 0.8,
         "part": 0.8,
+        "past": 0.8,
+        "interesting": 0.8,
         "skill": 0.8
       },
       "requiresAny": [
         "stayed",
         "kept",
-        "staying"
+        "staying",
+        "through"
       ],
       "phrases": [
-        "you stayed with it after it stopped being interesting",
+        "you stuck with it through the dull part",
         "you kept at it past the interesting part",
         "staying with it was the skill",
-        "voce continuou depois de deixar de ser interessante"
+        "voce segurou firme ate na parte chata"
       ],
       "category": "topics"
     },
@@ -675,22 +732,24 @@
         "orders": 1.8,
         "customers": 1.8,
         "warn": 1.8,
-        "autumn": 0.8,
-        "now": 0.8,
+        "autumn": 1.8,
         "tell": 0.8,
+        "buyers": 0.8,
+        "now": 0.8,
         "early": 0.8,
         "loss": 0.8
       },
       "requiresAny": [
         "orders",
         "customers",
-        "warn"
+        "warn",
+        "autumn"
       ],
       "phrases": [
-        "warn the autumn orders now",
+        "tell your autumn buyers now",
         "warn the autumn orders now",
         "tell the customers early about the loss",
-        "avise ja as encomendas do outono"
+        "avise logo quem encomendou pro outono"
       ],
       "category": "topics"
     },
@@ -702,6 +761,7 @@
         "bed": 1.8,
         "ground": 1.8,
         "recoverable": 1.8,
+        "save": 0.8,
         "brought": 0.8,
         "back": 0.8
       },
@@ -711,10 +771,10 @@
         "recoverable"
       ],
       "phrases": [
-        "can the bed be brought back",
+        "can you save the bed",
         "can the bed be brought back",
         "is the ground recoverable",
-        "da para recuperar o canteiro"
+        "ainda da pra salvar esse canteiro"
       ],
       "category": "topics"
     },
@@ -725,6 +785,8 @@
       "keywords": {
         "meal": 1.8,
         "bone": 1.8,
+        "need": 0.8,
+        "some": 0.8,
         "ill": 0.8,
         "bring": 0.8,
         "let": 0.8,
@@ -735,10 +797,10 @@
         "bone"
       ],
       "phrases": [
-        "ill bring you bone meal",
+        "need some bone meal ill bring it",
         "i can bring you bone meal",
         "let me fetch bone meal for that",
-        "vou te trazer farinha de osso"
+        "quer farinha de osso eu trago pra voce"
       ],
       "category": "topics"
     },
@@ -749,18 +811,23 @@
       "keywords": {
         "conversations": 1.8,
         "customers": 1.8,
+        "houses": 1.8,
+        "howd": 0.8,
+        "those": 0.8,
         "four": 0.8,
+        "take": 0.8,
         "say": 0.8
       },
       "requiresAny": [
         "conversations",
-        "customers"
+        "customers",
+        "houses"
       ],
       "phrases": [
-        "how did the four conversations go",
+        "howd those four houses take it",
         "how did the four conversations go",
         "what did the customers say",
-        "como foram as quatro conversas"
+        "como foi a conversa nas quatro casas"
       ],
       "category": "topics"
     },
@@ -771,16 +838,19 @@
       "keywords": {
         "hardest": 1.8,
         "bloom": 1.8,
-        "whats": 0.8,
-        "part": 0.8,
+        "whats": 1.8,
+        "worst": 0.8,
+        "when": 0.8,
+        "crop": 0.8,
         "fails": 0.8
       },
       "requiresAny": [
         "hardest",
-        "bloom"
+        "bloom",
+        "whats"
       ],
       "phrases": [
-        "whats the hardest part of a bloom that fails",
+        "whats worst when a crop fails",
         "what is the hardest part of a bloom that fails",
         "hardest thing about a failed bloom"
       ],
@@ -793,19 +863,21 @@
       "keywords": {
         "decide": 1.8,
         "go": 1.8,
+        "pick": 1.8,
         "when": 0.8,
         "cannot": 0.8,
         "say": 0.8
       },
       "requiresAny": [
         "decide",
-        "go"
+        "go",
+        "pick"
       ],
       "phrases": [
-        "how do you decide then",
+        "so how do you pick",
         "how do you decide then",
         "what do you go on when they cannot say",
-        "entao como voce decide"
+        "e como voce escolhe entao"
       ],
       "category": "topics"
     },
@@ -816,9 +888,10 @@
       "keywords": {
         "small": 1.8,
         "specific": 1.8,
+        "right": 0.8,
+        "one": 0.8,
         "make": 0.8,
         "correct": 0.8,
-        "one": 0.8,
         "rather": 0.8,
         "than": 0.8,
         "large": 0.8
@@ -828,10 +901,10 @@
         "specific"
       ],
       "phrases": [
-        "make the small correct one",
+        "go with the small right one",
         "make the small correct one",
         "go small and specific rather than large",
-        "faca o pequeno e certo"
+        "vai no pequeno e certeiro"
       ],
       "category": "topics"
     },
@@ -844,6 +917,8 @@
         "question": 1.8,
         "asking": 1.8,
         "her": 0.8,
+        "made": 0.8,
+        "difference": 0.8,
         "whole": 0.8,
         "thing": 0.8,
         "asked": 0.8,
@@ -855,10 +930,10 @@
         "asking"
       ],
       "phrases": [
-        "asking about her garden was the whole thing",
+        "asking about her garden made the difference",
         "asking about her garden was the whole thing",
         "the question you asked was the craft",
-        "perguntar do jardim dela foi tudo"
+        "perguntar do jardim dela fez toda a diferenca"
       ],
       "category": "topics"
     },
@@ -870,6 +945,7 @@
         "keep": 1.8,
         "trying": 1.8,
         "why": 0.8,
+        "fighting": 0.8,
         "makes": 0.8
       },
       "requiresAny": [
@@ -877,10 +953,10 @@
         "trying"
       ],
       "phrases": [
-        "why keep at it",
+        "why keep fighting with it",
         "why keep at it",
         "what makes you keep trying with that",
-        "por que insistir"
+        "pra que continuar tentando"
       ],
       "category": "topics"
     },
@@ -892,8 +968,9 @@
         "another": 1.8,
         "seasons": 1.8,
         "years": 1.8,
-        "give": 0.8,
         "four": 0.8,
+        "more": 0.8,
+        "give": 0.8,
         "bed": 0.8,
         "going": 0.8,
         "few": 0.8
@@ -904,10 +981,10 @@
         "years"
       ],
       "phrases": [
-        "give it another four years",
+        "keep at it four more years",
         "give it another four years",
         "keep the bed going another few seasons",
-        "de mais quatro anos"
+        "tenta por mais quatro anos"
       ],
       "category": "topics"
     },
@@ -918,19 +995,23 @@
       "keywords": {
         "celebrating": 1.8,
         "deserves": 1.8,
+        "earned": 1.8,
+        "after": 0.8,
         "five": 0.8,
         "years": 0.8,
+        "drink": 0.8,
         "worth": 0.8
       },
       "requiresAny": [
         "celebrating",
-        "deserves"
+        "deserves",
+        "earned"
       ],
       "phrases": [
-        "five years is worth celebrating",
+        "after five years you earned a drink",
         "five years is worth celebrating",
         "that deserves celebrating",
-        "cinco anos merecem comemoracao"
+        "depois de cinco anos merece comemorar"
       ],
       "category": "topics"
     },
@@ -942,21 +1023,25 @@
         "admitting": 1.8,
         "share": 1.8,
         "owning": 1.8,
-        "hard": 0.8,
+        "takes": 1.8,
+        "guts": 0.8,
+        "own": 0.8,
         "part": 0.8,
+        "hard": 0.8,
         "took": 0.8,
         "something": 0.8
       },
       "requiresAny": [
         "admitting",
         "share",
-        "owning"
+        "owning",
+        "takes"
       ],
       "phrases": [
-        "admitting your share is hard",
+        "takes guts to own your part",
         "admitting your share of it is hard",
         "owning your part in it took something",
-        "admitir a sua parte e dificil"
+        "dificil assumir a propria culpa"
       ],
       "category": "topics"
     },
@@ -968,9 +1053,10 @@
         "rest": 1.8,
         "ground": 1.8,
         "leave": 1.8,
-        "wood": 0.8,
-        "year": 0.8,
+        "woods": 0.8,
         "alone": 0.8,
+        "year": 0.8,
+        "wood": 0.8,
         "season": 0.8
       },
       "requiresAny": [
@@ -979,10 +1065,10 @@
         "leave"
       ],
       "phrases": [
-        "rest the wood for a year",
+        "leave the woods alone a year",
         "rest the wood for a year",
         "leave that ground alone a season",
-        "deixe o bosque descansar um ano"
+        "deixa o bosque descansar um ano"
       ],
       "category": "topics"
     },
@@ -993,7 +1079,7 @@
       "keywords": {
         "count": 1.8,
         "numbers": 1.8,
-        "whats": 0.8,
+        "track": 0.8,
         "left": 0.8,
         "know": 0.8
       },
@@ -1002,10 +1088,10 @@
         "numbers"
       ],
       "phrases": [
-        "how do you count whats left",
+        "how do you track the numbers",
         "how do you count what is left",
         "how do you know the numbers",
-        "como voce conta o que restou"
+        "como voce conta o que sobrou"
       ],
       "category": "topics"
     },
@@ -1017,6 +1103,8 @@
         "village": 1.8,
         "people": 1.8,
         "meat": 1.8,
+        "howd": 0.8,
+        "handle": 0.8,
         "take": 0.8,
         "say": 0.8,
         "less": 0.8
@@ -1027,10 +1115,10 @@
         "meat"
       ],
       "phrases": [
-        "how did the village take it",
+        "howd the village handle it",
         "how did the village take it",
         "what did people say about less meat",
-        "como a vila reagiu"
+        "como o pessoal da vila reagiu"
       ],
       "category": "topics"
     },
@@ -1041,16 +1129,18 @@
       "keywords": {
         "hardest": 1.8,
         "track": 1.8,
-        "whats": 0.8,
-        "part": 0.8,
+        "tracks": 1.8,
+        "wears": 0.8,
+        "down": 0.8,
         "long": 0.8
       },
       "requiresAny": [
         "hardest",
-        "track"
+        "track",
+        "tracks"
       ],
       "phrases": [
-        "whats the hardest part of a long track",
+        "what wears you down on long tracks",
         "what is the hardest part of a long track",
         "hardest thing about following a track"
       ],
@@ -1063,6 +1153,8 @@
       "keywords": {
         "lose": 1.8,
         "trail": 1.8,
+        "whered": 0.8,
+        "cold": 0.8,
         "where": 0.8,
         "which": 0.8,
         "part": 0.8,
@@ -1073,10 +1165,10 @@
         "trail"
       ],
       "phrases": [
-        "where did you lose it",
+        "whered the trail go cold",
         "where did you lose it",
         "which part of the trail beat you",
-        "onde voce perdeu"
+        "onde voce perdeu o rastro"
       ],
       "category": "topics"
     },
@@ -1087,11 +1179,12 @@
       "keywords": {
         "tracker": 1.8,
         "trackers": 1.8,
+        "best": 0.8,
+        "one": 0.8,
+        "sometimes": 0.8,
         "even": 0.8,
         "good": 0.8,
         "loses": 0.8,
-        "one": 0.8,
-        "best": 0.8,
         "trails": 0.8,
         "too": 0.8
       },
@@ -1100,10 +1193,10 @@
         "trackers"
       ],
       "phrases": [
-        "even a good tracker loses one",
+        "best trackers lose one sometimes",
         "even a good tracker loses one",
         "the best trackers lose trails too",
-        "ate um bom rastreador perde um"
+        "ate bom rastreador perde um"
       ],
       "category": "topics"
     },
@@ -1115,6 +1208,9 @@
         "rule": 1.8,
         "cost": 1.8,
         "price": 1.8,
+        "costing": 1.8,
+        "rules": 0.8,
+        "meat": 0.8,
         "something": 0.8,
         "real": 0.8,
         "new": 0.8
@@ -1122,13 +1218,14 @@
       "requiresAny": [
         "rule",
         "cost",
-        "price"
+        "price",
+        "costing"
       ],
       "phrases": [
-        "that rule cost you something",
+        "that rules costing you meat",
         "that rule cost you something real",
         "the new rule has a price",
-        "essa regra te custou algo"
+        "essa regra sai caro ne"
       ],
       "category": "topics"
     },
@@ -1140,11 +1237,12 @@
         "morning": 1.8,
         "watch": 1.8,
         "wait": 1.8,
+        "out": 0.8,
+        "catch": 0.8,
         "sit": 0.8,
         "one": 0.8,
         "see": 0.8,
         "who": 0.8,
-        "out": 0.8,
         "line": 0.8
       },
       "requiresAny": [
@@ -1153,10 +1251,10 @@
         "wait"
       ],
       "phrases": [
-        "sit up one morning and see who it is",
+        "wait out there and catch them",
         "sit up one morning and see who it is",
         "wait out one morning and watch the line",
-        "espere uma manha e veja quem e"
+        "fica de tocaia pra ver"
       ],
       "category": "topics"
     },
@@ -1167,9 +1265,8 @@
       "keywords": {
         "string": 1.8,
         "snares": 1.8,
-        "ill": 0.8,
         "bring": 0.8,
-        "new": 0.8,
+        "snare": 0.8,
         "let": 0.8,
         "fetch": 0.8
       },
@@ -1178,10 +1275,10 @@
         "snares"
       ],
       "phrases": [
-        "ill bring you string for new snares",
+        "i can bring you snare string",
         "i can bring you string for snares",
         "let me fetch string for that",
-        "vou trazer barbante para armadilhas novas"
+        "posso te trazer barbante novo"
       ],
       "category": "topics"
     },
@@ -1193,6 +1290,8 @@
         "teaching": 1.8,
         "showing": 1.8,
         "better": 1.8,
+        "smart": 0.8,
+        "call": 0.8,
         "answer": 0.8,
         "right": 0.8,
         "move": 0.8
@@ -1203,10 +1302,10 @@
         "better"
       ],
       "phrases": [
-        "teaching them was the better answer",
+        "teaching them was the smart call",
         "teaching them was the better answer",
         "showing them how was the right move",
-        "ensinar foi a melhor resposta"
+        "ensinar foi a melhor saida"
       ],
       "category": "topics"
     },
@@ -1218,6 +1317,10 @@
         "attachment": 1.8,
         "attached": 1.8,
         "eleven": 1.8,
+        "hard": 0.8,
+        "walk": 0.8,
+        "away": 0.8,
+        "after": 0.8,
         "years": 0.8,
         "long": 0.8,
         "were": 0.8
@@ -1228,10 +1331,10 @@
         "eleven"
       ],
       "phrases": [
-        "eleven years is a long attachment",
+        "hard to walk away after eleven years",
         "eleven years is a long attachment",
         "you were attached to that seam",
-        "onze anos e um apego longo"
+        "dificil largar depois de onze anos"
       ],
       "category": "topics"
     },
@@ -1255,10 +1358,10 @@
         "working"
       ],
       "phrases": [
-        "then open new ground",
+        "open up new ground then",
         "then open new ground",
         "start a fresh working somewhere else",
-        "entao abra terreno novo"
+        "abre um terreno novo entao"
       ],
       "category": "topics"
     },
@@ -1270,8 +1373,9 @@
         "finished": 1.8,
         "seam": 1.8,
         "done": 1.8,
-        "know": 0.8,
+        "tell": 0.8,
         "its": 0.8,
+        "know": 0.8,
         "tells": 0.8
       },
       "requiresAny": [
@@ -1280,10 +1384,10 @@
         "done"
       ],
       "phrases": [
-        "how do you know its finished",
+        "how can you tell its done",
         "how do you know it is finished",
         "what tells you the seam is done",
-        "como voce sabe que acabou"
+        "como da para saber que acabou"
       ],
       "category": "topics"
     },
@@ -1295,6 +1399,9 @@
         "weeks": 1.8,
         "stand": 1.8,
         "through": 1.8,
+        "howd": 0.8,
+        "stick": 0.8,
+        "out": 0.8,
         "seven": 0.8,
         "got": 0.8,
         "empty": 0.8
@@ -1305,10 +1412,10 @@
         "through"
       ],
       "phrases": [
-        "how did you stand the seven weeks",
+        "howd you stick it out seven weeks",
         "how did you stand the seven weeks",
         "what got you through the empty weeks",
-        "como voce aguentou as sete semanas"
+        "como aguentou firme essas sete semanas"
       ],
       "category": "topics"
     },
@@ -1319,21 +1426,22 @@
       "keywords": {
         "warning": 1.8,
         "roof": 1.8,
-        "much": 0.8,
         "get": 0.8,
+        "any": 0.8,
+        "first": 0.8,
+        "much": 0.8,
         "does": 0.8,
-        "give": 0.8,
-        "any": 0.8
+        "give": 0.8
       },
       "requiresAny": [
         "warning",
         "roof"
       ],
       "phrases": [
-        "how much warning would you get",
+        "do you get any warning first",
         "how much warning would you get",
         "does a roof give any warning",
-        "quanto aviso voce teria"
+        "da algum aviso antes de ceder"
       ],
       "category": "topics"
     },
@@ -1345,7 +1453,7 @@
         "planks": 1.8,
         "timber": 1.8,
         "props": 1.8,
-        "ill": 0.8,
+        "haul": 0.8,
         "bring": 0.8,
         "let": 0.8,
         "fetch": 0.8
@@ -1356,10 +1464,10 @@
         "props"
       ],
       "phrases": [
-        "ill bring you planks for props",
+        "i can haul you timber for props",
         "i can bring you planks for props",
         "let me fetch timber for that",
-        "vou trazer tabuas para as escoras"
+        "eu trago madeira para as escoras"
       ],
       "category": "topics"
     },
@@ -1371,23 +1479,26 @@
         "propped": 1.8,
         "clear": 1.8,
         "timber": 1.8,
+        "braced": 1.8,
         "stay": 0.8,
         "out": 0.8,
-        "until": 0.8,
+        "till": 0.8,
         "its": 0.8,
+        "until": 0.8,
         "keep": 0.8,
         "face": 0.8
       },
       "requiresAny": [
         "propped",
         "clear",
-        "timber"
+        "timber",
+        "braced"
       ],
       "phrases": [
-        "stay out until its propped",
+        "stay out till its braced",
         "stay out until it is propped",
         "keep clear of that face until the timber is in",
-        "fique fora ate escorar"
+        "nao desce la antes de escorar"
       ],
       "category": "topics"
     },
@@ -1399,9 +1510,12 @@
         "sleeping": 1.8,
         "sleep": 1.8,
         "worth": 1.8,
-        "through": 0.8,
+        "full": 0.8,
+        "nights": 0.8,
+        "beats": 0.8,
         "nine": 0.8,
         "days": 0.8,
+        "through": 0.8,
         "alone": 0.8
       },
       "requiresAny": [
@@ -1410,10 +1524,10 @@
         "worth"
       ],
       "phrases": [
-        "sleeping through is worth nine days",
+        "a full nights sleep beats nine days",
         "sleeping through is worth nine days",
         "the sleep alone was worth it",
-        "dormir a noite vale nove dias"
+        "dormir direito vale esses nove dias"
       ],
       "category": "topics"
     },
@@ -1424,16 +1538,18 @@
       "keywords": {
         "hardest": 1.8,
         "seam": 1.8,
+        "toughest": 1.8,
         "whats": 0.8,
-        "part": 0.8,
+        "working": 0.8,
         "deep": 0.8
       },
       "requiresAny": [
         "hardest",
-        "seam"
+        "seam",
+        "toughest"
       ],
       "phrases": [
-        "whats the hardest part of a deep seam",
+        "whats toughest about working deep",
         "what is the hardest part of a deep seam",
         "hardest thing about working a deep seam"
       ],
@@ -1447,6 +1563,8 @@
         "back": 1.8,
         "underground": 1.8,
         "again": 1.8,
+        "howd": 0.8,
+        "get": 0.8,
         "down": 0.8,
         "got": 0.8
       },
@@ -1456,10 +1574,10 @@
         "again"
       ],
       "phrases": [
-        "how did you go back down",
+        "howd you get back down",
         "how did you go back down",
         "what got you underground again",
-        "como voce voltou a descer"
+        "como conseguiu descer de novo"
       ],
       "category": "topics"
     },
@@ -1472,6 +1590,8 @@
         "climb": 1.8,
         "long": 1.8,
         "days": 0.8,
+        "time": 0.8,
+        "out": 0.8,
         "way": 0.8
       },
       "requiresAny": [
@@ -1480,10 +1600,10 @@
         "long"
       ],
       "phrases": [
-        "eleven days is a long climb back",
+        "eleven days is a long time out",
         "eleven days is a long climb back",
         "that was a long way back for you",
-        "onze dias e uma volta longa"
+        "onze dias parece uma eternidade fora"
       ],
       "category": "topics"
     },
@@ -1494,15 +1614,14 @@
       "keywords": {
         "hardest": 1.8,
         "heat": 1.8,
-        "whats": 0.8,
-        "part": 0.8
+        "stand": 0.8
       },
       "requiresAny": [
         "hardest",
         "heat"
       ],
       "phrases": [
-        "whats the hardest part of the heat",
+        "how do you stand that heat",
         "what is the hardest part of the heat",
         "hardest thing about working in that heat"
       ],
@@ -1516,8 +1635,13 @@
         "split": 1.8,
         "carriers": 1.8,
         "loads": 1.8,
-        "across": 0.8,
+        "people": 1.8,
+        "why": 0.8,
+        "haul": 0.8,
+        "between": 0.8,
         "two": 0.8,
+        "load": 0.8,
+        "across": 0.8,
         "carry": 0.8,
         "instead": 0.8,
         "one": 0.8
@@ -1525,13 +1649,14 @@
       "requiresAny": [
         "split",
         "carriers",
-        "loads"
+        "loads",
+        "people"
       ],
       "phrases": [
-        "split the load across two carriers",
+        "why not split the haul between two people",
         "split the load across two carriers",
         "carry it in two loads instead of one",
-        "divida a carga entre dois transportadores"
+        "por que nao dividir a carga em dois"
       ],
       "category": "topics"
     },
@@ -1542,6 +1667,10 @@
       "keywords": {
         "journey": 1.8,
         "trip": 1.8,
+        "crossing": 1.8,
+        "whats": 0.8,
+        "hardest": 0.8,
+        "part": 0.8,
         "does": 0.8,
         "take": 0.8,
         "out": 0.8,
@@ -1550,13 +1679,14 @@
       },
       "requiresAny": [
         "journey",
-        "trip"
+        "trip",
+        "crossing"
       ],
       "phrases": [
-        "what does the journey take out of you",
+        "whats the hardest part of that crossing",
         "what does the journey take out of you",
         "how much does the trip cost you",
-        "o que a viagem tira de voce"
+        "o que mais pesa nessa travessia"
       ],
       "category": "topics"
     },
@@ -1566,9 +1696,10 @@
       "context": "conversations.scene.work.netherian.spoiled_load.blocked.respond",
       "keywords": {
         "quartz": 1.8,
-        "ill": 0.8,
         "bring": 0.8,
-        "make": 0.8,
+        "some": 0.8,
+        "fill": 0.8,
+        "pack": 0.8,
         "let": 0.8,
         "fetch": 0.8
       },
@@ -1576,10 +1707,10 @@
         "quartz"
       ],
       "phrases": [
-        "ill bring you quartz to make up the load",
+        "i can bring some quartz to fill the pack",
         "i can bring you quartz",
         "let me fetch quartz for that",
-        "vou trazer quartzo para completar a carga"
+        "posso trazer um pouco de quartzo para completar"
       ],
       "category": "topics"
     },
@@ -1590,19 +1721,20 @@
       "keywords": {
         "somebody": 1.8,
         "company": 1.8,
+        "having": 0.8,
+        "trail": 0.8,
         "along": 0.8,
-        "like": 0.8,
-        "having": 0.8
+        "like": 0.8
       },
       "requiresAny": [
         "somebody",
         "company"
       ],
       "phrases": [
-        "how was it with somebody along",
+        "how was it having company on the trail",
         "how was it with somebody along",
         "what was it like having company",
-        "como foi com alguem junto"
+        "como foi viajar com companhia"
       ],
       "category": "topics"
     },
@@ -1614,8 +1746,10 @@
         "short": 1.8,
         "shorter": 1.8,
         "run": 1.8,
-        "take": 0.8,
+        "start": 0.8,
+        "trip": 0.8,
         "first": 0.8,
+        "take": 0.8,
         "try": 0.8,
         "journey": 0.8,
         "before": 0.8,
@@ -1627,10 +1761,10 @@
         "run"
       ],
       "phrases": [
-        "take them on a short run first",
+        "start with a short trip first",
         "take them on a short run first",
         "try a shorter journey before the crossing",
-        "leve numa viagem curta primeiro"
+        "faz um teste numa viagem curta"
       ],
       "category": "topics"
     },
@@ -1641,17 +1775,21 @@
       "keywords": {
         "worried": 1.8,
         "worry": 1.8,
+        "hesitate": 1.8,
+        "whats": 0.8,
+        "making": 0.8,
         "exactly": 0.8
       },
       "requiresAny": [
         "worried",
-        "worry"
+        "worry",
+        "hesitate"
       ],
       "phrases": [
-        "what are you worried about",
+        "whats making you hesitate",
         "what are you worried about",
         "what is the worry exactly",
-        "com o que voce se preocupa"
+        "o que esta te deixando com pe atras"
       ],
       "category": "topics"
     },
@@ -1663,9 +1801,11 @@
         "pages": 1.8,
         "experience": 1.8,
         "learning": 1.8,
-        "two": 0.8,
         "eleven": 0.8,
         "years": 0.8,
+        "road": 0.8,
+        "fits": 0.8,
+        "two": 0.8,
         "whole": 0.8,
         "written": 0.8,
         "down": 0.8
@@ -1676,10 +1816,10 @@
         "learning"
       ],
       "phrases": [
-        "two pages is eleven years of learning",
+        "eleven years on the road fits on two pages",
         "two pages is eleven years of learning",
         "that is your whole experience written down",
-        "duas paginas sao onze anos de aprendizado"
+        "onze anos de estrada couberam em duas folhas"
       ],
       "category": "topics"
     },
@@ -1691,20 +1831,23 @@
         "giving": 1.8,
         "tempted": 1.8,
         "leave": 1.8,
+        "quitting": 1.8,
         "think": 0.8,
+        "road": 0.8,
         "were": 0.8,
         "trade": 0.8
       },
       "requiresAny": [
         "giving",
         "tempted",
-        "leave"
+        "leave",
+        "quitting"
       ],
       "phrases": [
-        "did you think about giving it up",
+        "did you think about quitting the road",
         "did you think about giving it up",
         "were you tempted to leave the trade",
-        "voce pensou em largar"
+        "chegou a pensar em largar a estrada"
       ],
       "category": "topics"
     },
@@ -1715,6 +1858,9 @@
       "keywords": {
         "changed": 1.8,
         "habits": 1.8,
+        "least": 0.8,
+        "routine": 0.8,
+        "after": 0.8,
         "work": 0.8,
         "because": 0.8,
         "good": 0.8
@@ -1724,10 +1870,10 @@
         "habits"
       ],
       "phrases": [
-        "you changed how you work because of it",
+        "at least you changed your routine after",
         "you changed how you work because of it",
         "it changed your habits for good",
-        "voce mudou como trabalha por causa disso"
+        "pelo menos voce mudou o jeito de viajar"
       ],
       "category": "topics"
     },
@@ -1739,20 +1885,23 @@
         "gap": 1.8,
         "record": 1.8,
         "break": 1.8,
+        "missing": 1.8,
         "does": 0.8,
+        "week": 0.8,
         "cost": 0.8,
         "bad": 0.8
       },
       "requiresAny": [
         "gap",
         "record",
-        "break"
+        "break",
+        "missing"
       ],
       "phrases": [
-        "what does a gap in the record cost",
+        "what does a missing week cost you",
         "what does a gap in the record cost",
         "how bad is a break in the record",
-        "o que uma lacuna no registro custa"
+        "o que uns dias em branco custam"
       ],
       "category": "topics"
     },
@@ -1762,19 +1911,19 @@
       "context": "conversations.scene.work.oceanographer.broken_instrument.blocked.respond",
       "keywords": {
         "glass": 1.8,
-        "ill": 0.8,
-        "bring": 0.8,
         "let": 0.8,
+        "bring": 0.8,
+        "some": 0.8,
         "fetch": 0.8
       },
       "requiresAny": [
         "glass"
       ],
       "phrases": [
-        "ill bring you glass for it",
+        "let me bring you some glass",
         "i can bring you glass",
         "let me fetch glass for that",
-        "vou te trazer vidro para isso"
+        "deixa que eu te trago vidro"
       ],
       "category": "topics"
     },
@@ -1786,9 +1935,12 @@
         "marking": 1.8,
         "gap": 1.8,
         "blank": 1.8,
-        "right": 0.8,
+        "good": 0.8,
+        "call": 0.8,
         "leaving": 0.8,
+        "those": 0.8,
         "days": 0.8,
+        "right": 0.8,
         "correct": 0.8
       },
       "requiresAny": [
@@ -1797,10 +1949,10 @@
         "blank"
       ],
       "phrases": [
-        "marking the gap was right",
+        "good call leaving those days blank",
         "marking the gap was right",
         "leaving the days blank was correct",
-        "marcar a lacuna estava certo"
+        "fez certo em deixar em branco"
       ],
       "category": "topics"
     },
@@ -1812,8 +1964,9 @@
         "season": 1.8,
         "measuring": 1.8,
         "readings": 1.8,
-        "take": 0.8,
+        "measure": 0.8,
         "another": 0.8,
+        "take": 0.8,
         "keep": 0.8
       },
       "requiresAny": [
@@ -1822,10 +1975,10 @@
         "readings"
       ],
       "phrases": [
-        "then take another season of readings",
+        "measure it for another season then",
         "then take another season of readings",
         "keep measuring for another season",
-        "entao meca mais uma estacao"
+        "entao mede por mais uma estacao"
       ],
       "category": "topics"
     },
@@ -1836,6 +1989,8 @@
       "keywords": {
         "answer": 1.8,
         "depends": 1.8,
+        "does": 0.8,
+        "actually": 0.8,
         "change": 0.8,
         "knowing": 0.8
       },
@@ -1844,10 +1999,10 @@
         "depends"
       ],
       "phrases": [
-        "what would the answer change",
+        "what does that answer actually change",
         "what would the answer change",
         "what depends on knowing that",
-        "o que a resposta mudaria"
+        "o que essa resposta muda na pratica"
       ],
       "category": "topics"
     },
@@ -1858,7 +2013,9 @@
       "keywords": {
         "honest": 1.8,
         "caution": 1.8,
+        "youre": 1.8,
         "right": 0.8,
+        "guess": 0.8,
         "holding": 0.8,
         "back": 0.8,
         "until": 0.8,
@@ -1866,13 +2023,14 @@
       },
       "requiresAny": [
         "honest",
-        "caution"
+        "caution",
+        "youre"
       ],
       "phrases": [
-        "your caution there is right",
+        "youre right not to guess",
         "holding back until you are sure is honest",
         "your caution there is right",
-        "sua cautela ai esta certa"
+        "voce faz bem em nao chutar"
       ],
       "category": "topics"
     },
@@ -1884,6 +2042,8 @@
         "listen": 1.8,
         "listened": 1.8,
         "finding": 1.8,
+        "anyone": 0.8,
+        "actually": 0.8,
         "anybody": 0.8,
         "who": 0.8,
         "end": 0.8
@@ -1894,10 +2054,10 @@
         "finding"
       ],
       "phrases": [
-        "did anybody listen",
+        "did anyone actually listen",
         "did anybody listen to the finding",
         "who listened in the end",
-        "alguem escutou"
+        "alguem deu ouvidos"
       ],
       "category": "topics"
     },
@@ -1908,16 +2068,18 @@
       "keywords": {
         "hardest": 1.8,
         "sea": 1.8,
+        "measuring": 1.8,
         "whats": 0.8,
-        "part": 0.8,
-        "reading": 0.8
+        "toughest": 0.8,
+        "out": 0.8
       },
       "requiresAny": [
         "hardest",
-        "sea"
+        "sea",
+        "measuring"
       ],
       "phrases": [
-        "whats the hardest part of a reading at sea",
+        "whats toughest about measuring out there",
         "what is the hardest part of a reading at sea",
         "hardest thing about taking readings at sea"
       ],
@@ -1930,6 +2092,7 @@
       "keywords": {
         "differently": 1.8,
         "change": 1.8,
+        "now": 0.8,
         "told": 0.8
       },
       "requiresAny": [
@@ -1937,10 +2100,10 @@
         "change"
       ],
       "phrases": [
-        "what would you do differently",
+        "what would you do differently now",
         "what would you do differently",
         "what would you change about how you told them",
-        "o que voce faria diferente"
+        "o que voce mudaria agora"
       ],
       "category": "topics"
     },
@@ -1952,19 +2115,22 @@
         "warning": 1.8,
         "gave": 1.8,
         "given": 1.8,
-        "good": 0.8,
-        "time": 0.8
+        "warned": 1.8,
+        "plenty": 0.8,
+        "time": 0.8,
+        "good": 0.8
       },
       "requiresAny": [
         "warning",
         "gave",
-        "given"
+        "given",
+        "warned"
       ],
       "phrases": [
-        "you gave the warning in good time",
+        "you warned them in plenty of time",
         "you gave the warning in good time",
         "the warning was given",
-        "voce deu o aviso em tempo"
+        "voce avisou bem antes do tempo"
       ],
       "category": "topics"
     },
@@ -1976,6 +2142,11 @@
         "absence": 1.8,
         "boats": 1.8,
         "result": 1.8,
+        "right": 1.8,
+        "wrecks": 0.8,
+        "means": 0.8,
+        "jobs": 0.8,
+        "done": 0.8,
         "still": 0.8,
         "work": 0.8,
         "ground": 0.8
@@ -1983,13 +2154,14 @@
       "requiresAny": [
         "absence",
         "boats",
-        "result"
+        "result",
+        "right"
       ],
       "phrases": [
-        "an absence is still your work",
+        "no wrecks means your jobs done right",
         "an absence is still your work",
         "the boats that did not ground are your result",
-        "uma ausencia ainda e trabalho seu"
+        "nenhum encalhe ja prova seu trabalho"
       ],
       "category": "topics"
     },
@@ -2000,17 +2172,20 @@
       "keywords": {
         "persuade": 1.8,
         "convince": 1.8,
+        "around": 1.8,
+        "talk": 0.8,
         "customer": 0.8
       },
       "requiresAny": [
         "persuade",
-        "convince"
+        "convince",
+        "around"
       ],
       "phrases": [
-        "how would you persuade them",
+        "how do you talk them around",
         "how would you persuade them",
         "what would convince the customer",
-        "como voce os convenceria"
+        "como e que voce convence esse pessoal"
       ],
       "category": "topics"
     },
@@ -2022,9 +2197,11 @@
         "both": 1.8,
         "price": 1.8,
         "choose": 1.8,
+        "quote": 0.8,
+        "let": 0.8,
+        "pick": 0.8,
         "offer": 0.8,
         "honestly": 0.8,
-        "let": 0.8,
         "real": 0.8,
         "prices": 0.8
       },
@@ -2034,10 +2211,10 @@
         "choose"
       ],
       "phrases": [
-        "offer both and price them honestly",
+        "quote both and let them pick",
         "offer both and price them honestly",
         "let them choose with the real prices",
-        "ofereca as duas e cote com honestidade"
+        "orca os dois jeitos e deixa escolherem"
       ],
       "category": "topics"
     },
@@ -2049,6 +2226,10 @@
         "prices": 1.8,
         "chalk": 1.8,
         "arguing": 1.8,
+        "beat": 0.8,
+        "talking": 0.8,
+        "every": 0.8,
+        "time": 0.8,
         "two": 0.8,
         "more": 0.8,
         "than": 0.8,
@@ -2062,10 +2243,10 @@
         "arguing"
       ],
       "phrases": [
-        "two prices did more than arguing",
+        "chalk beat talking every time",
         "two prices did more than arguing",
         "the chalk worked better than argument",
-        "dois precos fizeram mais que discutir"
+        "o giz resolveu melhor que discussao"
       ],
       "category": "topics"
     },
@@ -2076,16 +2257,16 @@
       "keywords": {
         "hardest": 1.8,
         "board": 1.8,
-        "whats": 0.8,
-        "part": 0.8,
-        "warps": 0.8
+        "makes": 0.8,
+        "warped": 0.8,
+        "stubborn": 0.8
       },
       "requiresAny": [
         "hardest",
         "board"
       ],
       "phrases": [
-        "whats the hardest part of a board that warps",
+        "what makes a warped board so stubborn",
         "what is the hardest part of a board that warps",
         "hardest thing about a warping board"
       ],
@@ -2108,10 +2289,10 @@
         "teacher"
       ],
       "phrases": [
-        "what was she like to learn from",
+        "what was she like as a teacher",
         "what was she like to learn from",
         "what kind of teacher was she",
-        "como era aprender com ela"
+        "como era trabalhar com ela"
       ],
       "category": "topics"
     },
@@ -2123,6 +2304,8 @@
         "forty": 1.8,
         "lasting": 1.8,
         "years": 0.8,
+        "nothing": 0.8,
+        "sneeze": 0.8,
         "good": 0.8,
         "run": 0.8,
         "says": 0.8,
@@ -2133,10 +2316,10 @@
         "lasting"
       ],
       "phrases": [
-        "forty years is a good run",
+        "forty years is nothing to sneeze at",
         "forty years is a good run",
         "lasting forty years says plenty",
-        "quarenta anos e uma boa marca"
+        "quarenta anos ja e uma baita marca"
       ],
       "category": "topics"
     },
@@ -2148,20 +2331,24 @@
         "remake": 1.8,
         "replace": 1.8,
         "customer": 1.8,
+        "build": 1.8,
         "tell": 0.8,
+        "new": 0.8,
+        "one": 0.8,
         "offer": 0.8,
         "own": 0.8
       },
       "requiresAny": [
         "remake",
         "replace",
-        "customer"
+        "customer",
+        "build"
       ],
       "phrases": [
-        "tell them and offer to remake it",
+        "just tell them and build a new one",
         "tell them and offer to remake it",
         "own it with the customer and replace it",
-        "conte e ofereca refazer"
+        "fala a real e faz outra nova"
       ],
       "category": "topics"
     },
@@ -2173,6 +2360,7 @@
         "notice": 1.8,
         "movement": 1.8,
         "anyone": 0.8,
+        "even": 0.8,
         "else": 0.8,
         "does": 0.8,
         "much": 0.8,
@@ -2183,10 +2371,10 @@
         "movement"
       ],
       "phrases": [
-        "would anyone else notice",
+        "would anyone even notice",
         "would anyone else notice that",
         "does that much movement matter",
-        "alguem mais notaria"
+        "alguem ia mesmo reparar nisso"
       ],
       "category": "topics"
     },
@@ -2197,7 +2385,10 @@
       "keywords": {
         "planks": 1.8,
         "seasoned": 1.8,
-        "ill": 0.8,
+        "want": 0.8,
+        "haul": 0.8,
+        "some": 0.8,
+        "dry": 0.8,
         "bring": 0.8,
         "let": 0.8,
         "fetch": 0.8
@@ -2207,10 +2398,10 @@
         "seasoned"
       ],
       "phrases": [
-        "ill bring you seasoned planks",
+        "want me to haul you some dry planks",
         "i can bring you seasoned planks",
         "let me fetch planks for that",
-        "vou trazer tabuas curadas"
+        "quer que eu traga umas tabuas bem secas"
       ],
       "category": "topics"
     },
@@ -2221,18 +2412,22 @@
       "keywords": {
         "failures": 1.8,
         "wall": 1.8,
+        "botched": 1.8,
         "why": 0.8,
+        "hang": 0.8,
+        "work": 0.8,
         "keep": 0.8
       },
       "requiresAny": [
         "failures",
-        "wall"
+        "wall",
+        "botched"
       ],
       "phrases": [
-        "why keep the failures on the wall",
+        "why hang your botched work up",
         "why keep the failures on the wall",
         "what is the wall of failures for",
-        "por que guardar os fracassos na parede"
+        "por que pendurar as pecas erradas na parede"
       ],
       "category": "topics"
     }

@@ -96,6 +96,14 @@ class McaBindingProbeTest {
                 assertEquals(List.of(), client.unresolvedRequired(),
                         jar.getFileName() + " is missing client member(s) the speech repair requires.");
                 assertEquals(McaBinding.Status.BOUND, client.status(), jar.getFileName() + " (client)");
+                // applyFallback is optional in each shape (7.8.0-beta.1 added a gate), but one must bind,
+                // and the gated shape needs MCA's gate to resolve keys as MCA does.
+                assertTrue(client.has(McaBinding.DIALOGUE_APPLY_FALLBACK)
+                                || client.has(McaBinding.DIALOGUE_APPLY_FALLBACK_GATED),
+                        jar.getFileName() + " has no DialogueType.applyFallback the speech repair can call");
+                assertTrue(!client.has(McaBinding.DIALOGUE_APPLY_FALLBACK_GATED)
+                                || client.has(McaBinding.CLIENT_EXPANDED_PERSONALITY),
+                        jar.getFileName() + " has the gated applyFallback but not MCAClient.useExpandedPersonalityTranslations");
 
                 System.out.println("[probe] " + jar.getFileName() + " -> " + resolution.root()
                         + (resolution.unresolvedOptional().isEmpty() ? ""

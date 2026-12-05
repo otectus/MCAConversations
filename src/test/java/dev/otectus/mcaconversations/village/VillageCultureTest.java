@@ -301,4 +301,42 @@ class VillageCultureTest {
     private static JsonObject readJson(Path path) throws Exception {
         return com.google.gson.JsonParser.parseString(Files.readString(path)).getAsJsonObject();
     }
+
+    @Test
+    @DisplayName("Overworld seed stability is preserved while non-Overworld villages stay isolated")
+    void dimensionIsolationPreservesOverworldAndMigratesLegacyNbt() {
+        assertEquals(VillageCultureGenerator.seedFor(1234L, 7),
+                VillageCultureGenerator.seedFor("minecraft:overworld", 1234L, 7));
+        assertEquals(VillageCultureGenerator.seedFor(1234L, 7),
+                VillageCultureGenerator.seedFor("", 1234L, 7));
+        assertNotEquals(VillageCultureGenerator.seedFor(1234L, 7),
+                VillageCultureGenerator.seedFor("minecraft:the_nether", 1234L, 7));
+
+        Map<CultureFamily, String> tokens = new EnumMap<>(CultureFamily.class);
+        for (CultureFamily family : CultureFamily.values()) {
+            tokens.put(family, family.key() + "_0");
+        }
+        // Simulate pre-1.8.6 NBT (no "dimension" field on the record tag).
+        net.minecraft.nbt.CompoundTag legacyRecordTag = new VillageCultureRecord(5, tokens, 10L, Set.of()).save();
+        legacyRecordTag.remove("dimension");
+        net.minecraft.nbt.ListTag legacyList = new net.minecraft.nbt.ListTag();
+        legacyList.add(legacyRecordTag);
+        net.minecraft.nbt.CompoundTag legacyStore = new net.minecraft.nbt.CompoundTag();
+        legacyStore.put("villages", legacyList);
+
+        VillageCultureSavedData store = VillageCultureSavedData.load(legacyStore, null);
+        assertTrue(store.peek("minecraft:overworld", 5).isPresent());
+        assertTrue(store.peek("minecraft:the_nether", 5).isEmpty());
+
+        VillageCultureRecord nether = VillageCultureGenerator
+                .generate(catalog(), VillageCultureGenerator.seedFor("minecraft:the_nether", 1234L, 5),
+                        "minecraft:the_nether", 5, 12L, id -> true, "")
+                .orElseThrow();
+        store.putIfAbsent(nether);
+
+        VillageCultureSavedData reloaded = VillageCultureSavedData.load(
+                store.save(new net.minecraft.nbt.CompoundTag(), null), null);
+        assertEquals(tokens, reloaded.peek("minecraft:overworld", 5).orElseThrow().tokens());
+        assertEquals(nether.tokens(), reloaded.peek("minecraft:the_nether", 5).orElseThrow().tokens());
+    }
 }

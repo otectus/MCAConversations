@@ -1,0 +1,91 @@
+{
+  "profile": "romantic_warm_expressive",
+  "name": "Romantic (warm, expressive)",
+  "description": "Both hands open in welcome and a fuller tilt.",
+  "intensity": "expressive",
+  "romantic": true,
+  "target_seconds": [
+    1.4,
+    2.0
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 4,
+      "head": [
+        2,
+        0,
+        6
+      ],
+      "right_arm": [
+        -32,
+        -4,
+        14
+      ],
+      "left_arm": [
+        -32,
+        4,
+        -14
+      ]
+    },
+    {
+      "t": 12,
+      "head": [
+        4,
+        0,
+        12
+      ],
+      "right_arm": [
+        -50,
+        -6,
+        22
+      ],
+      "left_arm": [
+        -50,
+        6,
+        -22
+      ]
+    },
+    {
+      "t": 25,
+      "head": [
+        4,
+        0,
+        12
+      ],
+      "right_arm": [
+        -50,
+        -6,
+        22
+      ],
+      "left_arm": [
+        -50,
+        6,
+        -22
+      ]
+    },
+    {
+      "t": 31,
+      "head": [
+        2,
+        0,
+        6
+      ],
+      "right_arm": [
+        -32,
+        -4,
+        14
+      ],
+      "left_arm": [
+        -32,
+        4,
+        -14
+      ]
+    }
+  ],
+  "references": [],
+  "fallback": "romantic_warm",
+  "requires_free_hands": [
+    "both"
+  ]
+}

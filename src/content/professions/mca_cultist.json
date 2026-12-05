@@ -24,8 +24,8 @@
     "old_signs"
   ],
   "leave_label": {
-    "en": "I'll leave you to your reading.",
-    "pt": "Vou deixar você com sua leitura."
+    "en": "I'll let you get back to reading.",
+    "pt": "Vou deixar você voltar pra leitura."
   },
   "slot_lang": {
     "cul_the_well": {
@@ -118,19 +118,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "The village.",
-            "pt": "A vila."
+            "en": "Trouble in town",
+            "pt": "Clima estranho na vila"
           },
           "lines": {
             "en": [
-              "There was %3$s again. At %2$s, in daylight, where everybody could watch it happen.",
-              "%2$s is the worst of it. I go for water like anyone and I get %3$s, and then I carry the bucket home slowly so nobody thinks I hurried.",
-              "%3$s. Four times this month. I have counted, which is itself a sign of how it is going."
+              "Saw %3$s again at %2$s. Broad daylight, everybody watching.",
+              "Worst part is %2$s. I haul my water like anybody else, put up with %3$s, and walk home slow so I don't look guilty.",
+              "%3$s. Four times this month, and yes, I've been keeping tally on the doorpost."
             ],
             "pt": [
-              "Teve %3$s de novo. Em %2$s, em plena luz, onde todo mundo pôde ver.",
-              "%2$s é o pior. Vou buscar água como qualquer um e recebo %3$s, e aí levo o balde para casa devagar para ninguém achar que corri.",
-              "%3$s. Quatro vezes este mês. Eu contei, o que já diz bastante sobre como as coisas vão."
+              "Teve %3$s de novo. Bem no caminho até %2$s, em plena luz do dia, com todo mundo olhando.",
+              "Pior mesmo é %2$s. Pego água como qualquer um, aguento %3$s e volto devagar pra ninguém achar que tô fugindo.",
+              "%3$s. Quatro vezes só este mês, e sim, ando riscando a conta no batente da porta."
             ]
           },
           "replies": [
@@ -143,8 +143,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What do they think you're doing?",
-                "pt": "O que acham que você faz?"
+                "en": "What are they so scared of?",
+                "pt": "Do que eles têm tanto medo?"
               },
               "phrases": [
                 "what do they think you are doing",
@@ -153,7 +153,8 @@
               "requires_any": [
                 "think",
                 "afraid",
-                "people"
+                "people",
+                "scared"
               ],
               "disposition": {
                 "familiarity": 2
@@ -166,14 +167,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Something enormous. That is the trouble with a rumour — it never says what, so it can never be answered.",
-                    "Reading, mostly. I read old things in a language they cannot check, and everything unverifiable becomes whatever the reader feared already.",
-                    "If one of them asked me plainly, I would tell them plainly, and the conversation would take four minutes. Nobody asks."
+                    "Something huge, apparently. Rumors never name the crime, so you can't ever clear your name.",
+                    "Mostly I just read old ink in dead tongues. Anything folks can't check for themselves turns into whatever scares them most.",
+                    "Four minutes. That's how long it'd take if one of them just asked me straight, yet nobody ever asks."
                   ],
                   "pt": [
-                    "Algo enorme. É esse o problema de um boato — ele nunca diz o quê, então nunca pode ser respondido.",
-                    "Leitura, na maior parte. Leio coisas antigas numa língua que eles não podem conferir, e tudo que não se verifica vira o que o ouvinte já temia.",
-                    "Se um deles perguntasse com todas as letras, eu responderia com todas as letras, e a conversa levaria quatro minutos. Ninguém pergunta."
+                    "De alguma coisa enorme, pelo jeito. Boato nunca diz o que é, então não dá pra se defender.",
+                    "No fim eu só leio tinta velha em língua morta. Tudo que o povo não consegue conferir vira o pior medo que já traziam.",
+                    "Quatro minutos. Era o tempo que levava se alguém chegasse e perguntasse direto, mas ninguém pergunta."
                   ]
                 }
               }
@@ -187,8 +188,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "That's unfair to you.",
-                "pt": "Isso é injusto com você."
+                "en": "That's not fair to you.",
+                "pt": "Isso não é justo com você."
               },
               "phrases": [
                 "that is unfair to you",
@@ -197,7 +198,8 @@
               "requires_any": [
                 "unfair",
                 "deserve",
-                "treatment"
+                "treatment",
+                "thats"
               ],
               "disposition": {
                 "warmth": 4,
@@ -217,14 +219,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "It is, and you are the first person in a season to say so where somebody might hear you.",
-                    "Thank you. I had decided that being fair about it myself was the whole job, and it turns out it is easier when it is not.",
-                    "I am careful with that word. Unfair means somebody chose. I would rather believe they are only frightened, because frightened can end."
+                    "No, it isn't. First time all season somebody said that out loud where neighbors might hear.",
+                    "Thanks. Thought I had to stomach it alone, turns out having one person in your corner helps.",
+                    "I try not to call it unfair, because that means they're doing it out of spite. Easier if they're just scared, since fear wears off."
                   ],
                   "pt": [
-                    "É, e você é a primeira pessoa em uma estação a dizer isso onde alguém podia ouvir.",
-                    "Obrigada. Eu tinha decidido que ser justa sozinha era o trabalho inteiro, e acontece que é mais fácil quando não é.",
-                    "Sou cuidadosa com essa palavra. Injusto quer dizer que alguém escolheu. Prefiro acreditar que só estão com medo, porque medo pode acabar."
+                    "Não é mesmo. Faz uma estação inteira que ninguém fala isso alto onde os vizinhos possam ouvir.",
+                    "Obrigada. Achei que tinha que engolir isso calada, mas ajuda ter alguém do meu lado.",
+                    "Evito chamar de injustiça, senão parece maldade pensada. Prefiro achar que é só medo, porque medo passa."
                   ]
                 }
               }
@@ -238,8 +240,8 @@
               "tone": "plain",
               "outcome": "resisted",
               "label": {
-                "en": "Explain it to them openly.",
-                "pt": "Explique abertamente a eles."
+                "en": "Why not just tell them plainly?",
+                "pt": "Por que não explica tudo logo?"
               },
               "phrases": [
                 "explain it to them openly",
@@ -248,7 +250,8 @@
               "requires_any": [
                 "explain",
                 "openly",
-                "study"
+                "study",
+                "plainly"
               ],
               "disposition": {
                 "respect": 1
@@ -261,14 +264,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "I tried that. An explanation given to a frightened room becomes a confession by the time it reaches the next room.",
-                    "The difficulty is that half of it is genuinely private. I will not trade my privacy for their comfort and call that fairness.",
-                    "Openly to whom? There is no meeting. There is only forty separate people, each of whom would need it said to them alone."
+                    "Tried it. Explain anything to a spooked room and it turns into a confession by the next doorstep.",
+                    "Half of my work is private business. I'm not putting my whole life on display just so they sleep easier.",
+                    "Tell who, though? There's no town meeting, just forty people I'd have to corner one by one."
                   ],
                   "pt": [
-                    "Já tentei. Uma explicação dada a uma sala assustada vira confissão até chegar à sala seguinte.",
-                    "A dificuldade é que metade disso é genuinamente privado. Não vou trocar minha privacidade pelo conforto deles e chamar isso de justiça.",
-                    "Abertamente para quem? Não existe reunião. Existem quarenta pessoas separadas, e para cada uma seria preciso dizer a sós."
+                    "Já tentei. Vai tentar explicar algo numa sala assustada pra ver se não vira confissão na porta seguinte.",
+                    "Metade do que eu estudo é assunto meu. Não vou abrir minha vida toda só pro povo dormir mais tranquilo.",
+                    "Explicar pra quem, exatamente? Não tem assembleia, são quarenta pessoas que eu teria que convencer uma por uma."
                   ]
                 }
               }
@@ -286,19 +289,19 @@
             "place"
           ],
           "prompt": {
-            "en": "Things at the well.",
-            "pt": "As coisas no poço."
+            "en": "Back at the well",
+            "pt": "Lá pelo poço"
           },
           "lines": {
             "en": [
-              "Somebody spoke to me at %2$s last week. About the weather. It was the best conversation I have had in a year.",
-              "It has eased. Not solved. Two households have decided I am dull rather than dangerous, and dull is an enormous promotion.",
-              "%2$s is bearable now. I still go early out of habit, and I have started staying a little longer each time."
+              "Somebody actually talked to me at %2$s last week, just about the rain. Best chat I've had all year.",
+              "Things cooled down a bit. Two houses finally decided I'm boring instead of dangerous, which feels like a big win.",
+              "I can stand %2$s again without my shoulders locking up. Still go early out of habit, just stay a little longer now."
             ],
             "pt": [
-              "Alguém falou comigo em %2$s semana passada. Sobre o tempo. Foi a melhor conversa que tive em um ano.",
-              "Melhorou. Não resolveu. Duas casas decidiram que sou chata em vez de perigosa, e chata é uma promoção enorme.",
-              "%2$s está suportável agora. Ainda vou cedo por hábito, e comecei a ficar um pouco mais a cada vez."
+              "Semana passada puxaram assunto comigo quando fui até %2$s, só sobre a chuva. Melhor conversa que tive no ano.",
+              "Deu uma acalmada. Duas famílias decidiram que sou só sem graça em vez de perigosa, e pra mim isso já é vitória.",
+              "Já consigo ir até %2$s sem travar os ombros. Ainda chego cedo por costume, mas tô ficando um pouco mais a cada dia."
             ]
           },
           "replies": [
@@ -311,8 +314,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "What changed their minds?",
-                "pt": "O que mudou a cabeça deles?"
+                "en": "What made them come around?",
+                "pt": "O que fez eles mudarem?"
               },
               "phrases": [
                 "what changed their minds",
@@ -321,7 +324,8 @@
               "requires_any": [
                 "changed",
                 "eased",
-                "why"
+                "why",
+                "around"
               ],
               "disposition": {
                 "familiarity": 2
@@ -335,14 +339,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Time, and me being boring in public on purpose for eleven months. Nothing noble. Just attendance.",
-                    "One woman's roof leaked and I was the person standing there with a ladder. That was the whole reversal.",
-                    "I stopped trying to be understood and started being reliably present, and it turns out those are not the same errand at all."
+                    "Eleven months of showing up and being dull as dishwater. Nothing heroic, just stubbornness.",
+                    "Old roof down the lane started leaking in a downpour, and I happened to have a ladder handy. That broke the ice.",
+                    "Quit trying to make them understand me and just started lending a hand. Turns out folks care way more about that."
                   ],
                   "pt": [
-                    "Tempo, e eu sendo chata em público de propósito por onze meses. Nada nobre. Só presença.",
-                    "O telhado de uma mulher vazou e eu era a pessoa ali com uma escada. Foi essa a virada inteira.",
-                    "Parei de tentar ser compreendida e passei a estar confiavelmente presente, e acontece que não são a mesma tarefa."
+                    "Onze meses dando as caras e sendo chata de propósito. Nada grandioso, só teimosia.",
+                    "O telhado da vizinha começou a pingar no temporal, e eu tava lá com a escada na mão. Foi o que quebrou o gelo.",
+                    "Parei de tentar fazer entenderem o que eu leio e passei a dar uma mão quando precisavam. Pelo jeito isso conta bem mais."
                   ]
                 }
               }
@@ -383,19 +387,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "The vigil.",
-            "pt": "A vigília."
+            "en": "The cold vigil",
+            "pt": "A vigília fria"
           },
           "lines": {
             "en": [
-              "I kept %2$s and nothing came of it, and I have told exactly one person that, and now two.",
-              "%2$s, from dark to dark, and at the end of it I was cold and I was still myself and that was all.",
-              "I sat out %2$s expecting something to be different by morning. It was not. I have been sitting with that ever since."
+              "Sat through %2$s and got nothing for it. You're only the second person I've admitted that to.",
+              "%2$s, dusk till dawn, stiff knees and blue fingers. Came back inside the exact same person I went out.",
+              "Went out for %2$s swearing something would shift by sunup. Nothing moved, and I'm still chewing on why."
             ],
             "pt": [
-              "Guardei %2$s e não deu em nada, e contei isso a exatamente uma pessoa, e agora a duas.",
-              "%2$s, do escuro ao escuro, e no fim eu estava com frio e continuava eu mesma, e era só isso.",
-              "Passei %2$s esperando que algo estivesse diferente de manhã. Não estava. Desde então eu sento com isso."
+              "Virei %2$s em claro e não deu em nada. Você é só a segunda pessoa pra quem conto isso.",
+              "%2$s, do escuro ao amanhecer, joelho travado e dedo roxo de frio. Voltei pra casa do mesmo jeito que saí.",
+              "Enfrentei %2$s jurando que algo ia mudar até clarear. Não mudou nada, e ainda tô remoendo isso."
             ]
           },
           "replies": [
@@ -408,8 +412,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "What do you make of that?",
-                "pt": "O que você conclui disso?"
+                "en": "What do you take from that?",
+                "pt": "O que você tira disso?"
               },
               "phrases": [
                 "what do you make of that",
@@ -418,7 +422,8 @@
               "requires_any": [
                 "make",
                 "read",
-                "outcome"
+                "outcome",
+                "take"
               ],
               "disposition": {
                 "familiarity": 3,
@@ -433,14 +438,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Three things, and they contradict each other, and I am refusing to pick one until the winter is over.",
-                    "That I was owed nothing. Which I already knew and had apparently been quietly assuming was a formality.",
-                    "The honest answer is that a night can be spent well and still produce nothing, and I would rather hold that than invent a meaning."
+                    "Got three different answers rattling around my head, and none of them agree. I'll sort it out after the thaw.",
+                    "That nobody owes me a miracle just for freezing my toes off. Knew it already, guess I didn't believe it.",
+                    "Sometimes you burn a whole night and walk away empty-handed. Better to swallow that than make up a fairy tale."
                   ],
                   "pt": [
-                    "Três coisas, e elas se contradizem, e me recuso a escolher uma antes do inverno acabar.",
-                    "Que eu não tinha nada a receber. O que eu já sabia e, aparentemente, vinha assumindo em silêncio como formalidade.",
-                    "A resposta honesta é que uma noite pode ser bem gasta e ainda assim não produzir nada, e prefiro segurar isso a inventar um sentido."
+                    "Tenho três respostas diferentes batendo cabeça aqui dentro, e nenhuma combina. Depois que o frio passar eu escolho uma.",
+                    "Que ninguém me deve milagre só porque passei frio. Eu já sabia disso, só não queria acreditar.",
+                    "Às vezes você gasta uma noite inteira e volta de mão abanando. Melhor engolir isso do que inventar historinha."
                   ]
                 }
               }
@@ -454,8 +459,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "That sounds lonely.",
-                "pt": "Isso parece solitário."
+                "en": "Sounds awfully lonely out there.",
+                "pt": "Deve ter sido bem solitário."
               },
               "phrases": [
                 "that sounds lonely",
@@ -478,14 +483,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It was. I had prepared for frightening and got lonely instead, and I was not ready for the swap.",
-                    "Yes. And I would do it again, which is the part I find hardest to explain to anybody, including myself.",
-                    "Thank you for saying so rather than asking what I was waiting for. Everybody else asks that first."
+                    "It was. Braced myself for something scary and got plain quiet loneliness instead, which caught me off guard.",
+                    "Yeah. Worst part is I'd go back out tomorrow, and I can't even explain why to myself.",
+                    "Thanks for not asking what sign I was waiting for. Everybody else jumps straight to that."
                   ],
                   "pt": [
-                    "Foi. Eu tinha me preparado para assustador e recebi solitário no lugar, e não estava pronta para a troca.",
-                    "Sim. E eu faria de novo, que é a parte mais difícil de explicar a qualquer um, inclusive a mim.",
-                    "Obrigada por dizer isso em vez de perguntar o que eu esperava. Todo mundo pergunta isso primeiro."
+                    "Foi. Me preparei pra levar susto e recebi só solidão mesmo, e isso me pegou de jeito.",
+                    "Foi sim. E o pior é que eu iria de novo amanhã, sem nem conseguir me explicar o porquê.",
+                    "Obrigada por não perguntar que sinal eu tava esperando. Todo mundo sempre vai direto nessa pergunta."
                   ]
                 }
               }
@@ -526,19 +531,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "Your reading.",
-            "pt": "Sua leitura."
+            "en": "Old book trouble",
+            "pt": "Enrosco na leitura"
           },
           "lines": {
             "en": [
-              "There is %2$s in the text and when I raise it, the room changes subject. Every time.",
-              "%2$s. I have asked three people who should know and been given three different kinds of silence.",
-              "I keep coming back to %2$s. Either it is nothing and I look foolish, or it is the only honest question in the book."
+              "There's %2$s in the book, and every time I bring it up, folks suddenly need to check the stew.",
+              "%2$s. Asked three elders who ought to know better and got three different flavors of dead silence.",
+              "Can't let go of %2$s. Either I'm making a fool of myself, or it's the only honest bit in the whole book."
             ],
             "pt": [
-              "Existe %2$s no texto, e quando eu levanto isso a sala muda de assunto. Toda vez.",
-              "%2$s. Perguntei a três pessoas que deveriam saber e recebi três tipos diferentes de silêncio.",
-              "Eu volto sempre a %2$s. Ou não é nada e eu pareço tola, ou é a única pergunta honesta do livro."
+              "Tem %2$s no livro, e toda vez que toco nisso o pessoal inventa desculpa pra mudar de assunto.",
+              "%2$s. Perguntei pra três pessoas que deviam saber e levei três jeitos diferentes de silêncio.",
+              "Não consigo largar %2$s. Ou tô fazendo papel de boba à toa, ou é a única parte honesta do livro inteiro."
             ]
           },
           "replies": [
@@ -551,8 +556,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Keep asking it anyway.",
-                "pt": "Continue perguntando mesmo assim."
+                "en": "Keep asking about it.",
+                "pt": "Continua perguntando sobre isso."
               },
               "phrases": [
                 "keep asking it anyway",
@@ -580,14 +585,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "I will. Quietly, and to one person at a time, which is slower and much harder to refuse.",
-                    "Yes. A question that is only asked once is a mood. A question asked eleven times is a problem, and problems eventually get answered.",
-                    "You are giving me permission I should not have needed, and I am taking it anyway. Thank you."
+                    "Oh, I will. Quietly, one person at a time, since it's harder to dodge when there's nobody else in the room.",
+                    "You ask once, they brush you off. You ask eleven times, you become a nuisance they finally have to answer.",
+                    "Funny how I needed somebody else to say keep at it. Alright, I'm not dropping it."
                   ],
                   "pt": [
-                    "Vou. Em voz baixa, e a uma pessoa por vez, o que é mais lento e muito mais difícil de recusar.",
-                    "Sim. Uma pergunta feita só uma vez é um humor. Uma pergunta feita onze vezes é um problema, e problemas acabam sendo respondidos.",
-                    "Você está me dando uma permissão de que eu não deveria precisar, e eu vou aceitar mesmo assim. Obrigada."
+                    "Vou sim. Na surdina, uma pessoa de cada vez, porque é bem mais difícil escapar quando não tem plateia.",
+                    "Pergunta uma vez e eles ignoram. Pergunta onze e você vira um incômodo que uma hora precisam responder.",
+                    "Engraçado eu precisar ouvir outra pessoa dizer pra continuar. Tá bom, não vou largar o osso."
                   ]
                 }
               }
@@ -601,8 +606,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What's the question itself?",
-                "pt": "Qual é a pergunta em si?"
+                "en": "So what's the actual question?",
+                "pt": "Mas qual é a pergunta?"
               },
               "phrases": [
                 "what is the question itself",
@@ -624,14 +629,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "I would rather not put it in your head. It is the sort of question that stays, and you did not come here for that.",
-                    "Ask me in a year. If I still have it by then it will have earned the right to be repeated.",
-                    "It is four words long and it is not interesting out of context, which is the safest true thing I can say about it."
+                    "Better not put that itch in your head. It sticks like a burr, and you didn't ask for that.",
+                    "Ask me next winter. If I'm still chewing on it by then, maybe it's worth repeating.",
+                    "It's four words long and sounds dull as dirt out of context. That's all you're getting out of me."
                   ],
                   "pt": [
-                    "Prefiro não colocar isso na sua cabeça. É o tipo de pergunta que fica, e você não veio aqui para isso.",
-                    "Me pergunte daqui a um ano. Se eu ainda tiver essa pergunta, ela terá ganhado o direito de ser repetida.",
-                    "Tem quatro palavras e não é interessante fora de contexto, que é a coisa verdadeira mais segura que eu sei dizer."
+                    "Melhor não botar essa pulga atrás da sua orelha. Gruda que nem carrapicho, e você não veio atrás disso.",
+                    "Me pergunta no próximo inverno. Se eu ainda estiver nessa até lá, talvez valha a pena repetir.",
+                    "São só quatro palavras e fora de contexto não dizem nada. É tudo que vou contar."
                   ]
                 }
               }
@@ -645,19 +650,19 @@
             "acknowledge"
           ],
           "prompt": {
-            "en": "That question.",
-            "pt": "Aquela pergunta."
+            "en": "Got my answer",
+            "pt": "Consegui a resposta"
           },
           "lines": {
             "en": [
-              "Somebody finally answered it. Badly, and out of irritation, and it was still the most useful hour of my year.",
-              "I asked it eleven times. On the eleventh, an old man told me the page had been removed on purpose, and by whom.",
-              "It is answered. I am not going to pretend the answer was comfortable, but I would take an uncomfortable answer over a polite silence any day."
+              "Somebody finally cracked and answered me. Snapped it out of pure annoyance, best hour I've had all year.",
+              "Took eleven tries. On the eleventh, an old-timer admitted the page wasn't lost, someone tore it out on purpose.",
+              "Got the truth at last. Tastes bitter as oak gall, though I'll take an ugly answer over polite dodging any day."
             ],
             "pt": [
-              "Alguém finalmente respondeu. Mal, e por irritação, e ainda assim foi a hora mais útil do meu ano.",
-              "Perguntei onze vezes. Na décima primeira, um senhor me disse que a página tinha sido retirada de propósito, e por quem.",
-              "Está respondida. Não vou fingir que a resposta foi confortável, mas prefiro uma resposta incômoda a um silêncio educado qualquer dia."
+              "Finalmente alguém cedeu e respondeu. Falou por pura irritação, e mesmo assim foi a hora mais útil do meu ano.",
+              "Foram onze tentativas. Na última, um senhor confessou que a página não sumiu à toa, tiraram de propósito.",
+              "Enfim saiu a resposta. É amarga que só, mas prefiro uma verdade feia a esse silêncio educado."
             ]
           },
           "replies": [
@@ -670,8 +675,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Eleven times is persistence.",
-                "pt": "Onze vezes é persistência."
+                "en": "Eleven tries takes real grit.",
+                "pt": "Onze vezes exige muita teimosia."
               },
               "phrases": [
                 "eleven times is real persistence",
@@ -694,14 +699,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Or stubbornness. The two look identical from outside and I have given up trying to tell which one I have.",
-                    "Thank you. It is the only virtue I am confident of, and it is the cheap one, because it costs nothing but time.",
-                    "I nearly stopped at eight. I want that in the record, because the version where I never wavered is not the true one."
+                    "Grit or mule-headedness. Looks the same from across the street, and I stopped caring which one it is.",
+                    "Appreciate that. Might be my only real talent, and it's cheap, only costs boot leather and patience.",
+                    "Almost packed it in at eight, if I'm being honest. No sense pretending I never wanted to quit."
                   ],
                   "pt": [
-                    "Ou teimosia. As duas parecem idênticas de fora e eu desisti de tentar saber qual das duas eu tenho.",
-                    "Obrigada. É a única virtude de que tenho certeza, e é a barata, porque só custa tempo.",
-                    "Quase parei na oitava. Quero isso registrado, porque a versão em que eu nunca vacilei não é a verdadeira."
+                    "Garra ou cabeça dura. De fora parece a mesma coisa, e eu já parei de tentar diferenciar.",
+                    "Obrigada. Deve ser minha única virtude garantida, e sai barato, só custa tempo e paciência.",
+                    "Quase larguei mão na oitava, sendo bem sincera. Não vou fingir que não deu vontade de desistir."
                   ]
                 }
               }
@@ -713,17 +718,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Is there more?",
-      "pt": "Tem mais?"
+      "en": "Something else?",
+      "pt": "Mais alguma coisa?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of being misread?",
-        "pt": "Qual é a parte mais difícil de ser mal interpretada?"
+        "en": "What's worst about folks misjudging you?",
+        "pt": "O que mais cansa em ser mal julgada?"
       },
       "requires_any": [
         "hardest",
-        "misread"
+        "misread",
+        "misjudging"
       ],
       "phrases": [
         "what is the hardest part of being misread",
@@ -731,8 +737,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to it.",
-      "pt": "Vou deixar você nisso."
+      "en": "I'll let you be.",
+      "pt": "Vou indo nessa."
     }
   }
 }

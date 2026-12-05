@@ -1,0 +1,75 @@
+{
+  "version": 3,
+  "name": "Grief",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A subdued, lowered head and a hand toward the face; explicit grief only.",
+  "uuid": "19d78d6c-705a-3c66-ae65-fd4de3cde86a",
+  "emote": {
+    "beginTick": 5,
+    "endTick": 48,
+    "stopTick": 53,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 5,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 10.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -60.0,
+          "yaw": -20.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 14,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 22.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -118.0,
+          "yaw": -36.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 40,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 22.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -118.0,
+          "yaw": -36.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 48,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 10.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -60.0,
+          "yaw": -20.0,
+          "roll": 0.0
+        }
+      }
+    ]
+  }
+}

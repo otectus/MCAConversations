@@ -24,8 +24,8 @@
     "the_one_that_got_away"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the water.",
-    "pt": "Vou deixar você voltar para a água."
+    "en": "I'll let you get back to the river.",
+    "pt": "Deixo você voltar pro rio."
   },
   "slot_lang": {
     "fis_a_torn_net": {
@@ -119,19 +119,19 @@
             "independence"
           ],
           "prompt": {
-            "en": "The gear.",
-            "pt": "O apetrecho."
+            "en": "Gear's busted.",
+            "pt": "Material arrebentado."
           },
           "lines": {
             "en": [
-              "I have %2$s, so %3$s might as well be dry land for all the good it does me this week.",
-              "%2$s. I can mend it in an evening if I have twine, and I have been saying that for six evenings.",
-              "The fish are at %3$s and I am sitting on a bank with %2$s across my knees, which is the whole of my complaint."
+              "Got %2$s, so %3$s might as well be dry ground for all the fish I'm pulling this week.",
+              "%2$s. Give me decent twine and I'll patch it tonight, which is what I've been telling myself for six days.",
+              "Fish are running thick at %3$s, and here I sit on an overturned bucket with %2$s across my lap."
             ],
             "pt": [
-              "Tenho %2$s, então %3$s pode muito bem ser terra seca, do bem que me faz esta semana.",
-              "%2$s. Conserto numa noite se eu tiver linha, e faz seis noites que eu digo isso.",
-              "O peixe está em %3$s e eu estou sentada na margem com %2$s no colo, e é essa a minha queixa inteira."
+              "Estou com %2$s, então %3$s não me serve de nada esta semana.",
+              "%2$s. Com linha boa eu arrumo numa noite, e faz seis dias que falo isso.",
+              "O peixe tá batendo em %3$s, e eu aqui no barranco com %2$s no colo."
             ]
           },
           "replies": [
@@ -144,8 +144,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How long does mending take?",
-                "pt": "Quanto tempo leva o conserto?"
+                "en": "Take long to patch it up?",
+                "pt": "Demora muito pra arrumar?"
               },
               "phrases": [
                 "how long does mending take",
@@ -170,14 +170,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "%2$s is one evening with the right twine and four evenings with the wrong twine, and a season with none.",
-                    "The mending is quick. The finding of materials is what takes a week, which nobody believes until they try it.",
-                    "Longer than it should, because I do it properly. A hurried mend fails in the water, and a net that fails in the water takes the catch with it."
+                    "%2$s takes one late night with good twine, or four nights fighting cheap cord that snaps as you pull it tight.",
+                    "The stitching's the fast part. Tracking down cord that won't rot in a week is what eats up your days.",
+                    "Longer than I'd like. Rush a knot and it pops underwater, then the whole catch swims right out the hole."
                   ],
                   "pt": [
-                    "%2$s leva uma noite com a linha certa, quatro noites com a linha errada, e uma estação com nenhuma.",
-                    "O conserto é rápido. Achar material é o que leva uma semana, coisa em que ninguém acredita antes de tentar.",
-                    "Mais do que deveria, porque eu faço direito. Remendo apressado falha na água, e rede que falha na água leva a pescaria junto."
+                    "%2$s vai uma noite com barbante bom, ou quatro noites brigando com corda ruim que arrebenta na mão.",
+                    "Costurar é rápido. Achar corda que não apodreça em uma semana é o que come o tempo.",
+                    "Mais do que eu queria. Nó apressado solta na água, e aí o peixe todo escapa pelo rombo."
                   ]
                 }
               }
@@ -193,8 +193,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring you string for it.",
-                "pt": "Vou te trazer barbante para isso."
+                "en": "I can grab you some string.",
+                "pt": "Posso te arrumar barbante."
               },
               "phrases": [
                 "i can bring you string",
@@ -230,14 +230,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then I am at %2$s before light on Thursday, and there will be fish in this village by Thursday evening.",
-                    "Bring it and I will mend tonight. I would rather sit up late with a needle than sit on a bank being useless.",
-                    "Yes. And take two fish for it, and do not tell me it was nothing, because six days of nothing is not nothing."
+                    "Do that and I'll be out at %2$s before sunup Thursday. You'll smell fish frying by supper.",
+                    "Bring it by and I'll stay up with the needle tonight. Beats staring at the river with my hands in my pockets.",
+                    "Deal. Take two trout off the top when I'm back, and don't wave them off. Six dry days is enough."
                   ],
                   "pt": [
-                    "Então eu estou em %2$s antes de clarear na quinta, e vai ter peixe nesta vila na quinta à noite.",
-                    "Traga e eu remendo hoje à noite. Prefiro varar a noite com uma agulha a ficar sentada na margem sendo inútil.",
-                    "Sim. E leve dois peixes por isso, e não me diga que não foi nada, porque seis dias de nada não é nada."
+                    "Se trouxer, quinta antes do sol eu tô em %2$s. De noite já vai ter peixe na panela.",
+                    "Traz aí que eu varo a noite costurando. Melhor que ficar olhando pro rio de braço cruzado.",
+                    "Fechado. Na volta você leva dois peixes dos bons, e sem fazer cerimônia. Chega de passar a semana no seco."
                   ]
                 }
               }
@@ -251,8 +251,8 @@
               "tone": "plain",
               "outcome": "resisted",
               "label": {
-                "en": "Borrow a net from somebody.",
-                "pt": "Peça uma rede emprestada."
+                "en": "Could you borrow somebody's spare?",
+                "pt": "Dá pra pegar emprestado com alguém?"
               },
               "phrases": [
                 "borrow a net from somebody",
@@ -273,14 +273,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "A borrowed net is somebody else's living, and if I tear it I have taken their week to save mine.",
-                    "There are two other boats and both are out at dawn. A spare net is a thing nobody on the water actually has.",
-                    "I would rather ask for twine than for a net. Materials are a favour; gear is a hostage."
+                    "Borrow a man's gear and you're holding his supper hostage. If I snag it on a log, I owe him his whole week.",
+                    "Only two other boats work this stretch, and both leave at first light. Nobody keeps extra gear lying around.",
+                    "I'd rather beg for string than borrow a rig. String's a favor. Somebody else's gear is a headache."
                   ],
                   "pt": [
-                    "Rede emprestada é o sustento de outra pessoa, e se eu rasgar, tomei a semana dela para salvar a minha.",
-                    "Existem dois outros barcos e os dois saem ao amanhecer. Rede sobrando é coisa que ninguém na água de fato tem.",
-                    "Prefiro pedir linha a pedir rede. Material é favor; apetrecho é refém."
+                    "Pegar apetrecho dos outros é mexer com o pão de outra família. Se enroscar num tronco, eu devo a semana inteira.",
+                    "Só têm mais dois barcos por aqui, e os dois saem de madrugada. Ninguém tem material sobrando assim.",
+                    "Prefiro pedir linha do que pedir tralha. Linha é favor. Equipamento dos outros é dor de cabeça."
                   ]
                 }
               }
@@ -298,19 +298,19 @@
             "water"
           ],
           "prompt": {
-            "en": "The gear, mended.",
-            "pt": "O apetrecho, remendado."
+            "en": "Back on the water.",
+            "pt": "De volta pra água."
           },
           "lines": {
             "en": [
-              "Mended and back at %2$s before dawn, and the first haul was better than it had any right to be.",
-              "Two hours with a needle. Six days of waiting for two hours of work, which is the shape of most of my problems.",
-              "It holds. I tested it in the shallows before I trusted it at %2$s, because I have been caught out that way before."
+              "Got it patched and hit %2$s before daylight. Hauled in way more than I expected.",
+              "Two hours with a needle. Funny how I waited six whole days for two hours of actual work.",
+              "Holding tight so far. Gave it a test haul near shore before taking it out to %2$s."
             ],
             "pt": [
-              "Remendado e de volta a %2$s antes do amanhecer, e a primeira puxada foi melhor do que tinha direito de ser.",
-              "Duas horas com uma agulha. Seis dias de espera por duas horas de trabalho, que é o formato da maioria dos meus problemas.",
-              "Aguenta. Testei no raso antes de confiar em %2$s, porque já me pegaram desprevenida assim."
+              "Remendei tudo e caí em %2$s antes de clarear. Puxei bem mais peixe do que esperava.",
+              "Duas horas de costura. Engraçado passar seis dias esperando por duas horas de serviço.",
+              "Tá firme por enquanto. Testei no raso antes de arriscar levar pra %2$s."
             ]
           },
           "replies": [
@@ -323,8 +323,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How was the haul?",
-                "pt": "Como foi a pescaria?"
+                "en": "So how'd the haul look?",
+                "pt": "E aí, deu bastante peixe?"
               },
               "phrases": [
                 "how was the haul",
@@ -346,14 +346,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Good enough that I gave two away on the walk home, which is my whole measure of a good morning.",
-                    "Ordinary. I want to be careful here — an ordinary haul after a bad fortnight feels enormous and is not, and I have made that mistake before.",
-                    "Better than the week before and worse than the week before that. The river does not know about my net."
+                    "Good enough I tossed two perch to the kids on my walk back. That's always a solid morning.",
+                    "Pretty average, honestly. Feels huge after two weeks of nothing, though, so I'm trying not to get ahead of myself.",
+                    "Better than last week, worse than the one before. The river doesn't care how long my gear sat dry."
                   ],
                   "pt": [
-                    "Boa o bastante para eu dar dois peixes no caminho de casa, que é a minha medida inteira de uma boa manhã.",
-                    "Comum. Quero ser cuidadosa aqui — uma pescaria comum depois de duas semanas ruins parece enorme e não é, e eu já errei assim.",
-                    "Melhor que a semana passada e pior que a retrasada. O rio não sabe da minha rede."
+                    "Deu pro gasto, até joguei uns lambaris pros moleques na volta. Manhã assim vale o esforço.",
+                    "Bem normal, na real. Depois de duas semanas sem nada parece um mundaréu, então tô segurando a empolgação.",
+                    "Melhor que semana passada, pior que a retrasada. O rio não tá nem aí pro meu prejuízo."
                   ]
                 }
               }
@@ -400,19 +400,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The season.",
-            "pt": "A temporada."
+            "en": "Dry spell.",
+            "pt": "Água vazia."
           },
           "lines": {
             "en": [
-              "%3$s has given me %2$s, and I have stopped being able to tell whether that is the river or me.",
-              "%2$s. Everybody has a theory and all the theories are about somebody else's fault, which is how I know none of them are measurements.",
-              "I have fished %3$s for nineteen years and I have never seen %2$s at this time of year."
+              "%3$s gave me %2$s, and at this point I can't tell if the river's off or I just lost my touch.",
+              "%2$s. Everyone down at the docks has a theory, and somehow every single one blames somebody else.",
+              "Nineteen years working %3$s and I've never run into %2$s this early in the season."
             ],
             "pt": [
-              "%3$s me deu %2$s, e eu parei de conseguir dizer se isso é o rio ou sou eu.",
-              "%2$s. Todo mundo tem uma teoria e todas as teorias são sobre a culpa de outra pessoa, e é assim que sei que nenhuma é medição.",
-              "Pesco em %3$s há dezenove anos e nunca vi %2$s nesta época."
+              "%3$s só me trouxe %2$s, e já não sei se o problema é o rio ou se perdi a mão.",
+              "%2$s. Todo mundo no cais tem um palpite, e cada um joga a culpa em outra pessoa.",
+              "Dezenove anos pescando em %3$s e nunca peguei %2$s tão cedo no ano."
             ]
           },
           "replies": [
@@ -425,8 +425,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What do you think is causing it?",
-                "pt": "O que você acha que está causando?"
+                "en": "Any idea what's behind it?",
+                "pt": "Sabe o que tá causando isso?"
               },
               "phrases": [
                 "what do you think is causing it",
@@ -448,14 +448,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Warm water, most likely. Fish go deep and I fish shallow, and the honest answer is that I should change where I fish rather than complain.",
-                    "Something upstream. I would need to walk four days to find out, and four days is four days of not fishing, so I keep guessing instead.",
-                    "I genuinely do not know, and I am suspicious of everybody who does. A river is a large thing to be confident about."
+                    "Water's running warm, probably. Fish drop deeper when that happens, so standing here grousing in the shallows won't fill a bucket.",
+                    "Something messing up the current upriver. Would take a four-day hike to check, and I can't afford four days off the boat.",
+                    "No clue, and anyone who says they know for sure is lying. Rivers don't explain themselves."
                   ],
                   "pt": [
-                    "Água quente, muito provavelmente. O peixe desce e eu pesco raso, e a resposta honesta é que eu deveria mudar de lugar em vez de reclamar.",
-                    "Alguma coisa a montante. Eu precisaria caminhar quatro dias para descobrir, e quatro dias são quatro dias sem pescar, então sigo chutando.",
-                    "Sinceramente não sei, e desconfio de todo mundo que sabe. Um rio é uma coisa grande para se ter certeza sobre."
+                    "Água quente, provavelmente. Quando esquenta o peixe afunda, não adianta nada ficar resmungando no raso.",
+                    "Alguma coisa lá pra cima na cabeceira. Só andando quatro dias pra ver, e eu não posso perder quatro dias de barco.",
+                    "Não faço ideia, e quem diz que tem certeza tá chutando. Rio não dá satisfação pra ninguém."
                   ]
                 }
               }
@@ -469,8 +469,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Then fish somewhere deeper.",
-                "pt": "Então pesque em lugar mais fundo."
+                "en": "Why not try deeper water?",
+                "pt": "Por que não tenta mais fundo?"
               },
               "phrases": [
                 "then fish somewhere deeper",
@@ -478,7 +478,8 @@
               ],
               "requires_any": [
                 "deeper",
-                "deep"
+                "deep",
+                "why"
               ],
               "disposition": {
                 "respect": 3
@@ -496,14 +497,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "I know. I have known for a fortnight. Nineteen years of habit is a heavier anchor than any I own.",
-                    "Yes. It means longer lines and a heavier boat and asking a favour, and every one of those is easier than another empty week.",
-                    "You are right. I have been treating the river as if it owed me the same water it gave me last year."
+                    "Yeah, I know. Been putting it off for two weeks. Nineteen years in one spot gets stuck in your bones.",
+                    "Means hauling out heavier tackle and begging a hand with the boat, still beats coming home empty.",
+                    "Fair point. Guess I've been acting like this stretch owes me fish just because it fed me last year."
                   ],
                   "pt": [
-                    "Eu sei. Sei há duas semanas. Dezenove anos de hábito são uma âncora mais pesada do que qualquer uma que eu tenha.",
-                    "Sim. Significa linhas mais longas, barco mais pesado e pedir um favor, e todas essas coisas são mais fáceis do que outra semana vazia.",
-                    "Você tem razão. Eu venho tratando o rio como se ele me devesse a mesma água que me deu no ano passado."
+                    "Eu sei. Tô enrolando faz duas semanas. Dezenove anos no mesmo ponto deixa a gente teimoso.",
+                    "Vai exigir linha mais pesada e pedir ajuda com o barco, mas ainda é melhor que voltar de balde vazio.",
+                    "Faz sentido. Fiquei agindo como se esse trecho me devesse peixe só porque deu ano passado."
                   ]
                 }
               }
@@ -517,19 +518,19 @@
             "acknowledge"
           ],
           "prompt": {
-            "en": "The deeper water.",
-            "pt": "A água mais funda."
+            "en": "Moving deeper.",
+            "pt": "Fundo do canal."
           },
           "lines": {
             "en": [
-              "Deeper worked. Nineteen years of fishing one shelf and the fix was forty paces further out.",
-              "I moved, and the catch came back inside a week, and I have been quietly annoyed about it ever since.",
-              "It was the water temperature all along. I would like it on record that being right about the river feels worse than being wrong about myself."
+              "Moved forty paces past the shelf and started pulling fish immediately. Nineteen years of stubbornness fixed in one morning.",
+              "Switched spots, filled my baskets inside a week, and honestly I'm kind of mad it was that simple.",
+              "Turns out the top water really was too warm. Hate when the old timers turn out to be right."
             ],
             "pt": [
-              "O fundo funcionou. Dezenove anos pescando numa laje e a solução estava quarenta passos mais para fora.",
-              "Eu mudei, e a pescaria voltou em uma semana, e desde então ando discretamente irritada com isso.",
-              "Era a temperatura da água o tempo todo. Quero registrado que estar certa sobre o rio dói mais do que estar errada sobre mim."
+              "Fui quarenta passos além do banco e o peixe apareceu na hora. Dezenove anos de teimosia resolvidos numa manhã.",
+              "Mudei de ponto, enchi o cesto em uma semana, e pra falar a verdade deu até raiva de ser tão simples.",
+              "Era mesmo a água de cima que tava quente demais. Dá um ódio quando os mais velhos têm razão."
             ]
           },
           "replies": [
@@ -542,8 +543,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Changing your habit took nerve.",
-                "pt": "Mudar seu hábito exigiu coragem."
+                "en": "Takes guts to switch it up.",
+                "pt": "Precisa de coragem pra mudar assim."
               },
               "phrases": [
                 "changing your habit took nerve",
@@ -552,7 +553,8 @@
               "requires_any": [
                 "habit",
                 "nerve",
-                "shifting"
+                "shifting",
+                "switch"
               ],
               "disposition": {
                 "respect": 3,
@@ -567,14 +569,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It took an empty fortnight and somebody saying it out loud. I do not think I would have got there alone before the winter.",
-                    "Thank you. A habit that has fed you for nineteen years is not a stupid thing to trust, which is exactly why it is hard to leave.",
-                    "The nerve was the first morning. After that it was just rowing further, and rowing further is not brave, it is only tiring."
+                    "Took two dead weeks and somebody calling me out. Doubt I'd have budged on my own before the frost.",
+                    "Thanks. Hard to walk away from a spot that put food on your table for almost twenty years.",
+                    "Only took guts the first day. After that it was just extra rowing, and my shoulders sure noticed."
                   ],
                   "pt": [
-                    "Exigiu duas semanas vazias e alguém dizendo em voz alta. Acho que sozinha eu não teria chegado lá antes do inverno.",
-                    "Obrigada. Um hábito que te alimentou por dezenove anos não é uma coisa boba de se confiar, e é justamente por isso que é difícil largar.",
-                    "A coragem foi na primeira manhã. Depois disso era só remar mais longe, e remar mais longe não é bravura, é só cansaço."
+                    "Precisou de duas semanas no zero e alguém me dar um toque. Sem isso, eu ia empacar até o frio chegar.",
+                    "Valeu. Custa largar um ponto que botou comida na mesa por quase vinte anos.",
+                    "Coragem foi só no primeiro dia. Depois foi só braço pra remar mais longe, e minhas costas sentiram."
                   ]
                 }
               }
@@ -614,19 +616,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "That morning on the water.",
-            "pt": "Aquela manhã na água."
+            "en": "Rough morning.",
+            "pt": "Manhã braba."
           },
           "lines": {
             "en": [
-              "There was %2$s two springs back and I got home, and I have not talked about it much since.",
-              "%2$s. Half an hour. I have had worse days that felt like nothing and that half hour still sits somewhere behind my ribs.",
-              "I came in with %2$s behind me and tied up and went to the market as if it were an ordinary Tuesday, which is what you do."
+              "Ran into %2$s two springs back. Made it to shore fine, just never talked about it much.",
+              "%2$s. Lasted maybe half an hour, and somehow my stomach still drops whenever the wind shifts like that.",
+              "Dealt with %2$s and walked straight to market like any other Tuesday. What else can you do?"
             ],
             "pt": [
-              "Teve %2$s duas primaveras atrás e eu voltei para casa, e desde então falo pouco sobre isso.",
-              "%2$s. Meia hora. Já tive dias piores que não pesaram nada, e aquela meia hora ainda mora atrás das minhas costelas.",
-              "Cheguei com %2$s às minhas costas, amarrei o barco e fui à feira como se fosse uma terça comum, que é o que se faz."
+              "Passei por %2$s duas primaveras atrás. Voltei pra margem bem, só não sou de ficar contando.",
+              "%2$s. Durou meia hora, mas meu estômago ainda gela quando o vento vira daquele jeito.",
+              "Enfrentei %2$s e fui direto pra feira como numa terça qualquer. Fazer o quê?"
             ]
           },
           "replies": [
@@ -639,8 +641,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "Do you still go out alone?",
-                "pt": "Você ainda sai sozinha?"
+                "en": "Still head out by yourself?",
+                "pt": "Ainda vai pra água sem companhia?"
               },
               "phrases": [
                 "do you still go out by yourself",
@@ -663,14 +665,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Every morning. I am more careful about the sky and less careful about the hour, and I tell somebody where I am going now.",
-                    "Yes, and the first week after was the hardest thing I have done. Not the water. Getting into the boat.",
-                    "I do. There is no other version of my life, and pretending there is would only mean sitting on a bank being frightened for free."
+                    "Every morning. I keep a closer eye on the sky now, and I tell folks at the dock where I'm headed.",
+                    "Yeah. That first week back was miserable though. Not the river, just stepping back over the gunwale.",
+                    "Sure do. Don't know how to do anything else, and sitting on dry land scared stiff doesn't pay the bills."
                   ],
                   "pt": [
-                    "Toda manhã. Sou mais cuidadosa com o céu e menos com o horário, e agora eu aviso alguém para onde vou.",
-                    "Sim, e a primeira semana depois foi a coisa mais difícil que eu já fiz. Não a água. Entrar no barco.",
-                    "Saio. Não existe outra versão da minha vida, e fingir que existe só significaria ficar na margem com medo de graça."
+                    "Toda manhã. Fico mais de olho no céu agora e aviso no cais pra onde tô indo.",
+                    "Vou. Mas a primeira semana foi osso. Não pela água, só pela trava na hora de botar o pé no barco.",
+                    "Vou sim. Não sei fazer outra coisa, e ficar na beira com medo não paga as contas."
                   ]
                 }
               }
@@ -684,8 +686,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "I'm glad you came home.",
-                "pt": "Que bom que você voltou."
+                "en": "Glad you made it back.",
+                "pt": "Ainda bem que você voltou."
               },
               "phrases": [
                 "i am glad you came home",
@@ -714,14 +716,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "So am I. It is a plainer thing to say than anyone else managed, and it is the only thing that actually fits.",
-                    "Thank you. Nobody said that at the time. Everybody said the weather had been bad, which is true and is not the same sentence.",
-                    "I nearly did not. I have said that out loud twice, counting now, and it gets very slightly easier each time."
+                    "Me too. Funny how nobody says it that plain, they all want to talk about the storm instead.",
+                    "Appreciate that. Back then folks just kept saying the weather was nasty, like that was the whole story.",
+                    "Barely did. Only ever told one other person how close it got, and yeah, saying it out loud helps a bit."
                   ],
                   "pt": [
-                    "Eu também. É uma coisa mais simples do que qualquer um conseguiu dizer, e é a única que de fato serve.",
-                    "Obrigada. Ninguém disse isso na época. Todo mundo dizia que o tempo tinha estado ruim, o que é verdade e não é a mesma frase.",
-                    "Eu quase não voltei. Já disse isso em voz alta duas vezes, contando agora, e fica levemente mais fácil a cada vez."
+                    "Também acho. Ninguém fala assim direto, todo mundo só quer comentar da ventania.",
+                    "Valeu por dizer isso. Na época só falavam que o tempo tava feio, como se fosse só isso.",
+                    "Foi por pouco. Só contei pra mais uma pessoa o sufoco que passei, e até que alivia falar."
                   ]
                 }
               }
@@ -733,17 +735,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Anything else you wanted?",
-      "pt": "Queria mais alguma coisa?"
+      "en": "Something else on your mind?",
+      "pt": "Mais alguma coisa?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of an empty net?",
-        "pt": "Qual é a parte mais difícil de uma rede vazia?"
+        "en": "Worst part about coming back empty?",
+        "pt": "Qual o pior de voltar sem peixe?"
       },
       "requires_any": [
         "hardest",
-        "net"
+        "net",
+        "coming"
       ],
       "phrases": [
         "what is the hardest part of an empty net",
@@ -751,8 +754,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the water.",
-      "pt": "Vou deixar você com a água."
+      "en": "I'll let you get back to it.",
+      "pt": "Deixo você voltar pro serviço."
     }
   }
 }

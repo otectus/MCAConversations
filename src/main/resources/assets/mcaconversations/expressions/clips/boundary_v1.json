@@ -1,0 +1,75 @@
+{
+  "version": 3,
+  "name": "Boundary",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A controlled open palm: a boundary or a refusal, without theatrical anger.",
+  "uuid": "6d0661c4-9bbb-3e22-997c-465e06aeb4a5",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 22,
+    "stopTick": 27,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -2.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -70.0,
+          "yaw": 6.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 9,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -3.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -82.0,
+          "yaw": 8.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 18,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -3.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -82.0,
+          "yaw": 8.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 22,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -1.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -70.0,
+          "yaw": 6.0,
+          "roll": 0.0
+        }
+      }
+    ]
+  }
+}

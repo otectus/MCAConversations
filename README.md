@@ -8,8 +8,66 @@
 
 Deeper, less repetitive villager conversations for **Minecraft Comes Alive: Reborn**.
 
-Shared gameplay and content track the Forge 1.20.1 line at 1.8.1. The parity manifest for each release
+Shared gameplay and content track the Forge 1.20.1 line at **1.8.6**. Start with the
+[documentation hub](docs/README.md) or [Getting Started](docs/GETTING_STARTED.md) for player guides,
+[commands](docs/COMMANDS.md), [configuration](docs/CONFIGURATION.md), [compatibility](docs/COMPATIBILITY.md),
+[pack authoring](docs/PACK_AUTHORS.md), and the [FAQ](docs/FAQ.md). The parity manifest for each release
 lives in `tools/parity/`.
+
+## Features (1.8.6)
+
+- **Full Forge 1.8.6 parity.** Includes MCA: Kingdoms `realm_court` petitions/audiences/favours/work
+  (`0.4.0+`), dimension-isolated village cultures/residency/court news, 14-day revival grace window
+  for `MCACorpses` / Staff of Life, raw `HIGH`-priority chat capture compatible with `LocalizedChat`,
+  complete `MobCompatPersons` hostile-person exclusions, and coin-tag promise equivalence
+  (`#runecraft:coins`, `#numismaticoverhaul:coins`, `#forge:coins`, `#c:coins`).
+- **Chat Mode & presentation fixes.** Direct Chat Mode starters for every `chat_required` topic
+  (including `capitals.*`, `place`, `guild_contact`, and `realm_court`), `Back.` sorted last,
+  `handleReturn` main-thread enqueueing, accurate animation timing and Townstead bubble alignment, and
+  quiet `attentionBubbles = false` handling without redundant packets.
+
+## Features (1.8.3)
+
+- **Villagers gesture.** When a villager's line actually reaches you — a reply, a greeting, a
+  farewell, thanks for a gift that helped — they may nod, wave, shrug or put a hand to their chest,
+  chosen from what the line means, never from its words. Gestures are short, cosmetic and drawn by
+  this mod alone (no Emotecraft needed); a villager holding a tool only nods, nobody gestures in
+  danger, and a private conversation's gesture is seen by you alone. Reduced motion plays a smaller
+  version, and each client can turn them off.
+- **Something on their mind.** A small bubble over a villager who has something new for you: a
+  conversation you left open, a promise come due, news you have not heard, or — with Townstead — a
+  need they are struggling with. It appears only when the conversation it leads to can open right now,
+  disappears once you have heard it, and *Something on your mind?* in the menu opens it. Remind me
+  later, mute a villager or a category, and set the bubbles' size, opacity, distance and contrast.
+- **Optional, off by default:** a villager's chat line can show briefly in their bubble (a client
+  setting, also in the card's settings), and with Emotecraft on the server a villager who knows you can
+  answer your wave or clap (a server setting). Neither changes anything but what you see.
+- **With Townstead,** Townstead's own poses keep priority, and an explicit Townstead reaction still
+  plays through Townstead when the moment is public.
+- **For pack authors,** gestures, their clips and the signals are all data: three new datapack
+  sections, an `expression` field on beats, a `conversations_expression` action, and resource-pack
+  clips and icons. See [DATAPACK.md](DATAPACK.md).
+- **Network protocol 6.** Client and server must both run 1.8.3.
+
+
+## Features (1.8.2)
+
+- **Townstead 0.8.0, through its public API.** On Townstead 0.8.0 Conversations reads only Townstead's
+  versioned public API; on 0.7.x it keeps the 1.8.0 integration. Villagers can now feel the cold and
+  the heat, talk about how their training is going and what is on the order board, set off to meet
+  friends or sit with them at a hangout, speak of their settlement's customs and how well it is run, and
+  mention what they have heard — each only where Townstead says it is true, and a fact Townstead cannot
+  supply is left unsaid rather than guessed.
+- **The world's Switchboard decides.** A Townstead system a world switches off takes its topics, fields
+  and conditions with it, and nothing else; Conversations keeps working.
+- **Two players, two answers.** Townstead's relationship and held-item context is now read for the
+  player in the conversation, not for whoever stands nearby, and two dimensions' villages of the same
+  number no longer share news.
+- **Townstead's Personas stay Townstead's.** An authored Persona keeps its own screen, menus and
+  stories; Conversations offers it nothing generic, by any route, and never reveals a family name
+  Townstead has not told you.
+- **Townstead's own screen numbers its choices** at your display preference, and number keys work there
+  only when your shortcut preference allows.
 
 ## Features (1.8.1)
 
@@ -213,21 +271,22 @@ existing text, exactly as they do on an install without the mod. Nothing else ch
 
 **English (`en_us`)** and **Brazilian Portuguese (`pt_br`)** — both complete: UI strings, the full
 base dialogue pool, every personality overlay, the age voices and the whole chat-mode vocabulary
-(5,524 translated strings per locale, across 23 namespaces). MCA gates per-personality dialogue to
-`en_us` alone; a narrow client-only hook widens that gate to the locales this mod ships complete
+(40,939 key/value entries per locale across 23 namespaces, of which 15,099 are the base
+`mca_dialogue` pool). MCA gates per-personality dialogue to
+`en_us`/`ru_ru`; a narrow client-only hook widens that gate to the locales this mod ships complete
 overlays for, while preserving MCA's voice-pack and online-TTS restrictions untouched.
 
-Optional: **MCA: Quests** (quest-aware lines), **MCA: Reputation** (public standing, villagers
+Optional: **MCA: Quests** `[0.8,)` (quest-aware lines), **MCA: Reputation** `[0.2,)` (public standing, villagers
 telling each other what you have done, and — from 0.6.0 — remarking on what *they* know you for),
-**MCA: Capitals** (villages that are capitals speak
-about their sovereign, heirs and court; court changes seed village gossip), **Serene Seasons**
-(real seasons; calendar fallback otherwise), **Townstead** (needs, schedules, trades, life stages,
-roots, buildings, village spirit and calendar become conversation state, with a *Life here* topic
-category, reactions, gossip, and numbered choices in its RPG dialogue screen; **Emotecraft** is needed
-for reactions to play) and **MCA: Kingdoms**, formerly Ultima Kingdoms (kingdom-gated topics
-and guild contacts; inert on this port until MCA: Kingdoms ships for NeoForge 1.21.1) — all soft
-dependencies; the mod works fully without them.
-
+**MCA: Capitals** `[1.3,)` (villages that are capitals speak
+about their sovereign, heirs and court; court changes seed village gossip), **MCA: Kingdoms** `[0.1,)`,
+formerly Ultima Kingdoms (kingdom-gated topics, guild contacts, and `realm_court` petitions/work on 0.4.0+),
+**MCA: Crime** `[0.7,)` (wanted/heat/jail conditions, witnesses, and voiced guard lines),
+**MCA: Mob Compatibility** `0.3.4+` (keeps `mcamobcompat_hostile` raiders/illagers out of conversation),
+**Townstead** `[0.7.5,0.9)` (needs, schedules, trades,
+life stages, roots, buildings, village spirit and calendar become conversation state, with a *Life here*
+topic category, reactions, gossip, and numbered choices in its RPG dialogue screen; supports both 0.7.x and 0.8.0+ public API; **Emotecraft** is needed for reactions to play), and **Serene Seasons** (real seasons; calendar fallback otherwise) — all soft
+dependencies; the mod works fully without any of them.
 ## How it works
 
 MCA's dialogue system loads datapack JSON from any namespace and merges same-named questions, so
@@ -238,19 +297,13 @@ MCA's public registries — no runtime patching of MCA except a set of small, na
 all but one `require = 0` (`mcaconversations.mixins.json`'s `defaultRequire`), so a target that
 stops matching a future MCA build is a startup warning, not a crash — the exception is the
 1.20.1-save import (`PlayerLegacyDataMixin`), pinned to vanilla's own `Player#readAdditionalSaveData`
-at `require = 1`. Eight apply to common code — the
-Chat→hub redirect (`DialoguesMixin`), a gift observer for the gratitude state
-(`BreedableRelationshipMixin`), chat mode's dialogue-payload-to-chat redirect (`NetworkHandlerMixin`),
-a GUI submission guard (`InteractionDialogueMessageMixin`), the hub/age answer-list filter
-(`QuestionMixin`), a guard on MCA's tokenless interaction-close request so a player who does not own a
-managed discussion cannot end it (`McaInteractionCloseMixin`), a cancel of
-`InteractTask#followPlayer` while a managed hold owns the villager (`InteractTaskMovementMixin`),
-and the 1.20.1-save import (`PlayerLegacyDataMixin`) — and six to the client: a
-digit-shortcut adapter for vanilla's own chat screen (`ChatScreenChoiceMixin`) and one for MCA's own
-`InteractScreen` (`InteractScreenChoiceMixin`),
-the personality-locale gate widener (`MCAClientMixin`), and three Townstead-cooperation mixins
-(`TownsteadChoicePanelMixin`, `TownsteadRpgDialogueScreenMixin`, and
-`TownsteadEmotionTagOverridesMixin`, which lets its typewriter find Conversations' emotion tags). Chat mode's matcher is a
+at `require = 1`. Nine apply to common code (`DialoguesMixin`, `BreedableRelationshipMixin`,
+`NetworkHandlerMixin`, `InteractionDialogueMessageMixin`, `QuestionMixin`, `McaInteractionCloseMixin`,
+`InteractTaskMovementMixin`, `InteractTaskMovementTimedMixin`, and `PlayerLegacyDataMixin`) and ten to
+the client (`ChatListenerSpeechMixin`, `ChatScreenChoiceMixin`, `HumanoidModelExpressionMixin`,
+`InteractScreenChoiceMixin`, `MCAClientMixin`, `TownsteadAnimationBridgeMixin`,
+`TownsteadChoicePanelMixin`, `TownsteadEmotionTagOverridesMixin`, `TownsteadRpgDialogueScreenMixin`,
+and `VillagerMessageSpeechMixin`). Chat mode's matcher is a
 second *frontend* to the same engine: free text resolves to the exact `(question, answer)` a GUI click
 would send, so parity is structural, not re-implemented; its intents live in
 `data/<any-namespace>/chat_intents/*.json` and are fully datapack-extensible (including synonym packs).
@@ -262,9 +315,11 @@ read local state: `client/dialogue` (32 files) builds the three configurable dia
 (`RESPONSIVE`, `MINIMAL`, `MCA_ORIGINAL` — `McaConversationsConfig.DialogueMenuStyle`), with portrait
 rendering, paging, digit-key shortcuts, transition-only narrator output and a per-character text
 reveal; `client/dialogue/dev` (3 files) is a dev-only in-game preview screen and command for the
-dialogue card; `client/townstead` (3 files) let Townstead's own choice panel accept the same
-numbered-digit shortcuts through a reflective adapter, without linking Townstead's classes in, and
-index Conversations' emotion-tag sidecar for Townstead's typewriter.
+dialogue card; `client/townstead` (4 files) let Townstead's own choice panel accept the same
+numbered-digit shortcuts without linking Townstead's classes in — through its public client API on
+Townstead 0.8.0 (Townstead draws the numbers; one key shim selects by the visible row's index), through
+the reflective panel adapter on 0.7.x — and index Conversations' emotion-tag sidecar for Townstead's
+typewriter.
 
 The relationship vector lives in its own versioned world save data and
 **never touches hearts**: MCA's hearts remain the only authoritative, visible relationship number,
@@ -290,15 +345,10 @@ Every push runs the unit/lint suite and the real-jar MCA binding probes (`.githu
 output fails CI. A separate `dedicated-server-smoke` job boots a real dedicated server against the
 resolved MCA jar, asserts a clean start, runs `/reload` and checks that the chat-intent, conversation-catalog
 and interiority-profile loaders re-ran, that no client class reached the server, and that the mod
-logged no error. The job also asserts that each of the eight common mixins attached (the five client
-mixins are not asserted, since a dedicated server loads none), and that the workflow's list must be
-kept in sync with `mcaconversations.mixins.json` by hand. None of this is
-an in-game production check: those are still open and tracked per-finding in
-`docs/RELEASE-1.6.3-LEDGER.md`.
+logged no error.
 
 ## License
 
 GPL-3.0-only, matching MCA Reborn, whose internals this mod links against.
 
-
-See [the stabilization and narrative review](docs/STABILIZATION-2026-09.md) for the latest fixes, reproducible validation commands, optional API build paths, and remaining production checks.
+See [the documentation hub](docs/README.md) and [Compatibility and integrations](docs/COMPATIBILITY.md) for setup guides, troubleshooting, and optional integration details.

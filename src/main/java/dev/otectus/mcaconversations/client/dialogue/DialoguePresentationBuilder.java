@@ -78,6 +78,21 @@ public final class DialoguePresentationBuilder {
         }
     }
 
+    /**
+     * 1.8.3: the hub's attention entry names the signal it opens — its icon, "New" and the category's
+     * allowed label — when this villager has one for this player; otherwise MCA's generic label stands.
+     */
+    static java.util.Optional<Component> attentionLabel(ClientChoiceState.ClientChoiceOffer offer, String answerId) {
+        if (!"conversations".equals(offer.questionId()) || !"attention".equals(answerId) || offer.villagerId() == null) {
+            return java.util.Optional.empty();
+        }
+        try {
+            return dev.otectus.mcaconversations.client.attention.SignalGlyphs.entryLabel(offer.villagerId());
+        } catch (Throwable t) {
+            return java.util.Optional.empty();
+        }
+    }
+
     public static Model prepare(Font font, int screenWidth, int screenHeight,
                                 FormattedText exactQuestion,
                                 List<FormattedCharSequence> legacyQuestion,
@@ -107,7 +122,8 @@ public final class DialoguePresentationBuilder {
         for (String answerId : offer.answerIds()) {
             Component answer = answerTextOverride != null
                     ? answerTextOverride.apply(answerId)
-                    : Component.translatable("dialogue." + offer.questionId() + "." + answerId);
+                    : attentionLabel(offer, answerId)
+                            .orElseGet(() -> Component.translatable("dialogue." + offer.questionId() + "." + answerId));
             List<FormattedCharSequence> wrapped = List.copyOf(font.split(answer, answerWidth));
             if (wrapped.isEmpty()) {
                 wrapped = List.of(FormattedCharSequence.EMPTY);

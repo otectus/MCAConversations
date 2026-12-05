@@ -3,13 +3,13 @@ package dev.otectus.mcaconversations.conversation;
 import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.check.CheckTier;
 import dev.otectus.mcaconversations.compat.Townstead;
+import dev.otectus.mcaconversations.expression.ExpressionDirector;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
 import java.util.Optional;
-import java.util.Set;
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * One validated reply, from the moment it is accepted to the moment its effects are settled
@@ -19,7 +19,13 @@ import java.util.Set;
  * reaction request arrive from different actions in whatever order the JSON lists them. Nothing
  * outside this mod may depend on that order, so the actions only <em>record</em> here, and the
  * submission settles once, when the outermost scope closes: Townstead is told the measured heart
- * change, then at most one reaction plays.
+ * change, and the settled reply is handed to the expression director.
+ *
+ * <p>Since 1.8.3 the settle no longer plays anything itself. A gesture needs two facts — this reply
+ * settled successfully, and its relevant villager line was delivered — and in typed chat the line is
+ * still behind its typing delay here. {@link ExpressionDirector} joins the two by this submission's
+ * id, in either order, and makes the one ownership decision for the event: native playback, an
+ * explicitly requested legacy Townstead reaction, or nothing (handoff §8.1, §9.2).
  *
  * <p>Server thread only. Scopes nest — the numbered chat reply runs the chat path inside the choice
  * service — and only the outermost settles. {@link ConversationSession#claimSideEffect} makes a second
@@ -29,16 +35,35 @@ public final class ConversationOutcomes {
 
     private static final String SIDE_EFFECTS = "outcome";
     private static final ThreadLocal<Submission> ACTIVE = new ThreadLocal<>();
+    /** Globally unique submission ids; a session's own counter restarts per session. */
+    private static final AtomicLong NEXT_SUBMISSION = new AtomicLong(1L);
 
     private ConversationOutcomes() {
     }
 
-    /** A reaction content asked for: a shipped semantic, or any reaction id a pack supplies. */
+    /**
+     * A legacy Townstead reaction content asked for by {@code conversations_townstead_react}: a shipped
+     * semantic, or any reaction id a pack supplies. Its explicit meaning is preserved — it is the one
+     * route by which a Conversations event is delegated to Townstead's broadcasting backend.
+     */
     public record ReactionRequest(ResourceLocation reaction, String semantic) {
+    }
+
+    /**
+     * A native expression content asked for by {@code conversations_expression}: a profile id, or a
+     * semantic the expression rules map. The strongest information an event can carry after beat
+     * metadata (handoff §4.1).
+     */
+    public record ExpressionRequest(Optional<String> profile, Optional<String> semantic) {
+        public ExpressionRequest {
+            profile = profile == null ? Optional.empty() : profile;
+            semantic = semantic == null ? Optional.empty() : semantic;
+        }
     }
 
     /** The open submission. {@link #close()} settles it when it is the outermost scope. */
     public static final class Submission implements AutoCloseable {
+        private final long id;
         private final Entity villager;
         private final ServerPlayer player;
         private final ConversationSession.Frontend frontend;
@@ -60,9 +85,11 @@ public final class ConversationOutcomes {
         private OutcomeFamily outcome;
         private NpcSpeechAct act;
         private ReactionRequest requested;
+        private ExpressionRequest expression;
 
         private Submission(Entity villager, ServerPlayer player, ConversationSession.Frontend frontend,
                            ConversationSession session, StanceFamily stance, String question, String answer) {
+            this.id = NEXT_SUBMISSION.getAndIncrement();
             this.villager = villager;
             this.player = player;
             this.frontend = frontend;
@@ -73,6 +100,10 @@ public final class ConversationOutcomes {
             this.topic = session == null ? null : session.topicId().orElse(null);
             this.openingBeatId = session == null ? null : session.openingBeatId().orElse(null);
             this.repliesBefore = session == null ? 0 : session.substantiveReplies();
+        }
+
+        public long id() {
+            return id;
         }
 
         /** Whether the answer ran. A reply that failed still reports its real heart change, but plays nothing. */
@@ -117,6 +148,16 @@ public final class ConversationOutcomes {
         return submission;
     }
 
+    /**
+     * The submission open on this thread, or {@link LineContext#NO_SUBMISSION}. A line written while a
+     * reply runs carries this id to its delivery, which is how the two halves of a gesture find each
+     * other.
+     */
+    public static long activeSubmissionId() {
+        Submission s = ACTIVE.get();
+        return s == null ? LineContext.NO_SUBMISSION : s.id;
+    }
+
     // --- recording, from actions ---------------------------------------------------------------
 
     /** Adds a measured heart change. False when no submission is open, so the caller reports it now. */
@@ -147,8 +188,9 @@ public final class ConversationOutcomes {
     }
 
     /**
-     * Queues a reaction. The first request in a submission is the primary one and later ones are
-     * ignored. With no submission open the reaction plays now, once.
+     * Queues an explicit legacy Townstead reaction. The first request in a submission is the primary
+     * one and later ones are ignored. With no submission open there is no reply to join and no line
+     * to wait for, so it is decided now, once, exactly as before 1.8.3.
      */
     public static void requestReaction(Entity villager, ServerPlayer player, ReactionRequest request) {
         if (request == null) {
@@ -161,21 +203,19 @@ public final class ConversationOutcomes {
             }
             return;
         }
-        fire(villager, player, request, Set.of(ReactionSemantic.NAMESPACE + ":semantic/"
-                + ReactionSemantic.sanitize(request.semantic())));
+        ExpressionDirector.legacyImmediate(villager, player, request);
     }
 
     /**
-     * A reaction for something that is not a reply — a greeting or a farewell in chat. Played at
-     * once, subject to the same switches and to Townstead's own gates.
+     * Queues an explicit native expression ({@code conversations_expression}). First request wins.
+     * Outside a submission it has no reply to belong to and is ignored: an expression is always bound
+     * to a delivered line or a recorded state change, never fired from a stray action.
      */
-    public static void react(Entity villager, ServerPlayer player, ReactionSemantic semantic,
-                             ConversationSession.Frontend frontend) {
-        if (semantic == null) {
-            return;
+    public static void requestExpression(ExpressionRequest request) {
+        Submission s = ACTIVE.get();
+        if (s != null && request != null && s.expression == null) {
+            s.expression = request;
         }
-        fire(villager, player, new ReactionRequest(ResourceLocation.tryParse(semantic.reactionId()), semantic.key()),
-                ReactionSemantic.tags(null, null, null, frontend, 0, semantic.key()));
     }
 
     /** Tells Townstead about a heart change that happened outside any submission. */
@@ -188,6 +228,8 @@ public final class ConversationOutcomes {
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("Townstead heart notification failed", t);
         }
+        // The relationship moved: Townstead's player-relationship tags for this villager are stale.
+        Townstead.invalidateViewerFacts(villager.getUUID());
     }
 
     // --- settling ------------------------------------------------------------------------------
@@ -199,46 +241,24 @@ public final class ConversationOutcomes {
         if (s.session != null && !s.session.claimSideEffect(SIDE_EFFECTS, "settle")) {
             return;
         }
-        // The heart notification first, so a reaction keyed on Townstead's heart tags sees it.
+        // The heart notification first, and exactly once, so a reaction keyed on Townstead's heart
+        // tags sees it. Unchanged by 1.8.3: presentation never moves the measured change.
         markHeartChangeNow(s.villager, s.measuredHearts);
-        if (!s.succeeded) {
-            return;
+        if (s.succeeded) {
+            // The reply ran: count it against the topic it was submitted in and record the topic as
+            // discussed when this was the authored way out. Guarded inside; never delays the reaction.
+            TopicExhaustion.onReplySettled(s.villager, s.player, s.session, s.topic, s.question, s.answer,
+                    s.openingBeatId, s.repliesBefore);
         }
-        // The reply ran: count it against the topic it was submitted in and record the topic as
-        // discussed when this was the authored way out. Guarded inside; never delays the reaction.
-        TopicExhaustion.onReplySettled(s.villager, s.player, s.session, s.topic, s.question, s.answer,
-                s.openingBeatId, s.repliesBefore);
-        ReactionRequest request = s.requested;
-        if (request == null) {
-            Optional<ReactionSemantic> derived = ReactionSemantic.derive(s.tier, s.outcome, s.stance, s.act,
-                    s.measuredHearts);
-            if (derived.isEmpty()) {
-                return;
-            }
-            request = new ReactionRequest(ResourceLocation.tryParse(derived.get().reactionId()), derived.get().key());
-        }
-        fire(s.villager, s.player, request, ReactionSemantic.tags(s.topic, s.stance, s.tier, s.frontend,
-                s.measuredHearts, request.semantic()));
-    }
-
-    private static void fire(Entity villager, ServerPlayer player, ReactionRequest request, Set<String> tags) {
-        if (villager == null || player == null || request == null || request.reaction() == null
-                || !Townstead.reactionsEnabled() || !(villager.level() instanceof ServerLevel level)) {
-            return;
-        }
+        Optional<ReactionSemantic> derived = s.succeeded
+                ? ReactionSemantic.derive(s.tier, s.outcome, s.stance, s.act, s.measuredHearts)
+                : Optional.empty();
         try {
-            boolean played = Townstead.bridge().fireReaction(level, villager, player, request.reaction(), tags);
-            if (played) {
-                // The villager is now reaction-locked; the next hold judgement must see it at once,
-                // not when its cached Townstead facts age out.
-                dev.otectus.mcaconversations.chat.TownsteadChatPolicy.Facts.invalidateHold(villager);
-            }
-            if (Townstead.debug()) {
-                McaConversations.LOGGER.info("[townstead] reaction {} for {} {} (tags {})", request.reaction(),
-                        villager.getUUID(), played ? "played" : "declined", tags);
-            }
+            ExpressionDirector.onSettled(new ExpressionDirector.SettledReply(s.id, s.villager, s.player, s.frontend,
+                    s.succeeded, derived.map(ReactionSemantic::key), Optional.ofNullable(s.expression),
+                    Optional.ofNullable(s.requested), s.topic, s.stance, s.tier, s.measuredHearts));
         } catch (Throwable t) {
-            McaConversations.LOGGER.debug("Townstead reaction failed; the conversation is unaffected", t);
+            McaConversations.LOGGER.debug("expression settle hook failed; the reply is unaffected", t);
         }
     }
 

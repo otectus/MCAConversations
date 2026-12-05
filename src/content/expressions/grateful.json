@@ -1,0 +1,70 @@
+{
+  "profile": "grateful",
+  "name": "Grateful",
+  "description": "A hand to the chest and a slight inclination of the head.",
+  "intensity": "restrained",
+  "target_seconds": [
+    1.4,
+    2.0
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 4,
+      "head": [
+        4,
+        0,
+        0
+      ],
+      "right_arm": [
+        -40,
+        -38,
+        0
+      ]
+    },
+    {
+      "t": 10,
+      "head": [
+        10,
+        0,
+        0
+      ],
+      "right_arm": [
+        -48,
+        -46,
+        0
+      ]
+    },
+    {
+      "t": 24,
+      "head": [
+        8,
+        0,
+        0
+      ],
+      "right_arm": [
+        -48,
+        -46,
+        0
+      ]
+    },
+    {
+      "t": 30,
+      "head": [
+        3,
+        0,
+        0
+      ],
+      "right_arm": [
+        -40,
+        -38,
+        0
+      ]
+    }
+  ],
+  "references": [],
+  "fallback": "acknowledge",
+  "requires_free_hands": [
+    "right"
+  ]
+}

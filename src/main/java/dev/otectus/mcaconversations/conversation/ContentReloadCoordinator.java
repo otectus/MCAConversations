@@ -161,7 +161,7 @@ public final class ContentReloadCoordinator implements PreparableReloadListener 
             for (ContentSection section : ContentSection.values()) {
                 ContentSources.Staged read = ContentSources.read(manager, section);
                 documents.put(section, read);
-                attempt.record(read.problems());
+                attempt.record(section.soften(read.problems()));
             }
 
             StagingResult<IntentIndex> intents =
@@ -187,9 +187,16 @@ public final class ContentReloadCoordinator implements PreparableReloadListener 
 
             StagingResult<TownsteadHolidays> holidays =
                     ContentStaging.townsteadHolidays(docs(documents, ContentSection.TOWNSTEAD_HOLIDAYS));
+            // 1.8.3 presentation sections: always accepted, every broken entry skipped and reported.
+            StagingResult<dev.otectus.mcaconversations.expression.ExpressionCatalog> expressions =
+                    ContentStaging.expressions(docs(documents, ContentSection.CONVERSATION_EXPRESSIONS),
+                            docs(documents, ContentSection.EXPRESSION_PROFILES));
+            StagingResult<dev.otectus.mcaconversations.attention.AttentionCatalog> attention =
+                    ContentStaging.attention(docs(documents, ContentSection.CONVERSATION_ATTENTION),
+                            expressions.value());
 
             List<StagingResult<?>> sections = List.of(intents, topics, beats, professions, interiority,
-                    identity, scenes, culture, narrative, holidays);
+                    identity, scenes, culture, narrative, holidays, expressions, attention);
             sections.forEach(section -> attempt.record(section.problems()));
 
             DialogueResourceIndex dialogues = DialogueResourceIndex.read(manager);
@@ -203,7 +210,8 @@ public final class ContentReloadCoordinator implements PreparableReloadListener 
                     attempt.targetGeneration(), true, attempt.id(),
                     intents.value(), topics.value(), beats.value(), professions.value(),
                     interiority.value(), identity.value(), scenes.value(), culture.value(),
-                    narrative.value(), holidays.value(), dialogues, Map.of(), false, List.of());
+                    narrative.value(), holidays.value(), expressions.value(), attention.value(), dialogues,
+                    Map.of(), false, List.of());
 
             attempt.record(ContentValidation.validate(staged, dialogues, documents));
             return attempt.fatal() ? null : staged;
@@ -371,6 +379,17 @@ public final class ContentReloadCoordinator implements PreparableReloadListener 
         committed = published;
         open.verdict(ContentReloadAttempt.Verdict.COMMITTED);
         pending = null;
+        // Registry-dependent Townstead reads are stamped with a generation; move it only now, after
+        // the commit, so a rejected reload leaves every cached read of the prior bundle valid.
+        dev.otectus.mcaconversations.compat.Townstead.bumpGeneration();
+        // 1.8.3: nothing pending in the expression join survives a swap, and attention re-validates
+        // every offer against the new catalog without marking a single source unread (handoff §7.5).
+        try {
+            dev.otectus.mcaconversations.expression.ExpressionDirector.contentReloaded();
+            dev.otectus.mcaconversations.attention.AttentionService.contentReloaded();
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("presentation reload hooks failed; dialogue unaffected", t);
+        }
         // Only after the assignment: cancelling before it would tear a conversation down over a
         // publication that had not happened yet. An open offer is left standing on purpose, so the
         // player's next click is refused with the truthful reload outcome instead of vanishing.

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:gift_gratitude",
+  "enabled": true,
+  "comment": "A gift Townstead confirmed relieved a need. Cosmetic: the relief itself is Townstead's.",
+  "trigger": "state_transition",
+  "when": {
+    "semantic": "grateful"
+  },
+  "priority": 50,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:grateful",
+      "weight": 2
+    },
+    {
+      "profile": "mcaconversations:acknowledge",
+      "weight": 1
+    }
+  ]
+}

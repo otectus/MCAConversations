@@ -99,8 +99,13 @@ class TownsteadBridgeTest {
         assertFalse(villager.personality().custom());
         // Idle, not working: an absent Townstead must never defer a topic or soften a greeting.
         assertFalse(villager.schedule().working());
-        assertEquals("none", villager.needs().primaryNeed());
+        // Unknown, never healthy (1.8.2): nothing is claimed about a villager nobody could read, so it
+        // is neither in crisis nor stable enough to count as recovered.
+        assertEquals("unknown", villager.needs().primaryNeed());
+        assertFalse(villager.needs().known());
         assertFalse(villager.needs().inCrisis());
+        assertFalse(villager.needs().stable());
+        assertEquals("", villager.needs().hungerState());
         assertEquals("adult", villager.life().ageDescription());
     }
 

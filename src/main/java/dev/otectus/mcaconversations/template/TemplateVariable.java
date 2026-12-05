@@ -87,7 +87,12 @@ public enum TemplateVariable {
     TOWNSTEAD_SPIRIT_TIER("mcaconversations.fallback.townstead_spirit_tier"),
     TOWNSTEAD_PRIMARY_SPIRIT("mcaconversations.fallback.townstead_primary_spirit"),
     TOWNSTEAD_SECONDARY_SPIRIT("mcaconversations.fallback.townstead_secondary_spirit"),
-    TOWNSTEAD_HERITAGE_SUMMARY("mcaconversations.fallback.townstead_heritage_summary");
+    TOWNSTEAD_HERITAGE_SUMMARY("mcaconversations.fallback.townstead_heritage_summary"),
+    // --- Townstead API v1 (1.8.2) ---
+    /** What the villager's top unpaused production order makes, by the item's own name. */
+    TOWNSTEAD_WORK_PRODUCT("mcaconversations.fallback.townstead_work_product"),
+    /** The hangout venue the villager is visiting, in plain words. */
+    TOWNSTEAD_VENUE("mcaconversations.fallback.townstead_venue");
 
     private final String fallbackKey;
 

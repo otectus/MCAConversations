@@ -1,0 +1,95 @@
+{
+  "version": 3,
+  "name": "Shrug",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A compact lift of both shoulders and a tilt of the head.",
+  "uuid": "950387a7-cb6d-34ec-8eaa-b00585b067c5",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 26,
+    "stopTick": 31,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 3.0
+        },
+        "rightArm": {
+          "pitch": -5.0,
+          "yaw": 0.0,
+          "roll": 8.0
+        },
+        "leftArm": {
+          "pitch": -5.0,
+          "yaw": 0.0,
+          "roll": -8.0
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -3.0,
+          "yaw": 0.0,
+          "roll": 9.0
+        },
+        "rightArm": {
+          "pitch": -18.0,
+          "yaw": 0.0,
+          "roll": 24.0
+        },
+        "leftArm": {
+          "pitch": -18.0,
+          "yaw": 0.0,
+          "roll": -24.0
+        }
+      },
+      {
+        "tick": 20,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -3.0,
+          "yaw": 0.0,
+          "roll": 9.0
+        },
+        "rightArm": {
+          "pitch": -18.0,
+          "yaw": 0.0,
+          "roll": 24.0
+        },
+        "leftArm": {
+          "pitch": -18.0,
+          "yaw": 0.0,
+          "roll": -24.0
+        }
+      },
+      {
+        "tick": 26,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 3.0
+        },
+        "rightArm": {
+          "pitch": -5.0,
+          "yaw": 0.0,
+          "roll": 8.0
+        },
+        "leftArm": {
+          "pitch": -5.0,
+          "yaw": 0.0,
+          "roll": -8.0
+        }
+      }
+    ]
+  }
+}

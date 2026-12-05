@@ -88,6 +88,21 @@ public final class ClientDiagnosticsCommand {
                 + " onlineTTS=" + McaHandles.onlineTtsEnabled() + " model=" + McaHandles.Speech.onlineTtsModel()
                 + " voicePack=" + voicePack + " chatModeSpeech=" + McaConversationsConfig.chatModeSpeech()
                 + " speechTrace=" + ClientDiagnostics.speechTrace());
+        // 1.8.3: gestures and signals on this client (counts only).
+        lines.add("  gestures: amplitude=" + McaConversationsConfig.gestureAmplitude() + " clips="
+                + dev.otectus.mcaconversations.client.expression.AnimationAssets.current().clips().size()
+                + " (generation " + dev.otectus.mcaconversations.client.expression.AnimationAssets.current().id()
+                + ", " + dev.otectus.mcaconversations.client.expression.AnimationAssets.current().problems().size()
+                + " problem(s)) playing=" + dev.otectus.mcaconversations.client.expression.VillagerExpressionController.activeCount()
+                + " " + dev.otectus.mcaconversations.client.expression.TownsteadPoseRoute.describe()
+                + " counts=" + new java.util.TreeMap<>(
+                        dev.otectus.mcaconversations.client.expression.VillagerExpressionController.counts()));
+        lines.add("  signals: bubbles=" + McaConversationsConfig.attentionBubbles() + " held="
+                + dev.otectus.mcaconversations.client.attention.ClientAttentionState.all().size() + " discarded="
+                + dev.otectus.mcaconversations.client.attention.ClientAttentionState.discarded() + " muted="
+                + McaConversationsConfig.mutedSignalCategories() + " spokenLines="
+                + McaConversationsConfig.spokenLineBubbles() + " showing="
+                + dev.otectus.mcaconversations.client.attention.SpokenLines.size());
         List<ClientUtteranceLedger.Entry> recent = ClientUtteranceLedger.get().recent(8);
         lines.add("  ledger: " + ClientUtteranceLedger.get().size() + " held, last displayed="
                 + ClientUtteranceLedger.get().lastDisplayed().map(Object::toString).orElse("none"));

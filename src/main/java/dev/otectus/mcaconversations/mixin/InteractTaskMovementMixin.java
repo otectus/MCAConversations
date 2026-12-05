@@ -1,8 +1,6 @@
 package dev.otectus.mcaconversations.mixin;
 
-import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.chat.VillagerAttention;
-import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -30,7 +28,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * component the hold wants gone.
  *
  * <p><b>The villager arrives as an MCA type this mod may not name</b>, so it is taken as a
- * {@link Coerce}d {@link Object} and read only as a vanilla {@link Entity} for its UUID — which is
+ * {@link Coerce}d {@link Object} and read only as a vanilla {@code Entity} for its UUID — which is
  * all {@link VillagerAttention#holdsMovement} needs. No MCA class is referenced from {@code src/}.
  *
  * <p><b>One NeoForge target</b> — see {@link NetworkHandlerMixin} for why the MCA target is named as
@@ -38,24 +36,25 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * {@code require = 0}: a renamed target silently no-ops, leaving MCA's follow behaviour as it is
  * without this mod, and {@code MixinTargetProbeTest} turns that rename into a build failure rather
  * than a hold that quietly stopped working in somebody's world.
+ *
+ * <p><b>One mixin per shape of the target (1.8.4).</b> MCA 7.8.0-beta.1 changed the target to
+ * {@code followPlayer(VillagerEntityMCA, long)}. Mixin rejects a handler whose parameters do not match
+ * its target with an {@code InvalidInjectionException}, whatever {@code require} says, so the single
+ * handler crashed every world on that build. This class handles {@code followPlayer(VillagerEntityMCA)};
+ * {@link InteractTaskMovementTimedMixin} handles {@code followPlayer(VillagerEntityMCA, long)}, and
+ * {@code compat.MixinTargetPlugin} reads the installed {@code InteractTask} and applies only the one
+ * that fits (neither, for a shape it does not know: the villager then follows, as without this mod).
+ * {@code MixinTargetProbeTest} fails the build when a probed MCA has a shape neither covers.
  */
 @Pseudo
 @Mixin(targets = "net.conczin.mca.entity.ai.brain.tasks.InteractTask", remap = false)
 public abstract class InteractTaskMovementMixin {
 
+    /** Applied only where {@code followPlayer} takes the villager alone (MCA up to 7.7.x). */
     @Inject(method = "followPlayer", at = @At("HEAD"), cancellable = true, require = 0)
     private void mcaconversations$holdStillWhileTalking(@Coerce Object villager, CallbackInfo ci) {
-        if (!(villager instanceof Entity entity)) {
-            return;
-        }
-        try {
-            if (VillagerAttention.holdsMovement(entity.getUUID())) {
-                ci.cancel();
-            }
-        } catch (Throwable t) {
-            // Fail open: a villager that follows is a cosmetic disappointment, a brain task that
-            // throws every tick is not.
-            McaConversations.LOGGER.debug("movement hold check failed; letting MCA follow", t);
+        if (VillagerAttention.holdsFollow(villager)) {
+            ci.cancel();
         }
     }
 }

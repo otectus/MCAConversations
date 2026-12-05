@@ -42,6 +42,17 @@ public final class ConversationsNetwork {
 
     static ChoicePacketSink sink() { return sink; }
 
+    private static volatile PresentationPacketSink presentationSink = PresentationPacketSink.NONE;
+
+    /** Installs the physical client's expression and attention sink; client setup only. */
+    public static void installPresentationSink(PresentationPacketSink incoming) {
+        presentationSink = incoming == null ? PresentationPacketSink.NONE : incoming;
+    }
+
+    static PresentationPacketSink presentationSink() {
+        return presentationSink;
+    }
+
     private static final java.util.Set<String> WARNED_OVERSIZED_OFFERS =
             java.util.concurrent.ConcurrentHashMap.newKeySet();
 
@@ -79,6 +90,82 @@ public final class ConversationsNetwork {
                 ConversationsNetwork::handlePresence);
         registrar.playToServer(ConversationCloseC2S.TYPE, ConversationCloseC2S.STREAM_CODEC,
                 ConversationsNetwork::handleClose);
+        // Protocol 6 (1.8.3): villager expressions and attention signals. Same six messages, same
+        // fields and order as the Forge channel's ids 9-14; the versioned registrar refuses an older peer.
+        registrar.playToClient(ExpressionStartS2C.TYPE, ExpressionStartS2C.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> presentationSink.expressionStart(payload)));
+        registrar.playToClient(ExpressionStopS2C.TYPE, ExpressionStopS2C.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> presentationSink.expressionStop(payload)));
+        registrar.playToClient(AttentionSnapshotS2C.TYPE, AttentionSnapshotS2C.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> presentationSink.attentionSnapshot(payload)));
+        registrar.playToClient(AttentionDeltaS2C.TYPE, AttentionDeltaS2C.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> presentationSink.attentionDelta(payload)));
+        registrar.playToServer(PresentationCapabilitiesC2S.TYPE, PresentationCapabilitiesC2S.STREAM_CODEC,
+                ConversationsNetwork::handleCapabilities);
+        registrar.playToServer(AttentionSnoozeC2S.TYPE, AttentionSnoozeC2S.STREAM_CODEC,
+                ConversationsNetwork::handleSnooze);
+    }
+
+    /** A cosmetic hint from a client; never trusted for eligibility. A failure costs the hint only. */
+    private static void handleCapabilities(PresentationCapabilitiesC2S payload, IPayloadContext context) {
+        try {
+            context.enqueueWork(() -> {
+                if (context.player() instanceof ServerPlayer sender) {
+                    PresentationPreferences.record(sender.getUUID(), payload);
+                }
+            });
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("presentation capabilities handler failed; ignoring", t);
+        }
+    }
+
+    /** "Remind me later" / "mute this villager": validated against the player's own current offer. */
+    private static void handleSnooze(AttentionSnoozeC2S payload, IPayloadContext context) {
+        try {
+            context.enqueueWork(() -> {
+                if (context.player() instanceof ServerPlayer sender) {
+                    dev.otectus.mcaconversations.attention.AttentionService.onSnoozeRequest(sender, payload.token(),
+                            payload.mode() == AttentionSnoozeC2S.Mode.MUTE_VILLAGER);
+                }
+            });
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("attention snooze handler failed; ignoring", t);
+        }
+    }
+
+    /** One expression start, to one recipient the director chose. */
+    public static void sendExpressionStart(ServerPlayer player, ExpressionStartS2C message) {
+        if (player != null && !player.hasDisconnected()) {
+            PacketDistributor.sendToPlayer(player, message);
+        }
+    }
+
+    public static void sendExpressionStop(ServerPlayer player, ExpressionStopS2C message) {
+        if (player != null && !player.hasDisconnected()) {
+            PacketDistributor.sendToPlayer(player, message);
+        }
+    }
+
+    public static void sendAttentionSnapshot(ServerPlayer player, AttentionSnapshotS2C message) {
+        if (player != null && !player.hasDisconnected()) {
+            PacketDistributor.sendToPlayer(player, message);
+        }
+    }
+
+    public static void sendAttentionDelta(ServerPlayer player, AttentionDeltaS2C message) {
+        if (player != null && !player.hasDisconnected()) {
+            PacketDistributor.sendToPlayer(player, message);
+        }
+    }
+
+    /** Client side: this client's presentation capabilities and its player's opt-outs. */
+    public static void sendCapabilities(PresentationCapabilitiesC2S message) {
+        PacketDistributor.sendToServer(message);
+    }
+
+    /** Client side: "remind me later" or "mute this villager's signals" for one current offer. */
+    public static void sendSnooze(AttentionSnoozeC2S message) {
+        PacketDistributor.sendToServer(message);
     }
 
     private static void handleOpened(ConversationOpenedS2C payload, IPayloadContext context) {
@@ -170,9 +257,15 @@ public final class ConversationsNetwork {
     }
 
     private static void handleReturn(ChoiceReturnC2S payload, IPayloadContext context) {
-        if (context.player() instanceof ServerPlayer sender) {
-            ChoiceSelectionService.returnToTopics(sender, payload.handle().sessionId(),
-                    payload.revision(), payload.villagerId());
+        try {
+            context.enqueueWork(() -> {
+                if (context.player() instanceof ServerPlayer sender) {
+                    ChoiceSelectionService.returnToTopics(sender, payload.handle().sessionId(),
+                            payload.revision(), payload.villagerId());
+                }
+            });
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("choice return handler failed; ignoring", t);
         }
     }
 
@@ -190,6 +283,9 @@ public final class ConversationsNetwork {
     }
 
     public static void sendOffer(ServerPlayer player, ChoiceOfferS2C offer) {
+        if (player == null || player.hasDisconnected()) {
+            return;
+        }
         PacketDistributor.sendToPlayer(player, offer);
     }
 

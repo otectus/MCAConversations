@@ -82,6 +82,7 @@ public enum HubDomain {
             Map.entry("rumors", VILLAGE),
             Map.entry("standing", VILLAGE),
             Map.entry("guild_contact", VILLAGE),
+            Map.entry("realm_court", VILLAGE),
             // Townstead's "Life here" (1.8.0): filed by what a label may reveal, not by the page.
             Map.entry("home_and_place", VILLAGE),
             Map.entry("roots", VILLAGE),

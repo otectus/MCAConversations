@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:promise_due",
+  "enabled": true,
+  "comment": "A promise between you has come due. Hearing about it clears the bubble, never the promise.",
+  "provider": "mcaconversations:promise_due",
+  "category": "mcaconversations:follow_up",
+  "priority": 75,
+  "preview_disclosure": "known_subject",
+  "audience": "eligible_player",
+  "requirements": {
+    "available_route": true
+  },
+  "novelty": "source_semantic_revision",
+  "consume_on": "matching_line_delivered",
+  "urgency": 2
+}

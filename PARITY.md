@@ -1,9 +1,9 @@
-> **Current release: 1.7.1.** See [the current parity report](docs/PARITY-1.7.1.md).
-> The older release inventory below is retained as historical port documentation.
+> **Current release: 1.8.6.** Verified against Forge `1.8.6` via [parity-1.8.6-adaptations.json](tools/parity/parity-1.8.6-adaptations.json) (`tools/verify_release_parity.py`) and [Compatibility and integrations](docs/COMPATIBILITY.md).
+> The older 1.6.0 inventory below is retained as historical port documentation.
 
 # PARITY.md — MCA: Conversations 1.20.1 Forge (v1.6.0) → 1.21.1 NeoForge
 
-> Historical 1.6.0 port record. For changes since, see the top entry of [CHANGELOG.md](CHANGELOG.md); for stabilization validation and remaining gameplay checks, see [the stabilization report](docs/STABILIZATION-2026-09.md).
+> Historical 1.6.0 port record. For changes since, see the top entry of [CHANGELOG.md](CHANGELOG.md); for current platform requirements and integrations, see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 **Status:** Complete. Documentation updated to 1.6.0. SOURCE commit includes MCA: Capitals integration (1.5.2 dialogue presentation styles + 1.6.0 Capitals features).
 

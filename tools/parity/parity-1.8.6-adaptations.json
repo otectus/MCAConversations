@@ -1,0 +1,1106 @@
+{
+  "files": {
+    "datapack_samples/02-new-category/data/sample_pastimes/dialogues/pastimes.games.respond.json": {
+      "forge": "7ec55a8ebefff6b3b69ed16cd27cb9969fd1a4376dcfebba58a01a3de6509091",
+      "neoforge": "d0cdfa3a51fb102fe9238653b7d9762caec084a969a3afba60ca348069fe1f3c",
+      "reason": "Tutorial uses MCA 1.21.1 canonical personality names in place of legacy aliases."
+    },
+    "datapack_samples/03-checks-and-dispositions/assets/mca_dialogue_confident/lang/en_us.json": {
+      "forge": "4ecda72a6f0961c684104d5b2e99c3095a118072aed76e2a2bfc49dd2df32def",
+      "neoforge": null,
+      "reason": "Tutorial uses MCA 1.21.1 canonical personality names in place of legacy aliases."
+    },
+    "datapack_samples/03-checks-and-dispositions/assets/mca_dialogue_extroverted/lang/en_us.json": {
+      "forge": null,
+      "neoforge": "770318a80c2742f7f9f243b6d438104caeecf54e18113c7b369e7e37dc9def51",
+      "reason": "Tutorial uses MCA 1.21.1 canonical personality names in place of legacy aliases."
+    },
+    "datapack_samples/03-checks-and-dispositions/data/sample_courage/interiority/sample_courage.json": {
+      "forge": "51c898ef7f9a87a41280e89d30b9f859f36b6a85eb1506e7415af898084909bd",
+      "neoforge": "0a960eccb42d29dd3d574f28cbb861e0f2b29967e0d0241d2d20880f74cc66a8",
+      "reason": "Tutorial uses MCA 1.21.1 canonical personality names in place of legacy aliases."
+    },
+    "datapack_samples/04-arcs-and-promises/data/sample_ledger/dialogues/ledger.respond.json": {
+      "forge": "fdbafd84c52810699729a22776bbcdee6bd4ee2decc27920699693d31e33a31c",
+      "neoforge": "c5c95baeca2beaa62f685a300a0b11bbb0df5fced569b0cadc693f0476d80713",
+      "reason": "Tutorial uses MCA 1.21.1 canonical personality names in place of legacy aliases."
+    },
+    "datapack_samples/06-village-culture/data/sample_commons/identity_tokens/sample_commons.json": {
+      "forge": "5657073c3415153198a515ab35d41a6e2c79eab140d596ededa3e14dddb866ec",
+      "neoforge": "a150b685b246437ed5ad8aeb68f581ca5024e547c5e8a768fa4f9bdeb113c3d8",
+      "reason": "Tutorial uses MCA 1.21.1 canonical personality names in place of legacy aliases."
+    },
+    "datapack_samples/08-profession-pack/data/sample_chandler/dialogues/chandler.respond.json": {
+      "forge": "39809fef7f61e3975fdee6b1147a66e422e85ec9ce00cd666762eb2407bd74bf",
+      "neoforge": "9fc395472071979914f2e2cb236e854eea05709f13cfbe038f5cfd5e4bf6dd0f",
+      "reason": "Tutorial uses MCA 1.21.1 canonical personality names in place of legacy aliases."
+    },
+    "src/main/java/dev/otectus/mcaconversations/FeatureId.java": {
+      "forge": "7a09da1e174554cb899db00aacdce6ced1b1fad91c1175b0436b1bce9c56d36d",
+      "neoforge": "aabf7539a757138974c5b861bb12c3ed8562d7c61c338e893311b2b3199abd45",
+      "reason": "NeoForge event/config APIs, Minecraft registry/language API, or corresponding platform documentation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/McaConversations.java": {
+      "forge": "a17ef540ba29398e687ac8df0b9d1230b21b64c683f24cf08feaabf53b480c73",
+      "neoforge": "9730cdd223590eea0386b9aa42ab9d5c0d13fa0338acc138b3d53fe8b0034926",
+      "reason": "NeoForge event/config APIs, Minecraft registry/language API, or corresponding platform documentation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/McaConversationsConfig.java": {
+      "forge": "931eec035281ff7b4c08d85c1397efd1fbd4b22b61632a027e0ebedf59dbb245",
+      "neoforge": "d8c764fd45f921280371f891ea94d378ee4b0c2b8aed16e971b0d2eb69387843",
+      "reason": "NeoForge event/config APIs, Minecraft registry/language API, or corresponding platform documentation. 1.7.1 slice 4: the eight new [conversation] server settings are declared on ModConfigSpec. 1.8.0 feedback remediation: the client [speech] chatModeSpeech key is declared on ModConfigSpec. 1.8.2 Townstead 0.8.0: the six new [townstead] switches are declared on ModConfigSpec. 1.8.3: [expressions], [attention] and the client [expressions]/[signals] sections added in the same order as Forge, ModConfigSpec types."
+    },
+    "src/main/java/dev/otectus/mcaconversations/attention/NoveltyLedgerSavedData.java": {
+      "forge": "c262dd3e218ce4653dcd9e893b2fdc9b52d54c97932f44c9e7287ce403b565ef",
+      "neoforge": "7dad338016e5f421ea6abbbfe531cd949ce0be0c68359ec5bafc4fa8c0894b25",
+      "reason": "1.21.1 SavedData API: a SavedData.Factory for computeIfAbsent and get, and save(CompoundTag, HolderLookup.Provider); file name and payload unchanged."
+    },
+    "src/main/java/dev/otectus/mcaconversations/chat/AcceptedChat.java": {
+      "forge": "a2f6a8839cc268ca84e6aa785dddc21d8bb8d6ed48fe9c4bba92b417a4ecd8a6",
+      "neoforge": "51fe4edf5b35a942b444be54944a5acf04561d1036ecb20c1e6017a57abe9397",
+      "reason": "NeoForge event/config APIs, Minecraft registry/language API, or corresponding platform documentation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/chat/ChatModeDispatcher.java": {
+      "forge": "e17dca01176071018558abde5496783032df78714e8f5f3ddbbf1072fa3c72d7",
+      "neoforge": "a8b94715129aa5c44dee8469178d1d9ced0949c4bc01c7eb44263350b684b82e",
+      "reason": "NeoForge event/config APIs, Minecraft registry/language API, or corresponding platform documentation. 1.7.1: the same shared edit applied in a file that already diverges on this platform. 1.8.3 hunks mirrored verbatim (attention entry, gesture intents on greetings and farewells)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/chat/ChatModePlayerState.java": {
+      "forge": "69dad0d8ea8fe42c0d3616ac79939c792222249ed42471038b681a3adad2c754",
+      "neoforge": "a1918b661302f04e97c5dba2d4be0d8fb158d6a2dda9ae548784d0fa3e49e2b7",
+      "reason": "NeoForge attachments and legacy ForgeCaps migration replace Forge capability providers."
+    },
+    "src/main/java/dev/otectus/mcaconversations/chat/ChatModePlayerStateProvider.java": {
+      "forge": "2547822a607138cc2e47a80751ea59bc6fba8dee42c9f6ddb9064a7afa589d21",
+      "neoforge": null,
+      "reason": "NeoForge attachments and legacy ForgeCaps migration replace Forge capability providers."
+    },
+    "src/main/java/dev/otectus/mcaconversations/chat/ChatModeSession.java": {
+      "forge": "a99884a30c5224b8ccfab73f8d2d2ec4c9b2b47c6b48d61ee5f0363eda37c6e7",
+      "neoforge": "65d0d52afffac0e00201e2039ef7d78b2e9181e9b1ff28b85c46cde7f5f45a7f",
+      "reason": "NeoForge event/config APIs, Minecraft registry/language API, or corresponding platform documentation. 1.7.1: the same shared edit applied in a file that already diverges on this platform."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/ChatTypingTracker.java": {
+      "forge": "5656b5fc69b50bdb38ac39817dbdc7a0c32874e40bcc6beaa5e04cad55c3aa35",
+      "neoforge": "74f95dcb447154b0c956b1a4f8954a67062085a8d4d0d7a9e1a8ae7780f625d3",
+      "reason": "NeoForge event/config APIs, Minecraft registry/language API, or corresponding platform documentation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/ClientPresentation.java": {
+      "forge": "3469f3c47ebb2b5023deefdc80d73019cfe65afa435feb50e03970fe04cbbe7d",
+      "neoforge": "3ec9cb6352216700343e9fc16da5666a1ba219490e0ce7edd42ff5795af4c220",
+      "reason": "1.8.3 client presentation hooks on NeoForge events: ClientTickEvent.Post, top-level @EventBusSubscriber, and RenderLevelStageEvent's DeltaTracker read as the running partial tick."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/ClientUiResourceGeneration.java": {
+      "forge": "286154d80e4d075993e8854361a60863b808d50453f5e90b46c7214cb07e1c64",
+      "neoforge": "f3bee18cd60bb7f2ed38ce1cd26d171f56c25c55a7c0750d6dc4737270bba72e",
+      "reason": "NeoForge event/config APIs, Minecraft registry/language API, or corresponding platform documentation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/ConversationPresenceTracker.java": {
+      "forge": "8b89dba059cc8a8681ee7335d45bdc6df6498204bbc304708485d0d014039f2e",
+      "neoforge": "e5e8cd2bb9bca055178e823c630417f6633740ed11ee8e102c204f9bc55d0a51",
+      "reason": "1.7.1 slices 3 and 4: new client tracker. The port uses NeoForge @EventBusSubscriber, ClientTickEvent.Post and PacketDistributor.sendToServer."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/ConversationsClient.java": {
+      "forge": "08f4b32ddf6e459731f367d90093a18f93a56c8bf678d319ae1b6b8bb499ff9a",
+      "neoforge": "1d83b6e7595a185f093ab97c50d0517824812f088ed36d516ade3d81b8b5ec63",
+      "reason": "NeoForge typed payload registration and client setup; shared protocol data and outcomes. 1.8.3: the presentation sink is installed in client setup."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/attention/AttentionRenderer.java": {
+      "forge": "80a6e732ad1461c5985d8d2df5d3777149bb5d1a484ffb1235e52173b6d75c88",
+      "neoforge": "b56ad5af7da9f5b9354333c45d54a06793665790c7b54c145cdfc90221f2f430",
+      "reason": "1.21.1 vertex API (addVertex/setColor/setUv/setLight), ResourceLocation.fromNamespaceAndPath, and the 1.21 billboard scale(+s,-s,+s) for the camera quaternion's half turn."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/attention/SignalGlyphs.java": {
+      "forge": "c9e6954b3de47687c3da548ac32b011813c6fca70342a7d96801202d117be50d",
+      "neoforge": "f8f6c3f4d97f05c15ad3b143a8623ba36282623ae8f903c24acd105fbd58c4ab",
+      "reason": "ResourceLocation.fromNamespaceAndPath (the constructor is gone in 1.21)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/ClientChoiceController.java": {
+      "forge": "1da53f3d9c556331d0210237ff49fb2aff9de223f9a0e31a1d4dde044d1573ee",
+      "neoforge": "1e61dec8303cfdf8b52a66e80cde2975b24e4b0921a57fdca641157a357f7779",
+      "reason": "Minecraft GUI sprites, portrait signatures, scrolling or NeoForge config/payload API. 1.7.1 slice 3: sends through PacketDistributor.sendToServer."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/ConfigPresentationStore.java": {
+      "forge": "e0b549bf95a9eec88e7c292aa44507ab89bba727b831978f3db4f880bc79c5fb",
+      "neoforge": "a525e79852527f0a087ae5e0730cc47308f498d6d7f96ab63cc2e8ee1273c6d1",
+      "reason": "Minecraft GUI sprites, portrait signatures, scrolling or NeoForge config/payload API. 1.8.3 store methods mirrored verbatim."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/DialogueCardSkin.java": {
+      "forge": "b821bfbb0395d406e6e93c1fe7a6e51408415ac1c58cbef5d6253551b5185662",
+      "neoforge": "c810695be9d8cf1d30bafc858659077d144b94b3e1346f81ab71a91cc7abe069",
+      "reason": "Minecraft GUI sprites, portrait signatures, scrolling or NeoForge config/payload API."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/DialogueChoiceRenderer.java": {
+      "forge": "99bcea60a5cd35ea075666286664bfcd0571099e492dfb6c537c2359d83b79c3",
+      "neoforge": "30b4ee2ced9200eccaf24880c229ec776de762a7eb4c4d827ba1153c79220959",
+      "reason": "Minecraft GUI sprites, portrait signatures, scrolling or NeoForge config/payload API."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/dev/ClientDiagnosticsCommand.java": {
+      "forge": "8382c4f98005c6eabced2226b8540e540dc202991e41ec9dfadba8f184fe0ae7",
+      "neoforge": "a1e16b68c572b65d8cc84d2b221a0a49f7fa87abaf66444551500c4fe3d373ba",
+      "reason": "NeoForge client-command event API (net.neoforged packages, @EventBusSubscriber). 1.8.0 feedback remediation. 1.8.3 gestures/signals diagnostics lines mirrored verbatim."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/dev/DialogueCardPreviewScreen.java": {
+      "forge": "79d44da092eb63ba9d5fbda22193c4b112d42cf72dddcf2d4aada4ad60e08273",
+      "neoforge": "aa07af215002049e24a63059f882e054a1a6497425b82aaca0916d16477ccdab",
+      "reason": "Minecraft GUI sprites, portrait signatures, scrolling or NeoForge config/payload API. 1.7.1: the same shared edit applied in a file that already diverges on this platform."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/dev/DialoguePreviewCommand.java": {
+      "forge": "4c4a4cb3c24fe734655e0680df455d645b4a30058332b1f22dbb63b3c335707e",
+      "neoforge": "cbd48a55c11922ddd30dd3f796618add371301e5e9f7485e5e62444477691b73",
+      "reason": "Minecraft GUI sprites, portrait signatures, scrolling or NeoForge config/payload API."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/emotecraft/EmotecraftClipImport.java": {
+      "forge": "7f9871984b7ec4ae79d92d8490865d855c6f89ee1599b55c90d1b1b07c30b38c",
+      "neoforge": "8fb260975ee1235a1a715c3f0208d9f334610b8ac3ea54633e961ba8334ce963",
+      "reason": "NeoForge ModList and FMLPaths packages."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/expression/AnimationAssets.java": {
+      "forge": "4ad5ad41524fa2ed013ff426f8648c6e57a3ba2d0e5ba6716d636abb29b6aae0",
+      "neoforge": "ed8a92f85d1a070c8011d6f69cf89b6ac81d71ee4e440ddf46aacfc2eded6796",
+      "reason": "ResourceLocation.fromNamespaceAndPath (the constructor is gone in 1.21)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/expression/McaPoseAdapter.java": {
+      "forge": "f21f2abb43eb2215696461ac84b35c6fd7538a5771ff90519a0d7cfd28e89123",
+      "neoforge": "199c106a3b69553e402736ef43d101ea89c8c75aebc6cf00a6e9c348d493b338",
+      "reason": "1.21.1 client frame partial-tick fallback uses Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true) instead of Forge getFrameTime()."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/expression/TownsteadPoseRoute.java": {
+      "forge": "31c3b3ab23b174650e0f3ed215a4e34c0b9e60211b11dac8cbf7c8f5bdd6fb33",
+      "neoforge": "ed4e5941b64182c664ed5991b9f59e4d3a488bc514d64f62e77dc63bad6f0b07",
+      "reason": "NeoForge ModList package."
+    },
+    "src/main/java/dev/otectus/mcaconversations/command/ConversationsCommand.java": {
+      "forge": "277663a82e384d6c0d8c5d1a42cfff061a6aadea88cd32bd11e528b04a93bf56",
+      "neoforge": "5832803697073644ef4412a6f4032931d925952e0b94c99d3d5f24ac9ca44328",
+      "reason": "NeoForge event/config APIs, Minecraft registry/language API, or corresponding platform documentation. 1.8.3: expressions and attention subtrees registered as on Forge."
+    },
+    "src/main/java/dev/otectus/mcaconversations/command/TownsteadCommand.java": {
+      "forge": "a13af9663de7b88c7b666c36499f2c3ece8ae30d2dee21a9bef459a73e1ef0c2",
+      "neoforge": "4fcef44fc96b44fb4751357650f5b76cc9abaccb31e71686d3ba7de03e3c1371",
+      "reason": "NeoForge's ModList lives in net.neoforged.fml rather than net.minecraftforge.fml."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/CapitalsCompat.java": {
+      "forge": "d2f062884fdc6cfb385c29aed3d0583044a2d18fc373511c9d7e07896627d56d",
+      "neoforge": "701aac4f0002caf7febad406211cbab723a85b22b065f3b33ba7688632482210",
+      "reason": "NeoForge dependency APIs, MCA constructor/accessor signatures, loader discovery or codec types."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/CrimeBridge.java": {
+      "forge": "4a6b4ff0f587637abb5e654c49f085ab8ebf3744e6c01b82b6711dc72827d9bb",
+      "neoforge": "bb3259e26b5f4aa59c01346ec532c328a28c626494706be1338136cb428fa871",
+      "reason": "1.8.0 MCA: Crime integration: net.neoforged.fml.ModList in place of net.minecraftforge.fml.ModList; otherwise identical."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/KingdomsIdentity.java": {
+      "forge": "636d28d14b67eac6779a7bc1d37bd99fa08328d3483ba7f4d0f9e2e619bf94e2",
+      "neoforge": "86b2144b236f8d8d149662149a58914f9cffe1a1241803a70d13b67055d98f7b",
+      "reason": "MCA: Kingdoms rename (2026-10-01): new. net.neoforged.fml.ModList in place of net.minecraftforge.fml.ModList; CivicBridge, KingdomBridge, ConversationDirector, WorkEpisodeGenerator and VillageCulture, which carried that import, now go through KingdomsIdentity and are shared source."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/McaBridge.java": {
+      "forge": "a8f2bd85bd51b3ff9386e3c89b66118a9ba139e4f57ff9546c07c3611c246213",
+      "neoforge": "008f86cc3a377cedb91a7d627e21098321d8c356368b38ab8713398044ebca77",
+      "reason": "NeoForge dependency APIs, MCA constructor/accessor signatures, loader discovery or codec types."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/MixinTargetPlugin.java": {
+      "forge": "72a5313374943513f98f6dc6e8abdf669957ea5a955ac24655b9368909e667f7",
+      "neoforge": "75ee1e59a91143787e9cf603a89f4c96574f18fdc169d29de5e39e69a7054484",
+      "reason": "2026-09-30 audit: mixin config plugin. net.neoforged.fml.loading in place of net.minecraftforge.fml.loading; the port claims only its one MCA root (net.conczin.mca), because NeoForgePortLintTest forbids the Forgix root and its McaBinding probes no other."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/QuestsBridge.java": {
+      "forge": "9820d04ad31c82ef985b148b1390ab5f8169cc551fc7f276311bedae312bd12a",
+      "neoforge": "4f9add2e5cdb3c7e6d3062056d8425f9b1a97e9b2bb2f3a2906696461a8eb288",
+      "reason": "NeoForge dependency APIs, MCA constructor/accessor signatures, loader discovery or codec types."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/ReputationBridge.java": {
+      "forge": "31e05ad2d4e8f6bbd49a6b459ac855254946e82bd8d74ea12c394dc6917618ad",
+      "neoforge": "1aa1f9bec34bb48a64c2a173f1a65e81036d4594907cacfb7b01692e43fdfd99",
+      "reason": "NeoForge dependency APIs, MCA constructor/accessor signatures, loader discovery or codec types."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/SeasonsBridge.java": {
+      "forge": "d270ee0f39b0cef84cfd442ad0fcedf0e0090c19931661526f34c27e249d4dc8",
+      "neoforge": "e9c2d242339afca3c7f2f168216e20293b1e4b20002f4eb48e7b9bc8b9cb52ce",
+      "reason": "NeoForge dependency APIs, MCA constructor/accessor signatures, loader discovery or codec types."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/TownsteadChronicles.java": {
+      "forge": "f99ba6244794ecc5a0db62a6bf4c3e7d56ba4a6df457acfe8c652938a8d8339a",
+      "neoforge": "991b8de26a72aca1acd48d48ec688e09c304efd0fce8a912af59a17863b8a4b6",
+      "reason": "1.21.1 SavedData API: the Chronicle publication ledger is created through SavedData.Factory, and its loader and save() take a HolderLookup.Provider."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/TownsteadCompat.java": {
+      "forge": "1d38ed958166b0fffe2ae737634fec7df39b3e6a44237eca9cc7f9c200495941",
+      "neoforge": "70f7a6e6640e95e88cd326d8a3ac362335a0ffa9a1cab085354b7051405b0cfa",
+      "reason": "NeoForge dependency APIs, MCA constructor/accessor signatures, loader discovery or codec types."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/crime/ConversationsCrimeCompat.java": {
+      "forge": "9949327cc50b48206f4c40e00770f40313065476c302aa03caa6c9601747c38b",
+      "neoforge": "80b38c11aa3dabd4ff9144c35990e2bb70ffeee9e41a7912b8b50d7ad2a66c4a",
+      "reason": "1.8.0 MCA: Crime integration: NeoForge.EVENT_BUS in place of MinecraftForge.EVENT_BUS; otherwise identical."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/crime/ConversationsCrimeEvents.java": {
+      "forge": "de4d5fc1f2b802edeaff6d7389ed0ff24494037871ad03b9230014b298fd1714",
+      "neoforge": "3386d9a8968e6cf5f061336b94a7e387588567e3fc8f94631ce0dd61988eff2d",
+      "reason": "1.8.0 MCA: Crime integration: NeoForge event and bus packages in place of Forge's; otherwise identical."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/mca/McaBinding.java": {
+      "forge": "1ed769642e649d8df0ac282b8a5217e9803740f2a43d4877020a412c7b163bfc",
+      "neoforge": "7be8c8e5f624ae1422581b6feae2f9f18216f63659290f437eed43bca82b617c",
+      "reason": "NeoForge dependency APIs, MCA constructor/accessor signatures, loader discovery or codec types. 1.7.1 slice 5: the same STOP_INTERACTING binding added in a file that already diverges."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/mca/McaHandles.java": {
+      "forge": "e4681fd22a85155ca893f07db160d4e629cd9da78342e871e786805f94489a4d",
+      "neoforge": "d750ad22f01cbc8813642c5ec30865d1e8f54803ee6c69323fca0258d1602bd0",
+      "reason": "NeoForge dependency APIs, MCA constructor/accessor signatures, loader discovery or codec types. 1.7.1 slice 5: the same stopInteracting wrapper added in a file that already diverges. 1.8.0 feedback remediation: the question-response constructor takes (line, silent), so the silent flag follows the record order."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/quests/ConversationsQuestsCompat.java": {
+      "forge": "c5433f2fb3005e1e1d569c452e0e74698d2e2c08ab4b9276d3abcdc645517124",
+      "neoforge": "67341ca284be9f70a846fdc8ca2b7383bfdc714b74c1ace59a648a512b14088f",
+      "reason": "NeoForge dependency APIs, MCA constructor/accessor signatures, loader discovery or codec types."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/quests/ConversationsQuestsEvents.java": {
+      "forge": "3e629cd11eae150d51c8664aa4d1445b153e490f2656bfadd1693e989316a0c3",
+      "neoforge": "567a8ddbc0ab4beae943b32aa7886f8c7a4cf6af24db5874bc7a674215a15b68",
+      "reason": "NeoForge dependency APIs, MCA constructor/accessor signatures, loader discovery or codec types."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/quests/TalkAboutObjective.java": {
+      "forge": "25ed7110f7cc5ad7ea49186dab583f743ef52bddf88c9d2f6e01cf7c7a04ef6d",
+      "neoforge": "90be4f330a5cdb484a0236d860ff91ae0e05fbad4fc9bbae72790e284d13c97d",
+      "reason": "NeoForge dependency APIs, MCA constructor/accessor signatures, loader discovery or codec types."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/quests/UnlockTopicReward.java": {
+      "forge": "709e87b6e3edd8b32ca38fbda5da15c121317125d72cd3f793b52cccf1c7db59",
+      "neoforge": "9447d0bfc75ae9342ba21ea4ccc479fc7cf4b7f72b7eb7c120cd917271b12eaa",
+      "reason": "NeoForge dependency APIs, MCA constructor/accessor signatures, loader discovery or codec types."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/reputation/ConversationsReputationCompat.java": {
+      "forge": "58f4a7bbf98935590a053a5cbf3a2a4a70bf558ffc5acdaee94bb8a31394faf4",
+      "neoforge": "2bc72a0d8688be90bab478df9962e1ae6bf71bd317c7dd114e213a615351868f",
+      "reason": "NeoForge dependency APIs, MCA constructor/accessor signatures, loader discovery or codec types."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/reputation/ConversationsReputationEvents.java": {
+      "forge": "9857dfeecbff732419bc907d6ba01761ad44fef754b3cc15bffdef8a926bc17d",
+      "neoforge": "7701e1c10e04253b85c70c3c053a858524151083d223411bc166a8ad0989f7fe",
+      "reason": "NeoForge dependency APIs, MCA constructor/accessor signatures, loader discovery or codec types."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/townstead/ReflectiveTownsteadBridge.java": {
+      "forge": "2c977fee562d81e714e42a52bc4d222f4f780ebd8afb50f3cef819c280e35994",
+      "neoforge": "cf28bef1047c73886bb7a1c970da9ed7f04e6e80fb17154a26620c633cdaf2cf",
+      "reason": "NeoForge dependency APIs, MCA constructor/accessor signatures, loader discovery or codec types."
+    },
+    "src/main/java/dev/otectus/mcaconversations/compat/townstead/v1/ApiV1TownsteadBridge.java": {
+      "forge": "77152a1ddc464dbddbc58407e905ad8b6a83347cdf545420d033c4157f2c3327",
+      "neoforge": "912c98f6f38f46143bd48ad911ef434ebe033409d91d410caade60c67ce8881b",
+      "reason": "NeoForge ModList package (net.neoforged.fml.ModList) for Townstead's installed version."
+    },
+    "src/main/java/dev/otectus/mcaconversations/conversation/ContentSources.java": {
+      "forge": "c34f560f0d60515dab199f1bfb7b6623762501d443870780563b5262f743fe72",
+      "neoforge": "d2bfe993f7315d1d620af6eac12ca7ca8e267f548adf67de852fbae282088021",
+      "reason": "NeoForge event/config APIs, Minecraft registry/language API, or corresponding platform documentation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/conversation/ConversationSessions.java": {
+      "forge": "b865c8ee8674fa88d0beaacb3ea5fd15166350e7518d6faa25f38f7a4a7c975f",
+      "neoforge": "27ed776e25fe5a75342b8e3b6ce723861cebf1821b5f36149400927063b135d6",
+      "reason": "NeoForge event/config APIs, Minecraft registry/language API, or corresponding platform documentation. 1.7.1: the same shared edit applied in a file that already diverges on this platform."
+    },
+    "src/main/java/dev/otectus/mcaconversations/court/CourtMemorySavedData.java": {
+      "forge": "a48b78943f25dff8d4535fe2535cce86e25ff6fd6e30f47d7e673aa814847b03",
+      "neoforge": "1bf42c999219d5dd76c044e8f1ed6f8dccf194a303c9511f2c439ae7168b815e",
+      "reason": "Minecraft 1.21.1 SavedData factory and HolderLookup serialization signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/disposition/DispositionSavedData.java": {
+      "forge": "19dcaaac38895587766fadeb42fbfa13e022cba70e9fdc150b444836cc7e356f",
+      "neoforge": "52ae00c7a220ac6b59c271c9dfd1843113441369f68936a2cc59586b54c143e6",
+      "reason": "Minecraft 1.21.1 SavedData factory and HolderLookup serialization signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/event/ConversationsEvents.java": {
+      "forge": "c805ea8b6ee865413ca6ddaa3ea93ec169ecfaa40717e67a7142d3b28535f7f3",
+      "neoforge": "e9dd6c87fd602aa3c9540bd830ba0f7a26b7f785408815deaddf5a3752dd81a0",
+      "reason": "NeoForge event/config APIs, Minecraft registry/language API, or corresponding platform documentation. 1.7.1 slice 4: the lifecycle tick runs on ServerTickEvent.Post; slice 5 uses LivingIncomingDamageEvent and LivingDamageEvent.Pre in place of Forge's LivingAttackEvent and LivingHurtEvent. 1.8.2 Townstead 0.8.0: a villager leaving its level closes its typed-chat ownership through net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent. 1.8.3 lifecycle calls mirrored in the same handlers and order; Emotecraft presence read through NeoForge ModList."
+    },
+    "src/main/java/dev/otectus/mcaconversations/expression/ExpressionDirector.java": {
+      "forge": "da59d79c42e2e975f979a963583e552f782967592dd95043f2e5299d53ffd67b",
+      "neoforge": "ec4249ad963c707f9963131205395843e08532dcb2beb684d76cd4bb4b65a81d",
+      "reason": "NeoForge ServerLifecycleHooks package."
+    },
+    "src/main/java/dev/otectus/mcaconversations/gift/ConversationsAttachments.java": {
+      "forge": null,
+      "neoforge": "633c88502204f9aa57a21fb3d3487eb109a2c6ce51c4669e9356a75bf781bd3b",
+      "reason": "NeoForge attachments and legacy ForgeCaps migration replace Forge capability providers."
+    },
+    "src/main/java/dev/otectus/mcaconversations/gift/ConversationsCapabilities.java": {
+      "forge": "3de6185044da5b8cff6dc2b028292df6f60d0b3d254f07167eca7dcf11d43f93",
+      "neoforge": null,
+      "reason": "NeoForge attachments and legacy ForgeCaps migration replace Forge capability providers."
+    },
+    "src/main/java/dev/otectus/mcaconversations/gift/ForgeCapsMigration.java": {
+      "forge": null,
+      "neoforge": "ec5395e3658fdba64f900b70e3a1035ea47056a1a16136e57f8a8497784d380a",
+      "reason": "NeoForge attachments and legacy ForgeCaps migration replace Forge capability providers."
+    },
+    "src/main/java/dev/otectus/mcaconversations/gift/GiftMemoryData.java": {
+      "forge": "4d19706074e126ac32a6cd58fdf1e8a6b15e54b3d18f7cfdd29ab9ea0da8eb97",
+      "neoforge": "9c7c4e5ef3ef8cd5d60179d99634f1ea815751bab52fb615218a71f0e855c10e",
+      "reason": "NeoForge attachments and legacy ForgeCaps migration replace Forge capability providers."
+    },
+    "src/main/java/dev/otectus/mcaconversations/gift/GiftMemoryProvider.java": {
+      "forge": "2c015b0fae0c389e6fb5f52843eb30de713d2ccf8a583a6b8998743b911abd43",
+      "neoforge": null,
+      "reason": "NeoForge attachments and legacy ForgeCaps migration replace Forge capability providers."
+    },
+    "src/main/java/dev/otectus/mcaconversations/gift/GiftTracker.java": {
+      "forge": "093c5078a04b250973c7c14b671f0c3c610e2cb5f52a82420571cb13997fb232",
+      "neoforge": "1dac3261946e5bf7ee3983aed415a2480e74b2221de4bb9bf60b9b4116fe4d98",
+      "reason": "NeoForge attachments and legacy ForgeCaps migration replace Forge capability providers. 1.8.2 Townstead 0.8.0: the given item's id for refuel attribution comes from BuiltInRegistries.ITEM in place of ForgeRegistries.ITEMS."
+    },
+    "src/main/java/dev/otectus/mcaconversations/gossip/GossipSavedData.java": {
+      "forge": "8b0616174391c69258d70f82b9b711885ea5e439bb2c1c1cf9057fa5cc21008e",
+      "neoforge": "ccda09cd74c1b6d1c1160c479c9faeb14cb9abe94b5f2e1bbeaa7c0c1a0f369a",
+      "reason": "Minecraft 1.21.1 SavedData factory and HolderLookup serialization signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/history/CommitmentObserver.java": {
+      "forge": "8c221f45b313737f32f73dce2e7b29f958b7bf8759a132b6a27ce5129f18c35a",
+      "neoforge": "aa55e535c83104b26411024ea41532c90c26693e36979d9f95c0579a7d547f0e",
+      "reason": "NeoForge event/config APIs, Minecraft registry/language API, or corresponding platform documentation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/history/ConversationHistoryBackupSavedData.java": {
+      "forge": "c03768e1d2ea5c84dd74eeb7a2ef95c353b41d98cb5b8a6cdea77c7d1bdaa58d",
+      "neoforge": "9551d602361b4a32caddad09927d62c2b1b830eb6b4e06ae4a13a94d8e2ef104",
+      "reason": "Minecraft 1.21.1 SavedData factory and HolderLookup serialization signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/history/ConversationHistorySavedData.java": {
+      "forge": "3374fbaea7a847fdfee111b5c50d29ee52ee47e1c04fc1683a097b5a7439aff3",
+      "neoforge": "6dc1b13a8b35bcd08f3dee8dfdbb4b84bf6e3768ecb4256896a51e9ea269c0ba",
+      "reason": "Minecraft 1.21.1 SavedData factory and HolderLookup serialization signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/identity/VillagerIdentitySavedData.java": {
+      "forge": "2c3871deecb0ae0a6b5e716660054115f4eef136edc36be6c06231a979c8810b",
+      "neoforge": "9dea17c490f53ccfcb0169a2314c0d612e06e48cc966cce451fe19be5de04081",
+      "reason": "Minecraft 1.21.1 SavedData factory and HolderLookup serialization signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/BreedableRelationshipMixin.java": {
+      "forge": "7dad4371b3b05da8b1eaa9cf89246d99a21de292f7bc35f6d402d6b41504c8a1",
+      "neoforge": "a3648f84ad4572ad41bb42eb38b1cc75567536567b07b3a25979a878d6354fbf",
+      "reason": "MCA package/record targets and Minecraft method signatures; NeoForge legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/DialoguesMixin.java": {
+      "forge": "c0477a7763e0179ed2f7f2d8b2428750b0a3fdfbfcc0296ad6a412fc520635c1",
+      "neoforge": "cb586f782f66ed0251e70a7c8fa16175987abe59d0ffaa7b7702cb6a668ced4b",
+      "reason": "MCA package/record targets and Minecraft method signatures; NeoForge legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/InteractTaskMovementMixin.java": {
+      "forge": "f78fc6de7331172eec282e80a6149198eb4d80f3dcf483aeaddc28b7542f6d95",
+      "neoforge": "63d876bb731072953ba58f97e3055233ad6adfe4686278a97f7a8271fb86a038",
+      "reason": "1.7.1 slice 5: new mixin. The port names the single net.conczin.mca.entity.ai.brain.tasks.InteractTask root, where Forge names both package roots."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/InteractTaskMovementTimedMixin.java": {
+      "forge": "5d867d637ab97f18314a9daceea3d316e736f035e9bd7f7d3b3bff553a2a1890",
+      "neoforge": "adbd465d89c0821f9629dc06f401c75b9304b9f0f137cd9931f22658abdfb0fa",
+      "reason": "One NeoForge MCA package root target (net.conczin.mca.entity.ai.brain.tasks.InteractTask) instead of Forge Forgix-merged targets."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/InteractionDialogueMessageMixin.java": {
+      "forge": "d3efe5314a6ab894a40ad830a7d760f05422614af3df1adacbee0a4a0be5f9ad",
+      "neoforge": "daa8338eaad18f4ab6bf5e71c9dd03ded54e309602e1610662bd862fd58d764b",
+      "reason": "MCA package/record targets and Minecraft method signatures; NeoForge legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/McaInteractionCloseMixin.java": {
+      "forge": "7c50dc8a5efd2a037acacbeb2cccad626fca0dea25ba48053f2a7c575539899e",
+      "neoforge": "300fcfdab7585cda8334ae91cf0ea825a81b817265a8ef44a1f6cb2af1ba6b08",
+      "reason": "1.7.1 slice 3: new mixin. MCA 1.21.1 ships InteractionCloseRequest as a record with handleServer(ServerPlayer) under the single net.conczin.mca root, where Forge has a class with receive(ServerPlayer) under two package roots."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/NetworkHandlerMixin.java": {
+      "forge": "9fc7e823dc5c6e50b4945f669c962bf9dfd24d60627597e8ad6f22e389e182c5",
+      "neoforge": "fb82e61d9aba440e9de1f8de611734426c3385dd4e2e9924fe11317f80c89ae1",
+      "reason": "MCA package/record targets and Minecraft method signatures; NeoForge legacy attachment migration. 1.7.1 slice 3: the port targets net.conczin.mca.network.Network only."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/PlayerLegacyDataMixin.java": {
+      "forge": null,
+      "neoforge": "6b83bdfac576178741168fc94b78c68aac6f65563923cff0401e0fa7cec390a6",
+      "reason": "MCA package/record targets and Minecraft method signatures; NeoForge legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/QuestionMixin.java": {
+      "forge": "6d6bafc60bba6f501eb4d97535c5174b929786f6b04254a7a8f94b6f9c36f1ec",
+      "neoforge": "f6a22e2186d79d7212033dcc435784b9842896c4137f80abfba5536958a692fa",
+      "reason": "MCA package/record targets and Minecraft method signatures; NeoForge legacy attachment migration. 1.8.3 attention-entry filter mirrored verbatim."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/client/InteractScreenChoiceMixin.java": {
+      "forge": "03a4853462cae54f7ba52d4d8abec16abc9bfaadc9c81eb96f127e6292c8e561",
+      "neoforge": "a2a1e70ca518b71a9c440eb3b5ec764e4cbe62167454dc065a6298be98168f2f",
+      "reason": "MCA package/record targets and Minecraft method signatures; NeoForge legacy attachment migration. 1.7.1: the same shared edit applied in a file that already diverges on this platform."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/client/MCAClientMixin.java": {
+      "forge": "5d9775ac63687ab412e50981b4fb4dab1a971845d2f45438b3fc29203c55b42d",
+      "neoforge": "c00df85f9a42e1b4b654b9cf5d9070f97e9e5c304798c7cc43fee1e572f7e35d",
+      "reason": "MCA package/record targets and Minecraft method signatures; NeoForge legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/client/TownsteadChoicePanelMixin.java": {
+      "forge": "10d7d9e547a3483a4c4b36e2c1ae8ad7b367203cf05a32febd3ed6115b2de730",
+      "neoforge": "ede2c022b5f9ec04e7449cb353c77d3979eb22b4f10fd65c6d8b078367e9c4f5",
+      "reason": "MCA package/record targets and Minecraft method signatures; NeoForge legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/client/TownsteadRpgDialogueScreenMixin.java": {
+      "forge": "8e8f3cee572d241efcc71541918d77a5aeb1ba279f76e33f2834493becc6beec",
+      "neoforge": "6ab6985c49e35759a312f22053470a378d5038044607e60e93e755dafd8c6025",
+      "reason": "MCA package/record targets and Minecraft method signatures; NeoForge legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/client/VillagerMessageMixin.java": {
+      "forge": "ed22329f3f681df4bc0ca419db1cf06a5f75999e3f35bdad574b27fd1f324ca9",
+      "neoforge": null,
+      "reason": "MCA package/record targets and Minecraft method signatures; NeoForge legacy attachment migration."
+    },
+    "src/main/java/dev/otectus/mcaconversations/mixin/client/VillagerMessageSpeechMixin.java": {
+      "forge": null,
+      "neoforge": "e85dba2eb86e29f9f84b81d45f5becc011d0c262a20e2c7de27d677595b00938",
+      "reason": "Port-only: 1.21.1 VillagerMessage is a record of Components, so the speech association repair hooks MCA's ClientHandlerImpl.handleVillagerMessage instead of the message's getters (PORT_STATUS.md Deviations 2 and 25). 1.8.0 feedback remediation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/AttentionDeltaS2C.java": {
+      "forge": "91f2da614dd3e7b9ccf7a5da15fb2e9fa3d633385167f4e9f732e2b957f1f6f1",
+      "neoforge": "4ac2ec58f208c227dcbf6a3e36917b273314aa475c2fc5acd3e889edde58e2a3",
+      "reason": "1.8.3 protocol-6 payload: a NeoForge CustomPacketPayload with TYPE and STREAM_CODEC; the encoder takes (buffer, message) and the Forge handle() moves to ConversationsNetwork. Fields, order and bounds are the Forge codec's, byte for byte."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/AttentionSnapshotS2C.java": {
+      "forge": "7d608290b3b54d73c46d2d222aacca1ec3a1ee643d5bad44bb460f524c2b13a2",
+      "neoforge": "eb811b5cee8a526a4804e1479027b2cd3fba34c7d9b2419df12e68812bc2bc97",
+      "reason": "1.8.3 protocol-6 payload: a NeoForge CustomPacketPayload with TYPE and STREAM_CODEC; the encoder takes (buffer, message) and the Forge handle() moves to ConversationsNetwork. Fields, order and bounds are the Forge codec's, byte for byte."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/AttentionSnoozeC2S.java": {
+      "forge": "daea9e60c702ace7f3c71fc457f190820e46136effd892963ad3ce31734734ad",
+      "neoforge": "51aacf51149ac192ecc6b4a0beef58ed1c3d8060b1e0076c934843124a2126c1",
+      "reason": "1.8.3 protocol-6 payload: a NeoForge CustomPacketPayload with TYPE and STREAM_CODEC; the encoder takes (buffer, message) and the Forge handle() moves to ConversationsNetwork. Fields, order and bounds are the Forge codec's, byte for byte."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ChoiceClearS2C.java": {
+      "forge": "e7e4408b7dd3531aff2a9881bd97dd3caa12b0b4aa2cd9666997b13d74b952e6",
+      "neoforge": "0838841c57711880a05e47b87f8f420bfa79d1fa2a626df3d4d63373499e9009",
+      "reason": "NeoForge typed payload registration and client setup; shared protocol data and outcomes. 1.7.1 slice 3: the port declares a typed CustomPacketPayload with a StreamCodec and encode(buffer, message) argument order, in place of Forge's static encode/decode pair."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ChoiceOfferS2C.java": {
+      "forge": "6d98f7849ee5d5c746c83be433d7d0819349c8c955da95faf6a79cda36890f36",
+      "neoforge": "1a5228a8a2a2be85a644010e872d967876b447ef908590bc50e84880d95f76b4",
+      "reason": "NeoForge typed payload registration and client setup; shared protocol data and outcomes. 1.7.1 slice 3: the port declares a typed CustomPacketPayload with a StreamCodec and encode(buffer, message) argument order, in place of Forge's static encode/decode pair. 1.8.0 feedback remediation: utteranceSeq is added to the record that implements CustomPacketPayload."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ChoiceReturnC2S.java": {
+      "forge": "8e5547cd7deff26edab28dd871e88182684982470d5631acaf3ddc0e6a837ad3",
+      "neoforge": "6933da1ed131b067ee51332a70da21895058c8e57361439389929ac4d91f670d",
+      "reason": "NeoForge typed payload registration and client setup; shared protocol data and outcomes. 1.7.1 slice 3: the port declares a typed CustomPacketPayload with a StreamCodec and encode(buffer, message) argument order, in place of Forge's static encode/decode pair."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ChoiceSelectC2S.java": {
+      "forge": "d577f1067eeb0a20a1229459539add9d4e0869c7764a4ecd4e87ead3b389e827",
+      "neoforge": "e9dc5a6d0128ef86af241f0c10b2d2fbe7dc7d8ba0a6b4d1a9fac293499bd976",
+      "reason": "NeoForge typed payload registration and client setup; shared protocol data and outcomes. 1.7.1 slice 3: the port declares a typed CustomPacketPayload with a StreamCodec and encode(buffer, message) argument order, in place of Forge's static encode/decode pair."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ConversationCloseC2S.java": {
+      "forge": "e7f516006ae920f298df244c7b26afd061b1873ed42ca56abcd038a5c7f72823",
+      "neoforge": "6b1d88175597d02c927cc6105dad6b1d7ac3d2e9f68bf1089ea0087848b6da38",
+      "reason": "1.7.1 slice 3: new lifecycle packet. The port declares a typed CustomPacketPayload (type ids conversation_opened, conversation_closed, conversation_presence and conversation_close) with a StreamCodec, and has no handle(Supplier<NetworkEvent.Context>)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ConversationClosedS2C.java": {
+      "forge": "4bc5e162ce2adda1495ae1c378c11f4e16d2140e3fc0d758e607078e8cba6610",
+      "neoforge": "e057b3a238ef63fecdf73194678b1bb7a62753e75a8ae152d9e9d36e3956086d",
+      "reason": "1.7.1 slice 3: new lifecycle packet. The port declares a typed CustomPacketPayload (type ids conversation_opened, conversation_closed, conversation_presence and conversation_close) with a StreamCodec, and has no handle(Supplier<NetworkEvent.Context>)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ConversationOpenedS2C.java": {
+      "forge": "56c5e942e4500233930935b82dc8cc7e715fc2290e34c2c24d28548f3d622416",
+      "neoforge": "dae532c277e96893419bd966783ba9d7df15bf465aa8d784628ecab8601ae36f",
+      "reason": "1.7.1 slice 3: new lifecycle packet. The port declares a typed CustomPacketPayload (type ids conversation_opened, conversation_closed, conversation_presence and conversation_close) with a StreamCodec, and has no handle(Supplier<NetworkEvent.Context>)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ConversationPresenceC2S.java": {
+      "forge": "f290f977436b763e8bafa1f18f991c0ca2cbeb55f7e8d76b4907fe80f72cc472",
+      "neoforge": "f696880aff42e53dc34c91719a7b03bb246af549041c1a4fe32b371d764a5d4c",
+      "reason": "1.7.1 slice 3: new lifecycle packet. The port declares a typed CustomPacketPayload (type ids conversation_opened, conversation_closed, conversation_presence and conversation_close) with a StreamCodec, and has no handle(Supplier<NetworkEvent.Context>). Slice 4 added the lease heartbeat it carries."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ConversationsNetwork.java": {
+      "forge": "531616caf1f747c49d876caa84251bff78d91578c8eab9f56ce07b75b6071310",
+      "neoforge": "e8a3f01ac00088978055f94022e77df02b66bea9628b866ffea8b0d33746e825",
+      "reason": "NeoForge typed payload registration and client setup; shared protocol data and outcomes. 1.7.1 slice 3: the four new lifecycle payloads are registered through a PayloadRegistrar on RegisterPayloadHandlersEvent with IPayloadContext handlers, and are sent with PacketDistributor.sendToPlayer. 1.8.3: the six protocol-6 payloads registered on the versioned PayloadRegistrar, with the presentation sink and send helpers."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ExpressionStartS2C.java": {
+      "forge": "462e02eaa603089f53b4a38a3e437e44adfc27114b19a2ef294eecd4067d02ef",
+      "neoforge": "1b4793642637ccd18f6c5c8b253a3c11d15b45641a09a287f17fc8115851a1ed",
+      "reason": "1.8.3 protocol-6 payload: a NeoForge CustomPacketPayload with TYPE and STREAM_CODEC; the encoder takes (buffer, message) and the Forge handle() moves to ConversationsNetwork. Fields, order and bounds are the Forge codec's, byte for byte."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/ExpressionStopS2C.java": {
+      "forge": "33cc3296adf8d9443be92c55f966c38b42681c8c06b95847a28ac18a7c72a9d5",
+      "neoforge": "48713c6a05ea090108f6bd9a350a6f242355c483b2b03606a4bbbcbfc00d6ae6",
+      "reason": "1.8.3 protocol-6 payload: a NeoForge CustomPacketPayload with TYPE and STREAM_CODEC; the encoder takes (buffer, message) and the Forge handle() moves to ConversationsNetwork. Fields, order and bounds are the Forge codec's, byte for byte."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/PresentationCapabilitiesC2S.java": {
+      "forge": "5c4387001c1a30981bf1644f4e075d1ff629ad9e5153734fc6b123d9056ab476",
+      "neoforge": "43609a8569a0fc3b8909a297b2b4dcce06d8a835cc0c42c8fef556384b1dd60b",
+      "reason": "1.8.3 protocol-6 payload: a NeoForge CustomPacketPayload with TYPE and STREAM_CODEC; the encoder takes (buffer, message) and the Forge handle() moves to ConversationsNetwork. Fields, order and bounds are the Forge codec's, byte for byte."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/TypingStatusC2S.java": {
+      "forge": null,
+      "neoforge": "0ff24b487e59d0335d0618bcfa34f8d8e12bfea049cb9efdbe2188c81c8fd54a",
+      "reason": "NeoForge typed payload registration and client setup; shared protocol data and outcomes."
+    },
+    "src/main/java/dev/otectus/mcaconversations/personality/Personalities.java": {
+      "forge": "c18337ba09ca512699031a671bd4d5ddd98a4b9e208e0a76bcfac872b37c9cf5",
+      "neoforge": "1a8a2546d4eaaf75c0bcd5af6ff0be5b0c0a0574e940b3dcc93b22c9faa85e11",
+      "reason": "MCA 1.21.1 canonical personality registry; legacy aliases retained by normalization."
+    },
+    "src/main/java/dev/otectus/mcaconversations/progress/ProgressSavedData.java": {
+      "forge": "059c3b8b90ced0d4df8d6b4033ac24359f2caf8358d50e7d7c89a6145347f791",
+      "neoforge": "6f91d70f4cccdcfe22f3eeb2407726a7114586bb3d537472697fe8d4b34b14d5",
+      "reason": "Minecraft 1.21.1 SavedData factory and HolderLookup serialization signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/template/SlotRenderer.java": {
+      "forge": "a3a40ddcb321250d45a99824df96a9212cd10cd245de0802686d1406c77ce5b7",
+      "neoforge": "795a68a662ef2efc2c6fc9a8ce59b4735e18149c9221c12e128b4814ac328f62",
+      "reason": "NeoForge event/config APIs, Minecraft registry/language API, or corresponding platform documentation."
+    },
+    "src/main/java/dev/otectus/mcaconversations/template/TemplateContextFactory.java": {
+      "forge": "271ef3df9b909b11bfbfee60f02e642cc9830555d726b1ceb441a6f30be18568",
+      "neoforge": "9e94c6551f423a73e69132683960b1b5d54c803e465b46e866a3df489b160420",
+      "reason": "NeoForge event/config APIs, Minecraft registry/language API, or corresponding platform documentation. 1.8.2 Townstead 0.8.0: the work-product name resolves the order's output through BuiltInRegistries.ITEM in place of ForgeRegistries.ITEMS."
+    },
+    "src/main/java/dev/otectus/mcaconversations/village/VillageCultureSavedData.java": {
+      "forge": "07e95774a18aa2c6c54853dfbe6ed9adb4115e7d9cab877994a953c46d3c1072",
+      "neoforge": "8c01f18f9736f424eb257287131a02fdab9d0d62a01b172f36d35da2b1f310ba",
+      "reason": "Minecraft 1.21.1 SavedData factory and HolderLookup serialization signatures."
+    },
+    "src/main/resources/META-INF/mods.toml": {
+      "forge": "bd7cb6497afa648dc60c0a7ed822c6931a09b25e877689af8c4955e811075710",
+      "neoforge": null,
+      "reason": "Loader metadata, Java/mixin targets and Minecraft pack format. MCA: Kingdoms rename (2026-10-01): declares mcakingdoms (mandatory=false) beside the legacy ultima_kingdoms id."
+    },
+    "src/main/resources/META-INF/neoforge.mods.toml": {
+      "forge": null,
+      "neoforge": "53f6af21cf3d74c88062dae7b5901994414a558a558b3faceb63445e257d7322",
+      "reason": "Loader metadata, Java/mixin targets and Minecraft pack format. MCA: Kingdoms rename (2026-10-01): declares mcakingdoms (type=\"optional\") beside the legacy ultima_kingdoms id."
+    },
+    "src/main/resources/mcaconversations.mixins.json": {
+      "forge": "7f007277724404067d4f2004c14d02db22040adc2f08e04b54e2c3e499c9703d",
+      "neoforge": "1ec4f11e32cccd65ea3b124244e3e90b51f0231923f988c6717ce4379c47034f",
+      "reason": "Loader metadata, Java/mixin targets and Minecraft pack format. 1.7.1 slices 3 and 5: the two new common mixins are listed alongside the port's own PlayerLegacyDataMixin and without client.VillagerMessageMixin. 1.8.0 feedback remediation: client.ChatListenerSpeechMixin on both; client.VillagerMessageSpeechMixin here in place of SOURCE's VillagerMessageMixin. 1.8.3: the HumanoidModelExpressionMixin and TownsteadAnimationBridgeMixin client mixins added."
+    },
+    "src/main/resources/pack.mcmeta": {
+      "forge": "18c50663587d8c124e49471ba8605738cde39151a209c23f26ffbc94c022db4a",
+      "neoforge": "cd4c8fe98a96997ae84cf0f589eb6dc302201c6ac432cd5dd23f8f9a6fea44ad",
+      "reason": "Loader metadata, Java/mixin targets and Minecraft pack format."
+    },
+    "src/test/java/dev/otectus/mcaconversations/ConfigSpecTest.java": {
+      "forge": "4dd57df7d2a34613fab3f74320133bae95424400dd3cd397007b16779d70eddb",
+      "neoforge": "71e91166df69fdc30c2edb273ae758833265f9a6aaf0f13aa383e5370a67671d",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations. 1.7.1 slice 4: asserts the new [conversation] settings against ModConfigSpec."
+    },
+    "src/test/java/dev/otectus/mcaconversations/FeatureIdTest.java": {
+      "forge": "9e4a9c6a48b960df68d2aa98863ff8d07ea3452bee3923f72785c78ba1977ec7",
+      "neoforge": "984b232dbab574b3e7fc9acc8c523b3ab058bdbbd58f4446d96e92f64241616d",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/HubEntryModeTest.java": {
+      "forge": "15b083222c0044bdce22359f4b2d7bd145bc4cab3e4fe57dcc834cc6ec2af1e2",
+      "neoforge": "13f94598bee7594fc3449e7c6f0f214783f334a21e9fe1f80c3b3b54f29d565d",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/MixinTargetProbeTest.java": {
+      "forge": "be495feee811ebef9d8e49aebebc37aa1262016a749e2d38b2b0f7c081eb0fd2",
+      "neoforge": "d7af43657a0abc3de6fd4a96861bc21551431ca62c3a3b0c440b70e0148595fa",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations. 1.7.1 slice 3: probes handleServer rather than receive for the new close guard; slice 5 added the InteractTaskMovementMixin injection point. 1.8.0 feedback remediation: probes VillagerMessageSpeechMixin's handleVillagerMessage and both calls it modifies."
+    },
+    "src/test/java/dev/otectus/mcaconversations/NoCapitalsStaticLinkTest.java": {
+      "forge": "26d64f8f2a84185d839a5a32f0e591e127b355b1d963309782fe9c306f44e839",
+      "neoforge": "d2d56ea0d9aac9ec803a421af97247982e8a658e4e4004da978268e11cdbfe19",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/NoKingdomsStaticLinkTest.java": {
+      "forge": "869e7167756fe876151805b2f661f68321688cd295f7467a84702f724fb35096",
+      "neoforge": "9037966f2c80652a3f464b4e3ed1adc5e0f036e7bb629ede3a3fd0223b21d8de",
+      "reason": "MCA: Kingdoms rename (2026-10-01): NoUltimaStaticLinkTest renamed. Resolves build/classes through TestPaths.of rather than Path.of, which NeoForgePortLintTest requires."
+    },
+    "src/test/java/dev/otectus/mcaconversations/NoMcaStaticLinkTest.java": {
+      "forge": "e6c68af1d77e9bceacd73ea91d811fdf1d486e3975f3e4f281dd8e2ae61d8416",
+      "neoforge": "9bafed16d9283d3aee2aa8123aa90427831919d2679467d7058ef2b4ea60262b",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/NoTownsteadStaticLinkTest.java": {
+      "forge": "d9574f908bfcbcd9287feaf3cb7647a8332d71507a912be12dc9a94ceeceb8e3",
+      "neoforge": "51df003fb032ac70c498192f63c042feeeb8b8c1db37f770485792631b9f7b79",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/PresentationIsolationTest.java": {
+      "forge": "916a46f12fe044e507f2fa595b9a644287e7b85d311468506976e245bf6c730a",
+      "neoforge": "d0e5f40429aa2d0436fd760a44d2f9df9bdf9cb168b82e6e927665769e6c4309",
+      "reason": "Class directory resolved through support.TestPaths (unitTest runs from build/minecraft-junit)."
+    },
+    "src/test/java/dev/otectus/mcaconversations/authoring/CapitalsNarrativeContractTest.java": {
+      "forge": "7ef95c84d5e0053ab8c10f113e4013b614ec52c3a8fbf7821c59b3c5d3dddc67",
+      "neoforge": "ee5aa5e71882b9aa499e074e51b03ced14fd731c4848dbb158966c102078b961",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/authoring/ContentCompiler.java": {
+      "forge": "4fbe5886dd53dd136da71fb321585769b35f5fe54d3f00cd53a90ce1eadc3e0e",
+      "neoforge": "aeff1ead5a08e4f70b27739641be923c91048be14ea0587bb136e91a85a8b7b4",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations. 1.8.3 expression-pack hunks mirrored verbatim."
+    },
+    "src/test/java/dev/otectus/mcaconversations/authoring/ContentCompilerTest.java": {
+      "forge": "396845a5346f3b76360288e17a52086676a815c5800c5ddd8bf9d6e8c1190ec5",
+      "neoforge": "8bbf60af6a66c32ce3f18190a91c461e45b04e87623fc596d36cb1ac71d485f6",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations. MCA: Kingdoms rename (2026-10-01): the same edit on both loaders; the adaptation is unchanged."
+    },
+    "src/test/java/dev/otectus/mcaconversations/authoring/VoiceFamilyCompiler.java": {
+      "forge": "0ed6229c844bdb1abf2b9b87113d513a814902a22482cf1f9e3b2cced28a2c14",
+      "neoforge": "153617da840a215848b6cd396479913e9cf11916d0fcac74a4ba39a264510730",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/authoring/VoiceFamilyCompilerTest.java": {
+      "forge": "d43db75396f6d880f259b16f6b8a936f6c390693304b7d1f902c8085ef5190ce",
+      "neoforge": "2d58b9f0bc54b4bb9ecd11eeeaae959d655efa24300ec39874ae1aa81b4f037b",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/chat/ChatDeliveryTest.java": {
+      "forge": "7c474d7745871e1fb4125fc04c614addb82d14034d345ca00f86a88d1a115bc7",
+      "neoforge": "08483021a7d20ed071e1ac58e49703b490291aafa11cd509fa9cdda771161ca0",
+      "reason": "NeoForge ModConfigSpec.ValueSpec check replaces ForgeConfigSpec.ValueSpec."
+    },
+    "src/test/java/dev/otectus/mcaconversations/chat/ChatIntentTestData.java": {
+      "forge": "59cf32225e1523e799072462f61e4306f08f8b52e1179fbd6fe49aadb13cf79c",
+      "neoforge": "b0bb6a392831b2b43c16b360f8c8ceb98390ba6b76fe1b28dfae73398227e4a6",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/chat/IntentMatcherTest.java": {
+      "forge": "d5a17146f86c56d14d012c4c74cbb3bea622cf17d8c39720fd77d7bdb93f2f87",
+      "neoforge": "7b3454fb6017f63c722cb05addb4d4a014ec63d5b211e5a076f7cf29a8333005",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/chat/group/GroupConversationTest.java": {
+      "forge": "181c16f1b04be3f799866e43fdc3aa16cef8aa6375e50762e017a33f79c3e55d",
+      "neoforge": "40447cc9abd38bf1850ce6952827a246e932b888dd338086ad4a3e2ed01edf1e",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/client/dialogue/ClientChoiceCloseMessageTest.java": {
+      "forge": "d9dbd611e3f7556c23bc01b670f8890a1b69101565dbef527f1a56633c0f79d3",
+      "neoforge": "9145135246bfcfccce5d1c2bd27756cf2d1b6f7281a26059c7d983bc4fc83ae8",
+      "reason": "1.7.1 slice 6: new test. The port resolves the language directory through TestPaths.of rather than Path.of, which NeoForgePortLintTest requires."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/CapitalsBindingProbeTest.java": {
+      "forge": "edb9e55a87f091d8b34ffff3510c1f86e1bb5141bd0e22b9b70705dd6597b99e",
+      "neoforge": "6caf4e264147bca4ec22929d76fd07f3a3bcee82c9b4318859b78f64b6790bc0",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/CapitalsBridgeTest.java": {
+      "forge": "5537b66019bef2a57d3521200efa5584413087cc985aa770fa3e559586276de1",
+      "neoforge": "0e57df14307a047821df71ce368b426542827ba83fa3f52c3cd9d5180ba7d792",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/CapitalsCacheLifetimeTest.java": {
+      "forge": "52155984e7782080e8c0bb9bda86ee1f0f413a178d319a20ae3f6e7556d21afb",
+      "neoforge": "a8ab2fd715a805e5a74b66c4f52d550881c19a52c14aaa522c3e05e596f4d4a2",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/CivicBridgeTest.java": {
+      "forge": "a39de602debcc2cd47ee70b600d2a8c19594710cca5feaa0c7c5fce2b4bd8c81",
+      "neoforge": "15a3115a0ad428536df458b7af7a6ea5e2604680aaa9be44817ea4f0107f63d5",
+      "reason": "1.7.3: new test. Resolves the language files through TestPaths.of rather than Path.of, which NeoForgePortLintTest requires. MCA: Kingdoms rename (2026-10-01): the same edit on both loaders; the adaptation is unchanged."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/ConstraintVocabularyProbeTest.java": {
+      "forge": "61a2812da7575116d8df708379aa5b3a62eed6e1f6b765eeb3af396872cae62f",
+      "neoforge": "6d1ee9334485dfde6cc65bdbf593624f024581fc566b5d918a10500cce85cbb6",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/CrimeIntegrationTest.java": {
+      "forge": "369c4ce52bd61cd214ce87af46d2647d6e6158939a302dd8ae215099912f9df2",
+      "neoforge": "3bb5658d2c2087fee0c0c47fe6c2036fe8a8890d235ae92614705e2f278f5886",
+      "reason": "1.8.0 MCA: Crime integration test: the port's TestPaths source root and ResourceLocation.fromNamespaceAndPath (1.21.1)."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/McaBindingProbeTest.java": {
+      "forge": "0387cd0227f749bf4bd7f03edcb1bbc067ebeb87f6dbfcf5d4d934e5f31a4d6b",
+      "neoforge": "68276cd89274522041ed1c64d617abba89bf9ecb65a857de0d4f4c5911ad853a",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/McaDialogueReloadProbeTest.java": {
+      "forge": "469f81cad36311fa31e6cb5cded0757c5ac83bd7b658156a5b9eaca1a8256b39",
+      "neoforge": "fc4dc78c3939ef3e493bd24c0359a9a0f0ab990f74793def3fb0dc8db2f8ce4c",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/McaHidingClassLoader.java": {
+      "forge": null,
+      "neoforge": "ff4a969941b3188c25b4d33b91fddcc78a2031f69b037c16cc05f5631ff50729",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/MixinTargetPluginTest.java": {
+      "forge": "4338946827ead5cab479b9040ac8e7c0655b03451d26ea6c569a328384958110",
+      "neoforge": "3adb937443599a6abfcef50958e10eed1ded5a6b235ca14bfe5a087cfeb10583",
+      "reason": "2026-09-30 audit: each loader asserts its own MCA root table; NeoForge's unit JVM loads MCA, so the port adds a lookup against the real MCA jar."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/ReputationIntegrationTest.java": {
+      "forge": "a2ef0557a9ef723c57d0498a20281a8ff5a1fa27ba2e47402a8f6e697d8cb8a7",
+      "neoforge": "8096a3027f2e3b9092adef4e0ff4719270d2bf075009a24ff3885b1cc7ba70fe",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/TownsteadApiV1ProbeTest.java": {
+      "forge": "d68e963f21ba39fe549a3dd37c4d66a690f9700f4c3fe6df3e17b8dc3288b3fd",
+      "neoforge": "398633728dcd701155f5d3d37af94043571799c5d4f5b620e5cde51749e2f6c7",
+      "reason": "The port's probe loader parent hides the pinned MCA (McaHidingClassLoader), as its other probes do, and its usage example names a 1.21.1 jar."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/TownsteadBindingProbeTest.java": {
+      "forge": "366252193a06f74932094dfa286d3a61206c47f7c8fd7082de19f88692c422bb",
+      "neoforge": "d790bc1546efd9678f96bea69b633fbca6ddcfb0d19e21c6917fb25ea6a57625",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/TownsteadBridgeTest.java": {
+      "forge": "c478b41cf57182ef90b5da64fab005d58f4763823e1afaf8ac677d980804e437",
+      "neoforge": "c61099ce123570be358699fd399da5d777061383eaeed65b7dd1888dee7becf4",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/compat/TownsteadUiMixinProbeTest.java": {
+      "forge": "0b751260cd8dbaaf27e43589538324927d7084a8ac51b22728d20f4544974f80",
+      "neoforge": "167157c47800bc18027bebe98e4e7cd520564befa2908175b2b6383f69ba2c29",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/BeatContractLintTest.java": {
+      "forge": "7485c36b7d93a951feb5f2fa3fd646472a2e2c94d6dfb995aa70f2c3bb77237b",
+      "neoforge": "a9003e86308e5c3f6250c6b554032c8470eb0a467687cd8755f30e9824dc4bfa",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ChatCoverageTest.java": {
+      "forge": "ab0514d1e6c9be9051b99ad6de08f4f3a81f10edfe19482c6464cf5ba3dca87f",
+      "neoforge": "6f4b7e05d745dd533bf0de683dce71b647f3b38519bd909781f76cb388a22b04",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ChatIntentLintTest.java": {
+      "forge": "56f87623508a4ae319a90d5982201901eca7cf4a92fcb32797e142dfa97faa05",
+      "neoforge": "24906ee3d480753795a106a3103829c86b317d95fea300fbff666c9c9f708c18",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/CivicContentContractTest.java": {
+      "forge": "1fdd0eb9b96552dc1ddd71ba99b93379318968048aa8f499e944b508603a87e1",
+      "neoforge": "4fb343947cde44d859a2e7f9b3b227be30df22bcd3e5ec53b3bdf4c77f45c62e",
+      "reason": "1.7.3: new test. Resolves repository paths through TestPaths.of rather than Path.of, which NeoForgePortLintTest requires. MCA: Kingdoms rename (2026-10-01): the same edit on both loaders; the adaptation is unchanged."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ContentCoverageReportTest.java": {
+      "forge": "3cb3bca6545f63aacd093424253cdd48843b23c962157e671ba2b49adb59ec39",
+      "neoforge": "2aaae815d93adaab035584de35b776981bb22656a04f4e51f25c0ecd1ddcb514",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ContentFixture.java": {
+      "forge": "3d2ccdef614b808e4b9f0c60b35f422dab1adc56dbf219e1f33228484dfbe19f",
+      "neoforge": "2f604e12d1e45fb421eced264c4029db1e30c9dd00d11d8f643b7817f2cd35b8",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ContentLintTest.java": {
+      "forge": "589f71523ca23186235b02f95a3d8975200eedff97a7a84c479e3859ae043527",
+      "neoforge": "443fc2326797fed3e00e84643dcef8fe96a386d3b8041b28651407dbe1011f9f",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations. 1.8.3 lint hunks mirrored verbatim."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ConversationGraphLintTest.java": {
+      "forge": "43f7e378cc353adbb71248ed1e7362fe91959c0a36889dad5bf6b4158ab7b3b5",
+      "neoforge": "193bed838051cd6849720f130c768dbcd256dcbe19d3663535ba4c8c1053fc7d",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ConversationTraceGenerationTest.java": {
+      "forge": "5c286444d9e4d13b94d98ad4574e641d9b3206b30be0a37e9cad2e7aec32af3b",
+      "neoforge": "5926bbb3d1d2b55ff51737a4de64465f55e226375cd24fd7606d5b398310582a",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/DedicatedServerSafetyTest.java": {
+      "forge": "cb43cf4faf0df2060c3e325e1eb9f520ebcedbfb233bbf690aaaf19156cafe81",
+      "neoforge": "52306f381399e18633bf7e2335b8b215369d6d96ec834259eca72e9f23b52245",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/FamilyPerspectiveTest.java": {
+      "forge": "e20c5188fe9057c7b9ccd606e4924bac234c64dd2977f2090e429fcb0d31d180",
+      "neoforge": "ac31deca8633b80bedcab38914bfe21fcd2af786d6563003ff09d6ce78308332",
+      "reason": "NeoForge test bootstrap: ModDevGradle's unitTest runs from build/minecraft-junit, so the report path resolves through support.TestPaths. 1.8.0 feedback remediation."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/FeatureOffLintTest.java": {
+      "forge": "fc1e5e5a57cd39c459581f4155acea00dcaf33d41572161653a3bda3bdbf29d9",
+      "neoforge": "b74c7bdf87de441313563ea3e3571fefc57057c4d0e8deb41ab4863947a93815",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/GreetingVoiceLintTest.java": {
+      "forge": "3944e2ac2336b1b64f2305653a8df1eadb8b39f9985533848a7b2fbeaff4ab75",
+      "neoforge": "10eb5a0316988ea7ccad9792c972708b73b2ae2e149f80fd71d99399ac9ee937",
+      "reason": "ModDevGradle runs tests from build/minecraft-junit, so repository paths resolve through TestPaths."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/LivingHistoriesReportTest.java": {
+      "forge": "365e60495ae93fd482404085da53e34f29a65941cf473bf3bb688451d0b2887e",
+      "neoforge": "a1c0d717ade96e20e9695627360aa14d5f47fe29432834e0fe71ed605e8a4fd4",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/LocaleParityTest.java": {
+      "forge": "2ea7c9e952bc27762b3d853cd461f07dcb73f1e88a6b5caad3e40ada427b4d3c",
+      "neoforge": "1cbf0d40c67fa3aaf4b216f20edca3779d5ecd0a754b1a75dfd8101206506df8",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/MinimalSkinIsTextureFreeLintTest.java": {
+      "forge": "3de4a92521321895a030a70b03fb460f69084ce685382fb6b5dede96c9a5a6a8",
+      "neoforge": "883c2e3e30dab2c08ec8b5668bded396d173b011716a7118f8352e315eacec92",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/MixinsJsonLintTest.java": {
+      "forge": "8d84a5e813c592d842b254972dc6d86cf147b2db120bc4adc51fb2dd16e2e952",
+      "neoforge": "e5c2ef8d3d00ea9d0e497472b52c09ac20029787aa3338db998cad28f54be106",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/NarrativeInventoryReportTest.java": {
+      "forge": "8bddaef17a14dfde6f41d9b95f06e52fc2d0909b334d3d6f957ec777dcd84ef2",
+      "neoforge": "b0b5e65a20b82801d9aa93a4f51264d4d7ac329d79fa39135c65ea339d98f449",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/NativeConstraintTokens.java": {
+      "forge": "1bbc9f44186267faedde9ef9a9a350ececcd2a990e2073cb568d0c4c23593553",
+      "neoforge": "4208ae078a838cea51370200264a10ddfca5e2d42433e35588de2f744b71fb6e",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/NeoForgePortLintTest.java": {
+      "forge": null,
+      "neoforge": "dc910addc84548df554dbed7d08f7baa66475fc4827ce222270d3a7d9927f40d",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/NoBareSayLintTest.java": {
+      "forge": "cb2cda0e7e7ed426a4e5c8a95a4a92fea0f0b634ea50d9632e1b82a43d86517c",
+      "neoforge": "a0a2398bcb5003b1d1813be92e35b1557dec04b455f028bb4de2931e3698bc52",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/NoProfessionOverlayLintTest.java": {
+      "forge": "4233aaa05ce380fa78f05bc9db8d29378019012262dacda59215de2e8f67645a",
+      "neoforge": "198f4006e41770201e57e24d3cd8104c9d7e8d6468d337fb376405ce8da8e9ae",
+      "reason": "NeoForge test bootstrap: repository paths resolve through support.TestPaths. 1.8.0 feedback remediation."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/OptionalProfessionIsolationTest.java": {
+      "forge": "c4192f36ad3ed3bfd39bfbbea78e2ff9b561afc4938ef21282b5fb1317a70746",
+      "neoforge": "f9b5483da6b3198dc31d85ba91ddf11c63fb4489789313a06ce7f32688fef455",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations. MCA: Kingdoms rename (2026-10-01): the same edit on both loaders; the adaptation is unchanged."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/OverlayLintTest.java": {
+      "forge": "c5d5c1c9d96b4aa35ab71a354128169381dd4bb3c692be31ed73228e9391eb1b",
+      "neoforge": "9c3ae035213b8abe088d8b1f189ec88be826956cf6261bd81a21848fb630d037",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ProfessionCoverageTest.java": {
+      "forge": "5f16e7234a2c90eaad652efcf6680935baee8df165512492fa205a0528564e68",
+      "neoforge": "a864cbae22a3d4fe89315ef05a2f1240340a32fd977dcd292db61969fac5a48b",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/ReloadFixture.java": {
+      "forge": "e277547b83b4226ffcbd420653238999f8e1b365bb831e6795a2ad4a5001b708",
+      "neoforge": "6100a7e814a69782b8c7cd3dbcb8e5c9b1637b7addd968d16926beae73ff52eb",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/SavedDataContractTest.java": {
+      "forge": null,
+      "neoforge": "77b36f6de64a8c9ffa83cf7aea75a2ed2e083e81b493408c69cb34db46cd79f8",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/SceneCatalogLintTest.java": {
+      "forge": "8e7183de239abdd63a08d5c3308b5e8dbddc04725406ba7a22bb603582198837",
+      "neoforge": "0f8eab3b965e41c74654f4409824180bc11a64c569e5258811985b10ee9b2ef2",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/SignatureOverlayLintTest.java": {
+      "forge": "b430fdcf8d2f6802eda550756549cacb8f20f558d46b5ae2993e085e9e21f84d",
+      "neoforge": "4ac652ac1601707a54e101cb7742e6c916a777206ed6b7464548bde032b651f5",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/SocialSurfaceManifestTest.java": {
+      "forge": "05c1f238b268d6c88274f716dc15a93f404e0b22ee542d594e1d576464ad522b",
+      "neoforge": "ccd6687ff8be829a2ac0634d83ed0eda673cd76aa037345f444f3b28c57c9a9b",
+      "reason": "ModDevGradle runs tests from build/minecraft-junit, so repository paths resolve through TestPaths."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/SourceNarrativeLintTest.java": {
+      "forge": "8fac7dbe88e1e57df714029e2f5cc9c0a0aef2eb57bf15648f0c32c89e3e488e",
+      "neoforge": "c09435b8ad7a70a63103dc7cba1450e3855136c41330748146f94626ac05a649",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/StrangerSafeSurfaceLintTest.java": {
+      "forge": "be5fbd3f1d0d2295220b056af6cf337d610e4baddb9fcc3872b6b17c0f169f65",
+      "neoforge": "82a33bced9f476b5a19f1a74b955d941f4ba4126909c13615b67a3bee6b9b005",
+      "reason": "ModDevGradle runs tests from build/minecraft-junit, so repository paths resolve through TestPaths."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/TopicDepthTest.java": {
+      "forge": "c9c815b2f95b445f509b98bd9c0d6e903b245b207efccc4a584e0f232d877816",
+      "neoforge": "15e140ccf76299a57a152df3fb61b8c3ee094fc3239ef84a2ce3daf9ba46fad3",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/TopicPathSimulationTest.java": {
+      "forge": "69dab8d1a237dc4c90abc66b7b8c46c524f3d5d4f2edf0d2b41fbd85ad56c339",
+      "neoforge": "e975061092ea7270c6abb832db1ede87b8b2c8db8436f1f6ee1a6dd48524627d",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/TownsteadContentContractTest.java": {
+      "forge": "ef885f6709183a7a386b849a7bf2dbf8709269dd3af50ebf8039fe582a2f3989",
+      "neoforge": "821bf7c3f831361f7ae1daeb51818de427c4af8854cb7cdfaa01cc7aba4de3f7",
+      "reason": "ModDevGradle runs tests from build/minecraft-junit, so repository paths resolve through TestPaths."
+    },
+    "src/test/java/dev/otectus/mcaconversations/content/VerbalTicLintTest.java": {
+      "forge": "9e91bd5d3599e55f15c3afb716d4baced4c1a2a1fb9c4ae78ef5e985dac66d52",
+      "neoforge": "39d3e412e61539ef87c09584543db591e353996ea5869afd9173b0d8f3b98497",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/context/CivicContextSourceTest.java": {
+      "forge": "8a06b04bfdcfedd9f1a3cf04b5c90cbb0168d7ce5a98365f7d61e37709aa0c5e",
+      "neoforge": "d520239e06ce2aceadfe1c200f3cfc76ce3f07419559a36c34b846c2c3b91be7",
+      "reason": "1.7.3: new test. ResourceLocation.fromNamespaceAndPath in place of the two-argument constructor, which 1.21.1 removed. MCA: Kingdoms rename (2026-10-01): the fixture namespace is mcakingdoms; the adaptation is unchanged."
+    },
+    "src/test/java/dev/otectus/mcaconversations/context/ContextKeyOwnershipTest.java": {
+      "forge": "4f82e37de1d584b431703b0aed952a33b8b24a97e6468c33dd5c9e39c790ea7f",
+      "neoforge": "52f4404696d848370aca24d92c9ec672ee26f47bb36dbe3335719a5d1c2c41d7",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/conversation/ConversationSessionTest.java": {
+      "forge": "80e55b9da33a22978c38befe39962de93aa2913981bc0d5d738e4bcec3fcf15b",
+      "neoforge": "a29a8b1650b526736362a5b2b7d93b6a74d334959e0936b7171ddfe88bb47a37",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations. 1.7.1: the same shared edit applied in a file that already diverges on this platform."
+    },
+    "src/test/java/dev/otectus/mcaconversations/conversation/FamilyChatRoutingTest.java": {
+      "forge": "d9df9591215f5469904e4ad17b7ea1ce131b0aa71ec78f0dc77f97ef3d1cad2f",
+      "neoforge": "acbddfac0dcefba21e2afc4078ed59383f71352e6c898ab21904da3ca2bbc693",
+      "reason": "NeoForge test bootstrap: repository paths resolve through support.TestPaths. 1.8.0 feedback remediation."
+    },
+    "src/test/java/dev/otectus/mcaconversations/conversation/ReactionSemanticTest.java": {
+      "forge": "38cf516811e5d6448159192c4c61d10fa6457b4e5a1384ddbefe0dad64dc69f0",
+      "neoforge": "fa99c2e0a27534bb99177adf0fa13763246caf0ddac7e1f1d409a4bea522b2cb",
+      "reason": "ModDevGradle runs tests from build/minecraft-junit, so repository paths resolve through TestPaths."
+    },
+    "src/test/java/dev/otectus/mcaconversations/conversation/TopicAgeGateTest.java": {
+      "forge": "2d969e19c2a65c064f8d6c61e73b99dbd4fd6113edfaa1d1f3e9067fe2cbe5c4",
+      "neoforge": "45fb884b33cda5fccbc374747196305f105a3eadf5add1e7b130ed9e32ebce16",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/conversation/UtteranceTagTest.java": {
+      "forge": "87c43c2705dc41e7ece2079fad18b5381ca8002a9fa3dfe432db494bbf3f5848",
+      "neoforge": "63ebc81c843c1b0511fe7106dc6a6b13e5e5e55c907ef5eebf8f83e35a36edba",
+      "reason": "Minecraft 1.21.1 Component.Serializer takes a HolderLookup.Provider (RegistryAccess.EMPTY). 1.8.0 feedback remediation."
+    },
+    "src/test/java/dev/otectus/mcaconversations/expression/BundledExpressionContentTest.java": {
+      "forge": "d7c92de1297ebf0a1293dbc958384c19ac2715700789eb71398f877a4f31212d",
+      "neoforge": "456ec51690c669a063c7a8cdd8b3ec868a35fa3afa52a003c5d867ebce19b661",
+      "reason": "Repository path through support.TestPaths; ResourceLocation.fromNamespaceAndPath."
+    },
+    "src/test/java/dev/otectus/mcaconversations/expression/PlayerEmoteRuleTest.java": {
+      "forge": "5ff7cdcbb86f7a7c774f3a50bb2112fe99df6c715361dc95952d0c17d02433b0",
+      "neoforge": "85a23c566e80006751125ffded78204cc5c7017628bf0b838e9bfc5223126a7c",
+      "reason": "Repository path through support.TestPaths."
+    },
+    "src/test/java/dev/otectus/mcaconversations/expression/SamplePackTest.java": {
+      "forge": "8d2ae2f994db485598e4f1357ace2ec1d1f0868db68eea2d1a27e88074094c1c",
+      "neoforge": "a49f3ad2bebf155f7e3b72fde6303aa4ab0e968590d5dfcedbe6ed48bfd845ff",
+      "reason": "Sample 11 read from its datapack/ half (1.21.1 split pack layout), through support.TestPaths."
+    },
+    "src/test/java/dev/otectus/mcaconversations/gift/AttachmentNbtRoundTripTest.java": {
+      "forge": null,
+      "neoforge": "e9490d524b352fb188af234e9f00e97233746f1e61a6b40e0b5d5e0f3c76e513",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/gift/ForgeCapsFixtures.java": {
+      "forge": null,
+      "neoforge": "a8aae562bf2f8ea826ab0b5524279586c21bddcc5b6aaf2db9044806e74656cc",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/gift/ForgeCapsMigrationTest.java": {
+      "forge": null,
+      "neoforge": "9f0c38d126905c80beb3b41de12dcb7aef1a5779e2ccf6117703585e8362f1ee",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/gossip/GossipNbtRoundTripTest.java": {
+      "forge": "e78b0472dc59d2f2ca2c936ecb40cf620f1bfa84d44cb09960062123f0fccc21",
+      "neoforge": "0ba3f63a269afb2e9d2de02b7d6551eb881f5ca582b04379996eb0a8d3b54bba",
+      "reason": "1.21.1 SavedData.save takes (CompoundTag, HolderLookup.Provider)."
+    },
+    "src/test/java/dev/otectus/mcaconversations/history/CommitmentObserverTest.java": {
+      "forge": "4ad23877531e7aa1a2d45730d4fd3bc8c18909e2a9d96a1b1158d38bafc2c59b",
+      "neoforge": "fa820068521d7f23dfb78fb4fc280cb07ba9408afdf14c87c17244793fa3366e",
+      "reason": "1.21.1 ResourceLocation.fromNamespaceAndPath replaces new ResourceLocation(ns, path)."
+    },
+    "src/test/java/dev/otectus/mcaconversations/hub/DynamicHubTest.java": {
+      "forge": "4fd9bc9795500efd7f5568188ff2b7e6c3c0c59fb9a8be6eaf6e6b6623ea354b",
+      "neoforge": "d97e3d15eecf3e78536994caf117e87d7cb3a85400b32785218f3c9de8464c15",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/identity/VillagerIdentityGeneratorTest.java": {
+      "forge": "833116842d895dbe2514251d129594602691a2615ada1693e5713467242e40df",
+      "neoforge": "8fb64f0b2f73980f1ffaeab6294e39b19a1968ff9e31d7850388b2ffe55da60b",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/interiority/InteriorityTest.java": {
+      "forge": "b282f1ef23b3ce08866ad7d564ea49b9785a2dfcfb7adc8c1bb6653301cb89f9",
+      "neoforge": "949440b26ffca81d454119a24f0497d19166a93b16b7a271ec8c3bb2097b7f2c",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/ChoiceClearCodecTest.java": {
+      "forge": "a42e1306df53327a13e57266759f87a211a6b6bb1251e3db137adc1e8e48f5eb",
+      "neoforge": "7c2316e14c7d03cb75d023294b37199015d48bad574bac053a3d7632ab1f583b",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations. 1.7.1 slice 3: round-trips through STREAM_CODEC with encode(buffer, message)."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/ChoiceClearPayloadTest.java": {
+      "forge": null,
+      "neoforge": "b8ab368dcc0a4c688f7f84e7c322e7117523d4722ec552fdc9bf3e47f3da598c",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations. 1.7.1 slice 3: port-only byte-order pin, updated for the two-byte conversation-handle prefix."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/ChoiceOfferCodecTest.java": {
+      "forge": "c873eab5915006151f03ee0f23a9fa85044aa6ef142bab04d13270c5a3038b8d",
+      "neoforge": "cfea78c64172ffcc548f144dd571e4fdeed9b8dceef2b1d6d7328687165cee35",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations. 1.7.1 slice 3: round-trips through STREAM_CODEC with encode(buffer, message). 1.8.0 feedback remediation: the utterance round trips use STREAM_CODEC too."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/ChoiceOfferPayloadTest.java": {
+      "forge": null,
+      "neoforge": "ad5f78462fb9561148826368d476615ba76df01d27b19a67c8f94abea9b3706b",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations. 1.7.1 slice 3: port-only byte-order pin, updated for the two-byte conversation-handle prefix. 1.8.0 feedback remediation: the byte-order pin gains the protocol 5 utterance byte."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/ChoiceReturnCodecTest.java": {
+      "forge": "2fd5221da77cec9e26ee489b85703162ca7630978defaffca9ca02bfe20aa71d",
+      "neoforge": "212a25c883447e4b219878c1b944478a0c819383b4086edb35a228958addd264",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations. 1.7.1 slice 3: round-trips through STREAM_CODEC with encode(buffer, message)."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/ChoiceSelectCodecTest.java": {
+      "forge": "0f6a037e720293476db82a83a49b69c8719cc931f0e4092fee33f7b53642a806",
+      "neoforge": "64839ba45526e7143b884e8a7f5cd24e120934a5fec9ed1591c7b9d4af4120ab",
+      "reason": "1.7.1 slice 3: round-trips through STREAM_CODEC with encode(buffer, message)."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/ChoiceSelectPayloadTest.java": {
+      "forge": null,
+      "neoforge": "451c129cca151554fa6e04abbf268dd3603507cf1ff43151bee5921e8a45ad4e",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations. 1.7.1 slice 3: port-only byte-order pin, updated for the two-byte conversation-handle prefix."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/ConversationLifecycleCodecTest.java": {
+      "forge": "5b092044476c3c04ac38baebbaf7209637964b22f2dead2d3776760c30431cfa",
+      "neoforge": "57aeb6acf81d5ccdff65d7c2a2f8283cd8a1d3ea0537163d0530bc32c9f8c738",
+      "reason": "1.7.1 slice 3: round-trips the typed payloads and pins their type ids."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/PresentationPacketCodecTest.java": {
+      "forge": "5ec2102e48cbcf248318aa571b74b714c0c7904211af6f4b5ca439020dc3d563",
+      "neoforge": "24fb3d39fd9a495f165ace7b9a8410782319279924fd8dd612cc7ff62208d025",
+      "reason": "Payload encoders take (buffer, message) on NeoForge."
+    },
+    "src/test/java/dev/otectus/mcaconversations/network/TypingStatusPayloadTest.java": {
+      "forge": null,
+      "neoforge": "1e2c82ac2f9c1326e4ef759592116db26527df795bcbe9485a976ab2f133eb32",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/personality/PersonalitiesTest.java": {
+      "forge": "8e80253a4c1221544cfe974438bf0d7c0fe44db3f46cdb0c75e61d17d98a5289",
+      "neoforge": "230b66e9760d337797de02b5572fc815112c17bea8977e04a4292ccdbeb6c266",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/scene/SceneEpisodesTest.java": {
+      "forge": "41ae68d5207981875edeca5ab9e360289ef002b03e8aefd8020c1e166d6169ec",
+      "neoforge": "41c54f511942e0078d1b80b83ca45ac2469fc0b0b0a94362438604a7845ea3d3",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/season/TownsteadHolidaysTest.java": {
+      "forge": "ef0853d3ac58e83eca142251b7e827b3f35a52dc8c1f4691cac598a58e32d4c7",
+      "neoforge": "1d4f0ed3213f5ad613fea6a0023ecd1e587ee424cdf2de43fef7d86bcafe06e0",
+      "reason": "ModDevGradle runs tests from build/minecraft-junit, so repository paths resolve through TestPaths."
+    },
+    "src/test/java/dev/otectus/mcaconversations/support/MixinClassLoader.java": {
+      "forge": null,
+      "neoforge": "51500014b3f58bd3effa274e74abde41a34bf7cea5564ba87e0966dbee7cdbd0",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/support/TestPaths.java": {
+      "forge": "d3faa865c0a2dc1e0d5a075d38e794635d30569c544513e2aa894397d3607fd9",
+      "neoforge": "87059835a650733146a76fa8670d7836db6ce229f5e4612ae4c981b6b6e8b809",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/template/TemplateEngineTest.java": {
+      "forge": "a0a2c8faa86c638afe433f974611116da78ac54ebd8d63182584672c2f123a86",
+      "neoforge": "181ba9e401d2d07a95fe8657878fa82af1e9e649dcafdf942984c73e44f85853",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    },
+    "src/test/java/dev/otectus/mcaconversations/village/VillageCultureTest.java": {
+      "forge": "664801054a9b912c9a6b07a89b4067d6d2c7befdd899e6de5302bf5c2bcd022a",
+      "neoforge": "83d751901522cab2e1fd765480eb4b4263a606c32280fe8f93b090919ab6ad9f",
+      "reason": "NeoForge test bootstrap, repository paths, payload codecs, registry APIs or MCA artifact expectations."
+    }
+  },
+  "protocol": "6",
+  "release": "1.8.6"
+}

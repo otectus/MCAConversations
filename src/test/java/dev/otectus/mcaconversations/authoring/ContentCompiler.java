@@ -94,6 +94,7 @@ public final class ContentCompiler {
     private final Map<String, java.util.Optional<JsonObject>> topicKingdomGates = new TreeMap<>();
     /** Topics whose starters require the actual speaker to resolve as a civic contact. */
     private final Map<String, Boolean> topicCivicContacts = new TreeMap<>();
+    private final Map<String, Boolean> topicRealmContacts = new TreeMap<>();
 
     /** Records that a topic's funnel is generated, so its lang keys are cleaned rather than orphaned. */
     void ownFunnelTopic(String topic) {
@@ -106,6 +107,10 @@ public final class ContentCompiler {
                 : java.util.Optional.of(
                         dev.otectus.mcaconversations.conversation.KingdomGateSpec.fromJson(gate).toJson());
         topicKingdomGates.put(topic, parsed);
+    }
+
+    void ownTopicRealmContact(String topic, boolean required) {
+        topicRealmContacts.put(topic, required);
     }
 
     void ownTopicCivicContact(String topic, boolean required) {
@@ -143,7 +148,11 @@ public final class ContentCompiler {
         this.contentRoot = contentRoot;
         this.resourceRoot = resourceRoot;
         this.fixtureRoot = fixtureRoot;
+        this.expressions = new ExpressionPackCompiler(contentRoot);
     }
+
+    /** 1.8.3: villager gesture clips, their server descriptors and the client manifest (src/content/expressions). */
+    private final ExpressionPackCompiler expressions;
 
     public static void main(String[] args) throws IOException {
         Path content = TestPaths.of(args.length > 0 ? args[0] : "src/content");
@@ -166,6 +175,7 @@ public final class ContentCompiler {
         for (Path file : sourceFiles("topics")) {
             new TopicPackCompiler(this, read(file), file).compile();
         }
+        expressions.compile();
     }
 
     List<Path> sourceFiles(String subdirectory) {
@@ -353,7 +363,7 @@ public final class ContentCompiler {
                 + count(repliesByOwner) + " replies, " + dialogues.size() + " pages, "
                 + episodes.size() + " episodes, " + threads.size() + " threads, "
                 + commitments.size() + " promises, " + count(intentsByOwner) + " intents, "
-                + langEn.size() + " lang keys per locale";
+                + langEn.size() + " lang keys per locale, " + expressions.profileCount() + " expression profiles";
     }
 
     private static int count(Map<String, Map<String, JsonObject>> byOwner) {
@@ -553,6 +563,7 @@ public final class ContentCompiler {
                 withoutPrefix(langPt, "dialogue."), List.of("mcaconversations.slot."));
         spliceEntryRoutes(data.resolve("dialogues"));
         writeMatcherFixtures(fixtureRoot.resolve("generated_matcher_fixtures.tsv"));
+        expressions.write(resourceRoot);
     }
 
     /**
@@ -566,7 +577,7 @@ public final class ContentCompiler {
 
     /** Mirrors all top-level provider gates from authored topic sources into the runtime catalog. */
     void syncTopicGates(Path catalogFile) throws IOException {
-        if (topicKingdomGates.isEmpty() && topicCivicContacts.isEmpty() && topicTownstead.isEmpty()
+        if (topicKingdomGates.isEmpty() && topicCivicContacts.isEmpty() && topicRealmContacts.isEmpty() && topicTownstead.isEmpty()
                 && topicRepeatable.isEmpty() || !Files.exists(catalogFile)) return;
         JsonObject root = JsonParser.parseString(Files.readString(catalogFile)).getAsJsonObject();
         JsonObject topics = root.getAsJsonObject("topics");
@@ -597,6 +608,19 @@ public final class ContentCompiler {
             if (before == authored.getValue() && (authored.getValue() || !row.has("civic_contact"))) continue;
             if (authored.getValue()) row.addProperty("civic_contact", true);
             else row.remove("civic_contact");
+            changed = true;
+        }
+        for (Map.Entry<String, Boolean> authored : topicRealmContacts.entrySet()) {
+            JsonObject row = topics.has(authored.getKey()) && topics.get(authored.getKey()).isJsonObject()
+                    ? topics.getAsJsonObject(authored.getKey()) : null;
+            if (row == null) {
+                throw new IllegalStateException("authored topic '" + authored.getKey()
+                        + "' has no runtime catalog row");
+            }
+            boolean before = row.has("realm_contact") && row.get("realm_contact").getAsBoolean();
+            if (before == authored.getValue() && (authored.getValue() || !row.has("realm_contact"))) continue;
+            if (authored.getValue()) row.addProperty("realm_contact", true);
+            else row.remove("realm_contact");
             changed = true;
         }
         for (Map.Entry<String, Boolean> authored : topicTownstead.entrySet()) {
@@ -862,6 +886,24 @@ public final class ContentCompiler {
     // ---------------------------------------------------------------------------------------------
     // Shared helpers used by the per-kind compilers
     // ---------------------------------------------------------------------------------------------
+
+    /**
+     * 1.8.3: copies an authored reaction's explicit {@code expression} onto its beat — a semantic key or a
+     * namespaced profile id, checked here so a typo fails the build instead of silently playing nothing.
+     */
+    static void expression(JsonObject beat, JsonObject reaction, String where) {
+        if (reaction == null || !reaction.has("expression")) {
+            return;
+        }
+        String value = reaction.get("expression").getAsString().trim();
+        boolean profile = value.contains(":");
+        if (profile ? !dev.otectus.mcaconversations.expression.ExpressionJson.isId(value)
+                : dev.otectus.mcaconversations.conversation.ReactionSemantic.byKey(value).isEmpty()) {
+            throw new IllegalStateException(where + ": expression '" + value
+                    + "' is neither a profile id nor a known semantic");
+        }
+        beat.addProperty("expression", value);
+    }
 
     static String require(JsonObject json, String field, String where) {
         if (json == null || !json.has(field) || !json.get(field).isJsonPrimitive()) {
