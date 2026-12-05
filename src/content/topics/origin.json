@@ -10,14 +10,14 @@
   "return_question": "conversations.cat.personal",
   "leave_lines": {
     "en": [
-      "That is the whole of the map, near enough.",
-      "It was a long time ago now.",
-      "Anyway. Here is where I ended up."
+      "That's most of the road behind me, anyway.",
+      "Feels like another life now, honestly.",
+      "Long way round just to end up right here."
     ],
     "pt": [
-      "É o mapa inteiro, quase.",
-      "Já faz muito tempo agora.",
-      "Enfim. Foi aqui que eu vim parar."
+      "É quase o caminho todo até aqui, no fim das contas.",
+      "Parece outra vida já, pra falar a verdade.",
+      "Dei uma volta danada pra acabar bem aqui."
     ]
   },
   "ages": [
@@ -25,30 +25,30 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Thank you for telling me.",
-    "pt": "Obrigado por contar."
+    "en": "Thanks for telling me all that.",
+    "pt": "Obrigado por me contar isso."
   },
   "followup": {
     "prompt": {
-      "en": "Further back?",
-      "pt": "Mais para trás?"
+      "en": "Before you got here?",
+      "pt": "Antes de vir pra cá?"
     },
     "leave": {
-      "en": "That is far enough back for one day.",
-      "pt": "É longe o bastante por hoje."
+      "en": "That's enough digging up old roads for today.",
+      "pt": "Já revirei estrada antiga demais por hoje."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Where someone grew up can matter without explaining everything about them.",
-        "I think origins are a starting point. People get to change after that.",
-        "A person's beginnings can matter without deciding the rest of their life."
+        "I didn't grow up around here, though you probably guessed from how I talk.",
+        "Where you start out sticks to your boots longer than you expect.",
+        "People always ask where I'm from like it explains half of what I do."
       ],
       "pt": [
-        "Onde alguém cresceu pode importar sem explicar tudo sobre a pessoa.",
-        "Acho que a origem é um ponto de partida. As pessoas podem mudar depois.",
-        "O começo da vida pode importar sem decidir todo o resto."
+        "Eu não cresci por aqui, mas você já deve ter notado pelo meu jeito de falar.",
+        "O lugar de onde a gente sai fica grudado na bota mais tempo do que parece.",
+        "Sempre perguntam de onde eu vim, como se isso explicasse metade do que eu faço."
       ]
     },
     "open": {
@@ -63,19 +63,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Where you came from.",
-        "pt": "De onde você veio."
+        "en": "Where you grew up.",
+        "pt": "Onde você cresceu."
       },
       "lines": {
         "en": [
-          "Where someone grew up can matter without explaining everything about them.",
-          "I think origins are a starting point. People get to change after that.",
-          "A person's beginnings can matter without deciding the rest of their life."
+          "Funny how you leave a town years ago and still reach for the wrong shelf in the kitchen.",
+          "I grew up a long walk from here, somewhere much noisier and half as green.",
+          "You don't realize how much of your old home came with you until someone asks."
         ],
         "pt": [
-          "Onde alguém cresceu pode importar sem explicar tudo sobre a pessoa.",
-          "Acho que a origem é um ponto de partida. As pessoas podem mudar depois.",
-          "O começo da vida pode importar sem decidir todo o resto."
+          "Engraçado como a gente sai de um lugar faz anos e ainda procura a prateleira errada na cozinha.",
+          "Cresci bem longe daqui, num canto bem mais barulhento e com metade do verde.",
+          "A gente nem percebe o quanto trouxe da antiga casa até alguém perguntar."
         ]
       },
       "replies": [
@@ -88,8 +88,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What can someone carry from an old home?",
-            "pt": "O que alguém pode levar de uma antiga casa?"
+            "en": "What made you pack up and leave?",
+            "pt": "O que fez você arrumar as coisas e sair?"
           },
           "phrases": [
             "what can someone carry from an old home"
@@ -98,7 +98,8 @@
             "someone",
             "carry",
             "old",
-            "home"
+            "home",
+            "leave"
           ],
           "disposition": {
             "familiarity": 2
@@ -111,14 +112,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "Habits, words, a favourite recipe. Things that don't take much room in a bag.",
-                "Sometimes a small keepsake. Its meaning might be larger than its size.",
-                "A familiar habit or a little object can carry a surprising amount of meaning."
+                "No grand story behind it. Work dried up there, so I packed what fit and headed out.",
+                "Just needed a change of air, mostly. Left the furniture behind, kept the accent and a stubborn habit of waking early.",
+                "A mix of bad luck and wanting more room to breathe. Still catch myself humming songs from back there."
               ],
               "pt": [
-                "Costumes, palavras, uma receita favorita. Coisas que não ocupam muito espaço numa bolsa.",
-                "Às vezes, uma lembrancinha. O significado pode ser maior que o tamanho.",
-                "Um costume familiar ou um objeto pequeno pode carregar bastante significado."
+                "Nenhuma grande história. O trabalho minguou por lá, então juntei o que cabia e peguei estrada.",
+                "Precisava mudar de ares, basicamente. Deixei os móveis pra trás, mas trouxe o sotaque e a mania de acordar cedo.",
+                "Mistura de azar com vontade de ter mais espaço pra respirar. Ainda me pego cantarolando coisas de lá."
               ]
             },
             "epistemic": "inferred"
@@ -133,8 +134,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "A familiar thing can make a new place easier.",
-            "pt": "Uma coisa familiar pode facilitar a vida num lugar novo."
+            "en": "That sounds like a long road to walk.",
+            "pt": "Parece uma estrada e tanto pra percorrer."
           },
           "phrases": [
             "a familiar thing can make a new place easier"
@@ -145,7 +146,8 @@
             "make",
             "new",
             "place",
-            "easier"
+            "easier",
+            "sounds"
           ],
           "disposition": {
             "warmth": 2
@@ -157,14 +159,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I think so. Even a familiar word or a small object can help.",
-                "Yes. A little piece of familiarity needn't stop someone settling elsewhere.",
-                "Yes. Familiar words and small keepsakes can make good travelling companions."
+                "It was, some days. Still glad I didn't leave everything behind at the gate.",
+                "Felt longer in the rain, believe me. Having a few familiar scraps in my bag helped.",
+                "Sure felt like it at the time. Funny what keeps you company when the road gets dull."
               ],
               "pt": [
-                "Também acho. Até uma palavra conhecida ou um objeto pequeno pode ajudar.",
-                "Sim. Um pouco do que é familiar não precisa impedir alguém de se estabelecer em outro lugar.",
-                "Sim. Palavras conhecidas e pequenas lembranças podem ser boas companheiras de viagem."
+                "Em alguns dias foi mesmo. Ainda bem que não deixei tudo pra trás no portão.",
+                "Na chuva parecia mais longa ainda, pode acreditar. Ter uns pedaços conhecidos na mochila ajudou.",
+                "Pareceu bem mais longe na época. Engraçado o que faz companhia quando a estrada fica sem graça."
               ]
             },
             "epistemic": "inferred",
@@ -180,8 +182,8 @@
           "tone": "blunt",
           "outcome": "rebuffed",
           "label": {
-            "en": "Where people come from is irrelevant.",
-            "pt": "De onde as pessoas vêm é irrelevante."
+            "en": "Where you started doesn't matter much now.",
+            "pt": "De onde você veio pouco importa agora."
           },
           "phrases": [
             "where people come from is irrelevant"
@@ -209,14 +211,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "It may matter to them. Still, we can talk about something else.",
-                "I don't see it quite that way. We can leave it there.",
-                "It might matter more to someone else. We needn't argue about it."
+                "Easy to say when it isn't your past. Whatever, let's drop it.",
+                "Maybe not to you. Fine, we can talk about something else.",
+                "Speak for yourself. Anyway, no point dragging it out."
               ],
               "pt": [
-                "Pode importar para elas. Mas podemos conversar sobre outra coisa.",
-                "Não vejo bem assim. Podemos deixar por aí.",
-                "Pode importar mais para outra pessoa. Não precisamos discutir isso."
+                "Fácil falar quando o passado não é seu. Enfim, deixa quieto.",
+                "Pra você, talvez não. Tudo bem, falamos de outra coisa.",
+                "Fale por você. De qualquer forma, não vou ficar rendendo assunto."
               ]
             },
             "epistemic": "inferred",
@@ -239,19 +241,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "What you brought with you.",
-        "pt": "O que você trouxe com você."
+        "en": "What came with you.",
+        "pt": "O que veio junto."
       },
       "lines": {
         "en": [
-          "I brought one object and one habit, and the habit has outlasted the object by twenty years.",
-          "Everything I own from there fits in one hand, and I check that it is still there more often than I admit.",
-          "The only thing that really came with me was the way I say certain words, and children here still copy it."
+          "I still carry an old brass button in my coat pocket. Stupid thing doesn't even match my clothes.",
+          "Brought a chipped wooden spoon wrapped in a rag, and it's still the first thing I grab when I cook.",
+          "Only kept one small carved charm from back then. I check my pocket for it without even thinking."
         ],
         "pt": [
-          "Trouxe um objeto e um hábito, e o hábito sobreviveu ao objeto por vinte anos.",
-          "Tudo o que eu tenho de lá cabe numa mão, e eu confiro se ainda está lá mais vezes do que admito.",
-          "A única coisa que veio comigo de verdade foi o jeito de eu dizer certas palavras, e as crianças daqui ainda imitam."
+          "Ainda carrego um botão velho de latão no bolso do casaco. Nem combina com a roupa, mas não largo.",
+          "Trouxe uma colher de pau lascada enrolada num pano, e ainda é a primeira coisa que pego na cozinha.",
+          "Só guardei um pingente entalhado daquela época. Vivo conferindo o bolso sem nem pensar."
         ]
       },
       "replies": [
@@ -264,15 +266,16 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "How would you choose what to keep?",
-            "pt": "Como você escolheria o que guardar?"
+            "en": "Can I take a look at it?",
+            "pt": "Posso dar uma olhada nisso?"
           },
           "phrases": [
             "how would you choose what to keep"
           ],
           "requires_any": [
             "choose",
-            "keep"
+            "keep",
+            "take"
           ],
           "disposition": {
             "familiarity": 3,
@@ -292,14 +295,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "By what matters to the person keeping it. I wouldn't judge only by usefulness.",
-                "I'd ask whether it brings comfort or just a duty to hang on. Either answer deserves thought.",
-                "I'd leave that choice with whoever has to carry it."
+                "Sure, here. Nothing fancy to look at, just worn smooth where my thumb sits.",
+                "Go ahead, hold it a second. Got that dent from getting dropped on stone years back.",
+                "Right here in my pocket. Looks plain enough, though I'd hate to lose it."
               ],
               "pt": [
-                "Pelo que importa para quem guarda. Eu não julgaria só pela utilidade.",
-                "Pensaria se traz conforto ou só obrigação de manter. As duas respostas merecem atenção.",
-                "Eu deixaria a escolha com quem vai carregar."
+                "Claro, pega aqui. Não tem nada demais, só ficou liso onde o meu polegar apoia.",
+                "Pode segurar um pouco. Esse amassado aí foi de uma queda na pedra faz anos.",
+                "Tá bem aqui no bolso. Parece simples, mas eu ficaria bem chateado se perdesse."
               ]
             },
             "epistemic": "inferred",
@@ -315,8 +318,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Small things can be worth keeping.",
-            "pt": "Coisas pequenas podem valer a pena guardar."
+            "en": "Good things are worth hanging onto.",
+            "pt": "Coisas boas merecem ser guardadas."
           },
           "phrases": [
             "small things can be worth keeping"
@@ -338,14 +341,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Yes. Their value doesn't have to be obvious to everyone.",
-                "I agree. A person shouldn't need a grand explanation for a small comfort.",
-                "I think so. Usefulness isn't the only kind of value."
+                "That's how I figure it. Takes up no space and keeps me steady.",
+                "Glad someone gets it. You don't need a whole trunk of stuff, just one thing that feels right.",
+                "Right? Might look like junk to anybody else, but it earns its keep."
               ],
               "pt": [
-                "Sim. O valor não precisa ser óbvio para todo mundo.",
-                "Concordo. Ninguém deveria precisar de uma grande explicação para um pequeno conforto.",
-                "Também acho. A utilidade não é o único tipo de valor."
+                "É o que eu penso. Não ocupa espaço nenhum e ainda me dá firmeza.",
+                "Bom saber que alguém entende. Não precisa de um baú inteiro, só de algo que faça sentido.",
+                "Pois é. Pode parecer tralha pros outros, mas pra mim cumpre bem o papel."
               ]
             },
             "epistemic": "inferred",
@@ -361,8 +364,8 @@
           "tone": "blunt",
           "outcome": "rebuffed",
           "label": {
-            "en": "Sentiment just weighs people down.",
-            "pt": "Sentimentalismo só pesa na vida das pessoas."
+            "en": "Old trinkets just clutter up your pockets.",
+            "pt": "Velharia só serve pra encher o bolso."
           },
           "phrases": [
             "sentiment just weighs people down"
@@ -371,7 +374,8 @@
             "sentiment",
             "weighs",
             "people",
-            "down"
+            "down",
+            "trinkets"
           ],
           "disposition": {
             "warmth": -2,
@@ -390,14 +394,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Sometimes it does. I'd still leave them the choice.",
-                "That seems a harsh rule to apply to everyone. Let's leave it there.",
-                "I wouldn't turn that into a rule for everyone. Let's move on."
+                "Good thing I'm the one carrying it, then.",
+                "Well, nobody asked you to carry it. Forget I mentioned it.",
+                "Not everything has to earn a coin to stay in a pocket. Never mind."
               ],
               "pt": [
-                "Às vezes pesa. Mesmo assim, eu deixaria a escolha com elas.",
-                "Parece uma regra dura para aplicar a todo mundo. Vamos deixar por aí.",
-                "Eu não transformaria isso em regra para todo mundo. Vamos mudar de assunto."
+                "Ainda bem que quem carrega sou eu, então.",
+                "Bom, ninguém pediu pra você carregar. Esquece que eu falei.",
+                "Nem tudo precisa dar lucro pra ficar num bolso. Deixa pra lá."
               ]
             },
             "epistemic": "inferred",
@@ -438,19 +442,19 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "This time of year.",
-        "pt": "Esta época do ano."
+        "en": "When this season hits.",
+        "pt": "Cheiro dessa época."
       },
       "lines": {
         "en": [
-          "This time of year makes me wonder how differently people remember the same season.",
-          "A season can mean a different thing depending on where you grew up, I suppose.",
-          "I wonder how much the season means depends on where a person began."
+          "Cold rain on dry dirt always catches me off guard. Smells just like autumn back home.",
+          "Whenever the wind turns like this, I half expect to hear the market bells from my old street.",
+          "Something about woodsmoke in damp air puts me right back on my grandfather's porch."
         ],
         "pt": [
-          "Esta época me faz pensar em como as pessoas lembram da mesma estação de jeitos diferentes.",
-          "Imagino que uma estação possa significar coisas diferentes dependendo de onde a pessoa cresceu.",
-          "Fico pensando no quanto o significado da estação depende de onde a pessoa começou."
+          "Chuva fria na terra seca sempre me pega desprevenido. Tem o cheiro exato do outono lá de casa.",
+          "Quando o vento vira desse jeito, quase espero ouvir o sino da feira da minha rua antiga.",
+          "Fumaça de lenha no ar úmido me joga direto na varanda do meu avô."
         ]
       },
       "replies": [
@@ -463,8 +467,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What would you ask about their old home?",
-            "pt": "O que você perguntaria sobre a antiga casa de alguém?"
+            "en": "What was it like back there?",
+            "pt": "Como era a vida por lá?"
           },
           "phrases": [
             "what would you ask about their old home"
@@ -473,7 +477,8 @@
             "ask",
             "their",
             "old",
-            "home"
+            "home",
+            "like"
           ],
           "disposition": {
             "familiarity": 2,
@@ -487,14 +492,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "What an ordinary day was like. The small things can tell you more than a grand story.",
-                "What they liked about it, if they feel like talking. I'd let them choose the memories.",
-                "What they choose to remember. I'd rather invite a story than demand one."
+                "Loud, mostly, in a good way. Doors stayed open till dark and somebody was always frying dough.",
+                "Smaller than here, cramped alleys and crooked roofs. Still, everybody knew your dog by name.",
+                "Busy from dawn straight through dusk. You couldn't walk two blocks without getting pulled into a chat."
               ],
               "pt": [
-                "Como era um dia comum. Os detalhes podem dizer mais que uma grande história.",
-                "Do que gostavam lá, se quisessem conversar. Deixaria a pessoa escolher as lembranças.",
-                "O que a pessoa escolhe lembrar. Prefiro convidar a contar uma história a exigir."
+                "Barulhento, mas de um jeito bom. As portas ficavam abertas até escurecer e sempre tinha alguém fritando massa.",
+                "Menor que aqui, vielas apertadas e telhados tortos. Mesmo assim, todo mundo sabia o nome do seu cachorro.",
+                "Movimentado do amanhecer até cair a noite. Não dava pra andar duas quadras sem parar pra conversar."
               ]
             },
             "epistemic": "inferred"
@@ -509,8 +514,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Some seasons carry more than weather.",
-            "pt": "Algumas estações carregam mais que clima."
+            "en": "Funny how a smell brings that back.",
+            "pt": "Engraçado como um cheiro traz tudo de volta."
           },
           "phrases": [
             "some seasons carry more than weather",
@@ -536,14 +541,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "They can. Though I'd rather let someone tell me what theirs means.",
-                "Yes. Food, habits, places. Weather is only one part of it.",
-                "Yes. A season can gather meaning beyond its weather."
+                "Yeah, sneaks right past you. Nice for a minute, though it leaves an ache after.",
+                "Hits harder than a picture ever could. Takes a second to shake off.",
+                "Sure does. Makes me miss the place a little, even the parts I couldn't stand."
               ],
               "pt": [
-                "Podem sim. Mas prefiro deixar a pessoa me contar o que significa para ela.",
-                "Sim. Comida, costumes, lugares. O clima é só uma parte.",
-                "Sim. Uma estação pode juntar significados além do clima."
+                "Pois é, pega a gente de jeito. É bom por um minuto, mas depois deixa um aperto.",
+                "Bate mais forte que qualquer retrato. Leva um tempinho pra passar.",
+                "Traz mesmo. Dá até saudade do lugar, até das partes que eu não aguentava."
               ]
             },
             "epistemic": "inferred",
@@ -581,19 +586,19 @@
       "cooldown_days": 6,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Whether here is home.",
-        "pt": "Se aqui é casa."
+        "en": "Calling this place home.",
+        "pt": "Chamar aqui de casa."
       },
       "lines": {
         "en": [
-          "What makes somewhere home? I think there's more than one possible answer.",
-          "A place can matter to you without being the only place that does.",
-          "I don't think home has to be a contest between places."
+          "Keep wondering if this place counts as home now, or if I'm just staying a long time.",
+          "Funny thing is I call this village home to strangers, then catch myself doubting it alone.",
+          "Been here long enough to know every loose cobblestone, yet part of me still feels like a guest."
         ],
         "pt": [
-          "O que faz um lugar ser lar? Acho que existe mais de uma resposta.",
-          "Um lugar pode importar para você sem ser o único.",
-          "Não acho que lar precise ser uma competição entre lugares."
+          "Fico pensando se aqui já conta como lar, ou se eu só tô passando um tempo longo demais.",
+          "O engraçado é que chamo essa vila de casa pros outros, mas sozinho ainda fico na dúvida.",
+          "Já tô aqui tempo suficiente pra conhecer cada pedra solta, e ainda assim tem hora que me sinto visita."
         ]
       },
       "replies": [
@@ -606,8 +611,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What answer makes sense to you?",
-            "pt": "Que resposta faz sentido para você?"
+            "en": "What would make it feel like home?",
+            "pt": "O que faria parecer sua casa?"
           },
           "phrases": [
             "what answer makes sense to you"
@@ -615,7 +620,8 @@
           "requires_any": [
             "answer",
             "makes",
-            "sense"
+            "sense",
+            "make"
           ],
           "disposition": {
             "familiarity": 3,
@@ -629,14 +635,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Somewhere you can take part in ordinary life. That seems a good beginning.",
-                "A place you care about, with people who leave room for you. That's my best answer.",
-                "Somewhere people make room for your ordinary self. That's a good answer to me."
+                "Not having to explain myself, probably. Just knowing I'm missed if I skip market day.",
+                "Hard to pin down. Maybe when I stop comparing every hill here to the ones back north.",
+                "Having my own routine that doesn't feel borrowed. Getting closer to that, little by little."
               ],
               "pt": [
-                "Um lugar onde você possa participar da vida comum. Parece um bom começo.",
-                "Um lugar que importa para você, com pessoas que lhe dão espaço. Essa é minha melhor resposta.",
-                "Um lugar onde as pessoas dão espaço para quem você é no dia a dia. Para mim, é uma boa resposta."
+                "Não ter que me explicar tanto, talvez. Só saber que iam sentir minha falta se eu sumisse da feira.",
+                "Difícil dizer. Talvez quando eu parar de comparar cada morro daqui com os lá de cima.",
+                "Ter uma rotina minha que não pareça emprestada. Tô chegando perto disso, aos poucos."
               ]
             },
             "epistemic": "inferred",
@@ -652,8 +658,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "A person can hold two homes.",
-            "pt": "Uma pessoa pode ter duas casas."
+            "en": "You're allowed to belong to two places.",
+            "pt": "Você pode pertencer a dois lugares."
           },
           "phrases": [
             "a person can hold two homes",
@@ -661,7 +667,8 @@
           ],
           "requires_any": [
             "homes",
-            "both"
+            "both",
+            "allowed"
           ],
           "disposition": {
             "warmth": 3,
@@ -681,14 +688,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "I think so too. Caring for one doesn't need to erase another.",
-                "Yes. I don't see why affection for a place should only come in one portion.",
-                "That seems fair. One place doesn't have to cancel the other."
+                "Fair point. Maybe I've been making it harder than it needs to be.",
+                "That takes a weight off, hearing it put like that. Plenty of room for both.",
+                "Guess I don't have to pick a winner. Feels good just letting both count."
               ],
               "pt": [
-                "Também acho. Gostar de um não precisa apagar o outro.",
-                "Sim. Não vejo por que o carinho por um lugar só poderia vir numa porção.",
-                "Parece justo. Um lugar não precisa anular o outro."
+                "Faz sentido. Acho que eu tava complicando uma coisa simples.",
+                "Tira até um peso ouvir assim. Cabe os dois sem problema nenhum.",
+                "Acho que não preciso escolher um só. Dá um alívio deixar os dois valerem."
               ]
             },
             "epistemic": "inferred",

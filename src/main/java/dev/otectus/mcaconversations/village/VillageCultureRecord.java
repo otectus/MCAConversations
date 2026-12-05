@@ -26,20 +26,36 @@ import java.util.TreeSet;
  * @param createdDay  the day the culture was first generated
  * @param absorbed    village ids that have been merged into this one
  */
-public record VillageCultureRecord(int villageId,
+public record VillageCultureRecord(String dimension,
+                                   int villageId,
                                    Map<CultureFamily, String> tokens,
                                    long createdDay,
                                    Set<Integer> absorbed) {
 
+    public static final String DEFAULT_DIMENSION = "minecraft:overworld";
+
     /** Bound on how many merges one village records, so a long-lived world cannot grow this forever. */
     public static final int MAX_ABSORBED = 16;
 
+    private static final String KEY_DIMENSION = "dimension";
     private static final String KEY_VILLAGE = "village";
     private static final String KEY_TOKENS = "tokens";
     private static final String KEY_CREATED = "created";
     private static final String KEY_ABSORBED = "absorbed";
 
+    public static String normalizeDimension(String dimension) {
+        return (dimension == null || dimension.isBlank()) ? DEFAULT_DIMENSION : dimension;
+    }
+
+    public VillageCultureRecord(int villageId,
+                                Map<CultureFamily, String> tokens,
+                                long createdDay,
+                                Set<Integer> absorbed) {
+        this(DEFAULT_DIMENSION, villageId, tokens, createdDay, absorbed);
+    }
+
     public VillageCultureRecord {
+        dimension = normalizeDimension(dimension);
         Map<CultureFamily, String> copy = new EnumMap<>(CultureFamily.class);
         if (tokens != null) {
             tokens.forEach((family, id) -> {
@@ -94,11 +110,12 @@ public record VillageCultureRecord(int villageId,
         Set<Integer> ids = new TreeSet<>(absorbed);
         ids.add(other.villageId);
         ids.addAll(other.absorbed);
-        return new VillageCultureRecord(villageId, tokens, createdDay, ids);
+        return new VillageCultureRecord(dimension, villageId, tokens, createdDay, ids);
     }
 
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
+        tag.putString(KEY_DIMENSION, dimension);
         tag.putInt(KEY_VILLAGE, villageId);
         CompoundTag list = new CompoundTag();
         tokens.forEach((family, id) -> list.putString(family.key(), id));
@@ -136,7 +153,9 @@ public record VillageCultureRecord(int villageId,
                 }
             }
         }
-        return Optional.of(new VillageCultureRecord(tag.getInt(KEY_VILLAGE), tokens,
+        String dim = tag.contains(KEY_DIMENSION, Tag.TAG_STRING)
+                ? tag.getString(KEY_DIMENSION) : DEFAULT_DIMENSION;
+        return Optional.of(new VillageCultureRecord(dim, tag.getInt(KEY_VILLAGE), tokens,
                 tag.getLong(KEY_CREATED), absorbed));
     }
 }

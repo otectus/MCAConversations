@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:reply_rebuff",
+  "enabled": true,
+  "comment": "A refusal or a failed check: a plain shake of the head.",
+  "trigger": "dialogue_delivered",
+  "when": {
+    "semantic": "rebuff",
+    "submission_succeeded": true,
+    "utterance_kind": "npc_line"
+  },
+  "priority": 50,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:disagree",
+      "weight": 1
+    }
+  ]
+}

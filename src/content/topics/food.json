@@ -10,14 +10,14 @@
   "return_question": "conversations.cat.chitchat",
   "leave_lines": {
     "en": [
-      "Go and eat something, then.",
-      "Right. Do not let it go cold on my account.",
-      "Off you go."
+      "Go grab a bite before your stomach starts complaining.",
+      "Don't let whatever's in the pot go cold on my account.",
+      "Alright, head off and get something to eat."
     ],
     "pt": [
-      "Então vá comer alguma coisa.",
-      "Certo. Não deixe esfriar por minha causa.",
-      "Pode ir."
+      "Vai lá comer alguma coisa antes que a fome aperte.",
+      "Não deixa a comida esfriar por minha causa, não.",
+      "Tudo certo, pode ir lá fazer uma boquinha."
     ]
   },
   "ages": [
@@ -25,17 +25,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "I'll leave you to it.",
-    "pt": "Vou deixar você nisso."
+    "en": "I'll let you get back to it.",
+    "pt": "Vou indo nessa, a gente se fala."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about that?",
-      "pt": "Mais alguma coisa sobre isso?"
+      "en": "Anything else about food?",
+      "pt": "Mais alguma coisa sobre comida?"
     },
     "leave": {
-      "en": "Enough about food.",
-      "pt": "Chega de falar de comida."
+      "en": "That's plenty of food talk.",
+      "pt": "Já deu de papo de comida."
     }
   },
   "scenes": [
@@ -68,19 +68,19 @@
       "cooldown_days": 1,
       "max_mentions_per_7_days": 3,
       "prompt": {
-        "en": "Today's food.",
-        "pt": "A comida de hoje."
+        "en": "What's cooking today.",
+        "pt": "O que tem pra hoje."
       },
       "lines": {
         "en": [
-          "For an easy meal, I'd choose bread and a bowl of soup.",
-          "Bread with a bowl of soup sounds good about now. Nothing fancy.",
-          "A bowl of soup with bread would do me nicely."
+          "Just some crusty bread and a hot bowl of soup would hit the spot today.",
+          "Honestly, I'm not fussy. A pot of vegetable soup and whatever bread's left on the shelf will do me fine.",
+          "If I don't feel like standing over a stove for hours, I just throw together a quick soup."
         ],
         "pt": [
-          "Para uma refeição simples, eu escolheria pão e uma tigela de sopa.",
-          "Pão com uma tigela de sopa parece uma boa agora. Nada complicado.",
-          "Uma tigela de sopa com pão me cairia muito bem."
+          "Um pãozinho cascudo com uma tigela de sopa quente caía muito bem hoje.",
+          "Sem frescura nenhuma, hoje eu só queria uma sopa de legumes e um pedaço de pão.",
+          "Quando não tô com paciência de cozinhar muito, eu resolvo o dia com uma sopa rápida mesmo."
         ]
       },
       "replies": [
@@ -93,8 +93,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How would you make the soup?",
-            "pt": "Como você faria a sopa?"
+            "en": "How do you usually make your soup?",
+            "pt": "Como você costuma fazer sua sopa?"
           },
           "phrases": [
             "how would you make the soup"
@@ -113,19 +113,19 @@
             "shape": "teach_back",
             "lines": {
               "en": [
-                "I'd start with water and vegetables, cook them until tender, then taste before adding more salt.",
-                "Slowly enough for the vegetables to soften. A simple soup doesn't need a long list of ingredients.",
-                "Keep it simple, let it cook, and taste it. The tasting matters."
+                "Chop up whatever root vegetables are around, cover them in water, and let the pot simmer till everything goes soft.",
+                "Nothing fancy. Just toss in some onions and carrots, then taste the broth before you go wild with the salt.",
+                "Low heat and patience, mostly. Let the greens break down a bit and check the seasoning near the end."
               ],
               "pt": [
-                "Começaria com água e legumes, deixaria cozinhar até amaciar e provaria antes de pôr mais sal.",
-                "Sem pressa, até os legumes amaciarem. Uma sopa simples não precisa de uma lista enorme de ingredientes.",
-                "Simplicidade, tempo de cozimento e provar. Provar faz diferença."
+                "Pico os legumes que tiver por perto, cubro com água e deixo ferver devagar até tudo amaciar.",
+                "Nada de mais. Jogo cebola e cenoura na panela, e só acerto o sal depois de provar o caldo.",
+                "Fogo baixo e um pouco de paciência. Deixo cozinhar bem e vou provando no final pra não salgar demais."
               ]
             },
             "prompt": {
-              "en": "A simple soup.",
-              "pt": "Uma sopa simples."
+              "en": "Making a pot of soup.",
+              "pt": "Fazendo uma panela de sopa."
             },
             "obligations": [
               "clarify",
@@ -148,21 +148,21 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Taste a spoonful before adding anything. A little seasoning can help; a whole handful can ruin it.",
-                      "Try a small change, then taste again. It's easier to add more than to take it out.",
-                      "Give the flavour a chance to settle before reaching for another ingredient."
+                      "Pinch by pinch, not by the handful. You can always toss in more salt, but you can't fish it back out.",
+                      "Usually it just needs a bit of garlic or black pepper, though sometimes letting it simmer five more minutes wakes it up.",
+                      "Don't panic and dump the whole spice jar in. Taste a spoonful first, then tweak one thing at a time."
                     ],
                     "pt": [
-                      "Prove uma colherada antes de acrescentar algo. Um pouco de tempero ajuda; um punhado pode estragar.",
-                      "Faça uma mudança pequena e prove de novo. É mais fácil acrescentar que tirar.",
-                      "Dê tempo para o sabor assentar antes de buscar outro ingrediente."
+                      "Vai colocando aos poucos, sem exagerar. Sal a gente sempre pode pôr mais, mas tirar depois é impossível.",
+                      "Normalmente um pouco de alho ou pimenta resolve, ou então deixar apurar mais uns minutos no fogo.",
+                      "Só não sai jogando tudo que tem na prateleira. Corrige uma coisa de cada vez e prova de novo."
                     ]
                   },
                   "temporal": "current"
                 },
                 "label": {
-                  "en": "What if the soup tastes too plain?",
-                  "pt": "E se a sopa ficar sem graça?"
+                  "en": "What if it turns out too bland?",
+                  "pt": "E se o caldo ficar meio sem gosto?"
                 },
                 "phrases": [
                   "what if the soup tastes too plain"
@@ -190,21 +190,21 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Fair enough. Keep the base simple and season your own bowl more boldly.",
-                      "Then make your portion livelier. We needn't agree over every spoonful.",
-                      "That's a good reason to keep the seasoning within reach at the table."
+                      "Fair enough. Keep the main pot mild and load up your own bowl at the table.",
+                      "Everyone's tongue is different. I'd rather leave the pepper grinder out so folks can fix their own.",
+                      "Suit yourself, just don't expect me to eat it if my eyes start watering."
                     ],
                     "pt": [
-                      "Justo. Deixe a base simples e capriche mais no tempero da sua tigela.",
-                      "Então dê mais vida à sua porção. Não precisamos concordar em cada colherada.",
-                      "É um bom motivo para deixar o tempero à mão na mesa."
+                      "Faz sentido. Eu deixo a panela mais suave e cada um capricha no próprio prato.",
+                      "Cada um tem um gosto. Prefiro deixar a pimenta na mesa pra quem quiser arriscar.",
+                      "Tudo bem, só não me faz comer se tiver ardendo demais."
                     ]
                   },
                   "temporal": "current"
                 },
                 "label": {
-                  "en": "I like food with a bit more bite.",
-                  "pt": "Gosto de comida com um sabor mais forte."
+                  "en": "I prefer something with a sharper kick.",
+                  "pt": "Eu já prefiro comida bem mais temperada."
                 },
                 "phrases": [
                   "i like food with a bit more bite"
@@ -214,7 +214,8 @@
                   "food",
                   "bit",
                   "more",
-                  "bite"
+                  "bite",
+                  "something"
                 ]
               }
             ],
@@ -231,8 +232,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "That sounds good.",
-            "pt": "Isso parece bom."
+            "en": "That actually sounds pretty good.",
+            "pt": "Olha, isso parece bem gostoso."
           },
           "phrases": [
             "that sounds good",
@@ -252,14 +253,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "It does, doesn't it? Especially with bread for the last bit in the bowl.",
-                "A simple meal can be plenty. I wouldn't complain about a second helping.",
-                "It sounds like the sort of meal I'd happily take my time over."
+                "Right? Best part is mopping up the bottom of the bowl with a thick slice of bread.",
+                "Doesn't take much to make a good meal. Honestly, I'd gladly go back for seconds.",
+                "Glad you think so. Sit down with a warm bowl like that and you forget how cold it is outside."
               ],
               "pt": [
-                "Parece boa mesmo, né? Ainda mais com pão para aproveitar o fundo da tigela.",
-                "Uma refeição simples pode ser suficiente. Mas eu aceitaria repetir.",
-                "Parece o tipo de refeição que eu comeria com calma."
+                "Pois é, né? O melhor é limpar o fundo da tigela com um pedaço de pão.",
+                "Não precisa de muito pra comer bem. Eu com certeza repetiria o prato.",
+                "Que bom que concorda. Com uma tigela quente dessas, a gente até esquece o cansaço."
               ]
             },
             "epistemic": "inferred",
@@ -305,19 +306,19 @@
       "cooldown_days": 2,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "Winter eating.",
-        "pt": "A comida de inverno."
+        "en": "Eating through the winter.",
+        "pt": "Comida nos meses frios."
       },
       "lines": {
         "en": [
-          "Winter makes me think about ways to keep simple meals interesting.",
-          "For winter food, I like a little variety. Even a different herb can help.",
-          "I'd want winter meals to have a little variety, however modest."
+          "By the middle of winter, eating the same stew every week gets old fast unless you switch things up.",
+          "Cold months mean living off whatever's stored away, so even tossing in a different herb feels like a treat.",
+          "I don't mind plain winter rations, I just wish they didn't taste identical fourteen nights in a row."
         ],
         "pt": [
-          "O inverno me faz pensar em jeitos de variar as refeições simples.",
-          "Na comida de inverno, gosto de variar um pouco. Até uma erva diferente ajuda.",
-          "Eu gostaria de variar um pouco as refeições de inverno, mesmo sem grandes coisas."
+          "No meio do inverno, comer a mesma coisa todo dia enjoa rápido se a gente não der uma variada.",
+          "Quando esfria, a gente vive do que guardou na despensa, então até mudar um temperinho já salva o jantar.",
+          "Não ligo de comer comida simples no frio, só cansa quando tem o mesmo gosto catorze noites seguidas."
         ]
       },
       "replies": [
@@ -330,8 +331,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How do you keep it interesting?",
-            "pt": "Como você mantém isso interessante?"
+            "en": "How do you switch things up?",
+            "pt": "Como você faz pra dar uma variada?"
           },
           "phrases": [
             "how do you keep it interesting",
@@ -339,7 +340,8 @@
           ],
           "requires_any": [
             "interesting",
-            "vary"
+            "vary",
+            "switch"
           ],
           "disposition": {
             "familiarity": 2,
@@ -352,14 +354,14 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "Change one thing at a time. A different seasoning is easier than a whole new recipe.",
-                "Try it roasted instead of boiled. Same ingredients, a different meal.",
-                "A different texture helps. Crisp edges can make familiar ingredients feel new."
+                "Swap the seasoning out. Doesn't fix everything, but it beats hunting down fresh greens this time of year.",
+                "Roast your vegetables instead of boiling them to mush. Same boring turnips, completely different dinner.",
+                "Sometimes just getting a crisp crust on the pan wakes up food you've been staring at all month."
               ],
               "pt": [
-                "Mude uma coisa de cada vez. Um tempero diferente é mais fácil que uma receita inteira.",
-                "Experimente assar em vez de cozinhar na água. São os mesmos ingredientes, mas a refeição muda.",
-                "Uma textura diferente ajuda. Bordas crocantes dão outra cara a ingredientes conhecidos."
+                "Troca o tempero. Não faz milagre, mas já quebra o galho sem precisar inventar receita difícil.",
+                "Em vez de cozinhar tudo na água até desmanchar, joga no forno pra assar. Muda da água pro vinho.",
+                "Às vezes só dar uma dourada na frigideira já dá outra cara pra comida que você tá comendo o mês inteiro."
               ]
             },
             "epistemic": "inferred",
@@ -375,8 +377,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Company helps a plain meal too.",
-            "pt": "Companhia também melhora uma refeição simples."
+            "en": "Good company makes plain food taste better.",
+            "pt": "Com companhia boa, até comida simples melhora."
           },
           "phrases": [
             "company helps a plain meal too"
@@ -406,14 +408,14 @@
             "shape": "plan",
             "lines": {
               "en": [
-                "It does. So long as everyone gets a turn to talk and something to eat.",
-                "Yes. Though good company still deserves properly cooked potatoes.",
-                "Good company helps. It should get a chair as well as a compliment."
+                "You're not wrong there. Pull up a chair anytime if you want to split a pot.",
+                "True enough, though I'd still feel bad serving my guests half-cooked potatoes.",
+                "Always. A full table and decent chatter beat eating alone over the hearth any night."
               ],
               "pt": [
-                "Melhora mesmo. Desde que todo mundo possa conversar e comer um pouco.",
-                "Sim. Mas uma boa companhia também merece batatas bem cozidas.",
-                "Boa companhia ajuda. Merece uma cadeira, além de um elogio."
+                "Nisso você tem razão. Quando quiser puxar uma cadeira e dividir a panela, é só chegar.",
+                "É verdade, mas mesmo assim eu ficaria sem graça de servir batata mal cozida pra visita.",
+                "Com certeza. Mesa cheia e conversa boa ganham fácil de jantar sozinho perto do fogão."
               ]
             },
             "epistemic": "inferred"

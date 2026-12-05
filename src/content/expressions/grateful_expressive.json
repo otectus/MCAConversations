@@ -1,0 +1,90 @@
+{
+  "profile": "grateful_expressive",
+  "name": "Grateful (expressive)",
+  "description": "Both hands to the chest and a deeper bow of the head.",
+  "intensity": "expressive",
+  "target_seconds": [
+    1.4,
+    2.0
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 4,
+      "head": [
+        5,
+        0,
+        0
+      ],
+      "right_arm": [
+        -42,
+        -40,
+        0
+      ],
+      "left_arm": [
+        -42,
+        40,
+        0
+      ]
+    },
+    {
+      "t": 11,
+      "head": [
+        14,
+        0,
+        0
+      ],
+      "right_arm": [
+        -50,
+        -48,
+        0
+      ],
+      "left_arm": [
+        -50,
+        48,
+        0
+      ]
+    },
+    {
+      "t": 25,
+      "head": [
+        12,
+        0,
+        0
+      ],
+      "right_arm": [
+        -50,
+        -48,
+        0
+      ],
+      "left_arm": [
+        -50,
+        48,
+        0
+      ]
+    },
+    {
+      "t": 31,
+      "head": [
+        4,
+        0,
+        0
+      ],
+      "right_arm": [
+        -42,
+        -40,
+        0
+      ],
+      "left_arm": [
+        -42,
+        40,
+        0
+      ]
+    }
+  ],
+  "references": [],
+  "fallback": "grateful",
+  "requires_free_hands": [
+    "both"
+  ]
+}

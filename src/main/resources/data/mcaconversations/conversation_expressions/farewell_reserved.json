@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:farewell_reserved",
+  "enabled": true,
+  "trigger": "farewell_delivered",
+  "priority": 50,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:greet_nod",
+      "weight": 1
+    }
+  ]
+}

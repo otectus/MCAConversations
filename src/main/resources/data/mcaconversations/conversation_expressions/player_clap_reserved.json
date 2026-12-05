@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:player_clap_reserved",
+  "enabled": true,
+  "comment": "Reserved personalities acknowledge a player's clap with a nod rather than joining in. Only with [expressions] playerEmoteResponses on.",
+  "trigger": "player_emote_observed",
+  "when": {
+    "player_emote": [
+      "96506a5e-a69c-4a18-9add-d43dfd272fa6"
+    ],
+    "personality": [
+      "introverted",
+      "anxious",
+      "gloomy"
+    ]
+  },
+  "priority": 55,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:acknowledge",
+      "weight": 1
+    }
+  ]
+}

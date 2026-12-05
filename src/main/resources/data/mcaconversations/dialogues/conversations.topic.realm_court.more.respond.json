@@ -1,0 +1,58 @@
+{
+  "answers": [
+    {
+      "name": "take_work",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "realm_court.more.work_taken"
+            },
+            "conversations_realm": "accept_job",
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.realm_court.more.work_taken"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_about_pay",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "realm_court.more.pay_explained"
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.realm_court.more.pay_explained"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.scene.realm_court.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "profile": "greet_nod",
+  "name": "Greet nod",
+  "description": "A small dip of the head: a reserved, a formal or a first greeting.",
+  "intensity": "restrained",
+  "target_seconds": [
+    0.7,
+    1.1
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 3,
+      "head": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 8,
+      "head": [
+        14,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 13,
+      "head": [
+        2,
+        0,
+        0
+      ]
+    }
+  ],
+  "references": []
+}

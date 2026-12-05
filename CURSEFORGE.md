@@ -13,6 +13,40 @@ what you've talked about before.
 
 ---
 
+## New in 1.8.6
+
+- **Multi-dimension & revival safety.** Villages in different dimensions no longer collide on gossip residency, court news, or culture, and a revived villager (`MCACorpses` / Staff of Life) keeps their memories and dispositions during a 14-day grace period.
+- **Modpack & chat compatibility.** Coin-economy packs (`#runecraft:coins`, `#numismaticoverhaul:coins`, `#forge:coins`, `#c:coins`) satisfy coin promises alongside coin-neutral phrasing, `LocalizedChat` / proximity chat works cleanly with Chat Mode, and `MCA: Mob Compatibility` raiders stay out of every conversation, gossip, and gesture path.
+- **Smoother Chat Mode & presentation.** Every `chat_required` topic (including `capitals.*`, `realm_court`, `guild_contact`, and `place`) now responds directly in Chat Mode, animations and Townstead overhead bubbles stay properly aligned, and disabling overhead bubbles no longer wastes packets while still keeping the conversation menu indicator accurate.
+
+## New in 1.8.4
+
+**Speak to the realm.** With MCA: Kingdoms 0.4.0, ask a realm's people *Who speaks for the realm here?* and they will
+carry your petition for relief or lower taxes to the court, ask for an audience, put forward a favour the realm owes
+you, or offer you the realm's work. The court decides from its records, never from your words, and the villager
+remembers whether the court kept its promise to decide, and whether you kept yours to work.
+
+## New in 1.8.3
+
+**Villagers gesture.** When a villager's line actually reaches you, they may nod, wave, shrug or put a
+hand to their chest — a reply, a greeting, a farewell, thanks for a gift that helped — chosen from what
+the line means, never from its words. It is all drawn by this mod, so no Emotecraft is needed. A
+villager with a tool in hand only nods, nobody gestures in danger, a private conversation stays private,
+and reduced motion plays a smaller version.
+
+**Something on their mind.** A small bubble over a villager tells you they have something new for you:
+a conversation you left open, a promise come due, news, or with Townstead a need they are struggling
+with. It only shows when that conversation can really open, it is gone once you have heard it, and
+*Something on your mind?* in the menu takes you straight there. Remind me later and muting a villager or
+a category are in the dialogue settings; size, opacity, distance and high contrast are in the client
+config.
+
+**Optional, off by default.** Show a villager's chat line for a few seconds in their bubble (turn it on in
+the dialogue settings), and, with Emotecraft on the server, let a villager who knows you wave back when
+you wave or clap along when you clap (a server setting). Both are cosmetic only.
+
+Client and server both need 1.8.3.
+
 ## New in 1.8.0
 
 ### 🤝 Strangers are strangers, friends have to be made
@@ -32,6 +66,12 @@ the years, their people, their places, what the village is becoming and the cale
 work put off long talks in chat, a gift only counts as having helped when it really did, the village gossips
 about crises, promotions, birthdays and new buildings, and with Emotecraft a good reply can earn a
 wave, a clap or a tear. Without Townstead none of this appears.
+
+With **Townstead 0.8.0** (1.8.2) villagers also feel the cold and the heat, talk about their training and
+what is on the order board, head off to meet friends at a hangout, speak of their settlement's customs
+and how well it is run, and pass on what they have heard — only where Townstead says it is so. A system
+your world switches off in Townstead's World Setup takes its talk with it, and Townstead's own Personas
+keep their stories to themselves.
 
 ## Since 1.5.1, in brief
 
@@ -289,12 +329,14 @@ about our future? Is anything weighing on you?*
 | **Optional** | **MCA: Quests** `[0.8,)` — quest-aware conversation lines |
 | **Optional** | **MCA: Reputation** `[0.2,)` — public standing, and villagers telling each other what you've done |
 | **Optional** | **MCA Capitals** `[1.3,)` — capitals talk about their sovereign, heirs, houses and court |
-| **Optional** | **MCA: Kingdoms** `[0.1,)` (formerly Ultima Kingdoms) — kingdom-specific topics and guild contacts |
+| **Optional** | **MCA: Kingdoms** `[0.1,)` (formerly Ultima Kingdoms) — kingdom-specific topics, guild contacts, and `realm_court` petitions/work (`0.4.0+`) |
+| **Optional** | **MCA: Crime** `[0.7,)` — wanted/heat/jail awareness, witnesses, and guard challenge lines |
+| **Optional** | **MCA: Mob Compatibility** `0.3.4+` — excludes hostile raider/illager persons from village conversation |
 | **Optional** | **Townstead** `[0.7.5,0.9)` — the *Life here* topics, needs, schedules, trades, calendar and village spirit in conversation, reactions (with **Emotecraft**), gossip, and numbered choices in its RPG dialogue screen |
 | **Optional** | **Serene Seasons** — villagers track the real season (calendar fallback otherwise) |
 
 **Languages:** English and Brazilian Portuguese, both complete — menus, dialogue, every personality
-voice and the whole chat-mode vocabulary. 37,915 key/value entries per locale, across 23 namespaces.
+voice and the whole chat-mode vocabulary. 40,939 key/value entries per locale, across 23 namespaces.
 
 > This is an **add-on** — MCA Reborn must be installed for it to do anything. Every optional mod above
 > is a soft dependency: install any, all, or none of them.

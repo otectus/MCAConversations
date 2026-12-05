@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:reply_grateful",
+  "enabled": true,
+  "comment": "Genuine gratitude for help that was actually given; a nod when the hand is busy (the fallback).",
+  "trigger": "dialogue_delivered",
+  "when": {
+    "semantic": "grateful",
+    "submission_succeeded": true,
+    "utterance_kind": "npc_line"
+  },
+  "priority": 50,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:grateful",
+      "weight": 3
+    },
+    {
+      "profile": "mcaconversations:acknowledge",
+      "weight": 1
+    }
+  ]
+}

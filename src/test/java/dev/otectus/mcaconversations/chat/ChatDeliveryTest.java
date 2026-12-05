@@ -1,12 +1,22 @@
 package dev.otectus.mcaconversations.chat;
 
+import com.electronwill.nightconfig.core.UnmodifiableConfig;
+import dev.otectus.mcaconversations.McaConversationsConfig;
+import dev.otectus.mcaconversations.conversation.UtteranceTag;
 import dev.otectus.mcaconversations.locale.LineVoice;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextColor;
+import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraftforge.common.ForgeConfigSpec;
 import org.junit.jupiter.api.Test;
+
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -17,17 +27,22 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class ChatDeliveryTest {
 
     @Test
-    void defaultTemplate_wrapsNameInAngleBrackets() {
-        MutableComponent out = ChatDelivery.applyFormat("<%1$s> %2$s",
-                Component.literal("Agnes"), Component.literal("Good morning."));
-        assertEquals("<Agnes> Good morning.", out.getString());
-    }
+    void defaultTemplate_usesMcaColonStyle() {
+        UnmodifiableConfig spec = McaConversationsConfig.COMMON_SPEC.getSpec();
+        ForgeConfigSpec.ValueSpec formatSpec = assertInstanceOf(
+                ForgeConfigSpec.ValueSpec.class, spec.get("chat.chatModeMessageFormat"));
+        assertEquals("%1$s: %2$s", formatSpec.getDefault());
 
-    @Test
-    void colonTemplate_isSupported() {
         MutableComponent out = ChatDelivery.applyFormat("%1$s: %2$s",
                 Component.literal("Ilsa"), Component.literal("Hm."));
         assertEquals("Ilsa: Hm.", out.getString());
+    }
+
+    @Test
+    void angleBracketTemplate_isSupported() {
+        MutableComponent out = ChatDelivery.applyFormat("<%1$s> %2$s",
+                Component.literal("Agnes"), Component.literal("Good morning."));
+        assertEquals("<Agnes> Good morning.", out.getString());
     }
 
     @Test
@@ -47,9 +62,56 @@ class ChatDeliveryTest {
     @Test
     void lineComponentIsPreserved_notFlattened() {
         Component line = Component.literal("styled");
-        MutableComponent out = ChatDelivery.applyFormat("<%1$s> %2$s", Component.literal("Agnes"), line);
+        MutableComponent out = ChatDelivery.applyFormat("%1$s: %2$s", Component.literal("Agnes"), line);
         // The exact line component instance is appended as a sibling, not stringified.
         assertEquals(line, out.getSiblings().get(out.getSiblings().size() - 1));
+    }
+
+    @Test
+    void villagerNameComponent_isPlainUnstyledWhite() {
+        MutableComponent name = ChatDelivery.nameComponent("Agnes");
+        assertEquals("Agnes", name.getString());
+        assertEquals(null, name.getStyle().getColor());
+        assertFalse(name.getStyle().isBold());
+
+        MutableComponent rendered = ChatDelivery.applyFormat("%1$s: %2$s",
+                name, Component.literal("Good morning."));
+        Component nameSibling = rendered.getSiblings().stream()
+                .filter(c -> "Agnes".equals(c.getString()))
+                .findFirst()
+                .orElseThrow();
+        assertEquals(null, nameSibling.getStyle().getColor());
+        assertFalse(nameSibling.getStyle().isBold());
+    }
+
+    @Test
+    void spokenLineComponent_isGrayAndPreservesContentsAndCustomColor() {
+        MutableComponent plain = ChatDelivery.lineComponent(Component.literal("Good morning."));
+        assertEquals("Good morning.", plain.getString());
+        assertEquals(TextColor.fromLegacyFormat(ChatFormatting.GRAY), plain.getStyle().getColor());
+
+        MutableComponent translatable = ChatDelivery.lineComponent(Component.translatable("dialogue.greeting"));
+        assertInstanceOf(TranslatableContents.class, translatable.getContents());
+        assertEquals(TextColor.fromLegacyFormat(ChatFormatting.GRAY), translatable.getStyle().getColor());
+
+        MutableComponent colored = ChatDelivery.lineComponent(
+                Component.literal("Golden").withStyle(ChatFormatting.GOLD));
+        assertEquals(TextColor.fromLegacyFormat(ChatFormatting.GOLD), colored.getStyle().getColor());
+
+        MutableComponent rendered = ChatDelivery.applyFormat("%1$s: %2$s",
+                ChatDelivery.nameComponent("Agnes"), ChatDelivery.lineComponent(Component.literal("Good morning.")));
+        assertEquals("Agnes: Good morning.", rendered.getString());
+        assertEquals(3, rendered.getSiblings().size());
+        assertEquals(null, rendered.getSiblings().get(0).getStyle().getColor());
+        assertEquals(null, rendered.getSiblings().get(1).getStyle().getColor());
+        assertEquals(TextColor.fromLegacyFormat(ChatFormatting.GRAY),
+                rendered.getSiblings().get(2).getStyle().getColor());
+
+        UtteranceTag.Id id = new UtteranceTag.Id(UUID.randomUUID(), 1L, UtteranceTag.Kind.NPC_LINE, UUID.randomUUID());
+        Component tagged = UtteranceTag.apply(Component.translatable("dialogue.test"), id);
+        MutableComponent taggedRendered = ChatDelivery.applyFormat("%1$s: %2$s",
+                ChatDelivery.nameComponent("Agnes"), ChatDelivery.lineComponent(tagged));
+        assertEquals(id, UtteranceTag.locate(taggedRendered).orElseThrow().id());
     }
 
     // --- Heart-change feedback suffix (Phase 4, chatModeShowHeartChanges) ---------

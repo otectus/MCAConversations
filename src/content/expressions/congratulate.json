@@ -1,0 +1,111 @@
+{
+  "profile": "congratulate",
+  "name": "Congratulate",
+  "description": "Three claps: a promotion, a celebration, a real success.",
+  "intensity": "restrained",
+  "target_seconds": [
+    1.6,
+    2.4
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 4,
+      "right_arm": [
+        -70,
+        -12,
+        0
+      ],
+      "left_arm": [
+        -70,
+        12,
+        0
+      ]
+    },
+    {
+      "t": 8,
+      "right_arm": [
+        -75,
+        -30,
+        0
+      ],
+      "left_arm": [
+        -75,
+        30,
+        0
+      ]
+    },
+    {
+      "t": 12,
+      "right_arm": [
+        -70,
+        -12,
+        0
+      ],
+      "left_arm": [
+        -70,
+        12,
+        0
+      ]
+    },
+    {
+      "t": 16,
+      "right_arm": [
+        -75,
+        -30,
+        0
+      ],
+      "left_arm": [
+        -75,
+        30,
+        0
+      ]
+    },
+    {
+      "t": 20,
+      "right_arm": [
+        -70,
+        -12,
+        0
+      ],
+      "left_arm": [
+        -70,
+        12,
+        0
+      ]
+    },
+    {
+      "t": 24,
+      "right_arm": [
+        -75,
+        -30,
+        0
+      ],
+      "left_arm": [
+        -75,
+        30,
+        0
+      ]
+    },
+    {
+      "t": 30,
+      "right_arm": [
+        -55,
+        -10,
+        0
+      ],
+      "left_arm": [
+        -55,
+        10,
+        0
+      ]
+    }
+  ],
+  "references": [
+    "Emotecraft clap.json (KosmX, 96506a5e-a69c-4a18-9add-d43dfd272fa6): communicative purpose only; no keyframes copied"
+  ],
+  "fallback": "acknowledge",
+  "requires_free_hands": [
+    "both"
+  ]
+}

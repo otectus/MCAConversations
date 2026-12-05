@@ -11,14 +11,14 @@
   "return_question": "conversations.cat.village",
   "leave_lines": {
     "en": [
-      "That is where you stand.",
-      "Right. Make of it what you like.",
-      "It changes. It always changes."
+      "So that's where things sit.",
+      "Take that however you want.",
+      "Give it a week, it might look different."
     ],
     "pt": [
-      "É aí que você está.",
-      "Certo. Faça o que quiser com isso.",
-      "Muda. Sempre muda."
+      "É assim que as coisas estão por enquanto.",
+      "Leve isso como quiser.",
+      "Daqui a uns dias pode mudar tudo de novo."
     ]
   },
   "ages": [
@@ -26,17 +26,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Thanks for being straight.",
-    "pt": "Obrigado pela franqueza."
+    "en": "Good to know where we stand.",
+    "pt": "Bom saber onde a gente pisa."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else?",
-      "pt": "Mais alguma coisa?"
+      "en": "Still have questions?",
+      "pt": "Quer saber mais alguma coisa?"
     },
     "leave": {
-      "en": "That's the reckoning, then.",
-      "pt": "É a conta, então."
+      "en": "No, that settles it for me.",
+      "pt": "Não, por mim já deu pra entender."
     }
   },
   "scenes": [
@@ -69,19 +69,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "How I'm taken here.",
-        "pt": "Como me veem aqui."
+        "en": "How people see me",
+        "pt": "Como o pessoal me vê"
       },
       "lines": {
         "en": [
-          "I can speak for myself: I'm still getting to know you.",
-          "Between us? Early days. I won't pretend to know what the whole village thinks.",
-          "As far as I'm concerned, we're still getting acquainted."
+          "I'm still figuring you out, honestly.",
+          "Too early to call. Ask the neighbors if you want their take, because I only speak for me.",
+          "We've barely crossed paths enough for me to have a real read on you."
         ],
         "pt": [
-          "Posso falar por mim: ainda estou conhecendo você.",
-          "Entre nós? Ainda estamos no começo. Não vou fingir que sei o que a vila toda pensa.",
-          "Da minha parte, ainda estamos nos conhecendo."
+          "Pra falar a verdade, ainda tô tentando te entender.",
+          "Ainda tá muito cedo pra dizer. Se quiser saber do resto da vila, pergunta pra eles.",
+          "A gente mal conviveu ainda pra eu ter uma opinião formada sobre você."
         ]
       },
       "replies": [
@@ -94,8 +94,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What earns your trust?",
-            "pt": "O que faz você confiar em alguém?"
+            "en": "What does it take to earn your trust?",
+            "pt": "O que eu preciso fazer pra ganhar sua confiança?"
           },
           "phrases": [
             "what earns your trust"
@@ -115,14 +115,14 @@
             "shape": "teach_back",
             "lines": {
               "en": [
-                "Honest answers and a little time. A grand gesture isn't a shortcut.",
-                "Doing what you say you'll do. And admitting it when you can't.",
-                "Consistency helps. I'd rather see it than be promised it."
+                "Show up when you say you will. Big speeches don't buy much around here.",
+                "Just be steady. If you mess something up, own it instead of making excuses.",
+                "Time, mostly. Stick around long enough and people start seeing who you actually are."
               ],
               "pt": [
-                "Respostas honestas e um pouco de tempo. Um grande gesto não serve de atalho.",
-                "Fazer o que promete. E admitir quando não consegue.",
-                "A constância ajuda. Prefiro ver a só receber promessas."
+                "Cumprir o que promete. Discurso bonito não vale muita coisa por aqui.",
+                "Ser firme no dia a dia. Se errar, assume logo em vez de inventar desculpa.",
+                "Tempo, na real. Fica por perto o bastante que todo mundo acaba vendo quem você é."
               ]
             },
             "epistemic": "inferred",
@@ -138,15 +138,16 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "Fair. I'd rather hear it straight.",
-            "pt": "Justo. Prefiro ouvir a verdade."
+            "en": "Fair enough, I prefer an honest answer.",
+            "pt": "Justo, prefiro ouvir a verdade logo."
           },
           "phrases": [
             "i would rather hear it straight",
             "straight is better than polite"
           ],
           "requires_any": [
-            "straight"
+            "straight",
+            "prefer"
           ],
           "disposition": {
             "respect": 3,
@@ -159,14 +160,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I appreciate that. It gives us a sensible place to start.",
-                "Good. We can get acquainted without pretending we're old friends.",
-                "Then we can let acquaintance take its time."
+                "Glad you didn't take it the wrong way. Saves us both from faking it.",
+                "That's the right attitude. No sense pretending we're close before we are.",
+                "Works for me. We've got plenty of time to see how things shake out."
               ],
               "pt": [
-                "Agradeço por entender. É um bom jeito de começar.",
-                "Que bom. Podemos nos conhecer sem fingir que já somos velhos amigos.",
-                "Então podemos deixar a convivência levar seu tempo."
+                "Que bom que não levou a mal. Já evita a gente ficar fingindo.",
+                "Assim que é bom. Não faz sentido bancar amizade antes da hora.",
+                "Por mim, fechado. Temos tempo de sobra pra ir nos conhecendo."
               ]
             },
             "epistemic": "inferred",
@@ -208,19 +209,19 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Where I stand now.",
-        "pt": "Onde eu estou agora."
+        "en": "Where I stand with you",
+        "pt": "Minha situação com você"
       },
       "lines": {
         "en": [
-          "With me, you're on good terms. Other people can speak for themselves.",
-          "I think well of you. That's my opinion, not a village vote.",
-          "We're on good terms, you and I. I won't speak for the neighbours."
+          "You're alright by me. Can't answer for the rest of the street, though.",
+          "Between the two of us, we're solid. What other folks think is their business.",
+          "I've got no complaints about you at all. Just don't ask me to speak for everyone else."
         ],
         "pt": [
-          "Comigo, está tudo bem. As outras pessoas podem falar por si.",
-          "Tenho uma boa opinião de você. É minha opinião, não uma votação da vila.",
-          "Nós dois nos damos bem. Não vou falar pelos vizinhos."
+          "Comigo você tá bem na fita. Já pelo resto do pessoal, não posso responder.",
+          "Entre nós dois tá tudo certo. O que os outros acham é problema deles.",
+          "Não tenho nada contra você, bem pelo contrário. Só não me peça pra falar pela vila inteira."
         ]
       },
       "replies": [
@@ -233,8 +234,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "And if someone else sees it differently?",
-            "pt": "E se outra pessoa pensar diferente?"
+            "en": "What if somebody else has a problem?",
+            "pt": "E se alguém aqui implicar comigo?"
           },
           "phrases": [
             "and if someone else sees it differently"
@@ -257,14 +258,14 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "Then ask them, if you want to know. I can't settle their opinion for them.",
-                "They're allowed to. I'd rather hear their reason than invent one.",
-                "I'd let them give their own answer. It isn't mine to supply."
+                "Then take it up with them directly. I'm not getting dragged into somebody else's grudge.",
+                "People around here make up their own minds. If someone's sour, they'll let you know.",
+                "You'd have to ask them why. I don't keep track of every beef in town."
               ],
               "pt": [
-                "Se quiser saber, pergunte para a pessoa. Não posso decidir a opinião dela.",
-                "Ela pode pensar diferente. Prefiro ouvir o motivo a inventar um.",
-                "Eu deixaria a pessoa dar a própria resposta. Não cabe a mim fornecer."
+                "Aí você resolve direto com a pessoa. Não vou comprar briga dos outros.",
+                "Cada um aqui tem sua cabeça. Se alguém estiver de cara feia, vai te mostrar.",
+                "Vai ter que perguntar pra quem implicou. Não tomo conta das birras de todo mundo."
               ]
             },
             "epistemic": "inferred",
@@ -280,8 +281,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Thank you for telling me plainly.",
-            "pt": "Obrigado por dizer com franqueza."
+            "en": "Thanks for telling me how things stand.",
+            "pt": "Valeu por ser sincero comigo."
           },
           "phrases": [
             "thank you for telling me plainly",
@@ -289,7 +290,8 @@
           ],
           "requires_any": [
             "plainly",
-            "plain"
+            "plain",
+            "telling"
           ],
           "disposition": {
             "warmth": 3,
@@ -302,14 +304,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "You're welcome. I can be clear about where I stand.",
-                "Gladly. It saves us both a lot of guessing.",
-                "Glad to. You deserve a clear answer from me."
+                "Anytime. Better than leaving you guessing behind closed doors.",
+                "Sure thing. No point being cagey when we're already on good terms.",
+                "Don't mention it. You earned a straight answer from me."
               ],
               "pt": [
-                "Disponha. Posso deixar claro o que eu penso.",
-                "Com prazer. Poupa um bocado de adivinhação para nós dois.",
-                "Com prazer. Você merece uma resposta clara de mim."
+                "Que isso. Melhor do que te deixar no escuro.",
+                "Tranquilo. Não tem por que fazer mistério se a gente se dá bem.",
+                "Imagina. Você merece saber onde pisa comigo."
               ]
             },
             "epistemic": "inferred",
@@ -351,17 +353,17 @@
       "cooldown_days": 5,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "How I am supposed to stand with you.",
-        "pt": "Como eu deveria me portar diante de você."
+        "en": "Speaking to the ruler",
+        "pt": "Falando com quem governa"
       },
       "lines": {
         "en": [
-          "You hold the crown here. I'd like our conversation to leave room for both respect and disagreement.",
-          "Speaking with a ruler can become all titles and careful words. I'd rather we still managed to mean something."
+          "You wear the crown around here, so people watch their tongues. I'd still like to be able to push back if I think you're wrong.",
+          "Folks tend to bow and scrape around a ruler until nobody's saying anything real. I'd rather talk to you like a person."
         ],
         "pt": [
-          "Você ocupa o trono daqui. Gostaria que nossa conversa tivesse espaço para respeito e discordância.",
-          "Falar com quem governa pode virar só títulos e palavras cautelosas. Prefiro que ainda consigamos dizer algo de verdade."
+          "Você usa a coroa por aqui, então todo mundo pisa em ovos. Ainda assim, queria poder discordar quando achar que você errou.",
+          "Conversar com quem manda costuma virar só cerimônia e palavra medida. Prefiro que a gente consiga falar de verdade."
         ]
       },
       "replies": [
@@ -374,8 +376,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "You can disagree with me.",
-            "pt": "Você pode discordar de mim."
+            "en": "Feel free to disagree with me.",
+            "pt": "Fica à vontade pra discordar de mim."
           },
           "phrases": [
             "you can disagree with me",
@@ -392,10 +394,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Then I'll try to do it clearly. Being able to disagree doesn't mean finding fault with every word."
+                "Good to hear. I won't pick fights just to prove I can, either."
               ],
               "pt": [
-                "Então vou tentar fazer isso com clareza. Poder discordar não significa achar defeito em cada palavra."
+                "Bom saber. Também não vou ficar procurando defeito em tudo só porque posso."
               ]
             },
             "predicate": "opinion",
@@ -419,8 +421,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "We can take the conversation slowly.",
-            "pt": "Podemos conversar com calma."
+            "en": "Let's not rush into anything heavy.",
+            "pt": "Vamos conversar sem pressa, então."
           },
           "phrases": [
             "we can take the conversation slowly",
@@ -436,10 +438,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I'd like that. No need to settle the whole relationship in one exchange."
+                "Makes sense to me. Takes some pressure off."
               ],
               "pt": [
-                "Eu gostaria. Não precisamos definir toda a relação numa única conversa."
+                "Por mim tudo bem. Já tira um peso das costas."
               ]
             },
             "predicate": "opinion",
@@ -452,7 +454,8 @@
             "slowly",
             "podemos",
             "conversar",
-            "calma"
+            "calma",
+            "heavy"
           ]
         }
       ],
@@ -491,17 +494,17 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "How the Crown has you down.",
-        "pt": "Como a Coroa te tem anotado."
+        "en": "Your standing with the Crown",
+        "pt": "Sua relação com a Coroa"
       },
       "lines": {
         "en": [
-          "I'm counted a friend of the Crown. I don't think that should do all your judging for you.",
-          "My standing with the Crown is friendly. That's one relationship, not a measure of my whole character."
+          "Word is I'm on good terms with the Crown. Don't let that stop you from making up your own mind about me.",
+          "The Crown treats me like a friend, sure. That still doesn't tell you much about how I act day to day."
         ],
         "pt": [
-          "Sou considerado amigo da Coroa. Não acho que isso deva formar toda a sua opinião sobre mim.",
-          "Minha relação com a Coroa é de amizade. É um vínculo, não uma medida de todo o meu caráter."
+          "No papel, sou amigo da Coroa. Só não deixe isso decidir sozinho o que você pensa de mim.",
+          "A Coroa me trata como aliado, é verdade. Mas isso não diz tudo sobre como eu ajo no dia a dia."
         ]
       },
       "replies": [
@@ -514,8 +517,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Does it make disagreement harder?",
-            "pt": "Isso torna mais difícil discordar?"
+            "en": "Does that tie your hands at all?",
+            "pt": "Isso te impede de discordar às vezes?"
           },
           "phrases": [
             "does it make disagreement harder",
@@ -532,10 +535,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "It could, if I treated friendship as an obligation to agree. I'd rather not do that."
+                "Only if I start nodding along out of habit. And I'm not built for that."
               ],
               "pt": [
-                "Poderia, se eu tratasse amizade como obrigação de concordar. Prefiro não fazer isso."
+                "Só se eu confundir amizade com obediência cega. Não sou desse jeito."
               ]
             },
             "predicate": "opinion",
@@ -563,8 +566,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "I will still listen to what you actually think.",
-            "pt": "Ainda vou ouvir o que você pensa de verdade."
+            "en": "I care more about what you actually mean.",
+            "pt": "Eu me importo mesmo é com o que você pensa."
           },
           "phrases": [
             "i will still listen to what you actually think",
@@ -580,10 +583,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Good. I'd prefer a question addressed to me over an assumption addressed to my standing."
+                "Glad to hear it. Much nicer being talked to as a neighbor than a title."
               ],
               "pt": [
-                "Ótimo. Prefiro uma pergunta para mim a uma suposição baseada na minha posição."
+                "Que bom ouvir isso. Bem melhor conversar de igual pra igual do que com um rótulo."
               ]
             },
             "predicate": "opinion",
@@ -639,17 +642,17 @@
       "cooldown_days": 5,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Being counted an enemy.",
-        "pt": "Ser considerado inimigo."
+        "en": "Marked against the Crown",
+        "pt": "Marcado contra a Coroa"
       },
       "lines": {
         "en": [
-          "My standing with the Crown is hostile. That tells you where I stand in the record, not why everything happened.",
-          "I'm counted an enemy of the Crown. You can ask me about that without treating a label as my entire name."
+          "The Crown has my name down as hostile. That's what's on the ledger, anyway, even if the ledger leaves plenty out.",
+          "I'm marked as an enemy of the Crown. If you want to ask about it, ask me, don't just stare at the label."
         ],
         "pt": [
-          "Minha relação com a Coroa é hostil. Isso diz como estou no registro, não por que tudo aconteceu.",
-          "Sou considerado inimigo da Coroa. Pode perguntar a respeito sem fazer desse rótulo meu nome inteiro."
+          "No registro da Coroa, meu nome tá como hostil. Isso mostra o rótulo oficial, não a história inteira.",
+          "Sou visto como inimigo da Coroa. Se quiser saber de mim, me pergunta, em vez de só olhar pra essa fama."
         ]
       },
       "replies": [
@@ -662,8 +665,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Do you know what caused that?",
-            "pt": "Você sabe o que causou isso?"
+            "en": "How did you end up on that list?",
+            "pt": "Como foi que você acabou nessa lista?"
           },
           "phrases": [
             "do you know what caused that",
@@ -680,10 +683,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "I don't have a reliable account to give you here. I'd rather admit that than invent a person to accuse."
+                "Honestly, I don't even have the full story of how it started. Better to admit that than start blaming people."
               ],
               "pt": [
-                "Não tenho aqui um relato confiável para dar. Prefiro admitir isso a inventar alguém para acusar."
+                "Pra ser sincero, nem eu sei direito como isso começou. Prefiro admitir que não sei a sair acusando os outros."
               ]
             },
             "predicate": "opinion",
@@ -708,8 +711,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "We can leave it at what we know.",
-            "pt": "Podemos ficar no que sabemos."
+            "en": "I'll judge you by what I see myself.",
+            "pt": "Vou julgar pelo que eu mesmo vejo."
           },
           "phrases": [
             "we can leave it at what we know",
@@ -726,10 +729,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "That seems fair. You don't have to take a side to have a conversation with me."
+                "That's all I ask. You don't have to pick a side just to talk to me."
               ],
               "pt": [
-                "Parece justo. Não precisa escolher um lado para conversar comigo."
+                "É tudo o que eu peço. Você não precisa escolher lado só pra trocar uma ideia."
               ]
             },
             "predicate": "opinion",
@@ -740,7 +743,8 @@
             "leave",
             "podemos",
             "ficar",
-            "sabemos"
+            "sabemos",
+            "myself"
           ]
         }
       ],
@@ -783,19 +787,19 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "What you heard I did.",
-        "pt": "O que você ouviu que eu fiz."
+        "en": "Stories about your nerve",
+        "pt": "Histórias da sua coragem"
       },
       "lines": {
         "en": [
-          "What reached me about you was a bad business somebody stood in front of. I can only repeat what I was told.",
-          "I heard you were the one who did not step back. That is the account I have, and it is not a measure of you.",
-          "The telling that got this far had you holding your ground. I was not there, so that is as far as I will take it."
+          "Word reached me that things got ugly and you didn't run. Hard to know what's true when I wasn't there.",
+          "People say you stood your ground when nobody else would. That's the story going around, anyway.",
+          "I heard you stepped into some trouble instead of ducking out. Secondhand talk, sure, so I take it with a grain of salt."
         ],
         "pt": [
-          "O que chegou até mim falava de algo ruim que alguém encarou de frente. Só posso repetir o que me contaram.",
-          "Ouvi que você foi quem não recuou. É o relato que tenho, e não é uma medida de quem você é.",
-          "A versão que chegou aqui dizia que você se manteve firme. Eu não estava lá, então não vou além disso."
+          "Chegou até mim que a coisa ficou feia e você não correu. Difícil saber até onde é verdade sem ter visto.",
+          "O pessoal anda dizendo que você segurou a barra quando ninguém mais quis. Pelo menos é essa a história.",
+          "Ouvi falar que você encarou uma encrenca de frente em vez de sumir. É papo de terceiros, então levo com calma."
         ]
       },
       "replies": [
@@ -808,8 +812,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How did that reach you?",
-            "pt": "Como isso chegou até você?"
+            "en": "Where did you hear that story?",
+            "pt": "De onde você tirou essa história?"
           },
           "phrases": [
             "how did that reach you",
@@ -825,10 +829,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "It came the way anything comes here. I would rather not name somebody who only passed it on."
+                "Same way everything travels around a village. No point naming names when folks just pass gossip along."
               ],
               "pt": [
-                "Chegou do jeito que tudo chega aqui. Prefiro não citar quem só repassou."
+                "Do mesmo jeito que tudo corre na vila. Não vale a pena apontar dedo pra quem só repassou conversa."
               ]
             },
             "predicate": "social_report",
@@ -840,7 +844,8 @@
             "reached",
             "chegou",
             "ate",
-            "voce"
+            "voce",
+            "where"
           ]
         },
         {
@@ -852,8 +857,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "It was smaller than the telling.",
-            "pt": "Foi menor do que a versão contada."
+            "en": "People made a bigger deal of it.",
+            "pt": "Aumentaram demais essa história toda."
           },
           "phrases": [
             "it was smaller than the telling",
@@ -869,10 +874,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Then I will keep it the size you put it at. A telling grows on its own without help from me."
+                "Fair enough. Stories around here tend to double in size every time somebody retells them."
               ],
               "pt": [
-                "Então vou guardar no tamanho que você deu. Uma versão cresce sozinha, sem ajuda minha."
+                "Justo. História por aqui sempre dobra de tamanho a cada boca que passa."
               ]
             },
             "predicate": "social_report",
@@ -884,7 +889,8 @@
             "telling",
             "menor",
             "versao",
-            "contada"
+            "contada",
+            "people"
           ]
         }
       ],
@@ -927,19 +933,19 @@
       "cooldown_days": 5,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Say what you have against me.",
-        "pt": "Diga o que você tem contra mim."
+        "en": "Talk about your temper",
+        "pt": "Falam do seu jeito bruto"
       },
       "lines": {
         "en": [
-          "What came to me about you was somebody getting hurt. I am saying it to your face rather than behind your back.",
-          "I know of harm done, and I am not going to pretend I do not. What I do not know is the whole of it.",
-          "There is a hurt in what I was told about you. I would rather put it plainly than keep circling it."
+          "I heard somebody got hurt because of you. Rather tell you to your face than whisper about it later.",
+          "Word is you've got a heavy hand when things go sideways. I don't know the whole story, just what reached me.",
+          "Look, I'm not going to pretend I didn't hear about someone getting knocked around. Let's just put it on the table."
         ],
         "pt": [
-          "O que chegou até mim sobre você foi alguém se ferindo. Estou dizendo na sua frente, não pelas suas costas.",
-          "Sei que houve dano, e não vou fingir que não sei. O que não sei é o todo da história.",
-          "Há uma ferida no que me contaram sobre você. Prefiro dizer isso direto a ficar rodeando."
+          "Ouvi dizer que alguém se machucou por sua causa. Prefiro falar na sua cara do que ficar cochichando pelos cantos.",
+          "Corre o papo de que você pesa a mão quando a coisa aperta. Não sei dos detalhes, só do que me contaram.",
+          "Olha, não vou fingir que não soube da confusão que deixou gente ferida. Melhor botar logo isso na mesa."
         ]
       },
       "replies": [
@@ -952,8 +958,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What exactly were you told?",
-            "pt": "O que exatamente lhe contaram?"
+            "en": "What exactly did people tell you?",
+            "pt": "O que foi exatamente que te falaram?"
           },
           "phrases": [
             "what exactly were you told",
@@ -970,10 +976,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Only that it happened and that it was serious. I will not dress a rumour up as an eyewitness account."
+                "Just that someone took a bad hit and you were in the middle of it. I wasn't watching, so I won't pretend I know more."
               ],
               "pt": [
-                "Só que aconteceu e que foi sério. Não vou vestir um rumor de relato de testemunha."
+                "Só que alguém saiu bem machucado e você tava no meio. Eu não tava lá pra ver, então não vou inventar detalhe."
               ]
             },
             "predicate": "social_report",
@@ -996,8 +1002,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "I intend to leave that behind me.",
-            "pt": "Pretendo deixar isso para trás."
+            "en": "I'm trying to leave that behind me.",
+            "pt": "Tô tentando deixar isso no passado."
           },
           "phrases": [
             "i intend to leave that behind me",
@@ -1014,10 +1020,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Noted, and taken as said rather than as settled. Time is the part of this neither of us can shorten."
+                "I hear you. Still, folks watch what you do next longer than they remember what you promise."
               ],
               "pt": [
-                "Anotado, e recebido como dito, não como resolvido. O tempo é a parte que nenhum de nós encurta."
+                "Entendi. Mesmo assim, o pessoal repara mais no que você faz daqui pra frente do que no que promete."
               ]
             },
             "predicate": "social_report",

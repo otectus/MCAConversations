@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:reply_news",
+  "enabled": true,
+  "comment": "Sample 11: news is told with an open, explaining hand instead of the shipped nod. Same path as the shipped rule, so it replaces it whole.",
+  "trigger": "dialogue_delivered",
+  "when": {
+    "semantic": "news",
+    "submission_succeeded": true,
+    "utterance_kind": "npc_line"
+  },
+  "priority": 50,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:explain_point",
+      "weight": 2
+    },
+    {
+      "profile": "mcaconversations:acknowledge",
+      "weight": 1
+    }
+  ]
+}

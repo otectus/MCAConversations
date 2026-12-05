@@ -1,726 +1,1025 @@
 {
- "_comment": [
-  "Townstead needs, spoken about the way a person would: never a number, never a diagnosis. Conditional scenes need Townstead's own reading of hunger or fatigue."
- ],
- "topic": "wellbeing",
- "repeatable": true,
- "townstead": true,
- "entry": {
-  "question": "conversations.cat.townstead",
-  "answer": "wellbeing"
- },
- "return_question": "conversations.cat.townstead",
- "leave_lines": {
-  "en": [
-   "Mind how you go.",
-   "I'll look after myself. Promise.",
-   "Thank you for asking. Truly."
+  "_comment": [
+    "Townstead needs, spoken about the way a person would: never a number, never a diagnosis. Conditional scenes need Townstead's own reading of hunger or fatigue."
   ],
-  "pt": [
-   "Vá com cuidado.",
-   "Vou me cuidar. Prometo.",
-   "Agradeço por perguntar. De verdade."
-  ]
- },
- "ages": [
-  "teen",
-  "adult"
- ],
- "leave_label": {
-  "en": "I'll let you rest.",
-  "pt": "Vou deixar você descansar."
- },
- "followup": {
-  "prompt": {
-   "en": "Anything else on your mind?",
-   "pt": "Mais alguma coisa na cabeça?"
+  "topic": "wellbeing",
+  "repeatable": true,
+  "townstead": true,
+  "entry": {
+    "question": "conversations.cat.townstead",
+    "answer": "wellbeing"
   },
-  "leave": {
-   "en": "I'll let you get on.",
-   "pt": "Vou deixar você seguir."
-  }
- },
- "funnel": {
-  "legacy_lines": {
-   "en": [
-    "I'm managing, thank you for asking.",
-    "Some days are heavier than others. Today's all right.",
-    "I keep going. Most of us do."
-   ],
-   "pt": [
-    "Vou levando, agradeço a pergunta.",
-    "Tem dias mais pesados que outros. Hoje está tudo bem.",
-    "Sigo em frente. A maioria de nós segue."
-   ]
-  },
-  "open": {
-   "subject": "wellbeing.how_i_am",
-   "act": "report",
-   "polarity": "mixed",
-   "predicate": "observation",
-   "temporal": "current",
-   "shape": "observe",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "prompt": {
-    "en": "How you're keeping.",
-    "pt": "Como você está."
-   },
-   "lines": {
+  "return_question": "conversations.cat.townstead",
+  "leave_lines": {
     "en": [
-     "I'm keeping well enough. It's kind of you to ask — not many do.",
-     "Tired, fed, standing up. That's a good day by most measures.",
-     "I'm all right. Ask me again at the end of the week."
+      "Take care of yourself too.",
+      "Catch you later. I'll take it easy.",
+      "Appreciate you checking in. See you around."
     ],
     "pt": [
-     "Estou bem o bastante. Gentileza sua perguntar — pouca gente pergunta.",
-     "Com sono, de barriga cheia, de pé. É um bom dia pela maioria das medidas.",
-     "Estou bem. Pergunte de novo no fim da semana."
+      "Se cuida por aí também.",
+      "Até depois. Vou pegar mais leve.",
+      "Valeu por passar aqui. A gente se vê."
     ]
-   },
-   "replies": [
-    {
-     "name": "ask_what_helps",
-     "stance": "curiosity",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "plain",
-     "outcome": "engaged",
-     "label": {
-      "en": "What keeps you going on a hard day?",
-      "pt": "O que te mantém de pé num dia difícil?"
-     },
-     "phrases": [
-      "what keeps you going on a hard day"
-     ],
-     "phrases_pt": [
-      "o que te mantem de pe num dia dificil"
-     ],
-     "requires_any": [
-      "keeps",
-      "hard",
-      "mantem",
-      "dificil"
-     ],
-     "disposition": {
-      "familiarity": 2
-     },
-     "reaction": {
-      "id": "named",
-      "act": "explain",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "A hot meal and one person who asks how I am. You've done half of it.",
-        "Knowing the day ends. It always does, however long it feels."
-       ],
-       "pt": [
-        "Uma refeição quente e alguém que pergunte como estou. Metade disso você já fez.",
-        "Saber que o dia acaba. Sempre acaba, por mais comprido que pareça."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "I'll let you get some rest.",
+    "pt": "Vou deixar você descansar um pouco."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Anything else bothering you?",
+      "pt": "Tem mais alguma coisa?"
     },
-    {
-     "name": "offer_a_hand",
-     "stance": "practical_help",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "If you need anything, just say.",
-      "pt": "Se precisar de alguma coisa, é só dizer."
-     },
-     "phrases": [
-      "if you need anything just say"
-     ],
-     "phrases_pt": [
-      "se precisar de alguma coisa e so dizer"
-     ],
-     "requires_any": [
-      "need",
-      "anything",
-      "precisar",
-      "alguma"
-     ],
-     "disposition": {
-      "warmth": 2
-     },
-     "affection": {
-      "decision": "topic.wellbeing.offered",
-      "delta": 1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "I might hold you to that. Thank you.",
-        "That's a kind thing to offer. I'll remember it."
-       ],
-       "pt": [
-        "Talvez eu cobre isso. Agradeço.",
-        "É uma oferta gentil. Vou me lembrar."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "brush_it_off",
-     "stance": "dismissal",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "blunt",
-     "outcome": "rebuffed",
-     "label": {
-      "en": "Everyone's tired. Get on with it.",
-      "pt": "Todo mundo está cansado. Siga em frente."
-     },
-     "phrases": [
-      "everyones tired get on with it"
-     ],
-     "phrases_pt": [
-      "todo mundo esta cansado siga em frente"
-     ],
-     "requires_any": [
-      "tired",
-      "cansado",
-      "siga"
-     ],
-     "disposition": {
-      "warmth": -2,
-      "tension": 1
-     },
-     "affection": {
-      "decision": "topic.wellbeing.brushed_off",
-      "delta": -1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "closed",
-      "act": "qualify",
-      "polarity": "negative",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "I was getting on with it. I only answered because you asked.",
-        "Fair enough. I'll not bother you with it again."
-       ],
-       "pt": [
-        "Eu estava seguindo. Só respondi porque você perguntou.",
-        "Justo. Não vou te incomodar com isso de novo."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+    "leave": {
+      "en": "I'll get out of your hair.",
+      "pt": "Não vou mais te atrapalhar."
     }
-   ],
-   "epistemic": "inferred"
   },
-  "more": {
-   "subject": "wellbeing.what_i_keep_quiet",
-   "act": "disclose",
-   "polarity": "mixed",
-   "predicate": "disclosure",
-   "temporal": "current",
-   "privacy": "discreet",
-   "shape": "confide",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "prompt": {
-    "en": "What you don't usually say.",
-    "pt": "O que você não costuma dizer."
-   },
-   "lines": {
-    "en": [
-     "Some nights I lie awake doing sums — food, work, time — and they never quite come out even.",
-     "I don't always eat when I should. There's always one more thing first.",
-     "When I'm worn down I go quiet. People mistake it for being fine."
-    ],
-    "pt": [
-     "Tem noites em que o sono não vem e eu fico fazendo contas — comida, trabalho, tempo — e nunca fecham.",
-     "Nem sempre como quando deveria. Sempre tem mais uma coisa antes.",
-     "Quando estou no limite, eu me calo. As pessoas acham que está tudo bem."
-    ]
-   },
-   "replies": [
-    {
-     "name": "ask_how_to_help",
-     "stance": "empathy",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "gentle",
-     "outcome": "engaged",
-     "label": {
-      "en": "What would actually help, when it's like that?",
-      "pt": "O que ajudaria de verdade, quando fica assim?"
-     },
-     "phrases": [
-      "what would actually help when its like that"
-     ],
-     "phrases_pt": [
-      "o que ajudaria de verdade quando fica assim"
-     ],
-     "requires_any": [
-      "actually",
-      "help",
-      "ajudaria",
-      "verdade"
-     ],
-     "disposition": {
-      "familiarity": 3,
-      "trust": 1
-     },
-     "affection": {
-      "decision": "topic.wellbeing.asked_after",
-      "delta": 1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "told",
-      "act": "explain",
-      "polarity": "positive",
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Holding up okay. Could be a lot worse.",
+        "Some days drag on you, you know? Today isn't bad, though.",
+        "Still standing, still got work to do. That's enough for me."
+      ],
+      "pt": [
+        "Vou levando bem. Podia estar bem pior.",
+        "Tem dia que pesa nas costas, né? Mas hoje até que está tranquilo.",
+        "De pé e com serviço pra fazer. Pra mim já basta."
+      ]
+    },
+    "open": {
+      "subject": "wellbeing.how_i_am",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "How you're holding up.",
+        "pt": "Como você anda."
+      },
+      "lines": {
+        "en": [
+          "Doing alright, thanks for asking. Not many people stop to check.",
+          "Fed, upright, and only half sore. Hard to complain about that.",
+          "Ask me again on Friday. Right now I'm hanging in there."
+        ],
+        "pt": [
+          "Estou indo bem, valeu por perguntar. Pouca gente para pra saber.",
+          "De barriga cheia, de pé e só metade dolorido. Não dá pra reclamar.",
+          "Me pergunta de novo na sexta. Por enquanto vou levando."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_what_helps",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What helps you get through rough days?",
+            "pt": "O que te segura nos dias ruins?"
+          },
+          "phrases": [
+            "what keeps you going on a hard day"
+          ],
+          "phrases_pt": [
+            "o que te mantem de pe num dia dificil"
+          ],
+          "requires_any": [
+            "keeps",
+            "hard",
+            "mantem",
+            "dificil",
+            "through"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "named",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Good food at dusk and somebody actually listening. Looks like you covered half already.",
+                "Honestly, knowing sundown comes eventually. Even the worst days run out of hours."
+              ],
+              "pt": [
+                "Comida quente de noite e alguém que pare pra ouvir. Metade você já garantiu.",
+                "Saber que uma hora escurece. Até os piores dias acabam ficando sem hora."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "offer_a_hand",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Need a hand with anything today?",
+            "pt": "Precisando de ajuda com alguma coisa?"
+          },
+          "phrases": [
+            "if you need anything just say"
+          ],
+          "phrases_pt": [
+            "se precisar de alguma coisa e so dizer"
+          ],
+          "requires_any": [
+            "need",
+            "anything",
+            "precisar",
+            "alguma"
+          ],
+          "disposition": {
+            "warmth": 2
+          },
+          "affection": {
+            "decision": "topic.wellbeing.offered",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Don't say that unless you mean it. Might take you up on it later.",
+                "Appreciate that, really. Good to know someone's around."
+              ],
+              "pt": [
+                "Não fala da boca pra fora, hein. Capaz de eu cobrar mais tarde.",
+                "Valeu mesmo. Bom saber que dá pra contar com alguém."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "brush_it_off",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "We're all worn out. Just deal with it.",
+            "pt": "Todo mundo anda cansado. Segue o baile."
+          },
+          "phrases": [
+            "everyones tired get on with it"
+          ],
+          "phrases_pt": [
+            "todo mundo esta cansado siga em frente"
+          ],
+          "requires_any": [
+            "tired",
+            "cansado",
+            "siga",
+            "were"
+          ],
+          "disposition": {
+            "warmth": -2,
+            "tension": 1
+          },
+          "affection": {
+            "decision": "topic.wellbeing.brushed_off",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "closed",
+            "act": "qualify",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Wasn't complaining, just answering your question.",
+                "Right. Won't waste your time with it next time."
+              ],
+              "pt": [
+                "Eu não estava reclamando, só respondi o que você perguntou.",
+                "Certo. Da próxima nem abro a boca sobre isso."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred"
+    },
+    "more": {
+      "subject": "wellbeing.what_i_keep_quiet",
+      "act": "disclose",
+      "polarity": "mixed",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "privacy": "discreet",
       "shape": "confide",
-      "lines": {
-       "en": [
-        "Someone noticing before I have to say it. That's most of it.",
-        "A meal I didn't have to think about. Silly, but true."
-       ],
-       "pt": [
-        "Alguém reparar antes que eu precise dizer. É quase tudo.",
-        "Uma refeição em que eu não precise pensar. Bobagem, mas é verdade."
-       ]
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "What stays unsaid.",
+        "pt": "O que você guarda."
       },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2,
-      "privacy": "discreet"
-     }
-    },
-    {
-     "name": "say_rest",
-     "stance": "encouragement",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "You're allowed to rest, you know.",
-      "pt": "Você tem direito de descansar, sabia?"
-     },
-     "phrases": [
-      "youre allowed to rest you know"
-     ],
-     "phrases_pt": [
-      "voce tem direito de descansar sabia"
-     ],
-     "requires_any": [
-      "allowed",
-      "rest",
-      "direito",
-      "descansar"
-     ],
-     "disposition": {
-      "warmth": 3,
-      "respect": 1
-     },
-     "reaction": {
-      "id": "acknowledged",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
       "lines": {
-       "en": [
-        "I know. Knowing and doing are two different trades.",
-        "I'll try. Tell me again if you catch me not."
-       ],
-       "pt": [
-        "Eu sei. Saber e fazer são ofícios diferentes.",
-        "Vou tentar. Me lembre se me pegar sem descansar."
-       ]
+        "en": [
+          "Half the night I'm staring at the ceiling counting chores, rations, and hours, and the math never adds up.",
+          "Sometimes I skip supper without meaning to. There's always one last job waiting.",
+          "Whenever I hit a wall, I just shut down and go quiet. Folks take that as me doing great."
+        ],
+        "pt": [
+          "Tem noite que fico olhando pro teto fazendo conta de comida, serviço e hora, e a conta nunca fecha.",
+          "Às vezes passo direto do jantar sem nem perceber. Sempre sobra uma tarefa antes.",
+          "Quando bato no meu limite, eu fico quieto no meu canto. O pessoal olha e acha que estou ótimo."
+        ]
       },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "mock_it",
-     "stance": "dismissal",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "blunt",
-     "outcome": "rebuffed",
-     "label": {
-      "en": "Sounds like you're making a fuss.",
-      "pt": "Parece que você está fazendo drama."
-     },
-     "phrases": [
-      "sounds like youre making a fuss"
-     ],
-     "phrases_pt": [
-      "parece que voce esta fazendo drama"
-     ],
-     "requires_any": [
-      "fuss",
-      "drama"
-     ],
-     "disposition": {
-      "warmth": -2,
-      "tension": 2
-     },
-     "affection": {
-      "decision": "topic.wellbeing.mocked",
-      "delta": -1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "closed",
-      "act": "deflect",
-      "polarity": "negative",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "Then I'll keep it to myself, like I usually do.",
-        "Maybe. I'll not make it again in front of you."
-       ],
-       "pt": [
-        "Então guardo pra mim, como sempre.",
-        "Pode ser. Não faço de novo na sua frente."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+      "replies": [
+        {
+          "name": "ask_how_to_help",
+          "stance": "empathy",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "What actually takes the edge off?",
+            "pt": "O que alivia de verdade quando aperta?"
+          },
+          "phrases": [
+            "what would actually help when its like that"
+          ],
+          "phrases_pt": [
+            "o que ajudaria de verdade quando fica assim"
+          ],
+          "requires_any": [
+            "actually",
+            "help",
+            "ajudaria",
+            "verdade"
+          ],
+          "disposition": {
+            "familiarity": 3,
+            "trust": 1
+          },
+          "affection": {
+            "decision": "topic.wellbeing.asked_after",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "told",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Somebody catching on before I have to spell it out. Saves a lot of pride.",
+                "Honestly, a plate of hot food I didn't have to cook myself. Sounds small, makes a huge difference."
+              ],
+              "pt": [
+                "Alguém perceber antes de eu ter que pedir. Já poupa metade do cansaço.",
+                "Um prato pronto sem eu ter que pensar em panela. Coisa boba, mas muda o dia."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2,
+            "privacy": "discreet"
+          }
+        },
+        {
+          "name": "say_rest",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Take a break. The work can wait.",
+            "pt": "Você pode parar um pouco, sabia?"
+          },
+          "phrases": [
+            "youre allowed to rest you know"
+          ],
+          "phrases_pt": [
+            "voce tem direito de descansar sabia"
+          ],
+          "requires_any": [
+            "allowed",
+            "rest",
+            "direito",
+            "descansar",
+            "break"
+          ],
+          "disposition": {
+            "warmth": 3,
+            "respect": 1
+          },
+          "reaction": {
+            "id": "acknowledged",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Easier said than done when chores pile up, though you're probably right.",
+                "Call me out if you see me still hauling stuff at dusk, okay?"
+              ],
+              "pt": [
+                "Falar é fácil, difícil é largar o serviço pela metade. Mas faz sentido.",
+                "Me dá um toque se me vir trabalhando até tarde de novo, combinado?"
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "mock_it",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "You're making a big deal over nothing.",
+            "pt": "Você está fazendo tempestade em copo d'água."
+          },
+          "phrases": [
+            "sounds like youre making a fuss"
+          ],
+          "phrases_pt": [
+            "parece que voce esta fazendo drama"
+          ],
+          "requires_any": [
+            "fuss",
+            "drama",
+            "making"
+          ],
+          "disposition": {
+            "warmth": -2,
+            "tension": 2
+          },
+          "affection": {
+            "decision": "topic.wellbeing.mocked",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "closed",
+            "act": "deflect",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Fine. Back to keeping my mouth shut, same as usual.",
+                "Maybe I am. Won't bring it up around you again."
+              ],
+              "pt": [
+                "Tudo bem. Volto a guardar tudo pra mim, como sempre.",
+                "Pode até ser. Não comento mais nada perto de você."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred"
     }
-   ],
-   "epistemic": "inferred"
-  }
- },
- "scenes": [
-  {
-   "name": "running_on_empty",
-   "subject": "wellbeing.hungry",
-   "shape": "observe",
-   "act": "complain",
-   "polarity": "negative",
-   "predicate": "observation",
-   "temporal": "current",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "conditions": [
-    {
-     "field": "townstead.hunger",
-     "any_of": [
-      "starving",
-      "famished",
-      "hungry"
-     ],
-     "unknown": "fail"
-    }
-   ],
-   "integrations": [
-    "townstead"
-   ],
-   "base_priority": 42,
-   "cooldown_days": 1,
-   "max_mentions_per_7_days": 2,
-   "vars_used": [],
-   "prompt": {
-    "en": "An empty stomach.",
-    "pt": "Estômago vazio."
-   },
-   "lines": {
-    "en": [
-     "I haven't eaten properly today. It's starting to tell.",
-     "I could do with a meal and a sit-down, in that order.",
-     "I skipped a meal, then another. My stomach's started complaining out loud."
-    ],
-    "pt": [
-     "Não comi direito hoje. Já está pesando.",
-     "Uma refeição e um banco pra sentar cairiam bem, nessa ordem.",
-     "Pulei uma refeição, depois outra. Meu estômago já reclama em voz alta."
-    ]
-   },
-   "replies": [
-    {
-     "name": "offer_food",
-     "stance": "practical_help",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "Let me find you something to eat.",
-      "pt": "Deixa eu arrumar algo pra você comer."
-     },
-     "phrases": [
-      "let me find you something to eat"
-     ],
-     "phrases_pt": [
-      "deixa eu arrumar algo pra voce comer"
-     ],
-     "requires_any": [
-      "eat",
-      "arrumar",
-      "comer"
-     ],
-     "disposition": {
-      "warmth": 2,
-      "trust": 1
-     },
-     "reaction": {
-      "id": "grateful",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "You'd do that? Bread would be plenty. Thank you.",
-        "I won't say no. Anything that fills a hand."
-       ],
-       "pt": [
-        "Faria isso? Um pão já basta. Agradeço.",
-        "Não vou recusar. Qualquer coisa que caiba na mão."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "ask_why_hungry",
-     "stance": "curiosity",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "plain",
-     "outcome": "engaged",
-     "label": {
-      "en": "What kept you from eating?",
-      "pt": "O que te impediu de comer?"
-     },
-     "phrases": [
-      "what kept you from eating"
-     ],
-     "phrases_pt": [
-      "o que te impediu de comer"
-     ],
-     "requires_any": [
-      "kept",
-      "eating",
-      "impediu",
-      "comer"
-     ],
-     "disposition": {
-      "familiarity": 2
-     },
-     "reaction": {
-      "id": "explained",
-      "act": "explain",
-      "polarity": "mixed",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "The work didn't stop, so neither did I. Foolish, I know.",
-        "There wasn't much in the stores, and others needed it more."
-       ],
-       "pt": [
-        "O trabalho não parou, então eu também não. Bobagem, eu sei.",
-        "Não tinha muito no estoque, e outros precisavam mais."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    }
-   ],
-   "epistemic": "inferred",
-   "min_variants": 3
   },
-  {
-   "name": "worn_out",
-   "subject": "wellbeing.worn_out",
-   "shape": "observe",
-   "act": "complain",
-   "polarity": "negative",
-   "predicate": "observation",
-   "temporal": "current",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "conditions": [
+  "scenes": [
     {
-     "field": "townstead.fatigue",
-     "any_of": [
-      "drowsy",
-      "exhausted"
-     ],
-     "unknown": "fail"
-    }
-   ],
-   "integrations": [
-    "townstead"
-   ],
-   "base_priority": 41,
-   "cooldown_days": 1,
-   "max_mentions_per_7_days": 2,
-   "vars_used": [],
-   "prompt": {
-    "en": "Worn out.",
-    "pt": "No limite."
-   },
-   "lines": {
-    "en": [
-     "I'm so tired the ground looks soft. Don't let me lie down on it.",
-     "I've been awake too long. Forgive me if I lose the thread.",
-     "I could sleep standing, I think. I nearly did, an hour ago."
-    ],
-    "pt": [
-     "Estou com tanto sono que o chão parece macio. Não me deixe deitar nele.",
-     "Faz tempo demais que não durmo. Desculpe se eu perder o fio.",
-     "Acho que dormiria em pé. Quase dormi, uma hora atrás."
-    ]
-   },
-   "replies": [
-    {
-     "name": "tell_them_to_rest",
-     "stance": "empathy",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "Go and rest. We can talk tomorrow.",
-      "pt": "Vá descansar. A gente conversa amanhã."
-     },
-     "phrases": [
-      "go and rest we can talk tomorrow"
-     ],
-     "phrases_pt": [
-      "va descansar a gente conversa amanha"
-     ],
-     "requires_any": [
-      "rest",
-      "tomorrow",
-      "descansar",
-      "amanha"
-     ],
-     "disposition": {
-      "warmth": 2,
-      "respect": 1
-     },
-     "affection": {
-      "decision": "topic.wellbeing.sent_to_rest",
-      "delta": 1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
-      "polarity": "positive",
+      "name": "running_on_empty",
+      "subject": "wellbeing.hungry",
       "shape": "observe",
-      "lines": {
-       "en": [
-        "I think I will. Thank you for noticing.",
-        "Tomorrow, then. I'll be better company."
-       ],
-       "pt": [
-        "Acho que vou. Agradeço por reparar.",
-        "Amanhã, então. Vou ser uma companhia melhor."
-       ]
-      },
-      "epistemic": "inferred",
+      "act": "complain",
+      "polarity": "negative",
+      "predicate": "observation",
       "temporal": "current",
-      "min_variants": 2
-     }
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.hunger",
+          "any_of": [
+            "starving",
+            "famished",
+            "hungry"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 42,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Running on empty.",
+        "pt": "Barriga roncando."
+      },
+      "lines": {
+        "en": [
+          "Haven't had a proper bite since morning, and my legs are feeling it.",
+          "What I'd give for a hot loaf and a bench right now.",
+          "Skipped breakfast, worked straight through noon. My stomach's loud enough to hear across the yard."
+        ],
+        "pt": [
+          "Não comi nada que preste desde cedo e já estou sentindo nas pernas.",
+          "Dava tudo por um pão quente e um banco pra sentar agora.",
+          "Pulei o café, passei direto do almoço. Minha barriga já está roncando alto."
+        ]
+      },
+      "replies": [
+        {
+          "name": "offer_food",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Hold on, I'll grab you some food.",
+            "pt": "Espera aí, vou buscar algo pra você."
+          },
+          "phrases": [
+            "let me find you something to eat"
+          ],
+          "phrases_pt": [
+            "deixa eu arrumar algo pra voce comer"
+          ],
+          "requires_any": [
+            "eat",
+            "arrumar",
+            "comer",
+            "hold"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "trust": 1
+          },
+          "reaction": {
+            "id": "grateful",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Seriously? Even a crust of bread would save me right now.",
+                "Never turning down free food. Whatever you've got on hand works."
+              ],
+              "pt": [
+                "Sério mesmo? Até um pedaço de pão já me salva agora.",
+                "Comida de graça eu não recuso nunca. O que tiver aí serve."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_why_hungry",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How come you didn't stop to eat?",
+            "pt": "Por que você não parou pra comer?"
+          },
+          "phrases": [
+            "what kept you from eating"
+          ],
+          "phrases_pt": [
+            "o que te impediu de comer"
+          ],
+          "requires_any": [
+            "kept",
+            "eating",
+            "impediu",
+            "comer",
+            "come"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Chores kept piling up and I lost track of the sun. Dumb mistake.",
+                "Pantry was looking pretty thin, and the younger ones ate first."
+              ],
+              "pt": [
+                "O serviço não deu trégua e eu nem vi a hora passar. Bobeira minha.",
+                "A despensa estava meio vazia, então deixei pro pessoal mais novo."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 3
     },
     {
-     "name": "keep_them_talking",
-     "stance": "challenge",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "plain",
-     "outcome": "qualified",
-     "label": {
-      "en": "Stay a moment longer — this won't take long.",
-      "pt": "Fique mais um pouco — não vai demorar."
-     },
-     "phrases": [
-      "stay a moment longer this wont take long"
-     ],
-     "phrases_pt": [
-      "fique mais um pouco nao vai demorar"
-     ],
-     "requires_any": [
-      "stay",
-      "moment",
-      "fique",
-      "demorar"
-     ],
-     "disposition": {
-      "tension": 1
-     },
-     "reaction": {
-      "id": "qualified",
-      "act": "qualify",
-      "polarity": "mixed",
+      "name": "worn_out",
+      "subject": "wellbeing.worn_out",
       "shape": "observe",
-      "lines": {
-       "en": [
-        "A moment. Then I really must sit down.",
-        "All right, but talk slowly. I'm only half here."
-       ],
-       "pt": [
-        "Um instante. Depois eu preciso mesmo sentar.",
-        "Tudo bem, mas fale devagar. Só metade de mim está aqui."
-       ]
-      },
-      "epistemic": "inferred",
+      "act": "complain",
+      "polarity": "negative",
+      "predicate": "observation",
       "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.fatigue",
+          "any_of": [
+            "drowsy",
+            "exhausted"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 41,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Dead on your feet.",
+        "pt": "Caindo de sono."
+      },
+      "lines": {
+        "en": [
+          "Even dirt looks comfortable right now. Don't let me sit down or I'm out.",
+          "Been up since before dawn. If I blink too long, shake my shoulder.",
+          "Half asleep on my feet already. Nearly nodded off leaning on a fence earlier."
+        ],
+        "pt": [
+          "Até esse chão duro está parecendo colchão. Não me deixa sentar senão apago.",
+          "Estou acordado desde antes do sol nascer. Se eu falar nada com nada, já sabe.",
+          "Quase dormindo em pé aqui. Mais cedo quase cochilei encostado na cerca."
+        ]
+      },
+      "replies": [
+        {
+          "name": "tell_them_to_rest",
+          "stance": "empathy",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Go lie down. We'll talk tomorrow.",
+            "pt": "Vai deitar. Amanhã a gente conversa."
+          },
+          "phrases": [
+            "go and rest we can talk tomorrow"
+          ],
+          "phrases_pt": [
+            "va descansar a gente conversa amanha"
+          ],
+          "requires_any": [
+            "rest",
+            "tomorrow",
+            "descansar",
+            "amanha"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "respect": 1
+          },
+          "affection": {
+            "decision": "topic.wellbeing.sent_to_rest",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Yeah, I'm heading inside. Good looking out.",
+                "Deal. Might actually make sense tomorrow."
+              ],
+              "pt": [
+                "Vou mesmo. Valeu por reparar.",
+                "Fechado. Amanhã pelo menos vou conseguir raciocinar."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "keep_them_talking",
+          "stance": "challenge",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "qualified",
+          "label": {
+            "en": "Wait a second, this won't take long.",
+            "pt": "Espera um segundo, é coisa rápida."
+          },
+          "phrases": [
+            "stay a moment longer this wont take long"
+          ],
+          "phrases_pt": [
+            "fique mais um pouco nao vai demorar"
+          ],
+          "requires_any": [
+            "stay",
+            "moment",
+            "fique",
+            "demorar",
+            "second"
+          ],
+          "disposition": {
+            "tension": 1
+          },
+          "reaction": {
+            "id": "qualified",
+            "act": "qualify",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Make it quick. My knees are about done.",
+                "Fine, just keep it simple. My brain's running slow."
+              ],
+              "pt": [
+                "Então vai rápido, que minhas pernas já estão falhando.",
+                "Tá bom, mas fala devagar que minha cabeça não está acompanhando."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 3
+    },
+    {
+      "name": "feeling_the_cold",
+      "subject": "wellbeing.cold",
+      "shape": "observe",
+      "act": "complain",
+      "polarity": "negative",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.temperature",
+          "any_of": [
+            "freezing",
+            "cold"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 42,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Biting cold.",
+        "pt": "Frio cortante."
+      },
+      "lines": {
+        "en": [
+          "Can't shake this chill today no matter what I put on.",
+          "Wind's cutting right through my coat. Feel it down in my joints.",
+          "Fingers are so stiff I can barely grip a handle."
+        ],
+        "pt": [
+          "Hoje não esquento por nada, nem colocando mais roupa.",
+          "Esse vento atravessa o casaco inteiro. Já está doendo nas juntas.",
+          "Meus dedos estão tão duros que mal consigo segurar uma ferramenta."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_after_cold",
+          "stance": "empathy",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Looks freezing. Are you doing okay?",
+            "pt": "Que friaca. Você está bem mesmo?"
+          },
+          "phrases": [
+            "that sounds miserable will you be all right"
+          ],
+          "phrases_pt": [
+            "que sofrimento voce vai ficar bem"
+          ],
+          "requires_any": [
+            "miserable",
+            "right",
+            "sofrimento",
+            "bem",
+            "freezing"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "trust": 1
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "I'll survive. Just waiting to get back near a hearth.",
+                "Sure will, once I thaw out. Nice of you to check."
+              ],
+              "pt": [
+                "Dá pra aguentar. Só estou contando os minutos pra chegar perto do fogo.",
+                "Vou ficar bem, só preciso esquentar. Valeu por perguntar."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "keep_moving",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Keep walking around, it warms you up.",
+            "pt": "Continua andando que o corpo esquenta."
+          },
+          "phrases": [
+            "keep moving then"
+          ],
+          "phrases_pt": [
+            "entao continue se mexendo"
+          ],
+          "requires_any": [
+            "moving",
+            "mexendo",
+            "walking"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "agreed",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "True enough. Better than shivering in one spot.",
+                "Yeah, standing still just lets the frost settle in."
+              ],
+              "pt": [
+                "Faz sentido. Melhor que ficar batendo queixo parado.",
+                "Tem razão. Parado no mesmo lugar só gela mais."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
       "min_variants": 2
-     }
+    },
+    {
+      "name": "feeling_the_heat",
+      "subject": "wellbeing.heat",
+      "shape": "observe",
+      "act": "complain",
+      "polarity": "negative",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.temperature",
+          "any_of": [
+            "hot",
+            "sweltering"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 42,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Sweltering heat.",
+        "pt": "Calor pesado."
+      },
+      "lines": {
+        "en": [
+          "Sun's beating down hard enough to knock me flat.",
+          "Sweating through my shirt and I haven't even started hauling yet.",
+          "Air feels like an oven out here. Can barely string a thought together."
+        ],
+        "pt": [
+          "Esse sol na cabeça está derrubando qualquer um hoje.",
+          "Já estou pingando de suor e mal comecei a pegar peso.",
+          "Parece que estou dentro de um forno. Não dá nem pra pensar direito."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_after_heat",
+          "stance": "empathy",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Brutal out here. Still hanging in?",
+            "pt": "Sol forte demais. Dá pra aguentar?"
+          },
+          "phrases": [
+            "that sounds hard are you managing"
+          ],
+          "phrases_pt": [
+            "isso parece dificil esta aguentando"
+          ],
+          "requires_any": [
+            "managing",
+            "hard",
+            "aguentando",
+            "dificil",
+            "hanging"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "trust": 1
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Barely, to be honest. Drinking water whenever I can.",
+                "Hanging in there. Appreciate you checking on me."
+              ],
+              "pt": [
+                "Por um fio, pra ser sincero. Bebendo água toda hora.",
+                "Vou levando. Bom você ter dado uma olhada."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "take_it_slow",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Pace yourself until the sun drops.",
+            "pt": "Vai com calma até o sol baixar."
+          },
+          "phrases": [
+            "take it slow until it passes"
+          ],
+          "phrases_pt": [
+            "va devagar ate passar"
+          ],
+          "requires_any": [
+            "slow",
+            "passes",
+            "devagar",
+            "passar",
+            "yourself"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "agreed",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "No argument here. Slow is the only speed I have left.",
+                "Smart idea. Nobody's winning any races in this sun."
+              ],
+              "pt": [
+                "Nem precisa mandar duas vezes. Mais devagar que isso eu paro.",
+                "Ótimo plano. Com esse sol ninguém vai longe correndo."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 2
     }
-   ],
-   "epistemic": "inferred",
-   "min_variants": 3
-  }
- ]
+  ]
 }

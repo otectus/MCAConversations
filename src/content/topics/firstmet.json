@@ -10,14 +10,14 @@
   "return_question": "conversations.us",
   "leave_lines": {
     "en": [
-      "That is how it went, near enough.",
-      "Right. A long time ago now.",
-      "Anyway. You are here."
+      "That's about the whole of it, anyway.",
+      "Funny how fast that turns into old news.",
+      "Either way, here we are."
     ],
     "pt": [
-      "Foi mais ou menos assim.",
-      "Certo. Faz tempo já.",
-      "Enfim. Você está aqui."
+      "Pelo que lembro, foi bem por aí.",
+      "Engraçado como isso já parece longe.",
+      "De todo jeito, cá estamos."
     ]
   },
   "ages": [
@@ -25,17 +25,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Good to remember it.",
-    "pt": "Bom lembrar disso."
+    "en": "Nice to think back on.",
+    "pt": "Foi bom relembrar disso."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about then?",
-      "pt": "Mais alguma coisa sobre aquela época?"
+      "en": "More on how we met?",
+      "pt": "Mais sobre quando nos conhecemos?"
     },
     "leave": {
-      "en": "We'll leave the rest of it.",
-      "pt": "Deixamos o resto."
+      "en": "Let's leave it at that.",
+      "pt": "Vamos deixar por isso mesmo."
     }
   },
   "scenes": [
@@ -65,19 +65,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "When we met.",
-        "pt": "Quando nos conhecemos."
+        "en": "When we first met.",
+        "pt": "Quando a gente se conheceu."
       },
       "lines": {
         "en": [
-          "We haven't known each other long. I'm still getting to know you.",
-          "Our first meeting was fairly recent. No need to turn it into a grand tale.",
-          "We're still near the beginning of knowing each other."
+          "Not much of a story yet. We barely just met.",
+          "Give it a minute. I'm still figuring out what you're like.",
+          "Wasn't that long ago, honestly. Hardly feels like old history."
         ],
         "pt": [
-          "A gente se conhece há pouco tempo. Ainda estou conhecendo você.",
-          "Nosso primeiro encontro foi há pouco tempo. Não precisa virar uma grande história.",
-          "Ainda estamos no começo de nos conhecer."
+          "Ainda nem tem muita história. A gente acabou de se conhecer.",
+          "Calma lá, ainda estou pegando o seu jeito.",
+          "Faz bem pouco tempo, na real. Nem dá pra chamar de passado."
         ]
       },
       "replies": [
@@ -90,8 +90,8 @@
           "tone": "playful",
           "outcome": "engaged",
           "label": {
-            "en": "What did you make of me?",
-            "pt": "O que você achou de mim?"
+            "en": "So what was your first impression?",
+            "pt": "Qual foi sua primeira impressão, então?"
           },
           "phrases": [
             "what did you make of me",
@@ -113,14 +113,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "I'm keeping an open mind. One meeting only tells you so much.",
-                "I couldn't have known much yet. I'd rather find out than guess.",
-                "I wouldn't want to make a whole judgement from a brief meeting."
+                "Ask me again next week. One chat isn't enough to go on.",
+                "Hard to tell from five minutes, though you didn't scare me off.",
+                "Still deciding. I prefer seeing what folks do over guessing."
               ],
               "pt": [
-                "Quero dar tempo ao tempo. Um encontro só não diz tudo.",
-                "Eu ainda não tinha como saber muita coisa. Prefiro descobrir a adivinhar.",
-                "Não quero formar uma opinião inteira a partir de um encontro breve."
+                "Me pergunta semana que vem. Uma conversa só não mostra tudo.",
+                "Difícil saber em cinco minutos, mas pelo menos você não me assustou.",
+                "Ainda estou decidindo. Gosto mais de ver na prática do que ficar chutando."
               ]
             },
             "epistemic": "inferred"
@@ -135,8 +135,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I remember it too.",
-            "pt": "Eu também lembro."
+            "en": "Yeah, I remember that day.",
+            "pt": "Eu também lembro daquele dia."
           },
           "phrases": [
             "i remember it too",
@@ -157,14 +157,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Then we have somewhere to start.",
-                "Good. There'll be time to get beyond first impressions.",
-                "Then we can let the next conversation add to it."
+                "At least we're starting on the same page.",
+                "Glad it wasn't just me. Plenty of time to talk more.",
+                "Fair enough. Next time we cross paths, we'll have more to go on."
               ],
               "pt": [
-                "Então temos um ponto de partida.",
-                "Que bom. Vai dar tempo de ir além das primeiras impressões.",
-                "Então podemos deixar a próxima conversa acrescentar algo."
+                "Pelo menos a gente já começa na mesma página.",
+                "Que bom que não foi só coisa da minha cabeça. Temos tempo pra conversar mais.",
+                "Justo. Na próxima vez que a gente se esbarrar, já tem mais assunto."
               ]
             },
             "epistemic": "inferred",
@@ -200,19 +200,19 @@
       "cooldown_days": 5,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "The first time.",
-        "pt": "A primeira vez."
+        "en": "Back when we met.",
+        "pt": "Aquele nosso primeiro encontro."
       },
       "lines": {
         "en": [
-          "We've known each other a while. I'd rather admit the details are fuzzy than invent a better meeting.",
-          "I remember that we've met before. The small details? I wouldn't swear to those.",
-          "We've known each other long enough that I shouldn't claim every detail is sharp."
+          "It's been a long time. Half the details are probably wrong by now, so I won't make things up.",
+          "I remember meeting you, sure. Ask me what day of the week it was and I'm lost.",
+          "We go back far enough that the edges got blurry. Better than pretending I recall every word."
         ],
         "pt": [
-          "A gente já se conhece há um tempo. Prefiro admitir que os detalhes escapam a inventar um encontro melhor.",
-          "Lembro que já nos conhecíamos. Os detalhes? Não ponho a mão no fogo por eles.",
-          "A gente se conhece há tempo suficiente para eu não dizer que lembro cada detalhe."
+          "Já faz um bom tempo. Metade dos detalhes já sumiu, melhor não inventar moda.",
+          "Lembro de conhecer você, claro. Agora, se perguntar até o dia da semana, eu já travo.",
+          "A gente se conhece faz tempo o bastante pra memória falhar. Melhor assumir do que fingir que lembro tudo."
         ]
       },
       "replies": [
@@ -225,8 +225,8 @@
           "tone": "playful",
           "outcome": "engaged",
           "label": {
-            "en": "My memory of it differs.",
-            "pt": "Minha memória disso é outra."
+            "en": "Wait, that's not how I remember it.",
+            "pt": "Espera, não foi bem assim que eu lembro."
           },
           "phrases": [
             "my memory of it differs",
@@ -235,7 +235,8 @@
           "requires_any": [
             "memory",
             "recall",
-            "differs"
+            "differs",
+            "thats"
           ],
           "disposition": {
             "familiarity": 3,
@@ -249,14 +250,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "That's fair. Your memory is yours; I won't try to overwrite it.",
-                "Then we can leave the details uncertain. We don't need to agree on every one.",
-                "That's possible. Two memories don't have to match perfectly."
+                "Could be you're right. I'm not fighting anyone over my own bad memory.",
+                "Alright, I'll take your word for it. Two people rarely remember the same day alike.",
+                "Fair shot. My brain swaps dates around all the time anyway."
               ],
               "pt": [
-                "Justo. A lembrança é sua; não vou tentar mudar sua versão.",
-                "Então podemos deixar os detalhes em aberto. Não precisamos concordar em tudo.",
-                "É possível. Duas lembranças não precisam combinar perfeitamente."
+                "Capaz de você ter razão. Não vou brigar por causa da minha memória ruim.",
+                "Tá certo, confio na sua versão. Duas pessoas quase nunca lembram igual.",
+                "Pode ser mesmo. Minha cabeça troca as datas direto."
               ]
             },
             "epistemic": "inferred"
@@ -271,8 +272,8 @@
           "tone": "playful",
           "outcome": "appreciated",
           "label": {
-            "en": "We can leave the details fuzzy.",
-            "pt": "Podemos deixar os detalhes em aberto."
+            "en": "Fine by me, leave the details blurry.",
+            "pt": "Por mim tudo bem, deixa os detalhes vagos."
           },
           "phrases": [
             "we can leave the details fuzzy"
@@ -294,14 +295,14 @@
             "shape": "celebrate",
             "lines": {
               "en": [
-                "Gladly. I like a good story, but I don't need to put words in your mouth.",
-                "Agreed. Talking now matters more to me than polishing the beginning.",
-                "That suits me. The beginning doesn't need embellishment."
+                "Works for me. No point dressing up a story that was fine plain.",
+                "Deal. What we say today beats polishing up some old memory.",
+                "Glad you think so. Good company doesn't need a fancy origin story."
               ],
               "pt": [
-                "Por mim, tudo bem. Gosto de uma boa história, mas sem pôr palavras na sua boca.",
-                "Combinado. Conversar agora vale mais para mim que enfeitar o começo.",
-                "Por mim, tudo bem. O começo não precisa de enfeite."
+                "Fechado. Não tem por que enfeitar uma história que já era boa simples.",
+                "Combinado. A conversa de hoje vale bem mais do que ficar polindo lembrança velha.",
+                "Que bom que concorda. A gente não precisa de um começo de novela."
               ]
             },
             "epistemic": "inferred"

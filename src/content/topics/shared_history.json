@@ -11,44 +11,44 @@
   "return_question": "conversations.cat.events",
   "leave_lines": {
     "en": [
-      "That's where we'll leave it.",
-      "Until our next conversation.",
-      "Take care, then."
+      "Leave it there for now, I suppose.",
+      "Catch you around the square later.",
+      "Right, back to what I was doing."
     ],
     "pt": [
-      "Vamos deixar por aí.",
-      "Até nossa próxima conversa.",
-      "Vá com cuidado, então."
+      "Deixa assim por enquanto, então.",
+      "A gente se vê pela praça mais tarde.",
+      "Bom, vou voltar para o que eu tava fazendo."
     ]
   },
   "ages": [
     "adult"
   ],
   "leave_label": {
-    "en": "So we have.",
-    "pt": "Pois é."
+    "en": "I should get going.",
+    "pt": "Preciso ir andando."
   },
   "followup": {
     "prompt": {
-      "en": "More of the record?",
-      "pt": "Mais do histórico?"
+      "en": "Anything else from back then?",
+      "pt": "Mais alguma coisa de antes?"
     },
     "leave": {
-      "en": "The rest of it keeps.",
-      "pt": "O resto pode esperar."
+      "en": "Save the rest for later.",
+      "pt": "Deixa o resto para outra hora."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Our shared history should be what actually happened between us. I don't want to embellish it.",
-        "I'd rather keep our past honest, even when the honest version is ordinary.",
-        "I'd like our shared past to stay honest, without imaginary favours filling the gaps."
+        "If we talk about the past, let's stick to what actually happened.",
+        "No need to dress up old times. Plain facts are plenty.",
+        "I'd rather remember things as they were, even the dull bits."
       ],
       "pt": [
-        "Nossa história deve ser o que realmente aconteceu entre nós. Não quero enfeitar.",
-        "Prefiro que nosso passado seja contado com honestidade, mesmo quando a versão verdadeira é comum.",
-        "Quero que nosso passado em comum continue honesto, sem favores imaginários preenchendo as lacunas."
+        "Se a gente for lembrar do passado, vamos ficar no que aconteceu de verdade.",
+        "Não precisa enfeitar o que já passou. Os fatos simples já bastam.",
+        "Prefiro lembrar das coisas como foram, até das partes sem graça."
       ]
     },
     "open": {
@@ -63,19 +63,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "What we've been through.",
-        "pt": "Pelo que já passamos."
+        "en": "Looking back a bit.",
+        "pt": "Olhando um pouco para trás."
       },
       "lines": {
         "en": [
-          "Our shared history should be what actually happened between us. I don't want to embellish it.",
-          "I'd rather keep our past honest, even when the honest version is ordinary.",
-          "I'd like our shared past to stay honest, without imaginary favours filling the gaps."
+          "Between the two of us, we've got enough real history without making anything up.",
+          "I'd sooner keep our story straight than turn small favors into tall tales.",
+          "What actually passed between us is plenty to go on. No need to polish it."
         ],
         "pt": [
-          "Nossa história deve ser o que realmente aconteceu entre nós. Não quero enfeitar.",
-          "Prefiro que nosso passado seja contado com honestidade, mesmo quando a versão verdadeira é comum.",
-          "Quero que nosso passado em comum continue honesto, sem favores imaginários preenchendo as lacunas."
+          "Entre nós dois já tem história real suficiente, não precisa inventar nada.",
+          "Prefiro manter nossa história direita do que transformar favor pequeno em caso grande.",
+          "O que realmente aconteceu entre a gente já dá conta. Não precisa dar brilho."
         ]
       },
       "replies": [
@@ -88,14 +88,15 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What is worth keeping in the record?",
-            "pt": "O que vale a pena guardar na memória?"
+            "en": "What sticks out to you from back then?",
+            "pt": "O que mais ficou marcado para você daquela época?"
           },
           "phrases": [
             "what is worth keeping in the record"
           ],
           "requires_any": [
-            "worth"
+            "worth",
+            "sticks"
           ],
           "disposition": {
             "familiarity": 2
@@ -108,14 +109,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "What was said and what followed from it. The meaning can be different for each of us.",
-                "Real exchanges, however small. I wouldn't add a favour just because it makes a nicer story.",
-                "The actual conversations, with room for each of us to understand them differently."
+                "Just what got said and what came of it. Funny how you and I might remember the same day differently.",
+                "Ordinary things, mostly. A straight answer when I needed one beats a grand favor any day.",
+                "Little moments that stuck. I wouldn't change how you remember them just to match mine."
               ],
               "pt": [
-                "O que foi dito e o que veio depois. O significado pode ser diferente para cada um de nós.",
-                "Conversas reais, por menores que sejam. Não acrescentaria um favor só para melhorar a história.",
-                "As conversas reais, com espaço para cada um entendê-las de um jeito."
+                "Só o que foi dito e o que deu depois. Engraçado como a gente lembra do mesmo dia de jeitos diferentes.",
+                "Coisas simples, na maior parte. Uma resposta reta na hora certa vale mais que um favor enorme.",
+                "Pequenos momentos que ficaram. Eu não mudaria a sua lembrança só para bater com a minha."
               ]
             },
             "epistemic": "inferred"
@@ -130,8 +131,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "An ordinary record can still matter.",
-            "pt": "Uma história comum ainda pode importar."
+            "en": "Even small things count for something.",
+            "pt": "Até as coisas pequenas têm seu valor."
           },
           "phrases": [
             "an ordinary record can still matter"
@@ -139,7 +140,8 @@
           "requires_any": [
             "ordinary",
             "still",
-            "matter"
+            "matter",
+            "something"
           ],
           "disposition": {
             "warmth": 3
@@ -151,14 +153,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I agree. A small exchange can be worth remembering without becoming a grand tale.",
-                "Yes. We can let each conversation mean what it actually meant.",
-                "I think so. Even a small exchange can have a meaning worth keeping."
+                "They do. Half the good memories around here started with a five-minute chat by the fence.",
+                "Glad you see it that way. Big stories usually get half the details wrong anyway.",
+                "Right. Something plain can still sit with you for a long while."
               ],
               "pt": [
-                "Concordo. Uma conversa pequena pode valer uma lembrança sem virar uma grande história.",
-                "Sim. Podemos deixar cada conversa ter o significado que realmente teve.",
-                "Também acho. Até uma conversa pequena pode ter um significado que vale guardar."
+                "Têm mesmo. Metade das boas lembranças daqui começou numa prosa de cinco minutos na cerca.",
+                "Bom que você vê assim. História grande quase sempre erra metade dos detalhes.",
+                "Pois é. Uma coisa simples pode ficar com a gente por muito tempo."
               ]
             },
             "epistemic": "inferred",
@@ -174,15 +176,16 @@
           "tone": "blunt",
           "outcome": "rebuffed",
           "label": {
-            "en": "Keeping any record is pointless.",
-            "pt": "Guardar qualquer lembrança é inútil."
+            "en": "No point digging up old talk.",
+            "pt": "Não tem por que ficar remexendo em conversa velha."
           },
           "phrases": [
             "keeping any record is pointless"
           ],
           "requires_any": [
             "any",
-            "pointless"
+            "pointless",
+            "old"
           ],
           "disposition": {
             "warmth": -2,
@@ -201,14 +204,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I see it differently. We can leave the subject there.",
-                "All right. I won't press you to discuss it.",
-                "We see that differently. There's no need to press it."
+                "Fair enough. No one's forcing a trip down memory lane.",
+                "Suit yourself. I'll drop it.",
+                "Have it your way. Plenty of other things to talk about."
               ],
               "pt": [
-                "Vejo de outro jeito. Podemos deixar o assunto por aí.",
-                "Tudo bem. Não vou insistir para que fale disso.",
-                "Vemos isso de jeitos diferentes. Não precisa insistir."
+                "Tudo bem. Ninguém aqui tá te obrigando a lembrar de nada.",
+                "Como quiser. Já parei.",
+                "Tá certo. Tem muita outra coisa para falar."
               ]
             },
             "epistemic": "inferred",
@@ -231,19 +234,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Something I've forgotten.",
-        "pt": "Algo que eu esqueci."
+        "en": "Something you probably forgot.",
+        "pt": "Algo que você deve ter esquecido."
       },
       "lines": {
         "en": [
-          "There is one entry on it you have certainly forgotten, and it is the one I think about most.",
-          "You did something once that mattered enormously to me and cost you about a minute of your day.",
-          "The day you would name as the important one is not the day I would name, and I have never told you that."
+          "There's one day you definitely forgot about, and it's the one that stuck with me.",
+          "You did me a solid once without even thinking twice. Took you a minute, saved my whole afternoon.",
+          "Ask me which day mattered and I'd pick a totally different one than you would."
         ],
         "pt": [
-          "Tem uma entrada nela que você com certeza esqueceu, e é a que eu mais penso.",
-          "Você fez uma coisa uma vez que importou enormemente para mim e te custou um minuto do seu dia.",
-          "O dia que você chamaria de importante não é o dia que eu chamaria, e eu nunca te contei isso."
+          "Tem um dia que você com certeza esqueceu, e foi justamente o que ficou na minha cabeça.",
+          "Você me quebrou um galho uma vez sem nem pensar duas vezes. Levou um minuto seu e salvou minha tarde.",
+          "Se me perguntar qual dia importou mais, eu escolheria um bem diferente do seu."
         ]
       },
       "replies": [
@@ -256,8 +259,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Can the same exchange mean different things to us?",
-            "pt": "A mesma conversa pode significar coisas diferentes para nós?"
+            "en": "Why would the same day land differently?",
+            "pt": "Por que o mesmo dia bateria diferente?"
           },
           "phrases": [
             "can the same exchange mean different things to us"
@@ -288,14 +291,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Certainly. I can explain my side without deciding what yours must be.",
-                "I think so. That's a reason to ask, rather than insist we remember it the same way.",
-                "Yes. Remembering an exchange doesn't give me ownership of your side."
+                "Because you only saw your half of the morning. You didn't see what kind of mess I was in before you walked up.",
+                "Easy. One person's throwaway remark is another person's good news, and neither side is wrong.",
+                "I can tell you what it meant on my end without expecting it to mean the same on yours."
               ],
               "pt": [
-                "Com certeza. Posso explicar meu lado sem decidir qual deve ser o seu.",
-                "Também acho. É um motivo para perguntar, em vez de exigir que lembremos do mesmo jeito.",
-                "Sim. Lembrar de uma conversa não me torna dono do seu lado."
+                "Porque você só viu a sua metade da manhã. Não viu a encrenca em que eu tava antes de você chegar.",
+                "Simples. Uma fala solta para um pode ser uma baita notícia para o outro, e nenhum dos dois tá errado.",
+                "Posso te contar o que significou do meu lado sem esperar que tenha o mesmo peso do seu."
               ]
             },
             "epistemic": "inferred"
@@ -310,8 +313,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Small conversations can matter too.",
-            "pt": "Conversas pequenas também podem importar."
+            "en": "Little turns often matter more than big ones.",
+            "pt": "Pequenas coisas costumam valer mais que as grandes."
           },
           "phrases": [
             "small conversations can matter too"
@@ -339,14 +342,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Yes. This one doesn't need to become larger than it is to count.",
-                "I agree. It's enough to have had it honestly.",
-                "Agreed. It can be ordinary and still be worth having."
+                "That's the truth of it. Doesn't need fireworks to stick.",
+                "Yeah. Just glad we could have a straight talk like that.",
+                "Couldn't agree more. Ordinary days hold up better anyway."
               ],
               "pt": [
-                "Sim. Esta não precisa ficar maior do que é para ter valor.",
-                "Concordo. Já basta ter conversado com honestidade.",
-                "Concordo. Pode ser comum e ainda valer a pena."
+                "É bem por aí. Não precisa de alarde para ficar marcado.",
+                "Pois é. Ainda bem que deu para ter uma conversa franca daquelas.",
+                "Concordo em cheio. Dia comum aguenta mais o tempo."
               ]
             },
             "epistemic": "inferred",
@@ -362,8 +365,8 @@
           "tone": "blunt",
           "outcome": "rebuffed",
           "label": {
-            "en": "You're making too much of ordinary talk.",
-            "pt": "Você dá importância demais a uma conversa comum."
+            "en": "You're reading too much into idle chatter.",
+            "pt": "Você tá vendo coisa demais em conversa fiada."
           },
           "phrases": [
             "youre making too much of ordinary talk"
@@ -391,14 +394,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Perhaps we value it differently. I'll leave it there.",
-                "I hear you. We don't have to agree about its size.",
-                "Then we can disagree without making the conversation larger."
+                "Maybe I am. We don't have to weigh it the same way.",
+                "Could be. I'll keep my end of it to myself, then.",
+                "All right, point taken. Let's not make a mountain out of it."
               ],
               "pt": [
-                "Talvez demos valores diferentes a isso. Vou deixar por aí.",
-                "Entendo. Não precisamos concordar sobre o tamanho disso.",
-                "Então podemos discordar sem aumentar esta conversa."
+                "Talvez eu esteja mesmo. A gente não precisa dar o mesmo peso.",
+                "Pode ser. Vou guardar a minha parte para mim, então.",
+                "Tá bom, entendi o recado. Sem fazer tempestade em copo d'água."
               ]
             },
             "epistemic": "inferred",
@@ -463,19 +466,19 @@
       "cooldown_days": 7,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "The one we don't mention.",
-        "pt": "A que a gente não menciona."
+        "en": "The thing we're skirting around.",
+        "pt": "O assunto que a gente evita."
       },
       "lines": {
         "en": [
-          "There's still a strain between us. I'd rather acknowledge that than act as though everything's settled.",
-          "Things between us aren't fully repaired. We don't have to go into every detail right now.",
-          "There's an unresolved strain between us. I'd rather be honest about that."
+          "Things are still stiff between us. I'd rather name it than pretend we're fine.",
+          "We haven't really smoothed things over yet. No need to hash it all out right this second, though.",
+          "There's still an edge between us. Better to say so plainly than walk on eggshells."
         ],
         "pt": [
-          "Ainda há um mal-estar entre nós. Prefiro reconhecer isso a agir como se tudo estivesse resolvido.",
-          "As coisas entre nós ainda não se acertaram. Não precisamos entrar em todos os detalhes agora.",
-          "Há um mal-estar entre nós que ainda não se resolveu. Prefiro reconhecer isso."
+          "O clima ainda tá meio travado entre nós. Prefiro dizer logo do que fingir que tá tudo bem.",
+          "A gente ainda não se acertou direito. Mas também não precisa destrinchar tudo agora mesmo.",
+          "Ainda ficou uma ponta solta entre a gente. Melhor falar claro do que ficar pisando em ovos."
         ]
       },
       "replies": [
@@ -488,8 +491,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "We can talk about where things stand.",
-            "pt": "Podemos falar sobre como estão as coisas."
+            "en": "Might as well clear the air now.",
+            "pt": "Melhor limpar esse clima de uma vez."
           },
           "phrases": [
             "we can talk about where things stand"
@@ -497,7 +500,8 @@
           "requires_any": [
             "where",
             "things",
-            "stand"
+            "stand",
+            "might"
           ],
           "disposition": {
             "trust": 3,
@@ -518,14 +522,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "I'd like that. Talking is a start; it doesn't automatically put everything right.",
-                "All right. Let's leave room for both of us to speak, and for an answer we might dislike.",
-                "We can. An honest conversation can begin without pretending we're already reconciled."
+                "Good. Talking won't magically fix it, though at least we'll know where we stand.",
+                "All right. Let's hear each other out, even if neither of us likes the answer.",
+                "Works for me. We can start honest without acting like everything's patched up already."
               ],
               "pt": [
-                "Eu gostaria. Conversar é um começo; não resolve tudo automaticamente.",
-                "Tudo bem. Vamos deixar espaço para os dois falarem, até para ouvir uma resposta de que não gostamos.",
-                "Podemos. Uma conversa honesta pode começar sem fingir que já fizemos as pazes."
+                "Bom. Conversar não conserta tudo num passe de mágica, mas pelo menos a gente sabe onde pisa.",
+                "Tudo bem. Vamos nos ouvir, mesmo que nenhum dos dois goste muito da resposta.",
+                "Por mim tudo certo. Dá para começar com franqueza sem fingir que já tá tudo às mil maravilhas."
               ]
             },
             "epistemic": "inferred"
@@ -540,8 +544,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I'd rather leave it for now.",
-            "pt": "Prefiro deixar isso para depois."
+            "en": "Let's hold off on that for today.",
+            "pt": "Vamos deixar isso quieto por hoje."
           },
           "phrases": [
             "id rather leave it for now"
@@ -549,7 +553,8 @@
           "requires_any": [
             "rather",
             "leave",
-            "now"
+            "now",
+            "today"
           ],
           "disposition": {
             "warmth": 2,
@@ -563,14 +568,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Understood. Leaving it alone for now isn't the same as settling it.",
-                "All right. I won't pretend that answer is forgiveness, but I can respect it.",
-                "I understand. We can pause without calling it resolved."
+                "Sure. Putting it off doesn't mean it's gone, just that today isn't the day.",
+                "Fair enough. I won't take silence for an apology, though I'll respect the pause.",
+                "Got it. We can let it sit without calling it settled."
               ],
               "pt": [
-                "Entendo. Deixar quieto por enquanto não é a mesma coisa que resolver.",
-                "Tudo bem. Não vou fingir que essa resposta é perdão, mas posso respeitar.",
-                "Entendo. Podemos fazer uma pausa sem chamar isso de solução."
+                "Tá bom. Deixar para depois não apaga o assunto, só quer dizer que hoje não é o dia.",
+                "Tudo bem. Não vou confundir silêncio com desculpa, mas respeito a pausa.",
+                "Entendi. A gente pode dar um tempo nisso sem chamar de resolvido."
               ]
             },
             "epistemic": "inferred",
@@ -628,19 +633,19 @@
       "cooldown_days": 7,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "A date nobody marks.",
-        "pt": "Uma data que ninguém marca."
+        "en": "An unmarked stretch of time.",
+        "pt": "Um tempo que ninguém conta."
       },
       "lines": {
         "en": [
-          "We've known each other for at least forty days. That's something we can actually count.",
-          "Forty days or more since we first met. No need to invent an anniversary beyond that.",
-          "At least forty days of knowing each other. That's worth a moment."
+          "You and I have known each other at least forty days now. Funny how fast that stacks up.",
+          "Forty days or more since you first turned up here. No cake needed, just thought of it.",
+          "Counted it up the other morning, and it's been forty days at minimum since we met."
         ],
         "pt": [
-          "A gente se conhece há pelo menos quarenta dias. Isso é algo que dá para contar de verdade.",
-          "Quarenta dias ou mais desde que nos conhecemos. Não precisa inventar uma data comemorativa além disso.",
-          "Pelo menos quarenta dias desde que nos conhecemos. Vale parar um momento."
+          "A gente já se conhece faz pelo menos quarenta dias. Engraçado como o tempo passa rápido.",
+          "Quarenta dias ou mais desde que você apareceu por aqui. Não precisa de festa, só lembrei disso.",
+          "Fiz as contas outro dia de manhã, e já deu no mínimo quarenta dias desde que a gente se conheceu."
         ]
       },
       "replies": [
@@ -653,8 +658,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "How long has it been?",
-            "pt": "Há quanto tempo é?"
+            "en": "Wait, how long has it really been?",
+            "pt": "Espera, faz quanto tempo mesmo?"
           },
           "phrases": [
             "how long has it been",
@@ -676,14 +681,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "At least forty days since our first meeting. I won't pretend a rough count is an exact date.",
-                "Forty days or more. That's the part I can say with confidence.",
-                "Forty or more since the first meeting. I'll keep to what I know."
+                "At least forty days since we first crossed paths. Could be a few more, I wasn't keeping a calendar.",
+                "Forty days, give or take. That much I'm sure of.",
+                "Forty or better since the first time we spoke. Time blurs out here, though that part's solid."
               ],
               "pt": [
-                "Pelo menos quarenta dias desde nosso primeiro encontro. Não vou fingir que uma conta aproximada é uma data exata.",
-                "Quarenta dias ou mais. Essa parte posso dizer com confiança.",
-                "Quarenta ou mais desde o primeiro encontro. Vou ficar com o que sei."
+                "Pelo menos quarenta dias desde a primeira vez que a gente se cruzou. Pode ter uns a mais, não marquei no calendário.",
+                "Quarenta dias, por aí. Disso eu tenho certeza.",
+                "Quarenta ou mais desde a primeira conversa. O tempo aqui mistura um pouco, mas essa conta fecha."
               ]
             },
             "epistemic": "inferred"
@@ -698,8 +703,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "That deserves marking.",
-            "pt": "Isso merece ser marcado."
+            "en": "Still worth raising a glass to.",
+            "pt": "Ainda assim vale um brinde."
           },
           "phrases": [
             "that deserves marking",
@@ -707,7 +712,8 @@
           ],
           "requires_any": [
             "deserves",
-            "mark"
+            "mark",
+            "raising"
           ],
           "disposition": {
             "warmth": 4,
@@ -727,14 +733,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Then here's to knowing each other a little longer.",
-                "We can mark it with this conversation. That seems enough to me.",
-                "Then let this be a small acknowledgement of it."
+                "Here's to sticking around a while longer, then.",
+                "Just mentioning it out loud feels like marking it enough for me.",
+                "A quiet nod to it is plenty. Glad you're still around."
               ],
               "pt": [
-                "Então, que bom que a gente já se conhece há um pouco mais de tempo.",
-                "Podemos marcar com esta conversa. Para mim, parece suficiente.",
-                "Então que esta conversa seja uma pequena forma de marcar isso."
+                "Então que a gente continue por aqui mais um bom tempo.",
+                "Só de falar nisso em voz alta já tá bem marcado para mim.",
+                "Só lembrar já basta. Bom ter você por perto ainda."
               ]
             },
             "epistemic": "inferred",
@@ -796,19 +802,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Something you could weigh in on.",
-        "pt": "Algo para você opinar."
+        "en": "Could use your take.",
+        "pt": "Queria ouvir sua opinião."
       },
       "lines": {
         "en": [
-          "I keep going back and forth about %2$s, and I would rather hear a plain opinion than keep circling it.",
-          "Nobody in the lane is neutral about %2$s. You are, near enough. What would you do?",
-          "I have been turning %2$s over for longer than it deserves. Tell me how it looks from outside."
+          "I keep going back and forth on %2$s, and I'd rather hear a straight take than keep stewing over it.",
+          "Everyone down the lane has a loud opinion about %2$s. You're about the only neutral head around. What would you do?",
+          "Been turning %2$s over in my head all week. Give me an outside pair of eyes on it."
         ],
         "pt": [
-          "Fico indo e voltando sobre %2$s, e prefiro ouvir uma opinião franca a continuar dando voltas.",
-          "Ninguém na viela é neutro sobre %2$s. Você quase é. O que você faria?",
-          "Ando remoendo %2$s por mais tempo do que merece. Me diga como isso parece de fora."
+          "Fico indo e vindo com essa história de %2$s, e prefiro ouvir uma opinião direta do que continuar esquentando a cabeça.",
+          "Todo mundo na rua tem palpite pronto sobre %2$s. Você é quase a única cabeça neutra por aqui. O que faria?",
+          "Tô remoendo %2$s a semana inteira. Me dá uma visão de fora disso."
         ]
       },
       "replies": [
@@ -821,8 +827,8 @@
           "tone": "plain",
           "outcome": "accepted",
           "label": {
-            "en": "Here is what I would do.",
-            "pt": "Eu faria assim."
+            "en": "Honestly, here's what I'd do.",
+            "pt": "Sinceramente, eu faria assim."
           },
           "phrases": [
             "here is what i would do",
@@ -830,7 +836,8 @@
           ],
           "requires_any": [
             "would",
-            "place"
+            "place",
+            "honestly"
           ],
           "disposition": {
             "respect": 2,
@@ -846,14 +853,14 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "That is a plain answer, and I asked for one. I will sit with it tonight and tell you what I chose.",
-                "Right. You have not left me much room to keep circling, which is what I wanted.",
-                "I can work with that. It is not what I expected to hear, which is probably the use of asking."
+                "Straight and simple. Just what I needed. Let me sleep on it and I'll tell you how I jump.",
+                "Good, you didn't give me wiggle room to keep stalling. That helps.",
+                "I can work with that. Not the answer I expected, which is probably why I had to ask."
               ],
               "pt": [
-                "É uma resposta franca, e foi o que eu pedi. Vou pensar nisso hoje à noite e te digo o que escolhi.",
-                "Certo. Você não me deixou muito espaço para ficar dando voltas, que era o que eu queria.",
-                "Dá para trabalhar com isso. Não é o que eu esperava ouvir, e talvez seja essa a serventia de perguntar."
+                "Direto e reto. Era disso que eu precisava. Vou dormir pensando nisso e depois te conto o que decidi.",
+                "Ótimo, você não me deixou brecha para ficar enrolando. Isso ajuda.",
+                "Dá para ir por aí. Não era a resposta que eu esperava, e talvez por isso mesmo eu precisasse perguntar."
               ]
             }
           }
@@ -867,8 +874,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Which way are you leaning already?",
-            "pt": "Para que lado você já está pendendo?"
+            "en": "Which way are you already leaning?",
+            "pt": "Para que lado você já tá pendendo?"
           },
           "phrases": [
             "which way are you leaning already",
@@ -890,14 +897,14 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "Towards the easy one, and I do not trust myself about that.",
-                "Towards whichever answer means nobody has to be told anything.",
-                "I am not leaning at all. That is the trouble; I have made a level thing out of something that has a right answer."
+                "Toward the easy option, which tells me I shouldn't trust my gut on this one.",
+                "Toward whichever choice keeps me from having an awkward talk with someone.",
+                "Nowhere, honestly. That's the problem. I turned a clear choice into a stalemate."
               ],
               "pt": [
-                "Para o lado fácil, e eu não confio em mim nisso.",
-                "Para a resposta em que ninguém precisa ser avisado de nada.",
-                "Não estou pendendo para lado nenhum. É esse o problema; transformei em empate uma coisa que tem resposta certa."
+                "Para o caminho mais fácil, o que já me diz que não devo confiar muito no meu instinto dessa vez.",
+                "Para a escolha que me livra de ter uma conversa chata com alguém.",
+                "Para lado nenhum, para falar a verdade. É esse o problema. Transformei uma escolha simples num impasse."
               ]
             }
           }
@@ -911,8 +918,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "I can ask around for you, though that is not a promise of an answer.",
-            "pt": "Posso perguntar por aí, mas isso não é promessa de resposta."
+            "en": "I can ask around, no promises though.",
+            "pt": "Posso sondar por aí, mas sem prometer nada."
           },
           "phrases": [
             "i can ask around for you",
@@ -935,14 +942,14 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "That is more than I asked for, and I will take it without holding you to it.",
-                "Kind of you. Nothing is owed if nothing comes of it.",
-                "If you hear something, tell me. If you forget, I will not count it against you."
+                "That's decent of you. I won't hold you to anything.",
+                "Appreciated. If it turns up nothing, no harm done.",
+                "If you catch wind of something, let me know. If you get busy and forget, don't sweat it."
               ],
               "pt": [
-                "É mais do que eu pedi, e aceito sem cobrar nada.",
-                "Gentileza sua. Nada fica devendo se não der em nada.",
-                "Se souber de algo, me conte. Se esquecer, não vou levar a mal."
+                "Valeu pela força. Não vou te cobrar nada.",
+                "Agradeço. Se não der em nada, sem problema nenhum.",
+                "Se você ouvir alguma coisa, me avisa. Se se enrolar e esquecer, esquenta não."
               ]
             }
           }
@@ -956,8 +963,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "It is yours to decide. Tell me when you have chosen.",
-            "pt": "A decisão é sua. Me conte quando tiver escolhido."
+            "en": "Your call in the end. Let me know.",
+            "pt": "No fim a escolha é sua. Depois me conta."
           },
           "phrases": [
             "it is yours to decide",
@@ -965,7 +972,8 @@
           ],
           "requires_any": [
             "yours",
-            "choice"
+            "choice",
+            "call"
           ],
           "disposition": {
             "respect": 2
@@ -979,14 +987,14 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "Fair. I did rather want somebody else to carry it for an afternoon.",
-                "Yes. Next time I will bring you the answer rather than the question.",
-                "Understood. I will stop handing it around and decide it."
+                "Fair. Guess I was hoping someone else would carry it for a bit.",
+                "True enough. Next time I'll show up with a decision instead of a headache.",
+                "Right. Time I stopped shopping it around and just picked."
               ],
               "pt": [
-                "Justo. Eu bem queria que outra pessoa carregasse isso por uma tarde.",
-                "Sim. Da próxima vez eu trago a resposta em vez da pergunta.",
-                "Entendido. Vou parar de passar isso adiante e decidir."
+                "Justo. Acho que eu tava querendo que outra pessoa carregasse isso por um tempo.",
+                "Tem razão. Da próxima vez apareço com a decisão tomada em vez de trazer dor de cabeça.",
+                "Certo. Tá na hora de parar de pedir palpite por aí e escolher logo."
               ]
             }
           }
@@ -1041,19 +1049,19 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "What I decided.",
-        "pt": "O que eu decidi."
+        "en": "What I went with.",
+        "pt": "O que eu resolvi."
       },
       "lines": {
         "en": [
-          "I did what you said about %2$s, near enough. It went the way you thought it would.",
-          "I took half your answer on %2$s and left the other half. The half I kept was the useful one.",
-          "I went the other way on %2$s in the end. It was not bad counsel; I simply weigh the quiet more than you do."
+          "Went with your take on %2$s, more or less. Played out about how you figured.",
+          "Used half of what you said about %2$s and tossed the rest. The half I kept saved me trouble.",
+          "Ended up going the opposite way on %2$s. Your advice wasn't bad, I just value a quiet evening more than you do."
         ],
         "pt": [
-          "Fiz o que você disse sobre %2$s, quase igual. Saiu como você imaginava.",
-          "Peguei metade da sua resposta sobre %2$s e deixei a outra metade. A que ficou era a útil.",
-          "No fim fui pelo outro caminho sobre %2$s. Não era conselho ruim; eu só dou mais peso ao sossego."
+          "Fui na sua ideia sobre %2$s, mais ou menos. Deu quase exatamente como você falou.",
+          "Usei metade do que você disse sobre %2$s e deixei o resto de lado. A parte que usei me poupou dor de cabeça.",
+          "Acabei indo pelo outro lado em %2$s. Seu conselho não era ruim, é que eu prezo mais uma noite tranquila do que você."
         ]
       },
       "replies": [
@@ -1066,8 +1074,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I am glad you weighed it properly.",
-            "pt": "Fico contente que você tenha pesado bem."
+            "en": "Glad you thought it through.",
+            "pt": "Bom que você pensou direito antes."
           },
           "phrases": [
             "i am glad you weighed it properly",
@@ -1092,14 +1100,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "It is decided either way now, so it can stop being a subject.",
-                "I appreciate that. I would rather have chosen badly than gone on not choosing.",
-                "That is the end of it, then. The next thing I ask you will be a different thing."
+                "Either way, it's off my plate now.",
+                "Thanks. Rather make a messy choice than sit on the fence forever.",
+                "Done and dusted. Next time I bug you, it'll be about something fresh."
               ],
               "pt": [
-                "De um jeito ou de outro já está decidido, então pode deixar de ser assunto.",
-                "Agradeço. Prefiro ter escolhido mal a continuar sem escolher.",
-                "Então está encerrado. A próxima coisa que eu te perguntar vai ser outra."
+                "De um jeito ou de outro, já tirei isso da frente.",
+                "Valeu. Prefiro escolher errado do que ficar em cima do muro para sempre.",
+                "Caso encerrado. Da próxima vez que eu te amolar, vai ser com assunto novo."
               ]
             }
           }
@@ -1113,8 +1121,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Which part did you change?",
-            "pt": "Que parte você mudou?"
+            "en": "What part did you tweak?",
+            "pt": "Qual parte você mudou?"
           },
           "phrases": [
             "which part did you change",
@@ -1136,14 +1144,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "The order of it. Your answer assumed I had a free week, and I had two free afternoons.",
-                "The part that needed somebody else to agree with me. The rest I did on my own account.",
-                "Only the timing. Everything else I took as it came to me."
+                "The order I tackled it in. Your plan needed a free week, and I barely had two spare afternoons.",
+                "Cut out the bit that needed someone else to back me up. Handled the rest myself.",
+                "Just the timing. Rest of it I took pretty much as you laid it out."
               ],
               "pt": [
-                "A ordem. Sua resposta supunha que eu tinha uma semana livre, e eu tinha duas tardes.",
-                "A parte que exigia que outra pessoa concordasse comigo. O resto eu fiz por conta própria.",
-                "Só o momento. O resto eu peguei como veio."
+                "A ordem das coisas. Seu plano pedia uma semana livre, e eu mal tinha duas tardes sobrando.",
+                "Tirei a parte que dependia de outra pessoa concordar comigo. O resto fiz por conta.",
+                "Só o momento. O resto segui quase igual ao que você falou."
               ]
             }
           }
@@ -1157,8 +1165,8 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "I still think the other way was better.",
-            "pt": "Ainda acho que o outro caminho era melhor."
+            "en": "Still think my way was better.",
+            "pt": "Ainda acho que meu jeito era melhor."
           },
           "phrases": [
             "i still think the other way was better",
@@ -1180,14 +1188,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "You may be right. I am not going to undo it, and I am not going to pretend otherwise either.",
-                "Possibly. I will know in a year, and so will you.",
-                "Say more about that. I can still take the lesson even if I cannot take the decision back."
+                "Maybe so. Not undoing it now, though I'm not pretending it's spotless either.",
+                "Could be. Give it a year and we'll see who owes who a drink.",
+                "Tell me why. Too late to swap paths, not too late to learn something."
               ],
               "pt": [
-                "Pode ser que você tenha razão. Não vou desfazer, e também não vou fingir o contrário.",
-                "Talvez. Vou saber daqui a um ano, e você também.",
-                "Me diga mais sobre isso. Ainda dá para tirar a lição, mesmo sem poder voltar atrás na decisão."
+                "Pode até ser. Agora não dá para desfazer, e também não vou fingir que ficou perfeito.",
+                "Vai saber. Daqui a um ano a gente vê quem tava certo.",
+                "Me explica por quê. Já passou da hora de voltar atrás, mas ainda dá tempo de aprender."
               ]
             }
           }
@@ -1201,8 +1209,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Tell me the rest another day.",
-            "pt": "Me conte o resto outro dia."
+            "en": "Catch me up on the rest later.",
+            "pt": "Depois você me conta o resto."
           },
           "phrases": [
             "tell me the rest another day",
@@ -1224,14 +1232,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "It keeps. It is not going to change again now.",
-                "Another day, then. There is no hurry in a thing already done.",
-                "Fine. I have told you the part that mattered anyway."
+                "Sure thing. Not like the outcome's going anywhere.",
+                "Whenever works. No rush once the ink's dry.",
+                "All right. You got the short version that counts anyway."
               ],
               "pt": [
-                "Pode esperar. Agora não vai mudar mais.",
-                "Outro dia, então. Não há pressa numa coisa já feita.",
-                "Tudo bem. A parte que importava eu já contei."
+                "Beleza. O resultado não vai fugir daqui mesmo.",
+                "Quando der. Não tem pressa depois que já tá feito.",
+                "Tá bom. O principal você já sabe mesmo."
               ]
             }
           }
@@ -1287,19 +1295,19 @@
       "cooldown_days": 5,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "How I took it.",
-        "pt": "Como eu entendi."
+        "en": "Think I misread you.",
+        "pt": "Acho que te entendi errado."
       },
       "lines": {
         "en": [
-          "I have been assuming you meant something sharper about %2$s than you probably did.",
-          "When you answered me about %2$s I heard a verdict. I am not sure that is what you gave me.",
-          "I told somebody you had settled %2$s for me. That was me putting words in your mouth."
+          "I've been assuming you meant %2$s as a dig, and now I doubt you did.",
+          "When we talked about %2$s, I took your answer like a verdict. Looking back, I don't think you meant it that heavy.",
+          "I went and told somebody you'd made up my mind on %2$s. That wasn't fair to you."
         ],
         "pt": [
-          "Andei presumindo que você quis dizer algo mais duro sobre %2$s do que provavelmente quis.",
-          "Quando você me respondeu sobre %2$s eu ouvi um veredito. Não tenho certeza de que foi isso que você me deu.",
-          "Falei para alguém que você tinha resolvido %2$s por mim. Fui eu colocando palavras na sua boca."
+          "Eu tava achando que você falou de %2$s meio atravessado, e agora acho que nem foi isso.",
+          "Quando a gente falou de %2$s, recebi sua resposta como sentença. Pensando bem, acho que você não pesou a mão tanto assim.",
+          "Saí falando para alguém que você tinha batido o martelo sobre %2$s por mim. Fui injusto com você."
         ]
       },
       "replies": [
@@ -1313,8 +1321,8 @@
           "tone": "gentle",
           "outcome": "qualified",
           "label": {
-            "en": "Here is what I actually meant.",
-            "pt": "Foi isso que eu quis dizer, na verdade."
+            "en": "Here's what I actually meant by it.",
+            "pt": "O que eu quis dizer foi o seguinte."
           },
           "phrases": [
             "here is what i actually meant",
@@ -1337,14 +1345,14 @@
             "shape": "repair",
             "lines": {
               "en": [
-                "Then I heard it heavier than you said it. That is mine to correct, not yours.",
-                "Good. I would rather have the smaller version of what you said and have it right.",
-                "That changes it. I will tell the person I quoted you to, as well."
+                "Got it. I put way more teeth on it than you did. My mistake.",
+                "Good to know. I'd rather have what you actually meant than the bruised version I carried around.",
+                "Makes much more sense. I'll clear that up with the person I repeated it to."
               ],
               "pt": [
-                "Então eu ouvi com mais peso do que você deu. Isso é meu para corrigir, não seu.",
-                "Ótimo. Prefiro a versão menor do que você disse, mas certa.",
-                "Isso muda as coisas. Vou avisar também a pessoa a quem eu te citei."
+                "Entendi. Eu que botei muito mais peso do que você falou. Erro meu.",
+                "Bom saber. Prefiro ficar com o que você disse de verdade do que com a versão torta que eu guardei.",
+                "Faz muito mais sentido. Vou corrigir isso com a pessoa para quem eu contei."
               ]
             }
           }
@@ -1358,8 +1366,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "You heard it fairly. I did put it strongly.",
-            "pt": "Você entendeu de forma justa. Eu falei com firmeza mesmo."
+            "en": "No, you heard right. I came in too hot.",
+            "pt": "Não, você entendeu certo. Eu que pesei a mão."
           },
           "phrases": [
             "you heard it fairly",
@@ -1367,7 +1375,8 @@
           ],
           "requires_any": [
             "fairly",
-            "strongly"
+            "strongly",
+            "too"
           ],
           "disposition": {
             "warmth": 2
@@ -1381,14 +1390,14 @@
             "shape": "repair",
             "lines": {
               "en": [
-                "Then we both carried a piece of it. I can live with that division.",
-                "It helps not to be the only one who misread the room.",
-                "All right. It cost me two days of assuming, and now it has stopped costing."
+                "Well, then we each own half of it. I can live with that.",
+                "Helps knowing I wasn't just imagining the tone.",
+                "All right. Cost me two days of grumbling, and now we're square."
               ],
               "pt": [
-                "Então cada um carregou um pedaço. Dá para conviver com essa divisão.",
-                "Ajuda não ser a única pessoa que leu a sala errado.",
-                "Tudo bem. Custou dois dias de suposição, e agora parou de custar."
+                "Bom, então cada um fica com metade da culpa. Dá para viver com isso.",
+                "Alivia saber que não fui eu imaginando coisa.",
+                "Tudo bem. Me custou dois dias de cara fechada, e agora tamos quites."
               ]
             }
           }
@@ -1402,8 +1411,8 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "It was an opinion, and it stands as one.",
-            "pt": "Era uma opinião, e continua sendo só isso."
+            "en": "It was just my opinion, nothing more.",
+            "pt": "Era só a minha opinião, nada além disso."
           },
           "phrases": [
             "it was an opinion and it stands as one",
@@ -1425,14 +1434,14 @@
             "shape": "repair",
             "lines": {
               "en": [
-                "Then I gave it a rank it never asked for. I do that with people I trust.",
-                "Fair. I will treat it as one voice and stop hiding behind it.",
-                "Noted. It is still the best answer I was given, and it is still not an order."
+                "Yeah, I promoted it to gospel on my own. Tend to do that with folks I trust.",
+                "Fair. I'll treat it like one person's view and quit hiding behind it.",
+                "Point taken. Still the sharpest advice I got, even if it wasn't an order."
               ],
               "pt": [
-                "Então eu dei a isso um peso que ninguém pediu. Faço isso com quem eu confio.",
-                "Justo. Vou tratar como uma voz entre outras e parar de me esconder atrás disso.",
-                "Anotado. Continua sendo a melhor resposta que me deram, e continua não sendo uma ordem."
+                "Pois é, eu que levei como lei por conta própria. Costumo fazer isso com quem eu confio.",
+                "Justo. Vou tratar como uma opinião entre outras e parar de usar isso de desculpa.",
+                "Recado dado. Continua sendo o melhor conselho que recebi, mesmo não sendo ordem."
               ]
             }
           }
@@ -1446,8 +1455,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "We can straighten this out later; no hurry.",
-            "pt": "Podemos acertar isso depois; sem pressa."
+            "en": "No rush to sort this out today.",
+            "pt": "Sem pressa para acertar isso hoje."
           },
           "phrases": [
             "we can straighten this out later",
@@ -1455,7 +1464,8 @@
           ],
           "requires_any": [
             "straighten",
-            "back"
+            "back",
+            "today"
           ],
           "disposition": {
             "warmth": 1
@@ -1469,14 +1479,14 @@
             "shape": "repair",
             "lines": {
               "en": [
-                "Then it waits. At least it is named now, which is most of it.",
-                "Right. I will stop rehearsing it in the meantime.",
-                "Another day. It is smaller already for having been said out loud."
+                "Sure. At least it's out in the open now.",
+                "Works for me. Gives me an excuse to stop replaying it.",
+                "Another time, then. Funny how much smaller it feels just saying it out loud."
               ],
               "pt": [
-                "Então espera. Pelo menos agora tem nome, que já é a maior parte.",
-                "Certo. Enquanto isso eu paro de ensaiar isso na cabeça.",
-                "Outro dia. Já ficou menor só por ter sido dito em voz alta."
+                "Tá bom. Pelo menos agora já saiu da gaveta.",
+                "Por mim tudo bem. Já me dá um motivo para parar de ficar remoendo.",
+                "Outra hora, então. Engraçado como diminui só de falar em voz alta."
               ]
             }
           }
@@ -1531,19 +1541,19 @@
       "cooldown_days": 6,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "The one we settled.",
-        "pt": "Aquela que a gente resolveu."
+        "en": "Remember that whole mess?",
+        "pt": "Lembra daquela vez?"
       },
       "lines": {
         "en": [
-          "It is long since %2$s was settled, and I still think of it as something we worked out between us.",
-          "We spent a whole evening on %2$s once. I could not tell you now why it felt so large.",
-          "Whenever somebody asks me about %2$s I hear your half of it alongside mine."
+          "Long past %2$s now, yet I still think of it as something we figured out together.",
+          "We burned a whole evening on %2$s once. Can't even remember why it felt like the end of the world.",
+          "Whenever %2$s comes up in town, I still hear your half of the talk right next to mine."
         ],
         "pt": [
-          "Faz tempo que %2$s ficou para trás, e ainda penso nisso como algo que acertamos juntos.",
-          "Passamos uma noite inteira com %2$s uma vez. Hoje eu não saberia dizer por que parecia tão grande.",
-          "Sempre que alguém me pergunta sobre %2$s eu escuto a sua parte junto com a minha."
+          "Já faz tempo daquela coisa de %2$s, mas ainda penso nisso como algo que a gente resolveu junto.",
+          "A gente gastou uma noite inteira com %2$s uma vez. Hoje nem lembro por que parecia o fim do mundo.",
+          "Toda vez que falam de %2$s por aqui, ainda lembro da sua parte da conversa junto com a minha."
         ]
       },
       "replies": [
@@ -1556,8 +1566,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I remember it too.",
-            "pt": "Eu também lembro."
+            "en": "Oh yeah, I still remember that.",
+            "pt": "Lembro sim, claro que lembro."
           },
           "phrases": [
             "i remember it too",
@@ -1579,14 +1589,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "Then it belongs to both of us, which is more than most decisions manage.",
-                "Good. I would have felt foolish being the only one still carrying it.",
-                "It was a small thing and it is still here. That is how you tell which ones mattered."
+                "Guess that makes it ours, which beats most arguments around here.",
+                "Good. Would've felt daft being the only one hanging on to it.",
+                "Funny how a small thing sticks around while bigger stuff fades."
               ],
               "pt": [
-                "Então pertence a nós dois, o que é mais do que a maioria das decisões consegue.",
-                "Que bom. Eu me sentiria tolo sendo o único a ainda carregar isso.",
-                "Era uma coisa pequena e continua aqui. É assim que se sabe quais importaram."
+                "Então virou coisa nossa, o que já é mais do que muita conversa consegue.",
+                "Que bom. Ia me sentir bobo de ser o único ainda lembrando disso.",
+                "Engraçado como uma coisa pequena fica enquanto tanta coisa grande some."
               ]
             }
           }
@@ -1600,8 +1610,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What stayed with you from it?",
-            "pt": "O que ficou com você disso?"
+            "en": "What part stuck with you?",
+            "pt": "O que ficou marcado para você?"
           },
           "phrases": [
             "what stayed with you from it",
@@ -1623,14 +1633,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "That somebody asked me what I wanted before telling me what to do.",
-                "That it was allowed to be a small matter and still take an evening.",
-                "Mostly that I stopped rehearsing it afterwards. That was new for me."
+                "That you asked what I actually wanted instead of barking instructions.",
+                "That we spent a whole evening on something small and neither of us rushed it.",
+                "Mostly that I walked away and stopped second-guessing myself. Rare enough for me."
               ],
               "pt": [
-                "Que alguém me perguntou o que eu queria antes de me dizer o que fazer.",
-                "Que era permitido ser um assunto pequeno e mesmo assim levar uma noite.",
-                "Principalmente que depois eu parei de ficar ensaiando aquilo. Isso foi novo para mim."
+                "Que você perguntou o que eu queria de verdade em vez de sair dando ordem.",
+                "Que a gente gastou uma noite num assunto pequeno e nenhum dos dois ficou apressando.",
+                "Mais que eu saí dali sem ficar me questionando depois. Coisa rara para mim."
               ]
             }
           }
@@ -1644,8 +1654,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Some things are better left where they are.",
-            "pt": "Algumas coisas ficam melhor onde estão."
+            "en": "Some memories keep best left alone.",
+            "pt": "Tem lembrança que fica melhor quieta."
           },
           "phrases": [
             "some things are better left where they are",
@@ -1653,7 +1663,8 @@
           ],
           "requires_any": [
             "better",
-            "leave"
+            "leave",
+            "memories"
           ],
           "disposition": {
             "respect": 1
@@ -1667,14 +1678,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "True enough. A thing kept well does not need handling every week.",
-                "Then we leave it there, in good order.",
-                "Yes. I only wanted to say it was still there, not to take it apart."
+                "Fair. Good thing doesn't need poking at every week.",
+                "Right, leave it on the shelf in one piece.",
+                "Yeah, I only meant it's still there. No need to pull it apart."
               ],
               "pt": [
-                "É verdade. Uma coisa bem guardada não precisa ser mexida toda semana.",
-                "Então deixamos onde está, em ordem.",
-                "Sim. Eu só queria dizer que ainda estava lá, não desmontar aquilo."
+                "Justo. Coisa boa não precisa ficar cutucando toda semana.",
+                "Certo, deixa na prateleira inteira.",
+                "Pois é, só queria dizer que ainda lembro. Não precisa desmontar."
               ]
             }
           }

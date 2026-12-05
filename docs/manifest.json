@@ -1,0 +1,100 @@
+{
+  "project_slug": "mca-conversations",
+  "project_title": "MCA: Conversations",
+  "mod_id": "mcaconversations",
+  "publish_to_site": true,
+  "versions": ["1.20.1", "1.21.1", "26.2"],
+  "loaders": ["Forge", "NeoForge", "Fabric"],
+  "guides": [
+    {
+      "file": "GETTING_STARTED.md",
+      "slug": "mca-conversations-getting-started",
+      "title": "MCA: Conversations: Getting Started",
+      "nav_title": "Getting Started",
+      "section": "players",
+      "order": 1,
+      "summary": "Supported Minecraft versions and loaders, required and optional dependencies, card controls, and a walkthrough of your first ten minutes."
+    },
+    {
+      "file": "BRANCHING_DIALOGUE.md",
+      "slug": "mca-conversations-branching-dialogue",
+      "title": "MCA: Conversations: Branching Dialogue and Topics",
+      "nav_title": "Branching Dialogue",
+      "section": "players",
+      "order": 2,
+      "summary": "The Conversations hub, all 50 catalog topics across every category, heart budgets, line variation pools, and card presentation styles."
+    },
+    {
+      "file": "CHAT_MODE.md",
+      "slug": "mca-conversations-chat-mode",
+      "title": "MCA: Conversations: Chat Mode and Living Villages",
+      "nav_title": "Chat Mode",
+      "section": "players",
+      "order": 3,
+      "summary": "Deterministic typed chat with villagers, name and look-at addressing, approach greetings, movement holds, group exchanges, and TTS options."
+    },
+    {
+      "file": "RELATIONSHIPS_AND_REPUTATION.md",
+      "slug": "mca-conversations-relationships-reputation",
+      "title": "MCA: Conversations: Relationships, Reputation, and Crime",
+      "nav_title": "Relationships & Reputation",
+      "section": "players",
+      "order": 4,
+      "summary": "Contact-day relationship bands, six hidden disposition axes, four-tier dialogue checks, family roles, moods, Reputation, and Crime awareness."
+    },
+    {
+      "file": "LIVING_HISTORIES.md",
+      "slug": "mca-conversations-living-histories",
+      "title": "MCA: Conversations: Living Histories, Gestures, and Bubbles",
+      "nav_title": "Living Histories",
+      "section": "players",
+      "order": 5,
+      "summary": "Seeded villager identities, persistent episodes and promises, village culture, rumour spread, native gestures, and overhead attention bubbles."
+    },
+    {
+      "file": "COMMANDS.md",
+      "slug": "mca-conversations-commands",
+      "title": "MCA: Conversations: Commands",
+      "nav_title": "Commands",
+      "section": "pack-makers",
+      "order": 6,
+      "summary": "Reference for all /conversations player, client-diagnostic, and operator commands across chat, profiles, histories, Townstead, and gestures."
+    },
+    {
+      "file": "CONFIGURATION.md",
+      "slug": "mca-conversations-configuration",
+      "title": "MCA: Conversations: Configuration",
+      "nav_title": "Configuration",
+      "section": "pack-makers",
+      "order": 7,
+      "summary": "Complete reference for mcaconversations-common.toml, mcaconversations-server.toml, and mcaconversations-client.toml options and defaults."
+    },
+    {
+      "file": "COMPATIBILITY.md",
+      "slug": "mca-conversations-compatibility",
+      "title": "MCA: Conversations: Compatibility and Integrations",
+      "nav_title": "Compatibility",
+      "section": "pack-makers",
+      "order": 8,
+      "summary": "MCA Reborn compatibility, network protocols, Fabric 26.2 world migration, and optional integrations including Townstead, Quests, and Kingdoms."
+    },
+    {
+      "file": "PACK_AUTHORS.md",
+      "slug": "mca-conversations-pack-authors",
+      "title": "MCA: Conversations: Pack Author Guide",
+      "nav_title": "Pack Authors",
+      "section": "pack-makers",
+      "order": 9,
+      "summary": "Datapack and resource-pack schemas with inline JSON templates for custom topics, checks, chat intents, living histories, gestures, and bubbles."
+    },
+    {
+      "file": "FAQ.md",
+      "slug": "mca-conversations-faq",
+      "title": "MCA: Conversations: FAQ and Troubleshooting",
+      "nav_title": "FAQ & Troubleshooting",
+      "section": "players",
+      "order": 10,
+      "summary": "Answers to common gameplay, relationship, chat-mode, gesture, loader-compatibility, and datapack troubleshooting questions."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "profile": "hurt",
+  "name": "Hurt",
+  "description": "A small withdrawal and a lowered head, for an actual hurt or rupture.",
+  "intensity": "restrained",
+  "target_seconds": [
+    1.2,
+    2.0
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 4,
+      "head": [
+        8,
+        0,
+        0
+      ],
+      "right_arm": [
+        4,
+        0,
+        -2
+      ],
+      "left_arm": [
+        4,
+        0,
+        2
+      ]
+    },
+    {
+      "t": 10,
+      "head": [
+        18,
+        0,
+        0
+      ],
+      "right_arm": [
+        10,
+        0,
+        -5
+      ],
+      "left_arm": [
+        10,
+        0,
+        5
+      ]
+    },
+    {
+      "t": 26,
+      "head": [
+        16,
+        0,
+        0
+      ],
+      "right_arm": [
+        8,
+        0,
+        -4
+      ],
+      "left_arm": [
+        8,
+        0,
+        4
+      ]
+    },
+    {
+      "t": 32,
+      "head": [
+        6,
+        0,
+        0
+      ],
+      "right_arm": [
+        2,
+        0,
+        -1
+      ],
+      "left_arm": [
+        2,
+        0,
+        1
+      ]
+    }
+  ],
+  "references": []
+}

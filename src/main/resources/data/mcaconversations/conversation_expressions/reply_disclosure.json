@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:reply_disclosure",
+  "enabled": true,
+  "comment": "A personal disclosure: restrained, and private by its line's own audience.",
+  "trigger": "dialogue_delivered",
+  "when": {
+    "semantic": "disclosure",
+    "submission_succeeded": true,
+    "utterance_kind": "npc_line"
+  },
+  "priority": 50,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:ponder",
+      "weight": 1
+    }
+  ]
+}

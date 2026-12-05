@@ -1,712 +1,1437 @@
 {
- "_comment": [
-  "Townstead profession levels and learning, as pride and doubt rather than numbers. The level word is Townstead's own translation."
- ],
- "topic": "mastery",
- "townstead": true,
- "entry": {
-  "question": "conversations.cat.townstead",
-  "answer": "mastery"
- },
- "return_question": "conversations.cat.townstead",
- "leave_lines": {
-  "en": [
-   "Back to the work, then.",
-   "The craft won't practise itself.",
-   "Good talking shop with you."
+  "_comment": [
+    "Townstead profession levels and learning, as pride and doubt rather than numbers. The level word is Townstead's own translation."
   ],
-  "pt": [
-   "De volta ao trabalho, então.",
-   "O ofício não se pratica sozinho.",
-   "Foi bom falar de trabalho com você."
-  ]
- },
- "ages": [
-  "teen",
-  "adult"
- ],
- "leave_label": {
-  "en": "I'll let you work.",
-  "pt": "Vou deixar você trabalhar."
- },
- "followup": {
-  "prompt": {
-   "en": "Anything else about the work?",
-   "pt": "Mais alguma coisa sobre o trabalho?"
+  "topic": "mastery",
+  "townstead": true,
+  "entry": {
+    "question": "conversations.cat.townstead",
+    "answer": "mastery"
   },
-  "leave": {
-   "en": "Back to the work, then.",
-   "pt": "De volta ao trabalho, então."
-  }
- },
- "funnel": {
-  "legacy_lines": {
-   "en": [
-    "The work teaches you, if you let it.",
-    "I'm better at my trade than I was. Not as good as I'll be.",
-    "There's always more to learn in this line."
-   ],
-   "pt": [
-    "O trabalho ensina, se a gente deixa.",
-    "Hoje faço meu ofício melhor do que antes. Não tão bem quanto vou fazer.",
-    "Sempre há mais pra aprender neste ofício."
-   ]
-  },
-  "open": {
-   "subject": "mastery.the_craft",
-   "act": "explain",
-   "polarity": "positive",
-   "predicate": "opinion",
-   "temporal": "current",
-   "shape": "observe",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "prompt": {
-    "en": "The craft.",
-    "pt": "O ofício."
-   },
-   "lines": {
+  "return_question": "conversations.cat.townstead",
+  "leave_lines": {
     "en": [
-     "Anyone can do the work. Doing it well takes years and a lot of ruined attempts.",
-     "I learned by watching, then by failing, then by watching again.",
-     "The hands learn before the head does. You'll see what I mean if you ever try it."
+      "Alright, back to the bench before I lose my light.",
+      "I ought to get my hands dirty again.",
+      "Good chat. Now let's see if I remember where I set my tools."
     ],
     "pt": [
-     "Qualquer um faz o trabalho. Fazer bem leva anos e muita tentativa perdida.",
-     "Aprendi olhando, depois errando, depois olhando de novo.",
-     "As mãos aprendem antes da cabeça. Você vai entender se um dia tentar."
+      "Bom, de volta à bancada antes que a luz vá embora.",
+      "Melhor eu voltar logo pro batente.",
+      "Boa prosa. Agora deixa eu lembrar onde larguei minhas ferramentas."
     ]
-   },
-   "replies": [
-    {
-     "name": "ask_how_learned",
-     "stance": "curiosity",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "plain",
-     "outcome": "engaged",
-     "label": {
-      "en": "How did you learn your trade?",
-      "pt": "Como você aprendeu seu ofício?"
-     },
-     "phrases": [
-      "how did you learn your trade"
-     ],
-     "phrases_pt": [
-      "como voce aprendeu seu oficio"
-     ],
-     "requires_any": [
-      "learn",
-      "trade",
-      "aprendeu",
-      "oficio"
-     ],
-     "disposition": {
-      "familiarity": 2
-     },
-     "reaction": {
-      "id": "told",
-      "act": "explain",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "From someone patient, mostly. I try to pass that patience on.",
-        "One mistake at a time. I've made most of them now."
-       ],
-       "pt": [
-        "Com alguém paciente, principalmente. Tento passar essa paciência adiante.",
-        "Um erro de cada vez. Já cometi quase todos."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "I'll leave you to your work.",
+    "pt": "Vou deixar você voltar ao serviço."
+  },
+  "followup": {
+    "prompt": {
+      "en": "More about the trade?",
+      "pt": "Mais sobre o ofício?"
     },
-    {
-     "name": "praise_the_work",
-     "stance": "encouragement",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "Your work shows real skill.",
-      "pt": "Seu trabalho mostra habilidade de verdade."
-     },
-     "phrases": [
-      "your work shows real skill"
-     ],
-     "phrases_pt": [
-      "seu trabalho mostra habilidade de verdade"
-     ],
-     "requires_any": [
-      "skill",
-      "habilidade"
-     ],
-     "disposition": {
-      "warmth": 2,
-      "respect": 1
-     },
-     "affection": {
-      "decision": "topic.mastery.praised",
-      "delta": 1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "That means more than you'd think. Thank you.",
-        "I'll take that. It's been a long road to it."
-       ],
-       "pt": [
-        "Isso vale mais do que você imagina. Agradeço.",
-        "Aceito. Foi um longo caminho até aqui."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "anyone_could",
-     "stance": "dismissal",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "blunt",
-     "outcome": "rebuffed",
-     "label": {
-      "en": "Anyone could do that job.",
-      "pt": "Qualquer um faria esse trabalho."
-     },
-     "phrases": [
-      "anyone could do that job"
-     ],
-     "phrases_pt": [
-      "qualquer um faria esse trabalho"
-     ],
-     "requires_any": [
-      "anyone",
-      "job",
-      "qualquer",
-      "faria"
-     ],
-     "disposition": {
-      "warmth": -2,
-      "respect": -1,
-      "tension": 1
-     },
-     "affection": {
-      "decision": "topic.mastery.belittled",
-      "delta": -1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "closed",
-      "act": "resist",
-      "polarity": "negative",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "Could they? You're welcome to try tomorrow at dawn.",
-        "Anyone could start it. Finishing it well is another matter."
-       ],
-       "pt": [
-        "Faria? Pode tentar amanhã, ao amanhecer.",
-        "Qualquer um começa. Terminar bem é outra história."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+    "leave": {
+      "en": "Back to work, then.",
+      "pt": "De volta ao serviço, então."
     }
-   ],
-   "epistemic": "inferred"
   },
-  "more": {
-   "subject": "mastery.what_i_want_to_learn",
-   "act": "disclose",
-   "polarity": "mixed",
-   "predicate": "disclosure",
-   "temporal": "current",
-   "privacy": "discreet",
-   "shape": "confide",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "prompt": {
-    "en": "What you still want to learn.",
-    "pt": "O que você ainda quer aprender."
-   },
-   "lines": {
-    "en": [
-     "There's one thing in my trade I still can't do well, and it bothers me more than I let on.",
-     "I'd like to teach someone one day. I'm not sure I know enough yet.",
-     "I watch the best of us and think: one day. Not yet."
-    ],
-    "pt": [
-     "Tem uma coisa no meu ofício que ainda não faço bem, e isso me incomoda mais do que eu deixo transparecer.",
-     "Queria ensinar alguém um dia. Não sei se já sei o bastante.",
-     "Vejo os melhores de nós e penso: um dia. Ainda não."
-    ]
-   },
-   "replies": [
-    {
-     "name": "ask_what_part",
-     "stance": "curiosity",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "gentle",
-     "outcome": "engaged",
-     "label": {
-      "en": "What's the part you can't get right?",
-      "pt": "Qual é a parte que você não acerta?"
-     },
-     "phrases": [
-      "whats the part you cant get right"
-     ],
-     "phrases_pt": [
-      "qual e a parte que voce nao acerta"
-     ],
-     "requires_any": [
-      "part",
-      "right",
-      "parte",
-      "acerta"
-     ],
-     "disposition": {
-      "familiarity": 3,
-      "trust": 1
-     },
-     "affection": {
-      "decision": "topic.mastery.asked_after",
-      "delta": 1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "told",
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "You ruin plenty of good material before your hands finally figure it out.",
+        "I'm quicker than I was last year, and I still spot flaws nobody else notices.",
+        "Funny thing about a trade. The better you get, the more mistakes you catch."
+      ],
+      "pt": [
+        "A gente estraga muito material bom até a mão finalmente pegar o jeito.",
+        "Tenho trabalhado mais rápido do que no ano passado, e ainda acho defeito onde ninguém repara.",
+        "Engraçado como é o ofício. Quanto melhor você fica, mais erro enxerga."
+      ]
+    },
+    "open": {
+      "subject": "mastery.the_craft",
       "act": "explain",
+      "polarity": "positive",
+      "predicate": "opinion",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "The work itself",
+        "pt": "O trabalho em si"
+      },
+      "lines": {
+        "en": [
+          "Half the village thinks you just pick up a tool and go. They never see the scrap pile behind the shed.",
+          "Mostly I learned by copying someone older and redoing every piece I messed up.",
+          "There's a rhythm to it once your shoulders stop fighting you. Took me long enough to find mine."
+        ],
+        "pt": [
+          "Metade da vila acha que é só pegar a ferramenta e sair fazendo. Ninguém vê a pilha de sobra atrás do galpão.",
+          "Aprendi copiando quem sabia mais e refazendo cada peça que eu estragava.",
+          "Depois que o corpo acostuma, o serviço pega ritmo. Demorei pra achar o meu."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_how_learned",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Who taught you how to do it?",
+            "pt": "Quem ensinou esse serviço pra você?"
+          },
+          "phrases": [
+            "how did you learn your trade"
+          ],
+          "phrases_pt": [
+            "como voce aprendeu seu oficio"
+          ],
+          "requires_any": [
+            "learn",
+            "trade",
+            "aprendeu",
+            "oficio",
+            "taught"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "told",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "An old hand who barely spoke ten words a day. You watched close or you learned nothing.",
+                "Mostly trial and sore thumbs. A neighbor stepped in when I was about to quit."
+              ],
+              "pt": [
+                "Um veterano que mal falava dez palavras por dia. Ou você prestava atenção, ou não aprendia nada.",
+                "Na base do erro e do dedo machucado. Um vizinho me deu uma força bem quando eu ia desistir."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "praise_the_work",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "You can tell you know your stuff.",
+            "pt": "Dá pra ver que você entende do assunto."
+          },
+          "phrases": [
+            "your work shows real skill"
+          ],
+          "phrases_pt": [
+            "seu trabalho mostra habilidade de verdade"
+          ],
+          "requires_any": [
+            "skill",
+            "habilidade",
+            "stuff"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "respect": 1
+          },
+          "affection": {
+            "decision": "topic.mastery.praised",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Well, that's nice to hear. Most days I just stare at the crooked joints.",
+                "Thanks. After a rough week at it, I needed that."
+              ],
+              "pt": [
+                "Olha, bom ouvir isso. Na maioria dos dias eu só fico olhando pros encaixes tortos.",
+                "Valeu. Depois de uma semana difícil no serviço, eu precisava ouvir isso."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "anyone_could",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "Looks pretty simple to me.",
+            "pt": "Me parece bem simples."
+          },
+          "phrases": [
+            "anyone could do that job"
+          ],
+          "phrases_pt": [
+            "qualquer um faria esse trabalho"
+          ],
+          "requires_any": [
+            "anyone",
+            "job",
+            "qualquer",
+            "faria",
+            "simple"
+          ],
+          "disposition": {
+            "warmth": -2,
+            "respect": -1,
+            "tension": 1
+          },
+          "affection": {
+            "decision": "topic.mastery.belittled",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "closed",
+            "act": "resist",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Sure. Grab an apron and show me how it's done, then.",
+                "Easy to say with clean hands."
+              ],
+              "pt": [
+                "Claro. Pega um avental e me mostra como faz, então.",
+                "Fácil falar isso com a mão limpa."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred"
+    },
+    "more": {
+      "subject": "mastery.what_i_want_to_learn",
+      "act": "disclose",
       "polarity": "mixed",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "privacy": "discreet",
       "shape": "confide",
-      "lines": {
-       "en": [
-        "The fine work, at the end. My hands get impatient just when they shouldn't.",
-        "Knowing when to stop. I always do one thing too many."
-       ],
-       "pt": [
-        "O acabamento, no fim. Minhas mãos ficam impacientes justo quando não deviam.",
-        "Saber quando parar. Sempre faço uma coisa a mais."
-       ]
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Room to grow",
+        "pt": "Onde falta melhorar"
       },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2,
-      "privacy": "discreet"
-     }
-    },
-    {
-     "name": "youll_get_there",
-     "stance": "encouragement",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "You'll get there. You clearly care about it.",
-      "pt": "Você vai chegar lá. Dá pra ver que você se importa."
-     },
-     "phrases": [
-      "youll get there you clearly care about it"
-     ],
-     "phrases_pt": [
-      "voce vai chegar la da pra ver que voce se importa"
-     ],
-     "requires_any": [
-      "care",
-      "chegar",
-      "importa"
-     ],
-     "disposition": {
-      "warmth": 3
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
       "lines": {
-       "en": [
-        "I hope so. It helps to hear it from someone who isn't me.",
-        "Caring's the easy part. But thank you."
-       ],
-       "pt": [
-        "Espero que sim. Ajuda ouvir isso de alguém que não seja eu.",
-        "Se importar é a parte fácil. Mas agradeço."
-       ]
+        "en": [
+          "There's one tricky bit I still botch half the time, and it drives me up the wall.",
+          "Part of me wants to take on a helper someday, though I'd probably just hover and fret.",
+          "Whenever I think I've nailed it, someone older walks by and makes it look effortless."
+        ],
+        "pt": [
+          "Tem uma etapa chata que ainda erro metade das vezes, e isso me tira do sério.",
+          "Queria pegar um ajudante qualquer dia desses, mas acho que eu só ia ficar em cima me preocupando.",
+          "Toda vez que acho que dominei tudo, passa alguém mais velho e faz parecer fácil."
+        ]
       },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "never_will",
-     "stance": "dismissal",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "blunt",
-     "outcome": "rebuffed",
-     "label": {
-      "en": "You've had your chance to learn it.",
-      "pt": "Você já teve sua chance de aprender."
-     },
-     "phrases": [
-      "youve had your chance to learn it"
-     ],
-     "phrases_pt": [
-      "voce ja teve sua chance de aprender"
-     ],
-     "requires_any": [
-      "chance"
-     ],
-     "disposition": {
-      "warmth": -3,
-      "tension": 2
-     },
-     "affection": {
-      "decision": "topic.mastery.discouraged",
-      "delta": -1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "closed",
-      "act": "resist",
-      "polarity": "negative",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "I've been told that before. I'm still here, still trying.",
-        "Then I'll prove you wrong slowly."
-       ],
-       "pt": [
-        "Já me disseram isso. Continuo aqui, tentando.",
-        "Então vou provar o contrário devagar."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+      "replies": [
+        {
+          "name": "ask_what_part",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "Which part keeps tripping you up?",
+            "pt": "Qual parte ainda te dá trabalho?"
+          },
+          "phrases": [
+            "whats the part you cant get right"
+          ],
+          "phrases_pt": [
+            "qual e a parte que voce nao acerta"
+          ],
+          "requires_any": [
+            "part",
+            "right",
+            "parte",
+            "acerta"
+          ],
+          "disposition": {
+            "familiarity": 3,
+            "trust": 1
+          },
+          "affection": {
+            "decision": "topic.mastery.asked_after",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "told",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "The finishing touches. I get antsy right at the end and rush what needs patience.",
+                "Knowing when to leave well enough alone. One extra tweak usually ruins the whole piece."
+              ],
+              "pt": [
+                "O acabamento. Fico sem paciência bem no final e apresso o que pede calma.",
+                "Saber a hora de parar. Quando tento dar só mais um jeitinho, estrago a peça inteira."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2,
+            "privacy": "discreet"
+          }
+        },
+        {
+          "name": "youll_get_there",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "You'll figure it out with more practice.",
+            "pt": "Com mais prática você pega o jeito."
+          },
+          "phrases": [
+            "youll get there you clearly care about it"
+          ],
+          "phrases_pt": [
+            "voce vai chegar la da pra ver que voce se importa"
+          ],
+          "requires_any": [
+            "care",
+            "chegar",
+            "importa",
+            "practice"
+          ],
+          "disposition": {
+            "warmth": 3
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Maybe. Good to hear somebody else thinks so, anyway.",
+                "Appreciate the vote of confidence. Guess I'll keep at it."
+              ],
+              "pt": [
+                "Tomara. Pelo menos é bom ouvir alguém mais acreditar nisso.",
+                "Valeu pela força. O jeito é continuar tentando."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "never_will",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "Maybe you've peaked already.",
+            "pt": "Talvez você já tenha chegado no limite."
+          },
+          "phrases": [
+            "youve had your chance to learn it"
+          ],
+          "phrases_pt": [
+            "voce ja teve sua chance de aprender"
+          ],
+          "requires_any": [
+            "chance",
+            "already"
+          ],
+          "disposition": {
+            "warmth": -3,
+            "tension": 2
+          },
+          "affection": {
+            "decision": "topic.mastery.discouraged",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "closed",
+            "act": "resist",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Funny. Tell me that again next season.",
+                "Keep talking. I'm not hanging up my tools yet."
+              ],
+              "pt": [
+                "Engraçado. Me diz isso de novo na próxima temporada.",
+                "Pode falar. Ainda não vou pendurar minhas ferramentas."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred"
     }
-   ],
-   "epistemic": "inferred"
-  }
- },
- "scenes": [
-  {
-   "name": "recognised",
-   "subject": "mastery.rank",
-   "shape": "observe",
-   "act": "celebrate",
-   "polarity": "positive",
-   "predicate": "observation",
-   "temporal": "current",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "conditions": [
-    {
-     "field": "townstead.profession_level",
-     "min": 3,
-     "unknown": "fail"
-    }
-   ],
-   "integrations": [
-    "townstead"
-   ],
-   "base_priority": 40,
-   "cooldown_days": 3,
-   "max_mentions_per_7_days": 2,
-   "vars_used": [
-    "townstead_profession_tier"
-   ],
-   "prompt": {
-    "en": "Where you stand in the trade.",
-    "pt": "Onde você está no ofício."
-   },
-   "lines": {
-    "en": [
-     "They count me a %2$s now. I still feel like I'm catching up.",
-     "%2$s, they say. Took long enough, and I'm not done."
-    ],
-    "pt": [
-     "Agora me contam como %2$s. Ainda sinto que estou correndo atrás.",
-     "%2$s, dizem. Demorou, e ainda não acabou."
-    ]
-   },
-   "replies": [
-    {
-     "name": "congratulate",
-     "stance": "encouragement",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "That's well earned. Congratulations.",
-      "pt": "Isso foi bem merecido. Parabéns."
-     },
-     "phrases": [
-      "thats well earned congratulations"
-     ],
-     "phrases_pt": [
-      "isso foi bem merecido parabens"
-     ],
-     "requires_any": [
-      "earned",
-      "congratulations",
-      "merecido",
-      "parabens"
-     ],
-     "disposition": {
-      "warmth": 2,
-      "respect": 1
-     },
-     "affection": {
-      "decision": "topic.mastery.congratulated",
-      "delta": 1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "Thank you. I'll try to live up to it.",
-        "Kind of you. Come by and see the work sometime."
-       ],
-       "pt": [
-        "Agradeço. Vou tentar estar à altura.",
-        "Gentileza sua. Passe pra ver o trabalho qualquer dia."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "ask_whats_next",
-     "stance": "curiosity",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "plain",
-     "outcome": "engaged",
-     "label": {
-      "en": "What comes after that?",
-      "pt": "O que vem depois disso?"
-     },
-     "phrases": [
-      "what comes after that"
-     ],
-     "phrases_pt": [
-      "o que vem depois disso"
-     ],
-     "requires_any": [
-      "comes",
-      "after",
-      "vem",
-      "depois"
-     ],
-     "disposition": {
-      "familiarity": 2
-     },
-     "reaction": {
-      "id": "explained",
-      "act": "explain",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "More of the same, done better. That's the only road there is.",
-        "Teaching, maybe. If anyone will learn from me."
-       ],
-       "pt": [
-        "Mais do mesmo, feito melhor. É a única estrada que existe.",
-        "Ensinar, talvez. Se alguém quiser aprender comigo."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    }
-   ],
-   "epistemic": "inferred",
-   "min_variants": 2
   },
-  {
-   "name": "still_learning",
-   "subject": "mastery.learning",
-   "shape": "observe",
-   "act": "report",
-   "polarity": "mixed",
-   "predicate": "observation",
-   "temporal": "current",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "conditions": [
+  "scenes": [
     {
-     "field": "townstead.profession_level",
-     "max": 2,
-     "unknown": "fail"
-    }
-   ],
-   "integrations": [
-    "townstead"
-   ],
-   "base_priority": 34,
-   "cooldown_days": 3,
-   "max_mentions_per_7_days": 2,
-   "vars_used": [],
-   "prompt": {
-    "en": "Still learning.",
-    "pt": "Ainda aprendendo."
-   },
-   "lines": {
-    "en": [
-     "I'm new to this trade still. Every day I learn something by getting it wrong.",
-     "Ask me in a year. Right now I'm mostly learning what not to do."
-    ],
-    "pt": [
-     "Ainda tenho pouco tempo nesse ofício. Todo dia aprendo algo errando.",
-     "Me pergunte daqui a um ano. Agora estou aprendendo principalmente o que não fazer."
-    ]
-   },
-   "replies": [
-    {
-     "name": "take_it_slowly",
-     "stance": "practical_help",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "Everyone starts somewhere. Take it slowly.",
-      "pt": "Todo mundo começa de algum lugar. Vá com calma."
-     },
-     "phrases": [
-      "everyone starts somewhere take it slowly"
-     ],
-     "phrases_pt": [
-      "todo mundo comeca de algum lugar va com calma"
-     ],
-     "requires_any": [
-      "starts",
-      "slowly",
-      "comeca",
-      "calma"
-     ],
-     "disposition": {
-      "warmth": 2
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
-      "polarity": "positive",
+      "name": "recognised",
+      "subject": "mastery.rank",
       "shape": "observe",
-      "lines": {
-       "en": [
-        "Slowly. I'll try. The trade doesn't always allow it.",
-        "Good advice. I'll need reminding of it."
-       ],
-       "pt": [
-        "Com calma. Vou tentar. O ofício nem sempre deixa.",
-        "Bom conselho. Vou precisar que me lembrem."
-       ]
-      },
-      "epistemic": "inferred",
+      "act": "celebrate",
+      "polarity": "positive",
+      "predicate": "observation",
       "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.profession_level",
+          "min": 3,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 40,
+      "cooldown_days": 3,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [
+        "townstead_profession_tier"
+      ],
+      "prompt": {
+        "en": "Your standing here",
+        "pt": "Seu nome no ofício"
+      },
+      "lines": {
+        "en": [
+          "People call me %2$s now. Feels odd hearing it out loud when I still second-guess myself.",
+          "Got bumped up to %2$s. Nice enough title, though the work didn't suddenly get lighter."
+        ],
+        "pt": [
+          "Agora me chamam de %2$s. Estranho ouvir isso em voz alta quando eu ainda duvido do que faço.",
+          "Me passaram pra %2$s. Título bonito, só que o serviço não ficou mais leve de repente."
+        ]
+      },
+      "replies": [
+        {
+          "name": "congratulate",
+          "stance": "encouragement",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Good for you, that takes real grit.",
+            "pt": "Parabéns, isso aí veio com muito suor."
+          },
+          "phrases": [
+            "thats well earned congratulations"
+          ],
+          "phrases_pt": [
+            "isso foi bem merecido parabens"
+          ],
+          "requires_any": [
+            "earned",
+            "congratulations",
+            "merecido",
+            "parabens",
+            "takes"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "respect": 1
+          },
+          "affection": {
+            "decision": "topic.mastery.congratulated",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "expression": "grateful",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Thanks. Now I just have to prove they didn't make a mistake.",
+                "Glad you think so. Swing by the shop sometime and check for yourself."
+              ],
+              "pt": [
+                "Agradeço. Agora só falta provar que não erraram na escolha.",
+                "Bom ouvir isso. Passa lá na oficina qualquer dia pra conferir."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_whats_next",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What are you aiming for next?",
+            "pt": "O que você pretende fazer agora?"
+          },
+          "phrases": [
+            "what comes after that"
+          ],
+          "phrases_pt": [
+            "o que vem depois disso"
+          ],
+          "requires_any": [
+            "comes",
+            "after",
+            "vem",
+            "depois",
+            "aiming"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Same work, cleaner results. Titles don't cut straighter than your own eyes do.",
+                "Maybe showing a younger kid the ropes, if any of them have the patience."
+              ],
+              "pt": [
+                "O mesmo trabalho, só que mais bem feito. Título nenhum substitui o capricho.",
+                "Talvez ensinar o básico pra alguém mais jovem, se aparecer alguém com paciência."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
       "min_variants": 2
-     }
     },
     {
-     "name": "ask_hardest",
-     "stance": "curiosity",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "plain",
-     "outcome": "engaged",
-     "label": {
-      "en": "What's been hardest to learn?",
-      "pt": "O que foi mais difícil de aprender?"
-     },
-     "phrases": [
-      "whats been hardest to learn"
-     ],
-     "phrases_pt": [
-      "o que foi mais dificil de aprender"
-     ],
-     "requires_any": [
-      "hardest",
-      "dificil"
-     ],
-     "disposition": {
-      "familiarity": 2
-     },
-     "reaction": {
-      "id": "explained",
-      "act": "explain",
-      "polarity": "mixed",
+      "name": "still_learning",
+      "subject": "mastery.learning",
       "shape": "observe",
-      "lines": {
-       "en": [
-        "Patience. The materials don't care how fast I want to be.",
-        "Asking for help. I'm getting better at that too."
-       ],
-       "pt": [
-        "Paciência. O material não liga pra pressa que eu tenho.",
-        "Pedir ajuda. Estou melhorando nisso também."
-       ]
-      },
-      "epistemic": "inferred",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
       "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.profession_level",
+          "max": 2,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 34,
+      "cooldown_days": 3,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Finding your footing",
+        "pt": "Pegando o jeito"
+      },
+      "lines": {
+        "en": [
+          "Still pretty green at this. Most mornings I learn a new way to mess something up.",
+          "Check back in a few months. Right now half my day goes into fixing what I just did."
+        ],
+        "pt": [
+          "Ainda sou bem verde nisso. Quase toda manhã descubro um jeito novo de errar.",
+          "Volta daqui a uns meses. Hoje metade do meu dia vai só pra consertar o que acabei de fazer."
+        ]
+      },
+      "replies": [
+        {
+          "name": "take_it_slowly",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Give yourself time, nobody starts fast.",
+            "pt": "Dê tempo ao tempo, ninguém começa sabendo."
+          },
+          "phrases": [
+            "everyone starts somewhere take it slowly"
+          ],
+          "phrases_pt": [
+            "todo mundo comeca de algum lugar va com calma"
+          ],
+          "requires_any": [
+            "starts",
+            "slowly",
+            "comeca",
+            "calma",
+            "yourself"
+          ],
+          "disposition": {
+            "warmth": 2
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Easy to forget that when orders pile up. Needed the reminder.",
+                "Trying to. Patience isn't exactly my strong suit."
+              ],
+              "pt": [
+                "Fácil esquecer disso quando o serviço acumula. Valeu pelo lembrete.",
+                "Estou tentando. Paciência nunca foi o meu forte."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_hardest",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What gives you the most trouble?",
+            "pt": "O que te dá mais dor de cabeça?"
+          },
+          "phrases": [
+            "whats been hardest to learn"
+          ],
+          "phrases_pt": [
+            "o que foi mais dificil de aprender"
+          ],
+          "requires_any": [
+            "hardest",
+            "dificil",
+            "trouble"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Slowing down. You rush the prep and the whole thing fights you later.",
+                "Admitting I ruined a batch and asking someone to bail me out."
+              ],
+              "pt": [
+                "Ir devagar. Se você apressa o começo, a peça inteira dá problema depois.",
+                "Engolir o orgulho quando estrago tudo e pedir ajuda pra alguém."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
       "min_variants": 2
-     }
+    },
+    {
+      "name": "training_going",
+      "subject": "mastery.training",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.training",
+          "any_of": [
+            "training"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 38,
+      "cooldown_days": 2,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "How training is going",
+        "pt": "Como vai o treino"
+      },
+      "lines": {
+        "en": [
+          "Bit by bit. Things make more sense than they did last month, anyway.",
+          "Feels like every time I get comfortable, there's another trick I haven't touched yet.",
+          "Up and down. Yesterday went great, today I nearly threw a tool across the yard."
+        ],
+        "pt": [
+          "Aos poucos. Pelo menos as coisas fazem mais sentido do que no mês passado.",
+          "Parece que toda vez que pego confiança, aparece mais uma técnica que eu não conhecia.",
+          "Tem altos e baixos. Ontem foi ótimo, hoje quase joguei a ferramenta longe."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_hardest",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Where do you usually get stuck?",
+            "pt": "Em que ponto você costuma travar?"
+          },
+          "phrases": [
+            "whats the hardest part"
+          ],
+          "phrases_pt": [
+            "qual e a parte mais dificil"
+          ],
+          "requires_any": [
+            "hardest",
+            "part",
+            "dificil",
+            "parte",
+            "usually"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Keeping my hands steady when I'm tired. That's when dumb mistakes happen.",
+                "Telling the difference between good enough and actually finished."
+              ],
+              "pt": [
+                "Manter a mão firme quando bate o cansaço. É aí que sai erro bobo.",
+                "Saber diferenciar o que só quebra o galho do que ficou bom de verdade."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "encourage_training",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Stick with it, you're making progress.",
+            "pt": "Continua firme, dá pra notar o avanço."
+          },
+          "phrases": [
+            "youll get there it shows"
+          ],
+          "phrases_pt": [
+            "voce vai chegar la da pra ver"
+          ],
+          "requires_any": [
+            "get",
+            "shows",
+            "chegar",
+            "ver",
+            "progress"
+          ],
+          "disposition": {
+            "warmth": 2
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Hope you're right. Some days it's hard to tell.",
+                "Thanks for saying so. Keeps me showing up."
+              ],
+              "pt": [
+                "Tomara que você tenha razão. Tem dia que é difícil perceber.",
+                "Valeu por falar isso. Ajuda a não desanimar."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 2
+    },
+    {
+      "name": "top_of_the_trade",
+      "subject": "mastery.mastered",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.training",
+          "any_of": [
+            "mastered"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 36,
+      "cooldown_days": 3,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "At the top",
+        "pt": "No topo do ofício"
+      },
+      "lines": {
+        "en": [
+          "Folks come to me with the weird problems now. Nobody left above me to pass them to.",
+          "Once you know the trade inside out, the hard part is just not getting sloppy.",
+          "Funny thing about reaching the top. You stop impressing yourself and just spot tiny flaws."
+        ],
+        "pt": [
+          "Agora o povo traz os problemas difíceis pra mim. Não tem mais ninguém acima pra passar.",
+          "Quando você já conhece o ofício todo, o desafio vira não relaxar.",
+          "Curioso chegar nesse ponto. Você para de se impressionar e só repara nos defeitinhos."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_apprentices",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Ever think about training someone new?",
+            "pt": "Já pensou em treinar alguém novo?"
+          },
+          "phrases": [
+            "do you take on apprentices"
+          ],
+          "phrases_pt": [
+            "voce aceita aprendizes"
+          ],
+          "requires_any": [
+            "apprentices",
+            "aprendizes",
+            "training"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "If someone shows up early and listens, sure. Half of them quit after the first blister.",
+                "Sometimes. Explaining why you do something a certain way forces you to actually think about it."
+              ],
+              "pt": [
+                "Se aparecer alguém pontual e disposto a ouvir, sim. A maioria desiste no primeiro calo.",
+                "Às vezes. Explicar por que você faz de um jeito obriga a pensar no que sempre fez no automático."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "admire_mastery",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Not many people get that good.",
+            "pt": "Pouca gente chega nesse nível todo."
+          },
+          "phrases": [
+            "thats something to be proud of"
+          ],
+          "phrases_pt": [
+            "isso e motivo de orgulho"
+          ],
+          "requires_any": [
+            "proud",
+            "orgulho",
+            "good"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "respect": 1
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Stubbornness gets you pretty far if you stick around long enough.",
+                "Appreciate it. Mostly it just means I've made every mistake twice."
+              ],
+              "pt": [
+                "Teimosia leva longe quando a gente não larga o osso.",
+                "Agradeço. No fim das contas, só quer dizer que já cometi todo erro possível."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 2
+    },
+    {
+      "name": "work_without_ranks",
+      "subject": "mastery.untracked",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "opinion",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.training",
+          "any_of": [
+            "untracked"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 36,
+      "cooldown_days": 3,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "No ranks needed",
+        "pt": "Sem títulos nem cargos"
+      },
+      "lines": {
+        "en": [
+          "No fancy ranks in what I do. Either the thing holds together or it falls apart.",
+          "Nobody pins badges on you in this line of work. People just notice if you cut corners.",
+          "Titles don't mean much here. You're only as good as whatever you turned out this morning."
+        ],
+        "pt": [
+          "No meu ramo não tem patente. Ou o serviço aguenta o tranco, ou desmonta.",
+          "Ninguém distribui medalha pelo que eu faço. O povo só repara se você fizer nas coxas.",
+          "Cargo não vale nada aqui. Seu nome depende do que você entregou hoje de manhã."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_doing_well",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How do you measure good work?",
+            "pt": "Como você mede um serviço bom?"
+          },
+          "phrases": [
+            "how do you know youre doing it well"
+          ],
+          "phrases_pt": [
+            "como voce sabe que esta fazendo bem"
+          ],
+          "requires_any": [
+            "know",
+            "well",
+            "sabe",
+            "bem",
+            "measure"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Same folks come back next month asking for more. That tells me plenty.",
+                "When nobody comes knocking to complain three days later."
+              ],
+              "pt": [
+                "As mesmas pessoas voltam no mês seguinte pedindo mais. Isso já diz tudo.",
+                "Quando ninguém aparece batendo na porta pra reclamar três dias depois."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "respect_the_work",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Solid work beats a title anytime.",
+            "pt": "Serviço bem feito vale mais que título."
+          },
+          "phrases": [
+            "good work is good work titles or not"
+          ],
+          "phrases_pt": [
+            "trabalho bom e trabalho bom com titulo ou sem"
+          ],
+          "requires_any": [
+            "work",
+            "titles",
+            "trabalho",
+            "titulo"
+          ],
+          "disposition": {
+            "respect": 2
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Couldn't agree more. Titles don't fix a leaky roof.",
+                "Glad somebody gets it. Plenty of buyers get fooled by a loud name."
+              ],
+              "pt": [
+                "Concordo em gênero, número e grau. Título nenhum conserta goteira.",
+                "Bom saber que alguém entende. Muita gente se ilude com nome bonito."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 2
+    },
+    {
+      "name": "whats_on_the_board",
+      "subject": "mastery.current_order",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.work",
+          "any_of": [
+            "active"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 37,
+      "cooldown_days": 2,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [
+        "townstead_work_product"
+      ],
+      "prompt": {
+        "en": "Today's order",
+        "pt": "A encomenda de hoje"
+      },
+      "lines": {
+        "en": [
+          "Got %2$s up on the board today. Better get moving before the pile grows.",
+          "Working through an order for %2$s. Needs to go out before dark.",
+          "Right now it's %2$s. Might be something completely different by supper."
+        ],
+        "pt": [
+          "Hoje caiu %2$s no quadro. Melhor andar logo antes que acumule mais.",
+          "Estou cuidando de uma encomenda de %2$s. Precisa sair antes de escurecer.",
+          "Agora é %2$s. Até a janta já pode ter mudado tudo."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_who_for",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Who put in the order?",
+            "pt": "Quem foi que fez o pedido?"
+          },
+          "phrases": [
+            "whos it for"
+          ],
+          "phrases_pt": [
+            "e pra quem"
+          ],
+          "requires_any": [
+            "whos",
+            "quem",
+            "order"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "neutral",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Whoever pinned the slip up. Could be a neighbor, could be a trader passing through.",
+                "Village stores, mostly. I don't bother tracking names unless they owe me."
+              ],
+              "pt": [
+                "Quem pregou o bilhete lá. Pode ser vizinho, pode ser viajante de passagem.",
+                "Pro estoque da vila, quase sempre. Só guardo nome quando ficam me devendo."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "let_them_work",
+          "stance": "restraint",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Better let you stay on schedule.",
+            "pt": "Melhor deixar você seguir no prazo."
+          },
+          "phrases": [
+            "ill let you get back to it"
+          ],
+          "phrases_pt": [
+            "vou deixar voce voltar ao trabalho"
+          ],
+          "requires_any": [
+            "back",
+            "voltar",
+            "schedule"
+          ],
+          "disposition": {
+            "respect": 2
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Yeah, daylight's burning. Catch you later.",
+                "Thanks. Stop by once the dust settles."
+              ],
+              "pt": [
+                "É, o dia tá correndo. Até mais tarde.",
+                "Valeu. Passa aqui depois que a poeira baixar."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 2
+    },
+    {
+      "name": "orders_on_hold",
+      "subject": "mastery.order_paused",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.work",
+          "any_of": [
+            "paused"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 36,
+      "cooldown_days": 2,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Orders on hold",
+        "pt": "Pedidos em espera"
+      },
+      "lines": {
+        "en": [
+          "Everything on my board's paused for now. Somebody pulled the brake upstairs.",
+          "Sitting idle today. The whole queue got put on hold until further notice.",
+          "Got told to hold off on the next batch, so here I am staring at clean benches."
+        ],
+        "pt": [
+          "Tudo no meu quadro tá parado por enquanto. Alguém segurou a fila.",
+          "Dia parado hoje. Botaram os pedidos em espera até segunda ordem.",
+          "Mandaram segurar a próxima leva, então tô aqui olhando pra bancada vazia."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_why_stopped",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Any idea what held it up?",
+            "pt": "Sabe dizer o que travou tudo?"
+          },
+          "phrases": [
+            "do you know why it stopped"
+          ],
+          "phrases_pt": [
+            "voce sabe por que parou"
+          ],
+          "requires_any": [
+            "stopped",
+            "parou",
+            "idea"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "neutral",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "No clue. They never explain it down at my end of the chain.",
+                "Probably waiting on supplies or someone's mind to stop changing."
+              ],
+              "pt": [
+                "Nem ideia. Nunca explicam o motivo pra quem tá na ponta.",
+                "Devem estar esperando material ou alguém decidir o que quer."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "enjoy_the_lull",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Take the breather while you can.",
+            "pt": "Aproveita a folga enquanto dá."
+          },
+          "phrases": [
+            "enjoy the lull while it lasts"
+          ],
+          "phrases_pt": [
+            "aproveite o sossego enquanto dura"
+          ],
+          "requires_any": [
+            "lull",
+            "sossego",
+            "breather"
+          ],
+          "disposition": {
+            "warmth": 1
+          },
+          "reaction": {
+            "id": "agreed",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Fair point. My back won't complain about an easy afternoon.",
+                "I'll still find something to tinker with. Sitting still feels weird."
+              ],
+              "pt": [
+                "Tem razão. Minhas costas não vão reclamar de uma tarde tranquila.",
+                "Que nada, sempre arrumo algo pra mexer. Ficar à toa me dá agonia."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 2
     }
-   ],
-   "epistemic": "inferred",
-   "min_variants": 2
-  }
- ]
+  ]
 }

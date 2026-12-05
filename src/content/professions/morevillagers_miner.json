@@ -27,8 +27,8 @@
     "the_day_it_moved"
   ],
   "leave_label": {
-    "en": "I'll let you get back down.",
-    "pt": "Vou deixar você voltar lá para baixo."
+    "en": "I'll let you get back underground.",
+    "pt": "Deixo você voltar lá para baixo."
   },
   "slot_lang": {
     "min_the_east_seam": {
@@ -120,19 +120,19 @@
             "independence"
           ],
           "prompt": {
-            "en": "The workings.",
-            "pt": "As escavações."
+            "en": "End of the seam.",
+            "pt": "Fim do veio."
           },
           "lines": {
             "en": [
-              "%2$s has given me %3$s, and I have been walking in every morning to look at it as if looking will change it.",
-              "%3$s at %2$s. Forty minutes of walking each way to stand in front of a wall that has nothing left to give.",
-              "%2$s fed this village for eleven years. It does not owe me anything and I am still taking it personally."
+              "Walked down to %2$s again just to stare at %3$s. Like staring at it will change a thing.",
+              "Forty minutes down to %2$s, and all that's waiting is %3$s. My knees are too old for a wasted walk.",
+              "Eleven years I pulled good ore out of %2$s. Doesn't owe me a single lump more, yet it still stings."
             ],
             "pt": [
-              "%2$s me deu %3$s, e eu venho descendo toda manhã para olhar aquilo como se olhar fosse mudar.",
-              "%3$s em %2$s. Quarenta minutos de caminhada de ida e volta para ficar diante de uma parede que não tem mais nada a dar.",
-              "%2$s alimentou esta vila por onze anos. Não me deve nada e eu continuo levando para o lado pessoal."
+              "Desci até %2$s de novo só para encarar %3$s. Como se ficar olhando mudasse alguma coisa.",
+              "Quarenta minutos até %2$s para dar de cara com %3$s. Meu joelho já passou da idade de caminhar à toa.",
+              "Tirei minério bom de %2$s por onze anos. Não me deve mais uma pedra, mas custa engolir."
             ]
           },
           "replies": [
@@ -145,8 +145,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How do you know it's finished?",
-                "pt": "Como você sabe que acabou?"
+                "en": "How can you tell it's done?",
+                "pt": "Como dá para saber que acabou?"
               },
               "phrases": [
                 "how do you know it is finished",
@@ -169,14 +169,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "The rock changes colour and then it changes sound. The sound goes first if you are listening, and I was not listening in the autumn.",
-                    "You feel it in the pick. A live face bites and a dead one bounces, and your arm knows a week before your eyes agree.",
-                    "I have been wrong about this twice and right about it nine times, and I have stopped announcing which one I think it is until the third day."
+                    "The rock shifts color, then the ring changes. Sound goes first if you're paying attention, and back in autumn I wasn't.",
+                    "Your pick tells you. Live rock takes a bite, dead stone kicks back, and your shoulder knows a week before your eyes do.",
+                    "Called it wrong twice, got it right nine times. Now I keep my mouth shut till day three before I swear to anything."
                   ],
                   "pt": [
-                    "A rocha muda de cor e depois muda de som. O som vai primeiro, se você estiver ouvindo, e eu não estava ouvindo no outono.",
-                    "Você sente na picareta. Uma frente viva morde e uma morta rebate, e o braço sabe uma semana antes de os olhos concordarem.",
-                    "Já errei nisso duas vezes e acertei nove, e parei de anunciar qual acho que é antes do terceiro dia."
+                    "A pedra muda de cor e depois muda o som. O som avisa antes se você prestar atenção, e no outono eu não prestei.",
+                    "Você sente na picareta. Rocha viva morde, pedra morta rebate, e o ombro já sabe uma semana antes do olho.",
+                    "Já errei duas vezes e acertei nove. Hoje em dia espero três dias antes de abrir a boca para garantir qualquer coisa."
                   ]
                 }
               }
@@ -190,8 +190,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Then open new ground.",
-                "pt": "Então abra terreno novo."
+                "en": "Open up new ground, then.",
+                "pt": "Abre um terreno novo, então."
               },
               "phrases": [
                 "then open new ground",
@@ -218,14 +218,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Six weeks of digging before anything comes out, and six weeks of the village asking me daily what I have got. That is the real obstacle.",
-                    "Yes. There is ground I have had my eye on for two years and have not touched because touching it means admitting the east is over.",
-                    "I will start Monday. It is the right answer and it is also the frightening one, because a new working is a guess with a shovel in it."
+                    "Six weeks of hauling dirt before a single nugget shows up. Half the village asking me every evening what I found, that's the hard part.",
+                    "Got a spot picked out already, been eyeing it two years. Never touched it because starting there means admitting the east seam is dead.",
+                    "Monday morning, first light. Sensible move, sure, still turns my stomach since a fresh cut is just a gamble with a pickaxe."
                   ],
                   "pt": [
-                    "Seis semanas cavando antes de sair qualquer coisa, e seis semanas com a vila me perguntando todo dia o que eu consegui. É esse o obstáculo real.",
-                    "Sim. Tem um terreno que eu observo há dois anos e não toquei, porque tocar significa admitir que o leste acabou.",
-                    "Começo segunda. É a resposta certa e também a assustadora, porque uma escavação nova é um palpite com uma pá dentro."
+                    "Seis semanas tirando entulho antes de sair qualquer coisa. O pior é a vila inteira me perguntando todo dia o que eu achei.",
+                    "Já estou de olho num canto há dois anos. Só não mexi lá porque começar de novo é admitir que o leste acabou.",
+                    "Segunda de manhã eu começo. É o certo a fazer, mas dá um frio na barriga, porque frente nova é aposta no escuro com uma pá."
                   ]
                 }
               }
@@ -239,8 +239,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Eleven years is a long attachment.",
-                "pt": "Onze anos é um apego longo."
+                "en": "Hard to walk away after eleven years.",
+                "pt": "Difícil largar depois de onze anos."
               },
               "phrases": [
                 "eleven years is a long attachment",
@@ -262,14 +262,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "People laugh when I say it. It is a hole in the ground. I have spent more waking hours in it than in my own house.",
-                    "Thank you. There are corners down there I know better than the faces of my neighbours, and that is either sad or it is just what a trade is.",
-                    "I will go down once more with a lamp and no tools. Not for anything. Then I will board it and start somewhere else."
+                    "Folks laugh when I say I'll miss it, just a hole in the dirt to them. Spent more waking hours down there than under my own roof.",
+                    "Appreciate that. Know some corners down there better than my neighbors' faces, which is either bleak or just the job.",
+                    "Going down one last time tonight with a lantern and empty hands. No reason, just one last look before I nail the boards across."
                   ],
                   "pt": [
-                    "As pessoas riem quando eu digo. É um buraco no chão. Passei mais horas acordada lá dentro do que na minha própria casa.",
-                    "Obrigada. Tem cantos lá embaixo que eu conheço melhor que o rosto dos meus vizinhos, e isso ou é triste ou é simplesmente o que um ofício é.",
-                    "Vou descer mais uma vez com uma lamparina e sem ferramenta. Sem motivo. Depois eu fecho com tábuas e começo em outro lugar."
+                    "O pessoal ri quando eu digo isso, acha que é só um buraco. Passei mais horas lá dentro do que na minha própria casa.",
+                    "Valeu. Tem curva lá embaixo que eu conheço melhor que a cara dos vizinhos, e isso ou é triste ou é só o ofício.",
+                    "Vou descer mais uma vez só com a lamparina, sem ferramenta nenhuma. Sem motivo mesmo, só para fechar com tábuas depois."
                   ]
                 }
               }
@@ -287,19 +287,19 @@
             "morevillagers"
           ],
           "prompt": {
-            "en": "The new ground.",
-            "pt": "O terreno novo."
+            "en": "Into new ground.",
+            "pt": "Na frente nova."
           },
           "lines": {
             "en": [
-              "Seven weeks and then the pick bit. I sat down on the floor of the drift and laughed, alone, in the dark.",
-              "The new working is good. Better than the east ever was, which I would have found insulting a season ago and now simply find funny.",
-              "It came in. I have brought up more in a fortnight than the last six months of the old seam, and I have stopped walking past the boarded entrance."
+              "Week seven, the pick finally bit into real vein. Sat right down in the mud and laughed to myself in the pitch dark.",
+              "This new cut is paying off. Richer than the east ever got, which would've made me bitter last season and now just makes me grin.",
+              "Hit a proper seam at last. Hauled more in two weeks than the old pit gave in half a year, and I quit pacing past those nailed boards."
             ],
             "pt": [
-              "Sete semanas e aí a picareta mordeu. Sentei no chão da galeria e ri, sozinha, no escuro.",
-              "A escavação nova é boa. Melhor do que o leste jamais foi, o que eu teria achado ofensivo uma estação atrás e agora só acho engraçado.",
-              "Rendeu. Trouxe mais em duas semanas do que nos últimos seis meses do veio antigo, e parei de passar em frente à entrada fechada."
+              "Na sétima semana a picareta finalmente mordeu. Sentei ali mesmo na lama da galeria e ri sem ninguém perto, no escuro.",
+              "Essa frente nova está boa demais. Melhor do que o leste jamais foi, coisa que meses atrás ia me dar raiva e hoje só me faz rir.",
+              "Finalmente rendeu. Tirei mais em quinze dias do que nos últimos seis meses do veio velho, e parei de ficar rondando a entrada fechada."
             ]
           },
           "replies": [
@@ -312,8 +312,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How did you stand the seven weeks?",
-                "pt": "Como você aguentou as sete semanas?"
+                "en": "How'd you stick it out seven weeks?",
+                "pt": "Como aguentou firme essas sete semanas?"
               },
               "phrases": [
                 "how did you stand the seven weeks",
@@ -336,14 +336,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "By measuring. Every day I wrote down how far in I was. Progress you can read is different from progress you can feel.",
-                    "Badly, for the first three. Then somebody stopped asking me what I had got and started asking how far in I was, and that changed everything.",
-                    "I told myself it was six weeks and prepared for ten. Seven was a relief instead of a disappointment, and that was entirely arithmetic rather than luck."
+                    "Marked my depth every evening. Seeing numbers move on paper keeps you sane when your hands swear you're getting nowhere.",
+                    "Barely, the first three. Then folks quit asking what I'd found and started asking how deep I'd got, and that kept me going.",
+                    "Told myself six weeks, braced my back for ten. Seven felt like a gift instead of a letdown, just simple math."
                   ],
                   "pt": [
-                    "Medindo. Todo dia eu anotava quanto tinha avançado. Progresso que se lê é diferente de progresso que se sente.",
-                    "Mal, nas três primeiras. Depois alguém parou de perguntar o que eu tinha conseguido e passou a perguntar quanto eu tinha avançado, e isso mudou tudo.",
-                    "Disse a mim mesma que eram seis semanas e me preparei para dez. Sete virou alívio em vez de decepção, e isso foi aritmética, não sorte."
+                    "Medindo todo dia. Eu anotava quanto tinha avançado, porque ver o número subir é bem diferente de só sentir no braço.",
+                    "Mal, nas três primeiras. Até alguém parar de perguntar o que eu tinha achado e perguntar quantos metros eu tinha cavado, aí mudou tudo.",
+                    "Falei seis semanas para mim, mas me preparei para dez. Sete virou alívio em vez de derrota, pura conta de cabeça."
                   ]
                 }
               }
@@ -400,19 +400,19 @@
             "precision"
           ],
           "prompt": {
-            "en": "The props.",
-            "pt": "As escoras."
+            "en": "Shaky roof timber.",
+            "pt": "Madeira cedendo."
           },
           "lines": {
             "en": [
-              "There is %2$s at %3$s and I am still working under it, which I would tell anybody else to stop doing.",
-              "%2$s. I have shifted the working further out and that is a delay, not a fix, and I know the difference perfectly well.",
-              "%3$s needs new timber and there is none, so every morning I make the same bad decision and call it experience."
+              "Got %2$s over in %3$s, and I'm still swinging a pick under it. Any greenhorn did that, I'd drag them out by the collar.",
+              "Got %2$s down there. Moved my lamps back a few yards, which buys time and zero safety. I know better.",
+              "Need fresh timber for %3$s and the yard's empty. So every dawn I walk right back under it and call stubbornness skill."
             ],
             "pt": [
-              "Tem %2$s em %3$s e eu continuo trabalhando embaixo, coisa que eu mandaria qualquer outra pessoa parar de fazer.",
-              "%2$s. Afastei a frente de trabalho mais para fora, e isso é adiamento, não conserto, e eu sei muito bem a diferença.",
-              "%3$s precisa de madeira nova e não tem nenhuma, então toda manhã eu tomo a mesma decisão ruim e chamo de experiência."
+              "Tem %2$s em %3$s, e eu sigo trabalhando embaixo. Se fosse um novato, eu já tinha tirado de lá.",
+              "Tem %2$s lá embaixo. Recuei uns metros com a frente, o que só compra tempo e nada de segurança. Eu sei muito bem disso.",
+              "Falta madeira para %3$s e o estoque zerou. Então todo dia cedo eu desço de novo e finjo que teimosia é experiência."
             ]
           },
           "replies": [
@@ -427,8 +427,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring you planks for props.",
-                "pt": "Vou trazer tábuas para as escoras."
+                "en": "I can haul you timber for props.",
+                "pt": "Eu trago madeira para as escoras."
               },
               "phrases": [
                 "i can bring you planks for props",
@@ -465,14 +465,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then %2$s is safe by Thursday and I stop lying to myself on the walk in.",
-                    "Bring green if that is what there is. Green props creak before they go, and creaking is a warning, and dry ones simply break.",
-                    "Yes. And I want you to come down and see them set, because you should know exactly what you paid for."
+                    "Do that, and %2$s will be solid by Thursday. Saves me lying to myself the whole walk down.",
+                    "Bring green wood if that's all you've got. Green timber groans before it snaps, dry stuff just lets go.",
+                    "Deal. Come down once they're wedged in so you can see where your timber went."
                   ],
                   "pt": [
-                    "Então %2$s fica seguro até quinta e eu paro de mentir para mim mesma no caminho de descida.",
-                    "Traga verde se for o que tiver. Escora verde range antes de ceder, e ranger é aviso, e a seca simplesmente quebra.",
-                    "Sim. E quero que você desça e veja elas assentadas, porque você deve saber exatamente o que pagou."
+                    "Fazendo isso, dá para firmar %2$s até quinta. E eu paro de me enganar na descida.",
+                    "Pode trazer madeira verde se for o que tiver. Madeira verde range antes de ceder, a seca só estala e quebra.",
+                    "Fechado. E depois desce comigo para ver tudo travado no lugar, para saber onde sua madeira foi parar."
                   ]
                 }
               }
@@ -486,8 +486,8 @@
               "tone": "blunt",
               "outcome": "appreciated",
               "label": {
-                "en": "Stay out until it's propped.",
-                "pt": "Fique fora até escorar."
+                "en": "Stay out till it's braced.",
+                "pt": "Não desce lá antes de escorar."
               },
               "phrases": [
                 "stay out until it is propped",
@@ -496,7 +496,8 @@
               "requires_any": [
                 "propped",
                 "clear",
-                "timber"
+                "timber",
+                "braced"
               ],
               "disposition": {
                 "respect": 4,
@@ -515,14 +516,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "You are right and I have known it for nine days. Somebody had to say it in a voice that was not mine.",
-                    "That costs the village a week of ore. It costs the village considerably more if the roof takes me with it.",
-                    "I will board the face this evening. Boarding is the part that makes it real — after that I cannot talk myself back in."
+                    "You're right, I've known it nine days straight. Needed somebody else's voice to say it out loud.",
+                    "Costs the village a week of ore, sure. Costs them a whole lot more if that ceiling buries me under it.",
+                    "I'll nail planks over the mouth tonight. Once the boards go up, I can't talk myself back inside."
                   ],
                   "pt": [
-                    "Você tem razão e eu sei disso há nove dias. Alguém precisava dizer numa voz que não fosse a minha.",
-                    "Isso custa à vila uma semana de minério. Custa consideravelmente mais se o teto me levar junto.",
-                    "Vou fechar a frente com tábuas hoje à noite. Fechar é a parte que torna real — depois disso eu não consigo me convencer a voltar."
+                    "Você tem razão, faz nove dias que eu sei disso. Só precisava ouvir da boca de outra pessoa.",
+                    "A vila perde uma semana de minério. Vai perder muito mais se aquele teto desabar em cima de mim.",
+                    "Hoje à noite mesmo eu prego tábuas na entrada. Depois que fecho, não consigo mais me convencer a entrar."
                   ]
                 }
               }
@@ -536,8 +537,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How much warning would you get?",
-                "pt": "Quanto aviso você teria?"
+                "en": "Do you get any warning first?",
+                "pt": "Dá algum aviso antes de ceder?"
               },
               "phrases": [
                 "how much warning would you get",
@@ -558,14 +559,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Sometimes a week of creaking. Sometimes a second and a half. There is no way of telling which sort you are standing under.",
-                    "Dust first. Fine dust off the roof, no sound at all, and if you see it you have about the time it takes to say so.",
-                    "That is the whole argument for props. You do not prop the roofs that are going to fall; you prop all of them, because you cannot tell."
+                    "Sometimes the beams groan for a week. Other times you get a heartbeat and a half, and you never know which kind's overhead.",
+                    "A sprinkle of fine dust first, dead quiet. By the time you spot it drifting down, you barely have breath to shout.",
+                    "You brace every single roof down here, because you can't tell which one's dropping."
                   ],
                   "pt": [
-                    "Às vezes uma semana de rangido. Às vezes um segundo e meio. Não tem como saber embaixo de qual dos dois você está.",
-                    "Poeira primeiro. Poeira fina caindo do teto, sem som nenhum, e se você vir tem mais ou menos o tempo de dizer isso.",
-                    "É esse o argumento inteiro a favor das escoras. Você não escora os tetos que vão cair; escora todos, porque não dá para saber."
+                    "Às vezes range uma semana inteira. Outras vezes é um segundo e meio, e não tem como adivinhar qual dos dois está em cima de você.",
+                    "Poeira fina caindo do teto, sem barulho nenhum. Se você enxergar isso, mal dá tempo de soltar um grito.",
+                    "Por isso que se escora tudo lá embaixo. Você põe tora em todo teto, porque não dá para adivinhar qual vai cair."
                   ]
                 }
               }
@@ -585,19 +586,19 @@
             "place"
           ],
           "prompt": {
-            "en": "The props, since.",
-            "pt": "As escoras, depois disso."
+            "en": "Props are set.",
+            "pt": "Escoras no lugar."
           },
           "lines": {
             "en": [
-              "%2$s is propped end to end. I set them myself and I have been back down twice just to look at them.",
-              "Timber in, roof quiet. The creaking stopped the same afternoon, which I had not expected to move me and did.",
-              "It is safe. I lost nine days of ore and I have been sleeping through the night for the first time since the autumn."
+              "Got %2$s timbered end to end. Wedged every post myself, then climbed back down twice just to admire the joints.",
+              "Fresh timber went in and the creaking quit by supper. Didn't think a quiet ceiling would knock the tension right out of my shoulders.",
+              "Rock's solid now. Lost nine days of haul, sure, and slept clear through till morning for the first time since autumn."
             ],
             "pt": [
-              "%2$s está escorado de ponta a ponta. Assentei tudo eu mesma e já desci duas vezes só para olhar.",
-              "Madeira posta, teto quieto. O rangido parou na mesma tarde, coisa que eu não esperava que me emocionasse e emocionou.",
-              "Está seguro. Perdi nove dias de minério e venho dormindo a noite inteira pela primeira vez desde o outono."
+              "Deixei %2$s com escora de ponta a ponta. Travei tudo com as próprias mãos e já desci duas vezes só para olhar.",
+              "A madeira entrou e o teto calou na mesma tarde. Nem achava que um silêncio daqueles ia me tirar tanto peso das costas.",
+              "Agora está firme. Perdi nove dias de serviço, mas dormi a noite inteira sem acordar pela primeira vez desde o outono."
             ]
           },
           "replies": [
@@ -610,8 +611,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Sleeping through is worth nine days.",
-                "pt": "Dormir a noite vale nove dias."
+                "en": "A full night's sleep beats nine days.",
+                "pt": "Dormir direito vale esses nove dias."
               },
               "phrases": [
                 "sleeping through is worth nine days",
@@ -635,14 +636,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "I had not counted it as a cost, which is how it managed to run for nine days without me noticing what it was doing.",
-                    "Thank you. Nobody weighs the worrying. It does not go in the ledger and it takes about as much out of you as the digging.",
-                    "Nine days of ore and one winter of sleep. Written down like that, it was never a difficult decision, and I still took nine days over it."
+                    "Never put lost sleep in the tally. That's how nine days slipped by before I noticed how worn down I'd got.",
+                    "True enough. Nobody weighs worry on a scale, never hits the ledger, still wears you down same as swinging a pick.",
+                    "Nine days of ore against a whole winter of rest. Looks obvious laid out like that, and I still dragged my feet nine days."
                   ],
                   "pt": [
-                    "Eu não tinha contabilizado como custo, que é como aquilo conseguiu correr nove dias sem eu perceber o que estava fazendo comigo.",
-                    "Obrigada. Ninguém pesa a preocupação. Não entra no livro-caixa e tira de você mais ou menos tanto quanto a cavação.",
-                    "Nove dias de minério e um inverno de sono. Escrito assim, nunca foi decisão difícil, e ainda assim levei nove dias."
+                    "Nunca botei o sono perdido na conta. Foi assim que passaram nove dias sem eu notar o estrago que estava fazendo.",
+                    "Pois é. Ninguém pesa preocupação na balança. Não entra no caderno, mas cansa tanto quanto bater picareta.",
+                    "Nove dias de minério contra um inverno inteiro de sono. Falado assim parece escolha fácil, e mesmo assim eu enrolei nove dias."
                   ]
                 }
               }
@@ -685,19 +686,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The day it moved.",
-            "pt": "O dia em que se mexeu."
+            "en": "Close call underground.",
+            "pt": "Quando o teto mexeu."
           },
           "lines": {
             "en": [
-              "Four years ago there was %2$s and I walked out and I did not go back down for eleven days.",
-              "%2$s. That is all it was. Nothing fell on me. I have been more frightened by that than by things that did.",
-              "I remember %2$s and then being outside, and I do not remember the walk in between, which is the part I think about."
+              "Four winters back I heard %2$s down the drift. Walked straight out into daylight and didn't set foot below for eleven days.",
+              "Just %2$s, nothing even hit me. Strange how that rattled me worse than stones that actually clipped my shoulder.",
+              "I remember %2$s, then I was blinking in the sun. Zero memory of climbing out, and that blank spot still bugs me."
             ],
             "pt": [
-              "Quatro anos atrás teve %2$s e eu saí andando e não desci de novo por onze dias.",
-              "%2$s. Foi só isso. Nada caiu em cima de mim. Já me assustei mais com isso do que com coisas que caíram.",
-              "Lembro de %2$s e depois de estar do lado de fora, e não lembro da caminhada entre as duas, e é essa a parte em que eu penso."
+              "Quatro anos atrás deu %2$s lá dentro. Saí andando para fora e fiquei onze dias sem ter coragem de descer.",
+              "Só %2$s, mais nada. Não caiu uma pedra em mim, mas isso me assustou mais do que lasca batendo no ombro.",
+              "Lembro de %2$s e, no segundo seguinte, já estava lá fora no claro. O caminho no meio sumiu da cabeça, e é isso que não me sai do pensamento."
             ]
           },
           "replies": [
@@ -710,8 +711,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "How did you go back down?",
-                "pt": "Como você voltou a descer?"
+                "en": "How'd you get back down?",
+                "pt": "Como conseguiu descer de novo?"
               },
               "phrases": [
                 "how did you go back down",
@@ -735,14 +736,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "With somebody else. I have never gone down alone on a first day since, and I tell every new miner the same thing.",
-                    "Ten feet at a time. Day one I stood at the mouth. Day four I got to the first bend. It was eleven days and it was not bravery, it was arithmetic.",
-                    "I went down and touched the face and came straight back up. That was the whole trip and it was the most useful hour of that year."
+                    "Brought someone with me. Never go down alone on day one after a scare, and I drill that into every green miner.",
+                    "Couple paces at a time. First day I stayed at the mouth, fourth day I reached the bend. Pure stubborn counting, day by day.",
+                    "Walked in, laid a palm on the rock face, turned straight around. Shortest shift of my life and worth every step."
                   ],
                   "pt": [
-                    "Com outra pessoa. Desde então nunca desci sozinha num primeiro dia, e digo a mesma coisa a todo mineiro novo.",
-                    "Três metros por vez. No primeiro dia fiquei na boca. No quarto cheguei à primeira curva. Foram onze dias e não foi coragem, foi aritmética.",
-                    "Desci, toquei a frente e voltei direto. Foi a viagem inteira e foi a hora mais útil daquele ano."
+                    "Desci com companhia. Desde aquele dia nunca mais entro sem ninguém numa volta, e falo isso para todo novato.",
+                    "De três em três metros. No primeiro dia fiquei na boca, no quarto cheguei na curva. Pura conta teimosa, um passo por dia.",
+                    "Desci, encostei a mão na parede de pedra e subi na hora. Foi a descida mais curta e mais útil daquele ano."
                   ]
                 }
               }
@@ -756,8 +757,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Eleven days is a long climb back.",
-                "pt": "Onze dias é uma volta longa."
+                "en": "Eleven days is a long time out.",
+                "pt": "Onze dias parece uma eternidade fora."
               },
               "phrases": [
                 "eleven days is a long climb back",
@@ -781,14 +782,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It was, and I got told at the time that eleven days was a lot, by people who had never stood under a roof that sighed.",
-                    "Thank you. The trade does not talk about this part. Everybody has a day like it and nobody mentions theirs, so everybody thinks they were the slow one.",
-                    "I say it out loud now, to the young ones especially. Eleven days, and I still went back, and both halves of that matter."
+                    "Sure felt like it. Folks who'd never stood under groaning stone sure had plenty to say about eleven days being too slow.",
+                    "Yeah, nobody in this trade talks about that part. Everyone gets rattled once, everyone hides it, so each miner thinks they're the coward.",
+                    "I tell the younger hands straight up now. Took me eleven days to go back down, and I still went, both facts count."
                   ],
                   "pt": [
-                    "Foi, e me disseram na época que onze dias era muito, gente que nunca esteve embaixo de um teto que suspirou.",
-                    "Obrigada. O ofício não fala dessa parte. Todo mundo tem um dia assim e ninguém menciona o seu, então todo mundo acha que foi o lento.",
-                    "Eu digo em voz alta agora, principalmente para os novos. Onze dias, e eu voltei mesmo assim, e as duas metades importam."
+                    "E foi. Gente que nunca pisou embaixo de um teto estalando ainda teve coragem de achar onze dias muito tempo.",
+                    "Pois é, ninguém no ofício conta essa parte. Todo mundo trava uma vez na vida, ninguém fala nada, e cada um acha que foi o único frouxo.",
+                    "Hoje falo aberto para os mais novos. Levei onze dias para voltar e voltei mesmo assim, e as duas coisas valem."
                   ]
                 }
               }
@@ -800,17 +801,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "More to ask?",
-      "pt": "Mais perguntas?"
+      "en": "Got another question?",
+      "pt": "Mais alguma pergunta?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of a deep seam?",
-        "pt": "Qual é a parte mais difícil de um veio fundo?"
+        "en": "What's toughest about working deep?",
+        "pt": "O que pesa mais lá no fundo?"
       },
       "requires_any": [
         "hardest",
-        "seam"
+        "seam",
+        "toughest"
       ],
       "phrases": [
         "what is the hardest part of a deep seam",
@@ -818,8 +820,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the seam.",
-      "pt": "Vou deixar você com o veio."
+      "en": "I'll leave you to your digging.",
+      "pt": "Deixo você voltar para a mina."
     }
   }
 }

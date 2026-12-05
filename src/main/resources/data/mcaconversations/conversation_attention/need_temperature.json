@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:need_temperature",
+  "enabled": true,
+  "comment": "Townstead reports this need, held long enough to be real; the care topic says so truthfully.",
+  "provider": "mcaconversations:townstead_need",
+  "opportunity": "temperature",
+  "category": "mcaconversations:temperature",
+  "priority": 60,
+  "preview_disclosure": "category",
+  "audience": "eligible_player",
+  "requirements": {
+    "available_route": true
+  },
+  "novelty": "source_semantic_revision",
+  "consume_on": "matching_line_delivered",
+  "urgency": 2
+}

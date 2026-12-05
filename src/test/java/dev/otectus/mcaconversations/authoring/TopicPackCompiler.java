@@ -56,6 +56,11 @@ final class TopicPackCompiler {
         }
         out.ownTopicCivicContact(topic,
                 source.has("civic_contact") && source.get("civic_contact").getAsBoolean());
+        if (source.has("realm_contact") && (!source.get("realm_contact").isJsonPrimitive()
+                || !source.get("realm_contact").getAsJsonPrimitive().isBoolean())) {
+            throw new IllegalStateException(where + " has a non-boolean realm_contact");
+        }
+        out.ownTopicRealmContact(topic, source.has("realm_contact") && source.get("realm_contact").getAsBoolean());
         if (source.has("townstead") && (!source.get("townstead").isJsonPrimitive()
                 || !source.get("townstead").getAsJsonPrimitive().isBoolean())) {
             throw new IllegalStateException(where + " has a non-boolean townstead");
@@ -420,6 +425,7 @@ final class TopicPackCompiler {
         beat.addProperty("response_question",
                 hasFollowOn ? followOnQuestion : followupQuestionId());
         beat.addProperty("npc_act", ContentCompiler.require(reaction, "act", where));
+        ContentCompiler.expression(beat, reaction, where);
         beat.addProperty("subject", subject);
         beat.addProperty("polarity",
                 reaction.has("polarity") ? reaction.get("polarity").getAsString() : "mixed");
@@ -470,6 +476,13 @@ final class TopicPackCompiler {
                 throw new IllegalStateException(replyKey + " has unknown civic_action '" + civicAction + "'");
             }
             actions.addProperty("conversations_civic", civicAction);
+        }
+        if (reply.has("realm_action")) {
+            String realmAction = reply.get("realm_action").getAsString();
+            if (!realmAction.matches("audience|accept_job|(petition|redeem_favor):[a-z_]+")) {
+                throw new IllegalStateException(replyKey + " has unknown realm_action '" + realmAction + "'");
+            }
+            actions.addProperty("conversations_realm", realmAction);
         }
         if (reply.has("claim")) {
             JsonObject claim = new JsonObject();
@@ -792,6 +805,7 @@ final class TopicPackCompiler {
         beat.addProperty("say", reactionSay);
         beat.addProperty("response_question", responseQuestion);
         beat.addProperty("npc_act", ContentCompiler.require(reaction, "act", where));
+        ContentCompiler.expression(beat, reaction, where);
         beat.addProperty("subject", subject);
         beat.addProperty("polarity",
                 reaction.has("polarity") ? reaction.get("polarity").getAsString() : "mixed");
@@ -854,6 +868,13 @@ final class TopicPackCompiler {
                 throw new IllegalStateException(replyKey + " has unknown civic_action '" + civicAction + "'");
             }
             actions.addProperty("conversations_civic", civicAction);
+        }
+        if (reply.has("realm_action")) {
+            String realmAction = reply.get("realm_action").getAsString();
+            if (!realmAction.matches("audience|accept_job|(petition|redeem_favor):[a-z_]+")) {
+                throw new IllegalStateException(replyKey + " has unknown realm_action '" + realmAction + "'");
+            }
+            actions.addProperty("conversations_realm", realmAction);
         }
         actions.addProperty("next", responseQuestion);
         actions.add("conversations_say", sayAction(reactionSay, List.of()));

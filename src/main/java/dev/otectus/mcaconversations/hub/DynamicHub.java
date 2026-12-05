@@ -20,12 +20,13 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Works out which contextual entries the hub should show this time (spec §14.2, §14.3).
@@ -52,8 +53,14 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class DynamicHub {
 
-    /** player -> the hub they were last shown, so the mixin and the router agree on one answer. */
-    private static final Map<UUID, HubPlan> SHOWING = new ConcurrentHashMap<>();
+    /** player -> the hub they were last shown, bounded LRU so long-running servers evict oldest entries smoothly. */
+    private static final Map<UUID, HubPlan> SHOWING = Collections.synchronizedMap(
+            new LinkedHashMap<>(64, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<UUID, HubPlan> eldest) {
+                    return size() > MAX_TRACKED_PLAYERS;
+                }
+            });
 
     /** Bound on remembered hubs, so a long-running server cannot accumulate players forever. */
     private static final int MAX_TRACKED_PLAYERS = 1024;
@@ -234,7 +241,7 @@ public final class DynamicHub {
     }
 
     /** The topic an episode belongs to: the first segment of its subject. */
-    static String topicOf(EpisodeRecord episode) {
+    public static String topicOf(EpisodeRecord episode) {
         String subject = episode == null ? "" : episode.subject();
         int dot = subject.indexOf('.');
         return dot > 0 ? subject.substring(0, dot) : subject;
@@ -250,9 +257,6 @@ public final class DynamicHub {
     private static void remember(UUID playerId, HubPlan plan) {
         if (playerId == null) {
             return;
-        }
-        if (SHOWING.size() >= MAX_TRACKED_PLAYERS) {
-            SHOWING.clear();
         }
         if (plan.isEmpty()) {
             SHOWING.remove(playerId);

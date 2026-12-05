@@ -23,8 +23,8 @@
     "protecting_named"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the wall.",
-    "pt": "Vou deixar você voltar para a muralha."
+    "en": "I'll let you get back to your watch.",
+    "pt": "Vou deixar você voltar para a ronda."
   },
   "slot_lang": {
     "north_gate": {
@@ -141,19 +141,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The wall.",
-            "pt": "A muralha."
+            "en": "Trouble on the wall.",
+            "pt": "Problema na muralha."
           },
           "lines": {
             "en": [
-              "There is %3$s at %2$s. I have reported it twice and been told twice that it is on the list.",
-              "Walk %2$s with me some evening and you will see %3$s before I have to point at it. That is how obvious it is.",
-              "%2$s has %3$s and I have run out of ways to say so that sound patient."
+              "Got %3$s over at %2$s. Reported it twice, and twice they told me it's on the list.",
+              "Walk %2$s with me at dusk. You'll spot %3$s before I even lift a finger.",
+              "%2$s still has %3$s, and I'm fresh out of polite ways to bring it up."
             ],
             "pt": [
-              "Tem %3$s em %2$s. Já relatei duas vezes e me disseram duas vezes que está na lista.",
-              "Ande comigo por %2$s alguma noite e você vai ver %3$s antes de eu precisar apontar. É assim de óbvio.",
-              "%2$s tem %3$s, e eu já esgotei os jeitos de dizer isso que ainda soam pacientes."
+              "Tem %3$s lá em %2$s. Já avisei duas vezes, e nas duas me disseram que está na lista.",
+              "Dá uma volta comigo por %2$s ao anoitecer. Você nota %3$s antes mesmo de eu apontar.",
+              "%2$s continua com %3$s, e já acabou meu estoque de jeitos educados de cobrar isso."
             ]
           },
           "replies": [
@@ -166,8 +166,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What happens if nobody fixes it?",
-                "pt": "O que acontece se ninguém consertar?"
+                "en": "What's the risk if it stays like that?",
+                "pt": "O que pode dar errado se ficar assim?"
               },
               "phrases": [
                 "what is the worst case there",
@@ -176,7 +176,8 @@
               "requires_any": [
                 "happens",
                 "worst",
-                "through"
+                "through",
+                "whats"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -193,14 +194,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Nothing, most nights. That is the difficulty. It costs nothing for a hundred nights and everything on the hundred and first, and I cannot show anybody the hundred and first.",
-                    "Somebody comes through %2$s and nobody knows until they are inside. Not a battle. A theft, a fright, a child who will not sleep for a month.",
-                    "I stand where I can see it instead of where I should be. So the answer is that the whole watch is worse, quietly, every night, and nobody can point at why."
+                    "Nothing for a hundred nights, which makes me look foolish. Then one bad night ruins everything.",
+                    "Someone slips past %2$s before anyone hears a boot. Could be a thief getting in, or a kid getting a bad scare.",
+                    "I waste half my shift babysitting one bad spot. Every other stretch of wall gets thinner coverage."
                   ],
                   "pt": [
-                    "Nada, na maioria das noites. É essa a dificuldade. Não custa nada por cem noites e custa tudo na centésima primeira, e eu não consigo mostrar a centésima primeira a ninguém.",
-                    "Alguém entra por %2$s e ninguém percebe até já estar dentro. Não uma batalha. Um furto, um susto, uma criança que não dorme por um mês.",
-                    "Fico onde consigo ver isso em vez de onde deveria estar. Então a resposta é que a ronda inteira piora, em silêncio, toda noite, e ninguém consegue apontar por quê."
+                    "Nada por cem noites, o que me faz parecer boba. Aí uma noite ruim estraga tudo.",
+                    "Alguém passa por %2$s antes que qualquer um ouça um passo. Pode ser um ladrão entrando, ou uma criança levando um susto feio.",
+                    "Passo metade do turno vigiando um único ponto ruim. O resto da muralha inteira fica mal coberto."
                   ]
                 }
               }
@@ -216,8 +217,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "Bring me the planks and I'll help you fix it.",
-                "pt": "Traga as tábuas e eu ajudo a consertar."
+                "en": "Grab the timber. I'll help you patch it.",
+                "pt": "Separa a madeira que eu te ajudo a arrumar."
               },
               "phrases": [
                 "i can bring planks for that",
@@ -253,14 +254,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then it gets done, and it gets done this week, and I will stop being the person who mentions %2$s at every meeting.",
-                    "You are offering to solve in an afternoon a thing I have been carrying for a month. I will take it and I will not make a speech about it.",
-                    "Right. Bring them to %2$s at dusk and I will have the tools laid out. I have had the tools laid out for a fortnight, if I am honest."
+                    "Deal. We knock it out this week, and I stop nagging the council about %2$s.",
+                    "One afternoon to fix what I've complained about for a month. Don't expect a speech, just my thanks.",
+                    "Meet me at %2$s around dusk. Truth be told, I've had the nails and hammer ready for two weeks."
                   ],
                   "pt": [
-                    "Então fica feito, e fica feito esta semana, e eu paro de ser a pessoa que menciona %2$s em toda reunião.",
-                    "Você está se oferecendo para resolver numa tarde uma coisa que eu carrego há um mês. Aceito, e não vou fazer discurso.",
-                    "Certo. Traga até %2$s ao anoitecer e eu deixo as ferramentas prontas. Deixo as ferramentas prontas há quinze dias, para ser honesta."
+                    "Fechado. A gente resolve essa semana e eu paro de encher o saco do conselho por causa de %2$s.",
+                    "Uma tarde pra resolver o que eu reclamo há um mês. Não espere discurso, só meu muito obrigada.",
+                    "Me encontra em %2$s ao escurecer. Pra falar a verdade, faz duas semanas que já deixo martelo e prego separados."
                   ]
                 }
               }
@@ -274,8 +275,8 @@
               "tone": "plain",
               "outcome": "resisted",
               "label": {
-                "en": "Stop asking. Call it a danger and make them hear it.",
-                "pt": "Pare de pedir. Chame de perigo e faça ouvirem."
+                "en": "Stop asking nicely. Call it a hazard.",
+                "pt": "Pare de pedir com jeito. Trate como risco sério."
               },
               "phrases": [
                 "call it a danger and make them hear it",
@@ -284,7 +285,8 @@
               "requires_any": [
                 "danger",
                 "hear",
-                "listen"
+                "listen",
+                "asking"
               ],
               "disposition": {
                 "respect": 2,
@@ -301,14 +303,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "And be the guard who cries wolf about %2$s. I get one of those in a career and I would rather spend it on something worse than this.",
-                    "If I say unsafe they will post two people there and take them off the river, and then the river is what I am standing here worrying about.",
-                    "That is what you say when you have not had to be believed for a living. I would rather be dull and heard than urgent and discounted."
+                    "And get labeled the guard who panics over %2$s? You only get one big alarm before people tune you out.",
+                    "If I call it an emergency, they'll pull two hands off the river watch to stand here. Then I'm sweating over the river instead.",
+                    "Easy to say when your word isn't your paycheck. I'd rather sound boring and stay trusted."
                   ],
                   "pt": [
-                    "E virar a guarda que grita lobo por causa de %2$s. Tenho direito a uma dessas numa carreira, e prefiro gastar com algo pior que isto.",
-                    "Se eu disser inseguro, vão pôr duas pessoas ali e tirar do rio, e aí o rio passa a ser o que eu fico aqui temendo.",
-                    "Isso é o que se diz quando nunca se precisou ser acreditada para viver. Prefiro ser monótona e ouvida a ser urgente e descontada."
+                    "Pra virar a guarda que faz escândalo por %2$s? Só dá pra gritar emergência uma vez antes de pararem de ouvir.",
+                    "Se eu chamar de emergência, tiram dois da vigia do rio pra plantar aqui. Aí quem perde o sono com o rio sou eu.",
+                    "Fácil falar quando não é a sua palavra que paga o salário. Prefiro parecer chata e continuar tendo crédito."
                   ]
                 }
               }
@@ -327,19 +329,19 @@
             "place"
           ],
           "prompt": {
-            "en": "It's mended.",
-            "pt": "Está consertado."
+            "en": "Wall's patched up.",
+            "pt": "Muralha consertada."
           },
           "lines": {
             "en": [
-              "%2$s is sound. I walked it twice last night for no reason except that I could walk past it without thinking.",
-              "Mended. Four hours and a dozen planks, after a month of asking. I am trying not to be bitter about the arithmetic.",
-              "It is done, and the watch feels different. Not safer, exactly. Lighter."
+              "%2$s is solid again. Walked past twice last night just to enjoy not squinting at it.",
+              "Four hours of sweat and a dozen planks, after a solid month of begging. Hard not to smirk at the math.",
+              "Fixed at last. Doesn't make me invincible out here, just takes a weight off my shoulders."
             ],
             "pt": [
-              "%2$s está firme. Passei por lá duas vezes ontem à noite sem motivo, só porque dava para passar sem pensar.",
-              "Consertado. Quatro horas e uma dúzia de tábuas, depois de um mês pedindo. Estou tentando não ficar amarga com a conta.",
-              "Está feito, e a ronda parece outra. Não mais segura, exatamente. Mais leve."
+              "%2$s está firme de novo. Passei lá duas vezes ontem à noite só pelo gosto de não precisar reparar.",
+              "Quatro horas de suor e uma dúzia de tábuas, depois de um mês inteiro implorando. Difícil não rir dessa conta.",
+              "Resolvido, enfim. Não me deixa imbatível aqui fora, mas já tira um peso enorme das costas."
             ]
           },
           "replies": [
@@ -352,8 +354,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "You kept asking. That's why it got done.",
-                "pt": "Você insistiu. Foi por isso que foi feito."
+                "en": "Your nagging got it done. Credit's yours.",
+                "pt": "Só saiu porque você não largou do pé."
               },
               "phrases": [
                 "you are the reason it got done",
@@ -362,7 +364,8 @@
               "requires_any": [
                 "asking",
                 "reason",
-                "kept"
+                "kept",
+                "nagging"
               ],
               "disposition": {
                 "respect": 4,
@@ -384,14 +387,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "I kept asking and I was very close to stopping. A fortnight more and %2$s would still be open, and I would have called that patience.",
-                    "Being a nuisance is most of this job and nobody ever puts it that way kindly. Thank you.",
-                    "That is the part nobody sees, so I will take having it said. Once. Do not make a habit of it."
+                    "Nearly gave up on it, too. Two more weeks and %2$s would still be rotting while I bit my tongue.",
+                    "Half my job is being a loud pest until things get fixed. Glad someone noticed.",
+                    "Nobody usually thanks you for pestering them. I'll take the compliment, just don't get soft on me."
                   ],
                   "pt": [
-                    "Insisti e estive muito perto de desistir. Mais quinze dias e %2$s ainda estaria aberto, e eu teria chamado isso de paciência.",
-                    "Ser inconveniente é metade deste trabalho, e ninguém nunca coloca isso com gentileza. Obrigada.",
-                    "Essa é a parte que ninguém vê, então aceito ouvir. Uma vez. Não vire hábito."
+                    "Quase larguei mão, pra ser sincera. Mais duas semanas e %2$s ainda estaria podre comigo engolindo sapo.",
+                    "Metade do meu serviço é ser uma pedra no sapato até resolverem. Bom saber que alguém reparou.",
+                    "Ninguém costuma agradecer por você ficar cobrando. Aceito o elogio, só não vai acostumar."
                   ]
                 }
               }
@@ -405,8 +408,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Where's the next weak spot?",
-                "pt": "Onde fica o próximo ponto fraco?"
+                "en": "What's next on the repair list?",
+                "pt": "Qual é o próximo ponto ruim?"
               },
               "phrases": [
                 "what is the next problem",
@@ -433,14 +436,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "There is always a next one. That is not gloom, it is the job — you fix %2$s and the next thinnest place becomes the thinnest place.",
-                    "The river stair, and I am not going to start on it today because I have had one good week and I would like to finish it.",
-                    "Ask me tomorrow. Tonight I am going to walk a wall with nothing wrong with it, which happens about twice a year."
+                    "There's always another one. Patch %2$s, and the next worst spot takes the crown.",
+                    "The river stairs, though I'm ignoring them till Monday. Let me enjoy one clean week first.",
+                    "Ask me tomorrow. Tonight I'm walking a clean wall from end to end, and that happens maybe twice a year."
                   ],
                   "pt": [
-                    "Sempre tem um próximo. Isso não é pessimismo, é o ofício — você conserta %2$s e o próximo ponto mais fino vira o mais fino.",
-                    "A escada do rio, e não vou começar com isso hoje porque tive uma boa semana e gostaria de terminá-la.",
-                    "Me pergunte amanhã. Hoje vou percorrer uma muralha sem nada de errado, o que acontece umas duas vezes por ano."
+                    "Sempre aparece outro. Você arruma %2$s, e o próximo ponto mais fraco assume o posto.",
+                    "A escada do rio, mas vou fingir que não vejo até segunda. Me deixa curtir uma semana tranquila primeiro.",
+                    "Me pergunta amanhã. Hoje quero fazer a ronda numa muralha sem defeito, coisa que rola umas duas vezes no ano."
                   ]
                 }
               }
@@ -461,19 +464,19 @@
             "fault"
           ],
           "prompt": {
-            "en": "Nothing happened, then.",
-            "pt": "Então nada foi feito."
+            "en": "Still not fixed.",
+            "pt": "Ainda sem conserto."
           },
           "lines": {
             "en": [
-              "I have stopped raising %2$s. %3$s is still there and I have moved my patrol so that I do not have to look at it.",
-              "It did not get fixed and it is not going to. I have written it in the book so that when it matters, it will at least have been written down.",
-              "%3$s at %2$s, still. I am not angry any more, which I think is worse."
+              "Done bringing up %2$s. %3$s is still sitting there, so I changed my route just to save my blood pressure.",
+              "Never got fixed, never will. Logged it in the watch book so at least there's proof when things go south.",
+              "Still got %3$s over by %2$s. Not even mad anymore, just tired of looking at it."
             ],
             "pt": [
-              "Parei de falar de %2$s. %3$s continua lá e eu mudei minha ronda para não ter de olhar.",
-              "Não foi consertado e não vai ser. Registrei no livro para que, quando importar, ao menos tenha ficado escrito.",
-              "%3$s em %2$s, ainda. Já não estou brava, o que acho que é pior."
+              "Parei de cobrar sobre %2$s. %3$s continua lá do mesmo jeito, então mudei meu trajeto só pra não passar raiva.",
+              "Não arrumaram e não vão arrumar. Anotei no livro da ronda só pra ter prova quando der problema.",
+              "Ainda tem %3$s lá em %2$s. Nem sinto mais raiva, só cansaço de olhar praquilo."
             ]
           },
           "replies": [
@@ -486,8 +489,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "You did your part. They didn't do theirs.",
-                "pt": "Você fez a sua parte. Eles não fizeram a deles."
+                "en": "You flagged it. They dropped the ball.",
+                "pt": "Você avisou. A culpa é de quem ignorou."
               },
               "phrases": [
                 "you did what you could",
@@ -496,7 +499,8 @@
               "requires_any": [
                 "part",
                 "them",
-                "could"
+                "could",
+                "flagged"
               ],
               "disposition": {
                 "warmth": 3,
@@ -518,14 +522,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "That is true and it will not help me at all on the night it matters, but say it again anyway. It helps now.",
-                    "I know. I would still rather have been wrong about %2$s than right and ignored.",
-                    "Not one person has put it that way. They have all said 'you tried', which is the same sentence with the blame quietly moved."
+                    "Won't stop a cold wind or a raid, I know. Say it again anyway, feels good to hear.",
+                    "Yeah. Still would've rather been dead wrong about %2$s than right and ignored.",
+                    "Funny how everyone else says 'well, you tried.' Sounds nice until you realize they're washing their hands of it."
                   ],
                   "pt": [
-                    "É verdade, e não vai me ajudar em nada na noite em que importar — mas repita mesmo assim. Ajuda agora.",
-                    "Eu sei. Ainda assim, preferia ter estado errada sobre %2$s a estar certa e ignorada.",
-                    "Nem uma pessoa colocou assim. Todos disseram 'você tentou', que é a mesma frase com a culpa discretamente deslocada."
+                    "Não resolve quando a coisa apertar, eu sei. Mesmo assim, repete, porque faz bem ouvir.",
+                    "Pois é. Ainda preferia ter errado feio sobre %2$s do que estar certa e ficar falando sozinha.",
+                    "Engraçado como o povo só diz 'ao menos você tentou'. Parece gentil até você notar que estão tirando o corpo fora."
                   ]
                 }
               }
@@ -539,8 +543,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How are you covering it in the meantime?",
-                "pt": "Como você está cobrindo isso enquanto isso?"
+                "en": "How are you handling it for now?",
+                "pt": "Como você está se virando por enquanto?"
               },
               "phrases": [
                 "how do you cover it now",
@@ -549,7 +553,8 @@
               "requires_any": [
                 "covering",
                 "cover",
-                "instead"
+                "instead",
+                "handling"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -565,14 +570,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Badly. I loop back past %2$s twice a night, which means the far side gets less of me. You cannot cover a hole; you can only choose which hole.",
-                    "A lamp I pay for myself and a habit of listening at the turn. Neither is a repair and both are better than nothing.",
-                    "By being there. That is the whole answer and it is why I am tired all the time, and why I will not be able to keep it up through winter."
+                    "Poorly. I double back past %2$s twice a shift, which leaves the far side thin. You just pick which blind spot to risk.",
+                    "Bought my own oil lantern and started pausing by the corner to listen. Beats praying, barely.",
+                    "By standing there myself. That's why my knees ache, and why I won't last like this once snow hits."
                   ],
                   "pt": [
-                    "Mal. Volto por %2$s duas vezes por noite, o que significa que o outro lado fica com menos de mim. Não se cobre um buraco; só se escolhe qual buraco.",
-                    "Uma lamparina que pago do meu bolso e o hábito de escutar na curva. Nenhum dos dois é conserto, e ambos são melhores que nada.",
-                    "Estando lá. É a resposta inteira, e é por isso que vivo cansada, e por isso que não vou aguentar isso o inverno todo."
+                    "No improviso. Passo por %2$s duas vezes por turno e deixo o outro lado descoberto. Só dá pra escolher qual brecha arriscar.",
+                    "Comprei uma lamparina do meu bolso e paro na esquina pra ouvir. Melhor que nada, mas por pouco.",
+                    "Plantando meu próprio pé lá. É por isso que vivo moída, e não vou aguentar esse ritmo quando esfriar."
                   ]
                 }
               }
@@ -625,19 +630,19 @@
             "precision"
           ],
           "prompt": {
-            "en": "The night watch.",
-            "pt": "A ronda noturna."
+            "en": "Something on night watch.",
+            "pt": "Movimento na ronda."
           },
           "lines": {
             "en": [
-              "%2$s, past %3$s, two nights running. I am not going to tell you what it was, because I do not know what it was.",
-              "I saw %2$s near %3$s. I have written down exactly that and nothing more, and half the village has already improved on it.",
-              "There was %2$s at %3$s and I have spent the day refusing to guess out loud, which is harder than the watch was."
+              "Caught %2$s out past %3$s two nights straight. Don't ask what it was, because I'm not guessing.",
+              "Ran across %2$s near %3$s. Wrote down the plain facts, and somehow the tavern turned it into a monster by noon.",
+              "Had %2$s over by %3$s last shift. Spent all day shutting down wild rumors, which is harder work than walking the beat."
             ],
             "pt": [
-              "%2$s, depois de %3$s, duas noites seguidas. Não vou dizer o que era, porque eu não sei o que era.",
-              "Vi %2$s perto de %3$s. Anotei exatamente isso e nada mais, e metade da vila já melhorou a história.",
-              "Havia %2$s em %3$s, e passei o dia recusando adivinhar em voz alta, o que foi mais difícil que a ronda."
+              "Notei %2$s depois de %3$s duas noites seguidas. Não pergunta o que era, porque não vou chutar.",
+              "Dei de cara com %2$s perto de %3$s. Anotei só o básico, e antes do almoço a taverna já tinha inventado um monstro.",
+              "Teve %2$s lá por %3$s no turno passado. Passei o dia segurando fofoca sem inventar moda, o que cansa mais que a ronda."
             ]
           },
           "replies": [
@@ -650,8 +655,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How sure are you about what you saw?",
-                "pt": "Quão certa você está do que viu?"
+                "en": "How sure are you of what happened?",
+                "pt": "Tem certeza do que percebeu lá?"
               },
               "phrases": [
                 "how certain are you",
@@ -677,14 +682,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Sure that I saw %2$s. Not sure what it means, and the two get run together the moment I stop saying them separately.",
-                    "Certain of the fact, uncertain of everything past it. That is an uncomfortable place to stand and it is the only honest one.",
-                    "I have been wrong before at that hour. I have also been right before at that hour, and only one of those gets remembered."
+                    "Dead sure about %2$s. No clue what caused it, and folks always mash those two together if I'm not careful.",
+                    "Certain of what happened, clueless about the rest. Feels lousy to admit, still the only honest answer.",
+                    "I've misread shadows at midnight before. I've caught real trouble at midnight too, though nobody remembers the false alarms kindly."
                   ],
                   "pt": [
-                    "Certa de que vi %2$s. Nada certa do que significa, e as duas coisas se misturam no instante em que eu paro de dizê-las separadas.",
-                    "Certa do fato, incerta de tudo depois dele. É um lugar desconfortável de se ficar e é o único honesto.",
-                    "Já errei nessa hora antes. Também já acertei nessa hora antes, e só uma dessas fica na memória."
+                    "Tenho certeza de %2$s. Agora, do que causou, não faço ideia, e o pessoal mistura as duas coisas se eu bobear.",
+                    "Certa do fato, no escuro sobre o resto. É chato admitir, mas é a única resposta honesta.",
+                    "Já me enganei no escuro antes. Também já peguei problema sério nessa hora, mas o povo só lembra quando é alarme falso."
                   ]
                 }
               }
@@ -699,8 +704,8 @@
               "outcome": "accepted",
               "advance": "succeeded",
               "label": {
-                "en": "I'll walk it with you tonight.",
-                "pt": "Faço a ronda com você hoje à noite."
+                "en": "Want company on watch tonight?",
+                "pt": "Quer companhia na ronda de hoje?"
               },
               "phrases": [
                 "let me walk the watch with you",
@@ -737,14 +742,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then we will both look and there will be two accounts instead of one, which is worth more than anything I could add alone.",
-                    "Come at full dark and stand where I put you, and do not talk. If %2$s has anything to show us it shows it to quiet people.",
-                    "Yes. And if we see nothing, I will say we saw nothing, and I will be glad rather than disappointed. I want you to know that in advance."
+                    "Sure. Two pairs of eyes beat one, especially when half the village thinks I'm seeing ghosts.",
+                    "Show up after full dark, keep your boots quiet, and wait where I point. If %2$s is hiding anything, chatter scares it off.",
+                    "Fine by me. Just know ahead of time, if we find nothing, I'm calling that a good night."
                   ],
                   "pt": [
-                    "Então nós dois olhamos e haverá dois relatos em vez de um, o que vale mais do que qualquer coisa que eu acrescentasse sozinha.",
-                    "Venha na escuridão total, fique onde eu colocar e não fale. Se %2$s tiver algo a mostrar, mostra a gente calada.",
-                    "Sim. E se não virmos nada, direi que não vimos nada, e ficarei contente em vez de decepcionada. Quero que você saiba disso desde já."
+                    "Quero. Dois pares de olhos valem mais que um, ainda mais quando metade da vila acha que estou vendo coisa.",
+                    "Aparece no escuro fechado, pisa leve e fica onde eu mandar. Se %2$s estiver escondendo algo, conversa espanta.",
+                    "Por mim, ótimo. Só já aviso logo: se não aparecer nada, vou dormir feliz da vida."
                   ]
                 }
               }
@@ -763,19 +768,19 @@
             "sighting"
           ],
           "prompt": {
-            "en": "So it was nothing.",
-            "pt": "Então não era nada."
+            "en": "Turned out to be nothing.",
+            "pt": "Não era nada sério."
           },
           "lines": {
             "en": [
-              "%2$s was a stray dog and a badly hung shutter, in that order. I have never been so pleased to have wasted three nights.",
-              "It resolved. Not dramatically — most things do not — and the village will never hear about it, which is exactly how a watch should end.",
-              "Nothing came of %2$s. I have said so at the well twice, because a rumour left alone grows and a rumour answered dies."
+              "Turns out %2$s was just a stray hound and a loose shutter. Best three wasted nights I've ever had.",
+              "Sorted itself out without a fight. Village won't even hear about it, which is how a good watch ought to go.",
+              "Nothing behind %2$s after all. Told folks at the well twice, because an unanswered rumor sprouts legs."
             ],
             "pt": [
-              "%2$s era um cão perdido e uma janela mal pendurada, nessa ordem. Nunca fiquei tão contente por ter perdido três noites.",
-              "Se resolveu. Sem drama — quase nada tem — e a vila nunca vai saber, que é exatamente como uma vigília deve terminar.",
-              "Não deu em nada, %2$s. Já disse isso no poço duas vezes, porque boato deixado em paz cresce e boato respondido morre."
+              "No fim, %2$s era só um cachorro perdido e uma janela solta. Melhores três noites jogadas fora da minha vida.",
+              "Resolveu sem confusão nenhuma. A vila nem vai ficar sabendo, que é como uma boa ronda tem que acabar.",
+              "Não tinha nada por trás de %2$s. Já avisei duas vezes lá no poço, porque boato sem resposta cria asa."
             ]
           },
           "replies": [
@@ -788,8 +793,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "You were careful about it the whole way through.",
-                "pt": "Você teve cuidado com isso do começo ao fim."
+                "en": "Good on you for not jumping the gun.",
+                "pt": "Mandou bem em não sair gritando alarme."
               },
               "phrases": [
                 "you were careful with that",
@@ -797,7 +802,8 @@
               ],
               "requires_any": [
                 "careful",
-                "measured"
+                "measured",
+                "good"
               ],
               "disposition": {
                 "respect": 4
@@ -815,14 +821,14 @@
                 "shape": "celebrate",
                 "lines": {
                   "en": [
-                    "It is the only part of this I am actually proud of. Anyone can raise an alarm. Not raising one badly takes some doing.",
-                    "I nearly was not. Second night I very nearly said the word everyone was waiting for, and then I went home instead.",
-                    "Thank you. That is the thing I would want written down, and it is never the thing that gets written down."
+                    "Honestly, that's the part I feel good about. Anyone can ring the bell. Holding back till you're sure takes nerve.",
+                    "Came close to blowing it, though. Night two, I almost yelled what everyone wanted to hear, then made myself go home.",
+                    "Thanks. Nobody ever writes down 'guard kept her head,' so I'll take hearing it from you."
                   ],
                   "pt": [
-                    "É a única parte disso de que eu realmente me orgulho. Qualquer um dá um alarme. Não dar um alarme malfeito custa trabalho.",
-                    "Quase não tive. Na segunda noite quase disse a palavra que todo mundo esperava, e então fui para casa em vez disso.",
-                    "Obrigada. É o que eu gostaria que ficasse escrito, e nunca é o que fica escrito."
+                    "É a parte que me deixa tranquila, pra ser sincera. Qualquer um toca o sino. Segurar a mão até ter certeza exige cabeça fria.",
+                    "Quase estraguei tudo, viu. Na segunda noite quase falei o que queriam ouvir, mas engoli e fui pra casa.",
+                    "Obrigada. Ninguém anota no livro 'guarda manteve a calma', então fico feliz de ouvir de você."
                   ]
                 }
               }
@@ -836,8 +842,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Did the story get away from you?",
-                "pt": "A história fugiu do seu controle?"
+                "en": "Did the gossip spin out of hand?",
+                "pt": "A fofoca saiu do controle?"
               },
               "phrases": [
                 "did the rumour spread",
@@ -846,7 +852,8 @@
               "requires_any": [
                 "story",
                 "rumour",
-                "saying"
+                "saying",
+                "gossip"
               ],
               "disposition": {
                 "familiarity": 2
@@ -862,14 +869,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "By the second morning %2$s had become three of something with eyes. By the third it had a direction and a purpose. Nobody lied. It just travelled.",
-                    "A little. The trick is to say the boring version loudly and often, and to say it to the people who talk most.",
-                    "It did, and I let it for half a day because I wanted to see where it went. That was not the responsible choice and it was very instructive."
+                    "By day two, %2$s had turned into three shapes with glowing eyes. Nobody even lied, folks just love a tall tale.",
+                    "A bit. Trick is to repeat the dull truth loud and often, right in front of the biggest gossips.",
+                    "Yeah, and I let it run till noon just to see how wild it got. Terrible habit, great entertainment."
                   ],
                   "pt": [
-                    "Na segunda manhã, %2$s já eram três de alguma coisa com olhos. Na terceira, tinha direção e propósito. Ninguém mentiu. Só viajou.",
-                    "Um pouco. O truque é dizer a versão sem graça bem alto e muitas vezes, e dizer para quem mais fala.",
-                    "Fugiu, e eu deixei por meio dia porque quis ver onde ia parar. Não foi a escolha responsável e foi muito instrutivo."
+                    "No segundo dia, %2$s já tinha virado três vultos de olho aceso. Ninguém nem mentiu de propósito, o povo só aumenta tudo.",
+                    "Um pouco. O jeito é repetir a versão sem graça bem alto, bem na cara de quem mais espalha boato.",
+                    "Saiu, e deixei rolar até o meio-dia só pra ver até onde ia. Péssimo hábito, mas rendeu umas risadas."
                   ]
                 }
               }
@@ -910,19 +917,19 @@
             "pragmatic"
           ],
           "prompt": {
-            "en": "About the kit.",
-            "pt": "Sobre o equipamento."
+            "en": "Worn-out gear.",
+            "pt": "Equipamento gasto."
           },
           "lines": {
             "en": [
-              "%2$s is going. Not gone. Going, in the way that means I will find out exactly when at the least convenient possible moment.",
-              "I have been nursing %2$s along for six weeks with a bit of cord and some optimism.",
-              "Do not look at %2$s too closely. I know. I have known for a while."
+              "%2$s won't last much longer. Guaranteed to give out right when I actually need it.",
+              "Been nursing %2$s along for six weeks with twine and stubbornness.",
+              "Don't stare at %2$s. I know already, alright?"
             ],
             "pt": [
-              "%2$s está indo. Não foi. Está indo, do jeito que significa que vou descobrir exatamente quando no pior momento possível.",
-              "Venho remendando %2$s há seis semanas com um pedaço de corda e otimismo.",
-              "Não olhe %2$s de muito perto. Eu sei. Sei faz um tempo."
+              "Tô só adiando a troca de %2$s. Qualquer noite dessas me arrependo feio.",
+              "Faz seis semanas que seguro %2$s no barbante e na teimosia.",
+              "Nem olha %2$s muito de perto. Eu já sei, tá bom?"
             ]
           },
           "replies": [
@@ -936,8 +943,8 @@
               "outcome": "accepted",
               "advance": "succeeded",
               "label": {
-                "en": "Replace it. Don't wait for it to fail.",
-                "pt": "Troque. Não espere falhar."
+                "en": "Get a new one before it breaks.",
+                "pt": "Troca logo antes que quebre de vez."
               },
               "phrases": [
                 "get a new one now",
@@ -965,14 +972,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "You are right and I have been treating %2$s as a test of character instead of a piece of equipment. I will see the smith.",
-                    "The reason I have not is that asking means admitting I let it get this far. Said out loud that is a stupid reason.",
-                    "Fine. Tomorrow. And I will ask for the good one rather than the cheap one, which is the harder half of what you just said."
+                    "Fair enough. I've been treating %2$s like a pride test instead of gear. I'll hit the smith.",
+                    "Only held off because asking means admitting I let it rot this long. Sounds pretty dumb out loud.",
+                    "Alright, tomorrow. And I'll ask for proper steel instead of the bargain junk, which is the harder part."
                   ],
                   "pt": [
-                    "Você tem razão, e eu venho tratando %2$s como teste de caráter em vez de peça de equipamento. Vou procurar o ferreiro.",
-                    "O motivo de eu não ter feito é que pedir significa admitir que deixei chegar a esse ponto. Dito em voz alta, é um motivo idiota.",
-                    "Está bem. Amanhã. E vou pedir a boa em vez da barata, que é a metade mais difícil do que você acabou de dizer."
+                    "Você tem razão. Tô tratando %2$s como prova de orgulho em vez de ferramenta. Vou lá no ferreiro.",
+                    "Só não pedi antes porque dá vergonha admitir que deixei estragar assim. Falando alto, parece até besteira.",
+                    "Tá bom, amanhã eu vou. E vou pedir material decente em vez do mais barato, que é a parte difícil."
                   ]
                 }
               }
@@ -986,8 +993,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What's stopping you asking for a new one?",
-                "pt": "O que impede você de pedir uma nova?"
+                "en": "Why hold off on asking for a spare?",
+                "pt": "Por que você ainda não pediu troca?"
               },
               "phrases": [
                 "what is stopping you asking for another",
@@ -1012,14 +1019,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Because the last three things I asked for took a month each, and I have decided to spend my asking on the wall rather than on %2$s.",
-                    "Pride, mostly, dressed up as thrift. It is somebody else's coin and I keep behaving as though it were a favour.",
-                    "%2$s was my father's. That is the whole reason and it is not a good one, and I would rather you had it than a better-sounding answer."
+                    "Last three requests took a month each. Figured I'd save my favors for the wall instead of %2$s.",
+                    "Stubborn pride, mostly, disguised as saving coin. Not even my coin, yet I act like I'm begging.",
+                    "Used to be my dad's, %2$s. Stupid reason to risk my neck, I know, just hard to toss it."
                   ],
                   "pt": [
-                    "Porque as três últimas coisas que pedi levaram um mês cada, e resolvi gastar os meus pedidos com a muralha em vez de com %2$s.",
-                    "Orgulho, principalmente, vestido de economia. É dinheiro dos outros e eu insisto em agir como se fosse favor.",
-                    "%2$s era do meu pai. É o motivo inteiro e não é um bom motivo, e prefiro que você tenha ele a ter uma resposta mais bonita."
+                    "Os últimos três pedidos levaram um mês cada. Achei melhor gastar minha cota na muralha do que com %2$s.",
+                    "Teimosia disfarçada de economia. O dinheiro nem é meu e eu fico agindo como se fosse favor pessoal.",
+                    "Herdei %2$s do meu pai. Motivo besta pra me arriscar, eu sei, mas custa largar."
                   ]
                 }
               }
@@ -1038,19 +1045,19 @@
             "kit"
           ],
           "prompt": {
-            "en": "You got it seen to.",
-            "pt": "Você resolveu."
+            "en": "Got new gear.",
+            "pt": "Equipamento trocado."
           },
           "lines": {
             "en": [
-              "%2$s is replaced. It does not fit right yet and it is already better than the thing it replaced, which tells you something.",
-              "Done. Took an hour and a conversation I had been dreading for six weeks, and the conversation was four sentences long.",
-              "Sorted. I kept the old one, which I am aware is exactly the behaviour that got me here."
+              "Swapped out %2$s. Still stiff as a board, yet already miles better than the old wreck.",
+              "Done. Put it off for six weeks, and the whole talk with the smith took maybe four sentences.",
+              "Sorted. Kept the old junk in my footlocker anyway, which probably proves I learned nothing."
             ],
             "pt": [
-              "%2$s foi trocada. Ainda não assentou direito e já é melhor que a que substituiu, o que diz alguma coisa.",
-              "Feito. Levou uma hora e uma conversa que eu temia há seis semanas, e a conversa teve quatro frases.",
-              "Resolvido. Guardei a antiga, o que eu sei ser exatamente o comportamento que me trouxe até aqui."
+              "Troquei %2$s. Ainda não amaciou direito, mas já dá de dez a zero na sucata antiga.",
+              "Feito. Enrolei seis semanas, e a conversa inteira com o ferreiro durou umas quatro frases.",
+              "Resolvido. Ainda guardei a velharia no baú, o que prova que não aprendi nada."
             ]
           },
           "replies": [
@@ -1063,8 +1070,8 @@
               "tone": "playful",
               "outcome": "appreciated",
               "label": {
-                "en": "Six weeks, and it took four sentences.",
-                "pt": "Seis semanas, e bastaram quatro frases."
+                "en": "All that dread for four sentences?",
+                "pt": "Seis semanas pra resolver em quatro frases?"
               },
               "phrases": [
                 "six weeks for four sentences",
@@ -1085,14 +1092,14 @@
                 "shape": "celebrate",
                 "lines": {
                   "en": [
-                    "Do not. I have already had this conversation with myself on the walk back and I lost it.",
-                    "Four sentences and one of them was 'yes'. I am going to be thinking about that at odd hours for a while.",
-                    "I know. Put it in the book. 'Guard delays six weeks, is fine, feels foolish.' It will be good for whoever reads it next."
+                    "Don't start. Already kicked myself all the way back to the gate.",
+                    "Four sentences, and one of them was just 'sure.' Gonna feel stupid about that one for a while.",
+                    "Go ahead, write it in the log. 'Guard stalled six weeks, felt like a fool, got it anyway.'"
                   ],
                   "pt": [
-                    "Não. Já tive essa conversa comigo mesma na volta e perdi.",
-                    "Quatro frases, e uma delas foi 'sim'. Vou ficar pensando nisso em horas estranhas por um tempo.",
-                    "Eu sei. Anote no livro. 'Guarda adia seis semanas, dá tudo certo, sente-se boba.' Vai ser útil para quem ler depois."
+                    "Nem começa. Já vim o caminho inteiro até o portão me xingando.",
+                    "Quatro frases, e uma delas foi só 'claro'. Vou lembrar disso com vergonha por um bom tempo.",
+                    "Pode até anotar no livro. 'Guarda enrolou seis semanas, passou vergonha à toa, resolveu mesmo assim.'"
                   ]
                 }
               }
@@ -1106,8 +1113,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Does the new one suit you?",
-                "pt": "A nova serve bem em você?"
+                "en": "How's the new gear feel?",
+                "pt": "E a troca, tá servindo bem?"
               },
               "phrases": [
                 "how does the new one feel",
@@ -1131,14 +1138,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Not yet. Everything new sits wrong for a fortnight and then one morning you stop noticing it. %2$s will get there.",
-                    "It is heavier and I am glad of it. I had got used to something too light to do its job and started calling that comfortable.",
-                    "Well enough that I stopped adjusting it halfway through the watch, which is the only test that means anything."
+                    "Needs breaking in. Give %2$s two weeks and I'll stop noticing it altogether.",
+                    "Feels heavier, thank goodness. Got so used to cheap, worn-out gear I forgot what solid felt like.",
+                    "Didn't have to fuss with it once on patrol last night. That's all the review I need."
                   ],
                   "pt": [
-                    "Ainda não. Tudo novo assenta errado por quinze dias e aí, numa manhã, você para de reparar. %2$s vai chegar lá.",
-                    "É mais pesada e ainda bem. Eu tinha me acostumado com algo leve demais para o serviço e comecei a chamar isso de confortável.",
-                    "Bem o bastante para eu parar de ajustar no meio da ronda, que é o único teste que significa alguma coisa."
+                    "Precisa amaciar ainda. Com duas semanas usando %2$s, eu nem reparo mais.",
+                    "Tá mais pesado, ainda bem. Me acostumei tanto com coisa gasta e leve demais que tinha esquecido o peso do que presta.",
+                    "Não precisei ajeitar nenhuma vez na ronda de ontem. Pra mim, isso já diz tudo."
                   ]
                 }
               }
@@ -1150,13 +1157,13 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Anything else?",
-      "pt": "Mais alguma coisa?"
+      "en": "Need anything else?",
+      "pt": "Precisa de mais algo?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of the watch?",
-        "pt": "Qual é a parte mais difícil da ronda?"
+        "en": "What wears you down most on watch?",
+        "pt": "O que mais pesa na ronda?"
       },
       "requires_any": [
         "hardest",
@@ -1168,8 +1175,8 @@
       ]
     },
     "leave": {
-      "en": "I'll let you get on with it.",
-      "pt": "Vou deixar você seguir."
+      "en": "I'll let you get back to it.",
+      "pt": "Vou te deixar seguir o turno."
     }
   }
 }

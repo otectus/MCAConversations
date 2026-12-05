@@ -5,6 +5,9 @@ buildscript {
     }
     dependencies {
         classpath 'org.spongepowered:mixingradle:0.7.+'
+        // relocateAnimCore rewrites the vendored anim-core classes into a private package. ASM is
+        // already on this classpath through MixinGradle (asm-tree); asm-commons adds the remapper.
+        classpath 'org.ow2.asm:asm-commons:9.5'
     }
 }
 
@@ -119,6 +122,14 @@ mcaProbeVersions.eachWithIndex { version, i ->
     }
 }
 
+// The MCA build a supplied Townstead jar was published against (townsteadProbeTest). Townstead pins its
+// MCA exactly -- 0.8.0's mods.toml accepts only 7.7.1-beta.5+1.20.1 -- so the probe must not borrow the
+// fleet's first 7.7.1 entry for it. Declared only when -PtownsteadMcaVersion names one.
+configurations.create('townsteadProbeMca') {
+    canBeConsumed = false
+    transitive = false
+}
+
 // The sibling add-on APIs are vendored as compile-only jars in libs/api/ and pinned by
 // gradle/sibling-apis.properties: version, provider commit and SHA-256 for each. Compiling against a
 // checked-in artifact rather than a sibling checkout's class output is what makes a clean clone -- or
@@ -161,6 +172,17 @@ ext.mcaQuestsApi = siblingApi('mcaquests', 'mcaQuestsApiPath')
 ext.mcaReputationApi = siblingApi('mcareputation', 'mcaReputationApiPath')
 ext.mcaCrimeApi = siblingApi('mcacrime', 'mcaCrimeApiPath')
 
+// Embedded third-party libraries (1.8.3): vendored under libs/vendor/, pinned by
+// gradle/vendored-libs.properties, verified by verifyVendoredLibs and relocated by relocateAnimCore.
+// anim-core is the only one: Player Animator's Minecraft-independent keyframe parser and sampler,
+// which the villager expressions play. It is relocated rather than shared so an installed Player
+// Animator or Emotecraft keeps its own copy of dev.kosmx.playerAnim and the two never collide, and
+// embedded rather than declared so no new mandatory mod appears in anyone's pack.
+ext.vendoredLibs = new Properties()
+file('gradle/vendored-libs.properties').withInputStream { ext.vendoredLibs.load(it) }
+ext.relocatedAnimCore = layout.buildDirectory.file(
+        "relocated/anim-core-${vendoredLibs.getProperty('animcore.version')}-relocated.jar")
+
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
@@ -184,6 +206,9 @@ dependencies {
     mcaProbeVersions.eachWithIndex { version, i ->
         add("mcaProbe${i}", "maven.modrinth:minecraft-comes-alive-reborn:${version}")
     }
+    if (project.hasProperty('townsteadMcaVersion')) {
+        add('townsteadProbeMca', "maven.modrinth:minecraft-comes-alive-reborn:${project.property('townsteadMcaVersion')}")
+    }
 
     // Architectury API (Forge) — required at runtime by MCA. deobf for dev remapping.
     implementation fg.deobf("dev.architectury:architectury-forge:${architectury_version}")
@@ -205,6 +230,12 @@ dependencies {
     // MCA: Crime — OPTIONAL integration (1.8.0), compile-only, on the same vendored-API terms; gated at
     // runtime by CrimeBridge's ModList check and never bundled.
     compileOnly files(mcaCrimeApi.file)
+
+    // anim-core, relocated (see relocateAnimCore). compileOnly because the jar task embeds the
+    // relocated classes itself; the tests see the same relocated jar, and so does the dev runtime.
+    compileOnly files(relocatedAnimCore) { builtBy 'relocateAnimCore' }
+    testImplementation files(relocatedAnimCore) { builtBy 'relocateAnimCore' }
+    minecraftLibrary files(relocatedAnimCore) { builtBy 'relocateAnimCore' }
 
     // Mixin annotation processor — generates the refmap for our server-side gift-detection mixin.
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
@@ -234,52 +265,68 @@ test {
     }
 }
 
-// Resolves TownsteadBinding's manifest against a real Townstead jar, in its own JVM and its own
-// classloader. Separate from `test` because it needs a jar nobody can resolve from a maven: Townstead
-// is published on CurseForge only, so the path is supplied by the person running it.
+// Resolves the Townstead binding manifests against a real Townstead jar, in its own JVM and its own
+// classloader. Separate from `test` because it needs a jar nobody resolves from a maven: the path is
+// supplied by the person running it, one jar per run.
 //
-//     ./gradlew townsteadProbeTest -PtownsteadLegacyJar=/path/townstead-0.7.6+1.20.1.jar
+//     ./gradlew townsteadProbeTest -PtownsteadJar=/path/townstead-0.8.0-1.20.1.jar \
+//             -PtownsteadMcaVersion=7.7.1-beta.5+1.20.1
+//     ./gradlew townsteadProbeTest -PtownsteadJar=/path/townstead-0.7.6+1.20.1.jar
 //
-// Both -PtownsteadModernJar and -PtownsteadLegacyJar are accepted and either may be given alone.
+// -PtownsteadMcaVersion names the exact MCA build the Townstead jar was published against (its
+// mods.toml says which); it is resolved into its own configuration, never borrowed from the fleet.
+// -PtownsteadVersion and -PtownsteadLoader override the version and loader the jar declares; the API v1
+// probe uses the version to decide whether api.v1 is required. The older -PtownsteadModernJar and
+// -PtownsteadLegacyJar still work: those names describe which MCA package root the jar was built
+// against, not which Townstead API generation it carries.
+//
 // MCA rides along on `mcaconversations.probe.jars` for a load-bearing reason: Townstead is compiled
 // against MCA, so enumerating TownsteadAPI's methods resolves an MCA parameter type, and without MCA
 // present the whole class reads as unbound and the probe would pass vacuously. Minecraft itself comes
 // from sourceSets.test.runtimeClasspath for the same reason.
 tasks.register('townsteadProbeTest', Test) {
     group = 'verification'
-    description = 'Verifies the Townstead binding manifest against a supplied Townstead jar.'
+    description = 'Verifies the Townstead binding manifests against a supplied Townstead jar.'
     testClassesDirs = sourceSets.test.output.classesDirs
     classpath = sourceSets.test.runtimeClasspath
     useJUnitPlatform()
     filter {
         includeTestsMatching 'dev.otectus.mcaconversations.compat.TownsteadBindingProbeTest'
+        includeTestsMatching 'dev.otectus.mcaconversations.compat.TownsteadApiV1ProbeTest'
         includeTestsMatching 'dev.otectus.mcaconversations.compat.TownsteadUiMixinProbeTest'
+        includeTestsMatching 'dev.otectus.mcaconversations.compat.TownsteadAnimationProbeTest'
     }
     outputs.upToDateWhen { false }
     testLogging { showStandardStreams = true }
     doFirst {
-        boolean modern = project.hasProperty('townsteadModernJar')
-        boolean legacy = project.hasProperty('townsteadLegacyJar')
-        if (modern && legacy) {
-            // Both variants share Townstead's package names, so one classloader would only ever see
+        def supplied = ['townsteadJar', 'townsteadModernJar', 'townsteadLegacyJar'].findAll { project.hasProperty(it) }
+        if (supplied.size() > 1) {
+            // Every Townstead build shares its package names, so one classloader would only ever see
             // whichever jar came first and the other would pass vacuously. Run them one at a time.
-            throw new GradleException('Pass -PtownsteadModernJar or -PtownsteadLegacyJar, not both: '
-                    + 'the two variants collide in one classloader. Run the task once per jar.')
+            throw new GradleException("Pass one of -PtownsteadJar, -PtownsteadModernJar or -PtownsteadLegacyJar, "
+                    + "not ${supplied}: Townstead builds collide in one classloader. Run the task once per jar.")
         }
         systemProperty 'mcaconversations.townstead.probe.jars',
-                ['townsteadModernJar', 'townsteadLegacyJar']
-                        .findAll { project.hasProperty(it) }
-                        .collect { project.property(it).toString() }
-                        .join(File.pathSeparator)
-        // The modern variant is compiled against MCA's forge.net.conczin.mca root, which the dev
-        // runtime's MCA does not have; it rides the probe fleet's 7.7.1 jar instead. The legacy
-        // variant matches the dev runtime.
-        def modernMca = mcaProbeVersions.findIndexOf { it.startsWith('7.7.1') }
-        systemProperty 'mcaconversations.probe.jars', (modern && modernMca >= 0
-                ? configurations.getByName("mcaProbe${modernMca}").files
-                        .findAll { it.name.contains('minecraft-comes-alive') }
-                : configurations.runtimeClasspath.findAll { it.name.contains('minecraft-comes-alive') })
-                .join(File.pathSeparator)
+                supplied.collect { project.property(it).toString() }.join(File.pathSeparator)
+        systemProperty 'mcaconversations.townstead.probe.version',
+                project.findProperty('townsteadVersion')?.toString() ?: ''
+        systemProperty 'mcaconversations.townstead.probe.loader',
+                project.findProperty('townsteadLoader')?.toString() ?: 'forge'
+        def mcaJars
+        if (project.hasProperty('townsteadMcaVersion')) {
+            mcaJars = configurations.townsteadProbeMca.files.findAll { it.name.contains('minecraft-comes-alive') }
+            logger.lifecycle("townsteadProbeTest: MCA ${project.property('townsteadMcaVersion')} -> ${mcaJars*.name}")
+        } else if (project.hasProperty('townsteadModernJar')) {
+            // The modern variant is compiled against MCA's forge.net.conczin.mca root, which the dev
+            // runtime's MCA does not have; it rides the probe fleet's 7.7.1 jar instead.
+            def modernMca = mcaProbeVersions.findIndexOf { it.startsWith('7.7.1') }
+            mcaJars = modernMca >= 0 ? configurations.getByName("mcaProbe${modernMca}").files
+                    .findAll { it.name.contains('minecraft-comes-alive') } : []
+        } else {
+            // The legacy variant matches the dev runtime.
+            mcaJars = configurations.runtimeClasspath.findAll { it.name.contains('minecraft-comes-alive') }
+        }
+        systemProperty 'mcaconversations.probe.jars', mcaJars.join(File.pathSeparator)
     }
 }
 
@@ -434,8 +481,95 @@ tasks.register('verifySiblingApis') {
     }
 }
 
+// The vendored third-party jars are embedded in the release, so they are pinned exactly like the
+// sibling APIs: a jar swapped underneath the build fails here, before anything compiles against it.
+tasks.register('verifyVendoredLibs') {
+    group = 'verification'
+    description = 'Fails if a vendored third-party jar does not match its pinned SHA-256.'
+    def pinned = [[vendoredLibs.getProperty('animcore.jar'), vendoredLibs.getProperty('animcore.sha256')],
+                  [vendoredLibs.getProperty('animcore.sources'), vendoredLibs.getProperty('animcore.sources.sha256')]]
+    pinned.each { inputs.file(it[0]) }
+    doLast {
+        def problems = []
+        pinned.each { pair ->
+            def jar = file(pair[0])
+            if (!jar.exists()) {
+                problems << "${jar} is missing (gradle/vendored-libs.properties names it)"
+                return
+            }
+            def digest = java.security.MessageDigest.getInstance('SHA-256')
+            jar.withInputStream { stream ->
+                byte[] buffer = new byte[8192]
+                int read
+                while ((read = stream.read(buffer)) != -1) {
+                    digest.update(buffer, 0, read)
+                }
+            }
+            def actual = digest.digest().encodeHex().toString()
+            if (!pair[1].equalsIgnoreCase(actual)) {
+                problems << "${jar} does not match its pin:" + System.lineSeparator() +
+                        "      expected ${pair[1]}" + System.lineSeparator() + "      actual   ${actual}"
+            }
+        }
+        if (!problems.isEmpty()) {
+            throw new GradleException("verifyVendoredLibs failed:" + System.lineSeparator()
+                    + "  - " + problems.join(System.lineSeparator() + "  - "))
+        }
+    }
+}
+
+// Rewrites every anim-core class from dev/kosmx/playerAnim/ into the private package named in
+// gradle/vendored-libs.properties. A plain prefix remap is complete for this library: its classes
+// refer only to each other, the JDK and Gson, and it names no class by string, loads no resource
+// and registers no service (checked against the -sources jar). Gson is deliberately left unrelocated
+// and unbundled; Minecraft's own copy serves it. Entries are written sorted and with a fixed time so
+// the output is reproducible.
+tasks.register('relocateAnimCore') {
+    group = 'build'
+    description = 'Relocates the vendored anim-core jar into a private package for embedding.'
+    dependsOn 'verifyVendoredLibs'
+    def source = file(vendoredLibs.getProperty('animcore.jar'))
+    def from = vendoredLibs.getProperty('animcore.relocateFrom')
+    def to = vendoredLibs.getProperty('animcore.relocateTo')
+    inputs.file source
+    inputs.property 'relocateFrom', from
+    inputs.property 'relocateTo', to
+    outputs.file relocatedAnimCore
+    doLast {
+        def out = relocatedAnimCore.get().asFile
+        out.parentFile.mkdirs()
+        new java.util.zip.ZipFile(source).withCloseable { zip ->
+            def classes = zip.entries().toList().findAll { !it.isDirectory() && it.name.endsWith('.class') }
+                    .sort { it.name }
+            def mapping = [:]
+            classes.each { entry ->
+                if (!entry.name.startsWith(from)) {
+                    throw new GradleException("anim-core carries a class outside ${from}: ${entry.name}; " +
+                            "the relocation would leave it in a shared package.")
+                }
+                def internal = entry.name.substring(0, entry.name.length() - '.class'.length())
+                mapping[internal] = to + internal.substring(from.length())
+            }
+            def remapper = new org.objectweb.asm.commons.SimpleRemapper(mapping)
+            new java.util.zip.ZipOutputStream(new FileOutputStream(out)).withCloseable { zos ->
+                classes.each { entry ->
+                    def reader = new org.objectweb.asm.ClassReader(zip.getInputStream(entry))
+                    def writer = new org.objectweb.asm.ClassWriter(0)
+                    reader.accept(new org.objectweb.asm.commons.ClassRemapper(writer, remapper), 0)
+                    def relocated = new java.util.zip.ZipEntry(to + entry.name.substring(from.length()))
+                    relocated.setTime(0L)
+                    zos.putNextEntry(relocated)
+                    zos.write(writer.toByteArray())
+                    zos.closeEntry()
+                }
+            }
+            logger.lifecycle("relocateAnimCore: ${classes.size()} classes ${from} -> ${to}")
+        }
+    }
+}
+
 tasks.named('compileJava') {
-    dependsOn 'verifySiblingApis'
+    dependsOn 'verifySiblingApis', 'relocateAnimCore'
 }
 
 // MixinGradle: generate the refmap for our mixin and register the config for reobfuscation.
@@ -481,6 +615,12 @@ tasks.named('jar', Jar).configure {
     from(tasks.named('compileJava').map { it.temporaryDir }) {
         include 'mcaconversations.refmap.json'
     }
+    // The relocated anim-core classes travel inside this jar (relocateAnimCore). Their MIT notice is
+    // an ordinary resource (META-INF/licenses/anim-core-LICENSE.txt) and is checked below.
+    dependsOn 'relocateAnimCore'
+    from({ zipTree(relocatedAnimCore.get().asFile) }) {
+        include 'dev/otectus/mcaconversations/lib/animcore/**'
+    }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     doLast {
         def built = new File(destinationDirectory.get().asFile, archiveFileName.get())
@@ -503,6 +643,16 @@ tasks.named('jar', Jar).configure {
             throw new GradleException("${built.name} bundles ${leaked.size()} sibling add-on entr(ies), " +
                     "e.g. ${leaked.first().name}; the MCA: Quests, MCA: Reputation and MCA: Crime APIs are " +
                     "compileOnly and must never be packaged.")
+        }
+        // The embedded animation core must be present, relocated, and carry its notice; an
+        // unrelocated copy would collide with an installed Player Animator or Emotecraft.
+        def embedded = zipTree(built).matching { include 'dev/otectus/mcaconversations/lib/animcore/**/*.class' }.files
+        def unrelocated = zipTree(built).matching { include 'dev/kosmx/**'; include 'com/google/gson/**' }.files
+        def notice = zipTree(built).matching { include 'META-INF/licenses/anim-core-LICENSE.txt' }
+        if (embedded.isEmpty() || !unrelocated.isEmpty() || notice.empty) {
+            throw new GradleException("${built.name}: embedded anim-core is wrong (relocated classes: " +
+                    "${embedded.size()}, unrelocated dev.kosmx/Gson entries: ${unrelocated.size()}, notice: " +
+                    "${!notice.empty}). Run './gradlew clean build'.")
         }
     }
     finalizedBy 'reobfJar'

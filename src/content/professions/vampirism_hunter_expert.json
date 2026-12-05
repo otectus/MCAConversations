@@ -28,8 +28,8 @@
     "fear"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the watch.",
-    "pt": "Vou deixar você voltar à ronda."
+    "en": "Better let you get back on watch.",
+    "pt": "Melhor deixar você voltar pra ronda."
   },
   "slot_lang": {
     "hex_the_family_at_the_mill": {
@@ -120,19 +120,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "The village, this week.",
-            "pt": "A vila, esta semana."
+            "en": "Trouble down the lane.",
+            "pt": "Falatório na vila."
           },
           "lines": {
             "en": [
-              "Half the lane has decided about %2$s on the strength of %3$s, and I am the only person expected to say otherwise.",
-              "%3$s. That is the whole case. I have been asked four times to go and look at %2$s and I have said no four times.",
-              "I have seen %3$s a hundred times and it has meant something twice. The village has seen it once and it means everything."
+              "Half the street's already got %2$s figured out over %3$s. Now they expect me to sign off on it.",
+              "They want me to haul in %2$s over %3$s. I've told them no four times today.",
+              "I've seen %3$s a hundred times, and maybe twice it meant real trouble. Folks here see it once and grab pitchforks."
             ],
             "pt": [
-              "Metade da viela já decidiu sobre %2$s com base em %3$s, e eu sou a única pessoa de quem se espera o contrário.",
-              "%3$s. É o caso inteiro. Já me pediram quatro vezes para ir olhar %2$s e eu disse não quatro vezes.",
-              "Já vi %3$s umas cem vezes e significou algo duas. A vila viu uma vez e significa tudo."
+              "Metade da rua já condenou %2$s por causa de %3$s. Agora querem que eu assine embaixo.",
+              "Querem que eu vá atrás de %2$s só por causa de %3$s. Já disse não quatro vezes hoje.",
+              "Já vi %3$s umas cem vezes, e se deu problema duas foi muito. O pessoal vê uma vez e já quer arrumar confusão."
             ]
           },
           "replies": [
@@ -145,8 +145,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How do you tell the difference?",
-                "pt": "Como você distingue?"
+                "en": "How do you tell what's real?",
+                "pt": "Como você sabe quando é sério?"
               },
               "phrases": [
                 "how do you tell the difference",
@@ -155,7 +155,8 @@
               "requires_any": [
                 "difference",
                 "separates",
-                "scare"
+                "scare",
+                "whats"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -172,14 +173,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Evidence that would still be evidence if I disliked the person less. That is the only test I have and it throws out nine cases in ten.",
-                    "%2$s on its own is nothing. It becomes something when three separate things line up and none of them is about somebody being unpopular.",
-                    "I ask who benefits from the accusation. Four times out of five somebody does, and it is never the person making it who notices that."
+                    "Would the proof still hold up if I actually liked the person? That simple check throws out nine claims in ten.",
+                    "By itself, %2$s proves nothing at all. Wait till three separate things point the same way, none of them gossip.",
+                    "First thing I ask is who profits if the rumor sticks. Funny how the accuser never thinks of that."
                   ],
                   "pt": [
-                    "Prova que continuaria sendo prova se eu gostasse mais da pessoa. É o único teste que eu tenho e ele descarta nove casos em dez.",
-                    "%2$s sozinho não é nada. Vira alguma coisa quando três coisas separadas se alinham e nenhuma delas é sobre alguém ser impopular.",
-                    "Pergunto quem se beneficia da acusação. Em quatro de cinco vezes alguém se beneficia, e nunca é quem acusa que percebe isso."
+                    "A prova ainda valia se eu gostasse da pessoa? Só esse teste já descarta nove denúncias em dez.",
+                    "Por si só, %2$s não prova nada. Eu espero três pistas diferentes baterem, sem fofoca no meio.",
+                    "Primeiro eu pergunto quem ganha se o boato colar. Engraçado que quem acusa nunca pensa nisso."
                   ]
                 }
               }
@@ -193,8 +194,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Keep refusing until there's evidence.",
-                "pt": "Continue recusando até haver prova."
+                "en": "Hold your ground until they have proof.",
+                "pt": "Não ceda sem prova concreta."
               },
               "phrases": [
                 "keep refusing until there is evidence",
@@ -228,14 +229,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "I will, and it will cost me the lane's goodwill for a season, and that is a cheaper thing than a family driven out.",
-                    "Yes. The moment I go and look, the looking becomes the evidence. That is the part nobody understands and it is the whole reason I stay home.",
-                    "Thank you. It is a very lonely no and it helps enormously to hear somebody else say it out loud."
+                    "I'm holding firm. People will grumble at me till spring, and that beats running good folks out of town.",
+                    "The minute I show up with a stake in hand, folks treat my visit as proof. So I stay put and drink my tea.",
+                    "Good to hear someone else say it. Telling a whole street no gets pretty lonely."
                   ],
                   "pt": [
-                    "Vou, e isso vai me custar a boa vontade da viela por uma estação, e é coisa mais barata que uma família expulsa.",
-                    "Sim. No instante em que eu for olhar, o olhar vira a prova. É a parte que ninguém entende e é o motivo inteiro de eu ficar em casa.",
-                    "Obrigada. É um não muito solitário e ajuda enormemente ouvir outra pessoa dizer em voz alta."
+                    "Vou segurar firme. Vão ficar de cara feia comigo até a primavera, mas é melhor que expulsar gente inocente.",
+                    "No segundo em que eu apareço armada, o pessoal já trata a visita como prova. Então fico quieta tomando meu chá.",
+                    "Bom ouvir outra pessoa falar isso. Dizer não pra rua inteira cansa demais."
                   ]
                 }
               }
@@ -249,8 +250,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "That puts you against the whole lane.",
-                "pt": "Isso te coloca contra a viela inteira."
+                "en": "Now the whole street's mad at you.",
+                "pt": "Agora a rua inteira pega no seu pé."
               },
               "phrases": [
                 "that puts you against the whole lane",
@@ -259,7 +260,8 @@
               "requires_any": [
                 "lane",
                 "against",
-                "standing"
+                "standing",
+                "streets"
               ],
               "disposition": {
                 "warmth": 3,
@@ -273,14 +275,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "It does. That is what the position is for. If I agreed with the lane there would be no reason to have somebody like me in it.",
-                    "For a season. Then the ewe turns out to have been a dog and everybody is quietly relieved and nobody says thank you, and that is correct.",
-                    "The frightening version is the one where I go along with it once, because after that I am not a check on anything."
+                    "That's the job, isn't it? If I just agreed with every angry neighbor, they wouldn't need a hunter.",
+                    "They'll cool off once the missing sheep turns out to be stray dogs. Nobody'll thank me, which suits me fine.",
+                    "Give in once to keep the peace, and next time nobody listens when I say stop. Can't afford that."
                   ],
                   "pt": [
-                    "Coloca. É para isso que a posição serve. Se eu concordasse com a viela, não haveria motivo para ter alguém como eu nela.",
-                    "Por uma estação. Depois a ovelha acaba tendo sido um cachorro e todo mundo fica discretamente aliviado e ninguém agradece, e está certo.",
-                    "A versão assustadora é aquela em que eu concordo uma vez, porque depois disso eu não sou controle de nada."
+                    "É pra isso que eu sirvo, né? Se fosse pra concordar com todo vizinho nervoso, nem precisavam de caçadora.",
+                    "Daqui a pouco esfriam a cabeça, quando virem que foi só cachorro solto. Ninguém vai agradecer, e por mim tudo bem.",
+                    "Se eu ceder uma vez pra evitar briga, na próxima ninguém me escuta quando eu mandar parar. Não dá pra arriscar."
                   ]
                 }
               }
@@ -301,19 +303,19 @@
             "accused"
           ],
           "prompt": {
-            "en": "That accusation.",
-            "pt": "Aquela acusação."
+            "en": "After the rumor died.",
+            "pt": "Depois daquela confusão."
           },
           "lines": {
             "en": [
-              "It was a dog. Two lanes over, somebody's dog, and %2$s is still here and still being looked at sideways.",
-              "It passed. Nobody apologised to %2$s and nobody will, and I have started making a point of buying from them at the market.",
-              "I held out for eleven days. On the twelfth the actual cause turned up and the whole thing evaporated as if nobody had ever said anything."
+              "Turned out to be a stray hound two streets over. Still, folks cross the road when %2$s walks past.",
+              "The talk died down, though not one neighbor apologized to %2$s. I made a point of buying from them at the market.",
+              "I held out eleven days with my boots by the door. On day twelve the real culprit turned up, and suddenly everyone forgot shouting."
             ],
             "pt": [
-              "Era um cachorro. Duas vielas adiante, o cachorro de alguém, e %2$s continua aqui e continua sendo olhada de lado.",
-              "Passou. Ninguém pediu desculpa a %2$s e ninguém vai pedir, e eu passei a fazer questão de comprar deles na feira.",
-              "Segurei por onze dias. No décimo segundo a causa real apareceu e a coisa toda evaporou como se ninguém tivesse dito nada."
+              "Era só um cachorro vira-lata duas ruas abaixo. Mesmo assim, o pessoal ainda torce o nariz quando %2$s passa.",
+              "O falatório acabou, mas ninguém pediu desculpa para %2$s. Fiz questão de comprar direto deles na feira.",
+              "Segurei onze dias sem arredar o pé. No décimo segundo apareceu o verdadeiro culpado, e de repente ninguém lembrava de ter gritado."
             ]
           },
           "replies": [
@@ -326,8 +328,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "What happens to them afterwards?",
-                "pt": "O que acontece com eles depois?"
+                "en": "How do they bounce back from that?",
+                "pt": "E como eles ficam depois disso?"
               },
               "phrases": [
                 "what happens to them afterwards",
@@ -335,7 +337,8 @@
               ],
               "requires_any": [
                 "afterwards",
-                "recover"
+                "recover",
+                "bounce"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -350,14 +353,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Nothing, officially, which is the problem. There is a procedure for accusing somebody and none at all for having been wrong about them.",
-                    "They leave, usually, within two years, and everybody says it was for work. I have watched three families do it.",
-                    "This one stayed. I think it is because two households went and sat in their kitchen the following week, and I have been trying to work out who organised that."
+                    "Nothing on paper, and that's the ugly part. Everyone knows how to point a finger, nobody knows how to take it back.",
+                    "Usually they pack up inside two years and blame it on work elsewhere. Seen three good households leave that way.",
+                    "This lot stayed put. A couple neighbors went over for supper that week, and honestly I'd love to shake their hands."
                   ],
                   "pt": [
-                    "Nada, oficialmente, que é o problema. Existe um procedimento para acusar alguém e nenhum para ter errado sobre a pessoa.",
-                    "Vão embora, normalmente, dentro de dois anos, e todo mundo diz que foi por trabalho. Já vi três famílias fazerem isso.",
-                    "Esta ficou. Acho que é porque duas casas foram sentar na cozinha deles na semana seguinte, e eu venho tentando descobrir quem organizou aquilo."
+                    "No papel não muda nada, e aí que mora o problema. Todo mundo sabe apontar o dedo, ninguém sabe pedir desculpa.",
+                    "Geralmente juntam as coisas em dois anos e dizem que é por trabalho. Já vi três famílias boas irem embora assim.",
+                    "Dessa vez ficaram. Duas famílias vizinhas foram jantar lá na semana seguinte, e eu queria saber quem puxou essa ideia."
                   ]
                 }
               }
@@ -407,19 +410,19 @@
             "independence"
           ],
           "prompt": {
-            "en": "The kit.",
-            "pt": "O equipamento."
+            "en": "Worn-out gear.",
+            "pt": "Equipamento gasto."
           },
           "lines": {
             "en": [
-              "I have %2$s and I am still walking the round with it, which is exactly the sort of thing I would tell somebody else off for.",
-              "%2$s. It works until the night it does not, and I will not know which night that is until I am standing in it.",
-              "The village pays me in goodwill, which is generous and does not mend %2$s."
+              "I'm still walking patrol with %2$s. If I caught a rookie doing that, I'd chew their ear off.",
+              "Making do with %2$s works fine right up until the night it snaps. Won't know which night till I'm stuck in the dark.",
+              "The village pays me in warm handshakes. Very nice, except handshakes don't fix %2$s."
             ],
             "pt": [
-              "Tenho %2$s e continuo fazendo a ronda com isso, que é exatamente o tipo de coisa pela qual eu daria bronca em outra pessoa.",
-              "%2$s. Funciona até a noite em que não funciona, e eu não vou saber qual noite é até estar dentro dela.",
-              "A vila me paga em boa vontade, o que é generoso e não conserta %2$s."
+              "Ainda tô fazendo a ronda com %2$s. Se eu pego um novato assim, dou uma bronca daquelas.",
+              "Ir levando com %2$s funciona até falhar de vez. Só vou descobrir que noite é essa quando estiver no meio do breu.",
+              "A vila me paga em tapinha nas costas. Muito bonito, pena que elogio não conserta %2$s."
             ]
           },
           "replies": [
@@ -434,8 +437,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring you a lantern for the round.",
-                "pt": "Vou trazer uma lanterna para a ronda."
+                "en": "Let me bring you a proper lantern.",
+                "pt": "Deixa que eu te trago uma lanterna."
               },
               "phrases": [
                 "i can bring you a lantern",
@@ -467,14 +470,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then the round is a round again rather than a hope, and I will sleep the day before it instead of worrying.",
-                    "Take it as a loan and let me pay you back over the winter, because if it is a gift I will feel it every night I carry it.",
-                    "Yes. And I will show you the round, if you want. Everybody has opinions about it and nobody has walked it."
+                    "You have no idea how well I'll sleep before my shift with real glass between the flame and the wind.",
+                    "Call it a loan and let me pay you back by spring. Freebies sit heavy when you're walking alone at three in the morning.",
+                    "Deal. Come walk the route with me sometime if your boots can take the mud."
                   ],
                   "pt": [
-                    "Então a ronda volta a ser ronda em vez de esperança, e eu vou dormir no dia anterior em vez de me preocupar.",
-                    "Aceite como empréstimo e me deixe pagar durante o inverno, porque se for presente eu vou sentir isso toda noite que carregar.",
-                    "Sim. E eu te mostro a ronda, se quiser. Todo mundo tem opinião sobre ela e ninguém a percorreu."
+                    "Você não imagina como vou dormir melhor antes do turno sabendo que o vento não apaga a chama.",
+                    "Trata como empréstimo que eu te pago até a primavera. Favor de graça pesa nas costas de madrugada.",
+                    "Fechado. Qualquer noite dessas vem fazer a ronda comigo, se sua bota aguentar a lama."
                   ]
                 }
               }
@@ -488,8 +491,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What does the round involve?",
-                "pt": "O que a ronda envolve?"
+                "en": "What's your night patrol look like?",
+                "pt": "Como é essa ronda da noite?"
               },
               "phrases": [
                 "what does the round involve",
@@ -497,7 +500,8 @@
               ],
               "requires_any": [
                 "round",
-                "involve"
+                "involve",
+                "patrol"
               ],
               "disposition": {
                 "familiarity": 2
@@ -510,14 +514,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Eleven doors, two barns and a stretch of hedge, twice a night, and the point of it is that the village sleeps rather than that I find anything.",
-                    "Mostly I check that latches are latched and lamps are lit. It is dull and it is preventative and dull preventative work is the whole job.",
-                    "I talk to whoever is awake. Half my useful information comes from a woman with a bad hip who cannot sleep and sees everything."
+                    "Eleven doors and two barns, twice before dawn. Half the point is folks seeing the light pass and going back to sleep.",
+                    "Check latches and top up oil lamps. Boring work, sure, and boring keeps fangs off the livestock.",
+                    "Mostly I chat with whoever can't sleep. Old Marta by the bakery has bad knees and spots more trouble than half my scouts."
                   ],
                   "pt": [
-                    "Onze portas, dois celeiros e um trecho de cerca viva, duas vezes por noite, e o objetivo é que a vila durma, não que eu ache alguma coisa.",
-                    "Basicamente eu confiro se as trancas estão trancadas e as lamparinas acesas. É monótono, é preventivo, e trabalho preventivo monótono é o ofício inteiro.",
-                    "Converso com quem estiver acordado. Metade da minha informação útil vem de uma mulher com o quadril ruim que não dorme e vê tudo."
+                    "Onze portas e dois celeiros, duas vezes antes do dia clarear. Metade do serviço é o pessoal ver a luz passar e voltar a dormir.",
+                    "Confiro as trancas e completo o óleo das lamparinas. Serviço chato, mas serviço chato mantém o gado vivo.",
+                    "Converso com quem perde o sono. A velha Marta da padaria tem joelho ruim e enxerga mais coisa que metade dos meus batedores."
                   ]
                 }
               }
@@ -534,19 +538,19 @@
             "vampirism"
           ],
           "prompt": {
-            "en": "The kit, since.",
-            "pt": "O equipamento, depois disso."
+            "en": "New gear on watch.",
+            "pt": "Equipamento em dia."
           },
           "lines": {
             "en": [
-              "The round is done properly again. I had forgotten how much of the worry was about the equipment rather than the dark.",
-              "Mended and paid for over the winter, in instalments, and I insisted on the instalments and I am glad I did.",
-              "Two other people on the watch have replaced their lamps since. Apparently everybody had been carrying something broken and saying nothing."
+              "Patrol feels easy again. Half my bad mood was just nursing busted gear through the rain.",
+              "Got it fixed and paid down the last bit this week. Stubborn, maybe, but I sleep better owning my own kit.",
+              "Two other watchmen swapped out their cracked lamps after seeing mine. Turns out everyone was limping along on junk and keeping quiet."
             ],
             "pt": [
-              "A ronda voltou a ser feita direito. Eu tinha esquecido o quanto da preocupação era sobre o equipamento e não sobre o escuro.",
-              "Consertado e pago ao longo do inverno, em parcelas, e eu insisti nas parcelas e estou feliz por ter insistido.",
-              "Duas outras pessoas da ronda trocaram as lamparinas desde então. Aparentemente todo mundo carregava algo quebrado e não dizia nada."
+              "A ronda voltou a render. Metade do meu mau humor era ficar remendando tralha velha na chuva.",
+              "Consertei tudo e paguei a última parcela essa semana. Teimosia minha, talvez, mas durmo melhor com ferramenta quitada.",
+              "Mais dois vigias trocaram as lamparinas depois que viram a minha. Pelo visto tava todo mundo se virando com sucata sem falar nada."
             ]
           },
           "replies": [
@@ -559,8 +563,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Others followed once you said it.",
-                "pt": "Outros seguiram depois que você falou."
+                "en": "Good thing you spoke up first.",
+                "pt": "Ainda bem que você falou primeiro."
               },
               "phrases": [
                 "others followed once you said it",
@@ -569,7 +573,8 @@
               "requires_any": [
                 "followed",
                 "watch",
-                "others"
+                "others",
+                "thing"
               ],
               "disposition": {
                 "respect": 3,
@@ -584,14 +589,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Everybody was waiting for somebody to admit it first, which is how a watch ends up walking around in the dark with broken lamps.",
-                    "Thank you. I said it out loud because you had already made it a normal thing to say, and normal is most of what makes a thing sayable.",
-                    "We check each other's kit at the start of the night now. It takes four minutes and nobody has argued about it once."
+                    "Somebody had to look foolish first, or we'd all still be tripping over tree roots in the dark.",
+                    "Only spoke up because you didn't make a fuss about it. Makes it easier to admit when something's worn through.",
+                    "Now we check straps and glass before stepping out. Takes four minutes, zero grumbling."
                   ],
                   "pt": [
-                    "Todo mundo esperava alguém admitir primeiro, que é como uma ronda acaba andando no escuro com lamparinas quebradas.",
-                    "Obrigada. Eu disse em voz alta porque você já tinha tornado aquilo uma coisa normal de se dizer, e normal é quase tudo o que torna algo dizível.",
-                    "Agora a gente confere o equipamento um do outro no começo da noite. Leva quatro minutos e ninguém reclamou uma vez sequer."
+                    "Alguém tinha que passar vergonha primeiro, senão tava todo mundo tropeçando em raiz no escuro até hoje.",
+                    "Só falei porque você tratou com naturalidade. Fica bem mais fácil admitir quando o material já deu o que tinha que dar.",
+                    "Agora a gente confere correia e vidro antes de sair. Leva quatro minutos e ninguém reclama."
                   ]
                 }
               }
@@ -634,19 +639,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The night that was real.",
-            "pt": "A noite que foi real."
+            "en": "When it wasn't a drill.",
+            "pt": "A noite de verdade."
           },
           "lines": {
             "en": [
-              "There was %2$s, six years ago, and it was the one time in nineteen years that any of this was not a false alarm.",
-              "%2$s. Everybody in this village has a version of it and mine is the dullest, because I was busy and did not see most of it.",
-              "I do not talk about %2$s much. The talking is what turns one night into the reason a family gets driven out four years later."
+              "Nineteen years on watch, and %2$s six winters back was the one time it wasn't shadows or stray dogs.",
+              "Whole village has tall tales about %2$s. My version's dull as dishwater because I had my head down keeping folks indoors.",
+              "I don't bring up %2$s at the tavern. One good scare story turns into an innocent family getting chased out years later."
             ],
             "pt": [
-              "Teve %2$s, seis anos atrás, e foi a única vez em dezenove anos em que nada disso foi alarme falso.",
-              "%2$s. Todo mundo nesta vila tem uma versão e a minha é a mais sem graça, porque eu estava ocupada e não vi quase nada.",
-              "Eu não falo muito sobre %2$s. É a conversa que transforma uma noite no motivo de uma família ser expulsa quatro anos depois."
+              "Dezenove anos de ronda, e %2$s seis invernos atrás foi a única vez em que não era só sombra ou cachorro solto.",
+              "A vila inteira conta história aumentada sobre %2$s. A minha versão é sem graça porque eu passei a noite trancando porta e segurando gente em casa.",
+              "Não fico puxando assunto sobre %2$s na taverna. Uma história assustadora hoje vira família inocente expulsa daqui a quatro anos."
             ]
           },
           "replies": [
@@ -659,8 +664,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "What did you take from it?",
-                "pt": "O que você tirou daquilo?"
+                "en": "What stuck with you from it?",
+                "pt": "O que ficou daquela noite?"
               },
               "phrases": [
                 "what did you take from it",
@@ -668,7 +673,8 @@
               ],
               "requires_any": [
                 "take",
-                "teach"
+                "teach",
+                "stuck"
               ],
               "disposition": {
                 "familiarity": 3,
@@ -683,14 +689,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "That the preparation was what mattered and the preparation was boring, and not one person has asked me about the boring part since.",
-                    "That being right about one night does not make me right about the next ninety. That is the lesson and it is the one I have to relearn every winter.",
-                    "That I want to be wrong. Every time I go out I am hoping to be wrong, and the one time I was not is the reason I hope harder."
+                    "That the dull prep saved us. Fresh lamp oil and oiled hinges, and nobody ever asks me about any of that.",
+                    "Getting it right once doesn't mean I'm right the next ninety times. Have to drum that into my head every frost.",
+                    "That I hope I'm wasting my boots every single night. The one time I wasn't, I wished I had been."
                   ],
                   "pt": [
-                    "Que a preparação era o que importava e a preparação era chata, e nenhuma pessoa me perguntou sobre a parte chata desde então.",
-                    "Que estar certa sobre uma noite não me deixa certa sobre as próximas noventa. É a lição e é a que eu preciso reaprender todo inverno.",
-                    "Que eu quero estar errada. Toda vez que eu saio estou torcendo para estar errada, e a única vez em que não estive é o motivo de eu torcer mais."
+                    "Que o que salvou foi o básico bem feito. Óleo novo e dobradiça engraxada, mas ninguém pergunta dessa parte.",
+                    "Ter acertado uma vez não quer dizer que eu vá acertar nas outras noventa. Todo inverno eu me lembro disso.",
+                    "Que eu quero gastar bota à toa toda noite. Na única vez em que não foi à toa, eu queria muito que tivesse sido."
                   ]
                 }
               }
@@ -704,8 +710,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Keeping that private makes sense.",
-                "pt": "Guardar isso em particular faz sentido."
+                "en": "Fair enough, keep it to yourself.",
+                "pt": "Faz sentido não sair espalhando."
               },
               "phrases": [
                 "your reasons for keeping it private are sound",
@@ -714,7 +720,8 @@
               "requires_any": [
                 "private",
                 "reasons",
-                "keeping"
+                "keeping",
+                "yourself"
               ],
               "disposition": {
                 "warmth": 3,
@@ -734,14 +741,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Thank you. You are the first person in six years to hear that I would rather not and then simply stop, and it is a strange relief.",
-                    "The story does harm and the facts do not, and separating those has taken me most of a decade.",
-                    "I will tell somebody one day, properly, in writing, so that it exists without me having to perform it in a tavern."
+                    "First person in six years who didn't press for the bloody details. Takes a weight off, honestly.",
+                    "Facts keep people alive, gossip just gets people hurt. Took me ten years to split the two cleanly.",
+                    "Maybe I'll write the dates and names in a ledger someday. Better ink on paper than shouting over ale."
                   ],
                   "pt": [
-                    "Obrigada. Você é a primeira pessoa em seis anos a ouvir que eu prefiro não falar e simplesmente parar, e é um alívio estranho.",
-                    "A história faz mal e os fatos não, e separar as duas coisas me levou quase uma década.",
-                    "Vou contar a alguém um dia, direito, por escrito, para que aquilo exista sem eu ter que encenar numa taverna."
+                    "Primeira pessoa em seis anos que não fica cavando detalhe sangrento. Dá até um alívio.",
+                    "Fato mantém gente viva, história de bar só machuca. Levei dez anos pra separar uma coisa da outra.",
+                    "Um dia eu ainda anoto as datas num caderno. Melhor tinta no papel do que gritaria por cima de cerveja."
                   ]
                 }
               }
@@ -753,17 +760,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Anything more to go over?",
-      "pt": "Mais alguma coisa para repassar?"
+      "en": "Anything else before rounds?",
+      "pt": "Mais alguma coisa?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of a night patrol?",
-        "pt": "Qual é a parte mais difícil de uma patrulha noturna?"
+        "en": "What's toughest about the night watch?",
+        "pt": "O que pega mais na ronda?"
       },
       "requires_any": [
         "hardest",
-        "patrol"
+        "patrol",
+        "toughest"
       ],
       "phrases": [
         "what is the hardest part of a night patrol",
@@ -771,8 +779,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the watch.",
-      "pt": "Vou deixar você com a ronda."
+      "en": "I'll let you head out.",
+      "pt": "Vou indo, bom turno."
     }
   }
 }

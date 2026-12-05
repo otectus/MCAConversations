@@ -1,0 +1,69 @@
+{
+  "profile": "warm_expressive",
+  "name": "Warm (expressive)",
+  "description": "Both hands open a little and the head tilts further.",
+  "intensity": "expressive",
+  "target_seconds": [
+    1.2,
+    1.8
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 4,
+      "head": [
+        0,
+        0,
+        8
+      ],
+      "right_arm": [
+        -50,
+        -15,
+        18
+      ],
+      "left_arm": [
+        -30,
+        10,
+        -12
+      ]
+    },
+    {
+      "t": 14,
+      "head": [
+        -2,
+        0,
+        12
+      ],
+      "right_arm": [
+        -55,
+        -15,
+        22
+      ],
+      "left_arm": [
+        -35,
+        12,
+        -16
+      ]
+    },
+    {
+      "t": 26,
+      "head": [
+        0,
+        0,
+        8
+      ],
+      "right_arm": [
+        -45,
+        -12,
+        16
+      ],
+      "left_arm": [
+        -25,
+        8,
+        -10
+      ]
+    }
+  ],
+  "references": [],
+  "fallback": "warm"
+}

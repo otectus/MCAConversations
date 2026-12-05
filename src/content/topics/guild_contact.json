@@ -12,31 +12,31 @@
   "return_question": "conversations.cat.village",
   "leave_lines": {
     "en": [
-      "We can leave the guild's business there.",
-      "That is enough guild business for now.",
-      "We can speak about the guild another time."
+      "We can leave guild matters there for today.",
+      "That's enough guild talk for now.",
+      "Let's set the guild business aside for a bit."
     ],
     "pt": [
-      "Podemos deixar os assuntos da guilda por aqui.",
-      "Já chega de assuntos da guilda por enquanto.",
-      "Podemos falar sobre a guilda em outro momento."
+      "Podemos encerrar os assuntos da guilda por hoje.",
+      "Já deu de assunto da guilda por enquanto.",
+      "Vamos deixar as coisas da guilda de lado um pouco."
     ]
   },
   "ages": [
     "adult"
   ],
   "leave_label": {
-    "en": "That answers my question.",
-    "pt": "Isso responde à minha pergunta."
+    "en": "That answers everything I needed.",
+    "pt": "Isso já responde o que eu precisava."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about the guild's work?",
-      "pt": "Mais alguma coisa sobre o trabalho da guilda?"
+      "en": "More about the guild's work?",
+      "pt": "Mais algo sobre a guilda?"
     },
     "leave": {
-      "en": "That is enough guild business for now.",
-      "pt": "Já chega de assuntos da guilda por enquanto."
+      "en": "That covers the guild for now.",
+      "pt": "Por hoje, sobre a guilda é isso."
     }
   },
   "scenes": [
@@ -70,19 +70,19 @@
         "civic_organization"
       ],
       "prompt": {
-        "en": "An introduction through %2$s.",
-        "pt": "Uma apresentação por meio de %2$s."
+        "en": "An introduction via %2$s",
+        "pt": "Apresentação por %2$s"
       },
       "lines": {
         "en": [
-          "I can put your name forward through %2$s. The institution will decide what can be disclosed.",
-          "%2$s allows me to request an introduction for you. The answer still comes from its current records.",
-          "I can explain what %2$s permits from this contact at the moment."
+          "I can send your name up through %2$s. After that, it's their call on what gets shared.",
+          "%2$s lets me ask for an introduction on your behalf, though they go strictly by what's in their current ledger.",
+          "If you want, I can walk you through what %2$s actually allows from this desk right now."
         ],
         "pt": [
-          "Posso apresentar seu nome por meio de %2$s. A instituição decidirá o que pode ser revelado.",
-          "%2$s permite que eu solicite uma apresentação para você. A resposta ainda vem dos registros atuais.",
-          "Posso explicar o que %2$s permite por meio deste contato no momento."
+          "Posso mandar seu nome por meio de %2$s. Depois disso, quem decide o que mostrar são eles.",
+          "%2$s me deixa pedir uma apresentação para você, mas eles seguem à risca o que consta no registro atual.",
+          "Se quiser, te explico o que %2$s libera por este contato no momento."
         ]
       },
       "replies": [
@@ -95,8 +95,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Please request the introduction.",
-            "pt": "Por favor, solicite a apresentação."
+            "en": "Go ahead and request the introduction.",
+            "pt": "Pode pedir a apresentação."
           },
           "phrases": [
             "please request the introduction"
@@ -119,10 +119,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I'll ask now. Listen for the institution's answer."
+                "I'm sending the word now. Keep an ear out for what they send back."
               ],
               "pt": [
-                "Vou perguntar agora. Aguarde a resposta da instituição."
+                "Estou mandando o recado agora. Fique atento ao retorno deles."
               ]
             },
             "min_variants": 1,
@@ -139,8 +139,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What does the introduction reveal?",
-            "pt": "O que a apresentação revela?"
+            "en": "What will that introduction actually show?",
+            "pt": "O que essa apresentação mostra?"
           },
           "phrases": [
             "what does the introduction reveal"
@@ -162,10 +162,10 @@
             "shape": "teach_back",
             "lines": {
               "en": [
-                "Only what %2$s is prepared to share with you now. I won't name a destination before it does."
+                "Only whatever %2$s is willing to put on paper for you right now. I'm not naming any location before they do."
               ],
               "pt": [
-                "Apenas o que %2$s estiver disposta a compartilhar agora. Não vou indicar um destino antes disso."
+                "Só o que %2$s aceitar dividir com você agora. Não vou apontar nenhum destino antes deles."
               ]
             },
             "vars_used": [
@@ -210,19 +210,19 @@
         "civic_organization"
       ],
       "prompt": {
-        "en": "Available work from %2$s.",
-        "pt": "Trabalho disponível em %2$s."
+        "en": "Work posted by %2$s",
+        "pt": "Serviços de %2$s"
       },
       "lines": {
         "en": [
-          "%2$s has a curated list of ordinary work I may show you. Every offer keeps its own requirements.",
-          "I can open %2$s's commission list. Accepting one still follows the quest giver's normal rules.",
-          "I can explain what %2$s permits from this contact at the moment."
+          "%2$s keeps a small stack of routine jobs I'm allowed to pass along. Each one still comes with its own terms.",
+          "I can pull up the commission board for %2$s. Taking a job still means meeting the usual terms set by whoever posted it.",
+          "Before we open anything, I can tell you what %2$s lets me offer from here today."
         ],
         "pt": [
-          "%2$s tem uma lista selecionada de trabalhos comuns que posso mostrar. Cada oferta mantém seus próprios requisitos.",
-          "Posso abrir a lista de comissões de %2$s. Aceitar uma ainda segue as regras normais do responsável pela missão.",
-          "Posso explicar o que %2$s permite por meio deste contato no momento."
+          "%2$s mantém uma lista curta de serviços comuns que posso mostrar. Cada um continua com as próprias exigências.",
+          "Posso abrir os encargos de %2$s. Aceitar um trabalho ainda depende das regras normais de quem fez o pedido.",
+          "Antes de mais nada, posso te dizer o que %2$s permite oferecer por aqui hoje."
         ]
       },
       "replies": [
@@ -235,8 +235,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Show me the available commissions.",
-            "pt": "Mostre as comissões disponíveis."
+            "en": "Let me see the open commissions.",
+            "pt": "Me mostre as comissões abertas."
           },
           "phrases": [
             "show me the available commissions"
@@ -259,10 +259,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I'll ask %2$s for the work it can offer you now."
+                "Let me check with %2$s on what work is open for you right now."
               ],
               "pt": [
-                "Vou consultar %2$s sobre o trabalho que pode oferecer agora."
+                "Vou ver com %2$s o que há de serviço disponível para você agora."
               ]
             },
             "vars_used": [
@@ -282,8 +282,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Do these offers bypass normal requirements?",
-            "pt": "Essas ofertas ignoram os requisitos normais?"
+            "en": "Do these skip the usual job rules?",
+            "pt": "Esses serviços pulam as regras normais?"
           },
           "phrases": [
             "do these offers bypass normal requirements"
@@ -295,7 +295,8 @@
             "requirements",
             "bypass",
             "requisitos",
-            "ignoram"
+            "ignoram",
+            "these"
           ],
           "reaction": {
             "id": "explained",
@@ -305,10 +306,10 @@
             "shape": "teach_back",
             "lines": {
               "en": [
-                "No. The list is curated, but each offer remains an ordinary quest with its own checks and cooldowns."
+                "Not a chance. They're handpicked for the board, sure, but each one still carries its own checks and wait times."
               ],
               "pt": [
-                "Não. A lista é selecionada, mas cada oferta continua sendo uma missão comum com suas próprias verificações e esperas."
+                "De jeito nenhum. A lista é filtrada, mas cada encargo continua sendo uma tarefa comum, com verificações e prazos de espera."
               ]
             },
             "min_variants": 1,
@@ -360,19 +361,19 @@
         "civic_organization"
       ],
       "prompt": {
-        "en": "What %2$s needs from me.",
-        "pt": "O que %2$s precisa de mim."
+        "en": "Where things stand with %2$s",
+        "pt": "Pendências com %2$s"
       },
       "lines": {
         "en": [
-          "%2$s knows you, but its current requirements do not open an introduction or commission here yet.",
-          "I cannot open either service from %2$s right now. Its public qualification notice will tell you what can change.",
-          "I can explain what %2$s permits from this contact at the moment."
+          "%2$s has your name on file, though your standing there isn't enough to unlock introductions or work from me yet.",
+          "My hands are tied on %2$s services right now. Their public notice will tell you what needs to change first.",
+          "I can lay out what %2$s currently lets me handle at this post, if you want the short of it."
         ],
         "pt": [
-          "%2$s conhece você, mas os requisitos atuais ainda não permitem uma apresentação ou comissão aqui.",
-          "Não posso abrir nenhum dos serviços de %2$s agora. O aviso público de qualificação dirá o que pode mudar.",
-          "Posso explicar o que %2$s permite por meio deste contato no momento."
+          "%2$s já tem seu nome anotado, mas sua situação atual ainda não libera apresentações nem serviços por aqui.",
+          "Não consigo liberar nenhum serviço de %2$s agora. O aviso público deles mostra o que precisa mudar antes.",
+          "Posso resumir o que %2$s me autoriza a tratar por este posto no momento."
         ]
       },
       "replies": [
@@ -385,8 +386,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Where can I check the requirements?",
-            "pt": "Onde posso verificar os requisitos?"
+            "en": "Where do I look up the requirements?",
+            "pt": "Onde vejo o que falta cumprir?"
           },
           "phrases": [
             "where can i check the requirements"
@@ -408,10 +409,10 @@
             "shape": "teach_back",
             "lines": {
               "en": [
-                "Use the guild record. It shows the current public reasons without asking me to guess."
+                "Check the guild ledger. It lays out the public reasons plain as day, so neither of us has to guess."
               ],
               "pt": [
-                "Consulte o registro da guilda. Ele mostra os motivos públicos atuais sem que eu precise adivinhar."
+                "Dê uma olhada no registro da guilda. Ele mostra os motivos públicos sem eu precisar ficar chutando."
               ]
             },
             "min_variants": 1,
@@ -428,8 +429,8 @@
           "tone": "plain",
           "outcome": "accepted",
           "label": {
-            "en": "Understood. I'll check the record.",
-            "pt": "Entendi. Vou consultar o registro."
+            "en": "Fair enough. I'll check the ledger.",
+            "pt": "Certo. Vou olhar o registro."
           },
           "phrases": [
             "understood i will check the record"
@@ -441,7 +442,8 @@
             "understood",
             "record",
             "entendi",
-            "registro"
+            "registro",
+            "ledger"
           ],
           "reaction": {
             "id": "acknowledged",
@@ -451,10 +453,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Good. The record is the authority on your present qualification."
+                "Sounds good. That ledger has the final say on where your standing sits."
               ],
               "pt": [
-                "Ótimo. O registro é a autoridade sobre sua qualificação atual."
+                "Combinado. É o registro que dá a palavra final sobre sua situação atual."
               ]
             },
             "min_variants": 1,
@@ -496,19 +498,19 @@
         "civic_organization"
       ],
       "prompt": {
-        "en": "Why %2$s cannot serve here.",
-        "pt": "Por que %2$s não pode atender aqui."
+        "en": "Why %2$s is closed here",
+        "pt": "Por que %2$s não atende"
       },
       "lines": {
         "en": [
-          "%2$s recognizes this contact, but its service point is not available here right now.",
-          "I still speak for %2$s, though this workshop cannot open its services at present.",
-          "I can explain what %2$s permits from this contact at the moment."
+          "%2$s still backs this post, though the service desk itself isn't running out of here right now.",
+          "I can still answer for %2$s, even if this workshop can't open up their services at the moment.",
+          "If you're wondering what's going on, I can tell you what %2$s still allows from this spot."
         ],
         "pt": [
-          "%2$s reconhece este contato, mas seu ponto de atendimento não está disponível aqui agora.",
-          "Ainda represento %2$s, embora esta oficina não possa abrir os serviços no momento.",
-          "Posso explicar o que %2$s permite por meio deste contato no momento."
+          "%2$s ainda reconhece este contato, mas o atendimento em si está fechado por aqui agora.",
+          "Ainda respondo por %2$s, só que esta oficina não tem como abrir os serviços deles no momento.",
+          "Posso te dizer o que %2$s ainda permite fazer por este contato agora."
         ]
       },
       "replies": [
@@ -521,8 +523,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "When should I ask again?",
-            "pt": "Quando devo perguntar de novo?"
+            "en": "When can I try asking again?",
+            "pt": "Quando posso tentar de novo?"
           },
           "phrases": [
             "when should i ask again"
@@ -544,10 +546,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Ask after the workshop is restored or another authorized contact is available. I cannot promise a time."
+                "Once the workshop is back on its feet, or when you find another contact with clearance. I can't put a date on it."
               ],
               "pt": [
-                "Pergunte depois que a oficina for restaurada ou outro contato autorizado estiver disponível. Não posso prometer um prazo."
+                "Quando a oficina voltar a funcionar ou quando achar outro contato autorizado. Não dá para prometer prazo."
               ]
             },
             "min_variants": 1,
@@ -564,8 +566,8 @@
           "tone": "plain",
           "outcome": "accepted",
           "label": {
-            "en": "Understood. I won't press the matter.",
-            "pt": "Entendi. Não vou insistir."
+            "en": "Got it. I won't push it.",
+            "pt": "Entendido. Não vou forçar."
           },
           "phrases": [
             "understood i will not press the matter"
@@ -577,7 +579,8 @@
             "understood",
             "press",
             "entendi",
-            "insistir"
+            "insistir",
+            "got"
           ],
           "reaction": {
             "id": "acknowledged",
@@ -587,10 +590,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Thank you. I would rather give a clear refusal than pretend the service is open."
+                "Appreciate that. I'd rather give you a straight no than act like the counter is open when it isn't."
               ],
               "pt": [
-                "Agradeço. Prefiro recusar com clareza a fingir que o serviço está aberto."
+                "Agradeço. Prefiro dar um não direto do que fingir que o balcão está funcionando."
               ]
             },
             "min_variants": 1,
@@ -606,14 +609,14 @@
   "funnel": {
     "legacy_lines": {
       "en": [
-        "I cannot open the guild service through this conversation right now.",
-        "The guild service is not available through this dialogue at present.",
-        "Ask again when the conversation service is available."
+        "I can't pull up guild services through this conversation right now.",
+        "Guild business isn't open through this line of talk at the moment.",
+        "Check back with me once the guild desk here is up and running."
       ],
       "pt": [
-        "Não posso abrir o serviço da guilda por esta conversa agora.",
-        "O serviço da guilda não está disponível por este diálogo no momento.",
-        "Pergunte novamente quando o serviço de conversa estiver disponível."
+        "Não consigo abrir o atendimento da guilda por esta conversa agora.",
+        "Os serviços da guilda não estão disponíveis por este papo no momento.",
+        "Passe aqui de novo quando esse atendimento estiver funcionando."
       ]
     },
     "open": {
@@ -629,19 +632,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "What this contact can request.",
-        "pt": "O que este contato pode solicitar."
+        "en": "What this contact can ask",
+        "pt": "O que posso pedir aqui"
       },
       "lines": {
         "en": [
-          "I am an authorized contact for %2$s. I can request an introduction, but the institution rechecks every request.",
-          "Through %2$s I can ask for an introduction. I cannot decide its answer or reveal a destination myself.",
-          "I can send an introduction request to %2$s. Its current records decide what follows."
+          "I'm cleared to speak for %2$s. I can put in for an introduction, though the hall checks every request fresh.",
+          "I can send an introduction request over to %2$s, but they decide the answer and I won't tip off any location myself.",
+          "If you want an introduction through %2$s, I can file it. Their current books decide what happens next."
         ],
         "pt": [
-          "Sou um contato autorizado de %2$s. Posso solicitar uma apresentação, mas a instituição verifica cada pedido novamente.",
-          "Por meio de %2$s posso pedir uma apresentação. Não posso decidir a resposta nem revelar um destino por conta própria.",
-          "Posso enviar um pedido de apresentação a %2$s. Os registros atuais decidem o que acontece depois."
+          "Tenho autorização para falar por %2$s. Posso pedir uma apresentação, mas a instituição confere cada pedido do zero.",
+          "Posso encaminhar um pedido de apresentação a %2$s, só que a resposta é deles e eu não revelo destino nenhum por conta própria.",
+          "Se quiser tentar uma apresentação por %2$s, posso enviar o pedido. Os registros atuais é que decidem o resto."
         ]
       },
       "vars_used": [
@@ -657,8 +660,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Request an introduction for me.",
-            "pt": "Solicite uma apresentação para mim."
+            "en": "Put in that introduction request.",
+            "pt": "Envie esse pedido de apresentação."
           },
           "phrases": [
             "request an introduction for me"
@@ -681,10 +684,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I have sent the request. The institution will give you its current answer."
+                "Request is on its way. The hall will send back whatever answer applies right now."
               ],
               "pt": [
-                "Enviei o pedido. A instituição dará a resposta atual."
+                "O pedido já foi enviado. A instituição vai mandar a resposta que vale para o momento."
               ]
             },
             "min_variants": 1,
@@ -701,8 +704,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What stays private?",
-            "pt": "O que permanece privado?"
+            "en": "How much stays between us?",
+            "pt": "O que fica guardado nisso?"
           },
           "phrases": [
             "what stays private"
@@ -724,10 +727,10 @@
             "shape": "teach_back",
             "lines": {
               "en": [
-                "I only relay the institution’s requester-specific answer. I do not announce hidden settlements or affiliations."
+                "I only pass along the answer meant for you. I keep quiet on hidden camps or who's tied to whom."
               ],
               "pt": [
-                "Apenas transmito a resposta da instituição para quem pediu. Não anuncio assentamentos ou vínculos ocultos."
+                "Eu só repasso a resposta voltada para você. Não saio falando de assentamentos escondidos nem de vínculos ocultos."
               ]
             },
             "min_variants": 1,
@@ -750,19 +753,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "What work this contact can show.",
-        "pt": "Que trabalho este contato pode mostrar."
+        "en": "Jobs available through this contact",
+        "pt": "Trabalhos que posso mostrar"
       },
       "lines": {
         "en": [
-          "I can ask %2$s for its curated commission list. The quests remain ordinary offers with their own checks.",
-          "%2$s may have commissions for this contact. Opening the list grants no automatic acceptance or reward.",
-          "I can request %2$s’s current commissions. The quest giver still applies every normal requirement."
+          "I can pull %2$s's curated job list for you. Even so, every task still runs through its usual checks.",
+          "%2$s sometimes leaves commission work with this post. Seeing the list doesn't guarantee the job or the pay.",
+          "I can ask %2$s for their current commissions. Whoever posted the task still enforces every normal rule."
         ],
         "pt": [
-          "Posso consultar a lista selecionada de comissões de %2$s. As missões continuam sendo ofertas comuns com suas próprias verificações.",
-          "%2$s pode ter comissões para este contato. Abrir a lista não concede aceitação ou recompensa automática.",
-          "Posso solicitar as comissões atuais de %2$s. O responsável pela missão ainda aplica todos os requisitos normais."
+          "Posso pedir a lista selecionada de comissões de %2$s. Ainda assim, cada tarefa passa pelas verificações de sempre.",
+          "%2$s às vezes deixa encargos para este contato. Olhar a lista não garante aceitação nem recompensa.",
+          "Posso solicitar as comissões atuais de %2$s. Quem pediu o serviço continua cobrando todas as regras normais."
         ]
       },
       "vars_used": [
@@ -778,8 +781,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Show me the current commissions.",
-            "pt": "Mostre as comissões atuais."
+            "en": "Pull up the current commissions.",
+            "pt": "Mostre as comissões de agora."
           },
           "phrases": [
             "show me the current commissions"
@@ -802,10 +805,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I have asked for the current commission list."
+                "I've sent word for the current job list."
               ],
               "pt": [
-                "Solicitei a lista atual de comissões."
+                "Já pedi a lista atual de comissões."
               ]
             },
             "min_variants": 1,
@@ -822,8 +825,8 @@
           "tone": "plain",
           "outcome": "accepted",
           "label": {
-            "en": "Understood. Normal quest rules still apply.",
-            "pt": "Entendi. As regras normais de missão ainda valem."
+            "en": "Understood. Same quest rules apply.",
+            "pt": "Certo. As regras normais continuam."
           },
           "phrases": [
             "understood normal quest rules still apply"
@@ -845,10 +848,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Exactly. The guild curates the list; it does not bypass the quest."
+                "Right. The guild filters the board, but it doesn't bend the rules for anyone."
               ],
               "pt": [
-                "Exatamente. A guilda seleciona a lista; ela não ignora a missão."
+                "Isso mesmo. A guilda filtra a lista, mas não abre exceção nas regras da missão."
               ]
             },
             "min_variants": 1,

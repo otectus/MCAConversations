@@ -373,6 +373,83 @@ public final class ContentStaging {
                 () -> new TownsteadHolidays(List.copyOf(entries.values())));
     }
 
+    // --- Expressions and attention (1.8.3) -------------------------------------------------------
+
+    /**
+     * {@code conversation_expressions} and {@code conversation_expression_profiles}: one entry per file,
+     * its id the file's path, {@code enabled: false} a tombstone. Every problem here is {@code SKIPPED}:
+     * a broken gesture rule loses that rule and the rest of the bundle — dialogue included — publishes.
+     */
+    public static StagingResult<dev.otectus.mcaconversations.expression.ExpressionCatalog> expressions(
+            List<StagedResource> ruleDocuments, List<StagedResource> profileDocuments) {
+        List<ContentProblem> problems = new ArrayList<>();
+        Map<String, dev.otectus.mcaconversations.expression.ExpressionProfile> profiles = new TreeMap<>();
+        flat(ContentSection.EXPRESSION_PROFILES, profileDocuments, problems, (id, json) -> profiles.put(id,
+                dev.otectus.mcaconversations.expression.ExpressionProfile.fromJson(id, json)));
+        Map<String, dev.otectus.mcaconversations.expression.ExpressionRule> rules = new TreeMap<>();
+        flat(ContentSection.CONVERSATION_EXPRESSIONS, ruleDocuments, problems, (id, json) -> rules.put(id,
+                dev.otectus.mcaconversations.expression.ExpressionRule.fromJson(id, json)));
+        List<String> references = new ArrayList<>();
+        dev.otectus.mcaconversations.expression.ExpressionCatalog catalog =
+                dev.otectus.mcaconversations.expression.ExpressionCatalog.build(profiles, rules, references);
+        for (String reference : references) {
+            problems.add(ContentProblem.of(ContentSection.CONVERSATION_EXPRESSIONS, ResourceOrigin.unknownPack(null),
+                    "", "", ContentSeverity.SKIPPED, "expression_reference", reference));
+        }
+        return StagingResult.accepted(catalog, problems);
+    }
+
+    /**
+     * {@code conversation_attention}: same shape and same leniency. A rule whose invitation profile
+     * names nothing keeps its signal and loses only the invitation.
+     */
+    public static StagingResult<dev.otectus.mcaconversations.attention.AttentionCatalog> attention(
+            List<StagedResource> documents, dev.otectus.mcaconversations.expression.ExpressionCatalog expressions) {
+        List<ContentProblem> problems = new ArrayList<>();
+        Map<String, dev.otectus.mcaconversations.attention.AttentionRule> rules = new TreeMap<>();
+        flat(ContentSection.CONVERSATION_ATTENTION, documents, problems, (id, json) -> {
+            dev.otectus.mcaconversations.attention.AttentionRule rule =
+                    dev.otectus.mcaconversations.attention.AttentionRule.fromJson(id, json);
+            if (rule.invitationProfile().isPresent() && expressions != null
+                    && expressions.profile(rule.invitationProfile().get()).isEmpty()) {
+                problems.add(ContentProblem.of(ContentSection.CONVERSATION_ATTENTION, ResourceOrigin.unknownPack(null),
+                        "/invitation_profile", id, ContentSeverity.SKIPPED, "invitation_profile_unknown",
+                        "invitation_profile " + rule.invitationProfile().get() + " does not exist; no invitation"));
+                rule = new dev.otectus.mcaconversations.attention.AttentionRule(rule.id(), rule.provider(),
+                        rule.opportunity(), rule.category(), rule.priority(), rule.disclosure(), rule.adultSpeaker(),
+                        rule.romantic(), rule.snoozeTicks(), java.util.Optional.empty(), rule.urgency());
+            }
+            rules.put(id, rule);
+        });
+        return StagingResult.accepted(dev.otectus.mcaconversations.attention.AttentionCatalog.build(rules), problems);
+    }
+
+    /** One entry per file: the shape every 1.8.3 presentation section uses. */
+    private static void flat(ContentSection section, List<StagedResource> documents, List<ContentProblem> problems,
+                             java.util.function.BiConsumer<String, JsonObject> reader) {
+        for (StagedResource document : documents) {
+            String id = document.origin().resource() == null ? "" : document.origin().resource().toString();
+            JsonElement json = document.json();
+            if (json == null || !json.isJsonObject()) {
+                problems.add(ContentProblem.of(section, document.origin(), "", id, ContentSeverity.SKIPPED,
+                        "root_not_an_object", "the file's root must be a JSON object"));
+                continue;
+            }
+            JsonObject root = json.getAsJsonObject();
+            try {
+                if (!dev.otectus.mcaconversations.expression.ExpressionJson.enabled(root)) {
+                    problems.add(ContentProblem.of(section, document.origin(), "", id, ContentSeverity.INFO,
+                            "entry_disabled", "disabled by its file; any lower-priority copy at this path is replaced"));
+                    continue;
+                }
+                reader.accept(id, root);
+            } catch (Throwable t) {
+                problems.add(ContentProblem.of(section, document.origin(), "", id, ContentSeverity.SKIPPED,
+                        "entry_malformed", String.valueOf(t.getMessage())));
+            }
+        }
+    }
+
     // --- Narrative templates -------------------------------------------------------------------
 
     /**

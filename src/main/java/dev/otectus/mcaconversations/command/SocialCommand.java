@@ -6,6 +6,7 @@ import dev.otectus.mcaconversations.McaConversationsConfig;
 import dev.otectus.mcaconversations.chat.ChatModeDispatcher;
 import dev.otectus.mcaconversations.chat.GreetingPolicy;
 import dev.otectus.mcaconversations.compat.McaCompat;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons;
 import dev.otectus.mcaconversations.conversation.RelationshipBand;
 import dev.otectus.mcaconversations.conversation.RelationshipRoles;
 import dev.otectus.mcaconversations.conversation.Relationships;
@@ -127,7 +128,8 @@ public final class SocialCommand {
         AABB box = player.getBoundingBox().inflate(LOOK_RADIUS);
         Entity best = null;
         double bestDistance = Double.MAX_VALUE;
-        for (Entity entity : player.level().getEntities(player, box, McaCompat::isMcaVillager)) {
+        for (Entity entity : player.level().getEntities(player, box,
+                e -> McaCompat.isMcaVillager(e) && !MobCompatPersons.isHostilePerson(e))) {
             double distance = entity.distanceToSqr(player);
             if (distance < bestDistance) {
                 bestDistance = distance;

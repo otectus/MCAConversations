@@ -24,8 +24,8 @@
     "best_piece"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the anvil.",
-    "pt": "Vou deixar você voltar à bigorna."
+    "en": "Better let you get back to the anvil.",
+    "pt": "Melhor te deixar voltar pra bigorna."
   },
   "slot_lang": {
     "arm_a_breastplate": {
@@ -132,19 +132,19 @@
             "independence"
           ],
           "prompt": {
-            "en": "The commission.",
-            "pt": "A encomenda."
+            "en": "That stalled order.",
+            "pt": "Aquela encomenda parada."
           },
           "lines": {
             "en": [
-              "%2$s is half finished on the bench and I have %3$s, so it will stay half finished.",
-              "I promised %2$s by the market day. Then there was %3$s, and now I am the one who breaks promises about steel.",
-              "%3$s. It sounds small. It means %2$s stops, and a stopped piece cools wrong and fights you when you come back to it."
+              "%2$s is sitting half-riveted on the bench. Got %3$s, so that's where it stays.",
+              "Market day's coming and I swore %2$s would be ready. Now there's %3$s, and my word looks cheap.",
+              "%3$s. Sounds minor until %2$s cools mid-work and starts fighting the hammer."
             ],
             "pt": [
-              "%2$s está pela metade na bancada e eu tenho %3$s, então vai continuar pela metade.",
-              "Prometi %2$s até o dia de feira. Aí veio %3$s, e agora eu sou quem quebra promessas sobre aço.",
-              "%3$s. Parece pouco. Significa que %2$s para, e uma peça parada esfria errado e briga com você quando você volta."
+              "%2$s tá pela metade na bancada. Deu %3$s, então não sai disso.",
+              "Prometi %2$s pra feira. Aí apareceu %3$s, e agora minha palavra não vale nada.",
+              "%3$s. Parece besteira até %2$s esfriar no meio do serviço e brigar com o martelo."
             ]
           },
           "replies": [
@@ -157,8 +157,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What does stopping cost you?",
-                "pt": "O que parar custa a você?"
+                "en": "What's a delay like that cost you?",
+                "pt": "Quanto te custa parar assim?"
               },
               "phrases": [
                 "what does stopping cost you",
@@ -183,14 +183,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Two days of reheating to get %2$s back where it was, and a customer who has decided I am slow. The second one lasts longer.",
-                    "Fuel, mostly. Every cold start burns charcoal for nothing, and I am buying charcoal to undo the last time I ran out of charcoal.",
-                    "The honest cost is that I stop trusting my own timetable. Once you have missed one date you start padding all of them, and then you really are slow."
+                    "Two days of reheating just to get %2$s back to where it was. Worse, the buyer marks me down as unreliable.",
+                    "Charcoal, mostly. Cold starts eat fuel for nothing, so I'm paying twice for one day's heat.",
+                    "I stop trusting my own schedule. Miss one pickup and you start padding every date after, until you actually are behind."
                   ],
                   "pt": [
-                    "Dois dias reaquecendo para trazer %2$s de volta ao ponto, e um cliente que decidiu que eu sou lenta. O segundo dura mais.",
-                    "Combustível, principalmente. Todo recomeço frio queima carvão à toa, e eu compro carvão para desfazer a última vez em que faltou carvão.",
-                    "O custo honesto é que eu paro de confiar no meu próprio prazo. Depois de furar uma data você começa a inflar todas, e aí você é lenta de verdade."
+                    "Dois dias esquentando tudo de novo só pra voltar %2$s pro ponto. Pior é o cliente achar que sou de enrolar.",
+                    "Carvão, principalmente. Cada partida fria queima à toa, aí eu pago duas vezes pela mesma fornada.",
+                    "Perco a mão dos meus próprios prazos. Furou uma entrega, você começa a jogar tudo pra frente até atrasar tudo de verdade."
                   ]
                 }
               }
@@ -206,8 +206,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring you iron.",
-                "pt": "Vou te trazer ferro."
+                "en": "I can bring you some iron.",
+                "pt": "Deixa comigo, eu te trago ferro."
               },
               "phrases": [
                 "i can bring you iron",
@@ -242,14 +242,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then %2$s is finished by Thursday and I get to be the one who keeps promises again.",
-                    "Bring it and I will light the hearth before you are back through the door. I am not proud about this.",
-                    "Yes. And I will put your name on the offcuts, because whoever wears %2$s should know it took two people."
+                    "Do that, and %2$s goes out Thursday. Might even save my good name.",
+                    "Drop it by and I'll have the coals roaring before you clear the door. Swallowing my pride here.",
+                    "Deal. Whoever ends up wearing %2$s ought to know two hands got it finished."
                   ],
                   "pt": [
-                    "Então %2$s fica pronto até quinta e eu volto a ser quem cumpre promessas.",
-                    "Traga e eu acendo a fornalha antes de você voltar pela porta. Não tenho orgulho nenhum nisso.",
-                    "Sim. E vou pôr seu nome nas sobras, porque quem vestir %2$s deve saber que foram duas pessoas."
+                    "Trazendo o ferro, %2$s sai quinta-feira. Ainda dá tempo de salvar minha fama.",
+                    "Traz que eu já acendo a forja antes de você sair pela porta. Tô sem orgulho nenhum agora.",
+                    "Fechado. Quem for usar %2$s vai ficar sabendo que precisou de duas pessoas pra sair."
                   ]
                 }
               }
@@ -263,8 +263,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Tell the customer before market day.",
-                "pt": "Avise o cliente antes do dia de feira."
+                "en": "Tell the buyer before market day hits.",
+                "pt": "Avisa o cliente antes da feira."
               },
               "phrases": [
                 "tell the customer before market day",
@@ -273,7 +273,8 @@
               "requires_any": [
                 "customer",
                 "warn",
-                "deadline"
+                "deadline",
+                "before"
               ],
               "disposition": {
                 "respect": 3
@@ -291,14 +292,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "I know. Early bad news is a courtesy and late bad news is an insult, and I have been sitting on it for three days.",
-                    "You are right. I will go tonight, and I will offer to take something off the price, and he will refuse and think better of me.",
-                    "That is the part of the trade nobody teaches. Hammering is easy. Walking across the village to say a thing is late is not."
+                    "Yeah, I know. Late bad news stings twice, and I've been dodging it for three days.",
+                    "Fair enough. I'll walk over tonight and knock a bit off the price, even if they wave it away.",
+                    "Nobody warns you about that part of smithing. Beating steel is easy; knocking on a door to admit you're late isn't."
                   ],
                   "pt": [
-                    "Eu sei. Má notícia cedo é cortesia e má notícia tarde é ofensa, e eu estou sentada em cima disso há três dias.",
-                    "Você tem razão. Vou hoje à noite, vou oferecer um desconto, ele vai recusar e vai passar a me respeitar mais.",
-                    "É a parte do ofício que ninguém ensina. Martelar é fácil. Atravessar a vila para dizer que algo atrasou, não."
+                    "Eu sei. Notícia ruim atrasada dói em dobro, e eu tô enrolando há três dias.",
+                    "Tem razão. Vou lá hoje à noite e ofereço um desconto, mesmo que recusem.",
+                    "Ninguém ensina essa parte do ofício. Bater ferro é fácil; bater na porta pra dizer que atrasou é o diabo."
                   ]
                 }
               }
@@ -316,19 +317,19 @@
             "piece"
           ],
           "prompt": {
-            "en": "The commission, finished.",
-            "pt": "A encomenda, terminada."
+            "en": "The finished order.",
+            "pt": "A encomenda pronta."
           },
           "lines": {
             "en": [
-              "%2$s went out on Thursday and it fits, and I watched him walk in it before I let him pay.",
-              "It is done. %2$s is not the best thing I have made, and it is the one I am gladdest to be rid of.",
-              "Finished. The last quarter of %2$s took one evening once the metal was there, which tells you the whole story."
+              "Got %2$s out the door Thursday. Made the buyer walk a lap in the yard before I'd take a single coin.",
+              "Done and gone. %2$s won't win any prizes, but nothing's felt better than clearing it off my bench.",
+              "Once the iron showed up, the last stretch on %2$s took a single evening. Figures, doesn't it?"
             ],
             "pt": [
-              "%2$s saiu na quinta e serve, e eu o vi caminhar com aquilo antes de deixá-lo pagar.",
-              "Está pronto. %2$s não é a melhor coisa que fiz, e é a de que estou mais feliz de me livrar.",
-              "Terminado. O último quarto de %2$s levou uma noite depois que o metal chegou, o que já conta a história inteira."
+              "Entreguei %2$s na quinta. Fiz o comprador dar uma volta no quintal antes de aceitar uma moeda.",
+              "Pronto e entregue. %2$s não é minha obra-prima, mas foi um alívio tirar da bancada.",
+              "Depois que o ferro chegou, o resto de %2$s saiu numa noite só. Dá até raiva, né?"
             ]
           },
           "replies": [
@@ -341,8 +342,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How do you know when it's right?",
-                "pt": "Como você sabe quando está certo?"
+                "en": "How can you tell it fits right?",
+                "pt": "Como você sabe que ficou bom?"
               },
               "phrases": [
                 "how do you know when it is right",
@@ -365,14 +366,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "They forget they are wearing it. That is the only test. If they keep adjusting it as they walk, I have failed and they are being polite.",
-                    "I watch the shoulders. Bad armour makes people hold their shoulders up, and they do not notice, and by evening they ache.",
-                    "It sounds right when they move. A good piece is quiet in the wrong places and honest in the right ones."
+                    "They stop fussing with the straps. If someone keeps tugging at the buckles, it's wrong and they're just being polite.",
+                    "Watch their shoulders. Bad plate makes you hunch without thinking, and by sundown your neck's locked up.",
+                    "Listen when they walk. Good steel settles without rattling at every step."
                   ],
                   "pt": [
-                    "Esquecem que estão usando. É o único teste. Se ficam ajustando enquanto andam, eu falhei e eles estão sendo educados.",
-                    "Eu olho os ombros. Armadura ruim faz a pessoa levantar os ombros, e ela não percebe, e à noite dói.",
-                    "Soa certo quando se movem. Uma peça boa é silenciosa nos lugares errados e franca nos certos."
+                    "A pessoa esquece que tá vestindo. Se fica mexendo nas fivelas enquanto anda, ficou ruim e ela só tá sendo educada.",
+                    "Olho pros ombros. Peça mal feita faz a pessoa encolher sem perceber, e de noite o corpo todo trava.",
+                    "Dá pra ouvir quando andam. Aço bem ajustado se acomoda sem ficar batendo a cada passo."
                   ]
                 }
               }
@@ -419,19 +420,19 @@
             "mercy"
           ],
           "prompt": {
-            "en": "The fitting.",
-            "pt": "A prova."
+            "en": "Trouble with that fitting.",
+            "pt": "Problema na prova."
           },
           "lines": {
             "en": [
-              "%2$s sits wrong on %3$s and they will not come back for a second fitting, and I cannot fix a body I cannot see.",
-              "I know %2$s is out by a finger's width. %3$s told me it was fine. It is not fine and in a month they will blame the steel.",
-              "%3$s stood for the measuring and then moved the whole time, and now %2$s is a guess wearing a good polish."
+              "%2$s pinches wrong on %3$s, and they won't come back for another look. Hard to shape iron around someone who isn't here.",
+              "I can tell %2$s is off by a thumb's width. %3$s swore it was fine, and next month they'll curse my anvil for it.",
+              "%3$s fidgeted through the whole measuring. Now %2$s is basically a shiny guess."
             ],
             "pt": [
-              "%2$s assenta errado em %3$s, e não vão voltar para uma segunda prova, e eu não conserto um corpo que não vejo.",
-              "Eu sei que %2$s está a um dedo de erro. %3$s me disse que estava bom. Não está, e daqui a um mês vão culpar o aço.",
-              "%3$s ficou de pé para a medida e se mexeu o tempo todo, e agora %2$s é um palpite com um bom polimento."
+              "%2$s tá pegando errado em %3$s, e não querem voltar pra segunda prova. Não dá pra moldar ferro no escuro.",
+              "Sei que %2$s tem um dedo de folga errada. %3$s jurou que tava ótimo, mas mês que vem vão botar a culpa na minha forja.",
+              "%3$s ficou se mexendo na hora da medida. Agora %2$s não passa de um chute bem polido."
             ]
           },
           "replies": [
@@ -444,8 +445,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What keeps them from returning?",
-                "pt": "O que os impede de voltar?"
+                "en": "Why won't they come back in?",
+                "pt": "Por que não voltam pra ajustar?"
               },
               "phrases": [
                 "what stops the second fitting",
@@ -454,7 +455,8 @@
               "requires_any": [
                 "returning",
                 "keeps",
-                "fitting"
+                "fitting",
+                "why"
               ],
               "disposition": {
                 "familiarity": 2
@@ -470,14 +472,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Because standing still while somebody measures you feels like being judged, and %2$s would rather wear a bad helm than be looked at twice.",
-                    "Time, they say. It is not time. A fitting is ten minutes. It is that being fitted makes a person feel like a thing.",
-                    "%2$s thinks asking for a second fitting is admitting they were difficult the first time. I have stopped arguing and started measuring faster."
+                    "Nobody likes standing still while you squint at them with calipers. %2$s would rather suffer chafing than get stared at twice.",
+                    "They blame lack of time. It takes ten minutes, tops. Folks just hate feeling poked at like a sack of grain.",
+                    "%2$s acts like a second fitting means they did something wrong the first time. I quit arguing and learned to measure quick."
                   ],
                   "pt": [
-                    "Porque ficar parado enquanto alguém te mede parece julgamento, e %2$s prefere usar um elmo ruim a ser olhado duas vezes.",
-                    "Falta de tempo, dizem. Não é tempo. Uma prova leva dez minutos. É que ser medido faz a pessoa se sentir um objeto.",
-                    "%2$s acha que pedir uma segunda prova é admitir que foi difícil na primeira. Parei de discutir e passei a medir mais rápido."
+                    "Ninguém gosta de ficar parado enquanto medem tudo com régua. %2$s prefere aguentar o incômodo a passar por isso duas vezes.",
+                    "Dizem que falta tempo. Prova leva dez minutos. O problema é se sentir cutucado feito saco de farinha.",
+                    "%2$s acha que pedir segunda prova é admitir que deu trabalho na primeira. Parei de discutir e passei a medir correndo."
                   ]
                 }
               }
@@ -491,8 +493,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Then take the piece to them.",
-                "pt": "Então leve a peça até eles."
+                "en": "Bring the armor over to their place.",
+                "pt": "Leva a peça lá na casa deles."
               },
               "phrases": [
                 "then take the piece to them",
@@ -501,7 +503,8 @@
               "requires_any": [
                 "take",
                 "carry",
-                "house"
+                "house",
+                "bring"
               ],
               "disposition": {
                 "respect": 3
@@ -519,14 +522,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "That had genuinely not occurred to me, which is embarrassing, because the forge is not where the body is.",
-                    "Yes. I will go at supper when they are sitting down anyway, and the whole thing becomes a visit rather than an appointment.",
-                    "It costs me an hour and saves them their pride, and I have been charging them pride for years without noticing."
+                    "Huh. Didn't even cross my mind, which is daft when you think about it. Armor walks out of here anyway.",
+                    "Right. Catch them around supper when they're off their feet, and it's just neighborly talk instead of a shop call.",
+                    "Costs me one walk and spares their pride. Funny how long I expected folks to swallow that on top of the price."
                   ],
                   "pt": [
-                    "Isso genuinamente não tinha me ocorrido, o que é vergonhoso, porque a forja não é onde o corpo está.",
-                    "Sim. Vou na hora do jantar, quando já estão sentados, e a coisa toda vira visita em vez de compromisso.",
-                    "Me custa uma hora e poupa o orgulho deles, e faz anos que eu cobro esse orgulho sem perceber."
+                    "Olha que nem tinha me passado pela cabeça, e olha que é óbvio. A armadura vai andar por aí mesmo.",
+                    "Boa ideia. Passo na hora da janta, quando já tão descansando, e vira só uma visita em vez de obrigação.",
+                    "Me custa uma caminhada e poupa o orgulho deles. Nunca tinha reparado que eu cobrava isso junto com o ferro."
                   ]
                 }
               }
@@ -543,19 +546,19 @@
             "part"
           ],
           "prompt": {
-            "en": "That fitting.",
-            "pt": "Aquela prova."
+            "en": "How that fitting went.",
+            "pt": "Como foi aquela prova."
           },
           "lines": {
             "en": [
-              "I took %2$s to their door and had it right in twenty minutes, standing in their kitchen.",
-              "%2$s fits now. They were easier at home, which I should have worked out ten years ago.",
-              "Done, and two neighbours have since asked me to come to them instead. I may have accidentally invented a better way to work."
+              "Carried %2$s right to their doorstep. Twenty minutes in their kitchen and the straps finally sat square.",
+              "%2$s sits clean now. People relax in their own kitchens, which I probably should've figured out ten years back.",
+              "Sorted it out, and now two neighbors want house calls too. Looks like I stumbled into a better habit."
             ],
             "pt": [
-              "Levei %2$s até a porta deles e acertei em vinte minutos, de pé na cozinha.",
-              "%2$s serve agora. Ficaram mais à vontade em casa, coisa que eu deveria ter concluído há dez anos.",
-              "Feito, e desde então duas vizinhas pediram que eu vá até elas. Talvez eu tenha inventado um jeito melhor de trabalhar sem querer."
+              "Levei %2$s até a porta deles. Vinte minutos ali na cozinha e consegui acertar tudo.",
+              "%2$s assentou direito agora. Em casa o pessoal relaxa, coisa que eu devia ter sacado há dez anos.",
+              "Resolvido, e dois vizinhos já pediram pra eu ir lá também. Acabei descobrindo um jeito melhor sem querer."
             ]
           },
           "replies": [
@@ -568,8 +571,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "That's a better way of working.",
-                "pt": "É um jeito melhor de trabalhar."
+                "en": "Sounds like a smarter way to work.",
+                "pt": "Um jeito bem melhor de trabalhar."
               },
               "phrases": [
                 "that is a better way of working",
@@ -578,7 +581,8 @@
               "requires_any": [
                 "better",
                 "working",
-                "works"
+                "works",
+                "smarter"
               ],
               "disposition": {
                 "respect": 3,
@@ -593,14 +597,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It is, and it took somebody outside the trade to say it, which I will be thinking about for a while.",
-                    "Thank you. I had built the whole habit around my own convenience and then called it professional standards.",
-                    "Better and slower. I have decided I can afford slower, now that I am not remaking things twice."
+                    "Funny how it took someone outside the smithy to point out the obvious. Been mulling that over.",
+                    "Appreciate that. Turns out I built rules around my own comfort and dressed them up as shop standards.",
+                    "Slower, sure, but cleaner. Turns out I've got plenty of time once I stop hammering everything twice."
                   ],
                   "pt": [
-                    "É, e precisou de alguém de fora do ofício para dizer, o que vou ficar remoendo por um tempo.",
-                    "Obrigada. Eu tinha construído o hábito inteiro em torno da minha conveniência e chamado isso de padrão profissional.",
-                    "Melhor e mais devagar. Decidi que posso pagar por mais devagar, agora que não refaço as coisas duas vezes."
+                    "Engraçado precisar de alguém de fora da ferraria pra apontar o óbvio. Fiquei pensando nisso.",
+                    "Valeu. Eu tinha montado tudo do jeito mais cômodo pra mim e chamava isso de regra do ofício.",
+                    "Mais devagar, mas bem melhor. Sobra tempo quando você para de refazer o serviço duas vezes."
                   ]
                 }
               }
@@ -640,19 +644,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "Your arm.",
-            "pt": "Seu braço."
+            "en": "That old burn.",
+            "pt": "Essa queimadura antiga."
           },
           "lines": {
             "en": [
-              "%2$s. Six years ago, and it still tells me when the weather is turning, which is more use than most scars.",
-              "The mark on %2$s is from being tired at the end of a good day, which is when it always happens.",
-              "I got %2$s reaching for something I should have let fall. Every smith has one of those and every one of them was avoidable."
+              "%2$s. Six winters back, and it still aches whenever rain's coming. Better barometer than half the village.",
+              "Burn on %2$s came from working one hour past tired. That's always when the tongs slip.",
+              "Caught %2$s grabbing at hot iron I should've let hit the dirt. Dumb reflex, and every smith's got one."
             ],
             "pt": [
-              "%2$s. Seis anos atrás, e ainda me avisa quando o tempo vai virar, o que é mais útil do que a maioria das cicatrizes.",
-              "A marca em %2$s é de estar cansada no fim de um dia bom, que é sempre quando acontece.",
-              "Ganhei %2$s tentando pegar algo que eu deveria ter deixado cair. Todo ferreiro tem uma dessas e todas eram evitáveis."
+              "%2$s. Faz seis anos, e ainda avisa quando vem chuva. Melhor que muito almanaque.",
+              "A marca em %2$s foi teimosia no fim de um dia comprido. É sempre nessa hora que a tenaz escapa.",
+              "Queimei %2$s tentando segurar ferro quente que devia ter ido pro chão. Todo ferreiro tem uma besteira dessas."
             ]
           },
           "replies": [
@@ -665,8 +669,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "Does it still trouble you?",
-                "pt": "Ainda te incomoda?"
+                "en": "Does that still give you trouble?",
+                "pt": "Ainda incomoda hoje em dia?"
               },
               "phrases": [
                 "does it still trouble you",
@@ -690,14 +694,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Not really. It pulls in the cold and it will not tan, and otherwise it is just a part of the arm now.",
-                    "Only when somebody asks. Then I remember the smell, and that is the part that never faded.",
-                    "It taught me to let things fall, which has been worth more than the arm ever cost me. I would rather not have paid for the lesson, though."
+                    "Hardly. Tightens up in frost and stays pale in July, that's about it.",
+                    "Only when someone brings it up. Then I get a whiff of scorched hide in my head, and that never quite leaves.",
+                    "Taught me to let hot steel drop and keep my fingers. Good lesson, rotten price."
                   ],
                   "pt": [
-                    "Nem tanto. Repuxa no frio e não bronzeia, e de resto agora é só parte do braço.",
-                    "Só quando alguém pergunta. Aí eu lembro do cheiro, e essa é a parte que nunca desbotou.",
-                    "Me ensinou a deixar as coisas caírem, o que valeu mais do que o braço me custou. Ainda assim, preferia não ter pago pela lição."
+                    "Quase nada. Repuxa no frio e não pega sol, só isso.",
+                    "Só quando alguém pergunta. Aí vem aquele cheiro de pele chamuscada na lembrança, que não sai nunca.",
+                    "Me ensinou a deixar o ferro cair e salvar a mão. Lição boa, mas saiu cara."
                   ]
                 }
               }
@@ -709,13 +713,13 @@
   ],
   "followup": {
     "prompt": {
-      "en": "What else?",
-      "pt": "Que mais?"
+      "en": "Anything else?",
+      "pt": "Mais alguma coisa?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of fitting a helm?",
-        "pt": "Qual é a parte mais difícil de ajustar um elmo?"
+        "en": "What's trickiest about fitting a helm?",
+        "pt": "O que dá mais trabalho num elmo?"
       },
       "requires_any": [
         "hardest",
@@ -727,8 +731,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the fire.",
-      "pt": "Vou deixar você com o fogo."
+      "en": "Go on back to the coals.",
+      "pt": "Pode voltar lá pras suas brasas."
     }
   }
 }

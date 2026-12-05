@@ -1,711 +1,718 @@
 {
- "_comment": [
-  "Townstead's calendar in conversation: the date, the season's jobs, a festival from the townstead_holidays mapping. A plan is never an appointment."
- ],
- "topic": "calendar",
- "repeatable": true,
- "townstead": true,
- "entry": {
-  "question": "conversations.cat.townstead",
-  "answer": "calendar"
- },
- "return_question": "conversations.cat.townstead",
- "leave_lines": {
-  "en": [
-   "Mind the date, then.",
-   "The days will keep coming.",
-   "See you before the season turns."
+  "_comment": [
+    "Townstead's calendar in conversation: the date, the season's jobs, a festival from the townstead_holidays mapping. A plan is never an appointment."
   ],
-  "pt": [
-   "Cuidado com a data, então.",
-   "Os dias vão continuar vindo.",
-   "Até antes da estação virar."
-  ]
- },
- "ages": [
-  "teen",
-  "adult"
- ],
- "leave_label": {
-  "en": "I'll let you get on with the day.",
-  "pt": "Vou deixar você seguir com o dia."
- },
- "followup": {
-  "prompt": {
-   "en": "Anything else about the season?",
-   "pt": "Mais alguma coisa sobre a estação?"
+  "topic": "calendar",
+  "repeatable": true,
+  "townstead": true,
+  "entry": {
+    "question": "conversations.cat.townstead",
+    "answer": "calendar"
   },
-  "leave": {
-   "en": "See you before the season turns.",
-   "pt": "Até antes da estação virar."
-  }
- },
- "funnel": {
-  "legacy_lines": {
-   "en": [
-    "Days go by whether you count them or not.",
-    "I keep track of the date. Someone has to.",
-    "Every season has its jobs. I like knowing which one we're in."
-   ],
-   "pt": [
-    "Os dias passam, contando ou não.",
-    "Eu acompanho a data. Alguém tem que acompanhar.",
-    "Cada estação tem suas tarefas. Gosto de saber em qual estamos."
-   ]
-  },
-  "open": {
-   "subject": "calendar.the_time_of_year",
-   "act": "report",
-   "polarity": "positive",
-   "predicate": "observation",
-   "temporal": "current",
-   "shape": "observe",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "prompt": {
-    "en": "The time of year.",
-    "pt": "A época do ano."
-   },
-   "lines": {
+  "return_question": "conversations.cat.townstead",
+  "leave_lines": {
     "en": [
-     "I keep the days in my head like a ledger. It's a comfort, knowing where we are.",
-     "There's a rhythm to the year. Planting, working, gathering, resting. Round again.",
-     "Ask me what day it is and I'll tell you what needs doing on it."
+      "Don't lose track of the week.",
+      "Catch you before the weather shifts.",
+      "Go on, then. Daylight won't wait."
     ],
     "pt": [
-     "Guardo os dias na cabeça como um livro de contas. É um conforto saber onde estamos.",
-     "O ano tem um ritmo. Plantar, trabalhar, colher, descansar. E de novo.",
-     "Me pergunte que dia é e eu digo o que precisa ser feito nele."
+      "Vê se não perde a conta da semana.",
+      "A gente se vê antes do tempo virar.",
+      "Vai lá, que o dia não espera."
     ]
-   },
-   "replies": [
-    {
-     "name": "ask_favourite_time",
-     "stance": "curiosity",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "plain",
-     "outcome": "engaged",
-     "label": {
-      "en": "What's your favourite time of year?",
-      "pt": "Qual é sua época preferida do ano?"
-     },
-     "phrases": [
-      "whats your favourite time of year",
-      "what is your favorite time of year"
-     ],
-     "phrases_pt": [
-      "qual e sua epoca preferida do ano"
-     ],
-     "requires_any": [
-      "favourite",
-      "favorite",
-      "preferida"
-     ],
-     "disposition": {
-      "familiarity": 2
-     },
-     "reaction": {
-      "id": "told",
-      "act": "explain",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "The turn of the season, when you can smell the next one coming.",
-        "The middle of winter, when there's nothing to do but talk."
-       ],
-       "pt": [
-        "A virada da estação, quando dá pra sentir o cheiro da próxima chegando.",
-        "O meio do inverno, quando não há nada pra fazer além de conversar."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "Better let you get on with things.",
+    "pt": "Vou deixar você cuidar do seu dia."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Anything else on the calendar?",
+      "pt": "Mais alguma coisa sobre as datas?"
     },
-    {
-     "name": "invite_to_feast",
-     "stance": "practical_help",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "Tell me when there's a feast — I'll come.",
-      "pt": "Me avise quando tiver festa — eu venho."
-     },
-     "phrases": [
-      "tell me when theres a feast ill come"
-     ],
-     "phrases_pt": [
-      "me avise quando tiver festa eu venho"
-     ],
-     "requires_any": [
-      "feast",
-      "festa"
-     ],
-     "disposition": {
-      "warmth": 2
-     },
-     "affection": {
-      "decision": "topic.calendar.invited_self",
-      "delta": 1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "agreed",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "I'll hold you to that. Bring an appetite.",
-        "You'll hear about it. Everyone does."
-       ],
-       "pt": [
-        "Vou cobrar. Traga apetite.",
-        "Você vai ficar sabendo. Todo mundo fica."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "every_day_the_same",
-     "stance": "dismissal",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "blunt",
-     "outcome": "rebuffed",
-     "label": {
-      "en": "One day's the same as another.",
-      "pt": "Um dia é igual ao outro."
-     },
-     "phrases": [
-      "one days the same as another"
-     ],
-     "phrases_pt": [
-      "um dia e igual ao outro"
-     ],
-     "requires_any": [
-      "same",
-      "igual"
-     ],
-     "disposition": {
-      "warmth": -1
-     },
-     "affection": {
-      "decision": "topic.calendar.dismissed",
-      "delta": -1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "closed",
-      "act": "qualify",
-      "polarity": "negative",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "Not to a farmer, it isn't. Not to anyone who works.",
-        "Then you've never missed a planting."
-       ],
-       "pt": [
-        "Não pra quem planta. Nem pra quem trabalha.",
-        "Então você nunca perdeu uma época de plantio."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+    "leave": {
+      "en": "Catch you before the month's out.",
+      "pt": "Te vejo antes do mês acabar."
     }
-   ],
-   "epistemic": "inferred"
   },
-  "more": {
-   "subject": "calendar.a_date_i_keep",
-   "act": "disclose",
-   "polarity": "mixed",
-   "predicate": "disclosure",
-   "temporal": "current",
-   "privacy": "discreet",
-   "shape": "confide",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "prompt": {
-    "en": "A date you keep.",
-    "pt": "Uma data que você guarda."
-   },
-   "lines": {
-    "en": [
-     "There's one day each year I keep to myself. I don't mark it; I just remember.",
-     "I note the day I came here, every year. Nobody else does, and that's fine.",
-     "There's a date in autumn that's heavier than the rest. I get through it."
-    ],
-    "pt": [
-     "Tem um dia por ano que guardo só pra mim. Não marco; só lembro.",
-     "Anoto o dia em que cheguei aqui, todo ano. Ninguém mais anota, e tudo bem.",
-     "Tem uma data no outono mais pesada que as outras. Eu atravesso."
-    ]
-   },
-   "replies": [
-    {
-     "name": "ask_gently",
-     "stance": "empathy",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "gentle",
-     "outcome": "engaged",
-     "label": {
-      "en": "Do you want to tell me about it?",
-      "pt": "Quer me contar sobre isso?"
-     },
-     "phrases": [
-      "do you want to tell me about it"
-     ],
-     "phrases_pt": [
-      "quer me contar sobre isso"
-     ],
-     "requires_any": [
-      "want",
-      "tell",
-      "quer",
-      "contar"
-     ],
-     "disposition": {
-      "familiarity": 3,
-      "trust": 1
-     },
-     "affection": {
-      "decision": "topic.calendar.asked_gently",
-      "delta": 1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "told",
-      "act": "explain",
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Time slips past fast if nobody marks it down.",
+        "Half the village forgets what month it is until the frost hits.",
+        "I like knowing what's coming next week before it catches me off guard."
+      ],
+      "pt": [
+        "O tempo corre solto se ninguém prestar atenção.",
+        "Metade da vila esquece o mês até a primeira geada aparecer.",
+        "Prefiro saber o que vem na semana que vem antes de levar um susto."
+      ]
+    },
+    "open": {
+      "subject": "calendar.the_time_of_year",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Keeping up with the year.",
+        "pt": "O ritmo do ano."
+      },
+      "lines": {
+        "en": [
+          "I count off the mornings on my fingers half the time, just to stay ahead of the weather.",
+          "Once the soil warms up, the whole year starts running downhill.",
+          "You can tell where we are in the month just by looking at what people are hauling through the square."
+        ],
+        "pt": [
+          "Vivo contando os dias nos dedos só pra não perder a mão com o clima.",
+          "Depois que a terra esquenta, o resto do ano passa voando.",
+          "Dá pra saber a altura do mês só olhando o que o pessoal anda carregando na praça."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_favourite_time",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Which part of the year do you like best?",
+            "pt": "Qual época do ano você prefere?"
+          },
+          "phrases": [
+            "whats your favourite time of year",
+            "what is your favorite time of year"
+          ],
+          "phrases_pt": [
+            "qual e sua epoca preferida do ano"
+          ],
+          "requires_any": [
+            "favourite",
+            "favorite",
+            "preferida",
+            "which"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "told",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Early autumn, right when the air gets sharp in the mornings and the bugs clear out.",
+                "Deep winter. Nobody expects you outside before noon, and the stew pot stays on all day."
+              ],
+              "pt": [
+                "Começo do outono, quando a manhã já vem fria e os bichos somem.",
+                "Aquele frio firme de inverno. Ninguém te cobra na rua cedo e a panela fica no fogo o dia inteiro."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "invite_to_feast",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Let me know next time there's a big meal.",
+            "pt": "Me avisa na próxima vez que tiver mesa farta."
+          },
+          "phrases": [
+            "tell me when theres a feast ill come"
+          ],
+          "phrases_pt": [
+            "me avise quando tiver festa eu venho"
+          ],
+          "requires_any": [
+            "feast",
+            "festa",
+            "theres"
+          ],
+          "disposition": {
+            "warmth": 2
+          },
+          "affection": {
+            "decision": "topic.calendar.invited_self",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "agreed",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Deal. Just show up hungry and bring a bowl if you have one.",
+                "Oh, you won't miss it. You can hear the pots clattering two streets over."
+              ],
+              "pt": [
+                "Fechado. Só aparece com fome e traz uma tigela se puder.",
+                "Pode deixar, você vai ouvir o barulho das panelas de longe."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "every_day_the_same",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "Every day looks the same to me.",
+            "pt": "Pra mim é tudo um dia igual ao outro."
+          },
+          "phrases": [
+            "one days the same as another"
+          ],
+          "phrases_pt": [
+            "um dia e igual ao outro"
+          ],
+          "requires_any": [
+            "same",
+            "igual"
+          ],
+          "disposition": {
+            "warmth": -1
+          },
+          "affection": {
+            "decision": "topic.calendar.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "closed",
+            "act": "qualify",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Say that after you've left hay out in an unexpected rain.",
+                "Must be nice not having to care when the frost hits."
+              ],
+              "pt": [
+                "Quero ver dizer isso depois de deixar feno na chuva sem querer.",
+                "Que vida boa, poder ignorar quando a geada chega."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred"
+    },
+    "more": {
+      "subject": "calendar.a_date_i_keep",
+      "act": "disclose",
       "polarity": "mixed",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "privacy": "discreet",
       "shape": "confide",
-      "lines": {
-       "en": [
-        "Not the whole of it. But thank you for asking the way you did.",
-        "It's the day I lost someone. That's enough to say."
-       ],
-       "pt": [
-        "Não inteiro. Mas agradeço o jeito como perguntou.",
-        "É o dia em que perdi alguém. Isso basta dizer."
-       ]
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "One day you remember.",
+        "pt": "Um dia que você guarda."
       },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2,
-      "privacy": "discreet"
-     }
-    },
-    {
-     "name": "keep_them_company",
-     "stance": "practical_help",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "Next year, tell me the day. I'll keep you company.",
-      "pt": "Ano que vem, me diga o dia. Eu te faço companhia."
-     },
-     "phrases": [
-      "next year tell me the day ill keep you company"
-     ],
-     "phrases_pt": [
-      "ano que vem me diga o dia eu te faco companhia"
-     ],
-     "requires_any": [
-      "company",
-      "companhia"
-     ],
-     "disposition": {
-      "warmth": 3,
-      "trust": 1
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
       "lines": {
-       "en": [
-        "I might. That would be a different kind of day.",
-        "That's kind. I'll think about it."
-       ],
-       "pt": [
-        "Talvez eu diga. Seria um dia diferente.",
-        "Gentileza sua. Vou pensar."
-       ]
+        "en": [
+          "I still pause on one morning every spring. Doesn't need a mark on a wall for me to feel it.",
+          "Every year I quietly count how long I've lived in this village. Nobody else tracks it.",
+          "Late autumn brings back a date I'd rather skip over, honestly. I just keep busy until midnight."
+        ],
+        "pt": [
+          "Tem uma manhã na primavera que sempre pesa diferente. Não preciso anotar pra lembrar.",
+          "Todo ano eu conto em silêncio quanto tempo faz que cheguei nesta vila. Só eu lembro disso.",
+          "No fim do outono cai uma data que eu preferia pular. O jeito é ocupar as mãos até o dia passar."
+        ]
       },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "stop_dwelling",
-     "stance": "dismissal",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "blunt",
-     "outcome": "rebuffed",
-     "label": {
-      "en": "Dwelling on dates won't help.",
-      "pt": "Ficar remoendo datas não ajuda."
-     },
-     "phrases": [
-      "dwelling on dates wont help"
-     ],
-     "phrases_pt": [
-      "ficar remoendo datas nao ajuda"
-     ],
-     "requires_any": [
-      "dwelling",
-      "remoendo"
-     ],
-     "disposition": {
-      "warmth": -2
-     },
-     "affection": {
-      "decision": "topic.calendar.waved_off",
-      "delta": -1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "closed",
-      "act": "deflect",
-      "polarity": "negative",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "It's not dwelling. It's remembering. Never mind.",
-        "Perhaps not. I'll keep it anyway."
-       ],
-       "pt": [
-        "Não é remoer. É lembrar. Deixe pra lá.",
-        "Talvez não. Vou guardar mesmo assim."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+      "replies": [
+        {
+          "name": "ask_gently",
+          "stance": "empathy",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "Feel like talking about that day?",
+            "pt": "Quer conversar sobre esse dia?"
+          },
+          "phrases": [
+            "do you want to tell me about it"
+          ],
+          "phrases_pt": [
+            "quer me contar sobre isso"
+          ],
+          "requires_any": [
+            "want",
+            "tell",
+            "quer",
+            "contar",
+            "feel"
+          ],
+          "disposition": {
+            "familiarity": 3,
+            "trust": 1
+          },
+          "affection": {
+            "decision": "topic.calendar.asked_gently",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "told",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Not all of it, no. Still, appreciate you asking without prying.",
+                "Someone I cared about died on that date. That's about as much as I can put into words."
+              ],
+              "pt": [
+                "Tudo, não. Mas valeu por perguntar sem forçar a barra.",
+                "Foi quando perdi alguém próximo. Acho que isso já explica."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2,
+            "privacy": "discreet"
+          }
+        },
+        {
+          "name": "keep_them_company",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Tell me next year. I can sit with you.",
+            "pt": "Me chama ano que vem. Eu fico por perto."
+          },
+          "phrases": [
+            "next year tell me the day ill keep you company"
+          ],
+          "phrases_pt": [
+            "ano que vem me diga o dia eu te faco companhia"
+          ],
+          "requires_any": [
+            "company",
+            "companhia",
+            "tell"
+          ],
+          "disposition": {
+            "warmth": 3,
+            "trust": 1
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Maybe I will. Having someone around might take the edge off.",
+                "Appreciate the offer. I'll remember that when it comes back around."
+              ],
+              "pt": [
+                "Talvez eu chame mesmo. Ter companhia ajuda o dia a passar mais leve.",
+                "Valeu pela oferta. Vou lembrar disso quando a data voltar."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "stop_dwelling",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "No point hanging onto old dates.",
+            "pt": "Não adianta ficar preso em data velha."
+          },
+          "phrases": [
+            "dwelling on dates wont help"
+          ],
+          "phrases_pt": [
+            "ficar remoendo datas nao ajuda"
+          ],
+          "requires_any": [
+            "dwelling",
+            "remoendo",
+            "dates"
+          ],
+          "disposition": {
+            "warmth": -2
+          },
+          "affection": {
+            "decision": "topic.calendar.waved_off",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "closed",
+            "act": "deflect",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Forget I brought it up.",
+                "Easy for you to say. Drop it."
+              ],
+              "pt": [
+                "Esquece que eu toquei no assunto.",
+                "Fácil falar quando não é com você. Deixa pra lá."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred"
     }
-   ],
-   "epistemic": "inferred"
-  }
- },
- "scenes": [
-  {
-   "name": "todays_date",
-   "subject": "calendar.today",
-   "shape": "observe",
-   "act": "report",
-   "polarity": "positive",
-   "predicate": "observation",
-   "temporal": "current",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "conditions": [
-    {
-     "field": "townstead.month",
-     "unknown": "fail"
-    }
-   ],
-   "integrations": [
-    "townstead"
-   ],
-   "base_priority": 34,
-   "cooldown_days": 3,
-   "max_mentions_per_7_days": 2,
-   "vars_used": [
-    "townstead_calendar_date"
-   ],
-   "prompt": {
-    "en": "Today's date.",
-    "pt": "A data de hoje."
-   },
-   "lines": {
-    "en": [
-     "It's %2$s, if you're keeping count. I always am.",
-     "%2$s today. The year's moving quicker than I'd like."
-    ],
-    "pt": [
-     "Hoje é %2$s, se estiver contando. Eu sempre estou.",
-     "Hoje, %2$s. O ano está andando mais rápido do que eu queria."
-    ]
-   },
-   "replies": [
-    {
-     "name": "whats_due_now",
-     "stance": "curiosity",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "plain",
-     "outcome": "engaged",
-     "label": {
-      "en": "What needs doing at this time of year?",
-      "pt": "O que precisa ser feito nesta época do ano?"
-     },
-     "phrases": [
-      "what needs doing at this time of year"
-     ],
-     "phrases_pt": [
-      "o que precisa ser feito nesta epoca do ano"
-     ],
-     "requires_any": [
-      "doing",
-      "feito",
-      "epoca"
-     ],
-     "disposition": {
-      "familiarity": 2
-     },
-     "reaction": {
-      "id": "explained",
-      "act": "explain",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "Mending, mostly. Whatever broke last season, before the next one breaks it again.",
-        "Stores. Always the stores. Count, check, count again."
-       ],
-       "pt": [
-        "Consertos, principalmente. O que quebrou na estação passada, antes que a próxima quebre de novo.",
-        "Estoques. Sempre os estoques. Contar, conferir, contar de novo."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "good_to_keep_track",
-     "stance": "encouragement",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "Good to have someone who keeps track.",
-      "pt": "Bom ter alguém que acompanha as datas."
-     },
-     "phrases": [
-      "good to have someone who keeps track"
-     ],
-     "phrases_pt": [
-      "bom ter alguem que acompanha as datas"
-     ],
-     "requires_any": [
-      "track",
-      "acompanha"
-     ],
-     "disposition": {
-      "warmth": 2
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "Someone has to. It may as well be someone who enjoys it.",
-        "Thank you. Usually nobody notices until I'm wrong."
-       ],
-       "pt": [
-        "Alguém precisa. Que seja alguém que gosta disso.",
-        "Agradeço. A maioria só repara quando eu erro."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    }
-   ],
-   "epistemic": "inferred",
-   "min_variants": 2
   },
-  {
-   "name": "festival_days",
-   "subject": "calendar.festival",
-   "shape": "observe",
-   "act": "celebrate",
-   "polarity": "positive",
-   "predicate": "observation",
-   "temporal": "current",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "conditions": [
+  "scenes": [
     {
-     "field": "townstead.month",
-     "unknown": "fail"
+      "name": "todays_date",
+      "subject": "calendar.today",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.month",
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 34,
+      "cooldown_days": 3,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [
+        "townstead_calendar_date"
+      ],
+      "prompt": {
+        "en": "Checking today's date.",
+        "pt": "Que dia é hoje."
+      },
+      "lines": {
+        "en": [
+          "We're at %2$s already, in case you lost count.",
+          "%2$s on the calendar today. Feels like last week vanished."
+        ],
+        "pt": [
+          "Já estamos em %2$s, caso você tenha perdido a conta.",
+          "Hoje marca %2$s. Parece que a semana passada sumiu do mapa."
+        ]
+      },
+      "replies": [
+        {
+          "name": "whats_due_now",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What kind of work's due right now?",
+            "pt": "O que precisa ser feito agora?"
+          },
+          "phrases": [
+            "what needs doing at this time of year"
+          ],
+          "phrases_pt": [
+            "o que precisa ser feito nesta epoca do ano"
+          ],
+          "requires_any": [
+            "doing",
+            "feito",
+            "epoca",
+            "works"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Patching fences and fixing tools before things get busy again.",
+                "Checking the pantry shelves and seeing how much salt and grain we actually have left."
+              ],
+              "pt": [
+                "Remendar cerca e arrumar ferramenta antes que o movimento aperte.",
+                "Conferir a despensa pra ver quanto grão e sal ainda sobrou de verdade."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "good_to_keep_track",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Glad somebody around here keeps track.",
+            "pt": "Bom saber que alguém aqui acompanha tudo."
+          },
+          "phrases": [
+            "good to have someone who keeps track"
+          ],
+          "phrases_pt": [
+            "bom ter alguem que acompanha as datas"
+          ],
+          "requires_any": [
+            "track",
+            "acompanha"
+          ],
+          "disposition": {
+            "warmth": 2
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Habit more than anything. Keeps the weeks from blurring together.",
+                "Thanks. Funny how nobody cares about the date until they miss something."
+              ],
+              "pt": [
+                "É mais costume mesmo. Ajuda as semanas a não virarem um borrão só.",
+                "Valeu. Engraçado que ninguém liga pra data até perder algum prazo."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 2
     },
     {
-     "field": "time.holiday",
-     "is": "none",
-     "not": true,
-     "unknown": "fail"
-    }
-   ],
-   "integrations": [
-    "townstead"
-   ],
-   "base_priority": 44,
-   "cooldown_days": 1,
-   "max_mentions_per_7_days": 3,
-   "vars_used": [
-    "holiday"
-   ],
-   "prompt": {
-    "en": "The festival.",
-    "pt": "O festejo."
-   },
-   "lines": {
-    "en": [
-     "It's %2$s! Or near enough. Everyone's in a better mood, have you noticed?",
-     "%2$s is here. I've been looking forward to it for weeks.",
-     "It's %2$s — you can smell it from the bakery, can't you?"
-    ],
-    "pt": [
-     "É %2$s! Ou quase. Todo mundo está de bom humor, reparou?",
-     "Chegou %2$s. Faz semanas que espero por isso.",
-     "É %2$s — dá pra sentir o cheiro da padaria, não dá?"
-    ]
-   },
-   "replies": [
-    {
-     "name": "how_you_celebrate",
-     "stance": "curiosity",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "plain",
-     "outcome": "engaged",
-     "label": {
-      "en": "How do you celebrate it here?",
-      "pt": "Como vocês comemoram aqui?"
-     },
-     "phrases": [
-      "how do you celebrate it here"
-     ],
-     "phrases_pt": [
-      "como voces comemoram aqui"
-     ],
-     "requires_any": [
-      "celebrate",
-      "comemoram"
-     ],
-     "disposition": {
-      "familiarity": 2
-     },
-     "reaction": {
-      "id": "told",
-      "act": "explain",
-      "polarity": "positive",
+      "name": "festival_days",
+      "subject": "calendar.festival",
       "shape": "observe",
-      "lines": {
-       "en": [
-        "Food, mostly, and a lot of people pretending they can dance.",
-        "Everyone stops work early, which is the real celebration."
-       ],
-       "pt": [
-        "Comida, principalmente, e muita gente fingindo que sabe dançar.",
-        "Todo mundo para de trabalhar mais cedo, que é a comemoração de verdade."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "happy_festival",
-     "stance": "encouragement",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "Happy festival to you.",
-      "pt": "Boas festas pra você."
-     },
-     "phrases": [
-      "happy festival to you"
-     ],
-     "phrases_pt": [
-      "boas festas pra voce"
-     ],
-     "requires_any": [
-      "happy",
-      "festival",
-      "festas"
-     ],
-     "disposition": {
-      "warmth": 2
-     },
-     "affection": {
-      "decision": "topic.calendar.wished",
-      "delta": 1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
+      "act": "celebrate",
       "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "And to you! Stay for the food, at least.",
-        "Thank you. It's better shared."
-       ],
-       "pt": [
-        "Pra você também! Fique pelo menos pra comida.",
-        "Agradeço. É melhor dividido."
-       ]
-      },
-      "epistemic": "inferred",
+      "predicate": "observation",
       "temporal": "current",
-      "min_variants": 2
-     }
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.month",
+          "unknown": "fail"
+        },
+        {
+          "field": "time.holiday",
+          "is": "none",
+          "not": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 44,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [
+        "holiday"
+      ],
+      "prompt": {
+        "en": "Festival day around town.",
+        "pt": "Dia de festa na vila."
+      },
+      "lines": {
+        "en": [
+          "%2$s finally rolled around. Even the grumpy folks look half cheerful today.",
+          "Been waiting on %2$s for weeks. About time we had an excuse to slack off.",
+          "You can tell it's %2$s just from the extra smoke coming out of the bakery chimney."
+        ],
+        "pt": [
+          "%2$s finalmente chegou. Até os mais emburrados estão sorrindo hoje.",
+          "Faz semanas que espero por %2$s. Já estava na hora de ter desculpa pra folgar.",
+          "Dá pra saber que é %2$s só pelo cheiro forte que vem lá dos fornos da padaria."
+        ]
+      },
+      "replies": [
+        {
+          "name": "how_you_celebrate",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What do people usually do for it?",
+            "pt": "Como o pessoal costuma comemorar por aqui?"
+          },
+          "phrases": [
+            "how do you celebrate it here"
+          ],
+          "phrases_pt": [
+            "como voces comemoram aqui"
+          ],
+          "requires_any": [
+            "celebrate",
+            "comemoram",
+            "usually"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "told",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Long tables in the square and way too much sweet bread going around.",
+                "Tools go down by noon, and nobody argues about chores until tomorrow."
+              ],
+              "pt": [
+                "Mesas cheias na praça e pão doce rodando de mão em mão até acabar.",
+                "Todo mundo larga as ferramentas ao meio-dia e ninguém cobra serviço até amanhã."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "happy_festival",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Hope you enjoy the festival today.",
+            "pt": "Aproveita bem a festa hoje."
+          },
+          "phrases": [
+            "happy festival to you"
+          ],
+          "phrases_pt": [
+            "boas festas pra voce"
+          ],
+          "requires_any": [
+            "happy",
+            "festival",
+            "festas"
+          ],
+          "disposition": {
+            "warmth": 2
+          },
+          "affection": {
+            "decision": "topic.calendar.wished",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "You too! Grab a plate before the good stuff disappears.",
+                "Thanks, same to you. Stick around a bit if you aren't in a rush."
+              ],
+              "pt": [
+                "Pra você também! Pega logo um prato antes que o melhor acabe.",
+                "Valeu, pra você também. Fica mais um pouco se não estiver com pressa."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 3
     }
-   ],
-   "epistemic": "inferred",
-   "min_variants": 3
-  }
- ]
+  ]
 }

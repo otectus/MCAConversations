@@ -220,8 +220,11 @@ public final class CourtNewsPoller {
      */
     private static GossipEvent event(GossipEventType type, CapitalCourtView court, long now,
                                      Optional<UUID> secondary, String text) {
+        String dim = (court.dimensionId() == null || court.dimensionId().isBlank())
+                ? GossipSavedData.DEFAULT_DIMENSION : court.dimensionId();
         return new GossipEvent(UUID.randomUUID(), type, court.villageId(), now,
-                court.capitalId(), court.name(), secondary, text == null ? "" : text);
+                court.capitalId(), court.name(), secondary, text == null ? "" : text)
+                .inDimension(dim);
     }
 
     // --- The glue ------------------------------------------------------------------------------

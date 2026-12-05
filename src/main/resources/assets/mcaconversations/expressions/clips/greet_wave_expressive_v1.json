@@ -1,0 +1,103 @@
+{
+  "version": 3,
+  "name": "Greet wave (expressive)",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A fuller wave held higher, with a tilt of the head.",
+  "uuid": "ae57e006-5bbc-360e-b0c9-b0bb68136980",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 30,
+    "stopTick": 35,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -3.0,
+          "yaw": 0.0,
+          "roll": 5.0
+        },
+        "rightArm": {
+          "pitch": -165.0,
+          "yaw": 0.0,
+          "roll": -25.0
+        }
+      },
+      {
+        "tick": 9,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -4.0,
+          "yaw": 0.0,
+          "roll": 6.0
+        },
+        "rightArm": {
+          "pitch": -168.0,
+          "yaw": 0.0,
+          "roll": -45.0
+        }
+      },
+      {
+        "tick": 14,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -4.0,
+          "yaw": 0.0,
+          "roll": 6.0
+        },
+        "rightArm": {
+          "pitch": -168.0,
+          "yaw": 0.0,
+          "roll": -10.0
+        }
+      },
+      {
+        "tick": 19,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -4.0,
+          "yaw": 0.0,
+          "roll": 6.0
+        },
+        "rightArm": {
+          "pitch": -168.0,
+          "yaw": 0.0,
+          "roll": -45.0
+        }
+      },
+      {
+        "tick": 24,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -4.0,
+          "yaw": 0.0,
+          "roll": 6.0
+        },
+        "rightArm": {
+          "pitch": -168.0,
+          "yaw": 0.0,
+          "roll": -10.0
+        }
+      },
+      {
+        "tick": 30,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -2.0,
+          "yaw": 0.0,
+          "roll": 4.0
+        },
+        "rightArm": {
+          "pitch": -160.0,
+          "yaw": 0.0,
+          "roll": -25.0
+        }
+      }
+    ]
+  }
+}

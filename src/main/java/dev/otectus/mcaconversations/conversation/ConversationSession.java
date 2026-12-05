@@ -126,6 +126,7 @@ public final class ConversationSession {
 
     private dev.otectus.mcaconversations.scene.ConversationPlan plan;
     private dev.otectus.mcaconversations.context.ConversationContextSnapshot snapshot;
+    private dev.otectus.mcaconversations.chat.group.GroupConversationSession groupSession;
 
     private final Set<SemanticFact> turnFacts = new LinkedHashSet<>();
     private final Deque<String> recentBeats = new ArrayDeque<>();
@@ -483,6 +484,7 @@ public final class ConversationSession {
         // into the next topic would let one scene's pinned referents leak into another's.
         this.plan = null;
         this.snapshot = null;
+        this.groupSession = null;
         this.topicId = null;
         this.branch = null;
         this.budget = DepthClass.QUICK;
@@ -492,6 +494,15 @@ public final class ConversationSession {
             clearOffer();
         }
         resetTurn();
+    }
+
+    public dev.otectus.mcaconversations.chat.group.GroupConversationSession groupSession(UUID leadId, String leadBeat) {
+        if (groupSession == null || !groupSession.lead().equals(leadId)) {
+            groupSession = new dev.otectus.mcaconversations.chat.group.GroupConversationSession(leadId, leadBeat);
+        } else {
+            groupSession.advanceLeadBeat(leadBeat);
+        }
+        return groupSession;
     }
 
     // --- Semantic turn state ----------------------------------------------------

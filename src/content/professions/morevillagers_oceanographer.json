@@ -27,8 +27,8 @@
     "the_record"
   ],
   "leave_label": {
-    "en": "I'll let you get back to your readings.",
-    "pt": "Vou deixar você voltar às medições."
+    "en": "I'll let you get back to the charts.",
+    "pt": "Vou te deixar voltar pras medições."
   },
   "slot_lang": {
     "oce_the_spring_tides": {
@@ -119,19 +119,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The readings.",
-            "pt": "As medições."
+            "en": "Trouble with the readings.",
+            "pt": "Medições que não batem."
           },
           "lines": {
             "en": [
-              "I have %3$s for %2$s and I cannot tell you which of them is wrong, which means I cannot tell you anything.",
-              "%3$s. Four months of work on %2$s and the honest summary is a shrug in a notebook.",
-              "%2$s is doing something. I am certain of that and certain of nothing else, and certainty about one thing is not a result."
+              "Got %3$s for %2$s, and I can't tell which column is lying. Cold hands and a soaked notebook for nothing.",
+              "%3$s. Four months hauling gear out to measure %2$s, and all I've got to show for it is a question mark.",
+              "Something shifted with %2$s, that much I know. Ask me what or how fast, and I'm just guessing."
             ],
             "pt": [
-              "Tenho %3$s para %2$s e não sei dizer qual delas está errada, o que significa que não sei dizer nada.",
-              "%3$s. Quatro meses de trabalho em %2$s e o resumo honesto é um dar de ombros num caderno.",
-              "%2$s está fazendo alguma coisa. Disso eu tenho certeza, e de mais nada, e certeza de uma coisa só não é um resultado."
+              "Tenho %3$s para %2$s e não sei dizer qual coluna está mentindo. Mão gelada e caderno molhado à toa.",
+              "%3$s. Quatro meses carregando tralha para medir %2$s, e tudo que eu tenho para mostrar é um ponto de interrogação.",
+              "Alguma coisa mudou com %2$s, disso eu tenho certeza. Se perguntar o quê ou quão rápido, vou estar só chutando."
             ]
           },
           "replies": [
@@ -144,8 +144,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What would the answer change?",
-                "pt": "O que a resposta mudaria?"
+                "en": "What does that answer actually change?",
+                "pt": "O que essa resposta muda na prática?"
               },
               "phrases": [
                 "what would the answer change",
@@ -170,14 +170,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Where the boats go in the spring. If %2$s is shifting, the safe channel is somewhere else and nobody knows it yet.",
-                    "Whether the river mouth silts up in ten years. That decides whether this village has a harbour or a marsh, and nobody here thinks in tens of years.",
-                    "Very little this week and a great deal in a decade, which is the worst possible shape for getting anybody's attention."
+                    "Where the boats run come spring. If %2$s shifted, the safe lane moved too, and half the skippers are still steering blind.",
+                    "Whether we still have a harbor in ten years or just a mudflat. Try getting anyone here to care past next Tuesday.",
+                    "Nothing tomorrow, everything ten years from now. Worst kind of problem if you want folks to actually listen."
                   ],
                   "pt": [
-                    "Para onde os barcos vão na primavera. Se %2$s está mudando, o canal seguro está em outro lugar e ninguém sabe ainda.",
-                    "Se a foz assoreia em dez anos. Isso decide se esta vila tem um porto ou um pântano, e ninguém aqui pensa em dezenas de anos.",
-                    "Muito pouco esta semana e muitíssimo em uma década, que é o pior formato possível para conseguir a atenção de alguém."
+                    "Onde os barcos passam na primavera. Se algo mudou com %2$s, a rota segura saiu do lugar e metade dos barqueiros ainda navega no escuro.",
+                    "Se daqui a dez anos a gente ainda tem porto ou só um lamaçal. Vai tentar fazer alguém aqui se importar com o que passa da semana que vem.",
+                    "Nada amanhã, tudo daqui a dez anos. É o pior tipo de problema para fazer alguém parar e dar ouvidos."
                   ]
                 }
               }
@@ -191,8 +191,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Then take another season of readings.",
-                "pt": "Então meça mais uma estação."
+                "en": "Measure it for another season, then.",
+                "pt": "Então mede por mais uma estação."
               },
               "phrases": [
                 "then take another season of readings",
@@ -219,14 +219,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Another season and I will have eight months of contradictions instead of four, and that is genuinely progress.",
-                    "Yes. The alternative is to pick the reading I prefer and call it a finding, and I have watched a man do that and be believed.",
-                    "It is the answer and it is unbearable, because it means saying I do not know for another four months in a village that finds that annoying."
+                    "Great, eight months of messy pages instead of four. Annoying part is, you're right.",
+                    "Yeah, I suppose so. Better than picking my favorite number and calling it fact, though I've seen men get away with worse.",
+                    "That's the right call, and I hate it. Four more months of telling folks I don't know yet while they roll their eyes."
                   ],
                   "pt": [
-                    "Mais uma estação e eu vou ter oito meses de contradições em vez de quatro, e isso é progresso de verdade.",
-                    "Sim. A alternativa é escolher a medição que eu prefiro e chamar de conclusão, e eu já vi um homem fazer isso e ser acreditado.",
-                    "É a resposta e é insuportável, porque significa dizer que eu não sei por mais quatro meses numa vila que acha isso irritante."
+                    "Ótimo, oito meses de folha bagunçada em vez de quatro. O chato é que você tem razão.",
+                    "É, acho que sim. Melhor do que escolher o número que me agrada e chamar de fato, embora eu já tenha visto gente se safar com pior.",
+                    "É o certo a fazer, e eu odeio isso. Mais quatro meses dizendo pro povo que ainda não sei enquanto eles reviram os olhos."
                   ]
                 }
               }
@@ -240,8 +240,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Your caution there is right.",
-                "pt": "Sua cautela aí está certa."
+                "en": "You're right not to guess.",
+                "pt": "Você faz bem em não chutar."
               },
               "phrases": [
                 "holding back until you are sure is honest",
@@ -249,7 +249,8 @@
               ],
               "requires_any": [
                 "honest",
-                "caution"
+                "caution",
+                "youre"
               ],
               "disposition": {
                 "respect": 4,
@@ -269,14 +270,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "It is the honest answer and it is also the one that gets a person ignored, and I have decided to be ignored accurately.",
-                    "Thank you. Everybody wants a number. A wrong number is worse than no number and it takes about six years to find that out.",
-                    "I keep a page at the front of the book of everything I have been wrong about. It is a short page and it is the reason anybody trusts the rest."
+                    "Honest work gets you ignored around here. Fine by me, I'd rather be ignored and right.",
+                    "Appreciate that. Everyone wants a clean number today, until a bad one puts a keel on the rocks.",
+                    "Got a whole page up front for my own mistakes. Keeps me honest, and it's why the captains still trust the rest of the book."
                   ],
                   "pt": [
-                    "É a resposta honesta e também a que faz uma pessoa ser ignorada, e eu decidi ser ignorada com exatidão.",
-                    "Obrigada. Todo mundo quer um número. Um número errado é pior que nenhum número, e leva uns seis anos para descobrir isso.",
-                    "Guardo uma página no começo do caderno com tudo em que eu errei. É uma página curta e é o motivo de alguém confiar no resto."
+                    "Trabalho honesto faz você ser ignorada por aqui. Tudo bem, prefiro ser ignorada estando certa.",
+                    "Obrigada por isso. Todo mundo quer um número bonito hoje, até um número errado jogar um casco nas pedras.",
+                    "Deixo uma página inteira na frente só pros meus erros. Me mantém honesta, e é por isso que os barqueiros ainda confiam no resto do caderno."
                   ]
                 }
               }
@@ -297,19 +298,19 @@
             "place"
           ],
           "prompt": {
-            "en": "The readings, in the end.",
-            "pt": "As medições, no fim."
+            "en": "Settled those readings.",
+            "pt": "Fechei aquelas medições."
           },
           "lines": {
             "en": [
-              "Eight months settled it. %2$s is shifting east, about a boat's length a year, and now I can say so with a straight face.",
-              "The contradiction was the gauge. Eight months to find out that the instrument was lying and the water was not.",
-              "%2$s has an answer. It took twice as long as anybody wanted and it will be right in ten years, which was always the point."
+              "Eight months settled it. Things shifted east a boat's length a year with %2$s, and I've got the numbers cold.",
+              "Turns out the brass gauge was the liar, not the water. Eight months of soaked boots to prove a cheap pin was sticking.",
+              "Finally cracked %2$s. Took twice as long as anyone had patience for, but these numbers will still hold ten years out."
             ],
             "pt": [
-              "Oito meses resolveram. %2$s está se deslocando para leste, cerca de um comprimento de barco por ano, e agora eu posso dizer isso sem hesitar.",
-              "A contradição era o medidor. Oito meses para descobrir que o instrumento mentia e a água não.",
-              "%2$s tem uma resposta. Levou o dobro do que qualquer um queria e vai estar certa em dez anos, que era o objetivo desde sempre."
+              "Oito meses resolveram a história. O fluxo correu um barco para leste por ano com %2$s, e agora eu bato o martelo sem medo.",
+              "No fim, quem mentia era o medidor, não a água. Oito meses de bota encharcada pra descobrir que um pino barato estava travando.",
+              "Enfim decifrei %2$s. Levou o dobro do que todo mundo tinha paciência de esperar, mas esse cálculo ainda vai valer daqui a dez anos."
             ]
           },
           "replies": [
@@ -322,8 +323,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Did anybody listen?",
-                "pt": "Alguém escutou?"
+                "en": "Did anyone actually listen?",
+                "pt": "Alguém deu ouvidos?"
               },
               "phrases": [
                 "did anybody listen to the finding",
@@ -346,14 +347,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "The fishermen did, immediately, because they had known it in their hands for two years and wanted somebody to write it down.",
-                    "Two boats moved their moorings. That is the entire visible consequence of eight months of work, and it is enough.",
-                    "The headman said he would consider it. In this village that means yes in about four years, and four years is inside my ten."
+                    "The fishermen did, straight away. They'd felt that pull on their oars for two seasons and just wanted it on paper.",
+                    "Two skiffs shifted their moorings this morning. Eight months of cold mornings just to shift two ropes, and I'll take it.",
+                    "The headman said he'd look it over. Around here that means action in four years, which still beats the ten-year clock."
                   ],
                   "pt": [
-                    "Os pescadores, na hora, porque já sabiam disso nas mãos há dois anos e queriam alguém para anotar.",
-                    "Dois barcos mudaram de amarração. É a consequência visível inteira de oito meses de trabalho, e basta.",
-                    "O chefe disse que ia considerar. Nesta vila isso quer dizer sim em uns quatro anos, e quatro anos cabem dentro dos meus dez."
+                    "Os pescadores, na hora. Eles já sentiam esse puxão no remo havia dois anos e só queriam alguém botando no papel.",
+                    "Dois barcos mudaram a amarração hoje cedo. Oito meses de manhã gelada só pra mover duas cordas, e pra mim já basta.",
+                    "O chefe disse que vai analisar. Aqui isso significa agir daqui a quatro anos, e ainda sobra tempo dentro dos meus dez."
                   ]
                 }
               }
@@ -403,19 +404,19 @@
             "independence"
           ],
           "prompt": {
-            "en": "The instrument.",
-            "pt": "O instrumento."
+            "en": "Busted sounding gear.",
+            "pt": "Equipamento quebrado."
           },
           "lines": {
             "en": [
-              "There is %2$s and until it is fixed everything I write down is a story rather than a measurement.",
-              "%2$s. Nobody within four days can make the part, and I have been taking readings I know I will have to throw away.",
-              "%2$s means I am guessing carefully, which is a thing people cannot tell apart from knowing, and that frightens me more than the gap in the record."
+              "Got %2$s sitting on my bench, and till it's fixed, every number in this log is fiction.",
+              "%2$s, and nobody within four days' ride makes the replacement. Half my week's notes are headed straight for the stove.",
+              "Working with %2$s means guessing carefully, and folks can't tell a careful guess from real data. That bothers me more than the blank days."
             ],
             "pt": [
-              "Tem %2$s, e até consertar, tudo o que eu anoto é história e não medição.",
-              "%2$s. Ninguém a quatro dias daqui faz a peça, e eu venho anotando medições que sei que vou ter que jogar fora.",
-              "%2$s significa que eu chuto com cuidado, coisa que as pessoas não distinguem de saber, e isso me assusta mais que a lacuna no registro."
+              "Estou com %2$s aqui na bancada, e enquanto não consertar, tudo que eu anoto é chute.",
+              "Peguei %2$s e ninguém a quatro dias daqui faz a reposição. Metade das minhas anotações da semana vai direto pro fogo.",
+              "Trabalhar com %2$s é chutar com jeito, e o povo não distingue chute bem feito de medição real. Isso me assusta mais que os dias em branco."
             ]
           },
           "replies": [
@@ -430,8 +431,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring you glass for it.",
-                "pt": "Vou te trazer vidro para isso."
+                "en": "Let me bring you some glass.",
+                "pt": "Deixa que eu te trago vidro."
               },
               "phrases": [
                 "i can bring you glass",
@@ -463,14 +464,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then the record starts again on Thursday and the gap is nine days rather than a season.",
-                    "Bring it flat and thick if you have a choice. I can grind and I cannot make glass, and grinding is the part I actually enjoy.",
-                    "Yes. And I will write your name in the margin of the day it was repaired, which is how this book records everything that matters."
+                    "If you do, I'm back on the water by Thursday. Nine lost days hurts a lot less than a whole season.",
+                    "Grab a thick, flat pane if you spot one. I can grind the bevel myself, and my hands miss the wheel.",
+                    "Please do. I'll put your name right in the margin next to the fix, same as every good turn in this log."
                   ],
                   "pt": [
-                    "Então o registro recomeça na quinta e a lacuna é de nove dias em vez de uma estação.",
-                    "Traga plano e grosso, se puder escolher. Eu sei polir e não sei fazer vidro, e polir é a parte de que eu de fato gosto.",
-                    "Sim. E vou escrever seu nome na margem do dia do conserto, que é como este caderno registra tudo o que importa."
+                    "Se trouxer, na quinta já volto pra água. Nove dias perdidos doem bem menos que uma estação inteira.",
+                    "Pega uma peça grossa e plana se achar. Eu mesma faço o desbaste, e minhas mãos já sentem falta do rebolo.",
+                    "Traz sim. Vou botar seu nome bem na margem do dia do conserto, do jeito que este caderno guarda tudo que presta."
                   ]
                 }
               }
@@ -484,8 +485,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What does a gap in the record cost?",
-                "pt": "O que uma lacuna no registro custa?"
+                "en": "What does a missing week cost you?",
+                "pt": "O que uns dias em branco custam?"
               },
               "phrases": [
                 "what does a gap in the record cost",
@@ -494,7 +495,8 @@
               "requires_any": [
                 "gap",
                 "record",
-                "break"
+                "break",
+                "missing"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -508,14 +510,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "More than the days it covers. A record with a hole in it can be argued with, and once it can be argued with it stops being useful.",
-                    "Ten years from now somebody will want to know what happened this spring, and the honest answer will be a blank page with my name on it.",
-                    "It is not the missing numbers. It is that I will never again be certain the two halves of the record are the same measurement."
+                    "More than the missed days. Leave a hole in the book and any stubborn councilman gets an excuse to toss the whole thing out.",
+                    "Ten years from now somebody's going to ask about this spring, and all they'll find is a blank sheet with my name signed under it.",
+                    "It's not even the missing numbers. Once you swap a part mid-season, you're never quite sure both halves measure the same way."
                   ],
                   "pt": [
-                    "Mais do que os dias que cobre. Um registro com buraco pode ser contestado, e assim que pode ser contestado deixa de ser útil.",
-                    "Daqui a dez anos alguém vai querer saber o que aconteceu nesta primavera, e a resposta honesta vai ser uma página em branco com o meu nome.",
-                    "Não são os números que faltam. É que eu nunca mais vou ter certeza de que as duas metades do registro são a mesma medição."
+                    "Mais do que os dias perdidos. Deixa um buraco no livro e qualquer teimoso arruma desculpa pra jogar o resto fora.",
+                    "Daqui a dez anos alguém vai perguntar desta primavera, e tudo que vai achar é uma folha em branco com meu nome assinado.",
+                    "Nem são os números que faltam. Depois que você troca uma peça no meio da estação, nunca tem certeza se as duas metades medem igual."
                   ]
                 }
               }
@@ -532,19 +534,19 @@
             "morevillagers"
           ],
           "prompt": {
-            "en": "The instrument, mended.",
-            "pt": "O instrumento, consertado."
+            "en": "Got that gear fixed.",
+            "pt": "Consertei o equipamento."
           },
           "lines": {
             "en": [
-              "Ground and set and reading true. Nine days lost, and I have marked them as lost rather than filling them in from memory.",
-              "It works. I spent an evening checking it against the old readings and it agrees with itself, which is all anybody can ask of an instrument.",
-              "Mended, and I have made a spare part while I had the materials out, which is eleven years overdue."
+              "Patched up and reading dead true. Lost nine days, and I left them blank instead of fudging from memory.",
+              "Back in business. Stayed up till midnight testing it against last year's marks, and it holds steady.",
+              "All fixed, and I shaped a spare while the tools were still out. Should've done that ten years ago."
             ],
             "pt": [
-              "Polido, montado e medindo certo. Nove dias perdidos, e eu marquei como perdidos em vez de preencher de memória.",
-              "Funciona. Passei uma noite conferindo contra as medições antigas e ele concorda consigo mesmo, que é tudo o que se pode pedir de um instrumento.",
-              "Consertado, e fiz uma peça reserva enquanto tinha o material à mão, coisa atrasada em onze anos."
+              "Consertado e medindo certinho. Perdi nove dias, e deixei em branco em vez de inventar de cabeça.",
+              "De volta à ativa. Fiquei até meia-noite conferindo com as marcas do ano passado, e o bicho segurou firme.",
+              "Tudo consertado, e ainda fiz uma peça reserva enquanto a bancada estava montada. Devia ter feito isso há dez anos."
             ]
           },
           "replies": [
@@ -557,8 +559,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Marking the gap was right.",
-                "pt": "Marcar a lacuna estava certo."
+                "en": "Good call leaving those days blank.",
+                "pt": "Fez certo em deixar em branco."
               },
               "phrases": [
                 "marking the gap was right",
@@ -582,14 +584,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It was tempting to fill them. I could have done it plausibly in an hour and nobody alive would have caught it.",
-                    "Thank you. A blank page is a claim too — it claims I was honest about the day I was not measuring, and that is worth more than nine numbers.",
-                    "The next person to read this book will not know me. All they will have is whether the blanks are where the blanks should be."
+                    "Don't think I wasn't tempted to fake them. An hour with a pen and nobody alive would've spotted the difference.",
+                    "Glad you think so. A blank page still says something. It says I didn't lie when my gear broke, and that's worth more than nine rows of ink.",
+                    "Whoever reads this log next won't know my face. All they'll have to go on is whether I left the holes honest."
                   ],
                   "pt": [
-                    "Foi tentador preencher. Eu teria feito de forma plausível em uma hora e ninguém vivo teria percebido.",
-                    "Obrigada. Uma página em branco também é uma afirmação — afirma que eu fui honesta sobre o dia em que não medi, e isso vale mais que nove números.",
-                    "A próxima pessoa a ler este caderno não vai me conhecer. Tudo o que vai ter é se as lacunas estão onde deveriam estar."
+                    "Não pense que não deu vontade de preencher. Uma hora com a pena na mão e ninguém vivo ia notar a diferença.",
+                    "Bom saber que concorda. Página em branco também diz alguma coisa. Diz que eu não menti quando o aparelho quebrou, e isso vale mais que nove linhas de tinta.",
+                    "Quem pegar este caderno depois de mim nem vai saber quem eu fui. Só vai julgar se eu deixei os buracos honestos."
                   ]
                 }
               }
@@ -632,19 +634,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "The warning.",
-            "pt": "O aviso."
+            "en": "Ignored the warning.",
+            "pt": "Ignoraram meu aviso."
           },
           "lines": {
             "en": [
-              "I told %2$s about the spring channel in good time and nothing happened, and then a boat grounded.",
-              "%2$s heard me. That is the part I keep going over — it was not that I failed to speak. It is that speaking turned out to be the easy half.",
-              "Nobody was hurt. I have said that to myself about forty times and it is true and it is also not the point."
+              "I warned %2$s plenty early about the spring shoal. Nobody budged, and three days later a hull ate mud.",
+              "%2$s heard every word I said. That's what eats at me. Talking turned out to be the easy part.",
+              "Nobody got hurt, at least. I've told myself that forty times since morning, and it still doesn't fix the timber."
             ],
             "pt": [
-              "Avisei %2$s sobre o canal da primavera com antecedência e nada aconteceu, e aí um barco encalhou.",
-              "%2$s me ouviu. É essa a parte que eu fico remoendo — não é que eu tenha falhado em falar. É que falar acabou sendo a metade fácil.",
-              "Ninguém se machucou. Já disse isso a mim mesma umas quarenta vezes e é verdade e também não é o ponto."
+              "Avisei %2$s bem antes sobre o banco de areia da primavera. Ninguém mexeu um dedo, e três dias depois um casco atolou na lama.",
+              "Passei o aviso direto para %2$s, palavra por palavra. É isso que me rói. Falar acabou sendo a parte fácil.",
+              "Pelo menos ninguém se machucou. Já repeti isso umas quarenta vezes desde cedo, e mesmo assim não conserta o casco."
             ]
           },
           "replies": [
@@ -657,8 +659,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "What would you do differently?",
-                "pt": "O que você faria diferente?"
+                "en": "What would you do differently now?",
+                "pt": "O que você mudaria agora?"
               },
               "phrases": [
                 "what would you do differently",
@@ -680,14 +682,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Tell the boats first and the headman second. I did it the other way round because I thought that was the correct order, and correctness is not the same as effective.",
-                    "Draw it. I gave them a number and they needed a picture, and I have spent four months since learning to draw badly on purpose.",
-                    "Say it three times. A thing said once is a remark. I had been treating one clear statement as though it discharged the duty."
+                    "Walk down to the skippers first and leave the headman for later. Going by the book got me polite nods and a stuck keel.",
+                    "Sketch it out big. I handed them depth figures when they needed a chalk map, and I'm no artist.",
+                    "Repeat it till they're sick of my voice. Say something once around here and folks treat it like weather gossip."
                   ],
                   "pt": [
-                    "Avisar os barcos primeiro e o chefe depois. Fiz ao contrário porque achei que era a ordem correta, e correto não é o mesmo que eficaz.",
-                    "Desenhar. Dei um número e eles precisavam de uma figura, e passei quatro meses desde então aprendendo a desenhar mal de propósito.",
-                    "Dizer três vezes. Uma coisa dita uma vez é um comentário. Eu vinha tratando uma frase clara como se cumprisse o dever."
+                    "Falava com os barqueiros primeiro e deixava o chefe por último. Seguir a ordem certinha só me rendeu aceno educado e quilha presa.",
+                    "Desenhava bem grande. Entreguei tabela de profundidade quando eles precisavam de um rabisco no giz, e eu nem sei desenhar.",
+                    "Repetia até enjoarem da minha cara. Dizer uma coisa só uma vez aqui faz o povo tratar como conversa fiada."
                   ]
                 }
               }
@@ -701,8 +703,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "You gave the warning in good time.",
-                "pt": "Você deu o aviso em tempo."
+                "en": "You warned them in plenty of time.",
+                "pt": "Você avisou bem antes do tempo."
               },
               "phrases": [
                 "you gave the warning in good time",
@@ -711,7 +713,8 @@
               "requires_any": [
                 "warning",
                 "gave",
-                "given"
+                "given",
+                "warned"
               ],
               "disposition": {
                 "warmth": 3
@@ -724,14 +727,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "I did, and telling is not the job. The job is being understood, and I have decided that the difference is mine to close.",
-                    "Thank you. I will take half of that. The other half is that I know how this village listens and I spoke as if it listened differently.",
-                    "It is the comfortable version and I am wary of it, because a person who accepts it stops improving on the day they accept it."
+                    "Sure I did, and that's only half the job. Doesn't matter how right my notes are if nobody reads them right.",
+                    "I'll take half the comfort, thanks. Other half is on me, because I know how stubborn this dock is and still talked like a textbook.",
+                    "Easy excuse to lean on, that one. The day I start believing it wasn't my problem is the day I get lazy."
                   ],
                   "pt": [
-                    "Avisei, e avisar não é o trabalho. O trabalho é ser compreendida, e eu decidi que essa diferença é minha para fechar.",
-                    "Obrigada. Aceito metade disso. A outra metade é que eu sei como esta vila escuta e falei como se ela escutasse de outro jeito.",
-                    "É a versão confortável e eu desconfio dela, porque quem aceita para de melhorar no dia em que aceita."
+                    "Avisei sim, e isso é só metade do serviço. Não adianta nada meus dados estarem certos se ninguém entende.",
+                    "Aceito metade desse alívio, obrigada. A outra metade é culpa minha, porque eu sei como esse cais é teimoso e mesmo assim falei feito livro.",
+                    "Desculpa fácil de aceitar, essa aí. No dia em que eu me convencer de que fiz tudo certo, eu paro de aprender."
                   ]
                 }
               }
@@ -748,19 +751,19 @@
             "morevillagers"
           ],
           "prompt": {
-            "en": "The channel, since.",
-            "pt": "O canal, depois disso."
+            "en": "Channel's clear lately.",
+            "pt": "Sem encalhes ultimamente."
           },
           "lines": {
             "en": [
-              "I drew it. Badly, on a board, at the quay, and eleven people stood and looked at it and two of them argued with me.",
-              "The boats moved. It took a picture and three tellings, and the numbers had been correct for a year and a half.",
-              "Nobody has grounded since. That is the whole result and it is not the sort of thing anybody thanks you for, because it is an absence."
+              "Chalked up a crooked map right on the dock planks. Eleven folks stopped to stare, and two old salts argued with my lines.",
+              "Finally got the boats shifted. Took a sloppy sketch and nagging them three days straight, using numbers I'd had right for a year.",
+              "Not a single hull scraped bottom since. Nobody buys you a drink for a wreck that didn't happen, though."
             ],
             "pt": [
-              "Eu desenhei. Mal, numa tábua, no cais, e onze pessoas ficaram olhando e duas discutiram comigo.",
-              "Os barcos mudaram. Precisou de uma figura e três avisos, e os números estavam certos havia um ano e meio.",
-              "Ninguém encalhou desde então. É o resultado inteiro e não é o tipo de coisa pela qual alguém agradece, porque é uma ausência."
+              "Risquei um mapa torto direto numa tábua no cais. Onze pessoas pararam pra olhar, e dois velhos ainda bateram boca com o meu traço.",
+              "Finalmente mudaram os barcos de lugar. Precisou de um desenho feio e três dias de insistência, com números que já estavam certos fazia um ano.",
+              "Nenhum casco raspou no fundo desde então. Só que ninguém paga uma rodada por um acidente que não aconteceu."
             ]
           },
           "replies": [
@@ -773,8 +776,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "An absence is still your work.",
-                "pt": "Uma ausência ainda é trabalho seu."
+                "en": "No wrecks means your job's done right.",
+                "pt": "Nenhum encalhe já prova seu trabalho."
               },
               "phrases": [
                 "an absence is still your work",
@@ -783,7 +786,8 @@
               "requires_any": [
                 "absence",
                 "boats",
-                "result"
+                "result",
+                "right"
               ],
               "disposition": {
                 "warmth": 3,
@@ -798,14 +802,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It is the only kind of result this trade produces, and it is invisible by definition, and I have made peace with that twice.",
-                    "Thank you. I keep a private list of things that have not happened. It is the most satisfying and least shareable document I own.",
-                    "The board is still at the quay. Somebody has repainted the lines, which means somebody else has taken it on, and that is better than being thanked."
+                    "That's the whole trade, right there. Do it right and nothing happens, and I've made my peace with nobody clapping.",
+                    "Thanks. I keep a private tally of wrecks that never happened. Best page in my pack, even if it looks boring to everyone else.",
+                    "Board's still nailed up by the pilings. Someone touched up the paint last week, which beats a thank-you any day."
                   ],
                   "pt": [
-                    "É o único tipo de resultado que este ofício produz, é invisível por definição, e eu já fiz as pazes com isso duas vezes.",
-                    "Obrigada. Guardo uma lista particular de coisas que não aconteceram. É o documento mais satisfatório e menos compartilhável que eu tenho.",
-                    "A tábua continua no cais. Alguém repintou as linhas, o que quer dizer que outra pessoa assumiu aquilo, e isso é melhor do que ser agradecida."
+                    "É a graça estranha desse ofício. Se dá tudo certo, não acontece nada, e eu já aceitei que ninguém bate palma.",
+                    "Obrigada. Eu guardo escondida uma lista de encalhes que nunca aconteceram. É a melhor folha que eu tenho, mesmo parecendo sem graça pros outros.",
+                    "A tábua continua pregada lá no cais. Alguém retocou a tinta semana passada, e isso vale muito mais que um obrigada."
                   ]
                 }
               }
@@ -817,17 +821,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Anything else you needed?",
-      "pt": "Precisava de mais alguma coisa?"
+      "en": "Need anything else?",
+      "pt": "Precisa de mais algo?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of a reading at sea?",
-        "pt": "Qual é a parte mais difícil de medir no mar?"
+        "en": "What's toughest about measuring out there?",
+        "pt": "O que mais complica medir no mar?"
       },
       "requires_any": [
         "hardest",
-        "sea"
+        "sea",
+        "measuring"
       ],
       "phrases": [
         "what is the hardest part of a reading at sea",
@@ -835,8 +840,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the tide.",
-      "pt": "Vou deixar você com a maré."
+      "en": "I'll leave you to the tides.",
+      "pt": "Vou te deixar com a maré."
     }
   }
 }

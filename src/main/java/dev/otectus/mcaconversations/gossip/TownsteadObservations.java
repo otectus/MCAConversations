@@ -73,8 +73,22 @@ public final class TownsteadObservations {
         }
     }
 
+    /** Most remembered event origins; the oldest are forgotten first. */
+    static final int MAX_ORIGINS = 2048;
+
     private final Map<UUID, Resident> residents = new HashMap<>();
-    private final Map<Integer, Village> villages = new HashMap<>();
+    /**
+     * Keyed {@code dimension/id}: MCA allocates village ids per dimension, so a bare id would let the
+     * Nether's village 3 and the overworld's share buildings and spirit. Saves before 1.8.2 kept bare
+     * ids; those entries are not read back, and each village re-seeds silently on its next sweep.
+     */
+    private final Map<String, Village> villages = new HashMap<>();
+    /** Event origin keys already turned into news, to the game time they were recorded. */
+    private final Map<String, Long> origins = new java.util.LinkedHashMap<>();
+
+    static String villageKey(String dimension, int villageId) {
+        return (dimension == null ? "" : dimension) + "/" + villageId;
+    }
 
     public Resident resident(UUID uuid) {
         return residents.get(uuid);
@@ -91,21 +105,52 @@ public final class TownsteadObservations {
         residents.keySet().retainAll(keep);
     }
 
-    public Village village(int villageId) {
-        return villages.get(villageId);
+    public Village village(String dimension, int villageId) {
+        return villages.get(villageKey(dimension, villageId));
     }
 
-    public void putVillage(int villageId, Village village) {
-        if (villages.size() < MAX_VILLAGES || villages.containsKey(villageId)) {
-            villages.put(villageId, village);
+    public void putVillage(String dimension, int villageId, Village village) {
+        String key = villageKey(dimension, villageId);
+        if (villages.size() < MAX_VILLAGES || villages.containsKey(key)) {
+            villages.put(key, village);
         }
     }
 
-    /** Drops residents and villages not seen since {@code cutoff}; the next sight of them re-seeds quietly. */
+    /** A village whose dimension is not known: only for tests and callers without a level. */
+    public Village village(int villageId) {
+        return village("", villageId);
+    }
+
+    public void putVillage(int villageId, Village village) {
+        putVillage("", villageId, village);
+    }
+
+    /**
+     * Records that an event origin was turned into news. False when it already had been, so the same
+     * Townstead transition is never reported twice, a restart included.
+     */
+    public boolean recordOrigin(String origin, long observed) {
+        if (origin == null || origin.isEmpty() || origins.containsKey(origin)) {
+            return false;
+        }
+        if (origins.size() >= MAX_ORIGINS) {
+            String oldest = origins.keySet().iterator().next();
+            origins.remove(oldest);
+        }
+        origins.put(clip(origin), observed);
+        return true;
+    }
+
+    public boolean knowsOrigin(String origin) {
+        return origin != null && origins.containsKey(origin);
+    }
+
+    /** Drops residents, villages and origins not seen since {@code cutoff}; the next sight re-seeds quietly. */
     public boolean prune(long cutoff) {
         boolean r = residents.values().removeIf(resident -> resident.observed() < cutoff);
         boolean v = villages.values().removeIf(village -> village.observed() < cutoff);
-        return r || v;
+        boolean o = origins.values().removeIf(at -> at < cutoff);
+        return r || v || o;
     }
 
     public int residentCount() {
@@ -148,9 +193,12 @@ public final class TownsteadObservations {
             t.putString("primary", v.primary());
             t.putString("secondary", v.secondary());
             t.putLong("observed", v.observed());
-            villagesTag.put(Integer.toString(id), t);
+            villagesTag.put(id, t);
         });
-        tag.put("villages", villagesTag);
+        tag.put("villagesByDimension", villagesTag);
+        CompoundTag originsTag = new CompoundTag();
+        origins.forEach(originsTag::putLong);
+        tag.put("origins", originsTag);
         return tag;
     }
 
@@ -179,7 +227,8 @@ public final class TownsteadObservations {
                 // Corrupt key: skip the entry, never the load.
             }
         }
-        CompoundTag villagesTag = tag.getCompound("villages");
+        // Bare-id "villages" from before 1.8.2 are deliberately not read: their dimension is unknown.
+        CompoundTag villagesTag = tag.getCompound("villagesByDimension");
         for (String key : villagesTag.getAllKeys()) {
             try {
                 CompoundTag t = villagesTag.getCompound(key);
@@ -193,12 +242,21 @@ public final class TownsteadObservations {
                 for (String bid : m.getAllKeys()) {
                     missing.put(Integer.parseInt(bid), m.getInt(bid));
                 }
-                out.putVillage(Integer.parseInt(key), new Village(buildings, missing, t.getInt("spiritTier"),
+                int slash = key.lastIndexOf('/');
+                if (slash < 0) {
+                    continue;
+                }
+                out.putVillage(key.substring(0, slash), Integer.parseInt(key.substring(slash + 1)),
+                        new Village(buildings, missing, t.getInt("spiritTier"),
                         t.getString("classification"), t.getString("primary"), t.getString("secondary"),
                         t.getLong("observed")));
             } catch (IllegalArgumentException ignored) {
                 // Corrupt village id or building id: skip it.
             }
+        }
+        CompoundTag originsTag = tag.getCompound("origins");
+        for (String key : originsTag.getAllKeys()) {
+            out.recordOrigin(key, originsTag.getLong(key));
         }
         return out;
     }

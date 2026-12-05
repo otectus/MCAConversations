@@ -99,6 +99,29 @@ public final class HubLabels {
             "what is on your mind", "whats on your mind", "anything on your mind");
 
     /**
+     * 1.8.3: what a player may type to open the conversation a villager's attention signal advertises.
+     * The hub's own "what's on your mind" phrases, plus the attention entry's label, so typing back what
+     * the menu shows works exactly as pressing it.
+     */
+    private static final List<String> ATTENTION_PHRASES = List.of(
+            "what is on your mind", "whats on your mind", "anything on your mind", "something on your mind",
+            "something new");
+
+    /** True when {@code typed} asks for the villager's advertised signal. */
+    public static boolean asksForAttention(String typed) {
+        if (typed == null) {
+            return false;
+        }
+        String needle = normalize(typed);
+        for (String phrase : ATTENTION_PHRASES) {
+            if (needle.equals(normalize(phrase))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * The slot a typed line picks out of the ones currently offered, if any.
      *
      * <p>Deliberately an exact-ish match rather than a scored one: a hub entry is an offer the player

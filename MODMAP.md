@@ -22,38 +22,47 @@ Machine-generated map of this mod. Read this first when picking the project up.
 
 ```
 dev.otectus.mcaconversations                         4 files
+dev.otectus.mcaconversations.attention               11 files
 dev.otectus.mcaconversations.chat                    27 files
 dev.otectus.mcaconversations.chat.group              5 files
 dev.otectus.mcaconversations.check                   8 files
-dev.otectus.mcaconversations.client                  4 files
-dev.otectus.mcaconversations.client.dialogue         32 files
-dev.otectus.mcaconversations.client.dialogue.dev     3 files
-dev.otectus.mcaconversations.client.townstead        3 files
-dev.otectus.mcaconversations.command                 4 files
-dev.otectus.mcaconversations.compat                  48 files
+dev.otectus.mcaconversations.client                  5 files
+dev.otectus.mcaconversations.client.attention        4 files
+dev.otectus.mcaconversations.client.dialogue         34 files
+dev.otectus.mcaconversations.client.dialogue.dev     5 files
+dev.otectus.mcaconversations.client.emotecraft       1 file
+dev.otectus.mcaconversations.client.expression       6 files
+dev.otectus.mcaconversations.client.speech           2 files
+dev.otectus.mcaconversations.client.townstead        4 files
+dev.otectus.mcaconversations.command                 6 files
+dev.otectus.mcaconversations.compat                  67 files
 dev.otectus.mcaconversations.compat.capitals         3 files
 dev.otectus.mcaconversations.compat.crime            5 files
+dev.otectus.mcaconversations.compat.emotecraft       1 file
 dev.otectus.mcaconversations.compat.mca              4 files
+dev.otectus.mcaconversations.compat.mobcompat        1 file
 dev.otectus.mcaconversations.compat.quests           7 files
 dev.otectus.mcaconversations.compat.reputation       2 files
 dev.otectus.mcaconversations.compat.seasons          1 file
 dev.otectus.mcaconversations.compat.townstead        3 files
-dev.otectus.mcaconversations.context                 23 files
-dev.otectus.mcaconversations.conversation            75 files
+dev.otectus.mcaconversations.compat.townstead.v1     3 files
+dev.otectus.mcaconversations.context                 24 files
+dev.otectus.mcaconversations.conversation            86 files
 dev.otectus.mcaconversations.court                   5 files
-dev.otectus.mcaconversations.debug                   3 files
+dev.otectus.mcaconversations.debug                   4 files
 dev.otectus.mcaconversations.disposition             9 files
-dev.otectus.mcaconversations.event                   1 file
+dev.otectus.mcaconversations.event                   2 files
+dev.otectus.mcaconversations.expression              18 files
 dev.otectus.mcaconversations.gift                    5 files
-dev.otectus.mcaconversations.gossip                  14 files
+dev.otectus.mcaconversations.gossip                  15 files
 dev.otectus.mcaconversations.history                 36 files
 dev.otectus.mcaconversations.hub                     6 files
 dev.otectus.mcaconversations.identity                10 files
 dev.otectus.mcaconversations.interiority             2 files
 dev.otectus.mcaconversations.locale                  3 files
-dev.otectus.mcaconversations.mixin                   7 files
-dev.otectus.mcaconversations.mixin.client            7 files
-dev.otectus.mcaconversations.network                 13 files
+dev.otectus.mcaconversations.mixin                   8 files
+dev.otectus.mcaconversations.mixin.client            10 files
+dev.otectus.mcaconversations.network                 22 files
 dev.otectus.mcaconversations.personality             3 files
 dev.otectus.mcaconversations.profession              4 files
 dev.otectus.mcaconversations.progress                13 files
@@ -61,7 +70,7 @@ dev.otectus.mcaconversations.scene                   21 files
 dev.otectus.mcaconversations.season                  4 files
 dev.otectus.mcaconversations.state                   5 files
 dev.otectus.mcaconversations.template                8 files
-dev.otectus.mcaconversations.util                    1 file
+dev.otectus.mcaconversations.util                    2 files
 dev.otectus.mcaconversations.village                 10 files
 dev.otectus.mcaconversations.world                   1 file
 ```
@@ -94,31 +103,71 @@ Run `check_mod.py` for a full consistency check (missing models, lang keys, text
 
 <!-- MODMAP:AUTO:END — everything below is hand-maintained and preserved -->
 
+
+
 ## Current focus
 
-1.8.1 (unreleased) on `feature/social-1.8.0`, pushed to `main` and `neoforge/1.21.1`: so far only the
-version bump; the dialogue-style reversibility fix is planned for it. Next: the in-game campaign
-(`docs/ROADMAP.md` §2).
+1.8.6 (released; **protocol 6**, mirrored to NeoForge 1.21.1 via `tools/parity/parity-1.8.6-adaptations.json`):
+hardened multiplayer/modpack compatibility (multi-dimension village isolation, 14-day death-prune
+revival grace for `MCACorpses`/Staff of Life, `LocalizedChat`/`HIGH` raw chat capture, full
+`MobCompatPersons` hostile exclusions, `#runecraft:coins` / Numismatic Overhaul commitment equivalence,
+9 missing starter intents + `capitals.*` global chat reachability, topic localization, animation timing &
+Townstead overhead bubble alignment, and `attentionBubbles = false` packet suppression).
+
+## History Summary (1.8.0 – 1.8.6)
+
+**Delivery receipts are the commit boundary.** `conversation/DeliveryReceipts` is emitted when a line is
+actually delivered (GUI from `McaCompat.sayInDialogue` and `UtteranceStamp.restampQuestion`, chat from
+`ChatDelivery.deliver`) and carries the `LineContext` frozen when the line was scheduled. It feeds, in
+order, the line's `DeliveryIntent` (initiative commits, greeting and farewell), `expression/ExpressionDirector`
+(which joins it with the settled reply through `DeliveryJoin`) and `attention/AttentionService` (novelty
+consumption). **Expressions** are server-decided (`expression/`: catalog, selector, cooldowns, one owner
+per gesture: `NATIVE`, `TOWNSTEAD_LEGACY` or `NONE`) and client-drawn (`client/expression/`: `ClipCodec`
+is the only class that touches the relocated anim-core, `McaPoseAdapter` poses and restores the shared
+model, `TownsteadPoseRoute` runs it from inside Townstead's animation bridge). **Attention** is per-player
+(`attention/`: providers, `NoveltyLedgerSavedData`, the read-only `ConversationAvailabilityProbe`,
+selector, service) and drawn by `client/attention/`, which also draws the optional spoken-line bubble
+(`SpokenLines`, fed from `client/speech/ChatModeSpeech`'s tagged chat lines; no packet). A player's own
+emote reaches `expression/PlayerEmoteResponses` from `compat/emotecraft/EmotecraftEmoteObserver`, a
+name-only `Proxy` listener on Emotecraft's server `EMOTE_PLAY` event, as the `player_emote_observed`
+trigger. Packets 9–14 in `network/`.
+
+1.8.2 (Townstead 0.8.0 public API v1 integration) and 1.8.3 (gestures & attention bubbles) are released; see `CHANGELOG.md` for full version notes.
+
+1.8.1 (pushed to `main` and `neoforge/1.21.1`) introduced its version bump; the dialogue-style reversibility fix landed alongside it.
+
+**Two Townstead adapters, one per runtime:** `TownsteadCompat` picks `compat/townstead/v1/ApiV1TownsteadBridge`
+when Townstead's `api.v1` entry point is present and `compat/townstead/ReflectiveTownsteadBridge` (0.7.x
+facade) otherwise; a v1 entry point that fails to bind is a degraded v1 bridge, never a fall-back. Both are
+reached by dotted name only. `compat/Townstead` keeps three caches (entity state, one-tick viewer facts,
+village state by dimension and id), all stamped with `ServerEpoch` and a content/settings generation, and
+owns the event subscription per world (`serverStarted`/`serverStopped`, drained a bounded number per tick).
 
 1.8.0 was released on 2026-10-17 as pushed (Forge `fdbff9c`, NeoForge `cbe13fd`): the social-behaviour
 work (relationship bands from contact days, family roles and ruptures; stranger-safe greetings, farewells
 and surfaces; `SocialContract` scene metadata) and the full Townstead integration (conditions, check fit,
 context, templates, calendar, outcomes and reactions, chat policy, gifts, gossip, *Life here*, emotion
 sidecar, diagnostics). The 2026-09-30 audit (`AUDIT.md`) fixed seven findings in it and left three open
-(the first-load refusal policy F3, quest topic names F9, the MCA: Crime declaration F10). The fixes are
-mirrored to the NeoForge port and release parity verifies from both copies (`AUDIT.md` §11).
+the fixed seven-finding/three-open audit items (first-load policy, quest topic localization `mcaconversations.topic.*`, `mcacrime` dep) are now resolved in 1.8.6.
 
-The player-feedback remediation (2026-10-17, `docs/MCAConversations-Feedback-Remediation-Implementation-Plan.md`)
+The player-feedback remediation (2026-10-17)
 is folded into 1.8.0: utterance identity and offer correlation (network protocol 5), MCA speech
 following the delivered line, the family topics split by perspective, and the maintenance phase table.
-Its in-game gates (plan §5) have not been run; `docs/ROADMAP.md` §2 lists them.
 
-## Roadmap
+## Guides & Parity
 
-Open work, runtime checks not yet performed, and what was run per release live in
-[`docs/ROADMAP.md`](docs/ROADMAP.md). Release parity manifests live in `tools/parity/`.
+Player and pack-maker documentation lives in [`docs/README.md`](docs/README.md). Release parity manifests live in `tools/parity/`.
 
 ## Decisions
+
+**anim-core is embedded, relocated, client-only:** `libs/vendor/anim-core-0.4.0.jar` is pinned in
+`gradle/vendored-libs.properties`, checked by `verifyVendoredLibs`, rewritten from `dev.kosmx.playerAnim`
+to `dev.otectus.mcaconversations.lib.animcore` by `relocateAnimCore` (ASM `ClassRemapper`, sorted entries,
+fixed timestamps) and merged into the jar, whose `doLast` fails the build on any unrelocated or Gson
+class. Only `client/expression/ClipCodec` names it, and `PresentationIsolationTest` holds that in the
+bytecode, along with no client type in the server-loaded `expression`, `attention` and `network`
+packages. The three new content sections are cosmetic
+(`ContentSection.cosmetic()`): a malformed entry is skipped, never a refused reload.
 
 **Capitals binding:** MCA Capitals is bound reflectively via `compat/capitals/CapitalsBinding.java`, with no direct imports of its classes. The capital name is the MCA village's name; the event source is chronicle diffs and court snapshots polled together in `court/CourtNewsPoller.java`. The probe jar location is supplied as a command-line property `-PcapitalsJar=<path>` (read via `project.hasProperty` in `build.gradle` ~:262 by the `capitalsProbeTest` task); no probe-version list is stored in `gradle.properties` (binding versions are hard-coded in the binding itself, as they are with MCA).
 
@@ -204,16 +253,8 @@ generator reference to those files, only test fixtures that use the ids).
 
 - Capitals chronicle text quoted in gossip renders in the server's locale, not the player's.
 - `event_observed` commitment resolver is reserved and never resolves (no generic observer).
-- `GroupDirector` builds a new group session per interjection, so the three-speaker cap cannot hold
-  across an exchange (group chat is off by default).
-- A refused first content load leaves the mod with no dialogue at all. A single malformed entry in
-  *any* pack refuses the whole attempt, and at server start there is no earlier bundle to retain, so
-  all ~1,057 owned questions are removed from MCA until the pack is fixed or removed and `/reload` is
-  run (observed on real 7.6.20 and 7.7.1-beta.2 servers). One ERROR line now says so and names the
-  pack; changing the policy is an open decision (`AUDIT.md`, open question 1).
-- MCA: Quests quest cards show a raw topic id: `mcaconversations.topic.<id>` names no lang key, so
-  `translatableWithFallback` prints e.g. `ask_parent`.
-- No conversation has been played in a production client; startup, `/reload`, villager spawn/death and
-  the broken-pack path have been observed on dedicated servers only (`AUDIT.md`, verification).
+- A refused first content load at server start leaves the mod with no dialogue until the broken pack is
+  fixed or removed and `/reload` is run (`ContentReloadCoordinator` retains the last valid bundle on
+  subsequent reloads).
 - The Portuguese family lines added in 1.8.0 (`checkin_child`, `their_children`, `ask_parent.close`)
-  were written without a native speaker and need a native reading before release.
+  were written without a native speaker and could benefit from native review.

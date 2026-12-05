@@ -10,14 +10,14 @@
   "return_question": "conversations.us",
   "leave_lines": {
     "en": [
-      "It is probably nothing.",
-      "Right. It will keep until morning.",
-      "Enough of that."
+      "Forget I brought it up. I've got things to do.",
+      "Anyway, standing around thinking about it won't fix it.",
+      "Leave it for now. Might look different tomorrow."
     ],
     "pt": [
-      "Provavelmente não é nada.",
-      "Certo. Isso espera até de manhã.",
-      "Chega disso."
+      "Esquece o que eu falei. Tenho coisa pra fazer.",
+      "Enfim, ficar parado pensando nisso não resolve.",
+      "Deixa pra lá por enquanto. Amanhã pode parecer outra coisa."
     ]
   },
   "ages": [
@@ -25,17 +25,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Thanks for saying.",
-    "pt": "Obrigado por dizer."
+    "en": "Thanks for telling me.",
+    "pt": "Valeu por me contar."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else on your mind?",
-      "pt": "Mais alguma coisa te preocupando?"
+      "en": "Still something bothering you?",
+      "pt": "Tem mais algo incomodando?"
     },
     "leave": {
-      "en": "We'll leave it there.",
-      "pt": "Vamos deixar assim."
+      "en": "Let's leave it there.",
+      "pt": "Vamos parar por aqui."
     }
   },
   "scenes": [
@@ -77,19 +77,19 @@
       "cooldown_days": 2,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "What's on your mind?",
-        "pt": "O que está te preocupando?"
+        "en": "What's weighing on you?",
+        "pt": "O que está pesando?"
       },
       "lines": {
         "en": [
-          "I worry about taking on more than I can reasonably finish.",
-          "The thought of too many obligations and too little time bothers me.",
-          "I'd rather be honest about my limits than promise more than I can finish."
+          "I keep saying yes to favors when my own hands are already full.",
+          "Half the village thinks I've got spare hours, and I'm bad at telling them no.",
+          "My list keeps growing faster than the daylight does."
         ],
         "pt": [
-          "Me preocupa assumir mais coisas do que consigo terminar.",
-          "A ideia de obrigações demais e tempo de menos me incomoda.",
-          "Prefiro ter honestidade sobre meus limites a prometer mais do que consigo terminar."
+          "Fico aceitando favor dos outros sendo que nem dei conta das minhas coisas.",
+          "Meia vila acha que eu tenho hora sobrando, e eu não sei dizer não.",
+          "Minha lista só cresce e o dia não rende."
         ]
       },
       "replies": [
@@ -102,8 +102,8 @@
           "tone": "plain",
           "outcome": "accepted",
           "label": {
-            "en": "What would make the workload manageable?",
-            "pt": "O que tornaria as tarefas mais viáveis?"
+            "en": "What would actually help you catch up?",
+            "pt": "O que ajudaria a dar conta disso?"
           },
           "phrases": [
             "what would make the workload manageable"
@@ -111,7 +111,8 @@
           "requires_any": [
             "make",
             "workload",
-            "manageable"
+            "manageable",
+            "actually"
           ],
           "disposition": {
             "trust": 3,
@@ -131,14 +132,14 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "A clear order, I think. And admitting which things can wait.",
-                "Saying what I can actually do before agreeing to everything.",
-                "Fewer assumptions about how much fits in a day. A day has its limits too."
+                "Honestly, picking two things to finish today and letting the rest wait.",
+                "Just telling folks Tuesday instead of promising tonight. Saves everyone the headache.",
+                "Sitting down for five minutes and crossing off what doesn't really matter."
               ],
               "pt": [
-                "Uma ordem clara, eu acho. E admitir o que pode esperar.",
-                "Dizer o que realmente consigo fazer antes de concordar com tudo.",
-                "Menos suposições sobre o que cabe num dia. Um dia também tem seus limites."
+                "Sinceramente, escolher duas coisas pra hoje e deixar o resto pra depois.",
+                "Só avisar que fica pra terça em vez de prometer pra hoje à noite. Poupa dor de cabeça.",
+                "Parar cinco minutos e riscar da lista o que nem faz diferença."
               ]
             },
             "epistemic": "inferred"
@@ -153,8 +154,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What's the worst case?",
-            "pt": "Qual é o pior caso?"
+            "en": "What's the worst that happens?",
+            "pt": "O que de pior pode acontecer?"
           },
           "phrases": [
             "what is the worst case",
@@ -174,14 +175,14 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "Letting someone down because I said yes too quickly. I'd rather be clear at the start.",
-                "Working myself into a muddle and still leaving things unfinished. That's what I'd want to avoid.",
-                "Agreeing too quickly, then discovering someone was relying on more than I could do."
+                "Someone waits an extra day and gets sore at me. Not the end of the world, just ugly.",
+                "I rush through half of it, botch the job, and have to redo it tomorrow anyway.",
+                "People stop counting on my word. That takes longer to fix than a missed chore."
               ],
               "pt": [
-                "Decepcionar alguém porque aceitei depressa demais. Prefiro deixar claro desde o começo.",
-                "Me enrolar de tanto trabalhar e ainda deixar coisas sem terminar. É isso que quero evitar.",
-                "Aceitar depressa demais e depois descobrir que alguém contava com mais do que eu podia fazer."
+                "Alguém espera um dia a mais e fica emburrado comigo. Não é o fim do mundo, mas é chato.",
+                "Faço tudo às pressas, sai malfeito e amanhã tenho que refazer do mesmo jeito.",
+                "O pessoal para de confiar na minha palavra. Isso dá mais trabalho pra consertar do que tarefa atrasada."
               ]
             },
             "epistemic": "inferred",
@@ -245,19 +246,19 @@
       "cooldown_days": 6,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "The one you don't say in daylight.",
-        "pt": "A que você não diz de dia."
+        "en": "What keeps you up?",
+        "pt": "O que tira o sono?"
       },
       "lines": {
         "en": [
-          "At this hour, it's easy to turn a possibility into a certainty in my head.",
-          "Night isn't always the best time to decide how bad a worry really is.",
-          "At night, a worry can sound more certain than the facts behind it."
+          "Everything looks twice as crooked once the lamps go out.",
+          "During the day you stay busy. Then it gets quiet and your head starts inventing trouble.",
+          "Funny how a small doubt feels like a guaranteed disaster around midnight."
         ],
         "pt": [
-          "A esta hora, é fácil transformar uma possibilidade numa certeza na minha cabeça.",
-          "A noite nem sempre é a melhor hora para decidir o tamanho real de uma preocupação.",
-          "À noite, uma preocupação pode parecer mais certa que os fatos por trás dela."
+          "Tudo parece bem pior depois que as lamparinas se apagam.",
+          "De dia a gente se distrai. Aí bate o silêncio e a cabeça começa a inventar problema.",
+          "Engraçado como uma dúvida besta vira desastre certo perto da meia-noite."
         ]
       },
       "replies": [
@@ -270,15 +271,16 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "We can keep the conversation quiet.",
-            "pt": "Podemos conversar com calma."
+            "en": "I can sit with you a while.",
+            "pt": "Posso ficar aqui com você um pouco."
           },
           "phrases": [
             "we can keep the conversation quiet"
           ],
           "requires_any": [
             "keep",
-            "conversation"
+            "conversation",
+            "while"
           ],
           "disposition": {
             "trust": 4,
@@ -298,14 +300,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "I'd like that. No need to settle every question before we part.",
-                "Thank you. A little ordinary company suits me.",
-                "That would suit me. We don't need to solve everything before parting."
+                "Yeah, alright. Just having someone else awake helps a bit.",
+                "Thanks. Mostly I just needed out of my own head for five minutes.",
+                "Appreciate that. We don't even have to talk about it."
               ],
               "pt": [
-                "Eu gostaria. Não precisamos resolver cada questão antes de nos despedir.",
-                "Valeu. Um pouco de companhia simples me faz bem.",
-                "Isso me cairia bem. Não precisamos resolver tudo antes de nos despedir."
+                "É, pode ser. Só de ter mais alguém acordado já dá uma aliviada.",
+                "Valeu. Eu só precisava sair da própria cabeça por cinco minutos.",
+                "Agradeço. A gente nem precisa ficar falando disso."
               ]
             },
             "epistemic": "inferred",
@@ -321,8 +323,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Would a fresh look in daylight help?",
-            "pt": "Olhar de novo à luz do dia ajudaria?"
+            "en": "Think sleeping on it will change how it looks?",
+            "pt": "Acha que dormir ajuda a ver de outro jeito?"
           },
           "phrases": [
             "would a fresh look in daylight help"
@@ -331,7 +333,8 @@
             "fresh",
             "look",
             "daylight",
-            "help"
+            "help",
+            "sleeping"
           ],
           "disposition": {
             "familiarity": 3,
@@ -345,14 +348,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "I think it might. At least I'd have a better chance of separating facts from guesses.",
-                "Probably. Rest first, then work out whether there's actually something to do.",
-                "I'd like to try that. A rested look might make the real question clearer."
+                "Maybe. Half the time morning shows you there wasn't much to panic over, and the other half it's still there.",
+                "Hard to say. At least after some sleep I won't be arguing with shadows.",
+                "Probably won't make it vanish, no. Might keep me from making a dumb call tonight, though."
               ],
               "pt": [
-                "Acho que sim. Pelo menos teria mais chance de separar os fatos dos palpites.",
-                "Provavelmente. Primeiro descansar, depois ver se realmente há algo a fazer.",
-                "Quero tentar. Olhar depois de descansar pode deixar a questão real mais clara."
+                "Talvez. Metade das vezes o dia mostra que era exagero, na outra metade o problema continua lá.",
+                "Difícil saber. Pelo menos depois de dormir eu paro de brigar com sombra.",
+                "Sumir não vai, não. Mas pelo menos evita que eu faça besteira hoje à noite."
               ]
             },
             "epistemic": "inferred",

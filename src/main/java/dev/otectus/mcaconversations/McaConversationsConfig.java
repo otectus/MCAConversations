@@ -500,6 +500,12 @@ public final class McaConversationsConfig {
         public final ForgeConfigSpec.BooleanValue townsteadGiftNeedObservationEnabled;
         public final ForgeConfigSpec.BooleanValue townsteadGossipEnabled;
         public final ForgeConfigSpec.BooleanValue townsteadCustomPersonalityProfilesEnabled;
+        public final ForgeConfigSpec.BooleanValue townsteadWorkTopicsEnabled;
+        public final ForgeConfigSpec.BooleanValue townsteadHangoutContextEnabled;
+        public final ForgeConfigSpec.BooleanValue townsteadCultureTopicsEnabled;
+        public final ForgeConfigSpec.BooleanValue townsteadThermalDialogueEnabled;
+        public final ForgeConfigSpec.BooleanValue townsteadChronicleImportsEnabled;
+        public final ForgeConfigSpec.BooleanValue townsteadChroniclePublicationsEnabled;
         public final ForgeConfigSpec.EnumValue<CalendarSource> calendarSource;
         public final ForgeConfigSpec.BooleanValue useLegacyHolidayFallbackWithTownstead;
         public final ForgeConfigSpec.IntValue townsteadMaxCheckFit;
@@ -533,6 +539,27 @@ public final class McaConversationsConfig {
         public final ForgeConfigSpec.IntValue groupMaxSpeakers;
 
         public final ForgeConfigSpec.BooleanValue debugLogging;
+        // [expressions] (1.8.3)
+        public final ForgeConfigSpec.BooleanValue expressionsEnabled;
+        public final ForgeConfigSpec.EnumValue<dev.otectus.mcaconversations.expression.ExpressionPolicy.Backend> expressionBackend;
+        public final ForgeConfigSpec.EnumValue<dev.otectus.mcaconversations.expression.ExpressionPolicy.OutcomeExpressions> outcomeExpressions;
+        public final ForgeConfigSpec.EnumValue<dev.otectus.mcaconversations.expression.ExpressionPolicy.Intensity> expressionIntensity;
+        public final ForgeConfigSpec.BooleanValue ambientExpressions;
+        public final ForgeConfigSpec.IntValue directedExpressionCooldownTicks;
+        public final ForgeConfigSpec.IntValue ambientExpressionCooldownTicks;
+        public final ForgeConfigSpec.IntValue invitationCooldownTicks;
+        public final ForgeConfigSpec.IntValue ambientExpressionBudget;
+        public final ForgeConfigSpec.BooleanValue playerEmoteResponses;
+        public final ForgeConfigSpec.IntValue playerEmoteRadius;
+        public final ForgeConfigSpec.IntValue playerEmoteCooldownTicks;
+        public final ForgeConfigSpec.BooleanValue expressionDebug;
+        // [attention] (1.8.3)
+        public final ForgeConfigSpec.BooleanValue attentionEnabled;
+        public final ForgeConfigSpec.IntValue attentionInterestDistance;
+        public final ForgeConfigSpec.IntValue attentionSnoozeTicks;
+        public final ForgeConfigSpec.BooleanValue attentionReminders;
+        public final ForgeConfigSpec.BooleanValue attentionInvitations;
+        public final ForgeConfigSpec.BooleanValue attentionDebug;
 
         Common(ForgeConfigSpec.Builder b) {
             b.push("features");
@@ -720,9 +747,9 @@ public final class McaConversationsConfig {
                     "Append a subtle '(+2 heart)'-style suffix to lines for players who want heart-change feedback.")
                     .define("chatModeShowHeartChanges", true);
             chatModeMessageFormat = b.comment(
-                    "Chat line template: %1$s = villager name (colored), %2$s = the line. Roleplay servers may",
-                    "prefer e.g. \"%1$s: %2$s\".")
-                    .define("chatModeMessageFormat", "<%1$s> %2$s");
+                    "Chat line template: %1$s = villager name, %2$s = the line. Defaults to MCA's",
+                    "\"%1$s: %2$s\" style; vanilla player-chat servers may prefer e.g. \"<%1$s> %2$s\".")
+                    .define("chatModeMessageFormat", "%1$s: %2$s");
             chatModeMuteTicks = b.comment(
                     "Duration (game ticks) of a 'stop talking' mute per villager->player pairing (6000 = 5 min).")
                     .defineInRange("chatModeMuteTicks", 6000, 200, 72000);
@@ -800,6 +827,36 @@ public final class McaConversationsConfig {
                     "back to the MCA personality it is based on. Off, custom personalities always use their",
                     "MCA base profile.")
                     .define("customPersonalityProfilesEnabled", true);
+            townsteadWorkTopicsEnabled = b.comment(
+                    "Townstead 0.8.0+: let a villager talk about the worksite they run and its production",
+                    "orders (what they are making, whether it is paused). Read-only; only what Townstead's",
+                    "public API establishes is said. Also needs Townstead's careers and work systems on.")
+                    .define("workTopicsEnabled", true);
+            townsteadHangoutContextEnabled = b.comment(
+                    "Townstead 0.8.0+: let a villager's hangout visit (on the way, there, interrupted) shape",
+                    "what they say. Never moves, seats or releases the villager. Also needs Townstead's",
+                    "hangouts system on.")
+                    .define("hangoutContextEnabled", true);
+            townsteadCultureTopicsEnabled = b.comment(
+                    "Townstead 0.8.0+: let the settlement's Townstead culture inform village-culture talk.",
+                    "Speaks of the settlement, never of a villager's own upbringing. Also needs Townstead's",
+                    "cultures system on.")
+                    .define("cultureTopicsEnabled", true);
+            townsteadThermalDialogueEnabled = b.comment(
+                    "Townstead 0.8.0+: cold and heat check-ins from a villager's published body-temperature",
+                    "band. Never claims a coat, fire, drink or building will help. Only for villagers whose",
+                    "temperature Townstead simulates.")
+                    .define("thermalDialogueEnabled", true);
+            townsteadChronicleImportsEnabled = b.comment(
+                    "Townstead 0.8.0+: let a villager's known Chronicles stories (belief, not truth) colour",
+                    "what they say they have heard. Wording only; never satisfies a condition that decides",
+                    "rewards, quests or crime. Also needs Townstead's chronicles system on.")
+                    .define("chronicleImportsEnabled", true);
+            townsteadChroniclePublicationsEnabled = b.comment(
+                    "Townstead 0.8.0+: record a committed Conversations milestone (a kept promise, a",
+                    "reconciliation) as a Chronicle moment, at most once each. Also needs Townstead's",
+                    "chronicles system on.")
+                    .define("chroniclePublicationsEnabled", true);
             calendarSource = b.comment(
                     "Which mod decides the narrative date and season.",
                     "AUTO           - Townstead when healthy, then Serene Seasons, then the built-in calendar.",
@@ -935,6 +992,95 @@ public final class McaConversationsConfig {
                     .define("enabled", false);
             groupMaxSpeakers = b.comment("Hard cap on speakers in one group scene, including the lead villager.")
                     .defineInRange("maxSpeakers", 3, 2, 3);
+            b.pop();
+
+            b.push("expressions");
+            expressionsEnabled = b.comment(
+                    "Villager gestures (1.8.3): short, meaning-bound animations played when a reply, greeting or",
+                    "farewell is actually delivered. Cosmetic only: a gesture never changes hearts, quests, needs",
+                    "or schedules. False sends no expression events at all; dialogue is unaffected.")
+                    .define("enabled", true);
+            expressionBackend = b.comment(
+                    "Who plays the gestures this mod derives.",
+                    "NATIVE           - Conversations' own playback (bundled clips, no Emotecraft needed). Townstead's",
+                    "                   own poses keep priority, and an explicit conversations_townstead_react in a",
+                    "                   datapack is still delegated to Townstead when the moment is public. The default.",
+                    "TOWNSTEAD_LEGACY - the pre-1.8.3 behaviour: derived reactions go to Townstead (public moments",
+                    "                   only, and never 'hurt'; private ones play nothing) and nothing plays natively.",
+                    "NONE             - no gestures from either.")
+                    .defineEnum("backend", dev.otectus.mcaconversations.expression.ExpressionPolicy.Backend.NATIVE);
+            outcomeExpressions = b.comment(
+                    "Whether reply, greeting and farewell gestures play.",
+                    "FOLLOW_LEGACY_SWITCH - play them only while [townstead] reactionsEnabled is true (its default),",
+                    "                       so a server that switched the old reactions off is not silently",
+                    "                       switched back on under a new name. Set ON to choose the new gestures",
+                    "                       deliberately with the old switch off.",
+                    "ON / OFF             - decide here, regardless of the old switch.")
+                    .defineEnum("outcomeExpressions",
+                            dev.otectus.mcaconversations.expression.ExpressionPolicy.OutcomeExpressions.FOLLOW_LEGACY_SWITCH);
+            expressionIntensity = b.comment(
+                    "RESTRAINED keeps every gesture to the short curated variant. EXPRESSIVE lets the shipped rules",
+                    "pick a larger variant for warm, outgoing personalities; reserved personalities stay restrained.")
+                    .defineEnum("intensity", dev.otectus.mcaconversations.expression.ExpressionPolicy.Intensity.RESTRAINED);
+            ambientExpressions = b.comment(
+                    "Greetings, farewells, gift gratitude and attention invitations may gesture. They share the",
+                    "per-player ambient budget below, so a walk through a village is not a parade.")
+                    .define("ambientExpressions", true);
+            directedExpressionCooldownTicks = b.comment(
+                    "Minimum ticks between two reply gestures from one villager.")
+                    .defineInRange("directedCooldownTicks", 40, 0, 1200);
+            ambientExpressionCooldownTicks = b.comment(
+                    "Minimum ticks between two ambient gestures from one villager.")
+                    .defineInRange("ambientCooldownTicks", 120, 0, 6000);
+            invitationCooldownTicks = b.comment(
+                    "Minimum ticks between two invitation gestures from one villager toward the same player.")
+                    .defineInRange("invitationCooldownTicks", 600, 200, 24000);
+            ambientExpressionBudget = b.comment(
+                    "Ambient gestures any one player may be shown per minute (1200 ticks), across all villagers.")
+                    .defineInRange("ambientBudgetPerMinute", 6, 0, 60);
+            playerEmoteResponses = b.comment(
+                    "Let one idle villager who knows a player answer an Emotecraft emote that player plays nearby:",
+                    "a wave with a nod or a wave back, a clap with a clap. Off by default. Needs Emotecraft on the",
+                    "server, which reports each emote from the player's own connection; only emotes a",
+                    "conversation_expressions rule names by UUID are answered, never one recognised by its name.",
+                    "The answer is an ambient gesture (the cooldown and budget above). Cosmetic only: it never",
+                    "changes hearts, quests or reputation.")
+                    .define("playerEmoteResponses", false);
+            playerEmoteRadius = b.comment(
+                    "Blocks within which a villager may answer a player's emote; the villager must also see them.")
+                    .defineInRange("playerEmoteRadius", 8, 2, 16);
+            playerEmoteCooldownTicks = b.comment(
+                    "Minimum ticks between two of one player's emotes that villagers consider at all.")
+                    .defineInRange("playerEmoteCooldownTicks", 100, 20, 1200);
+            expressionDebug = b.comment("Log each started gesture (villager uuid, profile, trigger). Off by default.")
+                    .define("debug", false);
+            b.pop();
+
+            b.push("attention");
+            attentionEnabled = b.comment(
+                    "Attention signals (1.8.3): a small icon bubble over a villager who has something new and",
+                    "currently reachable to talk about with this player - a continued thread, a promise come due,",
+                    "a new stage of a conversation, a need. Evaluated per player; nothing is sent to a player who",
+                    "is not eligible. False computes and sends nothing.")
+                    .define("enabled", true);
+            attentionInterestDistance = b.comment(
+                    "Blocks around each player within which villagers are considered. Never changes interaction",
+                    "reach; clients may draw over a shorter distance.")
+                    .defineInRange("interestDistance", 16, 4, 48);
+            attentionSnoozeTicks = b.comment(
+                    "Default length of 'Remind me later', in game ticks (6000 = five minutes at 20 TPS). A rule",
+                    "may set its own. Snoozing keeps the signal new; it only hides it.")
+                    .defineInRange("snoozeTicks", 6000, 200, 72000);
+            attentionReminders = b.comment(
+                    "After a matter's current line was heard, keep a quiet, non-pulsing reminder bubble while it is",
+                    "unresolved. Off by default: heard matters stay reachable from the conversation menu instead.")
+                    .define("unresolvedReminders", false);
+            attentionInvitations = b.comment(
+                    "Let a villager with an eligible signal make one modest 'over here' gesture toward a nearby",
+                    "player who is looking their way, at most once per invitation cooldown. Shares the ambient budget.")
+                    .define("invitations", true);
+            attentionDebug = b.comment("Log attention candidate decisions. Aggregate counters are always kept.")
+                    .define("debug", false);
             b.pop();
 
             b.push("debug");
@@ -1248,6 +1394,17 @@ public final class McaConversationsConfig {
         public final ForgeConfigSpec.EnumValue<QuestionReveal> questionRevealMode;
         public final ForgeConfigSpec.IntValue deliveredHistoryEntries;
         public final ForgeConfigSpec.BooleanValue chatModeSpeech;
+        // [expressions] / [signals] (1.8.3)
+        public final ForgeConfigSpec.EnumValue<VillagerGestures> villagerGestures;
+        public final ForgeConfigSpec.BooleanValue attentionBubbles;
+        public final ForgeConfigSpec.IntValue bubbleDistance;
+        public final ForgeConfigSpec.IntValue maxVisibleBubbles;
+        public final ForgeConfigSpec.DoubleValue bubbleScale;
+        public final ForgeConfigSpec.DoubleValue bubbleOpacity;
+        public final ForgeConfigSpec.BooleanValue highContrastBubbles;
+        public final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> mutedSignalCategories;
+        public final ForgeConfigSpec.BooleanValue spokenLineBubbles;
+        public final ForgeConfigSpec.IntValue spokenLineTicks;
 
         Client(ForgeConfigSpec.Builder b) {
             b.push("display");
@@ -1317,7 +1474,220 @@ public final class McaConversationsConfig {
                     "to an online backend. Options blocks and heart feedback are never spoken.")
                     .define("chatModeSpeech", false);
             b.pop();
+
+            b.push("expressions");
+            villagerGestures = b.comment(
+                    "Villager gestures on this client.",
+                    "FOLLOW_MOTION - follow [display] motionMode: FULL plays them as authored, REDUCED plays a",
+                    "                smaller version, OFF plays none. The default; motionMode itself is unchanged.",
+                    "ON            - play them as authored whatever motionMode says.",
+                    "OFF           - play none. The server is told, and stops sending them to this client.")
+                    .defineEnum("villagerGestures", VillagerGestures.FOLLOW_MOTION);
+            b.pop();
+
+            b.push("signals");
+            attentionBubbles = b.comment(
+                    "Draw attention bubbles over villagers who have something new for you. False hides them all",
+                    "and tells the server to stop sending them; the conversation menu still marks new entries.")
+                    .define("attentionBubbles", true);
+            bubbleDistance = b.comment(
+                    "Blocks within which bubbles are drawn; they fade over the last two. The server's interest",
+                    "distance and normal entity tracking limit this further.")
+                    .defineInRange("bubbleDistance", 12, 4, 32);
+            maxVisibleBubbles = b.comment(
+                    "Most bubbles drawn at once. The villager you are looking at or talking to comes first, then",
+                    "urgency and distance. 0 draws none.")
+                    .defineInRange("maxVisibleBubbles", 8, 0, 16);
+            bubbleScale = b.comment("Size multiplier for bubbles.")
+                    .defineInRange("bubbleScale", 1.0D, 0.5D, 2.0D);
+            bubbleOpacity = b.comment("Bubble opacity.")
+                    .defineInRange("bubbleOpacity", 1.0D, 0.2D, 1.0D);
+            highContrastBubbles = b.comment("Use the dark, high-contrast bubble frame.")
+                    .define("highContrast", false);
+            mutedSignalCategories = b.comment(
+                    "Signal categories never drawn on this client (for example [\"news\", \"work\"]). Cosmetic:",
+                    "nothing about the villager or the conversation changes. Known categories: warning, follow_up,",
+                    "romance, friendship, family, gratitude, concern, food, drink, rest, temperature, quest, work,",
+                    "news, general.")
+                    .defineListAllowEmpty(java.util.List.of("mutedCategories"), java.util.List::of,
+                            value -> value instanceof String text && text.matches("[a-z_]{1,32}"));
+            spokenLineBubbles = b.comment(
+                    "Also show a villager's chat line, briefly, in their bubble: up to three short lines of what",
+                    "they just said to you or within your hearing, in place of their attention icon, which comes",
+                    "back afterwards. Off by default. Only typed-chat lines (replies, greetings, farewells,",
+                    "public replies you overheard) that already reached your chat, which keeps the full line;",
+                    "never options, heart changes or anyone's private line that was not sent to you.")
+                    .define("spokenLineBubbles", false);
+            spokenLineTicks = b.comment("How long a spoken-line bubble stays, in client ticks (20 = one second).")
+                    .defineInRange("spokenLineTicks", 120, 40, 400);
+            b.pop();
         }
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // Expressions and attention (1.8.3). Same never-throw contract as every accessor above.
+    // ---------------------------------------------------------------------------------------------
+
+    /** Client-side gesture preference. */
+    public enum VillagerGestures {
+        FOLLOW_MOTION, ON, OFF
+    }
+
+    private static <T> T read(java.util.function.Supplier<T> value, T fallback) {
+        try {
+            T current = value.get();
+            return current == null ? fallback : current;
+        } catch (Throwable t) {
+            return fallback;
+        }
+    }
+
+    public static boolean expressionsEnabled() {
+        return read(COMMON.expressionsEnabled::get, true);
+    }
+
+    public static dev.otectus.mcaconversations.expression.ExpressionPolicy.Backend expressionBackend() {
+        if (!expressionsEnabled()) {
+            return dev.otectus.mcaconversations.expression.ExpressionPolicy.Backend.NONE;
+        }
+        return read(COMMON.expressionBackend::get, dev.otectus.mcaconversations.expression.ExpressionPolicy.Backend.NATIVE);
+    }
+
+    /**
+     * Whether reply, greeting and farewell gestures play, resolving FOLLOW_LEGACY_SWITCH against the
+     * stored {@code [townstead] reactionsEnabled} value (not Townstead's presence): an administrator's
+     * explicit "no reactions" carries over to the new gestures until they choose otherwise.
+     */
+    public static boolean outcomeExpressionsOn() {
+        if (!expressionsEnabled()) {
+            return false;
+        }
+        return switch (read(COMMON.outcomeExpressions::get,
+                dev.otectus.mcaconversations.expression.ExpressionPolicy.OutcomeExpressions.FOLLOW_LEGACY_SWITCH)) {
+            case ON -> true;
+            case OFF -> false;
+            case FOLLOW_LEGACY_SWITCH -> read(COMMON.townsteadReactionsEnabled::get, true);
+        };
+    }
+
+    public static dev.otectus.mcaconversations.expression.ExpressionPolicy.Intensity expressionIntensity() {
+        return read(COMMON.expressionIntensity::get,
+                dev.otectus.mcaconversations.expression.ExpressionPolicy.Intensity.RESTRAINED);
+    }
+
+    public static boolean ambientExpressionsEnabled() {
+        return read(COMMON.ambientExpressions::get, true);
+    }
+
+    public static dev.otectus.mcaconversations.expression.ExpressionCooldowns.Limits expressionLimits() {
+        var defaults = dev.otectus.mcaconversations.expression.ExpressionCooldowns.Limits.DEFAULTS;
+        return new dev.otectus.mcaconversations.expression.ExpressionCooldowns.Limits(
+                read(COMMON.directedExpressionCooldownTicks::get, defaults.directedTicks()),
+                read(COMMON.ambientExpressionCooldownTicks::get, defaults.ambientTicks()),
+                read(COMMON.invitationCooldownTicks::get, defaults.invitationTicks()),
+                read(COMMON.ambientExpressionBudget::get, defaults.ambientBudget()),
+                defaults.ambientWindowTicks());
+    }
+
+    public static boolean expressionDebug() {
+        return read(COMMON.expressionDebug::get, false);
+    }
+
+    /** {@code [expressions] playerEmoteResponses}: off whenever unreadable, like the default. */
+    public static boolean playerEmoteResponses() {
+        return read(COMMON.playerEmoteResponses::get, false);
+    }
+
+    public static int playerEmoteRadius() {
+        return read(COMMON.playerEmoteRadius::get, 8);
+    }
+
+    public static int playerEmoteCooldownTicks() {
+        return read(COMMON.playerEmoteCooldownTicks::get, 100);
+    }
+
+    public static boolean attentionEnabled() {
+        return read(COMMON.attentionEnabled::get, true);
+    }
+
+    public static int attentionInterestDistance() {
+        return read(COMMON.attentionInterestDistance::get, 16);
+    }
+
+    public static int attentionSnoozeTicks() {
+        return read(COMMON.attentionSnoozeTicks::get, 6000);
+    }
+
+    public static boolean attentionReminders() {
+        return read(COMMON.attentionReminders::get, false);
+    }
+
+    public static boolean attentionInvitations() {
+        return read(COMMON.attentionInvitations::get, true);
+    }
+
+    public static boolean attentionDebug() {
+        return read(COMMON.attentionDebug::get, false);
+    }
+
+    /** {@code [display] motionMode} as this client has it; REDUCED when unreadable. */
+    public static MotionMode motionMode() {
+        return read(CLIENT.motionMode::get, DEFAULT_MOTION_MODE);
+    }
+
+    /**
+     * How strongly this client plays villager gestures: 1 as authored, a smaller value for reduced
+     * motion, 0 for none. FOLLOW_MOTION maps REDUCED to 0.7 and OFF to 0, so the existing reduced
+     * default never silently becomes full motion.
+     */
+    public static float gestureAmplitude() {
+        return switch (read(CLIENT.villagerGestures::get, VillagerGestures.FOLLOW_MOTION)) {
+            case ON -> 1.0F;
+            case OFF -> 0.0F;
+            case FOLLOW_MOTION -> switch (motionMode()) {
+                case FULL -> 1.0F;
+                case REDUCED -> 0.7F;
+                case OFF -> 0.0F;
+            };
+        };
+    }
+
+    public static boolean attentionBubbles() {
+        return read(CLIENT.attentionBubbles::get, true);
+    }
+
+    public static int bubbleDistance() {
+        return read(CLIENT.bubbleDistance::get, 12);
+    }
+
+    public static int maxVisibleBubbles() {
+        return read(CLIENT.maxVisibleBubbles::get, 8);
+    }
+
+    public static double bubbleScale() {
+        return read(CLIENT.bubbleScale::get, 1.0D);
+    }
+
+    public static double bubbleOpacity() {
+        return read(CLIENT.bubbleOpacity::get, 1.0D);
+    }
+
+    public static boolean highContrastBubbles() {
+        return read(CLIENT.highContrastBubbles::get, false);
+    }
+
+    public static java.util.Set<String> mutedSignalCategories() {
+        java.util.List<? extends String> raw = read(CLIENT.mutedSignalCategories::get, java.util.List.of());
+        return java.util.Set.copyOf(raw);
+    }
+
+    /** {@code [signals] spokenLineBubbles}: off whenever unreadable, like the default. */
+    public static boolean spokenLineBubbles() {
+        return read(CLIENT.spokenLineBubbles::get, false);
+    }
+
+    public static int spokenLineTicks() {
+        return read(CLIENT.spokenLineTicks::get, 120);
     }
 
     /** {@code [speech] chatModeSpeech}; false whenever the client spec cannot be read. */

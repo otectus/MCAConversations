@@ -24,8 +24,8 @@
     "best_arrow"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the bench.",
-    "pt": "Vou deixar você voltar à bancada."
+    "en": "I'll let you get back to your bench.",
+    "pt": "Vou te deixar voltar para a bancada."
   },
   "slot_lang": {
     "fle_a_batch_of_forty": {
@@ -119,19 +119,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The batch.",
-            "pt": "O lote."
+            "en": "Trouble with the batch.",
+            "pt": "Encrenca com o lote."
           },
           "lines": {
             "en": [
-              "%2$s has %3$s and I found it at the end, which means I found it forty times over.",
-              "%3$s runs through %2$s. Each one is nearly right, and nearly right is the most expensive thing in this trade.",
-              "I have %2$s on the bench with %3$s and a customer who is expecting them on Friday."
+              "Finished fletching %2$s before I noticed %3$s. Whole lot of hours down the drain.",
+              "Look at %2$s here, ruined by %3$s. Close enough only gets an archer killed.",
+              "They want %2$s by Friday, and every shaft has %3$s. My eyes are burning just sorting them."
             ],
             "pt": [
-              "%2$s tem %3$s e eu descobri no fim, o que quer dizer que descobri quarenta vezes.",
-              "%3$s atravessa %2$s. Cada uma está quase certa, e quase certo é a coisa mais cara deste ofício.",
-              "Tenho %2$s na bancada com %3$s e um cliente esperando na sexta."
+              "Terminei de emplumar %2$s antes de notar %3$s. Horas de serviço jogadas fora.",
+              "Olha %2$s aqui na bancada, tudo com %3$s. Flecha meia-boca só põe arqueiro em apuros.",
+              "Querem %2$s até sexta, e todas as hastes têm %3$s. Meus olhos já ardem só de separar."
             ]
           },
           "replies": [
@@ -144,8 +144,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Are they usable at all?",
-                "pt": "Dá para usar de algum jeito?"
+                "en": "Can you salvage any of them?",
+                "pt": "Não dá para aproveitar nada?"
               },
               "phrases": [
                 "are they usable at all",
@@ -153,7 +153,8 @@
               ],
               "requires_any": [
                 "usable",
-                "salvaged"
+                "salvaged",
+                "salvage"
               ],
               "disposition": {
                 "familiarity": 2
@@ -169,14 +170,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "For practice at ten paces, yes. For the watch, no, and the watch is who %2$s was for.",
-                    "About a third. The trouble is that they look identical, so a third good and two thirds bad is worse than all bad.",
-                    "I could sell them to somebody who will never notice. I have sold that way once, years ago, and I still think about it."
+                    "Fine for shooting straw at ten paces. Not for real work, and %2$s was meant for real work.",
+                    "Maybe a third of the bundle. Problem is you can't tell the good from the bad without spinning every last one.",
+                    "Sure, if I dump them on some greenhorn who won't know better. Did that once years back and my stomach still turns."
                   ],
                   "pt": [
-                    "Para treino a dez passos, sim. Para a ronda, não, e a ronda era para quem %2$s ia.",
-                    "Um terço, mais ou menos. O problema é que parecem idênticas, então um terço bom e dois terços ruins é pior do que tudo ruim.",
-                    "Eu poderia vender para alguém que nunca vai perceber. Vendi assim uma vez, anos atrás, e ainda penso nisso."
+                    "Para atirar em feno a dez passos, serve. Para trabalho sério não, e %2$s era para serviço sério.",
+                    "Talvez um terço do maço. O duro é que parecem iguais se você não girar uma por uma.",
+                    "Daria para empurrar num novato que não entende nada. Fiz isso uma vez, anos atrás, e até hoje me embrulha o estômago."
                   ]
                 }
               }
@@ -192,8 +193,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring you sticks for new shafts.",
-                "pt": "Vou trazer gravetos para novas hastes."
+                "en": "I can fetch fresh sticks for shafts.",
+                "pt": "Eu trago gravetos novos para as hastes."
               },
               "phrases": [
                 "i can bring you sticks for shafts",
@@ -226,14 +227,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then I start again tonight and it is finished by Thursday, and nobody has to know there was ever a first attempt.",
-                    "Bring them straight, that is all I ask. I would rather have twenty straight than a hundred that are nearly.",
-                    "Yes. And I will burn the bad ones in front of you, because otherwise I will find a reason to keep them."
+                    "Bring them dry and straight, then. I'll stay up late and have the whole lot done by Thursday.",
+                    "Just pick straight grain, please. Twenty clean sticks beat a hundred crooked ones any day.",
+                    "Deal. Soon as you drop them off, I'm tossing this ruined pile straight in the hearth."
                   ],
                   "pt": [
-                    "Então recomeço hoje à noite e fica pronto até quinta, e ninguém precisa saber que houve uma primeira tentativa.",
-                    "Traga retos, é só o que peço. Prefiro vinte retos a cem que estão quase.",
-                    "Sim. E vou queimar os ruins na sua frente, porque senão eu vou achar um motivo para guardar."
+                    "Trazendo seco e reto, eu viro a noite e deixo tudo pronto até quinta.",
+                    "Só escolhe madeira reta, por favor. Vinte gravetos bons valem mais que cem tortos.",
+                    "Fechado. Assim que você deixar aqui, jogo esse monte estragado direto na lareira."
                   ]
                 }
               }
@@ -247,8 +248,8 @@
               "tone": "blunt",
               "outcome": "appreciated",
               "label": {
-                "en": "Destroy the bad ones.",
-                "pt": "Destrua os ruins."
+                "en": "Snap them and start over.",
+                "pt": "Quebra tudo e começa do zero."
               },
               "phrases": [
                 "destroy the bad ones",
@@ -257,7 +258,8 @@
               "requires_any": [
                 "destroy",
                 "burn",
-                "faulty"
+                "faulty",
+                "start"
               ],
               "disposition": {
                 "respect": 4
@@ -275,14 +277,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Yes. A bad arrow in a good quiver is worse than no arrow, because the archer trusts it right up until the moment they need it.",
-                    "That is the correct answer and it is four days of my work on the fire. I will do it before I lose my nerve.",
-                    "I keep them in a separate box and tell myself I will sort them properly one day. The box is four years old. You are right."
+                    "You're right. One bad shaft in a full quiver is worse than an empty bow.",
+                    "Four days of sore thumbs up in smoke. Still, better ash than my name on junk.",
+                    "Got a crate under the bench full of 'maybes' from four years back. Guess it's finally firewood."
                   ],
                   "pt": [
-                    "Sim. Uma flecha ruim numa aljava boa é pior do que nenhuma, porque o arqueiro confia nela até o instante em que precisa.",
-                    "É a resposta certa e são quatro dias do meu trabalho no fogo. Vou fazer antes de perder a coragem.",
-                    "Guardo numa caixa separada e digo a mim mesma que um dia vou separar direito. A caixa tem quatro anos. Você tem razão."
+                    "Você tem razão. Uma flecha ruim na aljava é pior que arco vazio.",
+                    "Quatro dias de calo no dedo virando fumaça. Antes cinza do que meu nome em porcaria.",
+                    "Tenho um caixote embaixo da bancada cheio de 'quem sabe' de quatro anos atrás. Hora de virar lenha."
                   ]
                 }
               }
@@ -300,19 +302,19 @@
             "batch"
           ],
           "prompt": {
-            "en": "The batch, remade.",
-            "pt": "O lote, refeito."
+            "en": "The remade batch.",
+            "pt": "O lote refeito."
           },
           "lines": {
             "en": [
-              "%2$s went out true. I spun every one on the bench before it left, which took an hour and was worth it.",
-              "Remade and delivered, and the box of bad ones is ash, and the bench is clear for the first time in a month.",
-              "It is done. The second attempt took half as long as the first, which is the only consolation the trade offers."
+              "Sent %2$s off flying dead straight. Spun every single shaft on the bench first, sore knees and all.",
+              "Finished the redo, burned the scrap, and swept the shavings. First time I've seen bare wood on this table all month.",
+              "All packed and gone. Second run took half the time, which is about the only mercy you get in this trade."
             ],
             "pt": [
-              "%2$s saiu reto. Girei cada uma na bancada antes de sair, o que levou uma hora e valeu a pena.",
-              "Refeito e entregue, e a caixa dos ruins virou cinza, e a bancada está limpa pela primeira vez em um mês.",
-              "Está feito. A segunda tentativa levou metade do tempo da primeira, que é o único consolo do ofício."
+              "Mandei %2$s sem um único empeno. Girei haste por haste na bancada antes, mesmo com as costas moídas.",
+              "Refiz tudo, queimei o refugo e varri a serragem. Primeira vez no mês que vejo a mesa limpa.",
+              "Tudo embalado e entregue. A segunda leva levou metade do tempo, que é o único alívio desse ofício."
             ]
           },
           "replies": [
@@ -325,8 +327,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What does spinning one tell you?",
-                "pt": "O que girar uma te diz?"
+                "en": "Why spin them on the bench?",
+                "pt": "Para que girar na bancada?"
               },
               "phrases": [
                 "what does spinning one tell you",
@@ -349,14 +351,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Everything. A straight shaft spins quiet and a bent one wobbles, and your eye catches it long before your hand does.",
-                    "It is the only honest test I have. You cannot see straightness by looking down a shaft; you can only see it move.",
-                    "Ten thousand arrows and I still do it one at a time. The moment I start trusting the batch is the moment I ship a bad one."
+                    "A true shaft rolls quiet on your fingertips. Any bend makes it chatter before you even see the wobble.",
+                    "Sighting down the grain lies to you. Roll it on a flat plank and the wood can't hide.",
+                    "Ten thousand arrows in, and I still check every one. The day you trust a batch blind is the day you ship junk."
                   ],
                   "pt": [
-                    "Tudo. Uma haste reta gira em silêncio e uma torta bamboleia, e o olho pega isso muito antes da mão.",
-                    "É o único teste honesto que eu tenho. Não dá para ver retidão olhando pelo eixo; só dá para ver ela se mover.",
-                    "Dez mil flechas e ainda faço uma por vez. No instante em que eu confiar no lote é o instante em que eu entrego uma ruim."
+                    "Haste boa rola quietinha na ponta do dedo. Qualquer empeno já vibra antes mesmo do olho pegar.",
+                    "Olhar de ponta engana. Rola na tábua reta que a madeira não tem como esconder.",
+                    "Já fiz dez mil flechas e ainda testo uma por uma. No dia em que confiar no lote sem olhar, vai porcaria junto."
                   ]
                 }
               }
@@ -397,19 +399,19 @@
             "precision"
           ],
           "prompt": {
-            "en": "The wood you get sent.",
-            "pt": "A madeira que te mandam."
+            "en": "Poor timber deliveries.",
+            "pt": "Madeira ruim nas entregas."
           },
           "lines": {
             "en": [
-              "Third delivery running with %2$s, and I have paid full price for all three.",
-              "%2$s. I sort out the good quarter and the rest is firewood, and I am buying firewood at the price of arrow stock.",
-              "He sends %2$s because he knows I will make it work. Being good at your trade is apparently a reason to be treated worse."
+              "Three cartloads straight with %2$s, and the carter still held out his hand for full coin.",
+              "More %2$s. Three quarters of the bundle goes straight in the stove, so I'm paying timber prices for kindling.",
+              "He dumps %2$s on me because he knows I'll plane and scrape until it works. Competence just buys you worse stock."
             ],
             "pt": [
-              "Terceira entrega seguida com %2$s, e eu paguei preço cheio nas três.",
-              "%2$s. Separo o quarto que presta e o resto é lenha, e estou comprando lenha a preço de material de flecha.",
-              "Ele manda %2$s porque sabe que eu dou um jeito. Ser boa no ofício é, aparentemente, motivo para ser tratada pior."
+              "Três carroças seguidas com %2$s, e o sujeito ainda estendeu a mão cobrando preço cheio.",
+              "Mais %2$s. Três quartos vão direto para o fogão, e eu pagando preço de madeira boa por graveto de acender fogo.",
+              "Ele me empurra %2$s porque sabe que eu dou um jeito na plaina. Saber trabalhar direito só serve para te mandarem resto."
             ]
           },
           "replies": [
@@ -422,8 +424,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Send the next load back.",
-                "pt": "Devolva a próxima carga."
+                "en": "Refuse the next cartload.",
+                "pt": "Manda a próxima carga de volta."
               },
               "phrases": [
                 "send the next load back",
@@ -451,14 +453,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Unopened, on the same cart, with a note. He will be furious and he will send better wood, in that order.",
-                    "Yes. The risk is that he stops coming, and then I have no supplier at all. I have decided I would rather have none than this one.",
-                    "I have been rehearsing that for two months. Saying it to you has taken most of the difficulty out of it, which is odd."
+                    "Right back onto the wagon, rope still tied, note tucked in the twine. He'll swear up a storm, then send decent timber.",
+                    "Might mean he cuts me off for good. Honestly, running dry sounds better than burning silver on scrap.",
+                    "Been muttering that speech to my chisels for two months. Hearing somebody else say it out loud actually settles my nerve."
                   ],
                   "pt": [
-                    "Lacrada, na mesma carroça, com um bilhete. Ele vai ficar furioso e vai mandar madeira melhor, nessa ordem.",
-                    "Sim. O risco é ele parar de vir, e aí eu fico sem fornecedor nenhum. Decidi que prefiro nenhum a este.",
-                    "Faz dois meses que eu ensaio isso. Dizer a você tirou quase toda a dificuldade, o que é estranho."
+                    "Direto de volta para a carroça, sem nem cortar a corda, só um bilhete preso. Ele vai xingar até cansar e depois manda madeira decente.",
+                    "Arrisco ficar sem fornecedor nenhum. Sinceramente, prefiro ficar sem nada a torrar moeda em sucata.",
+                    "Faz dois meses que ensaio esse sermão olhando para os formões. Ouvir outra pessoa dizer isso até dá firmeza."
                   ]
                 }
               }
@@ -472,8 +474,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Why does he send you the poor stock?",
-                "pt": "Por que ele te manda o material ruim?"
+                "en": "Why's he shorting you like that?",
+                "pt": "Por que ele te manda esse resto?"
               },
               "phrases": [
                 "why does he send you the poor stock",
@@ -482,7 +484,8 @@
               "requires_any": [
                 "stock",
                 "wood",
-                "send"
+                "send",
+                "shorting"
               ],
               "disposition": {
                 "familiarity": 2
@@ -495,14 +498,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Because I have never once complained, and eleven years of not complaining reads as eleven years of being satisfied.",
-                    "The good wood goes to the town, where they argue about it. I get the rest because I am quiet and I am close.",
-                    "I do not think he decides. I think a man loading a cart puts the awkward pieces where he expects the least trouble."
+                    "Because I kept my mouth shut for eleven years. Folks mistake quiet patience for being happy with trash.",
+                    "City shops raise hell when they see a knot, so they get the prime cuts. I'm out in the sticks and I don't yell.",
+                    "Doubt there's much malice in it. A tired yard hand just pitches the crooked bundles onto whoever won't holler back."
                   ],
                   "pt": [
-                    "Porque eu nunca reclamei uma vez, e onze anos sem reclamar são lidos como onze anos de satisfação.",
-                    "A madeira boa vai para a cidade, onde discutem. Eu fico com o resto porque sou calada e fico perto.",
-                    "Não acho que ele decida. Acho que um homem carregando uma carroça põe as peças ruins onde espera menos encrenca."
+                    "Porque passei onze anos de boca fechada. Gente assim confunde paciência com gosto por lixo.",
+                    "As lojas da cidade fazem escândalo por qualquer nó, então ficam com a madeira boa. Eu estou no fim do mundo e não grito.",
+                    "Nem acho que seja maldade. Um peão cansado só joga os feixes ruins para quem ele sabe que não vai reclamar."
                   ]
                 }
               }
@@ -516,19 +519,19 @@
             "acknowledge"
           ],
           "prompt": {
-            "en": "That supplier.",
-            "pt": "Aquele fornecedor."
+            "en": "The timber supplier.",
+            "pt": "O fornecedor de madeira."
           },
           "lines": {
             "en": [
-              "I sent it back. He came in person, which he has never done, and the next load was the best I have had in years.",
-              "It was awkward for a fortnight and then it was simply the new arrangement, and I had made the fortnight much larger in my head.",
-              "The note was four lines long. Eleven years of bad wood ended in four lines, and I am still cross about the eleven years."
+              "Turned the cart away. He showed up himself next morning, red-faced, and yesterday's wood cut like butter.",
+              "Two weeks of sour looks whenever we crossed paths, then things went back to normal. Funny how huge it felt beforehand.",
+              "Four lines scribbled in charcoal did it. Eleven years of splinters sorted in four lines, and I'm still mad I waited."
             ],
             "pt": [
-              "Devolvi. Ele veio em pessoa, coisa que nunca fez, e a carga seguinte foi a melhor que recebi em anos.",
-              "Foi constrangedor por duas semanas e depois virou simplesmente o novo arranjo, e eu tinha inflado muito essas duas semanas na cabeça.",
-              "O bilhete tinha quatro linhas. Onze anos de madeira ruim acabaram em quatro linhas, e eu ainda estou irritada com os onze anos."
+              "Devolvi a carroça. Ele apareceu pessoalmente no dia seguinte, vermelho de raiva, e a madeira de ontem parecia manteiga de cortar.",
+              "Duas semanas de cara feia quando a gente se cruzava, depois virou rotina normal. Engraçado como parecia o fim do mundo antes.",
+              "Quatro linhas rabiscadas a carvão resolveram. Onze anos de farpa acabaram em quatro linhas, e ainda dá raiva de ter esperado tanto."
             ]
           },
           "replies": [
@@ -541,8 +544,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "It took nerve to send it back.",
-                "pt": "Exigiu coragem devolver."
+                "en": "Good on you for sending it back.",
+                "pt": "Fez bem em mandar de volta."
               },
               "phrases": [
                 "it took nerve to send it back",
@@ -550,7 +553,8 @@
               ],
               "requires_any": [
                 "nerve",
-                "brave"
+                "brave",
+                "sending"
               ],
               "disposition": {
                 "respect": 3,
@@ -565,14 +569,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It took a witness. I told somebody I was going to do it, and then I had to, and that is the only trick I know.",
-                    "Thank you. I would like to claim principle. It was mostly having finally run out of patience on a Tuesday.",
-                    "The nerve was writing the note. Handing it to the carter was nothing, and the carter agreed with me, which I had not expected."
+                    "Only worked because I told someone first. Once you say it out loud, backing down feels worse than the fight.",
+                    "Wish I could call it backbone. Truth is my thumb split on a knotty plank Tuesday morning and I just snapped.",
+                    "Hardest bit was writing the note. The driver actually grinned when I handed it over, said he'd been waiting for me to."
                   ],
                   "pt": [
-                    "Exigiu uma testemunha. Contei a alguém que eu ia fazer, e aí tive que fazer, e é o único truque que eu conheço.",
-                    "Obrigada. Eu gostaria de alegar princípio. Foi mais ter finalmente esgotado a paciência numa terça.",
-                    "A coragem foi escrever o bilhete. Entregar ao carroceiro foi nada, e o carroceiro concordou comigo, o que eu não esperava."
+                    "Só foi porque eu contei para alguém antes. Depois que você fala em voz alta, recuar dá mais vergonha que a briga.",
+                    "Quem dera fosse coragem. A verdade é que abri o dedão num nó da madeira terça de manhã e perdi a cabeça.",
+                    "O duro foi escrever o bilhete. O carroceiro até deu risada quando entreguei, disse que já estava esperando por isso."
                   ]
                 }
               }
@@ -611,19 +615,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "Who buys from you.",
-            "pt": "Quem compra de você."
+            "en": "Odd customers at the counter.",
+            "pt": "Clientes estranhos no balcão."
           },
           "lines": {
             "en": [
-              "%2$s came in yesterday wanting three dozen and would say nothing about what for.",
-              "I sold to %2$s last month and I have been turning it over since. An arrow does not decide anything. The person holding it does.",
-              "%2$s. I asked what the order was for and got a shrug, and a shrug is an answer, just not a comfortable one."
+              "Had %2$s drop coin for three dozen broadheads yesterday. Wouldn't say a word about what they were for.",
+              "Sold a bundle to %2$s last month and it still sits wrong with me. Sure, arrows don't pull the string themselves, but still.",
+              "Asked %2$s what the order was for and got nothing but a shrug. A shrug tells you plenty, none of it good."
             ],
             "pt": [
-              "%2$s apareceu ontem querendo três dúzias e não quis dizer para quê.",
-              "Vendi para %2$s mês passado e venho remoendo desde então. Uma flecha não decide nada. Quem a segura, decide.",
-              "%2$s. Perguntei para que era a encomenda e recebi um dar de ombros, e dar de ombros é uma resposta, só não uma confortável."
+              "Apareceu %2$s ontem pagando por três dúzias de flechas de ponta larga. Não abriu a boca para dizer o motivo.",
+              "Vendi um maço para %2$s mês passado e aquilo ainda me incomoda. A flecha não puxa o arco sozinha, mas mesmo assim.",
+              "Perguntei para que %2$s queria as flechas e só recebi um dar de ombros. Isso já diz muito, e nada bom."
             ]
           },
           "replies": [
@@ -636,8 +640,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Do you ask what they're for?",
-                "pt": "Você pergunta para que servem?"
+                "en": "Do you usually ask buyers what for?",
+                "pt": "Você costuma perguntar para que querem?"
               },
               "phrases": [
                 "do you ask what they are for",
@@ -658,14 +662,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Always. Not to judge — to make them say it out loud. Half the trouble in the world is done by people who never had to name it.",
-                    "I ask, and I sell anyway more often than I would like, because refusing on a feeling is a bad rule and I have not found a better one.",
-                    "I ask, and if they will not say, I sell them the practice arrows. They are perfectly good and they are also not my best work."
+                    "Every time. Not to preach, just to make them say it out loud. Half the ugly messes start because nobody had to name what they were doing.",
+                    "I ask, then half the time I still take the coin. Turning away honest pay over a hunch is no way to keep the roof patched.",
+                    "If they clam up, I hand them target shafts. Flies straight enough for hay bales, won't carry far if they're up to no good."
                   ],
                   "pt": [
-                    "Sempre. Não para julgar — para fazerem dizer em voz alta. Metade da encrenca do mundo é feita por gente que nunca precisou nomear.",
-                    "Pergunto, e vendo assim mesmo mais vezes do que gostaria, porque recusar por pressentimento é uma regra ruim e eu não achei uma melhor.",
-                    "Pergunto, e se não quiserem dizer, vendo as de treino. São perfeitamente boas e também não são o meu melhor trabalho."
+                    "Sempre. Não para dar sermão, só para fazerem dizer em voz alta. Metade das besteiras do mundo acontece porque ninguém precisou dar nome.",
+                    "Pergunto, e metade das vezes aceito a moeda mesmo assim. Recusar pagamento por cisma não paga o conserto do telhado.",
+                    "Se fecham a cara, entrego flecha de treino. Serve bem para alvo de palha, mas não vai longe se a intenção for ruim."
                   ]
                 }
               }
@@ -679,8 +683,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Making them say it out loud is right.",
-                "pt": "Fazer dizerem em voz alta está certo."
+                "en": "Good call making them say it.",
+                "pt": "Fez certo em fazer falarem."
               },
               "phrases": [
                 "making them say it out loud is right",
@@ -689,7 +693,8 @@
               "requires_any": [
                 "loud",
                 "name",
-                "rule"
+                "rule",
+                "making"
               ],
               "disposition": {
                 "respect": 3,
@@ -703,14 +708,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "It is the only part I control. What happens after the sale is not mine, and pretending otherwise would be a comfortable kind of vanity.",
-                    "Thank you. I have been told it is nosy. It is nosy. It has also stopped two sales that I am glad were stopped.",
-                    "I will keep doing it. And I will keep selling to people who answer badly, because a bad answer given is still better than no question asked."
+                    "Only bit of the bargain I actually own. Once the quiver walks out the door, it's out of my hands.",
+                    "Folks call me nosy for it. Fine by me. Being nosy talked two hotheads out of doing something stupid right at this counter.",
+                    "I'll keep asking. Even a clumsy lie tells me more than silence ever does."
                   ],
                   "pt": [
-                    "É a única parte que eu controlo. O que acontece depois da venda não é meu, e fingir o contrário seria uma vaidade confortável.",
-                    "Obrigada. Já me disseram que é intromissão. É intromissão. Também impediu duas vendas que eu fico feliz de terem sido impedidas.",
-                    "Vou continuar. E vou continuar vendendo para quem responde mal, porque uma resposta ruim ainda é melhor do que nenhuma pergunta feita."
+                    "É a única parte que ainda é minha. Passou da porta para fora, já não está mais nas minhas mãos.",
+                    "Chamam de fofoca. Por mim tudo bem. Ser metido já impediu dois cabeça-quente de fazerem besteira bem aqui no balcão.",
+                    "Vou continuar perguntando. Até uma mentira mal contada diz mais do que silêncio."
                   ]
                 }
               }
@@ -724,19 +729,19 @@
             "acknowledge"
           ],
           "prompt": {
-            "en": "That order.",
-            "pt": "Aquela encomenda."
+            "en": "About that odd order.",
+            "pt": "Sobre aquela encomenda."
           },
           "lines": {
             "en": [
-              "He came back and told me. Deer, for a family that had lost a barn, and he had been embarrassed to say so.",
-              "It was nothing at all. I had built a whole grim story out of a shrug, which is worth remembering next time.",
-              "I asked, he would not answer, and then a week later he answered anyway. People do come round, given a week."
+              "Turns out he was hunting venison for folks whose barn burned down. Too proud to admit he couldn't buy meat.",
+              "Spun a whole dark tale in my head over nothing. Remind me not to read murder into every quiet customer.",
+              "He clammed up on Monday and spilled the whole story a week later. Funny how folks thaw out once the rush passes."
             ],
             "pt": [
-              "Ele voltou e me contou. Cervo, para uma família que perdeu um celeiro, e ele tinha vergonha de dizer.",
-              "Não era nada. Eu tinha construído uma história sombria inteira em cima de um dar de ombros, o que vale lembrar da próxima vez.",
-              "Perguntei, ele não respondeu, e uma semana depois respondeu assim mesmo. As pessoas mudam de ideia, dado uma semana."
+              "No fim era para caçar cervo para uns vizinhos que perderam o celeiro no fogo. Tinha vergonha de admitir que precisava.",
+              "Inventei uma novela sombria inteira na cabeça à toa. Me lembra de não ver crime em todo cliente calado.",
+              "Fechou a cara na segunda e contou tudo na semana seguinte. Engraçado como o povo se abre depois que o apuro passa."
             ]
           },
           "replies": [
@@ -749,8 +754,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "A shrug isn't much to build on.",
-                "pt": "Um dar de ombros é pouco para construir."
+                "en": "Easy to misread a shrug.",
+                "pt": "Fácil ler mal um dar de ombros."
               },
               "phrases": [
                 "a shrug is thin evidence to build on",
@@ -774,14 +779,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It is not, and I know it, and I will do it again the next time somebody is short with me at the counter.",
-                    "Thank you. I spend all day looking for the flaw in forty identical things. It turns out the habit does not switch off at the door.",
-                    "He was embarrassed. That had genuinely not been on my list of explanations, and it should have been at the top."
+                    "Tell me about it. And watch me do the exact same thing next time somebody snaps at me over prices.",
+                    "Spend ten hours squinting for hairline cracks in wooden sticks and your brain forgets how to switch off.",
+                    "He was just plain embarrassed. Never even crossed my mind, and I felt pretty foolish when it clicked."
                   ],
                   "pt": [
-                    "Não é, e eu sei, e vou fazer de novo na próxima vez que alguém for seco comigo no balcão.",
-                    "Obrigada. Passo o dia procurando o defeito em quarenta coisas idênticas. Parece que o hábito não desliga na porta.",
-                    "Ele estava com vergonha. Isso genuinamente não estava na minha lista de explicações, e deveria estar no topo."
+                    "Nem me fale. E pode apostar que vou fazer igualzinho da próxima vez que alguém reclamar do preço.",
+                    "Você passa dez horas caçando rachadura fina em graveto e a cabeça simplesmente não desliga quando fecha a porta.",
+                    "Ele estava só sem graça mesmo. Nem passou pela minha cabeça, e fiquei com cara de tacho quando entendi."
                   ]
                 }
               }
@@ -793,17 +798,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "More?",
-      "pt": "Mais alguma?"
+      "en": "Anything else?",
+      "pt": "Mais alguma coisa?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of a straight shaft?",
-        "pt": "Qual é a parte mais difícil de uma haste reta?"
+        "en": "What's the trickiest part of straightening shafts?",
+        "pt": "Qual a pior parte de endireitar hastes?"
       },
       "requires_any": [
         "hardest",
-        "shaft"
+        "shaft",
+        "straightening"
       ],
       "phrases": [
         "what is the hardest part of a straight shaft",
@@ -811,8 +817,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the bench.",
-      "pt": "Vou deixar você com a bancada."
+      "en": "Don't let me hold you up.",
+      "pt": "Não vou mais te atrapalhar."
     }
   }
 }

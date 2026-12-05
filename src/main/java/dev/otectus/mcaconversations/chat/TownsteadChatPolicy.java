@@ -48,13 +48,20 @@ public final class TownsteadChatPolicy {
      * @param collapsed             Townstead: collapsed from exhaustion
      * @param crisis                Townstead: a need at emergency level
      * @param working               Townstead: on shift right now
-     * @param tired                 Townstead: drowsy or exhausted
+     * @param tired                 Townstead: drowsy or exhausted, read only where energy is simulated
      * @param reactionLocked        Townstead: playing a reaction
+     * @param visiting              Townstead API v1: on the way to, or at, a hangout venue
      */
     public record Facts(boolean sleeping, boolean panicking, boolean otherPlayersDialogue, boolean collapsed,
-                        boolean crisis, boolean working, boolean tired, boolean reactionLocked) {
+                        boolean crisis, boolean working, boolean tired, boolean reactionLocked, boolean visiting) {
 
-        public static final Facts NONE = new Facts(false, false, false, false, false, false, false, false);
+        public static final Facts NONE = new Facts(false, false, false, false, false, false, false, false, false);
+
+        /** The pre-1.8.2 shape: no hangout. */
+        public Facts(boolean sleeping, boolean panicking, boolean otherPlayersDialogue, boolean collapsed,
+                     boolean crisis, boolean working, boolean tired, boolean reactionLocked) {
+            this(sleeping, panicking, otherPlayersDialogue, collapsed, crisis, working, tired, reactionLocked, false);
+        }
 
         /** Held villagers whose hold facts are cached at once; cleared, not evicted, past this. */
         private static final int MAX_HELD = 256;
@@ -140,18 +147,36 @@ public final class TownsteadChatPolicy {
             }
             Optional<UUID> interacting = McaCompat.isInteractingWith(villager);
             boolean other = player != null && interacting.isPresent() && !interacting.get().equals(player.getUUID());
+            // Townstead's own dialogue screen holding the villager for someone else is another
+            // player's dialogue too, whether or not MCA's interaction flag says so.
+            other |= player != null && dev.otectus.mcaconversations.compat.TownsteadDialogueTracking
+                    .nativelyOpen(villager.getUUID()) && !player.getUUID().equals(interacting.orElse(null));
             return readTownstead(villager, sleeping, panicking, other);
         }
 
+        /**
+         * The Townstead half, in the plan's priority order: danger and collapse, then an enabled
+         * survival crisis (heat and cold included), then a shift or a hangout. Needs come from the
+         * cheaper needs-only read; a need Townstead reports switched off never counts. The shift and
+         * the hangout are read only while the world runs Townstead's {@code shifts} and
+         * {@code hangouts} systems.
+         */
         private static Facts readTownstead(Entity villager, boolean sleeping, boolean panicking, boolean other) {
-            if (!Townstead.scheduleRespectEnabled()) {
-                return new Facts(sleeping, panicking, other, false, false, false, false, false);
+            if (!Townstead.attentionRespectEnabled()) {
+                return new Facts(sleeping, panicking, other, false, false, false, false, false, false);
             }
-            TownsteadSnapshot snapshot = Townstead.snapshot(villager, Townstead.contextCacheTicks());
-            if (!snapshot.live() || snapshot.villager().isEmpty()) {
-                return new Facts(sleeping, panicking, other, false, false, false, false, false);
+            int ttl = Townstead.contextCacheTicks();
+            TownsteadNeedsView needs = Townstead.needs(villager, ttl);
+            boolean working = false;
+            if (Townstead.scheduleRespectEnabled()) {
+                TownsteadSnapshot snapshot = Townstead.snapshot(villager, ttl);
+                working = snapshot.live() && !snapshot.villager().isEmpty() && snapshot.villager().schedule().working();
             }
-            TownsteadNeedsView needs = snapshot.villager().needs();
+            boolean visiting = false;
+            if (Townstead.system(dev.otectus.mcaconversations.compat.TownsteadSystems.HANGOUTS)) {
+                String hangout = Townstead.hangout(villager).state();
+                visiting = "traveling".equals(hangout) || "present".equals(hangout);
+            }
             boolean locked = false;
             try {
                 locked = Townstead.has(TownsteadCapability.REACTION_LOCK)
@@ -159,10 +184,8 @@ public final class TownsteadChatPolicy {
             } catch (Throwable ignored) {
                 // Unknown is unlocked.
             }
-            String fatigue = needs.fatigueBucket();
-            return new Facts(sleeping, panicking, other, needs.collapsed(), needs.inCrisis(),
-                    snapshot.villager().schedule().working(),
-                    "drowsy".equals(fatigue) || "exhausted".equals(fatigue), locked);
+            return new Facts(sleeping, panicking, other, needs.known() && needs.collapsed(), needs.inCrisis(),
+                    working, needs.worn(), locked, visiting);
         }
     }
 
@@ -173,7 +196,7 @@ public final class TownsteadChatPolicy {
         if (f.sleeping() || f.panicking() || f.otherPlayersDialogue() || f.collapsed() || f.crisis()) {
             return Greeting.SUPPRESS;
         }
-        return f.working() ? Greeting.BRIEF : Greeting.NORMAL;
+        return f.working() || f.visiting() ? Greeting.BRIEF : Greeting.NORMAL;
     }
 
     /**
@@ -188,17 +211,30 @@ public final class TownsteadChatPolicy {
         if (f.collapsed() || f.crisis()) {
             return true;
         }
-        return (f.working() || f.tired()) && (depth == DepthClass.DEEP || depth == DepthClass.RELATIONSHIP);
+        return (f.working() || f.tired() || f.visiting())
+                && (depth == DepthClass.DEEP || depth == DepthClass.RELATIONSHIP);
     }
 
-    /** False for a villager who should not answer a message shouted to the crowd (spec §13.4). */
+    /**
+     * False for a villager who should not answer a message shouted to the crowd (spec §13.4). A
+     * villager in a survival crisis is not drawn into chatter either: ambient talk must never keep
+     * them from relief.
+     */
     public static boolean ambientEligible(Facts f) {
-        return !(f.sleeping() || f.panicking() || f.collapsed() || f.reactionLocked());
+        return !(f.sleeping() || f.panicking() || f.collapsed() || f.crisis() || f.reactionLocked());
     }
 
-    /** Multiplier on an ambient reply's score: an at-work villager is a less likely responder. */
+    /** Multiplier on an ambient reply's score: an at-work or out-visiting villager is a less likely responder. */
     public static double ambientWeight(Facts f) {
-        return f.working() ? WORKING_AMBIENT_WEIGHT : 1.0D;
+        return f.working() || f.visiting() ? WORKING_AMBIENT_WEIGHT : 1.0D;
+    }
+
+    /**
+     * True when attention may face the villager but must not stop them: a crisis needs relief, and a
+     * hangout visit must keep its walk target and its seat. Chat-side work shifts keep their own rule.
+     */
+    public static boolean lookOnly(Facts f) {
+        return f.crisis() || f.visiting();
     }
 
     /** One held villager's Townstead facts and the game tick they were read. */

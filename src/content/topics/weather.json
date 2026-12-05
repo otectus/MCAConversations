@@ -11,14 +11,14 @@
   "return_question": "conversations.cat.chitchat",
   "leave_lines": {
     "en": [
-      "Aye. Get out in it while it holds.",
-      "Right you are. It will do what it does either way.",
-      "Mind how you go. It has a look about it."
+      "Better head off before the sky changes its mind.",
+      "Go on then. The weather's going to do what it wants anyway.",
+      "Take care out there. Clouds like those usually mean business."
     ],
     "pt": [
-      "Isso. Aproveite enquanto dura.",
-      "Pois é. Vai fazer o que quiser de qualquer jeito.",
-      "Vá com cuidado. O céu está com uma cara estranha."
+      "Melhor ir andando antes que o tempo mude de ideia.",
+      "Vai lá, então. O tempo faz o que bem entende mesmo.",
+      "Se cuida lá fora. Quando o céu fecha assim, não costuma avisar duas vezes."
     ]
   },
   "ages": [
@@ -26,17 +26,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Fair enough.",
-    "pt": "Justo."
+    "en": "Fair enough, see you later.",
+    "pt": "Certo, a gente se vê."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about the weather?",
-      "pt": "Mais alguma coisa sobre o tempo?"
+      "en": "More on the weather?",
+      "pt": "Mais sobre o tempo?"
     },
     "leave": {
-      "en": "I'll let the sky get on with it.",
-      "pt": "Vou deixar o céu se virar."
+      "en": "That's enough weather talk for today.",
+      "pt": "Já falei de tempo demais hoje."
     }
   },
   "scenes": [
@@ -69,19 +69,19 @@
       "cooldown_days": 1,
       "max_mentions_per_7_days": 3,
       "prompt": {
-        "en": "The weather.",
-        "pt": "O tempo."
+        "en": "Working in the rain",
+        "pt": "Trabalho na chuva"
       },
       "lines": {
         "en": [
-          "Rain like this makes me want to keep anything precious under cover.",
-          "It's wet out. I hope whatever you have planned can stand a little rain.",
-          "Rain at the moment. A dry spot would be welcome."
+          "My boots are already soaked, and it's barely past noon.",
+          "Anything that can't handle water belongs inside today. Learned that the hard way.",
+          "Hope your plans don't need dry ground, because this drizzle isn't letting up."
         ],
         "pt": [
-          "Com uma chuva dessas, dá vontade de guardar tudo que importa num lugar coberto.",
-          "Está chovendo. Espero que seus planos aguentem um pouco de água.",
-          "Está chovendo agora. Um cantinho seco seria bem-vindo."
+          "Minhas botas já estão encharcadas e mal passou do meio-dia.",
+          "Hoje é dia de deixar dentro de casa tudo que estraga com água. Já aprendi isso na prática.",
+          "Espero que o que você vai fazer não precise de chão seco, porque essa garoa não para."
         ]
       },
       "replies": [
@@ -94,14 +94,15 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What would you do in this weather?",
-            "pt": "O que você faria com este tempo?"
+            "en": "What gets put off when it rains?",
+            "pt": "O que fica parado quando chove assim?"
           },
           "phrases": [
             "what would you do in this weather"
           ],
           "requires_any": [
-            "weather"
+            "weather",
+            "rains"
           ],
           "disposition": {
             "familiarity": 2
@@ -113,14 +114,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Keep the dry jobs under a roof. The rain can have the rest for a while.",
-                "If I could choose, something indoors. Wet sleeves make poor company.",
-                "I'd leave anything that spoils when wet safely indoors."
+                "Woodwork and anything that rusts. Those stay under a roof until the air dries out.",
+                "Mostly errands that mean hauling heavy crates through mud. Wait a day, save your back.",
+                "If I have a choice, I sort tools inside and leave the digging for tomorrow."
               ],
               "pt": [
-                "Deixaria as tarefas que precisam ficar secas debaixo de um teto. O resto pode esperar.",
-                "Se pudesse escolher, faria algo dentro de casa. Manga molhada é companhia ruim.",
-                "Eu deixaria dentro de casa o que estraga com água."
+                "Madeira e tudo que enferruja. Isso fica debaixo do teto até o ar secar.",
+                "Mais o trabalho de carregar peso na lama. Esperar um dia poupa as costas.",
+                "Se der para escolher, fico arrumando ferramenta lá dentro e deixo a enxada para amanhã."
               ]
             },
             "epistemic": "inferred",
@@ -136,8 +137,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "A roof sounds good right now.",
-            "pt": "Um teto parece uma boa agora."
+            "en": "Finding a dry roof sounds smart right now.",
+            "pt": "Procurar um teto seco parece bem sensato agora."
           },
           "phrases": [
             "a roof sounds good right now"
@@ -158,14 +159,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "It does. Even a small one makes a difference.",
-                "A dry place and a little patience. That's my suggestion.",
-                "Yes. A little cover makes weather easier to appreciate."
+                "Even a leaky awning beats standing straight in the downpour.",
+                "Dry socks and a warm mug would fix half my complaints right now.",
+                "You're not wrong. Rain looks much better from behind a window."
               ],
               "pt": [
-                "Parece mesmo. Até um pequeno já faz diferença.",
-                "Um lugar seco e um pouco de paciência. Essa é minha sugestão.",
-                "Sim. Um pouco de abrigo facilita apreciar o tempo."
+                "Até um toldo furado já é melhor do que tomar chuva na cabeça.",
+                "Meia seca e uma caneca quente já resolviam metade do meu mau humor.",
+                "Tem razão. Chuva fica bem mais bonita vista da janela."
               ]
             },
             "epistemic": "inferred",
@@ -203,19 +204,19 @@
       "cooldown_days": 2,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "This dry stretch.",
-        "pt": "Esta estiagem."
+        "en": "Long dry spell",
+        "pt": "Tempo seco por aqui"
       },
       "lines": {
         "en": [
-          "Clear weather. Makes it tempting to take the long way round.",
-          "No rain just now. I'll take that while it lasts.",
-          "Clear skies for now. Worth taking a look around."
+          "Not a cloud in sight since morning. Makes you want to walk the long way home.",
+          "Dry paths for a change. I'll take it while it holds.",
+          "Clear air like this makes the hills look half as far as usual."
         ],
         "pt": [
-          "Tempo aberto. Dá vontade de ir pelo caminho mais comprido.",
-          "Sem chuva por enquanto. Vou aproveitar enquanto dá.",
-          "Céu aberto por enquanto. Vale olhar em volta."
+          "Nenhuma nuvem desde cedo. Dá até vontade de voltar pelo caminho mais longo.",
+          "Estrada seca, pelo menos uma vez. Vou aproveitar enquanto dura.",
+          "Com o ar limpo assim, parece até que aquelas colinas estão mais perto."
         ]
       },
       "replies": [
@@ -228,8 +229,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What would you do with the clear weather?",
-            "pt": "Como você aproveitaria o tempo aberto?"
+            "en": "Got plans while the weather stays dry?",
+            "pt": "Vai aproveitar esse tempo aberto para alguma coisa?"
           },
           "phrases": [
             "what would you do with the clear weather"
@@ -248,14 +249,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Take a walk, if there's time. It doesn't have to lead anywhere useful.",
-                "Find a place with a view. Even familiar things deserve another look.",
-                "I'd enjoy being outside without planning a whole expedition."
+                "Maybe stretch my legs past the fields, if chores don't eat the afternoon.",
+                "Climb up somewhere high just to see how far the valley looks today.",
+                "Nothing fancy. Just sitting outside without watching the sky for trouble."
               ],
               "pt": [
-                "Daria uma volta, se houvesse tempo. Não precisa ser para resolver nada.",
-                "Procuraria um lugar com uma vista boa. Até o que é familiar merece outro olhar.",
-                "Eu aproveitaria ficar fora sem planejar uma expedição inteira."
+                "Talvez dar uma volta depois das roças, se o serviço não engolir a tarde.",
+                "Subir num lugar alto só para ver até onde o vale aparece hoje.",
+                "Nada demais. Só ficar lá fora sem precisar vigiar o céu o tempo todo."
               ]
             },
             "epistemic": "inferred",
@@ -271,8 +272,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Take the good days while they're here.",
-            "pt": "Aproveite os dias bons enquanto duram."
+            "en": "Might as well enjoy the good days now.",
+            "pt": "Melhor aproveitar os dias bons enquanto estão aí."
           },
           "phrases": [
             "take the good days while they are here",
@@ -292,14 +293,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I will. You're welcome to enjoy them too.",
-                "Fair advice. It's easy to spend good weather discussing the next storm.",
-                "Good advice. I can let the next rainy day arrive in its own time."
+                "I plan to. Make sure you get some sun yourself.",
+                "Good point. No use ruining a clear afternoon worrying about next week's clouds.",
+                "No argument there. The rain can wait its turn without my help."
               ],
               "pt": [
-                "Vou sim. Aproveite você também.",
-                "Bom conselho. É fácil passar o tempo bom falando da próxima tempestade.",
-                "Bom conselho. Posso deixar o próximo dia de chuva chegar na hora dele."
+                "Pode deixar. Tenta pegar um pouco de sol também.",
+                "Faz sentido. Não vale estragar uma tarde aberta pensando na chuva da semana que vem.",
+                "É verdade. A chuva sabe chegar sozinha na hora dela."
               ]
             },
             "epistemic": "inferred",

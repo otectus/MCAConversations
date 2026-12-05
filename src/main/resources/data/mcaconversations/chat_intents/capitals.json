@@ -31,7 +31,6 @@
     "capitals.crown": {
       "question": "conversations.cat.village",
       "answer": "crown",
-      "context": "conversations.cat.village",
       "keywords": {
         "rules": 1.8,
         "governa": 1.8,
@@ -59,7 +58,6 @@
     "capitals.court": {
       "question": "conversations.cat.village",
       "answer": "court",
-      "context": "conversations.cat.village",
       "keywords": {
         "court": 1.8,
         "corte": 1.8
@@ -67,6 +65,11 @@
       "requiresAny": [
         "court",
         "corte"
+      ],
+      "antiKeywords": [
+        "petition",
+        "envoy",
+        "relief"
       ],
       "phrases": [
         "what is the court like",
@@ -79,7 +82,6 @@
     "capitals.house": {
       "question": "conversations.cat.village",
       "answer": "house",
-      "context": "conversations.cat.village",
       "keywords": {
         "belong": 1.8,
         "pertence": 1.8,
@@ -103,7 +105,6 @@
     "capitals.realm": {
       "question": "conversations.cat.village",
       "answer": "realm",
-      "context": "conversations.cat.village",
       "keywords": {
         "beyond": 1.8,
         "walls": 1.8,
@@ -119,6 +120,12 @@
         "muros",
         "realm",
         "reino"
+      ],
+      "antiKeywords": [
+        "envoy",
+        "petition",
+        "relief",
+        "represent"
       ],
       "phrases": [
         "how do things stand beyond the walls",

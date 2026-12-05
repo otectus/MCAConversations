@@ -25,8 +25,8 @@
     "what_im_good_at"
   ],
   "leave_label": {
-    "en": "I'll let you get back to it.",
-    "pt": "Vou deixar você voltar ao que fazia."
+    "en": "I'll let you get on.",
+    "pt": "Vou indo nessa."
   },
   "slot_lang": {
     "nit_carrying_water": {
@@ -115,19 +115,19 @@
             "mercy"
           ],
           "prompt": {
-            "en": "The jobs.",
-            "pt": "Os serviços."
+            "en": "Helping out around here.",
+            "pt": "Ajudar por aqui."
           },
           "lines": {
             "en": [
-              "I asked %3$s if I could help with %2$s and got a laugh, and the laugh was meant kindly, which is worse.",
-              "%2$s is a thing I can do. %3$s took it back off me halfway through and finished it themselves, quickly, so that it would not be awkward.",
-              "Nobody says I cannot do %2$s. They just always have somebody else in mind by the time I arrive."
+              "%3$s laughed when I offered a hand with %2$s. Not cruel, just that little laugh that shuts the door.",
+              "I can handle %2$s fine. %3$s still grabbed it straight out of my hands halfway through, rushing so nobody would stare.",
+              "By the time I show up for %2$s, somebody else already has their hands on it. Every single time."
             ],
             "pt": [
-              "Perguntei a %3$s se eu podia ajudar com %2$s e recebi uma risada, e a risada era bem-intencionada, o que é pior.",
-              "%2$s é uma coisa que eu sei fazer. %3$s tirou de mim no meio e terminou sozinho, rápido, para não ficar constrangedor.",
-              "Ninguém diz que eu não posso fazer %2$s. Só que sempre já têm outra pessoa em mente quando eu chego."
+              "%3$s deu risada quando ofereci ajuda para %2$s. Nem foi por mal, foi só aquele riso que já corta o assunto.",
+              "Eu dou conta de %2$s direito. Mesmo assim, %3$s puxou da minha mão no meio, com pressa para ninguém ficar olhando.",
+              "Quando eu chego para %2$s, já botaram outra pessoa no lugar. Toda vez é a mesma história."
             ]
           },
           "replies": [
@@ -140,8 +140,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Can you do it?",
-                "pt": "Você consegue fazer?"
+                "en": "Can you actually do it?",
+                "pt": "Você dá conta mesmo?"
               },
               "phrases": [
                 "can you do it",
@@ -167,14 +167,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Yes. Slower than the baker's boy and I have never once spilled any, which is a trade the baker would take.",
-                    "%2$s, yes. Some things no. I know the difference better than anybody, because I am the one who finds out.",
-                    "Thank you for asking that instead of asking whether I mind. Everyone asks whether I mind."
+                    "Might take me a bit longer than the miller's kid, sure. Never dropped a single load yet, though.",
+                    "With %2$s, yeah. Other stuff, maybe not, and I know my own limits better than folks standing around watching.",
+                    "First person all week to ask if I can do it, instead of patting my arm and asking how I feel."
                   ],
                   "pt": [
-                    "Consigo. Mais devagar que o menino do padeiro e nunca derramei nada, o que é uma troca que o padeiro aceitaria.",
-                    "%2$s, sim. Algumas coisas não. Eu sei a diferença melhor que qualquer um, porque sou eu quem descobre.",
-                    "Obrigada por perguntar isso em vez de perguntar se eu me incomodo. Todo mundo pergunta se eu me incomodo."
+                    "Posso até demorar mais que o filho do moleiro. Mas nunca deixei cair nada no chão até hoje.",
+                    "Com %2$s, sim. Outras coisas, talvez não, e eu conheço meu limite melhor que quem só fica olhando.",
+                    "Primeira pessoa na semana que pergunta se eu sei fazer, em vez de dar tapinha no ombro e perguntar se fiquei chateada."
                   ]
                 }
               }
@@ -188,8 +188,8 @@
               "tone": "gentle",
               "outcome": "resisted",
               "label": {
-                "en": "I could speak to them for you.",
-                "pt": "Eu posso falar com eles por você."
+                "en": "Want me to put in a word?",
+                "pt": "Quer que eu fale com eles?"
               },
               "phrases": [
                 "i could speak to them for you",
@@ -210,14 +210,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Then it is your word they trust, and next time I am back at the start with a smaller start.",
-                    "That is kind and I would rather you did not. I have watched people be spoken for and they never stop being spoken for.",
-                    "Ask me to help you with something instead. That is worth four of anybody putting in a word."
+                    "Don't bother. If they only say yes because of you, I'm right back at square one tomorrow.",
+                    "Keep your breath. Once someone starts speaking for you around here, nobody ever lets you speak again.",
+                    "Save the favors and just toss me a chore of yours sometime. Beats begging half the village."
                   ],
                   "pt": [
-                    "Aí é na sua palavra que eles confiam, e da próxima vez eu volto ao começo com um começo menor.",
-                    "É gentil e eu preferia que não. Já vi gente falada por outros e nunca param de ser faladas por outros.",
-                    "Peça ajuda a mim em alguma coisa. Isso vale por quatro pessoas dando uma palavra."
+                    "Melhor não. Se só aceitarem por causa de você, amanhã eu volto para a estaca zero.",
+                    "Deixa quieto. Depois que começam a falar por você por aqui, ninguém mais te deixa abrir a boca.",
+                    "Guarda esse favor e me passa um serviço seu qualquer dia desses. Vale bem mais que pedir esmola para a vila."
                   ]
                 }
               }
@@ -231,8 +231,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "You deserve a fair chance at it.",
-                "pt": "Você merece uma chance justa nisso."
+                "en": "They owe you a fair shot.",
+                "pt": "Eles deviam te dar uma chance."
               },
               "phrases": [
                 "that is unfair on you",
@@ -241,7 +241,8 @@
               "requires_any": [
                 "unfair",
                 "deserve",
-                "chance"
+                "chance",
+                "fair"
               ],
               "disposition": {
                 "warmth": 3,
@@ -255,14 +256,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "It is not. I am careful about that word, though, because most of them are being nice and nice is harder to argue with.",
-                    "Thank you. I would rather be told it is unfair than told I am doing well, and I get told I am doing well a great deal.",
-                    "I have stopped keeping a list. The list did nothing for me except make me sour company, and sour company gets asked to help even less."
+                    "Hard to fight folks when they're smiling at you. Makes you look mean just for pushing back.",
+                    "Beats the fake praise I usually get. Half the square tells me I'm doing great while handing my broom to someone else.",
+                    "I quit keeping score months ago. Holding grudges just soured my mood and gave them another excuse."
                   ],
                   "pt": [
-                    "Não é. Mas eu sou cuidadosa com essa palavra, porque a maioria está sendo gentil, e gentileza é mais difícil de contestar.",
-                    "Obrigada. Prefiro que me digam que é injusto a que me digam que estou indo bem, e me dizem que estou indo bem o tempo todo.",
-                    "Parei de fazer lista. A lista não fez nada por mim além de me deixar azeda, e companhia azeda é chamada para ajudar ainda menos."
+                    "É difícil brigar com quem te trata sorrindo. A gente é que sai de grossa se reclamar.",
+                    "Antes isso que os elogios falsos de sempre. Metade da praça me chama de esforçada enquanto passa a vassoura para outro.",
+                    "Larguei mão de ficar contando essas coisas faz tempo. Guardar raiva só me azedava e ainda dava desculpa para eles."
                   ]
                 }
               }
@@ -280,19 +281,19 @@
             "task"
           ],
           "prompt": {
-            "en": "The jobs, since.",
-            "pt": "Os serviços, depois disso."
+            "en": "How work's going now.",
+            "pt": "Como anda o trabalho."
           },
           "lines": {
             "en": [
-              "I do %2$s now. Every day. Nobody announced it — they just stopped finding somebody else.",
-              "It took a month of turning up before anybody asked, and then one person asked, and now three do.",
-              "%2$s is mine. I am slower and I have not made a single mistake, and one of those facts gets mentioned and the other does not."
+              "I've been on %2$s every morning now. Nobody made a speech about it, they just quit calling someone else.",
+              "Took a solid month of just showing up early. One neighbor finally caved, and now three of them send for me.",
+              "Got %2$s locked down now. Sure, I take my time, but my hands don't slip and nothing gets ruined."
             ],
             "pt": [
-              "Eu faço %2$s agora. Todo dia. Ninguém anunciou — só pararam de procurar outra pessoa.",
-              "Levou um mês aparecendo antes de alguém pedir, e aí uma pessoa pediu, e agora três pedem.",
-              "%2$s é meu. Sou mais devagar e não cometi um erro sequer, e um desses fatos é mencionado e o outro não."
+              "Agora %2$s é comigo toda manhã. Ninguém fez discurso, só pararam de chamar outro.",
+              "Foi um mês inteiro chegando cedo todo dia. Um vizinho acabou cedendo, e agora três me chamam.",
+              "Fiquei responsável por %2$s de vez. Demoro um pouco mais, mas não erro a mão nem estrago nada."
             ]
           },
           "replies": [
@@ -305,8 +306,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "How did they come round?",
-                "pt": "Como eles mudaram de ideia?"
+                "en": "What made them change their minds?",
+                "pt": "O que fez eles mudarem de ideia?"
               },
               "phrases": [
                 "how did they come round",
@@ -314,7 +315,8 @@
               ],
               "requires_any": [
                 "round",
-                "changed"
+                "changed",
+                "change"
               ],
               "disposition": {
                 "familiarity": 2
@@ -328,14 +330,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "I turned up at the same hour for a month and did it badly and then less badly, where they could see.",
-                    "Somebody was ill. That is the honest answer — a gap opened and I was standing in it, and afterwards it would have been awkward to take it back.",
-                    "I stopped asking. Asking makes it a favour. Being there at the right time makes it a solution, and people like solutions."
+                    "Showed up at the same hour for four weeks straight. Fumbled a bit the first week, got steady by the third, right under their noses.",
+                    "Honest truth? The usual guy caught a fever. I stepped in before anyone could fuss, and by Friday it felt rude to boot me.",
+                    "Quit begging for a turn. Begging sounds like charity, so I just stood ready with dry boots when they needed hands."
                   ],
                   "pt": [
-                    "Apareci no mesmo horário por um mês e fiz mal, e depois menos mal, onde eles podiam ver.",
-                    "Alguém adoeceu. É a resposta honesta — abriu uma brecha e eu estava parada nela, e depois teria sido constrangedor tomar de volta.",
-                    "Parei de pedir. Pedir transforma em favor. Estar ali na hora certa transforma em solução, e as pessoas gostam de solução."
+                    "Apareci na mesma hora por quatro semanas seguidas. Me atrapalhei na primeira, firmei na terceira, bem na frente deles.",
+                    "Quer saber a verdade? O rapaz de sempre pegou febre. Entrei no lugar antes que reclamassem, e na sexta já ficava feio me tirar.",
+                    "Parei de ficar implorando vez. Pedir parece favor, então passei a ficar pronta na hora que precisavam de braço."
                   ]
                 }
               }
@@ -376,19 +378,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "Something you saw.",
-            "pt": "Uma coisa que você viu."
+            "en": "Something odd you spotted.",
+            "pt": "Algo estranho que você viu."
           },
           "lines": {
             "en": [
-              "There was %2$s yesterday and I told two people and both of them said thank you in the voice.",
-              "%2$s. I am fairly sure it matters. I am also fairly sure nobody is going to check, because of who noticed it.",
-              "I see things. It is the one thing I am reliably better at, and it is worth nothing if the telling does not work."
+              "Caught %2$s yesterday and told two folks nearby. Both gave me a polite smile and walked right past.",
+              "There's %2$s out there, and it's bad news. Nobody's going to bother checking, though, since it came from me.",
+              "I've got sharp eyes, always have. Doesn't count for much when folks tune out the second I open my mouth."
             ],
             "pt": [
-              "Teve %2$s ontem e eu contei a duas pessoas e as duas disseram obrigado naquele tom.",
-              "%2$s. Tenho quase certeza de que importa. Também tenho quase certeza de que ninguém vai conferir, por causa de quem reparou.",
-              "Eu reparo em coisas. É a única coisa em que sou confiavelmente melhor, e não vale nada se o contar não funciona."
+              "Notei %2$s ontem e avisei dois vizinhos. Os dois deram aquele sorriso educado e passaram reto.",
+              "Tinha %2$s por aí, e isso não é bom sinal. Mas ninguém vai lá conferir, só porque fui eu que avisei.",
+              "Sempre tive olho bom para reparar nas coisas. Só não adianta nada quando tapam o ouvido assim que abro a boca."
             ]
           },
           "replies": [
@@ -401,8 +403,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Tell me exactly what you saw.",
-                "pt": "Me conte exatamente o que você viu."
+                "en": "Tell me what you noticed, start to finish.",
+                "pt": "Me conta direitinho o que você notou."
               },
               "phrases": [
                 "tell me exactly what you saw",
@@ -434,14 +436,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "%2$s, between the second and third bell, and there were two sets of prints and only one of them came back.",
-                    "Right. I have been holding this for a day and a half and you are the first person to ask for the details rather than the summary.",
-                    "%2$s. I can show you where. It will take ten minutes and if I am wrong I will say so out loud in front of you."
+                    "Right around midday, %2$s. Mud was fresh too, two sets of boot tracks going out and only one coming back.",
+                    "Been sitting on this since yesterday morning. You're the first one to actually want the facts instead of brushing me off.",
+                    "Come look at %2$s with me. Five-minute walk, and if it's nothing, I'll own up to it right there."
                   ],
                   "pt": [
-                    "%2$s, entre o segundo e o terceiro sino, e havia duas trilhas de pegadas e só uma voltou.",
-                    "Certo. Estou segurando isso há um dia e meio e você é a primeira pessoa a pedir os detalhes em vez do resumo.",
-                    "%2$s. Posso te mostrar onde. Leva dez minutos e, se eu estiver errada, eu digo em voz alta na sua frente."
+                    "Lá pelo meio-dia, %2$s. A lama estava fresca, duas marcas de bota indo e só uma voltando.",
+                    "Estou guardando isso desde ontem de manhã. Você é a primeira pessoa a querer saber direito em vez de me despachar.",
+                    "Vem conferir %2$s comigo. Cinco minutos a pé, e se não for nada eu assumo na hora."
                   ]
                 }
               }
@@ -455,8 +457,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Who would actually listen?",
-                "pt": "Quem de fato escutaria?"
+                "en": "Who around here actually listens?",
+                "pt": "Quem daqui costuma dar ouvidos?"
               },
               "phrases": [
                 "who would actually listen",
@@ -464,7 +466,8 @@
               ],
               "requires_any": [
                 "listen",
-                "person"
+                "person",
+                "actually"
               ],
               "disposition": {
                 "familiarity": 2
@@ -477,14 +480,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "The guard, if I catch her walking rather than standing. Standing still, she is being official at me. Walking, she just listens.",
-                    "Nobody, first time. Anybody, third time, if I say the same words in the same order and do not get flustered.",
-                    "That is the actual problem and it has taken me years to see it. It is not that I am wrong. It is that I have to be right three times."
+                    "The watchwoman, if I catch her on patrol. Standing at her post she puts on her stiff voice, walking she actually hears me out.",
+                    "First time I speak up? Nobody. By the third time, if I keep my voice flat and don't trip on my words, someone might bite.",
+                    "Took me years to figure out the rule here. Other folks get believed on the spot, I have to prove it three times over."
                   ],
                   "pt": [
-                    "A guarda, se eu pegar ela caminhando em vez de parada. Parada, ela está sendo oficial comigo. Caminhando, ela só escuta.",
-                    "Ninguém, na primeira vez. Qualquer um, na terceira, se eu disser as mesmas palavras na mesma ordem e não me atrapalhar.",
-                    "É esse o problema de verdade e levei anos para enxergar. Não é que eu esteja errada. É que eu preciso estar certa três vezes."
+                    "A guarda, se eu pegar ela fazendo ronda. Parada no posto ela faz cara de brava, andando ela até escuta.",
+                    "Na primeira vez? Ninguém. Lá pela terceira, se eu falar calmo e sem gaguejar, alguém resolve ouvir.",
+                    "Levei anos para entender como funciona aqui. Acreditam nos outros de primeira, eu tenho que provar três vezes."
                   ]
                 }
               }
@@ -501,19 +504,19 @@
             "thing"
           ],
           "prompt": {
-            "en": "That thing you noticed.",
-            "pt": "Aquilo que você reparou."
+            "en": "That trouble you spotted.",
+            "pt": "Aquilo que você avisou."
           },
           "lines": {
             "en": [
-              "%2$s turned out to matter. The guard went and looked and came back and said so where people could hear.",
-              "I was right, and being right in public once is worth about a year of being right quietly.",
-              "Somebody asked me yesterday whether I had seen anything odd. Asked me first. I have thought about it more than it deserves."
+              "Turns out %2$s was a real problem. The guard went out to check and told the whole square I called it right.",
+              "Feels strange, honestly. Getting backed up once in front of everybody does more for me than a whole year of biting my tongue.",
+              "A neighbor actually stopped me yesterday to ask if I'd seen anything out of place. Came straight to me first, can you believe that?"
             ],
             "pt": [
-              "%2$s acabou importando. A guarda foi lá, olhou, voltou e disse isso onde as pessoas podiam ouvir.",
-              "Eu estava certa, e estar certa em público uma vez vale por um ano de estar certa em silêncio.",
-              "Alguém me perguntou ontem se eu tinha visto algo estranho. Perguntou a mim primeiro. Pensei nisso mais do que merece."
+              "No fim, %2$s era problema sério mesmo. A guarda foi conferir e falou no meio da praça que eu tinha razão.",
+              "É até estranho, falando sério. Ter razão uma vez na frente de todo mundo vale mais que um ano inteiro calada.",
+              "Um vizinho me parou ontem perguntando se eu tinha visto algo fora do lugar. Veio direto em mim primeiro, acredita?"
             ]
           },
           "replies": [
@@ -526,8 +529,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "They asked you first.",
-                "pt": "Perguntaram a você primeiro."
+                "en": "Looks like they're starting to trust your eyes.",
+                "pt": "Parece que começaram a confiar no seu olho."
               },
               "phrases": [
                 "they asked you first",
@@ -535,7 +538,8 @@
               ],
               "requires_any": [
                 "asked",
-                "first"
+                "first",
+                "starting"
               ],
               "disposition": {
                 "warmth": 3,
@@ -550,14 +554,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "First. I know how small that sounds. I am not going to pretend it was small to me.",
-                    "Once. I am not building anything on one, and I did notice, and I will notice if it happens again.",
-                    "Thank you for saying the thing rather than making it a lesson about believing in myself. I did not need the lesson. I needed somebody to ask."
+                    "Sounds like nothing to anyone else, I know. Still, my chest felt lighter all afternoon.",
+                    "One time isn't a habit, so I'm not getting ahead of myself. Still, I'll keep my eyes open same as always.",
+                    "Glad you didn't turn this into some big pep talk. All I ever wanted was for someone to ask."
                   ],
                   "pt": [
-                    "Primeiro. Eu sei o quanto isso soa pequeno. Não vou fingir que foi pequeno para mim.",
-                    "Uma vez. Não estou construindo nada em cima de uma vez, e eu reparei, e vou reparar se acontecer de novo.",
-                    "Obrigada por dizer a coisa em vez de transformar numa lição sobre acreditar em mim. Eu não precisava da lição. Precisava que alguém perguntasse."
+                    "Para os outros pode parecer bobagem, eu sei. Mas passei a tarde inteira bem mais leve.",
+                    "Uma vez só não faz costume, não vou me iludir. Mesmo assim, continuo de olho aberto como sempre.",
+                    "Ainda bem que você não veio com sermão de incentivo. Eu só precisava que alguém perguntasse mesmo."
                   ]
                 }
               }
@@ -597,19 +601,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "The meeting.",
-            "pt": "A reunião."
+            "en": "That village meeting.",
+            "pt": "A reunião da vila."
           },
           "lines": {
             "en": [
-              "There was %2$s and nobody told me it was happening, and it was about a thing I use every day.",
-              "I went to %2$s. I said one sentence and three people started talking, and by the time they finished the subject had moved.",
-              "%2$s decided something that affects my morning, and I found out from a child."
+              "They held %2$s without breathing a word to me. Funny, seeing how I haul from there every single day.",
+              "Showed up to %2$s anyway. Got three words out before half the room talked right over me and moved on.",
+              "They settled the whole thing at %2$s, wrecked half my morning chores, and I had to hear it from a kid on the road."
             ],
             "pt": [
-              "Teve %2$s e ninguém me avisou que ia acontecer, e era sobre uma coisa que eu uso todo dia.",
-              "Fui a %2$s. Disse uma frase e três pessoas começaram a falar, e quando terminaram o assunto já tinha mudado.",
-              "%2$s decidiu uma coisa que afeta minha manhã, e eu fiquei sabendo por uma criança."
+              "Fizeram %2$s sem me dar um pio. Engraçado, logo eu que uso aquilo lá todo santo dia.",
+              "Mesmo assim fui para %2$s. Mal soltei três palavras e já começaram a falar por cima até mudar de assunto.",
+              "Decidiram tudo durante %2$s, atrapalharam minha manhã inteira, e eu só soube por uma criança na rua."
             ]
           },
           "replies": [
@@ -622,8 +626,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What would you have said?",
-                "pt": "O que você teria dito?"
+                "en": "What were you trying to tell them?",
+                "pt": "O que você queria falar lá?"
               },
               "phrases": [
                 "what would you have said",
@@ -631,7 +635,8 @@
               ],
               "requires_any": [
                 "said",
-                "sentence"
+                "sentence",
+                "trying"
               ],
               "disposition": {
                 "familiarity": 3,
@@ -645,14 +650,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "That the bucket rope is the problem and not the well. I am there at first light every day and I am the only one who sees it wet.",
-                    "One sentence. That is all I had. I had practised it, which is the part I would rather not have told you.",
-                    "It does not matter now. It will matter again in the spring, and I will say it then, in the same words, standing up."
+                    "The pulley rope's half-rotten down there. I'm out before sunrise, I'm the one wringing freezing water out of my sleeves.",
+                    "Just one short point. Even muttered it to myself on the walk over so I wouldn't freeze up, pathetic as that sounds.",
+                    "Too late for today. Come spring, when the mud freezes again, I'll stand right up and say it loud enough for the back row."
                   ],
                   "pt": [
-                    "Que o problema é a corda do balde e não o poço. Estou lá todo dia ao amanhecer e sou a única que vê aquilo molhado.",
-                    "Uma frase. Era tudo o que eu tinha. Eu tinha ensaiado, que é a parte que eu preferia não ter contado.",
-                    "Agora não importa. Vai importar de novo na primavera, e eu digo então, com as mesmas palavras, de pé."
+                    "A corda da roldana está podre lá embaixo. Eu chego antes do sol nascer, sou eu quem torce a manga gelada todo dia.",
+                    "Era só uma frase curta. Vim até repetindo no caminho para não travar na hora, olha que besteira.",
+                    "Para hoje já passou. Mas na primavera, quando apertar de novo, eu levanto e falo alto para o fundo inteiro ouvir."
                   ]
                 }
               }
@@ -666,8 +671,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Say it again and I'll back you.",
-                "pt": "Diga de novo e eu te apoio."
+                "en": "Speak up next time, I'll stand behind you.",
+                "pt": "Fala na próxima que eu fico do seu lado."
               },
               "phrases": [
                 "say it again and i will back you",
@@ -696,14 +701,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Behind, not instead of. If you say it for me they will hear you, and I will still be the person who cannot say things.",
-                    "All right. Next time. And if they talk over me, wait, and then say you would like to hear the end of it.",
-                    "That is the useful version of help and almost nobody offers it. Everybody offers the other one."
+                    "Behind me, deal, just don't say it for me. If you talk, they'll only remember you, and I stay invisible.",
+                    "All right, next gathering. If they start interrupting, just hold a hand up and ask them to let me finish.",
+                    "Now that's real backing. Usually people just shove me behind them and take over the whole thing."
                   ],
                   "pt": [
-                    "Atrás, não no lugar. Se você disser por mim, eles vão ouvir você, e eu continuo sendo a pessoa que não consegue dizer as coisas.",
-                    "Está bem. Na próxima. E se falarem por cima de mim, espere, e depois diga que gostaria de ouvir o final.",
-                    "Essa é a versão útil da ajuda e quase ninguém oferece. Todo mundo oferece a outra."
+                    "Do meu lado sim, mas não fala por mim. Se você falar, só prestam atenção em você e eu continuo invisível.",
+                    "Fechado, na próxima reunião. Se tentarem me cortar, só pede para esperarem eu terminar a frase.",
+                    "Isso sim é apoio de verdade. Normalmente só me botam para trás e resolvem tudo sem mim."
                   ]
                 }
               }
@@ -717,19 +722,19 @@
             "acknowledge"
           ],
           "prompt": {
-            "en": "The meeting, in the end.",
-            "pt": "A reunião, no fim."
+            "en": "How the meeting went.",
+            "pt": "Como foi a reunião."
           },
           "lines": {
             "en": [
-              "I said it standing up and somebody waited for me to finish, and then the rope got replaced.",
-              "It took twenty seconds. Twenty seconds and a year of working out how to get them.",
-              "Nobody has said anything about it since, which is exactly right. It was a sentence about a rope, not a triumph."
+              "Stood up and got my piece out, and for once nobody cut me off. New rope was hung by sundown.",
+              "Took all of twenty seconds. Funny how hard it was to buy myself twenty quiet seconds in a room full of neighbors.",
+              "Nobody made a big deal out of it afterward, which suits me fine. We needed a new rope, we got a new rope."
             ],
             "pt": [
-              "Eu disse de pé e alguém esperou eu terminar, e aí a corda foi trocada.",
-              "Levou vinte segundos. Vinte segundos e um ano descobrindo como consegui-los.",
-              "Ninguém comentou nada desde então, o que está exatamente certo. Era uma frase sobre uma corda, não um triunfo."
+              "Levantei e falei o que tinha que falar, e dessa vez ninguém me cortou. Antes do anoitecer já tinham trocado a corda.",
+              "Levou só uns vinte segundos. Engraçado como custou caro conseguir vinte segundos de silêncio no meio dos vizinhos.",
+              "Ninguém ficou fazendo alarde depois, o que para mim é ótimo. Precisava de corda nova, botaram corda nova."
             ]
           },
           "replies": [
@@ -742,8 +747,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "You said it yourself.",
-                "pt": "Você mesma disse."
+                "en": "You spoke up on your own.",
+                "pt": "Você mesma foi lá e falou."
               },
               "phrases": [
                 "you said it yourself",
@@ -751,7 +756,8 @@
               ],
               "requires_any": [
                 "yourself",
-                "said"
+                "said",
+                "spoke"
               ],
               "disposition": {
                 "warmth": 3,
@@ -766,14 +772,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "I did. With somebody standing there, which I want counted, because doing it alone would have been a different thing entirely.",
-                    "And the rope is new. That is the part I keep going back to. A sentence turned into a rope.",
-                    "Yes. And next time I will need less help, and the time after that probably less again, and that is the whole plan."
+                    "Having you standing at the back mattered plenty, though. I wouldn't have held my nerve alone.",
+                    "Best part is walking past that fresh hemp rope every morning. Feels good knowing my words bought that.",
+                    "Next time I probably won't even need a backup. Time after that, even less, until they just wait their turn."
                   ],
                   "pt": [
-                    "Disse. Com alguém ali de pé, o que eu quero que conte, porque fazer sozinha teria sido outra coisa totalmente.",
-                    "E a corda é nova. É a parte à qual eu volto sempre. Uma frase virou uma corda.",
-                    "Sim. E na próxima vou precisar de menos ajuda, e na seguinte provavelmente menos ainda, e é esse o plano inteiro."
+                    "Mas ter você ali atrás fez toda diferença. Sozinha eu não ia segurar a voz firme daquele jeito.",
+                    "O melhor é passar por aquela corda nova todo dia de manhã. Dá gosto saber que saiu da minha boca.",
+                    "Da próxima vez capaz de eu nem precisar de reforço. E na outra menos ainda, até acostumarem a esperar eu falar."
                   ]
                 }
               }
@@ -785,17 +791,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Something more?",
-      "pt": "Mais alguma coisa?"
+      "en": "Anything else to ask?",
+      "pt": "Quer perguntar mais algo?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of being written off?",
-        "pt": "Qual é a parte mais difícil de ser descartada?"
+        "en": "What stings worst when they brush you off?",
+        "pt": "O que mais pesa quando te deixam de lado?"
       },
       "requires_any": [
         "hardest",
-        "written"
+        "written",
+        "stings"
       ],
       "phrases": [
         "what is the hardest part of being written off",
@@ -803,8 +810,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to your day.",
-      "pt": "Vou deixar você com o seu dia."
+      "en": "That's all for now, take care.",
+      "pt": "Era só isso por hoje, se cuida."
     }
   }
 }

@@ -10,14 +10,14 @@
   "return_question": "conversations.cat.village",
   "leave_lines": {
     "en": [
-      "It goes on either way.",
-      "Right. That is the place.",
-      "It will still be here tomorrow."
+      "Anyway, the village keeps turning.",
+      "Right. Back to work then.",
+      "Same place tomorrow, I suppose."
     ],
     "pt": [
-      "Segue de qualquer jeito.",
-      "Certo. É o lugar.",
-      "Ainda vai estar aqui amanhã."
+      "Enfim, a vila continua rodando.",
+      "Certo. De volta ao serviço.",
+      "Amanhã está tudo aí de novo."
     ]
   },
   "ages": [
@@ -25,17 +25,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Fair enough.",
-    "pt": "Justo."
+    "en": "We can leave it there.",
+    "pt": "Podemos parar por aqui."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about the village?",
-      "pt": "Mais alguma coisa sobre a vila?"
+      "en": "Still on the village?",
+      "pt": "Ainda sobre a vila?"
     },
     "leave": {
-      "en": "That's the place, then.",
-      "pt": "É o lugar, então."
+      "en": "Enough about the village for now.",
+      "pt": "Já deu de falar da vila."
     }
   },
   "scenes": [
@@ -65,19 +65,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "This place lately.",
-        "pt": "Este lugar ultimamente."
+        "en": "How busy it's getting.",
+        "pt": "Como anda cheio por aqui."
       },
       "lines": {
         "en": [
-          "With this many people, there's room for more company and more differences of opinion.",
-          "A village this size won't fit into one conversation. I rather like that.",
-          "There are plenty of people here. Plenty of different views, too, I imagine."
+          "Place has gotten crowded lately. Hard to keep track of who's arguing with who.",
+          "Can't walk past the well anymore without bumping into someone I don't recognize yet.",
+          "Used to be everybody agreed on how things ran, mostly because there were only twelve of us."
         ],
         "pt": [
-          "Com tanta gente, há espaço para mais companhia e mais opiniões diferentes.",
-          "Uma vila deste tamanho não cabe numa conversa só. Eu gosto disso.",
-          "Há bastante gente aqui. Imagino que bastante opinião diferente também."
+          "O lugar anda cheio ultimamente. Difícil até acompanhar quem está brigando com quem.",
+          "Não dá mais para passar pelo poço sem esbarrar em alguém que eu ainda não conheço.",
+          "Antes todo mundo concordava com tudo, muito porque éramos só uns doze."
         ]
       },
       "replies": [
@@ -90,8 +90,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Is bigger better?",
-            "pt": "Maior é melhor?"
+            "en": "Is having more people here actually better?",
+            "pt": "Ter mais gente aqui é mesmo melhor?"
           },
           "phrases": [
             "is bigger better",
@@ -99,7 +99,8 @@
           ],
           "requires_any": [
             "bigger",
-            "growing"
+            "growing",
+            "actually"
           ],
           "disposition": {
             "familiarity": 2
@@ -111,14 +112,14 @@
             "shape": "debate",
             "lines": {
               "en": [
-                "Sometimes. More people can mean more help, but we still have to make room for each other.",
-                "It depends how we treat people. A head count won't tell you whether someone feels welcome.",
-                "It could be. More company is welcome if people still make room for each other."
+                "Depends on the day. More hands to haul timber, sure, and twice as many folks complaining about the fence.",
+                "Some days it helps. Other days you just wish the baker didn't have a queue out the door.",
+                "Hard to tell yet. A bigger crowd only works if folks still look out for each other."
               ],
               "pt": [
-                "Às vezes. Mais gente pode significar mais ajuda, mas ainda precisamos dar espaço uns aos outros.",
-                "Depende de como tratamos as pessoas. Contar moradores não diz se alguém se sente acolhido.",
-                "Pode ser. Mais companhia é boa se as pessoas ainda dão espaço umas às outras."
+                "Depende do dia. Mais braço para carregar madeira, claro, e o dobro de gente reclamando da cerca.",
+                "Tem dia que ajuda. Em outros, dá só vontade de a padaria não ter fila até a rua.",
+                "Cedo para dizer. Muita gente junta só funciona quando ainda há cuidado de um com o outro."
               ]
             },
             "epistemic": "inferred",
@@ -134,8 +135,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "It's a good place to arrive in.",
-            "pt": "É um bom lugar para se chegar."
+            "en": "It feels like a good place to land.",
+            "pt": "Parece um bom lugar para chegar."
           },
           "phrases": [
             "it is a good place to arrive in",
@@ -156,14 +157,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I'm glad it feels that way to you. It's something worth trying to keep.",
-                "That's good to hear. I'd want new faces to have room here too.",
-                "I'm pleased you think so. A welcome is worth keeping in good order."
+                "Good to hear you say that. We try not to freeze newcomers out.",
+                "Glad you think so. Took us long enough to get the roofs fixed and the paths cleared.",
+                "That's nice of you to say. Hope it stays friendly as it grows."
               ],
               "pt": [
-                "Que bom que você sente isso. É algo que vale tentar manter.",
-                "É bom ouvir isso. Quero que quem chega também tenha espaço por aqui.",
-                "Que bom que você pensa assim. Vale cuidar bem da forma como recebemos as pessoas."
+                "Bom ouvir isso de você. A gente tenta não deixar quem chega de fora.",
+                "Fico contente que ache isso. Levou tempo até arrumar os telhados e limpar as trilhas.",
+                "Gentileza sua dizer isso. Tomara que continue acolhedor enquanto cresce."
               ]
             },
             "epistemic": "inferred",
@@ -198,19 +199,19 @@
       "cooldown_days": 2,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "How the village is taking it.",
-        "pt": "Como a vila está levando."
+        "en": "Word around the village.",
+        "pt": "O que falam na vila."
       },
       "lines": {
         "en": [
-          "There's recent village news. I wouldn't assume everyone feels the same way about it.",
-          "After news gets around, people can have very different reactions. I'd rather ask than guess.",
-          "Recent news can matter differently to different people. I'd bear that in mind."
+          "News travels fast around here, though half of it gets twisted before supper.",
+          "Everybody's talking about what happened, and nobody seems to agree on what it means.",
+          "If you're wondering how folks are taking the latest news, don't ask me to speak for the whole street."
         ],
         "pt": [
-          "Há notícias recentes da vila. Não vou presumir que todo mundo sente a mesma coisa.",
-          "Depois que uma notícia se espalha, as reações podem ser bem diferentes. Prefiro perguntar a adivinhar.",
-          "Uma notícia recente pode importar de jeitos diferentes. Eu lembraria disso."
+          "Notícia corre rápido aqui, mas metade já chega torta antes do jantar.",
+          "Todo mundo comentando o que houve, e ninguém se entende sobre o que isso quer dizer.",
+          "Se quer saber como estão levando a novidade, não conte comigo para falar pela rua inteira."
         ]
       },
       "replies": [
@@ -223,8 +224,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How would you find out who needs a hand?",
-            "pt": "Como você descobriria quem precisa de ajuda?"
+            "en": "How do you tell who needs a hand?",
+            "pt": "Como você sabe quem precisa de ajuda?"
           },
           "phrases": [
             "how would you find out who needs a hand"
@@ -253,14 +254,14 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "Ask the people involved, without announcing their business for them.",
-                "Start with an offer they can refuse. I don't have a list of everyone's needs.",
-                "I'd ask, rather than decide for a household what it must need."
+                "You walk over and ask them quietly, instead of announcing it in the square.",
+                "I just offer to carry water or mend a gate. If they wave me off, I leave it be.",
+                "Better to check in person than guess from across the yard what a house is short on."
               ],
               "pt": [
-                "Perguntaria aos envolvidos, sem anunciar os assuntos deles por conta própria.",
-                "Começaria com uma oferta que possam recusar. Não tenho uma lista das necessidades de todo mundo.",
-                "Eu perguntaria, em vez de decidir do que uma casa deve precisar."
+                "Você vai lá e pergunta baixo, sem fazer anúncio no meio da praça.",
+                "Ofereço carregar água ou consertar o portão. Se disserem que não precisa, sigo meu rumo.",
+                "Melhor passar lá e perguntar do que ficar adivinhando do quintal o que falta na casa."
               ]
             },
             "epistemic": "inferred",
@@ -276,8 +277,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "People deserve room for different reactions.",
-            "pt": "As pessoas merecem espaço para reagir de jeitos diferentes."
+            "en": "Fair enough that folks react differently.",
+            "pt": "Normal cada um reagir de um jeito."
           },
           "phrases": [
             "people deserve room for different reactions"
@@ -287,7 +288,8 @@
             "deserve",
             "room",
             "different",
-            "reactions"
+            "reactions",
+            "differently"
           ],
           "disposition": {
             "warmth": 3
@@ -299,14 +301,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I think so. Even good news can be complicated for someone.",
-                "Yes. A village doesn't become kinder by requiring everyone to agree.",
-                "Exactly. Hearing a reaction is more useful than prescribing one."
+                "Right. Even good news can leave somebody out in the cold.",
+                "Yeah. Expecting the whole village to nod at once only starts arguments.",
+                "True enough. Listening beats telling people how they ought to feel."
               ],
               "pt": [
-                "Também acho. Até uma notícia boa pode ser complicada para alguém.",
-                "Sim. Uma vila não fica mais gentil exigindo que todos concordem.",
-                "Exatamente. Ouvir uma reação é mais útil que determinar uma."
+                "Pois é. Até notícia boa pode deixar alguém sobrando.",
+                "É. Esperar que a vila inteira concorde de primeira só arruma confusão.",
+                "Verdade. Ouvir resolve mais do que mandar os outros sentirem igual."
               ]
             },
             "epistemic": "inferred",
@@ -341,19 +343,19 @@
       "cooldown_days": 2,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "The village.",
-        "pt": "A vila."
+        "en": "Sorting out the news.",
+        "pt": "Digerindo a novidade."
       },
       "lines": {
         "en": [
-          "There's been %2$s. I'm still working out what that means to me.",
-          "The news is %2$s. I haven't settled on what I think about it yet.",
-          "%2$s is something to think about. I'd rather take a moment than rush to a verdict."
+          "Still trying to figure out what I make of %2$s.",
+          "With %2$s, my head's still catching up. Ask me again in a couple days.",
+          "Haven't quite settled my mind about %2$s yet. Feels too soon to call it."
         ],
         "pt": [
-          "Houve %2$s. Ainda estou pensando no que isso significa para mim.",
-          "A notícia é %2$s. Ainda não cheguei a uma opinião sobre isso.",
-          "%2$s dá o que pensar. Prefiro refletir um pouco a chegar a uma conclusão apressada."
+          "Ainda estou tentando entender o que eu acho de %2$s.",
+          "Com %2$s, minha cabeça ainda está acompanhando. Me pergunte de novo daqui a uns dias.",
+          "Não decidi direito o que pensar sobre %2$s ainda. Cedo demais para cravar."
         ]
       },
       "replies": [
@@ -366,8 +368,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What has it changed, for you?",
-            "pt": "O que isso mudou, para você?"
+            "en": "Has it changed things for you?",
+            "pt": "Isso mudou alguma coisa para você?"
           },
           "phrases": [
             "what has it changed for you",
@@ -395,19 +397,19 @@
               "change"
             ],
             "prompt": {
-              "en": "So where does that leave you?",
-              "pt": "E onde isso te deixa?"
+              "en": "Where you stand now.",
+              "pt": "Onde isso te deixa."
             },
             "lines": {
               "en": [
-                "It's made me think about what I take for granted here.",
-                "I'm thinking about how much can change while ordinary life keeps going.",
-                "It reminds me that familiar things aren't necessarily fixed things."
+                "Mostly it reminded me how much I expect to stay put around here.",
+                "Got me noticing how fast things shift while you're busy chopping wood.",
+                "Makes you realize nothing around the square stays fixed just because you're used to it."
               ],
               "pt": [
-                "Isso me fez pensar no que eu considero garantido por aqui.",
-                "Estou pensando em quanta coisa pode mudar enquanto a vida comum continua.",
-                "Isso lembra que coisas familiares não são necessariamente permanentes."
+                "Só me lembrou o quanto eu conto que tudo aqui fique no mesmo lugar.",
+                "Me fez reparar em como as coisas mudam rápido enquanto a gente só toca o dia.",
+                "Dá para ver que nada na praça fica parado só porque a gente se acostumou."
               ]
             },
             "replies": [
@@ -420,8 +422,8 @@
                 "tone": "gentle",
                 "outcome": "appreciated",
                 "label": {
-                  "en": "Take your time with it.",
-                  "pt": "Vá com calma com isso."
+                  "en": "Take your time figuring it out.",
+                  "pt": "Vai com calma pra resolver isso."
                 },
                 "phrases": [
                   "take your time with it",
@@ -447,14 +449,14 @@
                   "shape": "confide",
                   "lines": {
                     "en": [
-                      "Thank you. I don't need a final opinion by supper.",
-                      "I think I will. A little time may make it clearer.",
-                      "That seems sensible. I'd rather think than rush an answer."
+                      "Thanks. I don't need an answer ready before dinner.",
+                      "Appreciate that. A few quiet days should clear my head.",
+                      "Yeah, you're right. No sense forcing an opinion before it's ripe."
                     ],
                     "pt": [
-                      "Valeu. Não preciso ter uma opinião definitiva até o jantar.",
-                      "Acho que vou. Um pouco de tempo pode deixar mais claro.",
-                      "Parece sensato. Prefiro pensar a apressar uma resposta."
+                      "Valeu. Não preciso ter uma resposta pronta antes do jantar.",
+                      "Agradeço. Uns dias quietos devem clarear a cabeça.",
+                      "É, tem razão. Não adianta forçar opinião antes da hora."
                     ]
                   }
                 }
@@ -468,8 +470,8 @@
                 "tone": "blunt",
                 "outcome": "qualified",
                 "label": {
-                  "en": "What do you mean by taking things for granted?",
-                  "pt": "O que você quer dizer com considerar as coisas garantidas?"
+                  "en": "What were you expecting to stay the same?",
+                  "pt": "O que você esperava que ficasse igual?"
                 },
                 "phrases": [
                   "what do you mean by taking things for granted"
@@ -478,7 +480,8 @@
                   "mean",
                   "taking",
                   "things",
-                  "granted"
+                  "granted",
+                  "expecting"
                 ],
                 "disposition": {
                   "respect": 3,
@@ -492,14 +495,14 @@
                   "privacy": "discreet",
                   "lines": {
                     "en": [
-                      "Expecting a familiar place to stay the same just because it's familiar.",
-                      "Assuming there will always be another ordinary day exactly like this one.",
-                      "Forgetting that people and places keep changing, whether I notice or not."
+                      "The quiet mornings. You start thinking tomorrow's always going to look like yesterday.",
+                      "The faces down the lane. You get lazy and assume nobody's going anywhere.",
+                      "Just the whole routine. Easy to forget the village keeps moving whether you like it or not."
                     ],
                     "pt": [
-                      "Esperar que um lugar conhecido fique igual só porque é conhecido.",
-                      "Presumir que sempre haverá outro dia comum exatamente como este.",
-                      "Esquecer que pessoas e lugares continuam mudando, eu percebendo ou não."
+                      "As manhãs tranquilas. A gente começa a achar que amanhã vai ser sempre igual a ontem.",
+                      "As caras conhecidas da rua. Você relaxa e acha que ninguém vai sair do lugar.",
+                      "A rotina toda mesmo. Fácil esquecer que a vila segue andando, querendo a gente ou não."
                     ]
                   }
                 }
@@ -516,8 +519,8 @@
           "tone": "plain",
           "outcome": "accepted",
           "label": {
-            "en": "Anything that needs doing about it?",
-            "pt": "Tem algo que precise ser feito por causa disso?"
+            "en": "Need me to pitch in with anything?",
+            "pt": "Precisa que eu dê uma mão em algo?"
           },
           "phrases": [
             "anything that needs doing",
@@ -525,7 +528,8 @@
           ],
           "requires_any": [
             "doing",
-            "done"
+            "done",
+            "anything"
           ],
           "disposition": {
             "respect": 2,
@@ -540,14 +544,14 @@
             "temporal": "future",
             "lines": {
               "en": [
-                "I haven't got a specific task to ask of you. Thank you for offering.",
-                "Nothing I can name right now. I'd rather say that than invent a job.",
-                "I don't know of anything I can reasonably ask you to do about it."
+                "Nothing I can hand off to you right now, though I appreciate you asking.",
+                "Can't think of a chore to put you on. I won't make one up just to keep you busy.",
+                "We're alright for hands at the moment. Thanks for checking in."
               ],
               "pt": [
-                "Não tenho uma tarefa específica para pedir. Agradeço a oferta.",
-                "Nada que eu possa dizer agora. Prefiro admitir isso a inventar um serviço.",
-                "Não sei de nada que eu possa pedir, com razão, que você faça a respeito."
+                "Nada que eu possa passar para você agora, mas agradeço por perguntar.",
+                "Não lembro de nenhum serviço para te dar. Não vou inventar tarefa só para te ocupar.",
+                "Por enquanto estamos bem de braços por aqui. Obrigado por perguntar."
               ]
             }
           }
@@ -561,8 +565,8 @@
           "tone": "blunt",
           "outcome": "resisted",
           "label": {
-            "en": "Villages change. That's all.",
-            "pt": "Vilas mudam. É só isso."
+            "en": "Things change in villages. That's life.",
+            "pt": "Vila muda mesmo. É a vida."
           },
           "phrases": [
             "villages change",
@@ -589,14 +593,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "They do. I will keep the rest of it to myself, then.",
-                "That is true and it is not what I said. Never mind.",
-                "Yes. Well. I will not trouble you with the next one."
+                "Sure. Keep the rest to myself then.",
+                "True enough, and completely beside the point. Forget I brought it up.",
+                "Right. Well, I won't waste your time with it."
               ],
               "pt": [
-                "Mudam. Então vou guardar o resto para mim.",
-                "Isso é verdade e não é o que eu disse. Deixa para lá.",
-                "Sim. Bom. Não vou te incomodar com a próxima."
+                "Claro. Então guardo o resto para mim.",
+                "Verdade, e não era nada disso que eu estava dizendo. Deixa quieto.",
+                "Certo. Bom, não vou gastar seu tempo com isso."
               ]
             }
           }
@@ -627,19 +631,19 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Since then.",
-        "pt": "Desde então."
+        "en": "How it feels now.",
+        "pt": "Como ficou depois."
       },
       "lines": {
         "en": [
-          "%2$s, and the village closed over it the way water does. I have made my peace.",
-          "I have stopped starting sentences about %2$s. That is what settled looks like, apparently.",
-          "We had %2$s and now we simply have had it. I did not expect that to be a relief."
+          "After %2$s, everyone just went back to mending fences and baking bread. Funny how fast that happens.",
+          "I caught myself going a whole day without bringing up %2$s. Guess that means it settled.",
+          "We got through %2$s, and now it's just old news. Didn't expect that to feel like such a weight off."
         ],
         "pt": [
-          "%2$s, e a vila se fechou por cima como a água faz. Fiz as pazes com isso.",
-          "Parei de começar frases sobre %2$s. É essa a cara de estar resolvido, pelo visto.",
-          "Tivemos %2$s e agora simplesmente já tivemos. Não esperava que isso fosse um alívio."
+          "Depois de %2$s, todo mundo só voltou a arrumar cerca e assar pão. Engraçado como passa rápido.",
+          "Me peguei passando o dia inteiro sem falar de %2$s. Acho que isso quer dizer que assentou.",
+          "Passamos por %2$s, e agora já virou notícia velha. Não achei que fosse dar esse alívio."
         ]
       },
       "replies": [
@@ -652,8 +656,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I'm glad it sits easier now.",
-            "pt": "Fico feliz que isso pese menos agora."
+            "en": "Good to hear it's easier on you.",
+            "pt": "Bom saber que pesou menos."
           },
           "phrases": [
             "glad it sits easier",
@@ -674,14 +678,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "So am I. I'm able to think about it without needing an answer immediately.",
-                "It does sit easier. That doesn't mean it has stopped mattering.",
-                "Yes. I can leave room for it without making every conversation about it."
+                "Yeah, me too. Doesn't chew up my whole morning thinking about it anymore.",
+                "It is easier. Still matters, just doesn't sit in my throat all day.",
+                "Feels nice to talk about the weather again without circling back to it."
               ],
               "pt": [
-                "Eu também. Consigo pensar nisso sem precisar de uma resposta imediata.",
-                "Está mais fácil mesmo. Não quer dizer que deixou de importar.",
-                "Sim. Posso dar espaço a isso sem tornar toda conversa sobre o assunto."
+                "É, para mim também. Já não come a minha manhã inteira pensando nisso.",
+                "Ficou mais leve. Ainda importa, só não fica entalado o dia todo.",
+                "Dá gosto poder falar do tempo de novo sem voltar sempre no mesmo assunto."
               ]
             }
           }
@@ -695,8 +699,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What made the difference?",
-            "pt": "O que fez diferença?"
+            "en": "What helped it settle down?",
+            "pt": "O que fez diferença nisso?"
           },
           "phrases": [
             "what made the difference",
@@ -717,14 +721,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "Nothing clever. It stopped being the newest thing and something else took the job.",
-                "Ordinary days, one after another, none of them about it.",
-                "Somebody asked me a plain question about it and I heard my own answer."
+                "Nothing fancy. Somebody's roof leaked, and suddenly everyone had a newer problem to gossip about.",
+                "Just plain Tuesday following plain Monday until it stopped feeling fresh.",
+                "Someone asked me a blunt question about it, and I heard how tired I sounded."
               ],
               "pt": [
-                "Nada esperto. Deixou de ser a novidade e outra coisa assumiu o posto.",
-                "Dias comuns, um atrás do outro, nenhum deles sobre isso.",
-                "Alguém me fez uma pergunta simples sobre isso e eu ouvi a minha própria resposta."
+                "Nada demais. O telhado de alguém vazou, e logo todo mundo arranjou assunto mais novo.",
+                "Só uma terça comum depois de uma segunda comum, até perder a cara de novidade.",
+                "Alguém me fez uma pergunta direta sobre isso, e eu ouvi como minha resposta já soava cansada."
               ]
             }
           }
@@ -763,17 +767,17 @@
       "max_mentions_per_7_days": 2,
       "vars_used": [],
       "prompt": {
-        "en": "What this place has become.",
-        "pt": "No que este lugar se tornou."
+        "en": "Living in a capital.",
+        "pt": "Morar numa capital."
       },
       "lines": {
         "en": [
-          "We're an active capital. I'd like that to mean a good place to live, as well as somewhere with a crown.",
-          "This village is a capital. I still think the ordinary parts deserve as much care as the grand ones."
+          "So we're a capital now. Hope the fancy title comes with decent road repairs and not just banners.",
+          "Calling this place a capital feels strange. Still looks like the same mud on my boots."
         ],
         "pt": [
-          "Somos uma capital ativa. Gostaria que isso significasse um bom lugar para morar, além de um lugar com coroa.",
-          "Esta vila é uma capital. Ainda acho que as partes comuns merecem tanto cuidado quanto as grandiosas."
+          "Então agora somos capital. Tomara que o título bonito traga estrada arrumada, não só bandeira.",
+          "Chamar isto aqui de capital ainda soa esquisito. Continua a mesma lama na minha bota."
         ]
       },
       "replies": [
@@ -786,8 +790,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What would make it a better place to live?",
-            "pt": "O que faria daqui um lugar melhor para morar?"
+            "en": "What would make it better to live in?",
+            "pt": "O que deixaria a vida melhor aqui?"
           },
           "phrases": [
             "what would make it a better place to live",
@@ -803,10 +807,10 @@
             "shape": "debate",
             "lines": {
               "en": [
-                "I'd begin with what residents actually need. A fine entrance is pleasant, but it isn't an answer to every problem."
+                "Fixing what folks actually use. A grand archway looks nice, sure, until you trip over a loose cobblestone."
               ],
               "pt": [
-                "Eu começaria pelo que os moradores precisam de verdade. Uma entrada bonita é agradável, mas não resolve tudo."
+                "Consertar o que a gente usa de verdade. Um arco bonito impressiona, até você tropeçar na pedra solta da rua."
               ]
             },
             "predicate": "opinion",
@@ -834,8 +838,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "It still feels like a village to me.",
-            "pt": "Ainda parece uma vila para mim."
+            "en": "Still feels like a regular village to me.",
+            "pt": "Para mim ainda tem cara de vila."
           },
           "phrases": [
             "it still feels like a village to me",
@@ -851,10 +855,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I'd like to keep that. There ought to be room for a familiar conversation beside the official business."
+                "Good. I'd hate to lose neighbors chatting over fences just because there's paperwork in the hall now."
               ],
               "pt": [
-                "Gostaria de manter isso. Deveria haver espaço para uma conversa próxima ao lado dos assuntos oficiais."
+                "Que bom. Não queria perder a prosa por cima da cerca só porque agora tem papelada no salão."
               ]
             },
             "predicate": "opinion",
@@ -909,17 +913,17 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Becoming an active capital.",
-        "pt": "Tornar-se uma capital ativa."
+        "en": "Before it becomes a capital.",
+        "pt": "Antes de virar capital."
       },
       "lines": {
         "en": [
-          "This capital isn't active yet. I'd rather discuss what we want it to become than pretend every part is settled.",
-          "There's still a difference between being on the way to a capital and being an active one."
+          "People keep calling it a future capital, like the stone's already laid. Plenty left to sort out first.",
+          "Planning a capital sounds grand on paper. Living through the building of it is another story."
         ],
         "pt": [
-          "Esta capital ainda não está ativa. Prefiro conversar sobre o que queremos dela a fingir que tudo está resolvido.",
-          "Ainda há uma diferença entre estar a caminho de virar uma capital e já ser uma capital ativa."
+          "O povo já fala em capital como se a pedra estivesse toda assentada. Tem muita coisa para decidir antes.",
+          "Planejar capital parece lindo no papel. Viver no meio da obra é outra conversa."
         ]
       },
       "replies": [
@@ -932,8 +936,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What would you want kept as it grows?",
-            "pt": "O que você gostaria de preservar enquanto ela cresce?"
+            "en": "What shouldn't get paved over?",
+            "pt": "O que não devia sumir com a obra?"
           },
           "phrases": [
             "what would you want kept as it grows",
@@ -950,10 +954,10 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "Room for ordinary people. I wouldn't want every useful corner given over to looking impressive."
+                "Space for ordinary folks to work and breathe. Would be a shame if every yard got turned into a plaza just to show off."
               ],
               "pt": [
-                "Espaço para as pessoas comuns. Não gostaria de ver cada canto útil reservado para impressionar."
+                "Espaço para o povo comum trabalhar e respirar. Seria pena trocar todo quintal útil por praça de enfeite."
               ]
             },
             "predicate": "opinion",
@@ -968,7 +972,8 @@
             "gostaria",
             "preservar",
             "enquanto",
-            "cresce"
+            "cresce",
+            "shouldnt"
           ]
         },
         {
@@ -980,8 +985,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "We should think about that before building.",
-            "pt": "Devemos pensar nisso antes de construir."
+            "en": "Better sort that out before laying stone.",
+            "pt": "Melhor decidir isso antes de subir muro."
           },
           "phrases": [
             "we should think about that before building",
@@ -998,10 +1003,10 @@
             "shape": "plan",
             "lines": {
               "en": [
-                "Yes. A question is much easier to move than a wall."
+                "Definitely. Much cheaper to change your mind than to tear down a wall."
               ],
               "pt": [
-                "Sim. É bem mais fácil mudar uma pergunta que uma parede."
+                "Com certeza. Bem mais barato mudar de ideia do que derrubar parede pronta."
               ]
             },
             "predicate": "opinion",
@@ -1057,17 +1062,17 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "Why the place is so quiet.",
-        "pt": "Por que o lugar está tão quieto."
+        "en": "Why everyone's so quiet.",
+        "pt": "Por que tudo está quieto."
       },
       "lines": {
         "en": [
-          "The capital is in mourning. I wouldn't expect every resident to feel the same way about it.",
-          "These are mourning days. A little consideration seems more useful than guessing who is grieving most."
+          "The whole capital's in mourning. Not everyone takes it the same way, so folks keep their voices down.",
+          "Quiet days in the square. Easier to leave folks in peace than guess who's taking it hardest."
         ],
         "pt": [
-          "A capital está de luto. Eu não esperaria que todos os moradores sentissem a mesma coisa.",
-          "São dias de luto. Um pouco de consideração parece mais útil que adivinhar quem sofre mais."
+          "A capital inteira está de luto. Nem todo mundo sente igual, então o pessoal fala mais baixo.",
+          "Dias quietos na praça. Melhor deixar o povo em paz do que tentar adivinhar quem sofre mais."
         ]
       },
       "replies": [
@@ -1080,8 +1085,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What would you ask of a visitor?",
-            "pt": "O que você pediria a quem visita?"
+            "en": "How should a visitor act right now?",
+            "pt": "Como quem visita deve se portar agora?"
           },
           "phrases": [
             "what would you ask of a visitor",
@@ -1097,10 +1102,10 @@
             "shape": "teach_back",
             "lines": {
               "en": [
-                "Let people choose whether to talk. You don't have to put on grief you don't feel."
+                "Just don't push anyone to chat if they're keeping to themselves. Nobody expects you to fake tears."
               ],
               "pt": [
-                "Deixe as pessoas escolherem se querem falar. Não precisa demonstrar um luto que não sente."
+                "Só não force conversa com quem está quieto no canto. Ninguém espera que você finja tristeza."
               ]
             },
             "predicate": "opinion",
@@ -1124,8 +1129,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I am sorry for the loss.",
-            "pt": "Sinto muito pela perda."
+            "en": "I'm sorry for what you lost.",
+            "pt": "Sinto muito pela perda de vocês."
           },
           "phrases": [
             "i am sorry for the loss",
@@ -1142,10 +1147,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Thank you. Simply saying that is enough; it doesn't need a speech."
+                "Thanks. That's plenty, honestly. No need for a big speech."
               ],
               "pt": [
-                "Agradeço. Dizer isso basta; não precisa de um discurso."
+                "Obrigado. Só isso já basta, de verdade. Não precisa de discurso."
               ]
             },
             "predicate": "opinion",
@@ -1197,19 +1202,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Since we last spoke.",
-        "pt": "Desde a última conversa."
+        "en": "Since we last talked.",
+        "pt": "Desde que nos falamos."
       },
       "lines": {
         "en": [
-          "Since we spoke, %2$s has stopped being the first thing anybody says to me.",
-          "It has gone the other way since you asked: %2$s weighs more on the lane now, not less.",
-          "Honestly, %2$s matters less to me this week than the state of my roof."
+          "Since we talked, people finally stopped opening every greeting with %2$s.",
+          "Actually went the opposite way since you asked. Folks down the lane are chewing on %2$s harder than before.",
+          "To be honest, %2$s bothers me a whole lot less this week than the leak over my bed."
         ],
         "pt": [
-          "Desde que conversamos, %2$s deixou de ser a primeira coisa que me dizem.",
-          "Foi para o outro lado desde que você perguntou: %2$s pesa mais na viela agora, não menos.",
-          "Sinceramente, %2$s me importa menos esta semana do que o estado do meu telhado."
+          "Desde que falamos, o povo finalmente parou de puxar assunto com %2$s.",
+          "Na verdade foi para o outro lado desde que você perguntou. Na rua só pesam mais em cima de %2$s agora.",
+          "Sendo sincero, %2$s me preocupa bem menos esta semana do que a goteira em cima da minha cama."
         ]
       },
       "replies": [
@@ -1222,8 +1227,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What has shifted since then?",
-            "pt": "O que mudou desde então?"
+            "en": "What changed around here?",
+            "pt": "O que mudou por aqui?"
           },
           "phrases": [
             "what has shifted since then",
@@ -1231,7 +1236,8 @@
           ],
           "requires_any": [
             "shifted",
-            "different"
+            "different",
+            "changed"
           ],
           "disposition": {
             "familiarity": 2
@@ -1245,14 +1251,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Nothing grand. People stopped needing to have an opinion about it in public.",
-                "Two households stopped speaking, and that is louder than the news itself was.",
-                "It turned ordinary. That happens faster here than anybody expects."
+                "Nothing dramatic. Folks just got tired of performing an opinion every time they bought turnips.",
+                "Two neighbors stopped talking over the fence, which somehow makes more noise than the news ever did.",
+                "It turned into background noise. Around here, big news wears thin fast."
               ],
               "pt": [
-                "Nada grandioso. As pessoas deixaram de precisar ter opinião sobre isso em público.",
-                "Duas casas pararam de se falar, e isso é mais barulhento do que a notícia foi.",
-                "Virou rotina. Aqui isso acontece mais rápido do que qualquer um espera."
+                "Nada demais. O pessoal só cansou de dar palpite toda vez que ia comprar nabo.",
+                "Dois vizinhos pararam de se falar por cima da cerca, o que faz mais barulho do que a notícia fez.",
+                "Virou paisagem. Aqui na vila, assunto grande gasta rápido."
               ]
             }
           }
@@ -1266,8 +1272,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "That sounds like a relief.",
-            "pt": "Parece um alívio."
+            "en": "Sounds like a load off.",
+            "pt": "Parece que deu uma aliviada."
           },
           "phrases": [
             "that sounds like a relief",
@@ -1275,7 +1281,8 @@
           ],
           "requires_any": [
             "relief",
-            "weighs"
+            "weighs",
+            "sounds"
           ],
           "disposition": {
             "warmth": 2
@@ -1289,14 +1296,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "It is. I had not noticed it lifting until you made me say it out loud.",
-                "Mostly. I still check the square before I decide what mood to be in.",
-                "A relief, yes, and a small shame as well. It mattered, and now it does not."
+                "It is. Didn't even notice it easing up until you had me say it out loud.",
+                "Mostly. Still glance down the street before deciding what kind of morning it'll be.",
+                "A relief, yeah, and a little weird too. Felt huge last week, and now it barely registers."
               ],
               "pt": [
-                "É sim. Eu não tinha notado que estava aliviando até dizer isso em voz alta.",
-                "Quase. Ainda olho a praça antes de decidir de que humor estar.",
-                "Um alívio, sim, e uma pequena vergonha também. Importava, e agora não importa."
+                "Deu sim. Nem tinha reparado que aliviou até você me fazer falar em voz alta.",
+                "Quase. Ainda dou uma olhada na rua antes de decidir como vai ser o meu humor.",
+                "Alívio, sim, e meio estranho também. Semana passada parecia enorme, agora mal pesa."
               ]
             }
           }
@@ -1310,8 +1317,8 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "It may be quieter without being over.",
-            "pt": "Pode estar mais quieto sem ter acabado."
+            "en": "Quiet still leaves things unfinished.",
+            "pt": "Silêncio ainda deixa coisa pendente."
           },
           "phrases": [
             "it may be quieter without being over",
@@ -1319,7 +1326,8 @@
           ],
           "requires_any": [
             "quieter",
-            "settled"
+            "settled",
+            "unfinished"
           ],
           "disposition": {
             "respect": 2
@@ -1333,14 +1341,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "That is a fair correction. Quiet is what a village does instead of finishing things.",
-                "You may be right. I would rather be early about calling it settled than never call it anything.",
-                "Possibly. I will keep an eye on it and stop announcing the ending."
+                "Fair point. Around here, people go quiet instead of hashing things out.",
+                "Maybe so. Still, I'd rather call it done early than sit around waiting for another flare-up.",
+                "Could be right. I'll keep an ear out instead of declaring victory."
               ],
               "pt": [
-                "É uma correção justa. O silêncio é o que uma vila faz em vez de encerrar as coisas.",
-                "Pode ser que você tenha razão. Prefiro me adiantar em chamar de resolvido a nunca chamar de nada.",
-                "Talvez. Vou ficar de olho e parar de anunciar o fim."
+                "Justo. Por aqui o pessoal fica quieto em vez de resolver de vez.",
+                "Pode ser. Mesmo assim, prefiro dar por encerrado logo a ficar esperando estourar de novo.",
+                "Capaz que você tenha razão. Vou ficar de orelha em pé antes de cantar vitória."
               ]
             }
           }

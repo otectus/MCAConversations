@@ -2,9 +2,10 @@ package dev.otectus.mcaconversations.gossip;
 
 import dev.otectus.mcaconversations.compat.McaCompat;
 import dev.otectus.mcaconversations.compat.Townstead;
-import dev.otectus.mcaconversations.compat.TownsteadCapability;
+import dev.otectus.mcaconversations.compat.TownsteadNeedsView;
 import dev.otectus.mcaconversations.compat.TownsteadSnapshot;
 import dev.otectus.mcaconversations.compat.TownsteadSpiritView;
+import dev.otectus.mcaconversations.compat.TownsteadSystems;
 import dev.otectus.mcaconversations.compat.TownsteadVillagerView;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -31,6 +32,7 @@ public final class TownsteadGossip {
         TownsteadObservations observations = data.townstead();
         long today = now / 24000L;
         int cooldown = Townstead.needCrisisCooldownDays();
+        boolean careers = Townstead.system(TownsteadSystems.CAREERS);
         for (Entity resident : residents) {
             if (!McaCompat.isMcaVillager(resident)) {
                 continue;
@@ -40,25 +42,45 @@ public final class TownsteadGossip {
             if (!snapshot.live() || view.isEmpty()) {
                 continue; // unknown, not a transition
             }
-            TownsteadGossipDiff.ResidentStep step = TownsteadGossipDiff.resident(new TownsteadGossipDiff.ResidentNow(
-                    resident.getUUID(), McaCompat.getVillagerName(resident).orElse(view.name()),
-                    view.needs().inCrisis(), view.needs().collapsed(), "none".equals(view.needs().primaryNeed()),
-                    view.profession().professionId(), view.profession().level(), view.profession().skills(),
-                    view.life().lifeStage(), view.life().apparentAgeYears(),
-                    snapshot.calendar().isEmpty() ? 0 : snapshot.calendar().year()),
-                    observations.resident(resident.getUUID()), today, now, cooldown);
+            TownsteadObservations.Resident prior = observations.resident(resident.getUUID());
+            TownsteadGossipDiff.ResidentStep step = TownsteadGossipDiff.resident(
+                    now(resident, snapshot, prior, careers), prior, today, now, cooldown);
             step.events().forEach(emit);
             observations.putResident(resident.getUUID(), step.next());
         }
 
-        TownsteadSpiritView spirit = Townstead.has(TownsteadCapability.READ_SPIRIT)
-                ? Townstead.bridge().spiritForVillage(level, villageId) : TownsteadSpiritView.EMPTY;
+        String dimension = level.dimension().location().toString();
+        TownsteadSpiritView spirit = Townstead.spirit(level, villageId);
         TownsteadGossipDiff.VillageStep step = TownsteadGossipDiff.village(villageId, new TownsteadGossipDiff.VillageNow(
                         McaCompat.villageBuildings(level, villageId).orElse(null), !spirit.isEmpty(), spirit.tier(),
                         spirit.classification(), spirit.primaryId(), spirit.secondaryId()),
-                observations.village(villageId), Townstead.buildingRemovalConfirmScans(), now);
+                observations.village(dimension, villageId), Townstead.buildingRemovalConfirmScans(), now);
         step.events().forEach(emit);
-        observations.putVillage(villageId, step.next());
+        observations.putVillage(dimension, villageId, step.next());
         data.townsteadChanged();
+    }
+
+    /**
+     * What the sweep sees of one resident now. A part Townstead could not read, or a system the world
+     * switched off, repeats the prior observation instead of reading as a change: unreadable needs are
+     * not a recovery, and switched-off careers are not a lost trade.
+     */
+    static TownsteadGossipDiff.ResidentNow now(Entity resident, TownsteadSnapshot snapshot,
+                                               TownsteadObservations.Resident prior, boolean careers) {
+        TownsteadVillagerView view = snapshot.villager();
+        TownsteadNeedsView needs = view.needs();
+        boolean needsKnown = needs.known();
+        boolean crisis = needsKnown ? needs.inCrisis() : prior != null && prior.crisis();
+        boolean collapsed = needsKnown ? needs.collapsed() : prior != null && prior.collapsed();
+        boolean stable = needsKnown && needs.stable();
+        boolean keepTrade = !careers && prior != null;
+        return new TownsteadGossipDiff.ResidentNow(
+                resident.getUUID(), McaCompat.getVillagerName(resident).orElse(view.name()),
+                crisis, collapsed, stable,
+                keepTrade ? prior.profession() : view.profession().professionId(),
+                keepTrade ? prior.tier() : view.profession().level(),
+                keepTrade ? prior.skills() : view.profession().skills(),
+                view.life().lifeStage(), view.life().apparentAgeYears(),
+                snapshot.calendar().isEmpty() ? 0 : snapshot.calendar().year());
     }
 }

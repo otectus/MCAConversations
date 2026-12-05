@@ -39,7 +39,18 @@ public record TopicEntry(String id,
                          boolean townstead,
                          boolean repeatable,
                          Optional<PlayerRole> playerRole,
-                         Optional<FamilyRequirement> family) {
+                         Optional<FamilyRequirement> family,
+                         boolean realmContact) {
+
+    /** A topic with no MCA: Kingdoms realm requirement, as every topic before 1.8.4 was. */
+    public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
+                      Set<AgeGroup> ages, Set<StanceFamily> requiredStanceFamilies, boolean chatRequired,
+                      Optional<Arc> arc, Set<String> milestones, Map<String, Set<String>> exclusiveGroups,
+                      Optional<KingdomGateSpec> kingdomGate, boolean civicContact, boolean townstead,
+                      boolean repeatable, Optional<PlayerRole> playerRole, Optional<FamilyRequirement> family) {
+        this(id, entryQuestion, entryAnswer, depth, returnQuestion, ages, requiredStanceFamilies, chatRequired,
+                arc, milestones, exclusiveGroups, kingdomGate, civicContact, townstead, repeatable, playerRole, family, false);
+    }
 
     /** A topic written from no particular family perspective, as every topic before 1.8.0 was. */
     public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
@@ -213,10 +224,20 @@ public record TopicEntry(String id,
                 ? Optional.of(FamilyRequirement.fromJson(json.get("family")))
                 : Optional.empty();
 
+        // Offered only to a viewer an MCA: Kingdoms realm's people will hear (1.8.4). Strict for the same reason.
+        boolean realmContact = false;
+        if (json.has("realm_contact")) {
+            JsonElement flag = json.get("realm_contact");
+            if (!flag.isJsonPrimitive() || !flag.getAsJsonPrimitive().isBoolean()) {
+                throw new IllegalArgumentException("topic '" + id + "' has a non-boolean \"realm_contact\"");
+            }
+            realmContact = flag.getAsBoolean();
+        }
+
         return new TopicEntry(id, entryQuestion, entryAnswer, depth, returnQuestion,
                 Set.copyOf(ages), Set.copyOf(families), chatRequired, arc,
                 Set.copyOf(milestones), Map.copyOf(exclusiveGroups), kingdomGate, civicContact, townstead,
-                repeatable, playerRole, family);
+                repeatable, playerRole, family, realmContact);
     }
 
     /** True when the topic says what the player must be to the speaker, or what the speaker must have. */

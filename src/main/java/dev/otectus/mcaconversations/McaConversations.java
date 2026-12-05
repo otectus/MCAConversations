@@ -69,6 +69,16 @@ public final class McaConversations {
         // Townstead class resolves on the many installs that do not have it. Must follow
         // McaBridge, because the spirit read needs an MCA village that only McaCompat produces.
         event.enqueueWork(dev.otectus.mcaconversations.compat.TownsteadCompat::init);
+        // Consumers of Townstead's drained event feed (API v1 only; nothing is ever queued otherwise):
+        // gossip news, typed-chat dialogue ownership, and gift relief.
+        event.enqueueWork(() -> {
+            dev.otectus.mcaconversations.compat.Townstead.onSignals(
+                    dev.otectus.mcaconversations.gossip.TownsteadEventIngest::accept);
+            dev.otectus.mcaconversations.compat.Townstead.onSignals(
+                    dev.otectus.mcaconversations.compat.TownsteadDialogueTracking::observe);
+            dev.otectus.mcaconversations.compat.Townstead.onSignals(
+                    dev.otectus.mcaconversations.gift.GiftNeedObservation::onRefueled);
+        });
         // And MCA Capitals, by name for the same reason. Must follow McaBridge too: a capital is
         // named for its MCA village, and only McaCompat can answer that.
         event.enqueueWork(dev.otectus.mcaconversations.compat.CapitalsCompat::init);

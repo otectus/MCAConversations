@@ -89,10 +89,12 @@ class TownsteadContentContractTest {
     void emotionSidecarStripsToTheShippedText() throws IOException {
         Pattern strip = Pattern.compile("<(\\w+)>(.*?)</(\\w+)>", Pattern.DOTALL);
         List<String> problems = new ArrayList<>();
-        for (String locale : List.of("en_us", "pt_br")) {
+        for (String locale : dev.otectus.mcaconversations.locale.OverlayLocales.AUTHORED_BY_THIS_MOD) {
             JsonObject sidecar = read(ASSETS.resolve("mcaconversations/townstead_emotions/" + locale + ".json"));
-            JsonObject lang = read(ASSETS.resolve("mca_dialogue/lang/" + locale + ".json"));
-            Set<String> plains = new TreeSet<>();
+            JsonObject baseLang = read(ASSETS.resolve("mca_dialogue/lang/" + locale + ".json"));
+            java.util.Map<String, JsonObject> overlayLangs = new java.util.HashMap<>();
+            Set<String> basePlains = new TreeSet<>();
+            java.util.Map<String, Set<String>> overlayPlains = new java.util.HashMap<>();
             for (String key : sidecar.keySet()) {
                 if (key.startsWith("_")) {
                     continue;
@@ -108,15 +110,33 @@ class TownsteadContentContractTest {
                 while (strip.matcher(plain).find()) {
                     plain = strip.matcher(plain).replaceAll("$2");
                 }
-                if (!lang.has(key)) {
+                String personality = null;
+                int dot = key.indexOf(".dialogue.");
+                if (dot > 0) {
+                    String candidate = key.substring(0, dot);
+                    if (Files.exists(ASSETS.resolve("mca_dialogue_" + candidate + "/lang/" + locale + ".json"))) {
+                        personality = candidate;
+                    }
+                }
+                JsonObject expectedLang = personality == null ? baseLang
+                        : overlayLangs.computeIfAbsent(personality, p -> {
+                            try {
+                                return read(ASSETS.resolve("mca_dialogue_" + p + "/lang/" + locale + ".json"));
+                            } catch (IOException e) {
+                                throw new java.io.UncheckedIOException(e);
+                            }
+                        });
+                if (!expectedLang.has(key)) {
                     problems.add(locale + " " + key + ": no such line");
-                } else if (!plain.equals(lang.get(key).getAsString())) {
+                } else if (!plain.equals(expectedLang.get(key).getAsString())) {
                     problems.add(locale + " " + key + ": strips to text that is not the shipped line");
                 }
                 if (tagged.contains("%")) {
                     problems.add(locale + " " + key + ": a line with a placeholder can never match resolved text");
                 }
-                if (!plains.add(plain)) {
+                Set<String> targetPlains = personality == null ? basePlains
+                        : overlayPlains.computeIfAbsent(personality, ignored -> new TreeSet<>());
+                if (!targetPlains.add(plain)) {
                     problems.add(locale + " " + key + ": two tagged lines strip to the same text");
                 }
             }

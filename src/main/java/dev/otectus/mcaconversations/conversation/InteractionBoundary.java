@@ -3,6 +3,7 @@ package dev.otectus.mcaconversations.conversation;
 import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.chat.ConversationMovementController;
 import dev.otectus.mcaconversations.compat.McaCompat;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons;
 import dev.otectus.mcaconversations.network.ConversationRef;
 import dev.otectus.mcaconversations.network.ConversationsNetwork;
 import net.minecraft.server.level.ServerPlayer;
@@ -108,7 +109,8 @@ public final class InteractionBoundary {
             }
         }
         AABB box = player.getBoundingBox().inflate(SEARCH_RADIUS);
-        for (Entity candidate : player.level().getEntities(player, box, McaCompat::isMcaVillager)) {
+        for (Entity candidate : player.level().getEntities(player, box,
+                e -> McaCompat.isMcaVillager(e) && !MobCompatPersons.isHostilePerson(e))) {
             if (owns(candidate, player)) {
                 return Optional.of(candidate);
             }

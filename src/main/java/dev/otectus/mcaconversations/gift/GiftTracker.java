@@ -33,7 +33,8 @@ public final class GiftTracker {
             // counts toward recognition on its own (Stability spec §8.5). It pays no familiarity.
             dev.otectus.mcaconversations.conversation.Relationships.creditContact(villager, player);
             // Whether it helped is Townstead's to say, a tick from now (Townstead spec §14).
-            GiftNeedObservation.onAccepted(villager, player);
+            GiftNeedObservation.onAccepted(villager, player,
+                    String.valueOf(ForgeRegistries.ITEMS.getKey(stack.getItem())));
         }
         if (!McaConversationsConfig.COMMON.enableStates.get() && !McaConversationsConfig.COMMON.enableTemplates.get()) {
             return;

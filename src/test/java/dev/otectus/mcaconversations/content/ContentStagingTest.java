@@ -78,6 +78,17 @@ class ContentStagingTest {
             case TOWNSTEAD_HOLIDAYS -> """
                     {"holidays": {"probe": {"profile": "townstead_calendar:default", "month": 6, "day": 21,
                      "holiday": "midsummer"}}}""";
+            // 1.8.3 presentation sections: one entry per file, skipped rather than refused when broken
+            // (PresentationStagingTest); excluded from the refusal cases below.
+            case CONVERSATION_EXPRESSIONS -> """
+                    {"schema_version": 1, "trigger": "greeting_delivered",
+                     "choices": [{"profile": "mcaconversations:greet_nod"}]}""";
+            case EXPRESSION_PROFILES -> """
+                    {"schema_version": 1, "clip": "mcaconversations:greet_nod_v1", "bones": ["head"],
+                     "max_duration_ticks": 18}""";
+            case CONVERSATION_ATTENTION -> """
+                    {"schema_version": 1, "provider": "mcaconversations:continuation",
+                     "category": "mcaconversations:follow_up"}""";
         };
     }
 
@@ -93,11 +104,13 @@ class ContentStagingTest {
             case THREAD_TEMPLATES -> "threads";
             case COMMITMENT_TEMPLATES -> "commitments";
             case TOWNSTEAD_HOLIDAYS -> "holidays";
+            case CONVERSATION_EXPRESSIONS, EXPRESSION_PROFILES, CONVERSATION_ATTENTION -> "schema_version";
         };
     }
 
     @ParameterizedTest
-    @EnumSource(ContentSection.class)
+    @EnumSource(value = ContentSection.class, mode = EnumSource.Mode.EXCLUDE,
+            names = {"CONVERSATION_EXPRESSIONS", "EXPRESSION_PROFILES", "CONVERSATION_ATTENTION"})
     @DisplayName("a file whose JSON will not parse is an attributed refusal, not a file that was never there")
     void malformedSyntaxIsAttributed(ContentSection section) {
         ContentSources.Staged staged = read(section, "{\"" + sectionKey(section) + "\": {");
@@ -111,28 +124,32 @@ class ContentStagingTest {
     }
 
     @ParameterizedTest
-    @EnumSource(ContentSection.class)
+    @EnumSource(value = ContentSection.class, mode = EnumSource.Mode.EXCLUDE,
+            names = {"CONVERSATION_EXPRESSIONS", "EXPRESSION_PROFILES", "CONVERSATION_ATTENTION"})
     @DisplayName("a file whose root is not an object refuses its section")
     void wrongRootIsRefused(ContentSection section) {
         assertRefused(section, "[1, 2, 3]", "root_not_an_object");
     }
 
     @ParameterizedTest
-    @EnumSource(ContentSection.class)
+    @EnumSource(value = ContentSection.class, mode = EnumSource.Mode.EXCLUDE,
+            names = {"CONVERSATION_EXPRESSIONS", "EXPRESSION_PROFILES", "CONVERSATION_ATTENTION"})
     @DisplayName("a section that is an array rather than an object refuses, and says which")
     void wrongSectionShapeIsRefused(ContentSection section) {
         assertRefused(section, "{\"" + sectionKey(section) + "\": [\"nope\"]}", "section_wrong_shape");
     }
 
     @ParameterizedTest
-    @EnumSource(ContentSection.class)
+    @EnumSource(value = ContentSection.class, mode = EnumSource.Mode.EXCLUDE,
+            names = {"CONVERSATION_EXPRESSIONS", "EXPRESSION_PROFILES", "CONVERSATION_ATTENTION"})
     @DisplayName("an entry that is not an object refuses, naming the entry")
     void malformedEntryIsRefused(ContentSection section) {
         assertRefused(section, "{\"" + sectionKey(section) + "\": {\"bad\": 3}}", "entry_not_an_object");
     }
 
     @ParameterizedTest
-    @EnumSource(ContentSection.class)
+    @EnumSource(value = ContentSection.class, mode = EnumSource.Mode.EXCLUDE,
+            names = {"CONVERSATION_EXPRESSIONS", "EXPRESSION_PROFILES", "CONVERSATION_ATTENTION"})
     @DisplayName("a file carrying none of this section's keys contributes nothing and is not a failure")
     void anUnrelatedFileIsNotAFailure(ContentSection section) throws Exception {
         ReloadFixture.Outcome outcome = new ReloadFixture().withChitchat()

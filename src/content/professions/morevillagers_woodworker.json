@@ -27,8 +27,8 @@
     "a_piece_that_went_wrong"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the bench.",
-    "pt": "Vou deixar você voltar à bancada."
+    "en": "I'll let you get back to your bench.",
+    "pt": "Vou te deixar voltar pra bancada."
   },
   "slot_lang": {
     "woo_a_table_top": {
@@ -125,19 +125,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The piece that moved.",
-            "pt": "A peça que se mexeu."
+            "en": "That warped piece",
+            "pt": "Aquela peça empenada"
           },
           "lines": {
             "en": [
-              "%2$s I finished in the autumn has cupped, because of %3$s, and it is sitting in somebody's kitchen looking wrong.",
-              "%3$s. Wood keeps moving for years after you think you have finished with it, and that is not an excuse, it is the trade.",
-              "%2$s is out by the thickness of a fingernail. Nobody would notice and I have noticed and I cannot leave it."
+              "Built %2$s last fall, and now it's sitting in someone's kitchen all cupped up from %3$s.",
+              "Blame %3$s. Timber keeps shifting years after it leaves the shop, and that's just the job.",
+              "Ran a finger along %2$s and felt it off by a hair. Nobody else would spot it, which somehow makes it worse."
             ],
             "pt": [
-              "%2$s que terminei no outono empenou, por causa de %3$s, e está na cozinha de alguém com cara de errado.",
-              "%3$s. Madeira continua se mexendo por anos depois de você achar que terminou, e isso não é desculpa, é o ofício.",
-              "%2$s está fora por uma espessura de unha. Ninguém repararia e eu reparei e eu não consigo deixar."
+              "Fiz %2$s no outono, e agora tá na cozinha do cliente. Empenou por causa de %3$s.",
+              "Culpa de %3$s. Madeira continua mexendo anos depois de sair da oficina, não tem jeito.",
+              "Passei a mão em %2$s e deu diferença de um fio de cabelo. Mais ninguém ia notar, e é isso que me tira do sério."
             ]
           },
           "replies": [
@@ -150,8 +150,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Would anyone else notice?",
-                "pt": "Alguém mais notaria?"
+                "en": "Would anyone even notice?",
+                "pt": "Alguém ia mesmo reparar nisso?"
               },
               "phrases": [
                 "would anyone else notice that",
@@ -175,14 +175,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Not this year. In four years %2$s will rock on the floor and they will think it was always like that, and it was not.",
-                    "They notice without noticing. A door that has moved catches once a day, and after a year that is four hundred small irritations they cannot name.",
-                    "The honest answer is that I would notice, every time I visited that house, for the rest of my life."
+                    "Not today, no. Give it four winters and %2$s will start rocking, and they'll figure my work was always sloppy.",
+                    "Maybe not out loud. A sticking door catches once a day, and by December that's three hundred tiny headaches.",
+                    "Doesn't matter if they do. I'd stare straight at it every time I stepped inside their house."
                   ],
                   "pt": [
-                    "Este ano, não. Em quatro anos %2$s vai balançar no chão e vão achar que sempre foi assim, e não era.",
-                    "Notam sem notar. Uma porta que se moveu prende uma vez por dia, e depois de um ano são quatrocentas pequenas irritações que não sabem nomear.",
-                    "A resposta honesta é que eu notaria, toda vez que visitasse aquela casa, pelo resto da vida."
+                    "Hoje não. Mas daqui a uns quatro invernos %2$s começa a mancar, e vão achar que eu já fiz malfeito.",
+                    "Na cara não falam. Mas uma porta raspando trava uma vez por dia, e no fim do ano já deu trezentas pequenas raivas.",
+                    "Nem importa se notam. Eu ia bater o olho nisso toda santa vez que entrasse naquela casa."
                   ]
                 }
               }
@@ -198,8 +198,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring you seasoned planks.",
-                "pt": "Vou trazer tábuas curadas."
+                "en": "Want me to haul you some dry planks?",
+                "pt": "Quer que eu traga umas tábuas bem secas?"
               },
               "phrases": [
                 "i can bring you seasoned planks",
@@ -235,14 +235,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then I remake %2$s and take the old one back, and nobody in that house has to be told anything at all.",
-                    "Bring quarter-sawn if you can see the end grain. It moves half as much and it costs twice as much and it is worth four times.",
-                    "Yes. And I will keep the warped one on the wall of the workshop, where I keep the others, in the order they taught me things."
+                    "If you do, I'll swap %2$s out on the sly and haul the bad one back before they ever catch on.",
+                    "Grab quarter-sawn if the grain's tight at the ends. Costs twice as much and saves me four times the grief.",
+                    "Deal. That crooked board's going right up on my shop wall with the rest of my expensive mistakes."
                   ],
                   "pt": [
-                    "Então eu refaço %2$s e levo a antiga de volta, e ninguém naquela casa precisa ser informado de nada.",
-                    "Traga serrada em quartos, se você conseguir ver o topo da fibra. Move metade, custa o dobro e vale quatro vezes.",
-                    "Sim. E vou guardar a empenada na parede da oficina, onde ficam as outras, na ordem em que me ensinaram coisas."
+                    "Se trouxer, eu troco %2$s sem alarde e trago a peça ruim de volta antes mesmo de perceberem.",
+                    "Pega madeira de corte radial se der pra ver o veio na ponta. Custa o dobro e me poupa quatro vezes a dor de cabeça.",
+                    "Fechado. E a tábua torta vai direto pra parede da oficina, fazer companhia pros meus outros erros caros."
                   ]
                 }
               }
@@ -256,8 +256,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Tell them and offer to remake it.",
-                "pt": "Conte e ofereça refazer."
+                "en": "Just tell them and build a new one.",
+                "pt": "Fala a real e faz outra nova."
               },
               "phrases": [
                 "tell them and offer to remake it",
@@ -266,7 +266,8 @@
               "requires_any": [
                 "remake",
                 "replace",
-                "customer"
+                "customer",
+                "build"
               ],
               "disposition": {
                 "respect": 4
@@ -284,14 +285,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "They have no idea anything is wrong. Telling them is entirely my doing and it is the only version I can live with.",
-                    "Yes. And I will say it is the timber rather than my judgement, which is true, and I will not say which of those chose the timber.",
-                    "It costs me a week and the price of the boards. It buys me being the person who came back, and that is not purchasable any other way."
+                    "Yeah, they haven't got a clue yet. Speaking up is on me, and it's the only way I sleep tonight.",
+                    "Fair enough. I'll blame the lumber rather than my own eyes, though we both know who picked the board.",
+                    "Costs me a week and good oak. Still cheaper than walking past their porch knowing I hid a bad job."
                   ],
                   "pt": [
-                    "Eles não fazem ideia de que há algo errado. Contar é inteiramente obra minha e é a única versão em que eu consigo viver.",
-                    "Sim. E vou dizer que é a madeira e não o meu julgamento, o que é verdade, e não vou dizer qual dos dois escolheu a madeira.",
-                    "Custa-me uma semana e o preço das tábuas. Compra-me ser a pessoa que voltou, e isso não se compra de outro jeito."
+                    "Pois é, eles nem desconfiam ainda. Falar agora é coisa minha, e é o único jeito de dormir com a cabeça tranquila.",
+                    "Tá certo. Vou pôr a culpa na madeira em vez do meu olho, mesmo sabendo bem quem foi que escolheu a tábua.",
+                    "Me custa uma semana e madeira boa. Ainda sai mais barato do que passar na frente da casa sabendo que escondi serviço torto."
                   ]
                 }
               }
@@ -312,19 +313,19 @@
             "piece"
           ],
           "prompt": {
-            "en": "That piece.",
-            "pt": "Aquela peça."
+            "en": "The replaced piece",
+            "pt": "A peça refeita"
           },
           "lines": {
             "en": [
-              "%2$s is remade in quarter-sawn oak and it will still be flat when the house has a new roof.",
-              "I went and told them and they had not noticed and were baffled, and then delighted, and then they told four people.",
-              "The old one is on the workshop wall. It is the seventh piece up there and I can tell you what every one of them taught me."
+              "Rebuilt %2$s out of proper seasoned oak. That thing'll stay dead flat long after the roof sags.",
+              "Went over and fessed up. Thought they'd be mad, yet they ended up bragging about it to half the street.",
+              "Hung the warped board up on my shop wall. Makes seven up there now, and I remember every dumb call behind them."
             ],
             "pt": [
-              "%2$s foi refeita em carvalho serrado em quartos e ainda vai estar plana quando a casa tiver telhado novo.",
-              "Fui contar e eles não tinham notado e ficaram confusos, depois encantados, e depois contaram para quatro pessoas.",
-              "A antiga está na parede da oficina. É a sétima peça lá em cima e eu sei dizer o que cada uma me ensinou."
+              "Refiz %2$s em carvalho bem curado. Não empena mais nem quando o telhado ceder.",
+              "Fui lá e abri o jogo. Achei que iam chiar, mas acabaram se gabando disso pra rua inteira.",
+              "Pendurei a peça torta na parede da oficina. Já são sete lá em cima, e eu lembro da besteira que fiz em cada uma."
             ]
           },
           "replies": [
@@ -337,8 +338,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Why keep the failures on the wall?",
-                "pt": "Por que guardar os fracassos na parede?"
+                "en": "Why hang your botched work up?",
+                "pt": "Por que pendurar as peças erradas na parede?"
               },
               "phrases": [
                 "why keep the failures on the wall",
@@ -346,7 +347,8 @@
               ],
               "requires_any": [
                 "failures",
-                "wall"
+                "wall",
+                "botched"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -361,14 +363,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Because a lesson you cannot see goes soft in about two years, and a warped board on a wall stays exactly as warped as it was.",
-                    "My teacher had one. I thought it was morbid at nineteen and I understood it at thirty-one, and now I show it to apprentices on their first day.",
-                    "Everything on that wall was good work with one wrong decision in it. That is the useful kind of failure and it is the only kind worth keeping."
+                    "Memory gets polite after a couple years. A crooked board staring at you from a nail stays honest.",
+                    "Picked it up from my old teacher. Thought she was morbid at nineteen, then hit thirty and finally got it.",
+                    "Every scrap up there was solid joinery ruined by one lazy choice. Those are the only mistakes worth framing."
                   ],
                   "pt": [
-                    "Porque uma lição que você não vê amolece em uns dois anos, e uma tábua empenada numa parede fica exatamente tão empenada quanto era.",
-                    "Minha mestra tinha uma. Aos dezenove eu achava mórbido e aos trinta e um eu entendi, e agora eu mostro aos aprendizes no primeiro dia.",
-                    "Tudo naquela parede era bom trabalho com uma decisão errada dentro. É o tipo útil de fracasso e é o único que vale guardar."
+                    "A memória amacia depois de uns dois anos. Uma tábua torta te encarando de um prego não mente nunca.",
+                    "Aprendi com minha antiga mestra. Aos dezenove eu achava mórbido, aí cheguei nos trinta e a ficha caiu.",
+                    "Tudo ali era serviço bom estragado por uma escolha apressada. Esses são os únicos erros que vale guardar de lembrança."
                   ]
                 }
               }
@@ -412,19 +414,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The commission.",
-            "pt": "A encomenda."
+            "en": "A stingy custom order",
+            "pt": "A encomenda apertada"
           },
           "lines": {
             "en": [
-              "The customer wants %2$s because it is quicker and cheaper, and they are right about both and wrong about everything after that.",
-              "%2$s. I have explained why it fails and been heard politely, and politeness is the sound of somebody who has already decided.",
-              "I could make it their way. It will hold for six years and then come apart, and by then everybody will have forgotten this conversation except me."
+              "Buyer's pushing for %2$s to shave off coin and days. They're right about the price, dead wrong about next winter.",
+              "Tried talking them out of %2$s. They smiled and nodded, which just means they'd already tuned me out.",
+              "Sure, I can build it cheap. Holds up five or six years, shakes loose, and somehow my name's still stamped on it."
             ],
             "pt": [
-              "O cliente quer %2$s porque é mais rápido e mais barato, e ele tem razão nas duas e está errado em tudo depois disso.",
-              "%2$s. Já expliquei por que falha e fui ouvida com educação, e educação é o som de quem já decidiu.",
-              "Eu poderia fazer do jeito deles. Aguenta seis anos e depois solta, e até lá todo mundo terá esquecido esta conversa menos eu."
+              "O cliente tá insistindo em %2$s pra economizar tempo e moeda. No preço até tem razão, mas pro próximo inverno tá redondamente enganado.",
+              "Tentei convencer a largar mão de %2$s. Sorriram e balançaram a cabeça, que é o jeito educado de não ouvir nada.",
+              "Fazer do jeito barato eu até faço. Aguenta uns cinco, seis anos, depois abre o bico, e quem leva a fama sou eu."
             ]
           },
           "replies": [
@@ -437,8 +439,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How would you persuade them?",
-                "pt": "Como você os convenceria?"
+                "en": "How do you talk them around?",
+                "pt": "Como é que você convence esse pessoal?"
               },
               "phrases": [
                 "how would you persuade them",
@@ -446,7 +448,8 @@
               ],
               "requires_any": [
                 "persuade",
-                "convince"
+                "convince",
+                "around"
               ],
               "disposition": {
                 "familiarity": 2
@@ -459,14 +462,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Show them the wall. It is the only argument I have that does not require them to take my word for anything.",
-                    "Price it over ten years instead of over one. Said that way it stops being about craftsmanship and becomes about money, which everybody can follow.",
-                    "I would not, honestly. I would offer both, price both, and let them choose, and then make whichever they chose properly."
+                    "Point straight at the wall of shame. Beats wasting breath when they can put a finger in the split.",
+                    "Break the price down over ten years instead of one. Suddenly nobody wants to look like a cheapskate.",
+                    "Honestly? I don't. Put both numbers on the slate, let them pick, and build whichever one they pay for."
                   ],
                   "pt": [
-                    "Mostrar a parede. É o único argumento que eu tenho que não exige que acreditem na minha palavra.",
-                    "Cotar por dez anos em vez de por um. Dito assim, deixa de ser sobre ofício e vira sobre dinheiro, que todo mundo acompanha.",
-                    "Eu não convenceria, sinceramente. Ofereceria os dois, cotaria os dois, deixaria escolher, e faria direito o que escolhessem."
+                    "Aponto direto pra parede dos erros. Economiza saliva quando a pessoa vê a rachadura com os próprios olhos.",
+                    "Divido o preço por dez anos em vez de um só. Na hora o barato começa a parecer caro.",
+                    "Quer saber? Nem tento mais. Boto os dois preços na lousa, deixo escolher e capricho no que pagarem."
                   ]
                 }
               }
@@ -480,8 +483,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Offer both and price them honestly.",
-                "pt": "Ofereça as duas e cote com honestidade."
+                "en": "Quote both and let them pick.",
+                "pt": "Orça os dois jeitos e deixa escolherem."
               },
               "phrases": [
                 "offer both and price them honestly",
@@ -509,14 +512,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Both, with the years written next to the prices. Then it is their decision with their information, which is the only fair arrangement.",
-                    "Yes. And if they take the cheap one I will make it as well as a cheap joint can be made, and I will not sulk about it in the workshop.",
-                    "That is what my teacher did and I had forgotten. She never argued with anybody. She just put two prices on the same board."
+                    "Two numbers, with the years it'll last chalked right beside them. Fair trade, no lecturing.",
+                    "Fair enough. If they still go cheap, I'll cut that joint clean and keep my grumbling to myself.",
+                    "Funny, my old teacher used to do that exact trick. Never argued once, just handed folks the chalk board."
                   ],
                   "pt": [
-                    "As duas, com os anos escritos ao lado dos preços. Aí é decisão deles com informação deles, que é o único arranjo justo.",
-                    "Sim. E se levarem a barata, eu vou fazer tão bem quanto uma junta barata pode ser feita, e não vou ficar emburrada na oficina.",
-                    "Foi o que minha mestra fazia e eu tinha esquecido. Ela nunca discutia com ninguém. Só punha dois preços na mesma tábua."
+                    "Dois valores, com os anos de duração escritos de giz bem do lado. Jogo limpo, sem sermão.",
+                    "Tá bom. Se mesmo assim forem no barato, faço a junta bem caprichada e engulo a reclamação.",
+                    "Pior que minha mestra fazia exatamente isso. Nunca batia boca, só mostrava a tábua com os dois preços."
                   ]
                 }
               }
@@ -533,19 +536,19 @@
             "morevillagers"
           ],
           "prompt": {
-            "en": "That commission.",
-            "pt": "Aquela encomenda."
+            "en": "How that order went",
+            "pt": "Como ficou a encomenda"
           },
           "lines": {
             "en": [
-              "They took the expensive one. I put the years next to the prices and they read it and changed their minds in about four seconds.",
-              "Two prices on a board. Eleven years of arguing about joints, ended by a piece of chalk.",
-              "They chose the cheap one, actually, and I made it beautifully, and I have stopped feeling anything about that at all."
+              "They sprang for the solid joinery. Saw the lifespan written next to the copper and flipped in four seconds flat.",
+              "Two prices on one scrap board. Eleven years of fruitless arguing, solved by half a stick of chalk.",
+              "Went with the cheap build after all. Turned out clean, and for once I didn't lose sleep over it."
             ],
             "pt": [
-              "Levaram a cara. Pus os anos ao lado dos preços, eles leram e mudaram de ideia em uns quatro segundos.",
-              "Dois preços numa tábua. Onze anos discutindo sobre juntas, encerrados por um pedaço de giz.",
-              "Levaram a barata, na verdade, e eu fiz lindamente, e parei de sentir qualquer coisa a respeito."
+              "Pegaram o serviço reforçado. Viram os anos escritos do lado do preço e mudaram de ideia na hora.",
+              "Dois preços num retalho de tábua. Onze anos gastando garganta, resolvidos com meio toco de giz.",
+              "Foram na opção barata mesmo. Ficou bem-feita, e pela primeira vez nem esquentei a cabeça com isso."
             ]
           },
           "replies": [
@@ -558,8 +561,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Two prices did more than arguing.",
-                "pt": "Dois preços fizeram mais que discutir."
+                "en": "Chalk beat talking every time.",
+                "pt": "O giz resolveu melhor que discussão."
               },
               "phrases": [
                 "two prices did more than arguing",
@@ -583,14 +586,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Arguing puts a person on the other side of the bench. Two prices puts them next to you looking at the same board.",
-                    "Thank you. I had been treating it as a question of whether they respected the craft, and it was a question about their money and their years.",
-                    "It also means I have to be honest about the cheap joint being genuinely cheaper, which I was not, quite, before."
+                    "Arguing puts you across the bench from somebody. Two numbers side by side lets you look at the same problem.",
+                    "Turns out they weren't insulting my craft. They were just counting coins, same as the rest of us.",
+                    "Forced me to price the cheap joint fairly too, instead of padding it out of spite."
                   ],
                   "pt": [
-                    "Discutir põe a pessoa do outro lado da bancada. Dois preços põem ela ao seu lado olhando a mesma tábua.",
-                    "Obrigada. Eu vinha tratando como questão de respeitarem o ofício, e era questão do dinheiro deles e dos anos deles.",
-                    "Também significa que eu preciso ser honesta sobre a junta barata ser genuinamente mais barata, coisa que eu não era, bem, antes."
+                    "Discutir bota o cliente do outro lado da bancada. Dois preços lado a lado deixam os dois olhando pro mesmo problema.",
+                    "No fim nem era desrespeito ao ofício. Era só conta de dinheiro mesmo, igual todo mundo faz.",
+                    "E me obrigou a cobrar justo pela junta simples também, em vez de salgar o preço só de pirraça."
                   ]
                 }
               }
@@ -633,19 +636,19 @@
             "precision"
           ],
           "prompt": {
-            "en": "That old piece on the bench.",
-            "pt": "Aquela peça velha na bancada."
+            "en": "That old piece here",
+            "pt": "Aquela peça antiga ali"
           },
           "lines": {
             "en": [
-              "%2$s came in for mending last week. My teacher made it, forty years ago, and I knew her joints before I turned it over.",
-              "Somebody brought me %2$s and did not know whose it was. I did. I have been sitting with it for two days doing nothing useful.",
-              "%2$s. Forty years of a family sitting on it, and one joint has finally let go, and it is the joint she told me she was unsure about."
+              "Someone dropped off %2$s for repair last week. Knew my teacher's chamfer work before I even flipped it over.",
+              "Folks left %2$s here without a clue who built it. I knew right off, and I've barely touched a tool since.",
+              "Look at %2$s. Forty years of daily abuse, and the only bit that gave out is the exact joint she doubted."
             ],
             "pt": [
-              "%2$s chegou para conserto semana passada. Minha mestra fez, quarenta anos atrás, e reconheci as juntas dela antes de virar.",
-              "Alguém me trouxe %2$s e não sabia de quem era. Eu sabia. Faz dois dias que eu sento com aquilo sem fazer nada útil.",
-              "%2$s. Quarenta anos de uma família sentando, e uma junta finalmente soltou, e é a junta sobre a qual ela me disse que tinha dúvida."
+              "Trouxeram %2$s pro conserto semana passada. Reconheci o chanfro da minha mestra antes mesmo de virar.",
+              "Deixaram %2$s aqui sem nem saber quem tinha feito. Eu bati o olho e reconheci, e faz dois dias que quase não pego em ferramenta.",
+              "Olha %2$s. Quarenta anos de uso pesado, e a única coisa que cedeu foi justamente a junta que ela achava duvidosa."
             ]
           },
           "replies": [
@@ -658,8 +661,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "What was she like to learn from?",
-                "pt": "Como era aprender com ela?"
+                "en": "What was she like as a teacher?",
+                "pt": "Como era trabalhar com ela?"
               },
               "phrases": [
                 "what was she like to learn from",
@@ -682,14 +685,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Silent, mostly. She would take the plane out of my hand, do four strokes, hand it back, and walk off. It took a year to work out that this was teaching.",
-                    "Honest about what she did not know, which I did not appreciate at nineteen and think about weekly now.",
-                    "She told me she was unsure about that joint, out loud, forty years ago, and then made it anyway because there was no better way at the time."
+                    "Quiet as stone. She'd take the plane out of my hands, shave four curls, hand it back, and walk away.",
+                    "Never pretended to know everything. Drove me crazy when I was nineteen, and now I respect it every week.",
+                    "Said straight out that joint wouldn't hold forever. Built it anyway because sunset was coming and timber was short."
                   ],
                   "pt": [
-                    "Calada, na maior parte. Tirava a plaina da minha mão, dava quatro passadas, devolvia e ia embora. Levei um ano para entender que aquilo era ensinar.",
-                    "Honesta sobre o que não sabia, coisa que eu não valorizei aos dezenove e em que penso toda semana agora.",
-                    "Ela me disse que tinha dúvida sobre aquela junta, em voz alta, quarenta anos atrás, e fez assim mesmo porque não havia jeito melhor na época."
+                    "Quieta que só ela. Tirava a plaina da minha mão, passava quatro vezes, devolvia e ia pro canto dela.",
+                    "Não tinha vergonha de dizer o que não sabia. Aos dezenove eu achava estranho, hoje respeito isso todo dia.",
+                    "Falou na lata que aquela junta não ia durar pra sempre. Fez mesmo assim porque o dia acabava e faltava madeira."
                   ]
                 }
               }
@@ -703,8 +706,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Forty years is a good run.",
-                "pt": "Quarenta anos é uma boa marca."
+                "en": "Forty years is nothing to sneeze at.",
+                "pt": "Quarenta anos já é uma baita marca."
               },
               "phrases": [
                 "forty years is a good run",
@@ -727,14 +730,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It is, and she would have said forty was disappointing, and she would have been half serious.",
-                    "I am going to mend it the way she would have if she had known what I know. That is either respect or arrogance and I have decided it is respect.",
-                    "Thank you. The family have no idea any of this. They want a chair that works by Friday, and they are going to get one."
+                    "Yeah, though she'd still squint at it and grumble that fifty should've been easy.",
+                    "Gonna mend it the way she would've with decent timber. Maybe that's cheeky, maybe it's paying her back.",
+                    "Thanks. The owners don't care about any of this history, mind you. They just want it solid by Friday."
                   ],
                   "pt": [
-                    "É, e ela teria dito que quarenta era decepcionante, e estaria meio falando sério.",
-                    "Vou consertar do jeito que ela faria se soubesse o que eu sei. Isso é respeito ou arrogância, e eu decidi que é respeito.",
-                    "Obrigada. A família não faz ideia de nada disso. Querem uma cadeira que funcione até sexta, e vão ter."
+                    "É, mas ela ainda ia torcer o nariz e resmungar que devia ter durado cinquenta.",
+                    "Vou consertar do jeito que ela faria se tivesse madeira boa. Pode parecer petulância, mas pra mim é respeito.",
+                    "Valeu. Os donos nem ligam pra essa história toda, viu. Só querem o móvel firme até sexta."
                   ]
                 }
               }
@@ -746,13 +749,13 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Anything more from me?",
-      "pt": "Mais alguma coisa de mim?"
+      "en": "Need anything else?",
+      "pt": "Precisa de mais alguma coisa?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of a board that warps?",
-        "pt": "Qual é a parte mais difícil de uma tábua que empena?"
+        "en": "What makes a warped board so stubborn?",
+        "pt": "Por que tábua empenada dá tanto trabalho?"
       },
       "requires_any": [
         "hardest",
@@ -764,8 +767,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the timber.",
-      "pt": "Vou deixar você com a madeira."
+      "en": "I'll leave you to the sawdust.",
+      "pt": "Vou deixar você aí com a serragem."
     }
   }
 }

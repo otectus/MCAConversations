@@ -563,6 +563,108 @@
         "i want something too"
       ],
       "category": "topics"
+    },
+    "personal.interests": {
+      "question": "conversations.cat.personal",
+      "answer": "interests",
+      "keywords": {
+        "interests": 1.6,
+        "hobbies": 1.5,
+        "hobby": 1.5,
+        "pastime": 1.3,
+        "fun": 1.1
+      },
+      "requiresAny": [
+        "interests",
+        "hobbies",
+        "hobby",
+        "pastime",
+        "fun"
+      ],
+      "phrases": [
+        "what do you do for fun",
+        "what are your hobbies",
+        "what are your interests"
+      ],
+      "category": "topics"
+    },
+    "personal.origin": {
+      "question": "conversations.cat.personal",
+      "answer": "origin",
+      "keywords": {
+        "origin": 1.6,
+        "childhood": 1.3,
+        "birthplace": 1.5,
+        "homeland": 1.4,
+        "grow": 1.0
+      },
+      "requiresAny": [
+        "origin",
+        "childhood",
+        "birthplace",
+        "homeland",
+        "grow"
+      ],
+      "antiKeywords": [
+        "plant",
+        "crop",
+        "crops"
+      ],
+      "phrases": [
+        "where did you grow up",
+        "where are you originally from",
+        "tell me about your origin"
+      ],
+      "category": "topics"
+    },
+    "personal.player": {
+      "question": "conversations.cat.personal",
+      "answer": "player",
+      "keywords": {
+        "think": 1.3,
+        "opinion": 1.3,
+        "impression": 1.2,
+        "regard": 1.0
+      },
+      "requiresAny": [
+        "think",
+        "opinion",
+        "impression"
+      ],
+      "antiKeywords": [
+        "king",
+        "crown",
+        "village",
+        "work"
+      ],
+      "phrases": [
+        "what do you think of me",
+        "what is your opinion of me",
+        "how do you see me"
+      ],
+      "category": "topics"
+    },
+    "personal.values": {
+      "question": "conversations.cat.personal",
+      "answer": "values",
+      "keywords": {
+        "values": 1.6,
+        "principles": 1.5,
+        "matters": 1.3,
+        "convictions": 1.4
+      },
+      "requiresAny": [
+        "values",
+        "principles",
+        "matters",
+        "convictions"
+      ],
+      "phrases": [
+        "what matters most to you",
+        "what do you value most",
+        "what principles do you live by"
+      ],
+      "category": "topics"
     }
   }
 }

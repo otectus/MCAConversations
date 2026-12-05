@@ -1,0 +1,89 @@
+{
+  "version": 3,
+  "name": "Explain",
+  "author": "otectus (MCA: Conversations)",
+  "description": "An open hand that moves with the explanation; no direction is pointed at.",
+  "uuid": "ab844f97-5a91-3db7-b74d-f845526a2326",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 28,
+    "stopTick": 33,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -50.0,
+          "yaw": 0.0,
+          "roll": -2.0
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -2.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -72.0,
+          "yaw": 4.0,
+          "roll": -5.0
+        }
+      },
+      {
+        "tick": 16,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -2.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -65.0,
+          "yaw": 4.0,
+          "roll": -5.0
+        }
+      },
+      {
+        "tick": 22,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -2.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -72.0,
+          "yaw": 4.0,
+          "roll": -5.0
+        }
+      },
+      {
+        "tick": 28,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -55.0,
+          "yaw": 2.0,
+          "roll": -3.0
+        }
+      }
+    ]
+  }
+}

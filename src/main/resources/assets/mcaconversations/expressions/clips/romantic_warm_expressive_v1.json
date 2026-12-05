@@ -1,0 +1,95 @@
+{
+  "version": 3,
+  "name": "Romantic (warm, expressive)",
+  "author": "otectus (MCA: Conversations)",
+  "description": "Both hands open in welcome and a fuller tilt.",
+  "uuid": "3302ffe8-45f2-3d55-a1d7-d9e3425dcb8c",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 31,
+    "stopTick": 36,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 2.0,
+          "yaw": 0.0,
+          "roll": 6.0
+        },
+        "rightArm": {
+          "pitch": -32.0,
+          "yaw": -4.0,
+          "roll": 14.0
+        },
+        "leftArm": {
+          "pitch": -32.0,
+          "yaw": 4.0,
+          "roll": -14.0
+        }
+      },
+      {
+        "tick": 12,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 4.0,
+          "yaw": 0.0,
+          "roll": 12.0
+        },
+        "rightArm": {
+          "pitch": -50.0,
+          "yaw": -6.0,
+          "roll": 22.0
+        },
+        "leftArm": {
+          "pitch": -50.0,
+          "yaw": 6.0,
+          "roll": -22.0
+        }
+      },
+      {
+        "tick": 25,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 4.0,
+          "yaw": 0.0,
+          "roll": 12.0
+        },
+        "rightArm": {
+          "pitch": -50.0,
+          "yaw": -6.0,
+          "roll": 22.0
+        },
+        "leftArm": {
+          "pitch": -50.0,
+          "yaw": 6.0,
+          "roll": -22.0
+        }
+      },
+      {
+        "tick": 31,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 2.0,
+          "yaw": 0.0,
+          "roll": 6.0
+        },
+        "rightArm": {
+          "pitch": -32.0,
+          "yaw": -4.0,
+          "roll": 14.0
+        },
+        "leftArm": {
+          "pitch": -32.0,
+          "yaw": 4.0,
+          "roll": -14.0
+        }
+      }
+    ]
+  }
+}

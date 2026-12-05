@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:reply_news",
+  "enabled": true,
+  "comment": "News defaults to a neutral nod; authored news may name more.",
+  "trigger": "dialogue_delivered",
+  "when": {
+    "semantic": "news",
+    "submission_succeeded": true,
+    "utterance_kind": "npc_line"
+  },
+  "priority": 50,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:acknowledge",
+      "weight": 1
+    }
+  ]
+}

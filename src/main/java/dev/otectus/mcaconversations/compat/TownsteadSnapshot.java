@@ -27,7 +27,13 @@ public final class TownsteadSnapshot {
     private final Memo<TownsteadRootView> origin;
     private final Memo<TownsteadSpiritView> spirit;
     private final Memo<Set<String>> tags;
+    private final Memo<TownsteadCareerView> career;
+    private final Memo<TownsteadWorkView> work;
+    private final Memo<TownsteadHangoutView> hangout;
+    private final Memo<TownsteadVillageView> village;
+    private final Memo<TownsteadGovernanceView> governance;
 
+    /** The pre-1.8.2 shape: the API v1 parts are all unknown. */
     public TownsteadSnapshot(boolean live,
                              Supplier<TownsteadVillagerView> villager,
                              Supplier<TownsteadCalendarView> calendar,
@@ -35,6 +41,23 @@ public final class TownsteadSnapshot {
                              Supplier<TownsteadRootView> origin,
                              Supplier<TownsteadSpiritView> spirit,
                              Supplier<Set<String>> tags) {
+        this(live, villager, calendar, building, origin, spirit, tags, () -> TownsteadCareerView.EMPTY,
+                () -> TownsteadWorkView.EMPTY, () -> TownsteadHangoutView.EMPTY, () -> TownsteadVillageView.EMPTY,
+                () -> TownsteadGovernanceView.EMPTY);
+    }
+
+    public TownsteadSnapshot(boolean live,
+                             Supplier<TownsteadVillagerView> villager,
+                             Supplier<TownsteadCalendarView> calendar,
+                             Supplier<TownsteadBuildingView> building,
+                             Supplier<TownsteadRootView> origin,
+                             Supplier<TownsteadSpiritView> spirit,
+                             Supplier<Set<String>> tags,
+                             Supplier<TownsteadCareerView> career,
+                             Supplier<TownsteadWorkView> work,
+                             Supplier<TownsteadHangoutView> hangout,
+                             Supplier<TownsteadVillageView> village,
+                             Supplier<TownsteadGovernanceView> governance) {
         this.live = live;
         this.villager = new Memo<>(villager, TownsteadVillagerView.EMPTY);
         this.calendar = new Memo<>(calendar, TownsteadCalendarView.EMPTY);
@@ -42,6 +65,11 @@ public final class TownsteadSnapshot {
         this.origin = new Memo<>(origin, TownsteadRootView.EMPTY);
         this.spirit = new Memo<>(spirit, TownsteadSpiritView.EMPTY);
         this.tags = new Memo<>(tags, Set.of());
+        this.career = new Memo<>(career, TownsteadCareerView.EMPTY);
+        this.work = new Memo<>(work, TownsteadWorkView.EMPTY);
+        this.hangout = new Memo<>(hangout, TownsteadHangoutView.EMPTY);
+        this.village = new Memo<>(village, TownsteadVillageView.EMPTY);
+        this.governance = new Memo<>(governance, TownsteadGovernanceView.EMPTY);
     }
 
     /** A snapshot whose parts are all already known — the test seam and the eager path. */
@@ -50,6 +78,17 @@ public final class TownsteadSnapshot {
                                        TownsteadSpiritView spirit, Set<String> tags) {
         return new TownsteadSnapshot(true, () -> villager, () -> calendar, () -> building,
                 () -> origin, () -> spirit, () -> tags);
+    }
+
+    /** As {@link #of}, with the API v1 parts too. */
+    public static TownsteadSnapshot of(TownsteadVillagerView villager, TownsteadCalendarView calendar,
+                                       TownsteadBuildingView building, TownsteadRootView origin,
+                                       TownsteadSpiritView spirit, Set<String> tags, TownsteadCareerView career,
+                                       TownsteadWorkView work, TownsteadHangoutView hangout,
+                                       TownsteadVillageView village, TownsteadGovernanceView governance) {
+        return new TownsteadSnapshot(true, () -> villager, () -> calendar, () -> building,
+                () -> origin, () -> spirit, () -> tags, () -> career, () -> work, () -> hangout, () -> village,
+                () -> governance);
     }
 
     /** False for {@link #EMPTY}: Townstead absent, switched off, or no villager to ask about. */
@@ -80,9 +119,37 @@ public final class TownsteadSnapshot {
         return spirit.get();
     }
 
-    /** Townstead's full resolved context-tag set for the villager. */
+    /**
+     * Townstead's full resolved context-tag set for the villager, <b>not</b> scoped to any player.
+     * Gameplay-sensitive callers use {@code Townstead.tagsFor(villager, player)} instead.
+     */
     public Set<String> tags() {
         return tags.get();
+    }
+
+    /** The villager's career (API v1 only; empty and not known otherwise). */
+    public TownsteadCareerView career() {
+        return career.get();
+    }
+
+    /** What the villager is producing (API v1 only). */
+    public TownsteadWorkView work() {
+        return work.get();
+    }
+
+    /** The villager's hangout visit (API v1 only). */
+    public TownsteadHangoutView hangout() {
+        return hangout.get();
+    }
+
+    /** The villager's home village by dimension and id, with its culture (API v1 only). */
+    public TownsteadVillageView village() {
+        return village.get();
+    }
+
+    /** Who governs the villager's home village (API v1 only). */
+    public TownsteadGovernanceView governance() {
+        return governance.get();
     }
 
     /** Memoises one part; a supplier that throws or answers null yields the part's empty value. */

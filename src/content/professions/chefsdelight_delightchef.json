@@ -26,8 +26,8 @@
     "a_dish_that_failed"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the pot.",
-    "pt": "Vou deixar você voltar à panela."
+    "en": "I'll let you get back to cooking.",
+    "pt": "Vou deixar você voltar pro fogão."
   },
   "slot_lang": {
     "chef_the_harvest_feast": {
@@ -125,19 +125,19 @@
             "mercy"
           ],
           "prompt": {
-            "en": "The feast.",
-            "pt": "A festa."
+            "en": "Not enough to go around.",
+            "pt": "Pouca comida para tanta gente."
           },
           "lines": {
             "en": [
-              "%2$s is on Sunday and I have %3$s, and forty people are expecting to be fed properly.",
-              "%3$s. I can stretch it, and stretched food tastes like being apologised to, and everybody knows it.",
-              "I have counted four times. %2$s needs eleven more portions than I can make, and eleven is exactly the number that cannot be hidden."
+              "Forty people expect a real meal at %2$s on Sunday, and right now I've got %3$s.",
+              "I'm left with %3$s. I could water the broth down, sure, and folks'll taste the cheat before they finish the first spoonful.",
+              "Checked the pantry four times since dawn. I'm eleven bowls short for %2$s, and you can't fake eleven empty plates."
             ],
             "pt": [
-              "%2$s é domingo e eu tenho %3$s, e quarenta pessoas esperam comer direito.",
-              "%3$s. Dá para esticar, e comida esticada tem gosto de pedido de desculpa, e todo mundo percebe.",
-              "Contei quatro vezes. %2$s precisa de onze porções a mais do que eu consigo fazer, e onze é exatamente o número que não dá para esconder."
+              "Quarenta pessoas esperam um prato decente para %2$s no domingo, e eu tenho %3$s.",
+              "Tenho %3$s na mão. Até dá pra espichar o caldo na água, mas quem sentar à mesa sente o gosto ralo na primeira colherada.",
+              "Já revirei a despensa quatro vezes desde cedo. Faltam onze tigelas para %2$s, e não dá pra disfarçar onze pratos vazios."
             ]
           },
           "replies": [
@@ -150,8 +150,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How do you stretch a pot?",
-                "pt": "Como se estica uma panela?"
+                "en": "How do you make a pot stretch?",
+                "pt": "Como você faz a panela render?"
               },
               "phrases": [
                 "how do you stretch a pot",
@@ -173,14 +173,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Barley and time. Both are free and both taste like they cost nothing, which is the whole difficulty with the trick.",
-                    "You make one thing brilliant and everything else plain, so that people remember the brilliant one and forget how little there was.",
-                    "Smaller bowls. It is honest and it is humiliating and it works, and I will do it before I water anything down."
+                    "Barley and simmering all morning. Costs next to nothing, tastes like it too, so you need salt and herbs to hide the trick.",
+                    "Put all your good scraps into one centerpiece dish and keep the sides dead simple. Folks remember the roast and stop counting the bread.",
+                    "Use the small wooden bowls. Bruises my pride a bit, sure, but I'd rather serve a short portion than pass off watered-down broth."
                   ],
                   "pt": [
-                    "Cevada e tempo. Os dois são de graça e os dois têm gosto de não terem custado nada, e é essa a dificuldade do truque.",
-                    "Você faz uma coisa brilhante e todo o resto simples, para as pessoas lembrarem da brilhante e esquecerem o quão pouco havia.",
-                    "Tigelas menores. É honesto, é humilhante e funciona, e eu faço isso antes de aguar qualquer coisa."
+                    "Cevada e fogo baixo a manhã inteira. Não custa quase nada e tem gosto disso mesmo, então tem que caprichar no sal e no tempero pra disfarçar.",
+                    "Você capricha num prato principal de verdade e deixa o resto bem simples. O povo lembra do melhor prato e nem repara que faltou mistura.",
+                    "Pego as tigelas menores. Dói no orgulho, mas prefiro servir uma concha menor do que botar água no caldo."
                   ]
                 }
               }
@@ -196,8 +196,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring carrots for the pot.",
-                "pt": "Vou trazer cenouras para a panela."
+                "en": "I can drop off some carrots.",
+                "pt": "Posso trazer umas cenouras pra cá."
               },
               "phrases": [
                 "i can bring carrots for the pot",
@@ -233,14 +233,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then %2$s is fed properly and nobody at that table has to notice anything at all, which is the entire objective.",
-                    "Bring them Saturday and I will have you at the top of the table, and I will refuse to discuss the seating with you.",
-                    "Yes. Eleven portions. I will tell nobody where they came from, because a feast where people are counting favours is not a feast."
+                    "That'll save %2$s. Everybody leaves with a full belly, and nobody has to know how close we cut it.",
+                    "Drop them by Saturday morning. I'm saving you a seat near the hearth, and don't try talking me out of it.",
+                    "Deal. That gets me those eleven bowls back, and I'll keep quiet about it so folks can just eat without feeling indebted."
                   ],
                   "pt": [
-                    "Então %2$s come direito e ninguém naquela mesa precisa notar nada, que é o objetivo inteiro.",
-                    "Traga no sábado e eu te ponho na cabeceira, e não vou discutir os lugares com você.",
-                    "Sim. Onze porções. Não vou contar a ninguém de onde vieram, porque uma festa em que as pessoas contam favores não é festa."
+                    "Isso salva %2$s. Todo mundo sai de barriga cheia e ninguém precisa saber o aperto que eu passei aqui atrás.",
+                    "Traz no sábado de manhã. Vou guardar seu lugar perto da lareira, e nem adianta teimar comigo.",
+                    "Fechado. Já resolve as onze porções que faltavam, e não falo pra ninguém de onde veio pro pessoal comer sem ficar devendo favor."
                   ]
                 }
               }
@@ -254,8 +254,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Tell them it's a lean year.",
-                "pt": "Diga que é um ano magro."
+                "en": "Just tell folks it's a lean year.",
+                "pt": "Fala logo que o ano tá magro."
               },
               "phrases": [
                 "tell them it is a lean year",
@@ -282,14 +282,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Out loud, at the start, before anybody has picked up a bowl. Said then it is a fact; said after, it is an excuse.",
-                    "You are right and I hate it, because a feast is the one afternoon a year when this village gets to pretend, and I would be the one who stopped it.",
-                    "I will say it and then I will make the barley extraordinary, and those two together are the honest version of a good year."
+                    "Right at the start, before anyone grabs a spoon. Say it upfront and folks accept it; say it afterward and it sounds like excuses.",
+                    "Hate that you're right. People look forward to forgetting a hard year for one afternoon, and it feels rough being the one to remind them.",
+                    "Fair enough. I'll own up to the short larder, then season that barley until nobody misses the meat."
                   ],
                   "pt": [
-                    "Em voz alta, no começo, antes de alguém pegar a tigela. Dito ali é um fato; dito depois, é desculpa.",
-                    "Você tem razão e eu detesto, porque a festa é a única tarde do ano em que esta vila pode fingir, e eu seria quem acabou com isso.",
-                    "Vou dizer e depois vou deixar a cevada extraordinária, e essas duas coisas juntas são a versão honesta de um ano bom."
+                    "Logo de cara, antes de alguém pegar a colher. Falando na hora é só a verdade; falando depois vira desculpa.",
+                    "Pior que você tem razão, e eu detesto isso. O pessoal quer esquecer o aperto por uma tarde, e é chato ser quem estraga o clima.",
+                    "Tá certo. Eu aviso antes que tá curto, e depois tempero essa cevada até ninguém sentir falta do resto."
                   ]
                 }
               }
@@ -310,19 +310,19 @@
             "occasion"
           ],
           "prompt": {
-            "en": "The feast, after.",
-            "pt": "A festa, depois."
+            "en": "After the plates cleared.",
+            "pt": "Depois que a mesa esvaziou."
           },
           "lines": {
             "en": [
-              "%2$s went well. Forty-one fed, one spare portion, and I have not slept that well since the spring.",
-              "I said it was a lean year at the start and then nobody thought about it again, which is exactly what I was told would happen.",
-              "There was nothing left. Not a scrap wasted and nobody hungry, and that is the only two-part test this trade has."
+              "Got through %2$s cleanly. Fed forty-one folks with one bowl to spare, and slept hard for the first time since spring.",
+              "Told them upfront the larder was thin, and wouldn't you know it, nobody grumbled once the bowls hit the table.",
+              "Scraped the pots clean by dusk. Nobody went home hungry, and not a crust went to the pigs."
             ],
             "pt": [
-              "%2$s correu bem. Quarenta e uma pessoas alimentadas, uma porção sobrando, e eu não dormia tão bem desde a primavera.",
-              "Eu disse que era um ano magro no começo e depois ninguém pensou mais nisso, que é exatamente o que me disseram que aconteceria.",
-              "Não sobrou nada. Nem uma migalha desperdiçada e ninguém com fome, e é esse o único teste de duas partes que este ofício tem."
+              "Deu tudo certo com %2$s. Quarenta e uma pessoas bem alimentadas, sobrou uma tigela, e dormi que nem pedra pela primeira vez desde a primavera.",
+              "Avisei logo no começo que a despensa tava magra e, olha só, ninguém reclamou um segundo depois que as tigelas chegaram na mesa.",
+              "Rasparam as panelas até o fundo antes de escurecer. Ninguém saiu com fome e não foi nem uma casca de pão pros porcos."
             ]
           },
           "replies": [
@@ -335,8 +335,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "Who got the spare portion?",
-                "pt": "Quem ficou com a porção que sobrou?"
+                "en": "Who ended up with the extra bowl?",
+                "pt": "E quem ficou com a última tigela?"
               },
               "phrases": [
                 "who got the spare portion",
@@ -360,14 +360,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It went to a house that had not come, quietly, in a covered bowl, and I have never mentioned it to anybody until now.",
-                    "I ate it. I always cook one spare for myself and I always pretend it is a margin of error, and it is both.",
-                    "The youngest field hand, who had already eaten and was too shy to ask twice. He is nineteen and he works like a man of thirty."
+                    "Sent it down the lane in a covered dish to folks who couldn't make it. Keep that under your hat though.",
+                    "Me. I always cook one extra bowl for myself and claim it's just my margin for error.",
+                    "That nineteen-year-old farmhand. Boy works himself ragged all week and was too bashful to ask for seconds."
                   ],
                   "pt": [
-                    "Foi para uma casa que não veio, em silêncio, numa tigela tampada, e eu nunca contei isso a ninguém até agora.",
-                    "Eu comi. Sempre faço uma porção extra para mim e sempre finjo que é margem de erro, e é as duas coisas.",
-                    "O trabalhador mais novo, que já tinha comido e era tímido demais para pedir de novo. Tem dezenove anos e trabalha como um de trinta."
+                    "Mandei num prato tampado lá pra uma família que não pôde vir. Mas deixa isso quieto entre a gente.",
+                    "Eu mesma. Sempre faço uma cumbuca a mais pra mim e finjo que é só margem de segurança.",
+                    "Aquele rapazote novo da roça. O coitado se mata de trabalhar a semana inteira e tava com vergonha de pedir mais."
                   ]
                 }
               }
@@ -411,19 +411,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "That dish.",
-            "pt": "Aquele prato."
+            "en": "The ruined dish.",
+            "pt": "O prato que desandou."
           },
           "lines": {
             "en": [
-              "I served %2$s in front of thirty people and there is no version of that afternoon where I get to explain the chemistry.",
-              "%2$s. Everybody was very kind about it, which is the worst possible response and the only one available.",
-              "It was %2$s and it was my fault and I knew why before it reached the table, and I served it anyway because there was nothing else."
+              "Set %2$s down in front of thirty hungry villagers. My ears are still burning thinking about it.",
+              "Everybody chewed right through %2$s and smiled politely. Somehow their manners only made my stomach sink worse.",
+              "I knew %2$s was ruined before it even left the kitchen, and I still had to carry it out because nothing else was cooked."
             ],
             "pt": [
-              "Servi %2$s diante de trinta pessoas e não existe versão daquela tarde em que eu possa explicar a química.",
-              "%2$s. Todo mundo foi muito gentil a respeito, que é a pior resposta possível e a única disponível.",
-              "Era %2$s e a culpa era minha e eu sabia por quê antes de chegar à mesa, e servi assim mesmo porque não havia outra coisa."
+              "Coloquei %2$s na frente de trinta pessoas da vila. Até agora minha orelha arde só de lembrar.",
+              "Todo mundo mastigou %2$s e ainda sorriu com educação. Essa gentileza só piorou a minha vergonha.",
+              "Levei %2$s pra mesa sabendo do estrago, porque não tinha mais nada pronto pra botar no lugar."
             ]
           },
           "replies": [
@@ -436,8 +436,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What actually went wrong?",
-                "pt": "O que de fato deu errado?"
+                "en": "What went wrong in the kitchen?",
+                "pt": "Mas o que deu errado na cozinha?"
               },
               "phrases": [
                 "what actually went wrong with it",
@@ -458,14 +458,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Too hot, too fast, because I was behind and I made the one decision every cook makes when they are behind.",
-                    "The milk was on the turn and I could smell it and I told myself I could not. That is the honest sentence and I have said it twice now.",
-                    "A cold pot in a cold room. It is a beginner's failure and I have been cooking for twenty years, and both of those are true at once."
+                    "Cranked the fire too high to catch up. Same dumb mistake every rushed cook swears they'll never make twice.",
+                    "Milk was starting to turn. Smelled it the second I lifted the lid and still talked myself into pouring it in.",
+                    "Cold pan in a drafty kitchen. Twenty years behind a stove and I still pulled a rookie blunder."
                   ],
                   "pt": [
-                    "Quente demais, rápido demais, porque eu estava atrasada e tomei a única decisão que todo cozinheiro toma quando está atrasado.",
-                    "O leite estava virando e eu senti o cheiro e me convenci de que não. É a frase honesta e agora eu já disse duas vezes.",
-                    "Panela fria numa sala fria. É um erro de iniciante e eu cozinho há vinte anos, e as duas coisas são verdade ao mesmo tempo."
+                    "Aumentei demais o fogo pra tentar recuperar o atraso. Erro bobo que todo cozinheiro apressado jura que nunca vai cometer.",
+                    "O leite já tava começando a azedar. Senti o cheiro na hora que abri a panela e mesmo assim me convenci a jogar dentro.",
+                    "Panela fria numa cozinha cheia de corrente de ar. Vinte anos de fogão e ainda dei uma mancada de principiante."
                   ]
                 }
               }
@@ -479,8 +479,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "One dish isn't your record.",
-                "pt": "Um prato não é o seu histórico."
+                "en": "One bad dish doesn't erase the rest.",
+                "pt": "Um erro não apaga tudo que você faz."
               },
               "phrases": [
                 "one dish is not your whole record",
@@ -502,14 +502,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Thirty people saw the one and about four thousand meals happened where nobody was looking. I do know that. It does not help on the night.",
-                    "Thank you. What stays is not the dish. It is thirty faces deciding to be nice to me at the same moment.",
-                    "In a year it will be a story I tell about myself. It is four days old and it is still just a thing that happened."
+                    "Four thousand good meals go unnoticed, and thirty folks show up for the one flop. I know you're right, still stings tonight.",
+                    "Thanks. What keeps me awake is picturing thirty neighbors forcing down every bite just to spare my feelings.",
+                    "Give me a year and I'll laugh about it. Right now it's barely four days old and my apron still smells like the mess."
                   ],
                   "pt": [
-                    "Trinta pessoas viram um e umas quatro mil refeições aconteceram sem ninguém olhando. Eu sei disso. Não ajuda na mesma noite.",
-                    "Obrigada. O que fica não é o prato. São trinta rostos decidindo ser gentis comigo no mesmo instante.",
-                    "Em um ano vai ser uma história que eu conto sobre mim. Tem quatro dias e ainda é só uma coisa que aconteceu."
+                    "Faço quatro mil pratos bons sem ninguém reparar, e logo no fiasco aparecem trinta pessoas. Sei que você tem razão, mas hoje ainda dói.",
+                    "Obrigada. O que tira meu sono é lembrar de trinta vizinhos engolindo tudo a custo só pra não me magoar.",
+                    "Daqui a um ano eu vou até rir disso. Faz só quatro dias, ainda tô com o gosto do fracasso na boca."
                   ]
                 }
               }
@@ -526,19 +526,19 @@
             "chefsdelight"
           ],
           "prompt": {
-            "en": "That afternoon, looking back.",
-            "pt": "Aquela tarde, olhando para trás."
+            "en": "Looking back on that flop.",
+            "pt": "Lembrando daquele fiasco."
           },
           "lines": {
             "en": [
-              "I cook that dish once a season now, deliberately, on an ordinary Tuesday with nobody watching.",
-              "Somebody asked me about it last month and I told the whole story and laughed, and that was the moment it finished being a wound.",
-              "Two younger cooks have had me tell them about it. It is more useful to them than any of the afternoons that went well."
+              "I still make that exact dish once a season on some quiet Tuesday, just to prove to myself I've got the knack back.",
+              "Someone brought up that disaster last month and I actually laughed telling it. Guess I'm finally over it.",
+              "Had two apprentices ask me how that afternoon went south. Funny how a botched batch teaches kids more than a hundred perfect ones."
             ],
             "pt": [
-              "Faço aquele prato uma vez por estação agora, de propósito, numa terça comum sem ninguém olhando.",
-              "Alguém me perguntou sobre aquilo mês passado e eu contei a história inteira e ri, e foi nesse momento que deixou de ser ferida.",
-              "Duas cozinheiras mais novas já me pediram para contar. É mais útil para elas do que qualquer uma das tardes que deram certo."
+              "Ainda faço aquele mesmo prato uma vez por estação, numa terça qualquer sem movimento, só pra provar pra mim mesma que acertei a mão.",
+              "Mês passado tocaram no assunto daquele desastre e eu até dei risada contando. Acho que enfim desencanei.",
+              "Duas aprendizes vieram me perguntar como aquela tarde desandou. Engraçado como uma panela perdida ensina mais pra gurizada do que cem pratos perfeitos."
             ]
           },
           "replies": [
@@ -551,8 +551,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Telling it makes it useful.",
-                "pt": "Contar torna aquilo útil."
+                "en": "Good that you pass the story on.",
+                "pt": "Que bom que você conta pros outros."
               },
               "phrases": [
                 "telling it makes it useful",
@@ -576,14 +576,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It is the only thing that makes a bad afternoon worth anything, and it took me a year to be able to do it without my voice going odd.",
-                    "Thank you. Every cook in this valley has one and none of them will say so, and so every young cook thinks they are uniquely bad.",
-                    "I tell them the smell of the milk. That is the useful detail. Everything else is just me being embarrassed in public."
+                    "Might as well get some mileage out of the shame. Took me a whole year before my throat stopped tightening up telling it.",
+                    "Thanks. Every cook in this valley has burned a big meal, they just hide it, so the younger cooks panic over their first scorched pot.",
+                    "I always make sure they remember the sour milk smell. Skip the proud stuff, give them the warning signs."
                   ],
                   "pt": [
-                    "É a única coisa que faz uma tarde ruim valer alguma coisa, e levei um ano para conseguir contar sem a voz sair estranha.",
-                    "Obrigada. Todo cozinheiro deste vale tem uma e nenhum admite, e por isso toda cozinheira jovem acha que é excepcionalmente ruim.",
-                    "Eu conto sobre o cheiro do leite. É o detalhe útil. Todo o resto é só eu passando vergonha em público."
+                    "Pelo menos a vergonha serve pra alguma coisa. Levei um ano inteiro pra conseguir contar sem a voz embargar.",
+                    "Obrigada. Todo cozinheiro desse vale já queimou uma panela grande, só que ninguém conta, e aí os novatos acham que não têm jeito.",
+                    "Faço questão de falar do cheiro do leite virado. O resto é só vexame meu, mas esse detalhe salva o almoço de quem tá começando."
                   ]
                 }
               }
@@ -626,19 +626,19 @@
             "mercy"
           ],
           "prompt": {
-            "en": "The order of the table.",
-            "pt": "A ordem da mesa."
+            "en": "Who eats last.",
+            "pt": "Quem come por último."
           },
           "lines": {
             "en": [
-              "%2$s eat last at every gathering and nobody decided that, which is exactly why nobody will change it.",
-              "It is not written anywhere. %2$s simply arrive last, and by the time they arrive the good part of the pot is gone.",
-              "I have started holding a covered bowl back for %2$s. Somebody noticed and asked whether that was fair to the rest."
+              "At every gathering, %2$s end up eating last. Nobody voted on it, they just get stuck with the cold scraps every single time.",
+              "No rule says it has to be that way. %2$s just get held up getting here, and the good cuts are long gone before they sit down.",
+              "Started setting aside a covered pot for %2$s in the back. Somebody spotted me doing it and had the nerve to ask if that was fair."
             ],
             "pt": [
-              "%2$s comem por último em toda reunião e ninguém decidiu isso, e é exatamente por isso que ninguém vai mudar.",
-              "Não está escrito em lugar nenhum. %2$s simplesmente chegam por último, e quando chegam a parte boa da panela já foi.",
-              "Passei a guardar uma tigela tampada para %2$s. Alguém reparou e perguntou se aquilo era justo com o resto."
+              "Em toda reunião, %2$s acabam comendo por último. Ninguém combinou isso, mas sempre sobra só o resto frio da panela.",
+              "Não tem regra nenhuma dizendo isso. %2$s só atrasam um pouco pra chegar, e quando sentam já limparam o melhor da travessa.",
+              "Comecei a separar uma tigela tampada para %2$s aqui no canto. Já teve gente me olhando torto e perguntando se isso era justo com os outros."
             ]
           },
           "replies": [
@@ -651,8 +651,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Is it fair?",
-                "pt": "É justo?"
+                "en": "Well, do you think it's fair?",
+                "pt": "E você acha que é justo?"
               },
               "phrases": [
                 "is holding a bowl back fair",
@@ -676,14 +676,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Fair is everybody eating the same food. %2$s arriving last is not a rule, so working around it is not breaking one.",
-                    "It is a small correction to an accident. If somebody wants to argue that the accident is fairer, I will listen and I will keep the bowl back.",
-                    "The person who asked eats first every time and has done for eleven years, and has never once thought of that as an arrangement."
+                    "Fair means everybody gets a decent plate. %2$s getting in late isn't some sacred law, so saving them a portion hurts nobody.",
+                    "I'm just fixing bad timing. Anyone wants to argue over who deserves cold broth can talk to me after I've plated the food.",
+                    "Funny thing is, the fellow complaining has been first in line for eleven years straight and never once called that unfair."
                   ],
                   "pt": [
-                    "Justo é todo mundo comer a mesma comida. %2$s chegarem por último não é regra, então contornar isso não é quebrar nenhuma.",
-                    "É uma correção pequena de um acaso. Se alguém quiser argumentar que o acaso é mais justo, eu escuto e continuo guardando a tigela.",
-                    "Quem perguntou come primeiro toda vez e faz isso há onze anos, e nunca pensou nisso como um arranjo."
+                    "Justo é todo mundo comer direito. %2$s chegarem tarde não é lei nenhuma, então guardar uma parte não tira nada de ninguém.",
+                    "Só tô consertando um desencontro de horário. Se alguém quiser discutir que resto frio é mais justo, pode reclamar enquanto eu continuo guardando a tigela.",
+                    "Engraçado que quem veio reclamar pega o prato primeiro faz onze anos, e nunca achou isso injusto com ninguém."
                   ]
                 }
               }
@@ -697,8 +697,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Keep holding the bowl back.",
-                "pt": "Continue guardando a tigela."
+                "en": "Keep saving that portion back.",
+                "pt": "Continua guardando a tigela sim."
               },
               "phrases": [
                 "keep holding the bowl back",
@@ -732,14 +732,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "I will, and I will stop covering it, because covering it made it look like a secret and it is not a secret.",
-                    "Yes. And next time somebody asks whether it is fair I am going to ask them what time they arrived.",
-                    "Thank you. I have been doing it for a season and quietly wondering whether I was the one being unfair, which is what happens when you act alone."
+                    "You bet I will. Leaving the lid off next time too, tired of acting like I'm smuggling stew out of my own kitchen.",
+                    "You can count on it. Next busybody asks if it's fair, I'll ask what time they wandered in to grab their plate.",
+                    "Good to hear I'm not losing my mind. Spent all season second-guessing myself over a simple pot of food."
                   ],
                   "pt": [
-                    "Vou, e vou parar de tampar, porque tampar fazia aquilo parecer segredo, e não é segredo.",
-                    "Sim. E da próxima vez que alguém perguntar se é justo, eu vou perguntar a que horas essa pessoa chegou.",
-                    "Obrigada. Faço isso há uma estação e ando em silêncio me perguntando se a injusta era eu, que é o que acontece quando se age sozinha."
+                    "Vou sim. E da próxima vez nem tampo mais, cansei de parecer que tô contrabandeando comida da minha própria cozinha.",
+                    "Pode deixar. Na próxima vez que alguém vier perguntar se é justo, eu pergunto a que horas a pessoa chegou pra comer.",
+                    "Obrigada, bom saber que não tô ficando doida. Passei a estação inteira na dúvida por causa de uma simples tigela de comida."
                   ]
                 }
               }
@@ -759,19 +759,19 @@
             "group"
           ],
           "prompt": {
-            "en": "The table, since.",
-            "pt": "A mesa, depois disso."
+            "en": "How the table runs now.",
+            "pt": "Como tá a mesa agora."
           },
           "lines": {
             "en": [
-              "The bowl sits on the end of the table now, uncovered, with %2$s written on a card, and nobody has said a word about it.",
-              "Two households have started arriving later on purpose so that they eat with %2$s, which was not any part of my plan.",
-              "It stopped being a favour the day it stopped being hidden. I would have got there four years sooner if I had told somebody."
+              "Set the extra pot right at the end of the bench now, uncovered, with a note for %2$s. Not one soul has grumbled since.",
+              "Couple of families even started coming late on purpose just to sit and eat with %2$s. Didn't see that coming.",
+              "Soon as I stopped hiding the pot under the counter, the awkwardness vanished. Should've done it out in the open four years ago."
             ],
             "pt": [
-              "A tigela fica na ponta da mesa agora, destampada, com %2$s escrito num cartão, e ninguém disse uma palavra.",
-              "Duas casas passaram a chegar mais tarde de propósito para comer com %2$s, o que não fazia parte nenhuma do meu plano.",
-              "Deixou de ser favor no dia em que deixou de ser escondido. Eu teria chegado lá quatro anos antes se tivesse contado a alguém."
+              "Deixo a tigela lá na ponta da mesa agora, destampada e com um bilhete para %2$s. Nunca mais ninguém abriu a boca pra reclamar.",
+              "Duas famílias até passaram a chegar mais tarde de propósito pra comer junto com %2$s. Essa eu não esperava.",
+              "Foi só eu parar de esconder a panela debaixo do balcão que o climão acabou. Devia ter feito isso às claras quatro anos atrás."
             ]
           },
           "replies": [
@@ -784,8 +784,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Doing it openly changed it.",
-                "pt": "Fazer abertamente mudou tudo."
+                "en": "Putting it out openly fixed it.",
+                "pt": "Fazer às claras resolveu tudo."
               },
               "phrases": [
                 "doing it openly changed it",
@@ -809,14 +809,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "A hidden kindness makes the person receiving it into a problem. An open one makes it a place at the table.",
-                    "Thank you. I had thought discretion was the kind part. Discretion was me being uncomfortable and calling it manners.",
-                    "The card was the whole thing. Four words on a card, and a season of quiet worrying was over in an afternoon."
+                    "Sneaking folks leftovers behind a curtain makes them feel like charity cases. Setting a real place out front just means they belong here.",
+                    "Funny, I thought hiding it was polite. Turns out I was just dodging side-eyes from the early crowd.",
+                    "Just took a scrap of paper on the bowl. Saved me months of fretting in one afternoon."
                   ],
                   "pt": [
-                    "Uma gentileza escondida transforma quem recebe em problema. Uma aberta transforma em lugar à mesa.",
-                    "Obrigada. Eu achava que discrição era a parte gentil. Discrição era eu desconfortável chamando isso de boas maneiras.",
-                    "O cartão era a coisa toda. Quatro palavras num cartão, e uma estação de preocupação silenciosa acabou numa tarde."
+                    "Esconder sobra atrás do balcão faz a pessoa se sentir recebendo esmola. Botar o prato na mesa mostra que o lugar é dela.",
+                    "Engraçado, eu achava que tava sendo discreta por educação. Na real só tava fugindo dos olhares tortos de quem chega cedo.",
+                    "Bastou um papelzinho escrito em cima da tigela. Resolvi numa tarde o que me tirava o sossego há meses."
                   ]
                 }
               }
@@ -828,17 +828,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Anything more you need?",
-      "pt": "Precisa de mais alguma coisa?"
+      "en": "Anything else while I'm here?",
+      "pt": "Mais alguma coisa por agora?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of a dish for a crowd?",
-        "pt": "Qual é a parte mais difícil de um prato para muita gente?"
+        "en": "What's toughest about cooking for a crowd?",
+        "pt": "O que mais pesa cozinhando pra muita gente?"
       },
       "requires_any": [
         "hardest",
-        "dish"
+        "dish",
+        "toughest"
       ],
       "phrases": [
         "what is the hardest part of a dish for a crowd",
@@ -846,8 +847,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the pot.",
-      "pt": "Vou deixar você com a panela."
+      "en": "Better let you tend that stove.",
+      "pt": "Melhor te deixar cuidando do fogão."
     }
   }
 }

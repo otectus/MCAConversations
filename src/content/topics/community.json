@@ -1,698 +1,1272 @@
 {
- "_comment": [
-  "Townstead village spirit as the village's character, in the villagers' own words. Tier thresholds are Townstead's; nothing here copies them."
- ],
- "topic": "community",
- "townstead": true,
- "entry": {
-  "question": "conversations.cat.townstead",
-  "answer": "community"
- },
- "return_question": "conversations.cat.townstead",
- "leave_lines": {
-  "en": [
-   "We'll see what we become.",
-   "Come back in a season and see.",
-   "Good to talk about the place."
+  "_comment": [
+    "Townstead village spirit as the village's character, in the villagers' own words. Tier thresholds are Townstead's; nothing here copies them."
   ],
-  "pt": [
-   "Vamos ver no que nos tornamos.",
-   "Volte daqui a uma estação e veja.",
-   "Foi bom falar do lugar."
-  ]
- },
- "ages": [
-  "teen",
-  "adult"
- ],
- "leave_label": {
-  "en": "Thanks for the talk.",
-  "pt": "Agradeço a conversa."
- },
- "followup": {
-  "prompt": {
-   "en": "Anything else about the village?",
-   "pt": "Mais alguma coisa sobre o vilarejo?"
+  "topic": "community",
+  "townstead": true,
+  "entry": {
+    "question": "conversations.cat.townstead",
+    "answer": "community"
   },
-  "leave": {
-   "en": "We'll see what we become.",
-   "pt": "Vamos ver no que nos tornamos."
-  }
- },
- "funnel": {
-  "legacy_lines": {
-   "en": [
-    "A village becomes whatever its people keep doing.",
-    "We're turning into something here. I'm curious what.",
-    "Every place gets a reputation. We're earning ours."
-   ],
-   "pt": [
-    "Um vilarejo vira aquilo que seu povo continua fazendo.",
-    "Estamos virando alguma coisa aqui. Tenho curiosidade de saber o quê.",
-    "Todo lugar ganha uma fama. Estamos conquistando a nossa."
-   ]
-  },
-  "open": {
-   "subject": "community.what_we_are",
-   "act": "report",
-   "polarity": "mixed",
-   "predicate": "opinion",
-   "temporal": "current",
-   "shape": "observe",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "prompt": {
-    "en": "What kind of place this is.",
-    "pt": "Que tipo de lugar é este."
-   },
-   "lines": {
+  "return_question": "conversations.cat.townstead",
+  "leave_lines": {
     "en": [
-     "You can tell a lot about a village by what it builds first.",
-     "We've a character, this place. Visitors notice it before we do.",
-     "What we're becoming depends on what we keep choosing. I like most of the choices."
+      "Check back in a few months and see what's changed.",
+      "Anyway, I should get back to my work.",
+      "Always nice talking about home with someone who listens."
     ],
     "pt": [
-     "Dá pra saber muito de um vilarejo pelo que ele constrói primeiro.",
-     "Este lugar tem personalidade. Os visitantes percebem antes da gente.",
-     "O que estamos virando depende do que continuamos escolhendo. Gosto da maioria das escolhas."
+      "Volte daqui a uns meses pra ver o que mudou.",
+      "Bom, preciso voltar pro meu serviço.",
+      "Sempre bom falar de casa com alguém que escuta."
     ]
-   },
-   "replies": [
-    {
-     "name": "ask_what_becoming",
-     "stance": "curiosity",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "plain",
-     "outcome": "engaged",
-     "label": {
-      "en": "What kind of place is this becoming?",
-      "pt": "Que tipo de lugar este está virando?"
-     },
-     "phrases": [
-      "what kind of place is this becoming"
-     ],
-     "phrases_pt": [
-      "que tipo de lugar este esta virando"
-     ],
-     "requires_any": [
-      "becoming",
-      "virando"
-     ],
-     "disposition": {
-      "familiarity": 2
-     },
-     "reaction": {
-      "id": "told",
-      "act": "explain",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "A working place, I think. Busy hands and not much idle talk. Except mine.",
-        "One where people stay. That's the best thing a village can become."
-       ],
-       "pt": [
-        "Um lugar de trabalho, eu acho. Mãos ocupadas e pouca conversa fiada. Menos a minha.",
-        "Um lugar onde as pessoas ficam. É a melhor coisa que um vilarejo pode virar."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "I'll let you get back to it.",
+    "pt": "Vou deixar você voltar ao serviço."
+  },
+  "followup": {
+    "prompt": {
+      "en": "More about the village?",
+      "pt": "Mais alguma coisa da vila?"
     },
-    {
-     "name": "be_proud",
-     "stance": "encouragement",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "You should be proud of what you've made here.",
-      "pt": "Vocês deviam se orgulhar do que fizeram aqui."
-     },
-     "phrases": [
-      "you should be proud of what youve made here"
-     ],
-     "phrases_pt": [
-      "voces deviam se orgulhar do que fizeram aqui"
-     ],
-     "requires_any": [
-      "proud",
-      "orgulhar"
-     ],
-     "disposition": {
-      "warmth": 2,
-      "respect": 1
-     },
-     "affection": {
-      "decision": "topic.community.praised",
-      "delta": 1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "Some days we are. It's good to hear it from outside.",
-        "Thank you. It's everyone's doing, not mine."
-       ],
-       "pt": [
-        "Tem dias em que sim. É bom ouvir isso de fora.",
-        "Agradeço. É obra de todos, não minha."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "nothing_special",
-     "stance": "dismissal",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "blunt",
-     "outcome": "rebuffed",
-     "label": {
-      "en": "It's an ordinary sort of place.",
-      "pt": "É um lugar comum."
-     },
-     "phrases": [
-      "its an ordinary sort of place"
-     ],
-     "phrases_pt": [
-      "e um lugar comum"
-     ],
-     "requires_any": [
-      "ordinary",
-      "comum"
-     ],
-     "disposition": {
-      "warmth": -2
-     },
-     "affection": {
-      "decision": "topic.community.dismissed",
-      "delta": -1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "closed",
-      "act": "resist",
-      "polarity": "negative",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "It is to the people who live here.",
-        "Then you've not stayed long enough."
-       ],
-       "pt": [
-        "É especial pra quem mora aqui.",
-        "Então você não ficou tempo suficiente."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+    "leave": {
+      "en": "Time will tell how we turn out.",
+      "pt": "O tempo vai dizer no que a gente dá."
     }
-   ],
-   "epistemic": "inferred"
   },
-  "more": {
-   "subject": "community.what_i_would_change",
-   "act": "disclose",
-   "polarity": "mixed",
-   "predicate": "disclosure",
-   "temporal": "current",
-   "privacy": "discreet",
-   "shape": "confide",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "prompt": {
-    "en": "What you'd change.",
-    "pt": "O que você mudaria."
-   },
-   "lines": {
-    "en": [
-     "If I could change one thing, I'd have us argue less about fences and more about what's worth building.",
-     "I worry we're growing faster than we're getting to know each other.",
-     "I'd want one more place for people to simply sit together."
-    ],
-    "pt": [
-     "Se eu pudesse mudar uma coisa, a gente discutiria menos sobre cercas e mais sobre o que vale construir.",
-     "Me preocupa que estejamos crescendo mais rápido do que nos conhecendo.",
-     "Eu queria mais um lugar pra as pessoas simplesmente sentarem juntas."
-    ]
-   },
-   "replies": [
-    {
-     "name": "ask_what_to_build",
-     "stance": "curiosity",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "gentle",
-     "outcome": "engaged",
-     "label": {
-      "en": "What would you build, if it were up to you?",
-      "pt": "O que você construiria, se dependesse de você?"
-     },
-     "phrases": [
-      "what would you build if it were up to you"
-     ],
-     "phrases_pt": [
-      "o que voce construiria se dependesse de voce"
-     ],
-     "requires_any": [
-      "build",
-      "construiria"
-     ],
-     "disposition": {
-      "familiarity": 3,
-      "trust": 1
-     },
-     "affection": {
-      "decision": "topic.community.asked_after",
-      "delta": 1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "told",
-      "act": "explain",
-      "polarity": "positive",
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "People shape a place just by sticking around and doing their part.",
+        "Hard to tell where this village is headed, though it feels steadier than last year.",
+        "Give folks a few seasons together and a place starts showing its real habits."
+      ],
+      "pt": [
+        "O lugar toma forma só de o povo ficar e fazer sua parte.",
+        "Difícil saber pra onde a vila vai, mas já parece mais firme que no ano passado.",
+        "Dê umas estações pro pessoal junto e o lugar começa a mostrar seus hábitos."
+      ]
+    },
+    "open": {
+      "subject": "community.what_we_are",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "opinion",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "How this village feels",
+        "pt": "Como é esta vila"
+      },
+      "lines": {
+        "en": [
+          "Look at the rooftops and the paths, and you'll guess what matters to people here.",
+          "Travelers usually figure out what we're about faster than we do ourselves.",
+          "Folks keep putting effort into the right things around here, even when nobody asks."
+        ],
+        "pt": [
+          "Olhe pros telhados e pras trilhas que você já adivinha o que importa pro povo daqui.",
+          "Quem vem de fora costuma sacar nosso jeito mais rápido que a gente mesmo.",
+          "O pessoal continua botando força nas coisas certas por aqui, mesmo sem ninguém pedir."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_what_becoming",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Where do you think this place is headed?",
+            "pt": "Pra onde você acha que esse lugar está indo?"
+          },
+          "phrases": [
+            "what kind of place is this becoming"
+          ],
+          "phrases_pt": [
+            "que tipo de lugar este esta virando"
+          ],
+          "requires_any": [
+            "becoming",
+            "virando",
+            "headed"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "told",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "A busy one, hopefully. Folks here like having calluses on their hands.",
+                "Somewhere people actually want to settle down instead of just passing through."
+              ],
+              "pt": [
+                "Um lugar movimentado, espero. O povo daqui gosta de ter calo na mão.",
+                "Um canto onde dê vontade de ficar, em vez de só passar."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "be_proud",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "You've built something real here.",
+            "pt": "Vocês construíram algo de verdade aqui."
+          },
+          "phrases": [
+            "you should be proud of what youve made here"
+          ],
+          "phrases_pt": [
+            "voces deviam se orgulhar do que fizeram aqui"
+          ],
+          "requires_any": [
+            "proud",
+            "orgulhar",
+            "something"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "respect": 1
+          },
+          "affection": {
+            "decision": "topic.community.praised",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Hearing that from a visitor feels pretty good, honestly.",
+                "Means a lot. Took plenty of sore backs from everybody to get here."
+              ],
+              "pt": [
+                "Ouvir isso de quem vem de fora faz bem, falando sério.",
+                "Valeu mesmo. Custou muita dor nas costas de todo mundo pra chegar até aqui."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "nothing_special",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "Looks like any other village to me.",
+            "pt": "Pra mim parece igual a qualquer outra vila."
+          },
+          "phrases": [
+            "its an ordinary sort of place"
+          ],
+          "phrases_pt": [
+            "e um lugar comum"
+          ],
+          "requires_any": [
+            "ordinary",
+            "comum",
+            "village"
+          ],
+          "disposition": {
+            "warmth": -2
+          },
+          "affection": {
+            "decision": "topic.community.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "closed",
+            "act": "resist",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Funny how the folks who barely stop by always think that.",
+                "Wait till you actually live a winter here, then tell me it's ordinary."
+              ],
+              "pt": [
+                "Engraçado como quem mal para por aqui sempre acha isso.",
+                "Passa um inverno morando aqui pra depois me dizer que é comum."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred"
+    },
+    "more": {
+      "subject": "community.what_i_would_change",
+      "act": "disclose",
+      "polarity": "mixed",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "privacy": "discreet",
       "shape": "confide",
-      "lines": {
-       "en": [
-        "A place with a long table. Everything else follows from a long table.",
-        "Somewhere the children could be loud without anyone minding."
-       ],
-       "pt": [
-        "Um lugar com uma mesa comprida. Todo o resto vem de uma mesa comprida.",
-        "Um lugar onde as crianças pudessem fazer barulho sem ninguém se importar."
-       ]
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "What needs changing",
+        "pt": "O que precisa mudar"
       },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2,
-      "privacy": "discreet"
-     }
-    },
-    {
-     "name": "help_make_it",
-     "stance": "practical_help",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "Maybe I could help make that happen.",
-      "pt": "Talvez eu possa ajudar a fazer isso acontecer."
-     },
-     "phrases": [
-      "maybe i could help make that happen"
-     ],
-     "phrases_pt": [
-      "talvez eu possa ajudar a fazer isso acontecer"
-     ],
-     "requires_any": [
-      "help",
-      "happen",
-      "ajudar",
-      "acontecer"
-     ],
-     "disposition": {
-      "warmth": 2,
-      "trust": 1
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
       "lines": {
-       "en": [
-        "I'd like that. Ideas are cheap; hands aren't.",
-        "Would you? Then it's not just talk anymore."
-       ],
-       "pt": [
-        "Eu ia gostar. Ideia é barato; mão de obra não.",
-        "Faria isso? Então não é mais só conversa."
-       ]
+        "en": [
+          "Honestly, I wish neighbors spent less time bickering over fence lines and more time fixing the road.",
+          "New faces keep showing up faster than we can even learn their names.",
+          "We need somewhere decent to sit in the evening that isn't somebody's front steps."
+        ],
+        "pt": [
+          "Sinceramente, queria que os vizinhos brigassem menos por cerca e arrumassem mais a estrada.",
+          "Chega gente nova mais rápido do que a gente consegue decorar os nomes.",
+          "Falta um canto decente pra sentar de noite que não seja a escada da casa de alguém."
+        ]
       },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "not_my_concern",
-     "stance": "dismissal",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "blunt",
-     "outcome": "rebuffed",
-     "label": {
-      "en": "Village business isn't my concern.",
-      "pt": "Assunto do vilarejo não é problema meu."
-     },
-     "phrases": [
-      "village business isnt my concern"
-     ],
-     "phrases_pt": [
-      "assunto do vilarejo nao e problema meu"
-     ],
-     "requires_any": [
-      "business",
-      "assunto"
-     ],
-     "disposition": {
-      "warmth": -2
-     },
-     "affection": {
-      "decision": "topic.community.shrugged",
-      "delta": -1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "closed",
-      "act": "deflect",
-      "polarity": "negative",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "Fair enough. You're only passing through, I suppose.",
-        "No. It's ours. I forget that sometimes."
-       ],
-       "pt": [
-        "Justo. Você só está de passagem, suponho.",
-        "Não. É nosso. Às vezes eu esqueço."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
+      "replies": [
+        {
+          "name": "ask_what_to_build",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "What would you build first if you chose?",
+            "pt": "O que você construiria primeiro se escolhesse?"
+          },
+          "phrases": [
+            "what would you build if it were up to you"
+          ],
+          "phrases_pt": [
+            "o que voce construiria se dependesse de voce"
+          ],
+          "requires_any": [
+            "build",
+            "construiria"
+          ],
+          "disposition": {
+            "familiarity": 3,
+            "trust": 1
+          },
+          "affection": {
+            "decision": "topic.community.asked_after",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "told",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "A big hall with long benches. Put food on a table and half our squabbles vanish.",
+                "A proper green where kids can yell their heads off without waking the elders."
+              ],
+              "pt": [
+                "Um salão grande com bancos compridos. Bota comida na mesa que metade das brigas some.",
+                "Um gramado bom onde as crianças possam gritar à vontade sem acordar os mais velhos."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2,
+            "privacy": "discreet"
+          }
+        },
+        {
+          "name": "help_make_it",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Need an extra pair of hands for that?",
+            "pt": "Precisa de mais um par de mãos pra isso?"
+          },
+          "phrases": [
+            "maybe i could help make that happen"
+          ],
+          "phrases_pt": [
+            "talvez eu possa ajudar a fazer isso acontecer"
+          ],
+          "requires_any": [
+            "help",
+            "happen",
+            "ajudar",
+            "acontecer",
+            "extra"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "trust": 1
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Don't joke like that unless you mean it. We're always short on timber and muscle.",
+                "If you're serious, grab a hammer sometime. Talking only gets the foundation so far."
+              ],
+              "pt": [
+                "Não brinca com isso se não for sério. Aqui sempre falta madeira e braço.",
+                "Se estiver falando sério, pega um martelo qualquer dia. Só conversa não levanta parede."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "not_my_concern",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "Sounds like your problem to sort out.",
+            "pt": "Parece problema de vocês pra resolver."
+          },
+          "phrases": [
+            "village business isnt my concern"
+          ],
+          "phrases_pt": [
+            "assunto do vilarejo nao e problema meu"
+          ],
+          "requires_any": [
+            "business",
+            "assunto",
+            "problem"
+          ],
+          "disposition": {
+            "warmth": -2
+          },
+          "affection": {
+            "decision": "topic.community.shrugged",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "closed",
+            "act": "deflect",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Right. Easy to say when you're just passing through.",
+                "Fair. Forgot you don't actually have a roof to keep dry here."
+              ],
+              "pt": [
+                "Certo. Fácil falar quando você está só de passagem.",
+                "Justo. Esqueci que você não tem telhado pra cuidar aqui."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred"
     }
-   ],
-   "epistemic": "inferred"
-  }
- },
- "scenes": [
-  {
-   "name": "what_they_call_us",
-   "subject": "community.spirit",
-   "shape": "observe",
-   "act": "report",
-   "polarity": "positive",
-   "predicate": "opinion",
-   "temporal": "current",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "conditions": [
-    {
-     "field": "townstead.spirit",
-     "unknown": "fail"
-    }
-   ],
-   "integrations": [
-    "townstead"
-   ],
-   "base_priority": 36,
-   "cooldown_days": 4,
-   "max_mentions_per_7_days": 2,
-   "vars_used": [
-    "townstead_primary_spirit"
-   ],
-   "prompt": {
-    "en": "What we're known for.",
-    "pt": "Pelo que somos conhecidos."
-   },
-   "lines": {
-    "en": [
-     "They're calling us %2$s now, up and down the road. I think it fits.",
-     "%2$s — that's the word for this place lately. We earned it."
-    ],
-    "pt": [
-     "Estão nos chamando de %2$s agora, estrada acima e abaixo. Acho que combina.",
-     "%2$s — é a palavra pra este lugar ultimamente. Fizemos por merecer."
-    ]
-   },
-   "replies": [
-    {
-     "name": "why_it_fits",
-     "stance": "curiosity",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "plain",
-     "outcome": "engaged",
-     "label": {
-      "en": "Why do you think it fits?",
-      "pt": "Por que você acha que combina?"
-     },
-     "phrases": [
-      "why do you think it fits"
-     ],
-     "phrases_pt": [
-      "por que voce acha que combina"
-     ],
-     "requires_any": [
-      "fits",
-      "combina"
-     ],
-     "disposition": {
-      "familiarity": 2
-     },
-     "reaction": {
-      "id": "explained",
-      "act": "explain",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "Look at what we build and what we don't. A place tells you what it cares about.",
-        "Because nobody decided it. It just happened, one choice at a time."
-       ],
-       "pt": [
-        "Veja o que construímos e o que não construímos. Um lugar mostra com o que se importa.",
-        "Porque ninguém decidiu. Simplesmente aconteceu, uma escolha de cada vez."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    },
-    {
-     "name": "it_suits_the_place",
-     "stance": "encouragement",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "It suits the place.",
-      "pt": "Combina com o lugar."
-     },
-     "phrases": [
-      "it suits the place"
-     ],
-     "phrases_pt": [
-      "combina com o lugar"
-     ],
-     "requires_any": [
-      "suits",
-      "lugar"
-     ],
-     "disposition": {
-      "warmth": 2
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
-      "polarity": "positive",
-      "shape": "observe",
-      "lines": {
-       "en": [
-        "I think so too. Good to have it said.",
-        "It does. We'll try to keep deserving it."
-       ],
-       "pt": [
-        "Também acho. Bom ouvir alguém dizer.",
-        "Combina. Vamos tentar continuar merecendo."
-       ]
-      },
-      "epistemic": "inferred",
-      "temporal": "current",
-      "min_variants": 2
-     }
-    }
-   ],
-   "epistemic": "inferred",
-   "min_variants": 2
   },
-  {
-   "name": "how_far_we_came",
-   "subject": "community.growing",
-   "shape": "observe",
-   "act": "celebrate",
-   "polarity": "positive",
-   "predicate": "observation",
-   "temporal": "current",
-   "obligations": [
-    "clarify",
-    "acknowledge"
-   ],
-   "conditions": [
+  "scenes": [
     {
-     "field": "townstead.spirit_tier",
-     "min": 3,
-     "unknown": "fail"
-    }
-   ],
-   "integrations": [
-    "townstead"
-   ],
-   "base_priority": 34,
-   "cooldown_days": 5,
-   "max_mentions_per_7_days": 2,
-   "vars_used": [],
-   "prompt": {
-    "en": "How far we've come.",
-    "pt": "O quanto avançamos."
-   },
-   "lines": {
-    "en": [
-     "We've come a long way. I remember when this was three houses and a well.",
-     "The village has grown into itself. It feels like somewhere, now."
-    ],
-    "pt": [
-     "Avançamos muito. Lembro quando isto era três casas e um poço.",
-     "O vilarejo encontrou a si mesmo. Agora parece um lugar de verdade."
-    ]
-   },
-   "replies": [
-    {
-     "name": "ask_the_start",
-     "stance": "curiosity",
-     "answers": [
-      "clarify"
-     ],
-     "tone": "plain",
-     "outcome": "engaged",
-     "label": {
-      "en": "What was it like at the start?",
-      "pt": "Como era no começo?"
-     },
-     "phrases": [
-      "what was it like at the start"
-     ],
-     "phrases_pt": [
-      "como era no comeco"
-     ],
-     "requires_any": [
-      "start",
-      "comeco"
-     ],
-     "disposition": {
-      "familiarity": 2
-     },
-     "reaction": {
-      "id": "told",
-      "act": "explain",
-      "polarity": "positive",
+      "name": "what_they_call_us",
+      "subject": "community.spirit",
       "shape": "observe",
-      "lines": {
-       "en": [
-        "Mud, mostly. And a lot of people saying it'd never last.",
-        "Quiet. You could hear one hammer from the other end of the village."
-       ],
-       "pt": [
-        "Lama, principalmente. E muita gente dizendo que não ia durar.",
-        "Silencioso. Dava pra ouvir um martelo do outro lado do vilarejo."
-       ]
-      },
-      "epistemic": "inferred",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "opinion",
       "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.spirit",
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 36,
+      "cooldown_days": 4,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [
+        "townstead_primary_spirit"
+      ],
+      "prompt": {
+        "en": "Our reputation nearby",
+        "pt": "Nossa fama por aí"
+      },
+      "lines": {
+        "en": [
+          "Merchants along the road keep calling us %2$s now. Can't say they're wrong.",
+          "%2$s. That's what travelers call us lately, and honestly we earned the name."
+        ],
+        "pt": [
+          "Os mercadores na estrada vivem nos chamando de %2$s agora. Errado não está.",
+          "%2$s. É assim que o povo de fora chama a gente ultimamente, e fizemos por merecer."
+        ]
+      },
+      "replies": [
+        {
+          "name": "why_it_fits",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What makes you think the name fits?",
+            "pt": "Por que você acha que o apelido pegou?"
+          },
+          "phrases": [
+            "why do you think it fits"
+          ],
+          "phrases_pt": [
+            "por que voce acha que combina"
+          ],
+          "requires_any": [
+            "fits",
+            "combina"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "You can tell by what gets fixed first after a storm. Nobody fakes that.",
+                "Nobody voted on it. It just stuck after a few seasons of people acting the same way."
+              ],
+              "pt": [
+                "Dá pra ver pelo que consertam primeiro depois de uma chuva forte. Ninguém finge isso.",
+                "Ninguém votou nisso. Só pegou depois de umas estações vendo o jeito do povo."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "it_suits_the_place",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Seems like a fair name for here.",
+            "pt": "Parece um nome justo pra cá."
+          },
+          "phrases": [
+            "it suits the place"
+          ],
+          "phrases_pt": [
+            "combina com o lugar"
+          ],
+          "requires_any": [
+            "suits",
+            "lugar",
+            "seems"
+          ],
+          "disposition": {
+            "warmth": 2
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Glad you see it too. Feels odd having outsiders agree with us.",
+                "Yeah, I think so. Just hope we still live up to it next harvest."
+              ],
+              "pt": [
+                "Bom que você também vê assim. Estranho o pessoal de fora concordar com a gente.",
+                "É, eu acho. Só espero continuar fazendo jus na próxima colheita."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
       "min_variants": 2
-     }
     },
     {
-     "name": "worth_celebrating",
-     "stance": "encouragement",
-     "answers": [
-      "acknowledge"
-     ],
-     "tone": "gentle",
-     "outcome": "appreciated",
-     "label": {
-      "en": "That's something to celebrate.",
-      "pt": "Isso merece comemoração."
-     },
-     "phrases": [
-      "thats something to celebrate"
-     ],
-     "phrases_pt": [
-      "isso merece comemoracao"
-     ],
-     "requires_any": [
-      "celebrate",
-      "comemoracao"
-     ],
-     "disposition": {
-      "warmth": 2
-     },
-     "affection": {
-      "decision": "topic.community.celebrated",
-      "delta": 1,
-      "budget": "quick",
-      "policy": "once"
-     },
-     "reaction": {
-      "id": "thanked",
-      "act": "accept",
-      "polarity": "positive",
+      "name": "how_far_we_came",
+      "subject": "community.growing",
       "shape": "observe",
-      "lines": {
-       "en": [
-        "It is. Bring something to drink next time and we will.",
-        "We should, shouldn't we? We never do."
-       ],
-       "pt": [
-        "Merece. Traga algo pra beber da próxima vez e a gente comemora.",
-        "Devíamos, não é? A gente nunca comemora."
-       ]
-      },
-      "epistemic": "inferred",
+      "act": "celebrate",
+      "polarity": "positive",
+      "predicate": "observation",
       "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.spirit_tier",
+          "min": 3,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 34,
+      "cooldown_days": 5,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Looking back on growth",
+        "pt": "Olhando pro nosso crescimento"
+      },
+      "lines": {
+        "en": [
+          "Hard to believe this used to be three leaky roofs and a muddy well.",
+          "Walk down the lane at dusk now and it finally feels like a real town."
+        ],
+        "pt": [
+          "Difícil acreditar que isso aqui já foi três telhados furados e um poço na lama.",
+          "Você anda pela rua no fim da tarde agora e finalmente sente cara de cidade."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_the_start",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How rough was it back then?",
+            "pt": "Era muito precário naquela época?"
+          },
+          "phrases": [
+            "what was it like at the start"
+          ],
+          "phrases_pt": [
+            "como era no comeco"
+          ],
+          "requires_any": [
+            "start",
+            "comeco",
+            "rough"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "told",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Ankle-deep mud every spring, and half the neighbors betting we'd pack up by autumn.",
+                "Dead quiet at night. You could hear someone chopping wood clear across the valley."
+              ],
+              "pt": [
+                "Lama até o tornozelo toda primavera, e metade apostando que a gente ia desistir antes do outono.",
+                "Silêncio puro de noite. Dava pra ouvir machado batendo lá do outro lado do vale."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "worth_celebrating",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "You ought to celebrate that sometime.",
+            "pt": "Vocês deviam comemorar isso qualquer dia."
+          },
+          "phrases": [
+            "thats something to celebrate"
+          ],
+          "phrases_pt": [
+            "isso merece comemoracao"
+          ],
+          "requires_any": [
+            "celebrate",
+            "comemoracao"
+          ],
+          "disposition": {
+            "warmth": 2
+          },
+          "affection": {
+            "decision": "topic.community.celebrated",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Bring a decent bottle next time and you've got yourself a party.",
+                "You're right, we keep putting it off. There's always one more roof to patch."
+              ],
+              "pt": [
+                "Traz uma garrafa boa da próxima vez que a festa sai.",
+                "Você tem razão, a gente sempre adia. Sempre aparece mais um telhado pra arrumar."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
       "min_variants": 2
-     }
+    },
+    {
+      "name": "our_ways",
+      "subject": "community.culture",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "opinion",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.culture",
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 36,
+      "cooldown_days": 3,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Local habits and customs",
+        "pt": "Hábitos e costumes locais"
+      },
+      "lines": {
+        "en": [
+          "Every settlement has its quirks. Ours might look odd at first, though they work.",
+          "Stick around a month and you'll start doing things our way without noticing.",
+          "Some traditions around here go back further than anyone's grandparents remember."
+        ],
+        "pt": [
+          "Todo canto tem suas manias. As nossas estranham no começo, mas funcionam.",
+          "Fica um mês por aqui que você começa a fazer do nosso jeito sem nem perceber.",
+          "Tem costume aqui que vem de antes de os avós de qualquer um lembrarem."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_custom",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Which tradition means the most to you?",
+            "pt": "Qual tradição importa mais pra você?"
+          },
+          "phrases": [
+            "which custom matters most to you"
+          ],
+          "phrases_pt": [
+            "qual costume importa mais pra voce"
+          ],
+          "requires_any": [
+            "custom",
+            "costume",
+            "tradition"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Harvest suppers, easily. Everybody brings whatever they've got and nobody eats alone.",
+                "Little habits, like leaving extra firewood by an elder's door without making a fuss."
+              ],
+              "pt": [
+                "As ceias da colheita, sem dúvida. Cada um traz o que tem e ninguém come sozinho.",
+                "Coisa miúda, tipo deixar lenha extra na porta de quem é mais velho sem fazer alarde."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "keep_customs",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Keeping old habits alive matters.",
+            "pt": "Manter os costumes vivos faz diferença."
+          },
+          "phrases": [
+            "its good to keep them"
+          ],
+          "phrases_pt": [
+            "e bom manter isso"
+          ],
+          "requires_any": [
+            "keep",
+            "manter",
+            "keeping"
+          ],
+          "disposition": {
+            "respect": 2
+          },
+          "reaction": {
+            "id": "agreed",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Does to me. Forget where you came from and the place loses its backbone.",
+                "Yeah. Nice knowing some things stay put while everything else changes."
+              ],
+              "pt": [
+                "Pra mim faz. Se esquecer de onde veio, o lugar perde o rumo.",
+                "É. Dá gosto saber que algumas coisas ficam firmes enquanto o resto muda."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 2
+    },
+    {
+      "name": "those_who_lead_doubted",
+      "subject": "community.leadership_doubted",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "negative",
+      "predicate": "social_report",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.legitimacy",
+          "any_of": [
+            "resented",
+            "uneasy"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 35,
+      "cooldown_days": 3,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Doubts about village leadership",
+        "pt": "Dúvidas sobre a liderança"
+      },
+      "lines": {
+        "en": [
+          "Folks have been muttering about who's calling the shots lately. Nothing loud, just grumbling.",
+          "Not everyone's convinced the village is being steered in the right direction.",
+          "Seems like whoever takes charge around here collects twice as many complaints every month."
+        ],
+        "pt": [
+          "O pessoal anda resmungando de quem dá as ordens ultimamente. Nada alto, só murmúrio.",
+          "Nem todo mundo está convencido de que a vila está indo pro lado certo.",
+          "Parece que quem assume o comando por aqui junta o dobro de reclamação todo mês."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_objection",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What are folks upset about?",
+            "pt": "Do que o pessoal está reclamando?"
+          },
+          "phrases": [
+            "what do people object to"
+          ],
+          "phrases_pt": [
+            "do que as pessoas reclamam"
+          ],
+          "requires_any": [
+            "object",
+            "reclamam",
+            "folks"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Hang around the well at midday if you want earfuls. I'm keeping out of it.",
+                "Ask three neighbors and you'll get four different grievances. That's half the headache."
+              ],
+              "pt": [
+                "Fica perto do poço ao meio-dia se quiser ouvir história. Eu fico fora dessa.",
+                "Pergunta pra três vizinhos e você ouve quatro queixas diferentes. Esse é metade do problema."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "stay_out_politics",
+          "stance": "restraint",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Village politics aren't my business.",
+            "pt": "Política da vila não é comigo."
+          },
+          "phrases": [
+            "ill stay out of village politics"
+          ],
+          "phrases_pt": [
+            "vou ficar fora da politica da vila"
+          ],
+          "requires_any": [
+            "politics",
+            "politica"
+          ],
+          "disposition": {
+            "respect": 1
+          },
+          "reaction": {
+            "id": "agreed",
+            "act": "accept",
+            "polarity": "neutral",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Smart move. Outsiders only get blamed whichever side they pick.",
+                "Can't blame you there. Fewer headaches that way."
+              ],
+              "pt": [
+                "Esperto você. Quem é de fora sempre leva a culpa, escolha o lado que escolher.",
+                "Não te culpo. Dá bem menos dor de cabeça assim."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 2
+    },
+    {
+      "name": "those_who_lead_trusted",
+      "subject": "community.leadership_trusted",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "social_report",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.legitimacy",
+          "any_of": [
+            "accepted",
+            "beloved"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 35,
+      "cooldown_days": 3,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Trust in local leadership",
+        "pt": "Confiança na liderança local"
+      },
+      "lines": {
+        "en": [
+          "Whoever's running things right now actually treats people fairly, for a change.",
+          "We could do a lot worse for leadership. Plenty of neighboring towns have.",
+          "People actually trust who's in charge around here, which isn't common anywhere."
+        ],
+        "pt": [
+          "Quem está mandando agora trata o povo de forma justa, pra variar.",
+          "A gente podia estar em mãos bem piores. Tem muita vila vizinha sofrendo.",
+          "O pessoal confia de verdade em quem comanda aqui, o que é raro em qualquer lugar."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_what_works",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What are they doing right?",
+            "pt": "O que estão fazendo de bom?"
+          },
+          "phrases": [
+            "what do they get right"
+          ],
+          "phrases_pt": [
+            "o que eles fazem certo"
+          ],
+          "requires_any": [
+            "right",
+            "certo"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "They ask around before changing rules. Doesn't take much, yet nobody ever does it.",
+                "They remember who's hauling stone in the rain when it's time to divide supplies."
+              ],
+              "pt": [
+                "Perguntam pro povo antes de mudar regra. Não custa nada, mas quase ninguém faz.",
+                "Lembram de quem carregou pedra na chuva na hora de dividir os mantimentos."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "good_to_hear_leadership",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Rare to hear folks so satisfied.",
+            "pt": "Raro ver o povo tão satisfeito."
+          },
+          "phrases": [
+            "thats good to hear"
+          ],
+          "phrases_pt": [
+            "bom saber disso"
+          ],
+          "requires_any": [
+            "good",
+            "hear",
+            "bom",
+            "saber"
+          ],
+          "disposition": {
+            "warmth": 1
+          },
+          "reaction": {
+            "id": "agreed",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Tell me about it. Hope the good stretch holds.",
+                "Sure is. Check back next winter and see if we're still singing the same tune."
+              ],
+              "pt": [
+                "Nem me fale. Tomara que essa fase boa dure.",
+                "Com certeza. Volta no próximo inverno pra ver se a gente ainda pensa igual."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 2
+    },
+    {
+      "name": "things_heard",
+      "subject": "community.hearsay",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "social_report",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.heard",
+          "any_of": [
+            "some",
+            "many"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 34,
+      "cooldown_days": 2,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Gossip around the village",
+        "pt": "Conversa pela vila"
+      },
+      "lines": {
+        "en": [
+          "I catch plenty of talk by the market stalls. Half of it's nonsense, mind you.",
+          "News flies fast in a place this small, though it usually gets twisted along the way.",
+          "Neighbors love to chatter. I believe a quarter of it and leave the rest alone."
+        ],
+        "pt": [
+          "Escuto muita conversa perto das barracas. Metade é bobagem, já aviso.",
+          "Notícia corre rápido num lugar pequeno assim, mas costuma chegar toda torta.",
+          "Os vizinhos adoram falar da vida alheia. Acredito num quarto e deixo o resto pra lá."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_worth_repeating",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Any decent rumours lately?",
+            "pt": "Algum boato bom ultimamente?"
+          },
+          "phrases": [
+            "heard anything worth repeating"
+          ],
+          "phrases_pt": [
+            "ouviu alguma coisa que valha repetir"
+          ],
+          "requires_any": [
+            "heard",
+            "repeating",
+            "ouviu",
+            "repetir",
+            "rumours"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "neutral",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Nothing solid enough to repeat. Go ask the baker if you want tall tales.",
+                "Just loose talk. Hate getting blamed when somebody's story turns out wrong."
+              ],
+              "pt": [
+                "Nada firme o bastante pra repetir. Vai falar com o padeiro se quiser história inventada.",
+                "Só conversa solta. Odeio levar culpa quando a história de alguém sai errada."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "rumours_are_cheap",
+          "stance": "candor",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Town gossip usually causes trouble.",
+            "pt": "Fofoca de vila sempre dá problema."
+          },
+          "phrases": [
+            "rumours are cheap"
+          ],
+          "phrases_pt": [
+            "boato e coisa barata"
+          ],
+          "requires_any": [
+            "rumours",
+            "cheap",
+            "boato",
+            "barata",
+            "usually"
+          ],
+          "disposition": {
+            "respect": 1
+          },
+          "reaction": {
+            "id": "agreed",
+            "act": "accept",
+            "polarity": "neutral",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Exactly why I keep my nose out of it.",
+                "Maybe so, though good luck stopping folks from talking over the laundry."
+              ],
+              "pt": [
+                "Por isso mesmo que fico na minha.",
+                "Pode até ser, mas boa sorte tentando calar o povo na hora de estender roupa."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 2
     }
-   ],
-   "epistemic": "inferred",
-   "min_variants": 2
-  }
- ]
+  ]
 }

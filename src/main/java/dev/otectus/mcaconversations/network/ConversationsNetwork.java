@@ -38,6 +38,7 @@ public final class ConversationsNetwork {
             () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
     private static volatile ChoicePacketSink sink = ChoicePacketSink.NONE;
+    private static volatile PresentationPacketSink presentationSink = PresentationPacketSink.NONE;
 
     private ConversationsNetwork() {
     }
@@ -52,6 +53,15 @@ public final class ConversationsNetwork {
 
     static ChoicePacketSink sink() {
         return sink;
+    }
+
+    /** Installs the physical client's expression and attention sink; client setup only. */
+    public static void installPresentationSink(PresentationPacketSink incoming) {
+        presentationSink = incoming == null ? PresentationPacketSink.NONE : incoming;
+    }
+
+    static PresentationPacketSink presentationSink() {
+        return presentationSink;
     }
 
     public static void register() {
@@ -85,6 +95,60 @@ public final class ConversationsNetwork {
         CHANNEL.registerMessage(8, ConversationCloseC2S.class,
                 ConversationCloseC2S::encode, ConversationCloseC2S::decode, ConversationCloseC2S::handle,
                 java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        // Protocol 6 (1.8.3): villager expressions and attention signals. Appended, never renumbered.
+        CHANNEL.registerMessage(9, ExpressionStartS2C.class,
+                ExpressionStartS2C::encode, ExpressionStartS2C::decode, ExpressionStartS2C::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(10, ExpressionStopS2C.class,
+                ExpressionStopS2C::encode, ExpressionStopS2C::decode, ExpressionStopS2C::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(11, AttentionSnapshotS2C.class,
+                AttentionSnapshotS2C::encode, AttentionSnapshotS2C::decode, AttentionSnapshotS2C::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(12, AttentionDeltaS2C.class,
+                AttentionDeltaS2C::encode, AttentionDeltaS2C::decode, AttentionDeltaS2C::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(13, PresentationCapabilitiesC2S.class,
+                PresentationCapabilitiesC2S::encode, PresentationCapabilitiesC2S::decode,
+                PresentationCapabilitiesC2S::handle, java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(14, AttentionSnoozeC2S.class,
+                AttentionSnoozeC2S::encode, AttentionSnoozeC2S::decode, AttentionSnoozeC2S::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
+    }
+
+    /** One expression start, to one recipient the director chose. */
+    public static void sendExpressionStart(ServerPlayer player, ExpressionStartS2C message) {
+        if (player != null && !player.hasDisconnected()) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+        }
+    }
+
+    public static void sendExpressionStop(ServerPlayer player, ExpressionStopS2C message) {
+        if (player != null && !player.hasDisconnected()) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+        }
+    }
+
+    public static void sendAttentionSnapshot(ServerPlayer player, AttentionSnapshotS2C message) {
+        if (player != null && !player.hasDisconnected()) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+        }
+    }
+
+    public static void sendAttentionDelta(ServerPlayer player, AttentionDeltaS2C message) {
+        if (player != null && !player.hasDisconnected()) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+        }
+    }
+
+    /** Client side: this client's presentation capabilities and its player's opt-outs. */
+    public static void sendCapabilities(PresentationCapabilitiesC2S message) {
+        CHANNEL.sendToServer(message);
+    }
+
+    /** Client side: "remind me later" or "mute this villager's signals" for one current offer. */
+    public static void sendSnooze(AttentionSnoozeC2S message) {
+        CHANNEL.sendToServer(message);
     }
 
     /** The wire name of the discussion this player is in right now, or {@link ConversationRef#NONE}. */
@@ -116,6 +180,9 @@ public final class ConversationsNetwork {
     }
 
     public static void sendOffer(ServerPlayer player, ChoiceOfferS2C offer) {
+        if (player == null || player.hasDisconnected()) {
+            return;
+        }
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), offer);
     }
 

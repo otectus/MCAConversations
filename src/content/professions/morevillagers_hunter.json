@@ -27,8 +27,8 @@
     "the_one_that_got_away"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the wood.",
-    "pt": "Vou deixar você voltar ao bosque."
+    "en": "I'll let you head back to the woods.",
+    "pt": "Vou deixar você voltar pro bosque."
   },
   "slot_lang": {
     "hun_the_beech_wood": {
@@ -120,19 +120,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The wood.",
-            "pt": "O bosque."
+            "en": "Thin game in the woods.",
+            "pt": "Caça rala no bosque."
           },
           "lines": {
             "en": [
-              "%2$s has %3$s and I can see it in the tracks — half what there was two years ago, in the same mud, at the same hour.",
-              "%3$s. That is the whole story of %2$s and I am part of the story, which is the part I would rather skip over.",
-              "I have taken eleven out of %2$s this year and I should have taken four. I knew it at seven and kept going."
+              "Tracks in %2$s are half what they were two years ago, same mud, same dawn. You can blame %3$s.",
+              "Short version on %2$s? We've got %3$s, and I'm half the reason it got this bad.",
+              "Pulled eleven out of %2$s this year when four was the limit. Knew it by number seven and kept right on."
             ],
             "pt": [
-              "%2$s tem %3$s e dá para ver nas pegadas — metade do que havia dois anos atrás, na mesma lama, na mesma hora.",
-              "%3$s. É essa a história inteira de %2$s, e eu faço parte da história, que é a parte que eu preferiria pular.",
-              "Tirei onze de %2$s este ano e deveria ter tirado quatro. Eu sabia no sétimo e continuei."
+              "As pegadas em %2$s caíram pela metade em dois anos, na mesma lama, na mesma hora. Agora tem %3$s.",
+              "Resumo de %2$s: %3$s. E eu tenho minha parte nisso, mesmo querendo fingir que não.",
+              "Tirei onze de %2$s este ano quando o limite era quatro. Já sabia no sétimo, mas não parei."
             ]
           },
           "replies": [
@@ -145,8 +145,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How do you count what's left?",
-                "pt": "Como você conta o que restou?"
+                "en": "How do you track the numbers?",
+                "pt": "Como você conta o que sobrou?"
               },
               "phrases": [
                 "how do you count what is left",
@@ -171,14 +171,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "The same four crossings on %2$s, the morning after rain, once a fortnight. Prints in fresh mud are the only honest census there is.",
-                    "By what I stop seeing. Young ones first, then the big males, then nothing but the wary old females who will not breed well.",
-                    "I write it down. Eleven years of numbers in a book, and the book is why I know this is not simply a bad season."
+                    "Same four crossings in %2$s, morning after rain, every two weeks. Fresh mud doesn't lie to you.",
+                    "By what stops showing up. Once the young ones and big bucks thin out, you're left with old does that won't breed.",
+                    "I keep a ledger. Eleven years of tallies in ink, so I can't fool myself into calling it one rough winter."
                   ],
                   "pt": [
-                    "As mesmas quatro travessias em %2$s, na manhã seguinte à chuva, a cada duas semanas. Pegada em lama fresca é o único censo honesto que existe.",
-                    "Pelo que eu paro de ver. Os filhotes primeiro, depois os machos grandes, depois nada além das fêmeas velhas e arredias que não vão parir bem.",
-                    "Eu anoto. Onze anos de números num caderno, e é o caderno que me diz que isto não é simplesmente uma estação ruim."
+                    "Mesmas quatro passagens em %2$s, manhã seguinte à chuva, a cada quinze dias. Lama fresca não mente.",
+                    "Pelo que some primeiro. Quando os filhotes e os machos grandes somem, sobra só fêmea velha que mal cria.",
+                    "Anoto tudo num caderno. São onze anos de contas, então não dá pra me enganar dizendo que foi só um inverno ruim."
                   ]
                 }
               }
@@ -192,8 +192,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Rest the wood for a year.",
-                "pt": "Deixe o bosque descansar um ano."
+                "en": "Leave the woods alone a year.",
+                "pt": "Deixa o bosque descansar um ano."
               },
               "phrases": [
                 "rest the wood for a year",
@@ -230,14 +230,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "A year off %2$s means a year of walking twice as far for half as much, and it is still obviously the right thing.",
-                    "Yes. And I will have to tell the village why there is less meat, which is a conversation about arithmetic that nobody wants to have.",
-                    "I have been waiting for somebody to say it so that I could stop arguing with myself. That is a poor reason and it worked."
+                    "Skipping %2$s means walking twice the miles for half the meat. Still beats hunting it empty.",
+                    "Yeah. Then I get to explain to the village why the smokehouse is light, and nobody wants a lecture on math.",
+                    "Glad you said it out loud. Stops me going in circles over it all week."
                   ],
                   "pt": [
-                    "Um ano longe de %2$s significa um ano andando o dobro por metade, e ainda assim é obviamente o certo.",
-                    "Sim. E vou ter que explicar à vila por que tem menos carne, uma conversa sobre aritmética que ninguém quer ter.",
-                    "Eu estava esperando alguém dizer para eu poder parar de discutir comigo mesma. É um motivo ruim e funcionou."
+                    "Ficar longe de %2$s significa andar o dobro por metade da carne. Mesmo assim, é o único jeito.",
+                    "Pois é. Aí vou ter que explicar pra vila por que tem menos carne, e ninguém tem paciência pra conta.",
+                    "Bom ouvir isso de outra pessoa. Assim eu paro de ficar dando volta nessa história."
                   ]
                 }
               }
@@ -251,8 +251,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Admitting your share is hard.",
-                "pt": "Admitir a sua parte é difícil."
+                "en": "Takes guts to own your part.",
+                "pt": "Difícil assumir a própria culpa."
               },
               "phrases": [
                 "admitting your share of it is hard",
@@ -261,7 +261,8 @@
               "requires_any": [
                 "admitting",
                 "share",
-                "owning"
+                "owning",
+                "takes"
               ],
               "disposition": {
                 "warmth": 3,
@@ -275,14 +276,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "It is easier than the alternative, which is a wood with nothing in it and a story about why that was somebody else's doing.",
-                    "Thank you. Every hunter I have known who blamed the weather ended up with no ground left to blame it on.",
-                    "I would rather be the person who took four too many than the person who cannot count. The first is a mistake and the second is a habit."
+                    "Easier than staring at empty brush and blaming the frost.",
+                    "Appreciate that. Every hunter I knew who blamed the weather ended up with nowhere left to hunt.",
+                    "Better to be the fool who took four too many than the fool who refuses to count."
                   ],
                   "pt": [
-                    "É mais fácil que a alternativa, que é um bosque vazio e uma história sobre isso ter sido obra de outra pessoa.",
-                    "Obrigada. Todo caçador que conheci que culpou o tempo acabou sem terreno nenhum para culpar.",
-                    "Prefiro ser a pessoa que tirou quatro a mais do que a pessoa que não sabe contar. A primeira é um erro e a segunda é um hábito."
+                    "Mais fácil que olhar pro mato vazio e botar a culpa na geada.",
+                    "Obrigada. Todo caçador que eu conheci culpando o tempo acabou sem ter onde caçar.",
+                    "Antes ser quem tirou quatro a mais por erro do que quem finge que não sabe contar."
                   ]
                 }
               }
@@ -303,19 +304,19 @@
             "wood"
           ],
           "prompt": {
-            "en": "The wood, since.",
-            "pt": "O bosque, depois disso."
+            "en": "How the woods bounced back.",
+            "pt": "Como anda o bosque agora."
           },
           "lines": {
             "en": [
-              "I rested %2$s for a full year. There were young at three of the four crossings this spring.",
-              "The village ate less and complained more and then stopped complaining, and %2$s is coming back.",
-              "%2$s has doubled at the crossings. It took one year of doing nothing, which is the hardest work I have ever done."
+              "Stayed out of %2$s for twelve whole months. Saw fawns at three of the four crossings this spring.",
+              "Folks grumbled over short rations for a bit, then got used to it. Meanwhile %2$s is finally filling back in.",
+              "Tracks in %2$s have doubled. Sitting on my hands for a year was harder work than any winter hunt."
             ],
             "pt": [
-              "Deixei %2$s descansar um ano inteiro. Nesta primavera havia filhotes em três das quatro travessias.",
-              "A vila comeu menos e reclamou mais e depois parou de reclamar, e %2$s está voltando.",
-              "%2$s dobrou nas travessias. Levou um ano fazendo nada, que é o trabalho mais difícil que eu já fiz."
+              "Fiquei um ano inteiro fora de %2$s. Nesta primavera vi filhotes em três das quatro passagens.",
+              "O pessoal reclamou da falta de carne um tempo e depois sossegou. Enquanto isso, %2$s está voltando ao normal.",
+              "Os rastros dobraram em %2$s. Ficar um ano parada foi o trabalho mais difícil que já fiz."
             ]
           },
           "replies": [
@@ -328,8 +329,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How did the village take it?",
-                "pt": "Como a vila reagiu?"
+                "en": "How'd the village handle it?",
+                "pt": "Como o pessoal da vila reagiu?"
               },
               "phrases": [
                 "how did the village take it",
@@ -352,14 +353,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Badly for a season and then they forgot they had ever objected, which is the ordinary shape of these things.",
-                    "I showed two of them the book. One of them argued with the numbers and then came back a month later having counted for himself.",
-                    "The butcher backed me, which mattered more than anything I said. People believe a second trade before they believe your own."
+                    "Soured on me for one season, then forgot they ever complained. People have short memories when stew's back on.",
+                    "Showed two of them my tally book. One called me a liar, went out counting himself, and didn't bring it up again.",
+                    "The butcher backed me up. Funny how folks trust another trade faster than the one holding the bow."
                   ],
                   "pt": [
-                    "Mal por uma estação e depois esqueceram que tinham reclamado, que é o formato comum dessas coisas.",
-                    "Mostrei o caderno a dois deles. Um discutiu com os números e depois voltou um mês depois tendo contado ele mesmo.",
-                    "A açougueira me apoiou, o que pesou mais do que qualquer coisa que eu disse. As pessoas acreditam em um segundo ofício antes de acreditar no seu."
+                    "Ficaram de cara feia por uma estação e logo esqueceram. Quando a panela enche de novo, ninguém lembra.",
+                    "Mostrei o caderno pra dois deles. Um duvidou dos números, foi contar por conta própria e nunca mais piou.",
+                    "A açougueira segurou as pontas comigo. O povo confia mais na palavra de outro ofício do que na de quem segura o arco."
                   ]
                 }
               }
@@ -403,19 +404,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The track you lost.",
-            "pt": "O rastro que você perdeu."
+            "en": "That trail you lost.",
+            "pt": "Aquele rastro perdido."
           },
           "lines": {
             "en": [
-              "I followed %2$s and lost it on the second afternoon, and I walked home in the dark thinking about the crossing.",
-              "%2$s. Two days of my life and a deer that is somewhere out there carrying an injury because I was not good enough.",
-              "Losing a trail is one thing. Losing %2$s after wounding is another, and I do not intend to make peace with the second one."
+              "Stayed on %2$s till the second afternoon, then lost it cold. Walked back in the dark kicking myself over that crossing.",
+              "Ended up with %2$s and a wounded deer still out there because I rushed the shot.",
+              "Losing a clean trail is normal enough. Walking away from %2$s with a hurt deer still out there sits heavy."
             ],
             "pt": [
-              "Segui %2$s e perdi na segunda tarde, e voltei para casa no escuro pensando na travessia.",
-              "%2$s. Dois dias da minha vida e um cervo que está por aí com um ferimento porque eu não fui boa o bastante.",
-              "Perder um rastro é uma coisa. Perder %2$s depois de ferir é outra, e não pretendo fazer as pazes com a segunda."
+              "Segui %2$s até a segunda tarde e perdi de vez. Voltei no escuro me xingando por aquela travessia.",
+              "Fiquei só com %2$s e um cervo ferido por aí porque errei a mão.",
+              "Perder um rastro limpo acontece. Agora, deixar %2$s pra trás com bicho ferido andando por aí, isso não desce."
             ]
           },
           "replies": [
@@ -428,8 +429,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Where did you lose it?",
-                "pt": "Onde você perdeu?"
+                "en": "Where'd the trail go cold?",
+                "pt": "Onde você perdeu o rastro?"
               },
               "phrases": [
                 "where did you lose it",
@@ -450,14 +451,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "At the water. They go along the bed and come out anywhere, and I chose the wrong bank by about forty paces.",
-                    "I hurried the last mile because the light was going. Everything I got wrong that day, I got wrong in the last hour.",
-                    "Stone. There is a run of bare rock up there and a deer crosses it in six strides and leaves you nothing at all to read."
+                    "Down at the creek. They wade the shallows and step out anywhere, and I guessed the wrong bank by forty paces.",
+                    "I rushed the last mile before sundown. Every dumb mistake I make happens when I'm chasing light.",
+                    "Flat shale. A buck crosses bare rock in six bounds and leaves you staring at nothing."
                   ],
                   "pt": [
-                    "Na água. Eles andam pelo leito e saem em qualquer ponto, e eu escolhi a margem errada por uns quarenta passos.",
-                    "Apressei o último quilômetro porque a luz estava indo. Tudo o que errei naquele dia, errei na última hora.",
-                    "Pedra. Tem um trecho de rocha nua lá em cima, e um cervo atravessa em seis passadas e não deixa nada para você ler."
+                    "No riacho. Eles andam pela água e saem em qualquer ponto, e eu chutei a margem errada por uns quarenta passos.",
+                    "Apressei o último trecho antes de escurecer. Toda besteira que eu faço é tentando ganhar da luz.",
+                    "Pedra lisa. Um cervo cruza rocha nua em seis pulos e não te deixa nem um risco pra ler."
                   ]
                 }
               }
@@ -471,8 +472,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Even a good tracker loses one.",
-                "pt": "Até um bom rastreador perde um."
+                "en": "Best trackers lose one sometimes.",
+                "pt": "Até bom rastreador perde um."
               },
               "phrases": [
                 "even a good tracker loses one",
@@ -493,14 +494,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "They do. And the ones who say so too easily are the ones who lose four a year, so I am going to keep taking it badly.",
-                    "Thank you. I will accept the comfort about the trail and not about the wound, and those are genuinely separate things.",
-                    "It is a fair thing to say. It is also how a hunter starts down the road of taking shots she should not take."
+                    "Sure. And the ones who shrug it off easy are the ones losing four a year, so I'd rather stay mad about it.",
+                    "Thanks, though I'll only take the pass on the tracking. Leaving a wounded deer on me is a different matter.",
+                    "True enough. Still, letting yourself off easy is how you start taking bad shots."
                   ],
                   "pt": [
-                    "Perdem. E quem diz isso com facilidade demais é quem perde quatro por ano, então vou continuar levando a mal.",
-                    "Obrigada. Aceito o consolo sobre o rastro e não sobre o ferimento, e são coisas genuinamente separadas.",
-                    "É uma coisa justa de se dizer. Também é como uma caçadora começa a pegar o caminho dos tiros que não deveria dar."
+                    "Perdem. Mas quem dá de ombros fácil perde quatro por ano, então prefiro continuar com raiva.",
+                    "Obrigada. Aceito o consolo pelo rastro, mas deixar bicho ferido não tem desculpa.",
+                    "Pode até ser. Só que se desculpar fácil demais é o primeiro passo pra dar tiro mal dado."
                   ]
                 }
               }
@@ -517,19 +518,19 @@
             "morevillagers"
           ],
           "prompt": {
-            "en": "That track, since.",
-            "pt": "Aquele rastro, depois."
+            "en": "Back at that crossing.",
+            "pt": "Depois daquele rastro."
           },
           "lines": {
             "en": [
-              "I went back to the crossing four times with no bow, just to learn it, and now I could work it in the dark.",
-              "I changed my rule. No shot after the light starts to go, whatever the day has been. It has cost me two deer and no more nights like that one.",
-              "The wound healed, I think. I found the same animal in the autumn, moving well, and I let it go and walked home pleased."
+              "Walked that crossing four times with no bow on me, just reading the banks. Could probably track it blindfolded now.",
+              "New house rule: no shots once the light dips. Cost me two deer this season, saved me from another rotten night.",
+              "Saw that same buck come autumn, moving clean with no limp. Let him walk right past and went home grinning."
             ],
             "pt": [
-              "Voltei à travessia quatro vezes sem arco, só para aprender, e agora eu resolveria aquilo no escuro.",
-              "Mudei minha regra. Nenhum tiro depois que a luz começa a cair, seja qual for o dia. Custou-me dois cervos e nenhuma outra noite como aquela.",
-              "O ferimento sarou, eu acho. Encontrei o mesmo animal no outono, andando bem, e deixei passar e voltei para casa contente."
+              "Voltei naquela travessia quatro vezes sem arco, só estudando as margens. Agora já leio aquilo até no escuro.",
+              "Mudei minha regra: nada de tiro depois que a luz cai. Já me custou dois cervos, mas nunca mais passei por aquela noite.",
+              "Vi o mesmo cervo no outono, correndo limpo e sem mancar. Deixei passar e voltei pra casa aliviada."
             ]
           },
           "replies": [
@@ -542,8 +543,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "That rule cost you something.",
-                "pt": "Essa regra te custou algo."
+                "en": "That rule's costing you meat.",
+                "pt": "Essa regra sai caro, né?"
               },
               "phrases": [
                 "that rule cost you something real",
@@ -552,7 +553,8 @@
               "requires_any": [
                 "rule",
                 "cost",
-                "price"
+                "price",
+                "costing"
               ],
               "disposition": {
                 "respect": 3,
@@ -567,14 +569,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Two deer a year, near enough. It is the cheapest rule I own and I would not have written it without the bad night.",
-                    "Thank you. Rules that cost nothing are the ones people keep and then break quietly. This one I notice keeping.",
-                    "I have told two younger hunters and both of them nodded and neither of them will do it until they have their own bad night."
+                    "About two deer a year. Cheapest lesson I ever bought, considering what a bad night costs.",
+                    "Yeah, well. Free rules are easy to break behind your own back. Paying for this one keeps me honest.",
+                    "Told two younger hunters about it. Both nodded along, and neither will listen till they botch a shot themselves."
                   ],
                   "pt": [
-                    "Dois cervos por ano, mais ou menos. É a regra mais barata que eu tenho e eu não a teria escrito sem a noite ruim.",
-                    "Obrigada. Regras que não custam nada são as que se cumprem e depois se quebram em silêncio. Esta eu percebo cumprindo.",
-                    "Contei a duas caçadoras mais novas e as duas assentiram e nenhuma vai cumprir até ter a própria noite ruim."
+                    "Uns dois cervos por ano. Foi a lição mais barata que já paguei perto daquela noite.",
+                    "Obrigada. Regra de graça todo mundo quebra escondido. Pagar o preço dessa me mantém na linha.",
+                    "Falei disso pra duas novatas. Concordaram com a cabeça, mas nenhuma vai seguir até errar um tiro feio."
                   ]
                 }
               }
@@ -624,19 +626,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "The snare line.",
-            "pt": "A linha de armadilhas."
+            "en": "Trouble on the snare line.",
+            "pt": "Problema nas armadilhas."
           },
           "lines": {
             "en": [
-              "Somebody has been working %2$s ahead of me. Three snares empty and sprung, and the sets put back badly.",
-              "%2$s has been robbed four mornings running. Whoever it is knows my round, which narrows it to about six people.",
-              "I have lost the snares as well as the catch on %2$s, and snares are string and string is the one thing I cannot make."
+              "Someone's beating me to %2$s. Three snares sprung empty and reset all crooked like they didn't care.",
+              "Four mornings straight %2$s has been picked clean. Whoever it is knows my schedule, which leaves maybe six folks in the village.",
+              "Someone cleared the catch on %2$s and stripped the snares for string. Cord's the one bit of gear I can't make myself."
             ],
             "pt": [
-              "Alguém vem trabalhando %2$s antes de mim. Três armadilhas vazias e disparadas, e as montagens recolocadas mal.",
-              "%2$s foi roubada quatro manhãs seguidas. Quem quer que seja conhece minha ronda, o que reduz a umas seis pessoas.",
-              "Perdi as armadilhas junto com a caça em %2$s, e armadilha é barbante, e barbante é a única coisa que eu não sei fazer."
+              "Tem alguém passando em %2$s antes de mim. Três laços disparados e armados tudo torto de volta.",
+              "Quatro manhãs seguidas que limpam %2$s. Quem quer que seja conhece minha ronda, o que deixa umas seis pessoas suspeitas.",
+              "Limparam a caça de %2$s e ainda levaram os laços pelo barbante. E corda é a única coisa que eu não sei fazer."
             ]
           },
           "replies": [
@@ -651,8 +653,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring you string for new snares.",
-                "pt": "Vou trazer barbante para armadilhas novas."
+                "en": "I can bring you snare string.",
+                "pt": "Posso te trazer barbante novo."
               },
               "phrases": [
                 "i can bring you string for snares",
@@ -688,14 +690,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then %2$s is running again by Thursday and I can go back to the actual problem, which is who.",
-                    "Bring it and I will set a fresh line further up where nobody knows to look, and I will keep the old one going as a decoy.",
-                    "Yes. And I will owe you a hare, and I will not accept being told otherwise, so save us both the argument."
+                    "Do that and %2$s is back up by Thursday. Then I can focus on who's pinching my catch.",
+                    "Good. I'll run a fresh line higher up out of sight and leave the old one out as bait.",
+                    "Deal. First hare out of it is yours, and don't bother arguing with me about it."
                   ],
                   "pt": [
-                    "Então %2$s volta a funcionar até quinta e eu posso voltar ao problema de verdade, que é quem.",
-                    "Traga e eu monto uma linha nova mais acima, onde ninguém pensa em procurar, e mantenho a antiga como isca.",
-                    "Sim. E vou te dever uma lebre, e não vou aceitar recusa, então poupe nós dois da discussão."
+                    "Trazendo isso, até quinta %2$s volta a rodar. Aí eu descubro quem tá passando a mão.",
+                    "Ótimo. Vou montar uma linha nova mais pro alto e deixar a velha armada só de chamariz.",
+                    "Fechado. A primeira lebre que cair é sua, e nem adianta querer recusar."
                   ]
                 }
               }
@@ -709,8 +711,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Sit up one morning and see who it is.",
-                "pt": "Espere uma manhã e veja quem é."
+                "en": "Wait out there and catch them.",
+                "pt": "Fica de tocaia pra ver."
               },
               "phrases": [
                 "sit up one morning and see who it is",
@@ -737,14 +739,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "I have thought about it and been avoiding it, because once I have seen them I have to do something, and I would rather it were a stranger.",
-                    "Two hours before light, in the frost, on the chance of catching a neighbour. It is the correct plan and it is a miserable one.",
-                    "Yes. And if it is who I think it is, it is a household with four children and a bad year, and then this stops being about snares."
+                    "Thought about it, been putting it off. Once I see their face I have to act, and I'd rather it wasn't a neighbor.",
+                    "Two hours freezing in the brush before dawn just to bust someone I probably buy bread from. Smart plan, miserable morning.",
+                    "If it's who I suspect, there are four hungry kids in that house. Then it stops being about stolen rabbits."
                   ],
                   "pt": [
-                    "Já pensei e venho evitando, porque depois de ver eu vou ter que fazer algo, e eu preferia que fosse um estranho.",
-                    "Duas horas antes de clarear, na geada, na esperança de flagrar um vizinho. É o plano certo e é um plano miserável.",
-                    "Sim. E se for quem eu acho, é uma casa com quatro crianças e um ano ruim, e aí isso deixa de ser sobre armadilhas."
+                    "Já pensei, tô só enrolando. Depois que eu vir a cara da pessoa vou ter que agir, e prefiro que não seja vizinho.",
+                    "Duas horas passando frio no mato de madrugada pra flagrar um vizinho. Plano certo, manhã horrível.",
+                    "Se for quem eu tô pensando, tem quatro crianças com fome naquela casa. Aí o assunto deixa de ser armadilha."
                   ]
                 }
               }
@@ -761,19 +763,19 @@
             "morevillagers"
           ],
           "prompt": {
-            "en": "That line.",
-            "pt": "Aquela linha."
+            "en": "The snare thief.",
+            "pt": "Sobre aquela linha."
           },
           "lines": {
             "en": [
-              "I sat up and it was who I thought. I said nothing, and I have been leaving one snare set for them since.",
-              "It was a bad year in one house. We have an arrangement now that neither of us has ever said out loud.",
-              "The line runs clean. I moved it, told one person where, and taught the eldest of that household to set their own."
+              "Waited before dawn and caught who I expected. Said nothing, just started leaving one snare set for them.",
+              "Just one household having a brutal year. We've got a quiet understanding now, no names spoken.",
+              "Line's running fine. Moved mine up the ridge, showed one person where, and taught their oldest kid to tie their own."
             ],
             "pt": [
-              "Esperei e era quem eu achava. Não disse nada, e desde então venho deixando uma armadilha montada para eles.",
-              "Era um ano ruim numa casa. Temos um arranjo agora que nenhum de nós dois jamais disse em voz alta.",
-              "A linha está limpa. Mudei de lugar, contei a uma pessoa onde, e ensinei o mais velho daquela casa a montar as próprias."
+              "Esperei antes de clarear e era quem eu já desconfiava. Não falei nada, só passei a deixar um laço armado pra eles.",
+              "Era só uma família passando aperto este ano. Agora temos um acordo mudo que ninguém nunca falou em voz alta.",
+              "A linha tá limpa. Mudei a minha de lugar, avisei só uma pessoa e ensinei o mais velho deles a fazer os próprios laços."
             ]
           },
           "replies": [
@@ -786,8 +788,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Teaching them was the better answer.",
-                "pt": "Ensinar foi a melhor resposta."
+                "en": "Teaching them was the smart call.",
+                "pt": "Ensinar foi a melhor saída."
               },
               "phrases": [
                 "teaching them was the better answer",
@@ -811,14 +813,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It was also the selfish answer. A neighbour who can feed themselves stops robbing my line, and I get to feel generous about it.",
-                    "Thank you. The alternative was the headman and a public shaming and a family that would never look at me again.",
-                    "I have thought about what my grandmother would have done. She would have set the dogs on them. I am not sure she would have been wrong, and I did it my way."
+                    "Practical, mostly. Kid who catches his own dinner quits stealing mine, and I look generous for free.",
+                    "Better than dragging them in front of the elders and watching a family never look you in the eye again.",
+                    "My grandmother would've loosed the dogs on them. Maybe she'd have been right, too, but I'm not her."
                   ],
                   "pt": [
-                    "Também foi a resposta egoísta. Um vizinho que se alimenta sozinho para de roubar minha linha, e eu ainda me sinto generosa.",
-                    "Obrigada. A alternativa era o chefe da vila, uma humilhação pública e uma família que nunca mais olharia para mim.",
-                    "Já pensei no que minha avó teria feito. Teria soltado os cães. Não tenho certeza de que ela estaria errada, e eu fiz do meu jeito."
+                    "Foi mais prático que tudo. Vizinho que caça o próprio jantar para de mexer no meu, e ainda saio como boazinha.",
+                    "Obrigada. Melhor do que expor a família pra vila inteira e ganhar gente que nunca mais olha na minha cara.",
+                    "Minha avó teria soltado os cachorros neles. Vai ver ela nem estaria errada, mas eu preferi fazer do meu jeito."
                   ]
                 }
               }
@@ -830,17 +832,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Anything else to say?",
-      "pt": "Mais alguma coisa a dizer?"
+      "en": "Got something else?",
+      "pt": "Quer falar mais algo?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of a long track?",
-        "pt": "Qual é a parte mais difícil de um rastro longo?"
+        "en": "What wears you down on long tracks?",
+        "pt": "O que cansa mais num rastro longo?"
       },
       "requires_any": [
         "hardest",
-        "track"
+        "track",
+        "tracks"
       ],
       "phrases": [
         "what is the hardest part of a long track",
@@ -848,8 +851,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the track.",
-      "pt": "Vou deixar você com o rastro."
+      "en": "I'll let you get back to tracking.",
+      "pt": "Vou te deixar seguir o rastro."
     }
   }
 }

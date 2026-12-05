@@ -22,8 +22,8 @@
     "inherited_land"
   ],
   "leave_label": {
-    "en": "I'll let you get on.",
-    "pt": "Vou deixar você trabalhar."
+    "en": "I'll leave you to it.",
+    "pt": "Te deixo seguir aí."
   },
   "slot_lang": {
     "wheat": {
@@ -155,19 +155,19 @@
             "tradition"
           ],
           "prompt": {
-            "en": "The field.",
-            "pt": "O campo."
+            "en": "Bad news out back.",
+            "pt": "Encrenca na lavoura."
           },
           "lines": {
             "en": [
-              "%2$s is going yellow at the tips in %3$s and I have known why for four days. %4$s. Knowing has not helped.",
-              "Come and look at %3$s if you like. %2$s is failing and it is %4$s, and I have not worked out what to do that I can afford.",
-              "%4$s in %3$s. %2$s will not come to anything this year unless something changes, and nothing is changing."
+              "Tips are yellowing on %2$s over in %3$s. It's %4$s, and knowing hasn't fixed a thing.",
+              "Take a look at %3$s when you walk past. %2$s is dying off from %4$s, and I don't have the coin to fix it.",
+              "%4$s hit %3$s hard. %2$s won't fill a bushel at this rate unless something changes."
             ],
             "pt": [
-              "As pontas de %2$s estão amarelando em %3$s e faz quatro dias que eu sei por quê. %4$s. Saber não ajudou.",
-              "Venha ver %3$s, se quiser. %2$s está morrendo por causa de %4$s, e ainda não descobri o que fazer que caiba no meu bolso.",
-              "%4$s em %3$s. %2$s não vai dar em nada este ano se nada mudar, e nada está mudando."
+              "As pontas de %2$s tão amarelando lá em %3$s. Culpa de %4$s, e saber disso não salvou um pé.",
+              "Dá uma olhada em %3$s se passar por lá. %2$s tá morrendo por causa de %4$s, e tô sem grana pra resolver.",
+              "%4$s pegou %3$s de jeito. Desse jeito %2$s não enche nem meio saco este ano."
             ]
           },
           "replies": [
@@ -180,8 +180,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How long has that been happening?",
-                "pt": "Há quanto tempo isso está acontecendo?"
+                "en": "How long's it been like that?",
+                "pt": "Faz tempo que tá assim?"
               },
               "phrases": [
                 "how long has it been like that",
@@ -190,7 +190,8 @@
               "requires_any": [
                 "long",
                 "start",
-                "started"
+                "started",
+                "longs"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -207,14 +208,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Longer than I said. I have been telling myself it was the weather since spring, and %2$s has been telling me otherwise since spring.",
-                    "Three weeks that I will admit to. My father farmed %2$s for thirty years and I have had it four, so you can imagine how eager I am to say it out loud.",
-                    "Since the thaw. I walked %2$s every morning hoping to be wrong, which is a very slow way of being right."
+                    "Since spring thaw, truth be told. Kept blaming the rain while %2$s rotted under my boots.",
+                    "Three weeks I'll own up to. Dad worked %2$s thirty years without a hitch, and I'm four years in.",
+                    "Longer than I care to count. Walked %2$s every dawn hoping my eyes were lying."
                   ],
                   "pt": [
-                    "Mais tempo do que eu disse. Venho me convencendo de que era o clima desde a primavera, e %2$s vem me dizendo o contrário desde a primavera.",
-                    "Três semanas, é o que eu admito. Meu pai cultivou %2$s por trinta anos e eu tenho ele há quatro, então imagine a minha vontade de dizer isso em voz alta.",
-                    "Desde o degelo. Percorri %2$s toda manhã esperando estar enganada, o que é um jeito muito lento de estar certa."
+                    "Desde o degelo, pra falar a verdade. Fiquei botando culpa na chuva enquanto %2$s estragava no meu pé.",
+                    "Três semanas, pelo menos o que eu assumo. Meu pai tocou %2$s trinta anos sem erro, e eu tô no quarto.",
+                    "Mais tempo do que gosto de contar. Rodei %2$s todo amanhecer torcendo pra estar vendo errado."
                   ]
                 }
               }
@@ -230,8 +231,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I can bring you bone meal for it.",
-                "pt": "Posso trazer farinha de osso para isso."
+                "en": "I can fetch you some bone meal.",
+                "pt": "Posso te trazer farinha de osso."
               },
               "phrases": [
                 "let me bring you bone meal",
@@ -267,14 +268,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then I will hold off turning %2$s under until you are back. That is a real thing you have just done, and I am not going to pretend it is small.",
-                    "You will. Right. I had got as far as deciding to lose %2$s, so you have caught me a day before I did something stupid.",
-                    "I will take that, and I will take it gladly. %2$s gets one more chance and then I stop arguing with it."
+                    "Then I'll hold off plowing %2$s under till you're back. That's a real favor you're doing me.",
+                    "Wait, really? Had my hoe ready to tear up %2$s tomorrow morning.",
+                    "I won't turn that down. %2$s gets one last shot, then I stop fighting it."
                   ],
                   "pt": [
-                    "Então vou adiar revirar %2$s até você voltar. Isso que você acabou de fazer é coisa séria, e não vou fingir que é pouco.",
-                    "Vai mesmo. Certo. Eu já tinha chegado à decisão de perder %2$s, então você me pegou um dia antes de eu fazer uma bobagem.",
-                    "Aceito, e aceito com gosto. %2$s ganha mais uma chance e depois eu paro de discutir com ele."
+                    "Então não passo o arado em %2$s até você voltar. Isso salva mesmo, valeu.",
+                    "Sério mesmo? Já tava com a enxada pronta pra virar %2$s amanhã cedo.",
+                    "Não vou recusar, não. %2$s ganha mais uma chance, depois eu largo de mão."
                   ]
                 }
               }
@@ -288,8 +289,8 @@
               "tone": "plain",
               "outcome": "resisted",
               "label": {
-                "en": "Let it lie fallow a year. The ground is telling you something.",
-                "pt": "Deixe descansar um ano. A terra está te dizendo algo."
+                "en": "Let it rest a year. That dirt's worn out.",
+                "pt": "Deixa descansar um ano. Essa terra cansou."
               },
               "phrases": [
                 "let it lie fallow",
@@ -316,14 +317,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "It is telling me something, yes. It is telling me it wants a year I do not have. A fallow %2$s is a winter of buying bread instead of selling it.",
-                    "You are not wrong and it is still not advice I can take. Fallow is what people say when the field is not the one feeding them.",
-                    "I know. I have known since the thaw. Say it to me again after harvest and I might be able to hear it — right now %2$s is the difference between a lean year and a bad one."
+                    "Easy to say when it's not your table. Resting %2$s means buying bread all winter instead of selling it.",
+                    "You're right, and I still can't do it. Resting land is rich folks' talk when this dirt pays the bills.",
+                    "Tell me that again after harvest. Right now %2$s is all that keeps the larder full."
                   ],
                   "pt": [
-                    "Está me dizendo algo, sim. Está dizendo que quer um ano que eu não tenho. Deixar %2$s em pousio é um inverno comprando pão em vez de vender.",
-                    "Você não está errada, e mesmo assim não é conselho que eu possa seguir. Pousio é o que se diz quando o campo não é o que alimenta a gente.",
-                    "Eu sei. Sei desde o degelo. Me diga isso de novo depois da colheita e talvez eu consiga ouvir — agora %2$s é a diferença entre um ano magro e um ano ruim."
+                    "Fácil falar quando não é a sua mesa. Deixar %2$s parado é comprar pão o inverno todo em vez de vender.",
+                    "Você tem razão, mas não dá. Deixar terra parada é papo de quem não paga conta com ela.",
+                    "Me fala isso depois da colheita. Agora %2$s é o que segura a dispensa cheia."
                   ]
                 }
               }
@@ -335,8 +336,8 @@
               "tone": "plain",
               "outcome": "qualified",
               "label": {
-                "en": "Ground is beyond me. I'd be guessing.",
-                "pt": "De terra eu não entendo. Eu estaria chutando."
+                "en": "Dirt's out of my depth. I'd just be guessing.",
+                "pt": "De terra não manjo nada. Só ia chutar."
               },
               "phrases": [
                 "ground is beyond me id be guessing",
@@ -358,14 +359,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Nor does half the village, and it has never stopped them. I would rather stand here with somebody who says so.",
-                    "That is an honest answer and I have had four dishonest ones this week. Thank you for it.",
-                    "Good. Then you will not tell me to lime it. Everyone tells me to lime it."
+                    "Half this village doesn't know dirt from gravel either, never stopped them talking. Glad someone admits it.",
+                    "Best answer I've heard all week. Got four fools telling me nonsense since Monday.",
+                    "Good. At least you won't tell me to dump lime on it like everybody else."
                   ],
                   "pt": [
-                    "Nem metade da vila entende, e isso nunca os impediu. Prefiro ficar aqui com alguém que admite.",
-                    "Essa é uma resposta honesta, e eu recebi quatro desonestas esta semana. Obrigada por ela.",
-                    "Ótimo. Então você não vai me mandar passar cal. Todo mundo me manda passar cal."
+                    "Metade da vila também não sabe nada e não cala a boca. Bom ouvir alguém admitir.",
+                    "Melhor resposta da semana. Já ouvi quatro palpites furados desde segunda.",
+                    "Ainda bem. Pelo menos você não vai mandar tacar calcário que nem todo mundo."
                   ]
                 }
               }
@@ -386,19 +387,19 @@
             "worksite"
           ],
           "prompt": {
-            "en": "The field, again.",
-            "pt": "O campo, de novo."
+            "en": "Checking back on the crop.",
+            "pt": "De volta à lavoura."
           },
           "lines": {
             "en": [
-              "%2$s in %3$s has stopped getting worse, which is not the same as getting better, but I will take it for now.",
-              "I have been out to %3$s twice a day since. %2$s is holding. I keep expecting to be punished for hoping.",
-              "Better. Not good. %2$s has put out new growth at the near end of %3$s and nothing at the far end, and I do not know yet which end is telling the truth."
+              "%2$s in %3$s stopped getting worse, at least. Not thriving yet, just holding its own.",
+              "Been checking %3$s twice a day. %2$s is hanging on, though I'm almost afraid to jinx it.",
+              "Mixed news from %3$s. Near side of %2$s put out fresh shoots, far end's still dead flat."
             ],
             "pt": [
-              "%2$s em %3$s parou de piorar, o que não é a mesma coisa que melhorar, mas por ora eu aceito.",
-              "Tenho ido a %3$s duas vezes por dia desde então. %2$s está aguentando. Fico esperando ser castigada por ter esperança.",
-              "Melhor. Não bom. %2$s brotou de novo na ponta de cá de %3$s e nada na ponta de lá, e ainda não sei qual das duas está falando a verdade."
+              "%2$s em %3$s parou de piorar, pelo menos. Ainda não tá bonito, mas tá segurando.",
+              "Tô indo lá em %3$s duas vezes por dia. %2$s tá firme, dá até medo de elogiar e azarar.",
+              "Notícia pela metade em %3$s. A ponta de cá de %2$s brotou, a de lá ainda tá morta."
             ]
           },
           "replies": [
@@ -411,8 +412,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What are the odds it comes back?",
-                "pt": "Que chance ele tem de se recuperar?"
+                "en": "Think it'll pull through?",
+                "pt": "Acha que vinga ainda?"
               },
               "phrases": [
                 "what are its chances",
@@ -421,7 +422,8 @@
               "requires_any": [
                 "odds",
                 "chances",
-                "recover"
+                "recover",
+                "through"
               ],
               "disposition": {
                 "familiarity": 2
@@ -436,14 +438,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Even, if the weather is kind. Worse if it is not. I have stopped putting a number on %2$s because the number was only ever me talking to myself.",
-                    "Ask me in nine days. That is when %2$s either sets seed or does not, and no amount of standing over it moves that date.",
-                    "Better than a week ago, which is the only comparison I trust. I have been wrong about %2$s twice this season already."
+                    "Coin toss, depending on the sky. Stopped guessing odds on %2$s since my guesses aren't worth spit.",
+                    "Ask me in nine days. Either %2$s sets seed by then or it doesn't, staring at it won't rush it.",
+                    "Better than last week, that's all I'll say. Already got %2$s wrong twice this year."
                   ],
                   "pt": [
-                    "Meio a meio, se o tempo ajudar. Pior, se não. Parei de dar número a %2$s porque o número era só eu falando comigo mesma.",
-                    "Me pergunte em nove dias. É quando %2$s vai granar ou não, e ficar em cima não muda essa data.",
-                    "Melhor que na semana passada, que é a única comparação em que confio. Já errei sobre %2$s duas vezes nesta estação."
+                    "Cara ou coroa, depende do céu. Parei de apostar em %2$s porque meu palpite não vale nada.",
+                    "Me pergunta daqui a nove dias. Ou %2$s grana até lá ou não grana, ficar olhando não apressa.",
+                    "Melhor que semana passada, só digo isso. Já errei feio com %2$s duas vezes este ano."
                   ]
                 }
               }
@@ -457,8 +459,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "I'm glad it's holding.",
-                "pt": "Fico feliz que esteja aguentando."
+                "en": "Glad it's hanging in there.",
+                "pt": "Bom saber que tá segurando."
               },
               "phrases": [
                 "glad it is holding on",
@@ -488,14 +490,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "So am I, and I am trying not to say so out loud too often in case %2$s hears me.",
-                    "It is a strange thing to be glad about. A field that has stopped dying. But there it is.",
-                    "Say that to me again in nine days and I will believe you. Today I am just walking %2$s and counting."
+                    "Same here. Just whispering it so %2$s doesn't hear and spite me.",
+                    "Funny thing to celebrate, a field just not dying. Still, I'll take it.",
+                    "Hold that thought for nine days. Right now I'm just walking %2$s and crossing my fingers."
                   ],
                   "pt": [
-                    "Eu também, e estou tentando não dizer isso alto demais, para %2$s não me ouvir.",
-                    "É uma coisa estranha de comemorar. Um campo que parou de morrer. Mas é o que temos.",
-                    "Me diga isso de novo em nove dias e eu acredito. Hoje só estou andando por %2$s e contando."
+                    "Eu também. Só falo baixinho pra %2$s não ouvir e resolver morrer de pirraça.",
+                    "Coisa estranha de comemorar, uma roça que só parou de morrer. Mas já tá valendo.",
+                    "Guarda esse otimismo pra daqui a nove dias. Hoje só tô rodando %2$s e torcendo."
                   ]
                 }
               }
@@ -515,19 +517,19 @@
             "worksite"
           ],
           "prompt": {
-            "en": "It came back.",
-            "pt": "Se recuperou."
+            "en": "Good harvest after all.",
+            "pt": "A colheita vingou."
           },
           "lines": {
             "en": [
-              "%2$s came back. Not the far end of %3$s — that is gone — but the rest of it, and the rest of it is a year.",
-              "I cut %2$s yesterday. Two thirds of what %3$s should give, which after this spring I will call a good year and mean it.",
-              "It made it. I stood in %3$s at dawn feeling foolish about how much %2$s had come to mean, and then I got on with the day."
+              "%2$s pulled through. Far end of %3$s is a total loss, sure, but the rest paid off the whole year.",
+              "Cut %2$s yesterday. Got two thirds of what %3$s normally yields, and after this spring I'm grinning ear to ear.",
+              "We made it. Stood in %3$s at sunrise staring at %2$s like a fool, then grabbed my scythe."
             ],
             "pt": [
-              "%2$s se recuperou. A ponta de lá de %3$s não — essa se foi — mas o resto sim, e o resto é um ano inteiro.",
-              "Colhi %2$s ontem. Dois terços do que %3$s deveria dar, o que depois desta primavera eu chamo de bom ano e falo sério.",
-              "Vingou. Fiquei em %3$s de madrugada me sentindo boba com o tanto que %2$s tinha passado a significar, e depois toquei o dia."
+              "%2$s vingou. A ponta de lá de %3$s já era, beleza, mas o resto salvou o ano inteiro.",
+              "Colhi %2$s ontem. Deu dois terços do normal de %3$s, e depois dessa primavera tô rindo à toa.",
+              "Deu bom. Fiquei de boca aberta olhando pra %2$s lá em %3$s de manhã, depois peguei a foice."
             ]
           },
           "replies": [
@@ -540,8 +542,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "You kept it alive. That was you.",
-                "pt": "Você o manteve vivo. Isso foi você."
+                "en": "You saved that crop yourself.",
+                "pt": "Foi você quem salvou essa roça."
               },
               "phrases": [
                 "you did that",
@@ -571,14 +573,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Me and the weather, and the weather did not have to help. I will take my share and leave the rest to whoever arranges rain.",
-                    "It was me being stubborn in the right direction for once. Ask me next year and I may have picked the wrong direction.",
-                    "I will allow it. Not the whole of it — %2$s decided a good deal on its own — but I will allow it."
+                    "Me and the rain, and the rain didn't owe me favors. I'll take half the credit, no more.",
+                    "Pure stubbornness paying off for once. Next year I'll probably dig in my heels the wrong way.",
+                    "Fair enough, I worked my back off. Though %2$s did half the heavy lifting on its own."
                   ],
                   "pt": [
-                    "Eu e o tempo, e o tempo não era obrigado a ajudar. Fico com a minha parte e deixo o resto para quem organiza a chuva.",
-                    "Foi eu ser teimosa na direção certa, pela primeira vez. Me pergunte no ano que vem e talvez eu tenha escolhido a direção errada.",
-                    "Aceito. Não tudo — %2$s decidiu boa parte sozinho — mas aceito."
+                    "Eu e a chuva, e a chuva não me devia favor nenhum. Fico com metade do mérito, no máximo.",
+                    "Teimosia pura que deu certo uma vez na vida. Ano que vem capaz de eu teimar pro lado errado.",
+                    "Até aceito, ralei as costas. Mas %2$s fez metade da força sozinho."
                   ]
                 }
               }
@@ -592,8 +594,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Will you plant it again next year?",
-                "pt": "Vai plantar de novo no ano que vem?"
+                "en": "Planting the same next spring?",
+                "pt": "Vai plantar igual no ano que vem?"
               },
               "phrases": [
                 "will you sow it again",
@@ -618,14 +620,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Not in the far end of %2$s. That corner has told me twice now and I am done arguing with it. Beans there, and we will see.",
-                    "The same, and I will hate every morning of it until it is up. That is farming.",
-                    "I have been standing at %2$s working that out for a week. Probably. Probably is what I have."
+                    "Not in the far corner of %2$s. That patch burned me twice now, so beans go there next.",
+                    "Same thing, and I'll curse every frost till it sprouts. That's farming.",
+                    "Been pacing %2$s all week trying to decide. Ask me again after I see what winter leaves behind."
                   ],
                   "pt": [
-                    "Na ponta de lá de %2$s não. Aquele canto já me avisou duas vezes e eu parei de discutir. Feijão ali, e a gente vê.",
-                    "O mesmo, e vou detestar cada manhã até nascer. Isso é a lavoura.",
-                    "Faz uma semana que fico parada em %2$s pensando nisso. Provavelmente. Provavelmente é o que eu tenho."
+                    "No fundo de %2$s não. Aquele pedaço já me deu prejuízo duas vezes, vai ganhar feijão.",
+                    "A mesma coisa, e vou xingar cada geada até brotar. Vida na roça é isso.",
+                    "Tô andando por %2$s faz uma semana tentando decidir. Me pergunta depois de ver como o inverno deixa a terra."
                   ]
                 },
                 "predicate": "plan"
@@ -647,19 +649,19 @@
             "worksite"
           ],
           "prompt": {
-            "en": "It didn't come back.",
-            "pt": "Não se recuperou."
+            "en": "Lost the crop.",
+            "pt": "A lavoura se perdeu."
           },
           "lines": {
             "en": [
-              "I turned %2$s under last week. There was no point pretending %3$s was going to give me anything.",
-              "%3$s is bare. I gave %2$s until the ninth day and then I gave it three more, and then I stopped.",
-              "It is done. I have ploughed %2$s back into %3$s, which at least means next year starts with something."
+              "Plowed %2$s under last Tuesday. No sense staring at %3$s waiting for a miracle.",
+              "%3$s is bare dirt now. Gave %2$s nine days, then three more, then called it.",
+              "Done and buried. Turned %2$s back into %3$s so at least the rot feeds next spring."
             ],
             "pt": [
-              "Revirei %2$s na semana passada. Não adiantava fingir que %3$s ia me dar alguma coisa.",
-              "%3$s está pelado. Dei a %2$s até o nono dia, depois dei mais três, e então parei.",
-              "Acabou. Arei %2$s de volta em %3$s, o que pelo menos faz o ano que vem começar com alguma coisa."
+              "Passei o arado em %2$s terça passada. Não adiantava ficar olhando pra %3$s esperando milagre.",
+              "%3$s tá só na terra agora. Dei nove dias pra %2$s, depois mais três, e parei.",
+              "Já era. Revirei %2$s de volta em %3$s, ao menos vira adubo pro ano que vem."
             ]
           },
           "replies": [
@@ -672,8 +674,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "That's a year's work. I'm sorry.",
-                "pt": "É um ano de trabalho. Sinto muito."
+                "en": "Rough losing a whole year's work.",
+                "pt": "Pesado perder um ano inteiro de serviço."
               },
               "phrases": [
                 "that is a whole year of work",
@@ -682,7 +684,8 @@
               "requires_any": [
                 "sorry",
                 "year",
-                "loss"
+                "loss",
+                "losing"
               ],
               "disposition": {
                 "warmth": 3,
@@ -704,14 +707,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "It is, and thank you for calling it that. Everyone says there is always next year, which is true and is not what I needed today.",
-                    "A year and a half, if you count the winter I spent planning it. But yes. Thank you.",
-                    "I have not said that out loud yet. I have been calling it a setback since Tuesday. Standing in %2$s it did not feel like a setback."
+                    "Yeah, it stings. Folks keep saying there's always next year, which doesn't fill an empty barn today.",
+                    "Year and a half if you count hauling muck all winter. Hard to stomach, honestly.",
+                    "Been calling it a minor hiccup since Tuesday. Standing out in %2$s, it feels a lot worse than a hiccup."
                   ],
                   "pt": [
-                    "É mesmo, e obrigada por chamar assim. Todo mundo diz que sempre tem o ano que vem, o que é verdade e não era o que eu precisava hoje.",
-                    "Um ano e meio, se contar o inverno que passei planejando. Mas sim. Obrigada.",
-                    "Ainda não tinha dito isso em voz alta. Venho chamando de contratempo desde terça. Parada em %2$s não parecia contratempo."
+                    "Pois é, dói. Todo mundo fala que ano que vem tem mais, só não enche o paiol hoje.",
+                    "Um ano e meio, contando o esterco que carreguei no inverno. Difícil de engolir, sério.",
+                    "Fiquei chamando de prejuízo pequeno desde terça. Parar no meio de %2$s mostra que não é pequeno coisa nenhuma."
                   ]
                 }
               }
@@ -725,8 +728,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What would you do differently?",
-                "pt": "O que você faria diferente?"
+                "en": "What'd you change next time?",
+                "pt": "O que mudaria da próxima vez?"
               },
               "phrases": [
                 "what would you change",
@@ -751,14 +754,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Listen to %2$s in the first week instead of the fourth. I knew in the first week. I spent three more deciding I did not.",
-                    "Sow less of it and more beans. I have said that after every bad year and planted the same thing every good one.",
-                    "Ask somebody sooner. Not for the answer — I had the answer — for the company while I looked at it."
+                    "Trust my eyes in week one instead of week four. %2$s showed trouble early and I played dumb.",
+                    "Plant less of it, more beans. Funny how I swear that every bad year and forget by spring.",
+                    "Ditch the pride sooner. Shouldn't wait till a crop's dead to call a neighbor over to look."
                   ],
                   "pt": [
-                    "Ouvir %2$s na primeira semana em vez de na quarta. Eu sabia na primeira semana. Passei mais três decidindo que não sabia.",
-                    "Plantar menos disso e mais feijão. Digo isso depois de todo ano ruim e planto a mesma coisa em todo ano bom.",
-                    "Perguntar a alguém antes. Não pela resposta — eu tinha a resposta — pela companhia enquanto eu olhava para aquilo."
+                    "Confiar no meu olho na primeira semana, não na quarta. %2$s deu sinal cedo e eu fingi que não vi.",
+                    "Plantar menos disso e mais feijão. Engraçado que eu juro isso todo ano ruim e esqueço na primavera.",
+                    "Engolir o orgulho mais cedo. Não devia esperar tudo morrer pra chamar um vizinho pra olhar junto."
                   ]
                 }
               }
@@ -808,19 +811,19 @@
             "independence"
           ],
           "prompt": {
-            "en": "About the price.",
-            "pt": "Sobre o preço."
+            "en": "Getting stiffed on prices.",
+            "pt": "Briga pelo preço."
           },
           "lines": {
             "en": [
-              "%3$s has offered me the same for %2$s as last year, and last year was not a hard year. I have not said yes and I have not said no.",
-              "There is a conversation I have been avoiding with %3$s about what %2$s is worth. Avoiding it is costing me more than having it would.",
-              "%3$s wants %2$s at last year's price. Everyone's flour costs what it costs; apparently only my end of it is supposed to stay still."
+              "%3$s offered last year's coin for %2$s. Haven't said yes yet, haven't walked away either.",
+              "Need to have words with %3$s over what %2$s costs. Dodging that talk is emptying my pockets.",
+              "%3$s wants %2$s for peanuts again. Flour goes up, tools go up, only my dirt's supposed to stay cheap."
             ],
             "pt": [
-              "%3$s me ofereceu pelo %2$s o mesmo do ano passado, e o ano passado não foi difícil. Não disse sim nem disse não.",
-              "Tem uma conversa que venho evitando com %3$s sobre quanto vale %2$s. Evitar está me custando mais do que ter ela custaria.",
-              "%3$s quer %2$s pelo preço do ano passado. A farinha de todo mundo custa o que custa; pelo visto só o meu lado é que deve ficar parado."
+              "%3$s ofereceu por %2$s o mesmo valor do ano passado. Não fechei ainda, mas também não bati o pé.",
+              "Preciso acertar as contas com %3$s sobre o preço de %2$s. Ficar fugindo dessa briga tá me dando prejuízo.",
+              "%3$s quer levar %2$s a preço de banana de novo. Farinha sobe, enxada sobe, só minha roça tem de ficar barata."
             ]
           },
           "replies": [
@@ -833,8 +836,8 @@
               "tone": "plain",
               "outcome": "accepted",
               "label": {
-                "en": "Ask for more. The worst they say is no.",
-                "pt": "Peça mais. O pior que dizem é não."
+                "en": "Name your price. Worst they say is no.",
+                "pt": "Cobra mais caro. O máximo é ouvir um não."
               },
               "phrases": [
                 "you should ask for more",
@@ -843,7 +846,8 @@
               "requires_any": [
                 "more",
                 "higher",
-                "ask"
+                "ask",
+                "price"
               ],
               "disposition": {
                 "respect": 3
@@ -864,14 +868,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "The worst they say is no and then buy elsewhere for a season and come back. That is what I have been afraid of. But you are right, and I will ask %2$s on market day.",
-                    "Said plainly like that it sounds obvious. It has not been obvious from inside my own head for a fortnight.",
-                    "Right. Market day. I will write the number down first so I cannot talk myself down while %2$s is looking at me."
+                    "Worst they say is no and buy down the road all winter. Still, you're right. I'll corner %2$s at market.",
+                    "Sounds plain when you put it like that. Been tying myself in knots over it for two weeks.",
+                    "Fair. I'll scratch my number on a scrap of wood before market so %2$s can't talk me down."
                   ],
                   "pt": [
-                    "O pior que dizem é não, e aí compram de outro por uma estação e voltam. É disso que eu tinha medo. Mas você tem razão, e vou falar com %2$s no dia de feira.",
-                    "Dito assim, parece óbvio. De dentro da minha cabeça não parecia óbvio há quinze dias.",
-                    "Certo. Dia de feira. Vou anotar o número antes, para não me convencer a baixar enquanto %2$s me encara."
+                    "O pior é ouvir não e ver comprarem do vizinho o inverno todo. Mas tem razão. Vou pegar %2$s na feira.",
+                    "Falando assim parece óbvio. Passei duas semanas me mordendo por dentro à toa.",
+                    "Fechado. Vou riscar meu preço num papel antes da feira pra %2$s não me enrolar na conversa."
                   ]
                 },
                 "predicate": "plan"
@@ -886,8 +890,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What do you think it's actually worth?",
-                "pt": "Quanto você acha que vale de verdade?"
+                "en": "What's a fair price for it?",
+                "pt": "Quanto vale de verdade?"
               },
               "phrases": [
                 "what is it worth",
@@ -911,14 +915,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "A third more than the offer, and I can show you the arithmetic. The arithmetic is not the hard part; saying the number to somebody's face is.",
-                    "Enough that I would not have to sell the last of %2$s in spring at whatever price spring feels like giving me.",
-                    "More than last year and less than I would like. I do not want to be greedy about %2$s. I want to stop subsidising other people's bread."
+                    "A third more than they offered. The math is simple, it's spitting it out to their face that's hard.",
+                    "Enough that I'm not dumping the last of %2$s come spring for copper scraps.",
+                    "More than last fall, less than I'd like. Not trying to gouge anyone on %2$s, just tired of eating the loss."
                   ],
                   "pt": [
-                    "Um terço a mais que a oferta, e posso te mostrar a conta. A conta não é a parte difícil; dizer o número na cara de alguém é.",
-                    "O bastante para eu não ter de vender o resto de %2$s na primavera pelo preço que a primavera resolver me dar.",
-                    "Mais que ano passado e menos do que eu gostaria. Não quero ser gananciosa com %2$s. Quero parar de bancar o pão dos outros."
+                    "Um terço a mais do que ofereceram. A conta é fácil, o duro é falar o número na cara.",
+                    "O bastante pra eu não ter de queimar o resto de %2$s na primavera por qualquer trocado.",
+                    "Mais que no ano passado, menos do que eu queria. Não quero meter a faca em %2$s, só cansa pagar pra trabalhar."
                   ]
                 }
               }
@@ -938,19 +942,19 @@
             "buyer"
           ],
           "prompt": {
-            "en": "You asked, then.",
-            "pt": "Então você pediu."
+            "en": "Settled the price.",
+            "pt": "Preço resolvido."
           },
           "lines": {
             "en": [
-              "I asked %3$s. I got most of it — not all, but most — and %2$s is sold at a price I can say out loud without wincing.",
-              "It went better than a fortnight of dreading it suggested. %3$s barely blinked. I have been undercharging for %2$s out of politeness for two years.",
-              "Done. %2$s is spoken for at the new price and %3$s and I are still on speaking terms, which I had genuinely not counted on."
+              "Pushed %3$s on the rate. Got most of what I asked, and %2$s finally pays like honest work.",
+              "Went smoother than two weeks of sweating over it. %3$s barely blinked. Turns out I was underpricing %2$s like a fool.",
+              "Deal's struck. %2$s goes for the new rate, and %3$s didn't even slam the door on me."
             ],
             "pt": [
-              "Falei com %3$s. Consegui quase tudo — não tudo, mas quase — e %2$s está vendido a um preço que eu digo em voz alta sem encolher.",
-              "Correu melhor do que quinze dias de pavor sugeriam. %3$s mal piscou. Faz dois anos que eu cobro pouco por %2$s de pura educação.",
-              "Feito. %2$s está negociado pelo preço novo e eu e %3$s continuamos nos falando, o que sinceramente eu não esperava."
+              "Apertei %3$s no valor. Consegui quase tudo que pedi, e agora %2$s paga o serviço direito.",
+              "Foi bem mais fácil do que duas semanas de suadeira. %3$s nem piscou. Eu que tava vendendo %2$s barato feito trouxa.",
+              "Negócio fechado. %2$s sai pelo preço novo, e %3$s nem bateu a porta na minha cara."
             ]
           },
           "replies": [
@@ -963,8 +967,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "That took more nerve than the asking looked like.",
-                "pt": "Isso exigiu mais coragem do que parecia."
+                "en": "Took guts to ask for it.",
+                "pt": "Deu trabalho, mas você peitou."
               },
               "phrases": [
                 "that took nerve",
@@ -973,7 +977,8 @@
               "requires_any": [
                 "nerve",
                 "courage",
-                "done"
+                "done",
+                "took"
               ],
               "disposition": {
                 "warmth": 2,
@@ -992,14 +997,14 @@
                 "shape": "celebrate",
                 "lines": {
                   "en": [
-                    "It did. I rehearsed it to a fencepost. Do not tell anyone I rehearsed it to a fencepost.",
-                    "More than I would admit to most people. Thank you for noticing that it was the asking and not the number.",
-                    "I nearly did not. I got halfway there and turned round once, and then I turned round again."
+                    "Practiced the whole speech on a fencepost behind the barn. Don't breathe a word of that to anybody.",
+                    "My knees were shaking under my apron. Funny how asking for fair pay feels harder than digging ditches.",
+                    "Almost chickened out halfway down the lane. Turned round once, swore at myself, then marched back."
                   ],
                   "pt": [
-                    "Exigiu. Ensaiei para um mourão de cerca. Não conte a ninguém que ensaiei para um mourão de cerca.",
-                    "Mais do que eu admitiria para a maioria. Obrigada por perceber que o difícil era pedir, não o número.",
-                    "Quase não fui. Cheguei na metade do caminho e voltei uma vez, e depois voltei de novo."
+                    "Ensaiei o discurso inteiro pra um mourão atrás do paiol. Não conta isso pra ninguém.",
+                    "Minhas pernas tremiam por baixo do avental. Engraçado como cobrar o justo dá mais medo que cavar valeta.",
+                    "Quase amarelei na metade do caminho. Dei meia-volta, me xinguei, aí voltei com a cara e a coragem."
                   ]
                 }
               }
@@ -1013,8 +1018,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What did they say when you named it?",
-                "pt": "O que disseram quando você falou o número?"
+                "en": "How'd they take the price?",
+                "pt": "Como reagiram ao preço?"
               },
               "phrases": [
                 "what did they say",
@@ -1039,14 +1044,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Nothing, for long enough that I nearly took it back. Then %2$s said 'about time' and wrote it down, and I had to go and sit in the cart.",
-                    "%2$s said the price of everything else had moved and mine had not, in a tone that suggested this had been obvious to everybody but me.",
-                    "Haggled a little, out of habit I think. We landed close to my number. %2$s asked why I had waited two years to say it, and I did not have an answer."
+                    "Dead silence till I nearly folded. Then %2$s muttered 'about time' and pulled out the ledger.",
+                    "%2$s just sighed and said everything else went up months ago. Made me feel like the last one to notice.",
+                    "Haggled a bit for sport, mostly. We met near my number, and %2$s asked why I waited two years to speak up."
                   ],
                   "pt": [
-                    "Nada, por tempo suficiente para eu quase voltar atrás. Aí %2$s disse 'já não era sem tempo' e anotou, e eu tive de ir sentar na carroça.",
-                    "%2$s disse que o preço de tudo tinha mexido e o meu não, num tom que sugeria que isso era óbvio para todo mundo menos para mim.",
-                    "Pechinchou um pouco, por hábito, acho. Paramos perto do meu número. %2$s perguntou por que eu tinha esperado dois anos para falar, e eu não tinha resposta."
+                    "Um silêncio que quase me fez voltar atrás. Aí %2$s resmungou 'já tava na hora' e abriu o caderno.",
+                    "%2$s só suspirou e disse que tudo já tinha subido fazia meses. Senti que só eu não tinha percebido.",
+                    "Pechinchou um pouco, só por costume. Fechamos perto do meu número, e %2$s perguntou por que demorei dois anos pra abrir a boca."
                   ]
                 }
               }
@@ -1093,19 +1098,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "About the field.",
-            "pt": "Sobre o campo."
+            "en": "Pests in the rows.",
+            "pt": "Praga na plantação."
           },
           "lines": {
             "en": [
-              "%2$s in %3$s again. Not enough to ruin me, enough to be there every morning, which is its own kind of grinding.",
-              "I have moved the netting twice and %2$s have found their way round it twice. %3$s is going to have to be fenced properly and I keep not doing it.",
-              "You will hear the noise before you see it. %2$s in %3$s, at dawn, every dawn since the seed went in."
+              "Back again, %2$s all over %3$s. Won't wipe me out, just chews through my patience every single dawn.",
+              "Patched the netting twice and %2$s went right under it twice. %3$s needs real timber posts, I just keep putting it off.",
+              "You'll hear the racket before sunrise. %2$s tearing up %3$s since the day I dropped seed."
             ],
             "pt": [
-              "%2$s em %3$s de novo. Não o bastante para me arruinar, o bastante para estar lá toda manhã, o que desgasta do seu próprio jeito.",
-              "Já mudei a tela duas vezes e %2$s deram a volta nela duas vezes. %3$s vai ter de ser cercado direito e eu continuo não fazendo.",
-              "Você ouve o barulho antes de ver. %2$s em %3$s, ao amanhecer, todo amanhecer desde que a semente entrou."
+              "Voltou tudo, %2$s espalhados por %3$s. Não chega a quebrar a safra, mas acaba com a paciência todo santo dia.",
+              "Remendei a rede duas vezes e %2$s passaram por baixo duas vezes. %3$s precisa de cerca de verdade, eu que fico empurrando com a barriga.",
+              "Dá pra ouvir a bagunça antes do sol nascer. %2$s fazendo a festa em %3$s desde o dia que semeei."
             ]
           },
           "replies": [
@@ -1118,8 +1123,8 @@
               "tone": "plain",
               "outcome": "accepted",
               "label": {
-                "en": "Fence it properly. Once, and be done.",
-                "pt": "Cerque direito. De uma vez, e acabou."
+                "en": "Build a proper fence and be done.",
+                "pt": "Faz logo uma cerca decente."
               },
               "phrases": [
                 "build a proper fence",
@@ -1149,14 +1154,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Yes. Yes, all right. I have known that since the first week and I have been doing the cheap thing every week since. %2$s gets a fence.",
-                    "You are the third person to say it and the first one I have not argued with. Fine. This week.",
-                    "It is two days of work I do not want to spend and forty mornings I do not want to keep spending. Put like that it decides itself."
+                    "Yeah, yeah, you're right. Been doing cheap patches all month for nothing. %2$s gets real posts.",
+                    "Third person to tell me that, first one I didn't snap at. Fine. Building it this week.",
+                    "Two days' sweating with a mallet beats forty mornings cursing at dawn. Hard to argue with that math."
                   ],
                   "pt": [
-                    "Sim. Sim, está bem. Eu sei disso desde a primeira semana e venho fazendo o barato toda semana desde então. %2$s vai ganhar cerca.",
-                    "Você é a terceira pessoa a dizer isso e a primeira com quem eu não discuti. Pronto. Esta semana.",
-                    "São dois dias de trabalho que eu não quero gastar e quarenta manhãs que eu não quero continuar gastando. Assim posto, decide sozinho."
+                    "Tá bom, você tem razão. Fiquei fazendo remendo barato o mês todo à toa. %2$s vai ganhar cerca firme.",
+                    "Terceira pessoa que me diz isso, primeira com quem não brigo. Tá bom. Faço essa semana.",
+                    "Dois dias suando no martelo vale mais que quarenta manhãs passando raiva. Conta fácil de fechar."
                   ]
                 }
               }
@@ -1170,8 +1175,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How much of it can you live with?",
-                "pt": "Com quanto disso você consegue conviver?"
+                "en": "How much loss can you stomach?",
+                "pt": "Quanto estrago dá pra aguentar?"
               },
               "phrases": [
                 "how much can you tolerate",
@@ -1180,7 +1185,8 @@
               "requires_any": [
                 "live",
                 "tolerate",
-                "line"
+                "line",
+                "stomach"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -1196,14 +1202,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "A tithe. Always a tithe — %2$s were here before the field was. It is when it goes past a tithe that I stop being philosophical about it.",
-                    "More than most farmers, which I get told about. I would rather feed %2$s than spend my life at war with the edge of my own land.",
-                    "Less than I did before I had a bad year. That is the honest answer and I am not proud of it."
+                    "A tenth, maybe. %2$s were eating out here before I cleared the brush, just gets ugly past a tenth.",
+                    "More than the neighbors think I should. Rather toss %2$s the scraps than spend my life guarding fence lines.",
+                    "A whole lot less since my last bad harvest. Hungry years shrink your patience fast."
                   ],
                   "pt": [
-                    "Um dízimo. Sempre um dízimo — %2$s estavam aqui antes do campo. É quando passa do dízimo que eu deixo de ser filosófica.",
-                    "Mais que a maioria dos lavradores, e me falam disso. Prefiro alimentar %2$s a passar a vida em guerra com a borda da minha própria terra.",
-                    "Menos do que antes de eu ter um ano ruim. Essa é a resposta honesta e não me orgulho dela."
+                    "Um décimo, vai. %2$s já viviam aqui antes de eu limpar o mato, só passa do limite depois disso.",
+                    "Mais do que os vizinhos acham certo. Prefiro deixar a sobra pra %2$s do que viver em guerra com bicho.",
+                    "Bem menos depois da última safra ruim. Ano apertado acaba rápido com a paciência."
                   ]
                 }
               }
@@ -1226,19 +1232,19 @@
             "worksite"
           ],
           "prompt": {
-            "en": "The fence went up.",
-            "pt": "A cerca subiu."
+            "en": "Fence is finally up.",
+            "pt": "Cerca pronta."
           },
           "lines": {
             "en": [
-              "The fence is up along %3$s. Two days of my life and I have not seen %2$s inside it since, and I am quietly furious about how simple that was.",
-              "%3$s is fenced. I woke at dawn out of habit, listened, heard nothing, and went back to sleep like a person.",
-              "Done, and done properly. %2$s can have the verge. They have stopped having the crop, which was always the whole of the argument."
+              "Fence is up around %3$s. Two days' blistered hands and zero %2$s inside since, makes me mad how easy it was.",
+              "%3$s is shut tight. Woke up at dawn out of habit, heard dead quiet, and rolled right back over.",
+              "Built to last this time. %2$s can have the weeds outside, my crop's off limits now."
             ],
             "pt": [
-              "A cerca está de pé ao longo de %3$s. Dois dias da minha vida, e não vi %2$s dentro dela desde então, e estou discretamente furiosa com o quanto foi simples.",
-              "%3$s está cercado. Acordei ao amanhecer por hábito, escutei, não ouvi nada e voltei a dormir como gente.",
-              "Feito, e feito direito. %2$s podem ficar com a beira. Pararam de ficar com a lavoura, que era a discussão inteira."
+              "Cerca de pé em %3$s. Dois dias com calo na mão e zero %2$s lá dentro, dá até raiva de tão simples que era.",
+              "%3$s tá fechado direito. Acordei cedo por vício, ouvi silêncio total e voltei a dormir.",
+              "Feito pra durar dessa vez. %2$s que fiquem com o mato de fora, minha roça ninguém toca."
             ]
           },
           "replies": [
@@ -1251,8 +1257,8 @@
               "tone": "playful",
               "outcome": "appreciated",
               "label": {
-                "en": "Two days, after forty mornings.",
-                "pt": "Dois dias, depois de quarenta manhãs."
+                "en": "Two days' work beat forty mornings.",
+                "pt": "Dois dias pra poupar quarenta manhãs."
               },
               "phrases": [
                 "only two days then",
@@ -1272,14 +1278,14 @@
                 "shape": "celebrate",
                 "lines": {
                   "en": [
-                    "Say it. Go on. I have been saying it to myself with a hammer in my hand for two days and I would rather hear it from somebody else.",
-                    "Do not. I know. I am going to be told this by my own memory every spring for the rest of my life.",
-                    "Forty-one, but who is counting. I was, obviously. That is the joke."
+                    "Rub it in, go on. Beat myself up with every post I hammered, might as well hear it from you too.",
+                    "Shut it, I know. My own thick skull is going to remind me of this every spring.",
+                    "Forty-one, actually, not that I kept score. Okay, I kept score. Happy now?"
                   ],
                   "pt": [
-                    "Fale. Pode falar. Passei dois dias dizendo isso a mim mesma com um martelo na mão e prefiro ouvir de outra pessoa.",
-                    "Não diga. Eu sei. Minha própria memória vai me lembrar disso toda primavera pelo resto da vida.",
-                    "Quarenta e uma, mas quem está contando. Eu estava, claro. É essa a piada."
+                    "Pode esfregar na cara. Já passei dois dias me xingando a cada estaca batida, mais um não mata.",
+                    "Nem fala, eu sei. Minha própria cabeça dura vai me lembrar disso toda primavera.",
+                    "Quarenta e uma, na verdade, não que eu estivesse contando. Tá bom, tava contando sim."
                   ]
                 }
               }
@@ -1293,8 +1299,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What did the timber cost you?",
-                "pt": "Quanto lhe custou a madeira?"
+                "en": "Run you much for the timber?",
+                "pt": "Saiu cara a madeira?"
               },
               "phrases": [
                 "what did the wood cost",
@@ -1318,14 +1324,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Less than the crop it will save in one year, which is the sum I should have done in the first week. I did it on the third day of building instead.",
-                    "Half of it came off the windbreak I lost in the storm, so cheaper than it should have been. %2$s is fenced with the remains of its own shelter, which I find funny at odd hours.",
-                    "Enough to notice. Not enough to have been the reason I waited, which is what makes waiting harder to explain."
+                    "Less than one week's lost crop would've cost. Funny how fast the math makes sense once you're holding a saw.",
+                    "Pulled half of it from the shed roof the storm tore off. Funny guarding %2$s with its own blown-down boards.",
+                    "Enough to sting my purse, not enough to excuse waiting a whole month. Wish I had a better story."
                   ],
                   "pt": [
-                    "Menos do que a lavoura que ela vai salvar em um ano, que é a conta que eu deveria ter feito na primeira semana. Fiz no terceiro dia de obra.",
-                    "Metade veio do quebra-vento que perdi na tempestade, então saiu mais barato do que devia. %2$s está cercado com os restos do próprio abrigo, o que me diverte em horas estranhas.",
-                    "O bastante para notar. Não o bastante para ter sido o motivo da demora, o que torna a demora mais difícil de explicar."
+                    "Menos do que uma semana de estrago na roça. Engraçado como a conta fecha rápido quando você pega o serrote.",
+                    "Metade veio da telha caída do galpão na tempestade. Curioso cercar %2$s com as tábuas do próprio estrago.",
+                    "O bastante pra doer no bolso, mas não pra justificar um mês de enrolação. Queria ter desculpa melhor."
                   ]
                 }
               }
@@ -1337,17 +1343,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Anything else?",
-      "pt": "Mais alguma coisa?"
+      "en": "Something else on your mind?",
+      "pt": "Precisa de mais algo?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of the work?",
-        "pt": "Qual é a parte mais difícil do trabalho?"
+        "en": "What wears you down most out here?",
+        "pt": "O que mais pesa nesse serviço?"
       },
       "requires_any": [
         "hardest",
-        "part"
+        "part",
+        "wears"
       ],
       "phrases": [
         "what is the hardest part of it",
@@ -1355,8 +1362,8 @@
       ]
     },
     "leave": {
-      "en": "I'll let you get back to it.",
-      "pt": "Vou deixar você voltar ao trabalho."
+      "en": "Better let you get back to the dirt.",
+      "pt": "Melhor te deixar voltar pra lida."
     }
   }
 }

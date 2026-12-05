@@ -1,6 +1,7 @@
 package dev.otectus.mcaconversations.compat;
 
 import com.google.gson.JsonElement;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
 import java.util.List;
@@ -42,8 +43,18 @@ public final class TownsteadConditions {
         };
     }
 
-    /** True when a parsed condition holds for this villager. {@code false} for a null query. */
+    /** As {@link #test(Object, Entity, ServerPlayer)} with no viewer: viewer-dependent tags never match. */
     public static boolean test(Object query, Entity villager) {
+        return test(query, villager, null);
+    }
+
+    /**
+     * True when a parsed condition holds for this villager as {@code viewer} sees them. {@code false}
+     * for a null query. Tag conditions read the tags computed for that viewer (API v1); without them,
+     * the relationship and held-item tags are left out rather than borrowed from whoever stood nearby.
+     * A field whose Townstead system the world switched off never matches.
+     */
+    public static boolean test(Object query, Entity villager, ServerPlayer viewer) {
         if (query == null || !Townstead.conditionsEnabled()) {
             return false;
         }
@@ -52,16 +63,17 @@ public final class TownsteadConditions {
         }
         TownsteadSnapshot snapshot = Townstead.snapshot(villager);
         if (query instanceof TownsteadQuery field) {
-            return field.matches(snapshot);
+            return field.systemAllowed(Townstead::system) && field.matches(snapshot);
         }
         if (query instanceof TownsteadTagQuery tags) {
-            return tags.matches(snapshot.tags());
+            return tags.matches(Townstead.tagsFor(villager, viewer));
         }
         if (query instanceof TownsteadSpiritQuery spirit) {
             return spirit.matches(snapshot.spirit());
         }
         if (query instanceof TownsteadSkillQuery skill) {
-            return skill.matches(snapshot.villager().profession().skills());
+            return Townstead.system(TownsteadSystems.CAREERS)
+                    && skill.matches(snapshot.villager().profession().skills());
         }
         return false;
     }

@@ -1,0 +1,71 @@
+{
+  "profile": "romantic_shy",
+  "name": "Romantic (shy)",
+  "description": "A modest hand to the chest and a glance away; eligible romantic context only.",
+  "intensity": "restrained",
+  "romantic": true,
+  "target_seconds": [
+    1.4,
+    2.0
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 4,
+      "head": [
+        5,
+        -4,
+        3
+      ],
+      "right_arm": [
+        -30,
+        -30,
+        0
+      ]
+    },
+    {
+      "t": 12,
+      "head": [
+        10,
+        -10,
+        6
+      ],
+      "right_arm": [
+        -38,
+        -36,
+        0
+      ]
+    },
+    {
+      "t": 24,
+      "head": [
+        9,
+        -12,
+        6
+      ],
+      "right_arm": [
+        -38,
+        -36,
+        0
+      ]
+    },
+    {
+      "t": 30,
+      "head": [
+        4,
+        -4,
+        2
+      ],
+      "right_arm": [
+        -30,
+        -30,
+        0
+      ]
+    }
+  ],
+  "references": [],
+  "fallback": "acknowledge",
+  "requires_free_hands": [
+    "right"
+  ]
+}

@@ -114,11 +114,18 @@ class TownsteadNeedsViewTest {
     }
 
     @Test
-    void theEmptyViewIsTheNeutralOne() {
+    void theEmptyViewIsUnknownNotHealthy() {
+        // The raw buckets still read calmly for diagnostics...
         assertEquals("well_fed", TownsteadNeedsView.EMPTY.hungerBucket());
         assertEquals("quenched", TownsteadNeedsView.EMPTY.thirstBucket());
         assertEquals("rested", TownsteadNeedsView.EMPTY.fatigueBucket());
-        assertEquals("none", TownsteadNeedsView.EMPTY.primaryNeed());
+        // ...but nothing content reads claims anything about a villager that could not be read.
+        assertFalse(TownsteadNeedsView.EMPTY.known());
+        assertEquals("unknown", TownsteadNeedsView.EMPTY.primaryNeed());
+        assertEquals("", TownsteadNeedsView.EMPTY.hungerState());
+        assertEquals("", TownsteadNeedsView.EMPTY.thirstState());
+        assertEquals("", TownsteadNeedsView.EMPTY.fatigueState());
         assertFalse(TownsteadNeedsView.EMPTY.inCrisis());
+        assertFalse(TownsteadNeedsView.EMPTY.stable());
     }
 }

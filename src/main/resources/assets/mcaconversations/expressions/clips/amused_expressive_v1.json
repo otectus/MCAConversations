@@ -1,0 +1,152 @@
+{
+  "version": 3,
+  "name": "Amused (expressive)",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A fuller laugh, a hand to the middle.",
+  "uuid": "37a49ac7-44b8-3843-8d03-e3e38e96caa7",
+  "emote": {
+    "beginTick": 3,
+    "endTick": 26,
+    "stopTick": 31,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 3,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -10.0,
+          "yaw": -12.0,
+          "roll": 0.0
+        },
+        "leftArm": {
+          "pitch": -10.0,
+          "yaw": 12.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 6,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -12.0,
+          "yaw": 0.0,
+          "roll": 6.0
+        },
+        "rightArm": {
+          "pitch": -20.0,
+          "yaw": -25.0,
+          "roll": 0.0
+        },
+        "leftArm": {
+          "pitch": -20.0,
+          "yaw": 25.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 9,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 6.0,
+          "yaw": 0.0,
+          "roll": -3.0
+        },
+        "rightArm": {
+          "pitch": -20.0,
+          "yaw": -25.0,
+          "roll": 0.0
+        },
+        "leftArm": {
+          "pitch": -20.0,
+          "yaw": 25.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 12,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -11.0,
+          "yaw": 0.0,
+          "roll": 6.0
+        },
+        "rightArm": {
+          "pitch": -20.0,
+          "yaw": -25.0,
+          "roll": 0.0
+        },
+        "leftArm": {
+          "pitch": -20.0,
+          "yaw": 25.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 15,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 5.0,
+          "yaw": 0.0,
+          "roll": -3.0
+        },
+        "rightArm": {
+          "pitch": -20.0,
+          "yaw": -25.0,
+          "roll": 0.0
+        },
+        "leftArm": {
+          "pitch": -20.0,
+          "yaw": 25.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 20,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -6.0,
+          "yaw": 0.0,
+          "roll": 3.0
+        },
+        "rightArm": {
+          "pitch": -18.0,
+          "yaw": -22.0,
+          "roll": 0.0
+        },
+        "leftArm": {
+          "pitch": -18.0,
+          "yaw": 22.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 26,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": -10.0,
+          "yaw": -12.0,
+          "roll": 0.0
+        },
+        "leftArm": {
+          "pitch": -10.0,
+          "yaw": 12.0,
+          "roll": 0.0
+        }
+      }
+    ]
+  }
+}

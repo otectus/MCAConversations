@@ -52,7 +52,10 @@ public abstract class TownsteadChoicePanelMixin implements NumberedChoicePanelBr
     @Inject(method = "render", at = @At("TAIL"), require = 0, remap = false)
     private void mcaconversations$renderNumbers(GuiGraphics graphics, Font font, int mouseX, int mouseY,
                                                 CallbackInfo ci) {
-        if (!ClientChoiceController.numberingEnabled() || !visible || displayEntries.isEmpty()) {
+        if (!ClientChoiceController.numberingEnabled() || !visible || displayEntries.isEmpty()
+                // Belt to MixinTargetPlugin's braces: with Townstead's public client API, Townstead
+                // draws the numbers itself and a second set must never be painted.
+                || dev.otectus.mcaconversations.client.townstead.TownsteadClientV1.available()) {
             return;
         }
         if (displayEntries.size() != mcaconversations$entryCount) {

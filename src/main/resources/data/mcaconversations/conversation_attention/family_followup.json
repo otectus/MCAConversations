@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:family_followup",
+  "enabled": true,
+  "comment": "The next authored stage of a family conversation, from the right perspective.",
+  "provider": "mcaconversations:arc_followup",
+  "opportunity": "family",
+  "category": "mcaconversations:family",
+  "priority": 60,
+  "preview_disclosure": "category",
+  "audience": "eligible_player",
+  "requirements": {
+    "available_route": true
+  },
+  "novelty": "source_semantic_revision",
+  "consume_on": "matching_line_delivered",
+  "urgency": 1
+}

@@ -27,8 +27,8 @@
     "the_register"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the chapel.",
-    "pt": "Vou deixar você voltar à capela."
+    "en": "Better let you get back to the chapel.",
+    "pt": "Melhor deixar você voltar pra capela."
   },
   "slot_lang": {
     "pri_the_house_by_the_ford": {
@@ -119,19 +119,19 @@
             "mercy"
           ],
           "prompt": {
-            "en": "What they've asked for.",
-            "pt": "O que pediram."
+            "en": "About those doorstep requests.",
+            "pt": "Sobre aqueles pedidos."
           },
           "lines": {
             "en": [
-              "Four households have asked me for %3$s about %2$s, and every one of them asked kindly, and I have said no to all four.",
-              "%3$s. It sounds like nothing. It would make the suspicion official, and an official suspicion cannot be argued with by the person it is about.",
-              "They want the chapel behind them. That is the only thing I have and it is the one thing I will not lend to a thing I cannot check."
+              "Four families came by this week asking for %3$s over %2$s. All four were polite about it, and I still turned every one of them down.",
+              "People ask for %3$s like it's harmless. Once I do it, gossip turns into a mark on a family's name that they can't ever wash off.",
+              "They want the chapel backing their hunch. My word is about the only weight I carry here, and I'm not spending it on rumors I can't verify."
             ],
             "pt": [
-              "Quatro casas me pediram %3$s a respeito de %2$s, e todas pediram com educação, e eu disse não às quatro.",
-              "%3$s. Parece não ser nada. Tornaria a suspeita oficial, e uma suspeita oficial não pode ser contestada por quem é acusado.",
-              "Querem a capela do lado deles. É a única coisa que eu tenho e é a única que eu não empresto a algo que não posso conferir."
+              "Quatro famílias passaram aqui essa semana pedindo %3$s por causa de %2$s. Pediram com toda educação, e eu disse não pras quatro mesmo assim.",
+              "Pedem %3$s como se fosse pouca coisa. Só que depois que eu faço, o boato vira marca oficial e ninguém mais tira.",
+              "Querem usar a capela para validar desconfiança. Minha palavra é o único peso que tenho aqui, e não vou gastar com coisa que não posso conferir."
             ]
           },
           "replies": [
@@ -144,8 +144,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What harm would it do?",
-                "pt": "Que mal isso faria?"
+                "en": "What's the harm in doing it?",
+                "pt": "Qual seria o mal de fazer?"
               },
               "phrases": [
                 "what harm would it do",
@@ -170,14 +170,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "It would settle it. Not truthfully — socially. After a rite, %2$s is the family it was done about, and that is permanent in a way an argument is not.",
-                    "The rite does nothing. The saying of it does everything, and I have watched a saying outlive the family it was said about by two generations.",
-                    "It would also make me useful to a frightened crowd, and a chapel that is useful to a frightened crowd has stopped being a check on one."
+                    "It settles things in the lane, not in truth. Once I step in, %2$s becomes the household people point at, and that sticks.",
+                    "Half the words don't do a thing on their own, it's the village hearing them. I've seen a muttered rumor outlast a whole family by two generations.",
+                    "Worst part is it'd make me handy to a panicked mob. When the chapel starts nodding along to scared folks, nobody's left to tell them to stop."
                   ],
                   "pt": [
-                    "Resolveria. Não com verdade — socialmente. Depois de um rito, %2$s é a família sobre a qual aquilo foi feito, e isso é permanente de um jeito que uma discussão não é.",
-                    "O rito não faz nada. O dizer faz tudo, e eu já vi um dito sobreviver por duas gerações à família sobre a qual foi dito.",
-                    "Também me tornaria útil a uma multidão assustada, e uma capela útil a uma multidão assustada parou de ser um freio para ela."
+                    "Resolve para os vizinhos, não na verdade. Depois que eu me meto, %2$s vira a casa que todo mundo aponta, e isso gruda.",
+                    "As palavras em si não fazem nada, quem faz é a vila ouvindo. Já vi fofoca durar duas gerações além da família inteira.",
+                    "O pior é que eu viraria ferramenta de gente assustada. Quando a capela começa a concordar com o pânico, não sobra ninguém pra botar freio."
                   ]
                 }
               }
@@ -191,8 +191,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Hold the line on that.",
-                "pt": "Mantenha essa posição."
+                "en": "Good. Stick to your guns.",
+                "pt": "Fez certo. Não ceda nessa."
               },
               "phrases": [
                 "hold the line on that",
@@ -201,7 +201,8 @@
               "requires_any": [
                 "line",
                 "chapel",
-                "accusation"
+                "accusation",
+                "stick"
               ],
               "disposition": {
                 "respect": 4,
@@ -226,14 +227,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "I will. It costs me a quarter of my congregation for a season and I have costed that out and I can afford it.",
-                    "Yes. And I will offer them something instead, because a refusal with nothing behind it is just a door closing.",
-                    "Thank you. Four kind requests in a week wears a person down more than one hostile one, and I was nearer to yes than I would like to admit."
+                    "I mean to. It'll empty a quarter of my pews till spring, and my larder will feel it, but I'll manage.",
+                    "I have to. Still, I can't just slam the door in their faces without giving them somewhere else to put their nerves.",
+                    "Needed to hear that. Four polite neighbors wearing you down all week hits harder than one angry shout, and I nearly caved."
                   ],
                   "pt": [
-                    "Vou. Custa-me um quarto da congregação por uma estação, e eu fiz essa conta e posso pagar.",
-                    "Sim. E vou oferecer outra coisa no lugar, porque uma recusa sem nada atrás é só uma porta se fechando.",
-                    "Obrigada. Quatro pedidos gentis numa semana desgastam mais do que um hostil, e eu estava mais perto do sim do que gostaria de admitir."
+                    "Não vou ceder. Vai esvaziar um quarto dos bancos até a próxima estação e apertar a despensa, mas eu dou conta.",
+                    "Preciso segurar. Mesmo assim, não dá pra só fechar a porta na cara deles sem dar outro rumo pra esse medo.",
+                    "Foi bom ouvir isso. Quatro vizinhos educados insistindo a semana toda cansam mais do que um grito, e eu quase cedi."
                   ]
                 }
               }
@@ -247,8 +248,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Could you offer them something else?",
-                "pt": "Você poderia oferecer outra coisa?"
+                "en": "Can you give them another way?",
+                "pt": "Dá pra oferecer outra saída?"
               },
               "phrases": [
                 "could you offer them something else",
@@ -271,14 +272,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "A vigil, open to anybody, about being afraid rather than about a family. It gives the fear somewhere to go that is not a doorstep.",
-                    "That is the right question and it is better than the one I had been asking, which was only whether to refuse.",
-                    "I can sit with them. Four evenings, four houses, no rite and no register. It will take a fortnight and it is what they actually want."
+                    "An open vigil at dusk, just for folks who can't settle down. Keeps the worry inside these walls instead of outside someone's gate.",
+                    "Fair point. I've been so busy saying no that I forgot to ask what I ought to be doing instead.",
+                    "I could just go sit in their kitchens. Four nights, four homes, no ceremony and no ink on paper. Two weeks of my evenings, and that's really all they're after."
                   ],
                   "pt": [
-                    "Uma vigília, aberta a qualquer um, sobre o medo em vez de sobre uma família. Dá ao medo um lugar para ir que não é a soleira de alguém.",
-                    "Essa é a pergunta certa e é melhor do que a que eu vinha fazendo, que era só se eu devia recusar.",
-                    "Posso me sentar com eles. Quatro noites, quatro casas, sem rito e sem registro. Vai levar duas semanas e é o que eles de fato querem."
+                    "Uma vigília aberta ao anoitecer, só pra quem anda sem sossego. Segura o medo aqui dentro em vez de jogar na porta dos outros.",
+                    "Boa pergunta. Passei tanto tempo só dizendo não que nem parei pra pensar numa saída.",
+                    "Posso ir sentar na cozinha deles. Quatro noites, quatro casas, sem rito e sem anotar nada. Leva duas semanas, e no fundo é só disso que precisam."
                   ]
                 }
               }
@@ -299,19 +300,19 @@
             "household"
           ],
           "prompt": {
-            "en": "Those four households.",
-            "pt": "Aquelas quatro casas."
+            "en": "After the vigil.",
+            "pt": "Depois da vigília."
           },
           "lines": {
             "en": [
-              "I held the vigil instead. Nineteen people came, and %2$s came too, and stood at the back, and nobody said a word about it.",
-              "No rite. Four evenings in four kitchens and a vigil, and by the end of the fortnight the whole thing had gone quiet.",
-              "It cost me the collection for a season and I would do it again. %2$s is still here and still buying bread at the same stall."
+              "Held the vigil last night. Nineteen folks showed up, %2$s stood right by the back door, and nobody breathed a word of trouble.",
+              "Skipped the rite altogether. Just four nights sitting at kitchen tables and one evening in the pews, and the talk dried up in two weeks.",
+              "My collection plate took a beating this season, worth every copper though. %2$s is still around, still picking up loaves at the same stall."
             ],
             "pt": [
-              "Fiz a vigília no lugar. Dezenove pessoas vieram, e %2$s também veio, e ficou no fundo, e ninguém comentou nada.",
-              "Sem rito. Quatro noites em quatro cozinhas e uma vigília, e ao fim das duas semanas a coisa toda tinha silenciado.",
-              "Custou-me a coleta de uma estação e eu faria de novo. %2$s continua aqui e continua comprando pão na mesma banca."
+              "Fiz a vigília. Apareceram dezenove pessoas, %2$s ficou lá no fundo perto da porta, e ninguém soltou um pio contra.",
+              "Não teve rito nenhum. Só quatro noites passando nas cozinhas e uma vigília, e em duas semanas a conversa morreu.",
+              "A coleta dessa estação despencou, mas valeu cada moeda. %2$s continua por aqui, comprando pão na mesma barraca."
             ]
           },
           "replies": [
@@ -324,8 +325,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "What was the vigil like?",
-                "pt": "Como foi a vigília?"
+                "en": "How'd the vigil go?",
+                "pt": "Como é que foi a vigília?"
               },
               "phrases": [
                 "what was the vigil like",
@@ -347,14 +348,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Very quiet. I said four sentences and then we sat, and sitting in a room with nineteen frightened people does more than four sentences ever could.",
-                    "One woman cried and afterwards said she had not been crying about any of it, and I believed her, and it did not matter which was true.",
-                    "Nobody was named. That was the whole design and it is why it worked. Fear that is not pointed at anybody eventually has nowhere to stand."
+                    "Quiet enough to hear the tallow drip. I spoke maybe four lines, then we just sat together, and nineteen scared folks sharing a bench did the rest.",
+                    "One woman broke down crying, then swore up and down it was over something else entirely. I let her have that, and either way she walked home lighter.",
+                    "Nobody pointed a finger, and that was the whole trick. Once panic doesn't have a name to chew on, it runs out of steam."
                   ],
                   "pt": [
-                    "Muito silenciosa. Eu disse quatro frases e depois nos sentamos, e sentar numa sala com dezenove pessoas assustadas faz mais do que quatro frases jamais fariam.",
-                    "Uma mulher chorou e depois disse que não estava chorando por nada daquilo, e eu acreditei, e não importava qual era verdade.",
-                    "Ninguém foi nomeado. Era esse o desenho inteiro e é por isso que funcionou. Medo que não aponta para ninguém acaba sem lugar para ficar de pé."
+                    "Silêncio de ouvir a vela pingar. Falei umas quatro frases e depois a gente só ficou junto ali, e isso valeu mais que qualquer sermão.",
+                    "Uma mulher caiu no choro e depois jurou que não tinha nada a ver com o assunto. Deixei por isso mesmo, e ela voltou pra casa mais leve.",
+                    "Ninguém citou nome nenhum, e foi exatamente isso que segurou a onda. Medo sem alvo acaba perdendo a força sozinho."
                   ]
                 }
               }
@@ -406,19 +407,19 @@
             "precision"
           ],
           "prompt": {
-            "en": "The frightened ones.",
-            "pt": "Os assustados."
+            "en": "Folks losing sleep.",
+            "pt": "Gente perdendo o sono."
           },
           "lines": {
             "en": [
-              "There is %2$s in this village and nothing I can say makes it smaller, because the fear is not about an argument.",
-              "%2$s. I have been going every evening. I do not bring an answer. I bring an hour of somebody else being in the room.",
-              "%2$s is the real cost of all this, and it is the part the lane never counts when it is deciding about a neighbour."
+              "We've got %2$s right now, and no sermon of mine can talk them out of being scared.",
+              "I've been stopping by to check on %2$s every dusk. Don't bring speeches, just an extra chair and an hour of company.",
+              "Watching %2$s wear down like this is the real price of all that whispering, though the folks on the lane never tally that part."
             ],
             "pt": [
-              "Existe %2$s nesta vila e nada do que eu diga diminui isso, porque o medo não é sobre um argumento.",
-              "%2$s. Venho indo toda noite. Não levo resposta. Levo uma hora de outra pessoa estando na sala.",
-              "%2$s é o custo real disso tudo, e é a parte que a viela nunca conta quando está decidindo sobre um vizinho."
+              "Tem %2$s aqui na vila agora, e não há conversa minha que arranque esse susto deles.",
+              "Tenho passado lá por causa de %2$s toda tardinha. Não levo discurso, só levo companhia por uma hora.",
+              "Ver %2$s definhar assim é o preço de verdade dessa falação toda, e ninguém na rua coloca isso na conta."
             ]
           },
           "replies": [
@@ -431,8 +432,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "What actually helps them?",
-                "pt": "O que de fato ajuda?"
+                "en": "What seems to calm them down?",
+                "pt": "O que é que ajuda de verdade?"
               },
               "phrases": [
                 "what actually helps them",
@@ -440,7 +441,8 @@
               ],
               "requires_any": [
                 "helps",
-                "difference"
+                "difference",
+                "seems"
               ],
               "disposition": {
                 "familiarity": 2
@@ -453,14 +455,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Light and company and a routine. Not one of those is spiritual and all three of them work, and I have stopped being embarrassed about that.",
-                    "Being asked about something else. An hour of ordinary conversation does more than an hour of reassurance, because reassurance keeps the subject in the room.",
-                    "Sleep. Almost everything else follows from sleep, and almost nothing helps until it comes back."
+                    "Good lamp oil and someone knocking at the same hour each night. Nothing fancy or holy about it, and I'm past pretending otherwise.",
+                    "Talking about anything else. Tell them you're fine and they stay braced for trouble, so I ask about their leaking roof instead.",
+                    "A full night's sleep. Until their heads finally hit the pillow without listening for footsteps, nothing else sticks."
                   ],
                   "pt": [
-                    "Luz, companhia e rotina. Nenhuma das três é espiritual e as três funcionam, e eu parei de ter vergonha disso.",
-                    "Ser perguntado sobre outra coisa. Uma hora de conversa comum faz mais que uma hora de consolo, porque o consolo mantém o assunto na sala.",
-                    "Sono. Quase tudo o mais decorre do sono, e quase nada ajuda até ele voltar."
+                    "Lamparina acesa e alguém batendo na porta sempre no mesmo horário. Nada de milagre nisso, e eu já parei de fingir que precisa.",
+                    "Mudar de assunto. Ficar consolando só mantém o medo na sala, então eu pergunto logo como anda a goteira do telhado.",
+                    "Uma noite inteira de sono. Enquanto não conseguirem deitar sem ficar escutando passo lá fora, nada adianta."
                   ]
                 }
               }
@@ -476,8 +478,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring candles for those houses.",
-                "pt": "Vou levar velas para essas casas."
+                "en": "I can drop off some candles.",
+                "pt": "Posso levar umas velas pra eles."
               },
               "phrases": [
                 "i can bring candles for those houses",
@@ -509,14 +511,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then they get a lit room and I get an hour that is about something practical, and both of those are worth more than a sermon.",
-                    "Leave them at the chapel and I will take them round, because a candle from the chapel is a different object from a candle from a neighbour, and tonight that helps.",
-                    "Yes. And do not tell anybody it was you, because they will feel they owe you, and owing is one more thing to lie awake about."
+                    "That'll keep the corners lit and give my hands something useful to carry. Beats showing up empty-handed with platitudes.",
+                    "Leave the bundle by my door and I'll drop them off. Funny how tallow from the chapel settles nerves faster than tallow from next door.",
+                    "Please do, and keep your name off them. Folks who feel in debt to a neighbor just find one more reason to toss and turn."
                   ],
                   "pt": [
-                    "Então eles têm um cômodo aceso e eu tenho uma hora que é sobre algo prático, e as duas coisas valem mais que um sermão.",
-                    "Deixe na capela e eu distribuo, porque uma vela da capela é um objeto diferente de uma vela do vizinho, e hoje isso ajuda.",
-                    "Sim. E não conte a ninguém que foi você, porque vão sentir que te devem, e dever é mais uma coisa para se ficar acordado pensando."
+                    "Já clareia os cantos da casa e me dá algo prático pra levar. Vale bem mais do que chegar de mão abanando.",
+                    "Deixa na capela que eu entrego. Vela vinda daqui acalma mais a cabeça deles do que vela de vizinho.",
+                    "Aceito, sim, mas sem dizer que foi você. Quem sente que está devendo favor arruma só mais uma coisa pra perder o sono."
                   ]
                 }
               }
@@ -530,8 +532,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Every evening is a lot to give.",
-                "pt": "Toda noite é muito para dar."
+                "en": "Every night is a heavy schedule.",
+                "pt": "Ir lá toda noite pesa, hein."
               },
               "phrases": [
                 "every evening is a lot to give",
@@ -539,7 +541,8 @@
               ],
               "requires_any": [
                 "evening",
-                "evenings"
+                "evenings",
+                "schedule"
               ],
               "disposition": {
                 "warmth": 4
@@ -552,14 +555,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "It is what the chapel is for. If I am not doing this I am dusting a building, and there are people who would do the dusting better.",
-                    "Thank you. It is a lot and I have four more weeks of it in me, and I have started counting, which is a sign I should be careful about.",
-                    "Somebody sat with my mother every evening for a winter, thirty years ago, and I have never established who. This is the nearest I can get to paying it back."
+                    "That's the job, isn't it? If I'm not out there with folks, I'm just sweeping stone floors, and half the village sweeps better than I do.",
+                    "My knees feel it on the walk back, I won't lie. Got maybe another month of late nights in me before I start snapping at people.",
+                    "Thirty winters back, somebody sat up with my mother every single night, and I never learned their name. Guess I'm still settling that tab."
                   ],
                   "pt": [
-                    "É para isso que a capela serve. Se eu não estou fazendo isso, estou tirando pó de um prédio, e há gente que tiraria pó melhor.",
-                    "Obrigada. É muito e eu tenho mais quatro semanas disso em mim, e comecei a contar, o que é um sinal com o qual eu deveria ter cuidado.",
-                    "Alguém sentou com a minha mãe toda noite durante um inverno, trinta anos atrás, e eu nunca descobri quem. Isto é o mais perto que eu chego de retribuir."
+                    "É pra isso que a capela existe. Se não for pra fazer isso, eu só fico varrendo pedra, e qualquer um varre melhor que eu.",
+                    "Pesa nas pernas na volta, não vou mentir. Acho que ainda aguento mais um mês nisso antes de começar a perder a paciência.",
+                    "Trinta invernos atrás, alguém ficou toda noite com a minha mãe e eu nunca soube quem foi. É o meu jeito de pagar essa dívida."
                   ]
                 }
               }
@@ -579,19 +582,19 @@
             "who"
           ],
           "prompt": {
-            "en": "Those evenings.",
-            "pt": "Aquelas noites."
+            "en": "How they're sleeping now.",
+            "pt": "Sobre aquelas visitas."
           },
           "lines": {
             "en": [
-              "%2$s is sleeping. It took five weeks and candles and a great many ordinary conversations about turnips.",
-              "It has passed. Nobody could tell you which evening it turned, and I have decided that is because there was not one.",
-              "The child went outside on a Tuesday, to fetch water, without being asked. That was the whole recovery and it lasted about nine seconds."
+              "Good news on %2$s, sleep finally came back. Took five weeks, a crate of candles, and more turnip talk than I ever wanted.",
+              "The worst of it blew over. Couldn't point to the exact night things eased up, because it happened an inch at a time.",
+              "On Tuesday the kid grabbed a bucket and walked out to the well without even thinking twice. Nine seconds flat, and that told me we were done."
             ],
             "pt": [
-              "%2$s está dormindo. Levou cinco semanas, velas e um monte de conversas comuns sobre nabos.",
-              "Passou. Ninguém saberia dizer em que noite virou, e eu decidi que é porque não houve uma.",
-              "A criança saiu de casa numa terça, para buscar água, sem ninguém pedir. Foi a recuperação inteira e durou uns nove segundos."
+              "Boa notícia sobre %2$s, o sono finalmente voltou. Foram cinco semanas, muita vela gasta e conversa fiada sobre plantação.",
+              "A fase ruim passou. Ninguém sabe dizer em que noite virou, porque foi melhorando bem aos poucos.",
+              "Na terça a criança pegou o balde e foi buscar água lá fora sem ninguém mandar. Durou nove segundos, e ali eu soube que tinha passado."
             ]
           },
           "replies": [
@@ -604,8 +607,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Ordinary conversation did that.",
-                "pt": "Conversa comum fez isso."
+                "en": "Plain small talk fixed it?",
+                "pt": "Conversa fiada resolveu tudo isso?"
               },
               "phrases": [
                 "ordinary conversation did that",
@@ -614,7 +617,8 @@
               "requires_any": [
                 "ordinary",
                 "conversation",
-                "hours"
+                "hours",
+                "plain"
               ],
               "disposition": {
                 "warmth": 3,
@@ -629,14 +633,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It is the only medicine I have ever had and it does not look like anything from outside, which is why nobody believes it works.",
-                    "Thank you. I want to be careful — five weeks would probably have done it without me. I will never know and I went anyway.",
-                    "Turnips. Five weeks of turnips and weather and somebody's roof. If I had brought answers instead, we would still be at it."
+                    "Best remedy in my kit, though from the street it just looks like wasting time. Folks rarely trust a cure that sounds boring.",
+                    "Maybe time alone would've patched them up in five weeks anyway. Still, I'd rather wear out my boots than sit home wondering.",
+                    "Just turnips and leaky roofs, week after week. Had I shown up preaching big answers, we'd still be sitting there wide awake."
                   ],
                   "pt": [
-                    "É o único remédio que eu já tive e não parece nada visto de fora, e é por isso que ninguém acredita que funciona.",
-                    "Obrigada. Quero ser cuidadosa — cinco semanas provavelmente teriam resolvido sem mim. Nunca vou saber, e eu fui assim mesmo.",
-                    "Nabos. Cinco semanas de nabos, tempo e o telhado de alguém. Se eu tivesse levado respostas, a gente ainda estaria nisso."
+                    "É o melhor remédio que eu tenho, embora de fora pareça só perda de tempo. Ninguém bota fé em cura sem graça.",
+                    "Vai ver cinco semanas passavam sozinhas mesmo sem mim. Mas eu não ia ficar em casa esperando pra ver.",
+                    "Só nabo e telhado furado, semana após semana. Se eu tivesse aparecido com grandes discursos, a gente ainda estaria lá sem dormir."
                   ]
                 }
               }
@@ -679,19 +683,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The book you keep.",
-            "pt": "O livro que você mantém."
+            "en": "That ledger of yours.",
+            "pt": "Aquele seu livro."
           },
           "lines": {
             "en": [
-              "I keep a register of every accusation this village has made and how each one ended. There are %2$s in it.",
-              "%2$s. I started it eleven years ago because nobody could ever remember how the last one had turned out, and forgetting is what lets it happen again.",
-              "The register is the most unpopular object in this chapel. %2$s, and people would rather I did not have it, and that is exactly why I do."
+              "Every finger pointed in this village goes in my ledger, along with how it ended. Right now that comes to %2$s.",
+              "I've logged %2$s since I started that book eleven years back. Folks have short memories when they're angry, so somebody has to write it down.",
+              "Half the parish hates that leather book, mostly because it holds %2$s they'd sooner forget. That's the exact reason I keep it locked in my desk."
             ],
             "pt": [
-              "Mantenho um registro de toda acusação que esta vila fez e como cada uma terminou. Tem %2$s nele.",
-              "%2$s. Comecei há onze anos porque ninguém conseguia lembrar como a última tinha acabado, e é o esquecimento que permite acontecer de novo.",
-              "O registro é o objeto mais impopular desta capela. %2$s, e as pessoas preferiam que eu não o tivesse, e é exatamente por isso que eu tenho."
+              "Toda acusação que aparece nesta vila vai pro meu livro, junto com o desfecho. Até agora deu %2$s.",
+              "Já anotei %2$s desde que abri esse caderno, onze anos atrás. O povo esquece rápido quando está com raiva, então alguém precisa guardar.",
+              "Metade da vila detesta esse livro, justamente porque tem %2$s lá dentro que preferiam esquecer. É por isso mesmo que não jogo fora."
             ]
           },
           "replies": [
@@ -704,8 +708,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What does the register show?",
-                "pt": "O que o registro mostra?"
+                "en": "What's written in there?",
+                "pt": "O que diz esse livro?"
               },
               "phrases": [
                 "what does the register show",
@@ -713,7 +717,8 @@
               ],
               "requires_any": [
                 "register",
-                "entries"
+                "entries",
+                "written"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -727,14 +732,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "That one in nine was something and eight in nine were a bad season and a neighbour nobody liked. I read that page aloud once a year.",
-                    "That the accusations cluster after a poor harvest, which tells you what they are actually about and it is not what anybody thinks.",
-                    "That four of the eight families left within three years. That is the column nobody wants me to have written down."
+                    "One real threat out of nine, and eight cases of bad weather mixed with an unpopular neighbor. I read those numbers out loud every year.",
+                    "Funny how rumors always pile up right after a thin harvest. Tells you straight away what's actually eating at people.",
+                    "Four of those eight cleared families packed their carts and left within three years. Nobody wants to look at that column."
                   ],
                   "pt": [
-                    "Que um em nove era algo e oito em nove eram uma estação ruim e um vizinho de quem ninguém gostava. Leio essa página em voz alta uma vez por ano.",
-                    "Que as acusações se agrupam depois de uma colheita fraca, o que revela sobre o que elas de fato são, e não é o que ninguém imagina.",
-                    "Que quatro das oito famílias foram embora em três anos. É a coluna que ninguém quer que eu tenha anotado."
+                    "Um caso real em nove, e oito de safra ruim misturada com vizinho antipático. Leio essa conta em voz alta todo ano.",
+                    "Curioso como as denúncias sempre aparecem logo depois de colheita fraca. Já mostra na cara o que de fato está incomodando.",
+                    "Quatro daquelas oito famílias juntaram as coisas e foram embora em menos de três anos. Ninguém quer encarar essa coluna."
                   ]
                 }
               }
@@ -748,8 +753,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Read that page out more often.",
-                "pt": "Leia essa página em voz alta mais vezes."
+                "en": "You should read that out more.",
+                "pt": "Devia ler isso mais vezes."
               },
               "phrases": [
                 "read that page out more often",
@@ -758,7 +763,8 @@
               "requires_any": [
                 "page",
                 "tally",
-                "aloud"
+                "aloud",
+                "should"
               ],
               "disposition": {
                 "respect": 4,
@@ -777,14 +783,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Every season, and after a poor harvest especially, which is when it is least welcome and most needed.",
-                    "Yes. It is four sentences and a list of numbers and it takes ninety seconds, and it is the most useful ninety seconds of the year.",
-                    "I have been reading it once, in the spring, because that felt tactful. Tact has been costing families their houses."
+                    "I ought to, every season, especially when the barns are half empty. That's when nobody wants to hear it, and when they need it worst.",
+                    "Fair enough. Takes ninety seconds to get through four lines and a tally, and it beats any hour-long homily I've got.",
+                    "Been saving it for spring so I wouldn't step on toes. Being polite just cost too many folks their roofs."
                   ],
                   "pt": [
-                    "Toda estação, e especialmente depois de uma colheita fraca, que é quando é menos bem-vinda e mais necessária.",
-                    "Sim. São quatro frases e uma lista de números e leva noventa segundos, e são os noventa segundos mais úteis do ano.",
-                    "Eu vinha lendo uma vez, na primavera, porque parecia mais delicado. A delicadeza vem custando a casa de famílias."
+                    "Vou ler toda estação, principalmente quando o celeiro estiver meio vazio. É quando menos querem ouvir e mais precisam.",
+                    "Tem razão. São noventa segundos lendo quatro linhas e uns números, e rende mais que qualquer sermão comprido.",
+                    "Eu deixava só pra primavera pra não causar mal-estar. Ficar com essa cerimônia já custou a casa de gente demais."
                   ]
                 }
               }
@@ -801,19 +807,19 @@
             "vampirism"
           ],
           "prompt": {
-            "en": "The register, since.",
-            "pt": "O registro, depois disso."
+            "en": "Updates on the ledger.",
+            "pt": "Novidades do livro."
           },
           "lines": {
             "en": [
-              "I read it out after the poor harvest and there was no accusation at all this winter, for the first time in eleven years.",
-              "Somebody asked to see the book afterwards and copied out the tally for themselves. I have no idea what they intend and I gave it to them gladly.",
-              "Four sentences, four times a year. Eleven years of keeping a record and it turns out the reading aloud was the entire point of it."
+              "Read the page out after the bad harvest, and we got through a whole winter without one finger pointed. First time in eleven years.",
+              "Someone asked to borrow the book after service and copied down every tally. Don't know why, didn't ask, handed them the inkpot myself.",
+              "Four lines, four times a year. Spent eleven years hoarding ink in a drawer before I realized the whole point was saying it out loud."
             ],
             "pt": [
-              "Li em voz alta depois da colheita fraca e não houve acusação nenhuma neste inverno, pela primeira vez em onze anos.",
-              "Alguém pediu para ver o livro depois e copiou a contagem para si. Não faço ideia do que pretende e entreguei com prazer.",
-              "Quatro frases, quatro vezes por ano. Onze anos mantendo um registro e acontece que ler em voz alta era o objetivo inteiro."
+              "Li a página depois da colheita ruim e passamos o inverno inteiro sem uma acusação. Pela primeira vez em onze anos.",
+              "Alguém pediu o livro depois e copiou a contagem inteira. Não sei pra quê, mas emprestei a pena com gosto.",
+              "Quatro linhas, quatro vezes por ano. Onze anos guardando papel na gaveta pra descobrir que o que importava era ler alto."
             ]
           },
           "replies": [
@@ -826,8 +832,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "A winter with no accusation.",
-                "pt": "Um inverno sem acusação."
+                "en": "Whole winter with zero trouble.",
+                "pt": "Um inverno inteiro em paz."
               },
               "phrases": [
                 "a winter with no accusation is a result",
@@ -850,14 +856,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "One winter. I have written it in the book as one winter and not as a victory, because eleven years has taught me the difference.",
-                    "Thank you. It may have been a mild season and a good year for everybody. The register will tell me in four years and not before.",
-                    "The person who copied out the tally is the result, more than the winter. A record that only one person keeps is one funeral from being lost."
+                    "Just one quiet winter, not a miracle. Eleven years at this desk taught me not to celebrate early.",
+                    "Could've just been mild frosts and full bellies this year. Ask me again in four winters when the ink dries.",
+                    "Honestly, seeing someone copy those numbers matters more than one calm winter. A ledger only I hold dies the day they bury me."
                   ],
                   "pt": [
-                    "Um inverno. Anotei no livro como um inverno e não como vitória, porque onze anos me ensinaram a diferença.",
-                    "Obrigada. Pode ter sido uma estação amena e um ano bom para todo mundo. O registro vai me dizer em quatro anos e não antes.",
-                    "Quem copiou a contagem é o resultado, mais do que o inverno. Um registro que só uma pessoa mantém está a um funeral de se perder."
+                    "Foi só um inverno tranquilo, não vitória definitiva. Onze anos nisso me ensinaram a não comemorar antes da hora.",
+                    "Pode ter sido só um frio leve e comida farta esse ano. Daqui a quatro invernos o livro me diz se segurou.",
+                    "Pra falar a verdade, ver alguém copiar aqueles números valeu mais que o inverno calmo. Livro na mão de um só morre no enterro dele."
                   ]
                 }
               }
@@ -869,17 +875,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Anything else weighing on you?",
-      "pt": "Mais alguma coisa pesando?"
+      "en": "Anything else on your mind?",
+      "pt": "Mais alguma coisa aí?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of a long vigil?",
-        "pt": "Qual é a parte mais difícil de uma vigília longa?"
+        "en": "What wears you down in long vigils?",
+        "pt": "O que mais cansa nessas vigílias?"
       },
       "requires_any": [
         "hardest",
-        "vigil"
+        "vigil",
+        "vigils"
       ],
       "phrases": [
         "what is the hardest part of a long vigil",
@@ -887,8 +894,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the chapel.",
-      "pt": "Vou deixar você com a capela."
+      "en": "I'll leave you to the chapel work.",
+      "pt": "Vou deixar você com as coisas da capela."
     }
   }
 }

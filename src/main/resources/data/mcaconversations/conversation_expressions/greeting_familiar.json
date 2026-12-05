@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:greeting_familiar",
+  "enabled": true,
+  "comment": "A restrained wave for somebody the villager knows; reserved personalities keep to a nod.",
+  "trigger": "greeting_delivered",
+  "when": {
+    "band": [
+      "friend",
+      "confidant",
+      "partner",
+      "family"
+    ],
+    "personality_not": [
+      "introverted",
+      "anxious",
+      "gloomy"
+    ]
+  },
+  "priority": 60,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:greet_wave",
+      "weight": 1
+    }
+  ]
+}

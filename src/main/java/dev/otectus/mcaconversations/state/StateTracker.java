@@ -2,6 +2,7 @@ package dev.otectus.mcaconversations.state;
 
 import dev.otectus.mcaconversations.McaConversationsConfig;
 import dev.otectus.mcaconversations.compat.McaCompat;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -47,7 +48,8 @@ public final class StateTracker {
      * non-null {@code player} (they are keyed to that player); ambient states ignore {@code player}.
      */
     public static void apply(Entity villager, @Nullable ServerPlayer player, ConversationState state, long ticks) {
-        if (!McaConversationsConfig.COMMON.enableStates.get() || villager == null || state == null || ticks <= 0) {
+        if (!McaConversationsConfig.COMMON.enableStates.get() || villager == null
+                || MobCompatPersons.isHostilePerson(villager) || state == null || ticks <= 0) {
             return;
         }
         String id = state.memoryId();
@@ -69,7 +71,7 @@ public final class StateTracker {
             return;
         }
         for (Entity resident : McaCompat.loadedVillageResidents(level, villageId)) {
-            if (McaCompat.isMcaVillager(resident)) {
+            if (McaCompat.isMcaVillager(resident) && !MobCompatPersons.isHostilePerson(resident)) {
                 McaCompat.remember(resident, state.memoryId(), ticks);
             }
         }

@@ -168,7 +168,8 @@ public final class ConversationMovementController {
         return decide(new Situation(usable, playerUsable, hurt,
                 panicking, ownsMovement, McaConversationsConfig.holdVillagerDuringInteraction(),
                 McaConversationsConfig.interruptOnImmediateDanger(),
-                townstead.collapsed() || townstead.reactionLocked(), chat && townstead.working()));
+                townstead.collapsed() || townstead.reactionLocked(),
+                chat && townstead.working() || TownsteadChatPolicy.lookOnly(townstead)));
     }
 
     /**

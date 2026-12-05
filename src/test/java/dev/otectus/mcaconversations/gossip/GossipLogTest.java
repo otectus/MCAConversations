@@ -107,4 +107,20 @@ class GossipLogTest {
         assertEquals(0, log.size());
     }
 
+    @Test
+    void removeTypeForSubjectRemovesOnlyMatchingTypeAndSubject() {
+        GossipLog log = new GossipLog();
+        GossipEvent deathA = event(UUID.randomUUID(), GossipEventType.DEATH, 1, 100, A, null);
+        GossipEvent marriageAB = event(UUID.randomUUID(), GossipEventType.MARRIAGE, 1, 150, A, B);
+        GossipEvent deathB = event(UUID.randomUUID(), GossipEventType.DEATH, 1, 200, B, null);
+        log.add(deathA, 32);
+        log.add(marriageAB, 32);
+        log.add(deathB, 32);
+
+        assertEquals(1, log.removeTypeForSubject(A, GossipEventType.DEATH));
+        assertFalse(log.events().contains(deathA));
+        assertTrue(log.events().contains(marriageAB));
+        assertTrue(log.events().contains(deathB));
+    }
+
 }

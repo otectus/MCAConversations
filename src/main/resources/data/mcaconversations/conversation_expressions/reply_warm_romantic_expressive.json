@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:reply_warm_romantic_expressive",
+  "enabled": true,
+  "trigger": "dialogue_delivered",
+  "when": {
+    "semantic": "warm",
+    "submission_succeeded": true,
+    "utterance_kind": "npc_line",
+    "romantic": true,
+    "intensity": "expressive",
+    "personality": [
+      "peppy",
+      "upbeat",
+      "playful",
+      "friendly",
+      "extroverted",
+      "flirty",
+      "confident"
+    ]
+  },
+  "priority": 65,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:romantic_warm_expressive",
+      "weight": 2
+    },
+    {
+      "profile": "mcaconversations:romantic_warm",
+      "weight": 1
+    }
+  ]
+}

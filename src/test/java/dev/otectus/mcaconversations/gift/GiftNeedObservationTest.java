@@ -56,5 +56,31 @@ class GiftNeedObservationTest {
     void absentQueuesNothing() {
         GiftNeedObservation.onAccepted(null, null);
         assertFalse(GiftNeedObservation.pending(UUID.randomUUID(), UUID.randomUUID()));
+        assertEquals(0, GiftNeedObservation.awaiting(UUID.randomUUID()));
+    }
+
+    @Test
+    @DisplayName("an unreadable villager is never relieved by anything")
+    void unknownClaimsNothing() {
+        assertEquals(Set.of(), GiftNeedObservation.compare(dev.otectus.mcaconversations.compat.TownsteadNeedsView.EMPTY,
+                needs(90, 18, 0, false, false)));
+        assertEquals(Set.of(), GiftNeedObservation.compare(needs(20, 10, 5, false, false),
+                dev.otectus.mcaconversations.compat.TownsteadNeedsView.EMPTY));
+    }
+
+    @Test
+    @DisplayName("a refuel's own before and after readings decide what it relieved; energy is energy")
+    void refuelRelief() {
+        var signal = new dev.otectus.mcaconversations.compat.TownsteadSignal(
+                dev.otectus.mcaconversations.compat.TownsteadSignal.Kind.REFUELED, UUID.randomUUID(), null,
+                "minecraft:overworld", -1, -1L, 0L, java.util.Map.of("item", "minecraft:bread",
+                "hunger_before", "20", "hunger_after", "45", "thirst_before", "10", "thirst_after", "10",
+                "energy_before", "6", "energy_after", "8"));
+        assertEquals(Set.of(Relief.HUNGER, Relief.RECOVERY), GiftNeedObservation.refuelRelief(signal));
+        var nothing = new dev.otectus.mcaconversations.compat.TownsteadSignal(
+                dev.otectus.mcaconversations.compat.TownsteadSignal.Kind.REFUELED, UUID.randomUUID(), null,
+                "minecraft:overworld", -1, -1L, 0L, java.util.Map.of("item", "minecraft:bread",
+                "hunger_before", "45", "hunger_after", "45"));
+        assertEquals(Set.of(), GiftNeedObservation.refuelRelief(nothing));
     }
 }

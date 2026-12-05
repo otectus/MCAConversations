@@ -85,6 +85,13 @@ public final class ConversationDanger {
         // goes with it. This is the villager itself becoming unavailable, which is the one case
         // release-by-villager is for.
         VillagerAttention.release(villagerId);
+        // 1.8.3: a conversational gesture stops at once, with no easing, and nothing queued resumes.
+        try {
+            dev.otectus.mcaconversations.expression.ExpressionDirector.interrupt(villagerId,
+                    dev.otectus.mcaconversations.expression.ExpressionBackend.StopReason.DANGER);
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("expression interrupt failed for {}", villagerId, t);
+        }
         DangerLockout.lock(villagerId, gameTime, McaConversationsConfig.attackReopenDelayTicks());
         if (owned) {
             applyBehavior(villager);

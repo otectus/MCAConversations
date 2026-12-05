@@ -100,6 +100,7 @@ class MixinTargetProbeTest {
         // between 7.6.20 and everything after it; followPlayer is the one name stable across the
         // whole fleet, so a rename here has to fail the build rather than stop holding villagers.
         INJECTION_POINTS.put("InteractTaskMovementMixin", List.of("followPlayer"));
+        INJECTION_POINTS.put("InteractTaskMovementTimedMixin", List.of("followPlayer"));
         // MCA's tokenless close. Present as receive(ServerPlayer) on 7.6.20, 7.7.0-beta.2 and
         // 7.7.1-alpha.2; the guard is a silent no-op if it is ever renamed, which is exactly what
         // this entry exists to turn into a build failure.
@@ -163,10 +164,33 @@ class MixinTargetProbeTest {
                         + " — require = 0 means this would fail silently in game");
             }
         }
+        if (mixin.equals("InteractTaskMovementMixin") || mixin.equals("InteractTaskMovementTimedMixin")) {
+            checkFollowPlayerShape(jar, target, problems);
+        }
         if (mixin.equals("InteractScreenChoiceMixin")) {
             checkQuestionCapture(jar, target, problems);
         }
         checkShadows(jar, mixin, compiled.binaryName(), target, problems);
+    }
+
+    /**
+     * Mixin rejects a handler whose parameters do not match its target, whatever {@code require} says, so
+     * a reshaped {@code followPlayer} is a startup crash, not a silent no-op (MCA 7.8.0-beta.1 added a
+     * {@code long}). The config plugin reads the shape from the jar and applies the matching movement
+     * mixin; this asserts every probed MCA has a shape one of them handles.
+     */
+    private static void checkFollowPlayerShape(Path jar, Class<?> target, List<String> problems) {
+        String entryName = target.getName().replace('.', '/') + ".class";
+        try (JarFile opened = new JarFile(jar.toFile())) {
+            java.util.jar.JarEntry entry = opened.getJarEntry(entryName);
+            byte[] bytes = entry == null ? null : opened.getInputStream(entry).readAllBytes();
+            if (dev.otectus.mcaconversations.compat.MixinTargetPlugin.followShape(bytes) == null) {
+                problems.add(jar.getFileName() + ": " + target.getName() + ".followPlayer has a shape neither "
+                        + "InteractTaskMovementMixin nor InteractTaskMovementTimedMixin handles; add a mixin for it");
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     /** The new speaker hierarchy depends on one exact vanilla call inside MCA's soft-failing hook. */

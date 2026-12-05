@@ -166,6 +166,138 @@
         "opening_beat": "community.how_far_we_came.open"
       }
     },
+    "topic.community.our_ways": {
+      "purpose": "topic:community",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "townstead.culture",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "townstead"
+        ]
+      },
+      "selection": {
+        "base_priority": 36,
+        "cooldown_days": 3,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.community.our_ways.respond",
+        "opening_beat": "community.our_ways.open"
+      }
+    },
+    "topic.community.things_heard": {
+      "purpose": "topic:community",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "townstead.heard",
+            "any_of": [
+              "some",
+              "many"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "townstead"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.community.things_heard.respond",
+        "opening_beat": "community.things_heard.open"
+      }
+    },
+    "topic.community.those_who_lead_doubted": {
+      "purpose": "topic:community",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "townstead.legitimacy",
+            "any_of": [
+              "resented",
+              "uneasy"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "townstead"
+        ]
+      },
+      "selection": {
+        "base_priority": 35,
+        "cooldown_days": 3,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.community.those_who_lead_doubted.respond",
+        "opening_beat": "community.those_who_lead_doubted.open"
+      }
+    },
+    "topic.community.those_who_lead_trusted": {
+      "purpose": "topic:community",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "townstead.legitimacy",
+            "any_of": [
+              "accepted",
+              "beloved"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "townstead"
+        ]
+      },
+      "selection": {
+        "base_priority": 35,
+        "cooldown_days": 3,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.community.those_who_lead_trusted.respond",
+        "opening_beat": "community.those_who_lead_trusted.open"
+      }
+    },
     "topic.community.what_they_call_us": {
       "purpose": "topic:community",
       "shape": "observe",
@@ -1092,6 +1224,39 @@
         "opening_beat": "crown.you_wear_it.open"
       }
     },
+    "topic.daily_rhythm.among_friends": {
+      "purpose": "topic:daily_rhythm",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "townstead.hangout",
+            "any_of": [
+              "present"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "townstead"
+        ]
+      },
+      "selection": {
+        "base_priority": 41,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.daily_rhythm.among_friends.respond",
+        "opening_beat": "daily_rhythm.among_friends.open"
+      }
+    },
     "topic.daily_rhythm.off_duty": {
       "purpose": "topic:daily_rhythm",
       "shape": "observe",
@@ -1155,6 +1320,39 @@
       "route": {
         "question": "conversations.scene.daily_rhythm.on_shift.respond",
         "opening_beat": "daily_rhythm.on_shift.open"
+      }
+    },
+    "topic.daily_rhythm.on_the_way_out": {
+      "purpose": "topic:daily_rhythm",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "townstead.hangout",
+            "any_of": [
+              "traveling"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "townstead"
+        ]
+      },
+      "selection": {
+        "base_priority": 41,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.daily_rhythm.on_the_way_out.respond",
+        "opening_beat": "daily_rhythm.on_the_way_out.open"
       }
     },
     "topic.day.a_long_shift": {
@@ -2554,6 +2752,39 @@
         "opening_beat": "life.the_chapter_im_in.open"
       }
     },
+    "topic.mastery.orders_on_hold": {
+      "purpose": "topic:mastery",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "townstead.work",
+            "any_of": [
+              "paused"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "townstead"
+        ]
+      },
+      "selection": {
+        "base_priority": 36,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.mastery.orders_on_hold.respond",
+        "opening_beat": "mastery.orders_on_hold.open"
+      }
+    },
     "topic.mastery.recognised": {
       "purpose": "topic:mastery",
       "shape": "observe",
@@ -2614,6 +2845,138 @@
       "route": {
         "question": "conversations.scene.mastery.still_learning.respond",
         "opening_beat": "mastery.still_learning.open"
+      }
+    },
+    "topic.mastery.top_of_the_trade": {
+      "purpose": "topic:mastery",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "townstead.training",
+            "any_of": [
+              "mastered"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "townstead"
+        ]
+      },
+      "selection": {
+        "base_priority": 36,
+        "cooldown_days": 3,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.mastery.top_of_the_trade.respond",
+        "opening_beat": "mastery.top_of_the_trade.open"
+      }
+    },
+    "topic.mastery.training_going": {
+      "purpose": "topic:mastery",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "townstead.training",
+            "any_of": [
+              "training"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "townstead"
+        ]
+      },
+      "selection": {
+        "base_priority": 38,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.mastery.training_going.respond",
+        "opening_beat": "mastery.training_going.open"
+      }
+    },
+    "topic.mastery.whats_on_the_board": {
+      "purpose": "topic:mastery",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "townstead.work",
+            "any_of": [
+              "active"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "townstead"
+        ]
+      },
+      "selection": {
+        "base_priority": 37,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.mastery.whats_on_the_board.respond",
+        "opening_beat": "mastery.whats_on_the_board.open"
+      }
+    },
+    "topic.mastery.work_without_ranks": {
+      "purpose": "topic:mastery",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "townstead.training",
+            "any_of": [
+              "untracked"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "townstead"
+        ]
+      },
+      "selection": {
+        "base_priority": 36,
+        "cooldown_days": 3,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.mastery.work_without_ranks.respond",
+        "opening_beat": "mastery.work_without_ranks.open"
       }
     },
     "topic.memories.the_house_as_it_was": {
@@ -3781,6 +4144,126 @@
       "route": {
         "question": "conversations.scene.realm.we_are_at_war.respond",
         "opening_beat": "realm.we_are_at_war.open"
+      }
+    },
+    "topic.realm_court.audience_ready": {
+      "purpose": "topic:realm_court",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "realm.can_audience",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcakingdoms"
+        ]
+      },
+      "selection": {
+        "base_priority": 40,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.realm_court.audience_ready.respond",
+        "opening_beat": "realm_court.audience_ready.open"
+      }
+    },
+    "topic.realm_court.favour_ready": {
+      "purpose": "topic:realm_court",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "realm.can_favour",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcakingdoms"
+        ]
+      },
+      "selection": {
+        "base_priority": 40,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.realm_court.favour_ready.respond",
+        "opening_beat": "realm_court.favour_ready.open"
+      }
+    },
+    "topic.realm_court.petition_ready": {
+      "purpose": "topic:realm_court",
+      "shape": "problem_solve",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "realm.can_petition",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcakingdoms"
+        ]
+      },
+      "selection": {
+        "base_priority": 40,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.realm_court.petition_ready.respond",
+        "opening_beat": "realm_court.petition_ready.open"
+      }
+    },
+    "topic.realm_court.work_ready": {
+      "purpose": "topic:realm_court",
+      "shape": "problem_solve",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "realm.can_work",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcakingdoms"
+        ]
+      },
+      "selection": {
+        "base_priority": 40,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.realm_court.work_ready.respond",
+        "opening_beat": "realm_court.work_ready.open"
       }
     },
     "topic.regrets.the_old_one": {
@@ -5306,6 +5789,74 @@
       "route": {
         "question": "conversations.scene.weather.working_in_the_wet.respond",
         "opening_beat": "weather.working_in_the_wet.open"
+      }
+    },
+    "topic.wellbeing.feeling_the_cold": {
+      "purpose": "topic:wellbeing",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "townstead.temperature",
+            "any_of": [
+              "freezing",
+              "cold"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "townstead"
+        ]
+      },
+      "selection": {
+        "base_priority": 42,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.wellbeing.feeling_the_cold.respond",
+        "opening_beat": "wellbeing.feeling_the_cold.open"
+      }
+    },
+    "topic.wellbeing.feeling_the_heat": {
+      "purpose": "topic:wellbeing",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "townstead.temperature",
+            "any_of": [
+              "hot",
+              "sweltering"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "townstead"
+        ]
+      },
+      "selection": {
+        "base_priority": 42,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.wellbeing.feeling_the_heat.respond",
+        "opening_beat": "wellbeing.feeling_the_heat.open"
       }
     },
     "topic.wellbeing.running_on_empty": {

@@ -74,13 +74,21 @@ public final class VillageCultureCatalog {
 
     /** Candidates for one family, in a stable order, filtered to what this install can offer. */
     public List<CultureToken> candidates(CultureFamily family, Predicate<String> modPresent) {
+        return candidates(family, modPresent, "");
+    }
+
+    /**
+     * As above for a village whose registered Townstead culture is {@code townsteadCulture} (empty
+     * when none is known): a token mapped to Townstead cultures is a candidate only in one of them.
+     */
+    public List<CultureToken> candidates(CultureFamily family, Predicate<String> modPresent, String townsteadCulture) {
         List<CultureToken> all = byFamily.getOrDefault(family, List.of());
         if (all.isEmpty()) {
             return List.of();
         }
         List<CultureToken> available = new ArrayList<>(all.size());
         for (CultureToken token : all) {
-            if (isAvailable(token, modPresent)) {
+            if (isAvailable(token, modPresent) && token.suitsTownsteadCulture(townsteadCulture)) {
                 available.add(token);
             }
         }

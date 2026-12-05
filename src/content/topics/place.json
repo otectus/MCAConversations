@@ -10,14 +10,14 @@
   "return_question": "conversations.cat.village",
   "leave_lines": {
     "en": [
-      "You will find your own corner soon enough.",
-      "It is a small place. There is not much of it left to show you.",
-      "Go and look at it sometime."
+      "Go walk the paths yourself, you'll figure the place out faster that way.",
+      "Small village, not much to miss. Have a look around.",
+      "You'll find your own favorite corner before long."
     ],
     "pt": [
-      "Você vai achar o seu canto logo.",
-      "É um lugar pequeno. Não sobrou muita coisa para te mostrar.",
-      "Vá dar uma olhada algum dia."
+      "Dá uma volta pelos caminhos, você pega o jeito do lugar rápido.",
+      "A vila é pequena, não tem muito o que errar. Vai dando uma olhada.",
+      "Daqui a pouco você encontra o seu próprio canto por aqui."
     ]
   },
   "ages": [
@@ -25,30 +25,30 @@
     "adult"
   ],
   "leave_label": {
-    "en": "I'll go and look.",
-    "pt": "Vou dar uma olhada."
+    "en": "I'll go look around.",
+    "pt": "Vou dar uma volta."
   },
   "followup": {
     "prompt": {
-      "en": "Shall I go on about the place?",
-      "pt": "Sigo falando do lugar?"
+      "en": "More about this place?",
+      "pt": "Mais sobre este lugar?"
     },
     "leave": {
-      "en": "Go and see it for yourself.",
-      "pt": "Vá ver com seus próprios olhos."
+      "en": "See it for yourself.",
+      "pt": "Veja por conta própria."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "A good place to pause can be worth as much as a useful building.",
-        "I'd like a village to leave room for people to stop and enjoy being there.",
-        "A village could use some space where being there is reason enough to stay."
+        "Every village needs one bench or patch of shade where nobody asks what you're doing.",
+        "I like having a spot to sit for five minutes without getting in someone's way.",
+        "Work buildings matter, sure, but a quiet corner keeps a place livable."
       ],
       "pt": [
-        "Um bom lugar para fazer uma pausa pode valer tanto quanto uma construção útil.",
-        "Quero que uma vila dê espaço para as pessoas pararem e gostarem de estar ali.",
-        "Uma vila pode ter espaço onde estar ali já seja motivo suficiente para ficar."
+        "Toda vila precisa de um banco ou uma sombra onde ninguém pergunte o que você está fazendo.",
+        "Gosto de ter um canto para sentar cinco minutos sem atrapalhar quem passa.",
+        "Construção útil importa, claro, mas um canto sossegado é o que deixa o lugar bom de viver."
       ]
     },
     "open": {
@@ -63,19 +63,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "A corner you're fond of.",
-        "pt": "Um canto de que você gosta."
+        "en": "A corner you like.",
+        "pt": "Um canto que você curte."
       },
       "lines": {
         "en": [
-          "A good place to pause can be worth as much as a useful building.",
-          "I'd like a village to leave room for people to stop and enjoy being there.",
-          "A village could use some space where being there is reason enough to stay."
+          "There's a quiet patch out by the edge where you can just sit and catch your breath.",
+          "If you need a minute away from the noise, the far side of the square stays pretty calm.",
+          "I keep coming back to one little corner here, mostly because nobody bothers you there."
         ],
         "pt": [
-          "Um bom lugar para fazer uma pausa pode valer tanto quanto uma construção útil.",
-          "Quero que uma vila dê espaço para as pessoas pararem e gostarem de estar ali.",
-          "Uma vila pode ter espaço onde estar ali já seja motivo suficiente para ficar."
+          "Tem um cantinho sossegado mais para a beira onde dá para sentar e tomar fôlego.",
+          "Se você precisar de um minuto longe do barulho, o lado de lá da praça fica bem calmo.",
+          "Sempre volto para um canto aqui, mais porque ninguém fica me chamando."
         ]
       },
       "replies": [
@@ -88,8 +88,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What makes a good place to pause?",
-            "pt": "O que faz um lugar ser bom para uma pausa?"
+            "en": "Where is it? What makes it nice?",
+            "pt": "Onde fica? O que tem de bom lá?"
           },
           "phrases": [
             "what makes a good place to pause"
@@ -109,14 +109,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Somewhere safe, with a little space and something worth looking at.",
-                "A place where stopping doesn't put you in everyone's way.",
-                "Somewhere you can stop safely without blocking everyone else's day."
+                "Out past the main path. You get a bit of shade and you aren't blocking carts or foot traffic.",
+                "Just off the busy stretch. Nothing fancy, just flat ground and enough room to sit.",
+                "Near the trees on the quiet side. You can watch the road without standing right in it."
               ],
               "pt": [
-                "Um lugar seguro, com um pouco de espaço e algo que valha olhar.",
-                "Um lugar onde parar não atrapalhe todo mundo.",
-                "Um lugar onde dê para parar com segurança sem bloquear o dia dos outros."
+                "Passando o caminho principal. Tem um pouco de sombra e você não atrapalha carroça nem ninguém.",
+                "Logo saindo da parte mais cheia. Nada demais, só chão firme e espaço para sentar.",
+                "Perto das árvores do lado calmo. Dá para ver a estrada sem ficar parado no meio."
               ]
             },
             "epistemic": "inferred",
@@ -132,8 +132,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Every village could use a place like that.",
-            "pt": "Toda vila poderia ter um lugar assim."
+            "en": "I'll check it out sometime.",
+            "pt": "Vou passar lá qualquer hora."
           },
           "phrases": [
             "every village could use a place like that"
@@ -142,7 +142,8 @@
             "every",
             "village",
             "use",
-            "like"
+            "like",
+            "sometime"
           ],
           "disposition": {
             "warmth": 2
@@ -154,14 +155,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I think so. A bit of space where nobody needs to hurry you along.",
-                "Yes. Somewhere to stay a moment without having a job to do.",
-                "Yes. People need space for a pause as well as a path through."
+                "Do that. Good spot to eat bread or just watch the clouds move.",
+                "You should. Nobody's going to rush you off from there.",
+                "Yeah, take five minutes there when your legs get tired."
               ],
               "pt": [
-                "Também acho. Um pouco de espaço onde ninguém precise apressar você.",
-                "Sim. Um lugar para ficar um pouco sem ter uma tarefa.",
-                "Sim. As pessoas precisam de espaço para uma pausa, além de um caminho para passar."
+                "Vai sim. Lugar bom para comer um pão ou só olhar o tempo passar.",
+                "Vale a pena. Ninguém vai ficar te apressando por lá.",
+                "Pois é, tira uns cinco minutos lá quando as pernas pesarem."
               ]
             },
             "epistemic": "inferred",
@@ -177,8 +178,8 @@
           "tone": "blunt",
           "outcome": "rebuffed",
           "label": {
-            "en": "Empty ground is wasted ground.",
-            "pt": "Terreno vazio é terreno desperdiçado."
+            "en": "Just looks like empty dirt to me.",
+            "pt": "Para mim é só terra vazia."
           },
           "phrases": [
             "empty ground is wasted ground"
@@ -205,14 +206,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I disagree. People need room as well as buildings.",
-                "That's one way to see it. I'd rather leave some room.",
-                "I'd rather leave room for people as well as plans. We disagree."
+                "Fair enough. If you only care about barns and walls, you won't see much there.",
+                "Not everything has to grow crops or store wood to earn its space.",
+                "Suit yourself. I'd go crazy if every square foot had a job."
               ],
               "pt": [
-                "Discordo. As pessoas precisam de espaço, além de construções.",
-                "É um jeito de ver. Eu prefiro deixar algum espaço.",
-                "Prefiro dar espaço às pessoas, além dos planos. Discordamos."
+                "Tudo bem. Se você só liga para celeiro e muro, não vai ver graça mesmo.",
+                "Nem tudo precisa dar colheita ou guardar lenha para valer o espaço.",
+                "Cada um com o seu jeito. Eu ficaria doido se todo palmo de chão tivesse função."
               ]
             },
             "epistemic": "inferred",
@@ -235,19 +236,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "And one you keep away from.",
-        "pt": "E um do qual você se afasta."
+        "en": "A spot you avoid.",
+        "pt": "Um lugar que você evita."
       },
       "lines": {
         "en": [
-          "There is also a bit of this village I have walked around rather than through for about four years.",
-          "One doorway here I have not passed since a particular afternoon, and I take the long way without thinking about it.",
-          "I avoid one spot, and the avoiding has become so ordinary that I only notice when a stranger walks straight over it."
+          "Funny thing is, there's a stretch of lane I've walked around for four years now.",
+          "There's one doorway I still cross the street to avoid. Old habit from one bad afternoon.",
+          "I steer clear of one corner without even thinking. Only notice when someone new walks straight across it."
         ],
         "pt": [
-          "Também existe um trecho desta vila pelo qual eu passo por fora em vez de atravessar há uns quatro anos.",
-          "Uma porta daqui pela qual eu não passo desde uma tarde específica, e eu faço a volta sem pensar.",
-          "Evito um ponto, e evitar virou tão comum que eu só noto quando um estranho passa reto por cima."
+          "O engraçado é que tem um trecho da rua que eu contorno faz uns quatro anos.",
+          "Tem uma porta que eu ainda atravesso a rua para evitar. Costume velho de uma tarde ruim.",
+          "Desvio de um canto aqui quase no automático. Só percebo quando alguém de fora passa reto por cima."
         ]
       },
       "replies": [
@@ -260,8 +261,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "How would you keep that space welcoming?",
-            "pt": "Como você manteria esse espaço agradável?"
+            "en": "What happened there, if you don't mind?",
+            "pt": "O que aconteceu lá, se não se importar?"
           },
           "phrases": [
             "how would you keep that space welcoming"
@@ -269,7 +270,8 @@
           "requires_any": [
             "keep",
             "space",
-            "welcoming"
+            "welcoming",
+            "happened"
           ],
           "disposition": {
             "familiarity": 3,
@@ -289,14 +291,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Keep it safe and easy to reach. Let people use it without needing a reason.",
-                "Leave room for different ways to enjoy it. Sitting quietly should count too.",
-                "Make it easy to reach, safe to use, and comfortable to linger in."
+                "Old argument that went sour fast. Nothing dramatic, just words nobody took back.",
+                "Someone packed up and left from that doorstep. Never felt right walking past it after.",
+                "Bad news hit me right by that wall years ago. Funny how a patch of gravel holds onto it."
               ],
               "pt": [
-                "Mantendo a segurança e o acesso fácil. Deixando as pessoas usarem sem precisar de um motivo.",
-                "Dando espaço para aproveitar de jeitos diferentes. Ficar em silêncio também deve valer.",
-                "Deixaria o acesso fácil, o uso seguro e a permanência confortável."
+                "Briga antiga que desandou rápido. Nada grandioso, só umas palavras que ninguém engoliu de volta.",
+                "Alguém juntou as coisas e foi embora daquela porta. Nunca mais me senti bem passando na frente.",
+                "Recebi uma notícia ruim bem perto daquele muro anos atrás. Engraçado como o chão guarda essas coisas."
               ]
             },
             "epistemic": "inferred",
@@ -312,8 +314,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "People should be allowed a slower route.",
-            "pt": "As pessoas deveriam poder ir por um caminho mais tranquilo."
+            "en": "Nothing wrong with taking the long way.",
+            "pt": "Não tem problema nenhum dar a volta."
           },
           "phrases": [
             "people should be allowed a slower route"
@@ -322,7 +324,8 @@
             "should",
             "allowed",
             "slower",
-            "route"
+            "route",
+            "way"
           ],
           "disposition": {
             "warmth": 3
@@ -335,14 +338,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "I think so. The quickest way isn't always the best way to spend a day.",
-                "Yes. A village is somewhere to live, as well as somewhere to get through.",
-                "Agreed. A place can be useful by giving people a little peace."
+                "Thanks. Saves my head some noise, even if it adds twenty steps.",
+                "Glad you get it. Plenty of other paths through this village anyway.",
+                "Yeah, a longer walk is cheap if it keeps your mood steady."
               ],
               "pt": [
-                "Também acho. O caminho mais rápido nem sempre é o melhor jeito de passar o dia.",
-                "Sim. Uma vila é lugar para viver, além de lugar para atravessar.",
-                "Concordo. Um lugar pode ser útil dando um pouco de paz."
+                "Valeu. Poupa a cabeça de barulho, mesmo dando uns vinte passos a mais.",
+                "Bom que você entende. Caminho é o que não falta nessa vila.",
+                "Pois é, andar um pouco mais sai barato se deixar a cabeça em paz."
               ]
             },
             "epistemic": "inferred",
@@ -358,8 +361,8 @@
           "tone": "blunt",
           "outcome": "rebuffed",
           "label": {
-            "en": "People can rest when the work is finished.",
-            "pt": "As pessoas podem descansar quando o trabalho acabar."
+            "en": "That's a silly thing to hold onto.",
+            "pt": "Que bobagem ficar guardando isso."
           },
           "phrases": [
             "people can rest when the work is finished"
@@ -368,7 +371,8 @@
             "rest",
             "when",
             "work",
-            "finished"
+            "finished",
+            "thats"
           ],
           "disposition": {
             "warmth": -2,
@@ -387,14 +391,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "There's always more work. I'd make room for rest before it becomes an emergency.",
-                "That could be a very long wait. We'll have to disagree.",
-                "I wouldn't make rest wait for every task to be finished."
+                "Maybe it is. My feet still turn the corner before I ask them to.",
+                "Easy to say when it wasn't your afternoon. I'll keep my route.",
+                "Call it silly if you want. Doesn't cost you any shoe leather."
               ],
               "pt": [
-                "Sempre tem mais trabalho. Eu daria espaço ao descanso antes que vire uma emergência.",
-                "Pode ser uma espera bem longa. Vamos ter que discordar.",
-                "Eu não faria o descanso esperar até terminar cada tarefa."
+                "Talvez seja. Meus pés ainda dobram a esquina antes de eu mandar.",
+                "Fácil falar quando a tarde não foi sua. Vou continuar fazendo meu caminho.",
+                "Chama de bobagem se quiser. Não está gastando a sola do seu sapato."
               ]
             },
             "epistemic": "inferred",
@@ -439,19 +443,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "The village at this hour.",
-        "pt": "A vila a esta hora."
+        "en": "The village at dusk.",
+        "pt": "A vila ao entardecer."
       },
       "lines": {
         "en": [
-          "Dusk gives a place a different look. I like pausing for it.",
-          "This is a good hour to look around. Familiar places can surprise you in this light.",
-          "I like the way dusk changes the view. Worth a moment, I think."
+          "Everything looks softer when the sun drops. Even the crooked fences look alright.",
+          "Best hour to take a slow look around. Shadows hide half the mud.",
+          "Catching the village at dusk beats seeing it at noon. Less noise, better light."
         ],
         "pt": [
-          "O entardecer muda a aparência de um lugar. Gosto de parar um pouco para olhar.",
-          "É uma boa hora para olhar em volta. Até os lugares conhecidos podem surpreender com esta luz.",
-          "Gosto de como o entardecer muda a vista. Acho que vale um momento."
+          "Tudo fica mais calmo quando o sol baixa. Até as cercas tortas parecem arrumadas.",
+          "Melhor hora para olhar em volta sem pressa. A sombra esconde metade da lama.",
+          "Ver a vila no fim da tarde é bem melhor do que ao meio-dia. Menos barulho, luz mais bonita."
         ]
       },
       "replies": [
@@ -464,8 +468,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How would you choose a good view?",
-            "pt": "Como você escolheria uma vista boa?"
+            "en": "Where's the best spot to watch?",
+            "pt": "Onde é o melhor ponto para ver?"
           },
           "phrases": [
             "how would you choose a good view"
@@ -473,7 +477,8 @@
           "requires_any": [
             "choose",
             "good",
-            "view"
+            "view",
+            "wheres"
           ],
           "disposition": {
             "familiarity": 2
@@ -485,14 +490,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Somewhere safe with a clear view of the sky. I wouldn't send you chasing a wall I haven't checked.",
-                "I'd look around from where we are first. A fine view needn't be far away.",
-                "I'd choose somewhere safe and see what the view offers."
+                "Up on a clear rise where no roofs block the sky. Just watch your footing.",
+                "Honestly, right around here works fine. You don't need to climb a hill for it.",
+                "Anywhere open facing west. Keep clear of the pens so the livestock don't crowd you."
               ],
               "pt": [
-                "Um lugar seguro, de onde dê para ver o céu. Não vou mandar você procurar um muro sem saber se existe.",
-                "Eu começaria olhando daqui. Uma vista boa não precisa estar longe.",
-                "Eu escolheria um lugar seguro e veria o que a vista oferece."
+                "Num ponto mais alto e aberto, onde nenhum telhado tampe o céu. Só olha onde pisa.",
+                "Sinceramente, daqui mesmo já dá para ver bem. Não precisa subir morro nenhum.",
+                "Qualquer trecho aberto olhando para o oeste. Só fica longe dos cercados para os bichos não esbarrarem."
               ]
             },
             "epistemic": "inferred",
@@ -508,8 +513,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "It's worth stopping for.",
-            "pt": "Vale a pena parar para ver."
+            "en": "Yeah, it's worth stopping a minute.",
+            "pt": "É, vale parar um minuto mesmo."
           },
           "phrases": [
             "it is worth stopping for",
@@ -535,14 +540,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I think so. No need to make an outing into a chore.",
-                "Then pause a moment. The next thing can wait a little.",
-                "Yes. Looking around can be a perfectly good use of a moment."
+                "Right? Chores can wait five minutes while the sky changes.",
+                "Glad you stopped. Too many folks walk straight indoors with their heads down.",
+                "Takes almost nothing out of your day, and it beats staring at a ledger."
               ],
               "pt": [
-                "Também acho. Não precisa transformar um passeio em tarefa.",
-                "Então pare um pouco. A próxima coisa pode esperar um pouquinho.",
-                "Sim. Olhar em volta pode ser um bom uso de um momento."
+                "Né? O serviço pode esperar cinco minutos enquanto o céu muda de cor.",
+                "Ainda bem que parou. Muita gente entra direto em casa de cabeça baixa.",
+                "Não custa nada no dia, e é bem melhor do que ficar olhando para conta."
               ]
             },
             "epistemic": "inferred",
@@ -581,19 +586,19 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "The place, this season.",
-        "pt": "O lugar, nesta estação."
+        "en": "This place across seasons.",
+        "pt": "Este lugar nas estações."
       },
       "lines": {
         "en": [
-          "Spring and summer are inviting seasons. I wonder how visitors would like the other half of the year.",
-          "A place is more than its pleasant season. I'd want to know what ordinary days are like too.",
-          "The pleasant seasons are part of a place, but they aren't the whole of it."
+          "Everyone loves this place in warm weather. Wait till the wind turns and the mud freezes.",
+          "Nice days make any village look easy. You only really know a spot after a rough month.",
+          "Visitors see the bright afternoons and think life here is effortless. Half the year tells another story."
         ],
         "pt": [
-          "Primavera e verão são convidativos. Fico pensando se os visitantes gostariam da outra metade do ano.",
-          "Um lugar é mais que sua estação agradável. Eu também gostaria de conhecer os dias comuns.",
-          "As estações agradáveis são parte de um lugar, mas não são tudo."
+          "Todo mundo gosta daqui no tempo quente. Quero ver quando o vento vira e a lama endurece.",
+          "Dia bonito faz qualquer vila parecer fácil. Você só conhece o lugar depois de um mês ruim.",
+          "Quem visita vê as tardes claras e acha que a vida aqui é moleza. A outra metade do ano é bem diferente."
         ]
       },
       "replies": [
@@ -606,8 +611,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Which season shows it truly?",
-            "pt": "Que estação mostra a verdade?"
+            "en": "Which season shows what it's really like?",
+            "pt": "Qual estação mostra como o lugar é de verdade?"
           },
           "phrases": [
             "which season shows it truly",
@@ -627,14 +632,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "No single season, I think. You need more than one kind of day to get to know a place.",
-                "Perhaps the season you wouldn't choose to visit. You might see a different side then.",
-                "I'd want to see it across the year, rather than pick one season as the truth."
+                "None of them on its own. You need both the easy weeks and the miserable ones.",
+                "Probably late autumn, when the harvest is done and everyone's tired. That's when habits show.",
+                "Hard to pick just one. A place is the whole stretch, mud and sunshine together."
               ],
               "pt": [
-                "Nenhuma estação sozinha, eu acho. É preciso mais de um tipo de dia para conhecer um lugar.",
-                "Talvez a estação em que você não escolheria visitar. Pode mostrar um lado diferente.",
-                "Quero conhecer ao longo do ano, em vez de escolher uma estação como a verdade."
+                "Nenhuma sozinha. Precisa das semanas fáceis e das semanas pesadas também.",
+                "Talvez o fim do outono, quando a colheita acaba e todo mundo está cansado. Aí aparece o jeito de cada um.",
+                "Difícil escolher uma só. O lugar é o ano inteiro, lama e sol juntos."
               ]
             },
             "epistemic": "inferred",
@@ -650,8 +655,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I'd like to see the other seasons too.",
-            "pt": "Quero conhecer as outras estações também."
+            "en": "I'd like to stick around and see.",
+            "pt": "Quero ficar por aqui para ver."
           },
           "phrases": [
             "id like to see the other seasons too"
@@ -680,14 +685,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "That sounds worth doing. You can make your own mind up when you see them.",
-                "I hope you get the chance. No need to promise your whole year to a conversation.",
-                "That sounds interesting. You'll have your own comparison to make."
+                "Good. Stick through a wet week and then tell me what you think.",
+                "You're welcome to. No rush, take your time and make up your own mind.",
+                "Hope you do. Wait till the first frost, then compare notes with me."
               ],
               "pt": [
-                "Parece valer a pena. Você pode tirar suas próprias conclusões quando vir.",
-                "Espero que tenha a chance. Não precisa prometer seu ano inteiro numa conversa.",
-                "Parece interessante. Você terá sua própria comparação para fazer."
+                "Ótimo. Aguenta uma semana de chuva e depois me diz o que achou.",
+                "Fique à vontade. Sem pressa, vai vendo com calma e tira suas conclusões.",
+                "Tomara que fique. Espera a primeira geada e depois a gente compara."
               ]
             },
             "epistemic": "inferred",

@@ -276,4 +276,26 @@ class GroupConversationTest {
         assertTrue(GroupDirector.isWorkingTrade("minecraft:farmer"));
     }
 
+    @Test
+    @DisplayName("a conversation session retains one group session and speaker cap across consecutive beats")
+    void conversationSessionRetainsGroupSessionAcrossBeats() {
+        UUID playerId = UUID.fromString("00000000-0000-0000-0000-00000000d001");
+        var session = dev.otectus.mcaconversations.conversation.ConversationSessions.get(playerId, 100L);
+        try {
+            GroupConversationSession first = session.groupSession(LEAD, BEAT);
+            assertTrue(first.offer(interjection(GroupShape.CORROBORATE, SECOND, BEAT, KnowledgeSource.WITNESSED)));
+
+            String secondBeat = "work.librarian.damaged_volume.followup";
+            GroupConversationSession reused = session.groupSession(LEAD, secondBeat);
+            assertEquals(first, reused);
+            assertFalse(reused.offer(interjection(GroupShape.COWORKER_DETAIL, SECOND, secondBeat, KnowledgeSource.COWORKER)),
+                    "bystander who spoke on an earlier beat cannot speak again in the same exchange");
+            assertTrue(reused.offer(interjection(GroupShape.COWORKER_DETAIL, THIRD, secondBeat, KnowledgeSource.COWORKER)));
+            assertTrue(reused.isFull(), "speaker cap covers the whole multi-beat exchange");
+        } finally {
+            dev.otectus.mcaconversations.conversation.ConversationSessions.close(
+                    playerId, dev.otectus.mcaconversations.conversation.CloseReason.DISCONNECTED);
+        }
+    }
+
 }

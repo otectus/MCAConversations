@@ -1,0 +1,71 @@
+{
+  "profile": "romantic_warm",
+  "name": "Romantic (warm)",
+  "description": "A gentle tilt of the head and a welcoming hand; an existing romance only.",
+  "intensity": "restrained",
+  "romantic": true,
+  "target_seconds": [
+    1.4,
+    2.0
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 4,
+      "head": [
+        2,
+        0,
+        5
+      ],
+      "right_arm": [
+        -30,
+        -4,
+        12
+      ]
+    },
+    {
+      "t": 12,
+      "head": [
+        4,
+        0,
+        10
+      ],
+      "right_arm": [
+        -45,
+        -6,
+        18
+      ]
+    },
+    {
+      "t": 24,
+      "head": [
+        4,
+        0,
+        10
+      ],
+      "right_arm": [
+        -45,
+        -6,
+        18
+      ]
+    },
+    {
+      "t": 30,
+      "head": [
+        2,
+        0,
+        5
+      ],
+      "right_arm": [
+        -30,
+        -4,
+        12
+      ]
+    }
+  ],
+  "references": [],
+  "fallback": "acknowledge",
+  "requires_free_hands": [
+    "right"
+  ]
+}

@@ -457,6 +457,27 @@
         "you told me that properly"
       ],
       "category": "topics"
+    },
+    "events.shared_history": {
+      "question": "conversations.cat.events",
+      "answer": "shared_history",
+      "keywords": {
+        "shared": 1.4,
+        "history": 1.4,
+        "between": 1.0,
+        "through": 0.9
+      },
+      "requiresAny": [
+        "history",
+        "shared",
+        "between"
+      ],
+      "phrases": [
+        "remember what we have been through",
+        "our shared history",
+        "what we went through together"
+      ],
+      "category": "topics"
     }
   }
 }

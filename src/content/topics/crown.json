@@ -11,14 +11,14 @@
   "return_question": "conversations.cat.village",
   "leave_lines": {
     "en": [
-      "We can leave it there.",
-      "That gives us something to think about.",
-      "All right. Let's get back to the day."
+      "Anyway, back to work.",
+      "I've said my piece for now.",
+      "That's enough politics for one morning."
     ],
     "pt": [
-      "Podemos deixar por aqui.",
-      "Já temos algo em que pensar.",
-      "Certo. Vamos voltar ao nosso dia."
+      "Enfim, de volta ao trabalho.",
+      "Por agora já falei o que tinha pra falar.",
+      "Já chega de política por hoje."
     ]
   },
   "ages": [
@@ -26,17 +26,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Thanks for the conversation.",
-    "pt": "Agradeço a conversa."
+    "en": "Let's leave it there.",
+    "pt": "Vamos parar por aqui."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about the crown?",
-      "pt": "Mais alguma coisa sobre a coroa?"
+      "en": "More about the crown?",
+      "pt": "Quer falar mais da coroa?"
     },
     "leave": {
-      "en": "That is the crown, then.",
-      "pt": "É essa a coroa, então."
+      "en": "Enough about the crown.",
+      "pt": "Já deu de falar da coroa."
     }
   },
   "scenes": [
@@ -75,17 +75,17 @@
         "sovereign_name"
       ],
       "prompt": {
-        "en": "What the crown is like from here.",
-        "pt": "Como a coroa parece daqui."
+        "en": "The one wearing the crown.",
+        "pt": "Quem está com a coroa."
       },
       "lines": {
         "en": [
-          "%3$s holds the crown here. I care more about what a ruler does with it than how brightly it shines.",
-          "Our %2$s is %3$s. A title tells you who rules; it doesn't tell you whether you'll agree."
+          "%3$s wears the crown now. Folks around here watch what gets done, not how shiny the gold looks.",
+          "So %3$s is our %2$s. Fancy title, sure, though time will tell if the village ends up better off."
         ],
         "pt": [
-          "%3$s ocupa o trono daqui. O que alguém faz com a coroa me interessa mais que o brilho dela.",
-          "%3$s tem o título de %2$s. Isso diz quem governa; não diz se você vai concordar."
+          "%3$s está com a coroa agora. O pessoal daqui repara no que é feito, não no brilho do ouro.",
+          "Então %3$s carrega o título de %2$s. Nome bonito, mas só o tempo mostra se a vila sai ganhando."
         ]
       },
       "replies": [
@@ -98,8 +98,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What would you judge a ruler by?",
-            "pt": "Como você avaliaria um governante?"
+            "en": "What makes a good ruler to you?",
+            "pt": "O que faz um bom governante pra você?"
           },
           "phrases": [
             "what would you judge a ruler by",
@@ -115,12 +115,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Whether an ordinary person can finish a complaint without being interrupted. Start there.",
-                "Clear answers. Even an answer I dislike is better than being sent round in circles."
+                "Whether an ordinary farmer can bring up a broken bridge and actually get it fixed before winter.",
+                "Plain answers when money gets tight. Tell me straight, even if I won't like hearing it."
               ],
               "pt": [
-                "Se uma pessoa comum consegue terminar uma reclamação sem ser interrompida. Eu começaria por aí.",
-                "Respostas claras. Até uma resposta que me desagrade é melhor que ficar dando voltas."
+                "Se um morador comum consegue reclamar de uma ponte quebrada e ver o conserto sair antes do inverno.",
+                "Resposta direta quando a coisa aperta. Prefiro ouvir a verdade logo, mesmo que não agrade."
               ]
             },
             "predicate": "opinion",
@@ -145,8 +145,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "The crown seems to suit this place.",
-            "pt": "A coroa parece combinar com este lugar."
+            "en": "This rule seems to fit the village.",
+            "pt": "Esse governo parece combinar com a vila."
           },
           "phrases": [
             "the crown seems to suit this place",
@@ -162,12 +162,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I hope it does. I still want room to say when something is wrong.",
-                "It can belong here without being the only thing that matters here."
+                "So far, yes. Doesn't mean we stop speaking up when a fence needs mending.",
+                "It settles nicely enough, long as nobody forgets who actually sweeps the square."
               ],
               "pt": [
-                "Tomara. Ainda quero poder dizer quando algo estiver errado.",
-                "Ela pode fazer parte daqui sem ser a única coisa que importa."
+                "Até aqui, sim. Só não dá pra gente se calar quando alguma coisa precisar de ajuste.",
+                "Encaixa bem, sim, desde que ninguém esqueça quem é que trabalha todo dia na praça."
               ]
             },
             "predicate": "opinion",
@@ -234,17 +234,17 @@
       "max_mentions_per_7_days": 1,
       "vars_used": [],
       "prompt": {
-        "en": "Who sits the seat.",
-        "pt": "Quem ocupa o assento."
+        "en": "A queen on the throne.",
+        "pt": "Uma mulher no trono."
       },
       "lines": {
         "en": [
-          "A queen deserves the same questions as any ruler. What will she do, and who will she listen to?",
-          "I don't think a crown becomes harder to carry just because a woman puts it on."
+          "A queen gets measured by the same yardstick as any king. How the roads hold up, and who gets heard.",
+          "Gold doesn't get any heavier just because a woman puts it on her head."
         ],
         "pt": [
-          "Uma rainha merece as mesmas perguntas que qualquer governante. O que vai fazer e quem vai ouvir?",
-          "Não acho que a coroa fique mais pesada só porque uma mulher a colocou."
+          "Uma rainha é medida pela mesma régua que qualquer rei. Como ficam as estradas e quem tem vez pra falar.",
+          "O ouro não fica mais pesado só porque foi uma mulher que colocou na cabeça."
         ]
       },
       "replies": [
@@ -257,8 +257,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Do you think anyone should be able to rule?",
-            "pt": "Você acha que qualquer pessoa deveria poder governar?"
+            "en": "Think anyone has it in them to rule?",
+            "pt": "Você acha que qualquer um serve pra governar?"
           },
           "phrases": [
             "do you think anyone should be able to rule",
@@ -275,10 +275,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Able to learn, able to listen, willing to be corrected. Those are better tests than guessing from a face."
+                "Not anyone, no. Somebody who actually listens and owns up when they make a bad call."
               ],
               "pt": [
-                "Capaz de aprender, de ouvir e de aceitar uma correção. Isso vale mais que julgar pela aparência."
+                "Qualquer um, não. Alguém que saiba ouvir de verdade e assuma quando toma uma decisão ruim."
               ]
             },
             "predicate": "opinion",
@@ -307,8 +307,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "I would judge her by her decisions.",
-            "pt": "Eu julgaria pelas decisões dela."
+            "en": "Her choices matter more than tradition.",
+            "pt": "As escolhas dela valem mais que costume."
           },
           "phrases": [
             "i would judge her by her decisions",
@@ -324,10 +324,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "So would I. And I'd rather hear the decision before making up my mind."
+                "Right. Wait to see what she signs before deciding if you like her."
               ],
               "pt": [
-                "Eu também. E prefiro ouvir a decisão antes de formar opinião."
+                "Pois é. Melhor esperar pra ver o que ela decide antes de sair julgando."
               ]
             },
             "predicate": "opinion",
@@ -340,7 +340,8 @@
             "julgaria",
             "pelas",
             "decisoes",
-            "dela"
+            "dela",
+            "tradition"
           ]
         }
       ],
@@ -382,17 +383,17 @@
         "heir_name"
       ],
       "prompt": {
-        "en": "Who comes after.",
-        "pt": "Quem vem depois."
+        "en": "The next in line.",
+        "pt": "Quem vem na linha."
       },
       "lines": {
         "en": [
-          "%2$s is the named heir. Knowing the name is useful; knowing whether someone is ready is harder.",
-          "There is an heir: %2$s. I hope there's room to learn before the crown becomes a duty."
+          "Word is %2$s comes next. Knowing the name is easy enough; guessing if they're ready is another story.",
+          "They've named %2$s as heir. Hopefully there's still time to learn the ropes before things get real."
         ],
         "pt": [
-          "%2$s é o nome indicado para a sucessão. Saber o nome ajuda; saber se a pessoa está pronta é mais difícil.",
-          "A sucessão tem um nome: %2$s. Espero que haja tempo de aprender antes de assumir a coroa."
+          "Dizem que %2$s vem em seguida. Saber o nome é fácil; adivinhar se tem preparo já é outra história.",
+          "Indicaram %2$s para a sucessão. Tomara que ainda dê tempo de aprender o serviço antes que o peso caia de vez."
         ]
       },
       "replies": [
@@ -405,8 +406,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Is the heir ready for it?",
-            "pt": "Essa pessoa está pronta para assumir?"
+            "en": "Think the heir can handle it?",
+            "pt": "Acha que dá conta do recado?"
           },
           "phrases": [
             "is the heir ready for it",
@@ -423,10 +424,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I can't judge that from a title. I'd want to hear how they handle a question they can't answer."
+                "Hard to tell from down here. You only find out once a real problem lands in their lap."
               ],
               "pt": [
-                "Não dá para saber pelo título. Eu gostaria de ver como lida com uma pergunta que não sabe responder."
+                "Difícil saber daqui de baixo. A gente só descobre quando um problema sério cai no colo."
               ]
             },
             "predicate": "opinion",
@@ -453,8 +454,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I hope they get a fair chance.",
-            "pt": "Espero que tenha uma chance justa."
+            "en": "Hopefully they get room to grow.",
+            "pt": "Tomara que tenha espaço pra aprender."
           },
           "phrases": [
             "i hope they get a fair chance",
@@ -470,10 +471,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Me too. A chance to learn, and people willing to say when something needs fixing."
+                "Same here. Better if they have folks around who aren't afraid to tell them no."
               ],
               "pt": [
-                "Eu também. Uma chance de aprender e gente disposta a apontar o que precisa melhorar."
+                "Tomara mesmo. E ajuda muito ter por perto gente sem medo de dizer não."
               ]
             },
             "predicate": "opinion",
@@ -527,17 +528,17 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "What happens after.",
-        "pt": "O que acontece depois."
+        "en": "No named heir yet.",
+        "pt": "Ninguém escolhido ainda."
       },
       "lines": {
         "en": [
-          "No heir is named at the moment. I'd feel easier with the next step clear.",
-          "There's no named successor. That leaves a question; it doesn't tell us how the question will be settled."
+          "Nobody's been named to take over yet. Makes folks a little twitchy when the future has a blank spot.",
+          "No successor on paper so far. Doesn't mean trouble, just means nobody knows who's next."
         ],
         "pt": [
-          "Não há ninguém indicado para a sucessão no momento. Eu ficaria mais tranquilo sabendo o próximo passo.",
-          "A sucessão ainda está sem nome. Isso deixa uma dúvida; não diz como ela vai ser resolvida."
+          "Ainda não escolheram quem vai assumir depois. O pessoal fica meio inquieto quando o futuro fica em aberto.",
+          "Sem sucessor definido por enquanto. Não quer dizer briga, só quer dizer que ninguém sabe quem vem."
         ]
       },
       "replies": [
@@ -550,8 +551,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Who might take the crown?",
-            "pt": "Quem poderia assumir a coroa?"
+            "en": "Any rumors on who's next?",
+            "pt": "Já corre algum boato de nome?"
           },
           "phrases": [
             "who might take the crown",
@@ -568,10 +569,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "I don't have a confirmed name. I won't turn a guess into someone's claim to the throne."
+                "Plenty of tavern talk, zero real news. I'm not putting someone's name in play over a rumor."
               ],
               "pt": [
-                "Não tenho um nome confirmado. Não vou transformar um palpite numa pretensão ao trono."
+                "Conversa de taverna tem de monte, notícia firme nenhuma. Não vou jogar o nome de ninguém no meio de boato."
               ]
             },
             "predicate": "opinion",
@@ -585,7 +586,8 @@
             "quem",
             "poderia",
             "assumir",
-            "coroa"
+            "coroa",
+            "rumors"
           ]
         },
         {
@@ -597,8 +599,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "There is time to make a careful choice.",
-            "pt": "Ainda dá para escolher com cuidado."
+            "en": "Better to pick slow and carefully.",
+            "pt": "Melhor escolher devagar e com calma."
           },
           "phrases": [
             "there is time to make a careful choice",
@@ -614,10 +616,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Yes. I'd rather have a careful choice than a quick name offered just to quiet us."
+                "True enough. A rushed pick only buys a quiet week and a noisy year."
               ],
               "pt": [
-                "Sim. Prefiro uma escolha cuidadosa a um nome dado às pressas só para nos calar."
+                "É verdade. Escolha apressada só compra uma semana de paz e um ano de dor de cabeça."
               ]
             },
             "predicate": "opinion",
@@ -632,7 +634,8 @@
             "ainda",
             "para",
             "escolher",
-            "cuidado"
+            "cuidado",
+            "carefully"
           ]
         }
       ],
@@ -673,17 +676,17 @@
       "max_mentions_per_7_days": 2,
       "vars_used": [],
       "prompt": {
-        "en": "Why the cloth is black.",
-        "pt": "Por que o pano está preto."
+        "en": "Days of mourning.",
+        "pt": "Dias de luto."
       },
       "lines": {
         "en": [
-          "The capital is in mourning. I'd rather keep this conversation gentle.",
-          "These are mourning days here. People can have very different feelings about the same crown."
+          "Black banners are up in the capital. Better to keep voices low for a bit.",
+          "With the capital in mourning, folks around here are sorting out mixed feelings on their own."
         ],
         "pt": [
-          "A capital está de luto. Prefiro conversar com um pouco de calma.",
-          "Estamos nos dias de luto por aqui. As pessoas podem sentir coisas bem diferentes pela mesma coroa."
+          "Subiram as faixas pretas na capital. Melhor pegar leve no tom por uns dias.",
+          "Com a capital de luto, cada um aqui está digerindo o que sente do seu jeito."
         ]
       },
       "replies": [
@@ -696,8 +699,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "When will the mourning end?",
-            "pt": "Quando o luto vai terminar?"
+            "en": "How long do the banners stay?",
+            "pt": "Quanto tempo dura esse luto?"
           },
           "phrases": [
             "when will the mourning end",
@@ -713,10 +716,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I don't have the end date to hand. For today, I'd leave people room to be quiet if they need it."
+                "Couldn't tell you the day. For now, let people have their quiet if they want it."
               ],
               "pt": [
-                "Não tenho a data de término aqui. Por hoje, eu deixaria as pessoas em paz se precisarem de silêncio."
+                "Não sei dizer a data certa. Por enquanto, é deixar quieto quem quiser ficar no seu canto."
               ]
             },
             "predicate": "opinion",
@@ -728,7 +731,8 @@
             "mourning",
             "quando",
             "luto",
-            "terminar"
+            "terminar",
+            "banners"
           ]
         },
         {
@@ -740,8 +744,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I will keep my voice down.",
-            "pt": "Vou falar mais baixo."
+            "en": "I'll keep things quiet around here.",
+            "pt": "Vou manter o respeito por aqui."
           },
           "phrases": [
             "i will keep my voice down",
@@ -758,10 +762,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Thank you. You can still talk to me; a little care is enough."
+                "Appreciated. We can still talk, just no need to make a racket."
               ],
               "pt": [
-                "Agradeço. Pode continuar falando comigo; um pouco de cuidado já basta."
+                "Agradeço. Dá pra conversar normal, só sem fazer alarde."
               ]
             },
             "predicate": "opinion",
@@ -814,17 +818,17 @@
       "max_mentions_per_7_days": 1,
       "vars_used": [],
       "prompt": {
-        "en": "What it is like having you above us.",
-        "pt": "Como é ter você acima de nós."
+        "en": "Talking with the ruler.",
+        "pt": "Conversando com quem governa."
       },
       "lines": {
         "en": [
-          "You hold the crown here. I'd like to be able to ask you an ordinary question without turning it into a ceremony.",
-          "You're our ruler. Does that still leave room for a plain conversation?"
+          "You're the one wearing the crown now. Still, I'd rather just talk to you like a neighbor than bow every three words.",
+          "So you're running things here. Does that mean we can still speak normal, or do I need a speech?"
         ],
         "pt": [
-          "Você ocupa o trono daqui. Queria poder fazer uma pergunta comum sem transformar isso numa cerimônia.",
-          "Você governa aqui. Ainda cabe uma conversa sem formalidade?"
+          "É você quem usa a coroa agora. Mesmo assim, prefiro falar como vizinho do que fazer reverência a cada frase.",
+          "Então você que manda por aqui agora. Ainda dá pra conversar normal ou precisa de discurso ensaiado?"
         ]
       },
       "replies": [
@@ -837,8 +841,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What would you want me to hear?",
-            "pt": "O que você gostaria que eu ouvisse?"
+            "en": "What should I actually be hearing?",
+            "pt": "O que você acha que eu devia ouvir?"
           },
           "phrases": [
             "what would you want me to hear",
@@ -855,10 +859,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "The question before the compliment. I'd rather you hear what someone needs than how splendid they say you are."
+                "The complaints before the flattery. Anyone can clap when things go right; listen to the folks telling you what broke."
               ],
               "pt": [
-                "A pergunta antes do elogio. Prefiro que você ouça o que alguém precisa, não como essa pessoa diz que você é maravilhoso."
+                "As queixas antes dos elogios. Bater palma quando tudo vai bem é fácil; difícil é ouvir quem avisa onde furou."
               ]
             },
             "predicate": "opinion",
@@ -870,7 +874,8 @@
             "hear",
             "voce",
             "gostaria",
-            "ouvisse"
+            "ouvisse",
+            "actually"
           ]
         },
         {
@@ -882,8 +887,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "You can speak plainly with me.",
-            "pt": "Pode falar sem cerimônia comigo."
+            "en": "Just talk to me straight.",
+            "pt": "Pode falar direto comigo."
           },
           "phrases": [
             "you can speak plainly with me",
@@ -899,10 +904,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Then I will. Starting with this: you don't have to agree with me to hear me out."
+                "Good. Then first off, don't expect me to nod along just because of the crown."
               ],
               "pt": [
-                "Então vou falar. Começando por isto: você não precisa concordar para me ouvir até o fim."
+                "Ótimo. Então já aviso: não vou concordar com tudo só por causa da coroa."
               ]
             },
             "predicate": "opinion",
@@ -916,7 +921,8 @@
             "pode",
             "falar",
             "cerimonia",
-            "comigo"
+            "comigo",
+            "straight"
           ]
         }
       ],
@@ -961,17 +967,17 @@
       "max_mentions_per_7_days": 1,
       "vars_used": [],
       "prompt": {
-        "en": "What the household makes of it.",
-        "pt": "O que a casa acha disso."
+        "en": "Royal duties, plain talk.",
+        "pt": "Rotina real sem rodeios."
       },
       "lines": {
         "en": [
-          "Even in a royal household, I'd rather ask what someone needs than guess.",
-          "A crown doesn't make arrangements any clearer. I still prefer being told what's needed."
+          "Around a royal household, I'd still rather ask what needs doing than stand around guessing.",
+          "Crowns don't make daily chores any simpler. Just tell me straight what's needed."
         ],
         "pt": [
-          "Mesmo numa casa real, prefiro perguntar do que alguém precisa a adivinhar.",
-          "Uma coroa não deixa os acordos mais claros. Ainda prefiro que me digam o que é necessário."
+          "Mesmo perto da casa real, prefiro perguntar logo o que precisa ser feito do que ficar tentando adivinhar.",
+          "Coroa nenhuma deixa o serviço do dia mais claro. Prefiro que me digam direto o que está faltando."
         ]
       },
       "replies": [
@@ -984,8 +990,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What arrangement would help?",
-            "pt": "Que tipo de acordo ajudaria?"
+            "en": "What would make things easier?",
+            "pt": "O que facilitaria o trabalho?"
           },
           "phrases": [
             "what arrangement would help",
@@ -1002,10 +1008,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Knowing what needs attention, and what can wait. I can't work from a guessed intention."
+                "A clear list of what's urgent and what can wait till morning. Guessing gets exhausting fast."
               ],
               "pt": [
-                "Saber o que precisa de atenção e o que pode esperar. Não dá para trabalhar adivinhando intenções."
+                "Saber logo o que é urgente e o que pode esperar até amanhã. Ficar adivinhando cansa rápido."
               ]
             },
             "predicate": "opinion",
@@ -1017,7 +1023,8 @@
             "help",
             "tipo",
             "acordo",
-            "ajudaria"
+            "ajudaria",
+            "things"
           ]
         },
         {
@@ -1029,8 +1036,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "A ruler should get out into the village.",
-            "pt": "Quem governa deveria andar pela vila."
+            "en": "Rulers ought to walk the streets.",
+            "pt": "Quem governa devia andar pela vila."
           },
           "phrases": [
             "a ruler should get out into the village",
@@ -1046,10 +1053,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I agree. Being seen is useful; stopping long enough to listen is better."
+                "Agreed. Showing your face helps, and sticking around long enough to hear folks out helps more."
               ],
               "pt": [
-                "Concordo. Aparecer ajuda; parar para ouvir ajuda mais."
+                "Concordo. Aparecer por aqui ajuda, e parar um pouco pra ouvir o povo ajuda mais ainda."
               ]
             },
             "predicate": "opinion",
@@ -1065,7 +1072,8 @@
             "deveria",
             "andar",
             "pela",
-            "vila"
+            "vila",
+            "streets"
           ]
         }
       ],
@@ -1109,17 +1117,17 @@
       "max_mentions_per_7_days": 1,
       "vars_used": [],
       "prompt": {
-        "en": "The one who stands beside.",
-        "pt": "Quem fica ao lado."
+        "en": "The royal consort.",
+        "pt": "Quem está ao lado."
       },
       "lines": {
         "en": [
-          "There is a consort at court. I wouldn't assume I know what happens between two people because I know their titles.",
-          "A consort has a name and a life beyond standing beside a crown. That's easy to forget."
+          "There's a consort at court now. Still, two fancy titles don't tell anybody what goes on behind closed doors.",
+          "People forget the consort has a regular life and opinions outside standing next to the throne."
         ],
         "pt": [
-          "Há uma pessoa como consorte na corte. Saber dois títulos não me diz o que acontece entre essas pessoas.",
-          "Quem é consorte tem nome e vida além de ficar ao lado da coroa. É fácil esquecer disso."
+          "Há consorte na corte agora. Dois títulos juntos não dizem a ninguém como aquelas duas pessoas se dão no dia a dia.",
+          "O pessoal esquece que quem é consorte também tem vida própria e opinião, não só um lugar ao lado do trono."
         ]
       },
       "replies": [
@@ -1132,8 +1140,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How much influence does the consort have?",
-            "pt": "Quanta influência tem quem é consorte?"
+            "en": "Do they actually have much say?",
+            "pt": "Essa pessoa tem voz nas decisões?"
           },
           "phrases": [
             "how much influence does the consort have",
@@ -1149,10 +1157,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I can't see their private conversations. I'd judge by what they actually say and do in public."
+                "No idea what they say in private. I only go by what they actually back up in public."
               ],
               "pt": [
-                "Não acompanho as conversas particulares. Eu avaliaria pelo que diz e faz em público."
+                "Não sei o que conversam a portas fechadas. Só me guio pelo que vejo defender em público."
               ]
             },
             "predicate": "opinion",
@@ -1180,8 +1188,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "It is still a relationship between people.",
-            "pt": "Ainda é uma relação entre pessoas."
+            "en": "They're still just two people.",
+            "pt": "No fim são só duas pessoas."
           },
           "phrases": [
             "it is still a relationship between people",
@@ -1197,10 +1205,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Exactly. The titles don't give the rest of us a right to every detail."
+                "Exactly. A crown doesn't give the whole village a ticket into someone's marriage."
               ],
               "pt": [
-                "Exatamente. Os títulos não dão ao resto de nós direito a todos os detalhes."
+                "Exato. Uma coroa não dá à vila inteira o direito de bisbilhotar a vida do casal."
               ]
             },
             "predicate": "opinion",
@@ -1257,17 +1265,17 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "What makes a ceremony matter.",
-        "pt": "O que dá sentido a uma cerimônia."
+        "en": "Making ceremonies feel real.",
+        "pt": "Cerimônia pra todo mundo."
       },
       "lines": {
         "en": [
-          "I like the idea of a ceremony people can follow without knowing every title by heart.",
-          "If we celebrate the crown, I'd want there to be room for people who came for their neighbours rather than the speeches."
+          "Give me a ceremony regular folks can follow without needing a handbook of court titles.",
+          "If there's a royal celebration, I hope they leave room for neighbors who just came to see each other, not only the speeches."
         ],
         "pt": [
-          "Gosto da ideia de uma cerimônia que as pessoas consigam acompanhar sem decorar cada título.",
-          "Se celebrarmos a coroa, eu gostaria que houvesse espaço para quem veio pelos vizinhos, não pelos discursos."
+          "Prefiro uma cerimônia que o povo entenda sem precisar decorar manual de título da corte.",
+          "Se tiver festa da coroa, tomara que sobre espaço pra quem veio rever os vizinhos, não só ouvir discurso."
         ]
       },
       "replies": [
@@ -1280,8 +1288,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What part would you keep simple?",
-            "pt": "Que parte você manteria simples?"
+            "en": "What would you cut back on?",
+            "pt": "O que você deixaria mais simples?"
           },
           "phrases": [
             "what part would you keep simple",
@@ -1299,10 +1307,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "The welcome. Nobody should have to worry that standing in the wrong place ruins the whole day."
+                "How people are welcomed at the door. Nobody should sweat over standing on the wrong tile."
               ],
               "pt": [
-                "A recepção. Ninguém deveria ter medo de estragar o dia inteiro por ficar no lugar errado."
+                "A chegada das pessoas. Ninguém devia ficar tenso com medo de pisar no lugar errado."
               ]
             },
             "obligations": [
@@ -1319,8 +1327,8 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "Would children need a different explanation?",
-                  "pt": "As crianças precisariam de outra explicação?"
+                  "en": "How would you explain it to kids?",
+                  "pt": "Como explicaria isso pras crianças?"
                 },
                 "phrases": [
                   "would children need a different explanation",
@@ -1338,10 +1346,10 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "A shorter one, probably. What is happening, why people care, and when they can move about again."
+                      "Keep it short. Tell them why everyone dressed up and how long till they can run around again."
                     ],
                     "pt": [
-                      "Uma mais curta, provavelmente. O que está acontecendo, por que as pessoas se importam e quando podem voltar a andar."
+                      "Bem curto. Diz por que todo mundo se arrumou e quanto falta pra poderem sair correndo de novo."
                     ]
                   },
                   "min_variants": 1
@@ -1354,7 +1362,8 @@
                   "criancas",
                   "precisariam",
                   "outra",
-                  "explicacao"
+                  "explicacao",
+                  "explain"
                 ]
               },
               {
@@ -1366,8 +1375,8 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "I would come for the food.",
-                  "pt": "Eu iria pela comida."
+                  "en": "Honestly, I'd show up for food.",
+                  "pt": "Sinceramente, eu iria pela comida."
                 },
                 "phrases": [
                   "i would come for the food",
@@ -1385,10 +1394,10 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "An honest answer. If anyone serves food, I hope they planned for honest answers like yours."
+                      "Fair enough. If there's a feast table, whoever organized it better expect half the village right behind you."
                     ],
                     "pt": [
-                      "Uma resposta sincera. Se alguém servir comida, espero que tenha se preparado para respostas como a sua."
+                      "Justo. Se tiver mesa posta, quem organizou que se prepare pra metade da vila na fila atrás de você."
                     ]
                   },
                   "min_variants": 1
@@ -1404,8 +1413,8 @@
             ],
             "min_variants": 1,
             "prompt": {
-              "en": "What would make the ceremony welcoming?",
-              "pt": "O que tornaria a cerimônia acolhedora?"
+              "en": "Making the crowd feel welcome.",
+              "pt": "Como acolher bem o povo."
             }
           },
           "requires_any": [
@@ -1413,7 +1422,8 @@
             "simple",
             "voce",
             "manteria",
-            "simples"
+            "simples",
+            "back"
           ]
         },
         {
@@ -1425,8 +1435,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Some grandeur is part of the occasion.",
-            "pt": "Um pouco de grandiosidade faz parte da ocasião."
+            "en": "A little spectacle doesn't hurt.",
+            "pt": "Um pouco de pompa faz bem."
           },
           "phrases": [
             "some grandeur is part of the occasion",
@@ -1444,10 +1454,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "I don't object to grandeur. I object to a welcome that feels like an examination."
+                "Oh, I don't mind the banners and music. Just don't make the front gate feel like an inspection."
               ],
               "pt": [
-                "Não sou contra a grandiosidade. Sou contra uma recepção que parece uma prova."
+                "Bandeira e música eu não reclamo. Só não dá pra entrada parecer uma revista militar."
               ]
             },
             "min_variants": 1
@@ -1458,7 +1468,8 @@
             "occasion",
             "pouco",
             "grandiosidade",
-            "ocasiao"
+            "ocasiao",
+            "spectacle"
           ]
         }
       ],
@@ -1497,15 +1508,15 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "A younger view of the crown.",
-        "pt": "Um olhar jovem sobre a coroa."
+        "en": "Growing up near the crown.",
+        "pt": "Crescer perto da coroa."
       },
       "lines": {
         "en": [
-          "I can learn the court titles. I'd also like to know whether there's a place here for what I might become."
+          "Sure, I can memorize all the court titles. Still don't know where someone like me actually fits in around here."
         ],
         "pt": [
-          "Posso aprender os títulos da corte. Também gostaria de saber se há lugar aqui para o que posso vir a ser."
+          "Beleza, eu até decoro os títulos da corte. Só não sei ainda onde alguém como eu se encaixa nisso tudo."
         ]
       },
       "replies": [
@@ -1518,8 +1529,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Would you want a title yourself?",
-            "pt": "Você gostaria de ter um título?"
+            "en": "Ever think about wanting a title?",
+            "pt": "Já pensou em ter um título?"
           },
           "phrases": [
             "would you want a title yourself",
@@ -1537,10 +1548,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "Maybe. I'd want to try the work before deciding the name sounded like me."
+                "Maybe? I'd want to actually try the job before getting stuck with a fancy label."
               ],
               "pt": [
-                "Talvez. Gostaria de experimentar o trabalho antes de decidir se o nome combina comigo."
+                "Talvez. Queria testar o trabalho de verdade antes de sair colando nome bonito em mim."
               ]
             },
             "obligations": [
@@ -1557,8 +1568,8 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "What would you try first?",
-                  "pt": "O que você tentaria primeiro?"
+                  "en": "What would you start with?",
+                  "pt": "Por onde você começaria?"
                 },
                 "phrases": [
                   "what would you try first",
@@ -1576,10 +1587,10 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Something small enough to learn from. Being trusted with one real task sounds better than being praised for a future nobody knows."
+                      "Something small where I can mess up and fix it. Way better than adults clapping for a future they made up."
                     ],
                     "pt": [
-                      "Algo pequeno o bastante para aprender. Receber uma tarefa de verdade parece melhor que elogios por um futuro que ninguém conhece."
+                      "Alguma coisa pequena em que dê pra errar e consertar. Bem melhor que adulto batendo palma pra um futuro inventado."
                     ]
                   },
                   "min_variants": 1
@@ -1588,7 +1599,8 @@
                   "first",
                   "voce",
                   "tentaria",
-                  "primeiro"
+                  "primeiro",
+                  "start"
                 ]
               },
               {
@@ -1600,8 +1612,8 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "I would ask for a task with someone to teach me.",
-                  "pt": "Eu pediria uma tarefa com alguém para ensinar."
+                  "en": "Find someone to show you first.",
+                  "pt": "Procura alguém pra te ensinar antes."
                 },
                 "phrases": [
                   "i would ask for a task with someone to teach me",
@@ -1619,10 +1631,10 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Yes. Someone who explains the mistake instead of just taking the tools away."
+                      "Yeah, that'd help. Somebody who actually explains what went wrong instead of yanking the tools out of my hands."
                     ],
                     "pt": [
-                      "Sim. Alguém que explique o erro em vez de só tirar as ferramentas."
+                      "É, isso ia ajudar. Alguém que explique o erro sem já ir tomando as ferramentas da minha mão."
                     ]
                   },
                   "min_variants": 1
@@ -1642,8 +1654,8 @@
             ],
             "min_variants": 1,
             "prompt": {
-              "en": "Where would you begin learning?",
-              "pt": "Por onde você começaria a aprender?"
+              "en": "How to start out.",
+              "pt": "Por onde começar."
             }
           },
           "requires_any": [
@@ -1663,8 +1675,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "You have time to choose.",
-            "pt": "Você tem tempo para escolher."
+            "en": "Take your time before choosing.",
+            "pt": "Pensa com calma antes de escolher."
           },
           "phrases": [
             "you have time to choose",
@@ -1682,10 +1694,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "I hope so. I'd like time to mean a chance to try things, not just being told to wait."
+                "I mean, I hope so. Half the time 'you have time' just means 'sit still and wait'."
               ],
               "pt": [
-                "Espero que sim. Gostaria que ter tempo significasse poder experimentar, não só ouvir que preciso esperar."
+                "Espero mesmo. Metade das vezes 'você tem tempo' só quer dizer 'fica quieto e espera'."
               ]
             },
             "min_variants": 1
@@ -1749,15 +1761,15 @@
       "cooldown_days": 7,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "A private political question.",
-        "pt": "Uma pergunta política em particular."
+        "en": "A quiet word on court.",
+        "pt": "Um papo reservado sobre a corte."
       },
       "lines": {
         "en": [
-          "Since we know each other well enough, I'll say this: I'd worry about any court where agreeing feels like the price of belonging. That's a worry, not an accusation about ours."
+          "Since I trust you, I'll say it straight. Any court where nodding along is the price of staying safe makes me nervous. Not pointing fingers at ours, just saying."
         ],
         "pt": [
-          "Já que nos conhecemos bem, vou dizer: eu me preocuparia com uma corte em que concordar parecesse o preço de pertencer. É uma preocupação, não uma acusação sobre a nossa."
+          "Como confio em você, vou falar claro. Toda corte onde concordar vira preço pra ficar em paz me dá calafrio. Não tô acusando a nossa, só desabafando."
         ]
       },
       "replies": [
@@ -1770,8 +1782,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What would reassure you?",
-            "pt": "O que tranquilizaria você?"
+            "en": "What would put your mind at ease?",
+            "pt": "O que te deixaria mais tranquilo?"
           },
           "phrases": [
             "what would reassure you",
@@ -1789,10 +1801,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "Someone being able to ask a fair question and still be welcome afterward. I'd rather watch for that than guess what everyone secretly fears."
+                "Seeing someone ask a hard question and still walk out welcome the next day. Beats guessing who's secretly scared."
               ],
               "pt": [
-                "Alguém poder fazer uma pergunta justa e continuar sendo bem-vindo depois. Prefiro observar isso a adivinhar o medo secreto de cada um."
+                "Ver alguém fazer uma pergunta dura e continuar bem-vindo no dia seguinte. Melhor que ficar adivinhando quem tá com medo escondido."
               ]
             },
             "obligations": [
@@ -1809,8 +1821,8 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "Would you want this repeated to the court?",
-                  "pt": "Você gostaria que isso fosse repetido à corte?"
+                  "en": "Want me to pass that along?",
+                  "pt": "Quer que eu leve isso adiante?"
                 },
                 "phrases": [
                   "would you want this repeated to the court",
@@ -1828,10 +1840,10 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Not as something you've been asked to carry. This was a private conversation, not a petition."
+                      "No, leave it here. We're just talking, I'm not sending up a formal complaint."
                     ],
                     "pt": [
-                      "Não como algo que pedi para você levar. Esta foi uma conversa particular, não uma petição."
+                      "Não, deixa aqui mesmo. É só conversa nossa, não tô mandando recado oficial."
                     ]
                   },
                   "min_variants": 1
@@ -1857,8 +1869,8 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "I will keep this conversation private.",
-                  "pt": "Vou manter esta conversa em particular."
+                  "en": "It stays right between us.",
+                  "pt": "Isso morre aqui entre nós."
                 },
                 "phrases": [
                   "i will keep this conversation private",
@@ -1876,10 +1888,10 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Thank you. We can leave the larger question open without sending it round the village."
+                      "Thanks. Good to talk things out without the whole square hearing about it by sundown."
                     ],
                     "pt": [
-                      "Agradeço. Podemos deixar a questão em aberto sem fazê-la circular pela vila."
+                      "Valeu. Bom poder falar sem a praça inteira ficar sabendo antes de escurecer."
                     ]
                   },
                   "min_variants": 1
@@ -1892,20 +1904,22 @@
                   "manter",
                   "esta",
                   "conversa",
-                  "particular"
+                  "particular",
+                  "between"
                 ]
               }
             ],
             "min_variants": 1,
             "prompt": {
-              "en": "Shall we keep this between us?",
-              "pt": "Vamos manter isso entre nós?"
+              "en": "Keeping this between us.",
+              "pt": "Só entre nós dois."
             }
           },
           "requires_any": [
             "reassure",
             "tranquilizaria",
-            "voce"
+            "voce",
+            "ease"
           ]
         },
         {
@@ -1917,8 +1931,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "A court also needs people willing to cooperate.",
-            "pt": "Uma corte também precisa de gente disposta a cooperar."
+            "en": "A court still needs steady cooperation.",
+            "pt": "Uma corte também precisa de gente que ajude."
           },
           "phrases": [
             "a court also needs people willing to cooperate",
@@ -1936,10 +1950,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "I agree. I'd just like cooperation to leave room for an honest warning."
+                "Sure it does. I just want cooperation that still leaves room to say when the roof is leaking."
               ],
               "pt": [
-                "Concordo. Só gostaria que a cooperação deixasse espaço para um aviso sincero."
+                "Claro que precisa. Só quero um trabalho em conjunto onde ainda dê pra avisar quando o telhado tá vazando."
               ]
             },
             "min_variants": 1

@@ -1,0 +1,75 @@
+{
+  "version": 3,
+  "name": "Awkward",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A small glance aside and a lowered hand.",
+  "uuid": "e4247f57-5e2a-3a6e-b51c-06b0bcf6b273",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 28,
+    "stopTick": 33,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 4.0,
+          "yaw": 10.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": 4.0,
+          "yaw": -4.0,
+          "roll": -3.0
+        }
+      },
+      {
+        "tick": 12,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 8.0,
+          "yaw": 20.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": 10.0,
+          "yaw": -10.0,
+          "roll": -6.0
+        }
+      },
+      {
+        "tick": 22,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 8.0,
+          "yaw": 20.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": 10.0,
+          "yaw": -10.0,
+          "roll": -6.0
+        }
+      },
+      {
+        "tick": 28,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 3.0,
+          "yaw": 8.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": 4.0,
+          "yaw": -4.0,
+          "roll": -3.0
+        }
+      }
+    ]
+  }
+}

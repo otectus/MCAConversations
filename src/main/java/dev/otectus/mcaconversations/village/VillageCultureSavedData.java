@@ -6,6 +6,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
 
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -29,9 +30,21 @@ public final class VillageCultureSavedData extends SavedData {
     /** Bound on tracked villages, matching the order of magnitude of the other world-global stores. */
     public static final int MAX_VILLAGES = 1024;
 
-    private final Map<Integer, VillageCultureRecord> cultures;
+    public record VillageKey(String dimension, int villageId) implements Comparable<VillageKey> {
+        public VillageKey {
+            dimension = VillageCultureRecord.normalizeDimension(dimension);
+        }
 
-    private VillageCultureSavedData(Map<Integer, VillageCultureRecord> cultures) {
+        @Override
+        public int compareTo(VillageKey other) {
+            int cmp = dimension.compareTo(other.dimension);
+            return cmp != 0 ? cmp : Integer.compare(villageId, other.villageId);
+        }
+    }
+
+    private final Map<VillageKey, VillageCultureRecord> cultures;
+
+    private VillageCultureSavedData(Map<VillageKey, VillageCultureRecord> cultures) {
         this.cultures = cultures;
     }
 
@@ -42,19 +55,30 @@ public final class VillageCultureSavedData extends SavedData {
                 DATA_NAME);
     }
 
+    /** Creates an empty in-memory instance for unit testing. */
+    static VillageCultureSavedData emptyForTests() {
+        return new VillageCultureSavedData(new LinkedHashMap<>());
+    }
+
+    /** Overworld convenience overload preserving pre-1.8.6 callers. */
+    public Optional<VillageCultureRecord> peek(int villageId) {
+        return peek(VillageCultureRecord.DEFAULT_DIMENSION, villageId);
+    }
+
     /**
-     * The culture in force for {@code villageId}, following merges.
+     * The culture in force for {@code (dimension, villageId)}, following merges within that dimension.
      *
      * <p>A village that was absorbed answers with the culture it was absorbed into, which is what
      * keeps a resident who came across from being handed a culture nobody there lives in any more.
      */
-    public Optional<VillageCultureRecord> peek(int villageId) {
-        VillageCultureRecord direct = cultures.get(villageId);
+    public Optional<VillageCultureRecord> peek(String dimension, int villageId) {
+        String norm = VillageCultureRecord.normalizeDimension(dimension);
+        VillageCultureRecord direct = cultures.get(new VillageKey(norm, villageId));
         if (direct != null) {
             return Optional.of(direct);
         }
         for (VillageCultureRecord record : cultures.values()) {
-            if (record.answersFor(villageId)) {
+            if (norm.equals(record.dimension()) && record.answersFor(villageId)) {
                 return Optional.of(record);
             }
         }
@@ -70,52 +94,59 @@ public final class VillageCultureSavedData extends SavedData {
         if (record == null || !record.isComplete()) {
             return record;
         }
-        Optional<VillageCultureRecord> existing = peek(record.villageId());
+        Optional<VillageCultureRecord> existing = peek(record.dimension(), record.villageId());
         if (existing.isPresent()) {
             return existing.get();
         }
         if (cultures.size() >= MAX_VILLAGES) {
             return record;
         }
-        cultures.put(record.villageId(), record);
+        cultures.put(new VillageKey(record.dimension(), record.villageId()), record);
         setDirty();
         return record;
     }
 
+    /** Overworld convenience overload preserving pre-1.8.6 callers. */
+    public boolean merge(int absorbedId, int survivingId) {
+        return merge(VillageCultureRecord.DEFAULT_DIMENSION, absorbedId, survivingId);
+    }
+
     /**
-     * Folds {@code absorbedId}'s culture into {@code survivingId}'s (spec §17.3 "migrated on merge").
-     *
-     * <p>The surviving village keeps its own six tokens and gains a note that it took the other one
-     * in. Blending them would produce a place neither set of residents had ever lived in; recording
-     * the merge means the old id keeps resolving, so a villager who moved across is answered rather
-     * than treated as a wanderer.
+     * Folds {@code absorbedId}'s culture into {@code survivingId}'s within {@code dimension}.
      *
      * @return true when something actually changed
      */
-    public boolean merge(int absorbedId, int survivingId) {
+    public boolean merge(String dimension, int absorbedId, int survivingId) {
         if (absorbedId == survivingId) {
             return false;
         }
-        VillageCultureRecord surviving = cultures.get(survivingId);
+        VillageKey survivingKey = new VillageKey(dimension, survivingId);
+        VillageKey absorbedKey = new VillageKey(dimension, absorbedId);
+        VillageCultureRecord surviving = cultures.get(survivingKey);
         if (surviving == null) {
             return false;
         }
-        VillageCultureRecord absorbed = cultures.remove(absorbedId);
+        VillageCultureRecord absorbed = cultures.remove(absorbedKey);
         VillageCultureRecord merged = absorbed == null
                 ? surviving.absorbing(new VillageCultureRecord(
-                        absorbedId, surviving.tokens(), surviving.createdDay(), java.util.Set.of()))
+                        surviving.dimension(), absorbedId, surviving.tokens(), surviving.createdDay(), java.util.Set.of()))
                 : surviving.absorbing(absorbed);
         if (merged.equals(surviving) && absorbed == null) {
             return false;
         }
-        cultures.put(survivingId, merged);
+        cultures.put(survivingKey, merged);
         setDirty();
         return true;
     }
 
-    /** Forgets a village entirely, for a settlement that is genuinely gone. */
+    /** Overworld convenience overload preserving pre-1.8.6 callers. */
     public boolean forget(int villageId) {
-        if (cultures.remove(villageId) == null) {
+        return forget(VillageCultureRecord.DEFAULT_DIMENSION, villageId);
+    }
+
+    /** Forgets a village entirely, for a settlement that is genuinely gone. */
+    public boolean forget(String dimension, int villageId) {
+        if (cultures.remove(new VillageKey(dimension, villageId)) == null) {
             return false;
         }
         setDirty();
@@ -126,14 +157,14 @@ public final class VillageCultureSavedData extends SavedData {
         return cultures.size();
     }
 
-    private static VillageCultureSavedData load(CompoundTag tag) {
-        Map<Integer, VillageCultureRecord> cultures = new LinkedHashMap<>();
+    static VillageCultureSavedData load(CompoundTag tag) {
+        Map<VillageKey, VillageCultureRecord> cultures = new LinkedHashMap<>();
         if (tag != null && tag.contains(KEY_VILLAGES, Tag.TAG_LIST)) {
             ListTag list = tag.getList(KEY_VILLAGES, Tag.TAG_COMPOUND);
             for (int i = 0; i < list.size(); i++) {
                 VillageCultureRecord.load(list.getCompound(i))
                         .filter(VillageCultureRecord::isComplete)
-                        .ifPresent(record -> cultures.put(record.villageId(), record));
+                        .ifPresent(record -> cultures.put(new VillageKey(record.dimension(), record.villageId()), record));
             }
         }
         return new VillageCultureSavedData(cultures);

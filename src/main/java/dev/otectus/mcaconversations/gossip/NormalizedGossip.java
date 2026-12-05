@@ -59,11 +59,19 @@ public record NormalizedGossip(UUID toldId, long createdGameTime,
 
     /** The phrase arguments, capped at four either way (§30.4). */
     public Object[] arguments() {
+        return arguments(java.util.function.UnaryOperator.identity());
+    }
+
+    /**
+     * The phrase arguments with every cached person's name passed through {@code names} first, so a
+     * Townstead Persona's told-only family name is never told to a listener who has not heard it.
+     */
+    public Object[] arguments(java.util.function.UnaryOperator<String> names) {
         if (isExternal()) {
             return externalArguments.toArray();
         }
-        return new Object[] {subject(nativeEvent, "a_key", nativeEvent.aName()),
-                subject(nativeEvent, "b_key", nativeEvent.bName())};
+        return new Object[] {subject(nativeEvent, "a_key", names.apply(nativeEvent.aName())),
+                subject(nativeEvent, "b_key", names.apply(nativeEvent.bName()))};
     }
 
     /**

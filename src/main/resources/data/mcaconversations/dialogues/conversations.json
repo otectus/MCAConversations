@@ -1,6 +1,18 @@
 {
   "answers": [
     {
+      "name": "attention",
+      "constraints": "!baby",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_open_attention": true
+          }
+        }
+      ]
+    },
+    {
       "name": "chitchat",
       "constraints": "!baby",
       "results": [
@@ -101,6 +113,7 @@
     },
     {
       "name": "back",
+      "priority": 1000,
       "results": [
         {
           "baseChance": 1,

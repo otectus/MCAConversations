@@ -1,0 +1,69 @@
+{
+  "answers": [
+    {
+      "name": "ask_worth_repeating",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "community.things_heard.open.explained"
+            },
+            "conversations_disposition_apply": {
+              "topic": "community.hearsay",
+              "deltas": {
+                "familiarity": 2
+              }
+            },
+            "next": "conversations.scene.community.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.community.things_heard.explained"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "rumours_are_cheap",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "community.things_heard.open.agreed"
+            },
+            "conversations_disposition_apply": {
+              "topic": "community.hearsay",
+              "deltas": {
+                "respect": 1
+              }
+            },
+            "next": "conversations.scene.community.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.community.things_heard.agreed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.townstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.community.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

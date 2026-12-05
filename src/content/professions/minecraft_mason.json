@@ -24,8 +24,8 @@
     "unfinished_work"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the course.",
-    "pt": "Vou deixar você voltar à fiada."
+    "en": "I'll let you get back to the wall.",
+    "pt": "Vou deixar você voltar pro muro."
   },
   "slot_lang": {
     "mas_the_granary_wall": {
@@ -114,19 +114,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The foundation.",
-            "pt": "A fundação."
+            "en": "Rushing the footings.",
+            "pt": "Pressa na fundação."
           },
           "lines": {
             "en": [
-              "They want %2$s up by the festival and there is %3$s, and I have said so twice in front of witnesses.",
-              "%3$s under %2$s. It will stand for four years and look perfect for three of them.",
-              "I can build %2$s fast or I can build it once. Everybody nods at that sentence and then asks about the festival again."
+              "They want %2$s up before the festival, even with %3$s. Told them twice in front of witnesses, and they still keep pushing.",
+              "Put %2$s on top of %3$s and sure, it'll look crisp for three years. Year four, the whole face starts bowing.",
+              "I can throw %2$s up fast, or I can build it once. Everyone nods along, then asks if it'll be dry by the festival."
             ],
             "pt": [
-              "Querem %2$s de pé até a festa e existe %3$s, e eu já disse isso duas vezes diante de testemunhas.",
-              "%3$s embaixo de %2$s. Vai ficar de pé por quatro anos e parecer perfeito em três deles.",
-              "Posso construir %2$s rápido ou posso construir uma vez só. Todo mundo concorda com essa frase e depois pergunta da festa de novo."
+              "Querem %2$s pronto antes da festa, mesmo com %3$s. Já avisei duas vezes na frente de testemunhas e continuam insistindo.",
+              "Se botar %2$s em cima de %3$s, fica lindo por uns três anos. No quarto, a parede inteira começa a embarrigar.",
+              "Posso erguer %2$s às pressas, ou fazer uma vez só pra durar. Todo mundo concorda balançando a cabeça e logo pergunta se seca até a festa."
             ]
           },
           "replies": [
@@ -139,8 +139,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What happens in four years?",
-                "pt": "O que acontece em quatro anos?"
+                "en": "What actually gives out if you rush it?",
+                "pt": "O que cede primeiro se fizer correndo?"
               },
               "phrases": [
                 "what happens in four years",
@@ -148,7 +148,8 @@
               ],
               "requires_any": [
                 "years",
-                "fail"
+                "fail",
+                "actually"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -165,14 +166,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "A crack from the corner, thin as a hair, and then a wet winter, and then %2$s is a repair that costs four times the building.",
-                    "Nothing dramatic. One corner drops a finger's width. Doors stop shutting. Everybody blames the carpenter.",
-                    "I will be blamed, and I will deserve some of it, because a mason who builds what she was told to build is still the one who built it."
+                    "Hairline crack at the corner first. One wet winter gets inside it, and suddenly %2$s costs four times as much to tear down and redo.",
+                    "Nothing loud. One corner sinks a finger's width, the doors jam in their frames, and of course everyone blames the carpenter.",
+                    "My name's still on the mortar, even if they forced my hand. Nobody remembers who rushed the job once the wall splits."
                   ],
                   "pt": [
-                    "Uma trinca no canto, fina como um fio, depois um inverno chuvoso, e aí %2$s vira um conserto que custa quatro vezes a obra.",
-                    "Nada dramático. Um canto cede a largura de um dedo. As portas param de fechar. Todo mundo culpa o carpinteiro.",
-                    "Vou ser culpada, e vou merecer parte, porque uma pedreira que constrói o que mandaram continua sendo quem construiu."
+                    "Começa com uma trinca fininha no canto. Entra um inverno de chuva ali dentro, e logo %2$s custa o quádruplo pra refazer.",
+                    "Nada escandaloso. Um canto afunda um dedo, as portas travam no batente, e claro que sobra pro carpinteiro.",
+                    "Quem assentou a pedra leva a culpa, mesmo se mandaram correr. Depois que racha, ninguém lembra quem apressou a obra."
                   ]
                 }
               }
@@ -186,8 +187,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Refuse to build it that way.",
-                "pt": "Recuse construir assim."
+                "en": "Then don't build it. Let them wait.",
+                "pt": "Não construa assim. Deixe eles esperarem."
               },
               "phrases": [
                 "refuse to build it that way",
@@ -196,7 +197,8 @@
               "requires_any": [
                 "refuse",
                 "hold",
-                "footing"
+                "footing",
+                "wait"
               ],
               "disposition": {
                 "respect": 4,
@@ -221,14 +223,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then I lose the work and somebody worse takes it, and the wall goes up anyway. I have thought about that a great deal.",
-                    "I will say it a third time, in writing, and I will build it properly or I will build nothing. That is the only version I can live in.",
-                    "Yes. And if they find another mason, at least the record will say I told them, and in six years the record is all anybody will have."
+                    "If I walk off, they'll hire some hack who'll slap mortar on mud and take the coin. Beats me which is worse.",
+                    "I'm putting my warning on paper this time. Either we dig it right, or my trowel stays in the bucket.",
+                    "Might come to that. At least if someone else wrecks it, folks'll know I wouldn't sign off on bad ground."
                   ],
                   "pt": [
-                    "Aí eu perco a obra e alguém pior pega, e o muro sobe do mesmo jeito. Pensei muito nisso.",
-                    "Vou dizer uma terceira vez, por escrito, e construo direito ou não construo nada. É a única versão em que eu consigo viver.",
-                    "Sim. E se acharem outro pedreiro, ao menos o registro vai dizer que eu avisei, e em seis anos o registro é tudo o que vai restar."
+                    "Se eu sair fora, chamam qualquer curioso que joga massa na lama e pega a moeda. Nem sei o que é pior.",
+                    "Dessa vez vou deixar avisado no papel. Ou cava direito, ou minha colher fica dentro do balde.",
+                    "Capaz de chegar nisso. Pelo menos, se outro estragar, vão saber que não fui eu que aceitei terreno ruim."
                   ]
                 }
               }
@@ -242,8 +244,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "That's a rotten position to be in.",
-                "pt": "É uma posição horrível."
+                "en": "They've got you cornered either way.",
+                "pt": "Te botaram contra a parede de qualquer jeito."
               },
               "phrases": [
                 "that is a rotten position to be in",
@@ -252,7 +254,8 @@
               "requires_any": [
                 "position",
                 "rotten",
-                "stuck"
+                "stuck",
+                "cornered"
               ],
               "disposition": {
                 "warmth": 3
@@ -265,14 +268,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "It is the position of the trade. Everything I build is judged by people who will be dead before it is tested.",
-                    "Thank you. What I mind is not the argument. It is being treated as difficult for saying a thing that is simply true about soil.",
-                    "I have been in it four times and won twice. Those are honest odds, and I go into the fifth knowing them."
+                    "Comes with the lime on your boots. Everyone wants cheap and fast until the frost heaves the sill.",
+                    "I don't even mind the shouting. What grates is getting treated like I'm stubborn just for knowing how dirt behaves.",
+                    "Had this same fight four times before and won twice. Odds aren't great, so my knees are already aching for it."
                   ],
                   "pt": [
-                    "É a posição do ofício. Tudo o que eu construo é julgado por gente que vai estar morta antes de ser testado.",
-                    "Obrigada. O que me incomoda não é a discussão. É ser tratada como difícil por dizer uma coisa que é simplesmente verdade sobre solo.",
-                    "Já estive nela quatro vezes e ganhei duas. São chances honestas, e vou para a quinta sabendo disso."
+                    "Faz parte de ter cal na bota. Todo mundo quer barato e rápido até a geada entortar a soleira.",
+                    "Nem ligo pra discussão. O que irrita é me chamarem de difícil só porque sei como a terra trabalha.",
+                    "Já comprei essa briga quatro vezes e ganhei duas. Não é grande vantagem, mas não vou baixar a cabeça agora."
                   ]
                 }
               }
@@ -290,19 +293,19 @@
             "build"
           ],
           "prompt": {
-            "en": "That foundation.",
-            "pt": "Aquela fundação."
+            "en": "About that foundation.",
+            "pt": "Sobre aquela fundação."
           },
           "lines": {
             "en": [
-              "They gave me the extra fortnight. %2$s is on proper footings and it will be standing when this village has forgotten my name.",
-              "I put it in writing and they read it and something changed. I have no idea which sentence did it.",
-              "Dug down another three feet. The festival happened around a hole in the ground, and nobody has mentioned it since."
+              "Got my extra two weeks. %2$s sits on solid footings now, long past the day anyone here remembers my face.",
+              "Sent the written note over and they blinked first. No clue which line scared them, maybe the bit about roof tiles falling.",
+              "We dug down another three feet. They held the festival around an open trench, and funny enough, nobody complained once."
             ],
             "pt": [
-              "Me deram as duas semanas extras. %2$s está sobre sapatas de verdade e vai estar de pé quando esta vila tiver esquecido meu nome.",
-              "Botei por escrito, eles leram e alguma coisa mudou. Não faço ideia de qual frase fez isso.",
-              "Cavamos mais um metro. A festa aconteceu em volta de um buraco no chão, e ninguém comentou desde então."
+              "Consegui minhas duas semanas extras. %2$s agora tá em sapata firme, pra durar muito depois que ninguém mais lembrar da minha cara.",
+              "Mandei o bilhete avisando e eles recuaram. Não faço ideia de qual frase assustou, talvez a parte do telhado vindo abaixo.",
+              "Cavamos mais um metro fundo. Fizeram a festa em volta da vala aberta e, curioso, ninguém piou."
             ]
           },
           "replies": [
@@ -315,8 +318,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Does it bother you not to see them finished?",
-                "pt": "Incomoda não ver elas prontas?"
+                "en": "Ever mind only laying the start of it?",
+                "pt": "Não incomoda fazer só a parte de baixo?"
               },
               "phrases": [
                 "does it bother you not to see them finished",
@@ -325,7 +328,8 @@
               "requires_any": [
                 "bother",
                 "finished",
-                "feel"
+                "feel",
+                "laying"
               ],
               "disposition": {
                 "familiarity": 3
@@ -339,14 +343,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It is the best part. I am one course in a wall that a dozen people will build, and being one course is a perfectly good thing to be.",
-                    "My grandmother laid the church footings. I have stood on them. That is as close to an answer as I have and it is enough.",
-                    "What bothers me is being hurried. Never the length. A hundred years is fine; a fortnight taken off the front of it is not."
+                    "Not a bit. Plenty of hands stack stone after I'm done, and laying the bottom line straight is honest enough work.",
+                    "My grandma laid the church footings, and I stood on that porch last week. Good enough answer for my backache.",
+                    "Only thing I hate is getting rushed. A wall standing for a century is fine; cutting two weeks off the trench isn't."
                   ],
                   "pt": [
-                    "É a melhor parte. Sou uma fiada num muro que doze pessoas vão levantar, e ser uma fiada é uma coisa perfeitamente boa de se ser.",
-                    "Minha avó assentou as fundações da igreja. Já pisei nelas. É o mais perto de uma resposta que eu tenho, e basta.",
-                    "O que me incomoda é a pressa. Nunca o prazo. Cem anos está ótimo; duas semanas tiradas do começo, não."
+                    "Nem um pouco. Vem muita mão levantar o resto depois, e deixar a base no prumo já é serviço de sobra.",
+                    "Minha avó assentou a base da igreja, e semana passada eu tava pisando lá. Isso já paga metade da dor nas costas.",
+                    "Só não aguento é pressa. Um muro de cem anos eu encaro feliz; cortar duas semanas de vala, nunca."
                   ]
                 }
               }
@@ -393,19 +397,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The delivery.",
-            "pt": "A entrega."
+            "en": "Trouble with the stone.",
+            "pt": "Problema com a pedra."
           },
           "lines": {
             "en": [
-              "%2$s. Half a cartload of it, and half a cartload is exactly the amount that tempts you to use it anyway.",
-              "I have sorted through %2$s all morning and found enough for two courses out of six.",
-              "%2$s came in and the quarryman is four days away, so the wall stops until somebody rides out there."
+              "Look at this pile: %2$s. Half a cartload, too, just enough to tempt someone lazy into mortaring it in anyway.",
+              "Spent all morning picking through %2$s with a mallet. Barely scraped together two good courses out of six.",
+              "Wagon rolled in with %2$s, and the quarryman is four days' ride out. Everything on the scaffold stops till someone rides."
             ],
             "pt": [
-              "%2$s. Meia carroça disso, e meia carroça é exatamente a quantidade que tenta você a usar assim mesmo.",
-              "Passei a manhã separando %2$s e achei o suficiente para duas fiadas de seis.",
-              "%2$s chegou e o pedreiro da pedreira está a quatro dias daqui, então o muro para até alguém cavalgar até lá."
+              "Olha essa pilha: %2$s. E é logo meia carroça, a conta certa pra tentar um preguiçoso a assentar assim mesmo.",
+              "Passei a manhã inteira batendo e separando %2$s. Mal deu pra juntar duas fiadas boas de seis.",
+              "A carroça chegou com %2$s, e o homem da pedreira tá a quatro dias de cavalo. Obra parada até alguém ir atrás."
             ]
           },
           "replies": [
@@ -418,8 +422,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Could you use it somewhere it matters less?",
-                "pt": "Dá para usar onde importa menos?"
+                "en": "Just bury it in the lower wall.",
+                "pt": "Esconde lá embaixo na parede."
               },
               "phrases": [
                 "could you use it somewhere it matters less",
@@ -428,7 +432,9 @@
               "requires_any": [
                 "matters",
                 "weaker",
-                "place"
+                "place",
+                "bury",
+                "wall"
               ],
               "disposition": {
                 "familiarity": 2
@@ -441,14 +447,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Fill, yes. Facing, never. The trouble is that fill and facing look the same in a cart and only differ in ten years.",
-                    "There is always somewhere. That is exactly the reasoning that puts bad stone in a wall, one sensible decision at a time.",
-                    "A garden edge, a step. Nothing that carries. I keep a low wall behind the workshop entirely out of stone I refused."
+                    "Sure, as rubble fill, never on the face. Trouble is, junk stone looks fine in the pile until ten winters hit it.",
+                    "Always a corner somewhere, right? That's exactly how garbage ends up inside a wall, one cheap shortcut at a time.",
+                    "Maybe a garden curb or a low step. I've got a whole crooked bench behind my shed built out of stuff I rejected."
                   ],
                   "pt": [
-                    "Enchimento, sim. Face, nunca. O problema é que enchimento e face parecem iguais numa carroça e só diferem em dez anos.",
-                    "Sempre tem um lugar. É exatamente esse raciocínio que põe pedra ruim num muro, uma decisão sensata por vez.",
-                    "Uma borda de horta, um degrau. Nada que sustente. Tenho um muro baixo atrás da oficina feito inteiro de pedra que recusei."
+                    "Pra enchimento sim, na face nunca. O ruim é que pedra fraca engana na pilha e só entrega depois de dez invernos.",
+                    "Sempre tem um cantinho, né? É bem assim que porcaria vai parar dentro da parede, um jeitinho de cada vez.",
+                    "Numa borda de horta ou degrau baixo. Até tenho um banco torto atrás da oficina feito só com refugo que recusei."
                   ]
                 }
               }
@@ -464,8 +470,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring you good stone.",
-                "pt": "Vou te trazer pedra boa."
+                "en": "I'll haul you some decent stone.",
+                "pt": "Eu trago pedra boa pra você."
               },
               "phrases": [
                 "i can bring you good stone",
@@ -497,14 +503,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then the courses go up this week and I stop having the same argument with myself every morning.",
-                    "Bring it dry if you can. Wet stone splits in the first frost and the frost is six weeks out.",
-                    "Yes. And I will lay your stone at the corners, where it shows and where it works hardest."
+                    "Do that and the courses go up this week. Saves me from staring at that scrap heap and arguing with myself.",
+                    "Just keep it dry if you can. Waterlogged blocks split wide open on the first hard frost, and autumn's moving fast.",
+                    "Appreciated. I'll save your blocks for the corners, where the weight sits and everybody actually looks."
                   ],
                   "pt": [
-                    "Então as fiadas sobem esta semana e eu paro de ter a mesma discussão comigo toda manhã.",
-                    "Traga seca, se puder. Pedra molhada racha na primeira geada, e a geada está a seis semanas.",
-                    "Sim. E vou assentar a sua pedra nos cantos, onde aparece e onde mais trabalha."
+                    "Fechado. As fiadas sobem ainda essa semana, e eu paro de ficar encarando esse entulho tentando me convencer.",
+                    "Só tenta trazer seca. Pedra encharcada estoura na primeira geada forte, e o frio já tá batendo na porta.",
+                    "Valeu mesmo. Vou guardar as suas pros cantos, onde segura o peso e onde todo mundo bate o olho."
                   ]
                 }
               }
@@ -518,19 +524,19 @@
             "acknowledge"
           ],
           "prompt": {
-            "en": "The wall.",
-            "pt": "O muro."
+            "en": "Finished that wall.",
+            "pt": "O muro ficou pronto."
           },
           "lines": {
             "en": [
-              "Six courses up and true. I ran a line along the top this morning and it did not want correcting anywhere.",
-              "It went up in three days once the stone was right. The waiting was three weeks and the building was three days.",
-              "The corners are the ones you brought. I have not told anybody that and I know it every time I walk past."
+              "Six courses high and dead plumb. Pulled the string tight across the top this morning and didn't have to tap a single block.",
+              "Took three weeks of waiting on decent rock and three days to actually lay it. My shoulders are wrecked, but look at those joints.",
+              "Those corner blocks you hauled are holding the whole run straight. Haven't told a soul, just grin whenever I walk past."
             ],
             "pt": [
-              "Seis fiadas de pé e no prumo. Passei uma linha no topo hoje de manhã e não pediu correção em lugar nenhum.",
-              "Subiu em três dias depois que a pedra ficou certa. A espera foi três semanas e a obra foi três dias.",
-              "Os cantos são os que você trouxe. Não contei isso a ninguém e eu sei toda vez que passo por ali."
+              "Seis fiadas no prumo certinho. Estiquei a linha no topo hoje cedo e não precisei acertar uma pedra sequer na marreta.",
+              "Três semanas esperando pedra que preste e três dias pra levantar tudo. Meu ombro tá moído, mas olha essas juntas.",
+              "Aquelas pedras de canto que você trouxe estão segurando a parede inteira. Não contei pra ninguém, só dou risada quando passo."
             ]
           },
           "replies": [
@@ -543,15 +549,16 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "It'll outlast all of us.",
-                "pt": "Vai durar mais que todos nós."
+                "en": "That wall's staying put for good.",
+                "pt": "Esse muro não sai daí nunca mais."
               },
               "phrases": [
                 "it will outlast all of us",
                 "that wall will outlast everyone here"
               ],
               "requires_any": [
-                "outlast"
+                "outlast",
+                "staying"
               ],
               "disposition": {
                 "warmth": 3,
@@ -566,14 +573,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "That is the plan, and it is a strange plan to hold, because success means never finding out.",
-                    "If it does, nobody will look at it once. A wall that lasts is invisible, and I have made my peace with being invisible.",
-                    "Thank you. My name is on nothing. There is a mason's mark on the third course from the bottom, and that is the whole of my monument."
+                    "Hope so, though it's a funny trade. When I do my job right, I'm long gone before anyone proves it.",
+                    "Best compliment a wall gets is nobody ever noticing it. Means it didn't lean or crack on somebody's head.",
+                    "Ha, no plaque with my name on it. Just my chisel mark tucked low on the third course, and sore knuckles to show for it."
                   ],
                   "pt": [
-                    "É o plano, e é um plano estranho de se ter, porque sucesso significa nunca descobrir.",
-                    "Se durar, ninguém vai olhar uma vez sequer. Um muro que dura é invisível, e eu fiz as pazes com ser invisível.",
-                    "Obrigada. Meu nome não está em nada. Tem uma marca de pedreira na terceira fiada de baixo, e é esse o meu monumento inteiro."
+                    "Tomara, mesmo sendo um ofício engraçado. Quando a gente acerta a mão, já foi embora faz tempo antes de alguém comprovar.",
+                    "O melhor elogio pra um muro é ninguém reparar nele. Quer dizer que não entortou nem caiu em cima de ninguém.",
+                    "Nem placa com meu nome tem. Só minha marca de talhadeira escondida na terceira fiada de baixo, e os nós dos dedos ralados."
                   ]
                 }
               }
@@ -613,19 +620,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "The apprentice.",
-            "pt": "O aprendiz."
+            "en": "The new apprentice.",
+            "pt": "Aprendiz na obra."
           },
           "lines": {
             "en": [
-              "I have %2$s who can lay twice what I can in a day and will not check a single course with a line.",
-              "%2$s is better with a chisel at seventeen than I was at thirty. That is the problem, not the good news.",
-              "Everything %2$s builds looks right. In eleven years half of it will still be right, and neither of us will know which half."
+              "Got %2$s working with me who lays twice my speed and refuses to check a single course with a plumb line.",
+              "At seventeen, %2$s handles a chisel sharper than I did at thirty. Sounds great until you see how cocky fast hands get.",
+              "Everything %2$s puts up looks dead straight today. Ten years from now half of it will hold, and good luck guessing which half."
             ],
             "pt": [
-              "Tenho %2$s que assenta o dobro do que eu num dia e não confere uma fiada sequer com a linha.",
-              "%2$s é melhor com o cinzel aos dezessete do que eu era aos trinta. Esse é o problema, não a boa notícia.",
-              "Tudo o que %2$s constrói parece certo. Em onze anos metade ainda vai estar certa, e nenhum de nós vai saber qual metade."
+              "Tô com %2$s trabalhando comigo que assenta o dobro do meu ritmo e não confere uma fiada sequer no prumo.",
+              "Com dezessete anos, %2$s já bate no cinzel melhor do que eu aos trinta. Parece ótimo, até você ver a pressa subir à cabeça.",
+              "Tudo o que %2$s levanta hoje parece um brinco. Daqui a dez anos só metade fica de pé, e boa sorte pra adivinhar qual."
             ]
           },
           "replies": [
@@ -638,8 +645,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How do you teach patience?",
-                "pt": "Como se ensina paciência?"
+                "en": "How do you even slow someone down?",
+                "pt": "E como faz pra segurar a pressa?"
               },
               "phrases": [
                 "how do you teach patience",
@@ -647,7 +654,8 @@
               ],
               "requires_any": [
                 "patience",
-                "teach"
+                "teach",
+                "someone"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -661,14 +669,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "You cannot. You can only show somebody a failure, and failures in this trade arrive eleven years late.",
-                    "I take them to the granary and show them a crack and say who built it, and then I say she was quicker than me too.",
-                    "Slowly, and by making them pull down their own good work once. It is cruel and it is the only thing that has ever worked."
+                    "You don't with lectures. You only learn by watching a wall fail, and stone waits ten years to embarrass you.",
+                    "I walk them over to the old granary, point at a split corner, and tell them the mason who built it was faster than me too.",
+                    "Only one trick works: make them knock down a wall they thought was finished. Harsh, sure, and it sticks."
                   ],
                   "pt": [
-                    "Não se ensina. Só dá para mostrar um fracasso a alguém, e neste ofício os fracassos chegam onze anos atrasados.",
-                    "Levo ao celeiro, mostro uma trinca e digo quem construiu, e depois digo que ela também era mais rápida que eu.",
-                    "Devagar, e fazendo desmanchar o próprio bom trabalho uma vez. É cruel e é a única coisa que já funcionou."
+                    "No gogó não vai. Só aprende vendo um muro ceder, e pedra demora dez anos pra passar vergonha na sua cara.",
+                    "Levo até o celeiro velho, aponto uma trinca feia no canto e conto que quem ergueu também trabalhava mais rápido que eu.",
+                    "Só tem um jeito que cola: fazer desmanchar um muro que jurava estar pronto. Dói na hora, mas nunca mais esquece."
                   ]
                 }
               }
@@ -682,8 +690,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Let them build one badly and see it.",
-                "pt": "Deixe construir um errado e ver."
+                "en": "Let them botch one and tear it down.",
+                "pt": "Deixa errar um e ter que refazer."
               },
               "phrases": [
                 "let them build one badly and see it",
@@ -692,7 +700,8 @@
               "requires_any": [
                 "badly",
                 "apprentice",
-                "error"
+                "error",
+                "botch"
               ],
               "disposition": {
                 "respect": 3
@@ -710,14 +719,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "On the garden wall, where nothing depends on it. Then we take it down together in a month and I say nothing while we do.",
-                    "Yes. I have been correcting before the error lands, which protects the wall and teaches nobody anything.",
-                    "That is how I learned. I have been trying to spare them it, which is affection getting in the way of the trade."
+                    "On a low yard wall, maybe, where nobody gets crushed. Then a month later we take hammers to it without a word.",
+                    "Fair point. I keep fixing their joints before the mortar sets, which saves the wall and leaves them learning nothing.",
+                    "That's how my old master broke me of rushing. Guess I've been going too easy, and it's ruining their eye."
                   ],
                   "pt": [
-                    "No muro da horta, onde nada depende disso. Aí desmanchamos juntos daqui a um mês e eu não digo nada enquanto isso.",
-                    "Sim. Eu venho corrigindo antes do erro acontecer, o que protege o muro e não ensina nada a ninguém.",
-                    "Foi assim que eu aprendi. Ando tentando poupar deles, o que é afeto atrapalhando o ofício."
+                    "Num murinho de quintal, vai, onde não machuca ninguém. Daqui a um mês a gente quebra tudo junto sem dar sermão.",
+                    "Tem razão. Vivo acertando a massa antes de secar, o que salva o muro e não ensina nada.",
+                    "Foi assim que meu mestre tirou minha pressa. Andei pegando leve demais, e isso só estraga a mão de quem tá aprendendo."
                   ]
                 }
               }
@@ -731,8 +740,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Do the two of you ever disagree about the method?",
-                "pt": "Vocês dois já discordam sobre o método?"
+                "en": "You two butt heads over technique much?",
+                "pt": "Vocês dois batem cabeça sobre técnica?"
               },
               "phrases": [
                 "do the two of you ever disagree about the method",
@@ -740,7 +749,8 @@
               ],
               "requires_any": [
                 "disagree",
-                "argue"
+                "argue",
+                "technique"
               ],
               "disposition": {
                 "familiarity": 2
@@ -759,14 +769,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Daily, and about nothing that matters. We have been stuck on the same small point all week.",
-                    "Constantly. None of it is about whether the wall stands, which is why it is enjoyable.",
-                    "We are at a standstill over a habit, not a fault. Ask me about it and you will see how little is at stake."
+                    "Every single morning, mostly over dumb habits that don't matter. Been deadlocked on the same detail all week.",
+                    "All day long. Neither of us is wrong enough to wreck the wall, so it mostly passes the time.",
+                    "Right now we're dug in over a tiny shop habit, not a real flaw. Ask me about it if you want a laugh."
                   ],
                   "pt": [
-                    "Todo dia, e sobre nada que importe. Estamos travados no mesmo pontinho a semana toda.",
-                    "O tempo todo. Nada disso é sobre o muro ficar de pé, e é por isso que é divertido.",
-                    "Estamos num impasse por causa de um costume, não de um defeito. Pergunte e você vai ver como é pouca coisa."
+                    "Toda santa manhã, quase sempre por bobagem que nem muda nada. Estamos empacados no mesmo detalhe a semana toda.",
+                    "O dia inteiro. Nenhum dos dois erra feio a ponto de derrubar nada, então acaba virando passatempo na obra.",
+                    "Agora mesmo tamos birrando por causa de uma mania boba, nada sério. Pergunta qual é pra você dar risada."
                   ]
                 }
               }
@@ -790,19 +800,19 @@
           ],
           "base_priority": 24,
           "prompt": {
-            "en": "The method.",
-            "pt": "O método."
+            "en": "Arguing over technique.",
+            "pt": "Discussão de técnica."
           },
           "lines": {
             "en": [
-              "%2$s wets the stone before setting it. I was taught dry. Neither of us has lost a wall over it.",
-              "We have argued about the joint width all week, %2$s and I, and the wall goes up straight either way.",
-              "I say you point the seam the same day. %2$s says the next. It is the friendliest argument on the site."
+              "%2$s dunks every block in water before setting it, while I always lay dry. Neither wall's fallen down yet, which drives me nuts.",
+              "Five days now, %2$s and I have been bickering over mortar joint thickness while the wall goes up straight as an arrow.",
+              "I say point the seams same day, and %2$s swears waiting till morning holds tighter. Best harmless fight on site."
             ],
             "pt": [
-              "%2$s molha a pedra antes de assentar. A mim ensinaram a seco. Nenhum de nós perdeu um muro por isso.",
-              "Passamos a semana discutindo a largura da junta, %2$s e eu, e o muro sobe reto de qualquer jeito.",
-              "Eu digo que se rejunta no mesmo dia. %2$s diz que no dia seguinte. É a discussão mais amigável da obra."
+              "%2$s molha cada pedra antes de assentar, e eu sempre bato a seco. Nenhum muro caiu até hoje, o que me tira do sério.",
+              "Já faz cinco dias que %2$s e eu ficamos bicando sobre a espessura da junta enquanto a parede sobe retinha.",
+              "Eu digo que se rejunta no mesmo dia, mas %2$s jura que esperar até de manhã pega melhor. A briga mais boba da obra."
             ]
           },
           "replies": [
@@ -815,8 +825,8 @@
               "tone": "plain",
               "outcome": "qualified",
               "label": {
-                "en": "The apprentice has the better of that one.",
-                "pt": "O aprendiz está com a razão nessa."
+                "en": "Honestly, your apprentice might be right.",
+                "pt": "Nessa aí, o aprendiz tem razão."
               },
               "phrases": [
                 "the apprentice has the better of that one",
@@ -837,14 +847,14 @@
                 "shape": "debate",
                 "lines": {
                   "en": [
-                    "You may both be right. I have been wrong about mortar before and the wall did not care.",
-                    "That is two against one now, and I still intend to do it my way and watch.",
-                    "Possibly. I will try it their way on the garden wall, where nothing depends on it."
+                    "Could be. Wouldn't be the first time I got stubborn about mortar and the wall didn't care one bit.",
+                    "Great, now it's two against one. Still doing it my way on the front wall, just to prove a point.",
+                    "Maybe so. Tell you what, I'll test it their way on the back garden wall where nobody's roof depends on it."
                   ],
                   "pt": [
-                    "Talvez os dois tenham razão. Já errei sobre argamassa antes e o muro nem ligou.",
-                    "Agora são dois contra um, e eu ainda pretendo fazer do meu jeito e observar.",
-                    "Pode ser. Vou tentar do jeito deles no muro da horta, onde nada depende disso."
+                    "Pode até ser. Não seria a primeira vez que eu teimo com argamassa e o muro nem liga.",
+                    "Ótimo, agora é dois contra um. Mesmo assim na fachada vai do meu jeito, nem que seja por teimosia.",
+                    "Talvez. Quer saber? Vou testar do outro jeito lá no muro do fundo, onde não segura telhado de ninguém."
                   ]
                 }
               }
@@ -858,8 +868,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Who taught each of you that?",
-                "pt": "Quem ensinou isso a cada um de vocês?"
+                "en": "Where'd you both pick up those habits?",
+                "pt": "Onde cada um aprendeu desse jeito?"
               },
               "phrases": [
                 "who taught each of you that",
@@ -867,7 +877,8 @@
               ],
               "requires_any": [
                 "taught",
-                "habit"
+                "habit",
+                "whered"
               ],
               "disposition": {
                 "familiarity": 2
@@ -881,14 +892,14 @@
                 "shape": "debate",
                 "lines": {
                   "en": [
-                    "My teacher, who worked dry stone in a dry valley. Theirs worked a river bank. Both of them were right where they stood.",
-                    "That is the whole of it, really: two good teachers, two different sorts of weather.",
-                    "Nobody taught the pupil. That is the part I cannot argue with and do not much like."
+                    "My master cut dry stone in a parched valley, while theirs worked damp riverbeds. Both tricks worked fine where they grew up.",
+                    "Old habits, really. Two different masters, two different climates, and neither of us wants to blink first.",
+                    "Wait till you hear: nobody taught them that. They just figured it out by feel, which is the part that stings."
                   ],
                   "pt": [
-                    "Minha mestra, que trabalhava pedra seca num vale seco. A do aprendiz trabalhava beira de rio. Cada uma tinha razão onde estava.",
-                    "É só isso, no fundo: dois bons mestres, dois tipos de tempo.",
-                    "Ninguém ensinou isso ao aprendiz. É a parte que eu não consigo contestar e de que não gosto muito."
+                    "Minha mestra mexia com pedra seca num vale árido, e a outra escola era de beira de rio. Os dois jeitos funcionavam no lugar certo.",
+                    "No fundo é só costume velho. Dois mestres diferentes, dois climas diferentes, e ninguém quer dar o braço a torcer.",
+                    "O pior é que ninguém ensinou. Descobriu no olho e na mão mesmo, e é isso que dói no orgulho."
                   ]
                 }
               }
@@ -902,15 +913,16 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "That sounds like a good site to work on.",
-                "pt": "Parece uma boa obra para trabalhar."
+                "en": "Sounds like a decent crew you've got.",
+                "pt": "Parece um bom clima de trabalho."
               },
               "phrases": [
                 "that sounds like a good site to work on",
                 "a site worth working on"
               ],
               "requires_any": [
-                "site"
+                "site",
+                "sounds"
               ],
               "disposition": {
                 "warmth": 2,
@@ -925,14 +937,14 @@
                 "shape": "debate",
                 "lines": {
                   "en": [
-                    "It is. An argument you can have over a shared pot at noon is not really an argument.",
-                    "I had not thought of it that way. It is a good week, and I have been describing it as a problem.",
-                    "Most days, yes. We will settle it eventually and then find another one."
+                    "Yeah, it really is. Any row you can still have while sharing lunch stew isn't worth losing sleep over.",
+                    "Funny, I hadn't looked at it like that. Been griping all week when it's actually the smoothest build I've had all year.",
+                    "Most mornings, yeah. We'll hash this one out by Friday and invent some brand new nonsense by Monday."
                   ],
                   "pt": [
-                    "É mesmo. Uma discussão que dá para ter na hora do almoço não é bem uma discussão.",
-                    "Eu não tinha pensado assim. É uma boa semana, e eu venho descrevendo como um problema.",
-                    "Na maioria dos dias, sim. Uma hora resolvemos e então achamos outra."
+                    "É sim. Discussão que continua numa boa dividindo a marmita no almoço não tira o sono de ninguém.",
+                    "Engraçado, nem tinha pensado por esse lado. Passei a semana reclamando da melhor obra que peguei no ano.",
+                    "Na maior parte dos dias, é. Até sexta a gente resolve essa e na segunda inventa outra cisma nova."
                   ]
                 }
               }
@@ -949,19 +961,19 @@
             "pupil"
           ],
           "prompt": {
-            "en": "Your apprentice.",
-            "pt": "Seu aprendiz."
+            "en": "How's the apprentice doing?",
+            "pt": "Como anda o aprendiz?"
           },
           "lines": {
             "en": [
-              "We took the garden wall down together. %2$s did not say a word for an hour and now checks every course.",
-              "It worked, and it cost me a wall and a very quiet afternoon, and I would do it again tomorrow.",
-              "%2$s asked for the line before I offered it, last Tuesday. That is the whole of the trade passed on, in one gesture."
+              "We tore the garden wall down stone by stone. %2$s stayed dead quiet for an hour and hasn't skipped a plumb check since.",
+              "Cost me half a wall and the quietest afternoon all month. Worked like a charm though, and I'd do it again tomorrow.",
+              "Last Tuesday, %2$s reached out for the plumb line before I even offered it. Caught me right off guard."
             ],
             "pt": [
-              "Desmanchamos o muro da horta juntos. %2$s não disse uma palavra por uma hora e agora confere cada fiada.",
-              "Funcionou, e custou um muro e uma tarde muito silenciosa, e eu faria de novo amanhã.",
-              "%2$s pediu a linha antes de eu oferecer, na terça passada. É o ofício inteiro passado adiante, num gesto só."
+              "Desmanchamos o muro da horta pedra por pedra. %2$s passou uma hora sem dar um pio e agora confere toda fiada.",
+              "Custou meio muro e a tarde mais quieta e pesada do mês. Funcionou que foi uma beleza, faria de novo amanhã.",
+              "Na terça passada, %2$s estendeu a mão pedindo a linha de prumo antes mesmo de eu oferecer. Até me pegou de surpresa."
             ]
           },
           "replies": [
@@ -974,8 +986,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "That's the trade passed on.",
-                "pt": "É o ofício passado adiante."
+                "en": "Looks like the lesson stuck.",
+                "pt": "Parece que a lição pegou mesmo."
               },
               "phrases": [
                 "that is the trade passed on",
@@ -983,7 +995,8 @@
               ],
               "requires_any": [
                 "passed",
-                "handed"
+                "handed",
+                "lesson"
               ],
               "disposition": {
                 "warmth": 3,
@@ -998,14 +1011,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "One gesture at a time. It took my own teacher nine years and I thought she was slow, and now I understand she was on schedule.",
-                    "Thank you. It is the only work I do that I will see finished, which is a strange consolation and I take it.",
-                    "The wall we pulled down was better than anything I built at that age. That is what made it a lesson rather than a punishment."
+                    "Little by little. Took my old master nine years with me, and I thought she crawled, till I saw how much had to stick.",
+                    "Walls outlive me anyway. Seeing someone else get the hang of the trowel is the only finished work I'll ever see.",
+                    "Funny part is, the wall we knocked down wasn't even ugly. Better than my stuff at that age, which is why the lesson hurt enough to work."
                   ],
                   "pt": [
-                    "Um gesto por vez. Minha mestra levou nove anos e eu achava que era lenta, e agora entendo que estava no prazo.",
-                    "Obrigada. É o único trabalho meu que vou ver terminado, o que é um consolo estranho e eu aceito.",
-                    "O muro que desmanchamos era melhor do que qualquer coisa que eu construí naquela idade. Foi isso que fez daquilo uma lição e não um castigo."
+                    "Um passo de cada vez. Minha mestra levou nove anos comigo e eu achava devagar, até perceber quanta coisa tem que entrar na cabeça.",
+                    "Muro dura mais que eu mesmo. Ver alguém pegar o jeito da colher é a única coisa pronta que eu ainda alcanço.",
+                    "O curioso é que o muro derrubado nem tava feio. Era melhor que os meus naquela idade, por isso mesmo a lição doeu na medida certa."
                   ]
                 }
               }
@@ -1017,17 +1030,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Was there anything else?",
-      "pt": "Tinha mais alguma outra coisa?"
+      "en": "Need anything else?",
+      "pt": "Precisa de mais alguma coisa?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of laying a wall?",
-        "pt": "Qual é a parte mais difícil de levantar um muro?"
+        "en": "What's the trickiest part of laying stone?",
+        "pt": "O que dá mais trabalho pra assentar pedra?"
       },
       "requires_any": [
         "hardest",
-        "wall"
+        "wall",
+        "trickiest"
       ],
       "phrases": [
         "what is the hardest part of laying a wall",
@@ -1035,8 +1049,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the stone.",
-      "pt": "Vou deixar você com a pedra."
+      "en": "Back to the stone, then.",
+      "pt": "Vou deixar você com suas pedras."
     }
   }
 }

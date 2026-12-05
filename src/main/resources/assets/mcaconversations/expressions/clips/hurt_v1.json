@@ -1,0 +1,95 @@
+{
+  "version": 3,
+  "name": "Hurt",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A small withdrawal and a lowered head, for an actual hurt or rupture.",
+  "uuid": "10d5dcf7-16eb-3fd0-9523-467f388cf7ae",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 32,
+    "stopTick": 37,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 8.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": 4.0,
+          "yaw": 0.0,
+          "roll": -2.0
+        },
+        "leftArm": {
+          "pitch": 4.0,
+          "yaw": 0.0,
+          "roll": 2.0
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 18.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": 10.0,
+          "yaw": 0.0,
+          "roll": -5.0
+        },
+        "leftArm": {
+          "pitch": 10.0,
+          "yaw": 0.0,
+          "roll": 5.0
+        }
+      },
+      {
+        "tick": 26,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 16.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": 8.0,
+          "yaw": 0.0,
+          "roll": -4.0
+        },
+        "leftArm": {
+          "pitch": 8.0,
+          "yaw": 0.0,
+          "roll": 4.0
+        }
+      },
+      {
+        "tick": 32,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 6.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        "rightArm": {
+          "pitch": 2.0,
+          "yaw": 0.0,
+          "roll": -1.0
+        },
+        "leftArm": {
+          "pitch": 2.0,
+          "yaw": 0.0,
+          "roll": 1.0
+        }
+      }
+    ]
+  }
+}

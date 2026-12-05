@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:known_situation_family",
+  "enabled": true,
+  "comment": "A situation you already know about has moved on since you last heard.",
+  "provider": "mcaconversations:known_situation",
+  "opportunity": "family",
+  "category": "mcaconversations:family",
+  "priority": 50,
+  "preview_disclosure": "category",
+  "audience": "eligible_player",
+  "requirements": {
+    "available_route": true
+  },
+  "novelty": "source_semantic_revision",
+  "consume_on": "matching_line_delivered",
+  "urgency": 1
+}

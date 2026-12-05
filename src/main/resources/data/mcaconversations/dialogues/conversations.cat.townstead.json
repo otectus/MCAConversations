@@ -101,6 +101,102 @@
           }
         },
         {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.wellbeing.feeling_the_cold"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.wellbeing.feeling_the_cold",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "wellbeing",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "wellbeing.feeling_the_cold.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.wellbeing",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.wellbeing.feeling_the_cold.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.wellbeing.feeling_the_cold"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.wellbeing.feeling_the_heat"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.wellbeing.feeling_the_heat",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "wellbeing",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "wellbeing.feeling_the_heat.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.wellbeing",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.wellbeing.feeling_the_heat.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.wellbeing.feeling_the_heat"
+            }
+          }
+        },
+        {
           "baseChance": 800,
           "conditions": [
             {
@@ -121,6 +217,18 @@
               "chance": -5000,
               "conversations_scene": {
                 "is": "topic.wellbeing.worn_out"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.wellbeing.feeling_the_cold"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.wellbeing.feeling_the_heat"
               }
             }
           ],
@@ -256,6 +364,102 @@
           }
         },
         {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.daily_rhythm.on_the_way_out"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.daily_rhythm.on_the_way_out",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "daily_rhythm",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "daily_rhythm.on_the_way_out.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.daily_rhythm",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.daily_rhythm.on_the_way_out.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.daily_rhythm.on_the_way_out"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.daily_rhythm.among_friends"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.daily_rhythm.among_friends",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "daily_rhythm",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "daily_rhythm.among_friends.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.daily_rhythm",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.daily_rhythm.among_friends.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.daily_rhythm.among_friends"
+            }
+          }
+        },
+        {
           "baseChance": 800,
           "conditions": [
             {
@@ -276,6 +480,18 @@
               "chance": -5000,
               "conversations_scene": {
                 "is": "topic.daily_rhythm.off_duty"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.daily_rhythm.on_the_way_out"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.daily_rhythm.among_friends"
               }
             }
           ],
@@ -414,6 +630,249 @@
           }
         },
         {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.mastery.training_going"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.mastery.training_going",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "mastery",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "mastery.training_going.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.mastery",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.mastery.training_going.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.mastery.training_going"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.mastery.top_of_the_trade"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.mastery.top_of_the_trade",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "mastery",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "mastery.top_of_the_trade.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.mastery",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.mastery.top_of_the_trade.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.mastery.top_of_the_trade"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.mastery.work_without_ranks"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.mastery.work_without_ranks",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "mastery",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "mastery.work_without_ranks.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.mastery",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.mastery.work_without_ranks.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.mastery.work_without_ranks"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.mastery.whats_on_the_board"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.mastery.whats_on_the_board",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "mastery",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "mastery.whats_on_the_board.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.mastery",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.mastery.whats_on_the_board.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.mastery.whats_on_the_board",
+              "vars": [
+                "townstead_work_product"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.mastery.orders_on_hold"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.mastery.orders_on_hold",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "mastery",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "mastery.orders_on_hold.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.mastery",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.mastery.orders_on_hold.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.mastery.orders_on_hold"
+            }
+          }
+        },
+        {
           "baseChance": 800,
           "conditions": [
             {
@@ -434,6 +893,36 @@
               "chance": -5000,
               "conversations_scene": {
                 "is": "topic.mastery.still_learning"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.mastery.training_going"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.mastery.top_of_the_trade"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.mastery.work_without_ranks"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.mastery.whats_on_the_board"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.mastery.orders_on_hold"
               }
             }
           ],
@@ -932,6 +1421,198 @@
           }
         },
         {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.community.our_ways"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.community.our_ways",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "community",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "community.our_ways.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.community",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.community.our_ways.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.community.our_ways"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.community.those_who_lead_doubted"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.community.those_who_lead_doubted",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "community",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "community.those_who_lead_doubted.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.community",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.community.those_who_lead_doubted.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.community.those_who_lead_doubted"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.community.those_who_lead_trusted"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.community.those_who_lead_trusted",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "community",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "community.those_who_lead_trusted.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.community",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.community.those_who_lead_trusted.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.community.those_who_lead_trusted"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.community.things_heard"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.community.things_heard",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "community",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "community.things_heard.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.community",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.community.things_heard.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.community.things_heard"
+            }
+          }
+        },
+        {
           "baseChance": 800,
           "conditions": [
             {
@@ -952,6 +1633,30 @@
               "chance": -5000,
               "conversations_scene": {
                 "is": "topic.community.how_far_we_came"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.community.our_ways"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.community.those_who_lead_doubted"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.community.those_who_lead_trusted"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.community.things_heard"
               }
             }
           ],
@@ -1149,6 +1854,7 @@
     },
     {
       "name": "back",
+      "priority": 1000,
       "results": [
         {
           "baseChance": 1,

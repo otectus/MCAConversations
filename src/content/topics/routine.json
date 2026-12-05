@@ -10,14 +10,14 @@
   "return_question": "conversations.cat.chitchat",
   "leave_lines": {
     "en": [
-      "Same again tomorrow, near enough.",
-      "That is the shape of it.",
-      "Back to it, then."
+      "Same drill tomorrow, give or take.",
+      "Well, the chores aren't doing themselves.",
+      "Catch you after I wrap up here."
     ],
     "pt": [
-      "Amanhã quase igual.",
-      "É esse o formato da coisa.",
-      "De volta ao trabalho, então."
+      "Amanhã começa tudo de novo.",
+      "Bom, o serviço não vai se fazer sozinho.",
+      "A gente se vê quando eu terminar por aqui."
     ]
   },
   "ages": [
@@ -25,30 +25,30 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Sounds a full day.",
-    "pt": "Parece um dia cheio."
+    "en": "I'll let you get to it.",
+    "pt": "Vou deixar você seguir o dia."
   },
   "followup": {
     "prompt": {
-      "en": "Still curious about the day?",
-      "pt": "Ainda curioso sobre o dia?"
+      "en": "More about the day?",
+      "pt": "Quer saber mais do dia?"
     },
     "leave": {
-      "en": "Back to it, then.",
-      "pt": "De volta ao trabalho, então."
+      "en": "Get back to it, then.",
+      "pt": "Melhor voltar ao serviço."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "A routine ought to make a day easier, not fill every moment of it.",
-        "I like a simple plan with room for things to go slightly wrong.",
-        "A useful routine leaves a little room for the day to surprise you."
+        "My day runs on habit more than anything else.",
+        "Get the heavy stuff done early, and the rest sorts itself out.",
+        "I stick to a loose order. Too strict and one broken tool ruins everything."
       ],
       "pt": [
-        "A rotina deveria facilitar o dia, não ocupar cada instante.",
-        "Gosto de um plano simples, com espaço para as coisas saírem um pouco errado.",
-        "Uma rotina útil deixa espaço para o dia surpreender você."
+        "Meu dia vai mais no costume do que em qualquer plano.",
+        "Faço o mais pesado cedo, e o resto vai se ajeitando.",
+        "Sigo uma ordem meio solta. Se apertar demais, qualquer imprevisto estraga tudo."
       ]
     },
     "open": {
@@ -63,19 +63,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "How the day runs.",
-        "pt": "Como o dia corre."
+        "en": "How the day goes",
+        "pt": "Como o dia anda"
       },
       "lines": {
         "en": [
-          "A routine ought to make a day easier, not fill every moment of it.",
-          "I like a simple plan with room for things to go slightly wrong.",
-          "A useful routine leaves a little room for the day to surprise you."
+          "I keep a rough rhythm, nothing fancy. Things break too often for strict schedules.",
+          "If I plan every hour, half the village shows up to wreck it by noon.",
+          "Give me three things to finish before dark and some slack in between. That works."
         ],
         "pt": [
-          "A rotina deveria facilitar o dia, não ocupar cada instante.",
-          "Gosto de um plano simples, com espaço para as coisas saírem um pouco errado.",
-          "Uma rotina útil deixa espaço para o dia surpreender você."
+          "Levo o dia num ritmo simples. Sempre aparece coisa quebrada para atrapalhar plano certinho.",
+          "Se eu marcar hora para tudo, antes do meio-dia já aparece alguém para bagunçar.",
+          "Tendo umas três coisas para fechar antes de escurecer e uma folga no meio, já me viro."
         ]
       },
       "replies": [
@@ -88,8 +88,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Which part needs the most care?",
-            "pt": "Que parte exige mais cuidado?"
+            "en": "What throws your day off fastest?",
+            "pt": "O que mais bagunça o seu dia?"
           },
           "phrases": [
             "which part needs the most care"
@@ -99,7 +99,8 @@
             "part",
             "needs",
             "most",
-            "care"
+            "care",
+            "fastest"
           ],
           "disposition": {
             "familiarity": 2
@@ -111,14 +112,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Leaving room between tasks. That's where a little rest could fit.",
-                "Knowing when to pause. I'd rather protect a little free time than plan it away.",
-                "Protecting a little unclaimed time. A plan can fill every gap if I let it."
+                "Trying to cram too much in. One delay and I'm rushing till supper.",
+                "Saying yes to quick favors. Five minutes here and there eats a whole afternoon.",
+                "Forgetting to sit down for ten minutes. Once I skip lunch, I'm useless by four."
               ],
               "pt": [
-                "Deixar espaço entre as tarefas. É aí que cabe um pouco de descanso.",
-                "Saber quando parar. Prefiro preservar um pouco de tempo livre a ocupá-lo no plano.",
-                "Preservar um pouco de tempo livre. Um plano pode ocupar cada brecha se eu deixar."
+                "Querer enfiar coisa demais no mesmo dia. Um atraso já me faz correr até a janta.",
+                "Aceitar favorzinho rápido. Cinco minutos aqui, cinco ali, e lá se foi a tarde inteira.",
+                "Esquecer de parar nem que seja dez minutos. Se pulo o almoço, às quatro já não presto."
               ]
             },
             "epistemic": "inferred",
@@ -134,8 +135,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "A steady day is worth having.",
-            "pt": "Um dia tranquilo vale a pena."
+            "en": "A steady pace beats burning out.",
+            "pt": "Um ritmo firme vale mais que correria."
           },
           "phrases": [
             "a steady day is worth having"
@@ -156,14 +157,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Yes. Especially if it includes a bit of time that isn't already spoken for.",
-                "I agree. I'd leave some room in it for a proper pause.",
-                "It is. Especially when there's space in it to pause."
+                "Right? You still get the work done, just without snapping at everybody.",
+                "Took me years to figure that out, honestly. Slow and steady actually finishes.",
+                "Hard to argue with that. Better to have energy left when the sun goes down."
               ],
               "pt": [
-                "Sim. Ainda mais se incluir um tempo que ainda não tenha dono.",
-                "Concordo. Eu deixaria algum espaço para uma pausa de verdade.",
-                "Vale sim. Ainda mais quando há espaço para uma pausa."
+                "Pois é. O trabalho sai do mesmo jeito, só que sem descontar nos outros.",
+                "Demorei para aprender isso, viu? Devagar e sempre acaba rendendo mais.",
+                "Não tem como discordar. Melhor sobrar um pouco de fôlego quando escurece."
               ]
             },
             "epistemic": "inferred",
@@ -179,8 +180,8 @@
           "tone": "blunt",
           "outcome": "rebuffed",
           "label": {
-            "en": "Routine is dull and pointless.",
-            "pt": "Rotina é chata e inútil."
+            "en": "Sounds boring. Why bother planning?",
+            "pt": "Que coisa sem graça. Para quê?"
           },
           "phrases": [
             "routine is dull and pointless"
@@ -188,7 +189,8 @@
           "requires_any": [
             "routine",
             "dull",
-            "pointless"
+            "pointless",
+            "planning"
           ],
           "disposition": {
             "warmth": -2,
@@ -207,14 +209,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "It can be dull. Pointless is where we disagree.",
-                "Then we like different sorts of days. That's all right.",
-                "I find some use in it. We'll have to differ there."
+                "Boring beats scrambling when the roof leaks. You do it your way.",
+                "Sure, until winter hits and you forgot to stack wood. Suit yourself.",
+                "Maybe to you. Keeps me from forgetting half the stuff I owe people."
               ],
               "pt": [
-                "Pode ser chata. No inútil é que discordamos.",
-                "Então gostamos de tipos diferentes de dia. Tudo bem.",
-                "Eu vejo alguma utilidade. Vamos ter que discordar nisso."
+                "Chato é ficar na correria quando a goteira começa. Faz do seu jeito.",
+                "Claro, até o frio chegar e faltar lenha. Cada um sabe de si.",
+                "Para você, talvez. Pelo menos não esqueço metade do que combinei."
               ]
             },
             "epistemic": "inferred",
@@ -237,19 +239,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "The part you guard.",
-        "pt": "A parte que você protege."
+        "en": "Time you won't give up",
+        "pt": "A hora que ninguém tira"
       },
       "lines": {
         "en": [
-          "There is a quarter of an hour in it that I will move anything else to protect.",
-          "One piece of the day is mine, and everybody here has learned to knock during it rather than walk in.",
-          "I give up any part of it you like except one, and I have given up the others often enough to know."
+          "There's a quiet twenty minutes after midday chores that I won't trade for anything.",
+          "Everybody around here knows not to bother me right after I finish the heavy haul.",
+          "You can ask me for help almost anytime, except that one stretch when I finally sit down."
         ],
         "pt": [
-          "Existe um quarto de hora nele que eu movo qualquer outra coisa para proteger.",
-          "Um pedaço do dia é meu, e todo mundo aqui aprendeu a bater em vez de entrar nessa hora.",
-          "Abro mão de qualquer parte que você quiser, menos de uma, e já abri mão das outras o bastante para saber."
+          "Tem uns vinte minutos depois do serviço pesado que eu não troco por nada.",
+          "Por aqui todo mundo já sabe que não adianta me chamar logo que eu largo as ferramentas.",
+          "Pode pedir ajuda quase a qualquer hora, menos naquele tempinho que tiro para sentar em paz."
         ]
       },
       "replies": [
@@ -262,15 +264,16 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "How would you protect a little free time?",
-            "pt": "Como você preservaria um pouco de tempo livre?"
+            "en": "How do you keep people off your back?",
+            "pt": "Como você faz para ninguém atrapalhar?"
           },
           "phrases": [
             "how would you protect a little free time"
           ],
           "requires_any": [
             "protect",
-            "little"
+            "little",
+            "people"
           ],
           "disposition": {
             "familiarity": 3,
@@ -290,14 +293,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Choose a reasonable stopping point. Otherwise every finished task invites another.",
-                "Treat it as part of the day, instead of whatever happens to be left over.",
-                "Leave it a place in the plan before other things claim it."
+                "I put the tools away and walk somewhere noisy people don't check. Simple as that.",
+                "Started telling folks I'll look at it after tea. Nobody pushes once they know the rule.",
+                "I shut the door and pretend I didn't hear the first knock."
               ],
               "pt": [
-                "Escolheria um ponto razoável para parar. Senão, cada tarefa terminada chama outra.",
-                "Trataria como parte do dia, não como o que sobrar por acaso.",
-                "Eu daria espaço no plano antes que outras coisas ocupassem."
+                "Guardo as ferramentas e vou para um canto onde ninguém vai procurar. Simples assim.",
+                "Comecei a avisar que só vejo depois do café. Quando acostumam, nem insistem.",
+                "Fecho a porta e finjo que não ouvi a primeira batida."
               ]
             },
             "epistemic": "inferred",
@@ -313,8 +316,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Hold on to that breathing room.",
-            "pt": "Preserve esse espaço para respirar."
+            "en": "Good. Guard that break closely.",
+            "pt": "Faz bem. Não abra mão disso."
           },
           "phrases": [
             "hold on to that breathing room"
@@ -322,7 +325,8 @@
           "requires_any": [
             "hold",
             "breathing",
-            "room"
+            "room",
+            "closely"
           ],
           "disposition": {
             "warmth": 3,
@@ -335,14 +339,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "That's what I'd like. A little space can help the rest of the day go better.",
-                "I will try. It's easy to give away five minutes until there are none left.",
-                "I think I should. A day needs room to breathe too."
+                "Plan to. Give folks five minutes of your break and pretty soon it's gone.",
+                "Definitely. Everything goes smoother when my head isn't buzzing from non-stop work.",
+                "I'm trying to. Even an hour less rest catches up fast."
               ],
               "pt": [
-                "É o que quero. Um pouco de folga pode ajudar o resto do dia.",
-                "Vou tentar. É fácil ceder cinco minutos até não sobrar nenhum.",
-                "Acho que devo. Um dia também precisa respirar."
+                "Pode deixar. Se você cede cinco minutos da pausa, logo perde tudo.",
+                "Com certeza. Tudo rende melhor quando a cabeça não fica zumbindo de cansaço.",
+                "Estou tentando. Qualquer descanso cortado cobra a conta rápido."
               ]
             },
             "epistemic": "inferred",
@@ -358,8 +362,8 @@
           "tone": "blunt",
           "outcome": "rebuffed",
           "label": {
-            "en": "Free time is a luxury people haven't earned.",
-            "pt": "Tempo livre é um luxo que as pessoas não mereceram."
+            "en": "Breaks are just an excuse to slack off.",
+            "pt": "Pausa é só desculpa para fazer corpo mole."
           },
           "phrases": [
             "free time is a luxury people havent earned"
@@ -368,7 +372,8 @@
             "luxury",
             "people",
             "havent",
-            "earned"
+            "earned",
+            "breaks"
           ],
           "disposition": {
             "warmth": -2,
@@ -387,14 +392,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I don't think rest should need to be earned that way.",
-                "That's a hard rule. I'm not persuaded by it.",
-                "I don't think rest is something only the most productive deserve."
+                "Work yourself ragged if you want. I prefer staying useful past Tuesday.",
+                "Spoken like someone who doesn't haul crates all morning. Move along.",
+                "Yeah, well, broken backs don't finish harvests either. Think what you like."
               ],
               "pt": [
-                "Não acho que seja preciso merecer o descanso desse jeito.",
-                "É uma regra dura. Não me convence.",
-                "Não acho que descanso seja algo que só quem mais produz merece."
+                "Se quiser se acabar de trabalhar, fique à vontade. Eu prefiro aguentar a semana inteira.",
+                "Fala assim quem não carrega peso a manhã toda. Vai andando.",
+                "É, mas coluna travada também não colhe nada. Pense o que quiser."
               ]
             },
             "epistemic": "inferred",
@@ -435,19 +440,19 @@
       "cooldown_days": 2,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "This hour of it.",
-        "pt": "Esta hora dele."
+        "en": "Starting the morning",
+        "pt": "Logo de manhã"
       },
       "lines": {
         "en": [
-          "Morning seems a good time to put things in order before getting carried away.",
-          "I like a plan that's simple enough to remember before breakfast.",
-          "I'd like to begin with a plan that leaves a little room for the unexpected."
+          "Morning's the only time my head is clear enough to sort out what actually needs doing.",
+          "I like having two or three solid jobs lined up before I even finish breakfast.",
+          "Start clean early, and half the midday chaos never catches up."
         ],
         "pt": [
-          "A manhã parece uma boa hora para organizar as coisas antes da correria.",
-          "Gosto de um plano simples o bastante para lembrar antes do café da manhã.",
-          "Quero começar com um plano que deixe espaço para imprevistos."
+          "De manhã é a única hora em que a cabeça ainda está fresca para decidir o que fazer primeiro.",
+          "Gosto de deixar umas duas ou três tarefas certas antes mesmo de terminar o café.",
+          "Começando cedo, metade da bagunça do meio-dia nem me alcança."
         ]
       },
       "replies": [
@@ -460,8 +465,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How would you plan a busy day?",
-            "pt": "Como você organizaria um dia cheio?"
+            "en": "How do you sort out a packed day?",
+            "pt": "Como você organiza um dia apertado?"
           },
           "phrases": [
             "how would you plan a busy day"
@@ -481,14 +486,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Choose what matters first. If everything is urgent, I need a better list.",
-                "Leave a little room between tasks. Something unexpected usually wants that space.",
-                "Put the necessary things first, then leave the rest some breathing room."
+                "Pick the one job that spoils if it waits. Everything else goes behind it.",
+                "Drop the fussy stuff right away. Half of what feels urgent can sit till tomorrow.",
+                "Knock out the errands near home first, then leave room for whatever breaks midday."
               ],
               "pt": [
-                "Escolheria primeiro o que importa. Se tudo é urgente, preciso de uma lista melhor.",
-                "Deixaria um pouco de folga entre as tarefas. Algum imprevisto costuma querer esse espaço.",
-                "Colocaria o necessário primeiro, depois deixaria uma folga para o resto."
+                "Pego primeiro o que estraga se esperar. O resto vai para o fim da fila.",
+                "Corto logo o que é frescura. Metade do que parece urgente aguenta até amanhã.",
+                "Resolvo o que é perto de casa cedo e deixo folga para o que quebrar no meio do dia."
               ]
             },
             "epistemic": "inferred",
@@ -504,8 +509,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "May it go easily.",
-            "pt": "Que corra tranquilo."
+            "en": "Hope your morning goes smoothly.",
+            "pt": "Tomara que a manhã renda bem."
           },
           "phrases": [
             "may it go easily",
@@ -531,14 +536,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Thank you. May yours give you a little breathing room too.",
-                "Kind of you. I'll try to do my part by keeping the plan reasonable.",
-                "I appreciate the wish. Hope your day goes smoothly too."
+                "Thanks. Hope yours stays out of trouble too.",
+                "Appreciate it. So far nothing's caught fire, which is a good start.",
+                "Same to you. Have a decent one out there."
               ],
               "pt": [
-                "Valeu. Tomara que o seu também dê uma folga.",
-                "Gentileza sua. Vou tentar fazer minha parte sem exagerar no plano.",
-                "Agradeço o desejo. Espero que seu dia também corra bem."
+                "Valeu. Tomara que o seu dia também passe sem dor de cabeça.",
+                "Obrigado. Até agora nada pegou fogo, já é um bom começo.",
+                "Para você também. Bom serviço por aí."
               ]
             },
             "epistemic": "inferred",
@@ -577,19 +582,19 @@
       "cooldown_days": 2,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "The end of it.",
-        "pt": "O fim dele."
+        "en": "Winding down late",
+        "pt": "No fim do dia"
       },
       "lines": {
         "en": [
-          "At this hour, I like the thought of leaving nonessential chores for another day.",
-          "Dusk or night, it's a good time to ask what really needs doing before rest.",
-          "At this hour, I'd separate what must be done from what can wait."
+          "Once the light goes, half the chores I worried about at noon stop looking so urgent.",
+          "End of the day is when you figure out what actually mattered and what can wait.",
+          "By dusk I'm mostly sorting what has to happen tonight from what survives till sunrise."
         ],
         "pt": [
-          "A esta hora, gosto da ideia de deixar as tarefas menos urgentes para outro dia.",
-          "Ao anoitecer, é bom pensar no que realmente precisa ser feito antes de descansar.",
-          "A esta hora, eu separaria o que precisa ser feito do que pode esperar."
+          "Quando vai escurecendo, metade do que me preocupava ao meio-dia já não parece tão urgente.",
+          "No fim do dia é que a gente vê o que importava mesmo e o que pode ficar para depois.",
+          "Ao anoitecer eu só separo o que tem que sair hoje do que aguenta até o sol nascer."
         ]
       },
       "replies": [
@@ -602,15 +607,16 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What could reasonably wait?",
-            "pt": "O que poderia esperar sem problema?"
+            "en": "What usually gets pushed to tomorrow?",
+            "pt": "O que costuma ficar para amanhã?"
           },
           "phrases": [
             "what could reasonably wait"
           ],
           "requires_any": [
             "reasonably",
-            "wait"
+            "wait",
+            "tomorrow"
           ],
           "disposition": {
             "familiarity": 2,
@@ -623,14 +629,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Anything that won't leave someone cold, hungry, or in trouble. Tidying can often wait.",
-                "The extra polish, perhaps. Useful and perfect aren't the same requirement.",
-                "The finishing touches can often wait for a rested pair of hands."
+                "Sweeping and sorting crates. Nobody freezes over a dusty floor.",
+                "Anything fussy. I'll mend a latch tonight, sure, but polishing can wait for fresh eyes.",
+                "Pretty much anything loud or messy. Neighbors don't need hammering after dark."
               ],
               "pt": [
-                "O que não vai deixar alguém com frio, com fome ou em apuros. Arrumar as coisas costuma poder esperar.",
-                "Talvez o acabamento a mais. Ser útil e ser perfeito não são a mesma exigência.",
-                "Os retoques finais costumam poder esperar até depois do descanso."
+                "Varrer e arrumar caixa. Ninguém passa aperto por causa de poeira no chão.",
+                "Qualquer coisa de acabamento. Conserto um trinco hoje, mas caprichar fica para quando eu descansar.",
+                "Quase tudo que faz barulho ou sujeira. Ninguém merece martelada depois que escurece."
               ]
             },
             "epistemic": "inferred",
@@ -646,8 +652,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "The tidying will keep.",
-            "pt": "A arrumação pode esperar."
+            "en": "Leave the cleanup for morning.",
+            "pt": "Deixa a arrumação para amanhã."
           },
           "phrases": [
             "the tidying will keep",
@@ -673,14 +679,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Most likely. A little untidiness is hardly a summons.",
-                "That sounds reasonable. A rested person might even do a better job of it.",
-                "I think so. A little mess is not the end of the day."
+                "Yeah, it's not going anywhere. Funny how easy it is to convince me.",
+                "Glad you said that. Doing it half-asleep just means I do it twice.",
+                "Fair point. A messy table won't bite anybody overnight."
               ],
               "pt": [
-                "Provavelmente. Um pouco de bagunça não é uma convocação.",
-                "Parece razoável. Depois de descansar, talvez a pessoa até faça melhor.",
-                "Também acho. Um pouco de bagunça não acaba com o dia."
+                "É, não vai fugir daqui mesmo. Engraçado como você me convence rápido.",
+                "Ainda bem que falou. Fazer morrendo de sono só dá trabalho dobrado.",
+                "Tem razão. Uma mesa bagunçada não morde ninguém durante a noite."
               ]
             },
             "epistemic": "inferred",

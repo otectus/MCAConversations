@@ -16,7 +16,11 @@
         "bypass": 1.8,
         "requisitos": 1.8,
         "ignoram": 1.8,
-        "these": 0.8,
+        "these": 1.8,
+        "skip": 0.8,
+        "usual": 0.8,
+        "job": 0.8,
+        "rules": 0.8,
         "offers": 0.8,
         "normal": 0.8
       },
@@ -24,11 +28,13 @@
         "requirements",
         "bypass",
         "requisitos",
-        "ignoram"
+        "ignoram",
+        "these"
       ],
       "phrases": [
+        "do these skip the usual job rules",
         "do these offers bypass normal requirements",
-        "do these offers bypass normal requirements",
+        "esses servicos pulam as regras normais",
         "essas ofertas ignoram os requisitos normais"
       ],
       "category": "topics"
@@ -42,6 +48,9 @@
         "commissions": 1.8,
         "mostre": 1.8,
         "comissoes": 1.8,
+        "let": 0.8,
+        "see": 0.8,
+        "open": 0.8,
         "available": 0.8
       },
       "requiresAny": [
@@ -51,8 +60,9 @@
         "comissoes"
       ],
       "phrases": [
+        "let me see the open commissions",
         "show me the available commissions",
-        "show me the available commissions",
+        "me mostre as comissoes abertas",
         "mostre as comissoes disponiveis"
       ],
       "category": "topics"
@@ -66,6 +76,8 @@
         "introduction": 1.8,
         "revela": 1.8,
         "apresentacao": 1.8,
+        "actually": 0.8,
+        "show": 0.8,
         "does": 0.8
       },
       "requiresAny": [
@@ -75,8 +87,9 @@
         "apresentacao"
       ],
       "phrases": [
+        "what will that introduction actually show",
         "what does the introduction reveal",
-        "what does the introduction reveal",
+        "o que essa apresentacao mostra",
         "o que a apresentacao revela"
       ],
       "category": "topics"
@@ -90,6 +103,7 @@
         "introduction": 1.8,
         "solicite": 1.8,
         "apresentacao": 1.8,
+        "ahead": 0.8,
         "please": 0.8
       },
       "requiresAny": [
@@ -99,8 +113,9 @@
         "apresentacao"
       ],
       "phrases": [
+        "go ahead and request the introduction",
         "please request the introduction",
-        "please request the introduction",
+        "pode pedir a apresentacao",
         "por favor solicite a apresentacao"
       ],
       "category": "topics"
@@ -114,10 +129,11 @@
         "rules": 1.8,
         "entendi": 1.8,
         "regras": 1.8,
-        "normal": 0.8,
+        "same": 0.8,
         "quest": 0.8,
-        "still": 0.8,
-        "apply": 0.8
+        "apply": 0.8,
+        "normal": 0.8,
+        "still": 0.8
       },
       "requiresAny": [
         "understood",
@@ -126,8 +142,9 @@
         "regras"
       ],
       "phrases": [
+        "understood same quest rules apply",
         "understood normal quest rules still apply",
-        "understood normal quest rules still apply",
+        "certo as regras normais continuam",
         "entendi as regras normais de missao ainda valem"
       ],
       "category": "topics"
@@ -141,6 +158,7 @@
         "commissions": 1.8,
         "mostre": 1.8,
         "comissoes": 1.8,
+        "pull": 0.8,
         "current": 0.8
       },
       "requiresAny": [
@@ -150,8 +168,9 @@
         "comissoes"
       ],
       "phrases": [
+        "pull up the current commissions",
         "show me the current commissions",
-        "show me the current commissions",
+        "mostre as comissoes de agora",
         "mostre as comissoes atuais"
       ],
       "category": "topics"
@@ -164,7 +183,9 @@
         "private": 1.8,
         "stays": 1.8,
         "privado": 1.8,
-        "permanece": 1.8
+        "permanece": 1.8,
+        "much": 0.8,
+        "between": 0.8
       },
       "requiresAny": [
         "private",
@@ -173,8 +194,9 @@
         "permanece"
       ],
       "phrases": [
+        "how much stays between us",
         "what stays private",
-        "what stays private",
+        "o que fica guardado nisso",
         "o que permanece privado"
       ],
       "category": "topics"
@@ -187,7 +209,8 @@
         "request": 1.8,
         "introduction": 1.8,
         "solicite": 1.8,
-        "apresentacao": 1.8
+        "apresentacao": 1.8,
+        "put": 0.8
       },
       "requiresAny": [
         "request",
@@ -196,8 +219,9 @@
         "apresentacao"
       ],
       "phrases": [
+        "put in that introduction request",
         "request an introduction for me",
-        "request an introduction for me",
+        "envie esse pedido de apresentacao",
         "solicite uma apresentacao para mim"
       ],
       "category": "topics"
@@ -211,17 +235,22 @@
         "record": 1.8,
         "entendi": 1.8,
         "registro": 1.8,
+        "ledger": 1.8,
+        "fair": 0.8,
+        "enough": 0.8,
         "ill": 0.8
       },
       "requiresAny": [
         "understood",
         "record",
         "entendi",
-        "registro"
+        "registro",
+        "ledger"
       ],
       "phrases": [
-        "understood ill check the record",
+        "fair enough ill check the ledger",
         "understood i will check the record",
+        "certo vou olhar o registro",
         "entendi vou consultar o registro"
       ],
       "category": "topics"
@@ -234,7 +263,8 @@
         "where": 1.8,
         "requirements": 1.8,
         "onde": 1.8,
-        "requisitos": 1.8
+        "requisitos": 1.8,
+        "look": 0.8
       },
       "requiresAny": [
         "where",
@@ -243,8 +273,9 @@
         "requisitos"
       ],
       "phrases": [
+        "where do i look up the requirements",
         "where can i check the requirements",
-        "where can i check the requirements",
+        "onde vejo o que falta cumprir",
         "onde posso verificar os requisitos"
       ],
       "category": "topics"
@@ -258,18 +289,22 @@
         "press": 1.8,
         "entendi": 1.8,
         "insistir": 1.8,
+        "got": 1.8,
         "wont": 0.8,
+        "push": 0.8,
         "matter": 0.8
       },
       "requiresAny": [
         "understood",
         "press",
         "entendi",
-        "insistir"
+        "insistir",
+        "got"
       ],
       "phrases": [
-        "understood i wont press the matter",
+        "got it i wont push it",
         "understood i will not press the matter",
+        "entendido nao vou forcar",
         "entendi nao vou insistir"
       ],
       "category": "topics"
@@ -283,6 +318,8 @@
         "again": 1.8,
         "quando": 1.8,
         "novo": 1.8,
+        "try": 0.8,
+        "asking": 0.8,
         "should": 0.8,
         "ask": 0.8
       },
@@ -293,9 +330,344 @@
         "novo"
       ],
       "phrases": [
+        "when can i try asking again",
         "when should i ask again",
-        "when should i ask again",
+        "quando posso tentar de novo",
         "quando devo perguntar de novo"
+      ],
+      "category": "topics"
+    },
+    "scene.realm_court.audience_ready.ask_how_decided": {
+      "question": "conversations.scene.realm_court.audience_ready.respond",
+      "answer": "ask_how_decided",
+      "context": "conversations.scene.realm_court.audience_ready.respond",
+      "keywords": {
+        "decide": 1.8,
+        "decides": 1.8,
+        "decide?": 1.8,
+        "heard": 1.8,
+        "pick": 0.8,
+        "who": 0.8,
+        "gets": 0.8,
+        "does": 0.8
+      },
+      "requiresAny": [
+        "decide",
+        "decides",
+        "decide?",
+        "heard"
+      ],
+      "phrases": [
+        "how do they pick who gets heard",
+        "how does the court decide",
+        "como eles escolhem quem vao ouvir",
+        "como a corte decide"
+      ],
+      "category": "topics"
+    },
+    "scene.realm_court.audience_ready.request_audience": {
+      "question": "conversations.scene.realm_court.audience_ready.respond",
+      "answer": "request_audience",
+      "context": "conversations.scene.realm_court.audience_ready.respond",
+      "keywords": {
+        "audience": 1.8,
+        "audiencia": 1.8,
+        "hear": 1.8,
+        "hearing": 1.8,
+        "put": 0.8,
+        "name": 0.8,
+        "down": 0.8,
+        "ask": 0.8
+      },
+      "requiresAny": [
+        "audience",
+        "audiencia",
+        "hear",
+        "hearing"
+      ],
+      "phrases": [
+        "put my name down for a hearing",
+        "ask the court for an audience",
+        "coloque meu nome para a audiencia",
+        "peca uma audiencia a corte"
+      ],
+      "category": "topics"
+    },
+    "scene.realm_court.favour_ready.call_in_favour": {
+      "question": "conversations.scene.realm_court.favour_ready.respond",
+      "answer": "call_in_favour",
+      "context": "conversations.scene.realm_court.favour_ready.respond",
+      "keywords": {
+        "favour": 1.8,
+        "favor": 1.8,
+        "owed": 1.8,
+        "devido": 1.8,
+        "complaints": 1.8,
+        "cash": 0.8,
+        "our": 0.8,
+        "call": 0.8
+      },
+      "requiresAny": [
+        "favour",
+        "favor",
+        "owed",
+        "devido",
+        "complaints"
+      ],
+      "phrases": [
+        "cash it in for our complaints",
+        "call in the favour",
+        "usar o favor pelas nossas queixas",
+        "use o favor"
+      ],
+      "category": "topics"
+    },
+    "scene.realm_court.favour_ready.keep_favour": {
+      "question": "conversations.scene.realm_court.favour_ready.respond",
+      "answer": "keep_favour",
+      "context": "conversations.scene.realm_court.favour_ready.respond",
+      "keywords": {
+        "keep": 1.8,
+        "favour": 1.8,
+        "guardar": 1.8,
+        "favor": 1.8,
+        "save": 0.8,
+        "later": 0.8
+      },
+      "requiresAny": [
+        "keep",
+        "favour",
+        "guardar",
+        "favor"
+      ],
+      "phrases": [
+        "save the favour for later",
+        "i will keep the favour",
+        "guardar o favor para depois",
+        "vou guardar o favor"
+      ],
+      "category": "topics"
+    },
+    "scene.realm_court.more.ask_about_pay": {
+      "question": "conversations.topic.realm_court.more.respond",
+      "answer": "ask_about_pay",
+      "context": "conversations.topic.realm_court.more.respond",
+      "keywords": {
+        "pay": 1.8,
+        "pays": 1.8,
+        "paga": 1.8,
+        "pagamento": 1.8,
+        "actually": 1.8,
+        "whos": 0.8,
+        "paying": 0.8,
+        "who": 0.8
+      },
+      "requiresAny": [
+        "pay",
+        "pays",
+        "paga",
+        "pagamento",
+        "actually"
+      ],
+      "phrases": [
+        "whos actually paying for this",
+        "who pays for it",
+        "quem banca esse pagamento",
+        "quem paga por isso"
+      ],
+      "category": "topics"
+    },
+    "scene.realm_court.more.take_work": {
+      "question": "conversations.topic.realm_court.more.respond",
+      "answer": "take_work",
+      "context": "conversations.topic.realm_court.more.respond",
+      "keywords": {
+        "take": 1.8,
+        "work": 1.8,
+        "job": 1.8,
+        "aceito": 1.8,
+        "trabalho": 1.8,
+        "sign": 0.8
+      },
+      "requiresAny": [
+        "take",
+        "work",
+        "job",
+        "aceito",
+        "trabalho"
+      ],
+      "phrases": [
+        "sign me up for the work",
+        "i will take the work",
+        "me inscreva nesse trabalho",
+        "aceito o trabalho"
+      ],
+      "category": "topics"
+    },
+    "scene.realm_court.open.ask_how_decided": {
+      "question": "conversations.topic.realm_court.open.respond",
+      "answer": "ask_how_decided",
+      "context": "conversations.topic.realm_court.open.respond",
+      "keywords": {
+        "decide": 1.8,
+        "decides": 1.8,
+        "decide?": 1.8,
+        "decisions": 1.8,
+        "does": 0.8,
+        "court": 0.8,
+        "base": 0.8
+      },
+      "requiresAny": [
+        "decide",
+        "decides",
+        "decide?",
+        "decisions"
+      ],
+      "phrases": [
+        "what does the court base decisions on",
+        "how does the court decide",
+        "em que a corte se baseia",
+        "como a corte decide"
+      ],
+      "category": "topics"
+    },
+    "scene.realm_court.open.petition_relief": {
+      "question": "conversations.topic.realm_court.open.respond",
+      "answer": "petition_relief",
+      "context": "conversations.topic.realm_court.open.respond",
+      "keywords": {
+        "relief": 1.8,
+        "socorro": 1.8,
+        "hungry": 1.8,
+        "fome": 1.8,
+        "send": 0.8,
+        "petition": 0.8,
+        "our": 0.8,
+        "village": 0.8
+      },
+      "requiresAny": [
+        "relief",
+        "socorro",
+        "hungry",
+        "fome"
+      ],
+      "phrases": [
+        "send a relief petition for our village",
+        "petition for relief for the village",
+        "mandar pedido de socorro para a vila",
+        "peca socorro para a vila"
+      ],
+      "category": "topics"
+    },
+    "scene.realm_court.petition_ready.petition_lower_tax": {
+      "question": "conversations.scene.realm_court.petition_ready.respond",
+      "answer": "petition_lower_tax",
+      "context": "conversations.scene.realm_court.petition_ready.respond",
+      "keywords": {
+        "tax": 1.8,
+        "taxes": 1.8,
+        "imposto": 1.8,
+        "impostos": 1.8,
+        "tell": 0.8,
+        "too": 0.8,
+        "high": 0.8,
+        "lower": 0.8
+      },
+      "requiresAny": [
+        "tax",
+        "taxes",
+        "imposto",
+        "impostos"
+      ],
+      "phrases": [
+        "tell them the taxes are too high",
+        "petition to lower the taxes",
+        "pedir para reduzirem esses impostos",
+        "peca para baixar os impostos"
+      ],
+      "category": "topics"
+    },
+    "scene.realm_court.petition_ready.petition_relief": {
+      "question": "conversations.scene.realm_court.petition_ready.respond",
+      "answer": "petition_relief",
+      "context": "conversations.scene.realm_court.petition_ready.respond",
+      "keywords": {
+        "relief": 1.8,
+        "socorro": 1.8,
+        "hungry": 1.8,
+        "fome": 1.8,
+        "ask": 0.8,
+        "court": 0.8,
+        "send": 0.8,
+        "village": 0.8
+      },
+      "requiresAny": [
+        "relief",
+        "socorro",
+        "hungry",
+        "fome"
+      ],
+      "phrases": [
+        "ask the court to send village relief",
+        "petition for relief for the village",
+        "pedir ajuda da corte para a vila",
+        "peca socorro para a vila"
+      ],
+      "category": "topics"
+    },
+    "scene.realm_court.work_ready.ask_about_pay": {
+      "question": "conversations.scene.realm_court.work_ready.respond",
+      "answer": "ask_about_pay",
+      "context": "conversations.scene.realm_court.work_ready.respond",
+      "keywords": {
+        "pay": 1.8,
+        "pays": 1.8,
+        "paga": 1.8,
+        "pagamento": 1.8,
+        "where": 0.8,
+        "does": 0.8,
+        "come": 0.8,
+        "from": 0.8,
+        "who": 0.8
+      },
+      "requiresAny": [
+        "pay",
+        "pays",
+        "paga",
+        "pagamento"
+      ],
+      "phrases": [
+        "where does the pay come from",
+        "who pays for it",
+        "de onde sai o pagamento",
+        "quem paga por isso"
+      ],
+      "category": "topics"
+    },
+    "scene.realm_court.work_ready.take_work": {
+      "question": "conversations.scene.realm_court.work_ready.respond",
+      "answer": "take_work",
+      "context": "conversations.scene.realm_court.work_ready.respond",
+      "keywords": {
+        "take": 1.8,
+        "work": 1.8,
+        "job": 1.8,
+        "aceito": 1.8,
+        "trabalho": 1.8,
+        "ill": 0.8
+      },
+      "requiresAny": [
+        "take",
+        "work",
+        "job",
+        "aceito",
+        "trabalho"
+      ],
+      "phrases": [
+        "ill take the job",
+        "i will take the work",
+        "eu pego esse servico",
+        "aceito o trabalho"
       ],
       "category": "topics"
     }

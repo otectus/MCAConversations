@@ -4,11 +4,405 @@ All notable changes to this project will be documented in this file. Format foll
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer.
 
 Compatibility: Minecraft 1.20.1 · Forge 47.x · requires MCA Reborn `[7.6,8)`.
-Built against MCA 7.7.0-beta.2; verified on 7.6.20. Architectury is no longer declared (MCA 7.6
-asks for it itself; MCA 7.7 dropped it). Since 1.6.3, the optional MCA: Quests and MCA: Reputation
-integrations compile against those add-ons' compile-only API jars, vendored under `libs/api/` and
-hash-pinned by `gradle/sibling-apis.properties` — MCA: Quests 1.6.4 and MCA: Reputation 0.6.0. Optional: MCA: Quests, MCA: Reputation, MCA: Capitals 1.3+ (tested against 1.3.6),
-Serene Seasons, Townstead `[0.7.5,0.9)`, MCA: Kingdoms `[0.1,)` (formerly Ultima Kingdoms), MCA: Crime `[0,)` (voice + legal state).
+Built against MCA 7.7.0-beta.2; verified on 7.6.20–7.7.2. Architectury is no longer declared (MCA 7.6
+asks for it itself; MCA 7.7 dropped it). Since 1.6.3, optional integrations compile against those
+add-ons' compile-only API jars, vendored under `libs/api/` and hash-pinned by
+`gradle/sibling-apis.properties` — MCA: Quests 1.7.1, MCA: Reputation 0.6.1, and MCA: Crime 0.7.5.
+Optional: MCA: Quests, MCA: Reputation, MCA: Capitals 1.3+ (tested against 1.3.6), Serene Seasons,
+Townstead `[0.7.5,0.9)`, MCA: Kingdoms `[0.1,)` (formerly Ultima Kingdoms), MCA: Crime `[0.7,)`,
+MCA: Mob Compatibility (`0.3.4+`).
+
+## [1.8.6] - 2026-12-05
+
+Stability, modpack/ecosystem compatibility, Chat Mode & presentation polish, and full cross-loader parity with NeoForge 1.21.1.
+
+### Added
+- **Coin-economy pack compatibility (`CommitmentObserver` + prose/intents).** Commitments targeting
+  `minecraft:emerald` now also accept `#runecraft:coins`, `#numismaticoverhaul:coins`, `#forge:coins`,
+  `#c:coins`, and Numismatic Overhaul `bronze_coin` / `silver_coin` / `gold_coin` items. Removed
+  hardcoded emerald references from shipped dialogue/voices (`en_us` / `pt_br`) and added `"coin"`
+  intent synonyms (`coins`, `emerald`, `emeralds`, `currency`).
+- **Complete starter Chat Mode & topic localization coverage.** Added 9 missing global starter chat
+  intents (`chitchat.routine`, `events.shared_history`, `personal.interests/origin/player/values`,
+  `village.place/guild_contact/realm_court`), promoted `capitals.{crown,court,house,realm}` to global
+  runtime-gated starters so every `chat_required` catalog topic is reachable directly from Chat Mode,
+  and added all 50 `mcaconversations.topic.*` titles plus 25 `dialogue.chatmode.topic.*` labels in
+  both `en_us` and `pt_br`.
+- **Optional `mcacrime` `AFTER` ordering** declared in `mods.toml` (`[0.7,)`).
+
+### Fixed
+- **Multi-dimension village isolation (`GossipSavedData`, `GossipDetectors`, `CourtNewsPoller`, `VillageCulture*`).**
+  Scoped gossip residency tracking, court news events, and village culture generation/storage by
+  `(dimension, villageId)` while preserving deterministic Overworld seeds and migrating pre-1.8.6 NBT.
+- **`MCACorpses` / Staff-of-Life revival compatibility (`GossipSavedData`, `GossipDetectors`, `ConversationsEvents`).**
+  Deferred permanent villager disposition/progress/living-history pruning for 14 in-game days on death
+  and cancelled pending prunes + stale death gossip automatically if the villager returns alive on join or scan.
+- **`LocalizedChat` & proximity-chat compatibility (`ConversationsEvents`, `ChatModeDispatcher`).**
+  Unified player chat observation into a single `HIGH`-priority handler and preferred raw un-decorated
+  message text so chat formatters/cancelling proximity mods cannot starve Chat Mode.
+- **Complete `MobCompatPersons` hostile-person exclusion.** Extended `mcamobcompat_hostile` filtering
+  to gossip/residency/death detection, conversation-state application, nearby context names, hurt
+  annoyance, interaction boundaries, and debug/inspection commands.
+- **Silent sub-menus & `Back.` ordering in GUI & Chat Mode.** Added `priority: 1000` on `back` across all
+  menu/category pages and handled silent non-scoped sub-menus transparently in Chat Mode option delivery.
+- **`attentionBubbles = false` contract & overlay/client animation polish.** Suppressed client-bound
+  attention packets when `attentionBubbles` is off while resolving offers on demand for GUI/chat entry;
+  fixed Townstead pose rig reset, expression partial-tick fallback, pending elapsed ticks, `(new)`
+  glyph wrapper on non-fresh signals, Townstead screen detection/bubble lift, and `PresentationSettings`
+  `recommendedChanges()`.
+- **Runtime hardening.** Fixed `TownsteadCompat` init latching when disabled in config, cached
+  `RealmBridge` reflective handles and read Overworld `getDayTime()`, retained `GroupConversationSession`
+  across multi-beat topics, tightened `MixinTargetPlugin` ASM method checks (`ACC_STATIC` & void return),
+  bounded `DynamicHub` & `InitiativeGate` caches with server-stop resets, validated
+  `/conversations attention snooze` categories, guarded disconnected offer sends, added
+  `FeatureId.{EXPRESSIONS,ATTENTION}`, supported personality overlays in Townstead emotion sidecar lint,
+  and removed dead lang keys.
+
+## [1.8.5]
+
+Full dialogue overhaul, consistent proximity-chat name styling, and MCA: Mob Compatibility raiders staying out of conversation.
+
+### Changed
+- **Full dialogue overhaul (`en_us` and `pt_br`).** Rewrote the entire conversation corpus from the ground up — all 37
+  profession packs, all 44 topic packs, the hand-authored base dialogue, dialogue-facing mod strings, all 6 voice
+  families, all 21 personality overlays, and the Townstead emotion sidecar — to replace repetitive phrasing and
+  formulaic cadence with natural, grounded, personality-distinct speech across moods, ages, and relationship tiers.
+  Preserves all translation keys, format specifiers, chat-intent matching, and content lint contracts.
+- **Native MCA villager chat formatting in proximity chat.** Switched `chatModeMessageFormat` default from
+  `<%1$s> %2$s` to `%1$s: %2$s` (`Villager Name: Message`), removed bold yellow/gold (`#FFC34D`) styling from
+  villager names (`ChatDelivery.nameComponent`), and styled villager-spoken chat text grey (`ChatFormatting.GRAY`)
+  while keeping the name prefix plain white, matching MCA Reborn's native nearby chat formatting (no `< >` brackets).
+  GUI dialogue speaker accents (`SpeakerTextStyler`) and numbered quick-reply indices (`QuickReplies`) are unchanged.
+
+### Fixed
+- **Pillagers, Witches and Illagers no longer greet players or answer them in chat.** MCA: Mob Compatibility gives each
+  of these mobs a hidden MCA villager as its person, and to this mod every such person was an ordinary MCA villager, so
+  a raider could greet a player walking past, or answer them in chat, as if it were one of the village. A person Mob
+  Compatibility marks as a hostile character's, with the scoreboard tag `mcamobcompat_hostile`, is now never picked to
+  greet a player, raise something with them, reply in chat, glance at someone typing, join a group exchange, pass on
+  or hear a rumour, signal attention or answer an emote (`compat/mobcompat/MobCompatPersons`, read by
+  `VillagerFinder`, `AttentionService` and `PlayerEmoteResponses`). The person of a guard, a recruit, a worker or a
+  trader is not marked and still talks like anyone in the village; MCA's own screen, which Mob Compatibility opens on
+  a raider only while it cannot fight, is unchanged.
+
+### Compatibility
+- Needs MCA: Mob Compatibility 0.3.4 or later, which sets the tag; with an older build its raiders still greet. No
+  dependency is declared and no Mob Compatibility class is named: the check is a tag on the entity, so it changes
+  nothing without Mob Compatibility. The tag is a family contract (`FAMILY_COMPATIBILITY.md` rule 8), pinned here by
+  `MobCompatPersonsTest`.
+
+## [1.8.4]
+
+MCA: Kingdoms realms in conversation.
+
+### Added
+- **The realm court** (`realm_court`, under *village*): a realm's people carry a player's petition (relief, lower
+  taxes), a request for an audience, a favour the realm owes, or an offer of realm work to their court. MCA: Kingdoms
+  decides each one from its records through its political conversation contract (`RealmConversationApi` 1). Authored
+  in `src/content/topics/realm_court.json`, in English and Portuguese.
+- Condition and action **`conversations_realm`**. The condition checks the offered action, court contact, the
+  speaker's role or a favour. The action runs one realm action, keyed per player, villager, action and day.
+- Catalog flag **`realm_contact`**: the topic is offered only to a viewer a realm's people will hear.
+- Commitment resolver **`kingdoms_commitment`**: a court's promise to decide a petition and a player's promise to do a
+  realm job are judged kept or broken from Kingdoms' answer when the two meet again. A withdrawn one becomes
+  unobservable. History records them with `History.promiseRealm`.
+- Context source `realm` with the keys `realm.contact`, `realm.name`, `realm.role`, `realm.resident`,
+  `realm.can_petition`, `realm.can_audience`, `realm.can_favour` and `realm.can_work`.
+- The content compiler accepts `realm_contact` on a topic and `realm_action` on a reply.
+
+### Fixed
+- **No startup crash on MCA builds that reshape `InteractTask.followPlayer`.** MCA 7.8.0-beta.1 (NeoForge 1.21.1)
+  added a `long` to it, and the hold that keeps a villager still while you talk (`InteractTaskMovementMixin`) no longer
+  matched its target: Mixin rejects such a handler whatever `require` says, which crashed the world as villagers loaded.
+  The hold now has one mixin per shape (`InteractTaskMovementMixin`, `InteractTaskMovementTimedMixin`), and the mixin
+  config plugin reads the installed `InteractTask` and applies only the one that fits, or neither for a shape it does
+  not know (the villager then follows, as without this mod). Forge MCA 7.7.2 still has the old shape, so nothing
+  changes there; `MixinTargetProbeTest` now fails the build when a probed MCA has a shape neither mixin handles.
+
+### Compatibility
+- Probed against MCA 7.7.1-beta.6 and 7.7.2 (latest, 2026-12-01) in addition to the existing fleet.
+
+## [1.8.3]
+
+Villagers that show what they mean. A friend greets you with a small wave, a grateful villager puts a
+hand to their chest, a joke that lands gets a laugh carried in the head and shoulders, and one that
+hurts gets a small withdrawal — played when the line is actually heard, from the settled outcome of
+the reply rather than from its words. And villagers that quietly signal when they have something for
+*you*: a small speech bubble with a symbol in it, over the head of a villager who has a new,
+reachable conversation for this player — a thread you left open, a promise come due, the next stage
+of something the two of you have been talking about, a need Townstead reports. A bubble always has a
+real conversation behind it, and opening the villager shows the matching entry. No Emotecraft or
+Player Animator is needed: the gestures are this mod's own clips, played by an embedded copy of
+Player Animator's Minecraft-independent animation core. Two optional layers, both off until chosen: a
+villager's chat line can show briefly in their bubble, and a villager who knows you can answer your own
+Emotecraft wave or clap. The design is in
+`MCAConversations_Emotes_and_Speech_Bubbles_Implementation_Handoff.md`; this release implements it on
+Forge 1.20.1 and on the NeoForge 1.21.1 port.
+
+**Network protocol 6.** Six packets were added for gestures and signals, so a 1.8.3 client and a
+1.8.0–1.8.2 server (or the reverse) refuse each other at the handshake, and 1.8.3 has to be installed on
+both sides. The NeoForge 1.21.1 port speaks the same protocol 6 with the same six payloads. The two
+optional layers added no packet: spoken lines are drawn from chat lines the client already received,
+and emote answers are ordinary gestures.
+
+### Added
+- **Twenty-seven villager gestures, authored for this mod.** A wave, a nod, a farewell, agreement and
+  gentle disagreement, warmth, gratitude, amusement, a thoughtful hand to the chin, a shrug, an awkward
+  glance, a calm open palm for a boundary, hurt, concern, reassurance, reconciliation, two romantic
+  gestures, congratulations, an explaining hand, an "over here", and grief — plus fuller *expressive*
+  variants of the greeting, gratitude, amusement, warmth and romance. Each is one to three seconds,
+  plays once, eases in from and back to the villager's own pose, and moves only the head and arms, so a
+  villager who is walking keeps walking. Every clip is original work under this mod's licence; the six
+  Emotecraft clips reviewed for the design (wave, clap, face palm, over here, point, crying) were used
+  as references for what a gesture should say and none of their keyframes were copied
+  (`THIRD_PARTY_NOTICES.md`).
+- **Gestures come from meaning, never from text.** In order of authority: explicit metadata on the
+  delivered beat (`expression`, which authored content now carries where the outcome alone would be
+  read wrongly — the reply to being congratulated on a promotion is thanked, not merely acknowledged),
+  an explicit `conversations_expression` directive in the reply, the settled reaction semantic and
+  check result, and the procedural greeting and farewell. A joke that lands plays amusement; one that
+  hurts plays hurt, because the failed outcome decides, never the topic. Positive hearts alone never
+  produce a romantic gesture, and a romantic gesture of any origin plays only between an adult villager
+  and their spouse or partner with no rupture between them; everyone else gets the restrained fallback.
+- **A gesture plays when its line is heard.** A reply's gesture joins two facts by the reply's own id —
+  the reply settled successfully, and its first villager line was delivered — in either order, because
+  the graphical screen delivers before the reply settles and typed chat delivers after a typing delay.
+  A line dropped because the player walked away plays nothing; a replayed selection, a second line from
+  the same reply and a line forwarded to several bystanders all resolve to one gesture. A greeting or
+  farewell gestures when it is heard, not when it is queued.
+- **Who sees a gesture is who may hear the line.** A gesture inherits its line's audience: a public
+  typed-chat reply is seen by the players who overhear it; a personal disclosure, a confidant's hello or
+  a line nobody classified is seen by the participant alone, because a visible gesture can give a
+  private moment away too. A datapack can narrow that audience and never widen it.
+- **Attention signals.** Over a nearby villager who has something new for this player: the generic
+  "something new" mark for a situation the player has not been told about (its subject stays hidden even
+  from them), a knot for a thread or promise to follow up, a heart for the next stage of a couple's
+  conversations, a house for a family conversation, linked rings for a friend's, a hammer for work,
+  parchment for news, a question mark for a known worry, bread, a droplet, a bed or a thermometer for a
+  need Townstead reports. Fifteen symbols in all, resource-packable pixel art that reads in monochrome,
+  each with a label in English and Portuguese. One per villager, chosen deterministically and kept on
+  screen for at least five seconds; the conversation menu lists the rest.
+- **"New" means new to you, reachable now, and answered once.** Each signal stands for a source with a
+  stable identity and a semantic revision — a thread's next readiness, a promise's stage, an arc's stage,
+  a situation's state, a need's severity — never a day rollover, a translation or a variant. It clears
+  for the player who *heard* the line that answers it, not when the menu is opened or a line is queued,
+  and other players keep theirs. A world upgraded to 1.8.3 starts quiet: anything older than the upgrade
+  is not new until it next changes. Nothing is written by looking or walking past.
+- **The conversation menu shows the matching entry.** The hub page gains "Something on your mind?",
+  listed only while the villager is showing this player a signal; on the card it carries the signal's
+  icon, **New** and its label. Opening it re-checks the signal and opens that topic's real entry exactly
+  as its own button would; a signal that went stale meanwhile gets one brief line and opens nothing
+  else. Typed chat takes "what's on your mind?" to the same conversation and marks the signal "(new)" in
+  its list of topics.
+- **Preferences in the card's settings pane.** Villager gestures (follow motion, on, off), attention
+  bubbles on or off, and for the villager you are talking to: remind me later, hide this villager's
+  signals, and hide signals like this one. All cosmetic: none of them changes a relationship, a quest, a
+  grievance or anyone else's signals.
+- **Commands.** `/conversations expressions status | inspect [villager] | preview <profile>` and
+  `/conversations attention inspect [villager]` for operators; `/conversations attention snooze
+  [category]` and `/conversations attention clear-snooze` for every player, on the villager they are
+  looking at. `/conversations perf status` times both new systems.
+- **Datapack and resource-pack formats.** `conversation_expressions` (which gesture an occurrence gets),
+  `conversation_expression_profiles` (what a gesture may do: its length, parts, hands and fallback) and
+  `conversation_attention` (which built-in provider draws which bubble), one entry per file with its id
+  given by its path, `"enabled": false` as a tombstone; Emotecraft-format clips, a client manifest and the
+  icons as assets. Documented in `DATAPACK.md`, with a working sample pack,
+  `datapack_samples/11-gestures-and-signals`. An explicitly selected clip from the player's own installed
+  Emotecraft collection can be mapped by UUID in a resource pack.
+- **Spoken lines in bubbles, if you want them** (`[signals] spokenLineBubbles`, off by default, and a row in
+  the card's settings pane). A villager's typed-chat line — a reply, a greeting, a farewell, a public reply
+  you overheard — shows for a few seconds (`spokenLineTicks`, 120) in that villager's bubble, wrapped to at
+  most three short lines and ending in "…" when there is more, in place of their attention icon, which
+  makes its entrance again afterwards; there is never a second bubble stacked over the first. It is the
+  chat line you already received, laid out by your own client — its translation, styling, right-to-left
+  and unspaced scripts wrap as chat wraps them — and nothing else: never the speaker's name (it sits
+  outside the tagged line), a heart change or an options block (tagged as feedback), never an untagged
+  chat message, never a line the server did not send you, and never a line already on the dialogue screen. The full line
+  stays in chat. A bubble is not narrated or spoken, so speech keeps saying each line once.
+- **Villagers can answer your emote** (`[expressions] playerEmoteResponses`, off by default; Emotecraft on
+  the server). Wave at a friend and they wave back; an acquaintance or a reserved villager nods; clap and
+  a villager who knows you claps along. The emote comes from Emotecraft's own server-side event, which
+  names the player by their connection — a client cannot ask a villager to react, an emote is recognised
+  by its UUID in a `player_emote_observed` rule and never by its name, and one another mod forced on you
+  is ignored. One villager answers at most, the one you face first, within eight blocks (`playerEmoteRadius`)
+  and sight; never a stranger, a villager in a quarrel or in a conversation, and never more often than the
+  ambient cooldown and your ambient budget allow. The answer is this mod's own gesture, so nobody answers
+  it in turn, and it changes nothing — no hearts, quests or reputation. Emotecraft is bound by name only,
+  so a server without it loads none of it, and `/conversations expressions status` says why it is not
+  listening when it is not.
+
+### Changed
+- **Reactions are decided once, by one owner.** Before 1.8.3 every derived reaction went to Townstead.
+  Now this mod plays its own gestures by default (`[expressions] backend = NATIVE`); an explicit
+  `conversations_townstead_react` in a datapack keeps its meaning and is still delegated to Townstead
+  when the moment is public, and Townstead's decline is final — the same event is never replayed through
+  the other backend. `TOWNSTEAD_LEGACY` restores the old routing for public moments, without ever
+  broadcasting a private one or playing Townstead's crying clip for an ordinary hurt.
+- **A server that turned the old reactions off stays off.** `[expressions] outcomeExpressions` defaults to
+  following `[townstead] reactionsEnabled`, so switching that off before the upgrade keeps reply,
+  greeting and farewell gestures off until an administrator chooses `ON`.
+- **Gestures follow the client's motion setting.** Under the default `REDUCED` motion they play smaller;
+  with motion `OFF` they do not play, and the server is told so and stops sending them. Bubbles get a
+  short fade under `REDUCED` and none under `OFF`, never a bounce or a pulse.
+- **Townstead's bundled warmth reaction no longer claps.** Clapping is for congratulations; warmth now
+  uses Townstead's smaller "over here" gesture where Townstead still plays it.
+
+### Fixed
+- **An initiative spent its budget before it was said.** A villager raising a promise, a rupture or a
+  court or standing remark queued the line, then immediately recorded the daily budget, the cooldown and
+  the remark as spent — so a player who walked out of earshot during the typing delay lost a remark
+  they never heard, and the villager did not raise it again. Everything an initiative uses is now spent
+  from the line's delivery receipt, and a line still on its way is not raised twice.
+
+### With Townstead
+On the client, Townstead's own villager poses — seated, working, performing, collapsed, emoting — keep
+priority. When Townstead is installed, a gesture is applied from inside Townstead's animation bridge,
+after its sources and before it updates the clothing layers, and only when Townstead posed nothing that
+frame; the insertion point is verified in the published 0.7.6 and 0.8.0 jars. On the server a villager
+held by a Townstead reaction lock does not gesture. Alternate rigs get bubbles and dialogue, and no
+gestures.
+
+### Not shipped
+Torso and leg tracks are masked: MCA's 1.20.1 chest part is drawn outside the torso transform, so
+imported clips that move the torso play their head and arms only. Quest, reputation, crime and kingdom
+signals have no provider yet.
+
+### Not verified
+Unit tests, the content drift gates, the Townstead jar probes and dedicated-server startups with
+Townstead 0.8.0, 0.7.6 and none are evidence of wiring only. No gesture has been seen and no bubble drawn in a client: the clips were
+authored by keyframe and checked by the embedded parser, not watched. No spoken-line bubble has been
+drawn either, and no villager has answered an emote: the Emotecraft observer bound to Emotecraft's real
+server event on a packaged Forge server with Emotecraft 2.2.7 and on a NeoForge dev server with 2.4.12,
+and reports itself unavailable without it, but no player has played an emote to it, so the path from a
+real emote to an answering villager is unexercised.
+`docs/ROADMAP.md` §2 lists the in-game acceptance matrix still owed, starting with a one-gesture spike on
+a real MCA villager.
+
+## [1.8.2] - unreleased
+
+Townstead 0.8.0. Townstead now publishes a versioned public API, and Conversations reads it — and only
+it — whenever it is there, while a 0.7.x Townstead keeps the integration 1.8.0 shipped. With 0.8.0 a
+villager can be cold or too hot, can be training toward the top of a career whose length Townstead
+decides, can have an order on the board or be on the way to meet friends, and the world's own
+Switchboard decides which of it exists. Just as much of this release is about what a villager does
+*not* say: nothing Townstead cannot vouch for, nothing a Persona's story keeps back, and nothing one
+player's context should tell another. The design is in `MCA_ Conversations and Townstead 0.8.0
+Compatibility Implementation Plan.md`; every change is mirrored to the NeoForge 1.21.1 port.
+
+**Network protocol 5, unchanged.** No packet changed shape, so 1.8.2 and 1.8.0–1.8.1 clients and servers
+still accept each other.
+
+### Added
+- **A second Townstead adapter, for its public API v1.** When the installed Townstead carries
+  `api.v1` (0.8.0 and later), Conversations binds that public surface by name — 345 members across 26
+  capabilities, verified against the published 0.8.0 jar — and nothing else: no implementation class,
+  no private field. Generation and revision are probed once; an unsupported generation is reported as
+  exactly that, never answered by falling back onto the old facade. A 0.7.x Townstead is bound by the
+  1.8.0 adapter as before. The startup line and `/conversations compat townstead status` name which one
+  is in use, the API revision, the world's switched-off systems, the event feed, dialogue ownership and
+  Chronicle counters.
+- **Every need, on its own scale.** Townstead 0.8.0 publishes each need with its own range, band,
+  crisis flag and enabled flag, temperature included. Its own `primaryNeed()` misses a heat crisis
+  (it only measures shortfall below neutral) and neither helper skips a switched-off need, so the
+  choice of what a villager mentions first is now Conversations' own: collapse, then any crisis — heat
+  and cold included — then the deepest ordinary deficit, with a fixed tie order. A switched-off need is
+  never a care line, and a band this build does not know is unknown rather than comfortable. Energy is
+  converted to the old fatigue only at the boundary, so every 1.8.0 datapack field keeps its meaning.
+- **Careers, work, hangouts, culture, governance and hearsay as conversation.** New *Life here* scenes,
+  in English and Portuguese: a cold or overheated villager says so (and never claims a coat or a fire
+  will fix it); a villager in training says how it is going, one at the top of their own track says
+  what that is like, and one whose trade has no ranks is never promised a promotion; what is on the
+  order board, or that the order is paused, without inventing a reason or a progress count; on the way
+  to friends or already sitting with them; the settlement's customs; how well it is governed, only where
+  Townstead itself governs, MCA: Kingdoms is not installed and the MCA: Capitals integration is not
+  active; and what has been said around the village, which is wording only and never retold as fact.
+  New datapack sources
+  (`career`, `work`, `hangout`, `village`), fields, context keys and template values back them, and are
+  documented in `DATAPACK.md`.
+- **Townstead's event feed.** Promotions, new skills, life stages, crises, collapses, buildings and
+  spirit become news the moment they happen; the periodic sweep stays as reconciliation. Both share one
+  record of what was seen, so one promotion is one headline whichever saw it first, and an origin key
+  kept in the save means a restart never replays it. Listeners only invalidate and queue; the narrative
+  half runs on the next tick, a bounded number at a time. Subscriptions are released when a world stops.
+- **Kept promises and repaired quarrels become Chronicle moments**, once each, through two external
+  templates this mod now ships. Townstead counts a trigger before it tells a story, so an empty answer
+  is never retried; delivery is at most once per milestone, not exactly once across a crash.
+- **`townstead_cultures` on village-culture tokens**, so a pack can tie a tradition to the Townstead
+  cultures it suits. A village that already drew such a token keeps it and only stops showing it while
+  its culture no longer matches; nothing is rerolled.
+- **Six switches** under `[townstead]` — `workTopicsEnabled`, `hangoutContextEnabled`,
+  `cultureTopicsEnabled`, `thermalDialogueEnabled`, `chronicleImportsEnabled`,
+  `chroniclePublicationsEnabled` — each combined with the world's Switchboard.
+- **`/conversations compat townstead topics`** explains why each *Life here* topic is or is not offered
+  to the villager in front of you, and which Townstead facts are unknown for them.
+
+### Changed
+- **The world's Switchboard is respected.** A Townstead system a world switches off (careers, work,
+  shifts, hangouts, reactions, roots, cultures, chronicles, politics, spirit, calendar) now turns off the
+  topic, context fields and conditions that depend on it — and nothing more. A change applies to the
+  next choice without a restart; the Switchboard is read at world start because Townstead posts no event
+  for a world loading.
+- **Townstead's own screen numbers its choices itself.** On 0.8.0 the old panel decoration is not
+  applied at all; Townstead draws its numbers at Conversations' `numberedResponses` preference (and
+  draws none when that is off — handing it "nothing" would have restored its default numbering).
+  Townstead's number keys ignore Conversations' separate shortcut preference and modifier policy, so one
+  narrow input shim remains: it owns 1–9 and the keypad there, selects the Nth *visible* row by that
+  row's own index through Townstead's public routine — story choices, career menus, submenus and Back
+  keep their native behaviour — and keeps number keys inert when `numericResponseShortcuts` is off.
+- **Attention follows a villager's priorities.** Danger and collapse first, then an enabled survival
+  crisis (heat and cold included), then a shift or a hangout. A villager in crisis is looked at but never
+  held still, and is not drawn into ambient chatter; one at a hangout keeps their walk and their seat and
+  gets only brief talk. Needs for these checks come from Townstead's cheaper needs-only read.
+- **Typed chat has one owner per villager.** Townstead's dialogue tracker is keyed by villager and
+  overwrites its player on a second open, so ownership is now kept here: chat never opens over
+  Townstead's own screen or another player's chat, never echoes Townstead's open event back, and a late
+  or superseded close cannot end a newer conversation. A villager unloading or dying, or a player
+  changing dimension, closes it at once.
+- **Gift relief is Townstead's own word.** On 0.8.0 an accepted gift waits for Townstead's refuel event
+  and judges relief from its before-and-after readings, and is credited only when exactly one player's
+  gift of that very item can explain it; an unrelated meal, natural recovery or another player's
+  identical gift claims nothing. On 0.7.x the one-tick re-read is unchanged.
+- **The profession-tier template value follows Townstead's own ranks** for tracks of any length
+  ("Master II" past five), and says nothing for a trade with no track.
+
+### Fixed
+- **Two players, one villager, two answers.** Townstead's relationship and held-item context tags were
+  read for whoever stood nearby; conditions and check terms now read them for the player in the
+  conversation (0.8.0), or leave them out rather than borrow another player's (0.7.x).
+- **An unreadable villager is no longer a healthy one.** A failed needs read used to look like a
+  well-fed, rested villager — so a crisis could "recover" in gossip on a read error. It is now unknown:
+  no care line, no recovery, no crisis.
+- **Villages of the same number in different dimensions no longer share news.** Gossip is now kept per
+  dimension as well as per village id, and Townstead village observations too. News saved before 1.8.2
+  names no dimension and still matches its village id anywhere; old village observations re-seed
+  silently. Generated village-culture tokens are still keyed by village id alone (`docs/ROADMAP.md`
+  §3.2a).
+- **Townstead's Personas keep their stories.** A villager Townstead recognises as an authored Persona
+  is left on its own screen: Conversations hides its hub entry and topics for that villager, refuses typed
+  chat, greetings and ambient replies with it, and refuses any selection for it on the server, however
+  it arrives. A Persona's family name Townstead keeps untold is masked per player in template names and
+  gossip. Townstead 0.8.0 has no public Persona policy, so recognition uses a narrow fallback pinned to
+  three exact method signatures; `status` says when it is unavailable.
+
+### Needs Townstead
+Townstead 0.8.0 does not expose these, so the matching enhancements are not advertised and stay hidden:
+per-entity need enablement including Root and life-stage suppression; a story and interaction policy
+with viewer-scoped permitted actions and a busy-state reservation (ambient arbitration with Townstead's
+own villager conversations is therefore conservative); an independent shortcut policy (the input shim
+above); a keyed, per-locale emotion provider (the sidecar hook stays); individual culture and
+transformation summaries (no personal culture, vampire or werewolf talk); blocked-work reasons and an
+outfit summary; a tag-carrying reaction-cause factory (the one constructor used is isolated and probed);
+Chronicle publication with a caller dedupe key and an account view; and a donor field on refuelling.
+
+### Not verified
+Binding probes, unit tests, the content drift gates and three dedicated-server startups are evidence of
+wiring only. A packaged Forge server started, answered `/conversations compat townstead status` and
+stopped cleanly with Townstead 0.8.0 (API v1 revision 2, all 26 capabilities, the Switchboard read,
+events subscribed, Personas recognised, this mod's two Chronicle templates loaded beside Townstead's),
+with Townstead 0.7.6 (the legacy facade, all 14 capabilities) and with no Townstead. No conversation has
+been played, in a packaged client or on that server; `docs/ROADMAP.md` §2 lists the runtime matrix still
+owed. Townstead 0.8.0 is published for Forge 1.20.1 only, so the NeoForge port's API v1 path has no jar
+to be probed against.
 
 ## [1.8.1] - unreleased
 

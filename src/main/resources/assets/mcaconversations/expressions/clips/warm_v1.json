@@ -1,0 +1,61 @@
+{
+  "version": 3,
+  "name": "Warm",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A relaxed tilt of the head and a small open hand.",
+  "uuid": "7c9e74f3-36ba-3a62-8368-8b171a851be9",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 24,
+    "stopTick": 29,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 2.0,
+          "yaw": 0.0,
+          "roll": 6.0
+        },
+        "rightArm": {
+          "pitch": -35.0,
+          "yaw": -10.0,
+          "roll": 12.0
+        }
+      },
+      {
+        "tick": 14,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 2.0,
+          "yaw": 0.0,
+          "roll": 9.0
+        },
+        "rightArm": {
+          "pitch": -40.0,
+          "yaw": -12.0,
+          "roll": 16.0
+        }
+      },
+      {
+        "tick": 24,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 1.0,
+          "yaw": 0.0,
+          "roll": 6.0
+        },
+        "rightArm": {
+          "pitch": -30.0,
+          "yaw": -8.0,
+          "roll": 10.0
+        }
+      }
+    ]
+  }
+}

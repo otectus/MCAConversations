@@ -15,15 +15,16 @@
         "hardest": 1.8,
         "misfires": 1.8,
         "whats": 0.8,
-        "part": 0.8,
-        "working": 0.8
+        "worst": 0.8,
+        "when": 0.8,
+        "spell": 0.8
       },
       "requiresAny": [
         "hardest",
         "misfires"
       ],
       "phrases": [
-        "whats the hardest part of a working that misfires",
+        "whats worst when a spell misfires",
         "what is the hardest part of a working that misfires",
         "hardest thing about a misfire"
       ],
@@ -36,6 +37,8 @@
       "keywords": {
         "says": 1.8,
         "reading": 1.8,
+        "any": 0.8,
+        "guess": 0.8,
         "think": 0.8
       },
       "requiresAny": [
@@ -43,10 +46,10 @@
         "reading"
       ],
       "phrases": [
-        "what do you think it says",
+        "any guess what it says",
         "what do you think it says",
         "what is your reading of it",
-        "o que voce acha que diz"
+        "tem palpite do que diz"
       ],
       "category": "topics"
     },
@@ -57,6 +60,10 @@
       "keywords": {
         "hand": 1.8,
         "scribe": 1.8,
+        "someone": 1.8,
+        "get": 0.8,
+        "else": 0.8,
+        "read": 0.8,
         "find": 0.8,
         "somebody": 0.8,
         "who": 0.8,
@@ -66,13 +73,14 @@
       },
       "requiresAny": [
         "hand",
-        "scribe"
+        "scribe",
+        "someone"
       ],
       "phrases": [
-        "find somebody who reads that hand",
+        "get someone else to read it",
         "find somebody who reads that hand",
         "ask a scribe to look at it",
-        "ache alguem que leia essa letra"
+        "pede pra alguem ler essa letra"
       ],
       "category": "topics"
     },
@@ -84,21 +92,25 @@
         "restraint": 1.8,
         "held": 1.8,
         "years": 1.8,
+        "least": 1.8,
+        "didnt": 0.8,
+        "risk": 0.8,
+        "point": 0.8,
         "off": 0.8,
         "two": 0.8,
-        "whole": 0.8,
-        "point": 0.8
+        "whole": 0.8
       },
       "requiresAny": [
         "restraint",
         "held",
-        "years"
+        "years",
+        "least"
       ],
       "phrases": [
-        "you held off for two whole years",
+        "at least you didnt risk it",
         "the restraint was the point",
         "you held off for two whole years",
-        "voce se conteve por dois anos inteiros"
+        "pelo menos voce nao arriscou"
       ],
       "category": "topics"
     },
@@ -113,6 +125,7 @@
         "why": 0.8,
         "stop": 0.8,
         "instead": 0.8,
+        "running": 0.8,
         "trying": 0.8,
         "makes": 0.8
       },
@@ -122,10 +135,10 @@
         "again"
       ],
       "phrases": [
-        "why stop instead of trying again",
+        "why stop instead of running it again",
         "why halt instead of trying again",
         "what makes you pause the work",
-        "por que parar em vez de tentar de novo"
+        "por que nao tenta de novo logo"
       ],
       "category": "topics"
     },
@@ -137,19 +150,23 @@
         "halting": 1.8,
         "pausing": 1.8,
         "correct": 1.8,
-        "right": 0.8,
-        "call": 0.8
+        "shutting": 1.8,
+        "good": 0.8,
+        "call": 0.8,
+        "down": 0.8,
+        "right": 0.8
       },
       "requiresAny": [
         "halting",
         "pausing",
-        "correct"
+        "correct",
+        "shutting"
       ],
       "phrases": [
-        "halting there was the right call",
+        "good call shutting it down there",
         "halting there was the right call",
         "pausing the work was correct",
-        "interromper ali foi a decisao certa"
+        "fez bem em parar por ali"
       ],
       "category": "topics"
     },
@@ -159,8 +176,9 @@
       "context": "conversations.scene.work.shady_wizard.misfire.blocked.respond",
       "keywords": {
         "lapis": 1.8,
-        "ill": 0.8,
         "bring": 0.8,
+        "more": 0.8,
+        "tests": 0.8,
         "let": 0.8,
         "fetch": 0.8
       },
@@ -168,10 +186,10 @@
         "lapis"
       ],
       "phrases": [
-        "ill bring you lapis for the work",
+        "i can bring you lapis for more tests",
         "i can bring you lapis",
         "let me fetch lapis for that",
-        "vou trazer lapislazuli para o trabalho"
+        "posso te trazer lapislazuli pros testes"
       ],
       "category": "topics"
     },
@@ -182,6 +200,8 @@
       "keywords": {
         "notes": 1.8,
         "write": 1.8,
+        "put": 0.8,
+        "those": 0.8,
         "goes": 0.8,
         "down": 0.8,
         "working": 0.8
@@ -191,10 +211,10 @@
         "write"
       ],
       "phrases": [
-        "what goes in your notes",
+        "what do you put in those notes",
         "what goes in your notes",
         "what do you write down about a working",
-        "o que vai nas suas anotacoes"
+        "o que voce anota nesse caderno"
       ],
       "category": "topics"
     },
@@ -205,9 +225,11 @@
       "keywords": {
         "notebook": 1.8,
         "record": 1.8,
+        "let": 0.8,
+        "someone": 0.8,
+        "see": 0.8,
         "show": 0.8,
         "somebody": 0.8,
-        "let": 0.8,
         "one": 0.8,
         "person": 0.8,
         "read": 0.8
@@ -217,10 +239,10 @@
         "record"
       ],
       "phrases": [
-        "show somebody the notebook",
+        "let someone see your notebook",
         "show somebody the notebook",
         "let one person read your record",
-        "mostre o caderno a alguem"
+        "mostra seu caderno pra alguem"
       ],
       "category": "topics"
     },
@@ -231,6 +253,9 @@
       "keywords": {
         "word": 1.8,
         "calling": 1.8,
+        "nickname": 1.8,
+        "howd": 0.8,
+        "start": 0.8,
         "where": 0.8,
         "come": 0.8,
         "from": 0.8,
@@ -239,13 +264,14 @@
       },
       "requiresAny": [
         "word",
-        "calling"
+        "calling",
+        "nickname"
       ],
       "phrases": [
-        "where did the word come from",
+        "howd that nickname start",
         "where did the word come from",
         "who started calling you that",
-        "de onde veio essa palavra"
+        "de onde saiu essa fama"
       ],
       "category": "topics"
     },
@@ -256,6 +282,9 @@
       "keywords": {
         "careful": 1.8,
         "describes": 1.8,
+        "fits": 0.8,
+        "better": 0.8,
+        "anyway": 0.8,
         "right": 0.8,
         "word": 0.8,
         "accurately": 0.8
@@ -265,10 +294,10 @@
         "describes"
       ],
       "phrases": [
-        "careful is the right word for you",
+        "careful fits you better anyway",
         "careful is the right word for you",
         "careful describes you accurately",
-        "cuidadosa e a palavra certa para voce"
+        "cuidadosa combina bem mais com voce"
       ],
       "category": "topics"
     }

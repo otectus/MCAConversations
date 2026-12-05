@@ -24,8 +24,8 @@
     "cold_hands"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the butts.",
-    "pt": "Vou deixar você voltar ao alvo."
+    "en": "I'll let you get back to shooting.",
+    "pt": "Te deixo voltar pro alvo."
   },
   "slot_lang": {
     "arc_no_feathers": {
@@ -128,19 +128,19 @@
             "independence"
           ],
           "prompt": {
-            "en": "The quiver.",
-            "pt": "A aljava."
+            "en": "Short on good arrows.",
+            "pt": "Falta flecha que preste."
           },
           "lines": {
             "en": [
-              "I have %2$s, so I have been shooting at %3$s with arrows I would be ashamed to hand anyone.",
-              "%2$s is the whole problem. A bow is simple. It is the twenty small things behind the bow that fail.",
-              "Every arrow I loose at %3$s this week has %2$s, and I can see it in the flight, and I cannot fix it by aiming better."
+              "Got %2$s in the quiver, so I'm down at %3$s flinging crooked junk I wouldn't hand a recruit.",
+              "%2$s ruins the whole shot. Anyone can pull a string, but bad gear makes a liar out of your aim.",
+              "Every shaft I loose across %3$s has %2$s, and you can watch it wobble midair before it drops."
             ],
             "pt": [
-              "Tenho %2$s, então venho atirando em %3$s com flechas que eu teria vergonha de entregar a alguém.",
-              "%2$s é o problema inteiro. Um arco é simples. São as vinte coisinhas atrás do arco que falham.",
-              "Toda flecha que eu solto em %3$s esta semana tem %2$s, e dá para ver no voo, e eu não conserto isso mirando melhor."
+              "Tô com %2$s na aljava, aí passo o dia em %3$s soltando flecha torta que dá até vergonha.",
+              "%2$s estraga tudo. Puxar a corda é fácil, difícil é compensar material ruim.",
+              "Cada flecha que mando em %3$s sai com %2$s. Dá pra ver ela bambear no ar antes de cair."
             ]
           },
           "replies": [
@@ -153,8 +153,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How much difference does that make?",
-                "pt": "Quanta diferença isso faz?"
+                "en": "Does it throw your aim off much?",
+                "pt": "Atrapalha tanto assim a mira?"
               },
               "phrases": [
                 "how much difference does that make",
@@ -163,7 +163,8 @@
               "requires_any": [
                 "difference",
                 "fletching",
-                "flight"
+                "flight",
+                "throw"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -180,14 +181,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "At ten paces, none. At the far mark on %2$s, the width of a person. That is the entire difference between a story and an accident.",
-                    "It moves the group. Six arrows that would sit in a hand's width sit in a hat's width instead, and one of the six goes wherever it likes.",
-                    "Enough that I have started calling my misses honestly. If I blamed the wind every time, I would learn nothing all year."
+                    "Up close, nothing. Out by the far post on %2$s, it drifts a full shoulder's width.",
+                    "Scatters the whole bunch. Five arrows sit tight in a palm, and the sixth flies off into the weeds.",
+                    "Enough that I've stopped blaming the breeze. A bad shaft misses in dead calm air."
                   ],
                   "pt": [
-                    "A dez passos, nenhuma. Na marca longe de %2$s, a largura de uma pessoa. É essa a diferença inteira entre uma história e um acidente.",
-                    "Espalha o agrupamento. Seis flechas que caberiam num palmo passam a caber num chapéu, e uma das seis vai para onde bem entender.",
-                    "O bastante para eu ter passado a admitir meus erros com honestidade. Se eu culpasse o vento toda vez, não aprenderia nada o ano inteiro."
+                    "De perto, nada. Lá no fundo de %2$s, desvia a largura de um ombro inteiro.",
+                    "Espalha o grupo todo. Cinco caem juntinhas num palmo, e a sexta vai parar lá no mato.",
+                    "O suficiente pra eu parar de botar culpa no vento. Flecha ruim erra até sem brisa nenhuma."
                   ]
                 }
               }
@@ -203,8 +204,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring you feathers.",
-                "pt": "Vou te trazer penas."
+                "en": "I can drop off some feathers later.",
+                "pt": "Posso te trazer umas penas depois."
               },
               "phrases": [
                 "i can bring you feathers",
@@ -237,14 +238,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then I spend an evening cutting and binding and by morning I am an archer again instead of a person holding a bow.",
-                    "Yes, and bring the grey ones if you have a choice. They are stiffer and they forgive a bad glue line.",
-                    "That is four days of work you have just handed me back. I will not pretend it is a small thing."
+                    "Give me one night with a knife and waxed thread and I'll have real arrows again by dawn.",
+                    "Grey goose quills if you find any. They hold their spine better when the glue gets damp.",
+                    "Saves me half a week of scavenging ditches. My thumbs could use the break."
                   ],
                   "pt": [
-                    "Então passo uma noite cortando e amarrando e de manhã volto a ser arqueira, em vez de uma pessoa segurando um arco.",
-                    "Sim, e traga as cinzentas se puder escolher. São mais firmes e perdoam uma linha de cola mal feita.",
-                    "São quatro dias de trabalho que você acabou de me devolver. Não vou fingir que é pouca coisa."
+                    "Me dá uma noite com faca e linha encerada que de manhã já tô com flecha decente de novo.",
+                    "Se achar pena cinza de ganso, traz dessas. Elas entortam menos quando a cola pega umidade.",
+                    "Já me poupa metade da semana catando pena por aí. Meus dedos agradecem."
                   ]
                 }
               }
@@ -258,8 +259,8 @@
               "tone": "plain",
               "outcome": "resisted",
               "label": {
-                "en": "Shoot closer until you're resupplied.",
-                "pt": "Atire mais perto até se reabastecer."
+                "en": "Stick to short targets till you restock.",
+                "pt": "Treina mais de perto por enquanto."
               },
               "phrases": [
                 "shoot closer until you are resupplied",
@@ -281,14 +282,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "That is sensible and I hate it. Short practice teaches short habits, and the habits are the only thing I actually own.",
-                    "I could. Then in a month I would be very good at a distance nobody ever needs me at.",
-                    "Half right. I will shoot close for form and stay off the long mark, and I will still be sour about it on the walk home."
+                    "Smart advice, still stings. Close targets breed lazy draws, and I spend all winter fixing them.",
+                    "Sure. Give me a month of that and I'll be deadly at ten paces and useless past the fence.",
+                    "Fair enough. I'll drill form up close, skip the far mark, and grumble the whole walk back."
                   ],
                   "pt": [
-                    "É sensato e eu detesto. Prática curta ensina hábitos curtos, e os hábitos são a única coisa que eu de fato tenho.",
-                    "Poderia. Aí, em um mês, eu seria ótima numa distância em que ninguém nunca precisa de mim.",
-                    "Meio certo. Vou atirar perto para cuidar da forma e ficar longe da marca longa, e ainda vou voltar para casa emburrada."
+                    "Faz sentido, mas dá raiva. Alvo perto deixa a puxada preguiçosa, e depois levo meses pra corrigir.",
+                    "Beleza. Passo um mês nisso e fico invencível a dez passos, mas não acerto nada depois da cerca.",
+                    "Tá certo. Treino postura de perto, deixo o alvo longo pra lá e volto resmungando."
                   ]
                 }
               }
@@ -306,19 +307,19 @@
             "range"
           ],
           "prompt": {
-            "en": "The quiver, since.",
-            "pt": "A aljava, depois disso."
+            "en": "Fresh arrows, finally.",
+            "pt": "Flechas novas, enfim."
           },
           "lines": {
             "en": [
-              "Forty new arrows, all matched, and the group at %2$s tightened the first afternoon.",
-              "I fletched until my thumbs were raw and it was the best evening I have had in a month.",
-              "%2$s does not lie. Same bow, same arm, better arrows, and suddenly I am not the problem."
+              "Forty matched shafts in the leather now, and my spread at %2$s shrank before sundown.",
+              "Cut and bound feathers till my fingers blistered. Best quiet evening I've had in weeks.",
+              "%2$s keeps you honest. Same bow and same arm, only decent arrows this time, and the target stopped wandering."
             ],
             "pt": [
-              "Quarenta flechas novas, todas iguais, e o agrupamento em %2$s fechou já na primeira tarde.",
-              "Empenei flechas até meus polegares descascarem, e foi a melhor noite que tive em um mês.",
-              "%2$s não mente. Mesmo arco, mesmo braço, flechas melhores, e de repente o problema não sou eu."
+              "Quarenta flechas parelhas na aljava agora. O agrupamento em %2$s fechou antes mesmo do pôr do sol.",
+              "Cortei e amarrei pena até fazer calo no polegar. Fazia semanas que não tinha uma noite tão boa.",
+              "%2$s não perdoa. Mesmo arco e mesmo braço, só troquei pra flecha boa e o alvo voltou pro lugar."
             ]
           },
           "replies": [
@@ -331,8 +332,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "What does a good group feel like?",
-                "pt": "Como é a sensação de um bom agrupamento?"
+                "en": "What's it feel like when they land tight?",
+                "pt": "Como é acertar todas bem juntinhas?"
               },
               "phrases": [
                 "what does a good group feel like",
@@ -355,14 +356,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Boring. That is the honest word. Nothing surprises you. Six times in a row nothing surprises you, and that is the whole joy of it.",
-                    "You stop hearing yourself think about it. The arm does it and you are just standing there watching, like a spectator at your own hands.",
-                    "It feels like the third arrow already knows where the first two went, which is nonsense, and is also exactly what it feels like."
+                    "Dull, honestly. No surprises. Six shots in a row land right where you looked, and that's the whole thrill.",
+                    "Your head finally shuts up. The bow comes up, the string slips, and you're just watching your own hands work.",
+                    "Feels like the fourth arrow already knows the path. Stupid way to put it, still dead on."
                   ],
                   "pt": [
-                    "Entediante. Essa é a palavra honesta. Nada te surpreende. Seis vezes seguidas nada te surpreende, e a alegria toda é essa.",
-                    "Você para de se ouvir pensando nisso. O braço faz e você só assiste, como plateia das próprias mãos.",
-                    "É como se a terceira flecha já soubesse onde as duas primeiras foram, o que é absurdo, e é exatamente a sensação."
+                    "Meio sem graça, pra falar a verdade. Sem susto. Seis tiros seguidos vão onde você olhou, e é isso.",
+                    "A cabeça finalmente cala a boca. O braço levanta, a corda escapa e você só fica olhando a mão trabalhar.",
+                    "Parece que a quarta flecha já decorou o caminho. Bobagem dizer isso, mas é bem essa a sensação."
                   ]
                 }
               }
@@ -404,19 +405,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The miss.",
-            "pt": "O erro."
+            "en": "That blown shot.",
+            "pt": "Aquele tiro perdido."
           },
           "lines": {
             "en": [
-              "I missed %2$s at forty paces and I have replayed it about nine hundred times since.",
-              "%2$s, clean shot, good light, and I pulled it left. There is no wind to blame and I have checked.",
-              "The frustrating part about %2$s is that I knew it was wrong while the string was still moving."
+              "Blew a clean look at %2$s from forty paces, and I've been chewing on it since yesterday.",
+              "%2$s standing dead still in clear light, and I yanked the shot left. Couldn't even blame a gust.",
+              "Worst bit with %2$s was feeling the shot go sour before the arrow even cleared the rest."
             ],
             "pt": [
-              "Errei %2$s a quarenta passos e desde então já repassei isso umas novecentas vezes.",
-              "%2$s, tiro limpo, boa luz, e eu puxei para a esquerda. Não tem vento para culpar, e eu conferi.",
-              "O irritante de %2$s é que eu soube que estava errado enquanto a corda ainda se movia."
+              "Errei um tiro limpo em %2$s a quarenta passos, e tô remoendo isso desde ontem.",
+              "%2$s bem na minha frente, sem vento nenhum, e eu puxei pra esquerda. Nem deu pra culpar a brisa.",
+              "O pior com %2$s foi sentir o tiro saindo torto antes mesmo da flecha largar o arco."
             ]
           },
           "replies": [
@@ -429,8 +430,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Do you know what went wrong?",
-                "pt": "Você sabe o que deu errado?"
+                "en": "Any idea what threw you off?",
+                "pt": "Sabe o que te atrapalhou na hora?"
               },
               "phrases": [
                 "do you know what went wrong",
@@ -439,7 +440,8 @@
               "requires_any": [
                 "wrong",
                 "cause",
-                "worked"
+                "worked",
+                "threw"
               ],
               "disposition": {
                 "familiarity": 2
@@ -452,14 +454,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "I hurried the loose. That is all it ever is. Everything else is decoration on hurrying the loose.",
-                    "My back hand crept forward a finger's width. One finger, forty paces, and it becomes a hand's width of miss.",
-                    "I have three explanations and I trust the least flattering one, which is that I wanted it too much and rushed."
+                    "Rushed the release. Ninety misses out of a hundred come down to getting greedy at full draw.",
+                    "Draw hand drifted half a thumb forward. Half a thumb here turns into two feet of dirt out there.",
+                    "Got eager and snapped instead of holding. Easy to excuse, hard to stomach."
                   ],
                   "pt": [
-                    "Apressei a soltura. É sempre só isso. Todo o resto é enfeite em cima de apressar a soltura.",
-                    "Minha mão de trás avançou a largura de um dedo. Um dedo, quarenta passos, e vira um palmo de erro.",
-                    "Tenho três explicações e confio na menos lisonjeira, que é a de que eu quis demais e me apressei."
+                    "Apressei a soltura. De cem erros, noventa são pressa na hora de soltar a corda.",
+                    "Minha mão da corda escorregou meio dedo pra frente. Meio dedo aqui vira dois palmos fora lá na frente.",
+                    "Dei bobeira e soltei no susto em vez de firmar. Dá até raiva admitir."
                   ]
                 }
               }
@@ -473,8 +475,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "One arrow isn't your whole record.",
-                "pt": "Uma flecha não é todo o seu histórico."
+                "en": "One bad shot doesn't erase the rest.",
+                "pt": "Um erro não apaga tudo que você já acertou."
               },
               "phrases": [
                 "one arrow is not your whole record",
@@ -483,7 +485,8 @@
               "requires_any": [
                 "record",
                 "arrow",
-                "single"
+                "single",
+                "shot"
               ],
               "disposition": {
                 "warmth": 3
@@ -496,14 +499,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "I know. I am better at saying that to other people than at hearing it, which most archers would admit if you asked kindly.",
-                    "True, and I will believe it by the weekend. The first two days after a miss are simply not available for reason.",
-                    "Thank you. I keep a tally, and the tally says you are right, and the tally has never once made me feel better on the night."
+                    "Easy to tell someone else after supper. Harder to swallow when your own knees are still stiff from stalking.",
+                    "Ask me again on Sunday. For two days after a miss, common sense just bounces right off.",
+                    "Appreciate that. My logbook backs you up, even if my pride refuses to listen tonight."
                   ],
                   "pt": [
-                    "Eu sei. Sou melhor em dizer isso aos outros do que em ouvir, coisa que quase toda arqueira admitiria se você perguntasse com jeito.",
-                    "Verdade, e vou acreditar até o fim de semana. Os dois primeiros dias depois de um erro simplesmente não aceitam razão.",
-                    "Obrigada. Eu faço a conta, e a conta diz que você tem razão, e a conta nunca me fez sentir melhor na mesma noite."
+                    "Fácil falar isso pros outros depois da janta. Difícil é engolir com o joelho ainda doendo da espera.",
+                    "Me pergunta de novo no domingo. Nos dois primeiros dias depois de um erro, não entra razão na cabeça.",
+                    "Valeu. As minhas contas até te dão razão, mas meu orgulho hoje não quer saber de conversa."
                   ]
                 }
               }
@@ -517,8 +520,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Then go and shoot it again tomorrow.",
-                "pt": "Então vá atirar de novo amanhã."
+                "en": "Get back out there tomorrow morning.",
+                "pt": "Amanhã cedo você tenta de novo."
               },
               "phrases": [
                 "go and shoot it again tomorrow",
@@ -545,14 +548,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "That is the only cure and I resent how simple it is. Six arrows tomorrow, same distance, no audience.",
-                    "Yes. The longer I leave it the larger it gets, and by next week it would be a thing I am afraid of rather than a thing I did.",
-                    "Right. And I will do it badly first, which is the part people skip when they give that advice."
+                    "Hate how simple the fix is. Six arrows at dawn, same range, nobody watching.",
+                    "Yeah. Let a miss sit too long and it grows teeth. By next week I'd be flinching at air.",
+                    "Will do. Probably botch the first two as well, since nobody ever mentions that part."
                   ],
                   "pt": [
-                    "É a única cura e me irrita como é simples. Seis flechas amanhã, mesma distância, sem plateia.",
-                    "Sim. Quanto mais eu deixar, maior fica, e na semana que vem viraria uma coisa de que tenho medo em vez de uma coisa que fiz.",
-                    "Certo. E vou fazer mal na primeira vez, que é a parte que as pessoas pulam quando dão esse conselho."
+                    "Dá raiva como a solução é simples. Seis flechas de manhã, mesma distância, sem ninguém olhando.",
+                    "É. Se deixar o erro esfriar muito, ele vira bicho. Semana que vem eu já ia tar tremendo à toa.",
+                    "Vou sim. E aposto que erro as duas primeiras de novo, que é a parte que ninguém conta."
                   ]
                 }
               }
@@ -569,19 +572,19 @@
             "quarry"
           ],
           "prompt": {
-            "en": "That shot.",
-            "pt": "Aquele tiro."
+            "en": "Settled that miss.",
+            "pt": "Passei daquele erro."
           },
           "lines": {
             "en": [
-              "I went back out and put six through the same mark. %2$s is no longer a thing that lives in my head.",
-              "It is finished. Not avenged — finished. I shot until it was boring and then I stopped thinking about %2$s.",
-              "The miss is still in the tally. It just is not in the front of my mind any more, which is all I was asking for."
+              "Went back at daybreak and punched six clean through the bale. %2$s isn't haunting me anymore.",
+              "Done with it. Didn't need to prove anything, just kept shooting till %2$s felt ordinary again.",
+              "Still marked down in the book, sure. Just stopped hogging space in my head."
             ],
             "pt": [
-              "Voltei ao campo e acertei seis na mesma marca. %2$s deixou de ser uma coisa que mora na minha cabeça.",
-              "Acabou. Não vingado — acabado. Atirei até virar chato e aí parei de pensar em %2$s.",
-              "O erro continua na conta. Só não fica mais na frente da minha cabeça, que era tudo o que eu pedia."
+              "Voltei de madrugada e cravei seis seguidas no alvo. %2$s não fica mais martelando na cabeça.",
+              "Assunto encerrado. Não precisei provar nada, só atirei até %2$s parecer coisa comum de novo.",
+              "O erro ainda tá anotado lá no caderno. Só parou de alugar um quarto na minha cabeça."
             ]
           },
           "replies": [
@@ -594,8 +597,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "That took discipline.",
-                "pt": "Isso exigiu disciplina."
+                "en": "Takes grit to walk straight back out.",
+                "pt": "Tem que ter firmeza pra voltar lá."
               },
               "phrases": [
                 "that took real discipline",
@@ -603,7 +606,8 @@
               ],
               "requires_any": [
                 "discipline",
-                "took"
+                "took",
+                "straight"
               ],
               "disposition": {
                 "respect": 3,
@@ -618,14 +622,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It took about an hour, which is less than it took to feel bad about it, and I would like somebody to explain that to me.",
-                    "Thank you. Discipline is a grand word for walking to a field while still cross.",
-                    "It is the only skill I am sure I have. Everything else about the bow could be luck and good eyes."
+                    "Took less than an hour to fix, after two whole days of sulking. Funny how that works.",
+                    "Kind of you. Mostly it was just stomping through wet grass while still annoyed.",
+                    "Stubbornness is about all I've got nailed down. Half the rest might just be good eyesight."
                   ],
                   "pt": [
-                    "Exigiu cerca de uma hora, menos do que levou para me sentir mal, e eu gostaria que alguém me explicasse isso.",
-                    "Obrigada. Disciplina é uma palavra grandiosa para caminhar até um campo ainda irritada.",
-                    "É a única habilidade que tenho certeza de ter. Todo o resto do arco pode ser sorte e boa vista."
+                    "Levou menos de uma hora pra resolver, depois de dois dias inteiros de cara fechada. Vai entender.",
+                    "Gentileza sua. Na real foi só andar no capim molhado ainda com raiva.",
+                    "Teimosia é a única coisa que eu garanto que tenho. O resto pode ser só sorte e vista boa."
                   ]
                 }
               }
@@ -666,19 +670,19 @@
             "mercy"
           ],
           "prompt": {
-            "en": "The lessons.",
-            "pt": "As aulas."
+            "en": "Teaching a kid.",
+            "pt": "Ensinando uma criança."
           },
           "lines": {
             "en": [
-              "One of the children wants to learn and has %2$s, and correcting it wrong will put them off for life.",
-              "%2$s. That is the whole lesson at the moment, and the difficulty is saying it forty times without sounding tired of them.",
-              "I am teaching, badly, because %2$s is easy to see and very hard to describe to somebody standing inside it."
+              "One of the village kids wants to shoot, only they've got %2$s. Nag too hard and they'll drop the bow for good.",
+              "%2$s. Every single session, that's the wall, and trying not to sound sick of repeating myself takes real work.",
+              "Trying to teach, badly. %2$s is plain as day from beside them, impossible to explain while they're holding the weight."
             ],
             "pt": [
-              "Uma das crianças quer aprender e tem %2$s, e corrigir do jeito errado afasta a pessoa para sempre.",
-              "%2$s. É a aula inteira no momento, e a dificuldade é dizer isso quarenta vezes sem soar cansada dela.",
-              "Estou ensinando, mal, porque %2$s é fácil de ver e muito difícil de descrever para quem está dentro disso."
+              "Uma criança da vila quer aprender, mas tá com %2$s. Se eu pegar pesado demais, ela larga o arco pra sempre.",
+              "%2$s. A aula inteira empaca nisso, e falar a mesma coisa quarenta vezes sem perder a paciência cansa.",
+              "Tô tentando ensinar, meio no tranco. De fora dá pra ver %2$s na hora, mas explicar pra quem tá segurando o arco é outra história."
             ]
           },
           "replies": [
@@ -691,8 +695,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How are you teaching it?",
-                "pt": "Como você está ensinando?"
+                "en": "How are you getting through to them?",
+                "pt": "Como você tá fazendo pra ensinar?"
               },
               "phrases": [
                 "how are you teaching that",
@@ -700,7 +704,8 @@
               ],
               "requires_any": [
                 "teaching",
-                "method"
+                "method",
+                "getting"
               ],
               "disposition": {
                 "familiarity": 2
@@ -713,14 +718,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Lighter bow, closer mark, and I say one thing per session. One. It is the hardest rule I have ever kept.",
-                    "I let them shoot badly for a while first, so that the correction arrives after they already want it.",
-                    "Mostly I stand where they can see my hands and shut up. Children copy what you do and argue with what you say."
+                    "I hand them a light bow at ten paces and give one tip per afternoon. Just one, though keeping quiet after that takes effort.",
+                    "I let them miss for twenty minutes first. Advice only sticks once they're mad enough to want it.",
+                    "Mostly I stand in front and keep quiet. Kids copy your shoulders and tune out your speeches."
                   ],
                   "pt": [
-                    "Arco mais leve, alvo mais perto, e eu digo uma coisa por sessão. Uma. É a regra mais difícil que já cumpri.",
-                    "Deixo atirarem mal por um tempo primeiro, para que a correção chegue depois de já quererem ela.",
-                    "Basicamente fico onde possam ver minhas mãos e me calo. Criança copia o que você faz e discute o que você fala."
+                    "Dou um arco leve, boto o alvo a dez passos e só corrijo uma coisa por tarde. Uma só, e me seguro pra não falar mais.",
+                    "Deixo errar um bocado primeiro. Conselho só entra na cabeça depois que a própria pessoa fica incomodada.",
+                    "Fico na frente mostrando e calo a boca. Criança copia o que você faz e ignora sermão."
                   ]
                 }
               }
@@ -734,8 +739,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Give them a whole season before you judge it.",
-                "pt": "Dê uma estação inteira antes de julgar."
+                "en": "Give them a few months to settle in.",
+                "pt": "Dá uns meses antes de cobrar resultado."
               },
               "phrases": [
                 "give them a whole season first",
@@ -743,7 +748,8 @@
               ],
               "requires_any": [
                 "season",
-                "whole"
+                "whole",
+                "months"
               ],
               "disposition": {
                 "respect": 2,
@@ -762,14 +768,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "A season. Yes. I took three, and somebody was patient with me, and I have been forgetting to pass that on.",
-                    "You are right. I am measuring a child in weeks against an adult in years, which is not measuring at all.",
-                    "Agreed. And I will say that to them out loud, because the waiting is easier when you know it is the plan."
+                    "Fair point. Took me three winters to stop bruising my forearm, and someone had the grace not to laugh.",
+                    "Yeah, you're right. I'm grading a kid's first weeks against ten years of calluses on my own hand.",
+                    "Good call. I'll tell them straight out it takes till harvest, so they quit panicking over every wild arrow."
                   ],
                   "pt": [
-                    "Uma estação. Sim. Eu levei três, e alguém teve paciência comigo, e ando esquecendo de repassar isso.",
-                    "Você tem razão. Estou medindo uma criança em semanas contra uma adulta em anos, o que não é medir nada.",
-                    "De acordo. E vou dizer isso a ela em voz alta, porque esperar é mais fácil quando se sabe que esperar é o plano."
+                    "Verdade. Levei três invernos pra parar de bater a corda no braço, e alguém teve paciência comigo.",
+                    "Tem razão. Tô cobrando de uma criança em semanas o que eu levei anos e muito calo pra aprender.",
+                    "Bem pensado. Vou avisar logo que leva tempo, pra parar de se desesperar a cada flecha torta."
                   ]
                 }
               }
@@ -783,19 +789,19 @@
             "acknowledge"
           ],
           "prompt": {
-            "en": "Your student.",
-            "pt": "Sua aluna."
+            "en": "The kid caught on.",
+            "pt": "A criança pegou jeito."
           },
           "lines": {
             "en": [
-              "They hit the mark three times running last week and looked at me as if I had done it.",
-              "The flinch went. I did not see it go. One afternoon it was simply not there any more.",
-              "They have started correcting themselves out loud before I say anything, which is the whole point and I did not expect it this year."
+              "Sunk three in the straw back to back last week, then spun round staring at me like I'd shot them.",
+              "The jerk at release just vanished. Didn't see when it happened, just noticed a clean string by dusk.",
+              "Caught them muttering my own cues under their breath before I even opened my mouth. Didn't expect that till autumn."
             ],
             "pt": [
-              "Ela acertou o alvo três vezes seguidas semana passada e olhou para mim como se eu tivesse feito aquilo.",
-              "O tremor sumiu. Eu não vi sumir. Numa tarde simplesmente não estava mais lá.",
-              "Ela passou a se corrigir em voz alta antes de eu falar, que é o objetivo inteiro, e eu não esperava isso este ano."
+              "Cravou três seguidas no feno semana passada e olhou pra mim como se a mágica fosse minha.",
+              "O tranco na soltura sumiu. Nem vi quando foi, só reparei no fim da tarde que o tiro saiu limpo.",
+              "Peguei murmurando as correções antes mesmo de eu abrir a boca. Não esperava isso nem pro fim do ano."
             ]
           },
           "replies": [
@@ -808,8 +814,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "You taught them well.",
-                "pt": "Você ensinou bem."
+                "en": "Sounds like you taught them right.",
+                "pt": "Pelo jeito você ensinou direito."
               },
               "phrases": [
                 "you taught them well",
@@ -832,14 +838,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "They taught them. I stood nearby and said one useful sentence a week. I have made peace with that being the job.",
-                    "Thank you. I will take the credit in private and give it to them in public, which is the correct division.",
-                    "If I did, it was by keeping my mouth shut at the right times, and I would like that written on something."
+                    "They put the hours in. I mostly stood nearby holding spare arrows and dropping one hint a week.",
+                    "I'll take a quiet nod for myself and hand the bragging rights to the kid.",
+                    "Only because I bit my tongue when it mattered. Harder work than drawing eighty pounds."
                   ],
                   "pt": [
-                    "Ela ensinou a si mesma. Eu fiquei por perto e disse uma frase útil por semana. Já fiz as pazes com esse ser o trabalho.",
-                    "Obrigada. Vou aceitar o crédito em particular e dar a ela em público, que é a divisão correta.",
-                    "Se ensinei, foi ficando calada nas horas certas, e eu gostaria que isso ficasse escrito em algum lugar."
+                    "O mérito é de quem praticou. Eu só fiquei do lado segurando flecha sobrando e dando um toque por semana.",
+                    "Aceito o elogio aqui no meu canto, mas na frente dos outros o mérito é todo da criança.",
+                    "Só porque mordi a língua na hora certa. Isso cansa mais do que puxar arco pesado."
                   ]
                 }
               }
@@ -851,17 +857,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Anything more?",
-      "pt": "Mais alguma?"
+      "en": "Still got a minute.",
+      "pt": "Tenho um minuto ainda."
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of a long shot?",
-        "pt": "Qual é a parte mais difícil de um tiro longo?"
+        "en": "What throws people most on long shots?",
+        "pt": "O que mais complica num tiro longo?"
       },
       "requires_any": [
         "hardest",
-        "shot"
+        "shot",
+        "throws"
       ],
       "phrases": [
         "what is the hardest part of a long shot",
@@ -869,8 +876,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the butts.",
-      "pt": "Vou deixar você com o alvo."
+      "en": "I'll get out of your firing lane.",
+      "pt": "Vou sair da sua linha de tiro."
     }
   }
 }

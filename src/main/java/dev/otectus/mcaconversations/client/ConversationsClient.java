@@ -26,5 +26,10 @@ public final class ConversationsClient {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> ConversationsNetwork.installSink(ClientChoiceMessages.INSTANCE));
+        // 1.8.3: villager expressions and attention signals arrive through their own sink.
+        event.enqueueWork(() -> ConversationsNetwork.installPresentationSink(ClientPresentation.INSTANCE));
+        // Townstead 0.8.0+: Townstead draws its own choice numbers, at our display preference. Asked
+        // once per client session (the request is last-caller-wins); a no-op without that API.
+        event.enqueueWork(dev.otectus.mcaconversations.client.townstead.TownsteadClientV1::installNumberingPolicy);
     }
 }

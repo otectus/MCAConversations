@@ -10,14 +10,14 @@
   "return_question": "conversations.cat.personal",
   "leave_lines": {
     "en": [
-      "That is my reading of you, for what it is worth.",
-      "You asked. I answered honestly.",
-      "Ask me again in a season and see whether it has moved."
+      "Anyway, that's how I see you right now.",
+      "You asked for an honest answer, so there it is.",
+      "Come back in a couple weeks and we'll see if I've changed my mind."
     ],
     "pt": [
-      "É a minha leitura de você, pelo que valha.",
-      "Você perguntou. Eu respondi com honestidade.",
-      "Me pergunte de novo daqui a uma estação e veja se mudou."
+      "Enfim, é assim que eu te vejo por enquanto.",
+      "Você pediu sinceridade, então está aí.",
+      "Apareça daqui a umas semanas pra ver se mudei de ideia."
     ]
   },
   "ages": [
@@ -25,30 +25,30 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Fair enough.",
-    "pt": "Justo."
+    "en": "That sounds fair.",
+    "pt": "Tudo certo então."
   },
   "followup": {
     "prompt": {
-      "en": "Want the rest of it?",
-      "pt": "Quer o resto?"
+      "en": "Want to hear the rest?",
+      "pt": "Quer ouvir o resto?"
     },
     "leave": {
-      "en": "Enough of you for one day.",
-      "pt": "Já chega de você por hoje."
+      "en": "I've heard enough for today.",
+      "pt": "Já ouvi o bastante por hoje."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "If you want my opinion of you, I'd rather keep it to what I actually know.",
-        "I can tell you how this conversation feels. I can't read your whole life from it.",
-        "I'd rather ask who you are than invent the parts I haven't heard."
+        "I only go by what I see around the village, not rumors.",
+        "Hard to size someone up after a couple short talks, so I'm still figuring you out.",
+        "You seem steady enough from what little I've seen, though time usually tells."
       ],
       "pt": [
-        "Se quiser minha opinião sobre você, prefiro ficar com o que sei de verdade.",
-        "Posso dizer como esta conversa me parece. Não consigo ler sua vida inteira nela.",
-        "Prefiro perguntar quem você é a inventar as partes que não ouvi."
+        "Eu me guio pelo que vejo na vila, não por boatos.",
+        "Difícil avaliar alguém depois de poucas conversas, então ainda estou te observando.",
+        "Pelo pouco que vi, você parece firme, mas só o tempo mostra."
       ]
     },
     "open": {
@@ -63,19 +63,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "What you thought at first.",
-        "pt": "O que você achou no começo."
+        "en": "First impressions of you.",
+        "pt": "Primeiras impressões."
       },
       "lines": {
         "en": [
-          "If you want my opinion of you, I'd rather keep it to what I actually know.",
-          "I can tell you how this conversation feels. I can't read your whole life from it.",
-          "I'd rather ask who you are than invent the parts I haven't heard."
+          "At first I figured you were just passing through like half the folks who wander in.",
+          "I don't hand out trust on day one. I watch how somebody handles themselves first.",
+          "Honestly, I wasn't sure what to make of you when you first showed up here."
         ],
         "pt": [
-          "Se quiser minha opinião sobre você, prefiro ficar com o que sei de verdade.",
-          "Posso dizer como esta conversa me parece. Não consigo ler sua vida inteira nela.",
-          "Prefiro perguntar quem você é a inventar as partes que não ouvi."
+          "No começo achei que você fosse só passar por aqui, como metade do pessoal que aparece.",
+          "Não confio de cara. Primeiro eu reparo em como a pessoa se porta por aqui.",
+          "Pra ser sincero, quando você chegou eu não sabia bem o que pensar."
         ]
       },
       "replies": [
@@ -88,15 +88,16 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What makes an impression on you?",
-            "pt": "O que chama sua atenção numa pessoa?"
+            "en": "What actually gets your attention?",
+            "pt": "O que costuma chamar sua atenção?"
           },
           "phrases": [
             "what makes an impression on you"
           ],
           "requires_any": [
             "makes",
-            "impression"
+            "impression",
+            "attention"
           ],
           "disposition": {
             "familiarity": 2
@@ -109,14 +110,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "How someone listens and whether they leave room for an honest answer.",
-                "Whether someone is willing to ask rather than assume. I try to do the same.",
-                "Whether someone can listen without already deciding the answer."
+                "Whether somebody pitches in without waiting to be asked, or just talks big.",
+                "Simple stuff. Do you keep your word, and do you mind your manners around the square?",
+                "Mostly how you treat folks who can't do anything for you."
               ],
               "pt": [
-                "Como a pessoa escuta e se deixa espaço para uma resposta honesta.",
-                "Se a pessoa pergunta em vez de presumir. Tento fazer o mesmo.",
-                "Se a pessoa consegue ouvir sem já ter decidido a resposta."
+                "Se a pessoa ajuda sem esperar ninguém pedir, ou se só fica falando bonito.",
+                "Coisa simples. Se cumpre a palavra e trata bem quem cruza na praça.",
+                "Principalmente como você trata quem não tem nada pra te oferecer."
               ]
             },
             "epistemic": "inferred"
@@ -131,8 +132,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "An honest answer seems fair.",
-            "pt": "Uma resposta honesta parece justo."
+            "en": "I'd rather hear it straight.",
+            "pt": "Prefiro ouvir a verdade direta."
           },
           "phrases": [
             "an honest answer seems fair"
@@ -141,7 +142,8 @@
             "honest",
             "answer",
             "seems",
-            "fair"
+            "fair",
+            "straight"
           ],
           "disposition": {
             "respect": 2,
@@ -154,14 +156,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Good. I'd rather ask and listen than pretend to know you inside out.",
-                "Then we can leave room for questions without turning them into a judgement.",
-                "Yes. We can ask without pretending the answer was obvious."
+                "Good. Saves us both from dancing around things.",
+                "Glad to hear it. Plain talk is hard to come by lately.",
+                "Works for me. At least we know where we stand."
               ],
               "pt": [
-                "Que bom. Prefiro perguntar e ouvir a fingir que sei tudo sobre você.",
-                "Então podemos deixar espaço para perguntas sem transformar isso num julgamento.",
-                "Sim. Podemos perguntar sem fingir que a resposta era óbvia."
+                "Que bom. Poupa nós dois de ficar rodeando assunto.",
+                "Bom saber. Hoje em dia é raro achar alguém que goste de papo reto.",
+                "Por mim tudo certo. Pelo menos a gente sabe onde pisa."
               ]
             },
             "epistemic": "inferred",
@@ -177,15 +179,16 @@
           "tone": "blunt",
           "outcome": "rebuffed",
           "label": {
-            "en": "Your opinion is worthless to me.",
-            "pt": "Sua opinião não vale nada para mim."
+            "en": "I couldn't care less what you think.",
+            "pt": "Não dou a mínima pro que você acha."
           },
           "phrases": [
             "your opinion is worthless to me"
           ],
           "requires_any": [
             "opinion",
-            "worthless"
+            "worthless",
+            "think"
           ],
           "disposition": {
             "warmth": -2,
@@ -204,14 +207,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "All right. There's no reason to continue the appraisal, then.",
-                "Understood. I'll leave it alone.",
-                "Then there's little point discussing it further."
+                "Suit yourself. Didn't mean to waste my breath.",
+                "Fine by me. I've got plenty else to worry about.",
+                "Got it. I'll keep my thoughts to myself next time."
               ],
               "pt": [
-                "Tudo bem. Então não há motivo para continuar a avaliação.",
-                "Entendo. Vou deixar isso de lado.",
-                "Então não há muito motivo para continuar discutindo."
+                "Como quiser. Não quis gastar saliva à toa.",
+                "Por mim tudo bem. Tenho coisa demais pra me preocupar.",
+                "Entendido. Da próxima eu guardo o que penso pra mim."
               ]
             },
             "epistemic": "inferred",
@@ -234,19 +237,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "And now?",
-        "pt": "E agora?"
+        "en": "Where things stand now.",
+        "pt": "Como estamos agora."
       },
       "lines": {
         "en": [
-          "Now I would notice if you stopped coming, which is more than I can say about most of the people I see daily.",
-          "Now you are somebody I would ask for help, and I have a short list of those and I keep it in my head.",
-          "Now I think you are better than you let on and worse at resting than anybody I have met."
+          "Nowadays I'd actually notice if you vanished for a week. That's more than I say for half this village.",
+          "You're on the short list of folks I'd actually call on if something went wrong around here.",
+          "I've warmed up to you, even if you never seem to sit still for five minutes."
         ],
         "pt": [
-          "Agora eu notaria se você parasse de aparecer, o que é mais do que posso dizer da maioria que vejo todo dia.",
-          "Agora você é alguém a quem eu pediria ajuda, e essa lista é curta e eu guardo na cabeça.",
-          "Agora eu acho que você é melhor do que deixa transparecer e pior em descansar do que qualquer um que eu conheci."
+          "Hoje em dia eu ia sentir falta se você sumisse por uma semana. E não digo isso da metade dessa vila.",
+          "Você entrou na lista curta de gente que eu chamaria se desse algum problema por aqui.",
+          "Acabei pegando confiança em você, mesmo sem você parar um segundo sequer."
         ]
       },
       "replies": [
@@ -259,8 +262,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What makes a question fair?",
-            "pt": "O que faz uma pergunta ser justa?"
+            "en": "Alright, so what's the bad part?",
+            "pt": "Tá, e qual é a parte ruim?"
           },
           "phrases": [
             "what makes a question fair"
@@ -268,7 +271,8 @@
           "requires_any": [
             "makes",
             "question",
-            "fair"
+            "fair",
+            "alright"
           ],
           "disposition": {
             "respect": 3,
@@ -288,14 +292,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Leaving room for an answer I didn't expect. And accepting that some things are private.",
-                "Asking to learn something, rather than to make someone agree with me.",
-                "Room to decline, and room to answer in a way I didn't expect."
+                "You push yourself too hard and rarely ask anyone to carry half the load.",
+                "Once your mind's made up, you're stubborn as a mule even when you're dead tired.",
+                "You blow in out of nowhere and fix everything before anyone can even catch up."
               ],
               "pt": [
-                "Deixar espaço para uma resposta inesperada. E aceitar que algumas coisas são particulares.",
-                "Perguntar para aprender alguma coisa, não para fazer alguém concordar comigo.",
-                "Espaço para recusar e para responder de um jeito inesperado."
+                "Você se cobra demais e quase nunca pede pra alguém dividir o peso.",
+                "Quando bota uma coisa na cabeça, não arreda pé por nada, mesmo caindo de sono.",
+                "Chega do nada e resolve tudo antes mesmo de alguém acompanhar."
               ]
             },
             "epistemic": "inferred",
@@ -311,8 +315,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "We can leave room to know each other better.",
-            "pt": "Podemos dar tempo para nos conhecermos melhor."
+            "en": "Honestly, I feel the same about you.",
+            "pt": "Pra falar a verdade, sinto o mesmo por você."
           },
           "phrases": [
             "we can leave room to know each other better"
@@ -323,7 +327,8 @@
             "know",
             "each",
             "other",
-            "better"
+            "better",
+            "honestly"
           ],
           "disposition": {
             "warmth": 4,
@@ -343,14 +348,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "I'd like that. There isn't a deadline on understanding someone.",
-                "Yes. A conversation at a time seems a reasonable pace.",
-                "That seems a good way forward. One conversation at a time."
+                "Well, that makes two of us. Good to have someone steady around.",
+                "Glad it goes both ways. Village feels lighter with folks like you.",
+                "Appreciate that. You know where to find me if you ever need a hand."
               ],
               "pt": [
-                "Eu gostaria. Não existe prazo para entender uma pessoa.",
-                "Sim. Uma conversa de cada vez parece um ritmo razoável.",
-                "Parece um bom caminho. Uma conversa de cada vez."
+                "Bom saber que é mútuo. Faz diferença ter gente firme por perto.",
+                "Que bom que é dos dois lados. A vila fica mais leve com gente assim.",
+                "Valeu por isso. Já sabe onde me achar se precisar de ajuda."
               ]
             },
             "epistemic": "inferred",
@@ -366,8 +371,8 @@
           "tone": "blunt",
           "outcome": "rebuffed",
           "label": {
-            "en": "Keep your questions to yourself.",
-            "pt": "Guarde suas perguntas para você."
+            "en": "Stop sizing me up like that.",
+            "pt": "Para de ficar me avaliando assim."
           },
           "phrases": [
             "keep your questions to yourself"
@@ -375,7 +380,8 @@
           "requires_any": [
             "keep",
             "questions",
-            "yourself"
+            "yourself",
+            "sizing"
           ],
           "disposition": {
             "warmth": -2,
@@ -394,14 +400,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "All right. I can take the hint.",
-                "Understood. We can end this subject here.",
-                "All right. I'll stop asking about it."
+                "Alright, alright. Hands off, I won't bring it up again.",
+                "Message received. Didn't realize that got under your skin.",
+                "Drop it, then. My mistake."
               ],
               "pt": [
-                "Tudo bem. Entendi o recado.",
-                "Entendo. Podemos encerrar esse assunto aqui.",
-                "Tudo bem. Vou parar de perguntar sobre isso."
+                "Tá certo, tá certo. Não toco mais nesse assunto.",
+                "Recado dado. Não sabia que isso te incomodava.",
+                "Tudo bem. Esquece o que eu disse."
               ]
             },
             "epistemic": "inferred",
@@ -445,19 +451,19 @@
       "cooldown_days": 6,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "The day it changed.",
-        "pt": "O dia em que mudou."
+        "en": "When I changed my mind.",
+        "pt": "Quando mudei de ideia."
       },
       "lines": {
         "en": [
-          "I'm comfortable talking with you. I don't need to invent one grand moment to explain that.",
-          "We're on friendly terms. Sometimes that's enough without a story about when it all changed.",
-          "I think we're comfortable with each other. It needn't have one remarkable explanation."
+          "Funny thing is, I didn't always trust you like this. Something shifted along the way.",
+          "I used to keep my guard up whenever you came around. Not so much anymore.",
+          "Somewhere along the line, you stopped feeling like a stranger passing through."
         ],
         "pt": [
-          "Fico à vontade conversando com você. Não preciso inventar um grande momento para explicar.",
-          "A gente se dá bem. Às vezes isso basta, sem uma história sobre quando tudo mudou.",
-          "Acho que ficamos à vontade um com o outro. Não precisa de uma explicação extraordinária."
+          "Engraçado que eu nem sempre confiei em você assim. Alguma coisa mudou no meio do caminho.",
+          "Antes eu ficava com um pé atrás quando você chegava. Hoje nem tanto.",
+          "Em algum ponto, você deixou de parecer só um estranho de passagem."
         ]
       },
       "replies": [
@@ -470,8 +476,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Does it need to come down to one moment?",
-            "pt": "Precisa se resumir a um momento só?"
+            "en": "Was there a specific day that changed it?",
+            "pt": "Teve algum dia específico que mudou isso?"
           },
           "phrases": [
             "does it need to come down to one moment"
@@ -482,7 +488,8 @@
             "come",
             "down",
             "one",
-            "moment"
+            "moment",
+            "specific"
           ],
           "disposition": {
             "familiarity": 3,
@@ -503,14 +510,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "No. Getting to know someone can be gradual.",
-                "I don't think so. A friendship isn't obliged to have a dramatic turning point.",
-                "No. Sometimes familiarity simply takes time."
+                "Nothing dramatic. Just watching you show up on an ordinary rainy afternoon and pitch in anyway.",
+                "Probably the day you stopped to talk when you clearly had ten better things to do.",
+                "Can't pin it to one hour, really. It was just seeing you stick around after the trouble settled."
               ],
               "pt": [
-                "Não. Conhecer alguém pode acontecer aos poucos.",
-                "Acho que não. Uma amizade não é obrigada a ter uma virada dramática.",
-                "Não. Às vezes a familiaridade só leva tempo."
+                "Nada dramático. Foi só te ver aparecer numa tarde chuvosa comum e ajudar mesmo assim.",
+                "Acho que foi no dia em que você parou pra conversar mesmo cheio de coisa pra fazer.",
+                "Não sei cravar uma hora exata. Foi ver que você continuou por perto depois que a poeira baixou."
               ]
             },
             "epistemic": "inferred"
@@ -525,8 +532,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "It means something, hearing that.",
-            "pt": "Significa algo, ouvir isso."
+            "en": "That actually means a lot to hear.",
+            "pt": "Faz diferença ouvir isso de você."
           },
           "phrases": [
             "it means something hearing that",
@@ -554,14 +561,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Then I'm glad I said it. I can tell you where we stand without dressing it up.",
-                "Good. I'd rather be clear about that than leave you guessing.",
-                "I'm glad. Being clear about it seems better than a grand compliment."
+                "Well, you earned it. I wouldn't say it if I didn't mean it.",
+                "Figured you ought to know, instead of me just nodding politely every morning.",
+                "Good. Folks ought to hear when they've done right by somebody."
               ],
               "pt": [
-                "Então que bom que eu falei. Posso dizer como estamos sem enfeitar.",
-                "Que bom. Prefiro deixar isso claro a deixar você adivinhando.",
-                "Que bom. Deixar isso claro parece melhor que um grande elogio."
+                "Bom, você mereceu. Eu não ia falar se não fosse verdade.",
+                "Achei justo você saber, em vez de eu só acenar educado toda manhã.",
+                "Que bom. As pessoas deviam ouvir quando fazem bem pra alguém."
               ]
             },
             "epistemic": "inferred",
@@ -604,19 +611,19 @@
       "cooldown_days": 5,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "What you tell others.",
-        "pt": "O que você diz aos outros."
+        "en": "What folks ask about you.",
+        "pt": "O que perguntam de você."
       },
       "lines": {
         "en": [
-          "If someone asks me about you, I'd rather stick to what I actually know.",
-          "I don't think knowing you gives me permission to fill in the rest of your story.",
-          "I'd rather leave your untold story for you to tell."
+          "People around the square ask me what your deal is sometimes. I usually tell them to ask you themselves.",
+          "Every now and then someone tries to gossip about where you came from, and I shut it down pretty quick.",
+          "When folks ask what I make of you, I stick to what I've seen with my own eyes."
         ],
         "pt": [
-          "Se alguém me perguntar sobre você, prefiro ficar com o que sei de verdade.",
-          "Não acho que conhecer você me dê permissão para inventar o resto da sua história.",
-          "Prefiro deixar sua história ainda não contada para você contar."
+          "Às vezes o pessoal da praça me pergunta qual é a sua. Eu costumo mandar perguntarem direto pra você.",
+          "De vez em quando alguém tenta especular de onde você veio, e eu corto logo.",
+          "Quando me perguntam o que eu acho de você, eu falo só do que vi com os meus olhos."
         ]
       },
       "replies": [
@@ -629,15 +636,16 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What would you leave for me to explain?",
-            "pt": "O que você deixaria para eu explicar?"
+            "en": "What do you actually tell them?",
+            "pt": "O que você costuma dizer pra eles?"
           },
           "phrases": [
             "what would you leave for me to explain"
           ],
           "requires_any": [
             "leave",
-            "explain"
+            "explain",
+            "actually"
           ],
           "disposition": {
             "familiarity": 2
@@ -650,14 +658,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Your reasons, your private life, anything you haven't chosen to share.",
-                "Anything that would need me to guess. You're better placed to speak for yourself.",
-                "Your private business. Knowing someone isn't permission to narrate their life."
+                "Usually just that you pull your weight, even if you keep odd hours.",
+                "Only that you're dependable when it counts, even if nobody knows your business.",
+                "That you're handy in a pinch, and the rest is none of their concern."
               ],
               "pt": [
-                "Seus motivos, sua vida particular, o que você não escolheu contar.",
-                "O que me obrigaria a adivinhar. Você sabe falar por si melhor que eu.",
-                "Seus assuntos particulares. Conhecer alguém não é permissão para narrar a vida da pessoa."
+                "Geralmente que você faz sua parte, mesmo aparecendo em horários estranhos.",
+                "Só que dá pra contar com você na hora H, mesmo sem ninguém saber da sua vida.",
+                "Que você resolve qualquer aperto, e o resto não é da conta deles."
               ]
             },
             "epistemic": "inferred",
@@ -673,8 +681,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I'd rather you asked me than guessed.",
-            "pt": "Prefiro que você me pergunte a fazer suposições."
+            "en": "Thanks for setting them straight for me.",
+            "pt": "Valeu por cortar esses boatos por mim."
           },
           "phrases": [
             "i would rather you asked me than guessed",
@@ -685,7 +693,8 @@
             "guessed",
             "prefiro",
             "pergunte",
-            "suposicoes"
+            "suposicoes",
+            "straight"
           ],
           "disposition": {
             "warmth": 3,
@@ -704,14 +713,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I think so. A confident voice doesn't make a guess true.",
-                "Exactly. I can know you without claiming to know everything.",
-                "I agree. I'd want the same care taken with my story."
+                "Don't mention it. Half the noise in this village comes from people guessing.",
+                "Just doing what I'd want somebody to do if my name came up.",
+                "No trouble. Rumors get heavy fast around here if nobody pushes back."
               ],
               "pt": [
-                "Também acho. Falar com confiança não torna um palpite verdadeiro.",
-                "Exatamente. Posso conhecer você sem dizer que sei de tudo.",
-                "Concordo. Quero o mesmo cuidado com a minha história."
+                "Não precisa agradecer. Metade do barulho dessa vila vem de gente inventando moda.",
+                "Só fiz o que eu ia querer que fizessem se falassem do meu nome.",
+                "Sem problema. Boato corre solto por aqui se ninguém der um basta."
               ]
             },
             "epistemic": "inferred",

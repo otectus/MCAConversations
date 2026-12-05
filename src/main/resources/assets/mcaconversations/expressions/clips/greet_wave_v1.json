@@ -1,0 +1,89 @@
+{
+  "version": 3,
+  "name": "Greet wave",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A small one-hand wave beside the head; the legs and the walk are untouched.",
+  "uuid": "b57dadab-8f4b-35f6-9b93-b6a850906499",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 28,
+    "stopTick": 33,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 3.0
+        },
+        "rightArm": {
+          "pitch": -150.0,
+          "yaw": 0.0,
+          "roll": -20.0
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "easeInOutSine",
+        "rightArm": {
+          "pitch": -152.0,
+          "yaw": 0.0,
+          "roll": -34.0
+        },
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 3.0
+        }
+      },
+      {
+        "tick": 16,
+        "easing": "easeInOutSine",
+        "rightArm": {
+          "pitch": -152.0,
+          "yaw": 0.0,
+          "roll": -14.0
+        },
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 3.0
+        }
+      },
+      {
+        "tick": 22,
+        "easing": "easeInOutSine",
+        "rightArm": {
+          "pitch": -152.0,
+          "yaw": 0.0,
+          "roll": -34.0
+        },
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 3.0
+        }
+      },
+      {
+        "tick": 28,
+        "easing": "easeInOutSine",
+        "rightArm": {
+          "pitch": -150.0,
+          "yaw": 0.0,
+          "roll": -20.0
+        },
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 3.0
+        }
+      }
+    ]
+  }
+}

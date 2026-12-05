@@ -11,14 +11,14 @@
   "return_question": "conversations.cat.events",
   "leave_lines": {
     "en": [
-      "That is all I have.",
-      "You will hear the rest at the well.",
-      "Right. That is the week."
+      "That's all I've got for now.",
+      "Go check by the well if you want the rest.",
+      "Anyway, that's how the week looks."
     ],
     "pt": [
-      "É tudo o que eu tenho.",
-      "Você ouve o resto no poço.",
-      "Certo. É a semana."
+      "Por enquanto é só isso que eu sei.",
+      "Dá uma passada no poço se quiser saber o resto.",
+      "Enfim, foi assim que correu a semana."
     ]
   },
   "ages": [
@@ -26,17 +26,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Thanks for telling me.",
-    "pt": "Obrigado por contar."
+    "en": "Thanks for filling me in.",
+    "pt": "Obrigado por me atualizar."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else happening?",
-      "pt": "Mais alguma coisa acontecendo?"
+      "en": "Anything else going on?",
+      "pt": "Mais alguma coisa por aí?"
     },
     "leave": {
-      "en": "That is the news, then.",
-      "pt": "São essas as novidades, então."
+      "en": "Guess that covers the news.",
+      "pt": "Então é isso de novidade."
     }
   },
   "scenes": [
@@ -66,19 +66,19 @@
       "cooldown_days": 1,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "What I've missed.",
-        "pt": "O que eu perdi."
+        "en": "What I missed around here",
+        "pt": "O que perdi por aqui"
       },
       "lines": {
         "en": [
-          "It's been a while since we talked. I shouldn't assume you've missed everything.",
-          "We haven't caught up in a while. You may know things I haven't heard.",
-          "We've had a gap between conversations. That doesn't tell me where you've been."
+          "Been a while since we last spoke. Plenty's happened while you were gone, though I only caught half of it myself.",
+          "Look who's back. You've probably heard a few rumors on the road already, so don't take just my word for what went on here.",
+          "You've been scarce lately. A lot changes in a few weeks, and half the village tells it differently depending on who you ask."
         ],
         "pt": [
-          "Faz tempo que a gente não conversa. Não vou presumir que você perdeu todas as novidades.",
-          "Faz tempo que a gente não põe o papo em dia. Talvez você saiba coisas que eu não ouvi.",
-          "Ficamos um tempo sem conversar. Isso não me diz por onde você andou."
+          "Faz tempo que a gente não se fala. Muita coisa rolou enquanto você esteve fora, mas eu mesmo só soube da metade.",
+          "Olha só quem voltou. Você já deve ter ouvido conversa pela estrada, então nem precisa ir só pelo que eu disser.",
+          "Você andou sumido. Muita coisa muda em poucas semanas, e cada pessoa aqui conta a história de um jeito."
         ]
       },
       "replies": [
@@ -91,8 +91,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What news can you actually confirm?",
-            "pt": "Que novidade você consegue confirmar?"
+            "en": "What actually happened that you saw yourself?",
+            "pt": "O que você viu acontecer de verdade?"
           },
           "phrases": [
             "what news can you actually confirm"
@@ -113,14 +113,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Only what's in the village news I've heard. I shouldn't fill the gaps with a good story.",
-                "I'd need a specific report before naming people or events. Guessing wouldn't help you.",
-                "A confirmed report would be a better start than an invented summary."
+                "Stick to what I saw myself, and the list gets pretty short. A wagon threw a wheel by the mill, and the well rope snapped twice.",
+                "I don't repeat tavern talk if I can help it. Stick to the notice board or ask the smith if you want names and dates.",
+                "Only a couple of things I can swear to. Anything bigger than that, you're better off asking someone who was actually standing there."
               ],
               "pt": [
-                "Só o que chegou até mim como notícia da vila. Não vou preencher as lacunas com uma história.",
-                "Precisaria de uma notícia concreta antes de falar de pessoas ou acontecimentos. Adivinhar não ajudaria.",
-                "Uma notícia confirmada seria um começo melhor que um resumo inventado."
+                "Se for só o que eu vi de perto, a lista encurta bem. Uma carroça perdeu a roda perto do moinho e a corda do poço arrebentou duas vezes.",
+                "Não gosto de ficar repetindo conversa de taverna. Se quiser nomes e datas certas, olha o mural ou fala com o ferreiro.",
+                "Só umas duas coisas que eu garanto. O resto, é melhor perguntar para quem estava lá na hora."
               ]
             },
             "epistemic": "inferred"
@@ -135,8 +135,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "It's good to catch up again.",
-            "pt": "É bom conversar de novo."
+            "en": "I missed talking with you like this.",
+            "pt": "Senti falta de conversar assim com você."
           },
           "phrases": [
             "its good to catch up again"
@@ -144,7 +144,8 @@
           "requires_any": [
             "good",
             "catch",
-            "again"
+            "again",
+            "missed"
           ],
           "disposition": {
             "warmth": 3,
@@ -157,14 +158,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "It is. No need to account for every day between conversations.",
-                "Agreed. We can start with what's happening now.",
-                "It is. We don't have to reconstruct the whole gap."
+                "Same here. Glad you made it back in one piece.",
+                "Good to have you around again. Forget the gap, we'll just pick up from today.",
+                "Yeah, it's nicer when you're actually here. Pull up a spot anytime."
               ],
               "pt": [
-                "É sim. Não precisa prestar contas de cada dia entre uma conversa e outra.",
-                "Concordo. Podemos começar pelo que está acontecendo agora.",
-                "É sim. Não precisamos reconstruir todo o intervalo."
+                "Eu também. Que bom que você voltou inteiro.",
+                "Bom ter você por perto de novo. Esquece o tempo longe, a gente retoma de hoje.",
+                "Pois é, faz falta ter você por aqui. Aparece sempre que quiser."
               ]
             },
             "epistemic": "inferred",
@@ -200,19 +201,19 @@
       "cooldown_days": 1,
       "max_mentions_per_7_days": 3,
       "prompt": {
-        "en": "Anything new?",
-        "pt": "Alguma novidade?"
+        "en": "Anything new today?",
+        "pt": "Alguma novidade hoje?"
       },
       "lines": {
         "en": [
-          "We've talked recently. I don't have an extra story just because you've asked again.",
-          "For anything specific, let's stick to the village reports. I'd rather get it right.",
-          "I don't want to dress up a guess as today's news."
+          "We just spoke a little while ago. Nothing's turned upside down since then.",
+          "Slow day around the square. If I make something up just to entertain you, I'll look like a fool later.",
+          "Still quiet here. Same chickens in the mud, same wind through the crops."
         ],
         "pt": [
-          "A gente conversou há pouco. Não tenho uma história nova só porque você perguntou de novo.",
-          "Para novidades concretas, prefiro ficar com as notícias da vila. Quero falar direito.",
-          "Não quero apresentar um palpite como notícia do dia."
+          "A gente acabou de se falar faz pouco tempo. Nada virou de cabeça para baixo desde então.",
+          "Dia parado na praça. Se eu inventar assunto só para render conversa, depois passo vergonha.",
+          "Tudo calmo por aqui ainda. Mesmas galinhas na lama, mesmo vento nas plantações."
         ]
       },
       "replies": [
@@ -225,8 +226,8 @@
           "tone": "playful",
           "outcome": "engaged",
           "label": {
-            "en": "A small conversation is fine too.",
-            "pt": "Uma conversa simples também serve."
+            "en": "Quiet days have their own little stories.",
+            "pt": "Dias calmos também têm suas histórias."
           },
           "phrases": [
             "a small conversation is fine too"
@@ -235,7 +236,8 @@
             "small",
             "conversation",
             "fine",
-            "too"
+            "too",
+            "stories"
           ],
           "disposition": {
             "familiarity": 2,
@@ -248,14 +250,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Gladly. There's more to talking than delivering news.",
-                "Then we can stop hunting for an announcement. What's on your mind?",
-                "Certainly. We can have a pleasant minute without a headline."
+                "Fair enough. Doesn't always have to be big news to be worth a minute.",
+                "True, I guess. Wait, actually someone did drop a whole basket of bread by the gate this morning. What's new on your end?",
+                "I can spare a few minutes for small talk. Beats staring at the fence posts."
               ],
               "pt": [
-                "Com prazer. Conversar é mais que trazer novidades.",
-                "Então podemos parar de procurar um anúncio. Em que você está pensando?",
-                "Claro. Podemos ter um minuto agradável sem uma manchete."
+                "Verdade. Nem sempre precisa de grande notícia para render uma boa prosa.",
+                "Tem razão. Pensando bem, alguém derrubou um cesto inteiro de pão perto do portão hoje cedo. E do seu lado, como anda?",
+                "Para jogar conversa fora eu sempre tenho tempo. Melhor do que ficar olhando para a cerca."
               ]
             },
             "epistemic": "inferred",
@@ -271,8 +273,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Fair enough. Facts before a good story.",
-            "pt": "Justo. Primeiro os fatos, depois a história."
+            "en": "I'd rather have the truth than gossip.",
+            "pt": "Prefiro a verdade do que fofoca."
           },
           "phrases": [
             "fair enough facts before a good story"
@@ -282,7 +284,8 @@
             "facts",
             "before",
             "good",
-            "story"
+            "story",
+            "rather"
           ],
           "disposition": {
             "warmth": 2
@@ -294,14 +297,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Exactly. A tale can be entertaining and still send someone the wrong way.",
-                "I like a good story too. I just want to know when it's a story.",
-                "That's how I'd prefer to tell it too."
+                "Good. Tall tales are fun until somebody starts believing them.",
+                "I enjoy a wild story as much as anyone, long as everybody knows we're joking.",
+                "Same way I see it. Saves a lot of headaches."
               ],
               "pt": [
-                "Exatamente. Uma história pode divertir e ainda assim enganar alguém.",
-                "Também gosto de uma boa história. Só quero saber quando é uma história.",
-                "É assim que eu prefiro contar também."
+                "Ainda bem. História inventada diverte até a hora em que alguém leva a sério.",
+                "Também gosto de uma história bem contada, desde que todo mundo saiba que é brincadeira.",
+                "Penso igual. Evita muita dor de cabeça."
               ]
             },
             "epistemic": "inferred",
@@ -338,17 +341,17 @@
       "max_mentions_per_7_days": 2,
       "vars_used": [],
       "prompt": {
-        "en": "What came down from the capital.",
-        "pt": "O que desceu da capital."
+        "en": "Word from the capital",
+        "pt": "Notícias da capital"
       },
       "lines": {
         "en": [
-          "For court news, I'd start with the chronicle. I don't have a particular new entry to quote right now.",
-          "A public court record is a better place to look than a confident guess from me."
+          "People keep talking about orders from the capital, though nobody's posted anything fresh on the board yet.",
+          "I've heard scraps about the court this week, nothing I'd bet coins on. If you want the real wording, check the town record."
         ],
         "pt": [
-          "Para notícias da corte, eu começaria pela crônica. Não tenho uma nova entrada específica para citar agora.",
-          "Um registro público da corte é um lugar melhor para procurar que um palpite meu cheio de certeza."
+          "Estão comentando sobre ordens vindas da capital, mas ninguém pregou nada novo no mural ainda.",
+          "Ouvi uns retalhos sobre a corte essa semana, nada em que eu apostaria minhas moedas. Se quiser o texto certo, olha nos registros da vila."
         ]
       },
       "replies": [
@@ -361,8 +364,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How would you check a court story?",
-            "pt": "Como você conferiria uma história da corte?"
+            "en": "How do you tell real news from rumor?",
+            "pt": "Como saber se a notícia é real?"
           },
           "phrases": [
             "how would you check a court story",
@@ -378,10 +381,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Look for what was recorded and when. If the date is missing, I'd be careful about calling it news."
+                "Check who signed it and when it arrived. No seal and no date usually means someone made it up over ale."
               ],
               "pt": [
-                "Procuraria o que foi registrado e quando. Sem uma data, eu teria cuidado em chamar de notícia."
+                "Olha quem assinou e quando chegou. Sem selo e sem data, quase sempre nasceu numa mesa de taverna."
               ]
             },
             "predicate": "opinion",
@@ -395,7 +398,8 @@
             "voce",
             "conferiria",
             "historia",
-            "corte"
+            "corte",
+            "rumor"
           ]
         },
         {
@@ -407,8 +411,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I will check before repeating it.",
-            "pt": "Vou conferir antes de repetir."
+            "en": "I'll check the board before passing it on.",
+            "pt": "Vou conferir no mural antes de espalhar."
           },
           "phrases": [
             "i will check before repeating it",
@@ -424,10 +428,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Good idea. Repeating something clearly doesn't make it any more certain."
+                "Smart. A loud rumor travels fast enough without help."
               ],
               "pt": [
-                "Boa ideia. Repetir algo com clareza não dá mais certeza à história."
+                "Faz bem. Boato barulhento já corre rápido demais sem precisar de ajuda."
               ]
             },
             "predicate": "opinion",
@@ -485,17 +489,17 @@
       "max_mentions_per_7_days": 1,
       "vars_used": [],
       "prompt": {
-        "en": "The change at the top.",
-        "pt": "A mudança lá em cima."
+        "en": "The change at the top",
+        "pt": "A mudança lá em cima"
       },
       "lines": {
         "en": [
-          "There's word of a change at the throne. I can talk about what that means without guessing how the ceremony went.",
-          "A change of ruler is being reported. I'd like to separate the announcement from people's predictions."
+          "Word finally reached us that someone new took the throne. What that actually means for us out here, nobody knows yet.",
+          "They say the crown changed hands. Everyone already has a grand theory about it, while I'm still waiting to see what really shifts."
         ],
         "pt": [
-          "Há notícia de uma mudança no trono. Posso falar do que isso significa sem adivinhar como foi a cerimônia.",
-          "Estão relatando uma mudança de governante. Gostaria de separar o anúncio das previsões das pessoas."
+          "Finalmente chegou notícia de que alguém novo assumiu o trono. O que isso muda para a gente aqui fora, ninguém sabe ainda.",
+          "Dizem que a coroa mudou de mãos. Todo mundo já tem uma teoria enorme, e eu aqui esperando para ver o que muda de fato."
         ]
       },
       "replies": [
@@ -508,8 +512,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What would you look for after the change?",
-            "pt": "No que você prestaria atenção depois da mudança?"
+            "en": "What are you watching for now?",
+            "pt": "O que você está observando agora?"
           },
           "phrases": [
             "what would you look for after the change",
@@ -525,10 +529,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Who answers questions, and whether the answers are clear. I'd wait for that before declaring everything better or worse."
+                "Taxes and whether anyone in charge actually answers letters. Until then, speeches don't mean much."
               ],
               "pt": [
-                "Quem responde às perguntas e se as respostas são claras. Eu esperaria isso antes de dizer que tudo melhorou ou piorou."
+                "Os impostos e se quem manda responde às cartas. Até lá, discurso bonito não vale muito."
               ]
             },
             "predicate": "opinion",
@@ -541,7 +545,8 @@
             "voce",
             "prestaria",
             "atencao",
-            "depois"
+            "depois",
+            "watching"
           ]
         },
         {
@@ -553,8 +558,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I hope the change goes well for the village.",
-            "pt": "Espero que a mudança seja boa para a vila."
+            "en": "Hope things turn out well for the village.",
+            "pt": "Tomara que seja bom para a vila."
           },
           "phrases": [
             "i hope the change goes well for the village",
@@ -571,10 +576,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "So do I. It helps to remember that a village still has ordinary needs after a grand announcement."
+                "Me too. Whoever sits in that chair, bread still has to get baked and roofs still leak."
               ],
               "pt": [
-                "Eu também. Ajuda lembrar que a vila ainda tem necessidades comuns depois de um grande anúncio."
+                "Também espero. Sente quem sentar naquele trono, o pão ainda precisa ir ao forno e os telhados continuam pingando."
               ]
             },
             "predicate": "opinion",
@@ -630,17 +635,17 @@
       "max_mentions_per_7_days": 1,
       "vars_used": [],
       "prompt": {
-        "en": "Your changed title.",
-        "pt": "Seu título mudou."
+        "en": "Your new title",
+        "pt": "Seu novo título"
       },
       "lines": {
         "en": [
-          "My title has changed. I'd rather let you ask what that means than assume you ought to be impressed.",
-          "There's been a change in my title. It doesn't tell you everything about how I feel about it."
+          "So I've got a new title now. Still feels strange hearing people say it, to be honest.",
+          "They bumped my title up recently. Looks fancy on paper, though my boots are still just as muddy."
         ],
         "pt": [
-          "Meu título mudou. Prefiro deixar você perguntar o que isso significa a presumir que deva se impressionar.",
-          "Houve uma mudança no meu título. Isso não diz tudo sobre como me sinto a respeito."
+          "Pois é, agora estou com um título novo. Para falar a verdade, ainda estranho quando me chamam assim.",
+          "Mudaram meu título faz pouco tempo. Fica bonito no papel, mas minhas botas continuam sujas de barro do mesmo jeito."
         ]
       },
       "replies": [
@@ -653,8 +658,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "How are you taking the change?",
-            "pt": "Como você está lidando com a mudança?"
+            "en": "Good for you! How are you taking it?",
+            "pt": "Parabéns! Como você está levando isso?"
           },
           "phrases": [
             "how are you taking the change",
@@ -670,10 +675,10 @@
             "shape": "celebrate",
             "lines": {
               "en": [
-                "Still thinking it through. A different title doesn't instantly supply a different way of being myself."
+                "Still sinking in, honestly. Feels nice that folks noticed the work, even if I'm the same person underneath."
               ],
               "pt": [
-                "Ainda estou pensando. Um título diferente não traz de repente um jeito diferente de ser eu mesmo."
+                "Ainda estou caindo na real. É bom ver o esforço reconhecido, mesmo que eu continue sendo a mesma pessoa de sempre."
               ]
             },
             "predicate": "opinion",
@@ -698,8 +703,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What matters to you now?",
-            "pt": "O que importa para você agora?"
+            "en": "What actually changes for you day to day?",
+            "pt": "O que muda na sua rotina agora?"
           },
           "phrases": [
             "what matters to you now",
@@ -715,10 +720,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Knowing what is actually expected. I'd rather ask than build a whole new life around an assumption."
+                "More meetings and harder questions, mostly. I'm trying to learn the ropes first before making big promises."
               ],
               "pt": [
-                "Saber o que realmente esperam. Prefiro perguntar a construir uma vida inteira sobre uma suposição."
+                "Mais reuniões e cobranças mais chatas, basicamente. Quero pegar o jeito primeiro antes de sair prometendo coisa."
               ]
             },
             "predicate": "opinion",
@@ -729,7 +734,8 @@
             "matters",
             "importa",
             "para",
-            "agora"
+            "agora",
+            "actually"
           ]
         }
       ],

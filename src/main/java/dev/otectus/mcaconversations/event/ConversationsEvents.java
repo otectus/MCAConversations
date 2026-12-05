@@ -14,6 +14,7 @@ import dev.otectus.mcaconversations.compat.CapitalsBridge;
 import dev.otectus.mcaconversations.compat.McaBridge;
 import dev.otectus.mcaconversations.compat.McaCompat;
 import dev.otectus.mcaconversations.compat.ServerEpoch;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons;
 import dev.otectus.mcaconversations.conversation.CloseReason;
 import dev.otectus.mcaconversations.conversation.ConversationDanger;
 import dev.otectus.mcaconversations.conversation.ConversationDistancePolicy;
@@ -28,6 +29,7 @@ import dev.otectus.mcaconversations.progress.ProgressSavedData;
 import dev.otectus.mcaconversations.gift.GiftMemoryProvider;
 import dev.otectus.mcaconversations.gift.ConversationsCapabilities;
 import dev.otectus.mcaconversations.gossip.GossipDetectors;
+import dev.otectus.mcaconversations.gossip.GossipSavedData;
 import dev.otectus.mcaconversations.history.ConversationHistorySavedData;
 import dev.otectus.mcaconversations.state.ConversationState;
 import dev.otectus.mcaconversations.state.StateTracker;
@@ -39,6 +41,7 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.ServerChatEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -98,6 +101,9 @@ public final class ConversationsEvents {
             ChatModeSession.clear(player.getUUID(), CloseReason.DISCONNECTED);
             GreetOnApproach.clear(player.getUUID());
             dev.otectus.mcaconversations.hub.DynamicHub.clear(player.getUUID());
+            dev.otectus.mcaconversations.expression.ExpressionDirector.playerLeft(player.getUUID());
+            dev.otectus.mcaconversations.attention.AttentionService.playerLeft(player.getUUID());
+            dev.otectus.mcaconversations.network.PresentationPreferences.forget(player.getUUID());
         }
     }
 
@@ -122,9 +128,20 @@ public final class ConversationsEvents {
         PerfCounters.SERVER.reset();
         dev.otectus.mcaconversations.hub.DynamicHub.reset();
         CapitalsBridge.Holder.clearCaches();
-        dev.otectus.mcaconversations.compat.Townstead.clearCaches();
+        // Releases Townstead's event subscriptions too: they are process-static on Townstead's side and
+        // would otherwise deliver the next world's events to listeners built for this one.
+        dev.otectus.mcaconversations.compat.Townstead.serverStopped();
+        dev.otectus.mcaconversations.compat.TownsteadChronicles.reset();
         dev.otectus.mcaconversations.chat.TownsteadChatPolicy.Facts.resetHolds();
         dev.otectus.mcaconversations.gift.GiftNeedObservation.reset();
+        dev.otectus.mcaconversations.compat.emotecraft.EmotecraftEmoteObserver.serverStopped();
+        dev.otectus.mcaconversations.expression.ExpressionDirector.reset();
+        dev.otectus.mcaconversations.attention.AttentionService.reset();
+        dev.otectus.mcaconversations.network.PresentationPreferences.reset();
+        dev.otectus.mcaconversations.scene.InitiativeGate.reset();
+        dev.otectus.mcaconversations.locale.LineVoice.reset();
+        dev.otectus.mcaconversations.conversation.UtteranceStamp.reset();
+        dev.otectus.mcaconversations.scene.InitiativePlanner.resetPending();
         // The bundle holds MCA's parsed Question objects strongly, so it has to be dropped with the
         // rest: a retained executable table belongs to one server lifecycle and must never be
         // reachable from the next.
@@ -137,41 +154,19 @@ public final class ConversationsEvents {
     // --- Chat mode -------------------------------------------------------------
 
     /**
-     * EXPERIMENTAL local-chat owner ({@code chatModeLocalChat}, default off). It <em>rewrites</em> the
-     * message's delivery — cancelling it and rebroadcasting within a radius — so it runs at HIGH, ahead
-     * of listeners that only want to read the final message (trade-off documented on the dispatcher
-     * method + config). When it claims the message it also runs the matching pipeline itself, and
-     * cancels the event; a cancelled event is not delivered to {@link #onServerChat} below, so a
-     * claimed message is processed exactly once. When local chat is off, or declines, it cancels
-     * nothing and the observing listener picks the message up instead.
+     * Single HIGH-priority entry point for player chat so Chat Mode runs before NORMAL-priority
+     * proximity-chat mods (e.g., LocalizedChat) cancel broadcast delivery, while still honoring
+     * higher-priority cancellations and ensuring {@code chatModeLocalChat} and {@link ChatModeDispatcher#onChat}
+     * never double-handle one message.
      */
     @SubscribeEvent(priority = EventPriority.HIGH)
-    public static void onLocalChat(ServerChatEvent event) {
-        if (!McaBridge.isAvailable() || !McaConversationsConfig.COMMON.enableChatMode.get()) {
-            return;
-        }
-        ChatModeDispatcher.interceptLocalChat(event); // no-op unless chatModeLocalChat is on
-    }
-
-    /**
-     * The ordinary observing path. It never cancels or mutates the player's message — villagers
-     * respond around normal chat (1.19+ signed-chat safety) — so it runs at LOWEST, after every other
-     * mod has had its say and the message text is final. The dispatcher snapshots that text on this
-     * (background) thread and hops to the server thread.
-     *
-     * <p>Forge does not deliver a cancelled event to a listener that did not ask for cancelled
-     * events, so the explicit check is belt and braces: it is the one line that states out loud that
-     * a message claimed by {@link #onLocalChat} must not be handled a second time here.
-     */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onServerChat(ServerChatEvent event) {
-        if (event.isCanceled()) {
-            return; // claimed by the local-chat owner, which already ran the pipeline
-        }
-        if (!McaBridge.isAvailable() || !McaConversationsConfig.COMMON.enableChatMode.get()) {
+        if (event.isCanceled() || !McaBridge.isAvailable() || !McaConversationsConfig.COMMON.enableChatMode.get()) {
             return;
         }
-        ChatModeDispatcher.onChat(event);
+        if (!ChatModeDispatcher.interceptLocalChat(event) && !event.isCanceled()) {
+            ChatModeDispatcher.onChat(event);
+        }
     }
 
     // --- Startup summary -------------------------------------------------------
@@ -197,6 +192,16 @@ public final class ConversationsEvents {
         // reaches the world that is actually running.
         dev.otectus.mcaconversations.compat.NativeInteractionClose.install(event.getServer());
         dev.otectus.mcaconversations.network.ConversationLifecycleBridge.install(event.getServer());
+
+        // Townstead posts no settings event for a world load, so the Switchboard is read now; its
+        // event feed is subscribed per world and released again on stop (plan "Respect the effective
+        // Switchboard", "Replace missed transitions with a controlled event stream").
+        dev.otectus.mcaconversations.compat.Townstead.serverStarted(event.getServer());
+        // Emotecraft's server emote event, by name, once per JVM: the source of players' own emotes
+        // for [expressions] playerEmoteResponses. Accepting only while a server runs.
+        dev.otectus.mcaconversations.compat.emotecraft.EmotecraftEmoteObserver.serverStarted(
+                net.minecraftforge.fml.ModList.get().isLoaded(
+                        dev.otectus.mcaconversations.compat.emotecraft.EmotecraftEmoteObserver.MOD_ID));
 
         // Likewise owed regardless: history eviction must know who is mid-conversation before the
         // first player can be, and the store cannot ask conversation/ itself without depending on it.
@@ -233,6 +238,47 @@ public final class ConversationsEvents {
         McaCompat.syncPlayerFamilyName(player);
     }
 
+    /**
+     * A villager leaving the world (unloaded, removed) ends any typed-chat dialogue Townstead was told
+     * about, and a player changing dimension ends theirs: neither close can be left to the sweep's
+     * slower cadence, because Townstead keeps the villager marked in dialogue until told.
+     */
+    @SubscribeEvent
+    public static void onEntityJoinLevel(EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide() || !McaBridge.isAvailable()) {
+            return;
+        }
+        Entity entity = event.getEntity();
+        if (entity.isAlive() && McaCompat.isMcaVillager(entity) && !MobCompatPersons.isHostilePerson(entity)) {
+            GossipDetectors.onVillagerAlive(event.getLevel().getServer(), entity);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onEntityLeaveLevel(net.minecraftforge.event.entity.EntityLeaveLevelEvent event) {
+        if (event.getLevel().isClientSide() || !McaBridge.isAvailable()) {
+            return;
+        }
+        if (McaCompat.isMcaVillager(event.getEntity())) {
+            dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.villagerGone(event.getEntity().getUUID());
+            // 1.8.3: unloaded or removed — its gesture stops and its signals go; its novelty stays.
+            dev.otectus.mcaconversations.expression.ExpressionDirector.interrupt(event.getEntity().getUUID(),
+                    dev.otectus.mcaconversations.expression.ExpressionBackend.StopReason.REMOVED);
+            dev.otectus.mcaconversations.attention.AttentionService.villagerGone(event.getEntity().getServer(),
+                    event.getEntity().getUUID(), false);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.close(player.getUUID());
+            // Attention notices the new dimension on its next tick and resnapshots; a gesture half
+            // pending for this player must not join anything there.
+            dev.otectus.mcaconversations.expression.ExpressionDirector.conversationEnded(player.getUUID());
+        }
+    }
+
     // --- Gossip detection ------------------------------------------------------
 
     @SubscribeEvent
@@ -241,27 +287,48 @@ public final class ConversationsEvents {
             ChatModeSession.clear(player.getUUID(), CloseReason.PLAYER_LEFT);
             GreetOnApproach.clear(player.getUUID());
             dev.otectus.mcaconversations.hub.DynamicHub.clear(player.getUUID());
+            dev.otectus.mcaconversations.expression.ExpressionDirector.conversationEnded(player.getUUID());
         }
         if (!McaBridge.isAvailable() || event.getEntity().level().isClientSide()) {
             return;
         }
         if (McaCompat.isMcaVillager(event.getEntity())) {
-            GossipDetectors.onVillagerDeath(event.getEntity());
-            dropDispositions(event.getEntity());
-            dropProgress(event.getEntity());
-            dropLivingHistory(event.getEntity());
-            ConversationSessions.clearVillager(event.getEntity().getUUID(), CloseReason.SPEAKER_DEAD);
+            Entity villager = event.getEntity();
+            if (!MobCompatPersons.isHostilePerson(villager)) {
+                GossipDetectors.onVillagerDeath(villager);
+                scheduleDeathPrune(villager);
+            }
+            ConversationSessions.clearVillager(villager.getUUID(), CloseReason.SPEAKER_DEAD);
+            dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.villagerGone(villager.getUUID());
+            dev.otectus.mcaconversations.compat.Townstead.invalidate(villager.getUUID());
+            dev.otectus.mcaconversations.expression.ExpressionDirector.interrupt(villager.getUUID(),
+                    dev.otectus.mcaconversations.expression.ExpressionBackend.StopReason.DEATH);
+            dev.otectus.mcaconversations.attention.AttentionService.villagerGone(villager.getServer(),
+                    villager.getUUID(), true);
         }
     }
 
-    /** A dead villager's disposition records are meaningless — drop them (scars live in its LTM anyway). */
-    private static void dropDispositions(Entity villager) {
+    /** Queues durable state cleanup for 14 MC days so corpse/Staff-of-Life revivals lose nothing. */
+    private static void scheduleDeathPrune(Entity villager) {
+        try {
+            net.minecraft.server.MinecraftServer server = villager.getServer();
+            if (server != null) {
+                GossipSavedData.get(server).scheduleDeathPrune(
+                        villager.getUUID(), server.overworld().getGameTime());
+            }
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("failed to schedule deferred death prune; ignoring", t);
+        }
+    }
+
+    /** A dead villager's disposition records are meaningless once the revival window expires. */
+    private static void dropDispositions(net.minecraft.server.MinecraftServer server, java.util.UUID villagerId) {
         if (!McaConversationsConfig.COMMON.enableDispositions.get()) {
             return;
         }
         try {
-            if (villager.getServer() != null) {
-                DispositionSavedData.get(villager.getServer()).removeVillager(villager.getUUID());
+            if (server != null) {
+                DispositionSavedData.get(server).removeVillager(villagerId);
             }
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("disposition death-prune failed; ignoring", t);
@@ -269,14 +336,13 @@ public final class ConversationsEvents {
     }
 
     /**
-     * A dead villager can never have the conversation its ledger exists to remember, so its progress
-     * rows are dropped with its disposition. Milestones are per (villager, player): with the villager
-     * gone there is nothing left that could ever read them back.
+     * A dead villager whose revival window has expired can never continue its arcs, so its progress
+     * rows are dropped with its disposition.
      */
-    private static void dropProgress(Entity villager) {
+    private static void dropProgress(net.minecraft.server.MinecraftServer server, java.util.UUID villagerId) {
         try {
-            if (villager.getServer() != null) {
-                ProgressSavedData.get(villager.getServer()).removeVillager(villager.getUUID());
+            if (server != null) {
+                ProgressSavedData.get(server).removeVillager(villagerId);
             }
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("progress death-prune failed; ignoring", t);
@@ -284,19 +350,14 @@ public final class ConversationsEvents {
     }
 
     /**
-     * A dead villager's identity and history go the same way as their progress rows.
-     *
-     * <p>Their episodes were theirs, their threads were with them, and their opinions were about
-     * neighbours they can no longer discuss. Nothing left in the world could read any of it back, and
-     * keeping it would be the one way this store could grow without bound in a long-lived world.
+     * A permanently dead villager's identity and living history are retired after the revival window
+     * expires, bounding long-lived world storage without erasing revived villagers' memories.
      */
-    private static void dropLivingHistory(Entity villager) {
+    private static void dropLivingHistory(net.minecraft.server.MinecraftServer server, java.util.UUID villagerId) {
         try {
-            if (villager.getServer() != null) {
-                dev.otectus.mcaconversations.identity.Identity.forget(
-                        villager.getServer(), villager.getUUID());
-                dev.otectus.mcaconversations.history.History.forget(
-                        villager.getServer(), villager.getUUID());
+            if (server != null) {
+                dev.otectus.mcaconversations.identity.Identity.forget(server, villagerId);
+                dev.otectus.mcaconversations.history.History.forget(server, villagerId);
             }
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("living-history death-prune failed; ignoring", t);
@@ -340,7 +401,8 @@ public final class ConversationsEvents {
                 || !McaConversationsConfig.COMMON.enableStates.get()) {
             return;
         }
-        if (McaCompat.isMcaVillager(target) && event.getSource().getEntity() instanceof ServerPlayer player) {
+        if (McaCompat.isMcaVillager(target) && !MobCompatPersons.isHostilePerson(target)
+                && event.getSource().getEntity() instanceof ServerPlayer player) {
             StateTracker.apply(target, player, ConversationState.ANNOYED);
         }
     }
@@ -359,6 +421,9 @@ public final class ConversationsEvents {
         }
     }
 
+    /** Most Townstead signals turned into narrative per tick; the rest wait for the next. */
+    private static final int TOWNSTEAD_SIGNALS_PER_TICK = 32;
+
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !McaBridge.isAvailable()) {
@@ -373,6 +438,15 @@ public final class ConversationsEvents {
             long started = PerfCounters.start();
             ChatModeScheduler.drain(gameTime);
             perf.end(PerfCounters.Section.CHAT_DRAIN, started);
+
+            // 1.8.3: expression joins and queued gestures, then the bounded attention work (its own
+            // per-player phase, half a period from the greeting scan, sixteen pairs a tick at most).
+            started = PerfCounters.start();
+            dev.otectus.mcaconversations.expression.ExpressionDirector.tick(server, gameTime);
+            perf.end(PerfCounters.Section.EXPRESSIONS, started);
+            started = PerfCounters.start();
+            dev.otectus.mcaconversations.attention.AttentionService.tick(server, tick);
+            perf.end(PerfCounters.Section.ATTENTION_SIGNALS, started);
 
             // Villager attention (typing awareness + conversation presence) is applied every tick.
             started = PerfCounters.start();
@@ -413,6 +487,11 @@ public final class ConversationsEvents {
                             .chatConversationLapsed(playerId, villagerId, gameTime));
             perf.end(PerfCounters.Section.TOWNSTEAD_SWEEP, started);
 
+            // Townstead's event feed: listeners only invalidated and queued; the narrative half runs
+            // here, a bounded number per tick, never inside Townstead's own tick.
+            dev.otectus.mcaconversations.compat.Townstead.pollSettings(server);
+            dev.otectus.mcaconversations.compat.Townstead.drain(server, TOWNSTEAD_SIGNALS_PER_TICK);
+
             // Court news rides its own cadence, deliberately not the gossip sweep's: a capital's chronicle
             // changes far less often than a village's marriages do, and the poll reads an optional mod.
             // Offset from the gossip phase, so the two never share a tick at their common default.
@@ -440,6 +519,7 @@ public final class ConversationsEvents {
                 perf.end(PerfCounters.Section.RUMOURS, started);
             }
             if (MaintenanceSchedule.due(MaintenanceSchedule.Job.STORE_PRUNE, tick, interval)) {
+                pruneExpiredDeaths(server, gameTime);
                 started = PerfCounters.start();
                 pruneStaleDispositions(server, gameTime);
                 perf.end(PerfCounters.Section.PRUNE_DISPOSITION, started);
@@ -600,6 +680,36 @@ public final class ConversationsEvents {
             }
         }
         return false;
+    }
+
+    private static void pruneExpiredDeaths(net.minecraft.server.MinecraftServer server, long gameTime) {
+        try {
+            GossipSavedData gossip = GossipSavedData.get(server);
+            for (java.util.UUID deadId : gossip.dueDeathPrunes(gameTime, GossipSavedData.DEATH_PRUNE_GRACE_TICKS)) {
+                Entity live = findLiveVillager(server, deadId);
+                if (live != null) {
+                    GossipDetectors.onVillagerAlive(server, live);
+                    continue;
+                }
+                if (gossip.cancelDeathPrune(deadId)) {
+                    dropDispositions(server, deadId);
+                    dropProgress(server, deadId);
+                    dropLivingHistory(server, deadId);
+                }
+            }
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("deferred death prune failed; ignoring", t);
+        }
+    }
+
+    private static Entity findLiveVillager(net.minecraft.server.MinecraftServer server, java.util.UUID id) {
+        for (net.minecraft.server.level.ServerLevel level : server.getAllLevels()) {
+            Entity candidate = level.getEntity(id);
+            if (candidate != null && candidate.isAlive() && McaCompat.isMcaVillager(candidate)) {
+                return candidate;
+            }
+        }
+        return null;
     }
 
     /**

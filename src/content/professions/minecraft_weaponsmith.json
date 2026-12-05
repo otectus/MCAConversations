@@ -24,8 +24,8 @@
     "what_i_wont_make"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the hammer.",
-    "pt": "Vou deixar você voltar ao martelo."
+    "en": "Better let you get back to your iron.",
+    "pt": "Melhor te deixar voltar pro ferro."
   },
   "slot_lang": {
     "wea_a_short_blade": {
@@ -113,19 +113,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "The commission.",
-            "pt": "A encomenda."
+            "en": "An odd order.",
+            "pt": "Um pedido estranho."
           },
           "lines": {
             "en": [
-              "%3$s came in and asked for %2$s and would give me no reason, and I have not started it.",
-              "%2$s, for %3$s. I have made forty of those and this is the first one I have left on the bench overnight.",
-              "There is nothing wrong with the order. %3$s paid properly and asked politely. It is the way they asked that I keep going back over."
+              "%3$s walked in wanting %2$s. Wouldn't say why, so the iron's still sitting cold.",
+              "Got an order for %2$s from %3$s. Made dozens like it, yet I haven't touched the tongs all morning.",
+              "Coin was good and %3$s kept it polite. Still, something about the whole thing sits wrong in my gut."
             ],
             "pt": [
-              "%3$s apareceu e pediu %2$s e não me deu motivo nenhum, e eu não comecei.",
-              "%2$s, para %3$s. Já fiz quarenta dessas e é a primeira que eu deixo na bancada de um dia para o outro.",
-              "Não há nada de errado com o pedido. %3$s pagou direito e pediu com educação. É o jeito de pedir que eu fico remoendo."
+              "%3$s apareceu querendo %2$s. Não quis dizer pra quê, então o ferro nem foi pro fogo.",
+              "Peguei um pedido de %2$s pra %3$s. Já fiz dezenas iguais, mas nem encostei na tenaz hoje.",
+              "O pagamento foi bom e %3$s teve educação. Mesmo assim, tem alguma coisa nesse papo que não me desce."
             ]
           },
           "replies": [
@@ -138,8 +138,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What do you refuse to make?",
-                "pt": "O que você se recusa a fazer?"
+                "en": "Which pieces do you turn down?",
+                "pt": "Que tipo de peça você recusa?"
               },
               "phrases": [
                 "what do you refuse to make",
@@ -162,14 +162,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Anything made to be hidden. A blade that has to be concealed is a blade for somebody who is not going to be challenged first.",
-                    "Nothing for a child, and nothing where the buyer will not say the word for what it is out loud in my shop.",
-                    "I have one rule and it is short, and I have broken it once, and that piece is why the rule is short."
+                    "Anything meant to hide up a sleeve. Nobody hides steel unless they plan to strike before you can blink.",
+                    "No blades for kids. And if a buyer won't even name what they want out loud, they can walk.",
+                    "My rule's simple. I broke it once ten years back, and I still lose sleep over where that steel went."
                   ],
                   "pt": [
-                    "Qualquer coisa feita para ser escondida. Uma lâmina que precisa ser ocultada é uma lâmina para quem não vai ser desafiado antes.",
-                    "Nada para criança, e nada em que o comprador se recuse a dizer em voz alta, na minha oficina, o nome do que é.",
-                    "Tenho uma regra e ela é curta, e eu quebrei uma vez, e é por causa daquela peça que a regra é curta."
+                    "Qualquer coisa feita pra esconder na manga. Ninguém esconde aço se pretende olhar na cara antes de bater.",
+                    "Nada pra criança. E se o sujeito não tem coragem nem de falar o nome da peça alto na minha loja, pode ir embora.",
+                    "Minha regra é curta. Quebrei uma vez há dez anos, e até hoje perco o sono pensando onde aquele aço foi parar."
                   ]
                 }
               }
@@ -183,8 +183,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Turn that commission down.",
-                "pt": "Recuse essa encomenda."
+                "en": "Give the coin back and refuse it.",
+                "pt": "Devolve o dinheiro e recusa isso."
               },
               "phrases": [
                 "turn that commission down",
@@ -193,7 +193,8 @@
               "requires_any": [
                 "commission",
                 "order",
-                "down"
+                "down",
+                "refuse"
               ],
               "disposition": {
                 "respect": 4,
@@ -218,14 +219,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "I will return the payment tomorrow and say the reason plainly, which will be worse for me than saying nothing.",
-                    "Yes. And they will find somebody in the town who asks fewer questions, and I have to be able to live with that too.",
-                    "That is what I have known since Tuesday. I needed to hear somebody else say it before I would act on my own stomach."
+                    "Yeah, I'll hand the silver back tomorrow and tell them straight why. Won't be a fun morning.",
+                    "I will. Course, they'll just go down the road to a smith who keeps their mouth shut, and that stings too.",
+                    "Knew that since Tuesday, honestly. Just needed someone else to say it so I'd quit stalling."
                   ],
                   "pt": [
-                    "Vou devolver o pagamento amanhã e dizer o motivo com todas as letras, o que vai ser pior para mim do que não dizer nada.",
-                    "Sim. E vão encontrar alguém na cidade que pergunta menos, e eu também preciso conseguir conviver com isso.",
-                    "É o que eu sei desde terça. Eu precisava ouvir outra pessoa dizer antes de agir com base no meu próprio estômago."
+                    "É, amanhã devolvo a prata e digo na cara o motivo. Não vai ser uma manhã fácil.",
+                    "Vou sim. Claro que vão procurar outro ferreiro que faça menos pergunta, e isso também me incomoda.",
+                    "Sabia disso desde terça, pra falar a verdade. Só precisava ouvir de outra pessoa pra parar de enrolar."
                   ]
                 }
               }
@@ -239,8 +240,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "That's a lot to weigh on your own.",
-                "pt": "É muita coisa para pesar sozinha."
+                "en": "Hard call to make by yourself.",
+                "pt": "Decisão pesada pra tomar sozinha."
               },
               "phrases": [
                 "that is a lot to weigh on your own",
@@ -249,7 +250,8 @@
               "requires_any": [
                 "weigh",
                 "judgement",
-                "carry"
+                "carry",
+                "yourself"
               ],
               "disposition": {
                 "warmth": 3,
@@ -263,14 +265,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Every commission. Most of them take a second and are obvious, and about one a year takes a week and does not become obvious.",
-                    "Thank you. People either think I should refuse everything or that I should think about none of it, and neither of those is a trade.",
-                    "It is the whole job, actually. The metal is the easy half. I could teach the metal to anyone in three years."
+                    "Happens every year. Ninety-nine orders are plain farm or guard work, then one shows up that keeps me staring at the coals.",
+                    "Appreciate that. Folks think you're either a saint or just a pair of hands with a hammer, and neither pays the coal bill.",
+                    "Shaping iron's the easy part. I can teach any apprentice to draw an edge, not how to read a buyer's eyes."
                   ],
                   "pt": [
-                    "Toda encomenda. A maioria leva um segundo e é óbvia, e umas uma por ano leva uma semana e nunca fica óbvia.",
-                    "Obrigada. As pessoas acham que eu deveria recusar tudo ou que não deveria pensar em nada, e nenhuma das duas é um ofício.",
-                    "É o trabalho inteiro, na verdade. O metal é a metade fácil. Eu ensinaria o metal a qualquer um em três anos."
+                    "Todo ano tem uma. Noventa e nove encomendas são de roça ou da guarda, aí aparece uma que me deixa encarando a brasa.",
+                    "Valeu. O povo acha que ou você recusa tudo ou só bate o martelo calada, e nenhum dos dois paga o carvão.",
+                    "Moldar o ferro é a parte fácil. Ensino qualquer aprendiz a puxar um fio, mas não a ler o olhar de quem compra."
                   ]
                 }
               }
@@ -288,19 +290,19 @@
             "buyer"
           ],
           "prompt": {
-            "en": "That commission.",
-            "pt": "Aquela encomenda."
+            "en": "About that order.",
+            "pt": "Sobre aquele pedido."
           },
           "lines": {
             "en": [
-              "I gave %2$s the money back and said why. They were angry for about a minute and then they were something else.",
-              "Returned. And the strange part is that %2$s came back a month later to buy an axe, and told me the reason without being asked.",
-              "I refused it. Nothing happened afterwards, which is the outcome you never get to enjoy, because you cannot see what did not happen."
+              "Gave %2$s the coin back and didn't sugarcoat it. Flared up for a minute, then went dead quiet.",
+              "Turned it down. Funny thing is, %2$s came back a month later for a wood axe and spilled the whole story unprompted.",
+              "Passed on it. Nothing went sideways after, though you never really know what trouble you dodged."
             ],
             "pt": [
-              "Devolvi o dinheiro a %2$s e disse por quê. Ficaram bravos por um minuto e depois ficaram outra coisa.",
-              "Devolvida. E o estranho é que %2$s voltou um mês depois para comprar um machado, e me contou o motivo sem eu perguntar.",
-              "Recusei. Nada aconteceu depois, que é o resultado que a gente nunca chega a aproveitar, porque não dá para ver o que não aconteceu."
+              "Devolvi o dinheiro pra %2$s sem rodeio. Esquentou por um minuto, depois esfriou num silêncio estranho.",
+              "Recusei. O curioso é que %2$s voltou um mês depois pra comprar um machado e acabou me contando tudo sem eu perguntar.",
+              "Dispensei o serviço. Não deu nada depois, mas a gente nunca sabe direito de que encrenca escapou."
             ]
           },
           "replies": [
@@ -313,8 +315,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Do you ever find out if you were right?",
-                "pt": "Você chega a saber se estava certa?"
+                "en": "Ever learn if your gut was right?",
+                "pt": "Chegou a saber se tava certa?"
               },
               "phrases": [
                 "do you ever find out if you were right",
@@ -337,14 +339,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Almost never. That is the discipline of it — you refuse, and then you live without the ending, and you do it again next time.",
-                    "Once. Four years ago. I would rather not have found out, and I would make the same refusal again knowing what I know.",
-                    "The one time I said yes against my own judgement, I found out within the year. That is the only evidence I have and it was enough."
+                    "Hardly ever. You say no and go back to pounding plowshares, itch to know and all.",
+                    "Just once, four winters ago. Wish I hadn't heard how it ended, though I'd still turn it down twice as fast.",
+                    "Only time I ignored my gut and took the coin, word reached me before harvest. Once was plenty."
                   ],
                   "pt": [
-                    "Quase nunca. É essa a disciplina — você recusa, e depois vive sem o final, e faz de novo na próxima vez.",
-                    "Uma vez. Quatro anos atrás. Eu preferiria não ter descoberto, e faria a mesma recusa de novo sabendo o que sei.",
-                    "A única vez em que eu disse sim contra o meu próprio julgamento, descobri dentro do ano. É a única prova que tenho e bastou."
+                    "Quase nunca. Você diz não, engole a curiosidade e volta pra bigorna bater enxada.",
+                    "Uma vez só, há quatro invernos. Queria nem ter ficado sabendo do fim, mas recusaria tudo de novo.",
+                    "A única vez que ignorei meu faro e peguei o serviço, a notícia chegou antes da colheita. Uma vez bastou."
                   ]
                 }
               }
@@ -391,19 +393,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "The blade that came back.",
-            "pt": "A lâmina que voltou."
+            "en": "That watch blade.",
+            "pt": "Aquela lâmina da ronda."
           },
           "lines": {
             "en": [
-              "One of the watch brought a blade back with %2$s, which means it was used, which means somebody was on the other end of it.",
-              "%2$s. She handed it over and said nothing about the night, and I did not ask, and I have been thinking about the not asking.",
-              "I can fix %2$s in a morning. What I cannot do is hand it back without knowing whether it worked, and I am not going to ask that either."
+              "Guard dropped a sword on my bench with %2$s. You don't get that from practicing on straw.",
+              "Came back with %2$s. She slid it across the counter, kept quiet about her shift, and I kept my mouth shut too.",
+              "Fixing %2$s takes me till noon. Harder part is handing it back without asking if the steel held when she needed it."
             ],
             "pt": [
-              "Alguém da ronda trouxe uma lâmina de volta com %2$s, o que quer dizer que foi usada, o que quer dizer que alguém estava do outro lado.",
-              "%2$s. Ela entregou e não disse nada sobre a noite, e eu não perguntei, e venho pensando no não ter perguntado.",
-              "Consigo consertar %2$s numa manhã. O que eu não consigo é devolver sem saber se funcionou, e também não vou perguntar isso."
+              "Uma guarda deixou a espada na bancada com %2$s. Aço não volta assim de treino em palha.",
+              "Voltou com %2$s. Ela só empurrou no balcão, não deu uma palavra sobre a noite, e eu também não cutuquei.",
+              "Consertar %2$s levo até o meio-dia. O difícil é devolver sem perguntar se o aço segurou a barra dela na hora H."
             ]
           },
           "replies": [
@@ -416,8 +418,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "Would you rather know?",
-                "pt": "Você preferiria saber?"
+                "en": "Do you actually want to know?",
+                "pt": "Você queria mesmo saber?"
               },
               "phrases": [
                 "would you rather know",
@@ -440,14 +442,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "No, and I dislike that answer about myself. Knowing would change how I make the next one, and it should not.",
-                    "It is her night, not mine. If she wants to tell me she will, and if she does I will listen and I will not repeat it.",
-                    "I know enough. A notch that deep is a hard stop against something that was not wood, and there is no version where I need the details."
+                    "Honestly? No, and I hate that about myself. If I picture the fight, my hands start second-guessing every temper.",
+                    "Not my night to carry. If she wants to talk over a mug later, my ears are open and my door stays shut.",
+                    "Steel tells me plenty on its own. Metal only takes a beating like that in a real scrap, and I don't need the play-by-play."
                   ],
                   "pt": [
-                    "Não, e não gosto dessa resposta a meu respeito. Saber mudaria como eu faço a próxima, e não deveria.",
-                    "A noite é dela, não minha. Se ela quiser contar, conta, e se contar eu escuto e não repito.",
-                    "Eu sei o bastante. Uma lasca fundo assim é uma parada dura contra algo que não era madeira, e não existe versão em que eu precise dos detalhes."
+                    "Sinceramente? Não, e detesto isso em mim. Se eu ficar imaginando a briga, minha mão começa a tremer na têmpera.",
+                    "A noite é dela, não minha. Se quiser desabafar depois, eu escuto quieta e não passo adiante.",
+                    "O aço já conta o bastante. Ferro não apanha desse jeito à toa, e eu não preciso dos detalhes."
                   ]
                 }
               }
@@ -463,8 +465,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring iron for the repair.",
-                "pt": "Vou trazer ferro para o conserto."
+                "en": "I'll fetch iron for the fix.",
+                "pt": "Eu trago ferro pro conserto."
               },
               "phrases": [
                 "i can bring iron for the repair",
@@ -496,14 +498,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then she has it back before her next watch, which is the only thing about this that I can actually do something about.",
-                    "Bring it and I will work through the morning. She should not have to stand a night with a borrowed blade she has not learned.",
-                    "Yes. And I will put a new grip on it while I am there, because she has been holding it wrong for a year and never said."
+                    "Good. She'll have her own sword back before dusk, and that's the one piece of this mess I can fix.",
+                    "Drop it off and I'll skip lunch. Nobody should walk patrol with some borrowed bar of iron they don't trust.",
+                    "Deal. I'll rewrap the handle while the forge is hot, too. She's been chafing her thumb on that leather for months."
                   ],
                   "pt": [
-                    "Então ela recebe de volta antes da próxima ronda, que é a única coisa nisso tudo sobre a qual eu posso de fato fazer algo.",
-                    "Traga e eu trabalho a manhã inteira. Ela não deveria passar uma noite com uma lâmina emprestada que não conhece.",
-                    "Sim. E vou pôr um punho novo enquanto estou nisso, porque ela segura errado há um ano e nunca disse."
+                    "Ótimo. Ela pega a espada de volta antes do turno, que é a única parte disso tudo que tá no meu alcance.",
+                    "Traz aí que eu viro a manhã trabalhando. Ninguém merece fazer ronda com ferro emprestado que não conhece na mão.",
+                    "Fechado. Aproveito e troco o couro do cabo. Faz meses que aquilo tá machucando a mão dela."
                   ]
                 }
               }
@@ -517,19 +519,19 @@
             "acknowledge"
           ],
           "prompt": {
-            "en": "That blade.",
-            "pt": "Aquela lâmina."
+            "en": "The watch's blade.",
+            "pt": "A espada da ronda."
           },
           "lines": {
             "en": [
-              "Repaired and handed back before her watch. She weighed it, nodded, and that was the entire conversation.",
-              "It is done. She has not told me about the night and I expect she never will, and that is how it should be.",
-              "New grip, new edge. She noticed the grip and looked at me and said thank you in a way that was about more than the grip."
+              "Back in her scabbard before shift change. Tested the balance, gave me a nod, and walked out.",
+              "All mended. Still didn't say a word about that night, and frankly, good. Some things stay off the anvil.",
+              "Fresh edge and new leather on the hilt. Caught her flexing her fingers over it, and her thanks meant a bit extra today."
             ],
             "pt": [
-              "Consertada e devolvida antes da ronda dela. Ela pesou na mão, assentiu, e a conversa foi essa inteira.",
-              "Está feito. Ela não me contou sobre a noite e imagino que nunca conte, e é assim que deve ser.",
-              "Punho novo, fio novo. Ela reparou no punho, olhou para mim e disse obrigada de um jeito que era sobre mais do que o punho."
+              "Voltou pra bainha dela antes da troca de turno. Testou o peso, fez um sinal com a cabeça e foi embora.",
+              "Tudo pronto. Não deu um pio sobre aquela noite, e quer saber? Tem coisa que não é da conta da bigorna.",
+              "Fio novo e couro novo no punho. Ela testou a pegada e me deu um obrigado que valeu por muito mais que o conserto."
             ]
           },
           "replies": [
@@ -542,8 +544,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Your discretion was the kind part.",
-                "pt": "Sua discrição foi a parte gentil."
+                "en": "Keeping quiet was the real favor.",
+                "pt": "Ficar quieto foi o maior favor."
               },
               "phrases": [
                 "leaving the question alone was the kindness",
@@ -552,7 +554,8 @@
               "requires_any": [
                 "discretion",
                 "kindness",
-                "question"
+                "question",
+                "favor"
               ],
               "disposition": {
                 "warmth": 3,
@@ -567,14 +570,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It cost me nothing and it is the only thing I had to give, so I would not call it much of a virtue.",
-                    "Thank you. I have watched people be asked at the well the morning after, by three separate neighbours, all of them meaning well.",
-                    "She will tell somebody, eventually. It should be somebody she chose, not the one who happens to have made the thing."
+                    "Keeping quiet's free, and it's all I had to offer. Wouldn't pin a medal on myself for it.",
+                    "I've seen half the village corner folks at the well with questions the next morning. Drives me up the wall.",
+                    "She'll talk when she's ready, to whoever she picks. Doesn't need to be the woman who ground the edge."
                   ],
                   "pt": [
-                    "Não me custou nada e era a única coisa que eu tinha para dar, então eu não chamaria de grande virtude.",
-                    "Obrigada. Já vi gente ser interrogada no poço na manhã seguinte, por três vizinhos diferentes, todos bem-intencionados.",
-                    "Ela vai contar a alguém, um dia. Deve ser alguém que ela escolheu, não quem por acaso fabricou a coisa."
+                    "Ficar calada não custa nada, e era o único jeito de ajudar. Não tem mérito nenhum nisso.",
+                    "Já vi meio mundo cercar os outros no poço na manhã seguinte cheio de pergunta. Me dá nos nervos.",
+                    "Quando quiser, ela conta pra quem escolher. Não precisa ser pra quem só amolou a lâmina."
                   ]
                 }
               }
@@ -614,19 +617,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The argument.",
-            "pt": "A discussão."
+            "en": "A stubborn argument.",
+            "pt": "Uma teimosia antiga."
           },
           "lines": {
             "en": [
-              "%2$s and I disagree about weight, and we have been disagreeing about it, politely, for four years.",
-              "%2$s says a heavier blade is safer. I say a blade nobody can hold for an hour is the most dangerous thing in the village.",
-              "It sounds like a small argument with %2$s. It decides what the watch carries, so it is not small at all."
+              "%2$s and I have been locking horns over blade weight for four years straight. All polite, of course.",
+              "%2$s swears by heavy steel. Try swinging a heavy blade when your wrist's shaking after an hour on patrol.",
+              "Sounds like petty bickering with %2$s, right? Except it decides what hangs on every guard's hip."
             ],
             "pt": [
-              "%2$s e eu discordamos sobre peso, e vimos discordando, com educação, há quatro anos.",
-              "%2$s diz que lâmina mais pesada é mais segura. Eu digo que uma lâmina que ninguém segura por uma hora é a coisa mais perigosa da vila.",
-              "Parece uma discussão pequena com %2$s. Decide o que a ronda carrega, então não é nada pequena."
+              "%2$s e eu batemos cabeça sobre peso de lâmina faz quatro anos. Tudo na maior educação, claro.",
+              "%2$s jura que aço pesado protege mais. Quero ver segurar uma barra dessas quando o pulso já tá falhando depois de uma hora.",
+              "Parece birra boba com %2$s, né? Só que isso decide o que vai na cintura da ronda inteira."
             ]
           },
           "replies": [
@@ -639,8 +642,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "How would you settle it?",
-                "pt": "Como você resolveria isso?"
+                "en": "How do you settle a thing like that?",
+                "pt": "E como vocês resolvem essa briga?"
               },
               "phrases": [
                 "how would you settle it",
@@ -664,14 +667,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Let the watch decide after a month of carrying both. %2$s will hate that and it is the only fair test there is.",
-                    "Neither of us can. That is the honest position. Both of us are arguing from four good years and no measurements.",
-                    "I would rather be shown wrong by a guard than agreed with by %2$s, and I would like that quoted accurately."
+                    "Give the guards both for a month and let them vote. %2$s will grumble, though it's the only honest test.",
+                    "Truth is, neither of us can win from behind a counter. Four years of loud opinions and zero field notes.",
+                    "I'd rather a rookie guard prove me wrong than have %2$s agree with me. Quote me on that."
                   ],
                   "pt": [
-                    "Deixar a ronda decidir depois de um mês carregando as duas. %2$s vai detestar, e é o único teste justo que existe.",
-                    "Nenhum de nós dois pode. Essa é a posição honesta. Os dois argumentam a partir de quatro bons anos e nenhuma medição.",
-                    "Prefiro ser corrigida por um guarda a receber a concordância de %2$s, e eu gostaria que isso fosse citado com exatidão."
+                    "Deixa a guarda testar as duas por um mês e votar. %2$s vai chiar, mas é o único jeito justo.",
+                    "Na real, nenhum dos dois ganha no gogó. Quatro anos de teimosia e nenhuma prova de campo.",
+                    "Prefiro um recruta me provar errada do que ouvir %2$s concordando comigo. Pode me citar nisso."
                   ]
                 }
               }
@@ -685,8 +688,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Let the watch carry both and choose.",
-                "pt": "Deixe a ronda carregar as duas e escolher."
+                "en": "Let the watch test both and pick.",
+                "pt": "Deixa a ronda testar as duas e escolher."
               },
               "phrases": [
                 "let the watch carry both and choose",
@@ -713,14 +716,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "A month each and then ask them separately, so that nobody is agreeing with the room. I will propose it on Thursday.",
-                    "Yes. And I have to accept the answer if it goes against me, which is the part I have been avoiding for four years.",
-                    "It costs me two blades and my pride. Both of those are cheaper than the watch carrying the wrong thing for another four years."
+                    "Month on each, then pull them aside one by one so nobody copies their buddy. I'll pitch it Thursday.",
+                    "Fine. Means I've got to swallow my pride if they pick the heavy ones, which is why I stalled four years.",
+                    "Costs me two trial blades and a bruised ego. Still cheaper than arming the watch wrong for four more years."
                   ],
                   "pt": [
-                    "Um mês cada e depois perguntar a cada um em separado, para ninguém concordar com a sala. Vou propor na quinta.",
-                    "Sim. E eu tenho que aceitar a resposta se for contra mim, que é a parte que eu venho evitando há quatro anos.",
-                    "Me custa duas lâminas e o orgulho. As duas coisas são mais baratas do que a ronda carregar a coisa errada por mais quatro anos."
+                    "Um mês com cada, depois pergunto um por um pra ninguém ir na onda do colega. Proponho na quinta.",
+                    "Tá bom. Significa engolir o orgulho se escolherem a pesada, que é justamente o que eu evitei por quatro anos.",
+                    "Me custa duas lâminas de teste e um arranhão no ego. Ainda sai mais barato que armar a guarda errado por mais quatro anos."
                   ]
                 }
               }
@@ -737,19 +740,19 @@
             "other"
           ],
           "prompt": {
-            "en": "That argument.",
-            "pt": "Aquela discussão."
+            "en": "The weight test.",
+            "pt": "O teste do peso."
           },
           "lines": {
             "en": [
-              "The watch chose lighter, five to two, and %2$s took it better than I would have.",
-              "We ran the month. I was right about the weight and wrong about %2$s, who turned out to be interested in the answer rather than in winning.",
-              "Settled by the people who carry them, which is how it should have been settled in the first year rather than the fifth."
+              "Watch voted five to two for the lighter edge. Gotta hand it to %2$s, took the loss better than I would've.",
+              "Month's up. I nailed the balance, sure, though I misjudged %2$s. Turns out they actually cared what worked.",
+              "Guards picked what rides best on their own belts. Should've asked them year one instead of yapping till year five."
             ],
             "pt": [
-              "A ronda escolheu a mais leve, cinco a dois, e %2$s levou melhor do que eu teria levado.",
-              "Fizemos o mês. Eu estava certa sobre o peso e errada sobre %2$s, que acabou se interessando pela resposta em vez de vencer.",
-              "Resolvido por quem carrega, que é como deveria ter sido resolvido no primeiro ano, não no quinto."
+              "A ronda votou cinco a dois pela mais leve. Dou o braço a torcer, %2$s aceitou perder bem melhor que eu aceitaria.",
+              "Deu o mês. Acertei no peso, mas julguei mal %2$s. No fim queria mesmo saber o que funcionava, não só ganhar.",
+              "Quem carrega na cintura é quem decidiu. Devia ter perguntado no primeiro ano, não ficar batendo boca até o quinto."
             ]
           },
           "replies": [
@@ -762,8 +765,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Asking the people who carry them was right.",
-                "pt": "Perguntar a quem carrega estava certo."
+                "en": "Smart call, letting the guards decide.",
+                "pt": "Boa ideia deixar a guarda decidir."
               },
               "phrases": [
                 "asking the people who carry them was right",
@@ -772,7 +775,8 @@
               "requires_any": [
                 "carry",
                 "users",
-                "judges"
+                "judges",
+                "letting"
               ],
               "disposition": {
                 "respect": 3,
@@ -787,14 +791,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Obviously right, and it took an outsider to say it, which is the humbling part of the whole business.",
-                    "Thank you. Two craftspeople arguing will argue for a decade. Two craftspeople asking will have an answer in a month.",
-                    "%2$s and I have started doing it for everything now. We disagree twice as often and it takes a quarter of the time."
+                    "Dead obvious in hindsight. Needed somebody from outside the shop to point it out, which stings a bit.",
+                    "Appreciate that. Put two old hands in a room and you get ten years of noise. Ask the guards, done in thirty days.",
+                    "%2$s and I test everything that way now. We still butt heads twice a week, just get to dinner on time."
                   ],
                   "pt": [
-                    "Obviamente certo, e precisou de alguém de fora dizer, que é a parte humilhante da história toda.",
-                    "Obrigada. Dois artesãos discutindo discutem por uma década. Dois artesãos perguntando têm resposta em um mês.",
-                    "%2$s e eu passamos a fazer isso para tudo agora. Discordamos o dobro das vezes e leva um quarto do tempo."
+                    "Óbvio demais olhando agora. Precisou alguém de fora falar pra cair a ficha, e isso dói um pouco.",
+                    "Valeu. Bota dois teimosos numa sala e sai dez anos de barulho. Pergunta pra guarda, resolve em trinta dias.",
+                    "%2$s e eu agora testamos tudo assim. Continuamos discordando o dobro, mas pelo menos acaba na hora do jantar."
                   ]
                 },
                 "slots_used": [
@@ -809,13 +813,13 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Anything more to ask?",
-      "pt": "Mais alguma pergunta?"
+      "en": "Anything else on your mind?",
+      "pt": "Quer saber mais alguma coisa?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of arming someone?",
-        "pt": "Qual é a parte mais difícil de armar alguém?"
+        "en": "Hardest part of arming folks?",
+        "pt": "O que pega mais na hora de armar alguém?"
       },
       "requires_any": [
         "hardest",
@@ -827,8 +831,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the anvil.",
-      "pt": "Vou deixar você com a bigorna."
+      "en": "I'll get out of your forge.",
+      "pt": "Te deixo aí com a bigorna."
     }
   }
 }

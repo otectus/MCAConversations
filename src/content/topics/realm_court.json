@@ -1,0 +1,841 @@
+{
+  "_comment": [
+    "MCA: Kingdoms realm court (1.8.4). Kingdoms decides every petition, audience, favour and job from its own records through its political conversation contract; dialogue only explains and dispatches a revalidated request."
+  ],
+  "topic": "realm_court",
+  "repeatable": true,
+  "entry": {
+    "question": "conversations.cat.village",
+    "answer": "realm_court"
+  },
+  "return_question": "conversations.cat.village",
+  "leave_lines": {
+    "en": [
+      "Alright, we'll leave the court matters right there.",
+      "Done with the paperwork for today, then.",
+      "Court business can sit until next time."
+    ],
+    "pt": [
+      "Certo, deixamos os assuntos da corte por aqui.",
+      "Então encerramos a papelada por hoje.",
+      "As coisas da corte podem esperar até a próxima."
+    ]
+  },
+  "ages": [
+    "adult"
+  ],
+  "leave_label": {
+    "en": "That covers everything.",
+    "pt": "Já resolve tudo."
+  },
+  "followup": {
+    "prompt": {
+      "en": "More court business?",
+      "pt": "Mais algo para a corte?"
+    },
+    "leave": {
+      "en": "We're done with the court.",
+      "pt": "Por hoje já deu de corte."
+    }
+  },
+  "scenes": [
+    {
+      "name": "petition_ready",
+      "subject": "realm_court.petition",
+      "shape": "problem_solve",
+      "act": "offer_work",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "realm.can_petition",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "mcakingdoms"
+      ],
+      "base_priority": 40,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "prompt": {
+        "en": "Sending a petition.",
+        "pt": "Enviar uma petição."
+      },
+      "lines": {
+        "en": [
+          "If you want to send a petition up, give me the details. They only check the ledger, though.",
+          "I can send word to the court for you. Just know they care about written records, not pretty speeches.",
+          "Got something for the court? Tell me what to write down and I'll pass it along."
+        ],
+        "pt": [
+          "Se quiser mandar uma petição, me passe os detalhes. Mas já aviso que eles só olham o livro de registros.",
+          "Posso encaminhar seu pedido à corte. Só tenha em mente que lá vale o que está registrado, não discurso bonito.",
+          "Tem algo para enviar à corte? Me diga o que anotar que eu faço chegar lá."
+        ]
+      },
+      "replies": [
+        {
+          "name": "petition_relief",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Ask the court to send village relief.",
+            "pt": "Pedir ajuda da corte para a vila."
+          },
+          "phrases": [
+            "petition for relief for the village"
+          ],
+          "phrases_pt": [
+            "peca socorro para a vila"
+          ],
+          "requires_any": [
+            "relief",
+            "socorro",
+            "hungry",
+            "fome"
+          ],
+          "realm_action": "petition:relief",
+          "reaction": {
+            "id": "relief_filed",
+            "act": "report",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Sent it up. Now we wait to see what they send back."
+              ],
+              "pt": [
+                "Já encaminhei. Agora é esperar para ver o que respondem."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "petition_lower_tax",
+          "stance": "candor",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Tell them the taxes are too high.",
+            "pt": "Pedir para reduzirem esses impostos."
+          },
+          "phrases": [
+            "petition to lower the taxes"
+          ],
+          "phrases_pt": [
+            "peca para baixar os impostos"
+          ],
+          "requires_any": [
+            "tax",
+            "taxes",
+            "imposto",
+            "impostos"
+          ],
+          "realm_action": "petition:lower_tax",
+          "reaction": {
+            "id": "tax_filed",
+            "act": "report",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Put it in writing and sent it off. Tax complaints take a while, fair warning."
+              ],
+              "pt": [
+                "Coloquei no papel e mandei. Reclamação de imposto costuma demorar, já aviso."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ],
+      "min_variants": 3,
+      "epistemic": "observed"
+    },
+    {
+      "name": "audience_ready",
+      "subject": "realm_court.audience",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "realm.can_audience",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "mcakingdoms"
+      ],
+      "base_priority": 40,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "prompt": {
+        "en": "Requesting a hearing.",
+        "pt": "Pedir uma audiência."
+      },
+      "lines": {
+        "en": [
+          "I can put your name on the list for a hearing. No promises they'll actually call you in.",
+          "Want to speak to the court yourself? I'll send the request, though they pick and choose.",
+          "If you're after a face-to-face hearing, say the word and I'll file it."
+        ],
+        "pt": [
+          "Posso colocar seu nome na fila para uma audiência. Sem garantia de que vão chamar.",
+          "Quer falar direto com a corte? Mando o pedido, mas eles escolhem quem atendem.",
+          "Se quiser ser ouvido pessoalmente, é só dizer que eu mando o pedido."
+        ]
+      },
+      "replies": [
+        {
+          "name": "request_audience",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Put my name down for a hearing.",
+            "pt": "Coloque meu nome para a audiência."
+          },
+          "phrases": [
+            "ask the court for an audience"
+          ],
+          "phrases_pt": [
+            "peca uma audiencia a corte"
+          ],
+          "requires_any": [
+            "audience",
+            "audiencia",
+            "hear",
+            "hearing"
+          ],
+          "realm_action": "audience",
+          "reaction": {
+            "id": "audience_asked",
+            "act": "report",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Your name's on the courier's bag. We'll see if they grant it."
+              ],
+              "pt": [
+                "Seu nome já foi na bolsa do mensageiro. Vamos ver se aceitam."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_how_decided",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How do they pick who gets heard?",
+            "pt": "Como eles escolhem quem vão ouvir?"
+          },
+          "phrases": [
+            "how does the court decide"
+          ],
+          "phrases_pt": [
+            "como a corte decide"
+          ],
+          "requires_any": [
+            "decide",
+            "decides",
+            "decide?",
+            "heard"
+          ],
+          "reaction": {
+            "id": "decided_explained",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "They pull your file first. Where you've settled and what you've actually done for the realm carry more weight than anything you say."
+              ],
+              "pt": [
+                "Eles puxam sua ficha antes de tudo. O lugar onde você mora e o que já fez pelo reino pesam bem mais do que qualquer argumento."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ],
+      "min_variants": 3,
+      "epistemic": "observed"
+    },
+    {
+      "name": "work_ready",
+      "subject": "realm_court.work",
+      "shape": "problem_solve",
+      "act": "offer_work",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "realm.can_work",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "mcakingdoms"
+      ],
+      "base_priority": 40,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "prompt": {
+        "en": "Paid realm work.",
+        "pt": "Serviço pago pelo reino."
+      },
+      "lines": {
+        "en": [
+          "There's a job posted from the capital, and the pay is already locked in.",
+          "The realm's looking for an extra pair of hands. Coin's good for it.",
+          "A contract came through from the court if you want steady work."
+        ],
+        "pt": [
+          "Chegou um serviço da capital, e o pagamento já está separado.",
+          "O reino está precisando de gente para um trabalho. O pagamento é garantido.",
+          "Veio uma tarefa da corte aqui, caso você queira pegar serviço."
+        ]
+      },
+      "replies": [
+        {
+          "name": "take_work",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "I'll take the job.",
+            "pt": "Eu pego esse serviço."
+          },
+          "phrases": [
+            "i will take the work"
+          ],
+          "phrases_pt": [
+            "aceito o trabalho"
+          ],
+          "requires_any": [
+            "take",
+            "work",
+            "job",
+            "aceito",
+            "trabalho"
+          ],
+          "realm_action": "accept_job",
+          "reaction": {
+            "id": "work_taken",
+            "act": "report",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Marked it under your name. Finish it clean and it stays on your record."
+              ],
+              "pt": [
+                "Anotei no seu nome. Faça direito que isso conta pontos na sua ficha."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_about_pay",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Where does the pay come from?",
+            "pt": "De onde sai o pagamento?"
+          },
+          "phrases": [
+            "who pays for it"
+          ],
+          "phrases_pt": [
+            "quem paga por isso"
+          ],
+          "requires_any": [
+            "pay",
+            "pays",
+            "paga",
+            "pagamento"
+          ],
+          "reaction": {
+            "id": "pay_explained",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Straight out of the treasury. They set the coin aside before posting it, so you won't get stiffed."
+              ],
+              "pt": [
+                "Direto do tesouro. Eles separam as moedas antes mesmo de anunciar, então não tem calote."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ],
+      "min_variants": 3,
+      "epistemic": "observed"
+    },
+    {
+      "name": "favour_ready",
+      "subject": "realm_court.favour",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "realm.can_favour",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "mcakingdoms"
+      ],
+      "base_priority": 40,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "prompt": {
+        "en": "Calling in a favour.",
+        "pt": "Cobrar um favor devido."
+      },
+      "lines": {
+        "en": [
+          "Says here the realm owes you one. Cash it in and you get a guaranteed hearing, once.",
+          "You've got a favour sitting on the books. Don't waste it on something small.",
+          "The clerks marked down a debt to you. I can cash it in whenever you say."
+        ],
+        "pt": [
+          "Consta aqui que o reino está lhe devendo uma. Use isso e você garante uma audiência, uma única vez.",
+          "Você tem um favor anotado no livro. Melhor não gastar à toa.",
+          "Os escrivães registraram uma dívida com você. Posso cobrar quando você mandar."
+        ]
+      },
+      "replies": [
+        {
+          "name": "call_in_favour",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Cash it in for our complaints.",
+            "pt": "Usar o favor pelas nossas queixas."
+          },
+          "phrases": [
+            "call in the favour"
+          ],
+          "phrases_pt": [
+            "use o favor"
+          ],
+          "requires_any": [
+            "favour",
+            "favor",
+            "owed",
+            "devido",
+            "complaints"
+          ],
+          "realm_action": "redeem_favor:grievance",
+          "reaction": {
+            "id": "favour_called",
+            "act": "report",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Done. With that marker attached, they actually have to listen."
+              ],
+              "pt": [
+                "Feito. Com essa dívida anexada, eles não têm como ignorar."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "keep_favour",
+          "stance": "restraint",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Save the favour for later.",
+            "pt": "Guardar o favor para depois."
+          },
+          "phrases": [
+            "i will keep the favour"
+          ],
+          "phrases_pt": [
+            "vou guardar o favor"
+          ],
+          "requires_any": [
+            "keep",
+            "favour",
+            "guardar",
+            "favor"
+          ],
+          "reaction": {
+            "id": "favour_kept",
+            "act": "report",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Smart call. It stays on the books until you need it."
+              ],
+              "pt": [
+                "Bem pensado. Fica lá registrado até a hora que precisar."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ],
+      "min_variants": 3,
+      "epistemic": "observed"
+    }
+  ],
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Nothing's moving through my desk for the court right now.",
+        "I don't have a runner heading to the court at the moment.",
+        "Check back later. My hands are tied on court business right now."
+      ],
+      "pt": [
+        "Não tem nada passando pela minha mesa para a corte agora.",
+        "Estou sem mensageiro indo para a corte no momento.",
+        "Passe outra hora. Por enquanto não consigo encaminhar nada para lá."
+      ]
+    },
+    "open": {
+      "subject": "realm_court.petition",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Business for the court.",
+        "pt": "Assuntos para a corte."
+      },
+      "lines": {
+        "en": [
+          "I handle dispatches for the realm here. Petitions, hearing requests, the usual paperwork.",
+          "Need something put in front of the court? I can send it up the right way.",
+          "I'm just the clerk passing your word along. The court checks the ledger, not me."
+        ],
+        "pt": [
+          "Eu cuido dos despachos do reino por aqui. Petições, pedidos de audiência, a papelada de sempre.",
+          "Precisa levar algo até a corte? Eu mando pelos caminhos certos.",
+          "Eu só repasso o recado. Quem confere os registros e decide é a corte."
+        ]
+      },
+      "vars_used": [],
+      "replies": [
+        {
+          "name": "petition_relief",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Send a relief petition for our village.",
+            "pt": "Mandar pedido de socorro para a vila."
+          },
+          "phrases": [
+            "petition for relief for the village"
+          ],
+          "phrases_pt": [
+            "peca socorro para a vila"
+          ],
+          "requires_any": [
+            "relief",
+            "socorro",
+            "hungry",
+            "fome"
+          ],
+          "realm_action": "petition:relief",
+          "reaction": {
+            "id": "relief_filed",
+            "act": "report",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Sealed and sent. You'll get their answer once the clerks look it over."
+              ],
+              "pt": [
+                "Lacrado e enviado. Você recebe a resposta assim que os escrivães analisarem."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_how_decided",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What does the court base decisions on?",
+            "pt": "Em que a corte se baseia?"
+          },
+          "phrases": [
+            "how does the court decide"
+          ],
+          "phrases_pt": [
+            "como a corte decide"
+          ],
+          "requires_any": [
+            "decide",
+            "decides",
+            "decide?",
+            "decisions"
+          ],
+          "reaction": {
+            "id": "decided_explained",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Strictly the paper trail. Your standing in the realm and what's logged under your name matter far more than smooth talking."
+              ],
+              "pt": [
+                "Só no que está documentado. Seu histórico no reino e o que consta no seu nome valem muito mais que conversa fiada."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    },
+    "more": {
+      "subject": "realm_court.work",
+      "act": "offer_work",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "problem_solve",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Other realm business.",
+        "pt": "Outros assuntos do reino."
+      },
+      "lines": {
+        "en": [
+          "There's paid work from the realm on the board too, if you want it.",
+          "Apart from petitions, the treasury's paying for odd jobs right now.",
+          "If you'd rather earn coin than wait on clerks, there's work posted."
+        ],
+        "pt": [
+          "Também tem serviço pago pelo reino no quadro, se tiver interesse.",
+          "Além das petições, o tesouro está pagando por alguns trabalhos agora.",
+          "Se preferir ganhar moedas em vez de esperar resposta de escrivão, tem serviço aberto."
+        ]
+      },
+      "vars_used": [],
+      "replies": [
+        {
+          "name": "take_work",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Sign me up for the work.",
+            "pt": "Me inscreva nesse trabalho."
+          },
+          "phrases": [
+            "i will take the work"
+          ],
+          "phrases_pt": [
+            "aceito o trabalho"
+          ],
+          "requires_any": [
+            "take",
+            "work",
+            "job",
+            "aceito",
+            "trabalho"
+          ],
+          "realm_action": "accept_job",
+          "reaction": {
+            "id": "work_taken",
+            "act": "report",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "You're on the roster. Get it done and the realm takes notice."
+              ],
+              "pt": [
+                "Está na lista. Cumpra o serviço que o reino toma nota."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_about_pay",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Who's actually paying for this?",
+            "pt": "Quem banca esse pagamento?"
+          },
+          "phrases": [
+            "who pays for it"
+          ],
+          "phrases_pt": [
+            "quem paga por isso"
+          ],
+          "requires_any": [
+            "pay",
+            "pays",
+            "paga",
+            "pagamento",
+            "actually"
+          ],
+          "reaction": {
+            "id": "pay_explained",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "The royal treasury. They lock the funds in ahead of time, so the coin's waiting when you finish."
+              ],
+              "pt": [
+                "O tesouro real. A quantia fica reservada antes, então o pagamento já espera por você no final."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    }
+  },
+  "realm_contact": true
+}

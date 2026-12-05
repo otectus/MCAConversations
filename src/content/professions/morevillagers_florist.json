@@ -27,8 +27,8 @@
     "what_people_mean"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the beds.",
-    "pt": "Vou deixar você voltar aos canteiros."
+    "en": "Better let you get back to the beds.",
+    "pt": "Melhor deixar você voltar pros canteiros."
   },
   "slot_lang": {
     "flo_the_south_bed": {
@@ -125,19 +125,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "The beds.",
-            "pt": "Os canteiros."
+            "en": "Trouble in the beds.",
+            "pt": "Problema nos canteiros."
           },
           "lines": {
             "en": [
-              "%2$s has gone, all of it, to %3$s, and it was eight months of work standing in a row.",
-              "%3$s took %2$s in a night. I went out in the morning and stood there for a while before I did anything sensible.",
-              "%2$s is bare. I have orders for the autumn and the autumn is grown in the spring, and the spring is gone."
+              "Lost everything in %2$s to %3$s. Eight months of work, flat in the dirt.",
+              "Didn't take %3$s more than one night to ruin %2$s. Just stood there with my mug at dawn, staring at it.",
+              "Nothing left standing in %2$s. Autumn orders get planted in spring, and spring just slipped right out from under me."
             ],
             "pt": [
-              "%2$s se foi, inteiro, por causa de %3$s, e eram oito meses de trabalho enfileirados.",
-              "%3$s levou %2$s numa noite. Saí de manhã e fiquei parada ali um tempo antes de fazer qualquer coisa sensata.",
-              "%2$s está pelado. Tenho encomendas para o outono, e o outono se planta na primavera, e a primavera acabou."
+              "Perdi tudo em %2$s por causa de %3$s. Oito meses de serviço, tudo no chão.",
+              "Bastou uma noite para %3$s acabar com %2$s. Fiquei ali parada de manhã, olhando sem saber por onde começar.",
+              "Não sobrou nada em pé em %2$s. Encomenda de outono se planta na primavera, e minha primavera já era."
             ]
           },
           "replies": [
@@ -150,8 +150,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Can the bed be brought back?",
-                "pt": "Dá para recuperar o canteiro?"
+                "en": "Can you save the bed?",
+                "pt": "Ainda dá pra salvar esse canteiro?"
               },
               "phrases": [
                 "can the bed be brought back",
@@ -176,14 +176,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "The soil, yes, with a season of feeding. %2$s itself is a year gone, and a year is a year whatever you feed it.",
-                    "I can replant. What I cannot do is make anything old, and half of what I sell is old, because a plant with four years in it looks different.",
-                    "It depends what killed it. If it was the frost I lose a season; if the soil has turned I lose that ground for three years."
+                    "The dirt will come around if I feed it all season. Still, what was in %2$s took a full year, and you can't rush a year.",
+                    "Sure, I can stick new shoots in the mud tomorrow. Can't fake four years of root, though, and that's half my stock.",
+                    "Depends what did it. Frost only costs me a season, but soured ground puts that strip out of action for three years."
                   ],
                   "pt": [
-                    "O solo, sim, com uma estação de adubo. %2$s em si é um ano perdido, e um ano é um ano por mais que você aduba.",
-                    "Posso replantar. O que eu não consigo é fazer algo ficar velho, e metade do que eu vendo é velho, porque uma planta com quatro anos parece diferente.",
-                    "Depende do que matou. Se foi a geada, perco uma estação; se o solo virou, perco aquele terreno por três anos."
+                    "A terra volta com uma estação inteira de adubo. Só que o que tinha em %2$s levou um ano, e ano nenhum dá pra apressar.",
+                    "Plantar muda nova amanhã eu planto. O que não dá pra fingir é quatro anos de raiz, e metade do que vendo depende disso.",
+                    "Depende do que matou. Geada me tira uma estação, mas se a terra azedou, fico três anos sem poder usar aquele pedaço."
                   ]
                 }
               }
@@ -199,8 +199,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring you bone meal.",
-                "pt": "Vou te trazer farinha de osso."
+                "en": "Need some bone meal? I'll bring it.",
+                "pt": "Quer farinha de osso? Eu trago pra você."
               },
               "phrases": [
                 "i can bring you bone meal",
@@ -236,14 +236,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then %2$s gets fed this week and I can put in the autumn stock instead of writing apologies.",
-                    "That saves me a season, which in this trade is most of a year. I do not think people know that about flowers.",
-                    "Yes. And come in the autumn and take whatever is best out of that bed, and I will not be argued with about it."
+                    "Good, I'll work it into %2$s this week. Maybe I can still get autumn stock in before I have to refund half the village.",
+                    "You just saved me a whole season, and in this trade that's nearly a year. Folks think flowers just pop up overnight.",
+                    "I'll take it. Come autumn, you're getting the best cutting out of that bed, and don't try paying me for it."
                   ],
                   "pt": [
-                    "Então %2$s recebe adubo esta semana e eu posso plantar o estoque do outono em vez de escrever desculpas.",
-                    "Isso me poupa uma estação, que neste ofício é quase um ano. Acho que as pessoas não sabem disso sobre flores.",
-                    "Sim. E venha no outono e leve o que houver de melhor naquele canteiro, e não vou aceitar discussão."
+                    "Ótimo, já misturo em %2$s esta semana. Quem sabe ainda salvo o estoque do outono antes de ter que devolver dinheiro pra vila inteira.",
+                    "Você acabou de me poupar uma estação inteira, e nesse ramo isso é quase um ano. O povo acha que flor nasce do nada.",
+                    "Aceito na hora. Quando chegar o outono, o melhor corte daquele canteiro é seu, e nem tente me pagar."
                   ]
                 }
               }
@@ -257,8 +257,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Warn the autumn orders now.",
-                "pt": "Avise já as encomendas do outono."
+                "en": "Tell your autumn buyers now.",
+                "pt": "Avise logo quem encomendou pro outono."
               },
               "phrases": [
                 "warn the autumn orders now",
@@ -267,7 +267,8 @@
               "requires_any": [
                 "orders",
                 "customers",
-                "warn"
+                "warn",
+                "autumn"
               ],
               "disposition": {
                 "respect": 3
@@ -285,14 +286,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Two of those orders are weddings. Told now, they can plan; told in the autumn, I have ruined a day that cannot be moved.",
-                    "You are right and it is four difficult conversations, and I have been finding gardening to do instead of having them.",
-                    "I will go round this week. And I will offer them what I do have rather than only what I have lost, because one of those is a plan."
+                    "Two of them are weddings, too. Tell them now and they can adjust, wait till autumn and I've wrecked a day nobody gets back.",
+                    "Hate that you're right. Been pulling weeds all morning just to put off four ugly talks.",
+                    "I'll knock on their doors this week. Better to show up with what's still alive than just a list of excuses."
                   ],
                   "pt": [
-                    "Duas dessas encomendas são casamentos. Avisados agora, podem se planejar; avisados no outono, eu estraguei um dia que não se remarca.",
-                    "Você tem razão e são quatro conversas difíceis, e eu venho arranjando jardinagem para fazer em vez de tê-las.",
-                    "Vou passar nas casas esta semana. E vou oferecer o que eu tenho em vez de só o que perdi, porque uma dessas coisas é um plano."
+                    "Dois deles são casamentos ainda por cima. Se eu avisar agora dá tempo de mudar, se deixar pro outono eu estrago uma data que não volta.",
+                    "Pior que você tem razão. Passei a manhã arrancando mato só pra adiar quatro conversas chatas.",
+                    "Passo na casa deles esta semana. Melhor chegar já mostrando o que ainda tenho vivo do que aparecer só com desculpa."
                   ]
                 }
               }
@@ -313,19 +314,19 @@
             "bed"
           ],
           "prompt": {
-            "en": "The beds, since.",
-            "pt": "Os canteiros, depois disso."
+            "en": "Update on the beds.",
+            "pt": "Novidades dos canteiros."
           },
           "lines": {
             "en": [
-              "%2$s is planted and coming through. Not what it was, and coming through, and I will take that.",
-              "I told the four households and every one of them was decent about it, and two of them ordered more.",
-              "The soil took the feeding. %2$s will be a year behind for a year and then it will simply be a bed again."
+              "Got green shoots poking up in %2$s again. Won't match last year's crop, sure, but I'll take anything that grows.",
+              "Faced all four households yesterday. Not a single nasty word, and two of them even bumped up their orders.",
+              "Dirt soaked up that feeding right away. Takes a full year for %2$s to catch up, then we're back to normal."
             ],
             "pt": [
-              "%2$s está plantado e brotando. Não é o que era, e está brotando, e eu aceito.",
-              "Avisei as quatro casas e todas foram decentes, e duas encomendaram mais.",
-              "O solo aceitou o adubo. %2$s vai estar um ano atrasado por um ano e depois vai voltar a ser simplesmente um canteiro."
+              "Já tem broto verde saindo em %2$s de novo. Não chega perto do ano passado, claro, mas o que nascer já tá valendo.",
+              "Encarei as quatro famílias ontem. Ninguém reclamou, e duas delas ainda aumentaram o pedido.",
+              "A terra absorveu o adubo rapidinho. Vai levar um ano inteiro pro estrago em %2$s passar, depois volta tudo ao normal."
             ]
           },
           "replies": [
@@ -338,8 +339,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "How did the four conversations go?",
-                "pt": "Como foram as quatro conversas?"
+                "en": "How'd those four houses take it?",
+                "pt": "Como foi a conversa nas quatro casas?"
               },
               "phrases": [
                 "how did the four conversations go",
@@ -347,7 +348,8 @@
               ],
               "requires_any": [
                 "conversations",
-                "customers"
+                "customers",
+                "houses"
               ],
               "disposition": {
                 "familiarity": 2
@@ -361,14 +363,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Better than the eleven days of dreading them. That is always the ratio and I have never once learned it.",
-                    "One woman cried, which I had not prepared for, and it turned out to be about her mother rather than about the flowers.",
-                    "They were kinder to me than I was going to be to myself, and I walked home feeling foolish in a good way."
+                    "Way easier than the eleven days I spent losing sleep over them. Always goes like that, yet I still panic every time.",
+                    "One woman broke down crying right on her porch. Caught me off guard till I realized she was missing her mother, not fretting over petals.",
+                    "Folks treated me better than I'd been treating myself. Walked home feeling a bit daft, honestly, though relieved."
                   ],
                   "pt": [
-                    "Melhores que os onze dias temendo elas. É sempre essa a proporção e eu nunca aprendo.",
-                    "Uma mulher chorou, coisa para a qual eu não estava preparada, e no fim era sobre a mãe dela e não sobre as flores.",
-                    "Foram mais gentis comigo do que eu ia ser comigo mesma, e voltei para casa me sentindo tola de um jeito bom."
+                    "Bem mais tranquilo do que os onze dias que passei perdendo o sono por causa disso. Sempre é assim, e eu nunca aprendo.",
+                    "Uma senhora começou a chorar na varanda. Tomei um susto até perceber que era saudade da mãe dela, não preocupação com flor.",
+                    "Foram muito mais compreensivos comigo do que eu tava sendo comigo mesma. Voltei pra casa me sentindo meio boba, mas aliviada."
                   ]
                 }
               }
@@ -412,19 +414,19 @@
             "precision"
           ],
           "prompt": {
-            "en": "The order.",
-            "pt": "A encomenda."
+            "en": "Thursday's big order.",
+            "pt": "A encomenda de quinta."
           },
           "lines": {
             "en": [
-              "I have %2$s on Thursday and the family cannot tell me what they want, which is entirely reasonable and leaves me guessing.",
-              "%2$s. They said something simple and then described something enormous, and both of those were true when they said them.",
-              "%2$s is the hardest kind of order, because getting it wrong is not a bad sale. It is a thing they will remember."
+              "Got %2$s on Thursday and the family can't quite put what they want into words. Fair enough, given the week they're having, still leaves me guessing.",
+              "They came in for %2$s asking for something simple, then described an armful of blooms. Funny part is, they meant both.",
+              "Preparing for %2$s always wears me out. Botch a normal bunch and you lose a coin, botch this one and it stays with them."
             ],
             "pt": [
-              "Tenho %2$s na quinta e a família não consegue me dizer o que quer, o que é inteiramente razoável e me deixa adivinhando.",
-              "%2$s. Disseram uma coisa simples e depois descreveram uma coisa enorme, e as duas eram verdade quando disseram.",
-              "%2$s é o tipo mais difícil de encomenda, porque errar não é uma venda ruim. É uma coisa de que vão lembrar."
+              "Tenho %2$s na quinta e a família não consegue explicar o que quer. Até entendo, com a cabeça cheia desse jeito, mas fico no escuro.",
+              "Vieram encomendar pra %2$s pedindo algo simples e descreveram um arranjo enorme. O engraçado é que falavam sério nas duas coisas.",
+              "Encomenda de %2$s é a que mais pesa. Errar um buquê comum é só prejuízo, mas errar esse aqui eles não esquecem."
             ]
           },
           "replies": [
@@ -437,8 +439,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "How do you decide, then?",
-                "pt": "Então como você decide?"
+                "en": "So how do you pick?",
+                "pt": "E como você escolhe, então?"
               },
               "phrases": [
                 "how do you decide then",
@@ -446,7 +448,8 @@
               ],
               "requires_any": [
                 "decide",
-                "go"
+                "go",
+                "pick"
               ],
               "disposition": {
                 "familiarity": 3
@@ -459,14 +462,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "I ask what was in her garden. Not what they want — what she grew. It is a different question and people can always answer it.",
-                    "I make two and take both. They point at one within a second and then apologise for being unhelpful earlier.",
-                    "Small and correct rather than large and safe. A large arrangement is a way of not deciding, and they can tell."
+                    "Skip asking what they want and ask what used to grow in her yard. People freeze on colors, but they never forget a favorite bush.",
+                    "Usually I wire up two different bunches and haul both over. Takes them one glance to point, then they apologize for being vague.",
+                    "Better small and dead-on than huge and generic. Big flashy wreaths just scream that nobody knew what else to do."
                   ],
                   "pt": [
-                    "Pergunto o que havia no jardim dela. Não o que querem — o que ela plantava. É outra pergunta e todo mundo consegue responder.",
-                    "Faço dois e levo os dois. Apontam para um em um segundo e depois pedem desculpa por terem sido pouco úteis antes.",
-                    "Pequeno e certo em vez de grande e seguro. Um arranjo grande é um jeito de não decidir, e as pessoas percebem."
+                    "Paro de perguntar o que querem e pergunto o que ela plantava no quintal. Na cor todo mundo trava, mas do jardim dela ninguém esquece.",
+                    "Geralmente monto dois arranjos diferentes e levo os dois. Eles apontam na hora e ainda pedem desculpa pela indecisão.",
+                    "Melhor fazer pequeno e certeiro do que enorme e sem graça. Arranjo gigante é só jeito de disfarçar que não soube escolher, e dá pra notar."
                   ]
                 }
               }
@@ -480,8 +483,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Make the small correct one.",
-                "pt": "Faça o pequeno e certo."
+                "en": "Go with the small, right one.",
+                "pt": "Vai no pequeno e certeiro."
               },
               "phrases": [
                 "make the small correct one",
@@ -514,14 +517,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then I will charge them for the small one, which is less, and spend twice as long on it, which they will never know.",
-                    "Yes. I will go and ask about her garden tomorrow morning, which is a visit rather than a transaction, and that is the right shape for it.",
-                    "That is what I would want. It has taken me years to trust that what I would want is a reasonable guide to what other people want."
+                    "Alright, I'll bill them for the small bunch. Doesn't mean I won't fuss over every stem for two hours.",
+                    "Right, I'll walk over tomorrow morning and ask about her yard. Feels better than sitting behind a counter taking orders.",
+                    "Honestly, it's what I'd want on my own table. Took me ages to trust my own gut over flashy catalogs."
                   ],
                   "pt": [
-                    "Então vou cobrar pelo pequeno, que é menos, e passar o dobro do tempo nele, coisa que eles nunca vão saber.",
-                    "Sim. Vou perguntar sobre o jardim dela amanhã de manhã, o que é uma visita e não uma transação, e é esse o formato certo.",
-                    "É o que eu ia querer. Levei anos para confiar que o que eu quero é um guia razoável do que os outros querem."
+                    "Combinado, cobro só pelo pequeno. Mas vou gastar o dobro do tempo escolhendo cada galho, e eles nem vão saber.",
+                    "Isso mesmo, passo lá amanhã cedo pra perguntar do jardim dela. Bem melhor do que ficar atrás do balcão só anotando pedido.",
+                    "Pra falar a verdade, é o que eu ia querer pra mim. Levei anos pra confiar no meu próprio olho em vez de fazer coisa exagerada."
                   ]
                 }
               }
@@ -541,19 +544,19 @@
             "occasion"
           ],
           "prompt": {
-            "en": "That order.",
-            "pt": "Aquela encomenda."
+            "en": "After Thursday's order.",
+            "pt": "Sobre aquela encomenda."
           },
           "lines": {
             "en": [
-              "%2$s went well. I asked about her garden and made what was in it, and her son held it the whole way.",
-              "Small and specific. Somebody asked me afterwards who had told me what she grew, and the answer was that I had asked.",
-              "It was right. I will never be certain it was right, and nobody said otherwise, and in this trade that is as close as you get."
+              "Turns out %2$s went fine. Tied up the exact blooms she kept by her fence, and her son didn't let go of them once.",
+              "Kept it modest and personal. One cousin pulled me aside afterward asking how I knew her favorite, like I hadn't just bothered to ask.",
+              "Think I got it right. Nobody came back complaining anyway, and in flower work that's about all the proof you ever get."
             ],
             "pt": [
-              "%2$s correu bem. Perguntei sobre o jardim dela e fiz o que havia lá, e o filho segurou o caminho inteiro.",
-              "Pequeno e específico. Alguém me perguntou depois quem tinha me contado o que ela plantava, e a resposta é que eu perguntei.",
-              "Estava certo. Nunca vou ter certeza de que estava certo, e ninguém disse o contrário, e neste ofício é o mais perto que se chega."
+              "Deu tudo certo com %2$s. Montei com as mesmas flores que ela tinha perto da cerca, e o filho não largou o arranjo um minuto.",
+              "Fiz pequeno e com a cara dela. Uma prima ainda me perguntou depois quem tinha me contado o que ela plantava, como se perguntar não bastasse.",
+              "Acho que acertei. Ninguém reclamou de nada, e nesse trabalho isso já é a maior certeza que a gente tem."
             ]
           },
           "replies": [
@@ -566,8 +569,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Asking about her garden was the whole thing.",
-                "pt": "Perguntar do jardim dela foi tudo."
+                "en": "Asking about her garden made the difference.",
+                "pt": "Perguntar do jardim dela fez toda a diferença."
               },
               "phrases": [
                 "asking about her garden was the whole thing",
@@ -591,14 +594,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "It is the only part of the trade that cannot be taught with a trowel, and it is the part I get thanked for.",
-                    "Thank you. I stole the question from the woman who taught me, who stole it from her mother, and I have told nobody until now.",
-                    "People think flowers are the product. The product is that somebody was paid attention to in a week when nobody could manage it."
+                    "Funny how nobody learns that part from holding a trowel, yet it's the only thing folks thank you for afterward.",
+                    "Appreciate that. Truth is I lifted that trick from my old teacher, and she lifted it from her mother.",
+                    "Folks buy stems and ribbon, sure. Mostly they're just relieved someone listened while their week fell apart."
                   ],
                   "pt": [
-                    "É a única parte do ofício que não se ensina com uma pá, e é a parte pela qual me agradecem.",
-                    "Obrigada. Roubei a pergunta da mulher que me ensinou, que roubou da mãe dela, e eu não tinha contado a ninguém até agora.",
-                    "As pessoas acham que a flor é o produto. O produto é que alguém recebeu atenção numa semana em que ninguém conseguia dar."
+                    "Engraçado que isso não se aprende mexendo na terra, mas é a única coisa pela qual o povo agradece de verdade.",
+                    "Obrigada. Na real roubei essa pergunta da minha antiga mestra, que já tinha copiado da mãe dela.",
+                    "O pessoal vem atrás de flor e fita, claro. Mas no fundo só querem alguém que preste atenção numa semana em que tá tudo pesado."
                   ]
                 }
               }
@@ -641,19 +644,19 @@
             "precision"
           ],
           "prompt": {
-            "en": "The one that won't take.",
-            "pt": "A que não pega."
+            "en": "Stubborn bit of stock.",
+            "pt": "A muda teimosa."
           },
           "lines": {
             "en": [
-              "I have been trying to grow %2$s for four years and I have got as far as leaves twice.",
-              "%2$s. Everybody who knows anything tells me it will not do here. I have decided to keep failing at it for a while longer.",
-              "Four years of %2$s. It is not a business decision. It is the only thing in the garden that is entirely mine."
+              "Four years trying to coax %2$s out of this dirt, and all I've got to show for it is two rounds of stubby leaves.",
+              "Every old gardener in town swears %2$s won't survive this valley. Might be true, still gonna keep killing seeds till I'm sure.",
+              "Wasting a strip of good dirt on %2$s makes zero coin. Don't care, it's the one patch I don't grow for customers."
             ],
             "pt": [
-              "Faz quatro anos que eu tento cultivar %2$s e cheguei até as folhas duas vezes.",
-              "%2$s. Todo mundo que entende do assunto me diz que não vinga aqui. Decidi continuar fracassando nisso mais um tempo.",
-              "Quatro anos de %2$s. Não é decisão de negócio. É a única coisa no jardim que é inteiramente minha."
+              "Faz quatro anos que tento fazer %2$s vingar aqui, e só consegui ver folha duas vezes.",
+              "Todo mundo que entende de horta jura que %2$s não vinga por aqui. Pode até ser verdade, mas vou continuar teimando mais um pouco.",
+              "Insistir em %2$s não dá lucro nenhum. Mas é o único pedaço do quintal que não planto pra agradar freguês."
             ]
           },
           "replies": [
@@ -666,8 +669,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Why keep at it?",
-                "pt": "Por que insistir?"
+                "en": "Why keep fighting with it?",
+                "pt": "Pra que continuar tentando?"
               },
               "phrases": [
                 "why keep at it",
@@ -691,14 +694,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Because I have learned something new about soil every year I have failed, and none of that would have happened growing what works.",
-                    "%2$s grew in my grandmother's yard, forty miles north, in ground I have never seen. I would like to know what she knew.",
-                    "Everything else in the garden is for somebody. This is the only bed where I am allowed to be simply interested."
+                    "Every dead root teaches me something weird about the dirt under my boots. Easy crops never teach you a thing.",
+                    "Used to see %2$s thriving in my grandmother's yard forty miles north, though I never saw her dirt. Kinda want to crack whatever trick she had.",
+                    "Every other row out there belongs to somebody's wedding or porch. That corner's just for me to tinker with."
                   ],
                   "pt": [
-                    "Porque aprendi algo novo sobre solo em cada ano em que fracassei, e nada disso teria acontecido cultivando o que dá certo.",
-                    "%2$s crescia no quintal da minha avó, a sessenta quilômetros ao norte, num terreno que eu nunca vi. Eu gostaria de saber o que ela sabia.",
-                    "Todo o resto do jardim é para alguém. Este é o único canteiro em que eu tenho permissão de estar simplesmente interessada."
+                    "Cada muda que morre me ensina um segredo novo dessa terra. Planta fácil não ensina nada pra gente.",
+                    "Minha avó tinha %2$s no quintal, lá pra cima do vale, num chão que eu nunca pisei. Quero descobrir o que ela sabia fazer.",
+                    "Todo o resto lá fora já tem dono, casamento ou varanda. Esse cantinho é só meu pra mexer por curiosidade."
                   ]
                 }
               }
@@ -712,8 +715,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Give it another four years.",
-                "pt": "Dê mais quatro anos."
+                "en": "Keep at it four more years.",
+                "pt": "Tenta por mais quatro anos."
               },
               "phrases": [
                 "give it another four years",
@@ -741,14 +744,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Four more, then. I will try shade this time, which everybody tells me is wrong, and everybody has been telling me that for four years.",
-                    "Thank you. People keep suggesting I use the ground for something that sells, and they are right, and I am going to ignore them.",
-                    "That is permission I did not know I was waiting for. It is one bed out of eleven and I have felt guilty about it every spring."
+                    "Deal. Moving it into the shade this spring, even though the neighbors swear I'm crazy. They've been swearing that for four years anyway.",
+                    "Ha, thanks. Folks keep lecturing me to plant something that sells, and they're dead right, which is why I'm ignoring them.",
+                    "Needed to hear that, honestly. It's one skinny bed out of eleven, yet I still feel crooked wasting it every spring."
                   ],
                   "pt": [
-                    "Mais quatro, então. Vou tentar sombra desta vez, coisa que todo mundo diz que é errado, e todo mundo vem dizendo isso há quatro anos.",
-                    "Obrigada. Vivem sugerindo que eu use o terreno para algo que venda, e têm razão, e eu vou ignorar.",
-                    "É uma permissão que eu não sabia que estava esperando. É um canteiro em onze e eu me sinto culpada por ele toda primavera."
+                    "Fechado. Vou jogar na sombra desta vez, mesmo com todo mundo dizendo que é loucura. Já falam isso há quatro anos mesmo.",
+                    "Obrigada. Vivem me dizendo pra plantar algo que dê dinheiro, e têm toda razão, por isso mesmo que vou ignorar.",
+                    "Estava precisando ouvir isso. É um canteiro só no meio de onze, e mesmo assim eu ficava com peso na consciência toda primavera."
                   ]
                 }
               }
@@ -768,19 +771,19 @@
             "plant"
           ],
           "prompt": {
-            "en": "That plant.",
-            "pt": "Aquela planta."
+            "en": "Remember that stubborn stock?",
+            "pt": "Lembra da muda teimosa?"
           },
           "lines": {
             "en": [
-              "%2$s flowered. Five years, and it was shade all along, and it flowered in the corner I had almost given up on.",
-              "It took. I did not tell anybody for four days because I wanted to be sure it was not a trick of the light.",
-              "%2$s is up. Three of them. I have written down exactly what I did, in case it never happens again, which it may not."
+              "Look out back, %2$s finally bloomed. Five years wasted in full sun when all it wanted was that damp corner by the fence.",
+              "It actually took. Kept my mouth shut for four days straight just to make sure my eyes weren't playing tricks on me.",
+              "Got %2$s to send up three healthy blooms. Scribbled every step on a scrap of sackcloth so I don't forget what worked."
             ],
             "pt": [
-              "%2$s floresceu. Cinco anos, e era sombra o tempo todo, e floresceu no canto que eu quase tinha abandonado.",
-              "Pegou. Não contei a ninguém por quatro dias porque queria ter certeza de que não era truque da luz.",
-              "%2$s está de pé. Três delas. Anotei exatamente o que fiz, caso nunca mais aconteça, o que pode ser o caso."
+              "Olha lá atrás, %2$s finalmente abriu flor. Cinco anos torrando no sol à toa quando tudo o que queria era aquele canto na sombra.",
+              "Pegou mesmo. Fiquei quatro dias de bico calado só pra ter certeza de que não era coisa da minha cabeça.",
+              "Consegui fazer %2$s dar três flores bonitas. Anotei tudo num pedaço de saco pra não correr o risco de esquecer o que deu certo."
             ]
           },
           "replies": [
@@ -793,8 +796,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Five years is worth celebrating.",
-                "pt": "Cinco anos merecem comemoração."
+                "en": "After five years, you earned a drink.",
+                "pt": "Depois de cinco anos, merece comemorar."
               },
               "phrases": [
                 "five years is worth celebrating",
@@ -802,7 +805,8 @@
               ],
               "requires_any": [
                 "celebrating",
-                "deserves"
+                "deserves",
+                "earned"
               ],
               "disposition": {
                 "warmth": 4,
@@ -817,14 +821,14 @@
                 "shape": "celebrate",
                 "lines": {
                   "en": [
-                    "I sat down next to it for an hour, which is exactly what I do at the quarry and is apparently what I do when I am happy.",
-                    "Thank you. Nobody in this village will understand why it matters and I have decided I do not need them to.",
-                    "I am going to send one north, to the yard it came from, which will take a month and will probably die on the way. I am sending it anyway."
+                    "Sat right in the mud beside it for an hour with cold tea. Guess that's how I celebrate now.",
+                    "Thanks. Half the village would laugh if I bragged about one weed blooming, and for once I don't care.",
+                    "Going to wrap one up and send it north to my grandmother's old place. Probably wilts before the cart gets halfway, sending it anyway."
                   ],
                   "pt": [
-                    "Sentei ao lado por uma hora, que é exatamente o que eu faço na pedreira e, aparentemente, o que eu faço quando estou feliz.",
-                    "Obrigada. Ninguém nesta vila vai entender por que importa e eu decidi que não preciso que entendam.",
-                    "Vou mandar uma para o norte, para o quintal de onde veio, o que vai levar um mês e provavelmente morrer no caminho. Vou mandar mesmo assim."
+                    "Sentei ali no barro mesmo por uma hora, tomando chá frio. Acho que é assim que eu comemoro agora.",
+                    "Obrigada. Metade da vila ia rir se eu me gabasse de uma florzinha abrindo, e pela primeira vez não tô nem aí.",
+                    "Vou embrulhar uma muda e mandar pro norte, pro antigo quintal da minha avó. Capaz de murchar no meio da viagem, mas vou mandar mesmo assim."
                   ]
                 }
               }
@@ -836,17 +840,18 @@
   ],
   "followup": {
     "prompt": {
-      "en": "And?",
-      "pt": "E então?"
+      "en": "What else?",
+      "pt": "Que mais?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of a bloom that fails?",
-        "pt": "Qual é a parte mais difícil de uma flor que não vinga?"
+        "en": "What's worst when a crop fails?",
+        "pt": "O que pesa mais quando a flor morre?"
       },
       "requires_any": [
         "hardest",
-        "bloom"
+        "bloom",
+        "whats"
       ],
       "phrases": [
         "what is the hardest part of a bloom that fails",
@@ -854,8 +859,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the beds.",
-      "pt": "Vou deixar você com os canteiros."
+      "en": "I'll let you get back to weeding.",
+      "pt": "Vou deixar você capinar em paz."
     }
   }
 }

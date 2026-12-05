@@ -10,31 +10,31 @@
   "return_question": "conversations.cat.personal",
   "leave_lines": {
     "en": [
-      "That is the shape of it.",
-      "There is more, and it keeps.",
-      "Right. Enough about me."
+      "Anyway, that's how things stand.",
+      "Got plenty more stories, maybe another time.",
+      "Alright, enough talk about me."
     ],
     "pt": [
-      "É esse o formato.",
-      "Tem mais, e não estraga.",
-      "Certo. Chega de falar de mim."
+      "Enfim, é assim que as coisas estão.",
+      "Ainda tenho muita história, fica pra outra hora.",
+      "Bom, já falei demais de mim."
     ]
   },
   "ages": [
     "adult"
   ],
   "leave_label": {
-    "en": "Thank you for telling me.",
-    "pt": "Obrigado por contar."
+    "en": "Thanks for sharing that.",
+    "pt": "Valeu por contar isso."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about that?",
-      "pt": "Mais alguma coisa sobre isso?"
+      "en": "More on your mind?",
+      "pt": "Quer falar mais disso?"
     },
     "leave": {
-      "en": "We'll leave the rest for another day.",
-      "pt": "Deixamos o resto para outro dia."
+      "en": "Let's save the rest for later.",
+      "pt": "A gente deixa o resto pra depois."
     }
   },
   "scenes": [
@@ -65,19 +65,19 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Where you're at.",
-        "pt": "Onde você está."
+        "en": "How things are going",
+        "pt": "Como anda a vida"
       },
       "lines": {
         "en": [
-          "I think a steady life can be a good life. It doesn't have to make an exciting story.",
-          "I'd choose a life I enjoy living over one that sounds impressive when I describe it.",
-          "A life can be worthwhile without being eventful every day."
+          "Nothing dramatic happens around here, and honestly, I prefer it that way.",
+          "Give me a roof that doesn't leak and decent supper over some grand adventure any day.",
+          "Quiet days suit me fine. You don't need excitement for a year to count."
         ],
         "pt": [
-          "Acho que uma vida tranquila pode ser uma vida boa. Não precisa render uma história emocionante.",
-          "Eu escolheria uma vida agradável de viver, mesmo que parecesse menos impressionante ao contar.",
-          "Uma vida pode valer a pena sem ter acontecimentos todos os dias."
+          "Não acontece nada de dramático por aqui, e sinceramente, eu prefiro assim.",
+          "Prefiro um teto que não goteje e um jantar decente a qualquer grande aventura.",
+          "Dias calmos me servem bem. Não precisa de agito pro ano valer a pena."
         ]
       },
       "replies": [
@@ -90,15 +90,16 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What makes steady worthwhile?",
-            "pt": "O que faz a tranquilidade valer a pena?"
+            "en": "What keeps quiet days from feeling dull?",
+            "pt": "O que impede os dias calmos de enjoarem?"
           },
           "phrases": [
             "what makes steady worthwhile"
           ],
           "requires_any": [
             "makes",
-            "worthwhile"
+            "worthwhile",
+            "feeling"
           ],
           "disposition": {
             "familiarity": 3,
@@ -113,14 +114,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "Having room for ordinary pleasures. A good meal doesn't need a dramatic introduction.",
-                "Knowing what matters to you, I suppose. Then a quiet day can still contain plenty.",
-                "Having enough peace to enjoy what matters, I think."
+                "Little things, mostly. Warm bread out of the oven beats a tall tale.",
+                "Knowing where your time goes. When nothing's chasing you, you actually notice the good hours.",
+                "Having enough breathing room to enjoy dinner without worrying about tomorrow."
               ],
               "pt": [
-                "Ter espaço para os prazeres comuns. Uma boa refeição não precisa de uma introdução dramática.",
-                "Saber o que importa para você, eu acho. Assim, até um dia quieto pode ter muita coisa.",
-                "Ter paz suficiente para aproveitar o que importa, eu acho."
+                "Coisas pequenas, no geral. Pão quentinho saindo do forno ganha de qualquer história inventada.",
+                "Saber pra onde vai o seu tempo. Quando ninguém tá te apressando, você repara nas horas boas.",
+                "Ter folga suficiente pra aproveitar a janta sem ficar quebrando a cabeça com o amanhã."
               ]
             },
             "epistemic": "inferred"
@@ -135,8 +136,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Steady sounds like an achievement.",
-            "pt": "Estável parece uma conquista."
+            "en": "Holding things steady takes real work.",
+            "pt": "Manter tudo em ordem dá trabalho."
           },
           "phrases": [
             "steady sounds like an achievement",
@@ -144,7 +145,8 @@
           ],
           "requires_any": [
             "steadiness",
-            "achievement"
+            "achievement",
+            "holding"
           ],
           "disposition": {
             "warmth": 3
@@ -156,14 +158,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "It can be. Keeping ordinary things going takes effort too.",
-                "Yes. I'd like us to give it a little more credit.",
-                "It deserves some credit. Ordinary things don't look after themselves."
+                "Sure does. Fences mend themselves about as often as roofs do.",
+                "Glad someone notices. Folks only clap for big gestures, never the daily upkeep.",
+                "You got that right. Nothing stays standing if you stop paying attention."
               ],
               "pt": [
-                "Pode ser. Manter as coisas comuns funcionando também dá trabalho.",
-                "Sim. Acho que a gente podia dar um pouco mais de valor a isso.",
-                "Merece algum valor. As coisas comuns não se cuidam sozinhas."
+                "Dá mesmo. Cerca não se conserta sozinha, nem telhado.",
+                "Bom ver que alguém repara. O pessoal só bate palma pra coisa grande, nunca pro cuidado de todo dia.",
+                "Falou tudo. Nada fica de pé se a gente relaxar."
               ]
             },
             "epistemic": "inferred",
@@ -202,19 +204,19 @@
       "cooldown_days": 5,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "How you came here.",
-        "pt": "Como você veio parar aqui."
+        "en": "Ending up in town",
+        "pt": "Como veio parar aqui"
       },
       "lines": {
         "en": [
-          "Where someone came from is only part of their life. What they want now matters too.",
-          "I like hearing how people make a place their own. It doesn't always begin with a grand arrival.",
-          "How people find a place to belong interests me more than a dramatic arrival."
+          "Where you started out only matters so much. What you're building now counts for more.",
+          "Folks end up here for all kinds of reasons. Usually it's less dramatic than a ballad and more about finding good soil.",
+          "I'd rather hear why someone stayed than how far they walked to get here."
         ],
         "pt": [
-          "De onde alguém veio é só uma parte da vida. O que a pessoa quer agora também importa.",
-          "Gosto de saber como as pessoas encontram seu lugar. Nem sempre começa com uma grande chegada.",
-          "Como as pessoas encontram seu lugar me interessa mais que uma chegada dramática."
+          "De onde você saiu só importa até certo ponto. O que tá construindo agora pesa mais.",
+          "Cada um vem parar aqui por um motivo. Quase nunca é épico, geralmente é só achar terra boa.",
+          "Prefiro ouvir por que alguém ficou do que quantos quilômetros andou até chegar."
         ]
       },
       "replies": [
@@ -227,8 +229,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What makes a place feel like yours?",
-            "pt": "O que faz um lugar parecer seu?"
+            "en": "When does a village start feeling like home?",
+            "pt": "Quando um vilarejo começa a parecer casa?"
           },
           "phrases": [
             "what makes a place feel like yours"
@@ -252,14 +254,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "Familiarity, perhaps. Knowing where things are and having someone to talk to.",
-                "Being able to take part without feeling you must earn permission every morning.",
-                "Taking part in the place instead of always feeling outside it."
+                "Once you know whose dog barks at nothing and who bakes too early in the morning.",
+                "The day you stop feeling like you have to prove you belong on the road here.",
+                "Takes a few winters. At first you're always watching from the porch, then one day you're fixing the gate."
               ],
               "pt": [
-                "Talvez o costume. Saber onde as coisas ficam e ter com quem conversar.",
-                "Poder participar sem sentir que precisa conquistar uma autorização a cada manhã.",
-                "Participar do lugar em vez de sempre sentir que está de fora."
+                "Quando você já sabe qual cachorro late à toa e quem assa pão cedo demais.",
+                "No dia em que você para de sentir que precisa provar que merece morar aqui.",
+                "Leva uns invernos. No começo você só olha da varanda, até o dia que tá consertando o portão."
               ]
             },
             "epistemic": "inferred"
@@ -274,8 +276,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Everyone deserves a place to belong.",
-            "pt": "Todo mundo merece um lugar para pertencer."
+            "en": "Glad you found your spot here.",
+            "pt": "Que bom que achou seu canto aqui."
           },
           "phrases": [
             "everyone deserves a place to belong"
@@ -283,7 +285,8 @@
           "requires_any": [
             "everyone",
             "deserves",
-            "belong"
+            "belong",
+            "found"
           ],
           "disposition": {
             "warmth": 4,
@@ -303,14 +306,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "I'd like to think so. Making room is something people can actually do about it.",
-                "Yes. Though belonging should leave you room to disagree as well.",
-                "Yes. And there should be more than one way to fit in."
+                "Appreciate that. Making room for newcomers isn't hard, folks just forget to do it.",
+                "Thanks. Though a real home still lets you argue with the neighbors now and then.",
+                "Me too. Good to know there's more than one way to fit into a place."
               ],
               "pt": [
-                "Quero acreditar nisso. Dar espaço é algo que as pessoas podem fazer de verdade.",
-                "Sim. Mas pertencer também deve deixar espaço para discordar.",
-                "Sim. E deveria haver mais de um jeito de fazer parte."
+                "Agradeço. Dar espaço pra quem chega nem custa caro, o povo só esquece.",
+                "Valeu. Mas casa de verdade também deixa a gente discordar dos vizinhos de vez em quando.",
+                "Eu também. Bom saber que tem mais de um jeito de se encaixar num lugar."
               ]
             },
             "epistemic": "inferred",
@@ -347,17 +350,17 @@
       "max_mentions_per_7_days": 2,
       "vars_used": [],
       "prompt": {
-        "en": "A long life.",
-        "pt": "Uma vida longa."
+        "en": "Looking back on years",
+        "pt": "Olhando pros anos"
       },
       "lines": {
         "en": [
-          "I've lived a long life here. Most of it was ordinary, and I'd do all of it again.",
-          "At my age you stop keeping score. You just keep the people."
+          "Spent a lot of years on these roads. Nothing fancy about them, and I wouldn't trade them.",
+          "At my age you quit tallying up wins and losses. You just hold onto the faces you love."
         ],
         "pt": [
-          "Vivi uma vida longa aqui. Quase tudo foi comum, e eu faria tudo de novo.",
-          "Na minha idade a gente para de contar pontos. Só guarda as pessoas."
+          "Passei muitos anos nessas estradas. Nada de luxo, e eu não trocaria por nada.",
+          "Na minha idade a gente para de contar perdas e ganhos. Só guarda os rostos de quem ama."
         ]
       },
       "replies": [
@@ -370,8 +373,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What was the best part?",
-            "pt": "Qual foi a melhor parte?"
+            "en": "Which years stand out the most?",
+            "pt": "Quais anos marcaram mais você?"
           },
           "phrases": [
             "what was the best part"
@@ -381,7 +384,8 @@
           ],
           "requires_any": [
             "best",
-            "melhor"
+            "melhor",
+            "which"
           ],
           "disposition": {
             "familiarity": 2
@@ -393,12 +397,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "The quiet years in the middle. Nobody writes songs about them, but they were the best.",
-                "The people. It's always the people."
+                "The slow stretch right in the middle. Nobody writes ballads about hauling firewood, yet those were the best days.",
+                "Easy answer. Always comes down to the folks sitting around your table."
               ],
               "pt": [
-                "Os anos tranquilos do meio. Ninguém faz canção sobre eles, mas foram os melhores.",
-                "As pessoas. Sempre as pessoas."
+                "Aquela fase calma bem no meio. Ninguém faz moda de viola sobre carregar lenha, mas foram os melhores dias.",
+                "Resposta fácil. Sempre se resume a quem sentava na sua mesa."
               ]
             },
             "epistemic": "inferred",
@@ -415,8 +419,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "It sounds like a life well lived.",
-            "pt": "Parece uma vida bem vivida."
+            "en": "Sounds like you made it count.",
+            "pt": "Parece que você aproveitou bem."
           },
           "phrases": [
             "it sounds like a life well lived"
@@ -426,7 +430,8 @@
           ],
           "requires_any": [
             "lived",
-            "vivida"
+            "vivida",
+            "sounds"
           ],
           "disposition": {
             "warmth": 2,
@@ -439,12 +444,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I think it was. Thank you for saying so.",
-                "Well lived, and not finished yet."
+                "That's kind of you to say. I certainly didn't waste my boots.",
+                "Made it count so far, and I'm not done yet."
               ],
               "pt": [
-                "Acho que foi. Agradeço por dizer isso.",
-                "Bem vivida, e ainda não acabou."
+                "Gentileza sua dizer isso. Pelo menos não gastei minhas botas à toa.",
+                "Aproveitei até aqui, e ainda não acabei."
               ]
             },
             "epistemic": "inferred",

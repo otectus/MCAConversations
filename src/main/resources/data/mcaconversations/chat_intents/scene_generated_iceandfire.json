@@ -15,6 +15,9 @@
         "hours": 1.8,
         "loss": 1.8,
         "losing": 1.8,
+        "six": 0.8,
+        "day": 0.8,
+        "hurts": 0.8,
         "nine": 0.8,
         "three": 0.8,
         "real": 0.8,
@@ -27,10 +30,10 @@
         "losing"
       ],
       "phrases": [
-        "nine hours to three is a real loss",
+        "losing six hours a day hurts",
         "nine hours to three is a real loss",
         "losing those hours is hard",
-        "de nove horas para tres e uma perda real"
+        "perder seis horas por dia pesa"
       ],
       "category": "topics"
     },
@@ -41,18 +44,19 @@
       "keywords": {
         "plan": 1.8,
         "planning": 1.8,
-        "whats": 0.8,
+        "handling": 1.8,
         "around": 0.8
       },
       "requiresAny": [
         "plan",
-        "planning"
+        "planning",
+        "handling"
       ],
       "phrases": [
-        "whats your plan for it",
+        "how are you handling it",
         "what is your plan for that",
         "how are you planning around it",
-        "qual e o seu plano"
+        "e como voce pretende lidar"
       ],
       "category": "topics"
     },
@@ -63,21 +67,23 @@
       "keywords": {
         "apprentice": 1.8,
         "teaching": 1.8,
-        "take": 0.8,
-        "now": 0.8,
+        "training": 1.8,
         "start": 0.8,
         "somebody": 0.8,
+        "now": 0.8,
+        "take": 0.8,
         "year": 0.8
       },
       "requiresAny": [
         "apprentice",
-        "teaching"
+        "teaching",
+        "training"
       ],
       "phrases": [
-        "take an apprentice now",
+        "start training somebody now",
         "take an apprentice now",
         "start teaching somebody this year",
-        "pegue uma aprendiz agora"
+        "pegue alguem pra ensinar agora"
       ],
       "category": "topics"
     },
@@ -89,21 +95,24 @@
         "note": 1.8,
         "clever": 1.8,
         "wise": 1.8,
+        "starting": 1.8,
+        "smart": 0.8,
+        "notes": 0.8,
         "teaching": 0.8,
         "first": 0.8,
-        "starting": 0.8,
         "marginal": 0.8
       },
       "requiresAny": [
         "note",
         "clever",
-        "wise"
+        "wise",
+        "starting"
       ],
       "phrases": [
-        "teaching the note first was clever",
+        "smart starting with the notes",
         "teaching the note first was clever",
         "starting with the marginal note was wise",
-        "ensinar a nota primeiro foi esperto"
+        "foi esperto comecar pelas notas"
       ],
       "category": "topics"
     },
@@ -116,14 +125,14 @@
         "copying": 1.8,
         "whats": 0.8,
         "part": 0.8,
-        "page": 0.8
+        "work": 0.8
       },
       "requiresAny": [
         "hardest",
         "copying"
       ],
       "phrases": [
-        "whats the hardest part of copying a page",
+        "whats the hardest part of the work",
         "what is the hardest part of copying a page",
         "hardest thing about copying"
       ],
@@ -136,17 +145,19 @@
       "keywords": {
         "options": 1.8,
         "copyist": 1.8,
+        "actually": 1.8,
         "here": 0.8
       },
       "requiresAny": [
         "options",
-        "copyist"
+        "copyist",
+        "actually"
       ],
       "phrases": [
-        "what are your options",
+        "so what can you actually do",
         "what are your options here",
         "what can a copyist do about that",
-        "quais sao suas opcoes"
+        "e o que da pra fazer"
       ],
       "category": "topics"
     },
@@ -158,21 +169,24 @@
         "stands": 1.8,
         "mark": 1.8,
         "doubt": 1.8,
+        "verbatim": 1.8,
         "copy": 0.8,
+        "add": 0.8,
+        "note": 0.8,
         "leave": 0.8,
-        "text": 0.8,
-        "note": 0.8
+        "text": 0.8
       },
       "requiresAny": [
         "stands",
         "mark",
-        "doubt"
+        "doubt",
+        "verbatim"
       ],
       "phrases": [
-        "copy it as it stands and mark it",
+        "copy it verbatim and add a note",
         "copy it as it stands and mark it",
         "leave the text and note the doubt",
-        "copie como esta e marque"
+        "copie igual e anote na margem"
       ],
       "category": "topics"
     },
@@ -182,7 +196,8 @@
       "context": "conversations.scene.work.scribe.inherited_error.blocked.respond",
       "keywords": {
         "paper": 1.8,
-        "ill": 0.8,
+        "get": 0.8,
+        "spare": 0.8,
         "bring": 0.8,
         "archive": 0.8,
         "let": 0.8,
@@ -193,10 +208,10 @@
         "paper"
       ],
       "phrases": [
-        "ill bring you paper for the archive",
+        "i can get you spare paper",
         "i can bring you paper for the archive",
         "let me fetch paper for the binding",
-        "vou trazer papel para o arquivo"
+        "posso trazer papel avulso pra voce"
       ],
       "category": "topics"
     },
@@ -207,17 +222,19 @@
       "keywords": {
         "argue": 1.8,
         "objection": 1.8,
+        "argument": 1.8,
         "their": 0.8
       },
       "requiresAny": [
         "argue",
-        "objection"
+        "objection",
+        "argument"
       ],
       "phrases": [
-        "what did they argue",
+        "what was the argument about",
         "what did they argue with you about",
         "what was their objection",
-        "o que argumentaram"
+        "discutiram por causa de que"
       ],
       "category": "topics"
     },
@@ -228,20 +245,23 @@
       "keywords": {
         "doubt": 1.8,
         "view": 1.8,
+        "doubts": 1.8,
         "where": 0.8,
+        "put": 0.8,
         "does": 0.8,
         "happens": 0.8,
         "own": 0.8
       },
       "requiresAny": [
         "doubt",
-        "view"
+        "view",
+        "doubts"
       ],
       "phrases": [
-        "where does your doubt go",
+        "where do you put your doubts",
         "where does your doubt go",
         "what happens to your own view of it",
-        "para onde vai a sua duvida"
+        "e onde vai a sua duvida"
       ],
       "category": "topics"
     },
@@ -252,21 +272,23 @@
       "keywords": {
         "faithfully": 1.8,
         "faithful": 1.8,
+        "keep": 1.8,
         "copy": 0.8,
+        "word": 0.8,
         "anyway": 0.8,
-        "keep": 0.8,
         "his": 0.8,
         "words": 0.8
       },
       "requiresAny": [
         "faithfully",
-        "faithful"
+        "faithful",
+        "keep"
       ],
       "phrases": [
-        "copy it faithfully anyway",
+        "keep the copy word for word",
         "copy it faithfully anyway",
         "keep the copy faithful to his words",
-        "copie fielmente mesmo assim"
+        "copie palavra por palavra mesmo"
       ],
       "category": "topics"
     },
@@ -278,6 +300,10 @@
         "disagreement": 1.8,
         "disagreeing": 1.8,
         "fair": 1.8,
+        "pushback": 0.8,
+        "doesnt": 0.8,
+        "happen": 0.8,
+        "often": 0.8,
         "rare": 0.8,
         "thing": 0.8,
         "fairly": 0.8
@@ -288,10 +314,10 @@
         "fair"
       ],
       "phrases": [
-        "a fair disagreement is a rare thing",
+        "fair pushback doesnt happen often",
         "a fair disagreement is a rare thing",
         "disagreeing fairly is rare",
-        "uma discordancia justa e coisa rara"
+        "discordar com justica e raro"
       ],
       "category": "topics"
     }

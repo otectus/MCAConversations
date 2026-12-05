@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:known_situation_village",
+  "enabled": true,
+  "comment": "Sample 11: a village matter you already know about is drawn as a concern, not as news.",
+  "provider": "mcaconversations:known_situation",
+  "opportunity": "village",
+  "category": "mcaconversations:concern",
+  "priority": 35,
+  "preview_disclosure": "category",
+  "audience": "eligible_player",
+  "requirements": {
+    "available_route": true
+  },
+  "novelty": "source_semantic_revision",
+  "consume_on": "matching_line_delivered",
+  "urgency": 1
+}

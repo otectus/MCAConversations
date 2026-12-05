@@ -226,6 +226,10 @@ public final class History {
             }
             SharedThreadRecord opened = template.open(episodeId, today);
             boolean stored = data.change(villagerId, history -> history.pair(playerId).putThread(opened));
+            if (stored) {
+                // 1.8.3: a thread opened from now on is tracked for attention, so its readiness is new.
+                dev.otectus.mcaconversations.attention.AttentionService.threadOpened(villager, player, opened.key());
+            }
             return stored ? Optional.of(opened) : Optional.empty();
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("thread open failed for '{}'; ignoring", templateId, t);
@@ -260,6 +264,14 @@ public final class History {
                 return Optional.of(current);
             }
             data.mutate(villagerId, history -> history.pair(playerId).putThread(updated), true);
+            if (current.status() == ThreadStatus.RUPTURED && updated.status() != ThreadStatus.RUPTURED
+                    && villager.level() instanceof net.minecraft.server.level.ServerLevel level) {
+                // A repaired rupture, after it is stored: one Townstead Chronicle moment per repair.
+                dev.otectus.mcaconversations.compat.TownsteadChronicles.publish(level, villager, player,
+                        dev.otectus.mcaconversations.compat.TownsteadChronicles.RECONCILED,
+                        "reconciled:" + villagerId + ":" + playerId + ":" + templateId + ":" + level.getDayTime() / 24000L,
+                        1.0f, java.util.Map.of("topic", templateId));
+            }
             return Optional.of(updated);
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("thread update failed for '{}'; ignoring", templateId, t);
@@ -308,6 +320,37 @@ public final class History {
         }
     }
 
+    /**
+     * Records a realm commitment MCA: Kingdoms returned (1.8.4): {@code kind} is {@code petition} or {@code job}, the
+     * target is its id, and the promise is the court's for a petition and the player's for a job. Judged only by
+     * Kingdoms' answer ({@link CommitmentResolver#KINGDOMS_COMMITMENT}); a repeated reference is one promise.
+     */
+    public static Optional<CommitmentRecord> promiseRealm(Entity villager, ServerPlayer player, String kind, UUID reference,
+                                                         long today, long dueAfterDays) {
+        if (!enabled() || villager == null || player == null || kind == null || reference == null
+                || !CommitmentResolver.KINGDOMS_COMMITMENT.isAvailable() || !kind.matches("[a-z_]+")) {
+            return Optional.empty();
+        }
+        MinecraftServer server = villager.getServer();
+        if (server == null) return Optional.empty();
+        String id = "kingdoms." + kind + "." + reference.toString().replace('-', '_');
+        CommitmentRecord.Party party = kind.equals("job") ? CommitmentRecord.Party.PLAYER : CommitmentRecord.Party.VILLAGER;
+        try {
+            ConversationHistorySavedData data = ConversationHistorySavedData.get(server);
+            Optional<CommitmentRecord> existing = data.peek(villager.getUUID())
+                    .flatMap(history -> history.peekPair(player.getUUID()))
+                    .flatMap(pairHistory -> pairHistory.commitment(id));
+            if (existing.isPresent()) return existing;
+            CommitmentRecord made = CommitmentRecord.made(id, CommitmentResolver.KINGDOMS_COMMITMENT, NarrativeValue.uuid(reference),
+                    party, today, java.util.OptionalLong.of(today + Math.max(1, dueAfterDays)), Optional.empty());
+            boolean stored = data.change(villager.getUUID(), history -> history.pair(player.getUUID()).putCommitment(made));
+            return stored ? Optional.of(made) : Optional.empty();
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("realm commitment {} could not be recorded; ignoring", id, t);
+            return Optional.empty();
+        }
+    }
+
     /** Settles a promise. A neutral-resolver promise settles as {@code NOTED} whatever is asked. */
     public static Optional<CommitmentRecord> settle(Entity villager, ServerPlayer player,
                                                     String templateId, CommitmentRecord.State outcome,
@@ -332,6 +375,14 @@ public final class History {
             }
             CommitmentRecord settled = current.resolved(outcome, today);
             data.mutate(villagerId, history -> history.pair(playerId).putCommitment(settled), true);
+            if (settled.state() == CommitmentRecord.State.KEPT
+                    && villager.level() instanceof net.minecraft.server.level.ServerLevel level) {
+                // A kept promise, after it is stored: one Townstead Chronicle moment per promise made.
+                dev.otectus.mcaconversations.compat.TownsteadChronicles.publish(level, villager, player,
+                        dev.otectus.mcaconversations.compat.TownsteadChronicles.PROMISE_KEPT,
+                        "promise_kept:" + villagerId + ":" + playerId + ":" + templateId + ":" + current.createdDay(),
+                        1.0f, java.util.Map.of("promise", templateId));
+            }
             return Optional.of(settled);
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("commitment settle failed for '{}'; ignoring", templateId, t);

@@ -135,4 +135,22 @@ class CommitmentObserverTest {
         assertNull(CommitmentObserver.outcomeOnQuest(quest.resolved(CommitmentRecord.State.KEPT, 5),
                 "quests:delivery", false, 6));
     }
+
+    @Test
+    void emeraldCommitmentsRecogniseCoinEconomyEquivalents() {
+        net.minecraft.resources.ResourceLocation emerald = new net.minecraft.resources.ResourceLocation("minecraft", "emerald");
+        net.minecraft.resources.ResourceLocation goldCoin = new net.minecraft.resources.ResourceLocation("numismaticoverhaul", "gold_coin");
+        net.minecraft.resources.ResourceLocation torch = new net.minecraft.resources.ResourceLocation("minecraft", "torch");
+
+        org.junit.jupiter.api.Assertions.assertTrue(CommitmentObserver.isCoinCommitment(emerald));
+        org.junit.jupiter.api.Assertions.assertFalse(CommitmentObserver.isCoinCommitment(torch));
+        org.junit.jupiter.api.Assertions.assertTrue(CommitmentObserver.isCoinEquivalent(emerald, goldCoin));
+        org.junit.jupiter.api.Assertions.assertFalse(CommitmentObserver.isCoinEquivalent(emerald, torch));
+        org.junit.jupiter.api.Assertions.assertTrue(CommitmentObserver.coinTagIds()
+                .contains(new net.minecraft.resources.ResourceLocation("runecraft", "coins")));
+        org.junit.jupiter.api.Assertions.assertTrue(CommitmentObserver.coinTagIds()
+                .contains(new net.minecraft.resources.ResourceLocation("forge", "coins")));
+        org.junit.jupiter.api.Assertions.assertTrue(CommitmentObserver.coinTagIds()
+                .contains(new net.minecraft.resources.ResourceLocation("c", "coins")));
+    }
 }

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:reply_farewell",
+  "enabled": true,
+  "trigger": "dialogue_delivered",
+  "when": {
+    "semantic": "farewell",
+    "submission_succeeded": true,
+    "utterance_kind": "npc_line"
+  },
+  "priority": 50,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:farewell_wave",
+      "weight": 1
+    }
+  ]
+}

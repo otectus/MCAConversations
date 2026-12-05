@@ -40,10 +40,14 @@ public final class TemplateContextFactory {
         }
         for (TemplateVariable var : vars) {
             switch (var) {
+                // Names reach the player through Townstead's Persona mask: a told-only family name
+                // stays untold here exactly as it does on Townstead's own screens (identity otherwise).
                 case VILLAGER_NAME -> McaCompat.getVillagerName(villager)
-                        .ifPresent(name -> context.with(var, Component.literal(name)));
+                        .ifPresent(name -> context.with(var, Component.literal(
+                                dev.otectus.mcaconversations.compat.Townstead.nameFor(player, name))));
                 case SPOUSE_NAME -> McaCompat.getSpouseName(villager)
-                        .ifPresent(name -> context.with(var, Component.literal(name)));
+                        .ifPresent(name -> context.with(var, Component.literal(
+                                dev.otectus.mcaconversations.compat.Townstead.nameFor(player, name))));
                 case VILLAGE_NAME -> McaCompat.getHomeVillageName(villager)
                         .ifPresent(name -> context.with(var, Component.literal(name)));
                 case LAST_GIFT_ITEM -> ConversationsCapabilities.get(player)
@@ -112,7 +116,7 @@ public final class TemplateContextFactory {
                         capitalVariable(context, var, villager);
                 case CIVIC_ORGANIZATION -> CivicBridge.speakerContext(player, villager)
                         .ifPresent(contact -> context.with(var, Component.translatable(contact.nameKey())));
-                case TOWNSTEAD_ROOT, TOWNSTEAD_SPECIES, TOWNSTEAD_ANCESTRY, TOWNSTEAD_LINEAGE, TOWNSTEAD_LIFE_STAGE, TOWNSTEAD_APPARENT_AGE, TOWNSTEAD_AGE_DESCRIPTION, TOWNSTEAD_PERSONALITY, TOWNSTEAD_PROFESSION_TIER, TOWNSTEAD_PROFESSION_XP, TOWNSTEAD_NEED_STATE, TOWNSTEAD_SCHEDULE_ACTIVITY, TOWNSTEAD_SCHEDULE_TEMPLATE, TOWNSTEAD_CALENDAR_DATE, TOWNSTEAD_CALENDAR_MONTH, TOWNSTEAD_CALENDAR_WEEKDAY, TOWNSTEAD_SEASON, TOWNSTEAD_BUILDING, TOWNSTEAD_SPIRIT_READOUT, TOWNSTEAD_SPIRIT_TIER, TOWNSTEAD_PRIMARY_SPIRIT, TOWNSTEAD_SECONDARY_SPIRIT, TOWNSTEAD_HERITAGE_SUMMARY -> townsteadVariable(context, var, villager);
+                case TOWNSTEAD_ROOT, TOWNSTEAD_SPECIES, TOWNSTEAD_ANCESTRY, TOWNSTEAD_LINEAGE, TOWNSTEAD_LIFE_STAGE, TOWNSTEAD_APPARENT_AGE, TOWNSTEAD_AGE_DESCRIPTION, TOWNSTEAD_PERSONALITY, TOWNSTEAD_PROFESSION_TIER, TOWNSTEAD_PROFESSION_XP, TOWNSTEAD_NEED_STATE, TOWNSTEAD_SCHEDULE_ACTIVITY, TOWNSTEAD_SCHEDULE_TEMPLATE, TOWNSTEAD_CALENDAR_DATE, TOWNSTEAD_CALENDAR_MONTH, TOWNSTEAD_CALENDAR_WEEKDAY, TOWNSTEAD_SEASON, TOWNSTEAD_BUILDING, TOWNSTEAD_SPIRIT_READOUT, TOWNSTEAD_SPIRIT_TIER, TOWNSTEAD_PRIMARY_SPIRIT, TOWNSTEAD_SECONDARY_SPIRIT, TOWNSTEAD_HERITAGE_SUMMARY, TOWNSTEAD_WORK_PRODUCT, TOWNSTEAD_VENUE -> townsteadVariable(context, var, villager);
             }
         }
         return context;
@@ -244,9 +248,24 @@ public final class TemplateContextFactory {
                     }
                 }
                 case TOWNSTEAD_PROFESSION_TIER -> {
-                    int level = v.profession().level();
-                    if (v.profession().employed() && level >= 1 && level <= 5) {
-                        context.with(var, Component.translatable("townstead.profession.level." + level));
+                    // Townstead's own rank name for the tier, whatever the track's length: an authored
+                    // name, the shared Novice-to-Master keys through five, then "Master II" and on.
+                    // A trade with no progression track has no rank to name.
+                    var career = s.career();
+                    int level = career.known() ? career.tier() : v.profession().level();
+                    boolean ranked = career.known() ? career.progressive() && level >= 1
+                            : v.profession().employed() && level >= 1;
+                    if (ranked) {
+                        String named = career.known() ? career.levelName() : "";
+                        if (!named.isBlank()) {
+                            context.with(var, named.matches("[a-z0-9_.:-]+") && named.contains(".")
+                                    ? Component.translatableWithFallback(named, humanize(named)) : Component.literal(named));
+                        } else if (level <= 5) {
+                            context.with(var, Component.translatable("townstead.profession.level." + level));
+                        } else {
+                            context.with(var, Component.translatable("townstead.profession.level.5").copy()
+                                    .append(" " + roman(level - 4)));
+                        }
                     }
                 }
                 case TOWNSTEAD_PROFESSION_XP -> {
@@ -256,8 +275,11 @@ public final class TemplateContextFactory {
                 }
                 case TOWNSTEAD_NEED_STATE -> {
                     if (!v.isEmpty()) {
-                        context.with(var, Component.translatable(
-                                "mcaconversations.townstead.need." + v.needs().primaryNeed()));
+                        String need = v.needs().primaryNeed();
+                        if (need != null && !need.isBlank() && !"unknown".equals(need)) {
+                            context.with(var, Component.translatableWithFallback(
+                                    "mcaconversations.townstead.need." + need, humanize(need)));
+                        }
                     }
                 }
                 case TOWNSTEAD_SCHEDULE_ACTIVITY -> {
@@ -311,6 +333,27 @@ public final class TemplateContextFactory {
                 }
                 case TOWNSTEAD_PRIMARY_SPIRIT -> spiritName(context, var, s.spirit().primaryId());
                 case TOWNSTEAD_SECONDARY_SPIRIT -> spiritName(context, var, s.spirit().secondaryId());
+                case TOWNSTEAD_WORK_PRODUCT -> {
+                    // The item's own name when the output is an item, else Townstead's product name.
+                    // Never a quantity: the API reports no completed count.
+                    s.work().currentOrder().ifPresent(order -> {
+                        net.minecraft.resources.ResourceLocation id =
+                                net.minecraft.resources.ResourceLocation.tryParse(order.output());
+                        net.minecraft.world.item.Item item = id == null ? null
+                                : net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(id);
+                        if (item != null && item != net.minecraft.world.item.Items.AIR) {
+                            context.with(var, item.getDescription());
+                        } else if (!order.productName().isBlank()) {
+                            literal(context, var, order.productName());
+                        }
+                    });
+                }
+                case TOWNSTEAD_VENUE -> {
+                    var hangout = s.hangout();
+                    if (hangout.visiting() && !hangout.venuePath().isBlank()) {
+                        literal(context, var, humanize(hangout.venuePath()));
+                    }
+                }
                 case TOWNSTEAD_HERITAGE_SUMMARY -> {
                     if (!v.isEmpty()) {
                         // Only a dominant heritage is named, never a fraction (spec §11.1).
@@ -326,6 +369,21 @@ public final class TemplateContextFactory {
             dev.otectus.mcaconversations.McaConversations.LOGGER.debug(
                     "Townstead template variable {} failed; using its fallback", var, t);
         }
+    }
+
+    /** Townstead's own numeral for ranks past five ("Master II"). */
+    static String roman(int value) {
+        int[] values = {10, 9, 5, 4, 1};
+        String[] numerals = {"X", "IX", "V", "IV", "I"};
+        StringBuilder out = new StringBuilder();
+        int rest = Math.max(1, Math.min(39, value));
+        for (int i = 0; i < values.length; i++) {
+            while (rest >= values[i]) {
+                out.append(numerals[i]);
+                rest -= values[i];
+            }
+        }
+        return out.toString();
     }
 
     private static void spiritName(TemplateContext context, TemplateVariable var, String id) {

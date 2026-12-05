@@ -138,9 +138,11 @@ public final class ChatModeDispatcher {
         if (server == null) {
             return;
         }
-        // The observing path takes getMessage(): it never cancels or re-renders, so the message the
-        // villagers hear is the one the server is about to broadcast, rewrites by other mods included.
-        AcceptedChat accepted = AcceptedChat.of(player, event.getMessage().getString(),
+        // Prefer raw text so proximity-chat mods that decorate event.getMessage() with distance/channel
+        // prefixes do not mask addressing or intent keywords; fall back to the Component text when blank.
+        String raw = event.getRawText();
+        String text = (raw != null && !raw.isBlank()) ? raw : event.getMessage().getString();
+        AcceptedChat accepted = AcceptedChat.of(player, text,
                 server.overworld().getGameTime());
         try {
             hop(server, () -> handle(player, accepted.text()), "chat-mode handler failed; ignoring message");
@@ -318,6 +320,22 @@ public final class ChatModeDispatcher {
         // A dynamic hub entry is an exact offer the villager has just made, so it is matched ahead
         // of the general corpus: a phrase the player was shown a moment ago should not have to win a
         // scoring contest against every topic in the pack (spec §14.2).
+        // 1.8.3: a villager whose attention signal this player can see is asked "what's on your mind?" —
+        // the answer is the conversation that signal advertises, re-validated, never a reroll into
+        // something unrelated. A signal that went stale since it was shown falls through to the hub.
+        if (offered.isEmpty() && dev.otectus.mcaconversations.hub.HubLabels.asksForAttention(address.message())) {
+            dev.otectus.mcaconversations.attention.AttentionService.evaluateOnDemand(player, target.entity());
+            if (dev.otectus.mcaconversations.attention.AttentionService
+                    .currentOffer(player.getUUID(), target.entity().getUUID()).isPresent()) {
+                java.util.Optional<dev.otectus.mcaconversations.conversation.TopicEntry> advertised =
+                        dev.otectus.mcaconversations.attention.AttentionService.resolveForOpening(target.entity(), player);
+                if (advertised.isPresent() && McaCompat.checkConstraints(target.entity(), player,
+                        advertised.get().entryQuestion(), advertised.get().entryAnswer())) {
+                    drive(target, player, advertised.get().entryQuestion(), advertised.get().entryAnswer(), now);
+                    return;
+                }
+            }
+        }
         if (offered.isEmpty()) {
             dev.otectus.mcaconversations.hub.HubPlan hub =
                     dev.otectus.mcaconversations.hub.DynamicHub.open(target.entity(), player, gameDay(player));
@@ -654,17 +672,17 @@ public final class ChatModeDispatcher {
                 dev.otectus.mcaconversations.conversation.SocialPolicy.band(facts,
                         McaConversationsConfig.socialThresholds(), McaConversationsConfig.relationshipAwareDialogue()),
                 dev.otectus.mcaconversations.conversation.SocialPolicy.contact(facts), facts.roles());
-        deflect(target, player, pool.substring("chatmode.".length()));
+        // A goodbye that comes with a gesture names it on the line itself: the villager waves or nods
+        // when the goodbye is heard, not when it is queued (handoff §8.1).
+        deflect(target, player, pool.substring("chatmode.".length()), GreetingPolicy.waves(pool)
+                ? dev.otectus.mcaconversations.conversation.DeliveryIntent.FAREWELL
+                : dev.otectus.mcaconversations.conversation.DeliveryIntent.NONE);
         Session s = ChatModeSession.get(player.getUUID());
         s.villagerId = null;
         s.clearQuestion();
         s.consecutiveMisses = 0;
         VillagerAttention.releaseIfOwned(target.entity(), player); // conversation over — back to their day
-        dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.close(player.getUUID());
-        if (GreetingPolicy.waves(pool)) {
-            dev.otectus.mcaconversations.conversation.ConversationOutcomes.react(target.entity(), player,
-                    dev.otectus.mcaconversations.conversation.ReactionSemantic.FAREWELL, ConversationSession.Frontend.CHAT);
-        }
+        dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.close(player.getUUID(), target.entity().getUUID());
     }
 
     /** "Stop talking" (spec §11): mute this villager↔player pairing for {@code chatModeMuteTicks}. */
@@ -675,7 +693,7 @@ public final class ChatModeDispatcher {
         s.clearQuestion();
         deflect(target, player, "muted");
         VillagerAttention.releaseIfOwned(target.entity(), player); // asked to leave the player be — walks off too
-        dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.close(player.getUUID());
+        dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.close(player.getUUID(), target.entity().getUUID());
     }
 
     /** "Never mind" (spec §11): drop the open sub-question; never counts as a miss. */
@@ -821,10 +839,15 @@ public final class ChatModeDispatcher {
                 if (nextQuestion != null && !isHubQuestion(nextQuestion)) {
                     QuickReplies.optionsBlock(nextQuestion, ChatModeSession.currentAnswers(player.getUUID()))
                             .ifPresent(line -> {
-                                scope.options = line;
-                                scope.optionsRevision = ConversationSessions.raw(player.getUUID())
+                                long revision = ConversationSessions.raw(player.getUUID())
                                         .flatMap(ConversationSession::currentOffer)
                                         .map(ConversationSession.ChoiceOffer::revision).orElse(-1L);
+                                if (scope.linesScheduled > 0) {
+                                    scope.options = line;
+                                    scope.optionsRevision = revision;
+                                } else {
+                                    ChatDelivery.scheduleOptionsOnly(target.entity(), player, line, revision, stagger);
+                                }
                             });
                 }
             }
@@ -888,8 +911,13 @@ public final class ChatModeDispatcher {
     }
 
     private static void deflect(VillagerCandidate target, ServerPlayer player, String key) {
-        ChatDelivery.villagerSays(target.entity(), player, voiced(target.entity(), player, "chatmode." + key),
-                UtteranceAudience.ofStaticLine("chatmode." + key));
+        deflect(target, player, key, dev.otectus.mcaconversations.conversation.DeliveryIntent.NONE);
+    }
+
+    private static void deflect(VillagerCandidate target, ServerPlayer player, String key,
+                                dev.otectus.mcaconversations.conversation.DeliveryIntent intent) {
+        ChatDelivery.villagerSays(target.entity(), player, voiced(target.entity(), player, "chatmode." + key), 0,
+                UtteranceAudience.ofStaticLine("chatmode." + key), intent);
     }
 
     private static void deflectHint(VillagerCandidate target, ServerPlayer player) {
@@ -989,7 +1017,8 @@ public final class ChatModeDispatcher {
 
     /** Preferred hint order for the shipped topic hubs; datapack-added topics follow alphabetically. */
     private static final List<String> TOPIC_ORDER =
-            List.of("chitchat", "greet", "profession", "village", "events", "personal", "us", "family");
+            List.of("chitchat", "greet", "profession", "village", "events", "personal",
+                    "relationships", "us", "family", "townstead");
 
     /**
      * The topics this villager can <em>actually</em> discuss with this player (spec §11 step 2): the
@@ -1017,6 +1046,13 @@ public final class ChatModeDispatcher {
         // villager has going on right now, so they belong above a list of standing categories — and
         // each label says no more than its domain, which is what keeps a menu from leaking.
         List<String> hubLabels = new ArrayList<>();
+        // 1.8.3: the villager's attention signal for this player leads, with its "(new)" marker — the same
+        // label the menu entry and the bubble show, and the phrase that opens it.
+        dev.otectus.mcaconversations.attention.AttentionService.evaluateOnDemand(player, target.entity());
+        dev.otectus.mcaconversations.attention.AttentionService.currentOffer(player.getUUID(), target.entity().getUUID())
+                .filter(dev.otectus.mcaconversations.attention.AttentionService.Offer::fresh)
+                .ifPresent(offer -> hubLabels.add(offer.labelKey()));
+        boolean attentionLabel = !hubLabels.isEmpty();
         for (dev.otectus.mcaconversations.hub.HubSlot slot
                 : dev.otectus.mcaconversations.hub.DynamicHub.showing(player.getUUID()).slots()) {
             hubLabels.add(dev.otectus.mcaconversations.hub.HubLabels.langKey(slot));
@@ -1026,6 +1062,9 @@ public final class ChatModeDispatcher {
                 out.append(Component.literal(", "));
             }
             out.append(Component.translatable(hubLabels.get(i)));
+            if (i == 0 && attentionLabel) {
+                out.append(Component.translatable("gui.mcaconversations.signal.new_inline"));
+            }
         }
         List<String> ordered = orderedTopics(suffixes);
         for (int i = 0; i < ordered.size(); i++) {
@@ -1080,8 +1119,9 @@ public final class ChatModeDispatcher {
         }
         String answer = s.answer() != null ? s.answer() : (s.system() != null ? s.system() : s.id());
         // Topic names are shown to the player (clarify prompts, debug output), so they get a
-        // translatable label; the raw answer id remains the fallback for un-localized topics.
-        return Component.translatableWithFallback("dialogue.chatmode.topic." + answer, answer);
+        // translatable label; a humanized answer id remains the fallback for un-localized topics.
+        String fallback = answer == null ? "" : answer.replace('_', ' ');
+        return Component.translatableWithFallback("dialogue.chatmode.topic." + answer, fallback);
     }
 
     /**
@@ -1125,9 +1165,26 @@ public final class ChatModeDispatcher {
                         .filter(session.playerId::equals).isPresent()) {
             return null;
         }
-        // Category hubs (menus in the GUI) are meaningless as chat context — treat them as no context.
-        String q = session.currentQuestion();
-        return isHubQuestion(q) ? null : q;
+        // Category hubs and silent non-scoped menus are meaningless as chat context — treat them as no context.
+        return resolveContext(session.currentQuestion(),
+                ContentOperation.bundle().dialogues(), ContentOperation.bundle().intents());
+    }
+
+    /**
+     * Resolves the intent-matching context for {@code question}. Hubs and silent sub-menus without
+     * context-scoped intents map to {@code null} so global topic intents keep their normal floor.
+     */
+    static String resolveContext(String question,
+                                 dev.otectus.mcaconversations.conversation.DialogueResourceIndex dialogues,
+                                 IntentIndex intents) {
+        if (isHubQuestion(question)) {
+            return null;
+        }
+        if (dialogues != null && dialogues.isSilentQuestion(question)
+                && (intents == null || !intents.hasContextScopedIntents(question))) {
+            return null;
+        }
+        return question;
     }
 
     /** True for the navigation pages: menus in the GUI, and nothing to answer in chat. */
@@ -1267,19 +1324,18 @@ public final class ChatModeDispatcher {
         // greets old friends by name (Stability spec §9.2).
         String pool = greetingPool(target.entity(), player,
                 dev.otectus.mcaconversations.conversation.Relationships.facts(target.entity(), player));
+        // The gesture rides on the line and plays when it is heard (handoff §8.1); a cold or guarded
+        // hello comes with none, exactly as before.
         ChatDelivery.villagerSays(target.entity(), player, voiced(target.entity(), player, pool), stagger,
-                UtteranceAudience.ofStaticLine(pool));
+                UtteranceAudience.ofStaticLine(pool), react && GreetingPolicy.waves(pool)
+                        ? dev.otectus.mcaconversations.conversation.DeliveryIntent.GREETING
+                        : dev.otectus.mcaconversations.conversation.DeliveryIntent.NONE);
         if (makeSticky) {
             ChatModeSession.recordExchange(player.getUUID(), target.entity().getUUID(), now);
             dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.open(player, target.entity());
         }
         if (holdAttention) {
             attend(target, player, now);
-        }
-        if (react && GreetingPolicy.waves(pool)) {
-            dev.otectus.mcaconversations.conversation.ConversationOutcomes.react(target.entity(), player,
-                    dev.otectus.mcaconversations.conversation.ReactionSemantic.GREETING,
-                    ConversationSession.Frontend.CHAT);
         }
     }
 

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:reply_amused",
+  "enabled": true,
+  "comment": "A joke that actually landed (the settled semantic), never a joke topic.",
+  "trigger": "dialogue_delivered",
+  "when": {
+    "semantic": "amused",
+    "submission_succeeded": true,
+    "utterance_kind": "npc_line"
+  },
+  "priority": 50,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:amused",
+      "weight": 1
+    }
+  ]
+}

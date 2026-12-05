@@ -1,0 +1,54 @@
+{
+  "profile": "disagree",
+  "name": "Disagree",
+  "description": "A gentle shake of the head, without hostility.",
+  "intensity": "restrained",
+  "target_seconds": [
+    0.8,
+    1.2
+  ],
+  "blend_out": 4,
+  "keys": [
+    {
+      "t": 3,
+      "head": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 6,
+      "head": [
+        0,
+        -14,
+        0
+      ]
+    },
+    {
+      "t": 10,
+      "head": [
+        0,
+        14,
+        0
+      ]
+    },
+    {
+      "t": 14,
+      "head": [
+        0,
+        -8,
+        0
+      ]
+    },
+    {
+      "t": 17,
+      "head": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "references": []
+}

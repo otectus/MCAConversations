@@ -1,6 +1,7 @@
 package dev.otectus.mcaconversations.context;
 
 import dev.otectus.mcaconversations.compat.McaCompat;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons;
 import dev.otectus.mcaconversations.conversation.RelationshipBand;
 import dev.otectus.mcaconversations.conversation.Relationships;
 import dev.otectus.mcaconversations.McaConversationsConfig;
@@ -336,7 +337,8 @@ public final class McaContextSource implements ConversationContextSource {
         List<String> names = new ArrayList<>();
         try {
             for (Entity other : villager.level().getEntities(villager,
-                    villager.getBoundingBox().inflate(NEARBY_RADIUS), McaCompat::isMcaVillager)) {
+                    villager.getBoundingBox().inflate(NEARBY_RADIUS),
+                    e -> McaCompat.isMcaVillager(e) && !MobCompatPersons.isHostilePerson(e))) {
                 if (names.size() >= MAX_NEARBY) {
                     break;
                 }

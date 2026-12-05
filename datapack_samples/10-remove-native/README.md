@@ -2,10 +2,11 @@
 
 **Namespace:** `sample_trim` **Prefix:** `trim`
 
-Taking shipped content *away*. This is the hardest of the ten samples, because the datapack system
-has no subtraction operator: there is no `"remove": true` flag in any of the eleven schemas, and no
+Taking shipped content *away*. This is the hardest of the samples, because the datapack system
+has no subtraction operator for catalogs: there is no `"remove": true` flag in the core schemas, and no
 way to delete a key from a catalog. Everything below is either a config switch, or a replacement of
-a whole file with a smaller version of itself.
+a whole file with a smaller version of itself. (Presentation rules in 1.8.3+ support `"enabled": false`
+tombstones per file — see sample 11.)
 
 The four techniques are ordered **safest first, most brittle last**. Work down the list and stop at
 the first one that does what you need. Most people should stop at technique 1.
@@ -37,7 +38,7 @@ the first one that does what you need. Most people should stop at technique 1.
 Copy the folder into `saves/<world>/datapacks/10-remove-native/`, then `/reload`.
 
 There is **no `assets/` half**. This pack removes things; it adds no lines and needs no lang keys.
-(Every other sample in this set has two halves. This one does not, and that is the exception.)
+(Unlike packs 01–09, packs 10 and 11 ship server `data/` only.)
 
 `pack_format` is **15**, correct for 1.20.1.
 
@@ -179,7 +180,7 @@ weather and you get the ordinary hand-authored line, not a scene.
 **Interaction with pack 09.** If `09-modify-native` is also installed, it ships
 `data/sample_retune/conversation_scenes/sample_retune.json`, which *redefines*
 `work.librarian.current_task.evergreen`. That is a different path, so this file does not suppress
-it: emptying `generated.json` removes 373 scenes and pack 09 puts one of them back. Emptying a
+it: emptying `generated.json` removes all shipped scenes and pack 09 puts one of them back. Emptying a
 catalog only silences the file you replaced, never the whole directory.
 
 ---
@@ -197,10 +198,10 @@ runs on whatever survived that first resolution. So a file at
 
 This is the supported way to remove a hub button, a category starter, or any shipped answer.
 
-The shipped hub has eight answers: `chitchat`, `profession`, `village`, `events`, `personal`,
-`relationships`, `babble`, `back`. This copy has seven. `events` is gone; the other seven are
-restated **exactly** as the mod ships them, in the same order, with the same `constraints` strings
-and the same `next` targets.
+The shipped hub has ten answers (`attention`, `chitchat`, `profession`, `village`, `events`,
+`personal`, `relationships`, `townstead`, `babble`, `back`). This copy has nine: `events` is gone,
+and the other nine are restated **exactly** as the mod ships them, in order, with their original
+`constraints`, priorities, and targets.
 
 **Complete, not truncated.** Anything you leave out is gone. Drop `back` by accident and the player
 has no way out of the hub. Drop `babble` and a baby villager's only answer disappears. This is why

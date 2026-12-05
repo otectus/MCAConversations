@@ -1,0 +1,48 @@
+{
+  "schema": "townstead:chronicle_event/v1",
+  "category": "social.repair",
+  "weight": 10,
+  "rarity": "uncommon",
+  "keep": false,
+  "contexts": [
+    "live"
+  ],
+  "trigger": {
+    "type": "external",
+    "key": "mcaconversations:reconciled"
+  },
+  "reach": "witnesses",
+  "news_value": 1.5,
+  "roles": [
+    {
+      "id": "subject",
+      "kind": "villager"
+    },
+    {
+      "id": "player",
+      "kind": "player"
+    }
+  ],
+  "witnesses": {
+    "radius": 10.0,
+    "max": 4
+  },
+  "display": {
+    "headline": {
+      "translate": "chronicle.mcaconversations.reconciled"
+    },
+    "params": [
+      "subject",
+      "player"
+    ]
+  },
+  "impact": {
+    "subject": {
+      "mood": 1.5,
+      "memory": {
+        "valence": 0.7,
+        "strength": 1.0
+      }
+    }
+  }
+}

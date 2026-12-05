@@ -1,5 +1,9 @@
 package dev.otectus.mcaconversations.command;
 
+import dev.otectus.mcaconversations.compat.TownsteadStoryPolicy;
+
+import dev.otectus.mcaconversations.compat.TownsteadSettingsView;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -11,6 +15,7 @@ import dev.otectus.mcaconversations.check.CheckContextFactory;
 import dev.otectus.mcaconversations.check.CheckDefinition;
 import dev.otectus.mcaconversations.check.CheckInputs;
 import dev.otectus.mcaconversations.compat.McaCompat;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons;
 import dev.otectus.mcaconversations.compat.Townstead;
 import dev.otectus.mcaconversations.compat.TownsteadBridge;
 import dev.otectus.mcaconversations.compat.TownsteadCalendarView;
@@ -67,6 +72,9 @@ public final class TownsteadCommand {
                 .then(Commands.literal("namespace").executes(ctx -> namespace(ctx.getSource())))
                 .then(Commands.literal("townstead")
                         .then(Commands.literal("status").executes(ctx -> status(ctx.getSource())))
+                        .then(Commands.literal("topics")
+                                .requires(source -> source.hasPermission(2))
+                                .executes(ctx -> topics(ctx.getSource())))
                         .then(Commands.literal("probe")
                                 .requires(source -> source.hasPermission(2))
                                 .executes(ctx -> probe(ctx.getSource())))
@@ -102,20 +110,42 @@ public final class TownsteadCommand {
         TownsteadBridge bridge = Townstead.bridge();
         TownsteadStatus status = displayedStatus(bridge);
         say(source, "Townstead: " + status.name().toLowerCase()
-                + (bridge.isAvailable() ? " (" + bridge.detectedVersion() + ", MCA root "
-                + bridge.variant().orElse("unknown") + ")" : ""));
+                + (bridge.status() != TownsteadStatus.ABSENT ? " (" + bridge.detectedVersion() + ", " + generation(bridge)
+                + ")" : ""));
+        bridge.degradedReason().ifPresent(reason -> say(source, "  degraded: " + reason));
         if (!bridge.isAvailable()) {
             say(source, "  Townstead conditions score 0, Townstead template values use their fallbacks, "
                     + "and no Townstead state is read.");
             return Command.SINGLE_SUCCESS;
         }
-        Set<TownsteadCapability> missing = EnumSet.copyOf(TownsteadCapability.serverSide());
+        // Bound means the method contract resolved. It does not mean every system is switched on in
+        // this world, nor that any runtime scenario has been exercised.
+        Set<TownsteadCapability> declared = bridge.declaredCapabilities();
+        Set<TownsteadCapability> missing = declared.isEmpty() ? EnumSet.noneOf(TownsteadCapability.class)
+                : EnumSet.copyOf(declared);
         missing.removeAll(bridge.capabilities());
-        say(source, "  capabilities " + bridge.capabilities().size() + "/" + TownsteadCapability.serverSide().size()
-                + (missing.isEmpty() ? "" : "; missing " + keys(missing)));
-        int backends = bridge.reactionBackendCount();
-        say(source, "  reactions " + (backends > 0 ? backends + " backend(s)"
+        say(source, "  capabilities " + bridge.capabilities().size() + "/" + declared.size() + " declared by the "
+                + bridge.adapter() + " adapter" + (missing.isEmpty() ? "" : "; missing " + keys(missing)));
+        TownsteadSettingsView settings = Townstead.settings();
+        say(source, "  switchboard " + switch (settings.source()) {
+            case NONE -> "not published by this Townstead (every system reads as on)";
+            case FAILED -> "unreadable (every system reads as on)";
+            case KNOWN -> settings.disabled().isEmpty() ? "all " + settings.systems().size() + " systems on"
+                    : "off: " + new TreeSet<>(settings.disabled());
+        } + (settings.source() == TownsteadSettingsView.Source.KNOWN
+                ? "; NPC conversations " + onOff(settings.npcConversations()) : ""));
+        say(source, "  reactions " + (bridge.reactionsPlayable() ? "playable"
                 : "inert: Townstead has no reaction backend (install Emotecraft)"));
+        if ("api-v1".equals(bridge.adapter())) {
+            say(source, "  chronicles archive " + (bridge.archiveAvailable() ? "available" : "unavailable")
+                    + ", imports " + onOff(Townstead.chronicleImportsEnabled())
+                    + ", publications " + onOff(Townstead.chroniclePublicationsEnabled()));
+            say(source, "  personas " + (TownsteadStoryPolicy.recognitionAvailable()
+                    ? "recognised (exact-signature fallback; Personas stay on Townstead's own screen)"
+                    : "cannot be recognised on this build: Persona protection is unavailable"));
+            say(source, "  client: Townstead draws choice numbers at Conversations' preference when the client "
+                    + "has its client API (see /conversations client diagnose)");
+        }
         Entity near = nearestVillager(source);
         SeasonContext.Resolved season = SeasonContext.resolveSeason(near);
         say(source, "  calendar source " + Townstead.calendarSource().key() + ", season from "
@@ -132,10 +162,80 @@ public final class TownsteadCommand {
                 + ", legacy holidays " + onOff(Townstead.legacyHolidayFallback()));
         Townstead.CacheStats cache = Townstead.cacheStats();
         say(source, "  snapshot cache " + cache.hits() + " hit(s), " + cache.misses() + " miss(es), "
-                + cache.size() + " held");
+                + cache.size() + " held; viewer " + cache.viewerEntries() + ", village " + cache.villageEntries()
+                + ", generation " + cache.generation());
+        say(source, "  events " + (cache.subscribed() ? "subscribed" : "not subscribed (polling)")
+                + ", " + cache.signals() + " received, " + cache.pendingSignals() + " queued, "
+                + cache.droppedSignals() + " dropped");
+        int[] dialogue = dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.counts();
+        say(source, "  dialogue ownership " + dialogue[0] + " chat-owned, " + dialogue[1]
+                + " in Townstead's own screen");
+        dev.otectus.mcaconversations.compat.TownsteadChronicles.Stats chronicles =
+                dev.otectus.mcaconversations.compat.TownsteadChronicles.stats();
+        say(source, "  chronicle reads " + chronicles.requests() + " (" + chronicles.inFlight() + " in flight, "
+                + chronicles.cached() + " cached, " + chronicles.failures() + " failed, " + chronicles.rejectedLate()
+                + " late and discarded); published " + chronicles.published() + ", duplicates suppressed "
+                + chronicles.suppressedDuplicates());
         List<String> failures = bridge.failedReads();
         say(source, "  failed reads " + (failures.isEmpty() ? "none"
                 : failures.size() + "; first " + failures.get(0)));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static String generation(TownsteadBridge bridge) {
+        return switch (bridge.adapter()) {
+            case "api-v1" -> "API v" + bridge.apiVersion() + " revision " + bridge.apiRevision();
+            case "legacy" -> "legacy facade, MCA root " + bridge.variant().orElse("unknown");
+            default -> "adapter " + bridge.adapter();
+        };
+    }
+
+    // --- topics --------------------------------------------------------------------------------
+
+    /**
+     * Why each "Life here" topic is or is not offered to the nearest villager right now, and which
+     * Townstead facts are unknown for them: the operator's answer to "why is this topic missing?".
+     */
+    private static int topics(CommandSourceStack source) {
+        ServerPlayer player = player(source);
+        Entity villager = nearestVillager(source);
+        if (player == null || villager == null) {
+            return fail(source, "Stand near an MCA villager.");
+        }
+        say(source, "--- Life here for " + McaCompat.getVillagerName(villager).orElse("villager") + " ---");
+        TownsteadStoryPolicy.Decision policy = TownsteadStoryPolicy.decide(villager, player);
+        if (!policy.allowsGeneric()) {
+            say(source, "  every topic withheld: " + policy.reason() + " keeps its native interaction");
+        }
+        try (ContentOperation ignored = ContentOperation.open()) {
+            for (var entry : dev.otectus.mcaconversations.conversation.ConversationCatalogLoader.active().topics()) {
+                if (!entry.townstead()) {
+                    continue;
+                }
+                String why;
+                if (!Townstead.contentEnabled()) {
+                    why = "Townstead content is off or Townstead is inactive";
+                } else if (!dev.otectus.mcaconversations.conversation.TownsteadTopics.systemsOn(entry.id())) {
+                    why = "a Townstead system it depends on is switched off in this world";
+                } else if (!policy.allowsGeneric()) {
+                    why = policy.reason();
+                } else if (!dev.otectus.mcaconversations.conversation.TopicGate.allows(entry, villager, player)) {
+                    why = "age, family or another gate refuses it for this pair";
+                } else {
+                    why = "offered";
+                }
+                say(source, "  " + entry.id() + ": " + why);
+            }
+        }
+        TownsteadSnapshot snapshot = Townstead.snapshot(villager);
+        var needs = snapshot.villager().needs();
+        say(source, "  needs " + (needs.known() ? (needs.dynamic() ? "per-need readings" : "legacy readings")
+                + ", temperature " + orNone(needs.temperatureState()) : "unknown (unreadable is never healthy)"));
+        say(source, "  career " + (snapshot.career().known() ? snapshot.career().trainingState()
+                + (snapshot.career().progressive() ? " tier " + snapshot.career().tier() + "/" + snapshot.career().maxTier() : "")
+                : "unknown or not published"));
+        say(source, "  work " + orNone(snapshot.work().orderState()) + ", hangout " + orNone(snapshot.hangout().state())
+                + ", culture " + orNone(snapshot.village().knownCulture()));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -170,7 +270,8 @@ public final class TownsteadCommand {
                 + ", version " + (bridge.detectedVersion().isEmpty() ? "-" : bridge.detectedVersion())
                 + ", MCA root " + bridge.variant().orElse("-"));
         for (TownsteadCapability capability : TownsteadCapability.values()) {
-            String state = !TownsteadCapability.serverSide().contains(capability) ? "client  "
+            String state = capability.clientOnly() ? "client  "
+                    : !bridge.declaredCapabilities().contains(capability) ? "n/a     "
                     : bridge.has(capability) ? "bound   " : "MISSING ";
             say(source, "  " + state + capability.key());
         }
@@ -333,7 +434,8 @@ public final class TownsteadCommand {
                         }
                         String verdict;
                         try {
-                            boolean holds = TownsteadConditions.test(TownsteadConditions.parse(type, object.get(type)), villager);
+                            boolean holds = TownsteadConditions.test(TownsteadConditions.parse(type, object.get(type)),
+                                    villager, player);
                             verdict = holds ? "holds" : "does not hold";
                             if (holds) {
                                 townsteadChance += chance;
@@ -405,7 +507,8 @@ public final class TownsteadCommand {
         AABB box = player.getBoundingBox().inflate(LOOK_RADIUS);
         Entity best = null;
         double bestDistance = Double.MAX_VALUE;
-        for (Entity entity : player.level().getEntities(player, box, McaCompat::isMcaVillager)) {
+        for (Entity entity : player.level().getEntities(player, box,
+                e -> McaCompat.isMcaVillager(e) && !MobCompatPersons.isHostilePerson(e))) {
             double distance = entity.distanceToSqr(player);
             if (distance < bestDistance) {
                 bestDistance = distance;

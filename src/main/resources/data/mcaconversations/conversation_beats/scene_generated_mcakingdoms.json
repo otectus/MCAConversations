@@ -832,6 +832,831 @@
         "shape": "observe"
       },
       "min_variants": 1
+    },
+    "realm_court.audience_ready.open": {
+      "topic": "realm_court",
+      "say": "conversations.scene.realm_court.audience_ready",
+      "response_question": "conversations.scene.realm_court.audience_ready.respond",
+      "npc_act": "report",
+      "subject": "realm_court.audience",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "realm_court.audience_ready.open.audience_asked": {
+      "topic": "realm_court",
+      "say": "conversations.scene.realm_court.audience_ready.audience_asked",
+      "response_question": "conversations.scene.realm_court.followup",
+      "npc_act": "report",
+      "subject": "realm_court.audience",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 1
+    },
+    "realm_court.audience_ready.open.decided_explained": {
+      "topic": "realm_court",
+      "say": "conversations.scene.realm_court.audience_ready.decided_explained",
+      "response_question": "conversations.scene.realm_court.followup",
+      "npc_act": "explain",
+      "subject": "realm_court.audience",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "realm_court.favour_ready.open": {
+      "topic": "realm_court",
+      "say": "conversations.scene.realm_court.favour_ready",
+      "response_question": "conversations.scene.realm_court.favour_ready.respond",
+      "npc_act": "report",
+      "subject": "realm_court.favour",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "restraint",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "realm_court.favour_ready.open.favour_called": {
+      "topic": "realm_court",
+      "say": "conversations.scene.realm_court.favour_ready.favour_called",
+      "response_question": "conversations.scene.realm_court.followup",
+      "npc_act": "report",
+      "subject": "realm_court.favour",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 1
+    },
+    "realm_court.favour_ready.open.favour_kept": {
+      "topic": "realm_court",
+      "say": "conversations.scene.realm_court.favour_ready.favour_kept",
+      "response_question": "conversations.scene.realm_court.followup",
+      "npc_act": "report",
+      "subject": "realm_court.favour",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 1
+    },
+    "realm_court.legacy": {
+      "topic": "realm_court",
+      "say": "conversations.realm_court.legacy",
+      "response_question": "conversations.cat.village",
+      "npc_act": "report",
+      "subject": "realm_court.talk",
+      "polarity": "positive",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "realm_court.more.pay_explained": {
+      "topic": "realm_court",
+      "say": "conversations.realm_court.more.pay_explained",
+      "response_question": "conversations.cat.village",
+      "npc_act": "explain",
+      "subject": "realm_court.work",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "realm_court.more.work_taken": {
+      "topic": "realm_court",
+      "say": "conversations.realm_court.more.work_taken",
+      "response_question": "conversations.cat.village",
+      "npc_act": "report",
+      "subject": "realm_court.work",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 1
+    },
+    "realm_court.open": {
+      "topic": "realm_court",
+      "say": "conversations.realm_court.open",
+      "response_question": "conversations.topic.realm_court.open.respond",
+      "npc_act": "report",
+      "subject": "realm_court.petition",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "realm_court.open.decided_explained": {
+      "topic": "realm_court",
+      "say": "conversations.realm_court.open.decided_explained",
+      "response_question": "conversations.topic.realm_court.more.respond",
+      "npc_act": "explain",
+      "subject": "realm_court.petition",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "realm_court.open.relief_filed": {
+      "topic": "realm_court",
+      "say": "conversations.realm_court.open.relief_filed",
+      "response_question": "conversations.topic.realm_court.more.respond",
+      "npc_act": "report",
+      "subject": "realm_court.petition",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 1
+    },
+    "realm_court.petition_ready.open": {
+      "topic": "realm_court",
+      "say": "conversations.scene.realm_court.petition_ready",
+      "response_question": "conversations.scene.realm_court.petition_ready.respond",
+      "npc_act": "offer_work",
+      "subject": "realm_court.petition",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "problem_solve"
+      },
+      "min_variants": 3
+    },
+    "realm_court.petition_ready.open.relief_filed": {
+      "topic": "realm_court",
+      "say": "conversations.scene.realm_court.petition_ready.relief_filed",
+      "response_question": "conversations.scene.realm_court.followup",
+      "npc_act": "report",
+      "subject": "realm_court.petition",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 1
+    },
+    "realm_court.petition_ready.open.tax_filed": {
+      "topic": "realm_court",
+      "say": "conversations.scene.realm_court.petition_ready.tax_filed",
+      "response_question": "conversations.scene.realm_court.followup",
+      "npc_act": "report",
+      "subject": "realm_court.petition",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 1
+    },
+    "realm_court.scene.leaving": {
+      "topic": "realm_court",
+      "say": "conversations.scene.realm_court.leaving",
+      "response_question": "conversations.cat.village",
+      "npc_act": "accept",
+      "subject": "realm_court.talk",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "realm_court.work_ready.open": {
+      "topic": "realm_court",
+      "say": "conversations.scene.realm_court.work_ready",
+      "response_question": "conversations.scene.realm_court.work_ready.respond",
+      "npc_act": "offer_work",
+      "subject": "realm_court.work",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "problem_solve"
+      },
+      "min_variants": 3
+    },
+    "realm_court.work_ready.open.pay_explained": {
+      "topic": "realm_court",
+      "say": "conversations.scene.realm_court.work_ready.pay_explained",
+      "response_question": "conversations.scene.realm_court.followup",
+      "npc_act": "explain",
+      "subject": "realm_court.work",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "realm_court.work_ready.open.work_taken": {
+      "topic": "realm_court",
+      "say": "conversations.scene.realm_court.work_ready.work_taken",
+      "response_question": "conversations.scene.realm_court.followup",
+      "npc_act": "report",
+      "subject": "realm_court.work",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:realm_court"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 1
     }
   },
   "replies": {
@@ -979,6 +1804,150 @@
       "tone": "plain",
       "exit": true
     },
+    "conversations.scene.realm_court.audience_ready.respond/ask_how_decided": {
+      "stance": "curiosity",
+      "responds_to": [
+        "realm_court.audience_ready.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.realm_court.audience_ready.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "realm_court.audience_ready.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.realm_court.audience_ready.respond/request_audience": {
+      "stance": "practical_help",
+      "responds_to": [
+        "realm_court.audience_ready.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.realm_court.favour_ready.respond/call_in_favour": {
+      "stance": "practical_help",
+      "responds_to": [
+        "realm_court.favour_ready.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.realm_court.favour_ready.respond/keep_favour": {
+      "stance": "restraint",
+      "responds_to": [
+        "realm_court.favour_ready.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.realm_court.favour_ready.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "realm_court.favour_ready.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.realm_court.followup/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "subject:realm_court.*"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.realm_court.petition_ready.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "realm_court.petition_ready.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.realm_court.petition_ready.respond/petition_lower_tax": {
+      "stance": "candor",
+      "responds_to": [
+        "realm_court.petition_ready.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.realm_court.petition_ready.respond/petition_relief": {
+      "stance": "practical_help",
+      "responds_to": [
+        "realm_court.petition_ready.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.realm_court.work_ready.respond/ask_about_pay": {
+      "stance": "curiosity",
+      "responds_to": [
+        "realm_court.work_ready.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.realm_court.work_ready.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "realm_court.work_ready.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.realm_court.work_ready.respond/take_work": {
+      "stance": "practical_help",
+      "responds_to": [
+        "realm_court.work_ready.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
     "conversations.topic.guild_contact.more.respond/acknowledge_requirements": {
       "stance": "candor",
       "responds_to": [
@@ -1041,6 +2010,77 @@
       "stance": "practical_help",
       "responds_to": [
         "guild_contact.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.realm_court.more.respond/ask_about_pay": {
+      "stance": "curiosity",
+      "responds_to": [
+        "realm_court.open.relief_filed",
+        "realm_court.open.decided_explained"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.realm_court.more.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "realm_court.open.relief_filed",
+        "realm_court.open.decided_explained"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.realm_court.more.respond/take_work": {
+      "stance": "practical_help",
+      "responds_to": [
+        "realm_court.open.relief_filed",
+        "realm_court.open.decided_explained"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.realm_court.open.respond/ask_how_decided": {
+      "stance": "curiosity",
+      "responds_to": [
+        "realm_court.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.realm_court.open.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "realm_court.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.realm_court.open.respond/petition_relief": {
+      "stance": "practical_help",
+      "responds_to": [
+        "realm_court.open"
       ],
       "tone": "plain",
       "outcomes": [

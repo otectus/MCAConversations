@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:undisclosed_situation",
+  "enabled": true,
+  "comment": "Something is going on with this villager that you have not been told. Always the generic symbol.",
+  "provider": "mcaconversations:undisclosed_situation",
+  "category": "mcaconversations:general",
+  "priority": 40,
+  "preview_disclosure": "generic",
+  "audience": "eligible_player",
+  "requirements": {
+    "available_route": true
+  },
+  "novelty": "source_semantic_revision",
+  "consume_on": "matching_line_delivered",
+  "urgency": 1
+}

@@ -1,0 +1,75 @@
+{
+  "version": 3,
+  "name": "Romantic (shy)",
+  "author": "otectus (MCA: Conversations)",
+  "description": "A modest hand to the chest and a glance away; eligible romantic context only.",
+  "uuid": "174a86f6-37b5-34da-977d-0fa4e9e1aa23",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 30,
+    "stopTick": 35,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 5.0,
+          "yaw": -4.0,
+          "roll": 3.0
+        },
+        "rightArm": {
+          "pitch": -30.0,
+          "yaw": -30.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 12,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 10.0,
+          "yaw": -10.0,
+          "roll": 6.0
+        },
+        "rightArm": {
+          "pitch": -38.0,
+          "yaw": -36.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 24,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 9.0,
+          "yaw": -12.0,
+          "roll": 6.0
+        },
+        "rightArm": {
+          "pitch": -38.0,
+          "yaw": -36.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 30,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 4.0,
+          "yaw": -4.0,
+          "roll": 2.0
+        },
+        "rightArm": {
+          "pitch": -30.0,
+          "yaw": -30.0,
+          "roll": 0.0
+        }
+      }
+    ]
+  }
+}

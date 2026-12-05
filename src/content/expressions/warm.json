@@ -1,0 +1,54 @@
+{
+  "profile": "warm",
+  "name": "Warm",
+  "description": "A relaxed tilt of the head and a small open hand.",
+  "intensity": "restrained",
+  "target_seconds": [
+    1.2,
+    1.8
+  ],
+  "blend_out": 5,
+  "keys": [
+    {
+      "t": 4,
+      "head": [
+        2,
+        0,
+        6
+      ],
+      "right_arm": [
+        -35,
+        -10,
+        12
+      ]
+    },
+    {
+      "t": 14,
+      "head": [
+        2,
+        0,
+        9
+      ],
+      "right_arm": [
+        -40,
+        -12,
+        16
+      ]
+    },
+    {
+      "t": 24,
+      "head": [
+        1,
+        0,
+        6
+      ],
+      "right_arm": [
+        -30,
+        -8,
+        10
+      ]
+    }
+  ],
+  "references": [],
+  "fallback": "acknowledge"
+}

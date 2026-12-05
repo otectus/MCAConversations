@@ -71,6 +71,15 @@ public record ContentProblem(long attempt,
     }
 
     /** The same problem, naming every resource that contributed to a collision. */
+    /**
+     * The same problem at another severity. Used for the 1.8.3 presentation sections, whose broken files
+     * are skipped rather than refused: a gesture or signal rule never takes dialogue down with it.
+     */
+    public ContentProblem withSeverity(ContentSeverity value) {
+        return new ContentProblem(attempt, generation, listener, directory, origin, path, line, column, entry,
+                value, reason, message, contributors);
+    }
+
     public ContentProblem withContributors(List<ResourceOrigin> all) {
         return new ContentProblem(attempt, generation, listener, directory, origin, path, line, column,
                 entry, severity, reason, message, all);

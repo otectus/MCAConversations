@@ -68,6 +68,7 @@ class ChatCoverageTest {
 
     private static List<Answer> answers;
     private static Set<String> spoken;
+    private static Set<String> globalSpoken;
     private static Set<String> ways_out;
 
     @BeforeAll
@@ -90,6 +91,7 @@ class ChatCoverageTest {
         }
 
         spoken = new LinkedHashSet<>();
+        globalSpoken = new LinkedHashSet<>();
         try (Stream<Path> files = Files.list(INTENTS)) {
             for (Path file : files.filter(p -> p.toString().endsWith(".json")).toList()) {
                 JsonObject doc = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
@@ -100,8 +102,12 @@ class ChatCoverageTest {
                 for (String id : table.keySet()) {
                     JsonObject intent = table.getAsJsonObject(id);
                     if (intent.has("question") && intent.has("answer")) {
-                        spoken.add(intent.get("question").getAsString() + "/"
-                                + intent.get("answer").getAsString());
+                        String key = intent.get("question").getAsString() + "/"
+                                + intent.get("answer").getAsString();
+                        spoken.add(key);
+                        if (!intent.has("context") || intent.get("context").isJsonNull()) {
+                            globalSpoken.add(key);
+                        }
                     }
                 }
             }
@@ -146,6 +152,27 @@ class ChatCoverageTest {
         for (String binding : spoken) {
             if (!live.contains(binding)) {
                 problems.add(binding + " is bound by a chat intent and is not an answer on that page");
+            }
+        }
+        assertTrue(problems.isEmpty(), String.join(SEP, problems));
+    }
+
+    @Test
+    @DisplayName("every chat_required catalog topic has at least one global starter chat intent")
+    void everyChatRequiredTopicHasAStarterIntent() throws IOException {
+        JsonObject topics = JsonParser.parseString(Files.readString(
+                Path.of("src/main/resources/data/mcaconversations/conversation_catalog/topics.json")))
+                .getAsJsonObject().getAsJsonObject("topics");
+        List<String> problems = new ArrayList<>();
+        for (String id : topics.keySet()) {
+            JsonObject topic = topics.getAsJsonObject(id);
+            if (!topic.has("chat_required") || !topic.get("chat_required").getAsBoolean()) {
+                continue;
+            }
+            JsonObject entry = topic.getAsJsonObject("entry");
+            String key = entry.get("question").getAsString() + "/" + entry.get("answer").getAsString();
+            if (!globalSpoken.contains(key)) {
+                problems.add(id + " (" + key + ") declares chat_required=true but has no starter chat intent");
             }
         }
         assertTrue(problems.isEmpty(), String.join(SEP, problems));

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:reply_grateful_expressive",
+  "enabled": true,
+  "trigger": "dialogue_delivered",
+  "when": {
+    "semantic": "grateful",
+    "submission_succeeded": true,
+    "utterance_kind": "npc_line",
+    "intensity": "expressive",
+    "personality": [
+      "peppy",
+      "upbeat",
+      "playful",
+      "friendly",
+      "extroverted",
+      "flirty",
+      "confident"
+    ]
+  },
+  "priority": 55,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:grateful_expressive",
+      "weight": 2
+    },
+    {
+      "profile": "mcaconversations:grateful",
+      "weight": 1
+    }
+  ]
+}

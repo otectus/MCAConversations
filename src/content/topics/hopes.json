@@ -10,14 +10,14 @@
   "return_question": "conversations.cat.personal",
   "leave_lines": {
     "en": [
-      "We shall see.",
-      "Ask me again at the end of it.",
-      "Right. That is the plan, anyway."
+      "Check back with me in a few months.",
+      "Here's hoping it actually sticks.",
+      "That's the idea, anyway. We'll see what the year thinks of it."
     ],
     "pt": [
-      "Vamos ver.",
-      "Me pergunte de novo no fim.",
-      "Certo. É o plano, pelo menos."
+      "Me cobra isso daqui a uns meses.",
+      "Tomara que saia mesmo do papel.",
+      "A ideia é essa. Agora é ver no que dá."
     ]
   },
   "ages": [
@@ -25,17 +25,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "I hope it comes off.",
-    "pt": "Espero que dê certo."
+    "en": "Hope it works out for you.",
+    "pt": "Tomara que dê tudo certo."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else you're hoping for?",
-      "pt": "Mais alguma coisa que você espera?"
+      "en": "Any other hopes in mind?",
+      "pt": "Mais alguma vontade em mente?"
     },
     "leave": {
-      "en": "That's the year, then.",
-      "pt": "É o ano, então."
+      "en": "That's plenty for one year.",
+      "pt": "Já dá para um ano inteiro."
     }
   },
   "scenes": [
@@ -73,19 +73,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "This year.",
-        "pt": "Este ano."
+        "en": "Something for this spring.",
+        "pt": "Algo para esta primavera."
       },
       "lines": {
         "en": [
-          "For spring, I'd choose one big hope: getting better at something I enjoy.",
-          "I'd like to learn something this spring that I still want to do come winter.",
-          "I'd like this spring to be the beginning of a skill I enjoy keeping."
+          "This spring, I want to pick up a craft and actually stick with it past the first week.",
+          "Ideally? I find one thing I'm terrible at right now and get decent at it before winter hits.",
+          "I'm tired of starting things in April and dropping them by June. This year I want something that stays."
         ],
         "pt": [
-          "Para a primavera, eu escolheria uma esperança maior: melhorar em algo de que gosto.",
-          "Quero aprender algo nesta primavera que eu ainda tenha vontade de fazer no inverno.",
-          "Quero que esta primavera seja o começo de uma habilidade que eu goste de manter."
+          "Nesta primavera, quero pegar algo para aprender e não largar na primeira semana.",
+          "Se desse tudo certo, eu escolheria uma coisa que faço mal hoje e ficaria bom nela antes do inverno.",
+          "Cansei de começar alguma coisa quando o tempo abre e largar antes do inverno. Quero achar algo que dure."
         ]
       },
       "replies": [
@@ -98,15 +98,16 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What would make it worth sticking with?",
-            "pt": "O que faria valer a pena continuar?"
+            "en": "What keeps you from dropping it early?",
+            "pt": "O que faria você não largar no meio?"
           },
           "phrases": [
             "what would make it worth sticking with"
           ],
           "requires_any": [
             "make",
-            "sticking"
+            "sticking",
+            "dropping"
           ],
           "disposition": {
             "familiarity": 2
@@ -119,14 +120,14 @@
             "shape": "plan",
             "lines": {
               "en": [
-                "Enjoying the doing, I think. The result alone wouldn't carry me very far.",
-                "A bit of progress I can see. It needn't be quick, but I'd like to notice it.",
-                "Wanting to come back to it even after an awkward first attempt."
+                "Actually liking the messy part. If I only care about the finished thing, I quit fast.",
+                "Seeing my hands get steadier over time. Slow is fine, as long as I'm not stuck in place.",
+                "Messing up the first try and still wanting another go the next morning."
               ],
               "pt": [
-                "Gostar de fazer, eu acho. Só o resultado não me levaria muito longe.",
-                "Um pouco de progresso que dê para perceber. Não precisa ser rápido, mas quero notar.",
-                "Ter vontade de voltar a tentar, mesmo depois de um começo atrapalhado."
+                "Gostar até da parte bagunçada. Se eu só ligar para o resultado pronto, desanimo rápido.",
+                "Ver que minhas mãos estão pegando o jeito. Pode ser devagar, só não quero ficar empacado.",
+                "Errar feio na primeira tentativa e ainda acordar com vontade de tentar de novo."
               ]
             },
             "epistemic": "inferred"
@@ -141,8 +142,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I hope you find something worth learning.",
-            "pt": "Tomara que encontre algo que valha a pena aprender."
+            "en": "Hope you find something that really clicks.",
+            "pt": "Tomara que você ache algo que dê gosto."
           },
           "phrases": [
             "i hope you find something worth learning"
@@ -163,14 +164,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Thank you. That's a good wish to start a season with.",
-                "Me too. And I hope I give it a fair try before deciding I'm hopeless.",
-                "I hope so too. A fair try seems a reasonable place to start."
+                "Thanks. That's a nicer way to start the season than just making a list of chores.",
+                "Same here. Mostly I just need to give myself a fair shot before deciding I'm terrible at it.",
+                "Appreciate that. Half the battle is just picking something and starting."
               ],
               "pt": [
-                "Valeu. É um bom desejo para começar uma estação.",
-                "Eu também. E espero tentar de verdade antes de decidir que não levo jeito.",
-                "Também espero. Tentar de verdade parece um bom começo."
+                "Valeu. É um jeito bem melhor de começar a estação do que só somar tarefa.",
+                "Também espero. Só preciso insistir um pouco antes de achar que não sirvo para isso.",
+                "Agradeço. Já é meio caminho andado ter vontade de tentar."
               ]
             },
             "epistemic": "inferred",
@@ -227,19 +228,19 @@
       "cooldown_days": 6,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "The one you don't say.",
-        "pt": "Aquela que você não diz."
+        "en": "Something you rarely say aloud.",
+        "pt": "Algo que quase não conta."
       },
       "lines": {
         "en": [
-          "I hope I can be useful without letting work fill every part of my life.",
-          "I'd like a life with useful work and time that belongs to me. Finding the balance is the tricky bit.",
-          "I'd like room for work and room for myself, without one swallowing the other."
+          "Between you and me, I want to pull my weight here without turning into nothing but chores.",
+          "Doing good work matters to me, sure. Still, I'd like a few hours a week that nobody else gets to claim.",
+          "Everyone around here prides themselves on staying busy, so it feels odd to say, but I want a life outside my chores."
         ],
         "pt": [
-          "Espero conseguir ser útil sem deixar o trabalho ocupar minha vida toda.",
-          "Quero uma vida com trabalho útil e tempo para mim. O difícil é achar a medida.",
-          "Quero espaço para o trabalho e para mim, sem um engolir o outro."
+          "Falando sério, eu quero ajudar por aqui sem virar só um monte de tarefa andando.",
+          "Fazer um trabalho bem feito importa. Mesmo assim, queria umas horas na semana que fossem só minhas.",
+          "Todo mundo aqui se orgulha de viver ocupado, então até parece estranho dizer, mas quero ter vida além do serviço."
         ]
       },
       "replies": [
@@ -252,8 +253,8 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What would move it along?",
-            "pt": "O que faria isso andar?"
+            "en": "What would actually help with that?",
+            "pt": "O que ajudaria de verdade nisso?"
           },
           "phrases": [
             "what would move it along",
@@ -261,7 +262,8 @@
           ],
           "requires_any": [
             "move",
-            "likelier"
+            "likelier",
+            "actually"
           ],
           "disposition": {
             "trust": 3,
@@ -276,14 +278,14 @@
             "shape": "plan",
             "lines": {
               "en": [
-                "Knowing where enough is. There's always one more thing that could be done.",
-                "Leaving a little space on purpose. Otherwise something will fill it.",
-                "Deciding what's mine to do and what I can reasonably leave."
+                "Learning when to stop for the day. There's always one more loose end begging for attention.",
+                "Not saying yes to every favor just because I happen to be standing nearby.",
+                "Actually protecting an evening now and then. If I don't claim the time, something else will."
               ],
               "pt": [
-                "Saber quando basta. Sempre tem mais uma coisa que poderia ser feita.",
-                "Reservar um pouco de espaço de propósito. Senão, alguma coisa ocupa.",
-                "Decidir o que cabe a mim fazer e o que posso deixar."
+                "Aprender a hora de parar no fim do dia. Sempre aparece mais uma coisinha para resolver.",
+                "Parar de aceitar todo favor só porque eu estava por perto na hora.",
+                "Guardar uma noite livre de verdade de vez em quando. Se eu não defender esse tempo, outra coisa engole."
               ]
             },
             "epistemic": "inferred"
@@ -298,8 +300,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "It's safe with me.",
-            "pt": "Está seguro comigo."
+            "en": "I'll keep that to myself.",
+            "pt": "Não sai daqui, pode deixar."
           },
           "phrases": [
             "it is safe with me",
@@ -328,14 +330,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Thank you. I'd rather keep this between us for now.",
-                "I appreciate it. I wanted to say it, not announce it.",
-                "Thank you. Some thoughts are easier to share without an audience."
+                "Good. Half the village doesn't need to weigh in on how I spend my evenings.",
+                "Thanks for that. Saying it out loud to one person is plenty.",
+                "I appreciate it. It's easier to be honest when it stays quiet."
               ],
               "pt": [
-                "Valeu. Prefiro que isso fique entre nós por enquanto.",
-                "Agradeço. Queria falar disso, não fazer um anúncio.",
-                "Valeu. Alguns pensamentos são mais fáceis de dividir sem plateia."
+                "Que bom. Não preciso da vila inteira dando palpite no que eu faço da minha noite.",
+                "Valeu mesmo. Falar para uma pessoa só já basta.",
+                "Agradeço. Fica bem mais fácil falar o que penso quando não vira conversa pela vila."
               ]
             },
             "epistemic": "inferred",

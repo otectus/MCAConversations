@@ -11,14 +11,14 @@
   "return_question": "conversations.cat.chitchat",
   "leave_lines": {
     "en": [
-      "It will do what it does.",
-      "Right. Another one along soon enough.",
-      "Aye. Mind the evenings."
+      "Weather turns whether we watch it or not.",
+      "See you when the air changes.",
+      "Mind the chill after sundown."
     ],
     "pt": [
-      "Vai fazer o que quiser.",
-      "Certo. Logo vem outra.",
-      "Pois é. Cuidado com as noites."
+      "O tempo muda a gente querendo ou não.",
+      "Até mais. O tempo logo vira de novo.",
+      "Se cuida quando esfriar de noite."
     ]
   },
   "ages": [
@@ -26,17 +26,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Fair enough.",
-    "pt": "Justo."
+    "en": "I'll catch you later.",
+    "pt": "A gente se vê depois."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about the season?",
-      "pt": "Mais alguma coisa sobre a estação?"
+      "en": "More on the season?",
+      "pt": "Mais sobre a estação?"
     },
     "leave": {
-      "en": "That's the year, then.",
-      "pt": "É o ano, então."
+      "en": "Let's leave it there.",
+      "pt": "Vamos deixar por isso mesmo."
     }
   },
   "scenes": [
@@ -68,19 +68,19 @@
       "cooldown_days": 2,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "This autumn.",
-        "pt": "Este outono."
+        "en": "The autumn turn.",
+        "pt": "A virada do outono."
       },
       "lines": {
         "en": [
-          "Autumn makes me think about what I'd want ready before winter.",
-          "It's autumn. A good time to think ahead, without spending the whole season worrying.",
-          "Autumn seems a sensible time to think a little about winter."
+          "Leaves are dropping fast. Makes me check the cellar before the frost hits.",
+          "Cooler mornings mean it's time to stack firewood, though I'm not rushing into winter just yet.",
+          "You feel the air bite a bit earlier every evening now. Good warning to patch up the shed."
         ],
         "pt": [
-          "O outono me faz pensar no que eu gostaria de deixar pronto antes do inverno.",
-          "É outono. Uma boa época para pensar adiante, sem passar a estação inteira se preocupando.",
-          "O outono parece uma boa hora para pensar um pouco no inverno."
+          "As folhas estão caindo rápido. Já me dá vontade de conferir a despensa antes da geada.",
+          "Manhã fria assim pede lenha empilhada, mas sem pressa de chamar o inverno antes da hora.",
+          "Todo fim de tarde o vento corta um pouco mais. Bom aviso para dar um jeito no telhado."
         ]
       },
       "replies": [
@@ -93,8 +93,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What would you get ready first?",
-            "pt": "O que você prepararia primeiro?"
+            "en": "What do you tackle first?",
+            "pt": "O que você resolve primeiro?"
           },
           "phrases": [
             "what would you get ready first"
@@ -116,14 +116,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "Food and somewhere dry to keep it. Decorations can wait their turn.",
-                "I'd check the simple things first: shelter, supplies, a way to stay warm.",
-                "I'd make sure the basics were covered before planning anything elaborate."
+                "Dry grain and tight shutters. Anything fancy can wait till spring.",
+                "Roof leaks, mostly. You only spot the bad shingles once the cold rain starts.",
+                "Extra flour and dry boots. People forget the mud until their toes freeze."
               ],
               "pt": [
-                "Comida e um lugar seco para guardar. Os enfeites podem esperar.",
-                "Eu olharia primeiro o básico: abrigo, mantimentos e um jeito de ficar perto do calor.",
-                "Eu garantiria o básico antes de planejar algo elaborado."
+                "Grãos secos e janelas bem vedadas. Enfeite espera até a primavera.",
+                "Goteira no telhado, quase sempre. A gente só descobre telha solta quando vem a chuva fria.",
+                "Farinha sobrando e bota seca. O pessoal esquece da lama até molhar o pé."
               ]
             },
             "epistemic": "inferred"
@@ -138,8 +138,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "There's still room to enjoy autumn.",
-            "pt": "Ainda dá para aproveitar o outono."
+            "en": "Still plenty of good autumn days left.",
+            "pt": "Ainda tem muito outono bom para aproveitar."
           },
           "phrases": [
             "theres still room to enjoy autumn"
@@ -161,14 +161,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I should hope so. Preparing for winter needn't mean skipping the season we're in.",
-                "Absolutely. A little preparation should buy us some peace, not swallow every day.",
-                "Yes. We can look ahead and still notice the season we're in."
+                "No argument there. Best cider of the year gets pressed this month.",
+                "You're right about that. No point worrying over January while the afternoon sun still feels warm.",
+                "Glad someone said it. Half the fun of autumn is walking out before the mud freezes solid."
               ],
               "pt": [
-                "Espero que sim. Preparar o inverno não significa pular a estação em que estamos.",
-                "Com certeza. Preparar um pouco deve dar sossego, não engolir cada dia.",
-                "Sim. Podemos olhar adiante e ainda notar a estação em que estamos."
+                "Nem me fale. A melhor cidra do ano sai justamente neste mês.",
+                "Tem razão. Não faz sentido sofrer por janeiro enquanto o sol da tarde ainda esquenta.",
+                "Que bom ouvir isso. Metade da graça do outono é sair antes que o chão congele de vez."
               ]
             },
             "epistemic": "inferred",
@@ -206,19 +206,19 @@
       "cooldown_days": 2,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "This winter.",
-        "pt": "Este inverno."
+        "en": "Deep winter.",
+        "pt": "Inverno rigoroso."
       },
       "lines": {
         "en": [
-          "Winter is a good reminder to look after the basics: warmth, food, company.",
-          "For winter, I'd put a dry roof and a warm meal ahead of anything impressive.",
-          "Winter brings the simple comforts to mind: shelter and a decent meal."
+          "Cold like this strips life down to a hot stove and decent bread.",
+          "Once the frost settles in, nobody cares about fancy talk. Just keep the hearth lit.",
+          "Hard winter teaches you quick what actually matters. Thick blankets and good soup."
         ],
         "pt": [
-          "O inverno lembra a gente de cuidar do básico: calor, comida, companhia.",
-          "No inverno, eu colocaria um teto seco e uma refeição quente acima de qualquer coisa impressionante.",
-          "O inverno lembra os confortos simples: abrigo e uma boa refeição."
+          "Frio assim reduz o dia inteiro a um fogão aceso e pão quente.",
+          "Quando a geada aperta, ninguém liga para conversa fiada. O negócio é manter a lareira viva.",
+          "Inverno bravo ensina rápido o que faz falta. Cobertor grosso e uma sopa bem feita."
         ]
       },
       "replies": [
@@ -231,8 +231,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How would you check the supplies?",
-            "pt": "Como você conferiria os mantimentos?"
+            "en": "How do you keep track of supplies?",
+            "pt": "Como você confere os mantimentos?"
           },
           "phrases": [
             "how would you check the supplies"
@@ -251,14 +251,14 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "Count what's actually there. Guessing is a poor way to plan meals.",
-                "Start with a proper look. I can't tell you how full a store is without checking it.",
-                "I'd look before making a claim. A store isn't full just because we hope it is."
+                "Open the barrels and count. Wishing a bin is full doesn't feed anybody.",
+                "Walk the pantry with a lantern, shelf by shelf. People always think they have more dried beans than they do.",
+                "Check the bottom sacks first. That's where damp sneaks in while nobody's looking."
               ],
               "pt": [
-                "Contaria o que realmente tem. Adivinhar é um jeito ruim de planejar refeições.",
-                "Começaria olhando direito. Não dá para saber se um depósito está cheio sem conferir.",
-                "Eu olharia antes de afirmar. Um depósito não fica cheio só porque esperamos isso."
+                "Abrindo os barris e contando na mão. Achar que tem comida sobrando não enche barriga.",
+                "Passo na despensa com lampião, prateleira por prateleira. Todo mundo jura que tem mais feijão do que tem.",
+                "Olho logo os sacos de baixo. É ali que a umidade estraga tudo sem ninguém ver."
               ]
             },
             "epistemic": "inferred",
@@ -274,8 +274,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I'd rather ask before offering help.",
-            "pt": "Prefiro perguntar antes de oferecer ajuda."
+            "en": "Better to ask before stepping in.",
+            "pt": "Melhor perguntar antes de sair ajudando."
           },
           "phrases": [
             "id rather ask before offering help"
@@ -305,14 +305,14 @@
             "shape": "plan",
             "lines": {
               "en": [
-                "A sensible start. People can tell you what they need and what they'd rather keep private.",
-                "Yes. An offer leaves them a choice; an assumption doesn't.",
-                "Agreed. Asking leaves room for an honest answer."
+                "Smart way to go about it. Folks appreciate being asked instead of having someone take over.",
+                "Right way round. Half the time people just need firewood hauled, not someone rearranging their kitchen.",
+                "Good call. Nobody likes feeling helpless in their own house."
               ],
               "pt": [
-                "É um bom começo. As pessoas podem dizer do que precisam e o que preferem guardar para si.",
-                "Sim. Uma oferta deixa a pessoa escolher; uma suposição não.",
-                "Concordo. Perguntar deixa espaço para uma resposta honesta."
+                "Jeito certo de fazer. O povo gosta de ser ouvido em vez de alguém chegar mandando.",
+                "Bem melhor assim. Muitas vezes a pessoa só precisa de lenha cortada, não de palpite na cozinha.",
+                "Boa ideia. Ninguém gosta de se sentir incapaz dentro da própria casa."
               ]
             },
             "epistemic": "inferred"
@@ -349,19 +349,19 @@
         "townstead_calendar_month"
       ],
       "prompt": {
-        "en": "By the calendar.",
-        "pt": "Pelo calendário."
+        "en": "Marking the calendar.",
+        "pt": "Marcando no calendário."
       },
       "lines": {
         "en": [
-          "It's %2$s by the calendar. The fields agree, mostly.",
-          "%2$s already. I keep the count on the kitchen wall.",
-          "By the calendar it's %2$s. My knees knew before the calendar did."
+          "Calendar says %2$s, and the fields outside look about right for it.",
+          "Didn't notice it was %2$s already. Still ticking the days off by the pantry door.",
+          "My knees called %2$s two days before the almanac did."
         ],
         "pt": [
-          "Pelo calendário, é o %2$s. Os campos concordam, quase sempre.",
-          "Já é o %2$s. Marco a contagem na parede da cozinha.",
-          "Pelo calendário é o %2$s. Meus joelhos souberam antes do calendário."
+          "Pela folhinha já é %2$s, e a roça lá fora confirma.",
+          "Já é %2$s, e parece que foi ontem que virei a folha na parede.",
+          "Meus joelhos sentiram que era %2$s dois dias antes da folhinha."
         ]
       },
       "replies": [
@@ -374,8 +374,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What does this time of year bring?",
-            "pt": "O que esta época do ano traz?"
+            "en": "What usually happens this time of year?",
+            "pt": "O que costuma ter nessa época?"
           },
           "phrases": [
             "what does this time of year bring"
@@ -385,7 +385,8 @@
           ],
           "requires_any": [
             "bring",
-            "traz"
+            "traz",
+            "usually"
           ],
           "disposition": {
             "familiarity": 1
@@ -397,12 +398,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Work, mostly. And one good evening, if we're lucky.",
-                "The same jobs as last year, and I'm glad of it."
+                "Long chores through the day, then a decent supper once the sun drops.",
+                "Same rounds we ran last year, and honestly I wouldn't trade it."
               ],
               "pt": [
-                "Trabalho, principalmente. E uma boa noite, se tivermos sorte.",
-                "As mesmas tarefas do ano passado, e fico contente com isso."
+                "Bastante serviço de dia e uma janta caprichada quando o sol baixa.",
+                "A mesma lida do ano passado, e olha que não reclamo nem um pouco."
               ]
             },
             "epistemic": "inferred",
@@ -419,8 +420,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Need a hand with the season's work?",
-            "pt": "Precisa de ajuda com o trabalho da estação?"
+            "en": "Need an extra hand with the work?",
+            "pt": "Quer uma mão com o serviço da época?"
           },
           "phrases": [
             "need a hand with the seasons work"
@@ -442,12 +443,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I might, at that. I'll remember you offered.",
-                "Kind of you. The harvest always needs more hands."
+                "Don't be surprised if I take you up on that next week.",
+                "Appreciate it. There's always more hauling than two arms can cover."
               ],
               "pt": [
-                "Talvez precise, sim. Vou lembrar que você ofereceu.",
-                "Gentileza sua. A colheita sempre precisa de mais mãos."
+                "Não estranha se eu te cobrar essa ajuda semana que vem.",
+                "Valeu mesmo. Sempre sobra peso demais para dois braços só."
               ]
             },
             "epistemic": "inferred",

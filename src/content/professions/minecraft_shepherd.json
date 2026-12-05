@@ -24,8 +24,8 @@
     "predators"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the flock.",
-    "pt": "Vou deixar você voltar ao rebanho."
+    "en": "Better let you get back to the flock.",
+    "pt": "Vou deixar você voltar pro rebanho."
   },
   "slot_lang": {
     "she_a_ewe_with_twins": {
@@ -119,19 +119,19 @@
             "mercy"
           ],
           "prompt": {
-            "en": "The lambing.",
-            "pt": "A parição."
+            "en": "Rough lambing.",
+            "pt": "Parição difícil."
           },
           "lines": {
             "en": [
-              "I have %2$s in trouble and %3$s on top of it, and I am running out of hands and hours at the same rate.",
-              "%3$s. %2$s would be manageable on its own and the two together are how you lose a whole night and half a flock.",
-              "%2$s needs watching and I need sleeping, and one of those is going to lose. It is not going to be %2$s."
+              "Got %2$s struggling and %3$s on top of it. My back's shot and the sun's nowhere near up.",
+              "Between %3$s and %2$s, I haven't sat down since Tuesday. One of them alone I could handle.",
+              "Look at %2$s, needing eyes on her all night. I'm dead on my feet, yet %2$s still comes first."
             ],
             "pt": [
-              "Tenho %2$s com problema e %3$s por cima, e estou ficando sem mãos e sem horas no mesmo ritmo.",
-              "%3$s. %2$s sozinha seria administrável, e as duas juntas são como se perde uma noite inteira e metade do rebanho.",
-              "%2$s precisa de vigia e eu preciso de sono, e um dos dois vai perder. Não vai ser %2$s."
+              "Tô com %2$s penando e ainda me cai %3$s em cima. Minhas costas tão moídas e nem sinal do sol.",
+              "Com %3$s e %2$s ao mesmo tempo, não sento desde terça. Um problema só eu dava conta.",
+              "Olha só %2$s, precisando de vigia a noite toda. Eu tô caindo de sono, mas %2$s vem primeiro."
             ]
           },
           "replies": [
@@ -144,8 +144,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What actually goes wrong?",
-                "pt": "O que de fato dá errado?"
+                "en": "What goes wrong out there?",
+                "pt": "O que costuma dar errado?"
               },
               "phrases": [
                 "what actually goes wrong",
@@ -166,14 +166,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Cold, mostly. A lamb that is wet and small has about twenty minutes, and twenty minutes is exactly how long it takes me to walk the top field.",
-                    "The mother turns away from one of the twins. There is no reason and no cure and you either see it happen or you find out at dawn.",
-                    "Nothing dramatic. That is what people never understand — it is not wolves. It is weather and timing and being one person."
+                    "Cold kills them fast. A wet newborn gets twenty minutes, and it takes me that long just to cross the upper pasture.",
+                    "Sometimes the mother just walks off from one twin. You either catch it in time or find a cold lamb at dawn.",
+                    "Folks always blame wolves, like it's some big drama. Usually it's just freezing rain and me being too slow to reach the far gate."
                   ],
                   "pt": [
-                    "Frio, principalmente. Um cordeiro molhado e pequeno tem uns vinte minutos, e vinte minutos é exatamente o que leva para eu atravessar o campo alto.",
-                    "A mãe rejeita um dos gêmeos. Não há motivo nem cura, e ou você vê acontecer ou descobre ao amanhecer.",
-                    "Nada dramático. É isso que as pessoas nunca entendem — não são lobos. É clima, é hora, e é ser uma pessoa só."
+                    "O frio leva rápido. Cordeiro molhado aguenta uns vinte minutos, que é bem o tempo que levo pra cruzar o pasto de cima.",
+                    "Às vezes a mãe larga um dos gêmeos de lado. Ou você vê na hora ou acha o bichinho duro de manhã.",
+                    "Todo mundo culpa os lobos, como se fosse filme. Na prática é chuva gelada e eu sem perna pra chegar no portão do fundo."
                   ]
                 }
               }
@@ -189,8 +189,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I'll bring wool to keep them warm.",
-                "pt": "Vou trazer lã para aquecê-los."
+                "en": "I can bring some wool for warmth.",
+                "pt": "Posso trazer lã pra esquentar eles."
               },
               "phrases": [
                 "i can bring wool to keep them warm",
@@ -225,14 +225,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then %2$s has a chance, and so does the small one, and I get to lie down for three hours.",
-                    "Bring it to the fold rather than the house. I will be at the fold. I have been at the fold since Sunday.",
-                    "Yes. And come and see them in a week, because you will have earned the look of them standing up."
+                    "That might actually save %2$s and the runt. Means I can finally get two hours of shut-eye.",
+                    "Drop it by the pen, not my door. I've been living out of that shed since Sunday.",
+                    "Much obliged. Come back in a week and see them bouncing around, you'll have earned the sight."
                   ],
                   "pt": [
-                    "Então %2$s tem chance, e o pequeno também, e eu consigo deitar por três horas.",
-                    "Traga ao aprisco, não à casa. Vou estar no aprisco. Estou no aprisco desde domingo.",
-                    "Sim. E venha vê-los daqui a uma semana, porque você vai ter merecido a visão deles de pé."
+                    "Isso já salva %2$s e o menorzinho. E eu finalmente consigo pregar o olho por duas horas.",
+                    "Deixa lá no curral, não na minha porta. Tô morando naquele galpão desde domingo.",
+                    "Valeu mesmo. Volta daqui a uma semana pra ver eles pulando por aí, você mereceu."
                   ]
                 }
               }
@@ -246,8 +246,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Ask the village for a night's help.",
-                "pt": "Peça ajuda à vila por uma noite."
+                "en": "Ask someone in town for one night.",
+                "pt": "Pede ajuda pra alguém da vila."
               },
               "phrases": [
                 "ask the village for a night of help",
@@ -256,7 +256,8 @@
               "requires_any": [
                 "village",
                 "share",
-                "watch"
+                "watch",
+                "someone"
               ],
               "disposition": {
                 "respect": 3
@@ -274,14 +275,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "I could. I have not, in nine years, and I could not tell you why in a way that would sound sensible out loud.",
-                    "Two people would halve it. I know that. The difficulty is that asking makes the flock everybody's business, and then everybody has opinions.",
-                    "You are right and I will ask the baker's lad, who is up before dawn anyway and who has never once made it awkward."
+                    "Haven't asked a soul in nine years. Honest truth, I'd feel daft standing on a porch begging for a night watch.",
+                    "Two pairs of hands would cut the work in half, sure. Trouble is, ask the village once and everyone starts telling you how to shear.",
+                    "Fair point. I'll flag down the baker's boy, he's up before sunrise anyway and keeps his mouth shut."
                   ],
                   "pt": [
-                    "Poderia. Não pedi em nove anos, e eu não saberia explicar por quê de um jeito que soasse sensato em voz alta.",
-                    "Duas pessoas cortariam pela metade. Eu sei. A dificuldade é que pedir torna o rebanho assunto de todo mundo, e aí todo mundo tem opinião.",
-                    "Você tem razão e eu vou pedir ao rapaz do padeiro, que já acorda antes do sol e nunca deixou a situação constrangedora."
+                    "Faz nove anos que não peço nada pra ninguém. Pra falar a verdade, me dá vergonha bater na porta pedindo vigia.",
+                    "Dois pares de mãos cortavam o serviço pela metade, claro. O chato é que pediu ajuda uma vez, a vila inteira quer dar palpite.",
+                    "Tem razão. Vou chamar o filho do padeiro, ele já acorda antes do galo e não fica de fofoca."
                   ]
                 }
               }
@@ -299,19 +300,19 @@
             "ewe"
           ],
           "prompt": {
-            "en": "The lambing, after.",
-            "pt": "A parição, depois."
+            "en": "After the lambing.",
+            "pt": "Depois da parição."
           },
           "lines": {
             "en": [
-              "%2$s came through and both lambs are up. I lost two elsewhere and I am counting this as a good year.",
-              "It is over. Nine nights. I slept for eleven hours and woke up in the same position I fell asleep in.",
-              "The small one from %2$s is the strongest of the lot now, which happens about a third of the time and never stops being a surprise."
+              "Made it through with %2$s, both lambs are standing. Lost two elsewhere, which still beats most springs.",
+              "Nine nights straight, and it's finally over. Slept eleven hours flat and woke up with mud still under my nails.",
+              "The scrawny one from %2$s is bullying the whole pen now. Happens every few years and still makes me grin."
             ],
             "pt": [
-              "%2$s superou e os dois cordeiros estão de pé. Perdi dois em outro lugar e estou contando este como um ano bom.",
-              "Acabou. Nove noites. Dormi onze horas e acordei na mesma posição em que peguei no sono.",
-              "O pequeno de %2$s é o mais forte de todos agora, o que acontece em um terço das vezes e nunca deixa de surpreender."
+              "%2$s aguentou firme e os dois filhotes já tão de pé. Perdi dois em outro canto, mas ainda foi uma boa safra.",
+              "Nove noites seguidas, enfim acabou. Dormi onze horas direto e acordei ainda com barro debaixo da unha.",
+              "O magrelo de %2$s agora manda no cercado inteiro. Acontece de vez em quando e sempre me tira um sorriso."
             ]
           },
           "replies": [
@@ -324,8 +325,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "How do you take the ones you lose?",
-                "pt": "Como você encara os que perde?"
+                "en": "How do you handle losing the others?",
+                "pt": "Como você lida com os que morrem?"
               },
               "phrases": [
                 "how do you take the ones you lose",
@@ -333,7 +334,8 @@
               ],
               "requires_any": [
                 "lose",
-                "losses"
+                "losses",
+                "handle"
               ],
               "disposition": {
                 "familiarity": 3,
@@ -348,14 +350,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Badly for one evening, and then not at all. That is not coldness. It is the only way to be any use to the rest of them in the morning.",
-                    "I bury them and I write the date. Nine years of dates. I have never read the list back and I would not stop keeping it.",
-                    "People expect me to be hardened. I am not hardened. I am busy, and busy is what hardened looks like from outside."
+                    "Swear for one evening, then wash up and move on. You can't sit grieving when twenty more still need feeding at dawn.",
+                    "I bury them out back and mark the date on a post. Nine years of notches, and I never look twice at the old ones.",
+                    "Folks think shepherd work makes you stone cold. Mostly you're just too tired to fall apart while chores are waiting."
                   ],
                   "pt": [
-                    "Mal por uma noite, e depois nada. Não é frieza. É a única forma de servir para alguma coisa para os outros de manhã.",
-                    "Eu enterro e anoto a data. Nove anos de datas. Nunca reli a lista e não deixaria de mantê-la.",
-                    "As pessoas esperam que eu esteja endurecida. Não estou endurecida. Estou ocupada, e ocupada é como endurecida parece de fora."
+                    "Xingo uma noite inteira, lavo o rosto e sigo. Não dá pra ficar de luto com mais vinte esperando comida de manhã.",
+                    "Enterro lá nos fundos e marco a data num mourão. Nove anos de marcas, e nunca olho pras antigas.",
+                    "O povo acha que cuidar de bicho deixa a gente de pedra. Na real falta tempo até pra desabar quando tem serviço esperando."
                   ]
                 }
               }
@@ -397,19 +399,19 @@
             "tradition"
           ],
           "prompt": {
-            "en": "The dog.",
-            "pt": "O cachorro."
+            "en": "The old sheepdog.",
+            "pt": "A cadela velha."
           },
           "lines": {
             "en": [
-              "She has %2$s and she still goes up the hill, because I ask her to and she has never once said no.",
-              "%2$s. Eleven years old. Every morning I decide whether today is the day I leave her at the gate, and every morning she is already at the gate ahead of me.",
-              "The flock is fine. It is the dog. %2$s means she has about a season of the top field left in her and she does not know it."
+              "She's dealing with %2$s now, yet she still scrambles up the ridge soon as I whistle. Never once held back.",
+              "Eleven years on the clock, and %2$s isn't slowing her down much. Every morning I tell myself she stays home, and she beats me to the gate.",
+              "Sheep are fine, it's my dog I'm worried about. With %2$s creeping in, she's got maybe one more season on the high pasture."
             ],
             "pt": [
-              "Ela tem %2$s e ainda sobe a encosta, porque eu peço e ela nunca disse não uma vez sequer.",
-              "%2$s. Onze anos. Toda manhã eu decido se hoje é o dia de deixá-la no portão, e toda manhã ela já está no portão antes de mim.",
-              "O rebanho está bem. É a cadela. %2$s quer dizer que resta a ela uma estação de campo alto, e ela não sabe."
+              "Ela anda com %2$s agora, mas ainda sobe o morro assim que eu assobio. Nunca negou fogo.",
+              "Onze anos de batente, e nem %2$s segura ela. Toda manhã decido deixar a bichinha em casa, e ela chega no portão antes de mim.",
+              "O rebanho tá ótimo, quem preocupa é a cadela. Com %2$s aparecendo, ela aguenta mais uma estação lá no alto, se muito."
             ]
           },
           "replies": [
@@ -422,8 +424,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "What will you do about it?",
-                "pt": "O que você vai fazer?"
+                "en": "What are you going to do?",
+                "pt": "O que você pretende fazer?"
               },
               "phrases": [
                 "what will you do about it",
@@ -431,7 +433,8 @@
               ],
               "requires_any": [
                 "handle",
-                "about"
+                "about",
+                "going"
               ],
               "disposition": {
                 "familiarity": 2
@@ -444,14 +447,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Take a young one up and leave her the low field. She will hate it and she will be alive in three years, and I have to be the one who chooses.",
-                    "Shorter days first. Then the low field. Then the doorstep. It is a staircase and I know every step of it because I have been down it before.",
-                    "Nothing yet, which is the wrong answer and the true one. I am waiting for a morning when she does not get up first."
+                    "Bring a pup up the ridge and keep her on the flat field. She'll sulk for a month, sure, but she'll live another three years.",
+                    "Half-days first, then down to the flat paddock till she's ready for the porch. I've walked two other dogs down that same road.",
+                    "Nothing today, if I'm honest. Guess I'm waiting for the morning she stays curled up instead of beating me outside."
                   ],
                   "pt": [
-                    "Levar uma jovem para cima e deixar a ela o campo baixo. Ela vai odiar e vai estar viva daqui a três anos, e sou eu que tenho que escolher.",
-                    "Dias mais curtos primeiro. Depois o campo baixo. Depois a soleira. É uma escada e eu conheço cada degrau porque já desci antes.",
-                    "Nada ainda, que é a resposta errada e a verdadeira. Estou esperando uma manhã em que ela não se levante primeiro."
+                    "Levar um filhote pro morro e deixar ela no pasto plano. Vai emburrar um mês, mas pelo menos vive mais três anos.",
+                    "Meio período primeiro, depois pro cercado plano até ela aceitar ficar na varanda. Já vi outros dois cães fazerem esse caminho.",
+                    "Hoje nada, falando sério. Acho que tô esperando a manhã em que ela não levante antes de mim."
                   ]
                 }
               }
@@ -465,8 +468,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "She's had a good working life.",
-                "pt": "Ela teve uma boa vida de trabalho."
+                "en": "She's had a proud working life.",
+                "pt": "Ela teve uma vida boa no campo."
               },
               "phrases": [
                 "she has had a good working life",
@@ -488,14 +491,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "She has had the best working life a dog can have, and that is exactly why the ending has to be done properly.",
-                    "Thank you. Nobody who keeps a dog in a house understands what she is. She is not a pet and she is not a tool, and there is no third word.",
-                    "She would have been miserable anywhere else. That is the thing I hold on to on the mornings I feel like a monster for asking her up the hill."
+                    "Best run a farm dog could ask for. That's why I owe her a proper retirement, not running her legs off till she drops.",
+                    "House-dog owners never get it. She's worked beside me every day for eleven years, closer than half the folks in this village.",
+                    "Keeping her cooped up indoors would've driven her mad. Still feels rotten whistling her up that hill on cold mornings, though."
                   ],
                   "pt": [
-                    "Teve a melhor vida de trabalho que uma cadela pode ter, e é exatamente por isso que o fim precisa ser bem feito.",
-                    "Obrigada. Ninguém que tem cachorro dentro de casa entende o que ela é. Não é bicho de estimação e não é ferramenta, e não existe uma terceira palavra.",
-                    "Ela teria sido infeliz em qualquer outro lugar. É nisso que eu me seguro nas manhãs em que me sinto um monstro por pedir que ela suba."
+                    "Melhor vida que um cão de pastoreio podia querer. Por isso devo um descanso decente pra ela, sem esfolar até cair.",
+                    "Quem cria cachorro no sofá não entende. Ela trabalhou do meu lado todo santo dia por onze anos, mais parceira que muita gente daqui.",
+                    "Trancada dentro de casa ela tinha ficado doida. Mesmo assim dá um aperto no peito chamar ela pro morro em manhã fria."
                   ]
                 }
               }
@@ -509,8 +512,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Start training the young one now.",
-                "pt": "Comece a treinar a jovem agora."
+                "en": "Train the young one while you can.",
+                "pt": "Começa a treinar a novata logo."
               },
               "phrases": [
                 "start training the young one now",
@@ -537,14 +540,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "While she can still teach. That is the argument I have been avoiding, because it is the good one.",
-                    "Yes. And she will train it better than I can, and she will know exactly what she is doing, and that is the part I cannot think about for long.",
-                    "This season, then. It gives her a job that is not the hill, and a dog with a job is a different animal from a dog on a doorstep."
+                    "While the old girl can still show her the ropes. Yeah, I've been dodging that thought because I know you're right.",
+                    "She'll train that pup twice as fast as I ever could. Hurts a bit watching her hand the job over, though.",
+                    "Alright, this season. Gives her a job teaching instead of climbing, and she still gets to feel useful."
                   ],
                   "pt": [
-                    "Enquanto ela ainda pode ensinar. É o argumento que eu venho evitando, porque é o bom.",
-                    "Sim. E ela vai treinar melhor do que eu, e vai saber exatamente o que está fazendo, e essa é a parte em que eu não consigo pensar por muito tempo.",
-                    "Nesta estação, então. Dá a ela um trabalho que não é a encosta, e uma cadela com trabalho é outro animal, diferente de uma cadela na soleira."
+                    "Enquanto a velha ainda consegue ensinar o serviço. Pois é, eu tava fugindo dessa ideia porque sei que você tem razão.",
+                    "Ela treina essa filhote duas vezes melhor que eu. Só dói um pouco ver ela passando o bastão.",
+                    "Fechado, faço isso nesta estação. Dá pra ela o serviço de ensinar em vez de subir morro, e ela continua na ativa."
                   ]
                 }
               }
@@ -558,19 +561,19 @@
             "acknowledge"
           ],
           "prompt": {
-            "en": "Your dog.",
-            "pt": "Sua cadela."
+            "en": "The dogs, lately.",
+            "pt": "As cadelas agora."
           },
           "lines": {
             "en": [
-              "She has a pup to teach and she has taken to it like she was waiting to be asked.",
-              "Low field and a student. She is louder than she has been in two years, mostly at the pup, mostly about nothing.",
-              "It worked. She still comes to the gate every morning and she goes back to the fold on her own, and I did not have to be the one who told her."
+              "Got a pup shadowing her now, and she took to bossing it around from day one.",
+              "Lower pasture and an apprentice. She's barking louder than she has in two years, mostly just scolding the kid.",
+              "Worked like a charm. She still meets me at the gate at dawn, then trots back to the barn on her own when the pup heads up."
             ],
             "pt": [
-              "Ela tem um filhote para ensinar e assumiu isso como se estivesse esperando ser convidada.",
-              "Campo baixo e uma aluna. Está mais barulhenta do que esteve em dois anos, quase toda com a filhote, quase toda por nada.",
-              "Deu certo. Ela ainda vem ao portão toda manhã e volta ao aprisco sozinha, e eu não precisei ser quem contou a ela."
+              "Botei uma filhote na cola dela e a velha já assumiu o comando no primeiro dia.",
+              "Pasto de baixo e uma aprendiz. Tá latindo mais alto do que nos últimos dois anos, quase tudo pra dar bronca na pequena.",
+              "Deu muito certo. Ela ainda me encontra no portão cedinho, depois volta pro curral sozinha quando a novata sobe."
             ]
           },
           "replies": [
@@ -583,8 +586,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "You gave her a way to keep working.",
-                "pt": "Você deu a ela um jeito de continuar trabalhando."
+                "en": "You found a way to keep her working.",
+                "pt": "Você achou um jeito dela continuar trabalhando."
               },
               "phrases": [
                 "you gave her a way to keep working",
@@ -607,14 +610,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "That was the whole trick and I did not think of it. Somebody outside the hill did, which is the argument for talking to people.",
-                    "She needed a job more than she needed rest. I would have got that wrong by a year if I had worked it out alone.",
-                    "Thank you. It buys her two summers, probably. Two summers is a great deal when you are counting them."
+                    "Funny how I couldn't see it myself. Took someone off the hill to point out what was right under my nose.",
+                    "She wanted purpose way more than a soft cushion. I'd have retired her too early if I'd kept mulling it over alone.",
+                    "Appreciate the nudge. Probably bought her two more good summers, and out here two summers means everything."
                   ],
                   "pt": [
-                    "Era esse o truque inteiro e eu não pensei nele. Alguém de fora da encosta pensou, que é o argumento a favor de conversar com as pessoas.",
-                    "Ela precisava mais de um trabalho do que de descanso. Eu teria errado isso por um ano se tivesse resolvido sozinha.",
-                    "Obrigada. Compra dois verões para ela, provavelmente. Dois verões é muita coisa quando se está contando."
+                    "Engraçado que eu nem enxerguei isso. Precisou alguém de fora apontar o que tava na minha cara.",
+                    "Ela queria função bem mais que almofada macia. Se eu ficasse matutando por conta própria, tinha aposentado ela cedo demais.",
+                    "Valeu pelo empurrão. Acho que isso rendeu mais uns dois verões bons pra ela, e nessa idade cada verão vale ouro."
                   ]
                 }
               }
@@ -655,19 +658,19 @@
             "fairness"
           ],
           "prompt": {
-            "en": "The fence.",
-            "pt": "A cerca."
+            "en": "Broken fencing.",
+            "pt": "Cerca arrebentada."
           },
           "lines": {
             "en": [
-              "%2$s is down in three places and it is a two-person job, and there is one of me.",
-              "I have asked twice about %2$s. Everybody agrees it needs doing and everybody is busy on the day.",
-              "%2$s keeps my sheep off somebody else's corn, so it is not only my fence, and I appear to be the only person who thinks that follows."
+              "Three sections gave out along %2$s. Setting heavy posts solo on that slope just isn't happening.",
+              "I've asked around twice about %2$s. Everyone nods and agrees, then suddenly has chores on repair day.",
+              "Sheep get past %2$s and they're straight into somebody's corn. Funny how nobody cares till their crop gets chewed."
             ],
             "pt": [
-              "%2$s está caída em três pontos e é serviço para duas pessoas, e existe uma de mim.",
-              "Já perguntei duas vezes sobre %2$s. Todo mundo concorda que precisa ser feito e todo mundo está ocupado no dia.",
-              "%2$s mantém minhas ovelhas longe do milho dos outros, então não é só a minha cerca, e parece que sou a única que acha que isso decorre."
+              "Acredita que %2$s cedeu em três trechos? Arrumar aquilo na subida sem ninguém não dá.",
+              "Já pedi ajuda duas vezes pra arrumar %2$s. Todo mundo concorda balançando a cabeça, mas no dia some.",
+              "Se o rebanho atravessar %2$s, vai direto pro milho alheio. Curioso como ninguém liga até pisarem na roça."
             ]
           },
           "replies": [
@@ -680,8 +683,8 @@
               "tone": "gentle",
               "outcome": "accepted",
               "label": {
-                "en": "I'll come up and hold the other end.",
-                "pt": "Eu subo e seguro a outra ponta."
+                "en": "I'll climb up and help brace it.",
+                "pt": "Eu subo lá e seguro a ponta."
               },
               "phrases": [
                 "i will come up and hold the other end",
@@ -690,7 +693,8 @@
               "requires_any": [
                 "hold",
                 "hands",
-                "end"
+                "end",
+                "climb"
               ],
               "disposition": {
                 "trust": 4,
@@ -718,14 +722,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then %2$s is finished in a morning. Bring gloves and expect to be cold and to be fed afterwards.",
-                    "You are the first person who has said a day rather than a maybe. I will hold you to it and I will not be gracious about it.",
-                    "Yes. Come at first light. It is a long walk up and the light on the top field at that hour is the one thing about this job I would recommend to anybody."
+                    "With two of us, %2$s is sorted before noon. Bring thick gloves, I'll pay you in stew afterward.",
+                    "First person to give me a real answer instead of excuses. Don't flake on me, I've got the nails ready.",
+                    "Meet me at first light. Long haul up the ridge, though the sunrise over that pasture beats any tavern view."
                   ],
                   "pt": [
-                    "Então %2$s fica pronta numa manhã. Traga luvas e espere passar frio e ser alimentada depois.",
-                    "Você é a primeira pessoa a dizer um dia em vez de um talvez. Vou cobrar e não vou ser delicada.",
-                    "Sim. Venha ao amanhecer. A subida é longa e a luz no campo alto àquela hora é a única coisa deste trabalho que eu recomendaria a qualquer um."
+                    "Com nós dois, a gente fecha %2$s antes do almoço. Traz luva grossa que depois pago um ensopado.",
+                    "Primeira pessoa que topa sem dar desculpa. Vê se não fura, que os pregos já tão separados.",
+                    "Me encontra ao clarear o dia. A subida cansa, mas o nascer do sol lá em cima vale a caminhada."
                   ]
                 }
               }
@@ -739,8 +743,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What keeps people off the hill?",
-                "pt": "O que afasta as pessoas da encosta?"
+                "en": "Why won't anyone hike up there?",
+                "pt": "Por que ninguém sobe até lá?"
               },
               "phrases": [
                 "what keeps people from coming up",
@@ -749,7 +753,8 @@
               "requires_any": [
                 "keeps",
                 "hill",
-                "up"
+                "up",
+                "why"
               ],
               "disposition": {
                 "familiarity": 2
@@ -762,14 +767,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "It is an hour's walk before the work starts. That is the whole reason and it is a perfectly good one, and it still leaves the fence down.",
-                    "Out of sight. If the fence were on the green it would have been mended in a day by four people arguing about how.",
-                    "I have not been down to help anybody either, in fairness. You cannot spend nine years on a hill and then be surprised that nobody climbs it."
+                    "An hour's steep hike before you even touch a hammer. Can't blame folks for dodging it, still leaves me stuck.",
+                    "Out of sight, out of mind. Put that same broken rail by the town well and four folks would fix it just to argue over the knots.",
+                    "To be fair, I rarely head down to lend them a hand either. Spend nine years on a ridge and people forget you exist."
                   ],
                   "pt": [
-                    "É uma hora de caminhada antes de o trabalho começar. É o motivo inteiro e é perfeitamente bom, e ainda assim a cerca continua caída.",
-                    "Fora de vista. Se a cerca ficasse no gramado, teria sido consertada num dia por quatro pessoas discutindo como.",
-                    "Eu também não desci para ajudar ninguém, para ser justa. Não dá para passar nove anos numa encosta e depois se surpreender que ninguém suba."
+                    "Uma hora de ladeira antes mesmo de pegar no martelo. Até entendo o povo fugir, mas o pepino fica comigo.",
+                    "Longe dos olhos, longe do coração. Se fosse ali perto do poço, juntava quatro pra consertar só pra brigar pelo jeito certo.",
+                    "Justiça seja feita, eu também quase não desço pra ajudar ninguém. Passo o ano inteiro no alto, o pessoal até esquece que tô aqui."
                   ]
                 }
               }
@@ -786,19 +791,19 @@
             "place"
           ],
           "prompt": {
-            "en": "The fence, mended.",
-            "pt": "A cerca, consertada."
+            "en": "Fence is back up.",
+            "pt": "Cerca em pé."
           },
           "lines": {
             "en": [
-              "%2$s is up and straight. Two of us, one morning, and nine months of me putting it off.",
-              "It is done, and whoever helped got fed, and they have been back twice since without being asked.",
-              "%2$s will hold five years. I would like to have been less proud about the nine months beforehand."
+              "Got %2$s straight and tight again. One morning's work after I spent nine months dreading it.",
+              "All patched up. Fed my helper a hot plate, and they've already wandered back twice just to check on the sheep.",
+              "Looks like %2$s will hold another five years. Wish I'd swallowed my stubbornness eight months ago."
             ],
             "pt": [
-              "%2$s está de pé e reta. Duas pessoas, uma manhã, e nove meses de eu adiando.",
-              "Está feito, e quem ajudou comeu, e voltou duas vezes desde então sem ser chamado.",
-              "%2$s aguenta cinco anos. Eu gostaria de ter sido menos orgulhosa nos nove meses anteriores."
+              "Deixamos %2$s firme de novo. Uma manhã de serviço, depois de nove meses eu enrolando.",
+              "Tudo fechado. Paguei um prato quente pra quem ajudou, e já voltou duas vezes aqui só pra ver o rebanho.",
+              "Do jeito que ficou, %2$s aguenta mais cinco anos. Queria ter engolido a teimosia oito meses atrás."
             ]
           },
           "replies": [
@@ -811,8 +816,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Asking worked, then.",
-                "pt": "Então pedir funcionou."
+                "en": "So asking actually paid off.",
+                "pt": "Então pedir ajuda deu certo."
               },
               "phrases": [
                 "asking worked then",
@@ -835,14 +840,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Asking with a date attached worked. Asking in general had failed twice, and I had drawn the wrong lesson from that.",
-                    "It did. I have lived alone on a hill long enough to have decided that asking is a kind of losing, which is nonsense and took nine months to notice.",
-                    "Thank you. I will do it sooner next time. That is the actual promise, and it is a harder one than the fence."
+                    "Pinning down a real day worked. Vague favors never go anywhere, I just learned the wrong lesson last time.",
+                    "Yeah, it did. Stay up on a hill long enough and you start treating favors like weakness, which is plain stupid.",
+                    "Thanks for the push. Next time I'll speak up sooner, even if my pride hates it worse than digging postholes."
                   ],
                   "pt": [
-                    "Pedir com data marcada funcionou. Pedir em geral tinha falhado duas vezes, e eu tinha tirado a lição errada disso.",
-                    "Funcionou. Vivi sozinha numa encosta tempo suficiente para decidir que pedir é uma forma de perder, o que é bobagem e levou nove meses para eu notar.",
-                    "Obrigada. Vou fazer mais cedo da próxima vez. Essa é a promessa de verdade, e é mais difícil que a cerca."
+                    "Marcar dia certo funcionou. Favor vago nunca sai do papel, eu que tinha tirado a lição errada.",
+                    "Deu sim. A gente se isola no morro e começa a achar que pedir ajuda é fraqueza, baita bobagem.",
+                    "Valeu pela força. Da próxima eu falo mais cedo, mesmo que o orgulho doa mais que cavar buraco de mourão."
                   ]
                 }
               }
@@ -854,13 +859,13 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Anything else on your list?",
-      "pt": "Mais alguma coisa na sua lista?"
+      "en": "Got anything else?",
+      "pt": "Tem mais alguma coisa?"
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of a lambing night?",
-        "pt": "Qual é a parte mais difícil de uma noite de parição?"
+        "en": "What's worst about a lambing night?",
+        "pt": "Qual a pior parte da parição?"
       },
       "requires_any": [
         "hardest",
@@ -872,8 +877,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the flock.",
-      "pt": "Vou deixar você com o rebanho."
+      "en": "Better let you tend the flock.",
+      "pt": "Vou te deixar cuidar do rebanho."
     }
   }
 }

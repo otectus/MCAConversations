@@ -4,6 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import dev.otectus.mcaconversations.compat.McaCompat;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons;
 import dev.otectus.mcaconversations.compat.mca.McaBinding;
 import dev.otectus.mcaconversations.compat.mca.McaHandles;
 import dev.otectus.mcaconversations.context.ContextCapabilities;
@@ -429,7 +430,8 @@ public final class LivingHistoriesCommand {
         AABB box = player.getBoundingBox().inflate(LOOK_RADIUS);
         Entity best = null;
         double bestDistance = Double.MAX_VALUE;
-        for (Entity entity : player.level().getEntities(player, box, McaCompat::isMcaVillager)) {
+        for (Entity entity : player.level().getEntities(player, box,
+                e -> McaCompat.isMcaVillager(e) && !MobCompatPersons.isHostilePerson(e))) {
             double distance = entity.distanceToSqr(player);
             if (distance < bestDistance) {
                 bestDistance = distance;

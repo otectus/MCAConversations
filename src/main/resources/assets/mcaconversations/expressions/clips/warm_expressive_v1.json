@@ -1,0 +1,76 @@
+{
+  "version": 3,
+  "name": "Warm (expressive)",
+  "author": "otectus (MCA: Conversations)",
+  "description": "Both hands open a little and the head tilts further.",
+  "uuid": "02a145bc-48cc-3e24-9c43-c35a00bfc441",
+  "emote": {
+    "beginTick": 4,
+    "endTick": 26,
+    "stopTick": 31,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": true,
+    "easeBeforeKeyframe": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 8.0
+        },
+        "rightArm": {
+          "pitch": -50.0,
+          "yaw": -15.0,
+          "roll": 18.0
+        },
+        "leftArm": {
+          "pitch": -30.0,
+          "yaw": 10.0,
+          "roll": -12.0
+        }
+      },
+      {
+        "tick": 14,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": -2.0,
+          "yaw": 0.0,
+          "roll": 12.0
+        },
+        "rightArm": {
+          "pitch": -55.0,
+          "yaw": -15.0,
+          "roll": 22.0
+        },
+        "leftArm": {
+          "pitch": -35.0,
+          "yaw": 12.0,
+          "roll": -16.0
+        }
+      },
+      {
+        "tick": 26,
+        "easing": "easeInOutSine",
+        "head": {
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 8.0
+        },
+        "rightArm": {
+          "pitch": -45.0,
+          "yaw": -12.0,
+          "roll": 16.0
+        },
+        "leftArm": {
+          "pitch": -25.0,
+          "yaw": 8.0,
+          "roll": -10.0
+        }
+      }
+    ]
+  }
+}

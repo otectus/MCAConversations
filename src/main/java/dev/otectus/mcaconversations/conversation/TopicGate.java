@@ -38,11 +38,16 @@ public final class TopicGate {
     public static boolean allows(TopicEntry entry, Entity villager, ServerPlayer player) {
         if (entry == null) return true;
         if (villager == null || !entry.allowsAge(McaCompat.ageGroup(villager))) return false;
+        // A Townstead Persona stays on its native route: no generic topic, by any entry path.
+        if (!dev.otectus.mcaconversations.compat.TownsteadStoryPolicy.genericAllowed(villager, player)) return false;
         if (entry.townstead() && !dev.otectus.mcaconversations.compat.Townstead.contentEnabled()) return false;
+        if (entry.townstead() && !TownsteadTopics.systemsOn(entry.id())) return false;
         if (entry.kingdomGate().map(gate -> KingdomBridge.allows(gate, player, villager)).orElse(true) == false) {
             return false;
         }
         if (entry.civicContact() && CivicBridge.speakerContext(player, villager).isEmpty()) return false;
+        if (entry.realmContact() && !dev.otectus.mcaconversations.compat.RealmDialogue.test(
+                new dev.otectus.mcaconversations.compat.RealmDialogue.Query(null, true, null, null), player, villager)) return false;
         // The perspective the topic is written from (1.8.0): a belt beside MCA's kids/parent constraint,
         // read from the same family tree, so no entry path can offer a child's lines to a parent.
         return allowsFamily(entry, () -> Relationships.rolesOf(villager, player),
@@ -111,6 +116,7 @@ public final class TopicGate {
                         && (!entry.townstead() || townsteadEvaluator.getAsBoolean())
                         && entry.kingdomGate().map(kingdomEvaluator::test).orElse(true)
                         && (!entry.civicContact() || civicContactEvaluator.getAsBoolean())
+                        && !entry.realmContact()
                         && allowsFamily(entry, roles, familyEvaluator)
                         && !TopicExhaustion.hidden(entry, true, exhaustedEvaluator.test(entry)))
                 .orElse(true);

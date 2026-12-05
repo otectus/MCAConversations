@@ -198,6 +198,28 @@
         "the best bit please"
       ],
       "category": "topics"
+    },
+    "chitchat.routine": {
+      "question": "conversations.cat.chitchat",
+      "answer": "routine",
+      "keywords": {
+        "routine": 1.6,
+        "usual": 1.1,
+        "habit": 1.1,
+        "schedule": 1.0
+      },
+      "requiresAny": [
+        "routine",
+        "usual",
+        "habit",
+        "schedule"
+      ],
+      "phrases": [
+        "what is your usual routine",
+        "what is your daily routine",
+        "tell me about your routine"
+      ],
+      "category": "topics"
     }
   }
 }

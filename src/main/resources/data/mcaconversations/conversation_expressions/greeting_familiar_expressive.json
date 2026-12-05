@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:greeting_familiar_expressive",
+  "enabled": true,
+  "trigger": "greeting_delivered",
+  "when": {
+    "band": [
+      "friend",
+      "confidant",
+      "partner",
+      "family"
+    ],
+    "intensity": "expressive",
+    "personality": [
+      "peppy",
+      "upbeat",
+      "playful",
+      "friendly",
+      "extroverted",
+      "flirty",
+      "confident"
+    ]
+  },
+  "priority": 65,
+  "audience": "inherit_utterance",
+  "chance": 1.0,
+  "choices": [
+    {
+      "profile": "mcaconversations:greet_wave_expressive",
+      "weight": 2
+    },
+    {
+      "profile": "mcaconversations:greet_wave",
+      "weight": 1
+    }
+  ]
+}

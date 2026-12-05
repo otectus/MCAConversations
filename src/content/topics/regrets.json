@@ -10,31 +10,31 @@
   "return_question": "conversations.cat.personal",
   "leave_lines": {
     "en": [
-      "It is done and it stays done.",
-      "Right. No use turning it over again.",
-      "That is where I leave it."
+      "No sense picking at old scabs. Let's leave it there.",
+      "What's done is done. I've got chores waiting anyway.",
+      "Enough looking backwards for one day."
     ],
     "pt": [
-      "Está feito e continua feito.",
-      "Certo. Não adianta remoer de novo.",
-      "É aí que eu deixo."
+      "Não adianta ficar cutucando ferida velha. Vamos parar por aqui.",
+      "O que passou, passou. Tenho mais o que fazer agora.",
+      "Chega de olhar para trás por hoje."
     ]
   },
   "ages": [
     "adult"
   ],
   "leave_label": {
-    "en": "Thank you for saying it.",
-    "pt": "Obrigado por dizer."
+    "en": "Fair enough, let's leave it.",
+    "pt": "Tudo bem, vamos deixar quieto."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about that?",
-      "pt": "Mais alguma coisa sobre isso?"
+      "en": "Still thinking about it?",
+      "pt": "Ainda pensando nisso?"
     },
     "leave": {
-      "en": "We'll leave the rest alone.",
-      "pt": "Deixamos o resto quieto."
+      "en": "Better not dig any deeper.",
+      "pt": "Melhor não mexer mais nisso."
     }
   },
   "scenes": [
@@ -85,19 +85,19 @@
       "cooldown_days": 7,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Something you'd take back.",
-        "pt": "Algo que você desfaria."
+        "en": "A weight you still carry.",
+        "pt": "Um peso que ainda fica."
       },
       "lines": {
         "en": [
-          "The kind of regret that bothers me is leaving something important unsaid.",
-          "I worry more about the honest words we hold back than the awkward ones we stumble through.",
-          "I think leaving important words unsaid can become a regret of its own."
+          "Biting my tongue when someone actually needed the truth. That sits heavier than any clumsy argument.",
+          "You tell yourself staying quiet keeps the peace, until years pass and the chance to speak up is gone.",
+          "Funny how the words you hold back to avoid trouble end up bothering you longest."
         ],
         "pt": [
-          "O tipo de arrependimento que me incomoda é deixar algo importante por dizer.",
-          "Penso mais nas palavras honestas que guardamos do que nas palavras atrapalhadas que conseguimos dizer.",
-          "Acho que deixar palavras importantes por dizer pode virar um arrependimento."
+          "Engolir a verdade quando alguém precisava ouvir. Isso pesa bem mais do que qualquer discussão boba.",
+          "Você acha que ficar quieto evita confusão, até os anos passarem e não dar mais para falar.",
+          "Curioso como o que a gente guarda para evitar atrito acaba incomodando por mais tempo."
         ]
       },
       "replies": [
@@ -110,15 +110,16 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Silence can cost a lot.",
-            "pt": "O silêncio pode custar caro."
+            "en": "Keeping quiet takes its own toll.",
+            "pt": "Ficar calado também cobra seu preço."
           },
           "phrases": [
             "silence can cost a lot"
           ],
           "requires_any": [
             "cost",
-            "lot"
+            "lot",
+            "keeping"
           ],
           "disposition": {
             "trust": 4,
@@ -138,14 +139,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "It can. Though that doesn't mean every thought needs to be said immediately.",
-                "Yes. Knowing when to speak is the difficult part.",
-                "It can. So can careless words. That's why I'd take some care."
+                "Does, yeah. Still, running your mouth without thinking causes plenty of damage too.",
+                "Right enough. Trouble is figuring out the difference between tact and cowardice in the moment.",
+                "I suppose so. Even then, some things take a day or two before you know how to say them right."
               ],
               "pt": [
-                "Pode sim. Mas isso não quer dizer que todo pensamento precise ser dito na hora.",
-                "Sim. Saber quando falar é a parte difícil.",
-                "Pode. Palavras descuidadas também. Por isso eu teria cuidado."
+                "Cobra mesmo. Mas sair falando tudo sem pensar também faz um estrago danado.",
+                "Tem razão. O difícil é saber, na hora, se você está tendo tato ou só medo.",
+                "Pois é. Mesmo assim, tem coisa que precisa assentar um dia ou dois para sair do jeito certo."
               ]
             },
             "epistemic": "inferred",
@@ -161,15 +162,16 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What would you try to do differently?",
-            "pt": "O que você tentaria fazer diferente?"
+            "en": "What would you change next time?",
+            "pt": "O que você faria diferente hoje?"
           },
           "phrases": [
             "what would you try to do differently"
           ],
           "requires_any": [
             "try",
-            "differently"
+            "differently",
+            "change"
           ],
           "disposition": {
             "familiarity": 3
@@ -183,14 +185,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "Ask a plain question before assuming I know the answer.",
-                "Say what I mean while there's still a chance to hear the other person's side.",
-                "Try asking before deciding what the other person must think."
+                "I'd ask straight out instead of guessing what's going on in their head.",
+                "Speak up while the door's still open, even if my voice shakes a bit.",
+                "Stop rehearsing the whole argument alone and just hear what the other person actually thinks."
               ],
               "pt": [
-                "Fazer uma pergunta direta antes de presumir que sei a resposta.",
-                "Dizer o que penso enquanto ainda há chance de ouvir o outro lado.",
-                "Tentar perguntar antes de decidir o que a outra pessoa deve pensar."
+                "Perguntaria direto, em vez de ficar inventando o que passa na cabeça dos outros.",
+                "Falaria logo enquanto ainda dá tempo, mesmo com a voz meio travada.",
+                "Pararia de ensaiar a briga sozinho e ouviria o que a pessoa realmente pensa."
               ]
             },
             "epistemic": "inferred"
@@ -235,19 +237,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "Anything you'd change?",
-        "pt": "Alguma coisa que mudaria?"
+        "en": "Small things you look back on?",
+        "pt": "Algo pequeno que mudaria?"
       },
       "lines": {
         "en": [
-          "Winning an argument isn't always worth it. I'd rather keep a friendship than collect the last word.",
-          "I think a small disagreement can get expensive if you treat it like a contest.",
-          "I'd be careful about winning a point at a friend's expense."
+          "Being right feels great for five minutes, until you realize you ran off someone good over nothing.",
+          "I used to chase the last word in every squabble. Costs you more friends than it's worth.",
+          "Half the rows I got worked up over weren't worth losing a neighbor's company for."
         ],
         "pt": [
-          "Ganhar uma discussão nem sempre vale a pena. Prefiro manter uma amizade a ficar com a última palavra.",
-          "Acho que uma discordância pequena pode sair caro se virar competição.",
-          "Eu teria cuidado antes de ganhar um argumento à custa de uma amizade."
+          "Ter razão é ótimo por cinco minutos, até você perceber que afastou gente boa por bobagem.",
+          "Antes eu fazia questão da última palavra em qualquer briga. Sai caro demais para uma amizade.",
+          "Metade das discussões em que me meti não valia perder a companhia de um amigo."
         ]
       },
       "replies": [
@@ -260,8 +262,8 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "There's room to put things right.",
-            "pt": "Dá para tentar consertar as coisas."
+            "en": "You can still patch things up.",
+            "pt": "Ainda dá para consertar isso."
           },
           "phrases": [
             "theres room to put things right"
@@ -285,14 +287,14 @@
             "shape": "plan",
             "lines": {
               "en": [
-                "Often, yes. An apology has a better chance than pretending nothing happened.",
-                "Sometimes. The other person still gets to decide what they can forgive.",
-                "There can be. Trying honestly is better than assuming it's too late."
+                "Usually, yeah. Owning up beats walking past each other like strangers.",
+                "I think so. At least knocking on the door beats sitting home assuming they hate you.",
+                "Fair point. A straight apology usually opens more doors than stubbornness ever did."
               ],
               "pt": [
-                "Muitas vezes, sim. Um pedido de desculpas tem mais chance que fingir que nada aconteceu.",
-                "Às vezes. A outra pessoa ainda decide o que consegue perdoar.",
-                "Pode haver. Tentar com honestidade é melhor que presumir que é tarde demais."
+                "Na maioria das vezes, sim. Pedir desculpa é bem melhor que passar reto na rua feito estranho.",
+                "Acho que sim. Bater na porta já vale mais do que ficar em casa achando que acabou.",
+                "Verdade. Um pedido sincero costuma abrir mais portas do que a teimosia."
               ]
             },
             "epistemic": "inferred"
@@ -307,15 +309,16 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "How would you mend a friendship?",
-            "pt": "Como você tentaria recuperar uma amizade?"
+            "en": "How do you start mending that?",
+            "pt": "Por onde você começa a consertar?"
           },
           "phrases": [
             "how would you mend a friendship"
           ],
           "requires_any": [
             "mend",
-            "friendship"
+            "friendship",
+            "mending"
           ],
           "disposition": {
             "familiarity": 2
@@ -328,19 +331,19 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "I'd start with what I did wrong, without adding a list of what they did.",
-                "Ask if they're willing to talk. Then listen to the answer, even if it's no.",
-                "Own my part, then give the other person room to answer."
+                "Own my side of the mess first, without dragging up all their faults right behind it.",
+                "Ask if they even want to hash it out, and actually take no for an answer if they don't.",
+                "Put my pride in my pocket, say where I slipped up, and let them decide the next move."
               ],
               "pt": [
-                "Começaria pelo que eu fiz de errado, sem emendar uma lista dos erros da outra pessoa.",
-                "Perguntaria se a pessoa quer conversar. Depois ouviria a resposta, mesmo que fosse não.",
-                "Assumir minha parte, depois dar espaço para a outra pessoa responder."
+                "Assumir logo o que eu fiz de errado, sem emendar uma cobrança do que o outro fez.",
+                "Perguntar se a pessoa quer conversar e aceitar na boa se ela disser que não.",
+                "Guardar o orgulho no bolso, admitir onde errei e deixar o outro decidir o próximo passo."
               ]
             },
             "prompt": {
-              "en": "Trying to put things right.",
-              "pt": "Tentar acertar as coisas."
+              "en": "Clearing the air.",
+              "pt": "Passando as coisas a limpo."
             },
             "obligations": [
               "clarify",
@@ -363,28 +366,29 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Then I'd give them space. Wanting to apologise doesn't entitle me to their time.",
-                      "Respect that answer. I'd need to change my behaviour even if they never heard the speech.",
-                      "I'd wait rather than turn the apology into another demand."
+                      "Back off and let them breathe. Saying sorry doesn't buy you instant forgiveness.",
+                      "Take it on the chin and fix my habits anyway, whether they want to hear it or not.",
+                      "Leave the door open and walk away. Pushing an apology only makes you a nuisance twice."
                     ],
                     "pt": [
-                      "Aí eu daria espaço. Querer pedir desculpas não me dá direito ao tempo dela.",
-                      "Respeitaria a resposta. Precisaria mudar meu comportamento mesmo que ela nunca ouvisse o discurso.",
-                      "Eu esperaria, em vez de transformar o pedido de desculpas em outra cobrança."
+                      "Dar espaço e parar de insistir. Pedir desculpa não obriga ninguém a te perdoar na hora.",
+                      "Engolir a resposta e mudar de atitude do mesmo jeito, querendo a pessoa ouvir ou não.",
+                      "Deixar a porta aberta e seguir em frente. Forçar desculpa só piora o incômodo."
                     ]
                   },
                   "temporal": "current"
                 },
                 "label": {
-                  "en": "How would you handle someone refusing an apology?",
-                  "pt": "Como você lidaria com alguém recusando um pedido de desculpas?"
+                  "en": "What if they turn your apology down?",
+                  "pt": "E se não aceitarem suas desculpas?"
                 },
                 "phrases": [
                   "how would you handle someone refusing an apology"
                 ],
                 "requires_any": [
                   "handle",
-                  "refusing"
+                  "refusing",
+                  "apology"
                 ]
               },
               {
@@ -403,21 +407,21 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Yes. Otherwise it's a request to go back to the same problem.",
-                      "I agree. Words matter, but so does what happens after them.",
-                      "That's fair. I should be able to say what I intend to do differently."
+                      "Fair enough. Saying sorry without changing anything is just asking for another pass.",
+                      "True. Anybody can talk cheap when they're trying to smooth things over.",
+                      "Can't argue with that. If I don't act differently next time, the talk meant nothing."
                     ],
                     "pt": [
-                      "Sim. Senão é um pedido para voltar ao mesmo problema.",
-                      "Concordo. As palavras importam, mas o que vem depois também.",
-                      "É justo. Devo conseguir dizer o que pretendo fazer diferente."
+                      "Tem razão. Pedir desculpa sem mudar nada é só querer carta branca para errar de novo.",
+                      "Verdade. Falar bonito na hora de apagar incêndio qualquer um fala.",
+                      "Não dá para discordar. Se eu repetir a mesma história depois, a conversa não valeu de nada."
                     ]
                   },
                   "temporal": "current"
                 },
                 "label": {
-                  "en": "An apology ought to include a change.",
-                  "pt": "Um pedido de desculpas deve vir com uma mudança."
+                  "en": "Sorry doesn't count if nothing changes.",
+                  "pt": "Desculpa sem mudança não vale muito."
                 },
                 "phrases": [
                   "an apology ought to include a change"
@@ -425,7 +429,8 @@
                 "requires_any": [
                   "ought",
                   "include",
-                  "change"
+                  "change",
+                  "sorry"
                 ]
               }
             ],

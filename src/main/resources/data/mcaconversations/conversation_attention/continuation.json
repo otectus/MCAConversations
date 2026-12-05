@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:continuation",
+  "enabled": true,
+  "comment": "A thread the two of you left open is ready to pick up, and has an authored way back.",
+  "provider": "mcaconversations:continuation",
+  "category": "mcaconversations:follow_up",
+  "priority": 70,
+  "preview_disclosure": "known_subject",
+  "audience": "eligible_player",
+  "requirements": {
+    "available_route": true
+  },
+  "novelty": "source_semantic_revision",
+  "consume_on": "matching_line_delivered",
+  "invitation_profile": "mcaconversations:beckon",
+  "urgency": 2
+}
