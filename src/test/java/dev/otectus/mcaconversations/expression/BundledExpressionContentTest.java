@@ -136,14 +136,17 @@ class BundledExpressionContentTest {
         assertEquals(AttentionCategory.ROMANCE, romance.category());
         assertTrue(romance.adultSpeaker() && romance.romantic());
         Map<?, ?> en = new com.google.gson.Gson().fromJson(Files.readString(ASSETS.resolve("lang/en_us.json")), Map.class);
-        Map<?, ?> pt = new com.google.gson.Gson().fromJson(Files.readString(ASSETS.resolve("lang/pt_br.json")), Map.class);
+        Map<?, ?> ptBr = new com.google.gson.Gson().fromJson(Files.readString(ASSETS.resolve("lang/pt_br.json")), Map.class);
+        Map<?, ?> ptPt = new com.google.gson.Gson().fromJson(Files.readString(ASSETS.resolve("lang/pt_pt.json")), Map.class);
         for (AttentionCategory category : AttentionCategory.values()) {
             assertTrue(Files.isRegularFile(ASSETS.resolve(category.iconPath())), "icon for " + category);
-            assertTrue(en.containsKey(category.labelKey()) && pt.containsKey(category.labelKey()), "label for " + category);
+            assertTrue(en.containsKey(category.labelKey())
+                    && ptBr.containsKey(category.labelKey())
+                    && ptPt.containsKey(category.labelKey()), "label for " + category);
         }
         for (String key : List.of(AttentionCategory.genericLabelKey(), "gui.mcaconversations.signal.new",
                 "gui.mcaconversations.signal.temperature.hot", "gui.mcaconversations.signal.temperature.cold")) {
-            assertTrue(en.containsKey(key) && pt.containsKey(key), key);
+            assertTrue(en.containsKey(key) && ptBr.containsKey(key) && ptPt.containsKey(key), key);
         }
         for (String frame : List.of("frame.png", "frame_contrast.png")) {
             assertTrue(Files.isRegularFile(ASSETS.resolve("textures/gui/conversation_signals/" + frame)), frame);

@@ -62,8 +62,17 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
     static final String MOVEMENT_MIXIN = "dev.otectus.mcaconversations.mixin.InteractTaskMovementMixin";
     static final String MOVEMENT_TIMED_MIXIN = "dev.otectus.mcaconversations.mixin.InteractTaskMovementTimedMixin";
 
+    /** The two fallback-scope hooks, one per shape of {@code DialogueType.applyFallback} (1.8.7). */
+    static final String FALLBACK_SCOPE_MIXIN =
+            "dev.otectus.mcaconversations.mixin.client.DialogueTypeOverlayScopeMixin";
+    static final String FALLBACK_GATED_SCOPE_MIXIN =
+            "dev.otectus.mcaconversations.mixin.client.DialogueTypeGatedOverlayScopeMixin";
+
     /** The shapes of {@code followPlayer} this mod has a handler for. */
     public enum FollowShape { VILLAGER, VILLAGER_AND_TIME }
+
+    /** The shapes of {@code DialogueType.applyFallback} this mod has a handler for. */
+    public enum ApplyFallbackShape { KEY_ONLY, KEY_AND_GATE }
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
@@ -80,6 +89,11 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
             // applies neither and the villager follows, as it does without this mod.
             FollowShape shape = followShape(classBytes(owner, targetClassName));
             return shape != null && mixinClassName.equals(shape == FollowShape.VILLAGER ? MOVEMENT_MIXIN : MOVEMENT_TIMED_MIXIN);
+        }
+        if (FALLBACK_SCOPE_MIXIN.equals(mixinClassName) || FALLBACK_GATED_SCOPE_MIXIN.equals(mixinClassName)) {
+            ApplyFallbackShape shape = applyFallbackShape(classBytes(owner, targetClassName));
+            return shape != null && mixinClassName.equals(
+                    shape == ApplyFallbackShape.KEY_ONLY ? FALLBACK_SCOPE_MIXIN : FALLBACK_GATED_SCOPE_MIXIN);
         }
         return !LEGACY_PANEL_MIXIN.equals(mixinClassName) || !Boolean.TRUE.equals(present("townstead", CLIENT_API_V1));
     }
@@ -160,6 +174,44 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
                         : args.length == 2 && args[0].getSort() == org.objectweb.asm.Type.OBJECT
                                 && args[1].getSort() == org.objectweb.asm.Type.LONG ? FollowShape.VILLAGER_AND_TIME : null;
                 if (shape == null || found != null) return null;
+                found = shape;
+            }
+            return found;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /**
+     * The shape of {@code DialogueType.applyFallback} in these class bytes: {@code (String) -> String},
+     * {@code (String, BooleanSupplier) -> String}, or null for anything else. Read with ASM from the
+     * bytes alone so no MCA type is loaded or named.
+     */
+    public static ApplyFallbackShape applyFallbackShape(byte[] bytes) {
+        if (bytes == null) {
+            return null;
+        }
+        try {
+            ClassNode node = new ClassNode();
+            new org.objectweb.asm.ClassReader(bytes).accept(node, org.objectweb.asm.ClassReader.SKIP_CODE);
+            ApplyFallbackShape found = null;
+            for (org.objectweb.asm.tree.MethodNode method : node.methods) {
+                if (!"applyFallback".equals(method.name)) continue;
+                if ((method.access & org.objectweb.asm.Opcodes.ACC_STATIC) == 0) continue;
+                if (!"Ljava/lang/String;".equals(org.objectweb.asm.Type.getReturnType(method.desc).getDescriptor())) {
+                    continue;
+                }
+                org.objectweb.asm.Type[] args = org.objectweb.asm.Type.getArgumentTypes(method.desc);
+                ApplyFallbackShape shape = args.length == 1
+                        && "Ljava/lang/String;".equals(args[0].getDescriptor())
+                        ? ApplyFallbackShape.KEY_ONLY
+                        : args.length == 2
+                        && "Ljava/lang/String;".equals(args[0].getDescriptor())
+                        && "Ljava/util/function/BooleanSupplier;".equals(args[1].getDescriptor())
+                        ? ApplyFallbackShape.KEY_AND_GATE : null;
+                if (shape == null || found != null) {
+                    return null;
+                }
                 found = shape;
             }
             return found;

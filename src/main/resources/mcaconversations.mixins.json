@@ -18,6 +18,8 @@
   "client": [
     "client.ChatListenerSpeechMixin",
     "client.ChatScreenChoiceMixin",
+    "client.DialogueTypeGatedOverlayScopeMixin",
+    "client.DialogueTypeOverlayScopeMixin",
     "client.HumanoidModelExpressionMixin",
     "client.InteractScreenChoiceMixin",
     "client.MCAClientMixin",

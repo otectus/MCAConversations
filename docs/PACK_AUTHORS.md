@@ -11,7 +11,7 @@ Adding dialogue requires **both** halves because Minecraft loads `data/` from da
 | Half | Install Path | Reload Command | Holds |
 |---|---|---|---|
 | **Data pack** | `<world>/datapacks/<pack>/` | `/reload` | `dialogues/`, `conversation_catalog/`, `conversation_beats/`, `chat_intents/`, Living Histories JSON, `conversation_expressions/`, `conversation_expression_profiles/`, `conversation_attention/` |
-| **Resource pack** | `<instance>/resourcepacks/<pack>/` | `F3 + T` | `assets/<ns>/lang/en_us.json`, `pt_br.json`, personality overlays (`assets/mca_dialogue_<personality>/lang/`), gesture `expressions/manifest.json` + clips, signal icons |
+| **Resource pack** | `<instance>/resourcepacks/<pack>/` | `F3 + T` | `assets/<ns>/lang/en_us.json`, `pt_br.json`, `pt_pt.json` (base namespaces), personality overlays (`assets/mca_dialogue_<personality>/lang/`), gesture `expressions/manifest.json` + clips, signal icons |
 
 ### `pack.mcmeta` formats by version
 

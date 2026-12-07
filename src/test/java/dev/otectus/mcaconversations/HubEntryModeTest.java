@@ -105,7 +105,7 @@ class HubEntryModeTest {
     /** The label the button renders with; MCA builds it as dialogue.<question>.<answer>. */
     @Test
     void injectedAnswerHasALabelInEveryAuthoredLocale() throws IOException {
-        for (String locale : new String[]{"en_us", "pt_br"}) {
+        for (String locale : new String[]{"en_us", "pt_br", "pt_pt"}) {
             String lang = Files.readString(
                     TestPaths.of("src/main/resources/assets/mca_dialogue/lang/" + locale + ".json"));
             assertTrue(JsonParser.parseString(lang).getAsJsonObject().has("dialogue.main.conversations"),

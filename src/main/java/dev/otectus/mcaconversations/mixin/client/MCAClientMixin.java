@@ -23,11 +23,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * complete {@code pt_br} overlay set is therefore not enough on its own; without this hook it would
  * never be read.
  *
- * <p><b>This only ever widens the language check, never the other two.</b> The TTS-pack and
- * online-TTS guards exist because MCA's voice packs record one audio file per base key and cannot
- * follow a personality-specific key; overriding those would silently break voiced dialogue. So we
- * re-test both conditions ourselves and bail out if either holds — the hook can turn
- * {@code false} into {@code true} only when the sole reason for the {@code false} was the locale.
+ * <p><b>This only ever widens the language check for keys overlaid by this mod, and never overrides
+ * MCA's voice-pack guards or native MCA keys (1.8.7).</b> Upstream MCA ships English-only
+ * {@code mca_dialogue_<personality>} packs for native keys such as {@code dialogue.main*},
+ * {@code dialogue.greet*}, and {@code dialogue.chat.success/*}; widening the gate globally made
+ * {@code Language.getInstance()} resolve those English personality keys ahead of the localized
+ * base {@code dialogue.*} entry in {@code pt_br}. Reading {@link OverlayLocales#activeKeyHasOverlay()}
+ * ensures widening happens only while {@code DialogueType.applyFallback} is resolving a key prefix
+ * covered by this mod's personality overlays. The TTS-pack and online-TTS guards exist because MCA's
+ * voice packs record one audio file per base key and cannot follow a personality-specific key;
+ * overriding those would silently break voiced dialogue. So we re-test both conditions ourselves
+ * and bail out if either holds — the hook can turn {@code false} into {@code true} only when the
+ * sole reason for the {@code false} was the locale and the active key belongs to our overlays.
  * MCA's own config flag is read through {@link McaHandles#onlineTtsEnabled()}, which defaults to
  * "leave MCA's answer alone" when it cannot be read, so an unreadable config can never widen the gate.
  *
@@ -51,6 +58,9 @@ public abstract class MCAClientMixin {
                     dev.otectus.mcaconversations.client.dialogue.dev.ClientDiagnostics.Hook.MCA_CLIENT);
             if (Boolean.TRUE.equals(cir.getReturnValue())) {
                 return; // MCA already allows it; nothing to widen.
+            }
+            if (!OverlayLocales.activeKeyHasOverlay()) {
+                return; // Native MCA or unowned key — keep MCA's own locale gate so English overlays never leak.
             }
             Minecraft client = Minecraft.getInstance();
             if (client == null || client.options == null) {

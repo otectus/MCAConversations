@@ -28,8 +28,12 @@ and 7.6.20 (still supported at runtime).
   prefixed keys fall back to.
 - Per-personality dialogue is gated client-side by `MCAClient.useExpandedPersonalityTranslations()`:
   off when an `MCAVoices` pack is active, when online TTS is enabled, or when the language is
-  outside MCA's list. This mod widens the **language** part only, for locales it ships complete
-  overlays for (`en_us`, `pt_br`).
+  outside MCA's list. This mod widens the **language** part only for locales it ships complete
+  personality overlays for (`en_us`, `pt_br` in `OverlayLocales.WITH_PERSONALITY_OVERLAYS`), and
+  scopes that widening strictly to keys covered by those overlays (`DialogueTypeOverlayScopeMixin` /
+  `DialogueTypeGatedOverlayScopeMixin` via `OverlayLocales.activeKeyHasOverlay()`), so native MCA
+  dialogue falls back to base translations cleanly and `pt_pt` (`OverlayLocales.BASE_SHIPPED_LOCALES`)
+  uses the shipped base pool directly.
 - Within a result, each entry of `"conditions"` contributes `chance × conditionValue` to the
   result's score on top of `baseChance`; unknown condition keys are skipped with a log warning.
   Multiple condition keys inside one `{...}` entry are ANDed.
@@ -1377,7 +1381,7 @@ that are not are the ones worth being honest with yourself about.
 
 **Words**
 
-- [ ] `en_us` and `pt_br` land in the same change, with matching keys and placeholders.
+- [ ] `en_us`, `pt_br`, and (for base namespaces) `pt_pt` land in the same change, with matching keys and placeholders (`LocaleParityTest`).
 - [ ] Every `say` key has its variant pool. The floor `ContentLintTest.sayKeyPoolsMeetTheVariantFloor`
       actually enforces is **3 lines**, relaxed to **2** for the precision-targeted pools:
       `conversations.work.prof.*`, `conversations.food.trait.*`, and any key ending `.child`,

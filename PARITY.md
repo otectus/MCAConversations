@@ -1,4 +1,4 @@
-> **Current release: 1.8.6.** Verified against Forge `1.8.6` via [parity-1.8.6-adaptations.json](tools/parity/parity-1.8.6-adaptations.json) (`tools/verify_release_parity.py`) and [Compatibility and integrations](docs/COMPATIBILITY.md).
+> **Current release: 1.8.7.** Verified against Forge `1.8.7` via [parity-1.8.7-adaptations.json](tools/parity/parity-1.8.7-adaptations.json) (`tools/verify_release_parity.py`) and [Compatibility and integrations](docs/COMPATIBILITY.md).
 > The older 1.6.0 inventory below is retained as historical port documentation.
 
 # PARITY.md — MCA: Conversations 1.20.1 Forge (v1.6.0) → 1.21.1 NeoForge
@@ -108,7 +108,7 @@ PORT_STATUS.md § Verification is empty for that directory. Paths are relative t
 - [x] `data/mcaconversations/village_culture/` — 2 (`base.json`, `townstead.json`; byte-identical)
 - [x] `data/mcaconversations/{thread_templates,episode_templates,conversation_scenes,commitment_templates}/generated.json`, `identity_tokens/base.json` (byte-identical)
 - [x] `data/mcaconversations/interiority/`, `conversation_catalog/` — byte-identical
-- [x] `assets/mcaconversations/lang/en_us.json`, `pt_br.json` — 549 keys each, byte-identical to SOURCE
+- [x] `assets/mcaconversations/lang/{en_us,pt_br,pt_pt}.json` — 773 keys each, byte-identical to SOURCE; `assets/mca_dialogue/lang/pt_pt.json` — 15,099 keys, byte-identical to SOURCE; `assets/mcaconversations/townstead_emotions/pt_pt.json` and `data/mcaconversations/lang/pt_pt.json` byte-identical to SOURCE
 - [x] `assets/mca_dialogue*/lang/*` — 22 namespaces × 2 files, byte-identical; `assets/mcaconversations/textures/gui/` copied
 - [x] Tree-hash acceptance met on 2026-09-03: every file under `src/main/resources` hash-equals SOURCE except `META-INF/neoforge.mods.toml`, `pack.mcmeta`, `mcaconversations.mixins.json` (1,121 = 1,121 files)
 - [x] `src/content/**` (94 files, sha-equal) + `authoring/*` (7 test-source files; no-arg repository defaults via `TestPaths`, explicit JavaExec args unchanged) + Gradle tasks `verifyGeneratedConversationContent`, `generateConversationContent`, `verifyVoiceOverlays`, `generateVoiceOverlays`, `conversationsReports` (`build` depends on it); `verifyJarContents` floors raised to live counts (dialogues 920, beats 110, chat_intents 26, …)

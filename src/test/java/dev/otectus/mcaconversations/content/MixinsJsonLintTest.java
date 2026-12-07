@@ -38,6 +38,10 @@ class MixinsJsonLintTest {
         List<String> clientNames = new ArrayList<>();
         clientMixins.forEach(e -> clientNames.add(e.getAsString()));
         assertTrue(clientNames.contains("client.MCAClientMixin"), "overlay-locale mixin missing");
+        assertTrue(clientNames.contains("client.DialogueTypeOverlayScopeMixin"),
+                "un-gated DialogueType overlay-scope mixin missing");
+        assertTrue(clientNames.contains("client.DialogueTypeGatedOverlayScopeMixin"),
+                "gated DialogueType overlay-scope mixin missing");
 
         // VillagerMessageMixin is gone for good. On 1.20.1 MCA's VillagerMessage carried the line as
         // JSON and re-parsed it per read, so the UI and the chat copy drew different random variants;

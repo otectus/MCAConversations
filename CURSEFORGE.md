@@ -13,6 +13,10 @@ what you've talked about before.
 
 ---
 
+## New in 1.8.7
+
+- **Portuguese (`pt_br` & `pt_pt`) dialogue and Chat Mode fixes.** Fixed native MCA lines falling back to English when playing in **Português (Brasil)** (`pt_br`) by scoping personality-overlay lookup widening strictly to keys covered by MCA: Conversations, added complete **Português (Portugal)** (`pt_pt`) base UI/dialogue translations, added Portuguese Chat Mode recognition across every topic and hub prompt, and cleaned up English/Portuguese wording issues.
+
 ## New in 1.8.6
 
 - **Multi-dimension & revival safety.** Villages in different dimensions no longer collide on gossip residency, court news, or culture, and a revived villager (`MCACorpses` / Staff of Life) keeps their memories and dispositions during a 14-day grace period.
@@ -229,7 +233,7 @@ about our future? Is anything weighing on you?*
 
 ## Requirements
 
-**Languages:** English and Brazilian Portuguese, both complete — menus, dialogue, every personality voice and the whole chat-mode vocabulary (40,939 key/value entries per locale across 23 namespaces).
+**Languages:** English (`en_us`) and Brazilian Portuguese (`pt_br`) are complete across menus, dialogue, all 21 personality overlays, and Chat Mode (40,939 key/value entries per locale across 23 namespaces). European Portuguese (`pt_pt`) is also completely translated across menus, the 15,099-key base dialogue pool, Townstead emotions, Chronicle entries, and Chat Mode.
 
 | | |
 |---|---|

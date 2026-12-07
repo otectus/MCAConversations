@@ -746,8 +746,8 @@ tasks.register('verifyJarContents') {
             }
         }
         def langFiles = entries.count { it.startsWith('assets/') && it.contains('/lang/') && it.endsWith('.json') }
-        if (langFiles < 46) {
-            problems << "only ${langFiles} lang files; 46 are expected across 23 namespaces"
+        if (langFiles < 48) {
+            problems << "only ${langFiles} lang files; 48 are expected across 23 namespaces"
         }
 
         // --- nothing shaded ---

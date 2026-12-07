@@ -84,6 +84,38 @@ class MixinTargetPluginTest {
         assertEquals(MixinTargetPlugin.FollowShape.VILLAGER_AND_TIME, MixinTargetPlugin.followShape(timedVoid));
     }
 
+    @Test
+    @DisplayName("applyFallbackShape distinguishes key-only, BooleanSupplier-gated, and invalid signatures")
+    void applyFallbackShapeChecksModifiersAndParameters() {
+        byte[] nonStaticOrWrongReturn = buildClassBytes(writer -> {
+            writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PUBLIC,
+                    "applyFallback", "(Ljava/lang/String;)Ljava/lang/String;", null, null).visitEnd();
+            writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PUBLIC | org.objectweb.asm.Opcodes.ACC_STATIC,
+                    "applyFallback", "(Ljava/lang/String;)V", null, null).visitEnd();
+        });
+        assertNull(MixinTargetPlugin.applyFallbackShape(nonStaticOrWrongReturn));
+
+        byte[] keyOnly = buildClassBytes(writer ->
+                writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PUBLIC | org.objectweb.asm.Opcodes.ACC_STATIC,
+                        "applyFallback", "(Ljava/lang/String;)Ljava/lang/String;", null, null).visitEnd());
+        assertEquals(MixinTargetPlugin.ApplyFallbackShape.KEY_ONLY, MixinTargetPlugin.applyFallbackShape(keyOnly));
+
+        byte[] gated = buildClassBytes(writer ->
+                writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PUBLIC | org.objectweb.asm.Opcodes.ACC_STATIC,
+                        "applyFallback", "(Ljava/lang/String;Ljava/util/function/BooleanSupplier;)Ljava/lang/String;",
+                        null, null).visitEnd());
+        assertEquals(MixinTargetPlugin.ApplyFallbackShape.KEY_AND_GATE, MixinTargetPlugin.applyFallbackShape(gated));
+
+        byte[] overloaded = buildClassBytes(writer -> {
+            writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PUBLIC | org.objectweb.asm.Opcodes.ACC_STATIC,
+                    "applyFallback", "(Ljava/lang/String;)Ljava/lang/String;", null, null).visitEnd();
+            writer.visitMethod(org.objectweb.asm.Opcodes.ACC_PUBLIC | org.objectweb.asm.Opcodes.ACC_STATIC,
+                    "applyFallback", "(Ljava/lang/String;Ljava/util/function/BooleanSupplier;)Ljava/lang/String;",
+                    null, null).visitEnd();
+        });
+        assertNull(MixinTargetPlugin.applyFallbackShape(overloaded));
+    }
+
     private static byte[] buildClassBytes(java.util.function.Consumer<org.objectweb.asm.ClassWriter> body) {
         org.objectweb.asm.ClassWriter writer = new org.objectweb.asm.ClassWriter(0);
         writer.visit(org.objectweb.asm.Opcodes.V17, org.objectweb.asm.Opcodes.ACC_PUBLIC,

@@ -61,7 +61,7 @@ dev.otectus.mcaconversations.identity                10 files
 dev.otectus.mcaconversations.interiority             2 files
 dev.otectus.mcaconversations.locale                  3 files
 dev.otectus.mcaconversations.mixin                   9 files
-dev.otectus.mcaconversations.mixin.client            10 files
+dev.otectus.mcaconversations.mixin.client            12 files
 dev.otectus.mcaconversations.network                 23 files
 dev.otectus.mcaconversations.personality             3 files
 dev.otectus.mcaconversations.profession              4 files
@@ -102,15 +102,16 @@ _No datagen providers detected — assets and data JSON are hand-written._
 | block tags | 0 |
 | item tags | 0 |
 | biome modifiers | 0 |
-| lang files | en_us.json, pt_br.json |
+| lang files | en_us.json, pt_br.json, pt_pt.json |
 
 Run `check_mod.py` for a full consistency check (missing models, lang keys, textures).
 
 <!-- MODMAP:AUTO:END — everything below is hand-maintained and preserved -->
 
+
 ## Current focus
 
-1.8.6 (pushed on `neoforge/1.21.1`, **protocol 6**, full parity with Forge 1.20.1 `1.8.6` verified via `tools/parity/parity-1.8.6-adaptations.json`). Includes 1.8.4 `realm_court` support for MCA: Kingdoms, multi-dimension village isolation, 14-day death-prune revival grace, `LocalizedChat` / `MobCompatPersons` / coin-economy compatibility, and Chat Mode / presentation fixes.
+1.8.7 (pushed on `neoforge/1.21.1`, **protocol 6**, full parity with Forge 1.20.1 `1.8.7` verified via `tools/parity/parity-1.8.7-adaptations.json`). Scoped `MCAClientMixin` personality-overlay widening to overlay-covered keys via `OverlayLocales` + `DialogueTypeOverlayScopeMixin` / `DialogueTypeGatedOverlayScopeMixin` so `pt_br` native MCA dialogue never falls back to English, added complete `pt_pt` base localization across UI/dialogue/Townstead/Chronicle, added full Portuguese Chat Mode & hub recognition, fixed English/Portuguese wording issues, and raised `verifyJarContents` lang floor to 48.
 
 ## Roadmap
 

@@ -1,6 +1,6 @@
 # Chat mode and living villages
 
-**Chat Mode** lets you talk to MCA villagers by simply typing in Minecraft's normal chat box. There is no AI or external server — matching is completely local, deterministic, typo-tolerant, and driven by datapack intent files (`chat_intents/`), routing directly into the **exact same dialogue engine** as the GUI.
+**Chat Mode** lets you talk to MCA villagers by simply typing in Minecraft's normal chat box. There is no AI or external server — matching is completely local, deterministic, accent- and typo-tolerant (`en_us`, `pt_br`, and `pt_pt`), and driven by datapack intent files (`chat_intents/`), routing directly into the **exact same dialogue engine** as the GUI.
 
 ---
 

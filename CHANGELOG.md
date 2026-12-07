@@ -14,6 +14,19 @@ MCA: Crime 0.7.5; those jars are not packaged.
 Entries up to and including 1.2.1 describe the Minecraft 1.20.1 / Forge line, which remains a
 separate download and is not superseded by this one.
 
+## [1.8.7] - 2026-12-07
+
+Full parity with Forge 1.20.1 `1.8.7`: Brazilian Portuguese (`pt_br`) native dialogue fix, European Portuguese (`pt_pt`) base localization, full Portuguese Chat Mode support, and translation lint hardening.
+
+### Fixed
+- **Scoped personality-overlay widening to covered keys (`MCAClientMixin` + `DialogueTypeOverlayScopeMixin` / `DialogueTypeGatedOverlayScopeMixin`).** Selecting **Português (Brasil)** (`pt_br`) previously widened `useExpandedPersonalityTranslations()` globally for all MCA dialogue lookups, causing native MCA lines (`dialogue.greet*`, `dialogue.main*`, `dialogue.chat.success/*`, etc.) to look up unshipped `<personality>.dialogue.*` keys and fall back to English across MCA `7.7.13`–`7.8.0-beta.1`. `OverlayLocales` now tracks the active `applyFallback` key stack so expanded personality lookups apply only to keys shipped by `MCAConversations` (`dialogue.conversations*`, `dialogue.chatmode.*`, `dialogue.chat`, `dialogue.chat/*`), preserving native MCA `pt_br` lines.
+- **Removed Portuguese text leaked into `en_us` and refined `pt_br` phrasing.** Replaced the 3 Portuguese strings found in `en_us` (`interests`, `morevillagers_enderian`, `dialogue.conversations.us.hurt.apologize/2`), fixed `mcaconversations.availability.*` plural/gender phrasing, unified mixed `você`/`teu` pronouns in `standing.incident.deny/3`, clarified `"minha própria cria"` and `ask_frightened` wording, and removed masculine-only first-person speaker adjectives in base dialogue and voice families.
+
+### Added
+- **Complete European Portuguese (`pt_pt`) base localization.** Shipped full `pt_pt` translations across `assets/mcaconversations/lang/pt_pt.json` (773 keys), `assets/mca_dialogue/lang/pt_pt.json` (15,099 keys), `assets/mcaconversations/townstead_emotions/pt_pt.json`, and `data/mcaconversations/lang/pt_pt.json` (kept synchronized by `ContentCompiler`), while keeping `pt_pt` on base dialogue (`OverlayLocales.BASE_SHIPPED_LOCALES`) rather than unshipped `pt_pt` personality overlays. Updated `verifyJarContents` lang-file threshold from `46` to `48`.
+- **Full Portuguese (`pt_br` & `pt_pt`) Chat Mode & dynamic hub recognition.** Added Unicode NFKD diacritic folding in `Addressing` and `HubLabels`, Portuguese hub/attention offer phrases, Portuguese greetings/farewells/currency synonyms in `chat_intents/_system.json`, Portuguese starter and context-reply phrases across all 18 topic/context `chat_intents/*.json` packs, and localized Portuguese followup bridge phrases in `ProfessionPackCompiler`.
+- **Translation parity & regression tests.** Extended `LocaleParityTest` (base `pt_pt` key/placeholder/variant parity plus `noPortugueseLeaksInEnglishLangFiles()`), `OverlayLocalesTest`, `TownsteadContentContractTest`, `DynamicHubTest`, `BundledExpressionContentTest`, `HubEntryModeTest`, `ClientChoiceCloseMessageTest`, and `IntentMatcherTest` (`portugueseUtterancesAndRepliesMatchCleanly()`).
+
 ## [1.8.6] - 2026-12-05
 
 Full parity with Forge 1.20.1 `1.8.6` (including the 1.8.4 MCA: Kingdoms `realm_court` addition), stability fixes, and modpack/ecosystem compatibility.

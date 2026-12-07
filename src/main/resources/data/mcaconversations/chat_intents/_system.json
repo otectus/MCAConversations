@@ -7,20 +7,32 @@
       "hey",
       "greetings",
       "yo",
-      "howdy"
+      "howdy",
+      "oi",
+      "ola",
+      "opa",
+      "eai",
+      "salve"
     ],
     "goodbye": [
       "bye",
       "byebye",
       "cya",
       "farewell",
-      "goodby"
+      "goodby",
+      "tchau",
+      "adeus",
+      "falou"
     ],
     "coin": [
       "coins",
       "emerald",
       "emeralds",
-      "currency"
+      "currency",
+      "moeda",
+      "moedas",
+      "esmeralda",
+      "esmeraldas"
     ]
   },
   "intents": {
@@ -37,7 +49,12 @@
         "good evening",
         "good day",
         "good afternoon",
-        "nice to meet you"
+        "nice to meet you",
+        "bom dia",
+        "boa tarde",
+        "boa noite",
+        "prazer em conhecer",
+        "muito prazer"
       ]
     },
     "chatmode.farewell": {
@@ -53,7 +70,14 @@
         "take care",
         "talk later",
         "good night",
-        "catch you later"
+        "catch you later",
+        "ate logo",
+        "ate mais",
+        "se cuida",
+        "cuida te",
+        "a gente se fala",
+        "ate amanha",
+        "tchau tchau"
       ]
     },
     "chatmode.silence": {
@@ -69,7 +93,15 @@
         "stop talking",
         "be quiet",
         "leave me alone",
-        "not now"
+        "not now",
+        "pare de falar",
+        "para de falar",
+        "fique quieto",
+        "fica quieto",
+        "fica calado",
+        "me deixa em paz",
+        "deixa me em paz",
+        "agora nao"
       ]
     },
     "chatmode.decline": {
@@ -85,7 +117,13 @@
         "forget it",
         "drop it",
         "change the subject",
-        "lets not"
+        "lets not",
+        "deixa pra la",
+        "deixa estar",
+        "esquece isso",
+        "muda de assunto",
+        "mudar de assunto",
+        "melhor nao"
       ],
       "antiKeywords": [
         "rumour",
@@ -109,7 +147,14 @@
         "i hate you",
         "so stupid",
         "you are an idiot",
-        "so dumb"
+        "so dumb",
+        "cala a boca",
+        "eu te odeio",
+        "odeio te",
+        "voce e um idiota",
+        "es um idiota",
+        "que burrice",
+        "voce e inutil"
       ]
     }
   }

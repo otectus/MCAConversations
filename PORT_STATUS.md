@@ -1,4 +1,4 @@
-> **Current release: 1.8.6.** Verified against Forge `1.8.6` via [parity-1.8.6-adaptations.json](tools/parity/parity-1.8.6-adaptations.json) and [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+> **Current release: 1.8.7.** Verified against Forge `1.8.7` via [parity-1.8.7-adaptations.json](tools/parity/parity-1.8.7-adaptations.json) and [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 > The older 1.6.0 port record below is retained as historical port documentation.
 
 # PORT_STATUS.md — 1.21.1 NeoForge parity port
