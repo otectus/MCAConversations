@@ -161,24 +161,39 @@ class DynamicHubTest {
 
         assertEquals(Optional.of(HubSlot.Kind.ASK),
                 HubLabels.resolve(plan, "Can I ask about the village?").map(HubSlot::kind));
+        assertEquals(Optional.of(HubSlot.Kind.ASK),
+                HubLabels.resolve(plan, "Como andam as coisas na vila?").map(HubSlot::kind));
+        assertEquals(Optional.of(HubSlot.Kind.ASK),
+                HubLabels.resolve(plan, "O que se passa pela aldeia?").map(HubSlot::kind));
+        HubPlan continuePlan = DynamicHub.build(List.of(thread("village", PrivacyLevel.PUBLIC)), List.of(), PLAYER, 3);
+        assertEquals(Optional.of(HubSlot.Kind.CONTINUE),
+                HubLabels.resolve(continuePlan, "Voltando à aldeia, do que falávamos.").map(HubSlot::kind));
+        assertEquals(Optional.of(HubSlot.Kind.CONTINUE),
+                HubLabels.resolve(continuePlan, "Voltando pra vila, do que a gente falava?").map(HubSlot::kind));
         assertEquals(Optional.empty(), HubLabels.resolve(plan, "village"),
                 "a bare topic word must reach the ordinary matcher, not be swallowed as a hub pick");
         assertEquals(Optional.empty(), HubLabels.resolve(HubPlan.EMPTY, "can i ask about the village"));
+        assertTrue(HubLabels.asksForAttention("Alguma coisa em mente?"));
+        assertTrue(HubLabels.asksForAttention("Tens alguma coisa em mente?"));
     }
 
     @Test
-    @DisplayName("every label a hub can show exists in both locales")
+    @DisplayName("every label a hub can show exists in all shipped locales")
     void labelsAreLocalized() throws Exception {
         JsonObject en = readLang("en_us");
-        JsonObject pt = readLang("pt_br");
+        JsonObject ptBr = readLang("pt_br");
+        JsonObject ptPt = readLang("pt_pt");
 
         List<String> missing = new ArrayList<>();
         for (String key : HubLabels.allLangKeys()) {
             if (!en.has(key)) {
                 missing.add(key + " (en_us)");
             }
-            if (!pt.has(key)) {
+            if (!ptBr.has(key)) {
                 missing.add(key + " (pt_br)");
+            }
+            if (!ptPt.has(key)) {
+                missing.add(key + " (pt_pt)");
             }
         }
         assertTrue(missing.isEmpty(), String.join(", ", missing));

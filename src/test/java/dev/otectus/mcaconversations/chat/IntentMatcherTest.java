@@ -3824,4 +3824,35 @@ class IntentMatcherTest {
         assertTrue(disabled.stream().noneMatch(candidate -> candidate.answer().equals("no")));
     }
 
+    @Test
+    void portugueseUtterancesAndRepliesMatchCleanly() {
+        for (String[] row : new String[][]{
+                {"bom dia", "chatmode.greeting"},
+                {"até logo", "chatmode.farewell"},
+                {"pare de falar", "chatmode.silence"},
+                {"deixa pra lá", "chatmode.decline"},
+                {"cala a boca", "chatmode.insult"},
+                {"como está a correr o dia", "chitchat.day"},
+                {"o que está acontecendo na vila", "events.news"},
+                {"você gosta do seu trabalho", "profession.work"},
+                {"do que tens medo", "personal.fears"},
+                {"ouviste algum boato", "village.rumors"}
+        }) {
+            Decision d = addressed(row[0], null);
+            assertEquals(Outcome.MATCH, d.outcome(), row[0] + " -> " + d);
+            assertEquals(row[1], d.chosen().id(), row[0]);
+        }
+        for (String[] row : new String[][]{
+                {"parece que foi pesado mesmo", "day.rough.empathize"},
+                {"o que deu errado", "day.rough.ask"},
+                {"todo mundo passa por isso", "day.rough.brush_off"}
+        }) {
+            List<Scored> ranked = IntentMatcher.rank(index,
+                    Normalizer.normalize(row[0], index.synonyms()), DAY_ROUGH, DAY_ROUGH_OFFER);
+            Decision d = IntentMatcher.decide(ranked, true, MIN, AMBIENT);
+            assertEquals(Outcome.MATCH, d.outcome(), row[0] + " -> " + d);
+            assertEquals(row[1], d.chosen().id(), row[0]);
+        }
+    }
+
 }

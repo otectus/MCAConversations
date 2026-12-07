@@ -63,19 +63,82 @@ public final class HubLabels {
             return MIND_PHRASES;
         }
         String domain = slot.domain().key();
+        List<String> out = new ArrayList<>();
         if (slot.kind() != HubSlot.Kind.CONTINUE) {
-            return List.of("ask about your " + domain, "can i ask about the " + domain,
-                    "tell me about your " + domain);
+            out.add("ask about your " + domain);
+            out.add("can i ask about the " + domain);
+            out.add("tell me about your " + domain);
+            out.addAll(portugueseAskPhrases(slot.domain()));
+            return List.copyOf(out);
         }
         // The label's own wording first, so a player who types back what the villager offered is
         // taken at their word, then the shorter ways of saying the same thing.
         String noun = continuationNoun(slot.domain());
-        return noun.isEmpty()
-                ? List.of("about what we were discussing", "where were we",
-                        "go on about your " + domain)
-                : List.of("about what we were discussing " + noun, "about what we were discussing",
-                        "where were we", "go on about your " + domain,
-                        "carry on about the " + domain);
+        if (noun.isEmpty()) {
+            out.add("about what we were discussing");
+            out.add("where were we");
+            out.add("go on about your " + domain);
+        } else {
+            out.add("about what we were discussing " + noun);
+            out.add("about what we were discussing");
+            out.add("where were we");
+            out.add("go on about your " + domain);
+            out.add("carry on about the " + domain);
+        }
+        out.addAll(portugueseContinuePhrases(slot.domain()));
+        return List.copyOf(out);
+    }
+
+    /** Multi-word Portuguese (pt_br & pt_pt) phrases for asking about an offered hub domain. */
+    private static List<String> portugueseAskPhrases(HubDomain domain) {
+        return switch (domain) {
+            case WORK -> List.of("como ta indo o trabalho", "como esta indo o trabalho",
+                    "como esta a correr o trabalho", "posso perguntar sobre o trabalho",
+                    "me fale do seu trabalho", "fala me do teu trabalho");
+            case FAMILY -> List.of("como anda a familia", "posso perguntar sobre a familia",
+                    "me fale da sua familia", "fala me da tua familia");
+            case VILLAGE -> List.of("como andam as coisas na vila", "o que se passa pela aldeia",
+                    "posso perguntar sobre a vila", "posso perguntar sobre a aldeia",
+                    "me fale da vila", "fala me da aldeia");
+            case EVERYDAY -> List.of("como ta o seu dia", "como esta o seu dia",
+                    "como esta a correr o teu dia", "posso perguntar sobre o seu dia",
+                    "como vai o seu dia");
+            case PERSONAL -> List.of("tem um minuto pra uma pergunta pessoal",
+                    "tem um minuto para uma pergunta pessoal",
+                    "tens um minuto para uma pergunta pessoal",
+                    "posso fazer uma pergunta pessoal");
+        };
+    }
+
+    /** Multi-word Portuguese (pt_br & pt_pt) phrases for resuming an offered hub thread. */
+    private static List<String> portugueseContinuePhrases(HubDomain domain) {
+        return switch (domain) {
+            case WORK -> List.of("voltando pro seu trabalho do que a gente falava",
+                    "voltando para o seu trabalho do que a gente falava",
+                    "voltando ao teu trabalho do que falavamos",
+                    "sobre o que estavamos falando do trabalho",
+                    "continuar falando do trabalho");
+            case FAMILY -> List.of("voltando pra sua familia do que a gente falava",
+                    "voltando para sua familia do que a gente falava",
+                    "voltando a tua familia do que falavamos",
+                    "sobre o que estavamos falando da familia",
+                    "continuar falando da familia");
+            case VILLAGE -> List.of("voltando pra vila do que a gente falava",
+                    "voltando para vila do que a gente falava",
+                    "voltando a aldeia do que falavamos",
+                    "sobre o que estavamos falando da vila",
+                    "sobre o que estavamos a falar da aldeia");
+            case EVERYDAY -> List.of("voltando pro seu dia do que a gente falava",
+                    "voltando para o seu dia do que a gente falava",
+                    "voltando ao teu dia do que falavamos",
+                    "continuar falando do seu dia");
+            case PERSONAL -> List.of("voltando pro que a gente tava falando mais cedo",
+                    "voltando para o que a gente estava falando mais cedo",
+                    "voltando ao que estavamos a falar ha pouco",
+                    "sobre o que estavamos falando",
+                    "sobre o que estavamos a falar",
+                    "onde paramos");
+        };
     }
 
     /**
@@ -96,7 +159,10 @@ public final class HubLabels {
     }
 
     private static final List<String> MIND_PHRASES = List.of(
-            "what is on your mind", "whats on your mind", "anything on your mind");
+            "what is on your mind", "whats on your mind", "anything on your mind",
+            "ta pensando em alguma coisa", "esta pensando em alguma coisa", "o que esta pensando",
+            "o que esta na sua mente", "tens alguma coisa em mente", "algo em mente",
+            "alguma coisa em mente");
 
     /**
      * 1.8.3: what a player may type to open the conversation a villager's attention signal advertises.
@@ -105,7 +171,10 @@ public final class HubLabels {
      */
     private static final List<String> ATTENTION_PHRASES = List.of(
             "what is on your mind", "whats on your mind", "anything on your mind", "something on your mind",
-            "something new");
+            "something new",
+            "ta pensando em alguma coisa", "esta pensando em alguma coisa", "o que esta pensando",
+            "o que esta na sua mente", "tens alguma coisa em mente", "algo em mente",
+            "alguma coisa em mente", "algo novo", "alguma novidade");
 
     /** True when {@code typed} asks for the villager's advertised signal. */
     public static boolean asksForAttention(String typed) {
@@ -155,8 +224,10 @@ public final class HubLabels {
     }
 
     private static String normalize(String text) {
-        StringBuilder out = new StringBuilder(text.length());
-        for (char c : text.toLowerCase(Locale.ROOT).toCharArray()) {
+        String folded = java.text.Normalizer.normalize(text.toLowerCase(Locale.ROOT),
+                java.text.Normalizer.Form.NFKD).replaceAll("\\p{M}+", "");
+        StringBuilder out = new StringBuilder(folded.length());
+        for (char c : folded.toCharArray()) {
             if (Character.isLetterOrDigit(c)) {
                 out.append(c);
             } else if (Character.isWhitespace(c) && out.length() > 0 && out.charAt(out.length() - 1) != ' ') {

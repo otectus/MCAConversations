@@ -84,6 +84,7 @@ public final class ContentCompiler {
     private final Map<String, List<String>> intentSynonyms = new TreeMap<>();
     private final Map<String, String> langEn = new TreeMap<>();
     private final Map<String, String> langPt = new TreeMap<>();
+    private final Map<String, String> langPtPt = new TreeMap<>();
     /** Entry routes to splice into an existing hand-authored category page, by question id. */
     private final Map<String, List<JsonObject>> entryRoutes = new TreeMap<>();
     /** Topics whose funnel this run generated, and whose lang keys it therefore owns. */
@@ -260,15 +261,51 @@ public final class ContentCompiler {
     }
 
     void addLang(String key, String english, String portuguese) {
+        addLang(key, english, portuguese, defaultEuropeanPortuguese(portuguese));
+    }
+
+    void addLang(String key, String english, String portugueseBr, String portuguesePt) {
         if (english == null || english.isBlank()) {
             throw new IllegalStateException("lang key '" + key + "' has no English");
         }
-        if (portuguese == null || portuguese.isBlank()) {
+        if (portugueseBr == null || portugueseBr.isBlank()) {
             throw new IllegalStateException("lang key '" + key + "' has no Portuguese; both locales are"
                     + " authored together, never one and then the other");
         }
+        if (portuguesePt == null || portuguesePt.isBlank()) {
+            throw new IllegalStateException("lang key '" + key + "' has no European Portuguese fallback");
+        }
         langEn.put(key, english);
-        langPt.put(key, portuguese);
+        langPt.put(key, portugueseBr);
+        langPtPt.put(key, portuguesePt);
+    }
+
+    /**
+     * Derives default European Portuguese phrasing from Brazilian Portuguese authored prose by
+     * expanding informal Brazilian contractions ({@code tô}/{@code tá}/{@code tava}/{@code pra}/{@code pro})
+     * without disturbing placeholders or already formal forms.
+     */
+    static String defaultEuropeanPortuguese(String ptBr) {
+        if (ptBr == null || ptBr.isEmpty()) {
+            return ptBr;
+        }
+        return ptBr
+                .replaceAll("(?<![\\p{L}])Tô(?![\\p{L}])", "Estou")
+                .replaceAll("(?<![\\p{L}])tô(?![\\p{L}])", "estou")
+                .replaceAll("(?<![\\p{L}])Tá(?![\\p{L}])", "Está")
+                .replaceAll("(?<![\\p{L}])tá(?![\\p{L}])", "está")
+                .replaceAll("(?<![\\p{L}])Tava(?![\\p{L}])", "Estava")
+                .replaceAll("(?<![\\p{L}])tava(?![\\p{L}])", "estava")
+                .replaceAll("(?<![\\p{L}])Tavam(?![\\p{L}])", "Estavam")
+                .replaceAll("(?<![\\p{L}])tavam(?![\\p{L}])", "estavam")
+                .replaceAll("(?<![\\p{L}])Pra(?![\\p{L}])", "Para")
+                .replaceAll("(?<![\\p{L}])pra(?![\\p{L}])", "para")
+                .replaceAll("(?<![\\p{L}])Pro(?![\\p{L}])", "Para o")
+                .replaceAll("(?<![\\p{L}])pro(?![\\p{L}])", "para o")
+                .replaceAll("(?<![\\p{L}])Pros(?![\\p{L}])", "Para os")
+                .replaceAll("(?<![\\p{L}])pros(?![\\p{L}])", "para os")
+                .replaceAll("(?<![\\p{L}])Pras(?![\\p{L}])", "Para as")
+                .replaceAll("(?<![\\p{L}])pras(?![\\p{L}])", "para as");
     }
 
     void addEntryRoute(String questionId, JsonObject route) {
@@ -555,10 +592,14 @@ public final class ContentCompiler {
                 withPrefix(langEn, "dialogue."), dialogueOwned);
         mergeLang(resourceRoot.resolve("assets/mca_dialogue/lang/pt_br.json"),
                 withPrefix(langPt, "dialogue."), dialogueOwned);
+        mergeLang(resourceRoot.resolve("assets/mca_dialogue/lang/pt_pt.json"),
+                withPrefix(langPtPt, "dialogue."), dialogueOwned);
         mergeLang(resourceRoot.resolve("assets/mcaconversations/lang/en_us.json"),
                 withoutPrefix(langEn, "dialogue."), List.of("mcaconversations.slot."));
         mergeLang(resourceRoot.resolve("assets/mcaconversations/lang/pt_br.json"),
                 withoutPrefix(langPt, "dialogue."), List.of("mcaconversations.slot."));
+        mergeLang(resourceRoot.resolve("assets/mcaconversations/lang/pt_pt.json"),
+                withoutPrefix(langPtPt, "dialogue."), List.of("mcaconversations.slot."));
         spliceEntryRoutes(data.resolve("dialogues"));
         writeMatcherFixtures(fixtureRoot.resolve("generated_matcher_fixtures.tsv"));
         expressions.write(resourceRoot);

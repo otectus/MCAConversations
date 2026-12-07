@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -30,8 +31,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class LocaleParityTest {
 
     private static final Path ASSETS = Path.of("src/main/resources/assets");
+    private static final Path DATA_LANG = Path.of("src/main/resources/data/mcaconversations/lang");
     private static final Pattern PLACEHOLDER = Pattern.compile("%(\\d+)\\$s");
     private static final Pattern BARE_PLACEHOLDER = Pattern.compile("%s");
+    private static final Pattern PORTUGUESE_LEAK = Pattern.compile(
+            "(?i)\\b(não|você|vocês|está|estão|então|também|alguém|ninguém|amanhã|coração|irmão|irmã|mãe|até|já|só|tô|tá)\\b|[ãõçÃÕÇ]",
+            Pattern.UNICODE_CASE);
     private static final Gson GSON = new Gson();
 
     private static Map<String, String> read(Path p) throws IOException {
@@ -39,11 +44,27 @@ class LocaleParityTest {
                 TypeToken.getParameterized(Map.class, String.class, String.class).getType());
     }
 
-    /** Every namespace directory under assets/ that ships a lang folder. */
-    private static List<Path> langDirs() throws IOException {
+    /** Every namespace directory under assets/ or data/ that ships a lang folder. */
+    private static List<Path> allLangDirs() throws IOException {
+        List<Path> out = new ArrayList<>();
         try (Stream<Path> dirs = Files.list(ASSETS)) {
-            return dirs.map(d -> d.resolve("lang")).filter(Files::isDirectory).sorted().toList();
+            out.addAll(dirs.map(d -> d.resolve("lang")).filter(Files::isDirectory).sorted().toList());
         }
+        if (Files.isDirectory(DATA_LANG)) {
+            out.add(DATA_LANG);
+        }
+        return out;
+    }
+
+    private static Set<String> expectedLocalesFor(Path lang) {
+        String ns = lang.getParent().getFileName().toString();
+        return ns.startsWith("mca_dialogue_")
+                ? OverlayLocales.AUTHORED_BY_THIS_MOD
+                : OverlayLocales.BASE_SHIPPED_LOCALES;
+    }
+
+    private static String namespaceLabel(Path lang) {
+        return lang.getParent().getParent().getFileName() + "/" + lang.getParent().getFileName();
     }
 
     private static String placeholderSignature(String value) {
@@ -58,27 +79,27 @@ class LocaleParityTest {
     @Test
     void everyAuthoredLocaleHasTheSameKeysAsEnglish() throws IOException {
         List<String> problems = new ArrayList<>();
-        for (Path lang : langDirs()) {
+        for (Path lang : allLangDirs()) {
             Map<String, String> en = read(lang.resolve("en_us.json"));
-            for (String locale : OverlayLocales.AUTHORED_BY_THIS_MOD) {
+            for (String locale : expectedLocalesFor(lang)) {
                 if (locale.equals("en_us")) {
                     continue;
                 }
                 Path file = lang.resolve(locale + ".json");
                 if (!Files.exists(file)) {
-                    problems.add(lang.getParent().getFileName() + ": no " + locale + ".json "
+                    problems.add(namespaceLabel(lang) + ": no " + locale + ".json "
                             + "(this locale is declared complete in OverlayLocales)");
                     continue;
                 }
                 Map<String, String> other = read(file);
                 for (String k : en.keySet()) {
                     if (!other.containsKey(k)) {
-                        problems.add(lang.getParent().getFileName() + "/" + locale + ": missing '" + k + "'");
+                        problems.add(namespaceLabel(lang) + "/" + locale + ": missing '" + k + "'");
                     }
                 }
                 for (String k : other.keySet()) {
                     if (!en.containsKey(k)) {
-                        problems.add(lang.getParent().getFileName() + "/" + locale
+                        problems.add(namespaceLabel(lang) + "/" + locale
                                 + ": '" + k + "' has no en_us counterpart");
                     }
                 }
@@ -90,9 +111,9 @@ class LocaleParityTest {
     @Test
     void placeholderSignaturesMatchAcrossLocales() throws IOException {
         List<String> problems = new ArrayList<>();
-        for (Path lang : langDirs()) {
+        for (Path lang : allLangDirs()) {
             Map<String, String> en = read(lang.resolve("en_us.json"));
-            for (String locale : OverlayLocales.AUTHORED_BY_THIS_MOD) {
+            for (String locale : expectedLocalesFor(lang)) {
                 Path file = lang.resolve(locale + ".json");
                 if (locale.equals("en_us") || !Files.exists(file)) {
                     continue;
@@ -106,7 +127,7 @@ class LocaleParityTest {
                     String a = placeholderSignature(e.getValue());
                     String b = placeholderSignature(translated);
                     if (!a.equals(b)) {
-                        problems.add(lang.getParent().getFileName() + "/" + locale + " '" + e.getKey()
+                        problems.add(namespaceLabel(lang) + "/" + locale + " '" + e.getKey()
                                 + "': placeholders " + a + " vs " + b);
                     }
                 }
@@ -122,15 +143,37 @@ class LocaleParityTest {
     @Test
     void noBarePlaceholders() throws IOException {
         List<String> problems = new ArrayList<>();
-        for (Path lang : langDirs()) {
+        for (Path lang : allLangDirs()) {
             try (Stream<Path> files = Files.list(lang)) {
                 for (Path file : files.filter(f -> f.toString().endsWith(".json")).toList()) {
                     read(file).forEach((k, v) -> {
                         if (BARE_PLACEHOLDER.matcher(v).find()) {
-                            problems.add(file.getParent().getParent().getFileName() + "/"
+                            problems.add(namespaceLabel(lang) + "/"
                                     + file.getFileName() + " '" + k + "': bare %s (use %1$s)");
                         }
                     });
+                }
+            }
+        }
+        assertTrue(problems.isEmpty(), String.join("\n", problems));
+    }
+
+    @Test
+    void noPortugueseLeaksInEnglishLangFiles() throws IOException {
+        List<String> problems = new ArrayList<>();
+        for (Path lang : allLangDirs()) {
+            Map<String, String> en = read(lang.resolve("en_us.json"));
+            Map<String, String> pt = read(lang.resolve("pt_br.json"));
+            for (Map.Entry<String, String> entry : en.entrySet()) {
+                String key = entry.getKey();
+                String value = entry.getValue();
+                String stripped = PLACEHOLDER.matcher(value).replaceAll("");
+                boolean hasLetters = stripped.codePoints().anyMatch(Character::isAlphabetic);
+                if (hasLetters && !stripped.contains("\u2022") && value.equals(pt.get(key))) {
+                    problems.add(namespaceLabel(lang) + "/en_us '" + key + "': identical to pt_br (" + value + ")");
+                }
+                if (PORTUGUESE_LEAK.matcher(value).find()) {
+                    problems.add(namespaceLabel(lang) + "/en_us '" + key + "': suspected Portuguese text (" + value + ")");
                 }
             }
         }
@@ -145,7 +188,7 @@ class LocaleParityTest {
     @Test
     void variantSequencesAreContiguousAndMatchAcrossLocales() throws IOException {
         List<String> problems = new ArrayList<>();
-        for (Path lang : langDirs()) {
+        for (Path lang : allLangDirs()) {
             try (Stream<Path> files = Files.list(lang)) {
                 for (Path file : files.filter(f -> f.toString().endsWith(".json")).sorted().toList()) {
                     Map<String, TreeSet<Integer>> runs = new LinkedHashMap<>();
@@ -169,7 +212,7 @@ class LocaleParityTest {
                         int expected = indices.isEmpty() ? 1 : indices.first();
                         for (int i : indices) {
                             if (i != expected) {
-                                problems.add(file.getParent().getParent().getFileName() + "/"
+                                problems.add(namespaceLabel(lang) + "/"
                                         + file.getFileName() + " '" + base + "': variant run has a gap at /"
                                         + expected + " (jumps to /" + i + ")");
                                 break;
@@ -180,9 +223,9 @@ class LocaleParityTest {
                 }
             }
 
-            // Same runs in every authored locale.
+            // Same runs in every shipped locale for this directory.
             Map<String, String> en = read(lang.resolve("en_us.json"));
-            for (String locale : OverlayLocales.AUTHORED_BY_THIS_MOD) {
+            for (String locale : expectedLocalesFor(lang)) {
                 Path file = lang.resolve(locale + ".json");
                 if (locale.equals("en_us") || !Files.exists(file)) {
                     continue;
@@ -191,7 +234,7 @@ class LocaleParityTest {
                 long enVariants = en.keySet().stream().filter(k -> k.matches(".*/\\d+$")).count();
                 long otherVariants = other.keySet().stream().filter(k -> k.matches(".*/\\d+$")).count();
                 if (enVariants != otherVariants) {
-                    problems.add(lang.getParent().getFileName() + "/" + locale + ": "
+                    problems.add(namespaceLabel(lang) + "/" + locale + ": "
                             + otherVariants + " variants vs en_us " + enVariants);
                 }
             }

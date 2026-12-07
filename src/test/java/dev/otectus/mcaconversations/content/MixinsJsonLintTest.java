@@ -33,6 +33,10 @@ class MixinsJsonLintTest {
         List<String> clientNames = new ArrayList<>();
         clientMixins.forEach(e -> clientNames.add(e.getAsString()));
         assertTrue(clientNames.contains("client.MCAClientMixin"), "overlay-locale mixin missing");
+        assertTrue(clientNames.contains("client.DialogueTypeOverlayScopeMixin"),
+                "un-gated DialogueType overlay-scope mixin missing");
+        assertTrue(clientNames.contains("client.DialogueTypeGatedOverlayScopeMixin"),
+                "gated DialogueType overlay-scope mixin missing");
         assertTrue(clientNames.contains("client.VillagerMessageMixin"),
                 "villager-line reuse mixin missing (UI and chat would draw variants independently)");
 

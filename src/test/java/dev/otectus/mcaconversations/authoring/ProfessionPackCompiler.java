@@ -767,11 +767,23 @@ final class ProfessionPackCompiler {
         bridgePhrases.add(bridgeEnglish);
         ContentCompiler.strings(bridge, "phrases")
                 .forEach(phrase -> bridgePhrases.add(ContentCompiler.normalizePhrase(phrase)));
+        String bridgePortuguese = ContentCompiler.normalizePhrase(
+                ContentCompiler.require(label, "pt", where + " followup bridge"));
+        if (!bridgePhrases.contains(bridgePortuguese)) {
+            bridgePhrases.add(bridgePortuguese);
+        }
+        for (String translated : ContentCompiler.strings(bridge, "phrases_pt")) {
+            String normalized = ContentCompiler.normalizePhrase(translated);
+            if (!bridgePhrases.contains(normalized)) {
+                bridgePhrases.add(normalized);
+            }
+        }
         bridgeIntent.add("phrases", ContentCompiler.array(bridgePhrases));
         bridgeIntent.addProperty("category", "topics");
         String bridgeIntentId = "scene.work." + shortId + ".followup.ask_more";
         out.addIntent(bridgeIntentId, bridgeIntent);
         out.addMatcherFixture(bridgeEnglish, questionId, bridgeIntentId);
+        out.addMatcherFixture(bridgePortuguese, questionId, bridgeIntentId, "pt_br");
         if (bridgePhrases.size() > 1) {
             out.addMatcherFixture(bridgePhrases.get(1), questionId, bridgeIntentId);
         }

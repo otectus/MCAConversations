@@ -66,7 +66,7 @@ MCA Reborn `7.7.0-beta.1` ships a broken `forge-mca.refmap.json` upstream and cr
 
 **Multiplayer kicks me with a protocol mismatch.**
 Client and server must run matching network protocols:
-- Forge `1.20.1` `1.8.3`–`1.8.6` & NeoForge `1.21.1` `1.8.3`–`1.8.6` → **protocol `6`**
+- Forge `1.20.1` `1.8.3`–`1.8.7` & NeoForge `1.21.1` `1.8.3`–`1.8.7` → **protocol `6`**
 - Fabric `26.2` `1.6.4` → **protocol `3`** (cannot connect to Forge/NeoForge)
 - Fabric `1.20.1` `1.2.1` → **protocol `1`**
 

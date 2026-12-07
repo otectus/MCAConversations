@@ -89,7 +89,7 @@ class TownsteadContentContractTest {
     void emotionSidecarStripsToTheShippedText() throws IOException {
         Pattern strip = Pattern.compile("<(\\w+)>(.*?)</(\\w+)>", Pattern.DOTALL);
         List<String> problems = new ArrayList<>();
-        for (String locale : dev.otectus.mcaconversations.locale.OverlayLocales.AUTHORED_BY_THIS_MOD) {
+        for (String locale : dev.otectus.mcaconversations.locale.OverlayLocales.BASE_SHIPPED_LOCALES) {
             JsonObject sidecar = read(ASSETS.resolve("mcaconversations/townstead_emotions/" + locale + ".json"));
             JsonObject baseLang = read(ASSETS.resolve("mca_dialogue/lang/" + locale + ".json"));
             java.util.Map<String, JsonObject> overlayLangs = new java.util.HashMap<>();

@@ -27,7 +27,8 @@ public final class Addressing {
      * already signals address, so the following name is matched with typo tolerance.
      */
     private static final java.util.Set<String> GREETING_PREFIXES = java.util.Set.of(
-            "hey", "hi", "hello", "hiya", "heya", "yo", "howdy", "greetings", "oi");
+            "hey", "hi", "hello", "hiya", "heya", "yo", "howdy", "greetings", "oi",
+            "ola", "olá", "opa", "eai");
 
     /**
      * Everyday words that must never fuzzy-match a villager's name. Without this, a reply like
@@ -38,7 +39,8 @@ public final class Addressing {
      */
     private static final java.util.Set<String> COMMON_WORDS = java.util.Set.of(
             "yes", "no", "ok", "okay", "same", "sure", "thanks", "thank", "yeah", "yep", "nope",
-            "nah", "guys", "guy", "everyone", "everybody", "folks", "all", "lads");
+            "nah", "guys", "guy", "everyone", "everybody", "folks", "all", "lads",
+            "sim", "nao", "não", "obrigado", "obrigada", "valeu", "pessoal", "gente", "todos", "galera");
 
     private Addressing() {
     }

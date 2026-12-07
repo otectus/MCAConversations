@@ -12,6 +12,15 @@ Deeper, less repetitive villager conversations for **Minecraft Comes Alive: Rebo
 
 Start with the [documentation hub](docs/README.md) or [Getting Started](docs/GETTING_STARTED.md) for player guides, multi-version/loader setup, [commands](docs/COMMANDS.md), [configuration](docs/CONFIGURATION.md), [compatibility](docs/COMPATIBILITY.md), [pack authoring](docs/PACK_AUTHORS.md), and the [FAQ](docs/FAQ.md).
 
+## Features (1.8.7)
+
+- **Portuguese localization & Chat Mode parity (`pt_br` + `pt_pt`).** Scoped personality-overlay
+  translation widening strictly to keys covered by this mod's 21 personality overlays so native MCA
+  lines stay in Brazilian Portuguese (`pt_br`), added complete European Portuguese (`pt_pt`) base UI,
+  dialogue, Townstead, and Chronicle translations, added Portuguese Chat Mode and dynamic hub
+  matching across all intent packs with accent-folded normalization, and cleaned up English/Portuguese
+  translation issues.
+
 ## Features (1.8.6)
 
 - **Hardened multiplayer, dimension, and modpack compatibility.** Dimension-isolated village cultures,
@@ -346,12 +355,15 @@ Built and tested against **MCA 7.7.0-beta.2**; verified to still start and run o
 
 ### Languages
 
-**English (`en_us`)** and **Brazilian Portuguese (`pt_br`)** — both complete: UI strings, the full
-base dialogue pool, every personality overlay, the age voices and the whole chat-mode vocabulary
-(40,939 key/value entries per locale across 23 namespaces, of which 15,099 are the base
-`mca_dialogue` pool). MCA gates per-personality dialogue to `en_us`/`ru_ru`; a narrow
-client-only hook widens that gate to the locales this mod ships complete overlays for, while
-preserving MCA's voice-pack and online-TTS restrictions untouched.
+**English (`en_us`)** and **Brazilian Portuguese (`pt_br`)** — both complete across UI strings,
+the full base dialogue pool, all 21 personality overlays, the age voices, and the Chat Mode
+vocabulary (40,939 key/value entries per locale across 23 namespaces, of which 15,099 are the base
+`mca_dialogue` pool). **European Portuguese (`pt_pt`)** is also completely translated across all UI
+strings, the full 15,099-key base `mca_dialogue` pool, Townstead emotions, Chronicle entries, and Chat
+Mode intents. MCA gates per-personality dialogue to `en_us`/`ru_ru`; a narrow client-only hook
+widens that gate to the locales this mod ships complete overlays for (`en_us`, `pt_br`) and scopes
+that widening strictly to overlay-covered keys so native MCA lines never lose their localization,
+while preserving MCA's voice-pack and online-TTS restrictions untouched.
 
 Optional: **MCA: Quests** (quest-aware lines), **MCA: Reputation** (public standing, villagers
 telling each other what you have done, and — from 0.6.0 — remarking on what *they* know you for), **MCA: Capitals** `[1.3,)` (villages that are capitals speak

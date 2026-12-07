@@ -12,6 +12,19 @@ Optional: MCA: Quests, MCA: Reputation, MCA: Capitals 1.3+ (tested against 1.3.6
 Townstead `[0.7.5,0.9)`, MCA: Kingdoms `[0.1,)` (formerly Ultima Kingdoms), MCA: Crime `[0.7,)`,
 MCA: Mob Compatibility (`0.3.4+`).
 
+## [1.8.7] - 2026-12-07
+
+Brazilian Portuguese (`pt_br`) native dialogue fix, European Portuguese (`pt_pt`) base localization, full Portuguese Chat Mode support, and translation quality/lint hardening across Forge 1.20.1 and NeoForge 1.21.1.
+
+### Fixed
+- **Scoped personality-overlay widening to covered keys (`MCAClientMixin` + `DialogueTypeOverlayScopeMixin` / `DialogueTypeGatedOverlayScopeMixin`).** Selecting **Português (Brasil)** (`pt_br`) previously triggered `useExpandedPersonalityTranslations()` globally for every MCA dialogue lookup, causing native MCA lines (`dialogue.greet*`, `dialogue.main*`, `dialogue.chat.success/*`, etc.) to search unshipped `<personality>.dialogue.*` keys and silently fall back to English. MCA: Conversations now tracks the active `applyFallback` key stack via `OverlayLocales` and enables expanded personality lookups only for keys shipped in its 21 `mca_dialogue_<personality>` overlays (`dialogue.conversations*`, `dialogue.chatmode.*`, `dialogue.chat`, `dialogue.chat/*`), leaving every native MCA line in `pt_br` across MCA `7.6.x`–`7.8.0+`.
+- **Removed Portuguese text leaked into `en_us` and refined `pt_br` phrasing.** Replaced the 3 Portuguese strings found in `en_us` (`interests` topic, `morevillagers_enderian` profession line, and `dialogue.conversations.us.hurt.apologize/2`), fixed `mcaconversations.availability.*` plural/gender phrasing, unified mixed `você`/`teu` pronouns in `standing.incident.deny/3`, clarified `"minha própria cria"` and `ask_frightened` wording, and removed masculine-only first-person speaker adjectives in base dialogue and voice families.
+
+### Added
+- **Complete European Portuguese (`pt_pt`) base localization.** Shipped full `pt_pt` translations across `assets/mcaconversations/lang/pt_pt.json` (773 keys), `assets/mca_dialogue/lang/pt_pt.json` (15,099 keys), `assets/mcaconversations/townstead_emotions/pt_pt.json`, and `data/mcaconversations/lang/pt_pt.json` (kept synchronized by `ContentCompiler`), while keeping `pt_pt` on base dialogue (`OverlayLocales.BASE_SHIPPED_LOCALES`) rather than unshipped `pt_pt` personality overlays.
+- **Full Portuguese (`pt_br` & `pt_pt`) Chat Mode & dynamic hub recognition.** Added Unicode NFKD diacritic folding in `Addressing` and `HubLabels`, Portuguese hub/attention offer phrases, Portuguese greetings/farewells/currency synonyms in `chat_intents/_system.json`, Portuguese starter and context-reply phrases across all 18 topic/context `chat_intents/*.json` packs, and localized Portuguese followup bridge phrases in `ProfessionPackCompiler`.
+- **Translation parity & regression tests.** Extended `LocaleParityTest` (base `pt_pt` key/placeholder/variant parity plus `noPortugueseLeaksInEnglishLangFiles()`), `OverlayLocalesTest`, `TownsteadContentContractTest`, `DynamicHubTest`, `BundledExpressionContentTest`, `HubEntryModeTest`, `ClientChoiceCloseMessageTest`, and `IntentMatcherTest` (`portugueseUtterancesAndRepliesMatchCleanly()`).
+
 ## [1.8.6] - 2026-12-05
 
 Stability, modpack/ecosystem compatibility, Chat Mode & presentation polish, and full cross-loader parity with NeoForge 1.21.1.

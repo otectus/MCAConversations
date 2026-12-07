@@ -63,7 +63,7 @@ class ClientChoiceCloseMessageTest {
     @Test
     @DisplayName("the sentence ships in every locale the mod carries")
     void theKeyIsTranslatedEverywhere() throws IOException {
-        for (String file : List.of("en_us.json", "pt_br.json")) {
+        for (String file : List.of("en_us.json", "pt_br.json", "pt_pt.json")) {
             Map<String, String> entries = locale(file);
             assertTrue(entries.containsKey(TAKEN_OVER_KEY), file + " is missing " + TAKEN_OVER_KEY);
             assertFalse(entries.get(TAKEN_OVER_KEY).isBlank(), file + " translates it to nothing");

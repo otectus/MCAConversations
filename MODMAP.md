@@ -61,7 +61,7 @@ dev.otectus.mcaconversations.identity                10 files
 dev.otectus.mcaconversations.interiority             2 files
 dev.otectus.mcaconversations.locale                  3 files
 dev.otectus.mcaconversations.mixin                   8 files
-dev.otectus.mcaconversations.mixin.client            10 files
+dev.otectus.mcaconversations.mixin.client            12 files
 dev.otectus.mcaconversations.network                 22 files
 dev.otectus.mcaconversations.personality             3 files
 dev.otectus.mcaconversations.profession              4 files
@@ -97,7 +97,7 @@ _No datagen providers detected — assets and data JSON are hand-written._
 | block tags | 0 |
 | item tags | 0 |
 | biome modifiers | 0 |
-| lang files | en_us.json, pt_br.json |
+| lang files | en_us.json, pt_br.json, pt_pt.json |
 
 Run `check_mod.py` for a full consistency check (missing models, lang keys, textures).
 
@@ -105,16 +105,13 @@ Run `check_mod.py` for a full consistency check (missing models, lang keys, text
 
 
 
+
 ## Current focus
 
-1.8.6 (released; **protocol 6**, mirrored to NeoForge 1.21.1 via `tools/parity/parity-1.8.6-adaptations.json`):
-hardened multiplayer/modpack compatibility (multi-dimension village isolation, 14-day death-prune
-revival grace for `MCACorpses`/Staff of Life, `LocalizedChat`/`HIGH` raw chat capture, full
-`MobCompatPersons` hostile exclusions, `#runecraft:coins` / Numismatic Overhaul commitment equivalence,
-9 missing starter intents + `capitals.*` global chat reachability, topic localization, animation timing &
-Townstead overhead bubble alignment, and `attentionBubbles = false` packet suppression).
+1.8.7 (released; **protocol 6**, mirrored to NeoForge 1.21.1 via `tools/parity/parity-1.8.7-adaptations.json`):
+Brazilian Portuguese (`pt_br`) native MCA dialogue fix (scoping `MCAClientMixin` personality-overlay widening strictly to overlay-covered keys via `OverlayLocales` and `DialogueTypeOverlayScopeMixin` / `DialogueTypeGatedOverlayScopeMixin`), complete European Portuguese (`pt_pt`) base localization across UI/dialogue/Townstead/Chronicle, full Portuguese (`pt_br` + `pt_pt`) Chat Mode & hub prompt support (NFKD diacritic folding, `_system.json` + all 18 topic/context `chat_intents`, and `ProfessionPackCompiler`), cleanup of `en_us`/`pt_br` translation defects, and extended parity/regression tests.
 
-## History Summary (1.8.0 – 1.8.6)
+## History Summary (1.8.0 – 1.8.7)
 
 **Delivery receipts are the commit boundary.** `conversation/DeliveryReceipts` is emitted when a line is
 actually delivered (GUI from `McaCompat.sayInDialogue` and `UtteranceStamp.restampQuestion`, chat from

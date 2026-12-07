@@ -6,8 +6,8 @@ MCA: Conversations resolves MCA Reborn classes reflectively by name at runtime (
 
 | Version / Loader | Mod Version | Required MCA Reborn | Other Hard Dependencies | Notes |
 |---|---|---|---|---|
-| **1.20.1 Forge** | `1.8.6` | `[7.6,8)` (built on `7.7.0-beta.2`, verified on `7.6.20`–`7.7.2`) | Forge `47.x+` | **Do not use MCA `7.7.0-beta.1`** (broken upstream refmap). **Architectury API** is only needed if you run MCA `7.6.x`; MCA `7.7+` dropped it, and MCA: Conversations never depends on it |
-| **1.21.1 NeoForge** | `1.8.6` | `[7.7.13,8)` (verified on `7.7.33`, `7.7.36-beta.3`, `7.8.0-beta.1`) | NeoForge `21.1.234+` | `1.8.4+` handles MCA `7.8.0-beta.1`'s updated `InteractTask.followPlayer` signature and `mca:grieve` brain activity cleanly; `1.8.6` reaches full gameplay/content parity with Forge |
+| **1.20.1 Forge** | `1.8.7` | `[7.6,8)` (built on `7.7.0-beta.2`, verified on `7.6.20`–`7.7.2`) | Forge `47.x+` | **Do not use MCA `7.7.0-beta.1`** (broken upstream refmap). **Architectury API** is only needed if you run MCA `7.6.x`; MCA `7.7+` dropped it, and MCA: Conversations never depends on it |
+| **1.21.1 NeoForge** | `1.8.7` | `[7.7.13,8)` (verified on `7.7.33`, `7.7.36-beta.3`, `7.8.0-beta.1`) | NeoForge `21.1.234+` | `1.8.4+` handles MCA `7.8.0-beta.1`'s updated `InteractTask.followPlayer` signature and `mca:grieve` brain activity cleanly; `1.8.6+` reaches full gameplay/content parity with Forge |
 | **26.2 Fabric** | `1.6.4` | `>=8.1.11` | Fabric Loader `0.19.5+`, Fabric API, **Forge Config API Port** `>=26.2.1` | Protocol `3` configuration-phase handshake. Automatically migrates existing Forge `1.20.1` / NeoForge `1.21.1` world stores and player data (see below) |
 | **1.20.1 Fabric** | `1.2.1` | `>=7.6.0 <8.0.0` (built on `7.6.20`) | Fabric Loader `>=0.16.14`, Fabric API `>=0.92.0`, **Forge Config API Port** `>=8.0.3` (plus Architectury API for MCA `7.6`) | Earlier `1.2.1` feature set. Do not pair with MCA `7.7.0-beta.2` on `1.20.1` Fabric (its `ClassTweaker v1` access widener requires a newer Fabric Loader) |
 
@@ -19,7 +19,7 @@ MCA: Conversations resolves MCA Reborn classes reflectively by name at runtime (
 
 | Port | Protocol | Behavior on Mismatch |
 |---|---|---|
-| Forge `1.20.1` (`1.8.3`–`1.8.6`) & NeoForge `1.21.1` (`1.8.3`–`1.8.6`) | `6` | Connection refused by Forge/NeoForge channel version check |
+| Forge `1.20.1` (`1.8.3`–`1.8.7`) & NeoForge `1.21.1` (`1.8.3`–`1.8.7`) | `6` | Connection refused by Forge/NeoForge channel version check |
 | Fabric `26.2` (`1.6.4`) | `3` | Mandatory configuration-phase handshake disconnects mismatched or missing clients with both versions named |
 | Fabric `1.20.1` (`1.2.1`) | `1` | Channel version `1` |
 

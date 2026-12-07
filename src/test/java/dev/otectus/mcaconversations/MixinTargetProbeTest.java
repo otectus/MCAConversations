@@ -107,6 +107,8 @@ class MixinTargetProbeTest {
         INJECTION_POINTS.put("McaInteractionCloseMixin", List.of("receive"));
         INJECTION_POINTS.put("BreedableRelationshipMixin", List.of("acceptGift"));
         INJECTION_POINTS.put("MCAClientMixin", List.of("useExpandedPersonalityTranslations"));
+        INJECTION_POINTS.put("DialogueTypeOverlayScopeMixin", List.of("applyFallback"));
+        INJECTION_POINTS.put("DialogueTypeGatedOverlayScopeMixin", List.of("applyFallback"));
         INJECTION_POINTS.put("VillagerMessageMixin", List.of("<init>", "getMessage", "getContent"));
         INJECTION_POINTS.put("InteractScreenChoiceMixin", List.of("<init>", "m_88315_", "m_7933_",
                 "m_6375_", "m_6050_", "m_7379_", "m_86600_", "setLastPhrase"));
@@ -167,6 +169,9 @@ class MixinTargetProbeTest {
         if (mixin.equals("InteractTaskMovementMixin") || mixin.equals("InteractTaskMovementTimedMixin")) {
             checkFollowPlayerShape(jar, target, problems);
         }
+        if (mixin.equals("DialogueTypeOverlayScopeMixin") || mixin.equals("DialogueTypeGatedOverlayScopeMixin")) {
+            checkApplyFallbackShape(jar, target, problems);
+        }
         if (mixin.equals("InteractScreenChoiceMixin")) {
             checkQuestionCapture(jar, target, problems);
         }
@@ -187,6 +192,21 @@ class MixinTargetProbeTest {
             if (dev.otectus.mcaconversations.compat.MixinTargetPlugin.followShape(bytes) == null) {
                 problems.add(jar.getFileName() + ": " + target.getName() + ".followPlayer has a shape neither "
                         + "InteractTaskMovementMixin nor InteractTaskMovementTimedMixin handles; add a mixin for it");
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private static void checkApplyFallbackShape(Path jar, Class<?> target, List<String> problems) {
+        String entryName = target.getName().replace('.', '/') + ".class";
+        try (JarFile opened = new JarFile(jar.toFile())) {
+            java.util.jar.JarEntry entry = opened.getJarEntry(entryName);
+            byte[] bytes = entry == null ? null : opened.getInputStream(entry).readAllBytes();
+            if (dev.otectus.mcaconversations.compat.MixinTargetPlugin.applyFallbackShape(bytes) == null) {
+                problems.add(jar.getFileName() + ": " + target.getName() + ".applyFallback has a shape neither "
+                        + "DialogueTypeOverlayScopeMixin nor DialogueTypeGatedOverlayScopeMixin handles; "
+                        + "add a mixin for it");
             }
         } catch (IOException e) {
             throw new UncheckedIOException(e);
