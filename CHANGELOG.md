@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer.
 
+## [2.0.0] - 2026-12-13
+
+**Living Social World & Relationship Overhaul** (`network_protocol = 7`, `API_VERSION = 1`). Major architectural expansion preserving 1.8.x saved data, dialogue datapacks, UI styles, and standalone play while adding rich individual identity, contextual emotions, multidimensional relationships, persistent provenance-backed memories, shared activities, correspondence, Protocol 7 UI/networking, cinematic framing, and reflection-only ecosystem bridges.
+
+### Added
+- **Public API & SPI (`api.v1`, `apiJar`, `verifyApiJar`)**: 13 immutable view models, bounded `SocialEventBus` (`512` cap, `1024` dedupe window, `32`/tick drain, depth/hop recursion protection), and 18 `SocialExtensionRegistry` SPI contracts for external companions and future mod integrations.
+- **Persistent Identity v2 & 15-Axis Personality**: Extended `VillagerIdentityRecord` (`SCHEMA_VERSION = 2`) with `IdentityFamily.HOBBY` (`identity_tokens/hobbies.json`), cultural/religious/location/institutional fields, non-destructive `SocialMigrationManager` v1->v2 upgrades, and `PersonalityVector` across 15 behavioral axes.
+- **Lazy Emotional Context (`EmotionEngine`)**: Half-life decaying 14-state emotional model integrated with MCA panic/grief states and mundane calm defaults.
+- **Multidimensional Relationships & Sparse NPC Graph**: 10-axis `RelationshipRecord`, 17 coexisting `RelationshipRole`s, anti-grind diminishing returns & variety tracking, cause-backed `ConflictService` & apology resolution, `AmbitionManager`, and degree-capped `SocialNetworkSavedData` (`<= 24` edges/NPC) with off-screen-safe `NpcSocialPulse`.
+- **Provenance-Strict Personal Memory (`SocialMemoryService`)**: Three tiers (`SHORT_TERM`, `RECURRING`, `LONG_TERM`), automatic consolidation, memorial retention on NPC death, and rejection of fabricated claims.
+- **Multi-Turn `SocialDialogueCatalog` & Non-Intrusive Initiative**: DAG-validated branching dialogues across all 26 §32 themes (`01`..`06` JSON packs, `en_us`/`pt_br`/`pt_pt` parity), `ConversationTurnContext`, `GroupConversationManager`, and calm-moment `SocialInitiativeEngine`.
+- **Invitations, Correspondence, Activities & Restrained Social Journal**: Non-punitive `InvitationManager` (14 kinds), unloaded-NPC `CorrespondenceManager` (daily cap `2`, carrier SPI handoff), settlement-contained `InformationLedger` (`EpistemicLevel`), `SocialActivityOrchestrator` (`8` built-in activities + `chess` & `dice` games), `SocialJournalService`, Protocol 7 packets `15..20`, `SocialJournalScreen`, and `J` keybind (`RegisterKeyMappingsEvent`).
+- **Zero-Static-Link Ecosystem Bridges (`compat/ecosystem`)**: Reflective facades for Quests, Kingdoms, Reputation, Crime, Townstead, Runic Skills/Classes/Races/Gods/Lore, all 6 Immersive Crafting mods (`com.otectus.immersivewool.api.*` supported), Effective Instruments, and honest `CONTRACT_ONLY` future contracts verified via `NoOptionalEcosystemStaticLinkTest`.
+- **Cinematic Presentation, Schemas, Configs & Commands**: `DialogueMenuStyle.CINEMATIC` default with collision-safe `ConversationCameraController` & `CameraCinematicMixin`, hardened `ConversationPresenceTracker`, 6 draft-2020-12 JSON schemas, datapack samples `12`..`15`, `[camera]`/`[accessibility]`/`[journal]`/`[social20]` config sections, and `/conversations journal` + `/conversations social20`.
+
+### Fixed
+- **Baseline 1.8.x Audit Fixes**: Fixed `WorldClock` consistency, `firstLoadGracefulFallback` accessor in `McaConversationsConfig`, `CommitmentResolver.EVENT_OBSERVED` resolution, bystander privacy filtering on `GroupDirector`, `TownsteadChatPolicy` ambient attention hold release, and GUI presence lease gating on non-dialogue screens.
+
 Compatibility: Minecraft 1.20.1 · Forge 47.x · requires MCA Reborn `[7.6,8)`.
 Built against MCA 7.7.0-beta.2; verified on 7.6.20–7.7.2. Architectury is no longer declared (MCA 7.6
 asks for it itself; MCA 7.7 dropped it). Since 1.6.3, optional integrations compile against those

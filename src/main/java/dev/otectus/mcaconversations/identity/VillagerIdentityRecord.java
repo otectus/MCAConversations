@@ -5,10 +5,14 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
 
 /**
@@ -51,13 +55,40 @@ public record VillagerIdentityRecord(int schemaVersion,
                                      String originMotif,
                                      Optional<String> formativeEvent,
                                      Optional<String> formerProfession,
-                                     long lastLifeChangeDay) {
+                                     long lastLifeChangeDay,
+                                     Set<String> hobbies,
+                                     Optional<String> culturalBackground,
+                                     Optional<String> religiousInterest,
+                                     Map<String, Integer> institutionalAttitudes,
+                                     Set<String> familiarLocations,
+                                     Map<String, Float> personalityOverrides) {
+
+    /** Backward-compatible 13-arg schema-v1 signature delegating to canonical 2.0.0 constructor. */
+    public VillagerIdentityRecord(int schemaVersion,
+                                  long profileSeed,
+                                  Set<String> interests,
+                                  Set<String> values,
+                                  String comfort,
+                                  String aversion,
+                                  String workStyle,
+                                  String socialStyle,
+                                  String disclosureStyle,
+                                  String originMotif,
+                                  Optional<String> formativeEvent,
+                                  Optional<String> formerProfession,
+                                  long lastLifeChangeDay) {
+        this(schemaVersion, profileSeed, interests, values, comfort, aversion, workStyle,
+                socialStyle, disclosureStyle, originMotif, formativeEvent, formerProfession,
+                lastLifeChangeDay, Set.of(), Optional.empty(), Optional.empty(), Map.of(),
+                Set.of(), Map.of());
+    }
 
     /**
      * Bumped when the <em>meaning</em> of a field changes, never merely because the catalog grew.
-     * {@code HistoryMigration} keys its per-field upgrades off this number.
      */
-    public static final int SCHEMA_VERSION = 1;
+    public static final int SCHEMA_VERSION = 2;
+
+    public static final int MAX_FAMILIAR_LOCATIONS = 16;
 
     private static final String KEY_VERSION = "v";
     private static final String KEY_SEED = "seed";
@@ -72,6 +103,12 @@ public record VillagerIdentityRecord(int schemaVersion,
     private static final String KEY_FORMATIVE = "formative";
     private static final String KEY_FORMER_PROFESSION = "former_profession";
     private static final String KEY_LIFE_CHANGE_DAY = "life_change_day";
+    private static final String KEY_HOBBIES = "hobbies";
+    private static final String KEY_CULTURAL_BG = "cultural_background";
+    private static final String KEY_RELIGIOUS_INTEREST = "religious_interest";
+    private static final String KEY_INSTITUTIONAL = "institutional_attitudes";
+    private static final String KEY_FAMILIAR_LOCATIONS = "familiar_locations";
+    private static final String KEY_PERSONALITY_OVERRIDES = "personality_overrides";
 
     public VillagerIdentityRecord {
         interests = capped(interests, IdentityFamily.INTEREST.cap());
@@ -86,6 +123,14 @@ public record VillagerIdentityRecord(int schemaVersion,
                 : formativeEvent.map(VillagerIdentityRecord::normalize).filter(s -> !s.isEmpty());
         formerProfession = formerProfession == null ? Optional.empty()
                 : formerProfession.map(VillagerIdentityRecord::normalize).filter(s -> !s.isEmpty());
+        hobbies = capped(hobbies, IdentityFamily.HOBBY.cap());
+        culturalBackground = culturalBackground == null ? Optional.empty()
+                : culturalBackground.map(VillagerIdentityRecord::normalize).filter(s -> !s.isEmpty());
+        religiousInterest = religiousInterest == null ? Optional.empty()
+                : religiousInterest.map(VillagerIdentityRecord::normalize).filter(s -> !s.isEmpty());
+        institutionalAttitudes = normalizeAttitudes(institutionalAttitudes);
+        familiarLocations = capped(familiarLocations, MAX_FAMILIAR_LOCATIONS);
+        personalityOverrides = normalizeOverrides(personalityOverrides);
     }
 
     /**
@@ -117,6 +162,7 @@ public record VillagerIdentityRecord(int schemaVersion,
             case SOCIAL_STYLE -> socialStyle.equals(needle);
             case DISCLOSURE_STYLE -> disclosureStyle.equals(needle);
             case ORIGIN_MOTIF -> originMotif.equals(needle);
+            case HOBBY -> hobbies.contains(needle);
         };
     }
 
@@ -131,6 +177,7 @@ public record VillagerIdentityRecord(int schemaVersion,
         addIfPresent(out, IdentityFamily.SOCIAL_STYLE, socialStyle);
         addIfPresent(out, IdentityFamily.DISCLOSURE_STYLE, disclosureStyle);
         addIfPresent(out, IdentityFamily.ORIGIN_MOTIF, originMotif);
+        hobbies.forEach(id -> out.add(IdentityFamily.HOBBY.key() + ":" + id));
         formativeEvent.ifPresent(id -> out.add("formative:" + id));
         return Set.copyOf(out);
     }
@@ -139,10 +186,6 @@ public record VillagerIdentityRecord(int schemaVersion,
 
     /**
      * Records a profession change.
-     *
-     * <p>Writes the former trade and stamps the day; it deliberately does <em>not</em> touch the work
-     * style. A methodical mason who becomes a methodical farmer is the same person, and rerolling
-     * style on every job change would be identity drift wearing a life-event costume.
      */
     public VillagerIdentityRecord withProfessionChange(String previousProfessionId, long day) {
         String previous = normalize(previousProfessionId);
@@ -151,15 +194,12 @@ public record VillagerIdentityRecord(int schemaVersion,
         }
         return new VillagerIdentityRecord(schemaVersion, profileSeed, interests, values, comfort,
                 aversion, workStyle, socialStyle, disclosureStyle, originMotif, formativeEvent,
-                Optional.of(previous), day);
+                Optional.of(previous), day, hobbies, culturalBackground, religiousInterest,
+                institutionalAttitudes, familiarLocations, personalityOverrides);
     }
 
     /**
      * Sets the one active formative-event motif.
-     *
-     * <p>One at a time by design. A villager who has been through several keeps the most recent as
-     * live material; the earlier ones survive as history milestones rather than accumulating into a
-     * list of tragedies (spec §6.1, §20.7).
      */
     public VillagerIdentityRecord withFormativeEvent(String motif, long day) {
         String normalized = normalize(motif);
@@ -168,7 +208,88 @@ public record VillagerIdentityRecord(int schemaVersion,
         }
         return new VillagerIdentityRecord(schemaVersion, profileSeed, interests, values, comfort,
                 aversion, workStyle, socialStyle, disclosureStyle, originMotif,
-                Optional.of(normalized), formerProfession, day);
+                Optional.of(normalized), formerProfession, day, hobbies, culturalBackground,
+                religiousInterest, institutionalAttitudes, familiarLocations, personalityOverrides);
+    }
+
+    public VillagerIdentityRecord withCulturalBackground(String culture) {
+        String normalized = normalize(culture);
+        Optional<String> next = normalized.isEmpty() ? Optional.empty() : Optional.of(normalized);
+        if (next.equals(culturalBackground)) {
+            return this;
+        }
+        return new VillagerIdentityRecord(schemaVersion, profileSeed, interests, values, comfort,
+                aversion, workStyle, socialStyle, disclosureStyle, originMotif, formativeEvent,
+                formerProfession, lastLifeChangeDay, hobbies, next, religiousInterest,
+                institutionalAttitudes, familiarLocations, personalityOverrides);
+    }
+
+    public VillagerIdentityRecord withReligiousInterest(String religion) {
+        String normalized = normalize(religion);
+        Optional<String> next = normalized.isEmpty() ? Optional.empty() : Optional.of(normalized);
+        if (next.equals(religiousInterest)) {
+            return this;
+        }
+        return new VillagerIdentityRecord(schemaVersion, profileSeed, interests, values, comfort,
+                aversion, workStyle, socialStyle, disclosureStyle, originMotif, formativeEvent,
+                formerProfession, lastLifeChangeDay, hobbies, culturalBackground, next,
+                institutionalAttitudes, familiarLocations, personalityOverrides);
+    }
+
+    public VillagerIdentityRecord withInstitutionalAttitude(String institutionKey, int score) {
+        String norm = normalize(institutionKey);
+        if (norm.isEmpty()) {
+            return this;
+        }
+        int clamped = Math.max(-100, Math.min(100, score));
+        if (Integer.valueOf(clamped).equals(institutionalAttitudes.get(norm))) {
+            return this;
+        }
+        Map<String, Integer> next = new TreeMap<>(institutionalAttitudes);
+        next.put(norm, clamped);
+        return new VillagerIdentityRecord(schemaVersion, profileSeed, interests, values, comfort,
+                aversion, workStyle, socialStyle, disclosureStyle, originMotif, formativeEvent,
+                formerProfession, lastLifeChangeDay, hobbies, culturalBackground, religiousInterest,
+                next, familiarLocations, personalityOverrides);
+    }
+
+    public VillagerIdentityRecord withFamiliarLocation(String locationKey) {
+        String norm = normalize(locationKey);
+        if (norm.isEmpty() || familiarLocations.contains(norm)) {
+            return this;
+        }
+        Set<String> next = new LinkedHashSet<>(familiarLocations);
+        while (next.size() >= MAX_FAMILIAR_LOCATIONS) {
+            var it = next.iterator();
+            if (it.hasNext()) {
+                it.next();
+                it.remove();
+            } else {
+                break;
+            }
+        }
+        next.add(norm);
+        return new VillagerIdentityRecord(schemaVersion, profileSeed, interests, values, comfort,
+                aversion, workStyle, socialStyle, disclosureStyle, originMotif, formativeEvent,
+                formerProfession, lastLifeChangeDay, hobbies, culturalBackground, religiousInterest,
+                institutionalAttitudes, next, personalityOverrides);
+    }
+
+    public VillagerIdentityRecord withPersonalityOverride(String dimensionKey, float delta) {
+        String norm = normalize(dimensionKey);
+        if (norm.isEmpty()) {
+            return this;
+        }
+        float clamped = Math.max(-1.0F, Math.min(1.0F, delta));
+        if (Float.valueOf(clamped).equals(personalityOverrides.get(norm))) {
+            return this;
+        }
+        Map<String, Float> next = new TreeMap<>(personalityOverrides);
+        next.put(norm, clamped);
+        return new VillagerIdentityRecord(schemaVersion, profileSeed, interests, values, comfort,
+                aversion, workStyle, socialStyle, disclosureStyle, originMotif, formativeEvent,
+                formerProfession, lastLifeChangeDay, hobbies, culturalBackground, religiousInterest,
+                institutionalAttitudes, familiarLocations, next);
     }
 
     /** Rewrites token ids through the catalog's alias table, leaving the profile otherwise identical. */
@@ -180,11 +301,15 @@ public record VillagerIdentityRecord(int schemaVersion,
         interests.forEach(id -> newInterests.add(catalog.resolveAlias(id)));
         Set<String> newValues = new LinkedHashSet<>();
         values.forEach(id -> newValues.add(catalog.resolveAlias(id)));
+        Set<String> newHobbies = new LinkedHashSet<>();
+        hobbies.forEach(id -> newHobbies.add(catalog.resolveAlias(id)));
         return new VillagerIdentityRecord(schemaVersion, profileSeed, newInterests, newValues,
                 catalog.resolveAlias(comfort), catalog.resolveAlias(aversion),
                 catalog.resolveAlias(workStyle), catalog.resolveAlias(socialStyle),
                 catalog.resolveAlias(disclosureStyle), catalog.resolveAlias(originMotif),
-                formativeEvent.map(catalog::resolveAlias), formerProfession, lastLifeChangeDay);
+                formativeEvent.map(catalog::resolveAlias), formerProfession, lastLifeChangeDay,
+                newHobbies, culturalBackground, religiousInterest, institutionalAttitudes,
+                familiarLocations, personalityOverrides);
     }
 
     // --- Persistence -----------------------------------------------------------------------------
@@ -206,19 +331,45 @@ public record VillagerIdentityRecord(int schemaVersion,
         if (lastLifeChangeDay != 0L) {
             tag.putLong(KEY_LIFE_CHANGE_DAY, lastLifeChangeDay);
         }
+        tag.put(KEY_HOBBIES, stringList(hobbies));
+        culturalBackground.ifPresent(value -> tag.putString(KEY_CULTURAL_BG, value));
+        religiousInterest.ifPresent(value -> tag.putString(KEY_RELIGIOUS_INTEREST, value));
+        if (!institutionalAttitudes.isEmpty()) {
+            CompoundTag att = new CompoundTag();
+            new TreeMap<>(institutionalAttitudes).forEach(att::putInt);
+            tag.put(KEY_INSTITUTIONAL, att);
+        }
+        if (!familiarLocations.isEmpty()) {
+            tag.put(KEY_FAMILIAR_LOCATIONS, stringList(familiarLocations));
+        }
+        if (!personalityOverrides.isEmpty()) {
+            CompoundTag ov = new CompoundTag();
+            new TreeMap<>(personalityOverrides).forEach(ov::putFloat);
+            tag.put(KEY_PERSONALITY_OVERRIDES, ov);
+        }
         return tag;
     }
 
     /**
-     * Reads a profile back.
-     *
-     * <p>Tolerant on purpose: unknown fields are ignored, missing fields read as absent, and a future
-     * schema version is read with the current reader rather than discarded. Throwing a player's
-     * villagers away because a field moved is never the right failure (spec §22.1).
+     * Reads a profile back. Tolerant on v1 saves and unknown fields.
      */
     public static VillagerIdentityRecord load(CompoundTag tag) {
         if (tag == null) {
             return null;
+        }
+        Map<String, Integer> attitudes = new TreeMap<>();
+        if (tag.contains(KEY_INSTITUTIONAL, Tag.TAG_COMPOUND)) {
+            CompoundTag att = tag.getCompound(KEY_INSTITUTIONAL);
+            for (String key : att.getAllKeys()) {
+                attitudes.put(normalize(key), att.getInt(key));
+            }
+        }
+        Map<String, Float> overrides = new TreeMap<>();
+        if (tag.contains(KEY_PERSONALITY_OVERRIDES, Tag.TAG_COMPOUND)) {
+            CompoundTag ov = tag.getCompound(KEY_PERSONALITY_OVERRIDES);
+            for (String key : ov.getAllKeys()) {
+                overrides.put(normalize(key), ov.getFloat(key));
+            }
         }
         return new VillagerIdentityRecord(
                 tag.contains(KEY_VERSION) ? tag.getInt(KEY_VERSION) : SCHEMA_VERSION,
@@ -234,7 +385,14 @@ public record VillagerIdentityRecord(int schemaVersion,
                 tag.contains(KEY_FORMATIVE) ? Optional.of(tag.getString(KEY_FORMATIVE)) : Optional.empty(),
                 tag.contains(KEY_FORMER_PROFESSION)
                         ? Optional.of(tag.getString(KEY_FORMER_PROFESSION)) : Optional.empty(),
-                tag.getLong(KEY_LIFE_CHANGE_DAY));
+                tag.getLong(KEY_LIFE_CHANGE_DAY),
+                readStrings(tag, KEY_HOBBIES),
+                tag.contains(KEY_CULTURAL_BG) ? Optional.of(tag.getString(KEY_CULTURAL_BG)) : Optional.empty(),
+                tag.contains(KEY_RELIGIOUS_INTEREST)
+                        ? Optional.of(tag.getString(KEY_RELIGIOUS_INTEREST)) : Optional.empty(),
+                attitudes,
+                readStrings(tag, KEY_FAMILIAR_LOCATIONS),
+                overrides);
     }
 
     private static void addIfPresent(Set<String> out, IdentityFamily family, String token) {
@@ -289,6 +447,34 @@ public record VillagerIdentityRecord(int schemaVersion,
             }
         }
         return Set.copyOf(out);
+    }
+
+    private static Map<String, Integer> normalizeAttitudes(Map<String, Integer> raw) {
+        if (raw == null || raw.isEmpty()) {
+            return Map.of();
+        }
+        Map<String, Integer> out = new TreeMap<>();
+        raw.forEach((k, v) -> {
+            String norm = normalize(k);
+            if (!norm.isEmpty() && v != null) {
+                out.put(norm, Math.max(-100, Math.min(100, v)));
+            }
+        });
+        return Collections.unmodifiableMap(new LinkedHashMap<>(out));
+    }
+
+    private static Map<String, Float> normalizeOverrides(Map<String, Float> raw) {
+        if (raw == null || raw.isEmpty()) {
+            return Map.of();
+        }
+        Map<String, Float> out = new TreeMap<>();
+        raw.forEach((k, v) -> {
+            String norm = normalize(k);
+            if (!norm.isEmpty() && v != null && Float.isFinite(v)) {
+                out.put(norm, Math.max(-1.0F, Math.min(1.0F, v)));
+            }
+        });
+        return Collections.unmodifiableMap(new LinkedHashMap<>(out));
     }
 
     private static String normalize(String value) {

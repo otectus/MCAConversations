@@ -16,6 +16,7 @@ import dev.otectus.mcaconversations.conversation.ConversationSession;
 import dev.otectus.mcaconversations.conversation.ConversationSessions;
 import dev.otectus.mcaconversations.conversation.TopicEntry;
 import dev.otectus.mcaconversations.history.History;
+import dev.otectus.mcaconversations.util.WorldClock;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
@@ -83,7 +84,7 @@ public final class ConversationPlanner {
             // that nothing kept is finally read as broken. Cheap for the common case — a pair with no
             // promises is one map lookup that finds nothing — and it writes only on an actual change.
             dev.otectus.mcaconversations.history.CommitmentObserver.onMet(villager, player,
-                    player.level().getDayTime() / 24000L);
+                    WorldClock.gameDay(villager.level()));
 
             // What the button the player just pressed actually meant. This is the only place both
             // frontends funnel through with the question and answer still in hand, and it has to
@@ -131,7 +132,12 @@ public final class ConversationPlanner {
                 LifeEpisodeGenerator.ensure(villager, player, topic.get().id(), snapshot.capturedDay());
             }
 
-            ConversationDirector.select(villager, player, ScenePurpose.TOPIC, topic.get().id(), snapshot)
+            // Refresh episode keys in snapshot after lazy bootstrapping so NARRATIVE_ACTIVE_EPISODES
+            // reflects any newly opened situation on this turn.
+            ConversationContextSnapshot refreshed = refreshActiveEpisodes(snapshot, villager);
+            session.setSnapshot(refreshed);
+
+            ConversationDirector.select(villager, player, ScenePurpose.TOPIC, topic.get().id(), refreshed)
                     .ifPresent(plan -> {
                         session.setPlan(plan);
                         if (McaConversationsConfig.COMMON.debugDirector.get()) {
@@ -153,6 +159,20 @@ public final class ConversationPlanner {
             ContextKeys.TIME_ABSENCE_BAND, ContextKeys.NARRATIVE_ACTIVE_EPISODES,
             ContextKeys.NARRATIVE_READY_THREADS, ContextKeys.NARRATIVE_DUE_COMMITMENTS,
             ContextKeys.NARRATIVE_RECENT_SUBJECTS);
+
+    private static ConversationContextSnapshot refreshActiveEpisodes(ConversationContextSnapshot base,
+                                                                     Entity villager) {
+        java.util.List<String> activeKinds = History.of(villager)
+                .map(history -> history.liveEpisodes(base.capturedDay()).stream()
+                        .map(dev.otectus.mcaconversations.history.EpisodeRecord::kind)
+                        .distinct()
+                        .toList())
+                .orElse(java.util.List.of());
+        dev.otectus.mcaconversations.context.ContextSnapshotBuilder delta =
+                new dev.otectus.mcaconversations.context.ContextSnapshotBuilder();
+        delta.put(ContextKeys.NARRATIVE_ACTIVE_EPISODES, activeKinds);
+        return base.refreshed(delta.build());
+    }
 
     /** Reopening preserves the scene while the people, profession and external circumstances match. */
     static boolean canReusePlan(ConversationSession session, String topic,

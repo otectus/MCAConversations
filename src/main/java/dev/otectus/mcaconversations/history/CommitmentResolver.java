@@ -38,8 +38,8 @@ public enum CommitmentResolver {
     /** The player returns and chooses a declared follow-up reply. Always observable. */
     CONVERSATION_CHOICE("conversation_choice", true),
 
-    /** Reserved for a future event observer; unavailable until a target-matching hook exists. */
-    EVENT_OBSERVED("event_observed", false),
+    /** Observed through {@code SocialEventBus} when a matching provenance-backed social event fires. */
+    EVENT_OBSERVED("event_observed", true),
 
     /**
      * A realm's commitment in MCA: Kingdoms (1.8.4): a court's promise to decide a petition, or the player's promise to

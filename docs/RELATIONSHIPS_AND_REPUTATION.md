@@ -96,7 +96,67 @@ Gift gratitude also remembers up to `giftMemoryPerPlayerCap` (`16`) recent accep
 ## Ruptures, boundaries, and family perspectives
 
 - **Permanent topic scars & ruptures**: Pressing a villager after they have already set a firm boundary (for instance in `fears`) leaves a lasting mark. The topic opens warily afterward until you make an honest apology — and even a sincere apology clears the air without buying back lost hearts.
+- **Authoritative boundary**: MCA Reborn remains authoritative over numeric hearts, marriage, engagement, promise ribbons, and blood relations.
 - **Role-locked family conversations**: `checkin_child` is offered only when **you are the villager's parent** (`player_role: "parent"`), `ask_parent` only when **you are their child** (`player_role: "child"`), and `their_children` only when the speaker actually has children in MCA's family tree. Child, teen, and adult voices match the speaker's actual age.
+
+---
+
+## 2.0.0 Living social world: 10-axis bonds, emotions, conflict, ambitions, and NPC network
+
+*(Available on **Forge 1.20.1 `2.0.0+`** and **NeoForge 1.21.1 `2.0.0+`**.)*
+
+Alongside the 6-axis `1.x` disposition vector above, `2.0.0` adds a multidimensional social layer scaled by `[social20] relationshipProgressionMultiplier`:
+
+### 10-axis `RelationshipRecord` & 17 coexisting roles
+
+Stored in `data/mcaconversations_relationships_v2.dat` (`RelationshipSavedData`), each `(villager, player)` pair tracks **10 continuous dimensions** (`RelationshipDimension`):
+
+| Dimension | Range | Meaning |
+|---|---|---|
+| `familiarity` | `0.0..1.0` | Shared history and frequency of contact |
+| `trust` | `-1.0..1.0` | Confidence in promises and personal confidences |
+| `respect` | `-1.0..1.0` | Standing, competence, and candor |
+| `affection` | `-1.0..1.0` | Personal fondness and warmth |
+| `professional_confidence` | `0.0..1.0` | Vocational competence and trade trust |
+| `gratitude` | `0.0..1.0` | Appreciation for help, gifts, and rescue |
+| `resentment` | `0.0..1.0` | Accumulated unresolved hurt or grievance |
+| `rivalry` | `0.0..1.0` | Competitive friction |
+| `romantic_interest` | `0.0..1.0` | Strictly gated through `McaCompat.isRomanceEligible` (eligible adult NPCs) **and** explicit romantic actions only |
+| `reliability` | `0.0..1.0` | Follow-through on accepted commitments and invitations |
+
+Each pair can hold **multiple coexisting `RelationshipRole`s** simultaneously across 17 roles (`stranger`, `acquaintance`, `neighbor`, `friend`, `close_friend`, `confidant`, `rival`, `mentor`, `apprentice`, `colleague`, `business_associate`, `employer`, `employee`, `family_member`, `romantic_partner`, `former_partner`, `adversary`) plus `CourtshipStage` (`none`, `promised`, `engaged`, `partnered`, `former_partner`). Friendship is a complete end-state path and **never** auto-promotes into romance.
+
+- **Anti-grind protection (`RelationshipRecord.computeGainMultiplier`)**: Repeated daily gains decay after `3` and `6` daily gains (`1.0` → `0.50` → `0.15`), immediate category repetition is scaled by `0.35x`, and fresh daily categories (`varietyMask`) earn a `1.15x` variety bonus (capped at `1.20x`).
+
+### 14-state half-life `EmotionEngine`
+
+Stored lazily in `data/mcaconversations_emotions.dat` (`EmotionSavedData`), villagers evaluate active emotional causes on demand without per-tick global entity scans. Mundane days settle calmly to `contentment` (`0.20F`). Each `EmotionalState` decays exponentially by its half-life (scaled by `[social20] emotionDecayMultiplier`):
+
+| Emotion | Valence | Half-Life (MC Days) | Notes / Syncing |
+|---|---|---|---|
+| `happiness` | Positive | `1.5` | Syncs to `StateTracker` (`ELATED`) |
+| `excitement` | Positive | `0.75` | Syncs to `StateTracker` (`ELATED`) |
+| `contentment` | Positive | `2.0` | Resting baseline on calm days |
+| `pride` | Positive | `2.0` | Syncs to `StateTracker` (`PROUD`) |
+| `relief` | Positive | `1.0` | Syncs to `StateTracker` (`ELATED`); triggered on reconciliation |
+| `anticipation` | Neutral | `1.5` | Upcoming outings and invitations |
+| `fatigue` | Negative | `0.75` | Exhaustion context |
+| `stress` | Negative | `1.25` | Syncs to `StateTracker` (`ANNOYED`) |
+| `frustration` | Negative | `1.0` | Syncs to `StateTracker` (`ANNOYED`) |
+| `concern` | Negative | `1.5` | Also reads live low villager health (`< 50%`) |
+| `grief` | Negative | `5.0` | Syncs to `StateTracker` (`GRIEVING`) & MCA `mca:grief` (`0.85F`) |
+| `embarrassment` | Negative | `0.5` | Short-lived social awkwardness |
+| `loneliness` | Negative | `2.5` | Feeds `ASK_ADVICE` initiative when high |
+| `fear` | Negative | `0.5` | Reads live MCA `isPanicking` (`0.90F`) |
+
+### Cause-backed conflicts (`ConflictService`) & life ambitions (`AmbitionManager`)
+
+- **`ConflictService`**: Conflicts require concrete causes (`ConflictSeverity`: `MINOR_DISAGREEMENT`, `BROKEN_PROMISE`, `BETRAYAL`, `CRIMINAL_OFFENSE`); passive hostility drift never occurs. Apologies run through `ConflictService.evaluateApologyPure` (factoring personality `conflictDeescalation`, resentment, max severity, affection, and `withRestitution`), returning `RECONCILED`, `ACKNOWLEDGED_STILL_HURT`, or `REFUSED` (for uncompensated severe breaches).
+- **`AmbitionManager`**: Stores per-villager aspirations in `data/mcaconversations_ambitions.dat` across `9` `AmbitionKind`s (`pursue_religion`, `establish_business`, `improve_workshop`, `travel_settlement`, `raise_family`, `save_for_home`, `form_friendships`, `learn_profession`, `seek_apprentice`). Aspirations remain strictly separated from simulation reality: `Stage.WORLD_CONFIRMED_REALIZED` can only be set by `markWorldConfirmedRealized` with a non-blank verified proof string from an authoritative mod/simulation.
+
+### Sparse NPC-to-NPC graph (`SocialNetworkSavedData` & `NpcSocialPulse`)
+
+`data/mcaconversations_social_network.dat` stores normalized edges (`villagerA <= villagerB`) capped strictly at **`12` soft / `24` hard edges** per NPC (`SocialBudgets`). When `[social20] enableNpcToNpcRelationships = true`, `NpcSocialPulse` advances nearby loaded settlement bonds every `200` ticks in bounded batches of **`8` NPCs per sweep** without ever creating an all-pairs matrix or loading unloaded chunks.
 
 ---
 

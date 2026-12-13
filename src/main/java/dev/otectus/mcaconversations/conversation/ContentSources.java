@@ -45,6 +45,11 @@ public final class ContentSources {
      * produce. It now means the same thing for all eleven, on every machine.
      */
     public static Staged read(ResourceManager manager, ContentSection section) {
+        return read(manager, section, java.util.Set.of());
+    }
+
+    /** Reads effective documents for {@code section}, optionally excluding quarantined packs. */
+    public static Staged read(ResourceManager manager, ContentSection section, java.util.Set<String> excludedPacks) {
         List<StagedResource> documents = new ArrayList<>();
         List<ContentProblem> problems = new ArrayList<>();
         if (manager == null) {
@@ -71,6 +76,25 @@ public final class ContentSources {
         for (Map.Entry<ResourceLocation, Resource> entry : effective.entrySet()) {
             ResourceLocation file = entry.getKey();
             Resource resource = entry.getValue();
+            if (excludedPacks != null && !excludedPacks.isEmpty()) {
+                List<Resource> stack = stacks.get(file);
+                if (excludedPacks.contains(resource.sourcePackId())) {
+                    Resource fallback = null;
+                    if (stack != null) {
+                        for (int i = stack.size() - 1; i >= 0; i--) {
+                            Resource candidate = stack.get(i);
+                            if (!excludedPacks.contains(candidate.sourcePackId())) {
+                                fallback = candidate;
+                                break;
+                            }
+                        }
+                    }
+                    if (fallback == null) {
+                        continue;
+                    }
+                    resource = fallback;
+                }
+            }
             ResourceLocation id = idOf(file, prefix);
             ResourceOrigin origin = new ResourceOrigin(id, resource.sourcePackId(), file.getPath());
             List<Resource> stack = stacks.get(file);

@@ -110,13 +110,26 @@ public final class TopicGate {
                           Predicate<TopicEntry> exhaustedEvaluator,
                           java.util.function.Supplier<RelationshipRoles> roles,
                           Predicate<FamilyRequirement> familyEvaluator) {
+        return allows(catalog, question, answer, age, kingdomEvaluator, civicContactEvaluator,
+                () -> false, townsteadEvaluator, exhaustedEvaluator, roles, familyEvaluator);
+    }
+
+    /** Full pure seam including realm-contact gate evaluation. */
+    static boolean allows(ConversationCatalog catalog, String question, String answer, AgeGroup age,
+                          Predicate<KingdomGateSpec> kingdomEvaluator,
+                          java.util.function.BooleanSupplier civicContactEvaluator,
+                          java.util.function.BooleanSupplier realmContactEvaluator,
+                          java.util.function.BooleanSupplier townsteadEvaluator,
+                          Predicate<TopicEntry> exhaustedEvaluator,
+                          java.util.function.Supplier<RelationshipRoles> roles,
+                          Predicate<FamilyRequirement> familyEvaluator) {
         if (catalog == null || question == null || answer == null) return true;
         return catalog.byStarter(question, answer)
                 .map(entry -> entry.allowsAge(age)
                         && (!entry.townstead() || townsteadEvaluator.getAsBoolean())
                         && entry.kingdomGate().map(kingdomEvaluator::test).orElse(true)
                         && (!entry.civicContact() || civicContactEvaluator.getAsBoolean())
-                        && !entry.realmContact()
+                        && (!entry.realmContact() || realmContactEvaluator.getAsBoolean())
                         && allowsFamily(entry, roles, familyEvaluator)
                         && !TopicExhaustion.hidden(entry, true, exhaustedEvaluator.test(entry)))
                 .orElse(true);

@@ -3,10 +3,12 @@ package dev.otectus.mcaconversations.chat;
 import dev.otectus.mcaconversations.McaConversationsConfig;
 import dev.otectus.mcaconversations.chat.VillagerFinder.VillagerCandidate;
 import dev.otectus.mcaconversations.compat.McaCompat;
+import dev.otectus.mcaconversations.personality.Personalities;
 import dev.otectus.mcaconversations.scene.InitiativeGate;
 import dev.otectus.mcaconversations.scene.InitiativePlanner;
 import dev.otectus.mcaconversations.scene.ScenePurpose;
 import dev.otectus.mcaconversations.state.MemoryIds;
+import dev.otectus.mcaconversations.util.WorldClock;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -47,9 +49,22 @@ public final class GreetOnApproach {
     private static final long GREET_MEMORY_TICKS = 12000L;
 
     /** Outgoing personalities greet more, reserved ones less (multiplier on {@code chatModeGreetChance}). */
-    private static final Map<String, Double> PERSONALITY_WEIGHT = Map.of(
-            "friendly", 1.5, "peppy", 1.5, "flirty", 1.5, "confident", 1.5, "athletic", 1.5,
-            "shy", 0.5, "gloomy", 0.5, "grumpy", 0.5, "lazy", 0.5, "odd", 0.5);
+    private static final Map<String, Double> PERSONALITY_WEIGHT = Map.ofEntries(
+            Map.entry("friendly", 1.5),
+            Map.entry("peppy", 1.5),
+            Map.entry("flirty", 1.5),
+            Map.entry("confident", 1.5),
+            Map.entry("athletic", 1.5),
+            Map.entry("extroverted", 1.5),
+            Map.entry("shy", 0.5),
+            Map.entry("introverted", 0.5),
+            Map.entry("gloomy", 0.5),
+            Map.entry("grumpy", 0.5),
+            Map.entry("crabby", 0.5),
+            Map.entry("lazy", 0.5),
+            Map.entry("relaxed", 0.5),
+            Map.entry("odd", 0.5),
+            Map.entry("anxious", 0.5));
 
     /** Villagers each player was already near at the previous scan (edge-detection baseline). */
     private static final Map<UUID, Set<UUID>> INSIDE_LAST_SCAN = new ConcurrentHashMap<>();
@@ -106,7 +121,7 @@ public final class GreetOnApproach {
 
         double baseChance = McaConversationsConfig.chatModeGreetChance();
         boolean greetingsOn = McaConversationsConfig.COMMON.chatModeGreetOnApproach.get();
-        long gameDay = now / 24000L;
+        long gameDay = WorldClock.gameDay(player.level());
 
         // Nearest newly-entered villager that has something to say; at most one speaker per scan
         // per player, whichever of the two things they end up saying.
@@ -168,7 +183,11 @@ public final class GreetOnApproach {
 
     /** Multiplier on the greet chance for this personality (1.0 for unknown/neutral ones). */
     static double personalityWeight(String personality) {
-        return PERSONALITY_WEIGHT.getOrDefault(personality, 1.0);
+        String canonical = Personalities.canonical(personality);
+        if (canonical.isEmpty()) {
+            return 1.0;
+        }
+        return PERSONALITY_WEIGHT.getOrDefault(canonical, 1.0);
     }
 
     /**

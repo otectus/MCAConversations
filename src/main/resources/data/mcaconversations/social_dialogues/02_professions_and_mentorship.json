@@ -1,0 +1,223 @@
+{
+  "topics": {
+    "social20_professions_craft": {
+      "domain": "professions",
+      "schema_version": 1,
+      "weight": 12,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": {
+        "max_resentment": 0.5
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.professions.start",
+          "responses": [
+            {
+              "id": "praise_craft",
+              "label": "mcaconversations.social20.professions.r.praise",
+              "attitude": "friendly",
+              "next": "craft_detail",
+              "deltas": { "respect": 0.05, "professional_confidence": 0.04 },
+              "emotion": "pride"
+            },
+            {
+              "id": "ask_materials",
+              "label": "mcaconversations.social20.professions.r.materials",
+              "attitude": "curious",
+              "next": "craft_detail",
+              "deltas": { "professional_confidence": 0.05, "familiarity": 0.03 }
+            }
+          ]
+        },
+        "craft_detail": {
+          "phrase": "mcaconversations.social20.professions.detail",
+          "responses": [
+            {
+              "id": "respect_effort",
+              "label": "mcaconversations.social20.professions.r.respect",
+              "attitude": "formal",
+              "end": true,
+              "deltas": { "respect": 0.03 }
+            }
+          ]
+        }
+      }
+    },
+    "social20_personal_ambitions": {
+      "domain": "ambitions",
+      "schema_version": 1,
+      "weight": 10,
+      "cooldown_days": 3,
+      "entry_node": "start",
+      "conditions": {
+        "min_familiarity": 0.2,
+        "max_resentment": 0.45
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.ambitions.start",
+          "context_vars": ["mcaconversations:social_life_active_ambition"],
+          "responses": [
+            {
+              "id": "encourage_dream",
+              "label": "mcaconversations.social20.ambitions.r.encourage",
+              "attitude": "sympathetic",
+              "next": "ambition_depth",
+              "deltas": { "trust": 0.05, "affection": 0.04 },
+              "emotion": "anticipation",
+              "memory": "meaningful_conversation"
+            },
+            {
+              "id": "ask_obstacles",
+              "label": "mcaconversations.social20.ambitions.r.obstacles",
+              "attitude": "curious",
+              "next": "ambition_depth",
+              "deltas": { "respect": 0.04, "professional_confidence": 0.03 }
+            }
+          ]
+        },
+        "ambition_depth": {
+          "phrase": "mcaconversations.social20.ambitions.depth",
+          "responses": [
+            {
+              "id": "wish_well",
+              "label": "mcaconversations.social20.ambitions.r.wish_well",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "gratitude": 0.04 }
+            }
+          ]
+        }
+      }
+    },
+    "social20_professional_mentorship": {
+      "domain": "professions",
+      "schema_version": 1,
+      "weight": 10,
+      "cooldown_days": 3,
+      "entry_node": "start",
+      "conditions": {
+        "min_respect": 0.2,
+        "max_resentment": 0.35
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.mentorship.start",
+          "responses": [
+            {
+              "id": "ask_lesson",
+              "label": "mcaconversations.social20.mentorship.r.ask_lesson",
+              "attitude": "curious",
+              "next": "lesson_shared",
+              "deltas": { "professional_confidence": 0.06, "respect": 0.05 },
+              "emotion": "pride",
+              "memory": "meaningful_conversation"
+            },
+            {
+              "id": "compare_notes",
+              "label": "mcaconversations.social20.mentorship.r.compare",
+              "attitude": "formal",
+              "next": "lesson_shared",
+              "deltas": { "respect": 0.05 }
+            }
+          ]
+        },
+        "lesson_shared": {
+          "phrase": "mcaconversations.social20.mentorship.lesson",
+          "responses": [
+            {
+              "id": "appreciate",
+              "label": "mcaconversations.social20.mentorship.r.thank",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "gratitude": 0.04 }
+            }
+          ]
+        }
+      }
+    },
+    "social20_significant_accomplishments": {
+      "domain": "celebrations",
+      "schema_version": 1,
+      "weight": 9,
+      "cooldown_days": 4,
+      "entry_node": "start",
+      "conditions": {
+        "min_familiarity": 0.2,
+        "max_resentment": 0.4
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.accomplishments.start",
+          "responses": [
+            {
+              "id": "celebrate_humbly",
+              "label": "mcaconversations.social20.accomplishments.r.humble",
+              "attitude": "friendly",
+              "next": "reflect_effort",
+              "deltas": { "respect": 0.06, "trust": 0.04 },
+              "emotion": "pride",
+              "memory": "personal_achievement"
+            },
+            {
+              "id": "boast_lightly",
+              "label": "mcaconversations.social20.accomplishments.r.humorous",
+              "attitude": "humorous",
+              "next": "reflect_effort",
+              "deltas": { "familiarity": 0.04 }
+            }
+          ]
+        },
+        "reflect_effort": {
+          "phrase": "mcaconversations.social20.accomplishments.reflect",
+          "responses": [
+            {
+              "id": "nod_warmly",
+              "label": "mcaconversations.social20.accomplishments.r.close",
+              "attitude": "friendly",
+              "end": true
+            }
+          ]
+        }
+      }
+    },
+    "social20_life_changes": {
+      "domain": "community",
+      "schema_version": 1,
+      "weight": 8,
+      "cooldown_days": 4,
+      "entry_node": "start",
+      "conditions": {
+        "min_familiarity": 0.25,
+        "max_resentment": 0.45
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.life_changes.start",
+          "responses": [
+            {
+              "id": "listen_kindly",
+              "label": "mcaconversations.social20.life_changes.r.listen",
+              "attitude": "sympathetic",
+              "next": "steady_hope",
+              "deltas": { "trust": 0.05, "affection": 0.04 },
+              "emotion": "contentment"
+            }
+          ]
+        },
+        "steady_hope": {
+          "phrase": "mcaconversations.social20.life_changes.hope",
+          "responses": [
+            {
+              "id": "part_kindly",
+              "label": "mcaconversations.social20.life_changes.r.close",
+              "attitude": "friendly",
+              "end": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

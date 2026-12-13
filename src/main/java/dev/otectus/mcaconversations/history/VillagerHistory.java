@@ -79,6 +79,26 @@ public final class VillagerHistory {
         return Optional.empty();
     }
 
+    /** Any episode of one kind (most salient / recently updated first). */
+    public Optional<EpisodeRecord> latestEpisodeOfKind(String kind, long today) {
+        String needle = normalize(kind);
+        Optional<EpisodeRecord> live = liveEpisodeOfKind(needle, today);
+        if (live.isPresent()) {
+            return live;
+        }
+        EpisodeRecord best = null;
+        for (EpisodeRecord episode : episodes.values()) {
+            if (!episode.kind().equals(needle)) {
+                continue;
+            }
+            if (best == null || episode.updatedDay() > best.updatedDay()
+                    || (episode.updatedDay() == best.updatedDay() && episode.salience() > best.salience())) {
+                best = episode;
+            }
+        }
+        return Optional.ofNullable(best);
+    }
+
     /**
      * Stores an episode, enforcing the live and resolved caps.
      *
@@ -97,27 +117,56 @@ public final class VillagerHistory {
         return true;
     }
 
+    /** True when any pair's live thread or open commitment still references {@code episodeId}. */
+    private boolean isEpisodeProtectedByPairs(UUID episodeId) {
+        if (episodeId == null) {
+            return false;
+        }
+        for (PairHistory pair : pairs.values()) {
+            for (SharedThreadRecord thread : pair.threads()) {
+                if (thread.episodeId().isPresent() && thread.episodeId().get().equals(episodeId)
+                        && (thread.status().isLive() || thread.hasObligation())) {
+                    return true;
+                }
+            }
+            for (CommitmentRecord commitment : pair.commitments()) {
+                if (commitment.episodeId().isPresent() && commitment.episodeId().get().equals(episodeId)
+                        && commitment.isOutstanding()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /**
      * Applies the live and resolved caps, in the plan's deterministic order (spec §8.8).
      *
-     * <p>Over the live cap, the least salient live episode is <em>abandoned</em> rather than deleted:
-     * a villager who has taken on more than they can hold has given something up, and that is a state
-     * a scene can honestly speak from. Only past the resolved cap is anything actually forgotten.
+     * <p>Over the live cap, the least salient unprotected live episode is <em>abandoned</em> rather
+     * than deleted: an episode referenced by a live thread or open commitment stays protected.
+     * Only past the resolved cap is anything actually forgotten.
      */
     private int enforceEpisodeCaps(long today) {
         int changed = 0;
         int liveCap = HistoryCaps.activeEpisodes();
         List<EpisodeRecord> live = liveEpisodes(today);
-        for (int i = liveCap; i < live.size(); i++) {
-            EpisodeRecord victim = live.get(i);
-            episodes.put(victim.id(), victim.transitioned(EpisodeState.ABANDONED, today));
-            changed++;
+        if (live.size() > liveCap) {
+            int over = live.size() - liveCap;
+            for (int i = live.size() - 1; i >= 0 && over > 0; i--) {
+                EpisodeRecord victim = live.get(i);
+                if (isEpisodeProtectedByPairs(victim.id())) {
+                    continue;
+                }
+                episodes.put(victim.id(), victim.transitioned(EpisodeState.ABANDONED, today));
+                changed++;
+                over--;
+            }
         }
 
         int resolvedCap = HistoryCaps.resolvedEpisodes();
         List<EpisodeRecord> past = new ArrayList<>();
         for (EpisodeRecord episode : episodes.values()) {
-            if (!episode.state().isLive()) {
+            if (!episode.state().isLive() && !isEpisodeProtectedByPairs(episode.id())) {
                 past.add(episode);
             }
         }

@@ -30,12 +30,15 @@ public final class CourtRoleMemory {
 
     /** Bumped only when the layout below changes shape; {@link #load} migrates from here. */
     public static final int CURRENT_VERSION = 1;
+    public static final int MAX_VILLAGERS = 4096;
+    public static final int MAX_CAPITALS = 256;
 
     /** A capital whose chronicle has never been read, so the poller seeds rather than announces. */
     public static final int CHRONICLE_UNSEEN = -1;
 
-    private final Map<UUID, RoleRecord> villagers = new HashMap<>();
+    private final Map<UUID, RoleRecord> villagers = new LinkedHashMap<>();
     private final Map<UUID, CapitalMemory> capitals = new LinkedHashMap<>();
+    private CompoundTag retainedFutureTag;
 
     /** One villager's title, the title before it, and whether the change has been spoken about. */
     private record RoleRecord(String titleId, String previousTitleId, long changedDay, boolean remarked) {
@@ -76,11 +79,14 @@ public final class CourtRoleMemory {
      * @return true when something was written, so the caller knows whether to mark storage dirty
      */
     public boolean observe(UUID villager, String titleId, long today) {
-        if (villager == null || titleId == null || titleId.isBlank()) {
+        if (retainedFutureTag != null || villager == null || titleId == null || titleId.isBlank()) {
             return false;
         }
         RoleRecord existing = villagers.get(villager);
         if (existing == null) {
+            while (villagers.size() >= MAX_VILLAGERS) {
+                villagers.remove(villagers.keySet().iterator().next());
+            }
             // First sighting: remembered, but not as a change. See the class javadoc.
             villagers.put(villager, new RoleRecord(titleId, "", Long.MIN_VALUE, true));
             return true;
@@ -90,6 +96,14 @@ public final class CourtRoleMemory {
         }
         villagers.put(villager, new RoleRecord(titleId, existing.titleId(), today, false));
         return true;
+    }
+
+    public boolean removeVillager(UUID villager) {
+        return retainedFutureTag == null && villager != null && villagers.remove(villager) != null;
+    }
+
+    public boolean isReadOnly() {
+        return retainedFutureTag != null;
     }
 
     /**
@@ -134,12 +148,17 @@ public final class CourtRoleMemory {
     }
 
     public boolean setChronicleSeen(UUID capitalId, int index) {
-        if (capitalId == null) {
+        if (retainedFutureTag != null || capitalId == null) {
             return false;
         }
         CapitalMemory existing = capitals.get(capitalId);
         if (existing != null && existing.chronicleSeen() == index) {
             return false;
+        }
+        if (existing == null) {
+            while (capitals.size() >= MAX_CAPITALS) {
+                capitals.remove(capitals.keySet().iterator().next());
+            }
         }
         capitals.put(capitalId, new CapitalMemory(index,
                 existing == null ? CapitalSnapshot.EMPTY : existing.snapshot()));
@@ -153,12 +172,17 @@ public final class CourtRoleMemory {
     }
 
     public boolean setSnapshot(UUID capitalId, CapitalSnapshot snapshot) {
-        if (capitalId == null || snapshot == null) {
+        if (retainedFutureTag != null || capitalId == null || snapshot == null) {
             return false;
         }
         CapitalMemory existing = capitals.get(capitalId);
         if (existing != null && existing.snapshot().equals(snapshot)) {
             return false;
+        }
+        if (existing == null) {
+            while (capitals.size() >= MAX_CAPITALS) {
+                capitals.remove(capitals.keySet().iterator().next());
+            }
         }
         capitals.put(capitalId, new CapitalMemory(
                 existing == null ? CHRONICLE_UNSEEN : existing.chronicleSeen(), snapshot));
@@ -173,6 +197,15 @@ public final class CourtRoleMemory {
     // --- Persistence ---------------------------------------------------------------------------
 
     public CompoundTag save(CompoundTag tag) {
+        if (retainedFutureTag != null) {
+            for (String key : retainedFutureTag.getAllKeys()) {
+                Tag value = retainedFutureTag.get(key);
+                if (value != null) {
+                    tag.put(key, value.copy());
+                }
+            }
+            return tag;
+        }
         tag.putInt("version", CURRENT_VERSION);
 
         ListTag capitalsTag = new ListTag();
@@ -213,6 +246,11 @@ public final class CourtRoleMemory {
     public static CourtRoleMemory load(CompoundTag tag) {
         CourtRoleMemory memory = new CourtRoleMemory();
         if (tag == null) {
+            return memory;
+        }
+        int version = tag.contains("version") ? tag.getInt("version") : CURRENT_VERSION;
+        if (version > CURRENT_VERSION) {
+            memory.retainedFutureTag = tag.copy();
             return memory;
         }
         for (Tag element : tag.getList("capitals", Tag.TAG_COMPOUND)) {

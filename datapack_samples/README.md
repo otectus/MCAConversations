@@ -199,6 +199,10 @@ all players; diagnostics and inspection subcommands are operator-only:
 | `/conversations history inspect` | Episodes, threads, promises, claims, opinions and roles this villager holds. |
 | `/conversations context snapshot` | Every context field and its current value. |
 | `/conversations gossip list` | The event log the news and rumour topics read from. |
+| `/conversations social20 integrations` | Live 2.0.0 reflection/SPI companion bridge statuses. |
+| `/conversations social20 trace` | Explains why 2.0.0 `social_dialogues` topics were accepted or rejected for the nearest villager. |
+
+Additional 2.0.0 samples live in folders `12-social-everyday-life` through `15-ecosystem-integration-hooks`.
 
 If a pack seems to do nothing, work down this list in order: does `/reload` log a parse error; does
 `profile tokens` / `scene candidates` show your content loaded at all; does `debug-ask` reach the

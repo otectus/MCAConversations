@@ -62,8 +62,8 @@ class DialogueStyleProfileTest {
         assertSame(DialogueStyleProfile.of(McaConversationsConfig.DEFAULT_DIALOGUE_MENU_STYLE),
                 DialogueStyleProfile.of(null),
                 "a null style means an unreadable config, which falls back to the shipped default");
-        assertSame(DialogueStyleProfile.MINIMAL, DialogueStyleProfile.of(null),
-                "since 1.6.3 that default is the restrained card");
+        assertSame(DialogueStyleProfile.CINEMATIC, DialogueStyleProfile.of(null),
+                "since 2.0.0 that default is the cinematic card");
     }
 
     @Test

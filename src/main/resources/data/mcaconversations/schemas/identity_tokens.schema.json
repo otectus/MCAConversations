@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mcaconversations.otectus.dev/schemas/identity_tokens.schema.json",
+  "title": "MCA: Conversations Identity Tokens",
+  "type": "object",
+  "required": ["families"],
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "families": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["id"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "weight": { "type": "number", "minimum": 0.0 },
+            "professions": { "type": "array", "items": { "type": "string" } },
+            "exclude_if": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "aliases": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

@@ -104,6 +104,10 @@ public final class ConversationsEvents {
             dev.otectus.mcaconversations.expression.ExpressionDirector.playerLeft(player.getUUID());
             dev.otectus.mcaconversations.attention.AttentionService.playerLeft(player.getUUID());
             dev.otectus.mcaconversations.network.PresentationPreferences.forget(player.getUUID());
+            dev.otectus.mcaconversations.social.flow.InterruptedConversationCache.clearPlayer(player.getUUID());
+            dev.otectus.mcaconversations.social.initiative.SocialInitiativeEngine.clearPlayer(player.getUUID());
+            dev.otectus.mcaconversations.social.group.GroupConversationManager.leaveOrRemove(player.getUUID());
+            dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator.onPlayerLogout(player.getUUID());
         }
     }
 
@@ -146,6 +150,12 @@ public final class ConversationsEvents {
         // rest: a retained executable table belongs to one server lifecycle and must never be
         // reachable from the next.
         dev.otectus.mcaconversations.conversation.ContentReloadCoordinator.reset();
+        dev.otectus.mcaconversations.social.event.SocialEventBus.reset();
+        dev.otectus.mcaconversations.social.flow.InterruptedConversationCache.reset();
+        dev.otectus.mcaconversations.social.initiative.SocialInitiativeEngine.reset();
+        dev.otectus.mcaconversations.social.group.GroupConversationManager.reset();
+        dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator.reset();
+        dev.otectus.mcaconversations.api.v1.McaConversationsApi.installBackend(null);
         // After the clear, not before: an entry written by a straggler between here and the next
         // start belongs to neither epoch and so can never be served.
         ServerEpoch.advance();
@@ -185,6 +195,14 @@ public final class ConversationsEvents {
         // Before the early return below: the epoch is what keeps a previous world's cached answers
         // out of this one, and it is owed regardless of whether chat mode is on.
         ServerEpoch.advance();
+
+        dev.otectus.mcaconversations.social.event.SocialEventBus.reset();
+        dev.otectus.mcaconversations.social.event.SocialEventBus.subscribeInternal(
+                dev.otectus.mcaconversations.history.CommitmentObserver::onSocialEvent);
+        dev.otectus.mcaconversations.api.v1.McaConversationsApi.installBackend(
+                dev.otectus.mcaconversations.social.CoreApiBackend.INSTANCE);
+        dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator.registerBuiltInAdapters();
+        dev.otectus.mcaconversations.social.migration.SocialMigrationManager.verifyOrMigrateAll(event.getServer());
 
         // Teardown stage 6 before stage 7: MCA's own interaction is closed first, then the client is
         // told its window is gone. Both are registered here so conversation/ never has to import
@@ -364,6 +382,17 @@ public final class ConversationsEvents {
         }
     }
 
+    private static void dropCourtAndAttention(net.minecraft.server.MinecraftServer server, java.util.UUID villagerId) {
+        try {
+            if (server != null) {
+                dev.otectus.mcaconversations.court.CourtMemorySavedData.get(server).removeVillager(villagerId);
+                dev.otectus.mcaconversations.attention.AttentionService.purgeDeadVillagerLedger(server, villagerId);
+            }
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("court/attention death-prune failed; ignoring", t);
+        }
+    }
+
     // --- Conversation states ---------------------------------------------------
 
     /**
@@ -439,6 +468,23 @@ public final class ConversationsEvents {
             ChatModeScheduler.drain(gameTime);
             perf.end(PerfCounters.Section.CHAT_DRAIN, started);
 
+            started = PerfCounters.start();
+            dev.otectus.mcaconversations.social.event.SocialEventBus.drain(server);
+            dev.otectus.mcaconversations.social.network.NpcSocialPulse.tick(server, tick, gameTime);
+            if ((tick % 20L) == 0L) {
+                dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator.tickSessions(server);
+                dev.otectus.mcaconversations.social.correspondence.CorrespondenceManager.tickDeliveries(server);
+            }
+            if ((tick % 100L) == 20L) {
+                dev.otectus.mcaconversations.social.invitation.InvitationManager.tickExpiry(server);
+            }
+            if ((tick % 200L) == 40L) {
+                dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(server)
+                        .pruneExpiredInformation(dev.otectus.mcaconversations.util.WorldClock.gameDay(server));
+                dev.otectus.mcaconversations.social.information.InformationLedger.propagateSweep(server, java.util.Map.of());
+            }
+            perf.end(PerfCounters.Section.SOCIAL_SYSTEMS, started);
+
             // 1.8.3: expression joins and queued gestures, then the bounded attention work (its own
             // per-player phase, half a period from the greeting scan, sixteen pairs a tick at most).
             started = PerfCounters.start();
@@ -489,8 +535,10 @@ public final class ConversationsEvents {
 
             // Townstead's event feed: listeners only invalidated and queued; the narrative half runs
             // here, a bounded number per tick, never inside Townstead's own tick.
+            started = PerfCounters.start();
             dev.otectus.mcaconversations.compat.Townstead.pollSettings(server);
             dev.otectus.mcaconversations.compat.Townstead.drain(server, TOWNSTEAD_SIGNALS_PER_TICK);
+            perf.end(PerfCounters.Section.TOWNSTEAD_DRAIN, started);
 
             // Court news rides its own cadence, deliberately not the gossip sweep's: a capital's chronicle
             // changes far less often than a village's marriages do, and the poll reads an optional mod.
@@ -519,7 +567,9 @@ public final class ConversationsEvents {
                 perf.end(PerfCounters.Section.RUMOURS, started);
             }
             if (MaintenanceSchedule.due(MaintenanceSchedule.Job.STORE_PRUNE, tick, interval)) {
+                started = PerfCounters.start();
                 pruneExpiredDeaths(server, gameTime);
+                perf.end(PerfCounters.Section.DEATH_PRUNE, started);
                 started = PerfCounters.start();
                 pruneStaleDispositions(server, gameTime);
                 perf.end(PerfCounters.Section.PRUNE_DISPOSITION, started);
@@ -692,9 +742,27 @@ public final class ConversationsEvents {
                     continue;
                 }
                 if (gossip.cancelDeathPrune(deadId)) {
+                    gossip.removeSnapshot(deadId);
                     dropDispositions(server, deadId);
                     dropProgress(server, deadId);
                     dropLivingHistory(server, deadId);
+                    dropCourtAndAttention(server, deadId);
+                    dev.otectus.mcaconversations.social.emotion.EmotionSavedData.get(server)
+                            .removeVillager(deadId);
+                    dev.otectus.mcaconversations.social.memory.SocialMemorySavedData.get(server)
+                            .archiveMemorialAndRemoveVillager(deadId);
+                    dev.otectus.mcaconversations.social.relationship.RelationshipSavedData.get(server)
+                            .removeVillager(deadId);
+                    dev.otectus.mcaconversations.social.ambition.AmbitionSavedData.get(server)
+                            .removeVillager(deadId);
+                    dev.otectus.mcaconversations.social.network.SocialNetworkSavedData.get(server)
+                            .removeVillager(deadId);
+                    dev.otectus.mcaconversations.social.group.GroupConversationManager
+                            .leaveOrRemove(deadId);
+                    dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(server)
+                            .onVillagerRemoved(deadId);
+                    dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator
+                            .onVillagerRemoved(deadId);
                 }
             }
         } catch (Throwable t) {
@@ -789,6 +857,7 @@ public final class ConversationsEvents {
                     MaintenanceSchedule.HISTORY_PRUNE_BATCH);
             PerfCounters.SERVER.count(PerfCounters.Count.HISTORY_VILLAGERS_EXAMINED, batch.size());
             dev.otectus.mcaconversations.history.History.prune(server, today, batch);
+            dev.otectus.mcaconversations.social.memory.SocialMemorySavedData.get(server).pruneExpired(today);
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("living-history prune failed; ignoring", t);
         }

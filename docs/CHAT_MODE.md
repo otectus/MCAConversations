@@ -51,15 +51,17 @@ When Chat Mode and its companion features are active, villages feel present with
 
 ---
 
-## Group interjections (`[group]`)
+## Group conversations and interjections (`[group]` & `GroupConversationManager`)
 
-Group conversations are **off by default** (`[group] enabled = false`) and run in Chat Mode only. When enabled on a server, a second or third nearby villager (`maxSpeakers = 3`) may chime in with a contracted interjection that must answer the line just spoken and rest on a footing that villager actually holds:
+MCA: Conversations supports two complementary group-dialogue layers:
 
-1. Corroborate a public fact they also know
-2. Differ politely about a personal preference
-3. Add a detail only someone in the same trade would know
-4. Remember a shared family event differently
-5. Remind the first speaker that a private detail is not theirs to tell
+1. **Legacy Chat-Mode Interjections (`[group]`)**: Controlled by `[group] enabled = false` (off by default) and `maxSpeakers = 3` (`2`–`3`) in `mcaconversations-common.toml`. When enabled in Chat Mode, a second or third nearby villager may chime in with a contracted interjection that must answer the line just spoken and rest on a footing that villager actually holds:
+   1. Corroborate a public fact they also know
+   2. Differ politely about a personal preference
+   3. Add a detail only someone in the same trade would know
+   4. Remember a shared family event differently
+   5. Remind the first speaker that a private detail is not theirs to tell
+2. **2.0.0 Bounded Multi-Participant Sessions (`GroupConversationManager`)**: Enabled by `[social20] enableGroupConversations = true` in `<world>/serverconfig/mcaconversations-server.toml`, supporting up to **`4` NPCs** and **`4` players** per session (`SocialBudgets.GROUP_MAX_NPCS` / `GROUP_MAX_PLAYERS`). Sessions track explicit public vs. `privateSession` privacy boundaries (uninvited players cannot join private groups), support real NPC-to-NPC conversational turns (`recordTurn`) whose tone reflects the pair's sparse `NpcRelationEdge` (`tense_rival`, `warm_friend`, `collegial`, or `polite_neutral`), and tear down cleanly via `leaveOrRemove` when any villager dies or a player disconnects. See [Architecture (2.0.0)](ARCHITECTURE.md) for lifecycle details.
 
 ---
 

@@ -56,7 +56,14 @@ public enum HubDomain {
         if (topic == null) {
             return Optional.empty();
         }
-        return Optional.ofNullable(BY_TOPIC.get(topic.trim().toLowerCase(Locale.ROOT)));
+        String normalized = topic.trim().toLowerCase(Locale.ROOT);
+        HubDomain builtIn = BY_TOPIC.get(normalized);
+        if (builtIn != null) {
+            return Optional.of(builtIn);
+        }
+        return dev.otectus.mcaconversations.social.dialogue.SocialDialogueCatalog.active()
+                .topic(normalized)
+                .map(entry -> byKey(entry.domain()).orElse(EVERYDAY));
     }
 
     public static Optional<HubDomain> byKey(String key) {

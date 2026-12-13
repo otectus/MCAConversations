@@ -9,6 +9,7 @@ import dev.otectus.mcaconversations.conversation.ConversationSession;
 import dev.otectus.mcaconversations.conversation.ConversationSessions;
 import dev.otectus.mcaconversations.conversation.DepthClass;
 import dev.otectus.mcaconversations.conversation.TopicEntry;
+import dev.otectus.mcaconversations.util.WorldClock;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -44,7 +45,8 @@ public final class Affection {
             if (server == null) {
                 return AffectionOutcome.none(directive.delta(), AffectionOutcome.Reason.ZERO);
             }
-            long now = villager.level().getGameTime();
+            long now = WorldClock.gameTime(villager.level());
+            long day = WorldClock.gameDay(villager.level());
             ConversationSession session = ConversationSessions.get(player.getUUID(), now);
             session.setVillagerId(villager.getUUID());
 
@@ -56,7 +58,8 @@ public final class Affection {
                     McaConversationsConfig.strongerNegativeOutcomes(),
                     McaConversationsConfig.conversationHeartMultiplier(),
                     directive.decision() + "@" + now,
-                    now);
+                    now,
+                    day);
 
             AffectionOutcome outcome = ProgressSavedData.get(server)
                     .applyAffection(villager.getUUID(), player.getUUID(), directive, context);

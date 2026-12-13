@@ -576,6 +576,24 @@ public final class ContentStaging {
         }
     }
 
+    public static StagingResult<dev.otectus.mcaconversations.social.dialogue.SocialDialogueCatalog> socialDialogues(
+            List<StagedResource> documents) {
+        List<ContentProblem> problems = new ArrayList<>();
+        Map<ResourceOrigin, JsonObject> roots = new java.util.LinkedHashMap<>();
+        for (StagedResource document : documents) {
+            JsonObject root = objectRoot(ContentSection.SOCIAL_DIALOGUES, document, problems);
+            if (root != null) {
+                roots.put(document.origin(), root);
+            }
+        }
+        var outcome = dev.otectus.mcaconversations.social.dialogue.SocialDialogueCatalog.parseAndValidate(roots);
+        problems.addAll(outcome.problems());
+        if (fatal(problems)) {
+            return StagingResult.refused(problems);
+        }
+        return StagingResult.accepted(outcome.catalog(), problems);
+    }
+
     private static JsonObject objectRoot(ContentSection section, StagedResource document,
                                          List<ContentProblem> problems) {
         JsonElement json = document.json();

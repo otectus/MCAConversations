@@ -69,6 +69,9 @@ public final class ConversationsCommand {
         // 1.8.3: villager gestures and attention signals (diagnostics level 2; snoozes are each player's own).
         dispatcher.register(Commands.literal("conversations").then(PresentationCommand.expressions()));
         dispatcher.register(Commands.literal("conversations").then(PresentationCommand.attention()));
+        // 2.0.0: player-safe restrained journal command + op-only social diagnostics/repair tools.
+        dispatcher.register(Commands.literal("conversations").then(Social20Command.journalSubtree()));
+        dispatcher.register(Commands.literal("conversations").then(Social20Command.subtree()));
     }
 
     // --- gossip (op) ----------------------------------------------------------

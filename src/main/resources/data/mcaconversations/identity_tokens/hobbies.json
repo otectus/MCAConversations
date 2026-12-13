@@ -1,0 +1,63 @@
+{
+  "_comment": [
+    "Shipped 2.0.0 hobby identity tokens (cap 2 per villager). Every token uses balanced",
+    "weights and broad eligibility so no single hobby dominates across world seeds."
+  ],
+  "tokens": {
+    "whittling": {
+      "family": "hobby",
+      "weight": 11,
+      "favour_archetypes": ["craft"],
+      "favour_personalities": ["relaxed", "introverted"]
+    },
+    "stargazing": {
+      "family": "hobby",
+      "weight": 10,
+      "favour_archetypes": ["knowledge", "occult"],
+      "favour_personalities": ["odd", "introverted"]
+    },
+    "sketching": {
+      "family": "hobby",
+      "weight": 10,
+      "favour_archetypes": ["knowledge", "craft"]
+    },
+    "fishing": {
+      "family": "hobby",
+      "weight": 11,
+      "favour_archetypes": ["exploration", "cultivation"],
+      "favour_personalities": ["relaxed", "friendly"]
+    },
+    "beekeeping": {
+      "family": "hobby",
+      "weight": 10,
+      "favour_archetypes": ["cultivation", "food"]
+    },
+    "baking": {
+      "family": "hobby",
+      "weight": 11,
+      "favour_archetypes": ["food"],
+      "favour_personalities": ["friendly", "upbeat"]
+    },
+    "herbal_pressing": {
+      "family": "hobby",
+      "weight": 10,
+      "favour_archetypes": ["cultivation", "knowledge"]
+    },
+    "choral_singing": {
+      "family": "hobby",
+      "weight": 10,
+      "favour_personalities": ["peppy", "upbeat", "friendly"]
+    },
+    "board_games": {
+      "family": "hobby",
+      "weight": 11,
+      "favour_personalities": ["playful", "witty", "confident"]
+    },
+    "collecting_trinkets": {
+      "family": "hobby",
+      "weight": 10,
+      "favour_archetypes": ["exploration"],
+      "favour_personalities": ["odd", "playful"]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mcaconversations.otectus.dev/schemas/social_dialogue.schema.json",
+  "title": "MCA: Conversations 2.0 Social Dialogue Definition",
+  "type": "object",
+  "required": ["topics"],
+  "properties": {
+    "topics": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["entry_node", "nodes"],
+        "properties": {
+          "domain": { "type": "string", "minLength": 1 },
+          "schema_version": { "type": "integer", "minimum": 1 },
+          "weight": { "type": "integer", "minimum": 1 },
+          "cooldown_days": { "type": "integer", "minimum": 0 },
+          "entry_node": { "type": "string", "minLength": 1 },
+          "conditions": {
+            "type": "object",
+            "properties": {
+              "min_trust": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+              "max_resentment": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "min_familiarity": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+              "min_respect": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+              "emotions": { "type": "array", "items": { "type": "string" } },
+              "roles": { "type": "array", "items": { "type": "string" } },
+              "hobbies": { "type": "array", "items": { "type": "string" } },
+              "interests": { "type": "array", "items": { "type": "string" } },
+              "professions": { "type": "array", "items": { "type": "string" } },
+              "ages": { "type": "array", "items": { "type": "string" } },
+              "cultures": { "type": "array", "items": { "type": "string" } },
+              "required_integrations": { "type": "array", "items": { "type": "string" } },
+              "min_personality": {
+                "type": "object",
+                "additionalProperties": { "type": "number", "minimum": -1.0, "maximum": 1.0 }
+              }
+            }
+          },
+          "nodes": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 32,
+            "additionalProperties": {
+              "type": "object",
+              "required": ["phrase"],
+              "properties": {
+                "phrase": { "type": "string", "minLength": 1 },
+                "context_vars": { "type": "array", "items": { "type": "string" } },
+                "responses": {
+                  "type": "array",
+                  "maxItems": 8,
+                  "items": {
+                    "type": "object",
+                    "required": ["label"],
+                    "properties": {
+                      "id": { "type": "string" },
+                      "label": { "type": "string", "minLength": 1 },
+                      "attitude": {
+                        "type": "string",
+                        "enum": ["friendly", "reserved", "humorous", "sympathetic", "formal", "curious", "confrontational"]
+                      },
+                      "next": { "type": "string" },
+                      "end": { "type": "boolean" },
+                      "deltas": {
+                        "type": "object",
+                        "additionalProperties": { "type": "number", "minimum": -1.0, "maximum": 1.0 }
+                      },
+                      "emotion": { "type": "string" },
+                      "memory": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

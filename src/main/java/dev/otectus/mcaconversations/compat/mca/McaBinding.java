@@ -454,6 +454,40 @@ public final class McaBinding {
     public static final Member VILLAGE_GET_BUILDINGS = virtual(C_VILLAGE, "getBuildings", Map.class, 0);
     public static final Member BUILDING_GET_ID = virtual(C_BUILDING, "getId", int.class, 0);
 
+    // MCA 2.0.0 optional social/relationship/village extensions -----------------------------------
+    public static final Member REL_GET_STATE =
+            optionalVirtual(C_RELATIONSHIP, "getRelationshipState", Object.class, 0);
+    public static final Member REL_IS_ENGAGED = optionalVirtual(C_RELATIONSHIP, "isEngaged", boolean.class, 0);
+    public static final Member REL_IS_ENGAGED_WITH =
+            optionalVirtual(C_RELATIONSHIP, "isEngagedWith", boolean.class, 1);
+    public static final Member REL_IS_PROMISED = optionalVirtual(C_RELATIONSHIP, "isPromised", boolean.class, 0);
+    public static final Member REL_IS_PROMISED_TO =
+            optionalVirtual(C_RELATIONSHIP, "isPromisedTo", boolean.class, 1);
+
+    public static final Member NODE_IS_RELATIVE = optionalVirtual(C_FAMILY_NODE, "isRelative", boolean.class, 1);
+    /** Added in MCA 7.7; absent in 7.6.20 — falls back cleanly when unbound. */
+    public static final Member NODE_IS_BLOOD_RELATIVE =
+            optionalVirtual(C_FAMILY_NODE, "isBloodRelative", boolean.class, 1);
+    public static final Member NODE_IS_GRAND_PARENT =
+            optionalVirtual(C_FAMILY_NODE, "isGrandParent", boolean.class, 1);
+    public static final Member NODE_IS_UNCLE = optionalVirtual(C_FAMILY_NODE, "isUncle", boolean.class, 1);
+    public static final Member NODE_GENDER = optionalVirtual(C_FAMILY_NODE, "gender", Object.class, 0);
+
+    public static final Member BRAIN_GET_MOOD_VALUE = optionalVirtual(C_BRAIN, "getMoodValue", int.class, 0);
+    public static final Member BRAIN_GET_MOVE_STATE = optionalVirtual(C_BRAIN, "getMoveState", Object.class, 0);
+    public static final Member MEMORIES_GET_FATIGUE =
+            optionalVirtual(C_MEMORIES, "getInteractionFatigue", int.class, 0);
+    public static final Member MEMORIES_GET_LAST_SEEN = optionalVirtual(C_MEMORIES, "getLastSeen", long.class, 0);
+    /** Added in MCA 7.7: {@code getNickname(UUID player)} on {@code VillagerEntityMCA}. */
+    public static final Member VILLAGER_GET_NICKNAME =
+            optionalVirtual(C_VILLAGER, "getNickname", Object.class, 1);
+
+    public static final Member VILLAGE_GET_CENTER = optionalVirtual(C_VILLAGE, "getCenter", Object.class, 0);
+    public static final Member VILLAGE_HAS_BUILDING = optionalVirtual(C_VILLAGE, "hasBuilding", boolean.class, 1);
+    public static final Member VILLAGE_GET_MAX_POPULATION =
+            optionalVirtual(C_VILLAGE, "getMaxPopulation", int.class, 0);
+    public static final Member VILLAGE_GET_TAXES = optionalVirtual(C_VILLAGE, "getTaxes", float.class, 0);
+
     /** Every member above, in declaration order. The single source of truth for what MCA must provide. */
     public static final List<Member> MANIFEST = List.of(
             VILLAGER_CLASS, VILLAGER_LIKE_CLASS, QUESTION_RESPONSE_CLASS, DIALOGUE_RESPONSE_CLASS,
@@ -485,7 +519,12 @@ public final class McaBinding {
             NODE_IS_DECEASED, NODE_PARTNER, NODE_FATHER, NODE_MOTHER, NODE_SIBLINGS, NODE_CHILDREN,
             NODE_PROFESSION_ID,
             VILLAGE_GET_POPULATION, VILLAGE_BUILDING_AT, BUILDING_GET_TYPE,
-            VILLAGE_GET_BUILDINGS, BUILDING_GET_ID);
+            VILLAGE_GET_BUILDINGS, BUILDING_GET_ID,
+            REL_GET_STATE, REL_IS_ENGAGED, REL_IS_ENGAGED_WITH, REL_IS_PROMISED, REL_IS_PROMISED_TO,
+            NODE_IS_RELATIVE, NODE_IS_BLOOD_RELATIVE, NODE_IS_GRAND_PARENT, NODE_IS_UNCLE, NODE_GENDER,
+            BRAIN_GET_MOOD_VALUE, BRAIN_GET_MOVE_STATE, MEMORIES_GET_FATIGUE, MEMORIES_GET_LAST_SEEN,
+            VILLAGER_GET_NICKNAME, VILLAGE_GET_CENTER, VILLAGE_HAS_BUILDING, VILLAGE_GET_MAX_POPULATION,
+            VILLAGE_GET_TAXES);
 
     // ---------------------------------------------------------------------------------------------
     // The client manifest: MCA's speech association (feedback remediation §2.2).

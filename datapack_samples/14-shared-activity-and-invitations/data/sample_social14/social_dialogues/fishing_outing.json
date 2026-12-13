@@ -1,0 +1,38 @@
+{
+  "topics": {
+    "sample14_riverside_fishing": {
+      "domain": "activities",
+      "schema_version": 1,
+      "weight": 14,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": {
+        "min_familiarity": 0.3,
+        "max_resentment": 0.3,
+        "hobbies": ["fishing"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "sample_social14.fishing.start",
+          "responses": [
+            {
+              "id": "accept_outing",
+              "label": "sample_social14.fishing.r.join",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "familiarity": 0.05, "affection": 0.04 },
+              "emotion": "anticipation",
+              "memory": "shared_activity"
+            },
+            {
+              "id": "another_time",
+              "label": "sample_social14.fishing.r.postpone",
+              "attitude": "reserved",
+              "end": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

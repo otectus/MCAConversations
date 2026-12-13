@@ -48,6 +48,9 @@ public final class DispositionSavedData extends SavedData {
                                                Map<DispositionAxis, Integer> deltas,
                                                ToIntFunction<DispositionAxis> baselines, long now,
                                                int dailyCap, double gainMultiplier, double decayMultiplier) {
+        if (store.isReadOnly()) {
+            return Map.of();
+        }
         Map<DispositionAxis, Integer> applied = store.apply(villager, player, topic, deltas,
                 baselines, now, dailyCap, gainMultiplier, decayMultiplier);
         setDirty();
@@ -77,8 +80,9 @@ public final class DispositionSavedData extends SavedData {
     }
 
     public void removeVillager(UUID villager) {
-        store.removeVillager(villager);
-        setDirty();
+        if (store.removeVillager(villager)) {
+            setDirty();
+        }
     }
 
     @Override

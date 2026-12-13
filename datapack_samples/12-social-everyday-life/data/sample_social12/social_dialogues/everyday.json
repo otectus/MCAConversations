@@ -1,0 +1,48 @@
+{
+  "topics": {
+    "sample12_stargazing_break": {
+      "domain": "hobbies",
+      "schema_version": 1,
+      "weight": 12,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": {
+        "max_resentment": 0.4,
+        "hobbies": ["stargazing"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "sample_social12.stargazing.start",
+          "responses": [
+            {
+              "id": "ask_constellations",
+              "label": "sample_social12.stargazing.r.ask",
+              "attitude": "curious",
+              "next": "explanation",
+              "deltas": { "familiarity": 0.04, "affection": 0.03 },
+              "emotion": "contentment"
+            },
+            {
+              "id": "part",
+              "label": "sample_social12.stargazing.r.part",
+              "attitude": "reserved",
+              "end": true
+            }
+          ]
+        },
+        "explanation": {
+          "phrase": "sample_social12.stargazing.explain",
+          "responses": [
+            {
+              "id": "close",
+              "label": "sample_social12.stargazing.r.close",
+              "attitude": "friendly",
+              "end": true,
+              "memory": "meaningful_conversation"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

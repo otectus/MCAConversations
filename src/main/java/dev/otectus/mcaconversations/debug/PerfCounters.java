@@ -29,7 +29,11 @@ public final class PerfCounters {
         /** 1.8.3: the expression join, queue and stops. */
         EXPRESSIONS,
         /** 1.8.3: attention refresh scheduling and the bounded pair evaluations. */
-        ATTENTION_SIGNALS
+        ATTENTION_SIGNALS,
+        /** 2.0.0: Townstead signal drain, deferred death prune, and social event/pulse processing. */
+        TOWNSTEAD_DRAIN,
+        DEATH_PRUNE,
+        SOCIAL_SYSTEMS
     }
 
     /** Running counts of work examined, since the last reset. */

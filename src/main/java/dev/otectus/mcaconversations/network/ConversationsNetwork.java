@@ -39,6 +39,7 @@ public final class ConversationsNetwork {
 
     private static volatile ChoicePacketSink sink = ChoicePacketSink.NONE;
     private static volatile PresentationPacketSink presentationSink = PresentationPacketSink.NONE;
+    private static volatile SocialPacketSink socialSink = SocialPacketSink.NONE;
 
     private ConversationsNetwork() {
     }
@@ -62,6 +63,15 @@ public final class ConversationsNetwork {
 
     static PresentationPacketSink presentationSink() {
         return presentationSink;
+    }
+
+    /** Installs the physical client's social journal/activity sink; client setup only. */
+    public static void installSocialSink(SocialPacketSink incoming) {
+        socialSink = incoming == null ? SocialPacketSink.NONE : incoming;
+    }
+
+    static SocialPacketSink socialSink() {
+        return socialSink;
     }
 
     public static void register() {
@@ -114,6 +124,60 @@ public final class ConversationsNetwork {
         CHANNEL.registerMessage(14, AttentionSnoozeC2S.class,
                 AttentionSnoozeC2S::encode, AttentionSnoozeC2S::decode, AttentionSnoozeC2S::handle,
                 java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        // Protocol 7 (2.0.0): restrained social journal, group updates, initiatives, and shared activities.
+        CHANNEL.registerMessage(15, OpenSocialJournalS2CPacket.class,
+                OpenSocialJournalS2CPacket::encode, OpenSocialJournalS2CPacket::decode, OpenSocialJournalS2CPacket::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(16, SocialJournalSyncS2CPacket.class,
+                SocialJournalSyncS2CPacket::encode, SocialJournalSyncS2CPacket::decode, SocialJournalSyncS2CPacket::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(17, SocialJournalActionC2SPacket.class,
+                SocialJournalActionC2SPacket::encode, SocialJournalActionC2SPacket::decode, SocialJournalActionC2SPacket::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(18, GroupConversationUpdateS2CPacket.class,
+                GroupConversationUpdateS2CPacket::encode, GroupConversationUpdateS2CPacket::decode, GroupConversationUpdateS2CPacket::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(19, SocialInitiativePromptS2CPacket.class,
+                SocialInitiativePromptS2CPacket::encode, SocialInitiativePromptS2CPacket::decode, SocialInitiativePromptS2CPacket::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(20, SocialActivityHudS2CPacket.class,
+                SocialActivityHudS2CPacket::encode, SocialActivityHudS2CPacket::decode, SocialActivityHudS2CPacket::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+    }
+
+    public static void sendOpenJournal(ServerPlayer player, OpenSocialJournalS2CPacket message) {
+        if (player != null && !player.hasDisconnected()) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+        }
+    }
+
+    public static void sendJournalSync(ServerPlayer player, SocialJournalSyncS2CPacket message) {
+        if (player != null && !player.hasDisconnected()) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+        }
+    }
+
+    public static void sendGroupUpdate(ServerPlayer player, GroupConversationUpdateS2CPacket message) {
+        if (player != null && !player.hasDisconnected()) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+        }
+    }
+
+    public static void sendSocialInitiative(ServerPlayer player, SocialInitiativePromptS2CPacket message) {
+        if (player != null && !player.hasDisconnected()) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+        }
+    }
+
+    public static void sendActivityHud(ServerPlayer player, SocialActivityHudS2CPacket message) {
+        if (player != null && !player.hasDisconnected()) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+        }
+    }
+
+    /** Client side: validated social journal / invitation / letter / activity action. */
+    public static void sendSocialAction(SocialJournalActionC2SPacket message) {
+        CHANNEL.sendToServer(message);
     }
 
     /** One expression start, to one recipient the director chose. */

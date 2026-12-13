@@ -161,8 +161,11 @@ public final class LivingHistoriesRegistrar {
                         () -> HistoryQuery.Opinion.fromJson(json.getAsJsonObject())),
                 query -> (villager, stack, player) -> {
                     try {
-                        return query != null && query.isValid() && query.matches(History.of(villager))
-                                ? 1.0f : 0.0f;
+                        if (query == null || !query.isValid() || villager == null) {
+                            return 0.0f;
+                        }
+                        return query.matches(History.of(villager), dayOf(villager),
+                                targetId -> isFamilyMember(villager, targetId)) ? 1.0f : 0.0f;
                     } catch (Throwable t) {
                         McaConversations.LOGGER.debug("conversations_opinion failed; defaulting 0", t);
                         return 0.0f;
@@ -535,6 +538,20 @@ public final class LivingHistoriesRegistrar {
 
     private static Optional<ConversationPlan> planOf(ServerPlayer player) {
         return ConversationSessions.raw(player.getUUID()).flatMap(ConversationSession::plan);
+    }
+
+    private static boolean isFamilyMember(Entity villager, UUID otherId) {
+        if (villager == null || otherId == null || !(villager.level() instanceof net.minecraft.server.level.ServerLevel level)) {
+            return false;
+        }
+        UUID self = villager.getUUID();
+        if (dev.otectus.mcaconversations.compat.McaCompat.getPartnerFromTree(level, self)
+                .map(otherId::equals).orElse(false)) {
+            return true;
+        }
+        return dev.otectus.mcaconversations.compat.McaCompat.getParents(level, self).contains(otherId)
+                || dev.otectus.mcaconversations.compat.McaCompat.getSiblings(level, self).contains(otherId)
+                || dev.otectus.mcaconversations.compat.McaCompat.getChildren(level, self).contains(otherId);
     }
 
     private static long dayOf(Entity villager) {

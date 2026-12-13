@@ -31,8 +31,19 @@ class TownsteadUiMixinProbeTest {
         try (URLClassLoader loader = new URLClassLoader(urls.toArray(URL[]::new), getClass().getClassLoader())) {
             Class<?> screen = Class.forName(
                     "com.aetherianartificer.townstead.client.gui.dialogue.RpgDialogueScreen", false, loader);
-            // Both generations keep the one input shim on the screen's key handler.
+            // Both generations keep the one input shim on the screen's key handler, plus lifecycle hooks.
             if (!declaresMethod(screen, "m_7933_")) problems.add("RpgDialogueScreen method m_7933_ is missing");
+            if (!declaresMethod(screen, "m_7379_")) problems.add("RpgDialogueScreen method m_7379_ is missing");
+            if (!declaresMethod(screen, "m_7861_")) problems.add("RpgDialogueScreen method m_7861_ is missing");
+            if (!declaresMethod(screen, "closeByUser")) problems.add("RpgDialogueScreen method closeByUser is missing");
+            if (!declaresField(screen, "villagerUUID")) problems.add("RpgDialogueScreen field villagerUUID is missing");
+            if (!declaresField(screen, "userInitiatedClose")) {
+                problems.add("RpgDialogueScreen field userInitiatedClose is missing");
+            }
+            if (screen.getDeclaredConstructors().length != 1
+                    || screen.getDeclaredConstructors()[0].getParameterCount() != 1) {
+                problems.add("RpgDialogueScreen unexpected constructor signature");
+            }
             boolean clientApi;
             try {
                 Class.forName("com.aetherianartificer.townstead.api.v1.client.TownsteadClientApiV1", false, loader);

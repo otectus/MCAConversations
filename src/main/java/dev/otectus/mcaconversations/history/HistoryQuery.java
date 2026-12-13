@@ -64,13 +64,16 @@ public final class HistoryQuery {
                     json.has("not") && json.get("not").getAsBoolean());
         }
 
-        /** Scores against one villager's history. */
+        /** Scores against one villager's history (live episodes, or terminal episodes when requested). */
         public boolean matches(Optional<VillagerHistory> history, long today) {
             if (!isValid()) {
                 return false;
             }
+            boolean wantsTerminal = states.stream().anyMatch(s -> !s.isLive());
             boolean matched = history
-                    .flatMap(record -> record.liveEpisodeOfKind(kind, today))
+                    .flatMap(record -> wantsTerminal
+                            ? record.latestEpisodeOfKind(kind, today)
+                            : record.liveEpisodeOfKind(kind, today))
                     .filter(episode -> states.isEmpty() || states.contains(episode.state()))
                     .filter(episode -> episode.salience() >= minSalience)
                     .filter(episode -> overdue.isEmpty() || episode.isOverdue(today) == overdue.get())
@@ -216,13 +219,19 @@ public final class HistoryQuery {
         }
     }
 
-    /** {@code conversations_opinion: {axis, min?, max?, target_is_family?}}. */
-    public record Opinion(String axis, Optional<Integer> min, Optional<Integer> max, boolean negate) {
+    /** {@code conversations_opinion: {axis, min?, max?, target_is_family?, not?}}. */
+    public record Opinion(String axis, Optional<Integer> min, Optional<Integer> max,
+                          Optional<Boolean> targetIsFamily, boolean negate) {
 
-        public static final Opinion INVALID = new Opinion("", Optional.empty(), Optional.empty(), false);
+        public static final Opinion INVALID = new Opinion("", Optional.empty(), Optional.empty(), Optional.empty(), false);
+
+        public Opinion(String axis, Optional<Integer> min, Optional<Integer> max, boolean negate) {
+            this(axis, min, max, Optional.empty(), negate);
+        }
 
         public Opinion {
             axis = normalize(axis);
+            targetIsFamily = targetIsFamily == null ? Optional.empty() : targetIsFamily;
         }
 
         public boolean isValid() {
@@ -236,11 +245,18 @@ public final class HistoryQuery {
             return new Opinion(json.get("axis").getAsString(),
                     json.has("min") ? Optional.of(json.get("min").getAsInt()) : Optional.empty(),
                     json.has("max") ? Optional.of(json.get("max").getAsInt()) : Optional.empty(),
+                    json.has("target_is_family") ? Optional.of(json.get("target_is_family").getAsBoolean()) : Optional.empty(),
                     json.has("not") && json.get("not").getAsBoolean());
         }
 
-        /** True when the villager holds at least one opinion on this axis inside the range. */
+        /** True when the villager holds at least one non-expired opinion matching all criteria. */
         public boolean matches(Optional<VillagerHistory> history) {
+            return matches(history, Long.MIN_VALUE, uuid -> false);
+        }
+
+        /** True when the villager holds at least one unexpired opinion matching range and family gate. */
+        public boolean matches(Optional<VillagerHistory> history, long today,
+                               java.util.function.Predicate<java.util.UUID> familyCheck) {
             if (!isValid()) {
                 return false;
             }
@@ -250,10 +266,17 @@ public final class HistoryQuery {
                     if (!opinion.axis().equals(axis)) {
                         continue;
                     }
+                    if (today != Long.MIN_VALUE && opinion.hasExpired(today)) {
+                        continue;
+                    }
                     if (min.isPresent() && opinion.value() < min.get()) {
                         continue;
                     }
                     if (max.isPresent() && opinion.value() > max.get()) {
+                        continue;
+                    }
+                    if (targetIsFamily.isPresent()
+                            && (familyCheck == null || familyCheck.test(opinion.target()) != targetIsFamily.get())) {
                         continue;
                     }
                     matched = true;

@@ -402,6 +402,7 @@ public final class PairHistory {
         if (lastContactDay == Long.MIN_VALUE || gameDay > lastContactDay) {
             contactDays = Math.min(MAX_CONTACT_DAYS, contactDays + 1);
             lastContactDay = gameDay;
+            talkListener.accept(gameDay);
             changed = true;
         }
         return changed;

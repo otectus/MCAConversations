@@ -225,11 +225,17 @@ public final class GroupDirector {
     static List<GroupShape> shapesForBeat(GroupRelation relation, String subject,
                                          dev.otectus.mcaconversations.conversation.NpcSpeechAct act,
                                          EpisodeRecord episode) {
-        if (relation == null || act == null || act.isRupture()
-                || episode != null && episode.privacy() != dev.otectus.mcaconversations.history.PrivacyLevel.PUBLIC) {
+        if (relation == null || act == null || act.isRupture()) {
             return List.of();
         }
         KnowledgeSource knowledge = relation.knowledge().orElse(null);
+        if (episode != null && episode.privacy() != dev.otectus.mcaconversations.history.PrivacyLevel.PUBLIC) {
+            if (act == dev.otectus.mcaconversations.conversation.NpcSpeechAct.DISCLOSE
+                    && GroupShape.BYSTANDER_PRIVACY.acceptsKnowledge(knowledge)) {
+                return List.of(GroupShape.BYSTANDER_PRIVACY);
+            }
+            return List.of();
+        }
         List<GroupShape> shapes = new ArrayList<>();
         if (episode != null && (act == dev.otectus.mcaconversations.conversation.NpcSpeechAct.REPORT
                 || act == dev.otectus.mcaconversations.conversation.NpcSpeechAct.CELEBRATE)

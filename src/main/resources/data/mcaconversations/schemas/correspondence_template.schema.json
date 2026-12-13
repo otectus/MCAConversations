@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mcaconversations.otectus.dev/schemas/correspondence_template.schema.json",
+  "title": "MCA: Conversations 2.0 Correspondence Template",
+  "type": "object",
+  "required": ["template_id", "kind", "subject_key", "body_key"],
+  "properties": {
+    "template_id": { "type": "string", "minLength": 1 },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "friendly_letter", "family_update", "invitation_letter", "thank_you",
+        "professional_inquiry", "distant_news", "personal_announcement",
+        "reconnect_request", "condolences", "congratulations"
+      ]
+    },
+    "subject_key": { "type": "string", "minLength": 1 },
+    "body_key": { "type": "string", "minLength": 1 },
+    "min_absence_days": { "type": "integer", "minimum": 0 },
+    "requires_memory": { "type": "boolean" }
+  }
+}

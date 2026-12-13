@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mcaconversations.otectus.dev/schemas/invitation_type.schema.json",
+  "title": "MCA: Conversations 2.0 Invitation Type Definition",
+  "type": "object",
+  "required": ["kind_id", "display_key"],
+  "properties": {
+    "kind_id": { "type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9_./-]+$" },
+    "display_key": { "type": "string", "minLength": 1 },
+    "activity_id": { "type": "string" },
+    "default_strict": { "type": "boolean" },
+    "default_duration_ticks": { "type": "integer", "minimum": 200 },
+    "min_familiarity": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+  }
+}

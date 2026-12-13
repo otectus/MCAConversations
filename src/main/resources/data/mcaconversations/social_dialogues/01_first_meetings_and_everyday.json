@@ -1,0 +1,293 @@
+{
+  "topics": {
+    "social20_first_meeting": {
+      "domain": "everyday",
+      "schema_version": 1,
+      "weight": 14,
+      "cooldown_days": 1,
+      "entry_node": "start",
+      "conditions": {
+        "max_resentment": 0.4,
+        "roles": ["stranger", "acquaintance"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.first_meeting.start",
+          "responses": [
+            {
+              "id": "warm_intro",
+              "label": "mcaconversations.social20.first_meeting.r.warm",
+              "attitude": "friendly",
+              "next": "share_background",
+              "deltas": { "familiarity": 0.06, "trust": 0.03 },
+              "emotion": "contentment",
+              "memory": "first_meeting"
+            },
+            {
+              "id": "reserved_nod",
+              "label": "mcaconversations.social20.first_meeting.r.reserved",
+              "attitude": "reserved",
+              "next": "brief_acknowledgement",
+              "deltas": { "familiarity": 0.03 }
+            },
+            {
+              "id": "light_humor",
+              "label": "mcaconversations.social20.first_meeting.r.humorous",
+              "attitude": "humorous",
+              "next": "share_background",
+              "deltas": { "familiarity": 0.05, "affection": 0.03 },
+              "emotion": "happiness",
+              "memory": "first_meeting"
+            }
+          ]
+        },
+        "share_background": {
+          "phrase": "mcaconversations.social20.first_meeting.share_background",
+          "responses": [
+            {
+              "id": "ask_trade",
+              "label": "mcaconversations.social20.first_meeting.r.ask_trade",
+              "attitude": "curious",
+              "end": true,
+              "deltas": { "familiarity": 0.04, "respect": 0.03 }
+            },
+            {
+              "id": "polite_parting",
+              "label": "mcaconversations.social20.first_meeting.r.part",
+              "attitude": "formal",
+              "end": true
+            }
+          ]
+        },
+        "brief_acknowledgement": {
+          "phrase": "mcaconversations.social20.first_meeting.brief_ack",
+          "responses": [
+            {
+              "id": "leave_quietly",
+              "label": "mcaconversations.social20.first_meeting.r.quiet_part",
+              "attitude": "reserved",
+              "end": true
+            }
+          ]
+        }
+      }
+    },
+    "social20_everyday_life": {
+      "domain": "everyday",
+      "schema_version": 1,
+      "weight": 12,
+      "cooldown_days": 1,
+      "entry_node": "start",
+      "conditions": {
+        "max_resentment": 0.5
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.everyday_life.start",
+          "context_vars": ["mcaconversations:social_emotion_dominant"],
+          "responses": [
+            {
+              "id": "ask_day",
+              "label": "mcaconversations.social20.everyday_life.r.ask_day",
+              "attitude": "friendly",
+              "next": "routine_reply",
+              "deltas": { "familiarity": 0.03, "affection": 0.02 }
+            },
+            {
+              "id": "note_weather",
+              "label": "mcaconversations.social20.everyday_life.r.weather",
+              "attitude": "curious",
+              "next": "weather_reply",
+              "deltas": { "familiarity": 0.02 }
+            },
+            {
+              "id": "short_greeting",
+              "label": "mcaconversations.social20.everyday_life.r.short",
+              "attitude": "reserved",
+              "end": true
+            }
+          ]
+        },
+        "routine_reply": {
+          "phrase": "mcaconversations.social20.everyday_life.routine_reply",
+          "responses": [
+            {
+              "id": "sympathize",
+              "label": "mcaconversations.social20.everyday_life.r.sympathize",
+              "attitude": "sympathetic",
+              "end": true,
+              "deltas": { "trust": 0.03, "affection": 0.03 },
+              "emotion": "contentment"
+            },
+            {
+              "id": "jest",
+              "label": "mcaconversations.social20.everyday_life.r.jest",
+              "attitude": "humorous",
+              "end": true,
+              "deltas": { "affection": 0.02 }
+            }
+          ]
+        },
+        "weather_reply": {
+          "phrase": "mcaconversations.social20.everyday_life.weather_reply",
+          "responses": [
+            {
+              "id": "agree_quietly",
+              "label": "mcaconversations.social20.everyday_life.r.agree",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "familiarity": 0.02 }
+            }
+          ]
+        }
+      }
+    },
+    "social20_personal_interests": {
+      "domain": "hobbies",
+      "schema_version": 1,
+      "weight": 11,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": {
+        "min_familiarity": 0.15,
+        "max_resentment": 0.45
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.interests.start",
+          "responses": [
+            {
+              "id": "ask_hobby",
+              "label": "mcaconversations.social20.interests.r.ask_hobby",
+              "attitude": "curious",
+              "next": "explain_hobby",
+              "deltas": { "familiarity": 0.05, "affection": 0.04 },
+              "emotion": "excitement"
+            },
+            {
+              "id": "share_interest",
+              "label": "mcaconversations.social20.interests.r.share_own",
+              "attitude": "friendly",
+              "next": "explain_hobby",
+              "deltas": { "familiarity": 0.05, "trust": 0.03 },
+              "memory": "meaningful_conversation"
+            }
+          ]
+        },
+        "explain_hobby": {
+          "phrase": "mcaconversations.social20.interests.explain",
+          "responses": [
+            {
+              "id": "encourage",
+              "label": "mcaconversations.social20.interests.r.encourage",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "affection": 0.04, "gratitude": 0.03 },
+              "emotion": "pride"
+            },
+            {
+              "id": "tease_gently",
+              "label": "mcaconversations.social20.interests.r.tease",
+              "attitude": "humorous",
+              "end": true,
+              "deltas": { "familiarity": 0.03 }
+            }
+          ]
+        }
+      }
+    },
+    "social20_advice_practical": {
+      "domain": "everyday",
+      "schema_version": 1,
+      "weight": 9,
+      "cooldown_days": 3,
+      "entry_node": "start",
+      "conditions": {
+        "min_trust": 0.15,
+        "max_resentment": 0.4
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.advice.start",
+          "responses": [
+            {
+              "id": "offer_steady_counsel",
+              "label": "mcaconversations.social20.advice.r.steady",
+              "attitude": "sympathetic",
+              "next": "thank_counsel",
+              "deltas": { "trust": 0.06, "gratitude": 0.05 },
+              "emotion": "relief",
+              "memory": "meaningful_conversation"
+            },
+            {
+              "id": "encourage_boldness",
+              "label": "mcaconversations.social20.advice.r.bold",
+              "attitude": "friendly",
+              "next": "thank_counsel",
+              "deltas": { "respect": 0.04, "familiarity": 0.03 },
+              "emotion": "anticipation"
+            }
+          ]
+        },
+        "thank_counsel": {
+          "phrase": "mcaconversations.social20.advice.thanks",
+          "responses": [
+            {
+              "id": "close_warm",
+              "label": "mcaconversations.social20.advice.r.close",
+              "attitude": "friendly",
+              "end": true
+            }
+          ]
+        }
+      }
+    },
+    "social20_long_absence": {
+      "domain": "relationships",
+      "schema_version": 1,
+      "weight": 15,
+      "cooldown_days": 5,
+      "entry_node": "start",
+      "conditions": {
+        "min_familiarity": 0.25,
+        "roles": ["acquaintance", "friend", "close_friend", "family_member"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.long_absence.start",
+          "responses": [
+            {
+              "id": "glad_to_return",
+              "label": "mcaconversations.social20.long_absence.r.glad",
+              "attitude": "friendly",
+              "next": "catch_up",
+              "deltas": { "familiarity": 0.05, "affection": 0.04 },
+              "emotion": "happiness",
+              "memory": "long_absence"
+            },
+            {
+              "id": "road_was_hard",
+              "label": "mcaconversations.social20.long_absence.r.hard_road",
+              "attitude": "sympathetic",
+              "next": "catch_up",
+              "deltas": { "trust": 0.04 },
+              "emotion": "concern"
+            }
+          ]
+        },
+        "catch_up": {
+          "phrase": "mcaconversations.social20.long_absence.catch_up",
+          "responses": [
+            {
+              "id": "promise_visit",
+              "label": "mcaconversations.social20.long_absence.r.stay_touch",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "reliability": 0.03 }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

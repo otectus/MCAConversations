@@ -660,7 +660,10 @@ public final class AttentionService {
         QUEUED.clear();
     }
 
-    /** A villager left the world; with {@code permanent} (death) nothing about them is new to anyone. */
+    /**
+     * A villager left the world; live overhead signals go immediately, while permanent ledger
+     * erasure waits for the 14-day revival prune ({@link #purgeDeadVillagerLedger}).
+     */
     public static void villagerGone(MinecraftServer server, UUID villager, boolean permanent) {
         if (villager == null) {
             return;
@@ -671,13 +674,18 @@ public final class AttentionService {
             }
         }
         AttentionProviders.forgetNeeds(villager);
-        if (permanent && server != null) {
-            NoveltyLedgerSavedData.peek(server).ifPresent(data -> {
-                if (data.ledger().forgetVillager(villager) > 0) {
-                    data.changed();
-                }
-            });
+    }
+
+    /** Purges attention novelty entries for a villager whose 14-day revival grace expired. */
+    public static void purgeDeadVillagerLedger(MinecraftServer server, UUID villager) {
+        if (villager == null || server == null) {
+            return;
         }
+        NoveltyLedgerSavedData.peek(server).ifPresent(data -> {
+            if (data.ledger().forgetVillager(villager) > 0) {
+                data.changed();
+            }
+        });
     }
 
     public static void playerLeft(UUID player) {

@@ -7,6 +7,7 @@ import dev.otectus.mcaconversations.history.CommitmentObserver;
 import dev.otectus.mcaconversations.state.ConversationState;
 import dev.otectus.mcaconversations.state.LastGift;
 import dev.otectus.mcaconversations.state.StateTracker;
+import dev.otectus.mcaconversations.util.WorldClock;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -28,37 +29,44 @@ public final class GiftTracker {
     }
 
     public static void recordAcceptedGift(Entity villager, ServerPlayer player, ItemStack stack) {
-        if (villager != null && player != null && stack != null && !stack.isEmpty()) {
-            // An accepted gift is a real meeting whatever the gift-memory settings below say, so it
-            // counts toward recognition on its own (Stability spec §8.5). It pays no familiarity.
-            dev.otectus.mcaconversations.conversation.Relationships.creditContact(villager, player);
-            // Whether it helped is Townstead's to say, a tick from now (Townstead spec §14).
-            GiftNeedObservation.onAccepted(villager, player,
-                    String.valueOf(ForgeRegistries.ITEMS.getKey(stack.getItem())));
-        }
-        if (!McaConversationsConfig.COMMON.enableStates.get() && !McaConversationsConfig.COMMON.enableTemplates.get()) {
+        if (villager == null || player == null || stack == null || stack.isEmpty()) {
             return;
         }
-        if (villager == null || player == null || stack == null || stack.isEmpty()) {
+        // An accepted gift is a real meeting whatever the gift-memory settings below say, so it
+        // counts toward recognition on its own (Stability spec §8.5). It pays no familiarity.
+        dev.otectus.mcaconversations.conversation.Relationships.creditContact(villager, player);
+        // Whether it helped is Townstead's to say, a tick from now (Townstead spec §14).
+        GiftNeedObservation.onAccepted(villager, player,
+                String.valueOf(ForgeRegistries.ITEMS.getKey(stack.getItem())));
+
+        long now = WorldClock.gameTime(player.serverLevel());
+        long today = WorldClock.gameDay(player.serverLevel());
+
+        // A promised delivery is settled at the moment it arrives, independent of state/template flags.
+        if (dev.otectus.mcaconversations.history.History.enabled()) {
+            try {
+                CommitmentObserver.onGiftAccepted(villager, player, stack, today);
+            } catch (Throwable t) {
+                McaConversations.LOGGER.debug("gift commitment observation failed; ignoring", t);
+            }
+        }
+
+        if (!McaConversationsConfig.COMMON.enableStates.get() && !McaConversationsConfig.COMMON.enableTemplates.get()) {
             return;
         }
         try {
             String itemId = String.valueOf(ForgeRegistries.ITEMS.getKey(stack.getItem()));
-            long now = player.serverLevel().getGameTime();
 
             ConversationsCapabilities.get(player).ifPresent(data -> data.recordGift(
                     villager.getUUID(),
                     new LastGift(itemId, stack.getCount(), now),
                     McaConversationsConfig.COMMON.giftMemoryPerPlayerCap.get()));
 
-            // A promised delivery is settled at the moment it arrives, not the next time the subject
-            // comes up. This runs before the gratitude state so a villager who has just had a promise
-            // kept is already in that world when the rest of the exchange reads it.
-            CommitmentObserver.onGiftAccepted(villager, player, stack, now / 24000L);
-
             StateTracker.apply(villager, player, ConversationState.GRATEFUL);
-            // A gift given while already very fond deepens gratitude into being smitten.
-            if (McaCompat.getHearts(player, villager) >= McaConversationsConfig.COMMON.stateSmittenMinHearts.get()) {
+            // A gift given while already very fond deepens gratitude into being smitten, strictly
+            // for romance-eligible adults so family members or minors never acquire SMITTEN.
+            if (McaCompat.isRomanceEligible(villager, player)
+                    && McaCompat.getHearts(player, villager) >= McaConversationsConfig.COMMON.stateSmittenMinHearts.get()) {
                 StateTracker.apply(villager, player, ConversationState.SMITTEN);
             }
 

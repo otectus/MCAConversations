@@ -159,10 +159,35 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
         return handleSessionId == null || handleSessionId.equals(ref.sessionId());
     }
 
+    static Object claimedScreenForTest() {
+        return screen;
+    }
+
+    static UUID claimedVillagerForTest() {
+        return screenVillagerId;
+    }
+
+    static boolean isClaimedOwnerForTest(Object candidateScreen) {
+        return candidateScreen != null && screen != null && candidateScreen == screen;
+    }
     /** The villager whose interaction screen is open on this client, or null if none is. */
     public static UUID screenVillagerId() {
         synchronizeScreen();
         return screenVillagerId;
+    }
+
+    /** True when {@code candidateScreen} is an active GUI or chat dialogue owned by Conversations. */
+    public static boolean isOwnedDialogueScreen(Object candidateScreen) {
+        synchronizeConnection();
+        synchronizeScreen();
+        if (candidateScreen == null) {
+            return false;
+        }
+        if (screen != null && candidateScreen == screen) {
+            return true;
+        }
+        return candidateScreen instanceof net.minecraft.client.gui.screens.ChatScreen
+                && STATE.activeFor(ConversationSession.Frontend.CHAT);
     }
 
     /**
@@ -322,9 +347,20 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
         if (!(screen instanceof net.minecraft.client.gui.screens.Screen host) || minecraft.screen != host) {
             return;
         }
+        closeHost(host);
+    }
+
+    static void closeHost(net.minecraft.client.gui.screens.Screen host) {
+        if (host == null) {
+            return;
+        }
         retiredByServer = true;
         try {
-            host.onClose();
+            if (host instanceof DialogueHostScreen closeable) {
+                closeable.mcaconversations$closeFromServer();
+            } else {
+                host.onClose();
+            }
         } catch (Throwable t) {
             dev.otectus.mcaconversations.McaConversations.LOGGER
                     .debug("could not close the window of an ended conversation", t);

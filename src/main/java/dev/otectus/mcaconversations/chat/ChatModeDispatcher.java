@@ -591,6 +591,10 @@ public final class ChatModeDispatcher {
             if (interacting.isPresent() && !interacting.get().equals(player.getUUID())) {
                 continue;
             }
+            TownsteadChatPolicy.Facts facts = TownsteadChatPolicy.Facts.of(c.entity(), player);
+            if (!TownsteadChatPolicy.ambientEligible(facts)) {
+                continue;
+            }
             hail(c, player, now, 0, true);
             ChatModeSession.markAmbient(c.entity().getUUID(), now);
             return;
@@ -681,7 +685,7 @@ public final class ChatModeDispatcher {
         s.villagerId = null;
         s.clearQuestion();
         s.consecutiveMisses = 0;
-        VillagerAttention.releaseIfOwned(target.entity(), player); // conversation over — back to their day
+        releaseChatAttention(target, player); // conversation over — back to their day
         dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.close(player.getUUID(), target.entity().getUUID());
     }
 
@@ -692,7 +696,7 @@ public final class ChatModeDispatcher {
         s.mute(target.entity().getUUID(), now + Math.max(0, muteTicks));
         s.clearQuestion();
         deflect(target, player, "muted");
-        VillagerAttention.releaseIfOwned(target.entity(), player); // asked to leave the player be — walks off too
+        releaseChatAttention(target, player); // asked to leave the player be — walks off too
         dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.close(player.getUUID(), target.entity().getUUID());
     }
 
@@ -898,8 +902,16 @@ public final class ChatModeDispatcher {
             // The villager disengages from this player for a while — flailing at Agnes never mutes Ilsa.
             int cooldown = McaConversationsConfig.COMMON.chatModeCooldownTicks.get();
             s.mute(target.entity().getUUID(), now + Math.max(0, cooldown) * 4L);
-            VillagerAttention.releaseIfOwned(target.entity(), player); // demonstratively turns back to work
+            releaseChatAttention(target, player); // demonstratively turns back to work
         }
+    }
+
+    private static void releaseChatAttention(VillagerCandidate target, ServerPlayer player) {
+        dev.otectus.mcaconversations.conversation.ConversationHandle owned = ownerOf(player, target);
+        if (owned != null) {
+            VillagerAttention.releaseIfOwned(target.entity().getUUID(), owned);
+        }
+        VillagerAttention.releaseIfOwned(target.entity(), player);
     }
 
     private static void clarify(VillagerCandidate target, ServerPlayer player, Scored top, Scored alt, long now) {

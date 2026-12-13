@@ -658,6 +658,76 @@ tasks.named('jar', Jar).configure {
     finalizedBy 'reobfJar'
 }
 
+tasks.register('apiJar', Jar) {
+    group = 'build'
+    description = 'Packages the public versioned API/SPI artifact without internal, client, or compat classes.'
+    dependsOn tasks.named('classes')
+    archiveClassifier.set('api')
+    from(sourceSets.main.output.classesDirs) {
+        include 'dev/otectus/mcaconversations/api/**'
+    }
+    manifest {
+        attributes([
+                'Specification-Title'    : "${mod_id}-api",
+                'Specification-Vendor'   : mod_authors,
+                'Specification-Version'  : '1',
+                'Implementation-Title'   : "${project.name}-api",
+                'Implementation-Version' : project.jar.archiveVersion,
+                'Implementation-Vendor'  : mod_authors
+        ])
+    }
+}
+
+tasks.register('verifyApiJar') {
+    group = 'verification'
+    description = 'Verifies that the packaged API jar contains zero internal, client, MCA, or sibling static links.'
+    dependsOn 'apiJar'
+    doLast {
+        def jarFile = tasks.named('apiJar', Jar).get().archiveFile.get().asFile
+        if (!jarFile.exists()) {
+            throw new GradleException("verifyApiJar failed: ${jarFile} does not exist.")
+        }
+        def forbidden = [
+                'forge/net/mca/',
+                'net/conczin/mca/',
+                'net/mca/',
+                'net/minecraft/client/',
+                'dev/otectus/mcaquests/',
+                'dev/otectus/mcakingdoms/',
+                'dev/otectus/mcareputation/',
+                'dev/otectus/mcacrime/'
+        ]
+        def problems = []
+        new java.util.zip.ZipFile(jarFile).withCloseable { zip ->
+            zip.entries().each { entry ->
+                if (entry.directory || entry.name == 'META-INF/MANIFEST.MF') {
+                    return
+                }
+                if (!entry.name.startsWith('dev/otectus/mcaconversations/api/') || !entry.name.endsWith('.class')) {
+                    problems << "Unexpected entry in API jar: ${entry.name}"
+                    return
+                }
+                def bytes = zip.getInputStream(entry).withCloseable { it.readAllBytes() }
+                def text = new String(bytes, java.nio.charset.StandardCharsets.ISO_8859_1)
+                forbidden.each { needle ->
+                    if (text.contains(needle)) {
+                        problems << "${entry.name} references forbidden internal/external symbol prefix '${needle}'"
+                    }
+                }
+                def matcher = (text =~ /dev\/otectus\/mcaconversations\/([a-z0-9_]+)\//)
+                while (matcher.find()) {
+                    if (matcher.group(1) != 'api') {
+                        problems << "${entry.name} leaks internal package 'dev/otectus/mcaconversations/${matcher.group(1)}/'"
+                    }
+                }
+            }
+        }
+        if (!problems.isEmpty()) {
+            throw new GradleException("verifyApiJar failed:\n  - " + problems.join('\n  - '))
+        }
+    }
+}
+
 // Phase 9: the generated review and coverage reports are release artifacts, not build leftovers.
 // `./gradlew build` leaves them beside the jar in build/libs/reports/, so a release can be cut
 // with the adjacency report (English and Portuguese) and the content coverage table attached.
@@ -669,8 +739,12 @@ tasks.register('conversationsReports', Copy) {
     into layout.buildDirectory.dir('libs/reports')
 }
 
+tasks.named('check').configure {
+    dependsOn 'verifyApiJar'
+}
+
 tasks.named('build').configure {
-    dependsOn 'conversationsReports'
+    dependsOn 'apiJar', 'verifyApiJar', 'conversationsReports'
 }
 
 tasks.withType(JavaCompile).configureEach {

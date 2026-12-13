@@ -32,7 +32,9 @@ public enum ContentSection {
     /** 1.8.3: server-known expression profile descriptors (handoff §7.3). Cosmetic, like the rules. */
     EXPRESSION_PROFILES("conversation_expression_profiles", "ExpressionCatalog$Profiles"),
     /** 1.8.3: attention signal rules (handoff §7.4). Presentation of availability, skipped when broken. */
-    CONVERSATION_ATTENTION("conversation_attention", "AttentionCatalog");
+    CONVERSATION_ATTENTION("conversation_attention", "AttentionCatalog"),
+    /** 2.0.0: declarative multi-turn social dialogues with predicate and cycle validation. */
+    SOCIAL_DIALOGUES("social_dialogues", "SocialDialogueLoader");
 
     private final String directory;
     private final String listener;

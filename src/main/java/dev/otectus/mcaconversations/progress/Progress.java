@@ -4,6 +4,7 @@ import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.McaConversationsConfig;
 import dev.otectus.mcaconversations.conversation.ConversationCatalogLoader;
 import dev.otectus.mcaconversations.conversation.TopicEntry;
+import dev.otectus.mcaconversations.util.WorldClock;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -51,7 +52,7 @@ public final class Progress {
             return false;
         }
         try {
-            long day = player.serverLevel().getDayTime() / 24000L;
+            long day = WorldClock.gameDay(server);
             return query.matches(ProgressSavedData.get(server)
                     .peek(villager.getUUID(), player.getUUID())
                     .map(record -> query.valueOf(record, day))

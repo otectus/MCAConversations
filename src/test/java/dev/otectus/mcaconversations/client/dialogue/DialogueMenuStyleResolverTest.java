@@ -44,18 +44,15 @@ class DialogueMenuStyleResolverTest {
 
     @Test
     void aMissingStyleFallsBackToTheShippedDefault() {
-        // A null arrives only from a spec that failed to load; the fallback is the shipped default
-        // rather than an exception thrown inside a render path. Since 1.6.3 that default is MINIMAL,
-        // and it is read from the one constant the spec itself is declared with.
         assertEquals(McaConversationsConfig.DEFAULT_DIALOGUE_MENU_STYLE,
                 ClientChoiceController.resolve(true, null));
-        assertEquals(DialogueMenuStyle.MINIMAL, ClientChoiceController.resolve(true, null));
+        assertEquals(DialogueMenuStyle.CINEMATIC, ClientChoiceController.resolve(true, null));
     }
 
     @Test
     void unloadedClientConfigResolvesToTheShippedDefault() {
         // No config file is loaded in this JVM, so the underlying get() throws.
-        assertEquals(DialogueMenuStyle.MINIMAL, ClientChoiceController.dialogueMenuStyle());
+        assertEquals(DialogueMenuStyle.CINEMATIC, ClientChoiceController.dialogueMenuStyle());
         assertEquals(McaConversationsConfig.DEFAULT_MOTION_MODE, ClientChoiceController.motionMode());
     }
 

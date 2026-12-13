@@ -156,10 +156,15 @@ public final class ContentReloadCoordinator implements PreparableReloadListener 
      * of aborting the reload.
      */
     private ConversationContentBundle stage(ResourceManager manager) {
+        return stage(manager, java.util.Set.of(), true);
+    }
+
+    private ConversationContentBundle stage(ResourceManager manager, java.util.Set<String> excludedPacks,
+                                            boolean allowFirstLoadQuarantine) {
         try {
             Map<ContentSection, ContentSources.Staged> documents = new LinkedHashMap<>();
             for (ContentSection section : ContentSection.values()) {
-                ContentSources.Staged read = ContentSources.read(manager, section);
+                ContentSources.Staged read = ContentSources.read(manager, section, excludedPacks);
                 documents.put(section, read);
                 attempt.record(section.soften(read.problems()));
             }
@@ -194,32 +199,88 @@ public final class ContentReloadCoordinator implements PreparableReloadListener 
             StagingResult<dev.otectus.mcaconversations.attention.AttentionCatalog> attention =
                     ContentStaging.attention(docs(documents, ContentSection.CONVERSATION_ATTENTION),
                             expressions.value());
+            StagingResult<dev.otectus.mcaconversations.social.dialogue.SocialDialogueCatalog> socialDialogues =
+                    ContentStaging.socialDialogues(docs(documents, ContentSection.SOCIAL_DIALOGUES));
 
             List<StagingResult<?>> sections = List.of(intents, topics, beats, professions, interiority,
-                    identity, scenes, culture, narrative, holidays, expressions, attention);
+                    identity, scenes, culture, narrative, holidays, expressions, attention, socialDialogues);
             sections.forEach(section -> attempt.record(section.problems()));
 
-            DialogueResourceIndex dialogues = DialogueResourceIndex.read(manager);
+            DialogueResourceIndex dialogues = DialogueResourceIndex.read(manager, excludedPacks);
             attempt.record(dialogues.problems());
 
             if (sections.stream().anyMatch(StagingResult::fatal) || dialogues.fatal()) {
-                return null;
+                return tryFirstLoadQuarantine(manager, documents, allowFirstLoadQuarantine);
             }
 
             ConversationContentBundle staged = new ConversationContentBundle(
                     attempt.targetGeneration(), true, attempt.id(),
                     intents.value(), topics.value(), beats.value(), professions.value(),
                     interiority.value(), identity.value(), scenes.value(), culture.value(),
-                    narrative.value(), holidays.value(), expressions.value(), attention.value(), dialogues,
+                    narrative.value(), holidays.value(), expressions.value(), attention.value(),
+                    socialDialogues.value(), dialogues,
                     Map.of(), false, List.of());
 
+            attempt.stageVariantPools(dev.otectus.mcaconversations.locale.VariantPools.stage(manager));
+
             attempt.record(ContentValidation.validate(staged, dialogues, documents));
-            return attempt.fatal() ? null : staged;
+            if (attempt.fatal()) {
+                return tryFirstLoadQuarantine(manager, documents, allowFirstLoadQuarantine);
+            }
+            return staged;
         } catch (Throwable t) {
             attempt.record(ContentProblem.of(null, ResourceOrigin.unknownPack(null), "", "",
                     ContentSeverity.REFUSED, "preparation_failed", String.valueOf(t)));
             return null;
         }
+    }
+
+    private ConversationContentBundle tryFirstLoadQuarantine(ResourceManager manager,
+                                                             Map<ContentSection, ContentSources.Staged> documents,
+                                                             boolean allowFirstLoadQuarantine) {
+        if (!allowFirstLoadQuarantine
+                || attempt.previous().available()
+                || !dev.otectus.mcaconversations.McaConversationsConfig.firstLoadGracefulFallback()) {
+            return null;
+        }
+        String ownFile = ContentSources.ownPackFileName();
+        java.util.Set<String> faultyExternal = new java.util.TreeSet<>();
+        boolean anyBundledFault = false;
+        for (ContentProblem problem : attempt.problems()) {
+            if (!problem.severity().fatal()) {
+                continue;
+            }
+            String pack = problem.origin() == null ? ResourceOrigin.UNKNOWN_PACK : problem.origin().pack();
+            if (ContentStaging.bundledPack(pack, ownFile)) {
+                anyBundledFault = true;
+            } else if (!ResourceOrigin.UNKNOWN_PACK.equals(pack)) {
+                faultyExternal.add(pack);
+            }
+        }
+        if (anyBundledFault || faultyExternal.isEmpty()) {
+            return null;
+        }
+        boolean hasRemainingValidSource = false;
+        for (ContentSources.Staged stagedDocs : documents.values()) {
+            for (StagedResource doc : stagedDocs.documents()) {
+                if (!faultyExternal.contains(doc.origin().pack())
+                        && ContentStaging.bundledPack(doc.origin().pack(), ownFile)) {
+                    hasRemainingValidSource = true;
+                    break;
+                }
+            }
+            if (hasRemainingValidSource) {
+                break;
+            }
+        }
+        if (!hasRemainingValidSource) {
+            return null;
+        }
+        McaConversations.LOGGER.warn(
+                "First content load quarantined faulty external datapack(s) {} so bundled content remains active.",
+                String.join(", ", faultyExternal));
+        attempt.resetForQuarantineRetry(faultyExternal);
+        return stage(manager, faultyExternal, false);
     }
 
     private static List<StagedResource> docs(Map<ContentSection, ContentSources.Staged> all,
@@ -385,8 +446,15 @@ public final class ContentReloadCoordinator implements PreparableReloadListener 
         // 1.8.3: nothing pending in the expression join survives a swap, and attention re-validates
         // every offer against the new catalog without marking a single source unread (handoff §7.5).
         try {
+            dev.otectus.mcaconversations.locale.VariantPools.apply(open.stagedVariantPools());
             dev.otectus.mcaconversations.expression.ExpressionDirector.contentReloaded();
             dev.otectus.mcaconversations.attention.AttentionService.contentReloaded();
+            net.minecraft.server.MinecraftServer server =
+                    net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
+            if (server != null && !published.identity().aliases().isEmpty()) {
+                dev.otectus.mcaconversations.identity.VillagerIdentitySavedData.get(server)
+                        .applyAliases(published.identity());
+            }
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("presentation reload hooks failed; dialogue unaffected", t);
         }

@@ -266,7 +266,7 @@ public final class CapitalContextSource implements ConversationContextSource {
         if (server == null) {
             return Optional.empty();
         }
-        long today = level.getGameTime() / 24000L;
+        long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(level);
         CourtMemorySavedData memory = CourtMemorySavedData.get(server);
         memory.observe(villager.getUUID(), standing.titleId(), today);
         return memory.freshChange(villager.getUUID(), today, remarkDays());

@@ -8,6 +8,7 @@ Machine-generated map of this mod. Read this first when picking the project up.
 
 | | |
 |---|---|
+| Loader | forge-1.20.1 |
 | Minecraft | 1.20.1 |
 | Forge | 47.4.10 |
 | Java | 17 |
@@ -22,22 +23,29 @@ Machine-generated map of this mod. Read this first when picking the project up.
 
 ```
 dev.otectus.mcaconversations                         4 files
+dev.otectus.mcaconversations.api.v1                  1 file
+dev.otectus.mcaconversations.api.v1.event            4 files
+dev.otectus.mcaconversations.api.v1.model            13 files
+dev.otectus.mcaconversations.api.v1.spi              18 files
 dev.otectus.mcaconversations.attention               11 files
 dev.otectus.mcaconversations.chat                    27 files
 dev.otectus.mcaconversations.chat.group              5 files
 dev.otectus.mcaconversations.check                   8 files
-dev.otectus.mcaconversations.client                  5 files
+dev.otectus.mcaconversations.client                  6 files
 dev.otectus.mcaconversations.client.attention        4 files
+dev.otectus.mcaconversations.client.camera           1 file
 dev.otectus.mcaconversations.client.dialogue         34 files
 dev.otectus.mcaconversations.client.dialogue.dev     5 files
 dev.otectus.mcaconversations.client.emotecraft       1 file
 dev.otectus.mcaconversations.client.expression       6 files
+dev.otectus.mcaconversations.client.journal          2 files
 dev.otectus.mcaconversations.client.speech           2 files
 dev.otectus.mcaconversations.client.townstead        4 files
-dev.otectus.mcaconversations.command                 6 files
+dev.otectus.mcaconversations.command                 7 files
 dev.otectus.mcaconversations.compat                  67 files
 dev.otectus.mcaconversations.compat.capitals         3 files
 dev.otectus.mcaconversations.compat.crime            5 files
+dev.otectus.mcaconversations.compat.ecosystem        11 files
 dev.otectus.mcaconversations.compat.emotecraft       1 file
 dev.otectus.mcaconversations.compat.mca              4 files
 dev.otectus.mcaconversations.compat.mobcompat        1 file
@@ -46,7 +54,7 @@ dev.otectus.mcaconversations.compat.reputation       2 files
 dev.otectus.mcaconversations.compat.seasons          1 file
 dev.otectus.mcaconversations.compat.townstead        3 files
 dev.otectus.mcaconversations.compat.townstead.v1     3 files
-dev.otectus.mcaconversations.context                 24 files
+dev.otectus.mcaconversations.context                 31 files
 dev.otectus.mcaconversations.conversation            86 files
 dev.otectus.mcaconversations.court                   5 files
 dev.otectus.mcaconversations.debug                   4 files
@@ -61,16 +69,36 @@ dev.otectus.mcaconversations.identity                10 files
 dev.otectus.mcaconversations.interiority             2 files
 dev.otectus.mcaconversations.locale                  3 files
 dev.otectus.mcaconversations.mixin                   8 files
-dev.otectus.mcaconversations.mixin.client            12 files
-dev.otectus.mcaconversations.network                 22 files
+dev.otectus.mcaconversations.mixin.client            13 files
+dev.otectus.mcaconversations.network                 29 files
 dev.otectus.mcaconversations.personality             3 files
 dev.otectus.mcaconversations.profession              4 files
 dev.otectus.mcaconversations.progress                13 files
 dev.otectus.mcaconversations.scene                   21 files
 dev.otectus.mcaconversations.season                  4 files
+dev.otectus.mcaconversations.social                  1 file
+dev.otectus.mcaconversations.social.activity         1 file
+dev.otectus.mcaconversations.social.ambition         4 files
+dev.otectus.mcaconversations.social.budget           1 file
+dev.otectus.mcaconversations.social.conflict         2 files
+dev.otectus.mcaconversations.social.correspondence   3 files
+dev.otectus.mcaconversations.social.dialogue         1 file
+dev.otectus.mcaconversations.social.emotion          5 files
+dev.otectus.mcaconversations.social.event            1 file
+dev.otectus.mcaconversations.social.flow             4 files
+dev.otectus.mcaconversations.social.group            1 file
+dev.otectus.mcaconversations.social.information      2 files
+dev.otectus.mcaconversations.social.initiative       1 file
+dev.otectus.mcaconversations.social.invitation       4 files
+dev.otectus.mcaconversations.social.journal          3 files
+dev.otectus.mcaconversations.social.memory           3 files
+dev.otectus.mcaconversations.social.migration        1 file
+dev.otectus.mcaconversations.social.network          3 files
+dev.otectus.mcaconversations.social.personality      2 files
+dev.otectus.mcaconversations.social.relationship     6 files
 dev.otectus.mcaconversations.state                   5 files
 dev.otectus.mcaconversations.template                8 files
-dev.otectus.mcaconversations.util                    2 files
+dev.otectus.mcaconversations.util                    3 files
 dev.otectus.mcaconversations.village                 10 files
 dev.otectus.mcaconversations.world                   1 file
 ```
@@ -102,6 +130,7 @@ _No datagen providers detected — assets and data JSON are hand-written._
 Run `check_mod.py` for a full consistency check (missing models, lang keys, textures).
 
 <!-- MODMAP:AUTO:END — everything below is hand-maintained and preserved -->
+
 
 
 

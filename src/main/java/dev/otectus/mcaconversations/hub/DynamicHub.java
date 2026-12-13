@@ -3,6 +3,11 @@ package dev.otectus.mcaconversations.hub;
 import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.McaConversationsConfig;
 import dev.otectus.mcaconversations.FeatureId;
+import dev.otectus.mcaconversations.api.v1.McaConversationsApi;
+import dev.otectus.mcaconversations.api.v1.model.EmotionalStateView;
+import dev.otectus.mcaconversations.api.v1.model.RelationshipView;
+import dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry;
+import dev.otectus.mcaconversations.api.v1.spi.SocialTopicProvider;
 import dev.otectus.mcaconversations.conversation.AgeGroup;
 import dev.otectus.mcaconversations.conversation.ConversationCatalog;
 import dev.otectus.mcaconversations.conversation.ConversationCatalogLoader;
@@ -147,7 +152,52 @@ public final class DynamicHub {
                                 records::episode, today))
                         .orElse(List.of()),
                 live, player.getUUID(), slotBudget());
+        plan = appendSpiTopicProposals(plan, villager, player, slotBudget());
         return withoutUnavailableTopics(plan, villager, player);
+    }
+
+    private static HubPlan appendSpiTopicProposals(HubPlan base, Entity villager, ServerPlayer player, int budget) {
+        if (base == null || base.slots().size() >= budget
+                || !(villager.level() instanceof net.minecraft.server.level.ServerLevel level)) {
+            return base == null ? HubPlan.EMPTY : base;
+        }
+        var providers = SocialExtensionRegistry.instance().topicProviders();
+        if (providers.isEmpty()) {
+            return base;
+        }
+        EmotionalStateView emotion = McaConversationsApi.queryEmotion(level, villager.getUUID())
+                .orElse(new EmotionalStateView(villager.getUUID(), "contentment", 0.2F,
+                        Map.of("contentment", 0.2F), "", 0L, false, false));
+        RelationshipView rel = McaConversationsApi.queryRelationship(level, villager.getUUID(), player.getUUID())
+                .orElse(new RelationshipView(villager.getUUID(), player.getUUID(), 0, "single",
+                        0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F,
+                        java.util.Set.of(), "none", 0L, 0));
+
+        List<SocialTopicProvider.TopicProposal> allProposals = new ArrayList<>();
+        for (SocialTopicProvider provider : providers) {
+            try {
+                List<SocialTopicProvider.TopicProposal> proposed =
+                        provider.proposeTopics(level, villager.getUUID(), player, rel, emotion);
+                if (proposed != null) {
+                    allProposals.addAll(proposed);
+                }
+            } catch (Throwable t) {
+                McaConversations.LOGGER.debug("Topic SPI {} failed", provider.id(), t);
+            }
+        }
+        if (allProposals.isEmpty()) {
+            return base;
+        }
+        allProposals.sort((a, b) -> Integer.compare(b.priority(), a.priority()));
+        List<HubSlot> merged = new ArrayList<>(base.slots());
+        for (SocialTopicProvider.TopicProposal proposal : allProposals) {
+            if (merged.size() >= budget || proposal.topicId() == null) {
+                break;
+            }
+            HubDomain domain = HubDomain.byKey(proposal.domainKey()).orElse(HubDomain.EVERYDAY);
+            merged.add(new HubSlot(HubSlot.Kind.ASK, domain, proposal.topicId().getPath()));
+        }
+        return new HubPlan(merged);
     }
 
     /**

@@ -1,0 +1,112 @@
+{
+  "topics": {
+    "social20_invitations": {
+      "domain": "invitations",
+      "schema_version": 1,
+      "weight": 11,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": { "min_familiarity": 0.25, "max_resentment": 0.3 },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.invitations.start",
+          "responses": [
+            {
+              "id": "gladly_join",
+              "label": "mcaconversations.social20.invitations.r.accept",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "affection": 0.04, "familiarity": 0.04 },
+              "emotion": "anticipation"
+            },
+            {
+              "id": "raincheck",
+              "label": "mcaconversations.social20.invitations.r.postpone",
+              "attitude": "formal",
+              "end": true
+            }
+          ]
+        }
+      }
+    },
+    "social20_shared_activities": {
+      "domain": "activities",
+      "schema_version": 1,
+      "weight": 10,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": { "min_familiarity": 0.25, "max_resentment": 0.35 },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.activities.start",
+          "responses": [
+            {
+              "id": "play_chess_or_dice",
+              "label": "mcaconversations.social20.activities.r.game",
+              "attitude": "humorous",
+              "end": true,
+              "deltas": { "familiarity": 0.04 },
+              "emotion": "happiness",
+              "memory": "shared_activity"
+            },
+            {
+              "id": "quiet_walk",
+              "label": "mcaconversations.social20.activities.r.walk",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "affection": 0.04 },
+              "emotion": "contentment",
+              "memory": "shared_activity"
+            }
+          ]
+        }
+      }
+    },
+    "social20_group_conversations": {
+      "domain": "community",
+      "schema_version": 1,
+      "weight": 9,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": { "max_resentment": 0.45 },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.group.start",
+          "responses": [
+            {
+              "id": "include_everyone",
+              "label": "mcaconversations.social20.group.r.include",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "familiarity": 0.04, "respect": 0.03 },
+              "emotion": "happiness"
+            }
+          ]
+        }
+      }
+    },
+    "social20_correspondence": {
+      "domain": "correspondence",
+      "schema_version": 1,
+      "weight": 8,
+      "cooldown_days": 3,
+      "entry_node": "start",
+      "conditions": { "min_familiarity": 0.3, "max_resentment": 0.35 },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.correspondence.start",
+          "responses": [
+            {
+              "id": "ask_about_letter",
+              "label": "mcaconversations.social20.correspondence.r.ask",
+              "attitude": "curious",
+              "end": true,
+              "deltas": { "familiarity": 0.04, "trust": 0.03 },
+              "emotion": "contentment"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
