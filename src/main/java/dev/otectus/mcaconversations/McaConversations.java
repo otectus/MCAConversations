@@ -86,5 +86,7 @@ public final class McaConversations {
         // And MCA Capitals, by name for the same reason. Must follow McaBridge too: a capital is
         // named for its MCA village, and only McaCompat can answer that.
         event.enqueueWork(dev.otectus.mcaconversations.compat.CapitalsCompat::init);
+        // Probe all optional ecosystem companion bridges & future SPI contract status reflectively.
+        event.enqueueWork(dev.otectus.mcaconversations.compat.ecosystem.IntegrationRegistry::bootstrap);
     }
 }

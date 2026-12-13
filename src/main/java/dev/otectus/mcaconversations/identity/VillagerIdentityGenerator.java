@@ -104,6 +104,9 @@ public final class VillagerIdentityGenerator {
                 normalizedAge, normalizedProfession, normalizedArchetype, normalizedPersonality);
         String originMotif = pickOne(catalog, IdentityFamily.ORIGIN_MOTIF, draws, taken,
                 normalizedAge, normalizedProfession, normalizedArchetype, normalizedPersonality);
+        // Drawn strictly after the original eight families so v1 anchors never drift on re-seed.
+        Set<String> hobbies = pickMany(catalog, IdentityFamily.HOBBY, draws, taken,
+                normalizedAge, normalizedProfession, normalizedArchetype, normalizedPersonality);
 
         if (interests.isEmpty() && values.isEmpty() && comfort.isEmpty()) {
             // Nothing eligible at all: report no profile rather than a hollow one that reads as
@@ -113,7 +116,8 @@ public final class VillagerIdentityGenerator {
         return Optional.of(new VillagerIdentityRecord(
                 VillagerIdentityRecord.SCHEMA_VERSION, seed, interests, values, comfort, aversion,
                 workStyle, socialStyle, disclosureStyle, originMotif,
-                Optional.empty(), Optional.empty(), 0L));
+                Optional.empty(), Optional.empty(), 0L, hobbies, Optional.empty(),
+                Optional.empty(), java.util.Map.of(), Set.of(), java.util.Map.of()));
     }
 
     private static Set<String> pickMany(IdentityCatalog catalog, IdentityFamily family, Draws draws,

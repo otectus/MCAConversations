@@ -76,7 +76,7 @@ public final class ProgressStore {
             return AffectionOutcome.none(0, AffectionOutcome.Reason.ZERO);
         }
         ProgressRecord record = getOrCreate(villager, player, context.now());
-        long day = AffectionMath.dayOf(context.now());
+        long day = context.day();
         record.rollTo(day);
 
         if (!record.claimTransaction(context.transactionId())) {

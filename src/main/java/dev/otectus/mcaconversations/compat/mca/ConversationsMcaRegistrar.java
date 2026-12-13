@@ -407,6 +407,42 @@ public final class ConversationsMcaRegistrar {
                     }
                 });
 
+        // 2.0.0 multidimensional relationship dimensions condition.
+        McaHandles.registerCondition("conversations_relationship_v2",
+                (json, name) -> SafeParse.orNull("conversations_relationship_v2", json,
+                        () -> dev.otectus.mcaconversations.social.relationship.RelationshipService.DimensionCondition.fromJson(json)),
+                query -> (villager, stack, player) -> {
+                    try {
+                        if (query == null || player == null || villager == null) {
+                            return 0.0f;
+                        }
+                        var view = dev.otectus.mcaconversations.social.relationship.RelationshipService
+                                .inspect(villager.getServer(), villager, player);
+                        return query.matches(view) ? 1.0f : 0.0f;
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_relationship_v2 failed; defaulting 0", t);
+                        return 0.0f;
+                    }
+                });
+
+        // 2.0.0 coexisting relationship roles condition.
+        McaHandles.registerCondition("conversations_role_v2",
+                (json, name) -> SafeParse.orNull("conversations_role_v2", json,
+                        () -> dev.otectus.mcaconversations.social.relationship.RelationshipService.RoleCondition.fromJson(json)),
+                query -> (villager, stack, player) -> {
+                    try {
+                        if (query == null || player == null || villager == null) {
+                            return 0.0f;
+                        }
+                        var view = dev.otectus.mcaconversations.social.relationship.RelationshipService
+                                .inspect(villager.getServer(), villager, player);
+                        return query.matches(view) ? 1.0f : 0.0f;
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_role_v2 failed; defaulting 0", t);
+                        return 0.0f;
+                    }
+                });
+
         // Who the speaker's own family includes: {"has": "children"} (1.8.0, feedback remediation
         // WP-C2). Read from MCA's family tree by UUID; an unreadable tree has nobody in it.
         McaHandles.registerCondition("conversations_family",

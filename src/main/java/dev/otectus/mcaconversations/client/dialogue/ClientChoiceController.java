@@ -36,6 +36,10 @@ public final class ClientChoiceController {
         }
     }
 
+    public static boolean cinematicDialogueEnabled() {
+        return dialogueMenuStyle() == McaConversationsConfig.DialogueMenuStyle.CINEMATIC;
+    }
+
     public static boolean responsiveDialogueEnabled() {
         return dialogueMenuStyle() == McaConversationsConfig.DialogueMenuStyle.RESPONSIVE;
     }

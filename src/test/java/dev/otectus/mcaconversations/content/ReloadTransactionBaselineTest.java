@@ -169,7 +169,7 @@ class ReloadTransactionBaselineTest {
                         "profession_profiles", "interiority", "identity_tokens", "conversation_scenes",
                         "village_culture", "episode_templates", "thread_templates", "commitment_templates",
                         "townstead_holidays", "conversation_expressions", "conversation_expression_profiles",
-                        "conversation_attention"),
+                        "conversation_attention", "social_dialogues"),
                 directories,
                 "the owned catalog inventory in docs/RELOAD-TRANSACTION-BOUNDARY.md is this list");
         assertEquals(directories.size(), directories.stream().distinct().count(),

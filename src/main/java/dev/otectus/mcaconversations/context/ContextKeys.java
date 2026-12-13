@@ -307,6 +307,80 @@ public final class ContextKeys {
     public static final ContextKey<Boolean> REALM_CAN_FAVOUR = ContextKey.of("realm.can_favour", Boolean.class);
     public static final ContextKey<Boolean> REALM_CAN_WORK = ContextKey.of("realm.can_work", Boolean.class);
 
+    // --- 2.0.0 Social Identity v2 (owned by SocialIdentityContextSource) -----------------------
+    public static final ContextKey<Set<String>> SOCIAL_IDENTITY_HOBBIES =
+            ContextKey.generic("social_identity.hobbies", Set.class);
+    public static final ContextKey<String> SOCIAL_IDENTITY_CULTURAL_BACKGROUND =
+            ContextKey.of("social_identity.cultural_background", String.class);
+    public static final ContextKey<String> SOCIAL_IDENTITY_RELIGIOUS_INTEREST =
+            ContextKey.of("social_identity.religious_interest", String.class);
+    public static final ContextKey<Set<String>> SOCIAL_IDENTITY_FAMILIAR_LOCATIONS =
+            ContextKey.generic("social_identity.familiar_locations", Set.class);
+    public static final ContextKey<String> SOCIAL_IDENTITY_PERSONALITY_SUMMARY =
+            ContextKey.of("social_identity.personality_summary", String.class);
+
+    // --- 2.0.0 Emotional Context (owned by EmotionalContextSource) -----------------------------
+    public static final ContextKey<String> EMOTION_DOMINANT =
+            ContextKey.volatileOf("emotion.dominant", String.class);
+    public static final ContextKey<String> EMOTION_INTENSITY_BAND =
+            ContextKey.volatileOf("emotion.intensity_band", String.class);
+    public static final ContextKey<String> EMOTION_VALENCE =
+            ContextKey.volatileOf("emotion.valence", String.class);
+    public static final ContextKey<String> EMOTION_CAUSE =
+            ContextKey.volatileOf("emotion.cause", String.class);
+
+    // --- 2.0.0 Personal Memory Context (owned by MemoryContextSource) --------------------------
+    public static final ContextKey<Boolean> MEMORY_HAS_SHARED_PAST =
+            ContextKey.of("memory.has_shared_past", Boolean.class);
+    public static final ContextKey<Integer> MEMORY_COUNT =
+            ContextKey.of("memory.count", Integer.class);
+    public static final ContextKey<Set<String>> MEMORY_RECENT_CATEGORIES =
+            ContextKey.generic("memory.recent_categories", Set.class);
+    public static final ContextKey<Boolean> MEMORY_HAS_LONG_ABSENCE =
+            ContextKey.of("memory.has_long_absence", Boolean.class);
+
+    // --- 2.0.0 Multidimensional Relationship (owned by RelationshipContextSource) --------------
+    public static final ContextKey<String> REL_V2_TRUST_BAND =
+            ContextKey.of("rel.trust_band", String.class);
+    public static final ContextKey<String> REL_V2_RESPECT_BAND =
+            ContextKey.of("rel.respect_band", String.class);
+    public static final ContextKey<String> REL_V2_FAMILIARITY_BAND =
+            ContextKey.of("rel.familiarity_band", String.class);
+    public static final ContextKey<String> REL_V2_AFFECTION_BAND =
+            ContextKey.of("rel.affection_band", String.class);
+    public static final ContextKey<Set<String>> REL_V2_ROLES =
+            ContextKey.generic("rel.roles", Set.class);
+    public static final ContextKey<Boolean> REL_V2_HAS_CONFLICT =
+            ContextKey.volatileOf("rel.has_conflict", Boolean.class);
+
+    // --- 2.0.0 Information & Epistemic Tier (owned by InformationContextSource) ----------------
+    public static final ContextKey<Boolean> INFO_HAS_LOCAL_NEWS =
+            ContextKey.volatileOf("info.has_local_news", Boolean.class);
+    public static final ContextKey<String> INFO_TOP_CLAIM =
+            ContextKey.volatileOf("info.top_claim", String.class);
+    public static final ContextKey<String> INFO_EPISTEMIC_TIER =
+            ContextKey.volatileOf("info.epistemic_tier", String.class);
+
+    // --- 2.0.0 Shared Life & Invitations (owned by SocialLifeContextSource) --------------------
+    public static final ContextKey<Integer> SOCIAL_LIFE_PENDING_INVITATIONS =
+            ContextKey.volatileOf("social_life.pending_invitations", Integer.class);
+    public static final ContextKey<String> SOCIAL_LIFE_ACTIVE_AMBITION =
+            ContextKey.of("social_life.active_ambition", String.class);
+    public static final ContextKey<Boolean> SOCIAL_LIFE_IN_ACTIVITY =
+            ContextKey.volatileOf("social_life.in_activity", Boolean.class);
+    public static final ContextKey<Integer> SOCIAL_LIFE_UNREAD_LETTERS =
+            ContextKey.volatileOf("social_life.unread_letters", Integer.class);
+
+    // --- 2.0.0 Ecosystem Integrations (owned by EcosystemContextSource) ------------------------
+    public static final ContextKey<Set<String>> ECO_ACTIVE_INTEGRATIONS =
+            ContextKey.generic("eco.active_integrations", Set.class);
+    public static final ContextKey<String> ECO_PLAYER_GUILD_ROLE =
+            ContextKey.of("eco.player_guild_role", String.class);
+    public static final ContextKey<String> ECO_COMMERCE_LOYALTY =
+            ContextKey.of("eco.commerce_loyalty", String.class);
+    public static final ContextKey<String> ECO_CRAFT_RECOGNITION =
+            ContextKey.of("eco.craft_recognition", String.class);
+
     /**
      * Forces this class to initialise.
      *

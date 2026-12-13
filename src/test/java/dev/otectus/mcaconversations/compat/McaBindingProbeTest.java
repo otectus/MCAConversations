@@ -105,7 +105,35 @@ class McaBindingProbeTest {
                                 || client.has(McaBinding.CLIENT_EXPANDED_PERSONALITY),
                         jar.getFileName() + " has the gated applyFallback but not MCAClient.useExpandedPersonalityTranslations");
 
-                System.out.println("[probe] " + jar.getFileName() + " -> " + resolution.root()
+                String jarName = jar.getFileName().toString();
+                if (jarName.contains("7.8.1") || jarName.contains("7.8.2")) {
+                    for (McaBinding.Member member : List.of(
+                            McaBinding.TRAIT_GET_ID,
+                            McaBinding.REL_GET_STATE,
+                            McaBinding.REL_IS_ENGAGED,
+                            McaBinding.REL_IS_ENGAGED_WITH,
+                            McaBinding.REL_IS_PROMISED,
+                            McaBinding.REL_IS_PROMISED_TO,
+                            McaBinding.NODE_IS_RELATIVE,
+                            McaBinding.NODE_IS_BLOOD_RELATIVE,
+                            McaBinding.NODE_IS_GRAND_PARENT,
+                            McaBinding.NODE_IS_UNCLE,
+                            McaBinding.NODE_GENDER,
+                            McaBinding.BRAIN_GET_MOOD_VALUE,
+                            McaBinding.BRAIN_GET_MOVE_STATE,
+                            McaBinding.MEMORIES_GET_FATIGUE,
+                            McaBinding.MEMORIES_GET_LAST_SEEN,
+                            McaBinding.VILLAGER_GET_NICKNAME,
+                            McaBinding.VILLAGE_GET_CENTER,
+                            McaBinding.VILLAGE_HAS_BUILDING,
+                            McaBinding.VILLAGE_GET_MAX_POPULATION,
+                            McaBinding.VILLAGE_GET_TAXES)) {
+                        assertTrue(resolution.has(member),
+                                jarName + " is expected to resolve 2.0.0 MCA member: " + member);
+                    }
+                }
+
+                System.out.println("[probe] " + jarName + " -> " + resolution.root()
                         + (resolution.unresolvedOptional().isEmpty() ? ""
                                 : " (optional absent, fallbacks apply: " + resolution.unresolvedOptional() + ")"));
             }

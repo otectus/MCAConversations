@@ -1,0 +1,200 @@
+{
+  "topics": {
+    "social20_friendship_bond": {
+      "domain": "friendship",
+      "schema_version": 1,
+      "weight": 14,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": {
+        "min_familiarity": 0.35,
+        "max_resentment": 0.3,
+        "roles": ["friend", "close_friend", "confidant"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.friendship.start",
+          "responses": [
+            {
+              "id": "check_in_warm",
+              "label": "mcaconversations.social20.friendship.r.warm",
+              "attitude": "friendly",
+              "next": "deepen",
+              "deltas": { "affection": 0.05, "trust": 0.04 },
+              "emotion": "contentment",
+              "memory": "meaningful_conversation"
+            },
+            {
+              "id": "friendly_banter",
+              "label": "mcaconversations.social20.friendship.r.banter",
+              "attitude": "humorous",
+              "next": "deepen",
+              "deltas": { "affection": 0.05, "familiarity": 0.04 },
+              "emotion": "happiness"
+            }
+          ]
+        },
+        "deepen": {
+          "phrase": "mcaconversations.social20.friendship.deepen",
+          "responses": [
+            {
+              "id": "always_here",
+              "label": "mcaconversations.social20.friendship.r.support",
+              "attitude": "sympathetic",
+              "end": true,
+              "deltas": { "trust": 0.04, "reliability": 0.03 }
+            }
+          ]
+        }
+      }
+    },
+    "social20_family_life": {
+      "domain": "family",
+      "schema_version": 1,
+      "weight": 13,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": {
+        "min_familiarity": 0.25,
+        "max_resentment": 0.4
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.family.start",
+          "responses": [
+            {
+              "id": "ask_household",
+              "label": "mcaconversations.social20.family.r.household",
+              "attitude": "friendly",
+              "next": "household_news",
+              "deltas": { "affection": 0.04, "familiarity": 0.04 },
+              "emotion": "contentment"
+            },
+            {
+              "id": "offer_help",
+              "label": "mcaconversations.social20.family.r.offer_help",
+              "attitude": "sympathetic",
+              "next": "household_news",
+              "deltas": { "gratitude": 0.05, "trust": 0.04 },
+              "memory": "family_milestone"
+            }
+          ]
+        },
+        "household_news": {
+          "phrase": "mcaconversations.social20.family.news",
+          "responses": [
+            {
+              "id": "warm_farewell",
+              "label": "mcaconversations.social20.family.r.close",
+              "attitude": "friendly",
+              "end": true
+            }
+          ]
+        }
+      }
+    },
+    "social20_shared_memories": {
+      "domain": "memories",
+      "schema_version": 1,
+      "weight": 11,
+      "cooldown_days": 3,
+      "entry_node": "start",
+      "conditions": {
+        "min_familiarity": 0.35,
+        "max_resentment": 0.35
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.shared_memories.start",
+          "responses": [
+            {
+              "id": "reminisce",
+              "label": "mcaconversations.social20.shared_memories.r.reminisce",
+              "attitude": "friendly",
+              "next": "recall_warmth",
+              "deltas": { "affection": 0.05, "trust": 0.03 },
+              "emotion": "happiness"
+            },
+            {
+              "id": "look_ahead",
+              "label": "mcaconversations.social20.shared_memories.r.ahead",
+              "attitude": "curious",
+              "next": "recall_warmth",
+              "deltas": { "familiarity": 0.04 },
+              "emotion": "anticipation"
+            }
+          ]
+        },
+        "recall_warmth": {
+          "phrase": "mcaconversations.social20.shared_memories.warmth",
+          "responses": [
+            {
+              "id": "smile_and_part",
+              "label": "mcaconversations.social20.shared_memories.r.close",
+              "attitude": "friendly",
+              "end": true
+            }
+          ]
+        }
+      }
+    },
+    "social20_romantic_courtship": {
+      "domain": "romance",
+      "schema_version": 1,
+      "weight": 8,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": {
+        "min_familiarity": 0.45,
+        "min_trust": 0.35,
+        "max_resentment": 0.15,
+        "ages": ["adult"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.courtship.start",
+          "responses": [
+            {
+              "id": "sincere_affection",
+              "label": "mcaconversations.social20.courtship.r.sincere",
+              "attitude": "friendly",
+              "next": "mutual_moment",
+              "deltas": { "affection": 0.05, "romantic_interest": 0.05 },
+              "emotion": "happiness",
+              "memory": "meaningful_conversation"
+            },
+            {
+              "id": "keep_friendship",
+              "label": "mcaconversations.social20.courtship.r.boundary",
+              "attitude": "reserved",
+              "next": "gentle_boundary",
+              "deltas": { "respect": 0.04 }
+            }
+          ]
+        },
+        "mutual_moment": {
+          "phrase": "mcaconversations.social20.courtship.mutual",
+          "responses": [
+            {
+              "id": "part_warmly",
+              "label": "mcaconversations.social20.courtship.r.close",
+              "attitude": "friendly",
+              "end": true
+            }
+          ]
+        },
+        "gentle_boundary": {
+          "phrase": "mcaconversations.social20.courtship.boundary_ack",
+          "responses": [
+            {
+              "id": "nod_respectfully",
+              "label": "mcaconversations.social20.courtship.r.close",
+              "attitude": "formal",
+              "end": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

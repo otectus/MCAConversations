@@ -18,6 +18,10 @@ import dev.otectus.mcaconversations.McaConversationsConfig.DialogueMenuStyle;
 public record DialogueStyleProfile(boolean customRenderer, boolean portrait, boolean texturedBadges,
                                    boolean focusPopout, int numberColumnFloor) {
 
+    /** The 2.0.0 cinematic framing card: full visual presentation paired with subtle camera framing. */
+    public static final DialogueStyleProfile CINEMATIC =
+            new DialogueStyleProfile(true, true, true, true, DialogueChoiceLayout.NUMBER_COLUMN);
+
     /** The 1.5.1 card: everything on, and the numeral column vanilla's button face needs. */
     public static final DialogueStyleProfile RESPONSIVE =
             new DialogueStyleProfile(true, true, true, true, DialogueChoiceLayout.NUMBER_COLUMN);
@@ -33,6 +37,7 @@ public record DialogueStyleProfile(boolean customRenderer, boolean portrait, boo
     /** Total over the enum: a style added without a profile is a compile error, not a blank card. */
     public static DialogueStyleProfile of(DialogueMenuStyle style) {
         return switch (style == null ? McaConversationsConfig.DEFAULT_DIALOGUE_MENU_STYLE : style) {
+            case CINEMATIC -> CINEMATIC;
             case RESPONSIVE -> RESPONSIVE;
             case MINIMAL -> MINIMAL;
             case MCA_ORIGINAL -> MCA_ORIGINAL;

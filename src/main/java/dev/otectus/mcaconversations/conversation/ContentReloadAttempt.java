@@ -29,6 +29,7 @@ public final class ContentReloadAttempt {
     private final List<ContentProblem> problems = new ArrayList<>();
 
     private volatile ConversationContentBundle staged;
+    private volatile dev.otectus.mcaconversations.locale.VariantPools.Snapshot stagedVariantPools;
     private volatile Verdict verdict = Verdict.REJECTED;
     private volatile Object mcaInstance;
     private volatile boolean applyStarted;
@@ -63,6 +64,14 @@ public final class ContentReloadAttempt {
         return staged;
     }
 
+    dev.otectus.mcaconversations.locale.VariantPools.Snapshot stagedVariantPools() {
+        return stagedVariantPools;
+    }
+
+    void stageVariantPools(dev.otectus.mcaconversations.locale.VariantPools.Snapshot snapshot) {
+        this.stagedVariantPools = snapshot;
+    }
+
     public Verdict verdict() {
         return verdict;
     }
@@ -95,6 +104,19 @@ public final class ContentReloadAttempt {
         if (problem != null) {
             problems.add(problem.stamped(id, targetGeneration));
         }
+    }
+
+    /** Softens fatal problems from quarantined packs to SKIPPED before re-staging without them. */
+    void resetForQuarantineRetry(java.util.Set<String> quarantinedPacks) {
+        List<ContentProblem> kept = new ArrayList<>();
+        for (ContentProblem problem : problems) {
+            if (problem.severity().fatal() && problem.origin() != null
+                    && quarantinedPacks.contains(problem.origin().pack())) {
+                kept.add(problem.withSeverity(ContentSeverity.SKIPPED));
+            }
+        }
+        problems.clear();
+        problems.addAll(kept);
     }
 
     void stage(ConversationContentBundle bundle) {

@@ -1,6 +1,7 @@
 package dev.otectus.mcaconversations.disposition;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -27,6 +28,8 @@ public final class DispositionStore {
 
     private final int maxPairs;
     private final Map<UUID, Map<UUID, DispositionRecord>> villagers = new HashMap<>();
+    /** Non-null when loaded from a newer schema version: store stays read-only and preserves future bytes on save. */
+    private CompoundTag retainedFutureTag;
 
     public DispositionStore() {
         this(DEFAULT_MAX_PAIRS);
@@ -80,6 +83,9 @@ public final class DispositionStore {
                                                Map<DispositionAxis, Integer> deltas,
                                                ToIntFunction<DispositionAxis> baselines, long now,
                                                int dailyCap, double gainMultiplier, double decayMultiplier) {
+        if (retainedFutureTag != null) {
+            return Map.of();
+        }
         boolean newPair = get(villager, player).isEmpty();
         DispositionRecord record = getOrCreate(villager, player, now);
         if (newPair) {
@@ -127,6 +133,9 @@ public final class DispositionStore {
      * exactly what one unbatched call would have.
      */
     public int pruneVillagers(java.util.Collection<UUID> batch, long now, long staleTicks) {
+        if (retainedFutureTag != null) {
+            return 0;
+        }
         int removed = 0;
         for (UUID villager : batch) {
             Map<UUID, DispositionRecord> players = villagers.get(villager);
@@ -148,8 +157,15 @@ public final class DispositionStore {
     }
 
     /** Drops every player's record for a villager (called when the villager entity dies). */
-    public void removeVillager(UUID villager) {
-        villagers.remove(villager);
+    public boolean removeVillager(UUID villager) {
+        if (retainedFutureTag != null || villager == null) {
+            return false;
+        }
+        return villagers.remove(villager) != null;
+    }
+
+    public boolean isReadOnly() {
+        return retainedFutureTag != null;
     }
 
     public int pairCount() {
@@ -183,11 +199,20 @@ public final class DispositionStore {
     }
 
     public CompoundTag save(CompoundTag tag) {
+        if (retainedFutureTag != null) {
+            for (String key : retainedFutureTag.getAllKeys()) {
+                Tag value = retainedFutureTag.get(key);
+                if (value != null) {
+                    tag.put(key, value.copy());
+                }
+            }
+            return tag;
+        }
         tag.putInt("version", CURRENT_VERSION);
         CompoundTag villagersTag = new CompoundTag();
-        for (Map.Entry<UUID, Map<UUID, DispositionRecord>> villagerEntry : villagers.entrySet()) {
+        for (Map.Entry<UUID, Map<UUID, DispositionRecord>> villagerEntry : new java.util.TreeMap<>(villagers).entrySet()) {
             CompoundTag playersTag = new CompoundTag();
-            for (Map.Entry<UUID, DispositionRecord> playerEntry : villagerEntry.getValue().entrySet()) {
+            for (Map.Entry<UUID, DispositionRecord> playerEntry : new java.util.TreeMap<>(villagerEntry.getValue()).entrySet()) {
                 playersTag.put(playerEntry.getKey().toString(), playerEntry.getValue().toNbt());
             }
             villagersTag.put(villagerEntry.getKey().toString(), playersTag);
@@ -198,8 +223,17 @@ public final class DispositionStore {
 
     public static DispositionStore load(CompoundTag tag) {
         DispositionStore store = new DispositionStore();
-        if (tag.getInt("version") != CURRENT_VERSION) {
-            // Unversioned (foreign/pre-1.0) or future data: start empty rather than misread it.
+        if (tag == null) {
+            return store;
+        }
+        int version = tag.getInt("version");
+        if (version <= 0) {
+            return store;
+        }
+        if (version > CURRENT_VERSION) {
+            // Newer schema version: keep the in-memory view empty and read-only while preserving the
+            // future save data untouched so upgrading back never loses dispositions.
+            store.retainedFutureTag = tag.copy();
             return store;
         }
         CompoundTag villagersTag = tag.getCompound("villagers");

@@ -67,7 +67,9 @@ public final class CrimeContextSource implements ConversationContextSource {
                 builder.unknown(ContextKeys.CRIME_BAND);
             }
             builder.put(ContextKeys.CRIME_JAILED, q.isJailed(request.player()));
-            builder.put(ContextKeys.CRIME_SPEAKER_IS_LAW, CrimeBridge.isLaw(request.villager()));
+            if (!request.volatileOnly()) {
+                builder.put(ContextKeys.CRIME_SPEAKER_IS_LAW, CrimeBridge.isLaw(request.villager()));
+            }
             builder.reportCapability(ContextCapabilities.Status.READY, "");
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("crime context unavailable; those fields go dark", t);

@@ -5,12 +5,16 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.personality.Personalities;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -105,10 +109,41 @@ public final class VariantPools {
         return lengths[n - 1];
     }
 
+    public record Snapshot(Map<String, int[]> basePools, Map<String, Integer> overlayPools) {
+    }
+
     /** Test seam: drop the cached index so a test can observe a cold load. */
     public static void resetForTesting() {
         basePools = null;
         overlayPools = null;
+    }
+
+    /** Stages variant pools from classpath defaults merged with {@link ResourceManager} packs without publishing. */
+    public static Snapshot stage(ResourceManager manager) {
+        try {
+            Map<String, int[]> base = readBasePools(manager, "/assets/mca_dialogue/lang/en_us.json");
+            Map<String, Integer> overlays = readOverlayPools(manager);
+            return new Snapshot(base, overlays);
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("variant-pool stage failed; ignoring", t);
+            return null;
+        }
+    }
+
+    /** Atomically publishes a staged snapshot when a reload commits. */
+    public static void apply(Snapshot snapshot) {
+        if (snapshot == null) {
+            return;
+        }
+        synchronized (VariantPools.class) {
+            overlayPools = snapshot.overlayPools();
+            basePools = snapshot.basePools();
+        }
+    }
+
+    /** Reloads variant pools from classpath defaults merged with active {@link ResourceManager} packs. */
+    public static void reload(ResourceManager manager) {
+        apply(stage(manager));
     }
 
     // ------------------------------------------------------------------
@@ -124,8 +159,8 @@ public final class VariantPools {
             Map<String, int[]> base = Map.of();
             Map<String, Integer> overlays = Map.of();
             try {
-                base = readBasePools("/assets/mca_dialogue/lang/en_us.json");
-                overlays = readOverlayPools();
+                base = readBasePools(null, "/assets/mca_dialogue/lang/en_us.json");
+                overlays = readOverlayPools(null);
             } catch (Throwable t) {
                 McaConversations.LOGGER.debug(
                         "variant-pool index failed to load; chat lines keep MCA's per-client pick", t);
@@ -136,16 +171,21 @@ public final class VariantPools {
     }
 
     /** Groups {@code <base>/N} keys and keeps only runs that are exactly {@code 1..N}. */
-    private static Map<String, int[]> readBasePools(String resource) {
+    private static Map<String, int[]> readBasePools(ResourceManager manager, String classpathResource) {
         Map<String, TreeMap<Integer, Integer>> runs = new HashMap<>();
-        forEachEntry(resource, (key, value) -> {
+        EntryVisitor collector = (key, value) -> {
             int slash = variantSplit(key);
             if (slash < 0) {
                 return;
             }
             runs.computeIfAbsent(key.substring(0, slash), k -> new TreeMap<>())
                     .put(Integer.parseInt(key.substring(slash + 1)), value.length());
-        });
+        };
+        forEachEntry(classpathResource, collector);
+        if (manager != null) {
+            readFromManager(manager, "mca_dialogue", "lang/en_us.json", collector);
+            readFromManager(manager, "mcaconversations", "lang/en_us.json", collector);
+        }
         Map<String, int[]> pools = new HashMap<>(runs.size());
         runs.forEach((base, run) -> {
             if (!isOneBasedRun(run)) {
@@ -158,17 +198,55 @@ public final class VariantPools {
         return Collections.unmodifiableMap(pools);
     }
 
-    private static Map<String, Integer> readOverlayPools() {
-        Map<String, Integer> counts = new HashMap<>();
+    private static Map<String, Integer> readOverlayPools(ResourceManager manager) {
+        Map<String, Map<String, String>> perPersonality = new HashMap<>();
         for (String personality : Personalities.overlayPrefixes()) {
-            forEachEntry("/assets/mca_dialogue_" + personality + "/lang/en_us.json", (key, value) -> {
-                int slash = variantSplit(key);
-                if (slash >= 0) {
-                    counts.merge(key.substring(0, slash), 1, Integer::sum);
-                }
-            });
+            Map<String, String> entries = new HashMap<>();
+            forEachEntry("/assets/mca_dialogue_" + personality + "/lang/en_us.json", entries::put);
+            if (manager != null) {
+                readFromManager(manager, "mca_dialogue_" + personality, "lang/en_us.json", entries::put);
+            }
+            if (!entries.isEmpty()) {
+                perPersonality.put(personality, entries);
+            }
         }
+        Map<String, Integer> counts = new HashMap<>();
+        perPersonality.values().forEach(map -> map.forEach((key, value) -> {
+            int slash = variantSplit(key);
+            if (slash >= 0) {
+                counts.merge(key.substring(0, slash), 1, Integer::sum);
+            }
+        }));
         return Collections.unmodifiableMap(counts);
+    }
+
+    private static void readFromManager(ResourceManager manager, String namespace, String path, EntryVisitor visitor) {
+        ResourceLocation id = ResourceLocation.tryBuild(namespace, path);
+        if (id == null) {
+            return;
+        }
+        try {
+            List<Resource> stack = manager.getResourceStack(id);
+            for (Resource res : stack) {
+                try (InputStream in = res.open()) {
+                    parseJsonEntries(in, visitor);
+                } catch (Throwable t) {
+                    McaConversations.LOGGER.debug("variant-pool pack resource {} unreadable; skipping", id, t);
+                }
+            }
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("variant-pool manager lookup {} failed; skipping", id, t);
+        }
+    }
+
+    private static void parseJsonEntries(InputStream in, EntryVisitor visitor) {
+        JsonObject json = JsonParser.parseReader(
+                new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+        for (Map.Entry<String, JsonElement> entry : json.entrySet()) {
+            if (entry.getValue().isJsonPrimitive()) {
+                visitor.accept(entry.getKey(), entry.getValue().getAsString());
+            }
+        }
     }
 
     /** Index of the {@code /} introducing a trailing all-digit variant suffix, or -1. */

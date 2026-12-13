@@ -1,6 +1,6 @@
 # MCA: Conversations documentation
 
-**MCA: Conversations** (`mcaconversations`) is an add-on for **Minecraft Comes Alive: Reborn** that replaces one-line dialogue clicks with branching topics, deterministic typed-chat conversations, lived relationships, persistent villager histories, village gossip, native gestures, and overhead attention bubbles.
+**MCA: Conversations** (`mcaconversations`) is an add-on for **Minecraft Comes Alive: Reborn** that replaces one-line dialogue clicks with branching topics, multi-turn social dialogue DAGs, deterministic typed-chat conversations, multidimensional lived relationships, persistent villager identities and memories, shared activities, invitations, distant correspondence, village gossip, native gestures, and overhead attention bubbles.
 
 ## For players
 
@@ -8,18 +8,22 @@ Read these roughly in order the first time; each guide stands on its own afterwa
 
 | Page | What it covers |
 |---|---|
-| [Getting started](GETTING_STARTED.md) | Supported Minecraft versions and loaders, required and optional mods, controls, and your first 10 minutes |
-| [Branching dialogue and topics](BRANCHING_DIALOGUE.md) | The Conversations hub, all 50 catalog topics across every category, heart budgets, line pools, and UI card styles |
-| [Chat mode and living villages](CHAT_MODE.md) | Talking to villagers in normal chat, addressing rules, approach greetings, movement holds, group interjections, and speech TTS |
-| [Relationships, reputation, and crime](RELATIONSHIPS_AND_REPUTATION.md) | Social bands, hidden disposition axes, four-tier dialogue checks, family roles, ruptures, and Reputation/Crime awareness |
-| [Living histories, gestures, and bubbles](LIVING_HISTORIES.md) | Stable villager identities, episodes, promises, village culture, rumour spread, native gestures, and attention signals |
-| [FAQ and troubleshooting](FAQ.md) | Common questions, version/loader notes, troubleshooting steps, and a bug-report checklist |
+| [Getting started](GETTING_STARTED.md) | Supported Minecraft versions and loaders (`2.0.0` on Forge `1.20.1` & NeoForge `1.21.1`), dependencies, Journal (`J`) & card controls, and your first 10 minutes |
+| [Branching dialogue and topics](BRANCHING_DIALOGUE.md) | The Conversations hub, 50 catalog topics, 26 `social_dialogues` themes across 6 packs, 12 phases, 7 attitudes, initiative, and `CINEMATIC` cards |
+| [Chat mode and living villages](CHAT_MODE.md) | Talking to villagers in normal chat, addressing rules, approach greetings, movement holds, `GroupConversationManager`, and speech TTS |
+| [Relationships, reputation, and crime](RELATIONSHIPS_AND_REPUTATION.md) | Social bands, 6-axis dispositions, 10-axis `RelationshipRecord`, 17 roles, 14-state half-life emotions, conflict recovery, ambitions, sparse NPC graph, Reputation, and Crime |
+| [Living histories, gestures, and bubbles](LIVING_HISTORIES.md) | 73 identity tokens across 9 families (with hobbies), 15-axis personality vectors, 3-tier provenance-strict memory, episodes, promises, gestures, and attention bubbles |
+| [Journal, invitations & activities](INVITATIONS_AND_ACTIVITIES.md) | The restrained Social Journal (`J`), 14 non-punitive invitation kinds, 8 shared activities plus chess/dice, distant letters, and the epistemic `InformationLedger` |
+| [FAQ and troubleshooting](FAQ.md) | Common questions (`CINEMATIC` framing, `J` keybind conflict, Social Journal privacy, non-punitive invites), loader/protocol notes, and bug-report checklist |
 
-## For server owners and pack makers
+## For server owners, pack makers, and mod developers
 
 | Page | What it covers |
 |---|---|
-| [Commands](COMMANDS.md) | Every `/conversations` player and operator command, permissions, arguments, and diagnostic output |
-| [Configuration](CONFIGURATION.md) | Common, server, and client TOML files, `defaultconfigs/`, sync rules, and every config option with defaults and ranges |
-| [Compatibility and integrations](COMPATIBILITY.md) | MCA Reborn versions, network protocols, world migration, and integrations with Townstead, Quests, Reputation, Kingdoms, Capitals, Crime, Mob Compatibility, Emotecraft, and Serene Seasons |
-| [Pack authors](PACK_AUTHORS.md) | Datapack and resource-pack structure, engine rules, complete inline JSON templates, custom conditions/actions, and reload behavior |
+| [Commands](COMMANDS.md) | Every `/conversations` player, client-diagnostic, operator, and `/conversations social20` command with permissions and arguments |
+| [Configuration](CONFIGURATION.md) | Common, server (`[social20]`), and client (`[camera]`, `[accessibility]`, `[journal]`) TOML files, `defaultconfigs/`, sync rules, and all defaults/ranges |
+| [Compatibility and integrations](COMPATIBILITY.md) | MCA Reborn versions, Protocol `7` sync, world migration, and integrations with Townstead, Quests, Reputation, Kingdoms, Capitals, Crime, Mob Compatibility, Runic, Immersive Crafting, Effective Instruments, Emotecraft, and Serene Seasons |
+| [Pack authors](PACK_AUTHORS.md) | All 16 datapack sections, `social_dialogues` authoring, 6 Draft-2020-12 JSON schemas, `v2` conditions, sample packs `01`–`15`, and resource-pack layouts |
+| [Public API & events](PUBLIC_API.md) | Standalone `apiJar` artifact, `McaConversationsApi`, 17 `SocialExtensionRegistry` SPIs, and the bounded `SocialEventBus` / `SocialEventPostedEvent` |
+| [Save migration (2.0.0)](SAVE_MIGRATION.md) | Non-destructive `1.8.x` → `2.0.0` store upgrades, `ForgeCaps` → NeoForge player migration, optional mod removal, deceased memorials, and recovery commands |
+| [Architecture (2.0.0)](ARCHITECTURE.md) | Modular social package topology, 12-phase conversation lifecycle, 18 context sources, bounded event bus safety caps, and server tick cadences |

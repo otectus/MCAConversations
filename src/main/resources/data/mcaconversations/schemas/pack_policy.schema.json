@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mcaconversations.otectus.dev/schemas/pack_policy.schema.json",
+  "title": "MCA: Conversations 2.0 External Pack Social Policy",
+  "type": "object",
+  "required": ["pack_id", "schema_version"],
+  "properties": {
+    "pack_id": { "type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9_./-]+$" },
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "relationship_progression_scale": { "type": "number", "minimum": 0.0, "maximum": 4.0 },
+    "initiative_frequency_scale": { "type": "number", "minimum": 0.0, "maximum": 4.0 },
+    "rumor_propagation_enabled": { "type": "boolean" },
+    "disabled_topics": { "type": "array", "items": { "type": "string" } }
+  }
+}

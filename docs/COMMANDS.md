@@ -16,6 +16,7 @@ All server and client commands live under `/conversations`. Player opt-in/snooze
 | `/conversations attention clear-snooze` | Forge `1.20.1` (`1.8.3+`), NeoForge `1.21.1` (`1.8.3+`) | Clears all active snoozes and hidden signals you set on the villager you are looking at |
 | `/conversations compat namespace` | Forge `1.20.1` (`1.8.0+`), NeoForge `1.21.1` (`1.8.0+`) | Prints the bound MCA Reborn package root and Townstead bridge version/root |
 | `/conversations compat townstead status` | Forge `1.20.1` (`1.8.0+`), NeoForge `1.21.1` (`1.8.0+`) | Prints a read-only summary of Townstead status, adapter (`api-v1` vs `legacy`), capabilities bound, world Switchboard state, Chronicle availability, cache stats, and event feed counters |
+| `/conversations journal` | Forge `1.20.1` (`2.0.0+`), NeoForge `1.21.1` (`2.0.0+`) | Opens the restrained Social Journal showing only disclosed villager notes, open invitations, and correspondence (respects `[journal] socialJournalEnabled`) |
 
 ---
 
@@ -79,3 +80,25 @@ Unless a `[villager]` entity selector is supplied, villager-targeted commands op
 | `/conversations expressions inspect [villager]` | Level `2` | *(1.8.3+)* Inspects gesture cooldowns, eligibility, and recent playback for the targeted/specified villager |
 | `/conversations expressions preview <profile>` | Level `2` | *(1.8.3+)* Previews a gesture profile (`<ns:id>`) on the villager you are looking at for you alone (ignores cooldowns, changes no relationship) |
 | `/conversations attention inspect [villager]` | Level `2` | *(1.8.3+)* Inspects every candidate attention signal for the targeted/specified villager with rule ID, novelty state, route availability, and counters |
+
+### MCA: Conversations 2.0 Living Social World diagnostics & recovery
+
+*(Available on **Forge `1.20.1` (`2.0.0+`)** and **NeoForge `1.21.1` (`2.0.0+`)**.)*
+
+| Command | Permission | What it does |
+|---|---|---|
+| `/conversations social20 inspect` | Level `2` | Inspects the nearest villager's v2 schema version, hobbies, 15-axis personality vector, active emotional state, and ambition |
+| `/conversations social20 relationship` | Level `2` | Inspects all 10 relationship dimensions, coexisting roles, courtship stage, and MCA hearts between you and the nearest villager |
+| `/conversations social20 memories` | Level `2` | Lists recorded memory entries (`SHORT_TERM`, `RECURRING`, `LONG_TERM`), significance scores, and provenance |
+| `/conversations social20 emotion` | Level `2` | Inspects dominant emotion, active emotional causes, and intensity |
+| `/conversations social20 info` | Level `2` | Lists active public/local entries in the epistemic information ledger |
+| `/conversations social20 invitations` | Level `2` | Lists persisted invitations and strict commitments |
+| `/conversations social20 activities` | Level `2` | Shows registered social activity/game adapters and active session progress |
+| `/conversations social20 integrations` | Level `2` | Reports honest `ACTIVE`, `DEGRADED`, `ABSENT`, or `CONTRACT_ONLY` statuses for all optional ecosystem bridges |
+| `/conversations social20 events` | Level `2` | Shows `SocialEventBus` pending queue size, published/drained counts, dedupe hits, recursion/hop guards, and overflow counters |
+| `/conversations social20 perf` | Level `2` | Reports `SOCIAL_SYSTEMS` tick microsecond distribution (`p50`/`p95`/`max`) and live network edge counts |
+| `/conversations social20 trace` | Level `2` | Dry-runs `SocialDialogueCatalog` selection against the nearest villager and prints exact rejection reasons |
+| `/conversations social20 repair` | Level `2` | Prunes expired information records and resolves expired open invitations |
+| `/conversations social20 terminate` | Level `2` | Safely clears active GUI, chat, group, and activity sessions for the executing player |
+| `/conversations social20 migrate` | Level `2` | Verifies or runs idempotent `SocialMigrationManager` v1-to-v2 checks |
+| `/conversations social20 export-diagnostics` | Level `2` | Writes a bounded diagnostic snapshot to `logs/mcaconversations-social20-diagnostics.txt` |

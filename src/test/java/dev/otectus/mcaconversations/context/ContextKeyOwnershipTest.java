@@ -171,7 +171,8 @@ class ContextKeyOwnershipTest {
         // vacuum.
         assertTrue(ContextKey.all().size() >= 55,
                 "expected the full context vocabulary, found " + ContextKey.all().size());
-        assertEquals(11, ContextSources.registered().size(),
-                "vanilla, mca, village, history, identity, capital, reputation, crime, civic, townstead, realm");
+        assertEquals(18, ContextSources.registered().size(),
+                "11 core/compat sources + 7 2.0.0 social context sources (social_identity, emotion, "
+                        + "social_memory, relationship_v2, information, social_life, ecosystem)");
     }
 }

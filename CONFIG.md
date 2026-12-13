@@ -26,20 +26,21 @@ heading says which of its options went where.
 
 These options affect only the local player's dialogue presentation.
 
-Since 1.7.0 the defaults are `dialogueMenuStyle = MINIMAL` and `motionMode = REDUCED`: the same
-numbered menu, drawn flat, with motion limited to a fade when it opens and closes. The richer
-presentation is unchanged and one setting away (`dialogueMenuStyle = "RESPONSIVE"`,
-`motionMode = "FULL"`).
+Since 2.0.0 the defaults are `dialogueMenuStyle = CINEMATIC` and `motionMode = REDUCED`: the same
+numbered menu, paired with smooth speaker framing and optional subtle camera focus when active,
+while motion remains limited to a gentle ease and reduced-motion/Townstead yields apply automatically.
+The earlier flat card (`dialogueMenuStyle = "MINIMAL"`), full animated card (`"RESPONSIVE"`), and
+native MCA screen (`"MCA_ORIGINAL"`) are each one setting away.
 
-**Upgrading changes nothing you have already set.** Forge writes every option into
+**Upgrading changes nothing you have already set.** NeoForge writes every option into
 `mcaconversations-client.toml` the first time it saves the file, so an existing installation states
-these keys explicitly and keeps its own values — a stored `RESPONSIVE` or `FULL` is treated as a
+these keys explicitly and keeps its own values — a stored `MINIMAL`, `RESPONSIVE`, or `FULL` is treated as a
 choice, never as a leftover default. Only a key that is absent from the file (a new installation, or
 one you have trimmed by hand) picks up the new default.
 
 | Option | Default | Meaning |
 |---|---|---|
-| `dialogueMenuStyle` | `MINIMAL` (`RESPONSIVE` before 1.7.0) | `MINIMAL` uses the same numbered menu drawn as flat rectangles: one panel, a hairline above the answers, a plain numeral, a stationary focus mark in the row's gutter, and no portrait or badge artwork. `RESPONSIVE` uses the full card with animations and a live speaker portrait. `MCA_ORIGINAL` leaves the dialogue UI entirely to MCA Reborn |
+| `dialogueMenuStyle` | `CINEMATIC` (`MINIMAL` in 1.7–1.8, `RESPONSIVE` before 1.7.0) | `CINEMATIC` pairs the card with gentle camera speaker framing (`[camera]`, yields to Townstead and `motionMode = OFF`). `MINIMAL` draws the numbered menu flat with no camera framing or portrait artwork. `RESPONSIVE` uses the full animated card and live speaker portrait. `MCA_ORIGINAL` leaves the dialogue UI entirely to MCA Reborn |
 | `numberedResponses` | `true` | Legacy compatibility switch from 1.4.x/1.5.1. When `false`, always uses `MCA_ORIGINAL` regardless of `dialogueMenuStyle`. New installations should normally leave this `true` |
 | `numericResponseShortcuts` | `true` | Allow number keys (1–9) to select visible dialogue choices. Disabled automatically when the dialogue style is `MCA_ORIGINAL` |
 | `chatNumericShortcuts` | `true` | Let unmodified digits select a pending chat response when the chat input is empty |
@@ -621,3 +622,27 @@ Run `/conversations context capabilities` in game to see the live context fields
 An unanswered GUI page retains its response offer, context, and spent heart budget while it remains active. The chat inactivity timeout continues to apply to chat offers. Reopening the same active topic does not reset the per-conversation budget. Reconnecting starts a new transient session; durable daily and one-shot guards remain in saved data.
 
 Optional API build overrides (`mcaQuestsApiPath`, `mcaReputationApiPath`) are Gradle properties, not in-game configuration options. See [Compatibility and integrations](docs/COMPATIBILITY.md) and [PACK_AUTHORS.md](docs/PACK_AUTHORS.md).
+
+## 2.0.0 Presentation & Living Social World Options
+
+### Client `[camera]`, `[accessibility]`, and `[journal]` (`mcaconversations-client.toml`)
+- `display.dialogueMenuStyle` default is **`CINEMATIC`** in 2.0.0 (`CINEMATIC`, `RESPONSIVE`, `MINIMAL`, `MCA_ORIGINAL`); existing saved files retain their explicitly stored preference.
+- `[camera]`: `cinematicCameraEnabled` (`true`), `cinematicFovOffset` (`-10.0`, range `-25.0..0.0`), `cinematicSmoothness` (`0.18`, range `0.05..1.0`), `cinematicYieldToTownstead` (`true`).
+- `[accessibility]`: `dialogueScale` (`1.0`, range `0.75..1.5`), `textSpeedMultiplier` (`1.0`, range `0.5..3.0`).
+- `[journal]`: `socialJournalEnabled` (`true`).
+
+### Server `[social20]` (`<world>/serverconfig/mcaconversations-server.toml`)
+| Option | Default | Range | Meaning |
+|---|---|---|---|
+| `enableSocialInitiative` | `true` | | Enable calm non-intrusive NPC greetings/approaches |
+| `invitationFrequencyMultiplier` | `1.0` | `0.0..4.0` | Scales NPC-issued invitations |
+| `emotionDecayMultiplier` | `1.0` | `0.1..4.0` | Scales emotional state half-life decay |
+| `memoryRetentionMultiplier` | `1.0` | `0.25..4.0` | Scales short/recurring memory retention periods |
+| `enableNpcToNpcRelationships` | `true` | | Enable staggered autonomous NPC-to-NPC social updates |
+| `relationshipProgressionMultiplier` | `1.0` | `0.0..4.0` | Scales dimensional relationship progression |
+| `enableSharedActivities` | `true` | | Enable built-in shared social activities and mini-games |
+| `enableRumorPropagation` | `true` | | Enable settlement-scoped public news/rumor spread |
+| `correspondenceDailyCap` | `2` | `0..16` | Maximum distant letters delivered per player per MC day |
+| `enableGroupConversations` | `true` | | Enable multi-participant conversations (capped at 4 NPCs / 4 players) |
+| `enableOffscreenSocialDevelopment` | `true` | | Enable lightweight offscreen social evolution & correspondence |
+| `socialEventBudgetPerTick` | `32` | `4..256` | Max queued `SocialEventBus` events drained per server tick |

@@ -1,0 +1,29 @@
+{
+  "topics": {
+    "sample15_kingdom_trade_talk": {
+      "domain": "politics",
+      "schema_version": 1,
+      "weight": 10,
+      "cooldown_days": 3,
+      "entry_node": "start",
+      "conditions": {
+        "max_resentment": 0.4,
+        "required_integrations": ["mca_kingdoms"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "sample_social15.kingdom.start",
+          "responses": [
+            {
+              "id": "ask_roads",
+              "label": "sample_social15.kingdom.r.roads",
+              "attitude": "curious",
+              "end": true,
+              "deltas": { "respect": 0.03, "professional_confidence": 0.03 }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

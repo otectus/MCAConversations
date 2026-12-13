@@ -42,7 +42,8 @@ public final class ConversationPresenceTracker {
     public static void onClientTick(ClientTickEvent.Post event) {
         // Post replaces the old TickEvent.ClientTickEvent + phase == END guard.
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player == null || minecraft.getConnection() == null || minecraft.screen == null) {
+        if (minecraft.player == null || minecraft.getConnection() == null
+                || !ClientChoiceMessages.isOwnedDialogueScreen(minecraft.screen)) {
             ticksSincePing = PING_INTERVAL_TICKS;
             return;
         }

@@ -12,10 +12,12 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalDouble;
 import java.util.OptionalInt;
 import java.util.OptionalLong;
 import java.util.Set;
@@ -575,5 +577,83 @@ public final class McaCompat {
     /** Every registered building of a village, id to type; empty when the village cannot be read. */
     public static Optional<Map<Integer, String>> villageBuildings(ServerLevel level, int villageId) {
         return McaHandles.villageBuildings(level, villageId);
+    }
+
+    /** MCA's relationship state token lowercased ({@code single}, {@code promised}, {@code engaged}, {@code married}…). */
+    public static Optional<String> relationshipState(Entity villager) {
+        return McaHandles.relationshipState(villager);
+    }
+
+    public static boolean isEngaged(Entity villager) {
+        return McaHandles.isEngaged(villager);
+    }
+
+    public static boolean isEngagedWith(Entity villager, UUID targetUuid) {
+        return McaHandles.isEngagedWith(villager, targetUuid);
+    }
+
+    public static boolean isPromised(Entity villager) {
+        return McaHandles.isPromised(villager);
+    }
+
+    public static boolean isPromisedTo(Entity villager, UUID targetUuid) {
+        return McaHandles.isPromisedTo(villager, targetUuid);
+    }
+
+    public static boolean isRelative(ServerLevel level, UUID villagerUuid, UUID otherUuid) {
+        return McaHandles.isRelative(level, villagerUuid, otherUuid);
+    }
+
+    public static boolean isBloodRelative(ServerLevel level, UUID villagerUuid, UUID otherUuid) {
+        return McaHandles.isBloodRelative(level, villagerUuid, otherUuid);
+    }
+
+    public static boolean isGrandParent(ServerLevel level, UUID villagerUuid, UUID otherUuid) {
+        return McaHandles.isGrandParent(level, villagerUuid, otherUuid);
+    }
+
+    public static boolean isUncle(ServerLevel level, UUID villagerUuid, UUID otherUuid) {
+        return McaHandles.isUncle(level, villagerUuid, otherUuid);
+    }
+
+    public static Optional<String> familyTreeGender(ServerLevel level, UUID villagerUuid) {
+        return McaHandles.familyTreeGender(level, villagerUuid);
+    }
+
+    public static OptionalInt moodValue(Entity villager) {
+        return McaHandles.moodValue(villager);
+    }
+
+    public static Optional<String> moveState(Entity villager) {
+        return McaHandles.moveState(villager);
+    }
+
+    public static OptionalInt interactionFatigue(Entity villager, Player player) {
+        return McaHandles.interactionFatigue(villager, player);
+    }
+
+    public static OptionalLong lastSeenTick(Entity villager, Player player) {
+        return McaHandles.lastSeenTick(villager, player);
+    }
+
+    /** MCA 7.7+ player-specific nickname; empty on 7.6 or unset. */
+    public static Optional<String> nicknameFor(Entity villager, UUID playerUuid) {
+        return McaHandles.nicknameFor(villager, playerUuid);
+    }
+
+    public static Optional<BlockPos> villageCenter(ServerLevel level, int villageId) {
+        return McaHandles.villageCenter(level, villageId);
+    }
+
+    public static boolean villageHasBuilding(ServerLevel level, int villageId, String buildingType) {
+        return McaHandles.villageHasBuilding(level, villageId, buildingType);
+    }
+
+    public static OptionalInt villageMaxPopulation(ServerLevel level, int villageId) {
+        return McaHandles.villageMaxPopulation(level, villageId);
+    }
+
+    public static OptionalDouble villageTaxes(ServerLevel level, int villageId) {
+        return McaHandles.villageTaxes(level, villageId);
     }
 }

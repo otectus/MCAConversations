@@ -3,81 +3,91 @@
 All notable changes to this project will be documented in this file. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer.
 
-Compatibility: Minecraft 1.21.1 · NeoForge 21.1.234+ · Java 21 · requires MCA Reborn
-`[7.7.13,8)`. Architectury is not used. Optional: MCA: Quests `[0.8,)`, MCA: Reputation `[0.2,)`,
-MCA: Capitals 1.3+ (tested against 1.3.6), Serene Seasons, Townstead `[0.7.5,0.9)`, MCA: Kingdoms
-`[0.1,)` (formerly Ultima Kingdoms), MCA: Crime `[0.7,)`, MCA: Mob Compatibility (`0.3.4+`). As of
-1.6.3, this release is built against compile-only API jars vendored under `libs/api/` and
-hash-pinned by `gradle/sibling-apis.properties` — MCA: Quests 1.7.1, MCA: Reputation 0.6.0, and
-MCA: Crime 0.7.5; those jars are not packaged.
+## [2.0.0] - 2026-12-13
 
-Entries up to and including 1.2.1 describe the Minecraft 1.20.1 / Forge line, which remains a
-separate download and is not superseded by this one.
+**Living Social World & Relationship Overhaul** (`network_protocol = 7`, `API_VERSION = 1`). Major architectural expansion preserving 1.8.x saved data, dialogue datapacks, UI styles, and standalone play while adding rich individual identity, contextual emotions, multidimensional relationships, persistent provenance-backed memories, shared activities, correspondence, Protocol 7 UI/networking, cinematic framing, and reflection-only ecosystem bridges.
+
+### Added
+- **Public API & SPI (`api.v1`, `apiJar`, `verifyApiJar`)**: 13 immutable view models, bounded `SocialEventBus` (`512` cap, `1024` dedupe window, `32`/tick drain, depth/hop recursion protection), and 18 `SocialExtensionRegistry` SPI contracts for external companions and future mod integrations.
+- **Persistent Identity v2 & 15-Axis Personality**: Extended `VillagerIdentityRecord` (`SCHEMA_VERSION = 2`) with `IdentityFamily.HOBBY` (`identity_tokens/hobbies.json`), cultural/religious/location/institutional fields, non-destructive `SocialMigrationManager` v1->v2 upgrades, and `PersonalityVector` across 15 behavioral axes.
+- **Lazy Emotional Context (`EmotionEngine`)**: Half-life decaying 14-state emotional model integrated with MCA panic/grief states and mundane calm defaults.
+- **Multidimensional Relationships & Sparse NPC Graph**: 10-axis `RelationshipRecord`, 17 coexisting `RelationshipRole`s, anti-grind diminishing returns & variety tracking, cause-backed `ConflictService` & apology resolution, `AmbitionManager`, and degree-capped `SocialNetworkSavedData` (`<= 24` edges/NPC) with off-screen-safe `NpcSocialPulse`.
+- **Provenance-Strict Personal Memory (`SocialMemoryService`)**: Three tiers (`SHORT_TERM`, `RECURRING`, `LONG_TERM`), automatic consolidation, memorial retention on NPC death, and rejection of fabricated claims.
+- **Multi-Turn `SocialDialogueCatalog` & Non-Intrusive Initiative**: DAG-validated branching dialogues across all 26 §32 themes (`01`..`06` JSON packs, `en_us`/`pt_br`/`pt_pt` parity), `ConversationTurnContext`, `GroupConversationManager`, and calm-moment `SocialInitiativeEngine`.
+- **Invitations, Correspondence, Activities & Restrained Social Journal**: Non-punitive `InvitationManager` (14 kinds), unloaded-NPC `CorrespondenceManager` (daily cap `2`, carrier SPI handoff), settlement-contained `InformationLedger` (`EpistemicLevel`), `SocialActivityOrchestrator` (`8` built-in activities + `chess` & `dice` games), `SocialJournalService`, Protocol 7 packets `15..20`, `SocialJournalScreen`, and `J` keybind (`RegisterKeyMappingsEvent`).
+- **Zero-Static-Link Ecosystem Bridges (`compat/ecosystem`)**: Reflective facades for Quests, Kingdoms, Reputation, Crime, Townstead, Runic Skills/Classes/Races/Gods/Lore, all 6 Immersive Crafting mods (`com.otectus.immersivewool.api.*` supported), Effective Instruments, and honest `CONTRACT_ONLY` future contracts verified via `NoOptionalEcosystemStaticLinkTest`.
+- **Cinematic Presentation, Schemas, Configs & Commands**: `DialogueMenuStyle.CINEMATIC` default with collision-safe `ConversationCameraController` & `CameraCinematicMixin`, hardened `ConversationPresenceTracker`, 6 draft-2020-12 JSON schemas, datapack samples `12`..`15`, `[camera]`/`[accessibility]`/`[journal]`/`[social20]` config sections, and `/conversations journal` + `/conversations social20`.
+
+### Fixed
+- **Baseline 1.8.x Audit Fixes**: Fixed `WorldClock` consistency, `firstLoadGracefulFallback` accessor in `McaConversationsConfig`, `CommitmentResolver.EVENT_OBSERVED` resolution, bystander privacy filtering on `GroupDirector`, `TownsteadChatPolicy` ambient attention hold release, and GUI presence lease gating on non-dialogue screens.
+
+Compatibility: Minecraft 1.21.1 · NeoForge `[21.1.234,21.2)` (built on `21.1.268`, Java 21) · requires MCA Reborn `[7.7.13,8)`.
+Built against MCA `7.8.2+1.21.1`; verified on `7.7.13`, `7.7.33`, `7.7.36-beta.3`, `7.8.0-beta.1`, `7.8.1`, and `7.8.2+1.21.1`.
+Architectury is no longer declared (MCA 7.7+ dropped it). Since 1.6.3, optional integrations compile against those
+add-ons' compile-only API jars, vendored under `libs/api/` and hash-pinned by
+`gradle/sibling-apis.properties` — MCA: Quests `1.9.3`, MCA: Reputation `0.6.6`, and MCA: Crime `0.9.7`.
+Optional: MCA: Quests (`[1.9.3,)` / `[0.8,)`), MCA: Reputation (`0.6.6+`), MCA: Capitals (`1.3+`, verified against `1.3.5`),
+Serene Seasons, Townstead `[0.7.6,0.9)` (verified against `0.7.6+1.21.1` & `0.8.1+1.21.1`), MCA: Kingdoms `[0.1,)`,
+MCA: Crime `[0.7,)` (`0.9.7+`), MCA: Mob Compatibility (`0.3.4+`).
 
 ## [1.8.7] - 2026-12-07
 
-Full parity with Forge 1.20.1 `1.8.7`: Brazilian Portuguese (`pt_br`) native dialogue fix, European Portuguese (`pt_pt`) base localization, full Portuguese Chat Mode support, and translation lint hardening.
+Brazilian Portuguese (`pt_br`) native dialogue fix, European Portuguese (`pt_pt`) base localization, full Portuguese Chat Mode support, and translation quality/lint hardening across Forge 1.20.1 and NeoForge 1.21.1.
 
 ### Fixed
-- **Scoped personality-overlay widening to covered keys (`MCAClientMixin` + `DialogueTypeOverlayScopeMixin` / `DialogueTypeGatedOverlayScopeMixin`).** Selecting **Português (Brasil)** (`pt_br`) previously widened `useExpandedPersonalityTranslations()` globally for all MCA dialogue lookups, causing native MCA lines (`dialogue.greet*`, `dialogue.main*`, `dialogue.chat.success/*`, etc.) to look up unshipped `<personality>.dialogue.*` keys and fall back to English across MCA `7.7.13`–`7.8.0-beta.1`. `OverlayLocales` now tracks the active `applyFallback` key stack so expanded personality lookups apply only to keys shipped by `MCAConversations` (`dialogue.conversations*`, `dialogue.chatmode.*`, `dialogue.chat`, `dialogue.chat/*`), preserving native MCA `pt_br` lines.
-- **Removed Portuguese text leaked into `en_us` and refined `pt_br` phrasing.** Replaced the 3 Portuguese strings found in `en_us` (`interests`, `morevillagers_enderian`, `dialogue.conversations.us.hurt.apologize/2`), fixed `mcaconversations.availability.*` plural/gender phrasing, unified mixed `você`/`teu` pronouns in `standing.incident.deny/3`, clarified `"minha própria cria"` and `ask_frightened` wording, and removed masculine-only first-person speaker adjectives in base dialogue and voice families.
+- **Scoped personality-overlay widening to covered keys (`MCAClientMixin` + `DialogueTypeOverlayScopeMixin` / `DialogueTypeGatedOverlayScopeMixin`).** Selecting **Português (Brasil)** (`pt_br`) previously triggered `useExpandedPersonalityTranslations()` globally for every MCA dialogue lookup, causing native MCA lines (`dialogue.greet*`, `dialogue.main*`, `dialogue.chat.success/*`, etc.) to search unshipped `<personality>.dialogue.*` keys and silently fall back to English. MCA: Conversations now tracks the active `applyFallback` key stack via `OverlayLocales` and enables expanded personality lookups only for keys shipped in its 21 `mca_dialogue_<personality>` overlays (`dialogue.conversations*`, `dialogue.chatmode.*`, `dialogue.chat`, `dialogue.chat/*`), leaving every native MCA line in `pt_br` across MCA `7.6.x`–`7.8.0+`.
+- **Removed Portuguese text leaked into `en_us` and refined `pt_br` phrasing.** Replaced the 3 Portuguese strings found in `en_us` (`interests` topic, `morevillagers_enderian` profession line, and `dialogue.conversations.us.hurt.apologize/2`), fixed `mcaconversations.availability.*` plural/gender phrasing, unified mixed `você`/`teu` pronouns in `standing.incident.deny/3`, clarified `"minha própria cria"` and `ask_frightened` wording, and removed masculine-only first-person speaker adjectives in base dialogue and voice families.
 
 ### Added
-- **Complete European Portuguese (`pt_pt`) base localization.** Shipped full `pt_pt` translations across `assets/mcaconversations/lang/pt_pt.json` (773 keys), `assets/mca_dialogue/lang/pt_pt.json` (15,099 keys), `assets/mcaconversations/townstead_emotions/pt_pt.json`, and `data/mcaconversations/lang/pt_pt.json` (kept synchronized by `ContentCompiler`), while keeping `pt_pt` on base dialogue (`OverlayLocales.BASE_SHIPPED_LOCALES`) rather than unshipped `pt_pt` personality overlays. Updated `verifyJarContents` lang-file threshold from `46` to `48`.
+- **Complete European Portuguese (`pt_pt`) base localization.** Shipped full `pt_pt` translations across `assets/mcaconversations/lang/pt_pt.json` (773 keys), `assets/mca_dialogue/lang/pt_pt.json` (15,099 keys), `assets/mcaconversations/townstead_emotions/pt_pt.json`, and `data/mcaconversations/lang/pt_pt.json` (kept synchronized by `ContentCompiler`), while keeping `pt_pt` on base dialogue (`OverlayLocales.BASE_SHIPPED_LOCALES`) rather than unshipped `pt_pt` personality overlays.
 - **Full Portuguese (`pt_br` & `pt_pt`) Chat Mode & dynamic hub recognition.** Added Unicode NFKD diacritic folding in `Addressing` and `HubLabels`, Portuguese hub/attention offer phrases, Portuguese greetings/farewells/currency synonyms in `chat_intents/_system.json`, Portuguese starter and context-reply phrases across all 18 topic/context `chat_intents/*.json` packs, and localized Portuguese followup bridge phrases in `ProfessionPackCompiler`.
 - **Translation parity & regression tests.** Extended `LocaleParityTest` (base `pt_pt` key/placeholder/variant parity plus `noPortugueseLeaksInEnglishLangFiles()`), `OverlayLocalesTest`, `TownsteadContentContractTest`, `DynamicHubTest`, `BundledExpressionContentTest`, `HubEntryModeTest`, `ClientChoiceCloseMessageTest`, and `IntentMatcherTest` (`portugueseUtterancesAndRepliesMatchCleanly()`).
 
 ## [1.8.6] - 2026-12-05
 
-Full parity with Forge 1.20.1 `1.8.6` (including the 1.8.4 MCA: Kingdoms `realm_court` addition), stability fixes, and modpack/ecosystem compatibility.
+Stability, modpack/ecosystem compatibility, Chat Mode & presentation polish, and full cross-loader parity with NeoForge 1.21.1.
 
 ### Added
-- **MCA: Kingdoms realms in conversation (`realm_court`, ported from Forge 1.8.4).** Added `realm_court`
-  (petitions, audiences, favours, and realm work via `RealmConversationApi`), `conversations_realm`,
-  `realm_contact`, the `kingdoms_commitment` resolver (`History.promiseRealm`), and `realm.*` context
-  fields (`contact`, `name`, `role`, `resident`, `can_petition`, `can_audience`, `can_favour`,
-  `can_work`) with reflective caching and Overworld `getDayTime()`.
 - **Coin-economy pack compatibility (`CommitmentObserver` + prose/intents).** Commitments targeting
-  `minecraft:emerald` now accept `#runecraft:coins`, `#numismaticoverhaul:coins`, `#forge:coins`,
-  `#c:coins`, and Numismatic Overhaul `bronze_coin` / `silver_coin` / `gold_coin` items. Replaced
-  hardcoded emerald prose in shipped dialogue/voices (`en_us` / `pt_br`) with coin-neutral wording and
-  added `"coin"` intent synonyms.
+  `minecraft:emerald` now also accept `#runecraft:coins`, `#numismaticoverhaul:coins`, `#forge:coins`,
+  `#c:coins`, and Numismatic Overhaul `bronze_coin` / `silver_coin` / `gold_coin` items. Removed
+  hardcoded emerald references from shipped dialogue/voices (`en_us` / `pt_br`) and added `"coin"`
+  intent synonyms (`coins`, `emerald`, `emeralds`, `currency`).
 - **Complete starter Chat Mode & topic localization coverage.** Added 9 missing global starter chat
-  intents, promoted `capitals.{crown,court,house,realm}` to global runtime-gated starters so every
-  `chat_required` catalog topic is reachable directly from Chat Mode, and added all 50
-  `mcaconversations.topic.*` titles plus 25 `dialogue.chatmode.topic.*` labels (`en_us` / `pt_br`).
-- **Optional `mcacrime` `AFTER` ordering** declared in `neoforge.mods.toml` (`[0.7,)`).
+  intents (`chitchat.routine`, `events.shared_history`, `personal.interests/origin/player/values`,
+  `village.place/guild_contact/realm_court`), promoted `capitals.{crown,court,house,realm}` to global
+  runtime-gated starters so every `chat_required` catalog topic is reachable directly from Chat Mode,
+  and added all 50 `mcaconversations.topic.*` titles plus 25 `dialogue.chatmode.topic.*` labels in
+  both `en_us` and `pt_br`.
+- **Optional `mcacrime` `AFTER` ordering** declared in `mods.toml` (`[0.7,)`).
 
 ### Fixed
-- **NeoForge networking safety (`ConversationsNetwork`).** Wrapped `handleReturn` in
-  `context.enqueueWork(...)` with defensive exception catching matching `handleSelect`, and guarded
-  `sendOffer` against null or disconnected players.
-- **Jar verification check (`build.gradle` `verifyJarContents`).** Scoped the lang file check to
-  `/lang/*.json` and ensured `dev/otectus/mcacrime/` is checked as unshaded alongside the other sibling
-  APIs.
 - **Multi-dimension village isolation (`GossipSavedData`, `GossipDetectors`, `CourtNewsPoller`, `VillageCulture*`).**
   Scoped gossip residency tracking, court news events, and village culture generation/storage by
   `(dimension, villageId)` while preserving deterministic Overworld seeds and migrating pre-1.8.6 NBT.
 - **`MCACorpses` / Staff-of-Life revival compatibility (`GossipSavedData`, `GossipDetectors`, `ConversationsEvents`).**
   Deferred permanent villager disposition/progress/living-history pruning for 14 in-game days on death
-  and cancelled pending prunes + stale death gossip automatically on revival.
+  and cancelled pending prunes + stale death gossip automatically if the villager returns alive on join or scan.
 - **`LocalizedChat` & proximity-chat compatibility (`ConversationsEvents`, `ChatModeDispatcher`).**
   Unified player chat observation into a single `HIGH`-priority handler and preferred raw un-decorated
   message text so chat formatters/cancelling proximity mods cannot starve Chat Mode.
 - **Complete `MobCompatPersons` hostile-person exclusion.** Extended `mcamobcompat_hostile` filtering
   to gossip/residency/death detection, conversation-state application, nearby context names, hurt
-  annoyance, interaction boundaries, and commands.
-- **Silent sub-menus, `Back.` ordering, `attentionBubbles = false` contract, & client/animation polish.**
-  Added `priority: 1000` on `back`, fixed silent sub-menu option delivery/context handling, suppressed
-  background attention packets while `attentionBubbles = false` with on-demand GUI/chat evaluation,
-  fixed `TownsteadPoseRoute` rig reset, `VillagerExpressionController` elapsed ticks,
-  `McaPoseAdapter` `DeltaTracker` partial-tick fallback, `(new)` badge gating, Townstead screen/bubble
-  lift, and `PresentationSettings.recommendedChanges()`.
-- **Runtime hardening.** Fixed `TownsteadCompat` init latching, retained `GroupConversationSession`
-  across multi-beat topics, tightened `MixinTargetPlugin` ASM checks, bounded `DynamicHub` &
-  `InitiativeGate` caches with server-stop resets, validated `/conversations attention snooze`
-  categories, added `FeatureId.{EXPRESSIONS,ATTENTION}`, supported overlays in Townstead emotion
-  sidecar lint, and removed dead lang keys.
+  annoyance, interaction boundaries, and debug/inspection commands.
+- **Silent sub-menus & `Back.` ordering in GUI & Chat Mode.** Added `priority: 1000` on `back` across all
+  menu/category pages and handled silent non-scoped sub-menus transparently in Chat Mode option delivery.
+- **`attentionBubbles = false` contract & overlay/client animation polish.** Suppressed client-bound
+  attention packets when `attentionBubbles` is off while resolving offers on demand for GUI/chat entry;
+  fixed Townstead pose rig reset, expression partial-tick fallback, pending elapsed ticks, `(new)`
+  glyph wrapper on non-fresh signals, Townstead screen detection/bubble lift, and `PresentationSettings`
+  `recommendedChanges()`.
+- **Runtime hardening.** Fixed `TownsteadCompat` init latching when disabled in config, cached
+  `RealmBridge` reflective handles and read Overworld `getDayTime()`, retained `GroupConversationSession`
+  across multi-beat topics, tightened `MixinTargetPlugin` ASM method checks (`ACC_STATIC` & void return),
+  bounded `DynamicHub` & `InitiativeGate` caches with server-stop resets, validated
+  `/conversations attention snooze` categories, guarded disconnected offer sends, added
+  `FeatureId.{EXPRESSIONS,ATTENTION}`, supported personality overlays in Townstead emotion sidecar lint,
+  and removed dead lang keys.
 
 ## [1.8.5]
 
@@ -85,7 +95,7 @@ Full dialogue overhaul, consistent proximity-chat name styling, and MCA: Mob Com
 
 ### Changed
 - **Full dialogue overhaul (`en_us` and `pt_br`).** Rewrote the entire conversation corpus from the ground up — all 37
-  profession packs, all 43 topic packs, the hand-authored base dialogue, dialogue-facing mod strings, all 6 voice
+  profession packs, all 44 topic packs, the hand-authored base dialogue, dialogue-facing mod strings, all 6 voice
   families, all 21 personality overlays, and the Townstead emotion sidecar — to replace repetitive phrasing and
   formulaic cadence with natural, grounded, personality-distinct speech across moods, ages, and relationship tiers.
   Preserves all translation keys, format specifiers, chat-intent matching, and content lint contracts.
@@ -114,25 +124,34 @@ Full dialogue overhaul, consistent proximity-chat name styling, and MCA: Mob Com
 
 ## [1.8.4]
 
-MCA 7.8.0-beta.1 support.
+MCA: Kingdoms realms in conversation.
+
+### Added
+- **The realm court** (`realm_court`, under *village*): a realm's people carry a player's petition (relief, lower
+  taxes), a request for an audience, a favour the realm owes, or an offer of realm work to their court. MCA: Kingdoms
+  decides each one from its records through its political conversation contract (`RealmConversationApi` 1). Authored
+  in `src/content/topics/realm_court.json`, in English and Portuguese.
+- Condition and action **`conversations_realm`**. The condition checks the offered action, court contact, the
+  speaker's role or a favour. The action runs one realm action, keyed per player, villager, action and day.
+- Catalog flag **`realm_contact`**: the topic is offered only to a viewer a realm's people will hear.
+- Commitment resolver **`kingdoms_commitment`**: a court's promise to decide a petition and a player's promise to do a
+  realm job are judged kept or broken from Kingdoms' answer when the two meet again. A withdrawn one becomes
+  unobservable. History records them with `History.promiseRealm`.
+- Context source `realm` with the keys `realm.contact`, `realm.name`, `realm.role`, `realm.resident`,
+  `realm.can_petition`, `realm.can_audience`, `realm.can_favour` and `realm.can_work`.
+- The content compiler accepts `realm_contact` on a topic and `realm_action` on a reply.
 
 ### Fixed
-- **No startup crash on MCA 7.8.0-beta.1.** That build changed `InteractTask.followPlayer(VillagerEntityMCA)` to
-  `followPlayer(VillagerEntityMCA, long)`, and the hold that keeps a villager still while you talk
-  (`InteractTaskMovementMixin`, `mcaconversations$holdStillWhileTalking`) no longer matched its target. Mixin rejects
-  such a handler whatever `require` says, so the world crashed as MCA initialised its villagers. The hold now has one
-  mixin per shape (`InteractTaskMovementMixin`, `InteractTaskMovementTimedMixin`), and the mixin config plugin reads
-  the installed `InteractTask` and applies only the one that fits, or neither for a shape it does not know (the
-  villager then follows, as without this mod). `MixinTargetProbeTest` now fails the build when a probed MCA has a
-  shape neither mixin handles.
-- **Grief is read on MCA 7.8.0-beta.1.** `VillagerBrain.shouldGrieve()` is gone in that build (mourning moved to
-  MCA's `Mourning`). A villager counts as grieving while MCA's `mca:grieve` brain activity runs; `shouldGrieve()` is
-  still asked where it exists.
-- **Speech repair on MCA 7.8.0-beta.1.** `DialogueType.applyFallback` gained a gate; the repair now passes MCA's own
-  `MCAClient.useExpandedPersonalityTranslations`, so it resolves the same key MCA's language hook does.
+- **No startup crash on MCA builds that reshape `InteractTask.followPlayer`.** MCA 7.8.0-beta.1 (NeoForge 1.21.1)
+  added a `long` to it, and the hold that keeps a villager still while you talk (`InteractTaskMovementMixin`) no longer
+  matched its target: Mixin rejects such a handler whatever `require` says, which crashed the world as villagers loaded.
+  The hold now has one mixin per shape (`InteractTaskMovementMixin`, `InteractTaskMovementTimedMixin`), and the mixin
+  config plugin reads the installed `InteractTask` and applies only the one that fits, or neither for a shape it does
+  not know (the villager then follows, as without this mod). Forge MCA 7.7.2 still has the old shape, so nothing
+  changes there; `MixinTargetProbeTest` now fails the build when a probed MCA has a shape neither mixin handles.
 
 ### Compatibility
-- Probed against MCA 7.7.33, 7.7.36-beta.3 and 7.8.0-beta.1 (latest, 2026-12-01).
+- Probed against MCA 7.7.1-beta.6 and 7.7.2 (latest, 2026-12-01) in addition to the existing fleet.
 
 ## [1.8.3]
 
@@ -275,35 +294,22 @@ held by a Townstead reaction lock does not gesture. Alternate rigs get bubbles a
 gestures.
 
 ### Not shipped
-Torso and leg tracks are masked, as on Forge: MCA's 1.20.1 chest part is drawn outside the torso
-transform (MCA's 1.21.1 model was not examined separately), so imported clips that move the torso play
-their head and arms only. Quest, reputation, crime and kingdom
+Torso and leg tracks are masked: MCA's 1.20.1 chest part is drawn outside the torso transform, so
+imported clips that move the torso play their head and arms only. Quest, reputation, crime and kingdom
 signals have no provider yet.
 
 ### Not verified
-Mirrored from the Forge 1.20.1 line; the shared code is byte-identical and every difference is pinned in
-`tools/parity/parity-1.8.3-adaptations.json`. The new code needed only loader adaptations: the six
-protocol-6 messages as `CustomPacketPayload`s on the versioned `PayloadRegistrar` (same fields, order and
-bounds as the Forge codec), NeoForge's client events (`ClientTickEvent.Post`, the stage event's
-`DeltaTracker`), the 1.21 vertex API and billboard scale in the bubble renderer, `ResourceLocation
-.fromNamespaceAndPath`, the 1.21.1 `SavedData` factory for the attention ledger, `ModConfigSpec` for the new
-switches, and the NeoForge `ModList`, `FMLPaths` and `ServerLifecycleHooks` packages. The embedded anim-core
-is relocated by the same pinned task, written to a class directory that is part of this mod's own module;
-it keeps its Java 8 bytecode, which `verifyJarContents` exempts by package and checks for relocation, the
-MIT notice and the clip manifest.
+Unit tests, the content drift gates, the Townstead jar probes and dedicated-server startups with
+Townstead 0.8.0, 0.7.6 and none are evidence of wiring only. No gesture has been seen and no bubble drawn in a client: the clips were
+authored by keyframe and checked by the embedded parser, not watched. No spoken-line bubble has been
+drawn either, and no villager has answered an emote: the Emotecraft observer bound to Emotecraft's real
+server event on a packaged Forge server with Emotecraft 2.2.7 and on a NeoForge dev server with 2.4.12,
+and reports itself unavailable without it, but no player has played an emote to it, so the path from a
+real emote to an answering villager is unexercised.
+`docs/ROADMAP.md` §2 lists the in-game acceptance matrix still owed, starting with a one-gesture spike on
+a real MCA villager.
 
-What ran on this port: the unit suite (2,028 tests, 0 failures, 14 skipped real-jar probes), both content
-drift gates, `verifyJarContents`, and `townsteadProbeTest` against `townstead-0.7.6+1.21.1.jar`
-(Townstead's animation-bridge insertion point present; the legacy binding complete, API v1 skipped as
-intended). A ModDevGradle dev server (`runServer`, MCA `7.7.36-beta.3+1.21.1`) started, reported the
-expression catalog (27 profiles, 28 rules) and stopped cleanly with Emotecraft 2.4.12 installed — the
-player-emote observer bound to Emotecraft's real server event — and without it ("Emotecraft is not
-installed"). No client has been started on this build: no gesture has been seen, no bubble drawn, no
-spoken line shown and no emote answered on 1.21.1, and Townstead 0.8.0 has no 1.21.1 build, so its rows
-wait for one. `docs/ROADMAP.md` in the Forge repository lists the in-game matrix, which is owed on both
-loaders.
-
-## [1.8.2]
+## [1.8.2] - unreleased
 
 Townstead 0.8.0. Townstead now publishes a versioned public API, and Conversations reads it — and only
 it — whenever it is there, while a 0.7.x Townstead keeps the integration 1.8.0 shipped. With 0.8.0 a
@@ -400,8 +406,8 @@ still accept each other.
 - **Villages of the same number in different dimensions no longer share news.** Gossip is now kept per
   dimension as well as per village id, and Townstead village observations too. News saved before 1.8.2
   names no dimension and still matches its village id anywhere; old village observations re-seed
-  silently. Generated village-culture tokens are still keyed by village id alone (the Forge repository's
-  `docs/ROADMAP.md` §3.2a).
+  silently. Generated village-culture tokens are still keyed by village id alone (`docs/ROADMAP.md`
+  §3.2a).
 - **Townstead's Personas keep their stories.** A villager Townstead recognises as an authored Persona
   is left on its own screen: Conversations hides its hub entry and topics for that villager, refuses typed
   chat, greetings and ambient replies with it, and refuses any selection for it on the server, however
@@ -420,17 +426,16 @@ outfit summary; a tag-carrying reaction-cause factory (the one constructor used 
 Chronicle publication with a caller dedupe key and an account view; and a donor field on refuelling.
 
 ### Not verified
-Mirrored from the Forge 1.20.1 line. The new code needed only loader adaptations: `ModConfigSpec` for the
-six new switches, the NeoForge `ModList` package in the API v1 bridge, the 1.21.1 `SavedData` factory in
-the Chronicle ledger, `BuiltInRegistries` for item names, NeoForge's entity-leave event, and, for the
-real-jar probes, an MCA-hiding parent class loader and the `mca-neoforge` coordinate.
-Townstead 0.8.0 is published for Forge 1.20.1 only, so on this port the API v1 path is compiled and
-unit-tested but has no jar to be probed or played against; the legacy path binds the published
-`townstead-0.7.6+1.21.1.jar` (all 14 capabilities). No NeoForge server has been started on this build and
-nothing has been played in a client; the Forge repository's `docs/ROADMAP.md` §2 lists the runtime matrix
-still owed.
+Binding probes, unit tests, the content drift gates and three dedicated-server startups are evidence of
+wiring only. A packaged Forge server started, answered `/conversations compat townstead status` and
+stopped cleanly with Townstead 0.8.0 (API v1 revision 2, all 26 capabilities, the Switchboard read,
+events subscribed, Personas recognised, this mod's two Chronicle templates loaded beside Townstead's),
+with Townstead 0.7.6 (the legacy facade, all 14 capabilities) and with no Townstead. No conversation has
+been played, in a packaged client or on that server; `docs/ROADMAP.md` §2 lists the runtime matrix still
+owed. Townstead 0.8.0 is published for Forge 1.20.1 only, so the NeoForge port's API v1 path has no jar
+to be probed against.
 
-## [1.8.1]
+## [1.8.1] - unreleased
 
 ## [1.8.0] - October 17th, 2026
 
@@ -444,15 +449,13 @@ something they talk about, act on and gossip about.
 **Network protocol 5.** 1.8.0 and 1.7.x refuse each other, so update the server and every client
 together, on either loader.
 
-### Fixed — player feedback (2026-10-17, mirrored from Forge)
+### Fixed — player feedback (2026-10-17)
 
 Four player reports: the dialogue card and the chat log disagreed, villager speech kept replaying the
 opening greeting, the player's own child talked like a parent, and a server lagged around villagers.
-The diagnosis and the design are in the Forge repository's
-`docs/MCAConversations-Feedback-Remediation-Implementation-Plan.md`.
-Everything here is the Forge 1.20.1 change, made on this loader too; the one adaptation is noted in
-its entry. None of it has been played in a real client yet; see *Not verified* at the end of this
-section.
+The diagnosis and the design are in `docs/MCAConversations-Feedback-Remediation-Implementation-Plan.md`.
+Every change is mirrored to the NeoForge 1.21.1 port. None of it has been played in a real client
+yet; see *Not verified* at the end of this section.
 
 - **The dialogue card waits for the line it answers.** Nothing tied a set of answers to the villager
   line it answered: the card trusted that the last line to arrive was the right one, and MCA sends a
@@ -468,9 +471,11 @@ section.
   text-to-speech read the greeting's text. Now, before chat and speech read one of this mod's lines,
   MCA's speech is pointed at that line's own key. A line without a recording in a voice pack is silent,
   as it always was; online text-to-speech speaks the line on screen. Lines that are not this mod's are
-  left as MCA handles them, and any failure leaves MCA's behaviour unchanged. On this loader MCA's
-  `VillagerMessage` already carries its components, so the repair hooks MCA's client message handler
-  (`mixin/client/VillagerMessageSpeechMixin`) rather than the message itself.
+  left as MCA handles them, and any failure leaves MCA's behaviour unchanged.
+- **MCA's own villager chatter reads the same in chat and in speech.** Since 1.2.0 the dialogue screen,
+  the chat log and speech share one choice of a pooled line on the client's own path. A message MCA
+  sends from the server still parsed the line twice, so chat and speech could pick different
+  sentences. It is parsed once now, as MCA itself would parse it.
 - **Typed conversations can be spoken (client option, off by default).** With `[speech]
   chatModeSpeech = true` in `mcaconversations-client.toml`, a villager's chat-mode line is handed to
   MCA's speech once, as its interaction screen does. Option lists and heart feedback are never spoken.
@@ -516,22 +521,14 @@ section.
   `conversations.topic.checkin_child.rebuffed.followup` is now
   `conversations.topic.their_children.rebuffed.followup`. The parent-voice answers of
   `checkin_child.respond` and `.followup` moved to `conversations.topic.their_children.respond` and
-  `.followup`. `DATAPACK.md` (*The family topics' pages*) lists every page, line and intent that moved.
+  `.followup`. `DATAPACK.md` (*Migration notes*) lists every page, line and intent that moved.
 
-**Not verified.** Unit tests, binding probes against MCA 7.7.33 and 7.7.36-beta.3 and a dedicated-server
-start are evidence of wiring, not of what a player sees or hears. None of the following has been run: the
+**Not verified.** Unit tests, binding probes against the six MCA builds and a dedicated-server start
+are evidence of wiring, not of what a player sees or hears. None of the following has been run: the
 card and chat agreement in each presentation, speech with the MCA Voices pack or online
 text-to-speech, the family topics with real relatives, the lifecycle regressions, two clients on a
-dedicated server, and a profile of the maintenance change. The Forge repository's `docs/ROADMAP.md`
-§2 lists each with its procedure.
-
-### Fixed — MCA: Kingdoms rename (2026-10-01, mirrored from Forge)
-
-- `KingdomBridge` and `CivicBridge` resolve MCA: Kingdoms (formerly Ultima Kingdoms) through
-  `compat/KingdomsIdentity`, the current generation first and, for one release, the old one; the guild-contact
-  scenes name `mcakingdoms`, and either id counts as present under the other. The generated content was rebuilt
-  and the stale `scene_generated_ultima_kingdoms.json` files removed. Inert on this branch until Kingdoms ships
-  for NeoForge, but in step with the Forge line.
+dedicated server, and a profile of the maintenance change. `docs/ROADMAP.md` §2 lists each with its
+procedure.
 
 ### Added — family integration pass (2026-09-27)
 
@@ -550,26 +547,37 @@ dedicated server, and a profile of the maintenance change. The Forge repository'
 - **Townstead `[0.7.5,0.9)`**, matching MCA: Quests. Forge enforces an optional range when the mod is
   present, so `[0.7.5,0.8)` would have refused to launch with Townstead 0.8 (the release that adds
   `api.v1`) even though the binding stubs every member it cannot resolve.
-- The vendored sibling API jars are current: the 1.21.1 ports of MCA: Quests 1.7.1, MCA: Reputation 0.6.0 and MCA: Crime
+- The vendored sibling API jars are current: MCA: Quests 1.7.1, MCA: Reputation 0.6.1, MCA: Crime
   0.7.5, each hash-pinned in `gradle/sibling-apis.properties`.
 
-### Fixed — family audit remediation (2026-09-28, mirrored from Forge)
+### Fixed — family audit remediation (2026-09-28)
 
 - **MCA: Quests showed this mod's objective and reward as raw translation keys.** The `talk_about`
-  objective and `unlock_topic` reward named keys whose text lived in MCA: Quests' lang file under the
-  pre-0.4.0 `mcarealtalk` names, so the offer screen, journal and quest card printed the keys. The text
-  now lives here, as `mcaconversations.quests.objective.talk_about` and
-  `mcaconversations.quests.reward.unlock_topic` in `en_us` and `pt_br`, guarded by
-  `QuestsCompatLangKeysTest`.
-- **Radius-local chat pins its content where the work runs.** With `chatModeLocalChat` on, the content
-  bundle was pinned on the network thread and the server-thread pipeline ran with none, so a `/reload`
-  between two of its steps could answer one message from two catalogs. Both chat entry points now hand
-  their work to one server-thread hop that pins inside it (`ChatModeDispatcherHopTest`).
+  objective and `unlock_topic` reward named `mcaquests.objective.mcaconversations.talk_about` and
+  `mcaquests.reward.mcaconversations.unlock_topic`, whose text lived in MCA: Quests' lang file under the
+  pre-0.4.0 `mcarealtalk` names, so no text existed for them and the offer screen, journal and quest
+  card printed the keys. The text now lives here, as `mcaconversations.quests.objective.talk_about` and
+  `mcaconversations.quests.reward.unlock_topic` in `en_us` and `pt_br`, and `QuestsCompatLangKeysTest`
+  fails the build if a key under `compat/quests` is missing from either locale or names another mod's
+  namespace.
+- **Radius-local chat pins its content where the work runs.** With `chatModeLocalChat` on, the
+  message's content bundle was pinned on the network thread around the submission, and the pipeline
+  that ran on the server thread had none, so a `/reload` landing between two of its steps could answer
+  one message from two catalogs. Both chat entry points now hand their work to one server-thread hop
+  that pins inside it (`ChatModeDispatcherHopTest`).
+- **The MCA probe fleet is the family's six builds.** `mca_probe_versions` adds 7.6.26, 7.7.1-beta.1
+  and 7.7.1-beta.2, matching MCA: Quests and MCA: Reputation; the binding, dialogue-reload,
+  gift-acceptance, constraint-vocabulary and mixin-target probes pass on all six.
+- `MODMAP.md` no longer lists the `[townstead]` config keys as unread: all eighteen are read through
+  `compat/Townstead`.
 
-### Fixed — audit (2026-09-30, mirrored from Forge)
+### Fixed — audit (2026-09-30)
 
-The Forge line's 2026-09-30 audit (`AUDIT.md` in the Forge repository), carried over file for file;
-release parity re-verified from both copies.
+The first time this branch ran on real dedicated servers (MCA 7.6.20, 7.6.26 and 7.7.1-beta.2, alone and
+beside Townstead, MCA: Quests, MCA: Reputation, MCA: Crime and Serene Seasons). Findings and evidence are
+in `AUDIT.md`. Every fix is mirrored to the NeoForge 1.21.1 port, and release parity is verified again
+from both copies: 2,028 identical files and 191 reviewed adaptations, which now include the MCA: Crime
+integration and the family-pass changes of 2026-09-27 and -28 that had never been pinned.
 
 - **A villager kept standing still for a player who had walked away.** A hold from a chat exchange, a
   greeting or an initiative was renewed while its player was merely connected, so the villager stayed
@@ -577,27 +585,46 @@ release parity re-verified from both copies.
   configured — after they had walked off, teleported or changed dimension. Those holds now drop the
   moment the player is out of chat reach (`chatModeAddressedRadius`, another level, dead), by the same
   rule that already refused their replies and dropped their queued lines.
+- **`/conversations social audit` listed this mod's own 404 scenes as another pack's.** On Forge a mod's
+  resources report the jar's file name as their pack, not `mod:mcaconversations`, so nothing bundled was
+  ever recognised outside the unit tests, every reload recorded a `social_contract_absent` note against
+  this mod, and a third-party pack's undeclared scene was lost in the list. The bundled pack is now
+  recognised by its file name as well.
 - **An MCA: Quests `talk_about` objective counted clicks, not conversations.** The signal fired on every
   topic cooldown written, and a topic's "again" branch rewrites a cooldown that is still running, so
   clicking one topic three times finished "three heart-to-hearts". Only a cooldown written while none
   was running counts now.
 - **A load that leaves the mod with no dialogue says so.** One malformed entry in any pack refuses the
   whole content load, and at server start there is nothing earlier to keep, so every topic this mod
-  adds disappears until the pack is fixed and `/reload` is run. An ERROR now states that consequence and
-  names the pack; the policy itself is unchanged and is an open decision.
-- **Mixin targets that cannot be present are skipped before Mixin looks them up.** A mixin config plugin
-  (`compat/MixinTargetPlugin`) answers "no" for a target the owning mod's jar does not contain — on
-  this loader, Townstead's three dialogue-UI hooks on a client without Townstead — so that lookup no
-  longer logs a `WARN Error loading class` that reads like a broken hook. Anything it cannot decide is
-  applied exactly as before.
+  adds disappears until the pack is fixed and `/reload` is run. The per-problem errors were there, but
+  the only summary was an INFO line that read like a routine refusal; an ERROR now states the
+  consequence and names the pack. The policy itself is unchanged and is an open decision in `AUDIT.md`.
+- **The 27 `WARN Error loading class` lines on every start are gone.** Each MCA mixin names both
+  of MCA's package roots, and `@Pseudo` stops the absent one being an error but not being looked up. A
+  mixin config plugin (`compat/MixinTargetPlugin`) now skips a target the owning mod's jar does not
+  contain before Mixin looks, and applies everything it cannot decide exactly as before.
 - **Typing pings are rate-limited on the server.** Each one runs an entity search; a client that sent
   more than its one a second was served every one. Pings are now acted on at most every five ticks.
 - **`/conversations chat on|off|status` answers in the player's language.** The replies were English
   literals; they are now `commands.mcaconversations.chat.*` keys in `en_us` and `pt_br`.
 - The client no longer quotes the previous server's discussion in its presence heartbeat after moving
   to another server; the handle is resynchronised with the connection before every use.
-- The compatibility line above named Townstead `[0.7.5,0.8)`; `neoforge.mods.toml` has declared
-  `[0.7.5,0.9)` since the 2026-09-27 pass.
+
+### Fixed — MCA: Kingdoms rename (2026-10-01 review)
+
+- **Kingdom gates and guild contacts work with the renamed mod.** Ultima Kingdoms became MCA: Kingdoms
+  (mod id `mcakingdoms`, API package `dev.otectus.mcakingdoms.api`, facade `KingdomsFactionsApi`), and
+  `KingdomBridge` and `CivicBridge` still looked for the old names: every `kingdom_gate` fell back to its
+  `when_unknown` policy, `civic_contact` topics were hidden, and the guild-contact scenes refused to run
+  because their `integrations` named `ultima_kingdoms`. Both bridges now resolve every class through
+  `compat/KingdomsIdentity` against the installed generation, the current one first and, for one release,
+  the old jar. The scenes name `mcakingdoms`, and an authored integration naming either id counts as present
+  under the other (scenes, work episodes and culture tokens). `mods.toml` declares `mcakingdoms` and keeps
+  `ultima_kingdoms` for one release.
+- The generated content was rebuilt: `scene_generated_mcakingdoms.json` replaces the stale
+  `scene_generated_ultima_kingdoms.json` intents and beats, which the compiler does not delete on its own.
+- Tests: `NoUltimaStaticLinkTest` is `NoKingdomsStaticLinkTest` and refuses links to either package; the new
+  `KingdomsIdentityTest` pins both name tables; Kingdoms fixtures use the `mcakingdoms` namespace.
 
 ### Changed
 
@@ -841,9 +868,9 @@ and without Townstead installed nothing below changes a line.
   by the channel with a clear rejection rather than a misread packet. Saves are untouched by the
   feedback work: no history, progress, disposition or gossip format changed. The speech members the
   client binds (`CommonSpeechManager`, `DialogueType.applyFallback`, `SpeechManager.onChatMessage`)
-  are present and identical in MCA 7.7.33 and 7.7.36-beta.3, which the binding probe replays.
-- **Both loaders ship 1.8.0 together.** The Forge 1.20.1 build carries the same Townstead and
-  social behaviour and content; this port's only differences from it are recorded, with reasons,
+  are present and identical in all six probe builds, which the binding probe replays.
+- **Both loaders ship 1.8.0 together.** The NeoForge 1.21.1 build carries the same Townstead and
+  social behaviour and content; its only differences from this build are recorded, with reasons,
   in `tools/parity/parity-1.8.0-adaptations.json`. Players need the 1.8.0 jar too, whatever the
   protocol allows: the new lines are in its client-side language files.
 
@@ -857,11 +884,6 @@ A build of this code was distributed inside Ultima Kingdoms' own integration pac
 number 1.7.2. It is the same source as this release apart from the three fixes listed under *Fixed*;
 replace that jar with this one. The network protocol is unchanged at 4, so a 1.7.1 or 1.7.2 client
 still pairs with a 1.7.3 server.
-
-Ultima Kingdoms has no NeoForge 1.21.1 release yet. This port carries the same reflective bridge and
-the same content so the two loaders stay one deliverable; until Ultima ships here the bridge stays
-inert, `guild_contact` never appears, and every kingdom-gated topic stays hidden unless its gate
-explicitly allows an unknown answer.
 
 ### Added
 
@@ -969,10 +991,9 @@ they personally heard.
   to report its capabilities keeps the village-level behaviour it always had.
 - **A resolved or corrected story is not retold in its old form.** A deed a later one absorbed, or one
   the village decided did not happen, is no longer offered as village talk.
-- Vendored MCA: Reputation API jar refreshed to the NeoForge 1.21.1 build of 0.6.0
-  (`libs/api/mcareputation-0.6.0-api.jar`, hash-pinned in `gradle/sibling-apis.properties`). The API
-  version it declares is still 2 — the NeoForge generation of that API — so this build's handshake
-  with it is unchanged, and MCA: Reputation remains entirely optional.
+- Vendored MCA: Reputation API jar refreshed to 0.6.0 (`libs/api/mcareputation-0.6.0-api.jar`,
+  hash-pinned in `gradle/sibling-apis.properties`). The API version it declares is still 1, so this
+  build's handshake with it is unchanged, and MCA: Reputation remains entirely optional.
 
 ## [1.7.1] - unreleased
 
@@ -998,7 +1019,7 @@ follow the player to the next villager.
 ### Added
 
 - **Every conversation now has a name, and every message says which one it belongs to.** Until now a
-  payload could only say "this player's current conversation", which is why a click from a window that
+  packet could only say "this player's current conversation", which is why a click from a window that
   had just closed was answered against whoever the player had turned to next. The server now tells the
   client which discussion it has accepted, and every answer, topic return, close and liveness ping
   quotes that name back. Anything naming a conversation that has ended — a click, a close, a ping, an
@@ -1082,11 +1103,10 @@ follow the player to the next villager.
   until something else noticed. The teardown now closes MCA's interaction as well — but only while
   that interaction still belongs to the player whose discussion ended, so it can never shut a window
   somebody else is reading.
-- **The choice channel is now protocol 4, and 1.7.1 does not pair with 1.7.0.** The registrar is
-  versioned with an exact match, so a 1.7.0 client is refused by a 1.7.1 server and vice versa —
-  deliberately, and with a clear rejection rather than a misread payload. Update both sides together;
-  on a dedicated server that means the server jar and every player's jar, and both loaders' builds
-  publish together.
+- **The choice channel is now protocol 4, and 1.7.1 does not pair with 1.7.0.** The channel requires
+  an exact match, so a 1.7.0 client is refused by a 1.7.1 server and vice versa — deliberately, and
+  with a clear rejection rather than a misread packet. Update both sides together; on a dedicated
+  server that means the server jar and every player's jar, and both loaders' builds publish together.
 - **The server, not the screen, now decides which villager a dialogue belongs to.** A graphical offer
   used to be recorded against no villager at all, leaving the client to infer one from whichever
   window happened to be open. The villager now comes from MCA's own record of who is interacting with
@@ -1378,38 +1398,35 @@ to 3 and the recommended presentation defaults change for new installs; stored s
 ## [1.6.3] - unreleased
 
 1.6.3 is a stabilization release that repairs correctness defects found by a September 2026 audit of
-the conversation systems (`docs/MCAConversations-Conversation-Systems-Research-and-Implementation-Plan.md`
-in the Forge repository), for both Minecraft 1.20.1 Forge and 1.21.1 NeoForge. Version 1.6.2 is
-skipped so the add-on suite shares the 1.6.3 number: MCA: Quests is releasing 1.6.3 and 1.6.4
-alongside.
+the conversation systems (`docs/MCAConversations-Conversation-Systems-Research-and-Implementation-Plan.md`),
+for both Minecraft 1.20.1 Forge and 1.21.1 NeoForge. Version 1.6.2 is skipped so the add-on suite
+shares the 1.6.3 number: MCA: Quests is releasing 1.6.3 and 1.6.4 alongside.
 
 ### Fixed
 
 - **A clean checkout now builds.** The optional MCA: Quests and MCA: Reputation integrations were
   compiled against whatever class directory happened to sit in a neighbouring checkout (`build.gradle`
-  defaulted to `../MCAQuests_1.21.1/build/classes/java/main` and
-  `../MCAReputation_1.21.1/build/classes/java/main`), and when it was absent the build warned and
-  silently excluded the affected integration sources from compilation, so the GitHub Actions build
-  never failed loudly but shipped a jar with the optional integration quietly missing. MCA: Quests
-  1.6.4 and MCA: Reputation 0.4.1 now ship compile-only API jars; this repo vendors them under
-  `libs/api/` with a manifest `gradle/sibling-apis.properties` recording version, provider commit and
-  SHA-256, a `verifySiblingApis` task checks the hash before `compileJava`, and a missing or mismatched
-  jar fails the build with the expected path and hash instead of dropping the integration. The
-  `-PmcaQuestsApiPath` / `-PmcaReputationApiPath` overrides still work for developers iterating against
-  a provider working tree. The API jars are compile-only: nothing from them is packaged, and the
-  jar-contents check now fails if any provider class leaks into the mod jar.
+  defaulted to `../MCAQuests/build/classes/java/main` and `../MCAReputation/build/classes/java/main`),
+  and when it was absent the build warned and carried on, so the `compat.quests` and
+  `compat.reputation` sources — which reference those classes directly — failed to compile and the
+  GitHub Actions build could not compile the integration at all. MCA: Quests 1.6.4 and MCA: Reputation
+  0.4.1 now ship compile-only API jars; this repo vendors them under `libs/api/` with a manifest
+  `gradle/sibling-apis.properties` recording version, provider commit and SHA-256, a `verifySiblingApis`
+  task checks the hash before `compileJava`, and a missing or mismatched jar fails the build with the
+  expected path and hash instead of dropping the integration. The `-PmcaQuestsApiPath` /
+  `-PmcaReputationApiPath` overrides still work for developers iterating against a provider working
+  tree. The API jars are compile-only: nothing from them is packaged, and the jar-contents check now
+  fails if any provider class leaks into the mod jar.
 - **Nine conversation starters were gated on a token MCA does not recognise.** The answers `routine`,
   `interests`, `player`, `origin`, `place`, `crown`, `court`, `house` and `realm` in
   `data/mcaconversations/dialogues/conversations.cat.{chitchat,personal,village}.json` carried
-  `!child` in their `constraints`; MCA's real `Constraint` registry has no `child` entry (checked in as
-  `NativeConstraintTokens`, cross-checked against real MCA jars by `ConstraintVocabularyProbeTest`),
+  `!child` in their `constraints`; MCA's real `Constraint` registry has no `child` entry (checked in
+  as `NativeConstraintTokens`, cross-checked against real MCA jars by `ConstraintVocabularyProbeTest`),
   and MCA drops a token it does not recognise instead of rejecting it, so the exclusion those answers
   were written to express never happened and the topics were offered to child villagers. They now use
   `!baby,!toddler`; the teen-and-adult intent itself is carried by the catalog's `ages` allow-list, not
   by a constraint (see the next entry). `ContentLintTest` now fails the build if any shipped constraint
-  token is not one MCA actually has. This port's `NativeConstraintTokens` also lists `relative` and
-  `riding`, which are present on every MCA build this port's declared range (`[7.7.13,8)`) can run
-  against — the 1.20.1 Forge build's token list omits them because they are absent from MCA 7.6.
+  token is not one MCA actually has.
 - **A misspelled feature id no longer counts as enabled.** `McaConversationsConfig.isFeatureEnabled`
   used to fall through to `true` for an id it did not recognise, so a typo in a
   `conversations_enabled`/`conversations_disabled` condition switched content on, or left the sink it
@@ -1509,17 +1526,19 @@ alongside.
 - **A villager could remember telling you something you never saw, and some ways of leaving left
   state behind.** A delayed chat reply that got dropped because the player walked away, died or
   logged out had already been recorded as played at the moment the answer was chosen; and the several
-  ways a conversation could end — full teardowns (logout, player or villager death, timeout, server
-  stop, and an out-of-range/dimension-change/player-gone abort before an answer runs) and topic-only
-  endings that leave the session in place (an authored ending, a reload refusal) — each cleared a
-  different subset of state, so an attention lease or a queued line could survive its own
-  conversation. Every close path now names its reason
+  ways a conversation could end — logout, death, timeout, an authored ending, a datapack reload, an
+  out-of-range abort — each cleared a different subset of state, so an attention lease or a queued
+  line could survive its own conversation. Every close path now names its reason
   (`conversation/CloseReason`, an operational fact never a social consequence — `PLAYER_LEFT` is not a
-  snub and `TIMED_OUT` is not boredom), and one teardown, `ConversationSessions#close`, ends the topic,
-  releases both the villager's and the player's attention leases, and drops that player's queued lines
-  (`ChatModeScheduler#clearPlayer`) every time; `#endTopic` alone still does not drop a queued line, so
-  a farewell already in flight is kept. For free-text chat, a scene is now recorded as played only once
-  its first reply line actually reaches the player (`scene/ConversationPlanner#onScenePlayed` deferring
+  snub and `TIMED_OUT` is not boredom). Logout, player or villager death, a timed-out sweep, a server
+  stop, and an out-of-range/dimension-changed/player-gone engagement abort before an answer runs all
+  now reach the one teardown, `ConversationSessions#close`, which ends the topic, releases both the
+  villager's and the player's attention leases, and drops that player's queued lines
+  (`ChatModeScheduler#clearPlayer`). An authored ending and a reload's stale-offer refusal still only
+  end the topic through `#endTopic` alone, which does not drop a queued line, so a farewell already in
+  flight is kept and the session's memory stays with the pair. For free-text chat, a scene is now
+  recorded as played only once its first reply line actually reaches the player
+  (`scene/ConversationPlanner#onScenePlayed` deferring
   through `chat/ChatModeSession#deferUntilDelivered`, fired by `chat/ChatDelivery#deliver` after the
   speaker receives the line, with a turn-time fallback when no line was scheduled) — a dropped reply is
   not remembered as heard, while the player's own accepted choice and everything MCA wrote stay
@@ -1532,9 +1551,9 @@ alongside.
 ### Changed
 
 - **Continuous integration now runs the content drift gates.** `verifyGeneratedConversationContent`
-  and `verifyVoiceOverlays` are invoked by name in the `test` job's build step, next to `build` (they
-  are still not part of `check`, by design), so editing a generated resource without regenerating it,
-  or an authoring source without committing the regenerated output, fails CI.
+  and `verifyVoiceOverlays` are invoked by name in the workflow next to `build` (they are still not
+  part of `check`, by design), so editing a generated resource without regenerating it, or an
+  authoring source without committing the regenerated output, fails CI.
 - **Topic age gates authored in the catalog are now enforced on every entry path.**
   `conversation_catalog/topics.json` has always declared an `ages` allow-list per topic, but
   `TopicEntry.allowsAge` had no callers. A shared predicate, `conversation/TopicAgeGate` (backed by the
@@ -1558,9 +1577,6 @@ alongside.
   to the server thread is now taken from the final message component into an immutable
   `chat/AcceptedChat` snapshot on the event thread, so a rewrite by a later handler is what gets
   matched; the local-chat owner keeps the raw text it re-broadcasts, because it owns presentation.
-  Bystanders who
-  overhear a public reply (`chat/ChatDelivery#deliver`) are now checked by the same engagement policy
-  individually, rather than by a bare connection/distance test.
 
 ## [1.6.1] - unreleased
 
@@ -1585,22 +1601,15 @@ Stabilization, dialogue refinement and content expansion for Minecraft 1.20.1 Fo
   milestones and observable promises, the living-histories layer, village culture, world and
   optional-mod compatibility, a third-party profession, and two packs on modifying and removing
   shipped content. Each carries a file-by-file walkthrough explaining why it is written as it is.
-  Ported from the 1.20.1 Forge set; every pack is byte-identical to its Forge counterpart except
-  where a 1.21.1 difference required otherwise.
-- Each sample ships as `datapack/` and `resourcepack/` halves, because 1.21.1 uses pack format **48**
-  for data and **34** for resources — unlike 1.20.1, where a single manifest at format 15 serves
-  both. The two halves install into `datapacks/` and `resourcepacks/` respectively.
-- Samples naming a personality were re-pointed off `confident`, `peppy` and `athletic`, which MCA no
-  longer registers on 1.21.1: no generated villager can be one, though the ids still resolve for
-  upgraded saves and the mod still ships their voices.
-- Two vocabulary facts confirmed against `mca-neoforge-7.7.33+1.21.1.jar` and recorded in the
-  samples, because both fail silently: MCA's constraint registry has no `child` token and drops
-  unrecognised tokens without logging, and `isFeatureEnabled` returns `true` for an unknown feature
-  id, so a misspelt `conversations_disabled` sink never fires. Both behave identically to 1.20.1.
-- Moved the loose specifications at the repository root (`chat-mode-spec.md`, `mca-conversations.md`,
-  `MCA-Conversations-1.0.0-RPG-Expansion.md`, `MCA-Conversations-1.21.1-NeoForge-Port-Plan.md`,
-  `MCAConversationsContentReviewandExpansion.md`) into `docs/`, leaving `README`, `CHANGELOG`,
-  `CONFIG`, `DATAPACK`, `CURSEFORGE`, `LICENSE`, `PARITY` and `PORT_STATUS` at the top level.
+  Authored against the shipped schemas and verified against the MCA jars; not yet played in a
+  production instance.
+- Two vocabulary facts confirmed against MCA and recorded in the samples, because both fail silently:
+  MCA's constraint registry has no `child` token and drops unrecognised tokens without logging, and
+  `isFeatureEnabled` returns `true` for an unknown feature id, so a misspelt
+  `conversations_disabled` sink never fires.
+- Moved the loose specifications at the repository root (`chat-mode-spec.md`,
+  `mca-conversations.md`, `MCA_CONVERSATION_UPDATE.md`) into `docs/`, leaving `README`, `CHANGELOG`,
+  `CONFIG`, `DATAPACK`, `MODMAP`, `CURSEFORGE` and `LICENSE` at the top level.
 
 ### Compatibility
 
@@ -1616,7 +1625,7 @@ Integration with the optional MCA: Capitals monarchy add-on, plus the unreleased
 
 ### Added
 
-- **MCA: Capitals integration** — villages that are capitals carry court news as gossip, villagers speak about their sovereign, heirs, houses, rivals and allies, and a villager whose title just changed remarks on it unprompted. Chronicle diffs and court snapshots are polled server-side and seeded into the village gossip sweep. Requires MCA Capitals 1.3+ (tested against 1.3.6 on the 1.20.1 Forge line; on this NeoForge 1.21.1 line, `capitalsProbeTest` resolves the binding manifest FULL, 9 capabilities, zero unresolved members, against MCA Capitals 1.3.5). The integration is read-only and requires only MCA; the Capitals mod is entirely optional.
+- **MCA: Capitals integration** — villages that are capitals carry court news as gossip, villagers speak about their sovereign, heirs, houses, rivals and allies, and a villager whose title just changed remarks on it unprompted. Chronicle diffs and court snapshots are polled server-side and seeded into the village gossip sweep. Requires MCA Capitals 1.3+ (tested against 1.3.6). The integration is read-only and requires only MCA; the Capitals mod is entirely optional.
 - Eleven new gossip event types seeded from Capitals: `coronation`, `royal_marriage`, `royal_birth`, `royal_death`, `appointment`, `disgrace`, `war`, `peace`, `alliance`, `capital_founded`, `court_news`.
 - Four new conversation topics gated by `capital_topics`: the crown, the court, houses, the realm (authored inside the topics pack; enable/disable per-capital via the `capitals` master switch).
 - Twenty-six `capital.*` context fields: capital name, sovereign/heir details, court office, house and house tier, at-war/allied state, mourning status, player allegiance, and whether this villager just got a title change.
@@ -1646,7 +1655,7 @@ Integration with the optional MCA: Capitals monarchy add-on, plus the unreleased
 
 ### Known limitations
 
-- Chronicle text quoted in gossip renders in the server's locale, not the player's.
+- Chronicle text quoted in gossip renders in the server's locale, not the player's. The same reflective manifest also binds FULL, with all capabilities resolved, against MCA Capitals on the NeoForge 1.21.1 line.
 
 ### Compatibility
 
@@ -1657,97 +1666,1898 @@ Integration with the optional MCA: Capitals monarchy add-on, plus the unreleased
 
 ---
 
-## [1.5.2] - unreleased
+## [1.5.1] - September 2nd, 2026
 
-Dialogue presentation expansion: three clearly differentiated interface choices (Current, Minimal, and Original MCA), explicit `dialogueMenuStyle` configuration, and improvements to motion control documentation.
+One change: the conversation card stops carrying a look of its own and borrows the game's.
 
-### Added
+### The card is painted with Minecraft's own GUI textures
 
-- Three dialogue presentation choices: **Current** (the full responsive card), **Minimal** (responsive interaction with simpler graphics and no live portrait), and **Original MCA** (MCA Reborn's native interface).
-- Explicit `dialogueMenuStyle` client configuration option in `config/mcaconversations-client.toml`.
-- `MINIMAL` presentation layer: uses the same synchronized offer, keyboard navigation, paging, and accessibility systems as the responsive card, but with flat-panel graphics and no entity portrait rendering, reducing visual complexity and rendering overhead.
-
-### Changed
-
-- Original MCA presentation is now a first-class documented option (`dialogueMenuStyle = "MCA_ORIGINAL"`), rather than being discoverable only through the legacy `numberedResponses = false` setting.
-- `motionMode = OFF` is documented as the canonical way to disable every dialogue animation: card entrance, row cascading, focus transitions, page motion, exit fade, and question reveal.
-- Client presentation configuration is resolved centrally through `ClientChoiceController`, so the responsive card and MCA's native interface never disagree about input ownership.
-- `MINIMAL` presentation uses restrained motion under `motionMode = FULL`: no row cascade, no focus pop-out, and no selection press movement, with entrance and page transitions reduced to a short two-pixel slide.
-
-### Fixed
-
-- The Conversations response card no longer disappears on the first click after a minute or so of reading, exposing MCA's own answer list underneath. A dialogue-screen offer used to age out with the conversation session timeout (`conversationSessionTimeoutTicks`, server config) and be dropped by the session's inactivity expiry, so the next selection was rejected as expired. A screen offer now lives for as long as MCA keeps the interaction screen open on that villager; chat-mode offers still expire with the session.
+- The panel and its recessed list body are the options-screen dirt (`options_background.png`), and
+  the number badges and page buttons are nine-sliced out of the vanilla button strip in
+  `widgets.png`. A resource pack that reskins vanilla menus reskins this card with them.
+- Rows are drawn as vanilla list entries: shadowed white text on the list body at rest, and vanilla's
+  two-tone selection frame when focused or locked. A long answer that has to be clipped gets a
+  vanilla scrollbar instead of arrow glyphs. The speaker's name is bold and yellow, as vanilla
+  emphasises text.
+- **Removed: `enhancedConversationVisuals`, `visualStyle` and `panelOpacity`**, all introduced in
+  1.5.0. There is one look now, and it is the game's. Forge drops the three stale keys from an
+  existing `mcaconversations-client.toml` on first load and says so with a single `Correcting` line
+  in the log; nothing is required of you. The `gui.mcaconversations.responses.visual_style.*`
+  language keys are gone with them.
+- **Removed: the `generateUiTextures` and `verifyGeneratedUiTextures` Gradle tasks**, along with the
+  four generated sheets that used to live under `assets/mcaconversations/textures/gui/dialogue/`.
+  This mod no longer generates any GUI art. A resource pack that restyled those sheets has nothing
+  to target any more; restyle vanilla's menus instead and the card follows.
+- `DialogueCardSkin` still owns every surface and hitboxes still come from the layout; the portrait,
+  the line reveal, motion and narration are unchanged.
 
 ### Compatibility
 
-- Existing `numberedResponses = false` configurations continue to restore MCA's native dialogue UI automatically.
-- Existing `motionMode` values (`FULL`, `REDUCED`, `OFF`) retain their exact meaning and behavior.
-- Network protocol remains `2` — no new packets.
-- Saves, datapacks, and server configuration are unchanged.
+- **Network protocol remains 2.** No packet changed. Saves and datapacks are untouched.
+- The card's textures are vanilla's own, so there is no sheet of ours left that can go missing. A
+  resource pack that resizes `widgets.png` breaks the badges and page buttons exactly as it breaks
+  vanilla's own buttons, and is not special-cased.
 
----
+## [1.5.0] - September 1st, 2026
 
-## [1.5.1] - unreleased
+Two halves. The card's surfaces become resource-packable, and the conversation systems underneath
+start keeping the promises the prose already makes.
 
-The Minecraft 1.21.1 / NeoForge line. No feature was added, removed or redesigned: every topic,
-every line, every config key and every saved byte is what 1.2.1 shipped. What changed is the
-platform underneath, and two bugs that the port surfaced.
+The second half is the larger one. A great deal of this mod's machinery had been built and then left
+unwired. Villagers could be gated to speak first, and only ever said hello. Promises were recorded
+and nothing ever checked them. The stance behind every reply the player chose was read, and then
+dropped on the floor. And the line a villager picked out of a pool of three was picked at random,
+with no memory of the last one — so three sentences did not read as three.
+
+This release closes those joins. Villagers raise what they are actually owed, remember what you
+decided and not merely that you spoke, keep or break a promise the running game observed, and stop
+saying the same sentence twice running. None of it involves an LLM: selection stays deterministic,
+seeded and datapack-driven, as it has always been.
+
+### Seventeen scenes that could never happen
+
+- **A seventh of the dynamic corpus had been dark since it was written.** A scene can be gated on
+  what the world is doing — how long since you last spoke, what the village has been up to, who this
+  villager is underneath. Sixty-one such fields were declared and **twenty-one of them had no
+  provider at all**, so they answered "unavailable" on every install, forever. The default reading of
+  an unavailable field is "this scene does not apply", which means seventeen shipped scenes were not
+  rare, or hard to reach: they were impossible. Fourteen of them hung on how long you had known each
+  other; the rest on when you last spoke, and on whether the village had news.
+- **They work now.** Two new context providers answer those fields from records the mod already kept:
+  the day you two first spoke and last spoke, the villager's live episodes, ready threads, due
+  promises and unhealed ruptures, the village's newest untold event, and the nine stable anchors that
+  make one farmer a different person from another. Nothing new is computed or stored — this was
+  plumbing that had never been connected.
+- **A build check so it cannot happen again.** Every declared field must now have a source that
+  writes it, and no shipped scene may be gated on a field nothing writes. The reason this went
+  unnoticed for so long is that every existing lint checked a condition named a *declared* field, and
+  none checked the field could ever *answer*.
+- One field, `speaker.affect`, had no possible source — nothing in the mod produced the value it
+  described. It and its unused type were removed rather than left as a field that could only ever
+  fail.
+
+### Six voices instead of twenty-one copies
+
+- **The personality overlays are authored once now.** `VoiceFamily` has always said the build expands
+  a voice into every namespace that speaks it. The build did no such thing — the expander was never
+  written, so twenty-one overlay namespaces were kept in step by hand. The evidence was sitting in the
+  files: within every voice family, 999 of its 1,084 keys were byte-identical.
+- **That copying is why personality was only audible on 5.9% of lines.** Adding one line to the
+  conversational middle — an appraisal, a disagreement, a boundary — meant pasting it into
+  twenty-one files in two languages and keeping forty-two copies in step forever. The cost was per
+  line and never went down, so the rational move was always to not write the line.
+- A voice is now one file: what its members say identically, plus a small per-personality file for
+  the lines where one of them genuinely differs. `./gradlew generateVoiceOverlays` expands them;
+  `verifyVoiceOverlays` fails the build if the committed overlays drift. The extraction reproduces
+  every shipped overlay byte for byte, which is the proof it lost nothing.
+- **Immediately worth it.** The village-change opener wanted to be a disclosure — one of the lines
+  where a wrong voice is most obvious — and a disclosure owes all twenty-one personalities a variant.
+  At 126 hand-copied entries it was written as a flat report instead. It is now a disclosure, in six
+  registers, and cost six entries.
+
+### A village that happens to you
+
+- **The first situation in the game that is not somebody's job.** A villager can now be carrying the
+  village itself — a wedding, a death, somebody arriving or leaving — as a running thing that starts,
+  goes on across visits, and eventually settles. It opens only when the gossip log says this villager
+  actually has news you have not heard, and the line names the real event rather than one drawn from
+  a pool, so a villager never mentions a wedding that did not happen.
+- **It is a real conversation, not a line.** Ask what it changed for them and they answer; press for
+  what they actually mean and they say the harder version, or tell them to take their time and they
+  ease off. That is the new third turn in use.
+- **Nothing invents itself.** A villager with no village news, no family, no unhealed rupture between
+  you and nothing shared behind you simply has nothing going on — the bootstrapper checks the world
+  before it opens anything, and resumes what is already open rather than starting something new each
+  visit.
+
+### Groundwork for lives outside work
+
+- **A villager's persistent life is no longer only their job.** Every one of the 111 episode
+  families, 111 threads and 35 promises in the game belonged to a trade, because the content compiler
+  could only create one from a profession pack. The three template builders are now shared, and a
+  topic pack can own a family of its own — so a running situation can be about the village, a family,
+  or something the two of you did, rather than always about crops or an anvil. The 37 profession
+  packs compile byte-identically, which is what proves the extraction changed nothing.
+- **A conversation can run a third turn.** A topic exchange was capped at two — the villager opens,
+  you reply, they answer, and it ends — and any further replies an author wrote were silently
+  discarded. A reaction can now carry its own page, contracted against the line that actually opened
+  it rather than against the opener two turns back. A repair conversation that ends the moment you
+  apologise is not a repair.
+
+### Villagers who bring something up
+
+- **A villager you walk past can now raise something of its own.** All the machinery for this existed
+  and none of it was connected: a gate that knew whether a villager may speak first, a busy-state that
+  knew when not to, ten ranked reasons and a daily budget — with exactly one caller, the proximity
+  greeting, which says hello. Nine of the ten reasons had no runtime path at all, so a promise could
+  come due and a rupture could sit unacknowledged and neither would ever be mentioned unless the
+  player happened to ask.
+- **Four things, each read from a record rather than guessed at**: a promise that has come due (and it
+  names the thing you promised), a rupture between you that has not been acknowledged, a thread you
+  left open and that is ready to pick up, and the villager's own situation having changed since the
+  two of you last spoke. That last one is anchored on when *you* last talked to them rather than a
+  fixed number of days, so the player who was here yesterday and the one who has been away a season
+  are each told what is news to them.
+- **It replaces the hello rather than adding to it.** Same single line either way: a villager who is
+  owed torches leads with the torches instead of spending the moment on "morning" and leaving you to
+  remember the rest. Nothing opens a screen, nothing waits for an answer — they say the one thing and
+  stop, and the conversation is there if you want it. The contextual hub already offers to continue
+  the thread they just mentioned, because it reads the same records.
+- Bounded by what already bounded greetings, plus its own budget: one unprompted raising per villager
+  per player per day, a real-time cooldown, nothing at all from somebody asleep, fighting, panicking
+  or busy with another player, and "stop talking" honoured before anything else is considered.
+  `dynamic.maxInitiativesPerVillagerPlayerDay = 0` switches it off entirely, independently of
+  greetings.
+
+### Villagers who remember what you decided
+
+- **What the player's chosen reply meant was never recorded.** The session had a field for it and a
+  method to set it, and nothing in the mod ever called that method — so the stance behind every button
+  ever pressed was dropped on the floor. It is now read off the reply's own contract at the moment the
+  answer is submitted, which is the one place both the screen and chat mode pass through.
+- **Two more fields that could never hold a value.** A shared thread records the stance you took and
+  how it landed, but the code that wrote them copied the thread's own empty values back into itself,
+  so both were written blank when the thread opened and stayed blank for the life of the save. They
+  now take what actually happened.
+- **A decision is remembered per subject.** How you left a subject — what you argued for, and how the
+  villager took it — is kept for up to sixteen subjects per person, so a later line can say *you told
+  me to save the ink* instead of *as I was saying*. Re-deciding a subject overwrites: the villager
+  remembers the mind you ended up with, not every mind you passed through.
+- **New datapack condition `conversations_exchange`** — `{subject?, stance?, outcome?, within_days?,
+  not?}`. `conversations_recent` already answered "how long since this came up"; this answers "and
+  what did we settle on". Naming none of the three is refused rather than treated as "anything", and
+  a misspelt stance is refused rather than quietly dropped, because either would turn a callback into
+  a line that fires for everybody.
+
+### Promises the game actually checks
+
+- **A promise is now observed by the running game rather than by the honour system.** The six ways a
+  promise could be settled had been declared, and refusing to offer a promise nothing could watch was
+  already enforced — but nothing ever watched. The only thing that ever settled a promise was the
+  player walking back and pressing the button that said they had kept it.
+- **A promised delivery settles when the gift arrives.** It is a real event, so it is observed as one,
+  on the accepted-gift path that already runs for every gift MCA takes. Concrete items and item tags
+  both count, so a datapack can promise "some iron" rather than one specific ingot.
+- **Everything else is settled when the two of you next meet.** A "come back and see me" promise is
+  kept by that very visit, and a promise long past its day that nothing kept is finally read as
+  broken — but only then. A villager does not form a view about you at midnight on a day you were
+  logged out; they form it when they see you again. Turning up late but inside the forgiven window
+  keeps the promise rather than breaking it, because the visit is credited before the deadline is
+  judged.
+- **Lateness is forgiven for three days.** A promise that came due while you were asleep or halfway
+  down a mineshaft has not been broken, it has been slightly late.
+- Nothing is ever judged on a guess. A promise whose resolver this install cannot watch — a quest
+  promise on a server without MCA: Quests — stays outstanding rather than being marked either way, a
+  neutral promise is still never called kept or broken, and a target that does not name a real item
+  settles nothing.
+
+### Villagers stop repeating themselves
+
+- **A pooled line is never the same sentence twice running.** Almost every villager line in this mod
+  is a `/N` pool and the median pool holds three sentences, but MCA resolves a pool on the client with
+  a bare random draw that remembers nothing. Three sentences therefore did not read as three: across
+  ten exchanges the previous sentence came back about three times, and a villager who says the same
+  thing twice reads as a villager with one thing to say. The server now names the variant, keeping a
+  short memory per villager, per player, per line: a pick comes from the sentences that pass has not
+  used yet, and when they run out the pass restarts *minus the one just said*, so the seam between
+  passes is not where a repeat sneaks back in. A pool of three is now heard as three.
+- The choice is seeded, not random — world seed, both UUIDs, the line, and the pass so far. Closing
+  and reopening the screen is not a reroll, which is the same guarantee the conversation director
+  already made about which scene you get; and one utterance is one sentence for the speaker and for
+  every bystander who overhears it.
+- **All 3,583 villager lines now speak through `conversations_say`** instead of MCA's native `say`,
+  which is what puts them on that path; 629 came from the content compilers and 2,954 from the
+  hand-authored corpus. MCA's `say` remains a legal action for datapacks and every lint still reads
+  it. A new lint fails the build on a bare `say` in our own corpus, because a line that opts out of
+  the anti-repetition rule looks exactly like one that does not.
 
 ### Fixed
 
-- **Refused gifts were recorded as accepted.** MCA decides inside `acceptGift` whether it will
-  actually take an item: it turns the gift down when the villager's inventory is full, when the
-  response scores as a failure, and again when repetition drags an otherwise-fine gift down to a
-  failure. The gift observer hooked the *start* of that method, so all three rejections were
-  written down as gifts received — granting gratitude, and leaving a `last_gift_item` a villager
-  would then talk about having been given something they had just handed back. The hook now sits on
-  the single point where MCA takes the item, and records exactly one of it.
-- **The one-locale personality gate was documented as two.** The hook that lets Brazilian
-  Portuguese resolve per-personality dialogue described MCA as allowing `en_us` and `ru_ru`. MCA
-  allows `en_us` alone. The behaviour was already correct; only the explanation was wrong, and it
-  was the explanation someone would have relied on.
+- **One villager line was never shown to anybody.** MCA runs a result's actions in JSON key order and
+  `next` replaces the line on screen, so a spoken line declared before `next` is overwritten before it
+  is read. The templated generic work line a confident villager in a good mood gives about their trade
+  was ordered that way and had been silently discarded. The rule was documented and enforced by
+  nothing; it is now a lint over the whole corpus, which found this one and will catch the next.
 
-### Changed — platform
+### Configuration
 
-- Minecraft 1.21.1, NeoForge 21.1.234+, Java 21, built with ModDevGradle instead of ForgeGradle.
-- Player data moved from Forge capabilities to NeoForge data attachments. **Your remembered gifts
-  and your chat-mode choice are imported automatically** the first time each player loads an
-  upgraded world, and data you have already created on 1.21.1 is never overwritten.
-- The three world files — `mcaconversations_dispositions.dat`, `mcaconversations_gossip.dat`,
-  `mcaconversations_progress.dat` — keep their names and their contents. Dispositions, gossip and
-  conversation progress carry over untouched.
-- The typing-attention packet was rebuilt on the 1.21 payload system. It still carries one boolean
-  and nothing else, and the server still re-derives the player and re-checks every gate itself.
-- The personality roster is now the fourteen MCA actually registers on 1.21.1. `confident` and
-  `peppy` are no longer among them, so no new villager is one; their voices ship anyway, alongside
-  `athletic`, so a villager who already *is* one keeps speaking in character instead of falling
-  back to the generic pool.
-- The villager-line mixin is gone. It existed to stop MCA re-parsing a line out of JSON on every
-  read, which made the menu and the chat copy draw different random variants. MCA now passes one
-  finished line to both, so there is nothing left to fix.
+- **Gameplay values move to a server config.** Hearing distance, the heart economy, disposition
+  movement and decay, villager initiative and the history caps now live in
+  `<world>/serverconfig/mcaconversations-server.toml` instead of `mcaconversations-common.toml`.
+  A common file is loaded on both sides of a connection and synchronised on neither, so a client and
+  a server could disagree about how far a villager hears or how many hearts a day a conversation may
+  pay — none of which is a decision a client gets to make. Forge stores the new file per world and
+  sends it to every client on connect. Feature switches and debug flags stay common; presentation
+  stays client. **If you had customised any of the moved values, copy them across**; the old entries
+  are ignored and can be deleted, and anything you never touched keeps its old default. `CONFIG.md`
+  lists exactly what moved.
+- Every one of those values is now read through an accessor that answers its documented default
+  while the server config is unavailable. This is not a nicety: they are read from dialogue
+  conditions and from the server tick, a Forge config value throws until its file is loaded, and a
+  server config is not loaded until a world is. A throw there would have been taken by MCA's
+  selection loop during world creation.
+- **New: `dynamic.initiativeCooldownTicks`** (default `300`, 15 s). The real-time floor between two
+  unprompted lines from the same villager to the same player was a hard-coded constant; it is the
+  backstop that stops a villager talking at somebody standing next to them, and server owners who
+  want villagers quieter or chattier now have it.
 
-### Known limitations
+### Resource-packable card surfaces
 
-- **MCA: Quests and MCA: Reputation integrations are dormant.** Neither has a 1.21.1 NeoForge
-  release. Quest-aware conversation lines never fire and reputation-aware dialogue scores zero —
-  the same behaviour as an install without those mods. The code is still here and comes back when
-  they do.
-- **Back up before upgrading.** Conversations migrates its own data, but MCA 7.7.36 also changes
-  how it persists personalities and traits compared with older 7.7 builds, and that conversion is
-  MCA's, not ours.
+- The card's panel, rows, number badges and paging buttons are drawn from nine-sliced texture sheets
+  under `assets/mcaconversations/textures/gui/dialogue/` instead of flat fills, so corners are
+  notched, the header catches the light, and a resource pack can restyle any of it. The sheets are
+  grayscale and tinted at draw time, so one pack serves every style.
+- Three looks: `visualStyle = GOLD` (default), `HIGH_CONTRAST`, and `CLASSIC_1_4`, which reproduces
+  the flat pre-1.4.4 card. `enhancedConversationVisuals` switches the textured treatment off
+  entirely, and `panelOpacity` (0.65 to 1.0, default 0.93) sets how much of the world shows through.
+- The sheets are generated by `./gradlew generateUiTextures` and checked for drift by
+  `verifyGeneratedUiTextures`, the same convention as the conversation content and voice overlays.
+- `DialogueCardSkin` owns every surface, so the renderer cannot grow one the layout does not know
+  about. Hitboxes come from the layout, exactly as before.
+- The speaking villager is framed in the card header (`showSpeakerPortrait`, on by default). MCA
+  keeps ownership of the identity, profession and mood it already displays; the card adds a face and
+  nothing else.
+- An opt-in reveal for the villager's line (`questionRevealMode`, `OFF` by default). It works on the
+  already-wrapped line, so characters appear where they will stay rather than re-flowing as they
+  arrive, it is skipped when motion is off, and any input completes it at once.
 
-### For developers
+### Compatibility
 
-- `docs/PORT-1.21.1-EVIDENCE.md` records the exact MCA jar this was built against, its SHA-256, and
-  every mixin target descriptor read out of that binary.
-- Unlike the 1.20.1 line, `runClient` and `runServer` are real tests of MCA integration: MCA's
-  1.21.1 jar uses official Mojang names and loads as a normal mod in development. On 1.20.1 its
-  mixins were SRG-named with no refmap, so only a production instance could exercise them.
+- **Network protocol remains 2.** No new packet, and no change to any existing one.
+- **Configuration moves, and needs one manual step if you had customised it.** The gameplay values
+  listed under *Configuration* above now live in `<world>/serverconfig/mcaconversations-server.toml`
+  instead of `mcaconversations-common.toml`, and Forge synchronises that file to connected clients.
+  Copy across anything you had changed; the old entries are ignored and can be deleted, and an
+  untouched install behaves exactly as before.
+- **Saves are forward and backward compatible.** Remembered decisions are a new optional key inside
+  the existing history data; a 1.4.x save loads as "nothing decided yet", and a 1.5.0 save with no
+  decisions in it writes the same bytes 1.4.x did. No store version was bumped and nothing is
+  migrated.
+- **A datapack written for 1.4.x still works.** MCA's native `say` remains a legal action and every
+  lint still reads it; this mod's own 3,583 lines moved to `conversations_say` so the server can name
+  the pooled variant, which is a change to our content, not to the vocabulary. `conversations_exchange`
+  is additive.
+- **Villager initiative is off in one setting.** `dynamic.maxInitiativesPerVillagerPlayerDay = 0`
+  silences unprompted raising entirely, independently of proximity greetings. It defaults to one per
+  villager per player per day, which is what it has always defaulted to.
+- If a resource pack removes one of the card's texture sheets, the affected surface falls back to
+  the flat 1.4 fill rather than rendering nothing, and a single warning names the missing sheet.
+- The portrait is dropped rather than shrunk when the panel is under 260 pixels wide or the screen
+  is too short to spare the height, and an entity that fails to render leaves an empty frame without
+  disturbing the layout.
 
-## [1.2.1] - unreleased
+## [1.4.4] - August 30th, 2026
 
-A content pass over every shipped conversation, in both locales. Nothing here changes a system;
-it fixes lines that reached the screen wrong and exchanges that did not cohere once read end to end.
+The visual-polish, motion, and interaction-feedback update. This release keeps protocol **2** and the
+same server-authoritative answer path while making the client presentation tactile, font-aware, and
+accessible. The implementation follows the visual/animation UX specification under `docs/`, with
+its recommended 1.5.0 label intentionally released as 1.4.4.
+
+### Added
+
+- Central gold, high-contrast, and classic visual themes; configurable panel opacity, speaker-name
+  accent, UI sound volume, and Full/Reduced/Off motion profiles.
+- A pixel-beveled charcoal card with a local shadow, warm header surface, filled number badges,
+  focused-row pop-out, pressed/locked selection feedback, row entry, and short page transitions.
+- Height-aware page maps, stable typed page-control hit targets, clickable previous/next buttons,
+  exact active-font line metrics, resource-reload cache invalidation, and an oversized-row viewport.
+- Transition-only offer, focus, page, and selection narration with English and Portuguese parity.
+
+### Changed
+
+- The exact component passed by MCA to `Font.split` is captured through a soft-failing dual-root
+  Mixin hook. An unambiguous leading villager name is bold gold; the colon and utterance retain
+  separate styles, and silent/ambiguous prompts are never guessed.
+- Focused rows render after their neighbours and expand visually without moving layout or hitboxes.
+  A stationary pointer no longer steals focus after keyboard navigation; actual movement restores
+  pointer modality immediately. Up/Down now cross height-driven page boundaries continuously.
+- Chat speaker names and full clickable quick-reply lines use the same hierarchy. Townstead retains
+  ownership of its camera, typewriter, layout, and selection, with only clipped, matching badge fade.
+
+### Fixed
+
+- Custom fonts no longer overlap question or answer lines through hard-coded nine-pixel steps.
+- Long questions and multi-line answers no longer push the panel outside its vertical safe region.
+- Focus/boundary methods and UI sounds now report or play only when the absolute index actually moves.
+- Prepared text invalidates after font, language, resource, visual-config, size, or offer changes.
+- `Off` motion is now genuinely instantaneous and `Reduced` genuinely fades only. Row entry,
+  focus exit, the selection press, and the outgoing-card fade previously ran on durations
+  hard-coded in the animator, so rows still cascaded for three ticks under both profiles.
+  Every duration and travel distance now comes from the selected motion profile.
+- The number badge, page controls, and scroll affordances follow the active font. They still sized
+  themselves from vanilla's nine-pixel glyph box, so a resource-pack font mis-centred the numeral
+  and clipped the paging glyphs even though the surrounding card had already been made font-aware.
+- The badge numeral colour is a theme token rather than a literal, so the high-contrast and classic
+  presets control it like every other colour.
+- Card text now follows one stated shadow policy. The page counter and paging glyphs were shadowed
+  while the question, answers, and hint were not.
+- The panel-opacity slider can no longer wash out the high-contrast preset, which is the one preset
+  chosen specifically for legibility; it now holds a minimum opacity of its own.
+- Page controls keep a fixed place in the footer and grey out at the first and last page instead of
+  appearing and disappearing.
+- Scrolling a long answer and then moving focus no longer loses your place in it. Every focus change
+  invalidated the prepared page, which re-wrapped the card and reset the row's scroll position even
+  though focus never moves a row.
+- An offer whose answers do not fit one page is no longer wrapped twice when control hints are off.
+- A lapsed offer is now narrated as well as shown, so the existing expiry string reaches screen
+  readers rather than only the action bar.
+- A question too tall for the card no longer pushes the answer rows off the bottom of the panel. It
+  is clipped to the lines that fit, which a large accessibility font on a small window could reach.
+- The number gutter widens with the active font instead of being fixed at vanilla's width, so a wide
+  font no longer draws the badge underneath the first character of every answer.
+- Paging controls are no longer created for a card that has no footer strip. They were never drawn
+  there, but they were still hit-tested, leaving an invisible clickable region near the panel edge.
+
+### Development
+
+- A development-only preview screen, `/mcaconversations-preview`, drives the real renderer against a
+  set of synthetic conversations. `runClient` cannot show the card any other way -- MCA's Mixins ship
+  with no refmap and hard-coded SRG names, so MCA does not load in a development runtime and the
+  screen this card attaches to never appears. The command is absent from a shipped jar.
+- Render-plan tests assert panel bounds, row containment, badge placement, and page-control geometry
+  across thirteen scaled viewports and six font line heights. This is the only automated coverage of
+  GUI-scale behaviour, since neither `runClient` nor the Townstead probe runs in CI.
+
+### Compatibility
+
+- Network protocol remains **2**; 1.4.4 introduces no new server truth or packet. Both known MCA
+  package roots remain string-targeted and soft-failing, and client presentation classes remain
+  isolated from dedicated-server initialization.
+
+## [1.4.3] - August 30th, 2026
+
+The conversation UI and input overhaul. The fixed MCA response popup could not hold the larger menus
+already shipped by Conversations, and chat's five-choice cap made later valid answers invisible.
+This release makes the exact server-owned offer readable and selectable across the base MCA screen,
+typed chat, and Townstead's optional RPG screen without changing answer order or dialogue outcomes.
+
+### Added
+
+- A responsive base-MCA choice card with a distinct question header, left-aligned wrapped answers,
+  content-sized full-row hitboxes, visible hover/keyboard focus, and an opaque-enough background for
+  readability over the world. Menus page at nine visible responses and show a page indicator.
+- Top-row and Numpad `1`–`9`, Up/Down, Home/End, Enter/Space, Page Up/Page Down, mouse, and wheel
+  controls. The wheel is consumed while choices own focus, preventing MCA's old hotbar-slot change.
+- Immediate selection locking so double-clicks and held keys cannot submit one offer twice.
+- An empty-ChatScreen digit shortcut. It closes chat and selects without broadcasting the digit;
+  non-empty input, modified digits, and in-world hotbar keys are never intercepted.
+- Optional Townstead number badges and digit selection that delegate to Townstead's visible entry,
+  submenu, Back, and native selection behavior. The adapter is `@Pseudo`, statically unlinked, and
+  verified against the supported 0.7.6 jar; Townstead remains optional.
+- Four client display controls: `numberedResponses`, `numericResponseShortcuts`,
+  `chatNumericShortcuts`, and `showResponseControlHints`.
+- English and Portuguese-Brazilian UI, control, expiry, hover, page, selection, and narration keys.
+
+### Changed
+
+- Chat quick replies are now a vertical block, retain translated components and MCA's offered order,
+  and show all choices up to the protocol safety ceiling. The old five-response truncation is gone;
+  strict typed multi-digit choices such as `10` work without treating sentences containing numbers
+  as selections.
+- The network protocol is now **2**. Multiplayer clients and servers must both use 1.4.3. Offers are
+  immutable, monotonically revisioned, capped at 64 synchronized answer ids, and never truncated.
+  The client selection packet contains only revision, absolute index, and optional villager UUID.
+- Numeric selections are revalidated server-side for offer revision, one-shot consumption, index,
+  expiry, frontend, villager identity, distance, active interaction, and current constraints before
+  the existing MCA `selectAnswer` path runs. Ordinary mouse packets for Conversations-owned questions
+  now consume that same offer revision and re-check constraints as well.
+- The dual-root MCA Mixin probe now covers the base interaction screen's constructor, production SRG
+  render/input/close methods, and dialogue fields. A separate optional probe covers Townstead's exact
+  decorated UI members.
+
+### Fixed
+
+- GUI offers no longer inherit a villager UUID retained by an earlier conversation session, which
+  could reject a valid numbered response after changing conversation partners. Once submitted, the
+  corresponding legacy MCA answer list is also retired immediately so the consumed question cannot
+  reappear underneath the responsive card.
+
+### Compatibility
+
+- No MCA or Townstead class is a compile-time dependency. Both known MCA Forge package roots remain
+  supported, the base UI falls back to MCA's original mouse screen if synchronization or a hook is
+  unavailable, and offers above 64 choices keep the original UI rather than showing misleading
+  partial numbering.
+
+## [1.4.2] - August 28th, 2026
+
+Two defects that made the mod quieter than it should have been on MCA 7.6.20. No content was added
+and no behaviour changed for anyone who was not already losing something.
+
+### Fixed
+
+- **Eighteen authored affection grants were being discarded at every world load.** They declared
+  `"budget": "generous"`, which is not one of the five `DepthClass` keys (`quick`, `standard`, `deep`,
+  `relationship`, `service`), so `AffectionApply` threw at parse and `SafeParse` contained each one
+  into a no-op — exactly as designed, but the design assumed the content was right. The affected
+  beats are the delta-3 `once` payoffs at the end of nine reflective topics (dreams, fears, future,
+  happy, hopes, memories, regrets, secret, worries) and nine profession arcs; every one of them now
+  declares `deep`. `standard` would have been wrong: those payoffs sit alongside delta-2 `standard`
+  beats that would clamp them inside a single session, and `relationship` carries age and romance
+  gates that a work conversation must not inherit.
+
+- **`VillagerEntityMCA#getInventory` was declared REQUIRED and does not exist on MCA 7.6.20.** That
+  build has no accessor at all, only a `private final UpdatableInventory inventory` field, so every
+  7.6.20 start logged an unresolved required member and the living-histories group ran without any
+  reading of what a villager is carrying. It is now an optional pair — the 7.7 method first, the
+  7.6.20 field second — matching how the `Trait#getId`/`Trait#id` drift is already handled. Two
+  supporting changes make that possible: `bindGetter` now finds declared fields anywhere in the
+  class hierarchy instead of only public ones, and the capability-group comment no longer claims
+  that every member below it was verified identical across all three probed MCA builds.
+
+## [1.4.1] - August 28th, 2026
+
+The conversation overhaul. Villagers have always had plenty to say; the problem was that the game
+kept letting you answer a sentence they never spoke. This release rebuilds the conversation around
+one rule — every reply answers the line before it — and then expands what there is to talk about.
+
+**This entry is the whole of the 1.4 line.** The coherence work and the living-histories layer built
+on top of it were briefly separated into a 1.4.0 heading and an unreleased successor, which produced
+a changelog that claimed both that the two were one release and that turning the second off
+"reproduces 1.4.0 exactly". They are one release, and this is it. Nothing was dropped in the merge;
+what follows is every change since 1.3.0, with the correctness fixes below applied on top.
+
+**What that comes to.** 3,339 beat contracts and 3,025 reply contracts across 917 question nodes and
+3,079 buttons; 12,961 lang keys in each of English and Portuguese; 37 profession profiles; 2,154 chat
+intents. Forty-one topics carry contracted beats. No route in the corpus is uncontracted, every topic
+meets the subject-family breadth its own depth class asks for, and all three debt ledgers are empty.
+The full numbers ship with the release in `reports/coverage.md`, generated by the build.
+
+**One target is short of the spec, and it is now measured properly.** Two specs state it and they do
+not agree: the coherence spec asks in §9.3 and §15.5 for meaningful personality overlays on at least
+25% of referenced say pools raw, and the living-histories spec raises that to 30% while keeping the
+salience-weighted target at 90%. The later number governs, so the target this release is measured
+against is **30% raw and 90% weighted**. It has **12.8% raw** (418 of 3,258) and **24.9%
+salience-weighted**.
+
+The raw percentage fell during the release while the overlays themselves did not: the corpus grew by
+the living-history scenes and the new topic funnels, which ship with one say pool each and no
+personality variants yet, so the denominator moved and the numerator stayed put. The weighted figure
+is the more honest one and the harder one to move — it prices a signature line at eight farewells —
+and its per-tier breakdown says exactly where the work is: the signature tier is at 100%, all 394
+pools in all twenty-one namespaces, and the 2,319 substantive pools are at 0.9%. Both numbers have a
+ratchet that fails the build if they fall, and the overlay ledger is empty rather than being used to
+excuse the difference.
+
+### Fixed — half of the generated work conversations could never be chosen
+
+**Eighteen professions had dynamic work scenes and could not reach a single one of them.** The scene
+index filed everything under `purpose/topic` and kept the first 128 entries of a bucket in id order.
+That bound is a real one — it is what stops a datapack costing frame time — but the shipped corpus
+files **256** scenes under `topic:work`, so exactly half of them were discarded before a single
+eligibility check ran. The boundary fell inside the leatherworker's pack, mid-arc: `stubborn_hide`
+kept its blocked state and lost its resolution. Everything alphabetically after it went with it —
+shady wizard, scribe, mercenary, outlaw, librarian, mason, nitwit, unemployed, shepherd, toolsmith,
+weaponsmith, miner, netherian, oceanographer, woodworker, priest, vampire expert, werewolf expert.
+The librarian's damaged-volume arc that the README uses as its worked example was among the
+unreachable.
+
+The index now files a scene under `purpose/topic#profession`, once per profession it names, and a
+lookup merges this villager's leaf with the profession-agnostic one. This is not a widened bound: a
+scene naming a profession was *already* rejected outright for every other one, so the leaf returns
+exactly what the old bucket returned after filtering — without the truncation. The largest leaf in
+the shipped corpus now holds seven scenes rather than 256.
+
+Three things make sure it stays fixed:
+
+- **Truncation is no longer silent.** The catalog records every leaf that lost scenes and the first
+  id it dropped, the loader logs it at error, and the reports print authored and indexed counts side
+  by side. The old lint read the *truncated* buckets — the one piece of evidence a truncation
+  destroys — and so could never have failed.
+- **Reachability is asserted directly.** Every shipped scene must come back from a lookup for the
+  leaf it is filed under, and every profession that owns scenes must be able to reach all of them.
+- **The scored cap stopped being an editorial decision.** Candidates now reach the 32-candidate
+  scoring bound in authored-priority order rather than alphabetically, so a scene can no longer be
+  dropped for its name while a less important one survives.
+
+### Fixed — weekly mention caps above one never fired
+
+`max_mentions_per_7_days` was derived from the scene's last-seen day alone, so the count it produced
+was 0 or 1 and nothing else. A cap is reached when the count is *at least* the cap, so a cap of 2 or
+3 was unreachable: **134 of the 316 shipped scenes** had no weekly cap at all, and only their
+separate cooldown held them back.
+
+Each scene now carries a small ring of seven daily bins beside its last-seen day — two bits per day,
+saturating at three, anchored on that day and shifted forward as days pass. Fourteen bits per scene;
+the record stays the handful of small numbers it was. The window is exactly the seven day labels
+`today-6 … today`, because "not more than seven days ago" spans eight. Saves written before this
+release load unchanged: a stored last-seen day with no ring counts as the one mention it is evidence
+of, and counting proceeds correctly from there. A server clock moved backwards under-counts for a few
+days rather than locking a scene out of its own cap.
+
+### Fixed — `fallback` was schema a pack author could rely on and runtime could not honour
+
+The 316 shipped scenes make **219** `fallback` declarations, each naming the less specific scene to
+degrade to when the preferred one cannot be told. The loader validated them and the director never
+followed one: a scene that failed late binding simply dropped out, and the conversation fell all the
+way back to the static route.
+
+The director now walks the chain — nearest hop first, at most four hops, cycle-guarded, and re-gated
+at every hop against the identical eligibility stack the preferred scene had to pass. A degrade is
+never a way around a gate: if the general work scene is inside its own cooldown, it is no more
+selectable than the specific one that led to it. Reached only after the preferred scene fails, so a
+fallback never competes with the scene that declared it, and named in the selection trace as
+`degraded to` so it is visible in `/conversations explain`.
+
+Load-time validation is stricter to match, because the field is now load-bearing: a fallback must
+exist, must not name itself, must not close a loop, and must share the purpose and topic of the scene
+that names it. A fallback that changed the subject would answer a question about work with a line
+about the weather and give the player no way to tell that is what happened.
+
+### Added — the committed generated content is verified against its authoring sources
+
+`build.gradle` has claimed since the content compiler landed that `ContentCompilerTest` regenerates
+and re-asserts the committed generated files on every test run. No such test existed. The generated
+corpus — scenes, episode/thread/commitment templates, beat and reply contracts, chat intents, both
+lang files — could drift from `src/content` in either direction and nothing would notice.
+
+It exists now, and it is non-mutating by construction: the whole output tree is copied to a scratch
+directory, the compiler runs against the copy, and the copy is compared back byte for byte. Stale,
+missing and left-over files are all reported by path. A failing check leaves the working tree exactly
+as it found it; regenerating stays an explicit author command.
+
+```
+./gradlew verifyGeneratedConversationContent   # check only, also part of `check`
+./gradlew generateConversationContent          # regenerate, for the author
+```
+
+### Added — continuous integration
+
+The project had no CI. Everything above is checked by `./gradlew check` rather than by compiling —
+unreachable scenes, replies that answer nothing, locale key parity, content drift — and none of it
+ran anywhere but on a maintainer's machine. `.github/workflows/build.yml` now runs the whole suite on
+JDK 17 for every push and pull request, builds the reobfuscated jar, and keeps the jar, the
+conversation reports and (on failure) the test report as artifacts.
+
+The suite is **807 tests**, up from 682.
+
+### Fixed — documentation that described a different mod
+
+Several claims had drifted from the code they describe, and a reader had no way to tell which was
+right:
+
+- the README said radius-local chat was **on** by default; `chatModeLocalChat` has defaulted to
+  `false` since 0.8.1, which is what `CONFIG.md` and the code both say;
+- the README listed two optional integrations. There are four: **MCA: Quests**, **MCA: Reputation**,
+  **Townstead** `[0.7.5,0.8)` and **Serene Seasons**, all of them already in the metadata and config;
+- the README counted **5,524** translated strings per locale. The shipped assets carry **36,255**
+  key/value entries per locale across the 23 namespaces, of which 12,961 are the base `mca_dialogue`
+  pool. Both numbers are now stated, so the metric is unambiguous;
+- the README promised "one unprompted conversation per villager per day". Greetings are the whole of
+  what a villager currently opens on its own; the budget and gate for fuller unsolicited
+  conversations exist and are idle, and the copy now says so rather than describing 1.5.0;
+- two specs disagree about the personality-overlay target — the coherence spec asks for 25% raw, the
+  living-histories spec for 30%. The later number governs and is now named as the one this release is
+  measured against;
+- `DATAPACK.md` documents `fallback`, `max_mentions_per_7_days` and profession-based scene indexing
+  as the load-bearing rules they became this release;
+- `gradle/` held a byte-identical copy of `docs/BRANCHING-CONVERSATIONS-IMPLEMENTATION-PLAN.md` and a
+  stale copy of `docs/PHASE-0-EVIDENCE.md`, both left behind by a move out of another repository.
+  Removed; `docs/` is the one canonical location.
+
+### Added — conversations now declare what they mean
+
+**The old graph knew its own shape and nothing about its own sense.** It could prove a topic was
+reachable, localized, balanced and inside its heart budget while a farmer said the weeds negotiate
+hardest and the game offered "You don't sound like you enjoy it." That happened because MCA decides
+which buttons to show from the *answer's* constraints alone — it never looks at which villager line
+led there — so forty professions' opening lines all fed one page of five fixed replies, and no
+condition on any result could have hidden a button that did not fit.
+
+The fix is a layer the mod did not have: every villager line now declares what it means.
+
+- **A beat** is a `say` pool and the `next` question it opens, treated as one authored unit. It
+  declares its speech act, subject, polarity, how open the villager is to being asked more, the facts
+  every one of its variants establishes, and which player stances make sense after it.
+- **A reply** is one button, bound to its exact `question/answer`. It declares its stance, its tone,
+  the facts its wording takes for granted, and the facts it introduces — so "I'll bring you some" can
+  be refused on any route where nothing established a *some*.
+- **An outcome** says how the villager took it. A rebuff, a hurt or a closed boundary may only open
+  apology, clarification, respect or the door — never a page written for a villager enjoying the
+  conversation.
+
+All of it is datapack-loaded from `data/<namespace>/conversation_beats/*.json` and merged across
+namespaces like the topic catalog, so a profession pack ships its meaning alongside its dialogue with
+no Java patch. Malformed metadata logs and is skipped; a failed reload keeps the previous catalog.
+
+- **`conversations_session` gained a `turn` op.** It names the beat a result is playing, so the live
+  session knows what was just said and what it established. It grants nothing and speaks nothing.
+- **The live session now carries semantic turn state** — current beat and subject, the villager's last
+  act, how the last player line landed, the facts established so far, and a short ring of recent
+  beats. Bounded and transient, as before; anything that must outlive the conversation is still
+  written explicitly.
+
+### Changed — "Tell me what would help" no longer follows "Get away from me"
+
+**The `noticed` branch is the first funnel to be rebuilt.** Thirteen villager lines used to converge
+on a single page whose four buttons were *Tell me what would help*, *I'll be around*, *Let's talk
+about something else* and *I'll let you be*. Those buttons arrived after the villager shared good
+news, after they told you your apology was not wanted, after they flatly declined to elaborate, and
+after they told you to get away from them. Every one of those pairings is a non-sequitur, and no
+condition on any result could have removed a button MCA had already decided to show.
+
+It is now twelve continuation pages, one per meaning:
+
+- an accepted apology, an invitation to explain yourself, and a rebuff that closes the subject;
+- shared elation, and elation you just deflated;
+- a steady week acknowledged, a small trouble admitted but not named, a "fine" defended, and the
+  moment a villager finally says they are not fine;
+- grief validated, grief met with quiet, and grief dismissed.
+
+Each page offers only what its inbound line supports. After a rebuff you may apologise, ask what you
+actually did, back off or leave — nothing else. After grief is dismissed there are three buttons and
+none of them is an offer of help. "Tell me what would help" survives in exactly one place: the page
+you reach by telling a villager, to their face, that they are not fine and you both know it.
+
+Along the way, one variant of the brush-off used to end with "Good day." while its two siblings only
+grumbled — a farewell in a pool whose other lines invited a reply. All three now close the subject,
+so the page they open is right for whichever one a player reads.
+
+**Chat mode moved with it.** The three intents bound to the old page are replaced by thirty-five
+bound to the new ones, so every new button is reachable by typing as well as clicking.
+
+### Changed — good standing no longer asks how to make amends
+
+**Five different verdicts shared one page**, so every player who asked what the village thought of
+them was offered *How could I make things right?* — including the ones nothing was wrong with. The
+villager then had to answer "there's nothing hanging over you that words would fix", which is the
+system apologising for a button it should not have shown.
+
+Standing is now five conversations:
+
+- **well thought of** — ask what they've heard, ask what keeps it that way, or deflect the
+  compliment; the follow-up thanks them or promises to keep deserving it;
+- **not yet placed** — ask what would give them a reason, ask what *they* make of you, or say that
+  being nobody in particular suits you fine;
+- **poorly thought of** — ask what they've heard, ask what would mend it, or say it isn't who you
+  are;
+- **an unresolved incident** — the only place the public apology lives, and the only place it can be
+  offered, because it is the only branch where something is actually outstanding;
+- **asked already today** — press, apologise for asking twice, or leave.
+
+Every one of them names the reputation tier or the recent deed it is actually talking about, and the
+"what have they heard" line is now written three times over, because good news and bad news do not
+sound the same in a villager's mouth.
+
+### Changed — a check-in now answers the state it found
+
+**"How have you been?" had two follow-up pages between it and everything a villager could be.** The
+good-news page received gratitude for a gift, ordinary contentment, a festival, open flirtation, a
+villager alarmed at the blood on the player, and a villager whose good week the player had just
+belittled — and offered all six *Whatever you're doing, keep at it*, *Careful, you'll ruin your
+reputation*, and *Things have been alright with me too*.
+
+Six new pages take the states that never belonged there:
+
+- **the festival** — ask what they do for it, wish them the day, or admit you have been eating since
+  dawn as well;
+- **smitten** — take up the offer, return the warmth, or gently keep things to the weather;
+- **the player is bleeding** — the villager wants you sat down, and the buttons are about your
+  injury, not their week;
+- **the good week you dented** — apologise, give it back to them, or explain what you meant; nothing
+  else;
+- **awake at the wrong hour** — a page about being unable to sleep rather than about a hard stretch
+  generally;
+- **the brush-off** — after "thank you for the vote of confidence", you may apologise, ask again
+  properly, or back off.
+
+The two pages that remain keep every button they had, because once the wrong lines stop arriving at
+them the buttons are right — which is the whole point of splitting by meaning rather than by topic.
+
+### Changed — every trade now has its own conversation
+
+**This is the change the rest of the release was built to make possible.** Thirty-seven professions
+shared one page of five replies. A farmer said the weeds negotiate hardest, an armorer said every
+dent is a funeral that did not happen, a florist said a bouquet is somebody's apology — and all
+three were answered with *You're good at what you do*, *Why does it matter to you?*, *You don't sound
+like you enjoy it*, *You'd say that whether it was true or not*, and *I'll let you work*. Then all
+eight possible reactions to those met one further page offering *Have you tried it the other way?*
+and *It sounds like it's wearing you down*, whichever way the conversation had gone.
+
+**Every one of the thirty-seven now opens a page written for it**, with a follow-up of its own:
+
+- the questions are about the trade. The fisherman is asked what the heron actually takes; the
+  armorer, what keeps him up; the librarian, what the worst thing that happens to a book is; the
+  werewolf expert, what an unprepared month looks like.
+- the compliment names what the village actually gets. *Nobody's died in armour you made.* *The
+  children eat properly because of you.* *People live inside your work.*
+- the challenge is one that trade would really hear. *It's sticks and feathers.* *Stacking rocks
+  isn't a craft.* *It's killing, dressed up in tracking.* Whether it lands as respect or as an
+  insult still turns on personality, as it did before.
+- the follow-up asks the second question that only makes sense after the first: whether the dents
+  tell the armorer anything, which book the librarian would save first, whether the woodworker can
+  really name the tree.
+
+Two pages remain shared, and only for the villagers they are actually about: one for a villager who
+likes the work — which is also the coherent fallback for a profession from a mod this one has never
+heard of — and one for a villager who does not, where "it sounds like it's wearing you down" finally
+sits under a line about hating the job rather than under a line about loving it.
+
+### Added — six things to ask every trade about
+
+**One page per trade is not a conversation; it is a better first line.** Having given each of the
+thirty-seven professions its own opening page, the obvious next question was what happens when a
+player asks about the same trade twice — and the answer was the same page again.
+
+Every trade now has six subjects instead of one:
+
+- **the work in hand** — what is actually on the bench, in the pot, down the drift, on the shore
+  today, and what would go wrong if it were left;
+- **the craft** — who taught it, what took years, and what still cannot be written down;
+- **the risk** — the part of the trade that costs something, which for most of them is not danger
+  but a decision somebody has to make alone;
+- **what the village gets** — the ledger the villager keeps privately and has never had read back
+  to them;
+- **where it goes** — the thing they would build, learn, hand on or walk away to, and what is in
+  the way of it.
+
+That is a hundred and eighty-five new pages on top of the thirty-seven identity pages, each with
+three replies of its own — a question about the trade, an offer of hands or an acknowledgement, and
+a second question that only makes sense once the first has been answered. Every one of them is
+written for its trade: the shepherd is asked which of three counts they trust, the fletcher what is
+wrong with a bent feather, the cartographer what a dotted line means, the miner how they know four
+props are enough, the scribe how a first-hand account differs from a well-told second-hand one. The
+villager who never had a trade and the one the village decided was simple get all six as well —
+being unemployed is a subject, not an absence of one.
+
+Every page carries beat contracts and reply contracts like the rest of the corpus, so the lint holds
+them to the same rule: no button appears under a line it does not answer. All of it is reachable by
+typing as well as clicking, and all of it is written in both locales.
+
+### Added — professions are described, not just named
+
+`data/<namespace>/profession_profiles/*.json` declares what a trade actually involves: its
+archetype, the subjects it can be got talking about, its materials, risks, who in the village depends
+on it, and which facts about it are worth remembering between conversations. All thirty-seven ship
+with one, and the roster is derived from the work router itself, so a profession added without a
+profile fails the build and a profile for a profession nothing routes to fails it too.
+
+A trade from a mod this one has never seen gets a generic profile built from its display name —
+enough to hold a conversation, and carrying no invented details about a craft nobody here knows.
+
+### Changed — an optional mod's professions live in that mod's files
+
+**Six of the thirty-seven trades come from mods this one has never required**, and until now
+everything they said was mixed into the same three files as the farmer's. That is invisible at
+runtime — the loaders merge a directory — and it is the difference between deleting a file and
+picking a hundred entries out of a shared one when Vampirism renames a profession.
+
+Each owning mod now has files of its own: `work_<owner>.json` and `terminal_work_<owner>.json` for
+its beats and replies, `profession_<owner>.json` for its chat intents, and the profile file it
+already had. The dialogue pages were always one file each, named after the trade. Between them, the
+whole of what this mod says about More Villagers, Ars Nouveau, Chef's Delight, Ice and Fire,
+Vampirism and Werewolves can be listed — and removed — without opening a shared file.
+
+The new lint holds that in place and checks the thing underneath it: no profession-owning mod appears
+in `mods.toml` at all, mandatory or optional; only Forge, Minecraft and MCA are ever mandatory; each
+owner's files contain that owner's professions and nothing else; and every chat intent bound to an
+optional trade's page is scoped to that page, so an absent mod cannot cost a player a wrong match on
+a typed line. The roster is read from the shipped work router rather than kept by hand, so a seventh
+optional mod is covered the day it is added.
+
+### Added — personality is audible where it matters
+
+**Sixteen personalities, and one narrator.** MCA rolls a personality onto every villager and this mod
+has always shipped a lang overlay per personality — but the overlays stopped at the topic openers.
+A villager said one sentence in their own voice and then handed the next six exchanges to a single
+narrator. Confident and gloomy closed a subject against you in identical words; a crabby farmer and
+a tender one described their trade with the same sentence.
+
+Three things changed.
+
+**Voice families.** Spec §9.1 is explicit that personalization composes in layers and that a separate
+tree per combination is the wrong shape — sixteen paraphrases of one sentence is exactly what the
+paraphrase lint exists to reject. What actually differs between a confident villager and a crabby one
+telling you the thing they do not tell people is not the sentiment, it is the *approach*: whether
+they state it flat, joke first, turn it outward, understate it, feel its weight, or take their time.
+There are six of those in MCA's roster, not sixteen. `VoiceFamily` is the documented map from every
+personality — 7.7 ids, the 7.6 spellings, and `athletic` — to one of them, and the build enforces
+that the six families and the overlay roster are the same set.
+
+**Signature beats.** §9.3 designates the lines where personality must be audible, and
+`SignatureBeat` derives that set from the beat contracts instead of a hand-kept list: a beat is a
+rebuff because its speech act is a rupture, not because somebody ticked a box. Five tiers — the line
+that opens a trade and the line about how it was learned; refusals, hurt, boundaries and dismissals;
+deep-topic disclosures; commitments; and callbacks. Two hundred and twenty-one pools, and a new one
+authored next month arrives already designated.
+
+**All of them are written.** Every signature pool now carries authored lines in all twenty-one
+personality namespaces, at full variant count, in both locales — a little over twenty thousand lines,
+authored once per family and expanded by the build. A gloomy shepherd and a crabby one no longer
+close a subject the same way. Ask a librarian what they do and the answer depends on who is asking
+and who is answering.
+
+The lint holds it: a signature pool with no coverage fails the build unless it is named in
+`src/test/resources/signature_overlay_debt.txt` with a reason, and a line named there fails once it
+has been written — so the ledger can only shrink. It currently holds nothing. Overlay coverage across
+the whole corpus went from 1% of say pools to 5.8%, and the floor may only be raised; §9.3's 25% is
+the target the next releases are aimed at, "prioritizing salience over raw percentage" as the spec
+asks.
+
+Along the way, one personality overlay for the burnout reply had been written without a variant
+suffix while its base pool has three variants, so MCA could never have drawn it. It is now a proper
+three-variant pool in every namespace.
+
+### Changed — which subject a villager opens with depends on who they are
+
+Every trade has six subjects, and the router weighted all six equally: a gloomy villager was exactly
+as likely to open on what the village gets out of their work as a friendly one, and a confident one
+as likely to open on what it costs them. Six equal weights is not personalization; it is a coin toss
+with six sides.
+
+Each trade now carries a second router result per subject, conditioned on the voice family that
+subject belongs to. The bright voice reaches for what is happening today, the quiet one for the
+craft, the tender one for the risk, the warm one for who the work is for, the settled one for the
+long view, and the plainspoken one simply says what the trade is.
+
+**The unconditioned result stays.** That is the part the new lint cares about most: a preference is a
+thumb on the scale, never a rail. A confident villager who can never once mention the risk is a worse
+villager than one who mentions it slightly less often, and the build fails if a subject ever becomes
+reachable only by the personalities that prefer it.
+
+### Changed — "has this person earned it?" is asked by name, not by number
+
+Forty results were gated on `hearts_max: 24`, `hearts_max: 59` and `hearts_min: 0`. Nobody reading
+those could say what they meant, and nobody changing them could find every copy — which is exactly
+the shape spec §9.4 asks the corpus to stop using.
+
+`RelationshipBand` is now the single documented source of truth — stranger, acquaintance, friend,
+confidant, partner, family, tense, hostile — and a new `conversations_relationship` condition lets
+dialogue name one:
+
+```json
+{"conversations_relationship": {"at_least": "friend"}}
+{"conversations_relationship": ["stranger", "tense", "hostile"]}
+```
+
+All forty gates were migrated, and a test walks every heart total from −100 to 120 to prove the
+bands that replaced them cover exactly the same players — including negative totals, which is why
+the two `hearts_max` forms name the ruptured bands explicitly. The `friend` threshold sits at sixty
+rather than a rounder fifty because 24 and 59 were already the corpus's own boundaries: the bands
+describe the content that is written rather than asking it to move.
+
+The resolver puts a rupture above warmth and a marriage above a heart total — ninety-five hearts with
+something unresolved between you is not a friendship, and a spouse is a spouse at five. It fails
+soft: an unreadable relationship is a stranger, because a compat break must make villagers reticent
+rather than make them confide in someone they have never met. The `family` band is in the vocabulary
+and deliberately never returned, since MCA's parent/child relations are not among the members this
+mod binds; the lint keeps shipped content from gating on it until that binding exists.
+
+### Added — teenagers get their own news
+
+Every topic told the three ages apart except one. A ten-year-old and a sixteen-year-old were routed
+to the same news page and drew from the same gossip pool — a pool written in a child's voice, in
+which a wedding is "there was cake, I had two bits".
+
+Teenagers now have a branch of their own: eight gossip pools in a sixteen-year-old's voice, a page,
+four replies and their chat intents. The difference is not vocabulary. The child reports that a baby
+was born; the teenager reports that a baby was born and that nobody has asked how the mother is, and
+that they will be the one minding it every second evening. Telling them straight is worth something
+to them, and being told they are too young to repeat a thing lands as the rebuff it is — with
+personality overlays in all twenty-one namespaces, because a rebuff is a signature beat.
+
+A new lint holds the whole separation in place: within one topic, no two age groups may open the
+same page or draw from the same pool.
+
+### Added — the arcs are a promise, and both halves are now declared
+
+Eight topics already came back days later: tell a villager a fear and they raise it again, and what
+they say depends on what you did about it. That worked. It was never *declared* — the beat contract
+has carried a `callback` field since the metadata layer landed and not one beat used it. So nothing
+checked that the line which advances an arc and the line which resumes it are talking about the same
+thing; the two halves could drift apart and every lint would still pass, because each half is
+individually well-formed.
+
+Ninety beats now declare the callback they make, read from the shipped results rather than a
+hand-kept list, and a new lint joins the halves: a line that advances an arc must declare it, a
+declaration must name lines that can actually consume it, and an arc must be startable and
+resumable — with more than one way in and more than one way back, or it is a scripted sequel rather
+than something the player did.
+
+**It found a half-built feature immediately.** Twelve results advanced the `us` and `family` arcs —
+every serious choice in the relationship and family topics — and neither arc had a single page that
+read the progress back. You negotiated a future, or were told a worry and gave the villager space,
+and they never raised it again. Both arcs now return: three pages each, with what the villager says
+turning on whether you held to what you said, let it drift, remembered, or admit you forgot.
+
+Because a callback is a signature beat, all ninety carry personality overlays in every namespace.
+Overlay coverage is now 7.7% of say pools, up from 1% at the start of the release.
+
+### Added — the plan a villager told you about now comes back
+
+Every one of the thirty-seven professions would tell you, once, the single thing they wanted. The
+armourer's suit that nobody ever needs. The priest's list that has never been written down. The
+outlaw's trade at any wage, from anyone willing to be seen teaching him. And the next conversation
+began as though you had never asked, because the work topic had no callbacks at all — the one thing
+spec section 7.3 asks each profession for by name.
+
+Encouraging that plan is now a promise the mod keeps. The profession hub opens a resume page when
+the arc is set, and the line that opens it is that profession's own: thirty-seven of them, each about
+the plan that profession actually voiced, in the three shapes a plan takes between conversations. It
+moved, it did not, or it turned into something else. You can ask what the next step is, ask what
+would move it, or say you have heard this before — and the last of those is answered honestly.
+
+All thirty-seven of the lines that make the promise are written in every personality namespace, so
+the ledger of unwritten signature overlays is still empty.
+
+### Added — seven standard topics that never remembered anything
+
+Section 8.1 asks every standard topic for at least three callbacks or state-sensitive revisits.
+Seven had none: village, people, neighbour, rumours, standing, news and noticed. You could offer to
+put a hand to a fault in the wall, take an errand quietly to somebody's door, agree not to spread a
+thing that was probably untrue, or promise to look in on a villager who was hurt — and none of it
+survived the conversation it happened in.
+
+Each of the seven now has an arc, advanced by the two places in that topic where the player actually
+undertakes something. The village asks when would suit. The neighbour tells you they mentioned
+somebody had been, and didn't say who. The one who was hurt says you came back, or says plainly that
+you did not. Rumours tells you whether the thing you asked to be kept has been kept — and, once,
+that it got out and not through them, which is a thing they can't prove and you can choose to
+believe.
+
+Fourteen advancing lines and three disclosures, all written in every personality namespace.
+
+### Added — the release now ships its own coverage report
+
+Phase 9 asks for a content coverage report in the release artifacts, and a hand-maintained coverage
+table is wrong within a week. This one is generated and asserted deterministic, so the interesting
+question -- "what did this change do to it" -- is a diff.
+
+`./gradlew build` now leaves four documents beside the jar in `build/libs/reports/`: the adjacency
+report in English and Portuguese, the coverage table, and the (empty) list of uncontracted routes.
+The coverage table counts contracts, every topic's depth against the target its own depth class
+sets, personality overlay coverage, chat intents, profession profiles and locale key totals.
+
+### Added — authoring documentation for everything the depth pass introduced
+
+`DATAPACK.md` gained sections on what a beat's `subject` is for and the depth each class owes, the
+wildcard reply contract the gossip pages need and why nothing else should use it, the two verbal-tic
+caps and what they exclude, the generated reports, and the debug commands worth reaching for in a bug
+report. The authoring checklist gained the three items the new lints enforce.
+
+It also gained migration notes: heart numbers replaced by relationship bands with the exact
+thresholds that preserve the old gates, why MCA's native personality condition must never be used,
+where an optional mod's professions live, that beat subject ids were renamed, and that every reply
+button now needs a chat intent.
+
+### Added — every button can now be said out loud
+
+Spec section 16 asks that every non-exit GUI answer be selectable through chat mode. Eighty-nine
+were not. They were the pages the coherence migration left alone: you could press "What's keeping
+you up?" at two in the morning, and typing it did nothing at all.
+
+All eighty-nine have chat intents now, and every phrase they add is asserted in the matcher test, so
+"selectable" is a fact and not a claim. A new lint keeps it that way in both directions — a reply
+button with no intent fails the build, and an intent naming a button that no longer exists fails
+too. Menus and ways out are exempt by the mod's own existing rule: chat jumps straight to a
+question-and-answer pair, so the menu path is never walked, and "never mind" is the way out.
+
+Two shipped intents needed a decisive word once the corpus grew by ninety entries — inverse document
+frequency shifts under everything — and both were fixed by giving the in-context intent the word its
+own phrase turns on, rather than by weakening a topic entry a player types cold.
+
+### Fixed — twenty-nine reply buttons that had no contract
+
+The gossip-driven pages — neighbour, the five news branches, and rumours — were the ones the
+coherence migration could not reach, because their opener is not a `say` key at all: it is chosen by
+event type at runtime, so there is no single inbound line to name. They now answer the wildcard,
+which for a gossip page is the truth, and section 16's "100% of named response answers have reply
+contracts" is met.
+
+While contracting them, a quieter bug surfaced: a hundred and thirty-six results played a line whose
+beat contract existed and never recorded it, because the result carried no beat id. Everything that
+reads the session afterwards — facts, callbacks, the stored subject — saw nothing happen. They are
+stamped now.
+
+### Changed — the mod stopped saying "Aye"
+
+Nine thousand lines written to one brief drift towards each other, and two habits had set in that no
+paraphrase check can see, because each line on its own is perfectly good. "Aye" opened 3.7% of the
+English corpus. "Right you are." stood fifty times, "I'll let you get on." thirty-seven, and between
+eight sentences they were doing every goodbye in the mod.
+
+They are thinned out, and two caps now hold the line: a word that is not an ordinary sentence opener
+may begin at most one line in fifty, and no exact sentence may stand more than twelve times. Both
+run over Portuguese as well as English, with a Portuguese list of ordinary openers rather than an
+English one translated, and both exclude button labels — a label reading the same on every page is
+an affordance, not a tic, and the lint asks the dialogue files which keys are labels rather than
+guessing from the key's shape.
+
+Four Portuguese lines had collapsed several distinct English goodbyes into one apiece; each minority
+reading has its own words back.
+
+### Added — the review artifact now reads in Portuguese too
+
+Key and placeholder parity was already exact, and says nothing about whether the Portuguese
+conversation *reads*: parity is satisfied by a key that exists. The adjacency report — every node,
+every line that can open it, every button and every reaction — now renders through the Portuguese
+lang file as well, to `build/reports/conversations/adjacency.pt_br.md`, and fails on the two things a
+reviewer cannot work around: a pool with no Portuguese lines, and a button with no Portuguese
+wording.
+
+### Added — a broken datapack no longer takes the conversation with it
+
+Beat contracts are keyed twice, by id and by the route they contract, and two packs that both claim
+one route are a real conflict the catalog refuses to build. The loader has always kept the last good
+catalog rather than emptying itself, and nothing proved it. Now something does — including the other
+half, which matters just as much: a pack that removes every beat has removed every beat, and that is
+a choice, not a failure.
+
+### Changed — `origin` moved to Personal, and two topics stayed where they were
+
+Section 14.1 files `origin`, `player` and `shared_history` under particular categories. `origin` has
+moved to Personal to match, because where somebody is from is a fact about them rather than about
+the place they live now.
+
+`player` and `shared_history` have deliberately not moved to Relationships. That category is gated on
+`family` in the shipped hub, so a topic placed there would be invisible to every villager who is not
+related to you — which is the opposite of what both topics are for. "What do you make of me?" is a
+question for anybody, and a shared history is precisely how a stranger stops being one. They stay
+under Personal and Events, where the people who need them can reach them.
+
+### Added — a coverage number that cannot be gamed
+
+Section 16 sets two personality-overlay targets, and the plan says outright that only one of them can
+be faked: "a raw percentage may not be met by overlaying terminal small-talk filler." A raw count
+treats a farewell and a confession as one pool each, so a corpus could reach its number by writing
+twenty-one voices for "see you later" and none for the line that matters.
+
+Every say pool now carries a voice tier read off what its beat already declares, so a line cannot be
+promoted by relabelling it: a **signature** line (the ones §9.3 designates) is priced at eight, a
+**substantive** one — a line that leaves the subject open, which is the body of a conversation — at
+four, and everything guarded, closing or terminal at one. Salience-weighted coverage is the ratio of
+those weights, and it ships in `reports/coverage.md` beside the raw figure, with the per-tier
+breakdown that shows where the gap actually is.
+
+This release stands at **24.9% salience-weighted** against a 90% target, and the breakdown says
+exactly why: the signature tier is at 100%, and the 2,319 substantive pools are at 0.9%. Both numbers
+now have a ratchet that fails the build if they fall.
+
+### Added — a typed claim can always be pointed back at a click
+
+Storing what a player said about themselves is the one place this mod keeps a record whose origin is a
+person rather than the world, and the entire safety argument for doing it is that the record can be
+traced to a button. The machinery enforced that; nothing checked the content, and no content used it.
+
+Both are fixed. Funnel replies can now carry a claim, the first two ship on the `player` topic, and
+three lints hold the invariant for everything written after: a recorded claim names the button it is
+attached to and no other, it carries a value the store can actually hold, and nothing waits on a claim
+no button can record — a condition on a claim nothing writes is a branch that can never be taken.
+
+### Added — the feature switches are checked, not just documented
+
+Every switch in this mod is supposed to have an off state that reproduces the previous release
+exactly, and that promise lives in the content: a generated route sinks itself when its feature is
+disabled and the hand-written route underneath stays available. A route that forgot one of its sinks
+would not produce an error — it would produce a villager answering a question nobody can turn off, and
+only somebody playing with the layer disabled would ever find it.
+
+All 286 generated routes are now checked to stand down for `branching` and `topics`, and every
+preselected-scene route for `dynamic` as well. Separately, every button carrying a generated route is
+checked to keep a route that survives the whole layer being switched off.
+
+The sign turned out to matter more than the presence: `conversations_disabled` is true *while* a
+feature is off, so a negative chance on it is a route removing itself from the off state and a
+positive one is a route that exists *because* of it. The first version of this lint read both as
+sinks and called every correct fallback a hole.
+
+### Added — a dedicated server is not allowed to reach for a client class
+
+A client class on a server path works perfectly in single-player and takes the mod down the first time
+somebody runs a server. That is now a build failure: no source outside the two declared client
+packages may import `net.minecraft.client`, no mixin in the common block may name a client type, and
+every mixin source must be declared in exactly one of the two blocks — one declared in neither does
+nothing at all, silently.
+
+### Added — a hub that knows what this villager has going on
+
+The menu was the same six categories for every villager in the world, whatever was happening to them.
+It now surfaces up to three contextual entries above those categories, and each answers a different
+question about the person in front of you:
+
+1. **Where were we?** — the highest-priority thread the two of you are already in the middle of.
+2. **What's on your mind?** — the villager's most salient live situation that you have *not* been
+   told about.
+3. **Can I ask about…** — the most salient situation you *have* been told about, offered again.
+
+The privacy rule is structural rather than something content has to remember. A dynamic label may
+never be more specific than a domain — your work, the village, your family, your day, or simply
+"something" — so there is no wording available to it that could name a person or expose a confidence.
+The middle entry is the strictest case: by construction the player has no way of knowing what it is,
+so its label says nothing at all, and there is exactly one such entry rather than one per domain,
+because five of them could be read for a hint. Fears, regrets and a secret all reach the player as the
+same word.
+
+Two further refusals: a situation recorded `speaker_only` is never advertised at all — a menu entry is
+a standing offer and a confidence is not — and the same topic is never offered twice under two labels,
+which is the menu that makes a player think the two buttons differ.
+
+This ships in chat mode, where the mod renders its own text and can both label and route freely.
+Saying one of the offers opens that topic's real conversation, exactly as pressing its button would;
+anything that merely resembles an offer falls through to ordinary matching rather than being swallowed.
+The GUI keeps its six fixed categories this release. `dynamicTopicSlots = 0` reproduces the fixed six-category hub
+exactly, and that knob is now actually read — it had been in the config and consulted by nothing.
+
+### Added — a second villager can join in, on five terms and no others
+
+Group conversation is the feature every game of this kind gets wrong in the same way: a bystander who
+may say anything ends up saying nothing in particular, and the result is a chorus of villagers
+agreeing with each other. So this first slice is chat-only, off by default, and closed.
+
+Five shapes exist and nothing else is allowed: corroborating or qualifying something public, differing
+about a low-stakes preference, a coworker adding a detail only the trade would know, a family member
+remembering the same event differently, and somebody saying "that isn't yours to tell."
+
+Each shape names the footings an interjection may rest on, and that is what does the work:
+
+- Corroboration needs having been there, having been told by somebody who was, or the thing having
+  been announced. A villager with no connection to an event cannot confirm it.
+- A trade detail needs the trade — compared exactly, not by archetype. A fisherman and a farmer are
+  both outdoors, which is not the same as knowing which batch to use.
+- A different memory needs the family tree, read from MCA rather than kept here.
+- A boundary needs standing. Objecting on behalf of a thing you know nothing about is an
+  interruption, not a boundary.
+- Only friendly disagreement is open to anybody, because a preference needs no source — which is
+  exactly why it is confined to things nothing turns on.
+
+Every interjection also has to answer the beat that was just spoken. A line that answers some other
+beat is a line that merely happened to be said next, which is the thing the plan rules out by name.
+
+Three speakers including the lead, and the cap is not a tuning knob upward: a fourth line arrives
+while the player is still reading the second. Turn order is fixed rather than simultaneous, and a
+boundary goes first — hearing "that isn't yours to tell" after two people have already added detail
+to the thing is worse than not hearing it at all. Nobody speaks twice, and while somebody is spending
+a confidence nobody makes small talk over it.
+
+Fifteen lines ship, three per shape, in both locales. Turn it on with `group.enabled`.
+
+### Added — news that travels, and can be corrected
+
+A thing one villager knows can now reach the villager standing next to them, and every rule about it
+is a refusal rather than a feature.
+
+The event id survives every hop. That is the whole point: a story that has been round the village
+three times is still *the same event*, so a later correction addresses it rather than one villager's
+copy of it. `conversations_episode` gained `{"op": "correct"}` for exactly that — it changes the
+footing, not the event, and never the source, because being told the truth does not mean they were
+there after all.
+
+What a story loses on the way: one step of confidence per hop, fifteen salience per hop, and after
+three hops it stops entirely. What it does not lose is its privacy — a confidence does not become
+ordinary by being repeated — and what it never gains is detail. Propagation weakens an account; it
+does not invent one.
+
+- Anything the holder may not share does not move at all.
+- Where a fact may be described but its people may not be named, the participants are **dropped from
+  the copy**, not carried and hidden. A name kept in a record is one authoring mistake away from
+  being spoken.
+- What a player said about themselves never travels unless the player made it public. Permission has
+  exactly one representation, and it is the privacy level itself: a flag beside it would allow the
+  contradiction of a confidential fact that may nonetheless be repeated.
+
+It runs on the existing low-frequency sweep, among villagers near an online player, and moves at most
+four stories per pass across the whole server. The bound on *where* is not only about cost — a rumour
+spreading through empty chunks would be a simulation nobody could have witnessed, and the first a
+player heard of it would be a villager referring to something that had never happened in front of
+anyone.
+
+Provenance gained a hop counter for this, and the knowledge sources now carry two footings rather
+than one: what a source gives by default, and the firmest it could honestly support. Collapsing those
+into a single number meant either believing every rumour or never being able to be told the truth.
+
+### Fixed — the daily limit on villagers starting conversations was never enforced
+
+`maxInitiativesPerVillagerPlayerDay` has been in the config since the living-histories layer landed
+and nothing read it. The anti-spam policy existed in three places that each knew part of it — the
+director charged a score penalty for interrupting somebody working, the greeter checked mutes, the cap
+was a number in a file — which is a policy with holes in it.
+
+Every rule now lives in one gate that every initiative path asks, and the order of its checks is
+itself part of the policy:
+
+1. **A mute outranks everything.** A player who has said "stop talking" is not owed an exception for a
+   villager who happens to have news. If the mute cannot be read, it is treated as present — silence
+   is the only safe direction to fail in for a rule that exists to honour that request.
+2. **What the villager is in the middle of comes next**, before any budget is spent, because an
+   interruption that should not happen at all should not cost anybody their daily allowance. Somebody
+   asleep, fighting, panicking, or in another player's interaction screen is unavailable for
+   everything except an acute scene. Somebody grieving or part-way through a chore is unavailable for
+   small talk and an opinion request, and can still be told a promise has come due.
+3. **A fifteen-second real-time cooldown**, which the two purposes that bypass the daily cap still
+   have to wait out — "may bypass the daily cap" must not mean "may happen twice in the same breath".
+4. **Then the daily budget**, spent only by an initiative that opens a decision page. A villager
+   calling hello across the square is a passing line, not a page, and does not use up the day's one
+   chance to raise something that needs an answer.
+
+Proactive greeting now goes through the gate rather than its own partial copy of these rules, so a
+villager mid-chore or asleep no longer hails anybody. And when several things are outstanding at once,
+exactly one is surfaced: the ranking is by how much interrupting somebody for it costs, which turns
+out to be the same order the plan lists the initiative classes in.
+
+### Added — villages that are somewhere in particular
+
+Every village in the game was the same village with different buildings. There was nothing a resident
+could refer to that a resident of the next settlement could not have said just as well.
+
+A village now has six things, drawn once and kept: a tradition, a public value, a shared work worry,
+a landmark, a festival, and an argument currently going on. The draw is seeded on the world seed and
+the village id and nothing else — not the day, not the population, not who is asking — so two players
+walking in from opposite directions find the same place, and a restart does not quietly rewrite what
+the village believes about itself. Twenty-four tokens ship, four per family, in both locales.
+
+The point is not the tokens; it is that residents do not all agree about them. A culture token names
+the identity tokens whose holders are for it and whose holders have a reservation, so the festival
+reaches each villager through who that villager already is. Somebody who values hospitality endorses
+the frost supper. Somebody averse to crowds has something to say about it. Most residents ignore it,
+which is the honest majority position and not a failure state — and a villager with no identity
+profile holds no view at all rather than being given one.
+
+- A village is all six families or none. A partial culture would hand every scene binding a landmark
+  a hole to handle.
+- On a merge the surviving village keeps its own culture and records that it took the other one in,
+  so the absorbed id keeps resolving for residents who came across. Blending the two would leave
+  everybody living somewhere that had never existed.
+- A wanderer has no culture, and that reads as *unknown* rather than as an empty set. An empty set
+  would say "this village believes nothing", which is never true.
+- Renaming a token without stranding the villages that drew it is what the alias table is for.
+
+Datapacks gained `data/<namespace>/village_culture/` and the `conversations_culture` condition, which
+asks either what the village keeps or what this resident makes of it — or both at once, so a page
+cannot fire for a villager who questions a festival their village does not actually hold.
+
+Townstead installs get six more, in their own file and each declaring the mod that owns it: an
+apprentice year, a rule that nobody here grows old alone, a worry that the trades are being learned
+less well than they were, the first house, the naming day, and an argument about whether the town
+should keep growing. They are things only Townstead makes true, and on a plain install the catalog
+filters them out before a village can draw one.
+
+### Added — who people are to each other, beyond the family tree
+
+MCA already knows who is whose parent, child, sibling or partner, and this mod does not keep a second
+copy of that — a duplicate family graph is a graph that goes wrong. What nothing recorded was the
+rest of a village: who works beside whom, who taught whom their trade, whose work depends on whose,
+who is being looked after, and who somebody takes the long way round to avoid.
+
+Eleven observed roles now exist, each with a cause and a lifetime that belongs to the kind of
+relationship rather than to whichever code path noticed it. A mentorship, a supply dependency and
+somebody being cared for last until they are explicitly withdrawn. Having been at the same fire lasts
+three weeks. The same argument twice lasts a month, so a bad afternoon does not become a permanent
+feud.
+
+- A role with no cause is refused at the door, exactly as an opinion is. "I avoid him" with nothing
+  behind it is the drama the plan rules out by name.
+- Seeing a role again refreshes when it lapses and keeps the day it began, which is what lets a line
+  say "for years now" and be right. `conversations_role` with `min_days` is the condition that
+  checks it.
+- Roles are directional, and the mirror is never created automatically. That a smith counts the
+  farmer a supplier is not evidence the farmer counts the smith a customer.
+- A role that never expires can still be withdrawn, or a villager introduces somebody as their
+  apprentice a decade after they left.
+- When the per-villager cap is reached, the edge given up is the one with least to say: an expiring
+  role before a structural one. A mentorship is not evicted to make room for a shared bonfire.
+
+Datapacks gained the `conversations_role` condition and action. Both share the existing social-edge
+cap and the `socialOpinionsEnabled` switch, because they are one layer to a server owner: how much a
+village remembers about itself.
+
+### Added — a villager now knows *how* they know
+
+An episode used to carry a free-text `source` next to a privacy level and a confidence, and nothing
+tied the three together. That allowed a record which said a villager was *certain* about a thing they
+had heard as an *unknown rumour* — specificity with no source behind it, which is the exact failure
+the plan rules out.
+
+The four fields section 16.3 asks for are now one bundle with its invariants enforced where the
+record is built:
+
+- **Knowledge source** — witnessed, participant, family, coworker, told by a named person, public
+  notice, or unattributed rumour. Confidence is clamped to the firmest footing the source can bear,
+  so a rumour cannot be spoken as an observation however a datapack marked it.
+- **Share permission** — may name, may describe anonymously, may not share. It may be narrower than
+  the privacy level implies and never wider, so a confidence cannot be laundered by relabelling what
+  may be done with it. It governs passing a thing on; it never stops the person a thing happened to
+  from speaking about their own life.
+- **Distortion** — authored only, and the runtime never sets it. Propagation costs confidence and
+  adds hedging; it does not invent detail. That is what lets two villagers read the same public event
+  differently without either contradicting the log about what actually happened.
+
+`told_by` with nobody named degrades to an unattributed rumour rather than being kept as a chain the
+villager could not produce, and a teller attached to a first-hand source is dropped rather than
+carried as decoration. Retelling an episode preserves its event id, so a later correction can address
+the same event rather than a copy of it.
+
+Datapacks gained `knowledge`, `share` and `distortion` on episode templates. Saves from earlier
+releases are read as they were written: the three loose fields become a well-formed bundle with
+permission derived from the privacy level already on the record.
+
+### Added — seven new things to ask a villager about
+
+The catalog had twenty-eight topics and no way to ask a villager what she enjoys, what she will not
+do, where she came from, what she makes of you, how her days actually run, which corner of the
+village she is fond of, or what the two of you have been through. Section 8 names all seven. They now
+exist, in both locales, and each one is built the same way the shipped topics are rather than as a
+single line with three replies bolted to it.
+
+- **interests** — what she does that is hers, and what it would take to be shown it.
+- **values** — the rule she holds to and where she got it, plus what holding to it cost her this
+  season and the one she was raised on and has since put down.
+- **player** — the only topic where you are the subject. Her first reading of you, her current one,
+  the afternoon that changed it, and what she says about you when you are not there. Asking for the
+  unflattering half is a real button and she answers it.
+- **routine** — the shape of a day and the quarter of an hour in it she will move anything to
+  protect, with the two ends nobody sees: the first hour, and the hour after the work is done.
+- **origin** — where she is from, what she carried here, the season that still smells like the old
+  place, and whether this one has become home yet. She has an answer to that and she is not sure it
+  is the right one.
+- **place** — the corner of the village she would defend in an argument, and the doorway she has
+  walked around rather than through for four years.
+- **shared_history** — the record she keeps of the two of you, the entry you have certainly
+  forgotten, the thing neither of you mentions, and the date nobody marks. It is adult-only and both
+  scenes want time on the clock, because there has to be a history before there is a topic.
+
+Each one ships as three tiers on a single button, and only ever one of them is live, so the
+consequence of pressing it is never a lottery. A context-gated **scene** wins when its conditions
+hold — the hour, the season, how long you have known each other, how close you are. Below that a
+two-page **funnel** opens the subject and then goes one step further into it, with a brush-off on
+each page that ends the conversation rather than pretending the subject is still open. Below that,
+for anyone playing with branching switched off, the plain legacy line, so nothing about switching the
+feature off costs a player an answer.
+
+### Added — twenty-nine subjects the topics were missing, and the ledger is empty
+
+The depth lint arrived with fourteen topics on its ledger. It is now empty: every topic in the
+catalog meets the subject-family breadth its own depth class asks for.
+
+Part of that was correcting metadata rather than writing content. Whole topics carried a single
+blanket subject — `village.home` covered praise, criticism, a named fault, an offer of help and an
+insult alike — so the lint was measuring a label instead of the conversation. Naming each beat after
+what the villager is actually talking about closed `news`, `people` and `village` on its own, and it
+means the trace exporter and the session's stored subject now say something true.
+
+The rest is new:
+
+- **standing** gained the three reputation states section 8 names and the topic did not have. There
+  is no tally in most villages, and now saying so opens a conversation instead of ending one: the
+  villager will tell you how *they* read you, who would know if anyone, and what they think of being
+  measured at all. Above that, being *spoken well of* — by a particular person, out of your hearing —
+  is its own branch, because it is not the same as a good score. And a village that is genuinely
+  split about you is not a village with no opinion: that has a branch too, where you can ask which
+  half the speaker is in and what the other half is still holding on to.
+- **noticed** gained six. Section 8 lists grief, joy, anger, guardedness, injury, pregnancy, pride,
+  fear and ordinary wellbeing; four existed. A villager on four hearts said they were fine, because
+  "fine" was the fallback and nothing looked at their health. So did one part-way through an
+  infection, one who was pregnant, one who had just watched you finish something difficult for them
+  — the mod already records that as pride and nothing read it — and one who was simply worn through.
+  Guardedness was the largest gap: a villager who barely knows you got the same warm page as your
+  spouse. It is now a disclosure level with a real cost to pressing.
+- **neighbour** and **rumors** each gained a third level. Both ran two decisions deep and stopped.
+  You can now ask after the person rather than the story — their family, whether the two of them get
+  on, whether they need anything — and whether the villager should be telling you any of it, which
+  is the disclosure-posture check section 8 asks for, made into a button rather than a rule the
+  content has to remember. A rumour can be questioned in the same way: is it serious, do you believe
+  it, is any of it about me, and is this old news everyone but me already has.
+- The seven **relationship topics** gained twelve between them, each one a thing section 8 names by
+  hand and none of them had: a child's pride and a child's question about a family event; a promise
+  you made and have not kept; what they made of you at the start and the version of that afternoon
+  you remember differently; where the two of you would actually live; what they are grateful for and
+  the thing they have not said; whether they want to be listened to rather than helped, and whether
+  what they need is simply to know something.
+
+### Added — every topic is now held to the depth it claims
+
+The graph lint already counted *decisions* along a branch. That is the easy half of spec §8.1. The
+other half is breadth: a standard topic needs semantic beat families rather than one subject in four
+costumes, a deep topic needs several disclosure levels, and nothing was counting either.
+
+A new lint measures every catalog topic against the floors its own depth class declares — subject
+families, disclosure levels, and whether a deep topic remembers anything between conversations — and
+`src/test/resources/topic_depth_debt.txt` records, per topic, exactly how many subject families each
+one is still short by. The ledger is a ceiling: a topic that falls further behind fails the build,
+and a topic that reaches its target and is still listed fails too, so it can only shrink. Fourteen
+topics are on it today, and the number beside each is now a fact rather than an impression.
+
+### Added — a rumour can be private
+
+Spec §8 asks the rumours topic to carry a privacy level and to "distinguish harmless chatter from
+death, divorce, crime, or a private secret". It did not: a death and a wedding arrived on the same
+page with the same three buttons, and every line in the topic was equally open. There was no version
+of the conversation in which a villager declined to pass something on.
+
+A death or a divorce — or any news at all, told to somebody who has not yet earned the full version
+— now opens a discreet branch instead. The villager gives the fact and no more; you can ask what
+kind of thing it is, say you will not ask further, or press. Pressing does not yield the story: it
+closes the subject, because that is what a boundary is. Ask after the people rather than the story
+and you get the one answer nobody else has asked for this week.
+
+That gives the topic the guarded and closed-subject levels it had never had, and a seventh set of
+gossip lines written in a discreet register, covering every event type the gossip system can report.
+
+### Changed — four more funnels, split by meaning
+
+**Food.** Seven lines shared one page, and the first button on it was *I'll bring you some* — offered
+after "Must everything be a debate?", after a recipe had been explained, and after nothing in
+particular had been named. That last one was not a routing fault but a pool fault: one variant of
+the opener answered with a dish and one answered with a shrug, so no reply could point at anything.
+Both openers now name something, and the page is four: a preference shared, a method explained, an
+argument welcomed, and an argument that was not. Mocking a villager's dietary condition also stops
+leading to *There's something I have too* — it leads to a page with two buttons, one of which is an
+apology.
+
+**Neighbours.** A villager who had just said *I love them. All of them. ESPECIALLY the loud ones*
+was offered "They're not so bad, most of them". There are now three openers — fond, mixed and
+sour — and four continuations: shared grievance, an invitation to gossip on terms, a villager who
+took the correction, and a villager who told you that you have lived here five minutes. "Go on —
+who's the worst?" survives only on the gossip page, where it is met with the refusal it deserves.
+
+**The village.** *Tell me and I'll help fix it* was offered after the villager listed what needs
+mending, and equally after they said nothing springs to mind, after they said they would not swap
+the place, and after the player called their home a miserable little place. Four pages now: a named
+fault, a settled year, a compliment accepted, and an insult that gets an apology page and nothing
+else.
+
+**News.** Eleven lines shared four buttons written for a confidence. Good news, a death, an
+ambiguous departure, a rebuke for souring somebody's good week and a rebuke for laughing at a
+funeral all arrived at *I'll not repeat any of it* and *Everyone should hear about this*. Now: good
+news you can pass on gladly, news you soured, news nobody knows the half of — the only page where
+spreading it is still an option, and still a mistake — a death, where the buttons are silence, a
+question about the villager rather than the story, and an offer to the family, and one page for
+having laughed, which offers an apology and the door.
+
+### Changed — a rebuke no longer opens the page for a confidence
+
+The deep topics each had one outcome where the villager tells the player they have got it wrong, and
+all of them then opened the page written for a disclosure that had landed well:
+
+- **Life.** "I told you that in confidence, not for marking" was followed by *Tell me more about
+  that part*.
+- **Dreams.** "I didn't need it measured out" was followed by *I'll help you get there*.
+- **Hopes.** "Too much. Right. I'll keep the next one to myself" was followed by *What would the
+  first step be?*
+- **Regrets.** "You want the detail more than the person" was followed by *I'm still here*.
+
+Each now has a page with three buttons: an apology, a clarification, and leaving.
+
+The same thing was true of the shared close nodes, which greeted every arrival with *Thank you for
+telling me* and *That mattered, what you said*. Right for almost everything that reached them — and
+wrong, every time, for the partner who has just heard "never" about a future together, the friend
+told they brought their own feelings up, the parent told their child needs a firmer hand, and the
+villager whose secret was called nothing much. Four repair closes now take those, and only those.
+
+### Changed — every villager line in the mod now declares what it means
+
+The migration ledger began at **985 routes** — every authored `say`+`next` pair in the corpus, none
+of them carrying any statement of what the line meant, so nothing could be checked. **It is now
+empty.** All 1,520 speaking routes are contracted, and all 1,046 buttons declare their stance.
+
+Getting there was three sweeps, in increasing order of care:
+
+- **Terminal lines** (428 of them) — the villager's last word before the menu. These open no reply
+  page, so their contract is short and completely determinate; the act comes from the answer they
+  react to and the polarity from the consequence the result actually applies.
+- **Interior pages** (329 lines, 504 buttons) — the ones with a reply page after them. Two tables do
+  the work, and neither is derived from the content it checks: one says what each button *is*, read
+  off its wording; the other says what each kind of villager line leaves room for, read off its
+  speech act. Because the second knows nothing about which buttons a page happens to offer, the
+  comparison is a real check rather than a restatement.
+- **What the check then found.** Eight more pages where a rupture shared a page with lines that had
+  gone well — the same defect as the ones already fixed by hand, found systematically instead of by
+  reading. A villager who has just said "I'll stop asking, then", "Mine are theirs", "Sorry for
+  having an hour that didn't hurt" or "I'll not mention it again" now gets a page with an apology on
+  it rather than the buttons written for a conversation that was going fine.
+
+Two rules were corrected in the process, both because the lint was stricter than the design:
+
+- Every decision node is *supposed* to offer a blunt or boundary-testing option, and the villager's
+  rebuff is the honest consequence of taking it. The first draft forbade those, which made the lint
+  disagree with §10.4. What is forbidden now is only what the spec forbids: warmth after a rupture,
+  sympathy after a celebration, humour on an acute line, and flirtation anywhere it has not been
+  authored.
+- Spec §5.5 bans a page opened by both an invitation and a closed subject *without partitioning its
+  answers*. The partition that matters turned out not to be structural: a page offering only "press
+  anyway", "back off" and "leave" is right after a partial answer and right after a refusal, and
+  splitting it would have produced two identical pages. The rule now asks whether the closing line
+  leaves room for every button, which is the question §5.5 was actually asking.
+
+### Added — the whole conversation, as one readable document
+
+`build/reports/conversations/adjacency.md` is generated by the build. Every question node appears
+once, with every line that can open it, every button it offers, every reaction, and the page each
+reaction leads to. It is deterministic so it can be diffed: the question "what did this change do to
+the conversation" now has an answer that does not involve opening 173 JSON files beside a 400 KB
+language file.
+
+The report is also where semantic fan-in becomes visible. It counts, per node, how many *different
+meanings* can arrive there — which is how the work follow-up's eight incompatible inbound lines stop
+being a thing you have to notice by playing.
+
+### Added — lint that fails the build on a non-sequitur
+
+`BeatContractLintTest` refuses content that cannot be checked, and content that can be checked and is
+wrong: a button whose stance the inbound line forbids, a button presupposing a fact no inbound line
+establishes, a page opened both by a line inviting more and a line closing the subject, a contracted
+page with no way out, and a boundary the graph walks straight through.
+
+Migration is incremental and honest about it. `src/test/resources/legacy_unverified_routes.txt`
+lists the 985 routes that predate this system and have no declared meaning yet. **That ledger may
+only shrink** — a new uncontracted route fails the build outright, and a listed route that has since
+been contracted or deleted also fails, so the number cannot quietly stop meaning anything.
+
+### Added — villagers who accumulate a life
+
+The rest of this release makes every reply answer the line before it. This half answers the question that
+leaves behind: two farmers with the same personality still had much the same conversational life.
+They chose different variants, but neither had accumulated a specific working week, a stable
+preference, a remembered disagreement, or a reason to raise one subject instead of another.
+
+Five layers fix that, and the content that proves them runs across every trade in the mod. It adds
+capability as well as corpus: with `dynamic.enabled = false` the mod selects exactly what it selected
+before, and the hand-written conversation underneath it is untouched.
+
+**The rule the whole layer serves:** variation must come from who this villager is, what has
+happened, what is happening now, and what the two speakers remember — not from a larger random
+synonym bag.
+
+### Added — the world, read once
+
+Before this release, each dialogue condition queried MCA for itself. Within a single player click one
+condition could see the villager at their workplace and the next could see them halfway home, and a
+line could be selected on facts that were no longer true by the time it was spoken.
+
+- **`ConversationContextSnapshot`** captures the world once when a topic opens and hands the same
+  frozen answers to every selector, condition, template and trace. Pinned fields never change for the
+  life of a scene; a small marked set of volatile ones — the hour, the weather, what the player is
+  holding — refresh at a turn boundary.
+- **Every field carries *why* it has the value it has.** `KNOWN`, `UNKNOWN` and `UNAVAILABLE` are
+  three different answers, because "she is not pregnant" and "nothing here can tell me whether she is
+  pregnant" are different facts and only one of them is safe to speak. Every optional read must
+  declare what an unknown answer means: `fail`, `neutral`, `fallback` or `error`.
+- **Providers are isolated adapters.** One field has exactly one owner, enforced at build time; a
+  provider that throws costs its own fields and reports a capability failure, never the conversation.
+
+### Added — thirteen new reads from MCA
+
+MCA has always had these answers and this mod never asked for most of them. Profession was inferred
+from a *translated display string*, which could tell a farmer from a librarian and could never notice
+a profession change.
+
+`getProfessionId`, the assigned chore, panic and grief state, workplace and home positions, MCA
+traits, coarse inventory tags, the family tree's parents, siblings, children, partner, deceased flag
+and profession, village population, and the building type at a position. All verified present and
+identically named across 7.6.20, 7.7.0-beta.2 and 7.7.1-alpha.2, and all reached by name at runtime —
+no MCA type entered the codebase.
+
+`Traits$Trait` was the one genuine drift: 7.6 has `id()` returning a `String`, 7.7 has `getId()`
+returning a `ResourceLocation`. Both are declared optional and tried in order, so one jar reads traits
+correctly on every supported build.
+
+### Added — villagers who are somebody
+
+- **A stable profile per villager**: two interests, two values, a comfort, an aversion, and a work,
+  social and disclosure style, drawn from a datapack catalog of 58 tokens.
+- **Generated once, from the world seed and the villager's UUID only.** Not the day, not their
+  position, not their name, and above all not the player asking — two players meet the same person.
+  Restarting, renaming, relocating, rebalancing the weights, or a different player talking to them all
+  leave it untouched.
+- **Anchors are identifiers, never prose.** The save file contains no English, so a translation change
+  cannot rewrite anybody's personality.
+- **A profile can never infer a sensitive identity from a job or a mood.** A cleric is not
+  automatically devout in a particular way, an outlaw is not automatically cruel, a "sensitive"
+  villager is not fragile, and a nitwit is not incompetent. Bans live on the tokens as data and are
+  asserted over the shipped catalog rather than left as an editorial note.
+- Renaming a token uses an alias table, which rewrites existing profiles forward rather than rerolling
+  anybody.
+
+Forty same-profession, same-personality villagers produce at least twenty distinct profiles; across
+ten thousand seeds no ordinary token takes more than 45% of its family; every shipped token is
+reachable. All three are tests, not claims.
+
+### Added — situations that change, promises that can be checked
+
+A new store beside the existing ones — `data/mcaconversations_history.dat`, deliberately its own file
+so a schema change to one cannot risk the other.
+
+- **Episodes**: a concrete situation with a lifecycle. `planned → active ⇄ blocked → succeeded /
+  failed / abandoned → remembered`. A resolved project can never become unresolved again: the machine
+  refuses it at runtime and a template that tries to declare it is refused at load. This is what makes
+  "is it still stuck?" answerable and "the west frame finally held" safe to say.
+- **Threads**: what one villager and one player are in the middle of, and what each is waiting for.
+  `waiting_on_world` and `waiting_on_player` are separate states, because "the book dried, mostly" and
+  "you said you would bring something" are different things to say.
+- **Promises the game can actually observe.** A commitment must name a registered resolver, and a
+  judging resolver must name a target. If nothing in the running game can watch it, the button has to
+  be worded as willingness instead — or declared `manual_neutral`, which is remembered as something
+  that was said and never judged kept or broken. A promise made under an optional mod that is later
+  removed becomes `unobservable`, never `broken`.
+- **Player claims with provenance.** Only an authored reply can create one, and a later contradiction
+  keeps both values and opens a clarification rather than silently overwriting the past or accusing
+  anybody of lying. Free-form typed text may *select* a claim; it may never *become* one.
+- **Social opinions that are directional and caused.** An edge needs a family tie, shared work, an
+  observed event or an authored consequence — never a resident-by-resident product, and never an
+  unexplained dislike.
+- **Bounded and pruned deterministically.** Every collection has a configured cap and a hard ceiling
+  the store enforces regardless, so a mis-set property can make the mod remember less but never make a
+  save grow without bound. Over the live-episode cap the least salient is *abandoned* — a state a
+  scene can honestly speak from — rather than silently deleted. An open promise, an unrepaired rupture
+  and a thread somebody is waiting on are never pruned. A worst case of 200 villagers with 20 active
+  player pairs each and every collection full is asserted against a byte budget, not merely logged.
+
+### Added — a director that can explain itself
+
+- Candidate pipeline in the plan's order: index lookup, hard eligibility, slot binding, continuity
+  priority, transparent scoring, four-level repetition suppression, deterministic choice, freeze.
+- **Hard gates are gates, never large negative numbers.** A candidate that fails one does not reach
+  scoring at all, so no bonus anywhere can put an ineligible scene on screen.
+- **Repetition is tracked at four levels** — exact scene, subject, *rhetorical shape*, and topic. The
+  shape level is the one that matters at scale: two scenes can share no ids at all and still be the
+  same conversation with different nouns.
+- **Reroll resistance.** The seed comes from the world, the villager, the player, the day, the purpose
+  and the fingerprint of the eligible set — never a clock or a random source. Closing and reopening the
+  screen, switching between the GUI and chat, or changing language all reuse the frozen plan. A player
+  who does not like the subject cannot shop for a different one.
+- **Every decision is explainable.** `/conversations scene plan` prints the candidate counts, every
+  non-zero score term for the finalists, each rejected candidate with the *first decisive* reason, the
+  bound slots and where each value came from, and the seed.
+
+### Added — semantic contracts v2
+
+Optional fields on beats and replies. Everything authored before this release behaves exactly as it did.
+
+A beat may declare its predicate, tense, epistemic footing, privacy, the obligations it makes
+relevant, the referents it introduces, the episode states in which it tells the truth, and its
+rhetorical shape. A reply may declare which obligation it fulfils, which referents its wording
+presupposes, the claim it records, the promise it makes, and its epistemic, privacy and temporal moves.
+
+That lets the build catch four things v1 could not see:
+
+1. a non-exit reply that neither fulfils an obligation nor performs a declared topic move;
+2. a page whose villager asks a direct question and whose buttons all talk about something else;
+3. a reply presupposing a referent that some inbound line never introduced;
+4. a tense that contradicts the episode state it plays in — no "still" on a finished thing.
+
+A `reported` or `rumoured` frame must name a source, so a rumour cannot be spoken as an observation.
+
+### Added — a living situation for every trade in the mod
+
+Thirty-seven profession packs, one for each trade the mod knows, written from the six subjects §12.4
+gives that trade. Each carries three situations with a state that changes: a farmer's failing crop, a
+guard's weak point in the wall, a mason's rushed foundation, a scribe's error running through four
+generations of copies. A librarian has a specific damaged book — hers, chosen from authored pools by a
+seed made of the world and her UUID, and the same book until it is resolved. Two librarians in one village are worrying about two different volumes while sharing one
+authored page.
+
+Every situation plays across its own lifecycle — blocked, active, succeeded, failed, remembered — with
+a remind-me route for when you have been away, and an evergreen fallback that claims nothing about any
+object and is therefore true whatever the world turns out to be.
+
+Every exchange has a real decision in it. You can ask what pressing the pages would cost, offer to
+bring wool — a promise the existing gift path can actually observe — advise her to save the ink, or
+disagree with her outright, which is content rather than a wasted turn. Thirty-five of the situations
+carry a promise with a registered resolver behind it, so an offer to fetch iron, feathers, timber,
+paper or bread is a thing the world can later check you did.
+
+**She does not always agree with you.** Whether she takes your advice or argues the point depends on
+her stable values, and the disagreement names the proposition rather than being generic. Conceding
+after an explanation and conceding after a disagreement are two different pages, because arriving with
+an offer in the middle of an argument changes the subject rather than answering it.
+
+Every line is authored in English and Brazilian Portuguese together. Slots supply complete noun
+phrases carrying their own articles, and the sentences around them are written so that nothing agrees
+with the noun — which is what makes one template correct for six volumes in both languages.
+
+Every button is pressable and typable, and the compiler writes a matcher fixture for each one as it
+emits it, so the two cannot drift apart.
+
+**Topics got the same treatment, gated on the world instead of on an episode.** A profession scene is
+selected by a situation that has a state; a topic has no such object, so these are selected by the
+context and the profile — the hour, the season, the weather, how long you have been away, how well the
+two of you know each other, and what she values. The weather topic only has the wet-work scene while it
+is actually raining. Feelings only has the flat-stretch scene for somebody she has known a fortnight.
+Fears only reaches its honest scene after dark, and only for a confidant.
+
+### Added — datapack surface
+
+Four new directories — `identity_tokens/`, `episode_templates/`, `thread_templates/`,
+`commitment_templates/` — plus `conversation_scenes/`, and nine new conditions and five new actions.
+The vocabulary is deliberately small and orthogonal: a pack that wants a new anchor adds a token, and
+one that wants a new kind of situation adds a template. There is no condition per interest and no
+action per episode kind.
+
+Every action instantiates an authored template rather than a shape, so a result cannot invent an
+episode kind or an unregistered promise from JSON.
+
+`conversations_say` gained a `slots` list, which fills the positional args after the vars.
+
+### Added — configuration and operator commands
+
+`[dynamic]`, `[history]` and `[group]`. Every switch has an off state that reproduces the static
+conversation exactly,
+and `dynamic.enabled = false` silences the whole layer without touching seven other flags.
+
+Eight new `/conversations` subcommands for inspecting generated state, which ordinary play
+deliberately never shows: the profile, the history, the plan and why it won, a dry-run candidate list,
+the context snapshot, and the compat capability status. One narrow `history forget confirm` drops a
+single villager's profile and history and says exactly what it dropped; there is deliberately no
+wipe-everything command.
+
+### Added — tests and reports
+
+42 new tests, taking the suite from 640 to 682, all green. They cover profile determinism and
+distribution, anti-stereotype constraints, alias migration, NBT round trips for every record family,
+malformed-row containment, forward schema tolerance, cap enforcement, the episode state machine, the
+seeded slot pools, and nine coherence lints over the shipped scenes.
+
+Four new generated reports beside the existing four: `scenes.md`, `identity-coverage.md`, `threads.md`
+and `memory-schema.md`, all deterministic and diffable.
+
+Three lints caught real bugs in this release's own content and are worth naming, because they are the
+reason the layer is trustworthy: a chat intent whose authored phrase could not pass its own
+`requiresAny` gate; a page where the villager left a decision open and none of the buttons decided
+anything; and a `practical_help` reply offered after a line that does not allow it.
+
+### Changed
+
+- `SceneCatalog`, `IdentityCatalog` and `NarrativeCatalog` return their contents in sorted order.
+  `Map.copyOf` makes no ordering promise, and a report or lint walking one directly would have
+  produced a different ordering on a different JVM run.
+- `Confidence.weakened()` skips `SELF_REPORTED`: a story that has travelled one hop must not come out
+  as "the player told me about themselves".
+
+### Compatibility
+
+Saves from 1.3.0 load unchanged. The new stores are separate files that simply do not exist yet; the
+existing progress ledger, disposition vectors, MCA memories, arcs, milestones and affection budgets
+are read and written exactly as before. A world opened once under a later build and rolled back is
+read with the current reader rather than discarded.
+
+No fabricated first meeting is backfilled for an old pair. A villager who has known you for months but
+has no event record says so honestly rather than inventing a memory.
+
+## [1.3.0] - August 25th, 2026
+
+Two things. MCA renamed its own package and took this mod down with it, which is now fixed in a way
+that will survive the next rename as well as this one. And Townstead support begins — the boundary
+between the two mods only, with nothing player-facing yet.
+
+### Fixed — MCA 7.7.1 moved its package, and villagers stopped talking
+
+**On MCA 7.7.1-alpha.1, chat mode went silent and the rest of the mod went with it.** MCA renamed its
+base package from `net.mca` to `net.conczin.mca` while keeping the Forgix merge, so the Forge root
+moved from `forge.net.mca.*` to `forge.net.conczin.mca.*`. Every MCA reference here was a
+compile-time import, so all seven mixins failed to apply and the MCA bridge threw as it registered —
+which left it reporting itself unavailable, and that flag is the gate every chat message passes
+through. Nothing crashed; villagers simply stopped answering.
+
+The root cannot be guessed from the version number — `7.7.0-beta.2` is still `forge.net.mca` — so
+guessing was never an option. **MCA is now resolved by name at runtime instead**, the same discipline
+the Townstead layer below uses:
+
+- The package root is probed once at startup, and a manifest of every MCA member this mod touches is
+  resolved to method handles. Anything unresolved becomes a constant stub returning its type's
+  default, so no call site needs a guard of its own.
+- **Every public signature in `McaCompat` is unchanged**, so the rest of the mod did not move. Dialogue
+  conditions and actions are registered through `MethodHandleProxies` over interfaces resolved from
+  the probed root — deliberately not a plain `Proxy`, because MCA calls a default method on its own
+  condition interface when a result combines conditions, and that has to stay inherited.
+- All seven mixins now declare **both** package roots and take MCA-typed injector parameters loosely,
+  so they apply whichever root is installed.
+- **MCA has left the compile classpath entirely.** That is what turns "do not name an MCA type" from
+  advice into something the build enforces.
+
+Four guards now run on every build against MCA `7.6.20`, `7.7.0-beta.2` and `7.7.1-alpha.2`: the
+binding probe, a static-link scan, a mixin-target probe (injections are declared optional, so a
+renamed injection point would otherwise fail silently), and a pseudo-shadow probe — a `@Pseudo` mixin
+may only shadow members declared on the target itself, and getting that wrong shipped as a startup
+crash once already.
+
+The declared MCA range is unchanged at `[7.6,8)`; it now actually holds across it.
+
+### Added — the optional Townstead boundary
+
+**There is nothing new to hear in game yet.** No villager says anything they did not say before,
+because no dialogue condition, template variable or topic reads Townstead state until the next slice.
+What this establishes is the part that has to be right before any of that is safe to write.
+
+- **[Townstead](https://www.curseforge.com/minecraft/mc-mods/townstead) is now an optional
+  dependency**, range `[0.7.5,0.8)`, gated on `0.7.6`. With Townstead absent nothing changes at all:
+  no Townstead class is resolved, no log line is written, and every existing seeded dialogue check
+  resolves exactly as it did before. That is the normal case for most installs and it is deliberately
+  silent.
+- **One jar, not two.** Townstead is itself compiled against MCA, so its own method descriptors name
+  MCA types — and, as above, MCA has shipped under more than one root. The obvious answer is a
+  Conversations jar per layout that everyone has to match up correctly. Instead every Townstead member
+  is resolved by name and arity, and every call crosses through a handle whose arguments are all
+  `Object`, so an MCA value passes through as a reference this mod never names. There is no artifact
+  to match and nothing to install wrongly.
+- **What bound is reported as capabilities, not as a yes or no** — fourteen of them, covering villager
+  state, needs, schedule, calendar, buildings, roots, personalities, skills, village spirit, context
+  tags, reactions, heart tracking, dialogue tracking and the reaction lock. A capability counts as
+  bound only when every member it needs bound, so if a future Townstead moves one internal method,
+  exactly the feature that needed it switches off and names the member it wanted. Nothing else is
+  affected and nothing throws.
+- **A `[townstead]` config section**, documented in `CONFIG.md`. Every option is present and all but
+  `enabled` are inert in this alpha; they are declared now so the file does not churn again as each
+  following slice lands.
+
+### Notes for testing
+
+- With Townstead installed, expect exactly one line at startup naming its version, the MCA root it was
+  built against, and `14 capabilities bound`. A `PARTIAL` or `INCOMPATIBLE` line is the interesting
+  one: it lists the members that did not resolve, and why.
+- `/conversations compat townstead status` does not exist yet; it arrives with the next slice.
+- Reactions, when they arrive, will need **Emotecraft**. Townstead can only play a reaction through a
+  registered animation backend and ships exactly one, so without that mod a reaction is inert however
+  well everything else binds. Conversations treats that as "no reaction" rather than as an error.
+
+### Internal
+
+- Townstead's need scales are not one scale: hunger runs 0–100 while thirst and fatigue run 0–20.
+  The semantic bands (`starving`, `famished`, `hungry`, …) reuse Townstead's own state vocabulary and
+  its own published thresholds rather than inventing either, and a probe pins all thirteen constants
+  against the real jar, so a retune upstream fails a test instead of quietly changing what a line means.
+- `./gradlew townsteadProbeTest -PtownsteadLegacyJar=<path>` resolves the whole Townstead manifest
+  against a supplied jar in its own JVM. Since no class names a Townstead type, the compiler cannot
+  report a renamed member; this is what does. Skipped when no jar is supplied.
+- Two standing tripwires for Townstead, matching the MCA ones: no compiled class may reference a
+  Townstead type, and nothing outside the guarded `compat/townstead` package may reference that
+  package. Both scan the constant pool of every compiled class, and neither needs an exemption list.
+
+## [1.2.1] - August 25th, 2026
+
+A content pass over every shipped conversation, in both locales, plus the one binding defect that was
+corrupting every value those conversations substitute. Apart from that defect nothing here changes a
+system; it fixes lines that reached the screen wrong and exchanges that did not cohere once read end
+to end.
+
+### Fixed — every substituted value, in every voiced line
+
+- **Villagers spoke the argument array instead of the value it held.** Any line that substitutes
+  something — a quest title, a name, a season, a gift, a village — drew its first argument as
+  `[Ljava.lang.Object;@7fd2575c`: *"Otectus, thank you. [Ljava.lang.Object;@7fd2575c has been weighing
+  on me."* MCA's `getTranslatable(Player, String, Object...)` is varargs, so `Lookup#unreflect` returns
+  a **varargs collector**, and `asType` to the binding's erased all-`Object` shape does not pass the
+  trailing array through: `Object[]` is not assignable from `Object`, so `asType` silently builds a
+  *one-element* collector that wraps our argument array inside another array. MCA received exactly one
+  argument — the array — and printed its identity at `%2$s`. `McaBinding` now pins every resolved
+  handle to `asFixedArity()` before erasing it, which is the whole fix here and a no-op for the other
+  65 members.
+- **The blast radius was every templated line the mod has ever shipped**, because `conversations_say`
+  and `conversations_gossip` both deliver through this handle: 509 English lines name `%2$s` across the
+  base pool and the 21 personality overlays, and each has a `pt_br` twin. It was never version- or
+  layout-specific — every MCA build and both package roots resolve the same varargs method. The 163
+  lines naming `%3$s` failed differently and more visibly: with only one argument present Minecraft
+  aborts the substitution and draws the untouched template, `%3$s` and all. Lines with no substitutions
+  were unaffected in appearance, having no slot to show the stray argument in.
+- **Only the Forge build was ever wrong.** The Fabric source calls `getTranslatable` directly, where
+  javac spreads the array into the varargs slot correctly; nothing there changes.
+- **`TownsteadBinding` is pinned the same way**, at both its method and constructor sites. Townstead
+  declares varargs members of its own (`getTranslatable`, `aliases`, `context`, `applyToBase`) and
+  binds none of them today, so this changes nothing now and stops the first one that is bound from
+  being silently corrupted instead.
+- **A test now holds it.** `McaBindingErasureTest` binds a local varargs method through
+  `McaBinding.erase` and asserts the tail arrives as the argument array itself. Dropping the
+  `asFixedArity()` again binds cleanly, throws nothing and logs nothing — the probe tests would still
+  pass, because the manifest still resolves — so without this test the next reader has only the
+  comment to go on.
 
 ### Fixed — lines that rendered as their own source code
 
@@ -1815,7 +3625,7 @@ declared template var no variant reads; a result that sets the speech slot twice
 twice; and a condition both boosted and sunk. `LangKeys.linesOf` gives them one shared rule for
 "every line MCA can actually draw for this key".
 
-## [1.2.0] - unreleased
+## [1.2.0] - August 19th, 2026
 
 ### Fixed — one line, two different sentences
 
@@ -2141,7 +3951,7 @@ Six small engine changes, each of which existed to make content possible that ha
   `enableQuests` makes quest conditions score 0 (`questScore` never consults it). Both rows now say
   what the code does; both flags are wired up later in this release.
 
-## [1.1.0] - unreleased
+## [1.1.0] - August 17th, 2026
 
 ### Added — MCA: Reputation integration (optional)
 

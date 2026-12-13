@@ -46,10 +46,37 @@ public record ConversationContentBundle(long generation,
                                         TownsteadHolidays townsteadHolidays,
                                         dev.otectus.mcaconversations.expression.ExpressionCatalog expressions,
                                         dev.otectus.mcaconversations.attention.AttentionCatalog attention,
+                                        dev.otectus.mcaconversations.social.dialogue.SocialDialogueCatalog socialDialogues,
                                         DialogueResourceIndex dialogues,
                                         Map<String, Object> ownedQuestions,
                                         boolean ownedQuestionsKnown,
                                         List<ContentProblem> problems) {
+
+    /** Backward-compatible 19-arg view before {@code socialDialogues}. */
+    public ConversationContentBundle(long generation,
+                                     boolean available,
+                                     long attempt,
+                                     IntentIndex intents,
+                                     ConversationCatalog topics,
+                                     BeatCatalog beats,
+                                     ProfessionProfiles professions,
+                                     Map<String, InteriorityProfile> interiority,
+                                     IdentityCatalog identity,
+                                     SceneCatalog scenes,
+                                     VillageCultureCatalog culture,
+                                     NarrativeCatalog narrative,
+                                     TownsteadHolidays townsteadHolidays,
+                                     dev.otectus.mcaconversations.expression.ExpressionCatalog expressions,
+                                     dev.otectus.mcaconversations.attention.AttentionCatalog attention,
+                                     DialogueResourceIndex dialogues,
+                                     Map<String, Object> ownedQuestions,
+                                     boolean ownedQuestionsKnown,
+                                     List<ContentProblem> problems) {
+        this(generation, available, attempt, intents, topics, beats, professions, interiority,
+                identity, scenes, culture, narrative, townsteadHolidays, expressions, attention,
+                dev.otectus.mcaconversations.social.dialogue.SocialDialogueCatalog.EMPTY,
+                dialogues, ownedQuestions, ownedQuestionsKnown, problems);
+    }
 
     /**
      * The bundle in force before any reload has succeeded: generation {@code 0} and explicitly
@@ -70,6 +97,7 @@ public record ConversationContentBundle(long generation,
             TownsteadHolidays.EMPTY,
             dev.otectus.mcaconversations.expression.ExpressionCatalog.EMPTY,
             dev.otectus.mcaconversations.attention.AttentionCatalog.EMPTY,
+            dev.otectus.mcaconversations.social.dialogue.SocialDialogueCatalog.EMPTY,
             DialogueResourceIndex.empty(),
             Map.of(),
             false,
@@ -82,6 +110,8 @@ public record ConversationContentBundle(long generation,
                 ? dev.otectus.mcaconversations.expression.ExpressionCatalog.EMPTY : expressions;
         attention = attention == null
                 ? dev.otectus.mcaconversations.attention.AttentionCatalog.EMPTY : attention;
+        socialDialogues = socialDialogues == null
+                ? dev.otectus.mcaconversations.social.dialogue.SocialDialogueCatalog.EMPTY : socialDialogues;
         interiority = interiority == null ? Map.of() : Map.copyOf(interiority);
         ownedQuestions = ownedQuestions == null ? Map.of() : Map.copyOf(ownedQuestions);
         problems = problems == null ? List.of() : List.copyOf(problems);
@@ -101,73 +131,80 @@ public record ConversationContentBundle(long generation,
 
     public ConversationContentBundle withIntents(IntentIndex value) {
         return new ConversationContentBundle(generation, available, attempt, value, topics, beats,
-                professions, interiority, identity, scenes, culture, narrative, townsteadHolidays, expressions, attention, dialogues,
+                professions, interiority, identity, scenes, culture, narrative, townsteadHolidays, expressions, attention, socialDialogues, dialogues,
                 ownedQuestions, ownedQuestionsKnown, problems);
     }
 
     public ConversationContentBundle withTopics(ConversationCatalog value) {
         return new ConversationContentBundle(generation, available, attempt, intents, value, beats,
-                professions, interiority, identity, scenes, culture, narrative, townsteadHolidays, expressions, attention, dialogues,
+                professions, interiority, identity, scenes, culture, narrative, townsteadHolidays, expressions, attention, socialDialogues, dialogues,
                 ownedQuestions, ownedQuestionsKnown, problems);
     }
 
     public ConversationContentBundle withBeats(BeatCatalog value) {
         return new ConversationContentBundle(generation, available, attempt, intents, topics, value,
-                professions, interiority, identity, scenes, culture, narrative, townsteadHolidays, expressions, attention, dialogues,
+                professions, interiority, identity, scenes, culture, narrative, townsteadHolidays, expressions, attention, socialDialogues, dialogues,
                 ownedQuestions, ownedQuestionsKnown, problems);
     }
 
     public ConversationContentBundle withProfessions(ProfessionProfiles value) {
         return new ConversationContentBundle(generation, available, attempt, intents, topics, beats,
-                value, interiority, identity, scenes, culture, narrative, townsteadHolidays, expressions, attention, dialogues,
+                value, interiority, identity, scenes, culture, narrative, townsteadHolidays, expressions, attention, socialDialogues, dialogues,
                 ownedQuestions, ownedQuestionsKnown, problems);
     }
 
     public ConversationContentBundle withInteriority(Map<String, InteriorityProfile> value) {
         return new ConversationContentBundle(generation, available, attempt, intents, topics, beats,
-                professions, value, identity, scenes, culture, narrative, townsteadHolidays, expressions, attention, dialogues,
+                professions, value, identity, scenes, culture, narrative, townsteadHolidays, expressions, attention, socialDialogues, dialogues,
                 ownedQuestions, ownedQuestionsKnown, problems);
     }
 
     public ConversationContentBundle withIdentity(IdentityCatalog value) {
         return new ConversationContentBundle(generation, available, attempt, intents, topics, beats,
-                professions, interiority, value, scenes, culture, narrative, townsteadHolidays, expressions, attention, dialogues,
+                professions, interiority, value, scenes, culture, narrative, townsteadHolidays, expressions, attention, socialDialogues, dialogues,
                 ownedQuestions, ownedQuestionsKnown, problems);
     }
 
     public ConversationContentBundle withScenes(SceneCatalog value) {
         return new ConversationContentBundle(generation, available, attempt, intents, topics, beats,
-                professions, interiority, identity, value, culture, narrative, townsteadHolidays, expressions, attention, dialogues,
+                professions, interiority, identity, value, culture, narrative, townsteadHolidays, expressions, attention, socialDialogues, dialogues,
                 ownedQuestions, ownedQuestionsKnown, problems);
     }
 
     public ConversationContentBundle withCulture(VillageCultureCatalog value) {
         return new ConversationContentBundle(generation, available, attempt, intents, topics, beats,
-                professions, interiority, identity, scenes, value, narrative, townsteadHolidays, expressions, attention, dialogues,
+                professions, interiority, identity, scenes, value, narrative, townsteadHolidays, expressions, attention, socialDialogues, dialogues,
                 ownedQuestions, ownedQuestionsKnown, problems);
     }
 
     public ConversationContentBundle withNarrative(NarrativeCatalog value) {
         return new ConversationContentBundle(generation, available, attempt, intents, topics, beats,
-                professions, interiority, identity, scenes, culture, value, townsteadHolidays, expressions, attention, dialogues,
+                professions, interiority, identity, scenes, culture, value, townsteadHolidays, expressions, attention, socialDialogues, dialogues,
                 ownedQuestions, ownedQuestionsKnown, problems);
     }
 
     public ConversationContentBundle withTownsteadHolidays(TownsteadHolidays value) {
         return new ConversationContentBundle(generation, available, attempt, intents, topics, beats,
-                professions, interiority, identity, scenes, culture, narrative, value, expressions, attention, dialogues,
+                professions, interiority, identity, scenes, culture, narrative, value, expressions, attention, socialDialogues, dialogues,
                 ownedQuestions, ownedQuestionsKnown, problems);
     }
 
     public ConversationContentBundle withExpressions(dev.otectus.mcaconversations.expression.ExpressionCatalog value) {
         return new ConversationContentBundle(generation, available, attempt, intents, topics, beats,
-                professions, interiority, identity, scenes, culture, narrative, townsteadHolidays, value, attention,
+                professions, interiority, identity, scenes, culture, narrative, townsteadHolidays, value, attention, socialDialogues,
                 dialogues, ownedQuestions, ownedQuestionsKnown, problems);
     }
 
     public ConversationContentBundle withAttention(dev.otectus.mcaconversations.attention.AttentionCatalog value) {
         return new ConversationContentBundle(generation, available, attempt, intents, topics, beats,
-                professions, interiority, identity, scenes, culture, narrative, townsteadHolidays, expressions, value,
+                professions, interiority, identity, scenes, culture, narrative, townsteadHolidays, expressions, value, socialDialogues,
+                dialogues, ownedQuestions, ownedQuestionsKnown, problems);
+    }
+
+    public ConversationContentBundle withSocialDialogues(
+            dev.otectus.mcaconversations.social.dialogue.SocialDialogueCatalog value) {
+        return new ConversationContentBundle(generation, available, attempt, intents, topics, beats,
+                professions, interiority, identity, scenes, culture, narrative, townsteadHolidays, expressions, attention, value,
                 dialogues, ownedQuestions, ownedQuestionsKnown, problems);
     }
 
@@ -176,7 +213,7 @@ public record ConversationContentBundle(long generation,
                                                Map<String, Object> owned, boolean ownedKnown,
                                                List<ContentProblem> attemptProblems) {
         return new ConversationContentBundle(publishedGeneration, true, publishedAttempt, intents, topics,
-                beats, professions, interiority, identity, scenes, culture, narrative, townsteadHolidays, expressions, attention, dialogues,
+                beats, professions, interiority, identity, scenes, culture, narrative, townsteadHolidays, expressions, attention, socialDialogues, dialogues,
                 owned, ownedKnown, attemptProblems);
     }
 }

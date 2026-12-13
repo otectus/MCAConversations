@@ -34,11 +34,29 @@ class TownsteadUiMixinProbeTest {
                 new McaHidingClassLoader(getClass().getClassLoader()))) {
             Class<?> screen = Class.forName(
                     "com.aetherianartificer.townstead.client.gui.dialogue.RpgDialogueScreen", false, loader);
-            // Both generations keep the one input shim on the screen's key handler. 1.21.1 is mojmap, so
-            // it is declared as keyPressed; the legacy 1.20.1 jar this probe may also be pointed at still
-            // carries the SRG name. Either satisfies it.
+            // Both generations keep the one input shim on the screen's key handler plus lifecycle hooks.
+            // 1.21.1 is mojmap (`keyPressed`, `onClose`, `removed`); legacy 1.20.1 uses SRG names.
             if (!declaresMethod(screen, "keyPressed") && !declaresMethod(screen, "m_7933_")) {
                 problems.add("RpgDialogueScreen method keyPressed (or m_7933_) is missing");
+            }
+            if (!declaresMethod(screen, "onClose") && !declaresMethod(screen, "m_7379_")) {
+                problems.add("RpgDialogueScreen method onClose (or m_7379_) is missing");
+            }
+            if (!declaresMethod(screen, "removed") && !declaresMethod(screen, "m_7861_")) {
+                problems.add("RpgDialogueScreen method removed (or m_7861_) is missing");
+            }
+            if (!declaresMethod(screen, "closeByUser")) {
+                problems.add("RpgDialogueScreen method closeByUser is missing");
+            }
+            if (!declaresField(screen, "villagerUUID")) {
+                problems.add("RpgDialogueScreen field villagerUUID is missing");
+            }
+            if (!declaresField(screen, "userInitiatedClose")) {
+                problems.add("RpgDialogueScreen field userInitiatedClose is missing");
+            }
+            if (screen.getDeclaredConstructors().length != 1
+                    || screen.getDeclaredConstructors()[0].getParameterCount() != 1) {
+                problems.add("RpgDialogueScreen unexpected constructor signature");
             }
             boolean clientApi;
             try {

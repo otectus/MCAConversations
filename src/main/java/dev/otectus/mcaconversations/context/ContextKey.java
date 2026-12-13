@@ -1,11 +1,14 @@
 package dev.otectus.mcaconversations.context;
 
+import net.minecraft.resources.ResourceLocation;
+
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
 
 /**
@@ -32,6 +35,7 @@ public final class ContextKey<T> {
     public static final Pattern ID = Pattern.compile("[a-z0-9_]+(\\.[a-z0-9_]+)*");
 
     private static final Map<String, ContextKey<?>> REGISTRY = new LinkedHashMap<>();
+    private static final Map<String, ContextKey<?>> CUSTOM_REGISTRY = new ConcurrentHashMap<>();
 
     private final String id;
     private final Class<T> type;
@@ -69,6 +73,29 @@ public final class ContextKey<T> {
         return register(id, (Class<T>) erasure, true);
     }
 
+    /**
+     * Registers or returns an external mod-defined context key outside the closed built-in vocabulary.
+     * Kept distinct from {@link #all()} so external extensions never violate single-owner built-in audits.
+     */
+    @SuppressWarnings("unchecked")
+    public static <T> ContextKey<T> custom(ResourceLocation id, Class<T> type) {
+        return registerCustom(id, type, false);
+    }
+
+    /** {@link #custom} for an external context key permitted to refresh mid-conversation. */
+    public static <T> ContextKey<T> customVolatile(ResourceLocation id, Class<T> type) {
+        return registerCustom(id, type, true);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T> ContextKey<T> registerCustom(ResourceLocation id, Class<T> type, boolean volatileField) {
+        if (id == null || type == null) {
+            throw new IllegalArgumentException("custom context key requires non-null id and type");
+        }
+        String keyId = (id.getNamespace() + ":" + id.getPath()).toLowerCase(Locale.ROOT);
+        return (ContextKey<T>) CUSTOM_REGISTRY.computeIfAbsent(keyId, k -> new ContextKey<>(k, type, volatileField));
+    }
+
     private static synchronized <T> ContextKey<T> register(String id, Class<T> type, boolean volatileField) {
         String normalized = id == null ? "" : id.trim().toLowerCase(Locale.ROOT);
         if (!ID.matcher(normalized).matches()) {
@@ -82,15 +109,25 @@ public final class ContextKey<T> {
         return key;
     }
 
-    /** Resolves a datapack-supplied field name. Empty for a name no provider declares. */
+    /** Resolves a datapack-supplied built-in or custom field name. */
     public static Optional<ContextKey<?>> byId(String id) {
         if (id == null) {
             return Optional.empty();
         }
         ContextKeys.touch();
+        String normalized = id.trim().toLowerCase(Locale.ROOT);
         synchronized (ContextKey.class) {
-            return Optional.ofNullable(REGISTRY.get(id.trim().toLowerCase(Locale.ROOT)));
+            ContextKey<?> builtIn = REGISTRY.get(normalized);
+            if (builtIn != null) {
+                return Optional.of(builtIn);
+            }
         }
+        return Optional.ofNullable(CUSTOM_REGISTRY.get(normalized));
+    }
+
+    /** Every custom external key registered through {@link #custom(ResourceLocation, Class)}. */
+    public static Collection<ContextKey<?>> customAll() {
+        return List.copyOf(CUSTOM_REGISTRY.values());
     }
 
     /** Every declared field, in declaration order. Used by the capability report and the trace. */

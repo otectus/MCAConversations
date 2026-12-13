@@ -33,7 +33,9 @@ public enum IdentityFamily {
     /** Route shape — how disclosure is paced — not an adjective in prose. */
     DISCLOSURE_STYLE("disclosure_style", 1),
     /** Life and history scenes, only when compatible with observed residency. */
-    ORIGIN_MOTIF("origin_motif", 1);
+    ORIGIN_MOTIF("origin_motif", 1),
+    /** Recreational pastimes (2.0.0), supporting shared interests and activities. */
+    HOBBY("hobby", 2);
 
     private final String key;
     private final int cap;

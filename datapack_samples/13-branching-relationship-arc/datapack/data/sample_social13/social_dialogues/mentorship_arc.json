@@ -1,0 +1,61 @@
+{
+  "topics": {
+    "sample13_artisan_mentorship": {
+      "domain": "professions",
+      "schema_version": 1,
+      "weight": 15,
+      "cooldown_days": 3,
+      "entry_node": "opening",
+      "conditions": {
+        "min_respect": 0.3,
+        "min_familiarity": 0.25,
+        "max_resentment": 0.3
+      },
+      "nodes": {
+        "opening": {
+          "phrase": "sample_social13.mentor.opening",
+          "responses": [
+            {
+              "id": "seek_critique",
+              "label": "sample_social13.mentor.r.critique",
+              "attitude": "formal",
+              "next": "advice_step",
+              "deltas": { "respect": 0.05, "professional_confidence": 0.06 },
+              "emotion": "pride"
+            },
+            {
+              "id": "share_mistake",
+              "label": "sample_social13.mentor.r.mistake",
+              "attitude": "humorous",
+              "next": "encouragement_step",
+              "deltas": { "trust": 0.05, "affection": 0.03 }
+            }
+          ]
+        },
+        "advice_step": {
+          "phrase": "sample_social13.mentor.advice",
+          "responses": [
+            {
+              "id": "thank_mentor",
+              "label": "sample_social13.mentor.r.thank",
+              "attitude": "friendly",
+              "end": true,
+              "memory": "meaningful_conversation"
+            }
+          ]
+        },
+        "encouragement_step": {
+          "phrase": "sample_social13.mentor.encouragement",
+          "responses": [
+            {
+              "id": "back_to_bench",
+              "label": "sample_social13.mentor.r.back",
+              "attitude": "friendly",
+              "end": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

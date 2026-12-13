@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mcaconversations.otectus.dev/schemas/social_activity.schema.json",
+  "title": "MCA: Conversations 2.0 Shared Social Activity Definition",
+  "type": "object",
+  "required": ["activity_id", "title_key", "target_steps"],
+  "properties": {
+    "activity_id": { "type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9_./-]+$" },
+    "title_key": { "type": "string", "minLength": 1 },
+    "min_participants": { "type": "integer", "minimum": 1, "maximum": 8 },
+    "max_participants": { "type": "integer", "minimum": 1, "maximum": 8 },
+    "target_steps": { "type": "integer", "minimum": 1, "maximum": 12 },
+    "requires_location": { "type": "boolean" },
+    "memory_category": { "type": "string" }
+  }
+}

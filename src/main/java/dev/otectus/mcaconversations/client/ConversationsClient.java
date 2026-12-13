@@ -28,8 +28,16 @@ public final class ConversationsClient {
         event.enqueueWork(() -> ConversationsNetwork.installSink(ClientChoiceMessages.INSTANCE));
         // 1.8.3: villager expressions and attention signals arrive through their own sink.
         event.enqueueWork(() -> ConversationsNetwork.installPresentationSink(ClientPresentation.INSTANCE));
+        // 2.0.0: social journal, invitations, correspondence, and shared-activity client sink.
+        event.enqueueWork(() -> ConversationsNetwork.installSocialSink(ClientSocialSink.INSTANCE));
         // Townstead 0.8.0+: Townstead draws its own choice numbers, at our display preference. Asked
         // once per client session (the request is last-caller-wins); a no-op without that API.
         event.enqueueWork(dev.otectus.mcaconversations.client.townstead.TownsteadClientV1::installNumberingPolicy);
+    }
+
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void onRegisterKeyMappings(
+            net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
+        dev.otectus.mcaconversations.client.journal.SocialJournalKeybind.registerMappings(event);
     }
 }

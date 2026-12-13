@@ -52,7 +52,7 @@ public record TopicRecencyRecord(Map<String, Long> scenes,
                                  int initiativesToday,
                                  long initiativeCountDay) {
 
-    /** Entries kept per level. Beyond this the oldest is dropped; see the config for the pair cap. */
+    /** Default entries kept per level; configurable up to {@link HistoryCaps#HARD_RECENCY_PER_PAIR}. */
     public static final int MAX_ENTRIES_PER_LEVEL = 32;
 
     /** Day labels in the mention window: {@code today-6} through {@code today}. */
@@ -248,7 +248,7 @@ public record TopicRecencyRecord(Map<String, Long> scenes,
                 out.put(key, entry.getValue());
             }
         }
-        int cap = Math.min(MAX_ENTRIES_PER_LEVEL, HistoryCaps.recencyPerPair());
+        int cap = Math.max(1, Math.min(HistoryCaps.HARD_RECENCY_PER_PAIR, HistoryCaps.recencyPerPair()));
         if (out.size() > cap) {
             List<Map.Entry<String, Long>> kept = new ArrayList<>(out.entrySet());
             kept.sort(Map.Entry.<String, Long>comparingByValue().reversed()

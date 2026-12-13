@@ -30,14 +30,34 @@ public final class TemplateEngine {
      */
     public static Object[] buildArgs(SayDirective directive, TemplateContext context,
                                      java.util.List<Component> slotValues) {
-        Object[] args = new Object[directive.vars().size() + directive.slots().size()];
-        for (int i = 0; i < directive.vars().size(); i++) {
+        return buildArgs(directive, context, slotValues, java.util.List.of());
+    }
+
+    /**
+     * Builds positional args in strict order: {@code vars}, then bound {@code slots}, then
+     * optional {@code context_vars}. Missing values substitute neutral fallbacks so arg positions
+     * never shift.
+     */
+    public static Object[] buildArgs(SayDirective directive, TemplateContext context,
+                                     java.util.List<Component> slotValues,
+                                     java.util.List<Component> contextValues) {
+        int varCount = directive.vars().size();
+        int slotCount = directive.slots().size();
+        int ctxCount = directive.contextVars().size();
+        Object[] args = new Object[varCount + slotCount + ctxCount];
+        for (int i = 0; i < varCount; i++) {
             TemplateVariable var = directive.vars().get(i);
             args[i] = context.get(var).orElseGet(() -> Component.translatable(var.fallbackKey()));
         }
-        for (int i = 0; i < directive.slots().size(); i++) {
+        for (int i = 0; i < slotCount; i++) {
             Component value = i < slotValues.size() ? slotValues.get(i) : null;
-            args[directive.vars().size() + i] = value == null
+            args[varCount + i] = value == null
+                    ? Component.translatable(dev.otectus.mcaconversations.template.SlotRenderer.FALLBACK_KEY)
+                    : value;
+        }
+        for (int i = 0; i < ctxCount; i++) {
+            Component value = i < contextValues.size() ? contextValues.get(i) : null;
+            args[varCount + slotCount + i] = value == null
                     ? Component.translatable(dev.otectus.mcaconversations.template.SlotRenderer.FALLBACK_KEY)
                     : value;
         }

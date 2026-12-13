@@ -22,7 +22,17 @@ import java.util.List;
  * a scene rather than in a closed enum, and a scene that is not the selected one has no slots at all —
  * so an unbound slot renders as a neutral fallback rather than failing the datapack (spec §18.5).
  */
-public record SayDirective(String phrase, List<TemplateVariable> vars, List<String> slots) {
+public record SayDirective(String phrase, List<TemplateVariable> vars, List<String> slots, List<String> contextVars) {
+
+    public SayDirective(String phrase, List<TemplateVariable> vars, List<String> slots) {
+        this(phrase, vars, slots, List.of());
+    }
+
+    public SayDirective {
+        vars = vars == null ? List.of() : List.copyOf(vars);
+        slots = slots == null ? List.of() : List.copyOf(slots);
+        contextVars = contextVars == null ? List.of() : List.copyOf(contextVars);
+    }
 
     /** @throws IllegalArgumentException on missing phrase or unknown var name (fails at datapack parse). */
     public static SayDirective fromJson(JsonObject json) {
@@ -50,11 +60,22 @@ public record SayDirective(String phrase, List<TemplateVariable> vars, List<Stri
                 }
             }
         }
-        return new SayDirective(phrase, List.copyOf(vars), List.copyOf(slots));
+        List<String> contextVars = new ArrayList<>();
+        if (json.has("context_vars") && json.get("context_vars").isJsonArray()) {
+            for (JsonElement e : json.getAsJsonArray("context_vars")) {
+                if (e.isJsonPrimitive()) {
+                    String key = e.getAsString().trim().toLowerCase(java.util.Locale.ROOT);
+                    if (!key.isEmpty() && contextVars.size() < 16) {
+                        contextVars.add(key);
+                    }
+                }
+            }
+        }
+        return new SayDirective(phrase, List.copyOf(vars), List.copyOf(slots), List.copyOf(contextVars));
     }
 
     /** A directive with no slots, for the many lines that need none. */
     public static SayDirective of(String phrase, List<TemplateVariable> vars) {
-        return new SayDirective(phrase, List.copyOf(vars), List.of());
+        return new SayDirective(phrase, List.copyOf(vars), List.of(), List.of());
     }
 }

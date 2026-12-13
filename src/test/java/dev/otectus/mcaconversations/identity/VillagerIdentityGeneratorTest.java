@@ -45,7 +45,7 @@ import dev.otectus.mcaconversations.support.TestPaths;
 class VillagerIdentityGeneratorTest {
 
     private static final Path CATALOG =
-            TestPaths.of("src/main/resources/data/mcaconversations/identity_tokens/base.json");
+            TestPaths.of("src/main/resources/data/mcaconversations/identity_tokens");
 
     /** A representative spread rather than the full matrix: enough to exercise every gate. */
     private static final String[][] SPEAKERS = {
@@ -287,14 +287,26 @@ class VillagerIdentityGeneratorTest {
 
     static IdentityCatalog load(Path path) {
         try {
-            JsonObject root = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+            List<Path> files;
+            if (Files.isDirectory(path)) {
+                try (var stream = Files.list(path)) {
+                    files = stream.filter(p -> p.toString().endsWith(".json")).sorted().toList();
+                }
+            } else {
+                files = List.of(path);
+            }
             List<IdentityToken> tokens = new ArrayList<>();
-            root.getAsJsonObject("tokens").entrySet().forEach(entry ->
-                    tokens.add(IdentityToken.fromJson(entry.getKey(), entry.getValue().getAsJsonObject())));
             Map<String, String> aliases = new TreeMap<>();
-            if (root.has("aliases")) {
-                root.getAsJsonObject("aliases").entrySet().forEach(entry ->
-                        aliases.put(entry.getKey(), entry.getValue().getAsString()));
+            for (Path file : files) {
+                JsonObject root = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+                if (root.has("tokens") && root.get("tokens").isJsonObject()) {
+                    root.getAsJsonObject("tokens").entrySet().forEach(entry ->
+                            tokens.add(IdentityToken.fromJson(entry.getKey(), entry.getValue().getAsJsonObject())));
+                }
+                if (root.has("aliases") && root.get("aliases").isJsonObject()) {
+                    root.getAsJsonObject("aliases").entrySet().forEach(entry ->
+                            aliases.put(entry.getKey(), entry.getValue().getAsString()));
+                }
             }
             return IdentityCatalog.build(tokens, aliases);
         } catch (IOException e) {

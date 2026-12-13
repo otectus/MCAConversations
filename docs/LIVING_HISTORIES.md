@@ -1,19 +1,43 @@
 # Living histories, gestures, and bubbles
 
-Since `1.4.0` (and expanded in `1.8.0`–`1.8.3`), villagers are more than static dialogue trees. They carry seeded personal identities, ongoing situations, trackable promises, village-wide traditions, travelling rumours, native gestures, and overhead attention bubbles.
+Since `1.4.0` (expanded in `1.8.0`–`1.8.3` and **`2.0.0`**), villagers are more than static dialogue trees. They carry seeded personal identities (plus 2.0 hobbies and 15-axis personality vectors), provenance-strict memories across three retention tiers, ongoing situations, trackable promises, village-wide traditions, travelling rumours, native gestures, and overhead attention bubbles.
 
 ---
 
 ## Stable villager identities
 
-Every villager receives a small set of personal anchors generated **once** from the **world seed + villager UUID** (when `[dynamic] identityEnabled = true`):
+Every villager receives a small set of personal anchors generated **once** from the **world seed + villager UUID** (when `[dynamic] identityEnabled = true`) and persisted in `data/mcaconversations_identity.dat` (`VillagerIdentityRecord`, `schemaVersion = 2` in `2.0.0`):
 
-- **2 Interests** and **2 Values** (from `identity_tokens/`, `63` base tokens)
+- **2 Interests** and **2 Values** (from `identity_tokens/base.json`)
+- **Up to 2 Hobbies** *(2.0.0, `IdentityFamily.HOBBY` `"hobby"`, cap `2`)* — `10` bundled tokens in `data/mcaconversations/identity_tokens/hobbies.json` (`whittling`, `stargazing`, `sketching`, `fishing`, `beekeeping`, `baking`, `herbal_pressing`, `choral_singing`, `board_games`, `collecting_trinkets`), bringing the shipped identity catalog from `63` tokens (`8` families) to **`73` tokens (`9` families)**
 - **1 Comfort** and **1 Aversion**
 - **3 Behavioral styles**: Work style, Social style, and Disclosure style
 - **1 Origin motif** (plus optional former profession and formative event)
+- **v2 Extended Identity Fields (`2.0.0`)**: `culturalBackground`, `religiousInterest`, `institutionalAttitudes`, `familiarLocations` (capped at `16`), and `personalityOverrides` — appended without altering v1 `profileSeed` or existing v1 anchors
 
 Because the seed depends only on the world and villager UUID, two players visiting the same villager meet the exact same person, and restarting a server never rerolls who they are. Sensitive bans ensure traits never stereotype a profession or mood (for example, `sensitive` villagers are not forced into fragile anchors).
+
+### 15-axis `PersonalityVector` (`2.0.0`)
+
+`PersonalityVector.derive(mcaPersonality, seed, identityRecord)` computes a continuous `[-1.0, 1.0]` profile across **15 `PersonalityDimension` traits**:
+`sociability`, `reservedness`, `curiosity`, `empathy`, `confidence`, `humor`, `patience`, `ambition`, `generosity`, `suspicion`, `formality`, `loyalty`, `risk_tolerance`, `traditionalism`, and `expressiveness`.
+
+This vector modulates `greetingWillingness()`, apology de-escalation thresholds (`ConflictService.evaluateApologyPure`), `min_personality` dialogue gates (`SocialDialogueCatalog`), and initial ambition derivation (`AmbitionManager`).
+
+---
+
+## Provenance-strict personal memory (`SocialMemoryService`, `2.0.0`)
+
+Stored in `data/mcaconversations_social_memory.dat` (`SocialMemorySavedData`), `SocialMemoryService` records grounded experiences across **19 `MemoryCategory` values** (`FIRST_MEETING`, `MEANINGFUL_CONVERSATION`, `GIFT`, `SHARED_ACTIVITY`, `ACT_OF_KINDNESS`, `ASSISTANCE`, `COMMISSION`, `PROMISE`, `AGREEMENT`, `DISAGREEMENT`, `APOLOGY`, `BETRAYAL`, `DISCOVERY`, `DANGER`, `CELEBRATION`, `FAMILY_MILESTONE`, `PERSONAL_ACHIEVEMENT`, `QUEST_OUTCOME`, `LONG_ABSENCE`).
+
+- **Strict provenance guard (`isValidProvenance`)**: Rejects blank/null provenance strings, `"fabricated"` markers, `SHARED_ACTIVITY` records missing `otherParticipantId`, and `QUEST_OUTCOME` records missing both `externalReference` and `topicOrTag`. Villagers only reference memories recorded from genuine events.
+- **Three retention tiers** (durations scaled by `[social20] memoryRetentionMultiplier`):
+  1. **`SHORT_TERM`** (`16` per pair cap, decays after `14` MC days): routine encounters and minor talks; matching `(otherParticipantId, category, topicOrTag)` keys consolidate instead of duplicating.
+  2. **`RECURRING`** (`24` per pair cap, decays after `60` MC days): repeated shared pastimes, recurring commissions, and ongoing mentorship (`SHARED_ACTIVITY`, `ASSISTANCE`, `COMMISSION`, `QUEST_OUTCOME` below `0.55F` significance).
+  3. **`LONG_TERM`** (`64` per villager cap, no automatic expiry decay): major milestones (`emotionalSignificance >= 0.70F`, `FAMILY_MILESTONE`, `BETRAYAL`, `APOLOGY`, `PERSONAL_ACHIEVEMENT`).
+- **Deceased memorial retention**: When a deceased villager passes the 14-day revival grace period, `SocialMemorySavedData.archiveMemorialAndRemoveVillager` preserves up to `12` `LONG_TERM` or high-significance (`>= 0.60F`) records inside `deceasedMemorials` (max `2,048` villagers) while freeing transient live state.
+
+See [Journal, Invitations & Activities](INVITATIONS_AND_ACTIVITIES.md) for the player-facing Social Journal (`J`), shared activities, invitations, correspondence, and the epistemic `InformationLedger`.
 
 ---
 

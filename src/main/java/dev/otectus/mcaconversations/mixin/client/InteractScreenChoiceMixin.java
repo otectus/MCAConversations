@@ -310,6 +310,7 @@ public abstract class InteractScreenChoiceMixin {
         ClientChoiceMessages.screenClosed(this);
         mcaconversations$renderer.reset();
         mcaconversations$speaker = null;
+        dev.otectus.mcaconversations.client.camera.ConversationCameraController.release();
     }
 
     /**

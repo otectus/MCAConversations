@@ -27,6 +27,9 @@ public final class GossipSavedData extends SavedData {
     public static final String DEFAULT_DIMENSION = "minecraft:overworld";
     /** 14 Minecraft days (in game ticks) before a dead villager's durable stores are pruned. */
     public static final long DEATH_PRUNE_GRACE_TICKS = 14L * 24_000L;
+    static final int MAX_SNAPSHOTS = 4096;
+    static final int MAX_RESIDENCY_VILLAGES = 512;
+    static final int MAX_PENDING_DEATH_PRUNES = 4096;
 
     public record ResidencyKey(String dimension, int villageId) {
         public ResidencyKey {
@@ -35,11 +38,11 @@ public final class GossipSavedData extends SavedData {
     }
 
     private final GossipLog log = new GossipLog();
-    private final Map<UUID, RelationshipSnapshot> snapshots = new HashMap<>();
+    private final Map<UUID, RelationshipSnapshot> snapshots = new java.util.LinkedHashMap<>();
     /** Last-seen resident UUID set per (dimension, villageId) — drives arrival/departure diffing. */
-    private final Map<ResidencyKey, Set<UUID>> residency = new HashMap<>();
+    private final Map<ResidencyKey, Set<UUID>> residency = new java.util.LinkedHashMap<>();
     /** Villagers whose durable state is queued for deletion once {@link #DEATH_PRUNE_GRACE_TICKS} elapses. */
-    private final Map<UUID, Long> pendingDeathPrunes = new HashMap<>();
+    private final Map<UUID, Long> pendingDeathPrunes = new java.util.LinkedHashMap<>();
     /** What the sweep last saw of Townstead (1.8.0); empty in a world that never had it. */
     private TownsteadObservations townstead = new TownsteadObservations();
 
@@ -81,8 +84,46 @@ public final class GossipSavedData extends SavedData {
     }
 
     public void putSnapshot(UUID villager, RelationshipSnapshot snapshot) {
+        if (villager == null || snapshot == null) {
+            return;
+        }
+        RelationshipSnapshot existing = snapshots.get(villager);
+        if (existing == null) {
+            evictOldestSnapshotIfNeeded();
+        }
         snapshots.put(villager, snapshot);
-        setDirty();
+        if (existing == null
+                || !existing.partner().equals(snapshot.partner())
+                || !existing.name().equals(snapshot.name())
+                || existing.wasBaby() != snapshot.wasBaby()
+                || snapshot.lastSeenTime() - existing.lastSeenTime() >= 24_000L) {
+            setDirty();
+        }
+    }
+
+    public boolean removeSnapshot(UUID villager) {
+        if (villager != null && snapshots.remove(villager) != null) {
+            setDirty();
+            return true;
+        }
+        return false;
+    }
+
+    private void evictOldestSnapshotIfNeeded() {
+        while (snapshots.size() >= MAX_SNAPSHOTS) {
+            UUID oldestId = null;
+            long oldestTime = Long.MAX_VALUE;
+            for (Map.Entry<UUID, RelationshipSnapshot> entry : snapshots.entrySet()) {
+                if (oldestId == null || entry.getValue().lastSeenTime() < oldestTime) {
+                    oldestTime = entry.getValue().lastSeenTime();
+                    oldestId = entry.getKey();
+                }
+            }
+            if (oldestId == null) {
+                break;
+            }
+            snapshots.remove(oldestId);
+        }
     }
 
     /**
@@ -105,7 +146,16 @@ public final class GossipSavedData extends SavedData {
 
     /** Records the current resident set for a village in {@code dimension} (a defensive copy is stored). */
     public void putResidency(String dimension, int villageId, Set<UUID> residents) {
-        residency.put(new ResidencyKey(dimension, villageId), new HashSet<>(residents));
+        ResidencyKey key = new ResidencyKey(dimension, villageId);
+        Set<UUID> copy = new HashSet<>(residents);
+        Set<UUID> existing = residency.get(key);
+        if (copy.equals(existing)) {
+            return;
+        }
+        while (existing == null && residency.size() >= MAX_RESIDENCY_VILLAGES) {
+            residency.remove(residency.keySet().iterator().next());
+        }
+        residency.put(key, copy);
         setDirty();
     }
 
@@ -115,6 +165,10 @@ public final class GossipSavedData extends SavedData {
 
     public void scheduleDeathPrune(UUID villager, long deathTick) {
         if (villager != null) {
+            while (!pendingDeathPrunes.containsKey(villager)
+                    && pendingDeathPrunes.size() >= MAX_PENDING_DEATH_PRUNES) {
+                pendingDeathPrunes.remove(pendingDeathPrunes.keySet().iterator().next());
+            }
             pendingDeathPrunes.put(villager, deathTick);
             setDirty();
         }

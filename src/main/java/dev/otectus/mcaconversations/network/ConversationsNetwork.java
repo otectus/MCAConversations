@@ -53,6 +53,17 @@ public final class ConversationsNetwork {
         return presentationSink;
     }
 
+    private static volatile SocialPacketSink socialSink = SocialPacketSink.NONE;
+
+    /** Installs the physical client's social journal/activity sink; client setup only. */
+    public static void installSocialSink(SocialPacketSink incoming) {
+        socialSink = incoming == null ? SocialPacketSink.NONE : incoming;
+    }
+
+    static SocialPacketSink socialSink() {
+        return socialSink;
+    }
+
     private static final java.util.Set<String> WARNED_OVERSIZED_OFFERS =
             java.util.concurrent.ConcurrentHashMap.newKeySet();
 
@@ -104,6 +115,31 @@ public final class ConversationsNetwork {
                 ConversationsNetwork::handleCapabilities);
         registrar.playToServer(AttentionSnoozeC2S.TYPE, AttentionSnoozeC2S.STREAM_CODEC,
                 ConversationsNetwork::handleSnooze);
+        // Protocol 7 (2.0.0): restrained social journal, group updates, initiatives, and shared activities.
+        registrar.playToClient(OpenSocialJournalS2CPacket.TYPE, OpenSocialJournalS2CPacket.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> socialSink.openSocialJournal(payload)));
+        registrar.playToClient(SocialJournalSyncS2CPacket.TYPE, SocialJournalSyncS2CPacket.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> socialSink.syncSocialJournal(payload)));
+        registrar.playToServer(SocialJournalActionC2SPacket.TYPE, SocialJournalActionC2SPacket.STREAM_CODEC,
+                ConversationsNetwork::handleSocialAction);
+        registrar.playToClient(GroupConversationUpdateS2CPacket.TYPE, GroupConversationUpdateS2CPacket.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> socialSink.groupConversationUpdate(payload)));
+        registrar.playToClient(SocialInitiativePromptS2CPacket.TYPE, SocialInitiativePromptS2CPacket.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> socialSink.socialInitiativePrompt(payload)));
+        registrar.playToClient(SocialActivityHudS2CPacket.TYPE, SocialActivityHudS2CPacket.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> socialSink.socialActivityHud(payload)));
+    }
+
+    private static void handleSocialAction(SocialJournalActionC2SPacket payload, IPayloadContext context) {
+        try {
+            context.enqueueWork(() -> {
+                if (context.player() instanceof ServerPlayer sender) {
+                    SocialJournalActionC2SPacket.executeServer(sender, payload);
+                }
+            });
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("social journal action handler failed; ignoring", t);
+        }
     }
 
     /** A cosmetic hint from a client; never trusted for eligibility. A failure costs the hint only. */
@@ -138,6 +174,41 @@ public final class ConversationsNetwork {
         if (player != null && !player.hasDisconnected()) {
             PacketDistributor.sendToPlayer(player, message);
         }
+    }
+
+    public static void sendOpenJournal(ServerPlayer player, OpenSocialJournalS2CPacket message) {
+        if (player != null && !player.hasDisconnected()) {
+            PacketDistributor.sendToPlayer(player, message);
+        }
+    }
+
+    public static void sendJournalSync(ServerPlayer player, SocialJournalSyncS2CPacket message) {
+        if (player != null && !player.hasDisconnected()) {
+            PacketDistributor.sendToPlayer(player, message);
+        }
+    }
+
+    public static void sendGroupUpdate(ServerPlayer player, GroupConversationUpdateS2CPacket message) {
+        if (player != null && !player.hasDisconnected()) {
+            PacketDistributor.sendToPlayer(player, message);
+        }
+    }
+
+    public static void sendSocialInitiative(ServerPlayer player, SocialInitiativePromptS2CPacket message) {
+        if (player != null && !player.hasDisconnected()) {
+            PacketDistributor.sendToPlayer(player, message);
+        }
+    }
+
+    public static void sendActivityHud(ServerPlayer player, SocialActivityHudS2CPacket message) {
+        if (player != null && !player.hasDisconnected()) {
+            PacketDistributor.sendToPlayer(player, message);
+        }
+    }
+
+    /** Client side: validated social journal / invitation / letter / activity action. */
+    public static void sendSocialAction(SocialJournalActionC2SPacket message) {
+        PacketDistributor.sendToServer(message);
     }
 
     public static void sendExpressionStop(ServerPlayer player, ExpressionStopS2C message) {

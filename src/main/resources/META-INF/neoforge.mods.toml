@@ -60,8 +60,8 @@ description='''${mod_description}'''
 # we load AFTER it so its objective/reward registries and dialogue-hook API exist before our setup runs.
 # The integration needs the Quests build that ships the api.QuestDialogueHooks / ExternalSignalObjective
 # seams; an older Quests without them degrades gracefully (QuestsBridge catches the missing API and
-# disables the integration), so the range stays permissive. The 1.21.1 NeoForge port exists as v1.1.0,
-# well inside [0.8,).
+# disables the integration), so the range stays permissive. The 1.21.1 NeoForge port is verified
+# against v1.9.3, well inside [0.8,).
 [[dependencies.${mod_id}]]
     modId="mcaquests"
     type="optional"
@@ -99,8 +99,8 @@ description='''${mod_description}'''
 
 # Townstead - OPTIONAL. When absent, nothing changes: every Townstead dialogue condition scores 0,
 # every Townstead template variable falls back, and no Townstead class is resolved. Ordered AFTER so
-# its registries and reaction data exist before we read them. Townstead 0.7.6 has a NeoForge 1.21.1
-# release, so this range is live on 1.21.1 rather than inert.
+# its registries and reaction data exist before we read them. Townstead 0.7.6 and 0.8.1 both have
+# NeoForge 1.21.1 releases, so this range is live on 1.21.1 rather than inert.
 # The range matches MCA: Quests' ([0.7.5,0.9)): NeoForge enforces an optional range when the mod IS
 # present, so the old [0.7.5,0.8) upper bound refused to launch with Townstead 0.8 (the release that
 # adds api.v1) even though the reflective binding stubs every member it cannot resolve. 0.9 has not

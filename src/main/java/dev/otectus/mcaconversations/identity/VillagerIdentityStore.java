@@ -27,13 +27,14 @@ import java.util.UUID;
 public final class VillagerIdentityStore {
 
     public static final int CURRENT_VERSION = 1;
+    public static final int MAX_VILLAGERS = 4096;
 
     private static final String KEY_VERSION = "version";
     private static final String KEY_ENTRIES = "identities";
     private static final String KEY_UUID = "uuid";
     private static final String KEY_PROFILE = "profile";
 
-    private final Map<UUID, VillagerIdentityRecord> byVillager = new HashMap<>();
+    private final Map<UUID, VillagerIdentityRecord> byVillager = new java.util.LinkedHashMap<>();
 
     public Optional<VillagerIdentityRecord> get(UUID villager) {
         return villager == null ? Optional.empty() : Optional.ofNullable(byVillager.get(villager));
@@ -46,6 +47,9 @@ public final class VillagerIdentityStore {
     /** Stores a profile, replacing any existing one. Callers decide whether replacing is legal. */
     public void put(UUID villager, VillagerIdentityRecord record) {
         if (villager != null && record != null) {
+            if (!byVillager.containsKey(villager)) {
+                enforceCapacity();
+            }
             byVillager.put(villager, record);
         }
     }
@@ -64,18 +68,28 @@ public final class VillagerIdentityStore {
         if (existing != null) {
             return existing;
         }
+        enforceCapacity();
         byVillager.put(villager, record);
         return record;
     }
 
-    public void removeVillager(UUID villager) {
-        if (villager != null) {
-            byVillager.remove(villager);
+    private void enforceCapacity() {
+        while (byVillager.size() >= MAX_VILLAGERS) {
+            UUID oldest = byVillager.keySet().iterator().next();
+            byVillager.remove(oldest);
         }
+    }
+
+    public boolean removeVillager(UUID villager) {
+        return villager != null && byVillager.remove(villager) != null;
     }
 
     public int size() {
         return byVillager.size();
+    }
+
+    public java.util.Set<UUID> villagerIds() {
+        return java.util.Collections.unmodifiableSet(new java.util.LinkedHashSet<>(byVillager.keySet()));
     }
 
     /** Rewrites every profile's token ids through the current alias table (spec §6.4). */

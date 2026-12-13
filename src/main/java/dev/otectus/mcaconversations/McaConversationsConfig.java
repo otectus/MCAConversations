@@ -40,6 +40,7 @@ public final class McaConversationsConfig {
      * free of client imports: the client package may not be referenced from common code.
      */
     public enum DialogueMenuStyle {
+        CINEMATIC,
         RESPONSIVE,
         MINIMAL,
         MCA_ORIGINAL
@@ -48,19 +49,7 @@ public final class McaConversationsConfig {
     /** How the villager's line is revealed. Opt-in: the base experience shows it at once. */
     public enum QuestionReveal { OFF, FAST }
 
-    /**
-     * The presentation an installation gets when it has never expressed a preference.
-     *
-     * <p>1.7.0 moves these from RESPONSIVE/FULL to the restrained pair. They are constants rather
-     * than literals at the {@code define} call because the client also has to answer the same
-     * question before any file is loaded, and two hand-written copies of a default is how an install
-     * ends up looking different for the first few frames of every screen.
-     *
-     * <p>This only affects a key that is <em>absent</em>. Forge writes every declared key into the
-     * TOML the first time it saves the file, so an existing installation already states its own
-     * values explicitly and keeps them; a stored RESPONSIVE is a choice, never a stale default.
-     */
-    public static final DialogueMenuStyle DEFAULT_DIALOGUE_MENU_STYLE = DialogueMenuStyle.MINIMAL;
+    public static final DialogueMenuStyle DEFAULT_DIALOGUE_MENU_STYLE = DialogueMenuStyle.CINEMATIC;
 
     /** The motion profile for an absent {@code motionMode}; see {@link #DEFAULT_DIALOGUE_MENU_STYLE}. */
     public static final MotionMode DEFAULT_MOTION_MODE = MotionMode.REDUCED;
@@ -272,6 +261,11 @@ public final class McaConversationsConfig {
     /** initiativeCooldownTicks, or 300 while the server spec is unavailable. */
     public static int initiativeCooldownTicks() {
         return serverInt(SERVER.initiativeCooldownTicks, 300);
+    }
+
+    /** firstLoadGracefulFallback, or true while the common spec is unavailable. */
+    public static boolean firstLoadGracefulFallback() {
+        return read(COMMON.firstLoadGracefulFallback::get, true);
     }
 
     /** conversationHeartMultiplier, or 1.0 while the server spec is unavailable. */
@@ -531,6 +525,7 @@ public final class McaConversationsConfig {
         public final ModConfigSpec.BooleanValue episodesEnabled;
         public final ModConfigSpec.BooleanValue socialOpinionsEnabled;
         public final ModConfigSpec.BooleanValue villageCultureEnabled;
+        public final ModConfigSpec.BooleanValue firstLoadGracefulFallback;
         public final ModConfigSpec.BooleanValue debugDirector;
 
         public final ModConfigSpec.BooleanValue historyEnabled;
@@ -970,6 +965,12 @@ public final class McaConversationsConfig {
                     "that its residents can agree or disagree about. When false, villages have no culture and",
                     "residents speak only for themselves.")
                     .define("villageCultureEnabled", true);
+            firstLoadGracefulFallback = b.comment(
+                    "When true, if a third-party datapack fails validation during initial server startup",
+                    "(before any good bundle has ever committed), quarantine only the offending external",
+                    "pack(s) and boot with the bundled and remaining valid packs instead of disabling",
+                    "all dialogue content until /reload.")
+                    .define("firstLoadGracefulFallback", true);
             debugDirector = b.comment(
                     "Log why each scene was chosen: candidate counts, every non-zero score term, the",
                     "rejected finalists and the decisive reason each was dropped. Verbose; for authoring.")
@@ -1154,6 +1155,20 @@ public final class McaConversationsConfig {
         public final ModConfigSpec.IntValue topicRecencyCapPerPair;
 
         public final ModConfigSpec.BooleanValue hideExhaustedTopics;
+
+        // 2.0.0: Living social world settings
+        public final ModConfigSpec.BooleanValue enableSocialInitiative;
+        public final ModConfigSpec.DoubleValue invitationFrequencyMultiplier;
+        public final ModConfigSpec.DoubleValue emotionDecayMultiplier;
+        public final ModConfigSpec.DoubleValue memoryRetentionMultiplier;
+        public final ModConfigSpec.BooleanValue enableNpcToNpcRelationships;
+        public final ModConfigSpec.DoubleValue relationshipProgressionMultiplier;
+        public final ModConfigSpec.BooleanValue enableSharedActivities;
+        public final ModConfigSpec.BooleanValue enableRumorPropagation;
+        public final ModConfigSpec.IntValue correspondenceDailyCap;
+        public final ModConfigSpec.BooleanValue enableGroupConversations;
+        public final ModConfigSpec.BooleanValue enableOffscreenSocialDevelopment;
+        public final ModConfigSpec.IntValue socialEventBudgetPerTick;
 
         Server(ModConfigSpec.Builder b) {
             b.comment("Values the server decides for everyone connected to it. Stored per world under",
@@ -1378,6 +1393,34 @@ public final class McaConversationsConfig {
                     "repetition suppression.")
                     .defineInRange("topicRecencyCapPerPair", 32, 4, 128);
             b.pop();
+
+            b.push("social20");
+            b.comment("MCA: Conversations 2.0 Living Social World server-side policies and scalability budgets.");
+            enableSocialInitiative = b.comment("Allow NPCs to gently initiate greetings, news, and invitations when calm.")
+                    .define("enableSocialInitiative", true);
+            invitationFrequencyMultiplier = b.comment("Scale on NPC-issued social invitations.")
+                    .defineInRange("invitationFrequencyMultiplier", 1.0, 0.0, 4.0);
+            emotionDecayMultiplier = b.comment("Scale on emotional state half-life decay toward mundane contentment.")
+                    .defineInRange("emotionDecayMultiplier", 1.0, 0.1, 4.0);
+            memoryRetentionMultiplier = b.comment("Scale on memory retention duration before decay/consolidation.")
+                    .defineInRange("memoryRetentionMultiplier", 1.0, 0.25, 4.0);
+            enableNpcToNpcRelationships = b.comment("Allow staggered autonomous NPC-to-NPC social development.")
+                    .define("enableNpcToNpcRelationships", true);
+            relationshipProgressionMultiplier = b.comment("Scale on multidimensional relationship growth.")
+                    .defineInRange("relationshipProgressionMultiplier", 1.0, 0.0, 4.0);
+            enableSharedActivities = b.comment("Allow shared activities and structured social games.")
+                    .define("enableSharedActivities", true);
+            enableRumorPropagation = b.comment("Allow settlement-contained propagation of public news and rumors.")
+                    .define("enableRumorPropagation", true);
+            correspondenceDailyCap = b.comment("Maximum letters delivered per player per Minecraft day.")
+                    .defineInRange("correspondenceDailyCap", 2, 0, 16);
+            enableGroupConversations = b.comment("Allow bounded multi-participant conversations.")
+                    .define("enableGroupConversations", true);
+            enableOffscreenSocialDevelopment = b.comment("Allow lightweight offscreen correspondence and abstract progression.")
+                    .define("enableOffscreenSocialDevelopment", true);
+            socialEventBudgetPerTick = b.comment("Maximum queued social bus events drained per server tick.")
+                    .defineInRange("socialEventBudgetPerTick", 32, 4, 256);
+            b.pop();
         }
     }
 
@@ -1405,6 +1448,14 @@ public final class McaConversationsConfig {
         public final ModConfigSpec.ConfigValue<java.util.List<? extends String>> mutedSignalCategories;
         public final ModConfigSpec.BooleanValue spokenLineBubbles;
         public final ModConfigSpec.IntValue spokenLineTicks;
+        // 2.0.0: Cinematic camera, accessibility, and journal preferences
+        public final ModConfigSpec.BooleanValue cinematicCameraEnabled;
+        public final ModConfigSpec.DoubleValue cinematicFovOffset;
+        public final ModConfigSpec.DoubleValue cinematicSmoothness;
+        public final ModConfigSpec.BooleanValue cinematicYieldToTownstead;
+        public final ModConfigSpec.BooleanValue socialJournalEnabled;
+        public final ModConfigSpec.DoubleValue dialogueScale;
+        public final ModConfigSpec.DoubleValue textSpeedMultiplier;
 
         Client(ModConfigSpec.Builder b) {
             b.push("display");
@@ -1520,6 +1571,31 @@ public final class McaConversationsConfig {
                     .define("spokenLineBubbles", false);
             spokenLineTicks = b.comment("How long a spoken-line bubble stays, in client ticks (20 = one second).")
                     .defineInRange("spokenLineTicks", 120, 40, 400);
+            b.pop();
+
+            b.push("camera");
+            cinematicCameraEnabled = b.comment(
+                    "Enable smooth over-the-shoulder/speaker cinematic camera framing in CINEMATIC dialogue mode.",
+                    "Automatically respects MotionMode.OFF, yields to Townstead screens, and pulls in on walls.")
+                    .define("cinematicCameraEnabled", true);
+            cinematicFovOffset = b.comment("Subtle FOV delta applied while cinematic framing is active.")
+                    .defineInRange("cinematicFovOffset", -10.0D, -25.0D, 0.0D);
+            cinematicSmoothness = b.comment("Camera interpolation smoothing factor per frame.")
+                    .defineInRange("cinematicSmoothness", 0.18D, 0.05D, 1.0D);
+            cinematicYieldToTownstead = b.comment("Yield cinematic camera control whenever Townstead draws its own screen.")
+                    .define("cinematicYieldToTownstead", true);
+            b.pop();
+
+            b.push("accessibility");
+            dialogueScale = b.comment("Scale multiplier for conversation overlays where adjustable.")
+                    .defineInRange("dialogueScale", 1.0D, 0.75D, 1.5D);
+            textSpeedMultiplier = b.comment("Multiplier for question text reveal speed when reveal mode is enabled.")
+                    .defineInRange("textSpeedMultiplier", 1.0D, 0.5D, 3.0D);
+            b.pop();
+
+            b.push("journal");
+            socialJournalEnabled = b.comment("Allow opening the restrained player social journal (default key J).")
+                    .define("socialJournalEnabled", true);
             b.pop();
         }
     }
@@ -1697,5 +1773,83 @@ public final class McaConversationsConfig {
         } catch (Throwable notLoaded) {
             return false;
         }
+    }
+
+    // --- 2.0.0 Client & Server never-throw accessors -----------------------------------------------
+
+    public static boolean cinematicCameraEnabled() {
+        return read(CLIENT.cinematicCameraEnabled::get, true);
+    }
+
+    public static double cinematicFovOffset() {
+        return read(CLIENT.cinematicFovOffset::get, -10.0D);
+    }
+
+    public static double cinematicSmoothness() {
+        return read(CLIENT.cinematicSmoothness::get, 0.18D);
+    }
+
+    public static boolean cinematicYieldToTownstead() {
+        return read(CLIENT.cinematicYieldToTownstead::get, true);
+    }
+
+    public static double dialogueScale() {
+        return read(CLIENT.dialogueScale::get, 1.0D);
+    }
+
+    public static double textSpeedMultiplier() {
+        return read(CLIENT.textSpeedMultiplier::get, 1.0D);
+    }
+
+    public static boolean socialJournalEnabled() {
+        return read(CLIENT.socialJournalEnabled::get, true);
+    }
+
+    public static boolean enableSocialInitiative() {
+        return serverBool(SERVER.enableSocialInitiative, true);
+    }
+
+    public static double invitationFrequencyMultiplier() {
+        return serverDouble(SERVER.invitationFrequencyMultiplier, 1.0D);
+    }
+
+    public static double emotionDecayMultiplier() {
+        return serverDouble(SERVER.emotionDecayMultiplier, 1.0D);
+    }
+
+    public static double memoryRetentionMultiplier() {
+        return serverDouble(SERVER.memoryRetentionMultiplier, 1.0D);
+    }
+
+    public static boolean enableNpcToNpcRelationships() {
+        return serverBool(SERVER.enableNpcToNpcRelationships, true);
+    }
+
+    public static double relationshipProgressionMultiplier() {
+        return serverDouble(SERVER.relationshipProgressionMultiplier, 1.0D);
+    }
+
+    public static boolean enableSharedActivities() {
+        return serverBool(SERVER.enableSharedActivities, true);
+    }
+
+    public static boolean enableRumorPropagation() {
+        return serverBool(SERVER.enableRumorPropagation, true);
+    }
+
+    public static int correspondenceDailyCap() {
+        return serverInt(SERVER.correspondenceDailyCap, 2);
+    }
+
+    public static boolean enableGroupConversations() {
+        return serverBool(SERVER.enableGroupConversations, true);
+    }
+
+    public static boolean enableOffscreenSocialDevelopment() {
+        return serverBool(SERVER.enableOffscreenSocialDevelopment, true);
+    }
+
+    public static int socialEventBudgetPerTick() {
+        return serverInt(SERVER.socialEventBudgetPerTick, 32);
     }
 }

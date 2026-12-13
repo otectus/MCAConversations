@@ -69,6 +69,12 @@ public final class CourtMemorySavedData extends SavedData {
         }
     }
 
+    public void removeVillager(UUID villager) {
+        if (memory.removeVillager(villager)) {
+            setDirty();
+        }
+    }
+
     // --- Capital cursors and snapshots ---------------------------------------------------------
 
     public int chronicleSeen(UUID capitalId) {
@@ -99,7 +105,9 @@ public final class CourtMemorySavedData extends SavedData {
      * than routing dozens of writes through the wrappers above.
      */
     public void markChanged() {
-        setDirty();
+        if (!memory.isReadOnly()) {
+            setDirty();
+        }
     }
 
     @Override

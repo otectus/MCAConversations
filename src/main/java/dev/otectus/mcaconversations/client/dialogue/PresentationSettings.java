@@ -278,6 +278,7 @@ public final class PresentationSettings {
     public static Component styleName(DialogueMenuStyle style) {
         return Component.translatable(switch (style == null
                 ? McaConversationsConfig.DEFAULT_DIALOGUE_MENU_STYLE : style) {
+            case CINEMATIC -> "gui.mcaconversations.responses.style.cinematic";
             case RESPONSIVE -> "gui.mcaconversations.responses.style.responsive";
             case MINIMAL -> "gui.mcaconversations.responses.style.minimal";
             case MCA_ORIGINAL -> "gui.mcaconversations.responses.style.mca_original";

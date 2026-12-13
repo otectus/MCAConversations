@@ -157,6 +157,7 @@ MCA: Conversations uses Forge/NeoForge's TOML configuration specs (and uses the 
 | `[dynamic] episodesEnabled` | `true` | `true` / `false` | Enables stateful episodes and trackable promises |
 | `[dynamic] socialOpinionsEnabled` | `true` | `true` / `false` | Enables caused neighbor opinions and observed social roles |
 | `[dynamic] villageCultureEnabled` | `true` | `true` / `false` | Enables 6 seeded village-culture tokens per village |
+| `[dynamic] firstLoadGracefulFallback` | `true` | `true` / `false` | *(2.0.0+)* When an external datapack fails validation on initial server startup (before any valid bundle committed), quarantines only the offending external pack(s) and boots with bundled and valid packs instead of disabling all dialogue until `/reload` |
 | `[dynamic] debugDirector` | `false` | `true` / `false` | Logs scene scoring, winners, and drop reasons |
 | `[history] enabled` | `true` | `true` / `false` | Persists `data/mcaconversations_history.dat` |
 | `[group] enabled` | `false` | `true` / `false` | Allows up to `maxSpeakers` nearby villagers to interject in Chat Mode |
@@ -259,6 +260,23 @@ Synced to every client on connect.
 | `[history] socialEdgeCapPerVillager` | `16` | `1`–`64` | Maximum caused neighbor opinions (and observed roles) per villager |
 | `[history] topicRecencyCapPerPair` | `32` | `4`–`128` | Stored entries per repetition-suppression level |
 
+### `[social20]` *(2.0.0+, Forge 1.20.1 & NeoForge 1.21.1)*
+
+| Key | Default | Values / Range | Effect |
+|---|---|---|---|
+| `enableSocialInitiative` | `true` | `true` / `false` | Allows NPCs to gently initiate greetings, news, and invitations when calm and the player is available |
+| `invitationFrequencyMultiplier` | `1.0` | `0.0`–`4.0` | Scale on NPC-issued social invitations (`0.0` silences unsolicited invitations) |
+| `emotionDecayMultiplier` | `1.0` | `0.1`–`4.0` | Scale on emotional state half-life decay rates toward mundane contentment |
+| `memoryRetentionMultiplier` | `1.0` | `0.25`–`4.0` | Scale on personal memory retention duration before decay/consolidation |
+| `enableNpcToNpcRelationships` | `true` | `true` / `false` | Allows staggered autonomous NPC-to-NPC social development (`NpcSocialPulse`) |
+| `relationshipProgressionMultiplier` | `1.0` | `0.0`–`4.0` | Scale on multidimensional relationship growth |
+| `enableSharedActivities` | `true` | `true` / `false` | Allows shared activities and structured social games (`chess`, `dice`) |
+| `enableRumorPropagation` | `true` | `true` / `false` | Allows settlement-contained propagation of public news and rumors |
+| `correspondenceDailyCap` | `2` | `0`–`16` | Maximum letters delivered per player per Minecraft day |
+| `enableGroupConversations` | `true` | `true` / `false` | Allows bounded multi-participant conversations (`<=4` NPCs, `<=4` players) |
+| `enableOffscreenSocialDevelopment` | `true` | `true` / `false` | Allows lightweight offscreen correspondence and abstract progression without loading chunks |
+| `socialEventBudgetPerTick` | `32` | `4`–`256` | Maximum queued `SocialEventBus` events drained per server tick |
+
 ---
 
 ## Client config (`mcaconversations-client.toml`)
@@ -268,7 +286,7 @@ Synced to every client on connect.
 | Key | Default | Values / Range | Effect |
 |---|---|---|---|
 | `numberedResponses` | `true` | `true` / `false` | Legacy switch: `false` always forces `MCA_ORIGINAL` style |
-| `dialogueMenuStyle` | `MINIMAL` | `MINIMAL`, `RESPONSIVE`, `MCA_ORIGINAL` | Dialogue card appearance (`MINIMAL` flat card since `1.7.0`; `RESPONSIVE` full card with portrait; `MCA_ORIGINAL` native MCA screen) |
+| `dialogueMenuStyle` | `CINEMATIC` | `CINEMATIC`, `RESPONSIVE`, `MINIMAL`, `MCA_ORIGINAL` | Dialogue card appearance (`CINEMATIC` default since `2.0.0` with smooth over-the-shoulder speaker framing; `MINIMAL` flat card; `RESPONSIVE` full card with portrait; `MCA_ORIGINAL` native MCA screen) |
 | `numericResponseShortcuts` | `true` | `true` / `false` | Enables `1`–`9` selection inside dialogue screens (and Townstead `0.8.0+`) |
 | `chatNumericShortcuts` | `true` | `true` / `false` | Enables `1`–`9` selection in an empty vanilla chat box during Chat Mode |
 | `showResponseControlHints` | `true` | `true` / `false` | Shows the keyboard/paging hint strip below responses |
@@ -294,3 +312,15 @@ Synced to every client on connect.
 | `[signals] mutedCategories` | `[]` | List of category IDs | Hides specific signal categories (`warning`, `follow_up`, `romance`, `friendship`, `family`, `gratitude`, `concern`, `food`, `drink`, `rest`, `temperature`, `quest`, `work`, `news`, `general`) *(1.8.3+)* |
 | `[signals] spokenLineBubbles` | `false` | `true` / `false` | Briefly displays typed-chat villager lines in their bubble *(1.8.3+)* |
 | `[signals] spokenLineTicks` | `120` | `40`–`400` | Display duration (ticks) for spoken-line bubbles *(1.8.3+)* |
+
+### `[camera]`, `[accessibility]`, and `[journal]` *(2.0.0+, Forge 1.20.1 & NeoForge 1.21.1)*
+
+| Section & Key | Default | Values / Range | Effect |
+|---|---|---|---|
+| `[camera] cinematicCameraEnabled` | `true` | `true` / `false` | Enables smooth over-the-shoulder/speaker framing when `dialogueMenuStyle = CINEMATIC` (respects `MotionMode.OFF` and pulls in on walls) |
+| `[camera] cinematicFovOffset` | `-10.0` | `-25.0`–`0.0` | Subtle FOV delta applied while cinematic framing is active |
+| `[camera] cinematicSmoothness` | `0.18` | `0.05`–`1.0` | Camera interpolation smoothing factor per frame |
+| `[camera] cinematicYieldToTownstead` | `true` | `true` / `false` | Automatically yields cinematic camera control whenever a Townstead screen owns focus |
+| `[accessibility] dialogueScale` | `1.0` | `0.75`–`1.5` | Scale multiplier for conversation overlays where adjustable |
+| `[accessibility] textSpeedMultiplier` | `1.0` | `0.5`–`3.0` | Multiplier for question text reveal speed when `questionRevealMode = FAST` |
+| `[journal] socialJournalEnabled` | `true` | `true` / `false` | Allows opening the restrained player Social Journal (default key `J`, or `/conversations journal`) |

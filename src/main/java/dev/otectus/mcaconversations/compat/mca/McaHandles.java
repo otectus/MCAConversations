@@ -6,6 +6,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -24,6 +25,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalDouble;
 import java.util.OptionalInt;
 import java.util.OptionalLong;
 import java.util.Set;
@@ -176,6 +178,27 @@ public final class McaHandles {
     private static final MethodHandle H_VILLAGE_BUILDINGS = R.handle(McaBinding.VILLAGE_GET_BUILDINGS);
     private static final MethodHandle H_BUILDING_ID = R.handle(McaBinding.BUILDING_GET_ID);
 
+    // MCA 2.0.0 optional social/relationship/village extensions.
+    private static final MethodHandle H_REL_STATE = R.handle(McaBinding.REL_GET_STATE);
+    private static final MethodHandle H_REL_ENGAGED = R.handle(McaBinding.REL_IS_ENGAGED);
+    private static final MethodHandle H_REL_ENGAGED_WITH = R.handle(McaBinding.REL_IS_ENGAGED_WITH);
+    private static final MethodHandle H_REL_PROMISED = R.handle(McaBinding.REL_IS_PROMISED);
+    private static final MethodHandle H_REL_PROMISED_TO = R.handle(McaBinding.REL_IS_PROMISED_TO);
+    private static final MethodHandle H_NODE_RELATIVE = R.handle(McaBinding.NODE_IS_RELATIVE);
+    private static final MethodHandle H_NODE_BLOOD_RELATIVE = R.handle(McaBinding.NODE_IS_BLOOD_RELATIVE);
+    private static final MethodHandle H_NODE_GRAND_PARENT = R.handle(McaBinding.NODE_IS_GRAND_PARENT);
+    private static final MethodHandle H_NODE_UNCLE = R.handle(McaBinding.NODE_IS_UNCLE);
+    private static final MethodHandle H_NODE_GENDER = R.handle(McaBinding.NODE_GENDER);
+    private static final MethodHandle H_BRAIN_MOOD_VALUE = R.handle(McaBinding.BRAIN_GET_MOOD_VALUE);
+    private static final MethodHandle H_BRAIN_MOVE_STATE = R.handle(McaBinding.BRAIN_GET_MOVE_STATE);
+    private static final MethodHandle H_MEMORIES_FATIGUE = R.handle(McaBinding.MEMORIES_GET_FATIGUE);
+    private static final MethodHandle H_MEMORIES_LAST_SEEN = R.handle(McaBinding.MEMORIES_GET_LAST_SEEN);
+    private static final MethodHandle H_VILLAGER_NICKNAME = R.handle(McaBinding.VILLAGER_GET_NICKNAME);
+    private static final MethodHandle H_VILLAGE_CENTER = R.handle(McaBinding.VILLAGE_GET_CENTER);
+    private static final MethodHandle H_VILLAGE_HAS_BUILDING = R.handle(McaBinding.VILLAGE_HAS_BUILDING);
+    private static final MethodHandle H_VILLAGE_MAX_POP = R.handle(McaBinding.VILLAGE_GET_MAX_POPULATION);
+    private static final MethodHandle H_VILLAGE_TAXES = R.handle(McaBinding.VILLAGE_GET_TAXES);
+
     // ==============================================================================================
     // Type tests
     // ==============================================================================================
@@ -235,6 +258,72 @@ public final class McaHandles {
     public static String personalityString(Object villager) {
         Object personality = isVillager(villager) ? ref(H_PERSONALITY, brain(villager)) : null;
         return personality == null ? null : personality.toString();
+    }
+
+    /** MCA's current mood numeric value on the brain, if bound and readable. */
+    public static OptionalInt moodValue(Object villager) {
+        if (!isVillager(villager) || !R.has(McaBinding.BRAIN_GET_MOOD_VALUE)) {
+            return OptionalInt.empty();
+        }
+        Object brain = brain(villager);
+        if (brain == null) {
+            return OptionalInt.empty();
+        }
+        try {
+            return OptionalInt.of((int) H_BRAIN_MOOD_VALUE.invoke(brain));
+        } catch (Throwable t) {
+            return OptionalInt.empty();
+        }
+    }
+
+    /** MCA's brain move state enum name lowercased ({@code follow}, {@code stay}, {@code move}). */
+    public static Optional<String> moveState(Object villager) {
+        if (!isVillager(villager) || !R.has(McaBinding.BRAIN_GET_MOVE_STATE)) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(enumName(ref(H_BRAIN_MOVE_STATE, brain(villager))));
+    }
+
+    /** MCA's player-specific interaction fatigue counter, if readable. */
+    public static OptionalInt interactionFatigue(Object villager, Player player) {
+        if (!isVillager(villager) || player == null || !R.has(McaBinding.MEMORIES_GET_FATIGUE)) {
+            return OptionalInt.empty();
+        }
+        Object memories = ref(H_MEMORIES_FOR, brain(villager), player);
+        if (memories == null) {
+            return OptionalInt.empty();
+        }
+        try {
+            return OptionalInt.of((int) H_MEMORIES_FATIGUE.invoke(memories));
+        } catch (Throwable t) {
+            return OptionalInt.empty();
+        }
+    }
+
+    /** MCA's player-specific {@code getLastSeen()} timestamp, if readable. */
+    public static OptionalLong lastSeenTick(Object villager, Player player) {
+        if (!isVillager(villager) || player == null || !R.has(McaBinding.MEMORIES_GET_LAST_SEEN)) {
+            return OptionalLong.empty();
+        }
+        Object memories = ref(H_MEMORIES_FOR, brain(villager), player);
+        if (memories == null) {
+            return OptionalLong.empty();
+        }
+        try {
+            return OptionalLong.of((long) H_MEMORIES_LAST_SEEN.invoke(memories));
+        } catch (Throwable t) {
+            return OptionalLong.empty();
+        }
+    }
+
+    /** Player-specific nickname recorded on MCA 7.7+ villagers; empty when unset. */
+    public static Optional<String> nicknameFor(Object villager, UUID playerUuid) {
+        if (!isVillager(villager) || playerUuid == null || !R.has(McaBinding.VILLAGER_GET_NICKNAME)) {
+            return Optional.empty();
+        }
+        return ref(H_VILLAGER_NICKNAME, villager, playerUuid) instanceof String s && !s.isBlank()
+                ? Optional.of(s)
+                : Optional.empty();
     }
 
     /** The villager's current MCA mood name (e.g. {@code sad}), or null. */
@@ -589,6 +678,29 @@ public final class McaHandles {
         } catch (Throwable t) {
             return false;
         }
+    }
+
+    public static Optional<String> relationshipState(Object entity) {
+        if (!R.has(McaBinding.REL_GET_STATE)) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(enumName(ref(H_REL_STATE, relationshipOf(entity))));
+    }
+
+    public static boolean isEngaged(Object entity) {
+        return R.has(McaBinding.REL_IS_ENGAGED) && boolOf(H_REL_ENGAGED, relationshipOf(entity));
+    }
+
+    public static boolean isEngagedWith(Object entity, UUID targetUuid) {
+        return R.has(McaBinding.REL_IS_ENGAGED_WITH) && boolArg(H_REL_ENGAGED_WITH, relationshipOf(entity), targetUuid);
+    }
+
+    public static boolean isPromised(Object entity) {
+        return R.has(McaBinding.REL_IS_PROMISED) && boolOf(H_REL_PROMISED, relationshipOf(entity));
+    }
+
+    public static boolean isPromisedTo(Object entity, UUID targetUuid) {
+        return R.has(McaBinding.REL_IS_PROMISED_TO) && boolArg(H_REL_PROMISED_TO, relationshipOf(entity), targetUuid);
     }
 
     /** Resolves a possibly-unloaded villager's name from MCA's family tree. */
@@ -1069,6 +1181,33 @@ public final class McaHandles {
         return id == null ? Optional.empty() : Optional.of(id.toString());
     }
 
+    public static boolean isRelative(ServerLevel level, UUID villagerUuid, UUID otherUuid) {
+        return R.has(McaBinding.NODE_IS_RELATIVE)
+                && boolArg(H_NODE_RELATIVE, familyNode(level, villagerUuid), otherUuid);
+    }
+
+    public static boolean isBloodRelative(ServerLevel level, UUID villagerUuid, UUID otherUuid) {
+        return R.has(McaBinding.NODE_IS_BLOOD_RELATIVE)
+                && boolArg(H_NODE_BLOOD_RELATIVE, familyNode(level, villagerUuid), otherUuid);
+    }
+
+    public static boolean isGrandParent(ServerLevel level, UUID villagerUuid, UUID otherUuid) {
+        return R.has(McaBinding.NODE_IS_GRAND_PARENT)
+                && boolArg(H_NODE_GRAND_PARENT, familyNode(level, villagerUuid), otherUuid);
+    }
+
+    public static boolean isUncle(ServerLevel level, UUID villagerUuid, UUID otherUuid) {
+        return R.has(McaBinding.NODE_IS_UNCLE)
+                && boolArg(H_NODE_UNCLE, familyNode(level, villagerUuid), otherUuid);
+    }
+
+    public static Optional<String> familyTreeGender(ServerLevel level, UUID villagerUuid) {
+        if (!R.has(McaBinding.NODE_GENDER)) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(enumName(ref(H_NODE_GENDER, familyNode(level, villagerUuid))));
+    }
+
     // --- Village and buildings --------------------------------------------------------------------
 
     public static OptionalInt villagePopulation(ServerLevel level, int villageId) {
@@ -1116,6 +1255,57 @@ public final class McaHandles {
             return Optional.of(out);
         } catch (Throwable t) {
             return Optional.empty();
+        }
+    }
+
+    public static Optional<BlockPos> villageCenter(ServerLevel level, int villageId) {
+        if (!R.has(McaBinding.VILLAGE_GET_CENTER)) {
+            return Optional.empty();
+        }
+        Object center = ref(H_VILLAGE_CENTER, village(level, villageId));
+        if (center instanceof BlockPos bp) {
+            return Optional.of(bp);
+        }
+        if (center instanceof Vec3i vec) {
+            return Optional.of(new BlockPos(vec));
+        }
+        return Optional.empty();
+    }
+
+    public static boolean villageHasBuilding(ServerLevel level, int villageId, String buildingType) {
+        if (buildingType == null || buildingType.isBlank() || !R.has(McaBinding.VILLAGE_HAS_BUILDING)) {
+            return false;
+        }
+        return boolArg(H_VILLAGE_HAS_BUILDING, village(level, villageId), buildingType);
+    }
+
+    public static OptionalInt villageMaxPopulation(ServerLevel level, int villageId) {
+        if (!R.has(McaBinding.VILLAGE_GET_MAX_POPULATION)) {
+            return OptionalInt.empty();
+        }
+        Object village = village(level, villageId);
+        if (village == null) {
+            return OptionalInt.empty();
+        }
+        try {
+            return OptionalInt.of((int) H_VILLAGE_MAX_POP.invoke(village));
+        } catch (Throwable t) {
+            return OptionalInt.empty();
+        }
+    }
+
+    public static OptionalDouble villageTaxes(ServerLevel level, int villageId) {
+        if (!R.has(McaBinding.VILLAGE_GET_TAXES)) {
+            return OptionalDouble.empty();
+        }
+        Object village = village(level, villageId);
+        if (village == null) {
+            return OptionalDouble.empty();
+        }
+        try {
+            return OptionalDouble.of((float) H_VILLAGE_TAXES.invoke(village));
+        } catch (Throwable t) {
+            return OptionalDouble.empty();
         }
     }
 
@@ -1198,6 +1388,17 @@ public final class McaHandles {
         }
         try {
             return (boolean) handle.invoke(receiver);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    private static boolean boolArg(MethodHandle handle, Object receiver, Object arg) {
+        if (receiver == null || arg == null) {
+            return false;
+        }
+        try {
+            return (boolean) handle.invoke(receiver, arg);
         } catch (Throwable t) {
             return false;
         }

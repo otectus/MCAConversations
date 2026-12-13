@@ -12,7 +12,7 @@ plugins {
     id 'idea'
     id 'eclipse'
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.141'
+    id 'net.neoforged.moddev' version '2.0.150'
 }
 
 // Loader and game version both live in the artifact name and the mod version, so a 1.21.1
@@ -293,8 +293,7 @@ def unitTestPrepareTasks = ['prepareNeoForgeTestFiles', 'writeNeoForgeTestClassp
 // the probe fleet's MCA jars ride along. -PtownsteadVersion and -PtownsteadLoader override what the jar
 // declares; the API v1 probe uses the version to decide whether api.v1 is required. -PtownsteadModernJar
 // and -PtownsteadLegacyJar still work and name which MCA package root a jar was built against, not which
-// Townstead API generation it carries. Townstead 0.8.0 has no published NeoForge build yet, so the API
-// v1 probe has no 1.21.1 jar to run against until one appears.
+// Townstead API generation it carries. Townstead 0.8.1+1.21.1 is published for NeoForge 1.21.1 and carries api.v1.
 //
 // MCA rides along on `mcaconversations.probe.jars` for a load-bearing reason: Townstead is compiled
 // against MCA, so enumerating TownsteadAPI's methods resolves an MCA parameter type, and without MCA
@@ -650,8 +649,82 @@ tasks.register('conversationsReports', Copy) {
     into layout.buildDirectory.dir('libs/reports')
 }
 
+tasks.register('apiJar', Jar) {
+    group = 'build'
+    description = 'Packages the public versioned API/SPI artifact without internal, client, or compat classes.'
+    dependsOn tasks.named('classes')
+    archiveClassifier.set('api')
+    from(sourceSets.main.output.classesDirs) {
+        include 'dev/otectus/mcaconversations/api/**'
+    }
+    manifest {
+        attributes([
+                'Specification-Title'    : "${mod_id}-api",
+                'Specification-Vendor'   : mod_authors,
+                'Specification-Version'  : '1',
+                'Implementation-Title'   : "${project.name}-api",
+                'Implementation-Version' : project.jar.archiveVersion,
+                'Implementation-Vendor'  : mod_authors
+        ])
+    }
+}
+
+tasks.register('verifyApiJar') {
+    group = 'verification'
+    description = 'Verifies that the packaged API jar contains zero internal, client, MCA, or sibling static links.'
+    dependsOn 'apiJar'
+    doLast {
+        def jarFile = tasks.named('apiJar', Jar).get().archiveFile.get().asFile
+        if (!jarFile.exists()) {
+            throw new GradleException("verifyApiJar failed: ${jarFile} does not exist.")
+        }
+        def forbidden = [
+                'forge/net/mca/',
+                'net/conczin/mca/',
+                'net/mca/',
+                'net/minecraft/client/',
+                'dev/otectus/mcaquests/',
+                'dev/otectus/mcakingdoms/',
+                'dev/otectus/mcareputation/',
+                'dev/otectus/mcacrime/'
+        ]
+        def problems = []
+        new java.util.zip.ZipFile(jarFile).withCloseable { zip ->
+            zip.entries().each { entry ->
+                if (entry.directory || entry.name == 'META-INF/MANIFEST.MF') {
+                    return
+                }
+                if (!entry.name.startsWith('dev/otectus/mcaconversations/api/') || !entry.name.endsWith('.class')) {
+                    problems << "Unexpected entry in API jar: ${entry.name}"
+                    return
+                }
+                def bytes = zip.getInputStream(entry).withCloseable { it.readAllBytes() }
+                def text = new String(bytes, java.nio.charset.StandardCharsets.ISO_8859_1)
+                forbidden.each { needle ->
+                    if (text.contains(needle)) {
+                        problems << "${entry.name} references forbidden internal/external symbol prefix '${needle}'"
+                    }
+                }
+                def matcher = (text =~ /dev\/otectus\/mcaconversations\/([a-z0-9_]+)\//)
+                while (matcher.find()) {
+                    if (matcher.group(1) != 'api') {
+                        problems << "${entry.name} leaks internal package 'dev/otectus/mcaconversations/${matcher.group(1)}/'"
+                    }
+                }
+            }
+        }
+        if (!problems.isEmpty()) {
+            throw new GradleException("verifyApiJar failed:\n  - " + problems.join('\n  - '))
+        }
+    }
+}
+
+tasks.named('check').configure {
+    dependsOn 'verifyApiJar', 'verifyJarContents'
+}
+
 tasks.named('build').configure {
-    dependsOn 'conversationsReports'
+    dependsOn 'apiJar', 'verifyApiJar', 'conversationsReports'
 }
 
 // Forward the build's stdin to the game's console. ModDevGradle's run tasks otherwise get an
@@ -736,14 +809,18 @@ tasks.register('verifyJarContents') {
         // The rest of the generated data trees, each with the floor the committed resources carry.
         // A compiler run that silently dropped a directory shows up here and nowhere else.
         ['conversation_beats': 110, 'chat_intents': 26, 'profession_profiles': 7,
-         'village_culture': 2, 'thread_templates': 1, 'identity_tokens': 1,
+         'village_culture': 2, 'thread_templates': 1, 'identity_tokens': 2,
          'episode_templates': 1, 'conversation_scenes': 1,
-         'commitment_templates': 1].each { dir, floor ->
+         'commitment_templates': 1, 'social_dialogues': 6].each { dir, floor ->
             def prefix = "data/mcaconversations/${dir}/"
             def found = entries.count { it.startsWith(prefix) && it.endsWith('.json') }
             if (found < floor) {
                 problems << "only ${found} file(s) under ${prefix}; ${floor} are expected (content must not shrink)"
             }
+        }
+        def schemas = entries.count { it.startsWith('data/mcaconversations/schemas/') && it.endsWith('.schema.json') }
+        if (schemas < 6) {
+            problems << "only ${schemas} schema file(s) under data/mcaconversations/schemas/; 6 are expected"
         }
         def langFiles = entries.count { it.startsWith('assets/') && it.contains('/lang/') && it.endsWith('.json') }
         if (langFiles < 48) {

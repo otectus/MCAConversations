@@ -51,22 +51,23 @@ public record CultureQuery(String token, CultureFamily family, CultureStance sta
         if (!isValid()) {
             return false;
         }
-        boolean matched = evaluate(villager);
+        Optional<VillageCultureRecord> culture = VillageCulture.of(villager);
+        if (culture.isEmpty()) {
+            // A wanderer with no home village matches nothing, even under negation.
+            return false;
+        }
+        boolean matched = evaluate(villager, culture.get());
         return negate != matched;
     }
 
-    private boolean evaluate(Entity villager) {
-        Optional<VillageCultureRecord> culture = VillageCulture.of(villager);
-        if (culture.isEmpty()) {
-            return false;
-        }
-        if (!token.isEmpty() && !culture.get().tokenIds().contains(token)) {
+    private boolean evaluate(Entity villager, VillageCultureRecord culture) {
+        if (!token.isEmpty() && !culture.tokenIds().contains(token)) {
             return false;
         }
         if (family == null) {
             return true;
         }
-        if (culture.get().token(family).isEmpty()) {
+        if (culture.token(family).isEmpty()) {
             return false;
         }
         // No stance asked means "this village has something in that family", which is the gate a

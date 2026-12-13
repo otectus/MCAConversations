@@ -18,7 +18,7 @@ Adding dialogue requires **both** halves because Minecraft loads `data/` from da
 | Minecraft Version | `pack.mcmeta` Format |
 |---|---|
 | **1.20.1** (Forge / Fabric) | `"pack_format": 15` (works for both data and resource packs) |
-| **1.21.1** (NeoForge) | `"pack_format": 34`, `"supported_formats": {"min_inclusive": 34, "max_inclusive": 48}` |
+| **1.21.1** (NeoForge) | **Data pack:** `"pack_format": 48` · **Resource pack:** `"pack_format": 34` (split into separate `datapack/` and `resourcepack/` folders or include `supported_formats`) |
 | **26.2** (Fabric) | `"pack_format": 107` (data pack: `[107, 1]`), `"pack_format": 88` (resource pack: `[88, 0]`) — split into separate `datapack/` and `resourcepack/` folders |
 
 ```json
@@ -32,8 +32,8 @@ Adding dialogue requires **both** halves because Minecraft loads `data/` from da
 
 ### Reload safety and transaction rules
 
-- **All 15 owned datapack sections** (`chat_intents`, `conversation_catalog`, `conversation_beats`, `profession_profiles`, `interiority`, `identity_tokens`, `conversation_scenes`, `village_culture`, `episode_templates`, `thread_templates`, `commitment_templates`, `townstead_holidays`, `conversation_expressions`, `conversation_expression_profiles`, `conversation_attention`) reload together through one coordinator (`ContentReloadCoordinator`) alongside metadata indexing of `dialogues/`.
-- **Strict sections vs. cosmetic sections**: A broken entry in the 12 dialogue/history sections refuses that reload attempt and keeps the previous valid bundle active. A broken entry in the 3 presentation sections (`conversation_expressions`, `conversation_expression_profiles`, `conversation_attention`) is simply skipped with a log warning so dialogue never breaks.
+- **All 16 owned datapack sections** (`chat_intents`, `conversation_catalog`, `conversation_beats`, `profession_profiles`, `interiority`, `identity_tokens`, `conversation_scenes`, `village_culture`, `episode_templates`, `thread_templates`, `commitment_templates`, `townstead_holidays`, `conversation_expressions`, `conversation_expression_profiles`, `conversation_attention`, and `2.0.0` `social_dialogues`) reload together through one coordinator (`ContentReloadCoordinator`) alongside metadata indexing of `dialogues/`.
+- **Strict sections vs. cosmetic sections**: A broken entry in the 13 strict dialogue/history/social-dialogue sections refuses that reload attempt and keeps the previous valid bundle active (`[dynamic] firstLoadGracefulFallback = true` quarantines offending external packs on first startup load rather than disabling all content). A broken entry in the 3 cosmetic presentation sections (`conversation_expressions`, `conversation_expression_profiles`, `conversation_attention`) is simply skipped with a log warning so dialogue never breaks.
 
 ---
 
@@ -378,7 +378,7 @@ Note `%1$s` is always MCA's spouse-aware player name; custom template vars (`vil
 }
 ```
 
-Families and caps: `interest` (2), `value` (2), `comfort` (1), `aversion` (1), `work_style` (1), `social_style` (1), `disclosure_style` (1), `origin_motif` (1).
+Families and caps (`9` families, `73` bundled tokens): `interest` (2), `value` (2), `hobby` (2, *2.0.0*, 10 bundled tokens in `hobbies.json`), `comfort` (1), `aversion` (1), `work_style` (1), `social_style` (1), `disclosure_style` (1), `origin_motif` (1).
 
 ### Episode, thread, commitment, and scene templates
 
@@ -543,6 +543,80 @@ Every entry in `conversation_expressions/`, `conversation_expression_profiles/`,
 ```
 - **Client clip manifest (`assets/<ns>/expressions/manifest.json`)**: maps `<ns>:<profile>` to Emotecraft-format version 3 rotation clips under `assets/<ns>/expressions/clips/<clip>.json` or an `emotecraft_uuid`.
 
+### `2.0.0` Declarative social dialogues (`data/<ns>/social_dialogues/*.json`)
+
+Since `2.0.0`, packs can also author self-contained multi-turn social dialogue DAGs under `data/<ns>/social_dialogues/*.json` validated against `data/mcaconversations/schemas/social_dialogue.schema.json`. `SocialDialogueCatalog` enforces valid `entry_node` targets, valid `next` node links, `<= 32` nodes per topic, `<= 8` responses per node, and DFS 3-color cycle detection (`cyclic_node_reference`).
+
+```json
+{
+  "topics": {
+    "sample12_stargazing_break": {
+      "domain": "hobbies",
+      "schema_version": 1,
+      "weight": 12,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": {
+        "max_resentment": 0.4,
+        "hobbies": ["stargazing"],
+        "min_personality": { "curiosity": 0.1 }
+      },
+      "nodes": {
+        "start": {
+          "phrase": "sample_social12.stargazing.start",
+          "responses": [
+            {
+              "id": "ask_constellations",
+              "label": "sample_social12.stargazing.r.ask",
+              "attitude": "curious",
+              "next": "explanation",
+              "deltas": { "familiarity": 0.04, "affection": 0.03 },
+              "emotion": "contentment"
+            },
+            {
+              "id": "part",
+              "label": "sample_social12.stargazing.r.part",
+              "attitude": "reserved",
+              "end": true
+            }
+          ]
+        },
+        "explanation": {
+          "phrase": "sample_social12.stargazing.explain",
+          "responses": [
+            {
+              "id": "close",
+              "label": "sample_social12.stargazing.r.close",
+              "attitude": "friendly",
+              "end": true,
+              "memory": "meaningful_conversation"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
+```
+
+### Bundled Draft-2020-12 JSON schemas (`data/mcaconversations/schemas/`)
+
+All six formal Draft-2020-12 schemas ship inside the jar under `data/mcaconversations/schemas/`:
+1. `social_dialogue.schema.json` — multi-turn `data/<ns>/social_dialogues/*.json` topics, predicates (`min_trust`, `max_resentment`, `min_familiarity`, `min_respect`, `emotions`, `roles`, `hobbies`, `interests`, `professions`, `ages`, `cultures`, `required_integrations`, `min_personality`), and DAG nodes/responses
+2. `identity_tokens.schema.json` — `data/<ns>/identity_tokens/*.json` including the `2.0.0` `hobby` family and `aliases`
+3. `invitation_type.schema.json` — metadata schema for custom `InvitationTypeProvider` invitation kinds
+4. `social_activity.schema.json` — metadata schema for shared activities and `SocialGameAdapter` definitions
+5. `correspondence_template.schema.json` — distant correspondence localization keys and absence thresholds
+6. `pack_policy.schema.json` — external pack social tuning overrides (`PackPolicyProvider` contract)
+
+### `2.0.0` Sample datapacks (`datapack_samples/` `12`–`15`)
+
+In addition to sample packs `01`–`11`, the repository includes four `2.0.0` worked examples in `datapack_samples/`:
+- **`12-social-everyday-life`**: Hobby-gated stargazing conversation (`social_dialogues/everyday.json`).
+- **`13-branching-relationship-arc`**: Respect/familiarity-gated mentorship branching arc (`social_dialogues/mentorship_arc.json`).
+- **`14-shared-activity-and-invitations`**: Riverside fishing outing and non-punitive postpone choice (`social_dialogues/fishing_outing.json`).
+- **`15-ecosystem-integration-hooks`**: Safely gated `required_integrations: ["mca_kingdoms"]` topic (`social_dialogues/ecosystem_hooks.json`).
+
 ---
 
 ## Custom conditions and actions reference
@@ -559,6 +633,8 @@ Used by `conversations_enabled` and `conversations_disabled` (unknown IDs score 
 | `conversations_enabled` / `conversations_disabled` | Checks a `FeatureId` toggle |
 | `conversations_personality` | Parse-safe personality check (string or array; supports MCA 7.6 & 7.7 names) |
 | `conversations_relationship` | Checks band (`stranger`, `acquaintance`, `friend`, `confidant`, `partner`, `family`, `tense`, `hostile`) or `{"at_least": ..., "not": [...]}` |
+| `conversations_relationship_v2` | *(2.0.0+)* Checks 10-axis `RelationshipDimension` bounds: `{"min": {"trust": 0.3, ...}, "max": {"resentment": 0.2}}` |
+| `conversations_role_v2` | *(2.0.0+)* Checks 17 coexisting `RelationshipRole`s: `"mentor"` or `{"any_of": [...], "not": [...]}` |
 | `conversations_family` | `{"has": "children" \| "parents" \| "siblings"}` on MCA's family tree |
 | `conversations_disposition` | `{"axis": "trust"\|"respect"\|"warmth"\|"attraction"\|"tension"\|"familiarity", "min"?, "max"?}` |
 | `conversations_check` | `{"id", "tier": "crit"\|"success"\|"partial"\|"rebuff", "axis", "difficulty", "stance"?, "arc"?, "townstead_fit"?}` |

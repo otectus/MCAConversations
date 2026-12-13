@@ -192,8 +192,7 @@ public final class VillageCulture {
     }
 
     private static long dayOf(MinecraftServer server) {
-        ServerLevel overworld = server.overworld();
-        return overworld == null ? 0L : overworld.getDayTime() / 24000L;
+        return dev.otectus.mcaconversations.util.WorldClock.gameDay(server);
     }
 
     private static boolean modPresent(String modId) {

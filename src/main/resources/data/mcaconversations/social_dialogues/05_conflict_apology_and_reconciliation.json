@@ -1,0 +1,115 @@
+{
+  "topics": {
+    "social20_disagreements": {
+      "domain": "conflict",
+      "schema_version": 1,
+      "weight": 12,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": { "max_resentment": 0.9 },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.disagreement.start",
+          "responses": [
+            {
+              "id": "hear_perspective",
+              "label": "mcaconversations.social20.disagreement.r.hear",
+              "attitude": "sympathetic",
+              "next": "cooled_down",
+              "deltas": { "respect": 0.05, "resentment": -0.05 },
+              "emotion": "relief"
+            },
+            {
+              "id": "hold_ground",
+              "label": "mcaconversations.social20.disagreement.r.confront",
+              "attitude": "confrontational",
+              "end": true,
+              "deltas": { "resentment": 0.06, "trust": -0.04 },
+              "emotion": "frustration",
+              "memory": "disagreement"
+            }
+          ]
+        },
+        "cooled_down": {
+          "phrase": "mcaconversations.social20.disagreement.cooled",
+          "responses": [
+            {
+              "id": "part_civilly",
+              "label": "mcaconversations.social20.disagreement.r.civil",
+              "attitude": "formal",
+              "end": true
+            }
+          ]
+        }
+      }
+    },
+    "social20_apologies": {
+      "domain": "reconciliation",
+      "schema_version": 1,
+      "weight": 15,
+      "cooldown_days": 1,
+      "entry_node": "start",
+      "conditions": { "max_resentment": 0.85 },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.apologies.start",
+          "responses": [
+            {
+              "id": "sincere_amends",
+              "label": "mcaconversations.social20.apologies.r.sincere",
+              "attitude": "sympathetic",
+              "next": "accepted",
+              "deltas": { "resentment": -0.15, "trust": 0.08, "affection": 0.04 },
+              "emotion": "relief",
+              "memory": "apology"
+            },
+            {
+              "id": "formal_apology",
+              "label": "mcaconversations.social20.apologies.r.formal",
+              "attitude": "formal",
+              "next": "accepted",
+              "deltas": { "resentment": -0.08, "respect": 0.04 },
+              "memory": "apology"
+            }
+          ]
+        },
+        "accepted": {
+          "phrase": "mcaconversations.social20.apologies.accepted",
+          "responses": [
+            {
+              "id": "promise_better",
+              "label": "mcaconversations.social20.apologies.r.close",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "reliability": 0.04 }
+            }
+          ]
+        }
+      }
+    },
+    "social20_reconciliation": {
+      "domain": "reconciliation",
+      "schema_version": 1,
+      "weight": 12,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": { "min_familiarity": 0.25, "max_resentment": 0.55 },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.reconciliation.start",
+          "responses": [
+            {
+              "id": "turn_page",
+              "label": "mcaconversations.social20.reconciliation.r.turn_page",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "trust": 0.07, "resentment": -0.10, "affection": 0.05 },
+              "emotion": "contentment",
+              "memory": "apology"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

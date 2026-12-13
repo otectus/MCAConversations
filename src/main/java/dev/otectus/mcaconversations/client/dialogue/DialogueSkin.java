@@ -54,7 +54,7 @@ public interface DialogueSkin {
     static DialogueSkin of(DialogueMenuStyle style) {
         return switch (style == null ? McaConversationsConfig.DEFAULT_DIALOGUE_MENU_STYLE : style) {
             case MINIMAL -> MinimalDialogueSkin.INSTANCE;
-            case RESPONSIVE, MCA_ORIGINAL -> DialogueCardSkin.INSTANCE;
+            case CINEMATIC, RESPONSIVE, MCA_ORIGINAL -> DialogueCardSkin.INSTANCE;
         };
     }
 }

@@ -64,15 +64,19 @@ public final class TownsteadContextSource implements ConversationContextSource {
         static final Gates ALL = new Gates(true, true, true, true, true, true, true, true, null);
 
         static Gates current(net.minecraft.world.entity.Entity villager) {
+            return current(villager, false);
+        }
+
+        static Gates current(net.minecraft.world.entity.Entity villager, boolean volatileOnly) {
             TownsteadChronicles.Heard heard = TownsteadChronicles.heard(villager);
-            boolean careers = Townstead.careersEnabled();
+            boolean careers = !volatileOnly && Townstead.careersEnabled();
             return new Gates(Townstead.system(TownsteadSystems.SHIFTS), careers,
                     careers && Townstead.has(TownsteadCapability.READ_CAREER),
                     Townstead.workTopicsEnabled() && Townstead.has(TownsteadCapability.READ_WORK),
                     Townstead.hangoutContextEnabled() && Townstead.has(TownsteadCapability.READ_HANGOUTS),
                     Townstead.thermalDialogueEnabled() && Townstead.has(TownsteadCapability.READ_DYNAMIC_NEEDS),
-                    Townstead.cultureTopicsEnabled() && Townstead.has(TownsteadCapability.READ_VILLAGE),
-                    Townstead.politicsEnabled() && Townstead.has(TownsteadCapability.READ_POLITICS)
+                    !volatileOnly && Townstead.cultureTopicsEnabled() && Townstead.has(TownsteadCapability.READ_VILLAGE),
+                    !volatileOnly && Townstead.politicsEnabled() && Townstead.has(TownsteadCapability.READ_POLITICS)
                             && !CapitalsCompat.isActive() && KingdomsIdentity.installed().isEmpty(),
                     heard.state() == TownsteadChronicles.State.UNAVAILABLE ? null : heard.band());
         }
@@ -100,16 +104,22 @@ public final class TownsteadContextSource implements ConversationContextSource {
             builder.reportCapability(ContextCapabilities.Status.ABSENT, "Townstead not active");
             return;
         }
-        contribute(builder, Townstead.snapshot(request.villager()), Gates.current(request.villager()));
+        contribute(builder, Townstead.snapshot(request.villager()),
+                Gates.current(request.villager(), request.volatileOnly()), request.volatileOnly());
         builder.reportCapability(ContextCapabilities.Status.READY, "");
     }
 
     /** The pure half, so the mapping is testable with a hand-built snapshot. */
     static void contribute(ContextSnapshotBuilder builder, TownsteadSnapshot snapshot) {
-        contribute(builder, snapshot, Gates.ALL);
+        contribute(builder, snapshot, Gates.ALL, false);
     }
 
     static void contribute(ContextSnapshotBuilder builder, TownsteadSnapshot snapshot, Gates gates) {
+        contribute(builder, snapshot, gates, false);
+    }
+
+    static void contribute(ContextSnapshotBuilder builder, TownsteadSnapshot snapshot, Gates gates,
+                           boolean volatileOnly) {
         TownsteadVillagerView villager = snapshot.villager();
         boolean hasVillager = snapshot.live() && !villager.isEmpty();
         builder.put(ContextKeys.TOWNSTEAD_PRESENT, hasVillager);
@@ -140,18 +150,20 @@ public final class TownsteadContextSource implements ConversationContextSource {
                 builder.unavailable(ContextKeys.TOWNSTEAD_TEMPERATURE);
                 builder.unavailable(ContextKeys.TOWNSTEAD_THERMAL);
             }
-            putOrUnknown(builder, ContextKeys.TOWNSTEAD_LIFE_STAGE, villager.life().lifeStage());
-            builder.put(ContextKeys.TOWNSTEAD_AGE, villager.life().ageDescription());
-            if (!gates.careers()) {
-                builder.unavailable(ContextKeys.TOWNSTEAD_PROFESSION_LEVEL);
-                builder.unavailable(ContextKeys.TOWNSTEAD_SKILLS);
-            } else {
-                if (villager.profession().employed()) {
-                    builder.put(ContextKeys.TOWNSTEAD_PROFESSION_LEVEL, villager.profession().level());
+            if (!volatileOnly) {
+                putOrUnknown(builder, ContextKeys.TOWNSTEAD_LIFE_STAGE, villager.life().lifeStage());
+                builder.put(ContextKeys.TOWNSTEAD_AGE, villager.life().ageDescription());
+                if (!gates.careers()) {
+                    builder.unavailable(ContextKeys.TOWNSTEAD_PROFESSION_LEVEL);
+                    builder.unavailable(ContextKeys.TOWNSTEAD_SKILLS);
                 } else {
-                    builder.unknown(ContextKeys.TOWNSTEAD_PROFESSION_LEVEL);
+                    if (villager.profession().employed()) {
+                        builder.put(ContextKeys.TOWNSTEAD_PROFESSION_LEVEL, villager.profession().level());
+                    } else {
+                        builder.unknown(ContextKeys.TOWNSTEAD_PROFESSION_LEVEL);
+                    }
+                    builder.put(ContextKeys.TOWNSTEAD_SKILLS, villager.profession().skills());
                 }
-                builder.put(ContextKeys.TOWNSTEAD_SKILLS, villager.profession().skills());
             }
             builder.put(ContextKeys.TOWNSTEAD_BUILDING,
                     snapshot.building().present() ? snapshot.building().family() : "none");
@@ -165,45 +177,50 @@ public final class TownsteadContextSource implements ConversationContextSource {
                 builder.unknown(key);
             }
         }
-        putOrUnknown(builder, ContextKeys.TOWNSTEAD_SPECIES, snapshot.origin().effectiveSpecies());
-        if (snapshot.spirit().isEmpty()) {
-            builder.unknown(ContextKeys.TOWNSTEAD_SPIRIT_TIER);
-            builder.unknown(ContextKeys.TOWNSTEAD_SPIRIT);
-            builder.unknown(ContextKeys.TOWNSTEAD_SPIRIT_KIND);
-        } else {
-            builder.put(ContextKeys.TOWNSTEAD_SPIRIT_TIER, snapshot.spirit().tier());
-            putOrUnknown(builder, ContextKeys.TOWNSTEAD_SPIRIT, snapshot.spirit().primaryId());
-            putOrUnknown(builder, ContextKeys.TOWNSTEAD_SPIRIT_KIND, snapshot.spirit().classification());
+        if (!volatileOnly) {
+            putOrUnknown(builder, ContextKeys.TOWNSTEAD_SPECIES, snapshot.origin().effectiveSpecies());
+            if (snapshot.spirit().isEmpty()) {
+                builder.unknown(ContextKeys.TOWNSTEAD_SPIRIT_TIER);
+                builder.unknown(ContextKeys.TOWNSTEAD_SPIRIT);
+                builder.unknown(ContextKeys.TOWNSTEAD_SPIRIT_KIND);
+            } else {
+                builder.put(ContextKeys.TOWNSTEAD_SPIRIT_TIER, snapshot.spirit().tier());
+                putOrUnknown(builder, ContextKeys.TOWNSTEAD_SPIRIT, snapshot.spirit().primaryId());
+                putOrUnknown(builder, ContextKeys.TOWNSTEAD_SPIRIT_KIND, snapshot.spirit().classification());
+            }
+            if (snapshot.calendar().isEmpty()) {
+                builder.unknown(ContextKeys.TOWNSTEAD_MONTH);
+                builder.unknown(ContextKeys.TOWNSTEAD_WEEKDAY);
+            } else {
+                builder.put(ContextKeys.TOWNSTEAD_MONTH, snapshot.calendar().month());
+                builder.put(ContextKeys.TOWNSTEAD_WEEKDAY, snapshot.calendar().dayOfWeek());
+            }
         }
-        if (snapshot.calendar().isEmpty()) {
-            builder.unknown(ContextKeys.TOWNSTEAD_MONTH);
-            builder.unknown(ContextKeys.TOWNSTEAD_WEEKDAY);
-        } else {
-            builder.put(ContextKeys.TOWNSTEAD_MONTH, snapshot.calendar().month());
-            builder.put(ContextKeys.TOWNSTEAD_WEEKDAY, snapshot.calendar().dayOfWeek());
-        }
-        contributeV1(builder, snapshot, gates);
+        contributeV1(builder, snapshot, gates, volatileOnly);
     }
 
-    private static void contributeV1(ContextSnapshotBuilder builder, TownsteadSnapshot snapshot, Gates gates) {
-        TownsteadCareerView career = gates.careerApi() ? snapshot.career() : TownsteadCareerView.EMPTY;
-        if (!gates.careerApi()) {
-            builder.unavailable(ContextKeys.TOWNSTEAD_PROFESSION_TIER);
-            builder.unavailable(ContextKeys.TOWNSTEAD_MAX_TIER);
-            builder.unavailable(ContextKeys.TOWNSTEAD_TRAINING);
-        } else if (!career.known()) {
-            builder.unknown(ContextKeys.TOWNSTEAD_PROFESSION_TIER);
-            builder.unknown(ContextKeys.TOWNSTEAD_MAX_TIER);
-            builder.unknown(ContextKeys.TOWNSTEAD_TRAINING);
-        } else {
-            builder.put(ContextKeys.TOWNSTEAD_TRAINING, career.trainingState());
-            if (career.progressive() && career.tier() > 0) {
-                builder.put(ContextKeys.TOWNSTEAD_PROFESSION_TIER, career.tier());
-                builder.put(ContextKeys.TOWNSTEAD_MAX_TIER, career.maxTier());
-            } else {
-                // No track means no tier: never a substituted vanilla trade level.
+    private static void contributeV1(ContextSnapshotBuilder builder, TownsteadSnapshot snapshot, Gates gates,
+                                     boolean volatileOnly) {
+        if (!volatileOnly) {
+            TownsteadCareerView career = gates.careerApi() ? snapshot.career() : TownsteadCareerView.EMPTY;
+            if (!gates.careerApi()) {
+                builder.unavailable(ContextKeys.TOWNSTEAD_PROFESSION_TIER);
+                builder.unavailable(ContextKeys.TOWNSTEAD_MAX_TIER);
+                builder.unavailable(ContextKeys.TOWNSTEAD_TRAINING);
+            } else if (!career.known()) {
                 builder.unknown(ContextKeys.TOWNSTEAD_PROFESSION_TIER);
                 builder.unknown(ContextKeys.TOWNSTEAD_MAX_TIER);
+                builder.unknown(ContextKeys.TOWNSTEAD_TRAINING);
+            } else {
+                builder.put(ContextKeys.TOWNSTEAD_TRAINING, career.trainingState());
+                if (career.progressive() && career.tier() > 0) {
+                    builder.put(ContextKeys.TOWNSTEAD_PROFESSION_TIER, career.tier());
+                    builder.put(ContextKeys.TOWNSTEAD_MAX_TIER, career.maxTier());
+                } else {
+                    // No track means no tier: never a substituted vanilla trade level.
+                    builder.unknown(ContextKeys.TOWNSTEAD_PROFESSION_TIER);
+                    builder.unknown(ContextKeys.TOWNSTEAD_MAX_TIER);
+                }
             }
         }
         if (gates.work()) {
@@ -219,17 +236,19 @@ public final class TownsteadContextSource implements ConversationContextSource {
             builder.unavailable(ContextKeys.TOWNSTEAD_HANGOUT);
             builder.unavailable(ContextKeys.TOWNSTEAD_VENUE);
         }
-        if (gates.culture()) {
-            putOrUnknown(builder, ContextKeys.TOWNSTEAD_CULTURE, snapshot.village().knownCulture());
-        } else {
-            builder.unavailable(ContextKeys.TOWNSTEAD_CULTURE);
-        }
-        TownsteadGovernanceView governance = snapshot.governance();
-        if (!gates.politics()) {
-            builder.unavailable(ContextKeys.TOWNSTEAD_LEGITIMACY);
-        } else {
-            putOrUnknown(builder, ContextKeys.TOWNSTEAD_LEGITIMACY,
-                    governance.townsteadGoverns() ? governance.legitimacyBand() : "");
+        if (!volatileOnly) {
+            if (gates.culture()) {
+                putOrUnknown(builder, ContextKeys.TOWNSTEAD_CULTURE, snapshot.village().knownCulture());
+            } else {
+                builder.unavailable(ContextKeys.TOWNSTEAD_CULTURE);
+            }
+            TownsteadGovernanceView governance = snapshot.governance();
+            if (!gates.politics()) {
+                builder.unavailable(ContextKeys.TOWNSTEAD_LEGITIMACY);
+            } else {
+                putOrUnknown(builder, ContextKeys.TOWNSTEAD_LEGITIMACY,
+                        governance.townsteadGoverns() ? governance.legitimacyBand() : "");
+            }
         }
         if (gates.heard() == null) {
             builder.unavailable(ContextKeys.TOWNSTEAD_HEARD);

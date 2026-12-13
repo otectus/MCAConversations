@@ -89,6 +89,9 @@ class ContentStagingTest {
             case CONVERSATION_ATTENTION -> """
                     {"schema_version": 1, "provider": "mcaconversations:continuation",
                      "category": "mcaconversations:follow_up"}""";
+            case SOCIAL_DIALOGUES -> """
+                    {"topics": {"probe_social": {"domain": "everyday", "entry_node": "start",
+                     "nodes": {"start": {"phrase": "conversations.social.probe"}}}}}""";
         };
     }
 
@@ -104,6 +107,7 @@ class ContentStagingTest {
             case THREAD_TEMPLATES -> "threads";
             case COMMITMENT_TEMPLATES -> "commitments";
             case TOWNSTEAD_HOLIDAYS -> "holidays";
+            case SOCIAL_DIALOGUES -> "topics";
             case CONVERSATION_EXPRESSIONS, EXPRESSION_PROFILES, CONVERSATION_ATTENTION -> "schema_version";
         };
     }

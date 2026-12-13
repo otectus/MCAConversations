@@ -1,0 +1,192 @@
+{
+  "topics": {
+    "social20_community_developments": {
+      "domain": "community",
+      "schema_version": 1,
+      "weight": 11,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": { "max_resentment": 0.5 },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.community.start",
+          "responses": [
+            {
+              "id": "ask_neighbors",
+              "label": "mcaconversations.social20.community.r.neighbors",
+              "attitude": "curious",
+              "next": "settlement_view",
+              "deltas": { "familiarity": 0.04 }
+            },
+            {
+              "id": "praise_town",
+              "label": "mcaconversations.social20.community.r.praise",
+              "attitude": "friendly",
+              "next": "settlement_view",
+              "deltas": { "respect": 0.04, "affection": 0.03 },
+              "emotion": "pride"
+            }
+          ]
+        },
+        "settlement_view": {
+          "phrase": "mcaconversations.social20.community.view",
+          "responses": [
+            {
+              "id": "part",
+              "label": "mcaconversations.social20.community.r.close",
+              "attitude": "friendly",
+              "end": true
+            }
+          ]
+        }
+      }
+    },
+    "social20_celebrations": {
+      "domain": "celebrations",
+      "schema_version": 1,
+      "weight": 9,
+      "cooldown_days": 3,
+      "entry_node": "start",
+      "conditions": { "min_familiarity": 0.15, "max_resentment": 0.4 },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.celebrations.start",
+          "responses": [
+            {
+              "id": "raise_toast",
+              "label": "mcaconversations.social20.celebrations.r.toast",
+              "attitude": "humorous",
+              "end": true,
+              "deltas": { "affection": 0.05, "familiarity": 0.04 },
+              "emotion": "happiness",
+              "memory": "celebration"
+            },
+            {
+              "id": "warm_wishes",
+              "label": "mcaconversations.social20.celebrations.r.wishes",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "gratitude": 0.04 },
+              "emotion": "contentment"
+            }
+          ]
+        }
+      }
+    },
+    "social20_travel_stories": {
+      "domain": "travel",
+      "schema_version": 1,
+      "weight": 10,
+      "cooldown_days": 3,
+      "entry_node": "start",
+      "conditions": { "max_resentment": 0.5 },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.travel.start",
+          "responses": [
+            {
+              "id": "share_road_tale",
+              "label": "mcaconversations.social20.travel.r.tale",
+              "attitude": "curious",
+              "next": "reaction",
+              "deltas": { "familiarity": 0.05 },
+              "emotion": "anticipation",
+              "memory": "discovery"
+            }
+          ]
+        },
+        "reaction": {
+          "phrase": "mcaconversations.social20.travel.reaction",
+          "responses": [
+            {
+              "id": "close",
+              "label": "mcaconversations.social20.travel.r.close",
+              "attitude": "friendly",
+              "end": true
+            }
+          ]
+        }
+      }
+    },
+    "social20_religious_discussion": {
+      "domain": "religion",
+      "schema_version": 1,
+      "weight": 7,
+      "cooldown_days": 4,
+      "entry_node": "start",
+      "conditions": { "min_trust": 0.1, "max_resentment": 0.45 },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.religion.start",
+          "responses": [
+            {
+              "id": "listen_reverently",
+              "label": "mcaconversations.social20.religion.r.listen",
+              "attitude": "sympathetic",
+              "next": "reflection",
+              "deltas": { "respect": 0.05, "trust": 0.04 },
+              "emotion": "contentment"
+            },
+            {
+              "id": "curious_tradition",
+              "label": "mcaconversations.social20.religion.r.tradition",
+              "attitude": "curious",
+              "next": "reflection",
+              "deltas": { "familiarity": 0.03 }
+            }
+          ]
+        },
+        "reflection": {
+          "phrase": "mcaconversations.social20.religion.reflection",
+          "responses": [
+            {
+              "id": "close",
+              "label": "mcaconversations.social20.religion.r.close",
+              "attitude": "formal",
+              "end": true
+            }
+          ]
+        }
+      }
+    },
+    "social20_local_news": {
+      "domain": "news",
+      "schema_version": 1,
+      "weight": 11,
+      "cooldown_days": 1,
+      "entry_node": "start",
+      "conditions": { "max_resentment": 0.5 },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.local_news.start",
+          "responses": [
+            {
+              "id": "ask_details",
+              "label": "mcaconversations.social20.local_news.r.ask",
+              "attitude": "curious",
+              "next": "details",
+              "deltas": { "familiarity": 0.03 }
+            },
+            {
+              "id": "acknowledge",
+              "label": "mcaconversations.social20.local_news.r.ack",
+              "attitude": "reserved",
+              "end": true
+            }
+          ]
+        },
+        "details": {
+          "phrase": "mcaconversations.social20.local_news.details",
+          "responses": [
+            {
+              "id": "thank",
+              "label": "mcaconversations.social20.local_news.r.close",
+              "attitude": "friendly",
+              "end": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

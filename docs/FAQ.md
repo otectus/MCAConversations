@@ -21,8 +21,17 @@ Since `1.8.0` (Forge/NeoForge), friendship bands require **separate in-game days
 **Why can't I reroll a failed dialogue check by closing and reopening the menu?**
 Check rolls are deterministically seeded per villager, player, check ID, arc stage, and half-day time bucket. Come back on a later day or raise your trust, warmth, or hearts first.
 
-**Why do I see a plain flat dialogue menu without a villager portrait?**
-Since `1.7.0`, new installations default to `dialogueMenuStyle = "MINIMAL"` and `motionMode = "REDUCED"`. Press **`P`** while in any conversation card (or edit `config/mcaconversations-client.toml`) and switch **Menu style** to **`Current`** (`RESPONSIVE`) to bring back the speaker portrait and button-strip badges, or **`Original MCA`** (`MCA_ORIGINAL`) to use MCA Reborn's native screen.
+**Why do I see cinematic camera framing or a different card style?**
+Since `2.0.0`, new installations default to `dialogueMenuStyle = "CINEMATIC"` (smooth over-the-shoulder speaker framing via `ConversationCameraController`, wall-collision pull-in, and automatic yielding to Townstead RPG screens and `MotionMode.OFF`) alongside `motionMode = "REDUCED"`. Press **`P`** while in any conversation card (or edit `config/mcaconversations-client.toml`) to switch anytime between **`CINEMATIC`**, **`Current`** (`RESPONSIVE`, with speaker portrait), **`Minimal`** (`MINIMAL`, flat panel), or **`Original MCA`** (`MCA_ORIGINAL`), or disable camera framing independently via `[camera] cinematicCameraEnabled = false`.
+
+**Pressing `J` opens MCA: Quests instead of the Social Journal (or vice versa).**
+Both **MCA: Conversations `2.0.0+`** (`key.mcaconversations.open_journal`) and **MCA: Quests** bind **`J`** by default. Open Options → Controls → Key Binds and rebind whichever shortcut you prefer, or use `/conversations journal` in chat.
+
+**Why doesn't the Social Journal show relationship scores, personality traits, or hidden hobbies?**
+The Social Journal is intentionally restrained: relationships appear in natural prose (*Acquaintance*, *Friend*, *Trusted Confidant*, *Mentor*) rather than numeric meters, and a villager's card only displays personal interests, hobbies, or ambitions they actually chose to share with you (`SocialJournalService.recordDisclosure`).
+
+**Do villagers get upset if I decline or postpone an invitation?**
+No. Declining (`DECLINED`) or postponing (`POSTPONED`, `+2` days / `+48,000` ticks) a casual invitation imposes **zero** relationship penalty, and unaccepted invitations that expire (`EXPIRED`) carry no penalty either. Only explicitly accepting a `strictCommitment` invitation and then cancelling inside its window (`-0.02F` reliability) or missing it (`-0.04F` reliability, `MISSED_STRICT`) applies a small reliability nudge.
 
 **Why don't Townstead villagers use the `P` card settings?**
 When **Townstead** is installed, Townstead owns and renders its own RPG dialogue screen. MCA: Conversations' `P` settings govern Conversations' own card only (though `numberedResponses` and `numericResponseShortcuts` do carry over to Townstead `0.8.0+` RPG screens).
@@ -66,12 +75,13 @@ MCA Reborn `7.7.0-beta.1` ships a broken `forge-mca.refmap.json` upstream and cr
 
 **Multiplayer kicks me with a protocol mismatch.**
 Client and server must run matching network protocols:
+- Forge `1.20.1` `2.0.0` & NeoForge `1.21.1` `2.0.0` → **protocol `7`**
 - Forge `1.20.1` `1.8.3`–`1.8.7` & NeoForge `1.21.1` `1.8.3`–`1.8.7` → **protocol `6`**
 - Fabric `26.2` `1.6.4` → **protocol `3`** (cannot connect to Forge/NeoForge)
 - Fabric `1.20.1` `1.2.1` → **protocol `1`**
 
-**A broken custom datapack made all Conversations topics vanish on startup.**
-If a malformed entry in a strict datapack section (dialogue/catalog/beats/scenes/etc.) fails during **initial server startup**, there is no prior valid bundle to fall back to, so Conversations logs an `ERROR` naming the pack and withholds its own topics until the pack is fixed or removed and `/reload` succeeds. Subsequent `/reload` failures retain the last valid bundle safely. Broken entries in the three cosmetic sections (`conversation_expressions`, `conversation_expression_profiles`, `conversation_attention`) are simply skipped without breaking dialogue.
+**A broken custom datapack failed validation on startup.**
+Since `2.0.0`, `[dynamic] firstLoadGracefulFallback = true` (default) quarantines offending external datapacks on initial server startup so the bundled content and remaining valid packs still load cleanly with a clear error log naming the quarantined pack. If you set `firstLoadGracefulFallback = false`, a malformed strict section during **initial server startup** withholds Conversations' own topics until fixed and `/reload` succeeds. Subsequent `/reload` failures always retain the last valid bundle safely, and broken entries in the three cosmetic sections (`conversation_expressions`, `conversation_expression_profiles`, `conversation_attention`) are simply skipped without breaking dialogue.
 
 ---
 

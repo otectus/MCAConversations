@@ -104,6 +104,10 @@ public final class DialogueResourceIndex {
      * contributing to the same question {@code x} — which is the case that makes ordering matter.
      */
     public static DialogueResourceIndex read(ResourceManager manager) {
+        return read(manager, java.util.Set.of());
+    }
+
+    public static DialogueResourceIndex read(ResourceManager manager, java.util.Set<String> excludedPacks) {
         if (manager == null) {
             return EMPTY;
         }
@@ -121,6 +125,9 @@ public final class DialogueResourceIndex {
         for (Map.Entry<ResourceLocation, Resource> entry : effective.entrySet()) {
             ResourceLocation file = entry.getKey();
             Resource resource = entry.getValue();
+            if (excludedPacks != null && excludedPacks.contains(resource.sourcePackId())) {
+                continue;
+            }
             String key = keyOf(file);
             boolean owned = ConversationGuard.isOurQuestion(key);
             ResourceOrigin origin = new ResourceOrigin(file, resource.sourcePackId(), file.getPath());

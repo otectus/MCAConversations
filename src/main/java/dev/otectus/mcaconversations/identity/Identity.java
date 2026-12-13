@@ -7,6 +7,7 @@ import dev.otectus.mcaconversations.compat.McaCompat;
 import dev.otectus.mcaconversations.personality.Personalities;
 import dev.otectus.mcaconversations.profession.ProfessionProfile;
 import dev.otectus.mcaconversations.profession.ProfessionProfileLoader;
+import dev.otectus.mcaconversations.social.personality.PersonalityVector;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -142,6 +143,68 @@ public final class Identity {
             });
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("formative-event identity write failed; ignoring", t);
+        }
+    }
+
+    /**
+     * Computes this villager's deterministic 15-dimension personality vector from MCA's canonical
+     * personality, stable profile seed (or fallback UUID seed), identity anchors, and overrides.
+     */
+    public static PersonalityVector personalityVector(Entity villager) {
+        if (villager == null) {
+            return PersonalityVector.derive("", 0L, null);
+        }
+        Optional<VillagerIdentityRecord> record = of(villager);
+        String mcaPersonality = McaCompat.getPersonality(villager).orElse("");
+        long seed = record.map(VillagerIdentityRecord::profileSeed)
+                .orElseGet(() -> {
+                    MinecraftServer server = villager.getServer();
+                    long worldSeed = server != null && server.overworld() != null
+                            ? server.overworld().getSeed() : 0L;
+                    return VillagerIdentityGenerator.seedFor(worldSeed, villager.getUUID());
+                });
+        return PersonalityVector.derive(mcaPersonality, seed, record.orElse(null));
+    }
+
+    /** Records a familiar location motif on an existing or newly generated villager profile. */
+    public static void recordFamiliarLocation(Entity villager, String locationKey) {
+        mutateProfile(villager, profile -> profile.withFamiliarLocation(locationKey));
+    }
+
+    public static void setCulturalBackground(Entity villager, String culture) {
+        mutateProfile(villager, profile -> profile.withCulturalBackground(culture));
+    }
+
+    public static void setReligiousInterest(Entity villager, String religion) {
+        mutateProfile(villager, profile -> profile.withReligiousInterest(religion));
+    }
+
+    public static void setInstitutionalAttitude(Entity villager, String institutionKey, int score) {
+        mutateProfile(villager, profile -> profile.withInstitutionalAttitude(institutionKey, score));
+    }
+
+    public static void setPersonalityOverride(Entity villager, String dimensionKey, float delta) {
+        mutateProfile(villager, profile -> profile.withPersonalityOverride(dimensionKey, delta));
+    }
+
+    private static void mutateProfile(Entity villager,
+                                      java.util.function.UnaryOperator<VillagerIdentityRecord> mutator) {
+        if (!enabled() || villager == null || mutator == null) {
+            return;
+        }
+        MinecraftServer server = villager.getServer();
+        if (server == null) {
+            return;
+        }
+        try {
+            of(villager).ifPresent(profile -> {
+                VillagerIdentityRecord updated = mutator.apply(profile);
+                if (updated != null && !updated.equals(profile)) {
+                    VillagerIdentitySavedData.get(server).replace(villager.getUUID(), updated);
+                }
+            });
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("identity mutation failed for {}; ignoring", villager.getUUID(), t);
         }
     }
 

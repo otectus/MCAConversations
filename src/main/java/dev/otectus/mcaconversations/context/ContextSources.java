@@ -39,6 +39,13 @@ public final class ContextSources {
         register(new CivicContextSource());
         register(new RealmContextSource());
         register(new TownsteadContextSource());
+        register(new SocialIdentityContextSource());
+        register(new EmotionalContextSource());
+        register(new MemoryContextSource());
+        register(new RelationshipContextSource());
+        register(new InformationContextSource());
+        register(new SocialLifeContextSource());
+        register(new EcosystemContextSource());
     }
 
     private ContextSources() {

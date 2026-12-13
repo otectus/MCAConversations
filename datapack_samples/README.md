@@ -1,23 +1,22 @@
 # MCA: Conversations — sample datapacks
 
-Eleven worked examples of what a datapack can do to this mod, from adding a single new question to
-taking shipped content back out again (01–10 teach datapack + resource-pack authoring, and 11
-demonstrates 1.8.3's gestures and attention-signal rules). Each folder is a complete, installable pack with a long
+Fifteen worked examples of what a datapack can do to this mod, from adding a single new question to
+taking shipped content back out again (01–10 teach datapack + resource-pack authoring, 11
+demonstrates 1.8.3's gestures and attention-signal rules, and 12–15 cover 2.0.0's `social_dialogues`,
+branching mentorship arcs, shared activities, and optional integration hooks). Each folder is a complete, installable pack with a long
 `README.md` explaining not just what each file says but **why it is written that way** — most of the
 mistakes available here produce content that loads cleanly and behaves strangely, so the reasoning
 is the part worth reading.
 
 These are teaching material first and playable content second. They are authored against the shipped
 schemas, the engine rules in [`../DATAPACK.md`](../DATAPACK.md), and the MCA Reborn jar itself
-(`mca-neoforge-7.7.33+1.21.1.jar`, package root `net.conczin.mca`, read directly for the loader and
-constraint behaviour). **They have not been played in a production MCA instance** — MCA does not
-load under the mod's dev runtime, so nothing here has been verified in-game. Treat the JSON as
-correct-by-construction and the READMEs as the authority on intent.
+(`mca-neoforge-7.8.2+1.21.1.jar`, package root `net.conczin.mca`, read directly for the loader and
+constraint behaviour). They serve as reference configurations alongside the automated validation and
+headless server checks; test packs in your own world before shipping modifications.
 
-This is the **1.21.1 NeoForge** set. It is the same ten packs as the 1.20.1 Forge set, teaching the
-same things in the same order, with two version-correct differences: every pack is **split into a
-`datapack/` half and a `resourcepack/` half** (why, immediately below), and no example gates on
-`confident`, `peppy` or `athletic`, because MCA on 1.21.1 no longer registers those three.
+This is the **1.21.1 NeoForge** set. Every content-adding pack is **split into a `datapack/` half and
+a `resourcepack/` half** (why, immediately below), and no example gates on `confident`, `peppy` or
+`athletic`, because MCA on 1.21.1 no longer registers those three.
 
 ---
 
@@ -75,7 +74,7 @@ Nothing inside `data/` or `assets/` changed because of this — it is purely whe
 
 ---
 
-## The eleven packs
+## The fifteen packs
 
 | # | Pack | Namespace | What it is for |
 |---|---|---|---|
@@ -90,9 +89,13 @@ Nothing inside `data/` or `assets/` changed because of this — it is purely whe
 | 09 | [`09-modify-native`](09-modify-native/) | `sample_retune` | Five ways to change what the mod already ships, and what each costs. |
 | 10 | [`10-remove-native`](10-remove-native/) | `sample_trim` | Taking content back out — safest technique first, and what is simply not possible. |
 | 11 | [`11-gestures-and-signals`](11-gestures-and-signals/) | `mcaconversations` | Villager gestures and attention signals (1.8.3): remap one gesture, recategorise one signal, switch off one shipped rule. |
+| 12 | [`12-social-everyday-life`](12-social-everyday-life/) | `sample_social12` | Grounded everyday-life `social_dialogues` scoped to shared hobbies and calm mood (2.0.0). |
+| 13 | [`13-branching-relationship-arc`](13-branching-relationship-arc/) | `sample_social13` | Multi-turn relationship-gated branching mentorship arc with DAG cycle checks (2.0.0). |
+| 14 | [`14-shared-activity-and-invitations`](14-shared-activity-and-invitations/) | `sample_social14` | Familiarity-gated invitations and shared-activity hooks (2.0.0). |
+| 15 | [`15-ecosystem-integration-hooks`](15-ecosystem-integration-hooks/) | `sample_social15` | Gating topics safely on `required_integrations` so missing optional mods degrade cleanly (2.0.0). |
 
-Packs 01–10 each use a distinct namespace, so all ten can be installed at once without colliding; 11
-overrides three shipped `mcaconversations` entries by path, which is how gesture and signal entries are changed.
+Packs 01–10 and 12–15 each use a distinct namespace and can be installed together without colliding;
+11 overrides three shipped `mcaconversations` entries by path, which is how gesture and signal entries are changed.
 
 ### Suggested reading order
 
@@ -224,6 +227,10 @@ all players; diagnostics and inspection subcommands are operator-only:
 | `/conversations history inspect` | Episodes, threads, promises, claims, opinions and roles this villager holds. |
 | `/conversations context snapshot` | Every context field and its current value. |
 | `/conversations gossip list` | The event log the news and rumour topics read from. |
+| `/conversations social20 integrations` | Live 2.0.0 reflection/SPI companion bridge statuses. |
+| `/conversations social20 trace` | Explains why 2.0.0 `social_dialogues` topics were accepted or rejected for the nearest villager. |
+
+Additional 2.0.0 samples live in split-pack folders `12-social-everyday-life` through `15-ecosystem-integration-hooks`.
 
 If a pack seems to do nothing, work down this list in order: does `/reload` log a parse error; does
 `profile tokens` / `scene candidates` show your content loaded at all; does `debug-ask` reach the

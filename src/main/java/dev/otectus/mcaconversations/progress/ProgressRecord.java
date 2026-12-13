@@ -81,19 +81,16 @@ public final class ProgressRecord {
     }
 
     public int positiveToday(long day) {
-        rollTo(day);
-        return positiveToday;
+        return day == counterDay ? positiveToday : 0;
     }
 
     public int negativeToday(long day) {
-        rollTo(day);
-        return negativeToday;
+        return day == counterDay ? negativeToday : 0;
     }
 
-    /** How many times {@code decisionId} has already paid out today. */
+    /** How many times {@code decisionId} has already paid out today without mutating daily counters. */
     public int repeatsToday(String decisionId, long day) {
-        rollTo(day);
-        return decisionCountsToday.getOrDefault(decisionId, 0);
+        return day == counterDay ? decisionCountsToday.getOrDefault(decisionId, 0) : 0;
     }
 
     /** True when {@code decisionId} has paid out at least once, on any day. */

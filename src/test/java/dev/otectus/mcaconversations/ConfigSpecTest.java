@@ -74,7 +74,19 @@ class ConfigSpecTest {
             Map.entry("history.commitmentCapPerPair", 8),
             Map.entry("history.playerClaimCapPerPair", 16),
             Map.entry("history.socialEdgeCapPerVillager", 16),
-            Map.entry("history.topicRecencyCapPerPair", 32));
+            Map.entry("history.topicRecencyCapPerPair", 32),
+            Map.entry("social20.enableSocialInitiative", true),
+            Map.entry("social20.invitationFrequencyMultiplier", 1.0),
+            Map.entry("social20.emotionDecayMultiplier", 1.0),
+            Map.entry("social20.memoryRetentionMultiplier", 1.0),
+            Map.entry("social20.enableNpcToNpcRelationships", true),
+            Map.entry("social20.relationshipProgressionMultiplier", 1.0),
+            Map.entry("social20.enableSharedActivities", true),
+            Map.entry("social20.enableRumorPropagation", true),
+            Map.entry("social20.correspondenceDailyCap", 2),
+            Map.entry("social20.enableGroupConversations", true),
+            Map.entry("social20.enableOffscreenSocialDevelopment", true),
+            Map.entry("social20.socialEventBudgetPerTick", 32));
 
     @Test
     void allThreeSpecsBuild() {
@@ -165,6 +177,19 @@ class ConfigSpecTest {
         assertEquals(16, McaConversationsConfig.playerClaimCapPerPair());
         assertEquals(16, McaConversationsConfig.socialEdgeCapPerVillager());
         assertEquals(32, McaConversationsConfig.topicRecencyCapPerPair());
+
+        assertTrue(McaConversationsConfig.enableSocialInitiative());
+        assertEquals(1.0, McaConversationsConfig.invitationFrequencyMultiplier());
+        assertEquals(1.0, McaConversationsConfig.emotionDecayMultiplier());
+        assertEquals(1.0, McaConversationsConfig.memoryRetentionMultiplier());
+        assertTrue(McaConversationsConfig.enableNpcToNpcRelationships());
+        assertEquals(1.0, McaConversationsConfig.relationshipProgressionMultiplier());
+        assertTrue(McaConversationsConfig.enableSharedActivities());
+        assertTrue(McaConversationsConfig.enableRumorPropagation());
+        assertEquals(2, McaConversationsConfig.correspondenceDailyCap());
+        assertTrue(McaConversationsConfig.enableGroupConversations());
+        assertTrue(McaConversationsConfig.enableOffscreenSocialDevelopment());
+        assertEquals(32, McaConversationsConfig.socialEventBudgetPerTick());
     }
 
     @Test
@@ -253,7 +278,7 @@ class ConfigSpecTest {
 
         ModConfigSpec.ValueSpec style = assertInstanceOf(
                 ModConfigSpec.ValueSpec.class, spec.get("display.dialogueMenuStyle"));
-        assertEquals(McaConversationsConfig.DialogueMenuStyle.MINIMAL, style.getDefault());
+        assertEquals(McaConversationsConfig.DialogueMenuStyle.CINEMATIC, style.getDefault());
         assertEquals(McaConversationsConfig.DEFAULT_DIALOGUE_MENU_STYLE, style.getDefault());
         for (McaConversationsConfig.DialogueMenuStyle value
                 : McaConversationsConfig.DialogueMenuStyle.values()) {
@@ -304,7 +329,7 @@ class ConfigSpecTest {
         CommentedConfig fresh = CommentedConfig.inMemory();
         McaConversationsConfig.CLIENT_SPEC.correct(fresh);
 
-        assertEquals(McaConversationsConfig.DialogueMenuStyle.MINIMAL,
+        assertEquals(McaConversationsConfig.DialogueMenuStyle.CINEMATIC,
                 fresh.getEnum("display.dialogueMenuStyle",
                         McaConversationsConfig.DialogueMenuStyle.class));
         assertEquals(McaConversationsConfig.MotionMode.REDUCED,

@@ -128,16 +128,43 @@ MCA: Conversations avoids repetitive lines through layered pools and overlays:
 
 ---
 
+## 2.0.0 Social Dialogue System (`social_dialogues`)
+
+Alongside the 50 MCA catalog topics, **MCA: Conversations `2.0.0`** introduces `SocialDialogueCatalog` (`data/<ns>/social_dialogues/*.json`), a declarative multi-turn DAG dialogue layer validated at startup and `/reload` (cyclic graphs and dangling `next` targets are rejected cleanly).
+
+### 26 built-in themes across 6 modular packs
+
+Bundled under `data/mcaconversations/social_dialogues/` with complete `en_us`, `pt_br`, and `pt_pt` translations:
+
+| Pack File | Themes | Included Topic IDs |
+|---|---|---|
+| `01_first_meetings_and_everyday.json` | 5 | `social20_first_meeting`, `social20_everyday_life`, `social20_personal_interests`, `social20_advice_practical`, `social20_long_absence` |
+| `02_professions_and_mentorship.json` | 5 | `social20_professions_craft`, `social20_personal_ambitions`, `social20_professional_mentorship`, `social20_significant_accomplishments`, `social20_life_changes` |
+| `03_friendship_family_and_courtship.json` | 4 | `social20_friendship_bond`, `social20_family_life`, `social20_shared_memories`, `social20_romantic_courtship` |
+| `04_community_celebrations_and_travel.json` | 5 | `social20_community_developments`, `social20_celebrations`, `social20_travel_stories`, `social20_religious_discussion`, `social20_local_news` |
+| `05_conflict_apology_and_reconciliation.json` | 3 | `social20_disagreements`, `social20_apologies`, `social20_reconciliation` |
+| `06_invitations_activities_and_correspondence.json` | 4 | `social20_invitations`, `social20_shared_activities`, `social20_group_conversations`, `social20_correspondence` |
+
+### Conversation phases, player attitudes, resumption, and initiative
+
+- **12 `ConversationPhase`s (`ConversationTurnContext`)**: Tracks where a multi-turn exchange stands across `GREETING`, `INTRODUCTION`, `SMALL_TALK`, `EXPLORATION`, `NEGOTIATION`, `STORYTELLING`, `CONCERN`, `CONFLICT`, `INVITATION`, `ACTIVITY`, `FAREWELL`, and `INTERRUPTED`, preventing mid-conversation re-greetings and enabling contextual follow-ups.
+- **7 `PlayerAttitude`s**: Every authored response carries a conversational stance (`FRIENDLY`, `RESERVED`, `HUMOROUS`, `SYMPATHETIC`, `FORMAL`, `CURIOUS`, `CONFRONTATIONAL`) that shapes follow-up phrasing, emotional resonance, and multidimensional relationship deltas without numeric persuasion meters.
+- **Interrupted thread resumption (`InterruptedConversationCache`)**: If a live discussion is briefly interrupted (for instance by distance or higher-priority villager behavior), `InterruptedConversationCache` preserves `ConversationTurnContext` for up to `12,000` ticks (half an in-game day; capped at `1,024` entries) so returning picks up the thread instead of cold-restarting.
+- **Non-intrusive `SocialInitiativeEngine`**: Evaluates `9` `InitiativeReason`s (`FRIENDLY_GREETING`, `WELCOME_BACK_ABSENCE`, `APPRECIATION`, `SHARE_NEWS`, `EXPRESS_CONCERN`, `CELEBRATION`, `INVITATION_OFFER`, `ASK_ADVICE`, `INTRODUCTION`) only when `isPlayerSafeAndAvailable` holds (player alive, awake, not spectating, no container menu open, not using an item, not in an existing dialogue, and no recent combat within `200` ticks or nearby targeting mobs). Choosing `ACCEPT`, `POSTPONE` (`1,200` ticks cooldown), `DECLINE` (`6,000` ticks), or `IGNORE` (`2,400` ticks) imposes **zero** relationship penalty.
+
+---
+
 ## Response card presentation and utilities
 
 Inside MCA's interaction screen, MCA: Conversations replaces MCA's small 170px popup with a responsive choice card (configurable per client):
 
-- **Three menu styles** (`dialogueMenuStyle`):
-  - **`MINIMAL`** *(default since `1.7.0`)*: A clean flat panel with a hairline above the answers, plain numerals, a 2-pixel left-gutter focus mark that shifts no text, and no portrait artwork.
-  - **`RESPONSIVE`** (*Current*): The full vanilla-styled card framing a live villager portrait in the header (automatically hidden on very narrow/short screens), button-strip number badges, and state-driven motion.
+- **Four menu styles** (`dialogueMenuStyle`):
+  - **`CINEMATIC`** *(default since `2.0.0`)*: Presents the dialogue card with smooth over-the-shoulder speaker framing (`ConversationCameraController` + `CameraCinematicMixin`, subtle FOV delta `-10.0` by default). Uses `ClipContext.Block.VISUAL` ray clipping so walls or foliage pull the camera cleanly inward instead of clipping, tracks the group centroid during multi-NPC scenes, and **automatically yields** to Townstead RPG screens (`cinematicYieldToTownstead = true`), `MotionMode.OFF`, hurt frames, or `[camera] cinematicCameraEnabled = false`.
+  - **`RESPONSIVE`** (*Current*): The full vanilla-styled card framing a live villager portrait in the header (automatically hidden on very narrow/short screens), button-strip number badges, and state-driven motion without camera framing.
+  - **`MINIMAL`**: A clean flat panel with a hairline above the answers, plain numerals, a 2-pixel left-gutter focus mark that shifts no text, and no portrait artwork (the `1.7.0`–`1.8.7` default).
   - **`MCA_ORIGINAL`**: Restores MCA Reborn's native dialogue screen (also triggered if legacy `numberedResponses = false`).
 - **Distance, holds, and interruption (`1.7.1+`)**: Villagers stand still and face you while a GUI dialogue is open (`holdVillagerDuringInteraction = true`). You can walk up to `continueDistance` (`16.0` blocks) while talking, with a 1-second (`20` tick) grace band out to `immediateCloseDistance` (`24.0` blocks). Attacking a villager or putting them in immediate danger ends the conversation immediately so they can flee or fight back, and a second player talking to the same villager cleanly takes over while notifying the first player's screen.
 - **Built-in card drawers**:
   - Press **`H`** (or click the history button) to view **Recent Lines** received and responses sent during this connection, including whether each response was *accepted* or *refused* and why.
   - Press **`P`** (or click the settings button) to change style, motion (`REDUCED` default, `FULL`, `OFF`), line reveal (`OFF` or `FAST`), UI volume, control hints, gestures, attention bubbles, and spoken-line bubbles in place — or snooze/mute the current villager's attention signal.
-  - When **Townstead** is installed, Townstead owns its own RPG dialogue screen and camera/typewriter; MCA: Conversations supplies matching choice numbers and emotion tags there rather than overriding Townstead's screen.
+  - When **Townstead** is installed, Townstead owns its own RPG dialogue screen and camera/typewriter; MCA: Conversations supplies matching choice numbers and emotion tags there rather than overriding Townstead's screen, and yields cinematic camera framing automatically.

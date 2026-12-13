@@ -14,7 +14,8 @@ import dev.otectus.mcaconversations.conversation.DepthClass;
  * @param strongerNegatives config toggle doubling authored negatives before the multiplier
  * @param multiplier        global conversation heart multiplier
  * @param transactionId     idempotency key; a repeat of the same id is refused
- * @param now               current game time, which fixes the MC day for the daily counters
+ * @param now               current game time
+ * @param day               canonical MC calendar day for daily counters and repeat tracking
  */
 public record AffectionContext(DepthClass budget,
                                int sessionPositive,
@@ -24,5 +25,19 @@ public record AffectionContext(DepthClass budget,
                                boolean strongerNegatives,
                                double multiplier,
                                String transactionId,
-                               long now) {
+                               long now,
+                               long day) {
+
+    public AffectionContext(DepthClass budget,
+                            int sessionPositive,
+                            int sessionNegative,
+                            int dailyPositiveCap,
+                            int dailyNegativeCap,
+                            boolean strongerNegatives,
+                            double multiplier,
+                            String transactionId,
+                            long now) {
+        this(budget, sessionPositive, sessionNegative, dailyPositiveCap, dailyNegativeCap,
+                strongerNegatives, multiplier, transactionId, now, AffectionMath.dayOf(now));
+    }
 }

@@ -1,9 +1,13 @@
 package dev.otectus.mcaconversations.history;
 
 import dev.otectus.mcaconversations.McaConversations;
+import dev.otectus.mcaconversations.api.v1.event.SocialEventView;
+import dev.otectus.mcaconversations.util.WorldClock;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
@@ -11,7 +15,9 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
+import java.util.UUID;
 
 /**
  * The half of a promise that was missing: somebody actually watching.
@@ -177,6 +183,110 @@ public final class CommitmentObserver {
         String[] parts = commitment.id().split("\\.");
         if (parts.length < 2 || commitment.target().kind() != NarrativeValue.Kind.UUID_REF) return "";
         return parts[1] + ":" + commitment.target().raw();
+    }
+
+    /**
+     * Observes {@link CommitmentResolver#EVENT_OBSERVED} commitments when {@code SocialEventBus}
+     * dispatches an event involving both a player and one of their loaded villager partners.
+     */
+    public static void onSocialEvent(MinecraftServer server, SocialEventView event) {
+        if (server == null || event == null || event.type() == null) {
+            return;
+        }
+        try {
+            long today = WorldClock.gameDay(server);
+            List<ServerPlayer> involvedPlayers = new ArrayList<>();
+            for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                UUID pid = player.getUUID();
+                if (event.participants().contains(pid)
+                        || event.primaryActorId().filter(pid::equals).isPresent()
+                        || event.secondaryActorId().filter(pid::equals).isPresent()) {
+                    involvedPlayers.add(player);
+                }
+            }
+            if (involvedPlayers.isEmpty()) {
+                return;
+            }
+            Set<UUID> actorCandidates = new java.util.HashSet<>(event.participants());
+            event.primaryActorId().ifPresent(actorCandidates::add);
+            event.secondaryActorId().ifPresent(actorCandidates::add);
+            for (UUID actorId : actorCandidates) {
+                Entity villager = findLoadedEntity(server, actorId);
+                if (villager == null) {
+                    continue;
+                }
+                for (ServerPlayer player : involvedPlayers) {
+                    if (player.getUUID().equals(actorId)) {
+                        continue;
+                    }
+                    for (CommitmentRecord commitment : outstanding(villager, player)) {
+                        CommitmentRecord.State outcome = outcomeOnEvent(commitment, event, today);
+                        if (outcome != null) {
+                            History.settle(villager, player, commitment.id(), outcome, today);
+                        }
+                    }
+                }
+            }
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("event commitment observation failed; nothing settled", t);
+        }
+    }
+
+    /** Pure evaluation for {@link CommitmentResolver#EVENT_OBSERVED}. */
+    static CommitmentRecord.State outcomeOnEvent(CommitmentRecord commitment, SocialEventView event, long today) {
+        if (commitment == null || event == null || event.type() == null
+                || !commitment.isOutstanding()
+                || commitment.madeBy() != CommitmentRecord.Party.PLAYER
+                || commitment.resolver() != CommitmentResolver.EVENT_OBSERVED
+                || today < commitment.createdDay()) {
+            return null;
+        }
+        NarrativeValue target = commitment.target();
+        if (target == null || target.isEmpty()) {
+            return null;
+        }
+        String raw = target.raw().trim();
+        if (target.kind() == NarrativeValue.Kind.UUID_REF) {
+            try {
+                UUID targetUuid = UUID.fromString(raw);
+                if (event.participants().contains(targetUuid)
+                        || event.primaryActorId().filter(targetUuid::equals).isPresent()
+                        || event.secondaryActorId().filter(targetUuid::equals).isPresent()) {
+                    return CommitmentRecord.State.KEPT;
+                }
+            } catch (IllegalArgumentException ignored) {
+                return null;
+            }
+            return null;
+        }
+        String wanted = raw.toLowerCase(Locale.ROOT);
+        String typeKey = event.type().name().toLowerCase(Locale.ROOT);
+        String qualifiedTypeKey = "mcaconversations:" + typeKey;
+        String payloadTarget = normalizePayload(event.payload().get("target"));
+        String payloadActivity = normalizePayload(event.payload().get("activity_id"));
+        String payloadEventKey = normalizePayload(event.payload().get("event_key"));
+        if (wanted.equals(payloadTarget)
+                || wanted.equals(payloadActivity)
+                || wanted.equals(payloadEventKey)
+                || wanted.equals(typeKey)
+                || wanted.equals(qualifiedTypeKey)) {
+            return CommitmentRecord.State.KEPT;
+        }
+        return null;
+    }
+
+    private static String normalizePayload(String value) {
+        return value == null ? "" : value.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private static Entity findLoadedEntity(MinecraftServer server, UUID uuid) {
+        for (ServerLevel level : server.getAllLevels()) {
+            Entity entity = level.getEntity(uuid);
+            if (entity != null) {
+                return entity;
+            }
+        }
+        return null;
     }
 
     /** Observes the exact quest named by a player's promise, at the quest lifecycle event. */

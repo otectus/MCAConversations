@@ -109,7 +109,6 @@ public final class GossipConditionLogic {
         long now = player.serverLevel().getGameTime();
         long retentionTicks = McaConversationsConfig.COMMON.gossipRetentionDays.get() * 24000L;
         GossipSavedData data = GossipSavedData.get(server);
-        data.prune(now, retentionTicks);
         long maxAge = Math.min(query.maxAgeTicks(), retentionTicks);
 
         List<NormalizedGossip> candidates = new ArrayList<>();
@@ -119,7 +118,7 @@ public final class GossipConditionLogic {
                                 MemoryIds.playerScoped(MemoryIds.gossipTold(e.id()), player.getUUID())))
                 .map(NormalizedGossip::ofNative)
                 .ifPresent(candidates::add);
-        candidates.addAll(untoldExternal(villager, player, maxAge));
+        candidates.addAll(untoldExternal(villager, player, query.types(), maxAge));
         return NormalizedGossip.newest(candidates);
     }
 
@@ -129,14 +128,22 @@ public final class GossipConditionLogic {
      * place that memory has always lived.
      */
     private static List<NormalizedGossip> untoldExternal(Entity villager, ServerPlayer player,
+                                                         Set<GossipEventType> allowedTypes,
                                                          long maxAgeTicks) {
         if (!ReputationBridge.isAvailable()) {
             return List.of();
         }
         try {
+            Set<String> requestedTypeNames = allowedTypes == null || allowedTypes.isEmpty()
+                    ? Set.of()
+                    : allowedTypes.stream().map(GossipEventType::jsonName)
+                            .collect(java.util.stream.Collectors.toUnmodifiableSet());
             List<NormalizedGossip> out = new ArrayList<>();
             for (ReputationBridge.GossipCandidate candidate : ReputationBridge.queries()
-                    .gossipCandidates(player, villager, Set.of(), maxAgeTicks, EXTERNAL_CANDIDATE_CAP)) {
+                    .gossipCandidates(player, villager, requestedTypeNames, maxAgeTicks, EXTERNAL_CANDIDATE_CAP)) {
+                if (!matchesRequestedType(allowedTypes, candidate.typeId())) {
+                    continue;
+                }
                 boolean told = McaCompat.hasMemory(villager, MemoryIds.playerScoped(
                         MemoryIds.gossipTold(candidate.alreadyToldId()), player.getUUID()));
                 if (!told) {
@@ -150,5 +157,24 @@ public final class GossipConditionLogic {
                     + "using the native log only", t);
             return List.of();
         }
+    }
+
+    private static boolean matchesRequestedType(Set<GossipEventType> allowedTypes, String rawTypeId) {
+        if (allowedTypes == null || allowedTypes.isEmpty()) {
+            return true;
+        }
+        if (rawTypeId == null || rawTypeId.isBlank()) {
+            return false;
+        }
+        String normalized = rawTypeId.trim().toLowerCase(java.util.Locale.ROOT);
+        int colon = normalized.indexOf(':');
+        String path = colon >= 0 ? normalized.substring(colon + 1) : normalized;
+        for (GossipEventType allowed : allowedTypes) {
+            String key = allowed.jsonName();
+            if (normalized.equals(key) || path.equals(key)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -116,9 +116,52 @@ class CommitmentObserverTest {
     }
 
     @Test
-    void reservedEventResolverCannotFalselyJudgeAPromise() {
-        org.junit.jupiter.api.Assertions.assertFalse(CommitmentResolver.EVENT_OBSERVED.isAvailable());
-        assertNull(CommitmentObserver.outcomeOnMeeting(promise(CommitmentResolver.EVENT_OBSERVED, 1, 2L), 900));
+    void eventObservedResolverJudgesMatchingSocialEventsOnly() {
+        org.junit.jupiter.api.Assertions.assertTrue(CommitmentResolver.EVENT_OBSERVED.isAvailable());
+        CommitmentRecord tracked = CommitmentRecord.made(
+                "activity.promise",
+                CommitmentResolver.EVENT_OBSERVED,
+                NarrativeValue.registryId("mcaconversations:shared_meal"),
+                CommitmentRecord.Party.PLAYER,
+                1,
+                OptionalLong.of(5),
+                Optional.empty());
+        assertNull(CommitmentObserver.outcomeOnMeeting(tracked, 3));
+        assertEquals(CommitmentRecord.State.BROKEN, CommitmentObserver.outcomeOnMeeting(tracked, 10));
+
+        dev.otectus.mcaconversations.api.v1.event.SocialEventView wrongEvent =
+                new dev.otectus.mcaconversations.api.v1.event.SocialEventView(
+                        java.util.UUID.randomUUID(),
+                        dev.otectus.mcaconversations.api.v1.event.SocialEventType.SHARED_ACTIVITY_COMPLETED,
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("mcaconversations", "activity"),
+                        Optional.empty(),
+                        Optional.empty(),
+                        java.util.Set.of(),
+                        Optional.empty(),
+                        2L,
+                        48000L,
+                        Optional.empty(),
+                        0,
+                        dev.otectus.mcaconversations.api.v1.event.SocialEventVisibility.PARTICIPANTS_ONLY,
+                        java.util.Map.of("activity_id", "mcaconversations:fishing"));
+        assertNull(CommitmentObserver.outcomeOnEvent(tracked, wrongEvent, 2));
+
+        dev.otectus.mcaconversations.api.v1.event.SocialEventView matchingEvent =
+                new dev.otectus.mcaconversations.api.v1.event.SocialEventView(
+                        java.util.UUID.randomUUID(),
+                        dev.otectus.mcaconversations.api.v1.event.SocialEventType.SHARED_ACTIVITY_COMPLETED,
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("mcaconversations", "activity"),
+                        Optional.empty(),
+                        Optional.empty(),
+                        java.util.Set.of(),
+                        Optional.empty(),
+                        2L,
+                        48000L,
+                        Optional.empty(),
+                        0,
+                        dev.otectus.mcaconversations.api.v1.event.SocialEventVisibility.PARTICIPANTS_ONLY,
+                        java.util.Map.of("activity_id", "mcaconversations:shared_meal"));
+        assertEquals(CommitmentRecord.State.KEPT, CommitmentObserver.outcomeOnEvent(tracked, matchingEvent, 2));
     }
 
     @Test

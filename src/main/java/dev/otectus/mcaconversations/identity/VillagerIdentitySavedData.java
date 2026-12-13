@@ -73,8 +73,9 @@ public final class VillagerIdentitySavedData extends SavedData {
     }
 
     public void removeVillager(UUID villager) {
-        store.removeVillager(villager);
-        setDirty();
+        if (store.removeVillager(villager)) {
+            setDirty();
+        }
     }
 
     /** Applies the catalog's alias table to every stored profile; returns how many changed. */
@@ -88,6 +89,10 @@ public final class VillagerIdentitySavedData extends SavedData {
 
     public int size() {
         return store.size();
+    }
+
+    public java.util.Set<UUID> villagerIds() {
+        return store.villagerIds();
     }
 
     @Override
