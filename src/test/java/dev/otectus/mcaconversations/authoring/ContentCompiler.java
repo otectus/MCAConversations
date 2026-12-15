@@ -851,7 +851,7 @@ public final class ContentCompiler {
                 answer.add("results", kept);
             }
             if (changed) {
-                Files.writeString(page, GSON.toJson(root) + System.lineSeparator());
+                Files.writeString(page, GSON.toJson(root) + "\n");
             }
         }
     }

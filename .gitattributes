@@ -1,0 +1,34 @@
+# Enforce LF for text files across all platforms so generated JSON/TSV files,
+# expression clip SHA-256 hashes, and shell scripts stay byte-identical on Linux, macOS, and Windows.
+* text=auto eol=lf
+
+*.json text eol=lf
+*.tsv text eol=lf
+*.java text eol=lf
+*.properties text eol=lf
+*.toml text eol=lf
+*.mcmeta text eol=lf
+*.gradle text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.py text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+gradlew text eol=lf
+*.sh text eol=lf
+
+# Windows batch scripts require CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files must never undergo EOL conversion.
+*.jar binary
+*.png binary
+*.dat binary
+*.nbt binary
+*.ogg binary
+*.zip binary
+*.ico binary
+*.class binary
