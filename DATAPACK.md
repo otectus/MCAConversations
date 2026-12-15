@@ -118,9 +118,9 @@ village death/birth/marriage (`grieving`/`elated`). Durations are configurable; 
 
 | Key | Value | Meaning |
 |---|---|---|
-| `conversations_enabled` | any closed `FeatureId` name (27 total — see list below) | 1 when that config feature is on, else 0 |
+| `conversations_enabled` | any closed `FeatureId` name (31 total — see list below) | 1 when that config feature is on, else 0 |
 | `conversations_disabled` | same | inverse — pair with a large negative `chance` as a kill-switch |
-| `conversations_gossip` | `{"types": ["marriage","divorce","death","birth","arrival","departure","quest","coronation","royal_marriage","royal_birth","royal_death","appointment","disgrace","war","peace","alliance","capital_founded","court_news"]?, "max_age": <ticks>?}` | 1 when the villager's home village has an event matching the filter that this villager hasn't told this player (defaults: all types, 72000 ticks) |
+| `conversations_gossip` | `{"types": ["marriage","divorce","death","birth","arrival","departure","quest","coronation","royal_marriage","royal_birth","royal_death","appointment","disgrace","war","peace","alliance","capital_founded","court_news","outlaw_surrendered","outlaw_redeemed","surrender_betrayed"]?, "max_age": <ticks>?}` | 1 when the villager's home village has an event matching the filter that this villager hasn't told this player (defaults: all types, 72000 ticks) |
 | `conversations_weather` | `{"is": "clear" \| "rain" \| "storm"}` | 1 when the current sky in the villager's level matches (storm outranks rain outranks clear); 0 when `enableWeatherLines` is off |
 | `conversations_season` | `{"is": "spring" \| "summer" \| "autumn" \| "winter"}` | 1 when the current season matches — read from Serene Seasons if installed, else the calendar season from the world day; 0 when `enableSeasonLines` is off |
 | `conversations_holiday` | `{"is": "spring_bloom" \| "midsummer" \| "harvest_festival" \| "midwinter" \| "none"}` | 1 when the current calendar festival matches (`none` = an ordinary day); 0 when `enableHolidayLines` is off |
@@ -135,13 +135,14 @@ village death/birth/marriage (`grieving`/`elated`). Durations are configurable; 
 | `conversations_reputation_profile` | `{"scope"?, "recognition"?, "facets"?, "allow_partial_history"?}` | 1 when the player's **public profile** satisfies every clause: what they are known for, and how widely. Needs MCA: Reputation 0.6.0 with profiles enabled and profile content published; 0 otherwise. See below |
 | `conversations_kingdom` | a kingdom gate object | 1 when the gate passes for this villager and player. Branch-level: lets a common topic say something different to, or about, one kingdom without hiding the topic. Needs MCA: Kingdoms; see *Kingdom gates and civic contacts* below |
 | `conversations_family` | `{"has": "children" \| "parents" \| "siblings"}` | 1 when MCA's family tree records at least one such relative of the villager, loaded or not. About the speaker's own family, whoever the player is; 0 when the tree cannot be read. Since 1.8.0 |
+| `conversations_mobcompat` | `true` / `false`, `"<species>"`, or `{ "present"?, "species"?, "subrole"?, "standing"?, "hostile_role"?, "native_trader"?, "aquatic"?, "subterranean"?, "surrender_stage"?, "surrender_cause"?, "ever_surrendered"?, "redeemed"?, "min_betrayals"?, "max_betrayals"?, "triggering_player_only"?, "not"? }` | 1 when the speaking entity matches the MCA: Mob Compatibility profile & `0.4.1+` surrender/redemption filters; 0 when MobCompat is absent or does not match |
 
 `conversations_enabled`/`conversations_disabled` resolve through one closed registry, `FeatureId`
 (`src/main/java/dev/otectus/mcaconversations/FeatureId.java`) — `topics`, `states`, `templates`,
 `gossip`, `quests`, `crime`, `world`, `seasons`, `holidays`, `dispositions`, `checks`, `branching`,
 `chat`, `townstead`, `expressions`, `attention`, `capitals`, `capital_topics`, `capital_news`,
 `capital_diplomacy`, `dynamic`, `identity`, `episodes`, `history`, `social_opinions`,
-`village_culture`, `group`. Each constant may also carry
+`village_culture`, `group`, `mobcompat`, `mobcompat_topics`, `mobcompat_root`, `mobcompat_surrender`. Each constant may also carry
 historical alias spellings that resolve to it; none of the current ids has one. **An id neither
 `FeatureId.parse` nor an alias recognises is not "enabled" — it is an invalid reference.** Both
 conditions score 0 on it (`compat/mca/ConversationsMcaRegistrar#parseFeature`), and the mistake is
@@ -164,6 +165,7 @@ distinct unknown ids per run).
 | `conversations_realm` | `"petition:<kind>"`, `"redeem_favor:<kind>"`, `"audience"` or `"accept_job"` | *(1.8.4)* asks MCA: Kingdoms, for this player and through this villager, to run one realm action, keyed per player, villager, action and day. The player is told Kingdoms' reason, and a returned commitment is remembered as a `kingdoms_commitment` promise. As a **condition**, `{"action": …}`, `{"court": true}`, `{"role": "ruler"\|"official"\|"resident"}` or `{"favour": true}`; it scores 0 without MCA: Kingdoms |
 | `conversations_expression` | `"<semantic>"`, `"<ns:profile>"`, `{"semantic": …}` or `{"profile": …}` (exactly one) | *(1.8.3)* asks for a native gesture on this reply. Recorded only, first request wins, and it plays when the reply's line is delivered. Ignored outside a reply. See *Gestures and attention signals* below |
 | `conversations_open_attention` | `true` | *(1.8.3)* opens the conversation the villager's current attention signal routes to, or says `dialogue.conversations.attention.stale` when there no longer is one. Only the bundled `attention` hub answer needs it |
+| `conversations_mobcompat_redeem` | `true` | Calls `MobCompatibilityAPI.redeemFromDialogue` to redeem a calmly surrendered MobCompat `0.4.1+` character atomically inside dialogue (consuming the configured redemption item on commit and speaking missing-item / retaliating / unavailable feedback when refused) |
 
 ### Branching conversations (v1.1.0)
 
@@ -332,6 +334,11 @@ fill `%2$s`, `%3$s`, … in the order listed. Unresolvable vars fall back to neu
 | `rival_capital_name` | a capital this one is at war with |
 | `ally_capital_name` | a capital this one is allied with |
 | `civic_organization` | the localized public name of the guild this villager is a contact for (MCA: Kingdoms), or "the guild" |
+| `mobcompat_species_name` | the MobCompat character's localized species archetype name (`illager`, `witch`, `ribbit`, `dwarf`, `goblin`, `kobold`, `sea_dweller`, `wanderer`, `arcane`, `guard`, `recruit`, `worker`) |
+| `mobcompat_role_title` | the character's localized sub-role title (`pillager`, `evoker`, `dwarf_king`, `kobold_pirate`, etc.) |
+| `mobcompat_homeland` | the localized homeland/origin label for that species |
+| `mobcompat_redemption_item` | localized display name of MobCompat `0.4.1+` `[surrender] redemptionItem` (`"Emerald"` by default) |
+| `mobcompat_former_role` | localized former outlaw sub-role label for surrendered/redeemed MobCompat characters |
 
 Gossip lines receive `%2$s` = subject A's name (e.g., a capital's village name), `%3$s` = subject B's name or event detail. For capital events: %3$s is the rendered chronicle line for court news; the new sovereign's or heir's name for coronations and royal births; for royal deaths the departed sovereign's name (or a chronicle line when the event came from the chronicle rather than the mourning-flag diff); a rival capital's name for wars and alliances. Empty only for deaths, births, arrivals, and departures (single-villager events not involving capitals).
 
@@ -551,6 +558,23 @@ a witness to a crime gets the permanent, player-scoped memory `mcaconversations.
 usable like any other memory id. Gossip is deliberately not seeded from Crime: with MCA: Reputation
 installed, Crime's incidents already reach villagers as Reputation gossip candidates, and a second
 telling in a second voice is the duplication §30.4 forbids.
+
+## MCA: Mob Compatibility (optional, `0.3.4+` / `0.4.1+`)
+
+When MobCompat is absent, `mobcompat.*` context fields are unavailable, every MobCompat topic/branch
+self-hides via `conversations_mobcompat` and catalog `mobcompat_species` / `mobcompat_surrender_state`
+gates, and standard villagers behave identically.
+
+- **Context fields (`ContextKeys`, owned by `MobCompatContextSource`):**
+  `mobcompat.present`, `mobcompat.species`, `mobcompat.subrole`, `mobcompat.standing`*,
+  `mobcompat.hostile_role`, `mobcompat.native_trader`, `mobcompat.aquatic`,
+  `mobcompat.subterranean`, `mobcompat.adapter`, `mobcompat.surrender_stage`*,
+  `mobcompat.surrender_cause`, `mobcompat.ever_surrendered`, `mobcompat.betrayal_count`*,
+  `mobcompat.redeemed`*, `mobcompat.trigger_player`* (starred fields are volatile).
+- **Topic catalog gates (`conversation_catalog/topics.json`):**
+  - `mobcompat_species`: array of `MobCompatSpecies` IDs restricting when a topic appears under `conversations.cat.mobcompat`.
+  - `mobcompat_surrender_state`: array of allowed states (`calmly_surrendered`, `surrendered`, `retaliating`, `redeemed`, `ever_surrendered`, `betrayed`, `triggered_by_player`, `none`) restricting topics such as `surrender_parley` and `redeemed_life`.
+- **Surrender & Redemption gossip & memories (`0.4.1+`):** `MobCompatEventObserver` + `MobCompatSurrenderDirector` seed `outlaw_surrendered`, `outlaw_redeemed`, and `surrender_betrayed` gossip, emit witness barks + `SocialOpinionRecord` evaluations, and record permanent MCA/`SocialMemory` encounters.
 
 ## Townstead (optional, 1.8.0; API v1 since 1.8.2)
 
@@ -791,14 +815,11 @@ one already sitting with them; *community* speaks of the settlement's customs, o
 governed where Townstead governs, and of what is being said around the village — restrained, never a
 retelling of the event itself.
 
-### Emotion tags in Townstead's dialogue screen
+### Emotion tags & resource-pack profiles (`2.0.1+`)
 
-`assets/mcaconversations/townstead_emotions/<locale>.json` maps a translation key to a tagged version
-of its line (`<sleepy>…</sleepy>`, `<whisper>`, `<sad>`, `<happy>`, `<angry>`, …). Only Townstead's
-RPG typewriter ever sees the tags, and only when Townstead itself has none for the line. A tagged value
-must strip to exactly the shipped line. Townstead 0.8.0's client API can register a language namespace
-for emotion tags, but it reads `lang/en_us.json` values, not these sidecars, so the sidecar resolver and
-its narrow fallback hook stay until Townstead offers a provider for keyed, per-locale tagged text.
+`assets/mcaconversations/townstead_emotions/<locale>.json` (layered with optional `assets/mcaconversations/dialogue_emotions/<locale>.json`) maps a translation key to a tagged version of its line (`<sleepy>…</sleepy>`, `<whisper>`, `<sad>`, `<happy>`, `<angry>`, etc.). Inline markup in localized dialogue strings is also parsed directly on Conversations cards (`CINEMATIC`, `RESPONSIVE`, `MINIMAL`), MCA's native `InteractScreen`, static chat/proximity chat, and spoken-line bubbles, while TTS, history, and accessibility narration receive clean stripped text.
+
+Resource packs can customize colors, typography, typewriter timing, and glyph motion or register new emotion tags via `assets/<namespace>/emotion_profiles/*.json` (layered over built-in `defaults.json`). See [`docs/PACK_AUTHORS.md`](docs/PACK_AUTHORS.md) for the full JSON schema and built-in IDs (`happy`, `angry`, `sad`, `scared`, `whisper`, `yell`, `frozen`, `burning`, `nervous`, `flirty`, `mysterious`, `drunk`, `sleepy`, `excited`, `normal`). Note: only the 14 Townstead-native tags are passed into Townstead's `EmotionTagOverrides` hook; other custom pack tags remain handled safely inside Conversations.
 
 ## The disposition vector & dialogue checks (v0.7.0)
 
@@ -2222,6 +2243,8 @@ followed the right one", and that is very hard to report without them.
 | `/conversations chat status` | any | Whether chat mode is on for the server and for you. |
 | `/conversations gossip list` / `clear` | op | The gossip log the news and rumours topics read from. |
 | `/conversations compat townstead status` | op | What the Townstead binding actually resolved. |
+| `/conversations mobcompat status` | any | MobCompat load/binding status, `[mobcompat]` config flags, and event observer state. |
+| `/conversations mobcompat inspect` | op | Looked-at MobCompat character classification, standing, surrender/redemption state, tendencies, and voice sample. |
 | `/conversations profile inspect` | op | The stable profile of the nearest villager: their interests, values, comfort, aversion, styles and origin, plus the seed they were generated from. |
 | `/conversations profile tokens` | op | The whole identity catalog, by family. |
 | `/conversations history inspect` | op | Every episode, opinion, observed role, thread, promise and claim the nearest villager holds; what their village keeps and what they make of it; the dynamic hub entries they would offer you; and what they share with you. |

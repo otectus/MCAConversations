@@ -1,6 +1,7 @@
 package dev.otectus.mcaconversations.client.dialogue;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.resources.ResourceLocation;
@@ -36,6 +37,8 @@ public final class DialogueCardSkin implements DialogueSkin {
     public static final DialogueSkin INSTANCE = new DialogueCardSkin();
 
     private static final ResourceLocation WIDGETS = AbstractWidget.WIDGETS_LOCATION;
+    private static final ResourceLocation STONEBORN_PANEL_TEXTURE =
+            ResourceLocation.tryBuild("mcaconversations", "textures/gui/dialogue_panel_nine_slice.png");
 
     /** The button strip in {@code widgets.png}: 200x20 faces stacked from v=46. */
     private static final int BUTTON_WIDTH = 200;
@@ -62,7 +65,11 @@ public final class DialogueCardSkin implements DialogueSkin {
     @Override
     public void panel(GuiGraphics graphics, DialogueChoiceLayout.Rect panel,
                              DialogueChoiceLayout.Rect listBody, float alpha) {
-        fill(graphics, panel, ConversationPalette.withAlpha(ConversationPalette.PANEL_BACKING, alpha));
+        if (hasCustomPanelTexture()) {
+            blitNineSliced(graphics, STONEBORN_PANEL_TEXTURE, 0, 0, 64, 64, 8, panel, alpha);
+        } else {
+            fill(graphics, panel, ConversationPalette.withAlpha(ConversationPalette.PANEL_BACKING, alpha));
+        }
         if (listBody != null && listBody.width() > 0 && listBody.height() > 0) {
             fill(graphics, listBody, ConversationPalette.withAlpha(ConversationPalette.LIST_BACKING, alpha));
             // The two shading bands vanilla puts at the ends of a list, standing in for the divider
@@ -74,7 +81,20 @@ public final class DialogueCardSkin implements DialogueSkin {
             graphics.fillGradient(listBody.x(), listBody.y(), right, listBody.y() + 4, shade, clear);
             graphics.fillGradient(listBody.x(), bottom - 4, right, bottom, clear, shade);
         }
-        outline(graphics, panel, ConversationPalette.withAlpha(ConversationPalette.PANEL_EDGE, alpha), 1);
+        if (!hasCustomPanelTexture()) {
+            outline(graphics, panel, ConversationPalette.withAlpha(ConversationPalette.PANEL_EDGE, alpha), 1);
+        }
+    }
+
+    private static boolean hasCustomPanelTexture() {
+        try {
+            Minecraft mc = Minecraft.getInstance();
+            return mc != null && mc.getResourceManager() != null
+                    && STONEBORN_PANEL_TEXTURE != null
+                    && mc.getResourceManager().getResource(STONEBORN_PANEL_TEXTURE).isPresent();
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     /**

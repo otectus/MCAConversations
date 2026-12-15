@@ -664,8 +664,11 @@ public final class ChatModeDispatcher {
     private static void insult(VillagerCandidate target, ServerPlayer player) {
         deflect(target, player, "insult");
         StateTracker.apply(target.entity(), player, ConversationState.ANNOYED);
+        int tension = Math.min(DispositionApply.MAX_DELTA,
+                INSULT_TENSION + dev.otectus.mcaconversations.compat.mobcompat.MobCompatTendencies
+                        .insultTensionBonus(target.entity()));
         Dispositions.apply(target.entity(), player,
-                new DispositionApply("chatmode.insult", Map.of(DispositionAxis.TENSION, INSULT_TENSION)));
+                new DispositionApply("chatmode.insult", Map.of(DispositionAxis.TENSION, tension)));
     }
 
     /** Goodbye line + end stickiness (spec §9): the villager stops being the default target. */
@@ -678,7 +681,10 @@ public final class ChatModeDispatcher {
                 dev.otectus.mcaconversations.conversation.SocialPolicy.contact(facts), facts.roles());
         // A goodbye that comes with a gesture names it on the line itself: the villager waves or nods
         // when the goodbye is heard, not when it is queued (handoff §8.1).
-        deflect(target, player, pool.substring("chatmode.".length()), GreetingPolicy.waves(pool)
+        boolean wave = GreetingPolicy.waves(pool)
+                && dev.otectus.mcaconversations.compat.mobcompat.MobCompatTendencies
+                        .ofEntity(target.entity()).allowWarmWave();
+        deflect(target, player, pool.substring("chatmode.".length()), wave
                 ? dev.otectus.mcaconversations.conversation.DeliveryIntent.FAREWELL
                 : dev.otectus.mcaconversations.conversation.DeliveryIntent.NONE);
         Session s = ChatModeSession.get(player.getUUID());
@@ -1030,7 +1036,7 @@ public final class ChatModeDispatcher {
     /** Preferred hint order for the shipped topic hubs; datapack-added topics follow alphabetically. */
     private static final List<String> TOPIC_ORDER =
             List.of("chitchat", "greet", "profession", "village", "events", "personal",
-                    "relationships", "us", "family", "townstead");
+                    "relationships", "us", "family", "townstead", "mobcompat");
 
     /**
      * The topics this villager can <em>actually</em> discuss with this player (spec §11 step 2): the
@@ -1115,14 +1121,18 @@ public final class ChatModeDispatcher {
     private static Component voiced(Entity villager, ServerPlayer player, String phrase, Object... extraArgs) {
         // Babies babble and toddlers get their own shorter variants of every chat-mode family.
         String aged = AgeVoice.phrase(phrase, McaCompat.getAgeGroup(villager));
-        Optional<MutableComponent> line = McaCompat.getDialogueLine(villager, player, aged, extraArgs);
+        // If age didn't override to baby/toddler, allow MobCompat species/role voice remapping.
+        String effective = aged.equals(phrase)
+                ? dev.otectus.mcaconversations.compat.mobcompat.MobCompatVoice.phrase(aged, villager)
+                : aged;
+        Optional<MutableComponent> line = McaCompat.getDialogueLine(villager, player, effective, extraArgs);
         if (line.isPresent()) {
             return line.get();
         }
         Object[] fallback = new Object[extraArgs.length + 1];
         fallback[0] = player.getDisplayName();
         System.arraycopy(extraArgs, 0, fallback, 1, extraArgs.length);
-        return Component.translatable("dialogue." + aged, fallback);
+        return Component.translatable("dialogue." + effective, fallback);
     }
 
     static Component topicName(Scored s) {
@@ -1338,8 +1348,11 @@ public final class ChatModeDispatcher {
                 dev.otectus.mcaconversations.conversation.Relationships.facts(target.entity(), player));
         // The gesture rides on the line and plays when it is heard (handoff §8.1); a cold or guarded
         // hello comes with none, exactly as before.
+        boolean wave = react && GreetingPolicy.waves(pool)
+                && dev.otectus.mcaconversations.compat.mobcompat.MobCompatTendencies
+                        .ofEntity(target.entity()).allowWarmWave();
         ChatDelivery.villagerSays(target.entity(), player, voiced(target.entity(), player, pool), stagger,
-                UtteranceAudience.ofStaticLine(pool), react && GreetingPolicy.waves(pool)
+                UtteranceAudience.ofStaticLine(pool), wave
                         ? dev.otectus.mcaconversations.conversation.DeliveryIntent.GREETING
                         : dev.otectus.mcaconversations.conversation.DeliveryIntent.NONE);
         if (makeSticky) {

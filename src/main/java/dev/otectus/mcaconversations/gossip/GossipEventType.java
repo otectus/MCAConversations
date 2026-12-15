@@ -61,7 +61,15 @@ public enum GossipEventType {
     /** A building the village had is gone. */
     BUILDING_REMOVED,
     /** The village's spirit — its character, its tier, what it is known for — changed. */
-    SPIRIT_IDENTITY_CHANGED;
+    SPIRIT_IDENTITY_CHANGED,
+
+    // MCA: Mob Compatibility (0.4.0 surrender & redemption lifecycle)
+    /** A former raider or witch laid down arms nearby. */
+    OUTLAW_SURRENDERED,
+    /** A surrendered character was accepted as a resident villager. */
+    OUTLAW_REDEEMED,
+    /** Somebody broke truce and struck a surrendered captive. */
+    SURRENDER_BETRAYED;
 
     /** JSON/lang name, e.g. {@code marriage}. */
     public String jsonName() {

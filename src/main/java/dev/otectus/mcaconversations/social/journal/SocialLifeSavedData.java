@@ -1,12 +1,19 @@
 package dev.otectus.mcaconversations.social.journal;
 
+import dev.otectus.mcaconversations.api.v1.event.CorrectionEvent;
+import dev.otectus.mcaconversations.social.budget.ClientActionIdempotencyBuffer;
 import dev.otectus.mcaconversations.social.correspondence.LetterRecord;
+import dev.otectus.mcaconversations.social.information.FactMentionTracker;
 import dev.otectus.mcaconversations.social.information.InformationRecord;
 import dev.otectus.mcaconversations.social.invitation.InvitationRecord;
 import dev.otectus.mcaconversations.social.invitation.InvitationState;
+import dev.otectus.mcaconversations.social.invitation.PlayerQuietPreferences;
+import dev.otectus.mcaconversations.social.progression.CulturalClueService;
+import dev.otectus.mcaconversations.social.relationship.SocialIntroductionRecord;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
 
@@ -28,17 +35,30 @@ import java.util.UUID;
 public final class SocialLifeSavedData extends SavedData {
 
     private static final String DATA_NAME = "mcaconversations_social_life";
+    public static final int SCHEMA_VERSION = 200;
     public static final int MAX_INVITATIONS = 1024;
     public static final int MAX_LETTERS = 1024;
     public static final int MAX_INFORMATION = 512;
+    public static final int MAX_CORRECTIONS = 256;
+    public static final int MAX_INTRODUCTIONS_PER_PLAYER = 128;
     public static final int MAX_PLAYERS_JOURNAL = 256;
     public static final int MAX_NOTES_PER_PLAYER = 256;
+    public static final int MAX_EXPOSURE_TRACKED = 4096;
+    public static final int MAX_DISMISSED_RETURNS_PER_PLAYER = 128;
 
     private final Map<UUID, InvitationRecord> invitations = new LinkedHashMap<>();
     private final Map<UUID, LetterRecord> letters = new LinkedHashMap<>();
     private final Map<UUID, InformationRecord> information = new LinkedHashMap<>();
+    private final Map<UUID, CorrectionEvent> corrections = new LinkedHashMap<>();
+    private final Map<UUID, Map<UUID, SocialIntroductionRecord>> introductions = new LinkedHashMap<>();
+    private final FactMentionTracker factMentions = new FactMentionTracker();
     private final Map<UUID, Map<UUID, DisclosedNpcNote>> disclosedJournals = new LinkedHashMap<>();
     private final Map<UUID, Long> lastJournalUpdateDay = new LinkedHashMap<>();
+    private final PlayerQuietPreferences quietPreferences = new PlayerQuietPreferences();
+    private final ClientActionIdempotencyBuffer idempotencyBuffer = new ClientActionIdempotencyBuffer();
+    private final Map<UUID, long[]> loadedExposure = new LinkedHashMap<>();
+    private final CulturalClueService culturalClues = new CulturalClueService();
+    private final Map<UUID, java.util.Set<String>> dismissedReturns = new LinkedHashMap<>();
 
     private SocialLifeSavedData() {
     }
@@ -184,6 +204,54 @@ public final class SocialLifeSavedData extends SavedData {
         return removed;
     }
 
+    public FactMentionTracker factMentions() {
+        return factMentions;
+    }
+
+    public void recordCorrection(CorrectionEvent correction) {
+        if (correction == null || correction.correctionId() == null) {
+            return;
+        }
+        if (!corrections.containsKey(correction.correctionId()) && corrections.size() >= MAX_CORRECTIONS) {
+            Iterator<UUID> it = corrections.keySet().iterator();
+            if (it.hasNext()) {
+                it.next();
+                it.remove();
+            }
+        }
+        corrections.put(correction.correctionId(), correction);
+        setDirty();
+    }
+
+    public Optional<CorrectionEvent> correction(UUID correctionId) {
+        return correctionId == null ? Optional.empty() : Optional.ofNullable(corrections.get(correctionId));
+    }
+
+    public Collection<CorrectionEvent> allCorrections() {
+        return List.copyOf(corrections.values());
+    }
+
+    public List<SocialIntroductionRecord> introductionsForPlayer(UUID playerId) {
+        Map<UUID, SocialIntroductionRecord> map = playerId == null ? null : introductions.get(playerId);
+        return map == null ? List.of() : List.copyOf(map.values());
+    }
+
+    public void putIntroduction(UUID playerId, SocialIntroductionRecord intro) {
+        if (playerId == null || intro == null || intro.introId() == null) {
+            return;
+        }
+        Map<UUID, SocialIntroductionRecord> map = introductions.computeIfAbsent(playerId, k -> new LinkedHashMap<>());
+        if (!map.containsKey(intro.introId()) && map.size() >= MAX_INTRODUCTIONS_PER_PLAYER) {
+            Iterator<UUID> it = map.keySet().iterator();
+            if (it.hasNext()) {
+                it.next();
+                it.remove();
+            }
+        }
+        map.put(intro.introId(), intro);
+        setDirty();
+    }
+
     // --- Disclosed social journal ----------------------------------------------------------------
 
     public Map<UUID, DisclosedNpcNote> journalForPlayer(UUID playerId) {
@@ -225,6 +293,118 @@ public final class SocialLifeSavedData extends SavedData {
         return lastJournalUpdateDay.getOrDefault(playerId, 0L);
     }
 
+    public PlayerQuietPreferences quietPreferences() {
+        return quietPreferences;
+    }
+
+    public void setQuietPreferences(UUID playerId, PlayerQuietPreferences.Entry entry) {
+        quietPreferences.put(playerId, entry);
+        setDirty();
+    }
+
+    public ClientActionIdempotencyBuffer idempotencyBuffer() {
+        return idempotencyBuffer;
+    }
+
+    public CulturalClueService culturalClues() {
+        return culturalClues;
+    }
+
+    public boolean unlockCulturalClue(UUID playerId, String clueId) {
+        boolean unlocked = culturalClues.unlockClue(playerId, clueId);
+        if (unlocked) {
+            setDirty();
+        }
+        return unlocked;
+    }
+
+    public boolean isReturnCardDismissed(UUID playerId, String cardId) {
+        if (playerId == null || cardId == null || cardId.isBlank()) {
+            return false;
+        }
+        var set = dismissedReturns.get(playerId);
+        return set != null && set.contains(cardId.trim());
+    }
+
+    public boolean dismissReturnCard(UUID playerId, String cardId) {
+        if (playerId == null || cardId == null || cardId.isBlank()) {
+            return false;
+        }
+        var set = dismissedReturns.computeIfAbsent(playerId, k -> new java.util.LinkedHashSet<>());
+        if (set.size() >= MAX_DISMISSED_RETURNS_PER_PLAYER && !set.contains(cardId.trim())) {
+            var it = set.iterator();
+            if (it.hasNext()) {
+                it.next();
+                it.remove();
+            }
+        }
+        boolean added = set.add(cardId.trim());
+        if (added) {
+            setDirty();
+        }
+        return added;
+    }
+
+    /** Returns {@code true} if already processed; otherwise records key and marks dirty. */
+    public boolean markActionProcessedOrDuplicate(UUID playerId, String actionKey) {
+        boolean dup = idempotencyBuffer.isDuplicateOrRecord(playerId, actionKey);
+        if (!dup) {
+            setDirty();
+        }
+        return dup;
+    }
+
+    public void recordLoadedExposureTicks(UUID villagerId, long ticks, long businessDay) {
+        if (villagerId == null || ticks <= 0L) {
+            return;
+        }
+        long[] entry = ensureExposure(villagerId, businessDay);
+        entry[0] = Math.min(240_000L, entry[0] + ticks);
+        setDirty();
+    }
+
+    public void recordInvitationSent(UUID villagerId, long businessDay) {
+        if (villagerId == null) {
+            return;
+        }
+        long[] entry = ensureExposure(villagerId, businessDay);
+        if (businessDay - entry[2] > 14L) {
+            entry[1] = 0L;
+            entry[2] = businessDay;
+        }
+        entry[1]++;
+        setDirty();
+    }
+
+    public long recentLoadedHours(UUID villagerId) {
+        long[] entry = villagerId == null ? null : loadedExposure.get(villagerId);
+        return entry == null ? 0L : entry[0] / 1000L;
+    }
+
+    public int invitationsSent14d(UUID villagerId, long currentDay) {
+        long[] entry = villagerId == null ? null : loadedExposure.get(villagerId);
+        if (entry == null || currentDay - entry[2] > 14L) {
+            return 0;
+        }
+        return (int) Math.min(Integer.MAX_VALUE, entry[1]);
+    }
+
+    private long[] ensureExposure(UUID villagerId, long businessDay) {
+        long[] entry = loadedExposure.get(villagerId);
+        if (entry == null) {
+            if (loadedExposure.size() >= MAX_EXPOSURE_TRACKED) {
+                var it = loadedExposure.keySet().iterator();
+                if (it.hasNext()) {
+                    it.next();
+                    it.remove();
+                }
+            }
+            entry = new long[]{0L, 0L, Math.max(0L, businessDay)};
+            loadedExposure.put(villagerId, entry);
+        }
+        return entry;
+    }
+
     /** Handles NPC death/removal safely: cancels open invitations, marks journal notes deceased. */
     public void onVillagerRemoved(UUID villagerId) {
         if (villagerId == null) {
@@ -255,6 +435,7 @@ public final class SocialLifeSavedData extends SavedData {
 
     @Override
     public CompoundTag save(CompoundTag root) {
+        root.putInt("schema_version", SCHEMA_VERSION);
         ListTag invList = new ListTag();
         for (InvitationRecord inv : new TreeMap<>(invitations).values()) {
             invList.add(inv.save());
@@ -286,6 +467,62 @@ public final class SocialLifeSavedData extends SavedData {
             journals.add(pTag);
         }
         root.put("journals", journals);
+
+        root.put("fact_mentions", factMentions.save());
+        ListTag corrList = new ListTag();
+        for (CorrectionEvent corr : new TreeMap<>(corrections).values()) {
+            CompoundTag cTag = new CompoundTag();
+            cTag.putUUID("id", corr.correctionId());
+            cTag.putString("origin_event", corr.targetOriginEventId());
+            if (corr.issuingDomain() != null) {
+                cTag.putString("domain", corr.issuingDomain().toString());
+            }
+            corr.issuingSettlementId().ifPresent(s -> cTag.putInt("settlement", s));
+            cTag.putLong("day", corr.issuedBusinessDay());
+            cTag.putString("reason", corr.amendmentReasonKey());
+            CompoundTag amended = new CompoundTag();
+            for (Map.Entry<String, String> e : new TreeMap<>(corr.amendedFields()).entrySet()) {
+                amended.putString(e.getKey(), e.getValue());
+            }
+            cTag.put("fields", amended);
+            corr.receiptId().ifPresent(r -> cTag.putString("receipt", r));
+            corrList.add(cTag);
+        }
+        root.put("corrections", corrList);
+
+        ListTag introPlayers = new ListTag();
+        for (Map.Entry<UUID, Map<UUID, SocialIntroductionRecord>> entry : new TreeMap<>(introductions).entrySet()) {
+            CompoundTag ipTag = new CompoundTag();
+            ipTag.putUUID("player", entry.getKey());
+            ListTag iList = new ListTag();
+            for (SocialIntroductionRecord rec : new TreeMap<>(entry.getValue()).values()) {
+                iList.add(rec.save());
+            }
+            ipTag.put("items", iList);
+            introPlayers.add(ipTag);
+        }
+        root.put("introductions", introPlayers);
+        root.put("quiet_prefs", quietPreferences.save());
+        root.put("idempotency_buf", idempotencyBuffer.save());
+        CompoundTag expTag = new CompoundTag();
+        for (Map.Entry<UUID, long[]> e : new TreeMap<>(loadedExposure).entrySet()) {
+            CompoundTag v = new CompoundTag();
+            v.putLong("ticks", e.getValue()[0]);
+            v.putLong("invites", e.getValue()[1]);
+            v.putLong("day", e.getValue()[2]);
+            expTag.put(e.getKey().toString(), v);
+        }
+        root.put("loaded_exposure", expTag);
+        root.put("cultural_clues", culturalClues.save());
+        CompoundTag dismissedTag = new CompoundTag();
+        for (Map.Entry<UUID, java.util.Set<String>> e : new TreeMap<>(dismissedReturns).entrySet()) {
+            ListTag list = new ListTag();
+            for (String card : new java.util.TreeSet<>(e.getValue())) {
+                list.add(net.minecraft.nbt.StringTag.valueOf(card));
+            }
+            dismissedTag.put(e.getKey().toString(), list);
+        }
+        root.put("dismissed_returns", dismissedTag);
         return root;
     }
 
@@ -339,6 +576,96 @@ public final class SocialLifeSavedData extends SavedData {
                             map.put(note.villagerId(), note);
                         }
                     }
+                }
+            }
+        }
+        if (root.contains("fact_mentions", Tag.TAG_LIST)) {
+            data.factMentions.load(root.getList("fact_mentions", Tag.TAG_COMPOUND));
+        }
+        if (root.contains("corrections", Tag.TAG_LIST)) {
+            ListTag cList = root.getList("corrections", Tag.TAG_COMPOUND);
+            for (int i = 0; i < cList.size(); i++) {
+                CompoundTag cTag = cList.getCompound(i);
+                if (!cTag.hasUUID("id")) {
+                    continue;
+                }
+                ResourceLocation domain = ResourceLocation.tryParse(cTag.getString("domain"));
+                Map<String, String> fields = new LinkedHashMap<>();
+                if (cTag.contains("fields", Tag.TAG_COMPOUND)) {
+                    CompoundTag fTag = cTag.getCompound("fields");
+                    for (String k : fTag.getAllKeys()) {
+                        fields.put(k, fTag.getString(k));
+                    }
+                }
+                CorrectionEvent corr = new CorrectionEvent(
+                        cTag.getUUID("id"),
+                        cTag.getString("origin_event"),
+                        domain == null ? ResourceLocation.tryBuild("mcaconversations", "core") : domain,
+                        cTag.contains("settlement", Tag.TAG_INT) ? Optional.of(cTag.getInt("settlement")) : Optional.empty(),
+                        cTag.getLong("day"),
+                        cTag.getString("reason"),
+                        fields,
+                        cTag.contains("receipt", Tag.TAG_STRING) ? Optional.of(cTag.getString("receipt")) : Optional.empty());
+                data.corrections.put(corr.correctionId(), corr);
+            }
+        }
+        if (root.contains("introductions", Tag.TAG_LIST)) {
+            ListTag ipList = root.getList("introductions", Tag.TAG_COMPOUND);
+            for (int i = 0; i < ipList.size(); i++) {
+                CompoundTag ipTag = ipList.getCompound(i);
+                if (!ipTag.hasUUID("player") || !ipTag.contains("items", Tag.TAG_LIST)) {
+                    continue;
+                }
+                Map<UUID, SocialIntroductionRecord> map = data.introductions.computeIfAbsent(
+                        ipTag.getUUID("player"), k -> new LinkedHashMap<>());
+                ListTag items = ipTag.getList("items", Tag.TAG_COMPOUND);
+                for (int j = 0; j < items.size(); j++) {
+                    SocialIntroductionRecord rec = SocialIntroductionRecord.load(items.getCompound(j));
+                    if (rec != null) {
+                        map.put(rec.introId(), rec);
+                    }
+                }
+            }
+        }
+        if (root.contains("quiet_prefs", Tag.TAG_COMPOUND)) {
+            data.quietPreferences.loadFrom(root.getCompound("quiet_prefs"));
+        }
+        if (root.contains("idempotency_buf", Tag.TAG_COMPOUND)) {
+            data.idempotencyBuffer.loadFrom(root.getCompound("idempotency_buf"));
+        }
+        if (root.contains("loaded_exposure", Tag.TAG_COMPOUND)) {
+            CompoundTag expTag = root.getCompound("loaded_exposure");
+            for (String key : expTag.getAllKeys()) {
+                try {
+                    UUID id = UUID.fromString(key);
+                    CompoundTag v = expTag.getCompound(key);
+                    data.loadedExposure.put(id, new long[]{
+                            Math.max(0L, v.getLong("ticks")),
+                            Math.max(0L, v.getLong("invites")),
+                            Math.max(0L, v.getLong("day"))});
+                } catch (IllegalArgumentException ignored) {
+                }
+            }
+        }
+        if (root.contains("cultural_clues", Tag.TAG_COMPOUND)) {
+            data.culturalClues.loadFrom(root.getCompound("cultural_clues"));
+        }
+        if (root.contains("dismissed_returns", Tag.TAG_COMPOUND)) {
+            CompoundTag dTag = root.getCompound("dismissed_returns");
+            for (String uuidKey : dTag.getAllKeys()) {
+                try {
+                    UUID playerId = UUID.fromString(uuidKey);
+                    if (dTag.contains(uuidKey, Tag.TAG_LIST)) {
+                        ListTag list = dTag.getList(uuidKey, Tag.TAG_STRING);
+                        var set = data.dismissedReturns.computeIfAbsent(playerId, k -> new java.util.LinkedHashSet<>());
+                        for (int i = 0; i < list.size() && set.size() < MAX_DISMISSED_RETURNS_PER_PLAYER; i++) {
+                            String id = list.getString(i);
+                            if (!id.isBlank()) {
+                                set.add(id);
+                            }
+                        }
+                    }
+                } catch (IllegalArgumentException ignored) {
                 }
             }
         }

@@ -204,8 +204,14 @@ public final class McaCompat {
         // Then give it its utterance identity, after the pin and before it leaves, so the card, the
         // chat log, the speech lookup and the answer offer can all name this one line.
         boolean chat = dev.otectus.mcaconversations.chat.ChatModeSession.activeFor(player);
+        Component pinned = LineVoice.pinned(built.get(), villager, player);
+        boolean solemn = getMoodName(villager)
+                .map(m -> m.contains("sad") || m.contains("depressed") || m.contains("unhappy"))
+                .orElse(false);
+        Component framed = dev.otectus.mcaconversations.compat.mobcompat.MobCompatMannerisms
+                .maybeWrap(pinned, villager, player, "dialogue." + phrase, solemn);
         Optional<Component> line = Optional.of(dev.otectus.mcaconversations.conversation.UtteranceStamp.stamp(
-                player, LineVoice.pinned(built.get(), villager, player),
+                player, framed,
                 dev.otectus.mcaconversations.conversation.UtteranceTag.Kind.NPC_LINE,
                 chat ? dev.otectus.mcaconversations.conversation.ConversationSession.Frontend.CHAT
                         : dev.otectus.mcaconversations.conversation.ConversationSession.Frontend.GUI,
@@ -655,5 +661,10 @@ public final class McaCompat {
 
     public static OptionalDouble villageTaxes(ServerLevel level, int villageId) {
         return McaHandles.villageTaxes(level, villageId);
+    }
+
+    /** Sends a fresh constraint-filtered native MCA dialogue menu (e.g. {@code "main"}) without triggering actions. */
+    public static boolean sendDialogueMenu(Entity villager, ServerPlayer player, String questionId) {
+        return McaHandles.sendDialogueMenu(villager, player, questionId);
     }
 }

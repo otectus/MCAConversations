@@ -51,9 +51,12 @@ public abstract class QuestionMixin {
     /** The question our {@code main.json} merges into, and the answer name it adds. */
     private static final String MAIN_QUESTION = "main";
     private static final String CONVERSATIONS_ANSWER = "conversations";
-    /** The hub page, and the Townstead category on it (1.8.0). */
+    /** The hub page, and the Townstead / MobCompat categories on it. */
     private static final String HUB_QUESTION = "conversations";
     private static final String TOWNSTEAD_CATEGORY = "townstead";
+    private static final String MOBCOMPAT_CATEGORY = "mobcompat";
+    private static final String MOBCOMPAT_QUESTION = "conversations.cat.mobcompat";
+    private static final String OFFER_REDEMPTION_ANSWER = "offer_redemption";
     /** The hub's attention entry (1.8.3). */
     private static final String ATTENTION_ANSWER = "attention";
 
@@ -81,6 +84,25 @@ public abstract class QuestionMixin {
             if (HUB_QUESTION.equals(getName())
                     && !dev.otectus.mcaconversations.compat.Townstead.contentEnabled()) {
                 answers.remove(TOWNSTEAD_CATEGORY);
+            }
+            // "Kindred & Outsiders" (mobcompat) is listed only for active MCA: Mob Compatibility characters.
+            if (HUB_QUESTION.equals(getName()) && answers.contains(MOBCOMPAT_CATEGORY)) {
+                boolean showMobCompat = villager instanceof Entity entity
+                        && dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver
+                                .shouldShowMobCompatCategory(entity);
+                if (!showMobCompat) {
+                    answers.remove(MOBCOMPAT_CATEGORY);
+                }
+            }
+            // "Offer redemption" is listed only while the speaker is calmly surrendered and surrender dialogue is on.
+            if (MOBCOMPAT_QUESTION.equals(getName()) && answers.contains(OFFER_REDEMPTION_ANSWER)) {
+                boolean allowRedemption = villager instanceof Entity entity
+                        && McaConversationsConfig.mobCompatSurrenderDialogueEnabled()
+                        && dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver
+                                .isCalmlySurrendered(entity);
+                if (!allowRedemption) {
+                    answers.remove(OFFER_REDEMPTION_ANSWER);
+                }
             }
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("Hub-button visibility filter failed; leaving answer visible", t);
@@ -145,7 +167,7 @@ public abstract class QuestionMixin {
                 String question = getName();
                 answers.removeIf(answer -> ConversationCatalogLoader.active().byStarter(question, answer)
                         .map(entry -> entry.kingdomGate().isPresent() || entry.civicContact() || entry.realmContact()
-                                || entry.townstead() || entry.familyGated()).orElse(false));
+                                || entry.townstead() || entry.mobcompatGated() || entry.familyGated()).orElse(false));
                 if (!mcaconversations$topicFilterWarned) {
                     mcaconversations$topicFilterWarned = true;
                     McaConversations.LOGGER.warn("Topic gate failed; explicitly provider-gated answers were hidden", t);

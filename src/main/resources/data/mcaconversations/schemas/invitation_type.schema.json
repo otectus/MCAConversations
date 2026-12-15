@@ -10,6 +10,8 @@
     "activity_id": { "type": "string" },
     "default_strict": { "type": "boolean" },
     "default_duration_ticks": { "type": "integer", "minimum": 200 },
-    "min_familiarity": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+    "min_familiarity": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "distant_letter_fallback": { "type": "boolean" },
+    "respects_quiet_hours": { "type": "boolean" }
   }
 }

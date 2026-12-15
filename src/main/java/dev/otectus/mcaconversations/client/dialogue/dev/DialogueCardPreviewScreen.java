@@ -9,11 +9,14 @@ import dev.otectus.mcaconversations.client.dialogue.DialogueChoiceRenderer;
 import dev.otectus.mcaconversations.client.dialogue.DialogueHitTarget;
 import dev.otectus.mcaconversations.client.dialogue.DialoguePresentationBuilder;
 import dev.otectus.mcaconversations.client.dialogue.DialogueStyleProfile;
+import dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicDialogueGui;
+import dev.otectus.mcaconversations.client.dialogue.cinematic.McaClientScreenBridge;
 import dev.otectus.mcaconversations.conversation.ConversationSession;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.common.ForgeConfigSpec;
 import org.lwjgl.glfw.GLFW;
 
@@ -21,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.OptionalInt;
+import java.util.function.Function;
 
 /**
  * Development-only harness for the response card.
@@ -38,8 +42,48 @@ import java.util.OptionalInt;
 public final class DialogueCardPreviewScreen extends Screen {
 
     private final DialogueChoiceRenderer renderer = new DialogueChoiceRenderer();
+    private final CinematicDialogueGui cinematicGui = new CinematicDialogueGui();
     private int fixtureIndex;
     private long revision;
+
+    private final CinematicDialogueGui.PreviewProvider cinematicPreview =
+            new CinematicDialogueGui.PreviewProvider() {
+                @Override
+                public Function<String, Component> answerResolver() {
+                    return id -> {
+                        try {
+                            int idx = Integer.parseInt(id);
+                            List<Component> answers = fixture().answers();
+                            if (idx >= 0 && idx < answers.size()) {
+                                return answers.get(idx);
+                            }
+                        } catch (NumberFormatException ignored) {
+                        }
+                        return Component.literal(id);
+                    };
+                }
+
+                @Override
+                public McaClientScreenBridge.VillagerProfile profileOverride() {
+                    return new McaClientScreenBridge.VillagerProfile(
+                            null,
+                            fixture().speaker(),
+                            Component.literal("Blacksmith"),
+                            Component.literal("Warm"),
+                            0xFF8BE28B,
+                            Component.literal("Curious"),
+                            List.of(Component.literal("Observant"), Component.literal("Kind")),
+                            84,
+                            "",
+                            Component.empty(),
+                            "Arthur",
+                            "Elena",
+                            "",
+                            "",
+                            List.of("+20 Shared story", "+12 Polite greeting"),
+                            "+32");
+                }
+            };
 
     public DialogueCardPreviewScreen() {
         super(Component.literal("MCA: Conversations response-card preview"));
@@ -65,11 +109,13 @@ public final class DialogueCardPreviewScreen extends Screen {
         state.accept(new ClientChoiceState.ClientChoiceOffer(revision, null, "preview", answerIds,
                 ConversationSession.Frontend.GUI, 0L));
         renderer.reset();
+        cinematicGui.reset();
     }
 
     @Override
     public void tick() {
         renderer.tick();
+        cinematicGui.tick();
     }
 
     @Override
@@ -86,14 +132,43 @@ public final class DialogueCardPreviewScreen extends Screen {
             return;
         }
         DialoguePreviewFixture fixture = fixture();
+        LivingEntity previewSpeaker = this.minecraft == null ? null : this.minecraft.player;
+        if (ClientChoiceController.cinematicDialogueEnabled()) {
+            DialoguePresentationBuilder.withAnswerText(
+                    id -> fixture.answers().get(Integer.parseInt(id)),
+                    () -> cinematicGui.render(graphics, mouseX, mouseY, partialTick,
+                            new CinematicDialogueGui.RenderInput(
+                                    null,
+                                    null,
+                                    fixture.speaker(),
+                                    previewSpeaker,
+                                    fixture.question(),
+                                    revision,
+                                    fixture.silent(),
+                                    List.<FormattedCharSequence>of(),
+                                    "preview",
+                                    List.of(),
+                                    false,
+                                    "Arthur",
+                                    "Elena",
+                                    "",
+                                    Component.empty(),
+                                    cinematicPreview,
+                                    () -> {},
+                                    ClientChoiceMessages.state()::lock,
+                                    null,
+                                    () -> {})));
+            drawLegend(graphics, 4);
+            return;
+        }
         DialoguePresentationBuilder.withAnswerText(
                 id -> fixture.answers().get(Integer.parseInt(id)),
                 () -> renderer.render(graphics, mouseX, mouseY, partialTick,
                         fixture.question(), revision, fixture.speaker(), fixture.silent(),
                         List.<FormattedCharSequence>of(),
                         // No villager in a preview, so the local player stands in for one.
-                        this.minecraft == null ? null : this.minecraft.player));
-        drawLegend(graphics);
+                        previewSpeaker));
+        drawLegend(graphics, 4);
     }
 
     /** Spelled out rather than translated: this harness is a development tool, not a shipped screen. */
@@ -101,7 +176,11 @@ public final class DialogueCardPreviewScreen extends Screen {
             "MCA_ORIGINAL uses MCA's native screen and is not rendered by this preview.";
 
     private void drawLegend(GuiGraphics graphics) {
-        int y = 4;
+        drawLegend(graphics, 4);
+    }
+
+    private void drawLegend(GuiGraphics graphics, int startY) {
+        int y = startY;
         for (String line : legend()) {
             graphics.drawString(this.font, line, 4, y, 0xFFB7B1A6, false);
             y += this.font.lineHeight + 1;
@@ -125,6 +204,9 @@ public final class DialogueCardPreviewScreen extends Screen {
                         + "   H hints " + onOff(McaConversationsConfig.CLIENT.showResponseControlHints)
                         + "   P portrait " + onOff(McaConversationsConfig.CLIENT.showSpeakerPortrait)
                         + portraitNote,
+                "E emotions " + onOff(McaConversationsConfig.CLIENT.emotionalDialogueEnabled)
+                        + "   A anim " + onOff(McaConversationsConfig.CLIENT.emotionAnimationsEnabled)
+                        + "   T replay typewriter (" + read(McaConversationsConfig.CLIENT.questionRevealMode) + ")",
                 "R reset fixture   arrows / Home / End / PgUp / PgDn / digits drive the card",
                 "gui scale " + (scale <= 0.0D ? "?" : String.valueOf((int) scale))
                         + "   viewport " + this.width + "x" + this.height);
@@ -169,6 +251,14 @@ public final class DialogueCardPreviewScreen extends Screen {
         }
     }
 
+    private static void writeValue(Runnable action) {
+        try {
+            action.run();
+        } catch (Throwable ignored) {
+            // A preview control must never take the development client down.
+        }
+    }
+
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         ClientChoiceState state = ClientChoiceMessages.state();
@@ -203,6 +293,35 @@ public final class DialogueCardPreviewScreen extends Screen {
                 toggle(McaConversationsConfig.CLIENT.showResponseControlHints);
                 return true;
             }
+            case GLFW.GLFW_KEY_E -> {
+                toggle(McaConversationsConfig.CLIENT.emotionalDialogueEnabled);
+                return true;
+            }
+            case GLFW.GLFW_KEY_A -> {
+                toggle(McaConversationsConfig.CLIENT.emotionAnimationsEnabled);
+                return true;
+            }
+            case GLFW.GLFW_KEY_T -> {
+                if ((modifiers & GLFW.GLFW_MOD_SHIFT) != 0) {
+                    cycle(McaConversationsConfig.CLIENT.questionRevealMode,
+                            List.of(McaConversationsConfig.QuestionReveal.values()));
+                } else if (ClientChoiceController.questionRevealMode() == McaConversationsConfig.QuestionReveal.OFF) {
+                    writeValue(() -> McaConversationsConfig.CLIENT.questionRevealMode.set(
+                            McaConversationsConfig.QuestionReveal.NORMAL));
+                }
+                loadFixture(0);
+                return true;
+            }
+            default -> {
+                if (ClientChoiceController.cinematicDialogueEnabled()) {
+                    if (cinematicGui.keyPressed(keyCode, scanCode, modifiers)) {
+                        return true;
+                    }
+                    return super.keyPressed(keyCode, scanCode, modifiers);
+                }
+            }
+        }
+        switch (keyCode) {
             case GLFW.GLFW_KEY_UP -> {
                 renderer.moveFocus(-1);
                 return true;
@@ -247,7 +366,19 @@ public final class DialogueCardPreviewScreen extends Screen {
     }
 
     @Override
+    public boolean keyReleased(int keyCode, int scanCode, int modifiers) {
+        cinematicGui.confirmRelease(keyCode);
+        return super.keyReleased(keyCode, scanCode, modifiers);
+    }
+
+    @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (ClientChoiceController.cinematicDialogueEnabled()) {
+            if (cinematicGui.mouseClicked(mouseX, mouseY, button)) {
+                return true;
+            }
+            return super.mouseClicked(mouseX, mouseY, button);
+        }
         if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             DialogueHitTarget target = renderer.click(mouseX, mouseY);
             if (target instanceof DialogueHitTarget.Choice choice) {
@@ -262,7 +393,25 @@ public final class DialogueCardPreviewScreen extends Screen {
     }
 
     @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        cinematicGui.mouseReleased(mouseX, mouseY, button);
+        return super.mouseReleased(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (ClientChoiceController.cinematicDialogueEnabled()
+                && cinematicGui.mouseDragged(mouseX, mouseY, button)) {
+            return true;
+        }
+        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+    }
+
+    @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+        if (ClientChoiceController.cinematicDialogueEnabled()) {
+            return cinematicGui.mouseScrolled(mouseX, mouseY, delta);
+        }
         if (!renderer.scroll(mouseX, mouseY, delta)) {
             renderer.changePage(delta < 0.0D ? 1 : -1);
         }
@@ -273,6 +422,7 @@ public final class DialogueCardPreviewScreen extends Screen {
     public void onClose() {
         ClientChoiceMessages.state().clearLocal();
         renderer.reset();
+        cinematicGui.reset();
         super.onClose();
     }
 

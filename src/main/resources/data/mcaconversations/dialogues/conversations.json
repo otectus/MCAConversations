@@ -97,6 +97,18 @@
       ]
     },
     {
+      "name": "mobcompat",
+      "constraints": "!toddler,!baby",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.mobcompat"
+          }
+        }
+      ]
+    },
+    {
       "name": "babble",
       "constraints": "baby",
       "results": [

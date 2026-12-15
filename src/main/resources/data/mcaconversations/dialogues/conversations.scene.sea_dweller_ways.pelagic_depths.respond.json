@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "ask_guardians",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "sea_dweller_ways.pelagic_depths.open.shared"
+            },
+            "conversations_disposition_apply": {
+              "topic": "sea_dweller_ways.pelagic",
+              "deltas": {
+                "respect": 2
+              }
+            },
+            "next": "conversations.scene.sea_dweller_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.sea_dweller_ways.pelagic_depths.shared"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "commend_courage",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "sea_dweller_ways.pelagic_depths.open.accepted"
+            },
+            "conversations_disposition_apply": {
+              "topic": "sea_dweller_ways.pelagic",
+              "deltas": {
+                "respect": 2,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.scene.sea_dweller_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.sea_dweller_ways.pelagic_depths.accepted"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.sea_dweller_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

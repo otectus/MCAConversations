@@ -133,5 +133,10 @@ public abstract class DialoguesMixin {
         } catch (Throwable t) {
             McaConversations.LOGGER.error("Dialogue retention hook failed; no content was published", t);
         }
+        try {
+            dev.otectus.mcaconversations.compat.mobcompat.MobCompatRootDialogue.installInto(questions);
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("MobCompat root greeting injection failed; ignoring", t);
+        }
     }
 }

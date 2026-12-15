@@ -245,6 +245,12 @@ public final class InitiativePlanner {
                 long deliveredAt = villager.getServer() == null ? now
                         : villager.getServer().overworld().getGameTime();
                 commit(villager, player, purpose, today, deliveredAt);
+                if (villager.getServer() != null) {
+                    dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(villager.getServer())
+                            .factMentions()
+                            .recordMention(villager.getUUID(), player.getUUID(),
+                                    "initiative:" + purpose.key(), today, 0);
+                }
             };
             if (!speak(villager, player, opening.get(), onDelivered)) {
                 return false;
@@ -311,10 +317,68 @@ public final class InitiativePlanner {
         if (line.isEmpty()) {
             return false;
         }
-        ChatDelivery.villagerSays(villager, player, line.get(), 0,
+        Component finalLine = preserveWarmGreeting(villager, player, opening.purpose(), line.get());
+        ChatDelivery.villagerSays(villager, player, finalLine, 0,
                 (dev.otectus.mcaconversations.chat.UtteranceAudience) null,
                 dev.otectus.mcaconversations.conversation.DeliveryIntent.initiative(onDelivered));
         return true;
+    }
+
+    /**
+     * Warm Greeting Preservation (Runecraft Ch. 06 / CONV-201): whenever speaking with a warm
+     * contact without active argument tension, prepend the relationship salutation clause ahead of
+     * operational initiative hooks so warm greetings survive busy queues.
+     */
+    private static Component preserveWarmGreeting(
+            Entity villager,
+            ServerPlayer player,
+            ScenePurpose purpose,
+            Component leadLine) {
+        if (villager == null || player == null || villager.getServer() == null || purpose == ScenePurpose.REPAIR) {
+            return leadLine;
+        }
+        try {
+            var rel = dev.otectus.mcaconversations.social.relationship.RelationshipService
+                    .inspect(villager.getServer(), villager, player);
+            var candidate = new dev.otectus.mcaconversations.social.flow.DialoguePriorityArbitrator.DialogueCandidate(
+                    "initiative:" + purpose.key(),
+                    mapPurposeToTier(purpose),
+                    "conversations.initiative." + purpose.key(),
+                    Optional.empty(),
+                    0,
+                    10,
+                    true,
+                    true);
+            var headerOpt = dev.otectus.mcaconversations.social.flow.DialoguePriorityArbitrator
+                    .buildWarmGreetingHeader(rel, rel.resentment() >= 0.35F, candidate);
+            if (headerOpt.isPresent()) {
+                Optional<Component> greeting = McaCompat
+                        .getDialogueLine(villager, player, headerOpt.get().salutationKey())
+                        .map(built -> (Component) built);
+                if (greeting.isPresent()) {
+                    return net.minecraft.network.chat.Component.empty()
+                            .append(greeting.get())
+                            .append(" ")
+                            .append(leadLine);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return leadLine;
+    }
+
+    public static dev.otectus.mcaconversations.api.v1.model.DialoguePriorityTier mapPurposeToTier(ScenePurpose purpose) {
+        if (purpose == null) {
+            return dev.otectus.mcaconversations.api.v1.model.DialoguePriorityTier.ORDINARY_CONVERSATION;
+        }
+        return switch (purpose) {
+            case REPAIR -> dev.otectus.mcaconversations.api.v1.model.DialoguePriorityTier.URGENT_INTERACTION;
+            case DUE_COMMITMENT -> dev.otectus.mcaconversations.api.v1.model.DialoguePriorityTier.APPLICABLE_PROMISE;
+            case RESUME -> dev.otectus.mcaconversations.api.v1.model.DialoguePriorityTier.RECENT_SHARED_EVENT;
+            case STATE_CHANGE -> dev.otectus.mcaconversations.api.v1.model.DialoguePriorityTier.RESIDENT_AMBITION;
+            case STANDING_REMARK, COURT_REMARK -> dev.otectus.mcaconversations.api.v1.model.DialoguePriorityTier.KNOWN_PUBLIC_DEVELOPMENT;
+            default -> dev.otectus.mcaconversations.api.v1.model.DialoguePriorityTier.ORDINARY_CONVERSATION;
+        };
     }
 
     /**

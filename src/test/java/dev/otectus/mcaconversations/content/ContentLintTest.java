@@ -73,7 +73,8 @@ class ContentLintTest {
                     "conversations_profile", "conversations_context", "conversations_episode",
                     "conversations_thread", "conversations_commitment", "conversations_claim",
                     "conversations_opinion", "conversations_role", "conversations_culture",
-                    "conversations_recent", "conversations_scene", "conversations_exchange").stream(),
+                    "conversations_recent", "conversations_scene", "conversations_exchange",
+                    "conversations_mobcompat").stream(),
             TownsteadConditions.TYPES.stream())
             .collect(java.util.stream.Collectors.toUnmodifiableSet());
 
@@ -90,7 +91,9 @@ class ContentLintTest {
             // Living histories. Every one instantiates an authored template rather than a
             // shape, so a result can never invent an episode kind or an unregistered promise.
             "conversations_episode", "conversations_thread", "conversations_commitment",
-            "conversations_claim", "conversations_opinion", "conversations_role");
+            "conversations_claim", "conversations_opinion", "conversations_role",
+            // MCA: Mob Compatibility 0.4.0 surrender & redemption action.
+            "conversations_mobcompat_redeem");
 
     /** The four quest-aware condition keys, whose values are objects ({scope,min}), not MCA enum strings. */
     private static final Set<String> QUEST_CONDITION_KEYS = Set.of(
@@ -782,6 +785,16 @@ class ContentLintTest {
             // dialogue.chatmode.* are the chat-mode deflection lines, referenced from chat/ Java
             // (ChatModeDispatcher), never from a dialogue say/prompt — count them as referenced.
             if (base.startsWith("dialogue.chatmode.")) {
+                continue;
+            }
+            // dialogue.conversations.mobcompat.{root,surrender,betrayed,redeemed,witness,redeem}.* are
+            // referenced dynamically from MobCompat Java hooks / root greetings, not static dialogue JSON.
+            if (base.startsWith("dialogue.conversations.mobcompat.root.")
+                    || base.startsWith("dialogue.conversations.mobcompat.surrender.")
+                    || base.startsWith("dialogue.conversations.mobcompat.betrayed.")
+                    || base.startsWith("dialogue.conversations.mobcompat.redeemed.")
+                    || base.startsWith("dialogue.conversations.mobcompat.witness.")
+                    || base.startsWith("dialogue.conversations.mobcompat.redeem.")) {
                 continue;
             }
             // dialogue.mcareputation.gossip.* are the external gossip voices (§30.4): the phrase key

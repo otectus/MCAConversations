@@ -48,6 +48,9 @@ public final class VariantPools {
     /** Variant text lengths per base key, index 0 holding {@code /1}. Null until loaded. */
     private static volatile Map<String, int[]> basePools;
 
+    /** Exact non-pooled base keys (both {@code mca_dialogue} and {@code mcaconversations}) present in {@code en_us}. */
+    private static volatile java.util.Set<String> singleKeys;
+
     /** Variant counts for {@code <personality>.<base>} overlay keys. */
     private static volatile Map<String, Integer> overlayPools;
 
@@ -63,6 +66,15 @@ public final class VariantPools {
         load();
         int[] lengths = basePools.get(baseKey);
         return lengths == null ? 0 : lengths.length;
+    }
+
+    /** True when either a pooled base key ({@code baseKey/1..N}) or a single literal key exists in {@code en_us}. */
+    public static boolean hasKey(String key) {
+        if (key == null || key.isEmpty()) {
+            return false;
+        }
+        load();
+        return basePools.containsKey(key) || (singleKeys != null && singleKeys.contains(key));
     }
 
     /** How many variants the {@code personality} overlay ships for {@code baseKey}; 0 when it has none. */
@@ -109,21 +121,27 @@ public final class VariantPools {
         return lengths[n - 1];
     }
 
-    public record Snapshot(Map<String, int[]> basePools, Map<String, Integer> overlayPools) {
+    public record Snapshot(Map<String, int[]> basePools, Map<String, Integer> overlayPools,
+                           java.util.Set<String> singleKeys) {
+        public Snapshot(Map<String, int[]> basePools, Map<String, Integer> overlayPools) {
+            this(basePools, overlayPools, java.util.Set.of());
+        }
     }
 
     /** Test seam: drop the cached index so a test can observe a cold load. */
     public static void resetForTesting() {
         basePools = null;
+        singleKeys = null;
         overlayPools = null;
     }
 
     /** Stages variant pools from classpath defaults merged with {@link ResourceManager} packs without publishing. */
     public static Snapshot stage(ResourceManager manager) {
         try {
-            Map<String, int[]> base = readBasePools(manager, "/assets/mca_dialogue/lang/en_us.json");
+            java.util.Set<String> singles = new java.util.HashSet<>();
+            Map<String, int[]> base = readBasePools(manager, "/assets/mca_dialogue/lang/en_us.json", singles);
             Map<String, Integer> overlays = readOverlayPools(manager);
-            return new Snapshot(base, overlays);
+            return new Snapshot(base, overlays, Collections.unmodifiableSet(singles));
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("variant-pool stage failed; ignoring", t);
             return null;
@@ -137,6 +155,7 @@ public final class VariantPools {
         }
         synchronized (VariantPools.class) {
             overlayPools = snapshot.overlayPools();
+            singleKeys = snapshot.singleKeys();
             basePools = snapshot.basePools();
         }
     }
@@ -157,31 +176,40 @@ public final class VariantPools {
                 return;
             }
             Map<String, int[]> base = Map.of();
+            java.util.Set<String> singles = java.util.Set.of();
             Map<String, Integer> overlays = Map.of();
             try {
-                base = readBasePools(null, "/assets/mca_dialogue/lang/en_us.json");
+                java.util.Set<String> collectedSingles = new java.util.HashSet<>();
+                base = readBasePools(null, "/assets/mca_dialogue/lang/en_us.json", collectedSingles);
+                singles = Collections.unmodifiableSet(collectedSingles);
                 overlays = readOverlayPools(null);
             } catch (Throwable t) {
                 McaConversations.LOGGER.debug(
                         "variant-pool index failed to load; chat lines keep MCA's per-client pick", t);
             }
             overlayPools = overlays;
+            singleKeys = singles;
             basePools = base; // published last: it is the field load() gates on
         }
     }
 
     /** Groups {@code <base>/N} keys and keeps only runs that are exactly {@code 1..N}. */
-    private static Map<String, int[]> readBasePools(ResourceManager manager, String classpathResource) {
+    private static Map<String, int[]> readBasePools(ResourceManager manager, String classpathResource,
+                                                    java.util.Set<String> singlesOut) {
         Map<String, TreeMap<Integer, Integer>> runs = new HashMap<>();
         EntryVisitor collector = (key, value) -> {
             int slash = variantSplit(key);
             if (slash < 0) {
+                if (singlesOut != null) {
+                    singlesOut.add(key);
+                }
                 return;
             }
             runs.computeIfAbsent(key.substring(0, slash), k -> new TreeMap<>())
                     .put(Integer.parseInt(key.substring(slash + 1)), value.length());
         };
         forEachEntry(classpathResource, collector);
+        forEachEntry("/assets/mcaconversations/lang/en_us.json", collector);
         if (manager != null) {
             readFromManager(manager, "mca_dialogue", "lang/en_us.json", collector);
             readFromManager(manager, "mcaconversations", "lang/en_us.json", collector);

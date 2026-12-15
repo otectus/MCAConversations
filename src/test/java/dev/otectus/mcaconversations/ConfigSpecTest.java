@@ -86,7 +86,12 @@ class ConfigSpecTest {
             Map.entry("social20.correspondenceDailyCap", 2),
             Map.entry("social20.enableGroupConversations", true),
             Map.entry("social20.enableOffscreenSocialDevelopment", true),
-            Map.entry("social20.socialEventBudgetPerTick", 32));
+            Map.entry("social20.socialEventBudgetPerTick", 32),
+            Map.entry("social20.pauseSocialClocksWhenServerEmpty", true),
+            Map.entry("social20.allowBackgroundCivicAdvancement", false),
+            Map.entry("social20.personalGraceDays", 3),
+            Map.entry("social20.backpressureDeferThresholdMicros", 2500),
+            Map.entry("social20.backpressureShedThresholdMicros", 5000));
 
     @Test
     void allThreeSpecsBuild() {
@@ -190,6 +195,11 @@ class ConfigSpecTest {
         assertTrue(McaConversationsConfig.enableGroupConversations());
         assertTrue(McaConversationsConfig.enableOffscreenSocialDevelopment());
         assertEquals(32, McaConversationsConfig.socialEventBudgetPerTick());
+        assertTrue(McaConversationsConfig.pauseSocialClocksWhenServerEmpty());
+        assertFalse(McaConversationsConfig.allowBackgroundCivicAdvancement());
+        assertEquals(3, McaConversationsConfig.personalGraceDays());
+        assertEquals(2500, McaConversationsConfig.backpressureDeferThresholdMicros());
+        assertEquals(5000, McaConversationsConfig.backpressureShedThresholdMicros());
     }
 
     @Test
@@ -306,7 +316,11 @@ class ConfigSpecTest {
         existing.set("display.dialogueMenuStyle", "RESPONSIVE");
         existing.set("display.motionMode", "FULL");
         existing.set("display.questionRevealMode", "FAST");
+        existing.set("display.overrideTownsteadDialogueGui", false);
         McaConversationsConfig.CLIENT_SPEC.correct(existing);
+
+        assertEquals(Boolean.FALSE, existing.<Boolean>get("display.overrideTownsteadDialogueGui"),
+                "an explicit opt-out from overriding Townstead's GUI must survive");
 
         assertEquals(Boolean.FALSE, existing.<Boolean>get("display.numberedResponses"),
                 "the deprecated MCA_ORIGINAL override must survive a default change");
@@ -338,6 +352,8 @@ class ConfigSpecTest {
                 fresh.getEnum("display.questionRevealMode",
                         McaConversationsConfig.QuestionReveal.class));
         assertEquals(Boolean.TRUE, fresh.<Boolean>get("display.numberedResponses"));
+        assertEquals(Boolean.TRUE, fresh.<Boolean>get("display.overrideTownsteadDialogueGui"));
+        assertTrue(McaConversationsConfig.overrideTownsteadDialogueGui());
     }
 
     @Test

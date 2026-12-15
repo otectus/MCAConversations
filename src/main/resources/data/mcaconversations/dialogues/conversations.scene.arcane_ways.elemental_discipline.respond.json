@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "ask_element",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "arcane_ways.elemental_discipline.open.answered"
+            },
+            "conversations_disposition_apply": {
+              "topic": "arcane_ways.elements",
+              "deltas": {
+                "respect": 2
+              }
+            },
+            "next": "conversations.scene.arcane_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.arcane_ways.elemental_discipline.answered"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "respect_focus",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "arcane_ways.elemental_discipline.open.pleased"
+            },
+            "conversations_disposition_apply": {
+              "topic": "arcane_ways.elements",
+              "deltas": {
+                "respect": 2,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.scene.arcane_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.arcane_ways.elemental_discipline.pleased"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.arcane_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

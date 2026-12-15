@@ -1,0 +1,108 @@
+{
+  "answers": [
+    {
+      "name": "ask_shift",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "service_ways.open.explained"
+            },
+            "conversations_disposition_apply": {
+              "topic": "service_ways.duty",
+              "deltas": {
+                "warmth": 1,
+                "familiarity": 2
+              }
+            },
+            "next": "conversations.topic.service_ways.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.service_ways.open.explained"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "thank_service",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "service_ways.open.grateful"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.service_ways.thanked",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "service_ways.duty",
+              "deltas": {
+                "warmth": 2,
+                "respect": 2
+              }
+            },
+            "next": "conversations.topic.service_ways.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.service_ways.open.grateful"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "dismiss_labor",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "service_ways.open.offended"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.service_ways.dismissed",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "service_ways.duty",
+              "deltas": {
+                "warmth": -2,
+                "tension": 2
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.service_ways.open.offended"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.service_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -45,7 +45,7 @@ public final class GossipDetectors {
 
     /** Called from {@code LivingDeathEvent} for a confirmed MCA villager. */
     public static void onVillagerDeath(Entity villager) {
-        if (villager == null || MobCompatPersons.isHostilePerson(villager)
+        if (villager == null || MobCompatPersons.isNonSocialPerson(villager)
                 || !McaConversationsConfig.COMMON.enableGossip.get()
                 || !McaConversationsConfig.COMMON.detectDeath.get()) {
             return;
@@ -85,7 +85,7 @@ public final class GossipDetectors {
      */
     public static void onVillagerAlive(MinecraftServer server, Entity villager) {
         if (server == null || villager == null || !villager.isAlive()
-                || !McaCompat.isMcaVillager(villager) || MobCompatPersons.isHostilePerson(villager)) {
+                || !McaCompat.isMcaVillager(villager) || MobCompatPersons.isNonSocialPerson(villager)) {
             return;
         }
         UUID id = villager.getUUID();
@@ -179,7 +179,7 @@ public final class GossipDetectors {
                 dev.otectus.mcaconversations.debug.PerfCounters.Count.RESIDENTS_EXAMINED, residents.size());
         List<GossipDiff.Observation> observations = new ArrayList<>(residents.size());
         for (Entity resident : residents) {
-            if (!McaCompat.isMcaVillager(resident) || MobCompatPersons.isHostilePerson(resident)) {
+            if (!McaCompat.isMcaVillager(resident) || MobCompatPersons.isNonSocialPerson(resident)) {
                 continue;
             }
             UUID residentId = resident.getUUID();
@@ -262,7 +262,7 @@ public final class GossipDetectors {
             if (!prior.contains(u) && !births.contains(u) && data.snapshots().get(u) == null) {
                 Entity newcomer = level.getEntity(u);
                 if (newcomer != null && McaCompat.isMcaVillager(newcomer)
-                        && !MobCompatPersons.isHostilePerson(newcomer) && McaCompat.isBaby(newcomer)) {
+                        && !MobCompatPersons.isNonSocialPerson(newcomer) && McaCompat.isBaby(newcomer)) {
                     births.add(u);
                 }
             }

@@ -39,5 +39,6 @@ public final class ConversationsClient {
     public static void onRegisterKeyMappings(
             net.minecraftforge.client.event.RegisterKeyMappingsEvent event) {
         dev.otectus.mcaconversations.client.journal.SocialJournalKeybind.registerMappings(event);
+        dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicDialogueKeybinds.registerMappings(event);
     }
 }

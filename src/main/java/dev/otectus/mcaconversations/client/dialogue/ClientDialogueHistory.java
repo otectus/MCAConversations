@@ -58,7 +58,21 @@ public final class ClientDialogueHistory {
     }
 
     public static void spoken(String identity, Component speaker, Component text) {
-        get().record(DeliveredLine.spoken(identity, speaker, text));
+        Component sanitized = text;
+        if (text != null) {
+            try {
+                sanitized = dev.otectus.mcaconversations.client.dialogue.emotion.EmotionSourceResolver
+                        .sanitizeForStorage(
+                                text,
+                                dev.otectus.mcaconversations.client.dialogue.emotion.EmotionProfile.SurfaceTone.DARK,
+                                dev.otectus.mcaconversations.client.dialogue.emotion.EmotionClientSettings
+                                        .formattingEnabled());
+            } catch (Throwable ignored) {
+                sanitized = dev.otectus.mcaconversations.client.dialogue.emotion.EmotionMarkupParser
+                        .stripToPlainComponent(text);
+            }
+        }
+        get().record(DeliveredLine.spoken(identity, speaker, sanitized));
     }
 
     public static void submitted(long revision, int index, Component answer) {

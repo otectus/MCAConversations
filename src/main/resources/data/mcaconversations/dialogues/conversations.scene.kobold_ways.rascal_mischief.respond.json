@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "hear_riddle",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "kobold_ways.rascal_mischief.open.riddled"
+            },
+            "conversations_disposition_apply": {
+              "topic": "kobold_ways.rascal",
+              "deltas": {
+                "warmth": 2,
+                "familiarity": 1
+              }
+            },
+            "next": "conversations.scene.kobold_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.kobold_ways.rascal_mischief.riddled"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "warn_playful",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "kobold_ways.rascal_mischief.open.grinned"
+            },
+            "conversations_disposition_apply": {
+              "topic": "kobold_ways.rascal",
+              "deltas": {
+                "warmth": 2
+              }
+            },
+            "next": "conversations.scene.kobold_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.kobold_ways.rascal_mischief.grinned"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.kobold_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

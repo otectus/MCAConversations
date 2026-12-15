@@ -1,0 +1,404 @@
+{
+  "topics": {
+    "social20_mobcompat_illager_parley": {
+      "domain": "community",
+      "schema_version": 2,
+      "weight": 12,
+      "cooldown_days": 3,
+      "entry_node": "start",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": false,
+      "conditions": {
+        "max_resentment": 0.6,
+        "cultures": ["mobcompat_illager"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.mobcompat.illager.start",
+          "responses": [
+            {
+              "id": "ask_terms",
+              "label": "mcaconversations.social20.mobcompat.illager.r.terms",
+              "attitude": "formal",
+              "next": "parley",
+              "deltas": { "respect": 0.04 }
+            }
+          ]
+        },
+        "parley": {
+          "phrase": "mcaconversations.social20.mobcompat.illager.parley",
+          "responses": [
+            {
+              "id": "respect_steel",
+              "label": "mcaconversations.social20.mobcompat.illager.r.agree",
+              "attitude": "respectful",
+              "end": true,
+              "deltas": { "trust": 0.03, "respect": 0.04 },
+              "emotion": "pride"
+            }
+          ]
+        }
+      }
+    },
+    "social20_mobcompat_witch_cauldron": {
+      "domain": "everyday",
+      "schema_version": 2,
+      "weight": 12,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": false,
+      "conditions": {
+        "max_resentment": 0.65,
+        "cultures": ["mobcompat_witch"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.mobcompat.witch.start",
+          "responses": [
+            {
+              "id": "ask_remedy",
+              "label": "mcaconversations.social20.mobcompat.witch.r.ask",
+              "attitude": "curious",
+              "next": "brew",
+              "deltas": { "familiarity": 0.04 }
+            }
+          ]
+        },
+        "brew": {
+          "phrase": "mcaconversations.social20.mobcompat.witch.brew",
+          "responses": [
+            {
+              "id": "compliment",
+              "label": "mcaconversations.social20.mobcompat.witch.r.praise",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "trust": 0.04, "warmth": 0.04 },
+              "emotion": "contentment"
+            }
+          ]
+        }
+      }
+    },
+    "social20_mobcompat_ribbit_chorus": {
+      "domain": "community",
+      "schema_version": 2,
+      "weight": 13,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": true,
+      "conditions": {
+        "max_resentment": 0.6,
+        "cultures": ["mobcompat_ribbit"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.mobcompat.ribbit.start",
+          "responses": [
+            {
+              "id": "join_song",
+              "label": "mcaconversations.social20.mobcompat.ribbit.r.join",
+              "attitude": "friendly",
+              "next": "jam",
+              "deltas": { "warmth": 0.05, "familiarity": 0.04 }
+            }
+          ]
+        },
+        "jam": {
+          "phrase": "mcaconversations.social20.mobcompat.ribbit.jam",
+          "responses": [
+            {
+              "id": "cheer",
+              "label": "mcaconversations.social20.mobcompat.ribbit.r.cheer",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "trust": 0.04, "happiness": 0.05 },
+              "emotion": "happiness"
+            }
+          ]
+        }
+      }
+    },
+    "social20_mobcompat_dwarf_goblin_rivalry": {
+      "domain": "community",
+      "schema_version": 2,
+      "weight": 14,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": true,
+      "conditions": {
+        "max_resentment": 0.65,
+        "cultures": ["mobcompat_dwarf"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.mobcompat.dwarf.start",
+          "responses": [
+            {
+              "id": "hear_grudge",
+              "label": "mcaconversations.social20.mobcompat.dwarf.r.listen",
+              "attitude": "curious",
+              "next": "craft_pride",
+              "deltas": { "respect": 0.04 }
+            }
+          ]
+        },
+        "craft_pride": {
+          "phrase": "mcaconversations.social20.mobcompat.dwarf.craft",
+          "responses": [
+            {
+              "id": "salute",
+              "label": "mcaconversations.social20.mobcompat.dwarf.r.salute",
+              "attitude": "respectful",
+              "end": true,
+              "deltas": { "trust": 0.04, "respect": 0.05 },
+              "emotion": "pride"
+            }
+          ]
+        }
+      }
+    },
+    "social20_mobcompat_goblin_scheming": {
+      "domain": "commerce",
+      "schema_version": 2,
+      "weight": 14,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": true,
+      "conditions": {
+        "max_resentment": 0.65,
+        "cultures": ["mobcompat_goblin"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.mobcompat.goblin.start",
+          "responses": [
+            {
+              "id": "play_along",
+              "label": "mcaconversations.social20.mobcompat.goblin.r.tease",
+              "attitude": "playful",
+              "next": "deal",
+              "deltas": { "familiarity": 0.04 }
+            }
+          ]
+        },
+        "deal": {
+          "phrase": "mcaconversations.social20.mobcompat.goblin.deal",
+          "responses": [
+            {
+              "id": "handshake",
+              "label": "mcaconversations.social20.mobcompat.goblin.r.shake",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "trust": 0.04, "warmth": 0.04 },
+              "emotion": "excitement"
+            }
+          ]
+        }
+      }
+    },
+    "social20_mobcompat_kobold_appraisal": {
+      "domain": "everyday",
+      "schema_version": 2,
+      "weight": 13,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": true,
+      "conditions": {
+        "max_resentment": 0.6,
+        "cultures": ["mobcompat_kobold"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.mobcompat.kobold.start",
+          "responses": [
+            {
+              "id": "show_trinket",
+              "label": "mcaconversations.social20.mobcompat.kobold.r.ask",
+              "attitude": "curious",
+              "next": "verdict",
+              "deltas": { "familiarity": 0.04 }
+            }
+          ]
+        },
+        "verdict": {
+          "phrase": "mcaconversations.social20.mobcompat.kobold.verdict",
+          "responses": [
+            {
+              "id": "accept",
+              "label": "mcaconversations.social20.mobcompat.kobold.r.agree",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "trust": 0.05, "respect": 0.04 },
+              "emotion": "excitement"
+            }
+          ]
+        }
+      }
+    },
+    "social20_mobcompat_seadweller_tide": {
+      "domain": "personal",
+      "schema_version": 2,
+      "weight": 13,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": true,
+      "conditions": {
+        "max_resentment": 0.6,
+        "cultures": ["mobcompat_sea_dweller"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.mobcompat.seadweller.start",
+          "responses": [
+            {
+              "id": "ask_sea",
+              "label": "mcaconversations.social20.mobcompat.seadweller.r.ask",
+              "attitude": "curious",
+              "next": "kinship",
+              "deltas": { "respect": 0.04 }
+            }
+          ]
+        },
+        "kinship": {
+          "phrase": "mcaconversations.social20.mobcompat.seadweller.kinship",
+          "responses": [
+            {
+              "id": "bless_tides",
+              "label": "mcaconversations.social20.mobcompat.seadweller.r.bless",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "trust": 0.04, "warmth": 0.04 },
+              "emotion": "contentment"
+            }
+          ]
+        }
+      }
+    },
+    "social20_mobcompat_wanderer_atlas": {
+      "domain": "commerce",
+      "schema_version": 2,
+      "weight": 13,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": true,
+      "conditions": {
+        "max_resentment": 0.6,
+        "cultures": ["mobcompat_wandering_trader"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.mobcompat.wanderer.start",
+          "responses": [
+            {
+              "id": "swap_routes",
+              "label": "mcaconversations.social20.mobcompat.wanderer.r.ask",
+              "attitude": "curious",
+              "next": "tale",
+              "deltas": { "familiarity": 0.04 }
+            }
+          ]
+        },
+        "tale": {
+          "phrase": "mcaconversations.social20.mobcompat.wanderer.tale",
+          "responses": [
+            {
+              "id": "wish_well",
+              "label": "mcaconversations.social20.mobcompat.wanderer.r.wish",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "trust": 0.04, "warmth": 0.04 },
+              "emotion": "relief"
+            }
+          ]
+        }
+      }
+    },
+    "social20_mobcompat_wizard_theory": {
+      "domain": "work",
+      "schema_version": 2,
+      "weight": 13,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": true,
+      "conditions": {
+        "max_resentment": 0.6,
+        "cultures": ["mobcompat_arcane_wizard"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.mobcompat.wizard.start",
+          "responses": [
+            {
+              "id": "inquire",
+              "label": "mcaconversations.social20.mobcompat.wizard.r.ask",
+              "attitude": "curious",
+              "next": "answer",
+              "deltas": { "respect": 0.05 }
+            }
+          ]
+        },
+        "answer": {
+          "phrase": "mcaconversations.social20.mobcompat.wizard.answer",
+          "responses": [
+            {
+              "id": "commend",
+              "label": "mcaconversations.social20.mobcompat.wizard.r.commend",
+              "attitude": "respectful",
+              "end": true,
+              "deltas": { "trust": 0.04, "respect": 0.05 },
+              "emotion": "pride"
+            }
+          ]
+        }
+      }
+    },
+    "social20_mobcompat_service_rest": {
+      "domain": "work",
+      "schema_version": 2,
+      "weight": 12,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": true,
+      "conditions": {
+        "max_resentment": 0.6,
+        "cultures": ["mobcompat_village_guard", "mobcompat_recruit", "mobcompat_worker"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.mobcompat.service.start",
+          "responses": [
+            {
+              "id": "check_shift",
+              "label": "mcaconversations.social20.mobcompat.service.r.check",
+              "attitude": "friendly",
+              "next": "settled",
+              "deltas": { "warmth": 0.04 }
+            }
+          ]
+        },
+        "settled": {
+          "phrase": "mcaconversations.social20.mobcompat.service.settled",
+          "responses": [
+            {
+              "id": "appreciate",
+              "label": "mcaconversations.social20.mobcompat.service.r.thank",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "trust": 0.04, "respect": 0.04 },
+              "emotion": "relief"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

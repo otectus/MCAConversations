@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "ask_brew",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "goblin_ways.goblin_tavern_chaos.open.explained"
+            },
+            "conversations_disposition_apply": {
+              "topic": "goblin_ways.tavern",
+              "deltas": {
+                "warmth": 1,
+                "familiarity": 2
+              }
+            },
+            "next": "conversations.scene.goblin_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.goblin_ways.goblin_tavern_chaos.explained"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "laugh_along",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "goblin_ways.goblin_tavern_chaos.open.cheered"
+            },
+            "conversations_disposition_apply": {
+              "topic": "goblin_ways.tavern",
+              "deltas": {
+                "warmth": 2
+              }
+            },
+            "next": "conversations.scene.goblin_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.goblin_ways.goblin_tavern_chaos.cheered"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.goblin_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -47,9 +47,17 @@ All optional integrations load lazily and fail gracefully — removing any of th
 - **What Townstead adds**:
   - The **Life here** (`conversations.cat.townstead`) category with 8 topics: `wellbeing` (including thermal cold/heat check-ins), `daily_rhythm` (shifts and hangouts), `mastery` (training, tiers, work orders), `age_and_life`, `roots`, `home_and_place`, `community`, and `calendar`.
   - Working/collapsed schedule respect in Chat Mode, 1-tick post-gift need relief checks, custom personality profile lookup, `townstead_fit` dialogue check modifiers (clamped to `maxCheckFit`), and Townstead gossip events.
-  - Numbered choice support (`numericResponseShortcuts`) and emotion tags inside Townstead's RPG dialogue screen.
+  - Numbered choice support (`numericResponseShortcuts`) and filtered Townstead-native emotion tags inside Townstead's RPG dialogue screen (`TownsteadEmotionTagOverridesMixin`).
+  - **2.0.1 Emotion Coexistence (optional mod)**: When Townstead's `RpgDialogueScreen` owns focus, Conversations defers incoming villager dialogue components unmodified (`ChatListenerSpeechMixin` formats only after Townstead's `HEAD` interceptor, `VillagerMessage*` skips stripping while `RpgDialogueScreen` is open) to avoid double parsing, double animation, or duplicate typewriter effects. When Townstead is absent — or on MCA native screens, Conversations cards, chat, history, narration, and world bubbles — Conversations renders all 14 emotions cleanly on its own without exposing raw markup.
   - Chronicle story belief coloring and one-time Chronicle milestone publications (`mcaconversations:promise_kept`, `mcaconversations:reconciled`).
   - **Persona protection**: Authored Townstead Personas retain their own screens and stories untouched; Conversations withholds generic topics/chat and masks undisclosed family names.
+  - **Default RPG Dialogue GUI override (`2.0.1+`)**: `[display] overrideTownsteadDialogueGui` defaults to `true`, disabling Townstead's `RpgDialogueScreen` override (`TownsteadConfigDialogueOverrideMixin` on `0.8.0+`, `TownsteadDialogueGuiOverride` on `0.7.6`) without modifying `townstead-client.toml` so MCA: Conversations' dialogue presentation runs out of the box (Townstead `CostumeTalk` still runs as authored). Set `overrideTownsteadDialogueGui = false` in `mcaconversations-client.toml` to restore Townstead's RPG dialogue screen.
+
+### Shoulder Surfing Reloaded (`shouldersurfing`, optional)
+
+- **Zero static links**: Resolves Shoulder Surfing v5 (`IShoulderSurfing`, `api.client.Perspective`) and v4 (`ShoulderSurfing`, `api.model.Perspective`) reflectively via `ShoulderSurfingBridge` (`mods` without it and dedicated servers load normally).
+- **Automatic temporary first person**: When Shoulder Surfing is actively in `SHOULDER_SURFING` view and an affected dialogue camera activates (`CINEMATIC` `ConversationCameraController` or Townstead `RpgDialogueScreen`), `DialoguePerspectiveCoordinator` and `DialogueShoulderSurfingHandler` switch cleanly to `FIRST_PERSON` via `changePerspective` before the first framed frame and hold a single continuous perspective across replies, submenus, child screens, and NPC handoffs.
+- **Exact restoration & yielding**: Waits until zoom-out blending completes before restoring `SHOULDER_SURFING` with your original shoulder side, offset, distance, and controls intact (without persisting config); respects near-wall automatic first person, yields immediately if you manually change perspective or disconnect/change worlds, leaves text-only chat and vanilla perspectives alone, and safely suppresses conflicting `CINEMATIC` framing if a future version lacks `changePerspective`.
 
 ### MCA: Quests (`[0.8,)`, verified on `2.0.0`)
 
@@ -76,9 +84,12 @@ All optional integrations load lazily and fail gracefully — removing any of th
 - Adds `conversations_crime_wanted`, `conversations_crime_band` (`lawful` / `neutral` / `outlaw`), `conversations_crime_jailed`, `conversations_crime_heat`, and `crime.*` context fields.
 - Guards/archers voice legal challenges in personality; crime witnesses record `mcaconversations.crime.saw.<id>`.
 
-### MCA: Mob Compatibility (`0.3.4+`, Forge `1.20.1` & NeoForge `1.21.1`)
+### MCA: Mob Compatibility (`0.3.4+` / `0.4.1+`, Forge `1.20.1` & NeoForge `1.21.1`)
 
-- Respects the `mcamobcompat_hostile` scoreboard tag so hidden MCA person entities backing Pillagers, Witches, and Illagers never greet players, reply in chat, join group scenes, spread rumours, signal bubbles, or answer emotes. Guards, recruits, workers, and traders remain unaffected.
+- **Zero static links**: Resolves `MobCompatibilityAPI` and MobCompat events reflectively (`MobCompatBridge`, `MobCompatEventObserver`). Removing MobCompat leaves standard villager dialogue and content untouched, and MobCompat's own features continue working independently if Conversations is absent.
+- **Species & role voice layer**: Shapes speech mannerisms (`MobCompatMannerisms`), chat-mode voice remapping (`MobCompatVoice`), greetings/reply cadence/disposition scaling (`MobCompatTendencies`), root dialogue greetings (`MobCompatRootDialogue`), role badges (`MobCompatClientRoleBridge`), and the dedicated `conversations.cat.mobcompat` category with 10 species/role topics (`illager_ways`, `witch_craft`, `ribbit_ways`, `dwarf_ways`, `goblin_ways`, `kobold_ways`, `sea_dweller_ways`, `wanderer_ways`, `arcane_ways`, `service_ways`) plus `09_mobcompat_species.json`.
+- **Hostile exclusion & calmly surrendered parley**: Active hostile persons (`mcamobcompat_hostile`) are excluded from ordinary villager chatter, group scenes, rumours, bubbles, and emote replies; with MobCompat `0.4.1+`, calmly surrendered characters can open MCA parley (`surrender_parley`) and atomic in-dialogue redemption (`offer_redemption` -> `conversations_mobcompat_redeem`).
+- **Surrender & Redemption social continuity**: Listens for surrender, truce-betrayal, and redemption events to deliver contextual speech (`MobCompatSurrenderStance`, `MobCompatSurrenderDirector`), open `redeemed_life` & `10_mobcompat_surrender_redemption.json` follow-ups, store lasting MCA/`SocialMemory` encounters, adjust relationships/dispositions/emotions, emit village gossip (`outlaw_surrendered`, `outlaw_redeemed`, `surrender_betrayed`), and trigger nearby villager witness barks & opinions.
 
 ### Emotecraft and Serene Seasons
 

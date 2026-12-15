@@ -1,0 +1,77 @@
+{
+  "answers": [
+    {
+      "name": "promise_chance",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "surrender_parley.pleading_and_mercy.open.humbled"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.surrender_parley.promise",
+              "delta": 2,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "surrender_parley.mercy",
+              "deltas": {
+                "trust": 4,
+                "warmth": 3,
+                "tension": -3
+              }
+            },
+            "next": "conversations.scene.surrender_parley.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.surrender_parley.pleading_and_mercy.humbled"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_why_fought",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "surrender_parley.pleading_and_mercy.open.explained_past"
+            },
+            "conversations_disposition_apply": {
+              "topic": "surrender_parley.mercy",
+              "deltas": {
+                "respect": 2
+              }
+            },
+            "next": "conversations.scene.surrender_parley.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.surrender_parley.pleading_and_mercy.explained_past"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.surrender_parley.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

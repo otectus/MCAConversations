@@ -109,8 +109,22 @@ public abstract class VillagerMessageMixin {
             }
             SpeechAssociation.beforeChat(mcaconversations$message);
             mcaconversations$sighted(ClientUtteranceLedger.Surface.CHAT);
+            MutableComponent displayed = mcaconversations$message;
+            if (!mcaconversations$townsteadScreenOpen()) {
+                Component formatted = dev.otectus.mcaconversations.client.dialogue.emotion.EmotionSourceResolver
+                        .formatForChat(
+                                mcaconversations$message,
+                                dev.otectus.mcaconversations.client.dialogue.emotion.EmotionClientSettings
+                                        .chatFormattingEnabled(),
+                                dev.otectus.mcaconversations.client.dialogue.emotion.EmotionProfile.SurfaceTone.DARK);
+                if (formatted instanceof MutableComponent mutable) {
+                    displayed = mutable;
+                } else if (formatted != null) {
+                    displayed = formatted.copy();
+                }
+            }
             // copy(): MCA appends the message to this very prefix instance after we return.
-            cir.setReturnValue(mcaconversations$prefix.copy().append(mcaconversations$message));
+            cir.setReturnValue(mcaconversations$prefix.copy().append(displayed));
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("villager-message reuse failed; falling back to re-parse", t);
         }
@@ -124,10 +138,21 @@ public abstract class VillagerMessageMixin {
             }
             Component spoken = SpeechAssociation.beforeSpeech(mcaconversations$message, null);
             mcaconversations$sighted(ClientUtteranceLedger.Surface.SPEECH);
+            if (!mcaconversations$townsteadScreenOpen()) {
+                spoken = dev.otectus.mcaconversations.client.dialogue.emotion.EmotionSourceResolver
+                        .sanitizeForSpeech(spoken);
+            }
             cir.setReturnValue(spoken instanceof MutableComponent mutable ? mutable : mcaconversations$message);
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("villager-content reuse failed; falling back to re-parse", t);
         }
+    }
+
+    @Unique
+    private static boolean mcaconversations$townsteadScreenOpen() {
+        net.minecraft.client.Minecraft minecraft = net.minecraft.client.Minecraft.getInstance();
+        return minecraft.screen != null
+                && minecraft.screen.getClass().getName().endsWith(".RpgDialogueScreen");
     }
 
     /**

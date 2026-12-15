@@ -8,6 +8,7 @@ import dev.otectus.mcaconversations.network.SocialActivityHudS2CPacket;
 import dev.otectus.mcaconversations.network.SocialInitiativePromptS2CPacket;
 import dev.otectus.mcaconversations.network.SocialJournalSyncS2CPacket;
 import dev.otectus.mcaconversations.network.SocialPacketSink;
+import dev.otectus.mcaconversations.network.SocialRunecraftSyncS2CPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
@@ -26,6 +27,7 @@ public final class ClientSocialSink implements SocialPacketSink {
     public static final ClientSocialSink INSTANCE = new ClientSocialSink();
 
     private static SocialJournalSyncS2CPacket latestSync;
+    private static SocialRunecraftSyncS2CPacket latestRunecraftSync;
     private static GroupConversationUpdateS2CPacket activeGroup;
     private static SocialActivityHudS2CPacket activeActivity;
 
@@ -34,6 +36,10 @@ public final class ClientSocialSink implements SocialPacketSink {
 
     public static Optional<SocialJournalSyncS2CPacket> latestSync() {
         return Optional.ofNullable(latestSync);
+    }
+
+    public static Optional<SocialRunecraftSyncS2CPacket> latestRunecraftSync() {
+        return Optional.ofNullable(latestRunecraftSync);
     }
 
     public static Optional<GroupConversationUpdateS2CPacket> activeGroup() {
@@ -46,6 +52,7 @@ public final class ClientSocialSink implements SocialPacketSink {
 
     public static void clearAll() {
         latestSync = null;
+        latestRunecraftSync = null;
         activeGroup = null;
         activeActivity = null;
     }
@@ -84,6 +91,15 @@ public final class ClientSocialSink implements SocialPacketSink {
     public void socialActivityHud(SocialActivityHudS2CPacket message) {
         activeActivity = "completed".equals(message.stateKey()) || "cancelled".equals(message.stateKey())
                 ? null : message;
+    }
+
+    @Override
+    public void syncRunecraftSocial(SocialRunecraftSyncS2CPacket message) {
+        latestRunecraftSync = message;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.screen instanceof SocialJournalScreen screen) {
+            screen.refreshFromSync();
+        }
     }
 
     @SubscribeEvent

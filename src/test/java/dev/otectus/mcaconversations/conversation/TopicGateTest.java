@@ -206,4 +206,41 @@ class TopicGateTest {
         assertTrue(FamilyRequirement.fromJson(JsonParser.parseString("{\"has\":\"siblings\"}")).satisfiedBy(0, 0, 1));
         assertFalse(children.test(null), "no villager, no family");
     }
+
+    @Test
+    void mobcompatSpeciesGatesTopicWhenEvaluated() {
+        TopicEntry dwarfWays = TopicEntry.fromJson("dwarf_ways", JsonParser.parseString("""
+                {"entry":{"question":"conversations.cat.mobcompat","answer":"dwarf_ways"},"depth":"quick",
+                 "return_question":"conversations.cat.mobcompat","ages":["teen","adult"],
+                 "required_stance_families":["exit"],"mobcompat_species":["dwarf"]}
+                """).getAsJsonObject());
+        assertTrue(dwarfWays.mobcompatGated());
+        ConversationCatalog catalog = ConversationCatalog.build(List.of(dwarfWays));
+
+        assertFalse(TopicGate.allows(catalog, "conversations.cat.mobcompat", "dwarf_ways", AgeGroup.ADULT,
+                gate -> true, () -> false, () -> false, () -> false, e -> false,
+                () -> RelationshipRoles.NONE, req -> false, required -> false));
+        assertTrue(TopicGate.allows(catalog, "conversations.cat.mobcompat", "dwarf_ways", AgeGroup.ADULT,
+                gate -> true, () -> false, () -> false, () -> false, e -> false,
+                () -> RelationshipRoles.NONE, req -> false, required -> required.contains("dwarf")));
+    }
+
+    @Test
+    void mobcompatSurrenderStateGatesTopicsWhenEvaluated() {
+        TopicEntry parley = TopicEntry.fromJson("surrender_parley", JsonParser.parseString("""
+                {"entry":{"question":"conversations.cat.mobcompat","answer":"surrender_parley"},"depth":"deep",
+                 "return_question":"conversations.cat.mobcompat","ages":["teen","adult"],
+                 "required_stance_families":["exit"],"mobcompat_surrender_state":["calmly_surrendered"]}
+                """).getAsJsonObject());
+        assertTrue(parley.mobcompatGated());
+        ConversationCatalog catalog = ConversationCatalog.build(List.of(parley));
+
+        assertFalse(TopicGate.allows(catalog, "conversations.cat.mobcompat", "surrender_parley", AgeGroup.ADULT,
+                gate -> true, () -> false, () -> false, () -> false, e -> false,
+                () -> RelationshipRoles.NONE, req -> false, species -> true, states -> false));
+        assertTrue(TopicGate.allows(catalog, "conversations.cat.mobcompat", "surrender_parley", AgeGroup.ADULT,
+                gate -> true, () -> false, () -> false, () -> false, e -> false,
+                () -> RelationshipRoles.NONE, req -> false, species -> true,
+                states -> states.contains("calmly_surrendered")));
+    }
 }

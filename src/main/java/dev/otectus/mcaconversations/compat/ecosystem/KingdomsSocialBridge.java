@@ -1,7 +1,15 @@
 package dev.otectus.mcaconversations.compat.ecosystem;
 
+import dev.otectus.mcaconversations.api.v1.model.CouncilDebateView;
+import dev.otectus.mcaconversations.api.v1.model.WarfareStatusView;
+import dev.otectus.mcaconversations.api.v1.spi.CivicCouncilDebateSpi;
+import dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry;
+import dev.otectus.mcaconversations.api.v1.spi.WarfareStatusSpi;
 import dev.otectus.mcaconversations.compat.KingdomsIdentity;
+import net.minecraft.server.level.ServerLevel;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -65,5 +73,34 @@ public final class KingdomsSocialBridge {
             return Optional.empty();
         }
         return Optional.of(warfareApi.isPresent() ? "active_realms_and_warfare" : "active_realms");
+    }
+
+    public static List<CouncilDebateView> activeCouncilDebates(
+            ServerLevel level, Optional<String> settlementId) {
+        List<CouncilDebateView> out = new ArrayList<>();
+        for (CivicCouncilDebateSpi spi : SocialExtensionRegistry.instance().civicCouncilDebateProviders()) {
+            try {
+                List<CouncilDebateView> entries = spi.activeDebates(level, settlementId);
+                if (entries != null) {
+                    out.addAll(entries);
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return List.copyOf(out);
+    }
+
+    public static Optional<WarfareStatusView> currentWarfareStatus(
+            ServerLevel level, Optional<String> settlementId) {
+        for (WarfareStatusSpi spi : SocialExtensionRegistry.instance().warfareStatusProviders()) {
+            try {
+                Optional<WarfareStatusView> view = spi.inspectWarfareStatus(level, settlementId);
+                if (view.isPresent()) {
+                    return view;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return Optional.empty();
     }
 }

@@ -139,6 +139,7 @@ public final class ConversationsEvents {
         dev.otectus.mcaconversations.chat.TownsteadChatPolicy.Facts.resetHolds();
         dev.otectus.mcaconversations.gift.GiftNeedObservation.reset();
         dev.otectus.mcaconversations.compat.emotecraft.EmotecraftEmoteObserver.serverStopped();
+        dev.otectus.mcaconversations.compat.mobcompat.MobCompatEventObserver.serverStopped();
         dev.otectus.mcaconversations.expression.ExpressionDirector.reset();
         dev.otectus.mcaconversations.attention.AttentionService.reset();
         dev.otectus.mcaconversations.network.PresentationPreferences.reset();
@@ -199,6 +200,8 @@ public final class ConversationsEvents {
         dev.otectus.mcaconversations.social.event.SocialEventBus.reset();
         dev.otectus.mcaconversations.social.event.SocialEventBus.subscribeInternal(
                 dev.otectus.mcaconversations.history.CommitmentObserver::onSocialEvent);
+        dev.otectus.mcaconversations.social.event.SocialEventBus.subscribeInternal(
+                dev.otectus.mcaconversations.social.ambition.AmbitionManager::onSocialEvent);
         dev.otectus.mcaconversations.api.v1.McaConversationsApi.installBackend(
                 dev.otectus.mcaconversations.social.CoreApiBackend.INSTANCE);
         dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator.registerBuiltInAdapters();
@@ -220,6 +223,9 @@ public final class ConversationsEvents {
         dev.otectus.mcaconversations.compat.emotecraft.EmotecraftEmoteObserver.serverStarted(
                 net.minecraftforge.fml.ModList.get().isLoaded(
                         dev.otectus.mcaconversations.compat.emotecraft.EmotecraftEmoteObserver.MOD_ID));
+        dev.otectus.mcaconversations.compat.mobcompat.MobCompatEventObserver.serverStarted(
+                net.minecraftforge.fml.ModList.get().isLoaded(
+                        dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge.MOD_ID));
 
         // Likewise owed regardless: history eviction must know who is mid-conversation before the
         // first player can be, and the store cannot ask conversation/ itself without depending on it.
@@ -469,19 +475,48 @@ public final class ConversationsEvents {
             perf.end(PerfCounters.Section.CHAT_DRAIN, started);
 
             started = PerfCounters.start();
-            dev.otectus.mcaconversations.social.event.SocialEventBus.drain(server);
-            dev.otectus.mcaconversations.social.network.NpcSocialPulse.tick(server, tick, gameTime);
-            if ((tick % 20L) == 0L) {
-                dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator.tickSessions(server);
-                dev.otectus.mcaconversations.social.correspondence.CorrespondenceManager.tickDeliveries(server);
+            var clockAdvance = dev.otectus.mcaconversations.social.clock.SocialClockGovernor.advanceTick(server);
+            long lastSocialMicros = perf.stats(PerfCounters.Section.SOCIAL_SYSTEMS).p95() / 1000L;
+            var backpressure = dev.otectus.mcaconversations.social.budget.SocialBudgets.evaluateBackpressure(
+                    lastSocialMicros,
+                    dev.otectus.mcaconversations.social.event.SocialEventBus.pendingCount());
+            if (backpressure == dev.otectus.mcaconversations.social.budget.SocialBudgets.BackpressureStage.DEFER_AMBIENT) {
+                perf.count(PerfCounters.Count.BACKPRESSURE_DEFERRED_PASSES, 1);
+            } else if (backpressure == dev.otectus.mcaconversations.social.budget.SocialBudgets.BackpressureStage.SHED_DECORATIVE) {
+                perf.count(PerfCounters.Count.BACKPRESSURE_SHED_PASSES, 1);
             }
-            if ((tick % 100L) == 20L) {
-                dev.otectus.mcaconversations.social.invitation.InvitationManager.tickExpiry(server);
+            // Interactive transfers and queued social events always drain even under backpressure or empty pause.
+            dev.otectus.mcaconversations.social.event.SocialEventBus.drain(
+                    server, McaConversationsConfig.socialEventBudgetPerTick());
+            if (!clockAdvance.newlyCrossedDayBoundaries().isEmpty()) {
+                for (long crossedDay : clockAdvance.newlyCrossedDayBoundaries()) {
+                    if (clockAdvance.sleepJumpDetected()) {
+                        dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator
+                                .onSleepDayBoundaryCrossed(server, crossedDay);
+                    }
+                    dev.otectus.mcaconversations.social.invitation.InvitationManager.tickExpiry(server);
+                    dev.otectus.mcaconversations.social.memory.SocialMemorySavedData.get(server).pruneExpired(crossedDay);
+                }
             }
-            if ((tick % 200L) == 40L) {
-                dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(server)
-                        .pruneExpiredInformation(dev.otectus.mcaconversations.util.WorldClock.gameDay(server));
-                dev.otectus.mcaconversations.social.information.InformationLedger.propagateSweep(server, java.util.Map.of());
+            if (!clockAdvance.pausedEmptyServer()) {
+                if (backpressure != dev.otectus.mcaconversations.social.budget.SocialBudgets.BackpressureStage.SHED_DECORATIVE
+                        && McaConversationsConfig.enableNpcToNpcRelationships()) {
+                    dev.otectus.mcaconversations.social.network.NpcSocialPulse.tick(server, tick, gameTime);
+                }
+                if ((tick % 20L) == 0L) {
+                    dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator.tickSessions(server);
+                    dev.otectus.mcaconversations.social.correspondence.CorrespondenceManager.tickDeliveries(server);
+                }
+                if ((tick % 100L) == 20L) {
+                    dev.otectus.mcaconversations.social.invitation.InvitationManager.tickExpiry(server);
+                }
+                if ((tick % 200L) == 40L
+                        && backpressure == dev.otectus.mcaconversations.social.budget.SocialBudgets.BackpressureStage.NORMAL) {
+                    dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(server)
+                            .pruneExpiredInformation(clockAdvance.businessDay());
+                    dev.otectus.mcaconversations.social.information.InformationLedger.propagateSweep(
+                            server, collectLoadedVillagerSettlements(server));
+                }
             }
             perf.end(PerfCounters.Section.SOCIAL_SYSTEMS, started);
 
@@ -585,6 +620,23 @@ public final class ConversationsEvents {
         } finally {
             perf.endTick();
         }
+    }
+
+    /** Zero-chunk-ticket lookup of already-loaded villagers around online players and their village IDs. */
+    private static java.util.Map<java.util.UUID, Integer> collectLoadedVillagerSettlements(
+            net.minecraft.server.MinecraftServer server) {
+        java.util.Map<java.util.UUID, Integer> out = new java.util.HashMap<>();
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            net.minecraft.server.level.ServerLevel level = player.serverLevel();
+            java.util.OptionalInt near = McaCompat.findNearestVillageId(level, player.blockPosition(), 64);
+            if (near.isPresent()) {
+                int villageId = near.getAsInt();
+                for (Entity resident : McaCompat.loadedVillageResidents(level, villageId)) {
+                    out.put(resident.getUUID(), villageId);
+                }
+            }
+        }
+        return out;
     }
 
     /** One resumable pass per store; each prune call examines one bounded batch (WP-D2). */
@@ -845,7 +897,7 @@ public final class ConversationsEvents {
      */
     private static void pruneLivingHistory(net.minecraft.server.MinecraftServer server) {
         try {
-            long today = server.overworld().getDayTime() / 24000L;
+            long today = dev.otectus.mcaconversations.social.clock.SocialClockGovernor.businessDay(server);
             if (!HISTORY_PRUNE.inPass()) {
                 if (today == historyPassDay) {
                     return;
@@ -872,7 +924,7 @@ public final class ConversationsEvents {
      */
     private static void spreadVillageTalk(net.minecraft.server.MinecraftServer server) {
         try {
-            long today = server.overworld().getDayTime() / 24000L;
+            long today = dev.otectus.mcaconversations.social.clock.SocialClockGovernor.businessDay(server);
             dev.otectus.mcaconversations.history.RumourPropagation.sweep(server, today);
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("rumour sweep failed; ignoring", t);

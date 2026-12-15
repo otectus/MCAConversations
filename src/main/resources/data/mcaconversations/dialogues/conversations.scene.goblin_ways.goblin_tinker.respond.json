@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "ask_scrap",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "goblin_ways.goblin_tinker.open.shared"
+            },
+            "conversations_disposition_apply": {
+              "topic": "goblin_ways.tinker",
+              "deltas": {
+                "respect": 2
+              }
+            },
+            "next": "conversations.scene.goblin_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.goblin_ways.goblin_tinker.shared"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "admire_thrift",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "goblin_ways.goblin_tinker.open.pleased"
+            },
+            "conversations_disposition_apply": {
+              "topic": "goblin_ways.tinker",
+              "deltas": {
+                "warmth": 2,
+                "respect": 2
+              }
+            },
+            "next": "conversations.scene.goblin_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.goblin_ways.goblin_tinker.pleased"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.goblin_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

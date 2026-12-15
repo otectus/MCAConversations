@@ -111,3 +111,12 @@ description='''${mod_description}'''
     versionRange="[0.7.5,0.9)"
     ordering="AFTER"
     side="BOTH"
+
+# MCA: Mob Compatibility - OPTIONAL. When absent, nothing changes: standard vanilla villagers only.
+# Ordered AFTER so its character registry and API exist before Conversations inspects bridged NPCs.
+[[dependencies.${mod_id}]]
+    modId="mcamobcompat"
+    mandatory=false
+    versionRange="[0.3,)"
+    ordering="AFTER"
+    side="BOTH"

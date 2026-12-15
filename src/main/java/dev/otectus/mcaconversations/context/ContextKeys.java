@@ -381,6 +381,38 @@ public final class ContextKeys {
     public static final ContextKey<String> ECO_CRAFT_RECOGNITION =
             ContextKey.of("eco.craft_recognition", String.class);
 
+    // --- MCA: Mob Compatibility (owned by MobCompatContextSource) -------------------------------
+    public static final ContextKey<Boolean> MOBCOMPAT_PRESENT =
+            ContextKey.of("mobcompat.present", Boolean.class);
+    public static final ContextKey<String> MOBCOMPAT_SPECIES =
+            ContextKey.of("mobcompat.species", String.class);
+    public static final ContextKey<String> MOBCOMPAT_SUBROLE =
+            ContextKey.of("mobcompat.subrole", String.class);
+    public static final ContextKey<String> MOBCOMPAT_STANDING =
+            ContextKey.volatileOf("mobcompat.standing", String.class);
+    public static final ContextKey<Boolean> MOBCOMPAT_HOSTILE_ROLE =
+            ContextKey.of("mobcompat.hostile_role", Boolean.class);
+    public static final ContextKey<Boolean> MOBCOMPAT_NATIVE_TRADER =
+            ContextKey.of("mobcompat.native_trader", Boolean.class);
+    public static final ContextKey<Boolean> MOBCOMPAT_AQUATIC =
+            ContextKey.of("mobcompat.aquatic", Boolean.class);
+    public static final ContextKey<Boolean> MOBCOMPAT_SUBTERRANEAN =
+            ContextKey.of("mobcompat.subterranean", Boolean.class);
+    public static final ContextKey<String> MOBCOMPAT_ADAPTER =
+            ContextKey.of("mobcompat.adapter", String.class);
+    public static final ContextKey<String> MOBCOMPAT_SURRENDER_STAGE =
+            ContextKey.volatileOf("mobcompat.surrender_stage", String.class);
+    public static final ContextKey<String> MOBCOMPAT_SURRENDER_CAUSE =
+            ContextKey.of("mobcompat.surrender_cause", String.class);
+    public static final ContextKey<Boolean> MOBCOMPAT_EVER_SURRENDERED =
+            ContextKey.of("mobcompat.ever_surrendered", Boolean.class);
+    public static final ContextKey<Integer> MOBCOMPAT_BETRAYAL_COUNT =
+            ContextKey.volatileOf("mobcompat.betrayal_count", Integer.class);
+    public static final ContextKey<Boolean> MOBCOMPAT_REDEEMED =
+            ContextKey.volatileOf("mobcompat.redeemed", Boolean.class);
+    public static final ContextKey<Boolean> MOBCOMPAT_TRIGGER_PLAYER =
+            ContextKey.volatileOf("mobcompat.trigger_player", Boolean.class);
+
     /**
      * Forces this class to initialise.
      *

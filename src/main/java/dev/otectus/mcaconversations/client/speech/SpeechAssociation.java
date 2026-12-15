@@ -161,8 +161,19 @@ public final class SpeechAssociation {
         return exactKey(rawKey, tagged, McaHandles.Speech::applyFallback, language::has, SpeechAssociation::warnMissing);
     }
 
-    private static TranslatableContents translatable(Component line) {
-        return line != null && line.getContents() instanceof TranslatableContents contents ? contents : null;
+    static TranslatableContents translatable(Component line) {
+        if (line == null || !(line.getContents() instanceof TranslatableContents contents)) {
+            return null;
+        }
+        if (contents.getKey().startsWith("mcaconversations.mannerism.")
+                && contents.getArgs().length > 0
+                && contents.getArgs()[0] instanceof Component inner) {
+            TranslatableContents unwrapped = translatable(inner);
+            if (unwrapped != null) {
+                return unwrapped;
+            }
+        }
+        return contents;
     }
 
     private static void warnMissing(String key) {

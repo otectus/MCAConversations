@@ -36,6 +36,28 @@ public final class MobCompatPersons {
         return entity != null && hostile(entity.getTags());
     }
 
+    /**
+     * Whether this MCA villager is either hostile OR a visual-only/suspended MobCompat proxy whose
+     * native module is not currently participating socially. Preserves {@link #isHostilePerson}
+     * intact for callers or tests pinned solely on {@value #HOSTILE_TAG}.
+     */
+    public static boolean isNonSocialPerson(Entity entity) {
+        return isHostilePerson(entity) || MobCompatBridge.isSuspendedOrVisualOnly(entity);
+    }
+
+    /**
+     * Whether this MCA villager (or hidden MobCompat proxy) may currently participate in direct
+     * conversation / Chat Mode parley. Hostile raiders cannot, except while calmly surrendered
+     * under MobCompat 0.4.0's surrender mechanic; ambient village systems still consult
+     * {@link #isHostilePerson} / {@link #isNonSocialPerson}.
+     */
+    public static boolean isTalkablePerson(Entity entity) {
+        if (entity == null) {
+            return false;
+        }
+        return !isNonSocialPerson(entity) || MobCompatBridge.isCalmlySurrendered(entity);
+    }
+
     /** The pure half of {@link #isHostilePerson}: whether these scoreboard tags mark a hostile character's person. */
     static boolean hostile(Collection<String> tags) {
         return tags != null && tags.contains(HOSTILE_TAG);

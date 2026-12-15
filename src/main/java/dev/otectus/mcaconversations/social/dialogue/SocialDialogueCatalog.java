@@ -3,6 +3,7 @@ package dev.otectus.mcaconversations.social.dialogue;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import dev.otectus.mcaconversations.api.v1.model.DialoguePriorityTier;
 import dev.otectus.mcaconversations.api.v1.model.MemoryCategory;
 import dev.otectus.mcaconversations.conversation.ContentOperation;
 import dev.otectus.mcaconversations.conversation.ContentProblem;
@@ -65,11 +66,37 @@ public final class SocialDialogueCatalog {
             Set<String> ages,
             Set<String> cultures,
             Set<String> requiredIntegrations,
-            Map<String, Float> minPersonality) {
+            Map<String, Float> minPersonality,
+            Optional<String> epistemicRequirement,
+            Optional<String> audienceStandingCheck,
+            Optional<String> skillVerbGate,
+            Optional<Boolean> itemProvenanceCheck,
+            Set<String> culturalClueOrRoot) {
 
         public static final PredicateSpec ALWAYS = new PredicateSpec(
                 -1.0F, 1.0F, -1.0F, -1.0F,
                 Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Map.of());
+
+        /** Backwards-compatible 13-arg constructor defaulting Runecraft v2 conditions. */
+        public PredicateSpec(
+                float minTrust,
+                float maxResentment,
+                float minFamiliarity,
+                float minRespect,
+                Set<String> emotions,
+                Set<String> roles,
+                Set<String> hobbies,
+                Set<String> interests,
+                Set<String> professions,
+                Set<String> ages,
+                Set<String> cultures,
+                Set<String> requiredIntegrations,
+                Map<String, Float> minPersonality) {
+            this(minTrust, maxResentment, minFamiliarity, minRespect,
+                    emotions, roles, hobbies, interests, professions, ages, cultures,
+                    requiredIntegrations, minPersonality,
+                    Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Set.of());
+        }
     }
 
     public record TopicEntry(
@@ -80,7 +107,22 @@ public final class SocialDialogueCatalog {
             int cooldownDays,
             PredicateSpec predicate,
             String entryNodeId,
-            Map<String, NodeSpec> nodes) {
+            Map<String, NodeSpec> nodes,
+            DialoguePriorityTier priorityTier,
+            boolean preserveWarmGreeting) {
+
+        public TopicEntry(
+                String id,
+                String domain,
+                int schemaVersion,
+                int weight,
+                int cooldownDays,
+                PredicateSpec predicate,
+                String entryNodeId,
+                Map<String, NodeSpec> nodes) {
+            this(id, domain, schemaVersion, weight, cooldownDays, predicate, entryNodeId, nodes,
+                    DialoguePriorityTier.ORDINARY_CONVERSATION, false);
+        }
 
         public Optional<NodeSpec> entryNode() {
             return Optional.ofNullable(nodes.get(entryNodeId));
@@ -105,7 +147,33 @@ public final class SocialDialogueCatalog {
             String culturalBackground,
             Set<String> activeIntegrations,
             Map<String, Float> personality,
-            Set<String> recentTopicIds) {
+            Set<String> recentTopicIds,
+            Optional<String> epistemicLevel,
+            Map<String, String> audienceStandings,
+            Map<String, Integer> skillDisciplines,
+            boolean hasAuthenticCraftProvenance,
+            Set<String> unlockedCulturalClues) {
+
+        /** Backwards-compatible 14-arg constructor for pre-Runecraft-v2 callers. */
+        public EvaluationContext(
+                float trust,
+                float resentment,
+                float familiarity,
+                float respect,
+                String emotion,
+                Set<String> roles,
+                Set<String> hobbies,
+                Set<String> interests,
+                String professionId,
+                String ageGroup,
+                String culturalBackground,
+                Set<String> activeIntegrations,
+                Map<String, Float> personality,
+                Set<String> recentTopicIds) {
+            this(trust, resentment, familiarity, respect, emotion, roles, hobbies, interests,
+                    professionId, ageGroup, culturalBackground, activeIntegrations, personality,
+                    recentTopicIds, Optional.empty(), Map.of(), Map.of(), false, Set.of());
+        }
     }
 
     public record ParseOutcome(SocialDialogueCatalog catalog, List<ContentProblem> problems) {
@@ -240,7 +308,71 @@ public final class SocialDialogueCatalog {
                 return Optional.of("personality_below:" + req.getKey());
             }
         }
+        if (p.epistemicRequirement().isPresent()) {
+            String req = p.epistemicRequirement().get();
+            String actual = ctx.epistemicLevel() == null ? "" : ctx.epistemicLevel().orElse("");
+            if (!req.equalsIgnoreCase(actual)
+                    && !("firsthand".equalsIgnoreCase(req) && "personally_witnessed".equalsIgnoreCase(actual))) {
+                return Optional.of("epistemic_mismatch:" + req);
+            }
+        }
+        if (p.audienceStandingCheck().isPresent()) {
+            String spec = p.audienceStandingCheck().get();
+            String[] parts = spec.split(":", 2);
+            if (parts.length == 2) {
+                String band = ctx.audienceStandings() == null ? "" : ctx.audienceStandings().getOrDefault(parts[0], "");
+                if (!parts[1].equalsIgnoreCase(band)) {
+                    return Optional.of("audience_standing_mismatch:" + spec);
+                }
+            }
+        }
+        if (p.skillVerbGate().isPresent()) {
+            String gate = p.skillVerbGate().get();
+            String[] parts = gate.split(":", 2);
+            String disc = parts[0];
+            int minLevel = 1;
+            if (parts.length == 2) {
+                try {
+                    minLevel = Integer.parseInt(parts[1]);
+                } catch (NumberFormatException ignored) {
+                }
+            }
+            int actualLevel = ctx.skillDisciplines() == null ? 0 : ctx.skillDisciplines().getOrDefault(disc, 0);
+            if (actualLevel < minLevel) {
+                return Optional.of("skill_verb_below:" + gate);
+            }
+        }
+        if (p.itemProvenanceCheck().isPresent() && p.itemProvenanceCheck().get() && !ctx.hasAuthenticCraftProvenance()) {
+            return Optional.of("authentic_craft_provenance_required");
+        }
+        if (!p.culturalClueOrRoot().isEmpty()
+                && disjoint(p.culturalClueOrRoot(), ctx.unlockedCulturalClues())
+                && !p.culturalClueOrRoot().contains(norm(ctx.culturalBackground()))) {
+            return Optional.of("cultural_clue_missing");
+        }
         return Optional.empty();
+    }
+
+    /** Hides topics automatically on reload when required integration providers or tags are absent. */
+    public static boolean isAvailableForProviders(TopicEntry entry, Set<String> activeProviders) {
+        if (entry == null) {
+            return false;
+        }
+        Set<String> reqs = entry.predicate().requiredIntegrations();
+        if (reqs.isEmpty()) {
+            return true;
+        }
+        return activeProviders != null && activeProviders.containsAll(reqs);
+    }
+
+    public List<TopicEntry> visibleTopics(Set<String> activeProviders) {
+        List<TopicEntry> out = new ArrayList<>();
+        for (TopicEntry entry : byId.values()) {
+            if (isAvailableForProviders(entry, activeProviders)) {
+                out.add(entry);
+            }
+        }
+        return List.copyOf(out);
     }
 
     public static ParseOutcome parseAndValidate(Map<ResourceOrigin, JsonObject> documents) {
@@ -361,8 +493,24 @@ public final class SocialDialogueCatalog {
                     "Detected cycle reachable from entry_node '" + entryNode + "'"));
             return;
         }
+        DialoguePriorityTier priorityTier = obj.has("priority_tier")
+                ? parsePriorityTier(obj.get("priority_tier").getAsString())
+                : DialoguePriorityTier.ORDINARY_CONVERSATION;
+        boolean preserveWarmGreeting = obj.has("preserve_warm_greeting") && obj.get("preserve_warm_greeting").getAsBoolean();
         parsed.add(new TopicEntry(topicId, domain, schemaVersion, weight, cooldownDays, predicate, entryNode,
-                Collections.unmodifiableMap(nodes)));
+                Collections.unmodifiableMap(nodes), priorityTier, preserveWarmGreeting));
+    }
+
+    private static DialoguePriorityTier parsePriorityTier(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return DialoguePriorityTier.ORDINARY_CONVERSATION;
+        }
+        for (DialoguePriorityTier tier : DialoguePriorityTier.values()) {
+            if (tier.name().equalsIgnoreCase(raw.trim())) {
+                return tier;
+            }
+        }
+        return DialoguePriorityTier.ORDINARY_CONVERSATION;
     }
 
     private static NodeSpec parseNode(
@@ -462,7 +610,13 @@ public final class SocialDialogueCatalog {
                 readStringSet(c, "ages"),
                 readStringSet(c, "cultures"),
                 readStringSet(c, "required_integrations"),
-                Collections.unmodifiableMap(minPersonality));
+                Collections.unmodifiableMap(minPersonality),
+                c.has("epistemic_requirement") ? Optional.of(norm(c.get("epistemic_requirement").getAsString())).filter(s -> !s.isEmpty()) : Optional.empty(),
+                c.has("audience_standing_check") ? Optional.of(norm(c.get("audience_standing_check").getAsString())).filter(s -> !s.isEmpty()) : Optional.empty(),
+                c.has("skill_verb_gate") ? Optional.of(norm(c.get("skill_verb_gate").getAsString())).filter(s -> !s.isEmpty()) : Optional.empty(),
+                c.has("item_provenance_check") && c.get("item_provenance_check").isJsonPrimitive()
+                        ? Optional.of(c.get("item_provenance_check").getAsBoolean()) : Optional.empty(),
+                readStringSet(c, "cultural_clue_or_root"));
     }
 
     private static boolean hasCycle(Map<String, NodeSpec> nodes, String start) {

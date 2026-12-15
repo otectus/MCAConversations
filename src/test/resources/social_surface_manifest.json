@@ -44,7 +44,7 @@
      "policy": "neutral, audited in 1.8.0",
      "pools": ["conversations.cat.chitchat", "conversations.cat.village", "conversations.cat.personal",
                "conversations.cat.events", "conversations.cat.profession", "conversations.cat.relationships",
-               "conversations.cat.townstead"],
+               "conversations.cat.townstead", "conversations.cat.mobcompat"],
      "fallback": "conversations.cat.chitchat", "fixture": "dev.otectus.mcaconversations.content.StrangerSafeSurfaceLintTest"},
     {"surface": "Generated topic and profession scenes", "producer": "src/test/java/dev/otectus/mcaconversations/authoring/TopicPackCompiler.java",
      "policy": "conversation.SocialContract, compiled into scene context.social; named lines refused without requires_known_player_name",

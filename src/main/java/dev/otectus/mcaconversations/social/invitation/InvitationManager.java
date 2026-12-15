@@ -5,6 +5,9 @@ import dev.otectus.mcaconversations.api.v1.event.SocialEventVisibility;
 import dev.otectus.mcaconversations.api.v1.model.InvitationView;
 import dev.otectus.mcaconversations.api.v1.spi.InvitationTypeProvider;
 import dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry;
+import dev.otectus.mcaconversations.social.correspondence.CorrespondenceManager;
+import dev.otectus.mcaconversations.social.correspondence.LetterKind;
+import dev.otectus.mcaconversations.social.correspondence.LetterRecord;
 import dev.otectus.mcaconversations.social.event.SocialEventBus;
 import dev.otectus.mcaconversations.social.journal.SocialLifeSavedData;
 import dev.otectus.mcaconversations.social.relationship.RelationshipDimension;
@@ -34,6 +37,13 @@ public final class InvitationManager {
     public static final long POSTPONE_EXTRA_DAYS = 2L;
     public static final long POSTPONE_EXTRA_TICKS = 48_000L;
     private static final ResourceLocation SOURCE = ResourceLocation.tryBuild("mcaconversations", "invitations");
+
+    public record EvaluatedIssueResult(
+            Optional<InvitationRecord> invitation,
+            Optional<LetterRecord> distantLetter,
+            InvitationCandidateScorer.RouteDecision routeDecision,
+            float score) {
+    }
 
     private InvitationManager() {
     }
@@ -135,7 +145,101 @@ public final class InvitationManager {
                 noteKey,
                 today + Math.max(1L, expiresInDays));
         data.putInvitation(rec);
+        data.recordInvitationSent(issuerVillagerId, today);
         return rec;
+    }
+
+    /**
+     * Evaluates an invitation opportunity using anti-monopoly exposure damping, player quiet
+     * controls, and unloaded/distant letter fallback without forcing chunks (CONV-204).
+     */
+    public static EvaluatedIssueResult issueIfPermittedPure(
+            SocialLifeSavedData data,
+            RelationshipRecord rel,
+            UUID issuerVillagerId,
+            String issuerName,
+            UUID targetPlayerId,
+            InvitationKind kind,
+            ResourceLocation activityId,
+            Optional<String> settlementId,
+            boolean villagerLoaded,
+            double distanceBlocks,
+            boolean inNightQuietHours,
+            int maxOpenPerPlayer,
+            long today,
+            long nowTick) {
+        if (data == null || issuerVillagerId == null || targetPlayerId == null) {
+            return new EvaluatedIssueResult(
+                    Optional.empty(), Optional.empty(),
+                    InvitationCandidateScorer.RouteDecision.SUPPRESSED_CAP, 0.0F);
+        }
+        long openCount = data.allInvitations().stream()
+                .filter(i -> i.state().isOpen() && i.participantIds().contains(targetPlayerId))
+                .count();
+        PlayerQuietPreferences.Entry quiet = data.quietPreferences().get(targetPlayerId);
+        var scored = InvitationCandidateScorer.scoreCandidate(
+                rel,
+                villagerLoaded,
+                distanceBlocks,
+                data.recentLoadedHours(issuerVillagerId),
+                data.invitationsSent14d(issuerVillagerId, today),
+                quiet,
+                issuerVillagerId,
+                settlementId,
+                inNightQuietHours,
+                openCount >= Math.max(1, maxOpenPerPlayer));
+
+        if (scored.decision() == InvitationCandidateScorer.RouteDecision.SUPPRESSED_CAP
+                || scored.decision() == InvitationCandidateScorer.RouteDecision.SUPPRESSED_QUIET) {
+            return new EvaluatedIssueResult(Optional.empty(), Optional.empty(), scored.decision(), scored.score());
+        }
+        if (scored.decision() == InvitationCandidateScorer.RouteDecision.DISTANT_LETTER) {
+            Optional<LetterRecord> letter = CorrespondenceManager.composePure(
+                    data,
+                    issuerVillagerId,
+                    issuerName,
+                    targetPlayerId,
+                    LetterKind.FRIENDLY_LETTER,
+                    "mcaconversations.letter.subject.invitation_distant",
+                    "mcaconversations.letter.body.invitation_distant",
+                    Map.of("activity", activityId == null ? "visit" : activityId.getPath()),
+                    settlementId,
+                    Optional.empty(),
+                    today,
+                    nowTick,
+                    CorrespondenceManager.computeRouteDelayTicks(Optional.empty(), Optional.empty(), !villagerLoaded),
+                    Optional.empty());
+            if (letter.isPresent()) {
+                data.recordInvitationSent(issuerVillagerId, today);
+            }
+            return new EvaluatedIssueResult(Optional.empty(), letter, scored.decision(), scored.score());
+        }
+        InvitationRecord rec = issuePure(
+                data, issuerVillagerId, Set.of(targetPlayerId), kind, activityId,
+                Optional.empty(), settlementId, Optional.empty(), Optional.empty(),
+                false, Optional.empty(), today, 3L);
+        return new EvaluatedIssueResult(Optional.of(rec), Optional.empty(), scored.decision(), scored.score());
+    }
+
+    /** Idempotency-protected invitation response blocking duplicate C2S retries. */
+    public static Optional<InvitationRecord> respondPureIdempotent(
+            SocialLifeSavedData data,
+            UUID actorPlayerId,
+            UUID invitationId,
+            InvitationState decision,
+            RelationshipSavedData relData,
+            String actionNonce,
+            long today,
+            long nowTick) {
+        if (data == null || actorPlayerId == null || invitationId == null || decision == null) {
+            return Optional.empty();
+        }
+        String key = "inv:" + invitationId + ":" + decision.name()
+                + (actionNonce == null || actionNonce.isBlank() ? "" : ":" + actionNonce.trim());
+        if (data.markActionProcessedOrDuplicate(actorPlayerId, key)) {
+            return Optional.empty();
+        }
+        return respondPure(data, actorPlayerId, invitationId, decision, relData, today, nowTick);
     }
 
     public static boolean respond(ServerPlayer player, UUID invitationId, InvitationState decision) {

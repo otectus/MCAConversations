@@ -24,38 +24,42 @@ Machine-generated map of this mod. Read this first when picking the project up.
 ```
 dev.otectus.mcaconversations                         4 files
 dev.otectus.mcaconversations.api.v1                  1 file
-dev.otectus.mcaconversations.api.v1.event            4 files
-dev.otectus.mcaconversations.api.v1.model            13 files
-dev.otectus.mcaconversations.api.v1.spi              18 files
+dev.otectus.mcaconversations.api.v1.event            5 files
+dev.otectus.mcaconversations.api.v1.model            41 files
+dev.otectus.mcaconversations.api.v1.spi              27 files
 dev.otectus.mcaconversations.attention               11 files
 dev.otectus.mcaconversations.chat                    27 files
 dev.otectus.mcaconversations.chat.group              5 files
 dev.otectus.mcaconversations.check                   8 files
 dev.otectus.mcaconversations.client                  6 files
 dev.otectus.mcaconversations.client.attention        4 files
-dev.otectus.mcaconversations.client.camera           1 file
-dev.otectus.mcaconversations.client.dialogue         34 files
+dev.otectus.mcaconversations.client.camera           4 files
+dev.otectus.mcaconversations.client.dialogue         35 files
+dev.otectus.mcaconversations.client.dialogue.cinematic 13 files
+dev.otectus.mcaconversations.client.dialogue.cinematic.crime 1 file
+dev.otectus.mcaconversations.client.dialogue.cinematic.quests 1 file
 dev.otectus.mcaconversations.client.dialogue.dev     5 files
+dev.otectus.mcaconversations.client.dialogue.emotion 10 files
 dev.otectus.mcaconversations.client.emotecraft       1 file
 dev.otectus.mcaconversations.client.expression       6 files
-dev.otectus.mcaconversations.client.journal          2 files
+dev.otectus.mcaconversations.client.journal          3 files
 dev.otectus.mcaconversations.client.speech           2 files
-dev.otectus.mcaconversations.client.townstead        4 files
-dev.otectus.mcaconversations.command                 7 files
+dev.otectus.mcaconversations.client.townstead        5 files
+dev.otectus.mcaconversations.command                 8 files
 dev.otectus.mcaconversations.compat                  67 files
 dev.otectus.mcaconversations.compat.capitals         3 files
 dev.otectus.mcaconversations.compat.crime            5 files
-dev.otectus.mcaconversations.compat.ecosystem        11 files
+dev.otectus.mcaconversations.compat.ecosystem        12 files
 dev.otectus.mcaconversations.compat.emotecraft       1 file
 dev.otectus.mcaconversations.compat.mca              4 files
-dev.otectus.mcaconversations.compat.mobcompat        1 file
+dev.otectus.mcaconversations.compat.mobcompat        16 files
 dev.otectus.mcaconversations.compat.quests           7 files
 dev.otectus.mcaconversations.compat.reputation       2 files
 dev.otectus.mcaconversations.compat.seasons          1 file
 dev.otectus.mcaconversations.compat.townstead        3 files
 dev.otectus.mcaconversations.compat.townstead.v1     3 files
-dev.otectus.mcaconversations.context                 31 files
-dev.otectus.mcaconversations.conversation            86 files
+dev.otectus.mcaconversations.context                 32 files
+dev.otectus.mcaconversations.conversation            87 files
 dev.otectus.mcaconversations.court                   5 files
 dev.otectus.mcaconversations.debug                   4 files
 dev.otectus.mcaconversations.disposition             9 files
@@ -68,34 +72,42 @@ dev.otectus.mcaconversations.hub                     6 files
 dev.otectus.mcaconversations.identity                10 files
 dev.otectus.mcaconversations.interiority             2 files
 dev.otectus.mcaconversations.locale                  3 files
-dev.otectus.mcaconversations.mixin                   8 files
-dev.otectus.mcaconversations.mixin.client            13 files
-dev.otectus.mcaconversations.network                 29 files
+dev.otectus.mcaconversations.mixin                   11 files
+dev.otectus.mcaconversations.mixin.client            14 files
+dev.otectus.mcaconversations.network                 30 files
 dev.otectus.mcaconversations.personality             3 files
 dev.otectus.mcaconversations.profession              4 files
 dev.otectus.mcaconversations.progress                13 files
 dev.otectus.mcaconversations.scene                   21 files
 dev.otectus.mcaconversations.season                  4 files
 dev.otectus.mcaconversations.social                  1 file
-dev.otectus.mcaconversations.social.activity         1 file
+dev.otectus.mcaconversations.social.activity         3 files
 dev.otectus.mcaconversations.social.ambition         4 files
-dev.otectus.mcaconversations.social.budget           1 file
+dev.otectus.mcaconversations.social.budget           2 files
+dev.otectus.mcaconversations.social.chronicle        2 files
+dev.otectus.mcaconversations.social.clock            3 files
 dev.otectus.mcaconversations.social.conflict         2 files
-dev.otectus.mcaconversations.social.correspondence   3 files
+dev.otectus.mcaconversations.social.correspondence   4 files
 dev.otectus.mcaconversations.social.dialogue         1 file
+dev.otectus.mcaconversations.social.economy          3 files
 dev.otectus.mcaconversations.social.emotion          5 files
 dev.otectus.mcaconversations.social.event            1 file
-dev.otectus.mcaconversations.social.flow             4 files
+dev.otectus.mcaconversations.social.exploration      1 file
+dev.otectus.mcaconversations.social.flow             5 files
 dev.otectus.mcaconversations.social.group            1 file
-dev.otectus.mcaconversations.social.information      2 files
+dev.otectus.mcaconversations.social.information      3 files
 dev.otectus.mcaconversations.social.initiative       1 file
-dev.otectus.mcaconversations.social.invitation       4 files
+dev.otectus.mcaconversations.social.institution      3 files
+dev.otectus.mcaconversations.social.invitation       6 files
 dev.otectus.mcaconversations.social.journal          3 files
 dev.otectus.mcaconversations.social.memory           3 files
 dev.otectus.mcaconversations.social.migration        1 file
 dev.otectus.mcaconversations.social.network          3 files
 dev.otectus.mcaconversations.social.personality      2 files
-dev.otectus.mcaconversations.social.relationship     6 files
+dev.otectus.mcaconversations.social.progression      4 files
+dev.otectus.mcaconversations.social.relationship     9 files
+dev.otectus.mcaconversations.social.standing         2 files
+dev.otectus.mcaconversations.social.tradition        1 file
 dev.otectus.mcaconversations.state                   5 files
 dev.otectus.mcaconversations.template                8 files
 dev.otectus.mcaconversations.util                    3 files
@@ -130,6 +142,18 @@ _No datagen providers detected — assets and data JSON are hand-written._
 Run `check_mod.py` for a full consistency check (missing models, lang keys, textures).
 
 <!-- MODMAP:AUTO:END — everything below is hand-maintained and preserved -->
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -185,6 +209,8 @@ following the delivered line, the family topics split by perspective, and the ma
 Player and pack-maker documentation lives in [`docs/README.md`](docs/README.md). Release parity manifests live in `tools/parity/`.
 
 ## Decisions
+
+**Native GUI integration (`keepDialogueGuiOpen`):** `conversation/NativeGuiIntegration.java` keeps the player inside the open dialogue GUI across native MCA options and in-GUI actions/chores when `[features] keepDialogueGuiOpen = true` (default). `EntityCommandHandlerMixin` cancels `stopInteracting()` within an active `GuiStayScope` (while still closing on disconnect, death/removal, or explicit screen-switching commands `trade`/`inventory`/`pick_up`), `InteractionVillagerMessageMixin` and `InteractionDialogueInitMessageMixin` run commands and `root` inside `GuiStayScope`, `InteractionDialogueMessageMixin` routes non-owned native answers through stay-open scopes, `NetworkHandlerMixin` redirects `VillagerMessage` packets for active GUI partners (untagged outside turns so `UtteranceAgreement` stays actionable), `ChoiceSelectionService` re-sends `"main"` via `McaCompat.sendDialogueMenu` after terminal native answers, and `CinematicDialogueGui` schedules `GetInteractDataRequest` refreshes and renders Gift Mode reactions in a parchment bubble.
 
 **anim-core is embedded, relocated, client-only:** `libs/vendor/anim-core-0.4.0.jar` is pinned in
 `gradle/vendored-libs.properties`, checked by `verifyVendoredLibs`, rewritten from `dev.kosmx.playerAnim`
@@ -242,6 +268,24 @@ and `FamilyPerspectiveTest` holds every beat a perspective topic reaches to the 
 the interval and the 40-tick player scans across the players; the store prunes and the resident diff
 run in bounded, resumable batches (`util/ResumableSweep`). `debug/PerfCounters` times each section
 for `/conversations perf status`.
+
+**CINEMATIC dialogue UI (`client/dialogue/cinematic`):** default `DialogueMenuStyle.CINEMATIC` renders
+pixel-art nine-slice panels, an upper-right parchment dialogue box with overlapping live bust portrait
+and speaker nameplate, dynamic category sidebar, scrollable choice list, in-place utility drawers,
+dynamic `CinematicDialogueKeybinds` hints bar, height-responsive `ConversationCameraController` framing,
+and `CinematicHudSuppressor` overlay hiding directly over MCA's `InteractScreen` (`InteractScreenChoiceMixin`),
+with extensible category/option/header/notification hooks via `api/v1/spi/CinematicGuiExtensionSpi`
+and sibling-mod button harvesting via `EcosystemWidgetHarvester`.
+
+**Shoulder Surfing & Townstead RPG GUI override (`client/camera`, `client/townstead`):** `ShoulderSurfingBridge`
+resolves Shoulder Surfing v5/v4 reflectively with zero static links; `DialoguePerspectiveCoordinator` +
+`DialogueShoulderSurfingHandler` temporarily switch `SHOULDER_SURFING` -> `FIRST_PERSON` via
+`changePerspective` (never persisting config) before Frame 1 of affected dialogue framing (`CINEMATIC`
+or Townstead `RpgDialogueScreen`), hold one view through replies/submenus/zoom-out blending, and yield to
+manual perspective changes, external temporary first-person, or world/disconnect teardown.
+`[display] overrideTownsteadDialogueGui` (`true` by default) suppresses Townstead's `RpgDialogueScreen`
+via `TownsteadConfigDialogueOverrideMixin` (`0.8.0+`) / `TownsteadDialogueGuiOverride` (`0.7.6`) without
+mutating `townstead-client.toml` while preserving `CostumeTalk`.
 
 ## Content pipeline
 

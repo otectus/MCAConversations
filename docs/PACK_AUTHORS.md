@@ -11,7 +11,7 @@ Adding dialogue requires **both** halves because Minecraft loads `data/` from da
 | Half | Install Path | Reload Command | Holds |
 |---|---|---|---|
 | **Data pack** | `<world>/datapacks/<pack>/` | `/reload` | `dialogues/`, `conversation_catalog/`, `conversation_beats/`, `chat_intents/`, Living Histories JSON, `conversation_expressions/`, `conversation_expression_profiles/`, `conversation_attention/` |
-| **Resource pack** | `<instance>/resourcepacks/<pack>/` | `F3 + T` | `assets/<ns>/lang/en_us.json`, `pt_br.json`, `pt_pt.json` (base namespaces), personality overlays (`assets/mca_dialogue_<personality>/lang/`), gesture `expressions/manifest.json` + clips, signal icons |
+| **Resource pack** | `<instance>/resourcepacks/<pack>/` | `F3 + T` | `assets/<ns>/lang/en_us.json`, `pt_br.json`, `pt_pt.json` (base namespaces), personality overlays (`assets/mca_dialogue_<personality>/lang/`), emotion profiles (`emotion_profiles/*.json`), emotion sidecars (`dialogue_emotions/<locale>.json`), gesture `expressions/manifest.json` + clips, signal icons |
 
 ### `pack.mcmeta` formats by version
 
@@ -680,3 +680,50 @@ Used by `conversations_enabled` and `conversations_disabled` (unknown IDs score 
 | `conversations_quest_open` | Opens or accepts an MCA: Quests quest |
 | `conversations_reputation_signal` | Records a deduplicated deed/apology in MCA: Reputation |
 | `conversations_civic` / `conversations_realm` | Requests **MCA: Kingdoms** guild introductions/commissions or realm court actions |
+
+---
+
+## Resource-pack emotion profiles & sidecars (`2.0.1+`)
+
+Client resource packs can restyle any built-in emotion (`normal`, `happy`, `angry`, `sad`, `scared`, `whisper`, `yell`, `frozen`, `burning`, `nervous`, `flirty`, `mysterious`, `drunk`, `sleepy`, `excited`), register custom `<emotion>` tags or aliases, and layer per-locale emotion sidecars without recompiling JSON packs. Reload anytime with `F3 + T`.
+
+### 1. Emotion profiles (`assets/<namespace>/emotion_profiles/*.json`)
+
+Built-in defaults live in `assets/mcaconversations/emotion_profiles/defaults.json`. Files in any resource pack namespace under `emotion_profiles/*.json` merge in stack order, preserving omitted fields:
+
+```json
+{
+  "schema_version": 1,
+  "profiles": {
+    "happy": {
+      "speed": 6.0
+    },
+    "reverent": {
+      "color": "#553388",
+      "italic": true,
+      "animation": "sway",
+      "amplitude_x": 0.35,
+      "amplitude_y": 0.45,
+      "speed": 2.1,
+      "phase_step": 0.55,
+      "pulse_strength": 0.08,
+      "typewriter_speed": 0.90,
+      "punctuation_pause": 1.25,
+      "jitter_variance": 0.03,
+      "duration_seconds": 6.0,
+      "aliases": ["solemn"]
+    }
+  },
+  "aliases": {
+    "furious": "angry"
+  }
+}
+```
+
+- **Colors & Accessibility**: Provide separate `dark_color` (charcoal/slate cards and chat) and `light_color` (warm parchment and spoken-line bubbles), OR provide a single `color` hex (`"#RRGGBB"`) and `EmotionProfileRegistry` will automatically adapt lightness to meet WCAG AA contrast (`>= 4.5:1`) on both surfaces.
+- **Animation kinds**: `none`, `wave`, `bounce`, `shake`, `tremble`, `impact`, `droop`, `shiver`, `flicker`, `sway`, `hush` (motion amplitudes are strictly clamped and automatically obey `MotionMode.REDUCED` / `FULL` / `OFF`).
+- **Typography flags**: nullable `bold`, `italic`, `underlined`, plus `alpha` (`0.35`–`1.0`) and `scale` (`0.85`–`1.15`).
+
+### 2. Optional locale sidecars (`assets/mcaconversations/dialogue_emotions/<locale>.json`)
+
+Sidecars map translation keys to emotion-tagged strings while leaving canonical `lang/*.json` files clean (for external tools and Townstead voice compatibility). Any tagged string must strip back identically to the active translated plain text.

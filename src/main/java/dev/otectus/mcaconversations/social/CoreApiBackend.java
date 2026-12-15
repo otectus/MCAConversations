@@ -74,7 +74,9 @@ public final class CoreApiBackend implements McaConversationsApi.Backend {
                 r.formerProfession(),
                 r.lastLifeChangeDay(),
                 r.hobbies(),
-                r.culturalBackground(),
+                dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver.profileOf(entity)
+                        .map(dev.otectus.mcaconversations.compat.mobcompat.MobCompatProfile::cultureId)
+                        .or(r::culturalBackground),
                 r.religiousInterest(),
                 r.institutionalAttitudes(),
                 r.familiarLocations(),
@@ -99,7 +101,7 @@ public final class CoreApiBackend implements McaConversationsApi.Backend {
         if (level == null || level.getServer() == null) {
             return List.of();
         }
-        return SocialMemoryService.query(level.getServer(), villagerId, playerId, limit);
+        return SocialMemoryService.query(level, villagerId, playerId, limit);
     }
 
     @Override

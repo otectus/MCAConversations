@@ -27,6 +27,10 @@ public final class RelationshipSavedData extends SavedData {
     private RelationshipSavedData() {
     }
 
+    public static RelationshipSavedData createEmptyForTest() {
+        return new RelationshipSavedData();
+    }
+
     public static RelationshipSavedData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
                 RelationshipSavedData::load,

@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "ask_brew",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "dwarf_ways.tavern_hearth.open.shared"
+            },
+            "conversations_disposition_apply": {
+              "topic": "dwarf_ways.tavern",
+              "deltas": {
+                "warmth": 2,
+                "familiarity": 1
+              }
+            },
+            "next": "conversations.scene.dwarf_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.dwarf_ways.tavern_hearth.shared"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "toast_hall",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "dwarf_ways.tavern_hearth.open.toasted"
+            },
+            "conversations_disposition_apply": {
+              "topic": "dwarf_ways.tavern",
+              "deltas": {
+                "warmth": 3
+              }
+            },
+            "next": "conversations.scene.dwarf_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.dwarf_ways.tavern_hearth.toasted"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.dwarf_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

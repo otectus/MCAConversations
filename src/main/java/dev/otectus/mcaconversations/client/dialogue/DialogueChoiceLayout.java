@@ -107,10 +107,16 @@ public final class DialogueChoiceLayout {
     }
 
     public static int panelWidth(int screenWidth) {
+        return panelWidth(screenWidth, 1.0D);
+    }
+
+    public static int panelWidth(int screenWidth, double scale) {
+        double safeScale = Double.isFinite(scale) ? Math.max(0.75D, Math.min(1.5D, scale)) : 1.0D;
         int margin = screenWidth < 252 ? SMALL_MARGIN : OUTER_MARGIN;
         int cap = Math.max(1, screenWidth - margin * 2);
-        int preferred = Math.round(screenWidth * 0.60F);
-        return Math.min(cap, Math.max(220, Math.min(420, preferred)));
+        int preferred = (int) Math.round(screenWidth * 0.60D * safeScale);
+        int maxAllowed = (int) Math.round(420.0D * safeScale);
+        return Math.min(cap, Math.max(220, Math.min(maxAllowed, preferred)));
     }
 
     public static int answerTextWidth(int screenWidth) {

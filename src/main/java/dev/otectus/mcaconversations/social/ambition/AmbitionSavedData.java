@@ -25,6 +25,10 @@ public final class AmbitionSavedData extends SavedData {
     private AmbitionSavedData() {
     }
 
+    public static AmbitionSavedData createEmptyForTest() {
+        return new AmbitionSavedData();
+    }
+
     public static AmbitionSavedData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
                 AmbitionSavedData::load,

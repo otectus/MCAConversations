@@ -687,6 +687,25 @@ public final class ConversationsMcaRegistrar {
                                 .heat(json.getAsJsonObject())),
                 query -> (villager, stack, player) -> crimeScore(query, player, CrimeKind.HEAT));
 
+        // --- MCA: Mob Compatibility condition ---
+        McaHandles.registerCondition("conversations_mobcompat",
+                (json, name) -> SafeParse.orNull("conversations_mobcompat", json,
+                        () -> dev.otectus.mcaconversations.compat.mobcompat.MobCompatQuery.fromJson(json)),
+                query -> (villager, stack, player) -> {
+                    if (query == null) {
+                        return 0.0f;
+                    }
+                    try {
+                        return query.matches(
+                                dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver.profileOf(villager),
+                                java.util.Optional.ofNullable(player).map(net.minecraft.world.entity.player.Player::getUUID))
+                                ? 1.0f : 0.0f;
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_mobcompat failed; defaulting 0", t);
+                        return 0.0f;
+                    }
+                });
+
         // --- Actions ---
 
         McaHandles.registerAction("conversations_record",
@@ -730,6 +749,49 @@ public final class ConversationsMcaRegistrar {
                         }
                     } catch (Throwable t) {
                         McaConversations.LOGGER.debug("conversations_gossip_say failed; ignoring", t);
+                    }
+                });
+
+        // Executes MobCompat 0.4.0's atomic in-dialogue redemption for a calmly surrendered character.
+        McaHandles.registerAction("conversations_mobcompat_redeem",
+                (json, name) -> Boolean.TRUE,
+                ignored -> (villager, player) -> {
+                    try {
+                        if (villager == null || player == null
+                                || !McaConversationsConfig.mobCompatSurrenderDialogueEnabled()) {
+                            McaCompat.sayInDialogue(villager, player, "conversations.mobcompat.redeem.unavailable");
+                            return;
+                        }
+                        var result = dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge
+                                .redeemFromDialogue(player, villager);
+                        if (result.succeeded()) {
+                            McaCompat.stopInteractingIfOwned(villager, player.getUUID());
+                            if (!dev.otectus.mcaconversations.compat.mobcompat.MobCompatEventObserver.isActive()) {
+                                dev.otectus.mcaconversations.chat.ChatDelivery.villagerSays(
+                                        villager, player,
+                                        net.minecraft.network.chat.Component.translatable(
+                                                "dialogue.conversations.mobcompat.redeemed.grateful.default/1"));
+                            }
+                            return;
+                        }
+                        String msgKey = result.messageKey();
+                        if ("mcamobcompat.redemption.need_item".equals(msgKey)) {
+                            net.minecraft.network.chat.Component itemName =
+                                    dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge
+                                            .redemptionItemDisplayName()
+                                            .orElseGet(() -> net.minecraft.network.chat.Component.translatable(
+                                                    "mcaconversations.fallback.mobcompat_redemption_item"));
+                            McaCompat.sayInDialogue(villager, player,
+                                    "conversations.mobcompat.redeem.missing_item", itemName);
+                        } else if ("mcamobcompat.redemption.retaliating".equals(msgKey)) {
+                            McaCompat.sayInDialogue(villager, player,
+                                    "conversations.mobcompat.redeem.retaliating");
+                        } else {
+                            McaCompat.sayInDialogue(villager, player,
+                                    "conversations.mobcompat.redeem.unavailable");
+                        }
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_mobcompat_redeem failed; ignoring", t);
                     }
                 });
 

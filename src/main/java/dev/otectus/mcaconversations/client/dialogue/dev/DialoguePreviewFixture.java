@@ -96,6 +96,46 @@ record DialoguePreviewFixture(String name, Component speaker, Component question
             new DialoguePreviewFixture("Very long speaker name",
                     text("Bartholomew Fitzwilliam the Younger"),
                     text("Bartholomew Fitzwilliam the Younger: You may call me Bart."), false,
-                    List.of(text("Bart it is."), text("I'll use the full name, thank you.")))
+                    List.of(text("Bart it is."), text("I'll use the full name, thank you."))),
+
+            new DialoguePreviewFixture("Emotions: happy, excited, flirty",
+                    text("Elena"),
+                    text("Elena: <happy>Good morning, traveler!</happy> <excited>The market bell just rang!</excited> "
+                            + "<flirty>I kept the sweetest pastry behind the counter for you.</flirty>"),
+                    false,
+                    List.of(text("Good to see you so bright!"), text("Save one for after patrol."))),
+
+            new DialoguePreviewFixture("Emotions: angry, yell, burning",
+                    text("Garrick"),
+                    text("Garrick: <angry>Step back from that anvil!</angry> <yell>WATCH THE EMBER!</yell> "
+                            + "<burning>The forge is roaring like a dragon's gullet today.</burning>"),
+                    false,
+                    List.of(text("I'll keep my distance."), text("Cool it down a bit!"))),
+
+            new DialoguePreviewFixture("Emotions: sad, scared, nervous, frozen",
+                    text("Miriam"),
+                    text("Miriam: <sad>Nobody came down from the ridge before dusk...</sad> "
+                            + "<scared>Did something scratch at the shutter?</scared> "
+                            + "<nervous>I... I probably latched the bolt.</nervous> "
+                            + "<frozen>My fingers are stiff as creek ice.</frozen>"),
+                    false,
+                    List.of(text("I'll check the perimeter."), text("Warm up by the hearth."))),
+
+            new DialoguePreviewFixture("Emotions: whisper, mysterious, drunk, sleepy",
+                    text("Soren"),
+                    text("Soren: <whisper>Keep your voice low near the belltower.</whisper> "
+                            + "<mysterious>Three lanterns lit under a moonless cloud.</mysterious> "
+                            + "<drunk>One more mug—hic—for steady boots.</drunk> "
+                            + "<sleepy>Or maybe just ten minutes on that haystack...</sleepy>"),
+                    false,
+                    List.of(text("Lead the way quietly."), text("Get some rest, Soren."))),
+
+            new DialoguePreviewFixture("Emotions: nested, malformed & Unicode",
+                    text("Clara"),
+                    text("Clara: <happy>Olá, amigo — <excited>bom dia!</excited> Café fresquinho:</happy> "
+                            + "<nervous>unclosed tremor, <unknown_tag>stripped clean</unknown_tag>, "
+                            + "<Garrick> kept & 2 < 5 — 村人の笑顔。"),
+                    false,
+                    List.of(text("Cleanly parsed!"), text("No stray tags in dialogue.")))
     );
 }

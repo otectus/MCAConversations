@@ -4,8 +4,9 @@
 
 Your MCA villagers already have families, jobs, and hearts. *MCA: Conversations* gives them
 something to **say** about all of it — how their day actually went, whether they like their work,
-the neighbors, their fears, their regrets, and the gossip going around the village. Fewer canned
-one-liners, more the sense that you're talking to someone who remembers you.
+the neighbors, their fears, their regrets, the gossip going around the village, shared outings, and
+letters when you travel far from home. Fewer canned one-liners, more the sense that you're talking
+to someone who remembers you.
 
 It's a lightweight add-on: no AI, no text generation, no servers phoned home. Just a lot of
 hand-written dialogue wired into MCA's own conversation system, gated by your relationship and
@@ -13,156 +14,102 @@ what you've talked about before.
 
 ---
 
-## New in 1.8.7
+## New in 2.0.1
 
-- **Portuguese (`pt_br` & `pt_pt`) dialogue and Chat Mode fixes.** Fixed native MCA lines falling back to English when playing in **Português (Brasil)** (`pt_br`) by scoping personality-overlay lookup widening strictly to keys covered by MCA: Conversations, added complete **Português (Portugal)** (`pt_pt`) base UI/dialogue translations, added Portuguese Chat Mode recognition across every topic and hub prompt, and cleaned up English/Portuguese wording issues.
+### ✨ Expressive emotional dialogue across every surface
+Villager lines now carry **14 emotional tones** (*happy, angry, sad, scared, whisper, yell, frozen,
+burning, nervous, flirty, mysterious, drunk, sleepy, excited*) with subtle per-glyph animations
+(*wave, bounce, shake, tremble, impact, droop, shiver, flicker, sway, hush*), WCAG-AA contrast-checked
+palettes across parchment, dark cards, and overhead bubbles, and emotion-paced typewriter cadence
+with natural punctuation pauses.
 
-## New in 1.8.6
-
-- **Multi-dimension & revival safety.** Villages in different dimensions no longer collide on gossip residency, court news, or culture, and a revived villager (`MCACorpses` / Staff of Life) keeps their memories and dispositions during a 14-day grace period.
-- **Modpack & chat compatibility.** Coin-economy packs (`#runecraft:coins`, `#numismaticoverhaul:coins`, `#forge:coins`, `#c:coins`) satisfy coin promises alongside coin-neutral phrasing, `LocalizedChat` / proximity chat works cleanly with Chat Mode, and `MCA: Mob Compatibility` raiders stay out of every conversation, gossip, and gesture path.
-- **Smoother Chat Mode & presentation.** Every `chat_required` topic (including `capitals.*`, `realm_court`, `guild_contact`, and `place`) now responds directly in Chat Mode, animations and Townstead overhead bubbles stay properly aligned, and disabling overhead bubbles no longer wastes packets while still keeping the conversation menu indicator accurate.
-
-## New in 1.8.4
-
-**Speak to the realm.** With MCA: Kingdoms 0.4.0, ask a realm's people *Who speaks for the realm here?* and they will
-carry your petition for relief or lower taxes to the court, ask for an audience, put forward a favour the realm owes
-you, or offer you the realm's work. The court decides from its records, never from your words, and the villager
-remembers whether the court kept its promise to decide, and whether you kept yours to work.
-
-## New in 1.8.3
-
-**Villagers gesture.** When a villager's line actually reaches you, they may nod, wave, shrug or put a
-hand to their chest — a reply, a greeting, a farewell, thanks for a gift that helped — chosen from what
-the line means, never from its words. It is all drawn by this mod, so no Emotecraft is needed. A
-villager with a tool in hand only nods, nobody gestures in danger, a private conversation stays private,
-and reduced motion plays a smaller version.
-
-**Something on their mind.** A small bubble over a villager tells you they have something new for you:
-a conversation you left open, a promise come due, news, or with Townstead a need they are struggling
-with. It only shows when that conversation can really open, it is gone once you have heard it, and
-*Something on your mind?* in the menu takes you straight there. Remind me later and muting a villager or
-a category are in the dialogue settings; size, opacity, distance and high contrast are in the client
-config.
-
-**Optional, off by default.** Show a villager's chat line for a few seconds in their bubble (turn it on in
-the dialogue settings), and, with Emotecraft on the server, let a villager who knows you wave back when
-you wave or clap along when you clap (a server setting). Both are cosmetic only.
-
-Client and server both need 1.8.3.
-
-## New in 1.8.0
-
-### 🤝 Strangers are strangers, friends have to be made
-
-A villager meeting you for the first time now sounds like it: a plain hello, no name they were never
-told, and a polite goodbye. Someone you have met says "hello again". Friendship takes separate days
-of real conversation as well as hearts; your spouse, parents, children and siblings greet you as
-family; and if the village thinks well of you, a stranger is courteous without pretending to know
-what you did. Every personality voices all of it in character, and old worlds keep the friendships
-they already had.
-
-### 🏡 Townstead villagers talk about their lives (with Townstead)
-
-Ask how they are keeping and a hungry villager says so; ask about their day and one on shift keeps
-working while they talk. A new **Life here** category covers wellbeing, daily rhythm, their trade,
-the years, their people, their places, what the village is becoming and the calendar. Villagers at
-work put off long talks in chat, a gift only counts as having helped when it really did, the village gossips
-about crises, promotions, birthdays and new buildings, and with Emotecraft a good reply can earn a
-wave, a clap or a tear. Without Townstead none of this appears.
-
-With **Townstead 0.8.0** (1.8.2) villagers also feel the cold and the heat, talk about their training and
-what is on the order board, head off to meet friends at a hangout, speak of their settlement's customs
-and how well it is run, and pass on what they have heard — only where Townstead says it is so. A system
-your world switches off in Townstead's World Setup takes its talk with it, and Townstead's own Personas
-keep their stories to themselves.
-
-## Since 1.5.1, in brief
-
-- **1.7.3 — kingdoms and guilds.** With MCA: Kingdoms (then Ultima Kingdoms), topics can belong to a kingdom, and guild
-  contacts relay requests to their guild.
-
-- **1.7.2 — known for something.** With MCA: Reputation 0.6.0, a villager who has heard what you did
-  can say so, and an apology is paid for once however many people you say it to.
-- **1.7.1 — they stay and listen.** Villagers stand still and face you for the whole conversation,
-  you can walk up to sixteen blocks while talking, an attack ends the conversation so the villager can
-  flee, and another player can take a villager over cleanly. Update client and server together.
-- **1.7.0 — a calmer card.** The restrained Minimal style and reduced motion are the new defaults,
-  `H` shows what was actually said, `P` changes presentation in place, and a topic you cannot open
-  now tells you why.
-- **1.6.x — capitals and stability.** With MCA Capitals, capitals talk about their sovereign, heirs
-  and court; a long stabilization pass fixed chat range, age gates, save limits and reloads.
+- **Zero raw `<tag>` leakage anywhere.** Inline and sidecar emotion tags are cleanly parsed or
+  stripped across the Cinematic screen, Responsive/Minimal cards, native MCA `InteractScreen`, chat
+  and proximity chat, overhead bubbles, recent-lines history, narration, and online TTS — even when
+  emotional formatting is turned off.
+- **Townstead-safe coexistence.** When Townstead's optional RPG dialogue screen owns focus,
+  Conversations defers cleanly to it so there is never double parsing, double animation, or duplicate
+  typewriter effects.
+- **Customizable & client-only.** Tune toggles, animation intensity, duration, typewriter pacing, and
+  chat formatting in `[emotions]` (`mcaconversations-client.toml`) or directly inside the in-game
+  Presentation (`P`) drawer; respects `FULL` / `REDUCED` / `OFF` motion, and resource packs can layer
+  custom styles via `emotion_profiles/*.json`.
+- **Protocol 7 compatible.** `2.0.1` clients and servers stay fully compatible with `2.0.0`.
 
 ---
 
-## New in 1.5.1
+## New in 2.0.0
 
-### 🪟 The conversation card is painted with Minecraft's own menus
+### 🎭 Cinematic RPG dialogue screen & live Quests / Crime menus
+- **Handcrafted `CINEMATIC` presentation (new default).** Talk to villagers through a parchment
+  dialogue bubble with an overlapping live bust portrait, speaker nameplate and profession pill, a
+  dynamic category sidebar with **160 custom RPG pixel-art icons**, scrollable choices, in-place
+  utility drawers, and collision-safe over-the-shoulder camera framing (automatically yielding to
+  Townstead or turning off whenever you like). Prefer a flatter card or vanilla MCA? Switch anytime
+  in-game with **`P`** between `CINEMATIC`, `RESPONSIVE`, `MINIMAL`, and `MCA_ORIGINAL`.
+- **Live Quests & Crime inside conversation.** With **MCA: Quests** or **MCA: Crime** installed,
+  available/active/ready quests (with status/difficulty badges and item previews) and lawful or
+  criminal actions appear directly in your conversation categories and return you cleanly to the
+  conversation when you step back.
 
-The panel and its recessed list body are the options-screen dirt; the number badges and page buttons
-are cut from the vanilla button strip. Rows are drawn as vanilla list entries — shadowed white text
-at rest, vanilla's two-tone frame when focused — and an answer too long to fit gets a vanilla
-scrollbar. A resource pack that reskins vanilla menus reskins this card with it, so there is no
-second palette to keep in step with the rest of the game.
+### 📖 The Social Journal, Invitations, Shared Activities & Letters
+- **Restrained Social Journal (`J` or `/conversations journal`).** A two-pane parchment journal with
+  five tabs — **Known Individuals**, **Invitations**, **Correspondence**, **Standing**, and **Return
+  Summaries**. No hidden stat bars: relationships appear in natural descriptions (*Acquaintance*,
+  *Friend*, *Trusted Confidant*, *Mentor*), each person's page records only the interests, ambitions,
+  and shared memories they actually shared with you, and deceased companions stay remembered as
+  *[In Memory]*.
+- **No-guilt invitations & 14 shared activities and games.** Villagers can invite you to dinners,
+  walks, campfire evenings, fishing trips, sunset watches, workshops, and ceremonies — declining or
+  postponing (`+2` days) carries **zero penalty**. Join them in 14 shared pastimes and turn-based
+  games (including **chess**, **dice**, fishing, hunting/tracking, cooking, and tavern drinks) that
+  build real shared memories only when you actually take part.
+- **Distant correspondence.** Travel away from close friends or family and they may write to you
+  across distances — even while their chunks are unloaded — paced at up to 2 letters per day, with
+  optional attachments and warm replies.
 
-This replaces 1.5.0's three appearance options (`enhancedConversationVisuals`, `visualStyle` and
-`panelOpacity`). Forge quietly drops those keys from an existing client config on first load; nothing
-is required of you. There is one look now, and it is the game's. The speaker portrait, the optional
-line reveal and the motion settings are untouched.
+### 🌍 A Living Social World (Protocol 7)
+- **Deeper individuals & 10-axis relationships.** Villagers now gain persistent **schema v2
+  identity** (adding hobbies, cultural background, familiar places, and a **15-axis personality
+  vector**), **14 half-life contextual emotions**, **10 relationship dimensions** alongside MCA
+  hearts, **17 coexisting roles** (friendship never auto-promotes into romance), anti-grind
+  diminishing returns, and boundary-respecting conflict apologies.
+- **Provenance-strict memory & epistemic rumors.** Five-tier memory (*short-term, recurring,
+  long-term, turning points, secondhand*) refuses to fabricate events and preserves memorials when a
+  villager dies. Rumors and public news lose reliability across hops and support real corrections.
+- **Autonomous NPC social web & succession.** Villagers maintain a sparse, bounded NPC-to-NPC social
+  network with rivalries, mediation meals, favors, introductions, and site-succession stories (such
+  as *The Last Shift at the Lantern*).
+- **Six-audience standing, craft provenance & ecosystem bridges.** Villagers recognize standing
+  across six audiences, separate maker/courier/installer credit, inspect authentic crafted provenance
+  from the **Immersive Crafting** series, and bind reflectively (zero static links) with **Runic
+  Skills/Classes/Races/Gods/Lore** and **Effective Instruments**.
+- **Safe `1.8.x` upgrade & Public API (`api.v1`).** Existing `1.8.x` saves migrate non-destructively
+  on server start, and companion mods can integrate through the standalone `api.jar` and
+  `SocialEventBus`. **Client and server both need `2.0.0+` (Protocol 7).**
 
 ---
 
-## New in 1.5.0
+## Earlier milestones, in brief
 
-### 👤 Talk to someone, not to a menu
-
-The villager you are speaking to sits framed in the conversation card, so the line you are reading
-has someone attached to it. If you like your dialogue to arrive as speech rather than all at once,
-there is an optional reveal for the villager's line. Both are client settings you own; the portrait
-steps aside by itself on narrow or short screens rather than eating the reading width.
-
-### 🫱 They bring things up themselves
-
-Walk past someone who is owed something and they say so. A promise that has come due — named, not
-hinted at — a rupture between you that was never acknowledged, a thread you left open and that is
-ready to pick up, or their own situation having changed since the last time *you* spoke to them.
-It replaces the hello rather than adding to it: one line, no screen opens, nothing waits on you. The
-player who was here yesterday and the one who has been away a season are each told what is news to
-them.
-
-It stays bounded — one unprompted opening per villager per player per day, nothing at all from
-somebody asleep, fighting, panicking or busy with another player, and *"stop talking"* honoured
-before anything else is considered. One config value switches it off entirely.
-
-### 🤞 Promises the running game watches
-
-Promise a villager some iron and the promise settles when the gift actually arrives, on MCA's own
-accepted-gift path. Everything else is judged the next time the two of you meet, not at midnight on
-a day you were logged out — and turning up a little late is late, not broken, for three days. A
-promise this install cannot observe is left outstanding rather than guessed at either way.
-
-### 🧠 They remember what you decided, not just that you spoke
-
-The stance behind the reply you chose is now recorded per subject, for up to sixteen subjects per
-villager. A later line can say *you told me to save the ink* instead of *as I was saying*. Change
-your mind and they remember the mind you ended up with.
-
-### 🔁 They stop repeating themselves
-
-Almost every villager line here is a small pool of alternatives, and the game used to draw from it at
-random with no memory — so three sentences did not read as three. The server now picks from the ones
-it has not used yet for this villager, this player and this line. Seeded, so closing and reopening
-the screen is not a reroll, and everyone who overhears a line hears the same one.
-
-### 🏘️ A village that happens to you
-
-A villager can be carrying the village itself — a wedding, a death, somebody arriving or leaving — as
-a running thing that starts, goes on across visits, and eventually settles. It opens only when the
-gossip log says this villager really has news you have not heard, and the line names the actual
-event. Ask what it changed for them and they answer; press for what they mean and they say the harder
-version, or tell them to take their time and they ease off.
-
-Conversations can also run a third turn now, so a repair does not end the moment you apologise.
+- **1.8.6 – 1.8.7 — Portuguese & modpack hardening.** Fixed `pt_br` native MCA dialogue fallback,
+  added complete `pt_pt` base translations and Portuguese Chat Mode recognition, isolated villages by
+  dimension, added a 14-day revival grace period (`MCACorpses` / Staff of Life), accepted modpack
+  coin tags (`#runecraft:coins`, `#numismaticoverhaul:coins`, `#forge:coins`, `#c:coins`), supported
+  `LocalizedChat` / proximity chat, and kept `MCA: Mob Compatibility` hostile raiders out of
+  conversation.
+- **1.8.3 – 1.8.4 — gestures, attention bubbles & realm petitions.** Built-in cosmetic villager
+  gestures (no Emotecraft needed), per-player overhead "something on their mind" bubbles, optional
+  spoken-line bubbles and Emotecraft wave-backs, and `realm_court` petitions/work with **MCA:
+  Kingdoms** `0.4.0+`.
+- **1.8.0 – 1.8.2 — strangers vs. friends & Townstead.** First meetings sound like strangers,
+  friendship takes real contact days alongside hearts, and **Townstead** (`0.7.5+` / `0.8.0+` API v1)
+  unlocks the *Life here* category (wellbeing, thermal comfort, shifts, trades, hangouts, cultures,
+  calendar, and Chronicles) while respecting Townstead's Switchboard and Personas.
+- **1.5.0 – 1.7.3 — living histories, holds & companion mods.** Unprompted villager initiatives,
+  verifiable promises, repetition suppression, villagers staying put and facing you while talking
+  (up to 16 blocks), `H` recent-lines history and `P` in-place settings, plus **MCA Capitals**,
+  **MCA: Reputation**, and **MCA: Kingdoms** guild contacts.
 
 ---
 
@@ -186,47 +133,46 @@ Every topic in the hub works this way, from the weather and what's for supper up
 regrets, secrets, and the topics you only get with a spouse or your own children. Nothing pays you
 hearts just for asking, and one config toggle puts it all back the old way.
 
-### 🕯️ They hold you to what you said
+### 🕯️ They hold you to what you said — and bring things up themselves
 Get a villager to tell you what really frightens them and it isn't a one-off scene. Days later
 they'll bring it up themselves, ask you what you think would help, and later still tell you how it's
-going. Promise you'll stand with them and they remember the promise — by name, out loud, a week
-on. Say honestly that you can't promise that, and they remember *that* instead, and respect it.
+going. Promise you'll stand with them or bring them supplies and the running game watches for it on
+MCA's own accepted-gift path; they remember the promise — by name, out loud, a week on. Say honestly
+that you can't promise that, and they remember *that* instead, and respect it.
 
-Push them after they've told you no, though, and it's permanent. The topic opens warily from then
-on, the warm route closes, and the only way back is an apology that doesn't pretend it never
-happened.
+Walk past someone who is owed something, has an open thread, or has real news since you last spoke,
+and they may open with it (or show a small overhead bubble you can open via *Something on your
+mind?*). Push them after they've told you no, though, and it's permanent: the warm route closes, and
+the only way back is an apology that doesn't pretend it never happened.
 
 ### 🗣️ Just talk to them
 Skip the menus entirely: type **`Hey Coralia! How's your day going?`** in normal chat and Coralia
 answers — in chat, in her own voice, through the exact same dialogue engine as the GUI (same heart
 gates, same memories, same moods, same gossip). No AI and no text generation: matching is
-old-fashioned, deterministic keyword-and-phrase scoring with typo tolerance, and every line is
-hand-written.
+old-fashioned, deterministic keyword-and-phrase scoring with typo and accent tolerance (in English
+and Portuguese), and every line is hand-written.
 
 - **Call them by name** (`Hey Hanna!`, even typo'd), **look at them**, or just keep talking — your
   conversation partner sticks with you for follow-ups.
-- **The village feels alive**: some villagers greet you as you pass (the peppy ones more than the
-  introverted ones — and villagers who dislike you brush you off). Open the chat box and nearby villagers
-  stop and turn to you; whoever you're talking with stays put, facing you, until a little while
-  after the conversation ends. Shout *"How's everyone doing?"* in the square and whoever it applies
-  to answers.
+- **The village feels alive**: villagers greet you as you pass (friends more warmly than strangers,
+  never pretending a stranger knows your name). Open the chat box and nearby villagers stop and turn
+  to you; whoever you're talking with stays put, facing you, until a little while after the
+  conversation ends. Shout *"How's everyone doing?"* in the square and whoever it applies to answers.
 - **They respect your boundaries**: say *"bye"* to end it, *"stop talking"* to mute that villager
   for a while, *"never mind"* to change the subject. Insult one and they'll take it personally.
-- Multi-turn depth works in chat too: get a villager to open up about their fears, then answer
-  *"You could face it — I'd stand with you."*
-- When a villager puts a real choice to you, the options come with their reply, numbered — answer in
-  your own words, or just type `2`. While you're mid-decision an idle *"nice weather"* won't be
-  mistaken for your answer.
+- Multi-turn depth works in chat too: when a villager puts a real choice to you, the options come
+  numbered — answer in your own words, or just type `2`. While you're mid-decision an idle *"nice
+  weather"* won't be mistaken for your answer.
 - Everything is a config toggle (whole feature, greetings, attention, local chat, thresholds), it's
   per-player opt-out (`/conversations chat off`), and modpacks can add their own topics and synonyms
   via datapack.
 
-### 💬 The Chat button, reimagined
-MCA's existing **"Chat"** button now opens a clean **Conversations hub** instead of a random
-one-liner. Pick a category and dig in — or click *"Never mind."* to step back out. (Prefer vanilla
-Chat? One config setting restores it, or keeps both side by side.)
+### 🗂️ The Conversations hub
+Alongside MCA's vanilla **Chat** button, *"Let's have a proper chat."* opens a clean **Conversations
+hub** (or switch `[features] hubEntryMode` to `REPLACE` to put the hub directly on MCA's Chat
+button, or `HIDDEN` to use Chat Mode only).
 
-The hub is organized into six tidy categories instead of one endless list:
+The hub is organized into tidy categories instead of one endless list:
 
 - **Chit-Chat** — how their day went, the food, the weather, the season, and how their days run
 - **Profession** — how they feel about their work, and what they could use a hand with
@@ -235,13 +181,19 @@ The hub is organized into six tidy categories instead of one endless list:
 - **Personal** — their life story, hopes, dreams, fears, feelings, regrets, secrets, interests,
   values, where they came from, and what they make of you
 - **Relationships** — dedicated talk for spouses and family (hidden from strangers)
+- **Life here** *(with Townstead)* — wellbeing, thermal comfort, shifts, mastery, roots, community,
+  and the calendar
+- **Quests** / **Crime** *(in Cinematic mode with MCA: Quests / MCA: Crime)* — live quests and lawful
+  or criminal actions right inside the conversation menu
 
-Empty categories simply don't show up.
+Empty categories simply don't show up, and topics you can't open yet explain why in character.
 
-### 🧠 They remember what you asked
-Villagers keep a per-player memory of your conversations (persisted with the villager, using MCA's
-own long-term memory). Ask the same thing too soon and they'll gently call it out. Come back much
-later and they'll *revisit* it on their own — *"I've been chewing on what you asked me…"*
+### 🧠 They remember what you asked — and what you decided
+Villagers keep a per-player memory of your conversations, your decisions, and your shared
+experiences. Ask the same thing too soon and they'll gently call it out. Come back much later and
+they'll *revisit* it on their own — *"I've been chewing on what you asked me…"* Line pools rotate
+without repeating back-to-back, and reopening a screen never rerolls what they raise or how a check
+lands.
 
 ### ❤️ Conversations that earn their depth
 Not everyone spills their guts to a stranger.
@@ -255,13 +207,13 @@ Not everyone spills their guts to a stranger.
 Below the bar, villagers deflect — in character, not with an error.
 
 ### 🤝 A relationship deeper than hearts
-Every villager quietly keeps track of more than a number: how much they **trust** you, whether
-they **respect** you, how **warm** they feel around you, any recent **tension** between you, and how
-long you've simply **known** each other. None of it shows as a score — hearts stay MCA's one visible
-measure — but all of it shows in what they're willing to say. Push too hard too early and doors stay
-politely shut; be someone's rock for a week and watch what opens. Left alone, feelings drift back
-toward that villager's personality resting state — grudges soften, and banked goodwill from one
-great day doesn't last forever either. It's per-player, farming-proof, and persists with the world.
+MCA hearts stay your one visible measure, while every villager quietly tracks **ten continuous social
+dimensions** (familiarity, trust, respect, affection, gratitude, professional confidence,
+reliability, resentment, rivalry, and romance) alongside **17 coexisting roles** (*Acquaintance,
+Neighbor, Friend, Close Friend, Confidant, Mentor, Apprentice, Colleague, Rival, Family, Partner*…).
+Friendship takes real contact days as well as hearts and never auto-promotes into romance. Push too
+hard too early and doors stay politely shut; be someone's rock over time and watch what opens.
+Anti-grind diminishing returns reward genuine variety over spamming the same button.
 
 ### 🎲 Conversations with real stakes
 The deepest stances resolve like a tabletop check with four ways to land. A **crit** opens the
@@ -274,51 +226,48 @@ try again.
 ### 🧑‍🌾 Personalized to each villager
 Nobody sounds like a template:
 
-- **Two farmers are not one farmer.** Every villager carries a handful of stable anchors — what they
-  are interested in, what they value, a comfort, an aversion, and how they work, socialise and open
-  up. They're drawn once from the world seed and the villager's own id and never rerolled, so two
+- **Two farmers are not one farmer.** Every villager carries stable seeded anchors — interests,
+  values, hobbies, cultural background, familiar places, comforts, aversions, work/social style, and
+  a **15-axis personality vector** — drawn once from the world seed and the villager's own ID so two
   players meet the same person.
 - **Situations that are actually going on.** A librarian has *a specific damaged book*: hers, with a
-  specific kind of damage, and it stays hers until it's dealt with. Come back and it has dried, or it
-  hasn't. Two librarians in one village worry about two different volumes.
+  specific kind of damage, and it stays hers until it's dealt with. Two librarians in one village
+  worry about two different volumes.
 - **Profession-aware work talk** with hand-written packs for every vanilla trade *and* the
   professions added by popular mods — MCA's own roles, More Villagers, Ars Nouveau, Chef's Delight,
-  Ice and Fire, Vampirism, Werewolves: 37 packs in all. Any *other* mod's profession still gets a
+  Ice and Fire, Vampirism, Werewolves: **37 packs in all**. Any *other* mod's profession still gets a
   graceful self-personalizing line.
 - **Food talk that respects MCA traits** — vegetarians, the lactose intolerant, and more answer
   differently.
 - **Kids and teens answer in their own voice** — never with adult follow-ups.
 - **Every MCA personality has its own voice.** All 16 of MCA 7.7's, plus the 7.6 spellings kept as
-  aliases so a villager keeps its voice across an MCA upgrade — 21 personality overlays in all, each
-  with two or three variants of the lines you hear most. The gloomy villager, the peppy one and the
-  greedy one answer the same question in genuinely different words.
+  aliases so a villager keeps its voice across an MCA upgrade — **21 personality overlays** in all.
+- **Built-in gestures & expressive text.** Villagers nod, wave, shrug, or press a hand to their chest
+  when a line reaches you (no Emotecraft required), and their lines display subtle emotional color,
+  cadence, and motion matched to how they feel.
 
-### 🎭 Passing moods
+### 🎭 Passing moods & contextual emotions
 Something just happened, and it shows. A villager turns **grateful** or **smitten** after a gift,
 **proud** or **annoyed** after a quest, **annoyed** if you hit them — and a whole village goes
-**grieving** after a death or **elated** after a birth or wedding nearby. The mood colors their lines
-for a while, then fades.
+**grieving** after a death or **elated** after a birth or wedding nearby. Fourteen half-life decaying
+emotional states color their lines and expression, then naturally settle back toward calm.
 
 ### 🌦️ They notice the weather, the season, and the day
-Villagers remark on the sky above them — a clear day, the rain, a rolling storm — so a chat in a
-thunderstorm doesn't sound like a chat in the sun. They also speak to the **time of year** and to
-**festival days** — the spring bloom, midsummer, the harvest festival, midwinter. Run **Serene Seasons**
-and the season tracks it exactly; without it, the season is read from the world calendar.
+Villagers remark on the sky above them — a clear day, the rain, a rolling storm — and speak to the
+**time of year** and **festival days** (the spring bloom, midsummer, the harvest festival,
+midwinter). Run **Serene Seasons** or **Townstead** and the season tracks it automatically; without
+them, the season follows the world calendar.
 
-### 🗣️ Village gossip that travels
-Villagers notice **marriages, divorces, births, deaths, arrivals, and departures** happening around
-them and share the news — with names — exactly once per player. Ask *"Anything happen around here
-lately?"* in Events, or *"Any rumors going around?"* in Village, and see what's going around. Every
-personality breaks the news in its own voice.
-
-News also passes from one villager to the next. It loses confidence with every telling and never
-gains detail, and something you said about yourself doesn't travel unless you made it public. Because
-the event keeps its identity all the way down the chain, setting the record straight later corrects
-the actual event rather than one villager's copy of it.
+### 🗣️ Village gossip that travels — and can be corrected
+Villagers notice **marriages, divorces, births, deaths, arrivals, and departures** (plus Townstead
+and Capitals events when installed) and share the news — with names — once per player. News travels
+across the village's NPC social network, loses confidence with every telling, never leaks private
+confidences, and keeps its identity down the chain so setting the record straight corrects the actual
+event rather than one villager's copy.
 
 ### 💍 Spouse & family talk
-Married partners and family get their own branches — *Are you happy? Remember when we met? What
-about our future? Is anything weighing on you?*
+Married partners, parents, children, and siblings get their own perspective-aware greetings and
+branches — *Are you happy? Remember when we met? What about our future? Is anything weighing on you?*
 
 ---
 
@@ -327,22 +276,29 @@ about our future? Is anything weighing on you?*
 | | |
 |---|---|
 | **Minecraft** | 1.20.1 |
-| **Mod loader** | Forge 47.x |
-| **Required** | [MCA Reborn](https://www.curseforge.com/minecraft/mc-mods/minecraft-comes-alive-reborn) `[7.6,8)` — built against 7.7.0-beta.2, verified on 7.6.20. **Not** 7.7.0-beta.1, which is broken upstream with or without this mod |
+| **Mod loader** | Forge 47.x (built against `47.4.10`) |
+| **Required** | [MCA Reborn](https://www.curseforge.com/minecraft/mc-mods/minecraft-comes-alive-reborn) `[7.6,8)` — built against `7.7.0-beta.2`, verified across `7.6.20`–`7.7.2`. **Not** `7.7.0-beta.1`, which is broken upstream with or without this mod |
 | **Only if MCA needs it** | [Architectury API](https://www.curseforge.com/minecraft/mc-mods/architectury-api) — required by MCA 7.6, dropped by MCA 7.7. This mod never asks for it |
-| **Optional** | **MCA: Quests** `[0.8,)` — quest-aware conversation lines |
-| **Optional** | **MCA: Reputation** `[0.2,)` — public standing, and villagers telling each other what you've done |
-| **Optional** | **MCA Capitals** `[1.3,)` — capitals talk about their sovereign, heirs, houses and court |
-| **Optional** | **MCA: Kingdoms** `[0.1,)` (formerly Ultima Kingdoms) — kingdom-specific topics, guild contacts, and `realm_court` petitions/work (`0.4.0+`) |
-| **Optional** | **MCA: Crime** `[0.7,)` — wanted/heat/jail awareness, witnesses, and guard challenge lines |
+| **Multiplayer** | Both client and server must install MCA: Conversations at a matching protocol (**Protocol 7** for `2.0.0`–`2.0.1`) |
+| **Optional** | **MCA: Quests** `[0.8,)` — quest-aware dialogue, live `Quests` category in Cinematic mode, `talk_about` objective, and `unlock_topic` reward |
+| **Optional** | **MCA: Reputation** `[0.2,)` — public standing, six-audience awareness, and villagers telling each other what you've done |
+| **Optional** | **MCA Capitals** `[1.3,)` — capitals talk about their sovereign, heirs, houses, and court |
+| **Optional** | **MCA: Kingdoms** `[0.1,)` (formerly Ultima Kingdoms) — kingdom-specific topics, guild contacts, council/warfare talk, and `realm_court` petitions/work (`0.4.0+`) |
+| **Optional** | **MCA: Crime** `[0.7,)` — wanted/heat/jail awareness, witnesses, guard challenges, and live `Crime` actions in Cinematic mode |
 | **Optional** | **MCA: Mob Compatibility** `0.3.4+` — excludes hostile raider/illager persons from village conversation |
-| **Optional** | **Townstead** `[0.7.5,0.9)` — the *Life here* topics, needs, schedules, trades, calendar and village spirit in conversation, reactions (with **Emotecraft**), gossip, and numbered choices in its RPG dialogue screen |
-| **Optional** | **Serene Seasons** — villagers track the real season (calendar fallback otherwise) |
+| **Optional** | **Townstead** `[0.7.5,0.9)` — *Life here* topics, needs, shifts, trades, calendar, Chronicles, and village spirit (via `api.v1` on `0.8.0+`), gossip, numbered choices, and clean emotion coexistence with Townstead's RPG screen |
+| **Optional** | **Runic Mods, Immersive Crafting & Effective Instruments** — zero-static-link reflective support for Runic Skills/Classes/Races/Gods/Lore, all 6 Immersive Crafting mods (`immersive_smithing`, `immersive_tanning`, `immersive_jewelry`, `immersive_enchanting`, `immersive_brewing`, `immersive_wool`) item provenance, and Effective Instruments performances |
+| **Optional** | **Serene Seasons** — villagers track the real season (Townstead or built-in calendar fallback otherwise) |
+| **Optional** | **Emotecraft** — not needed for built-in villager gestures; only used if you enable villagers waving/clapping back at your Emotecraft emotes (`playerEmoteResponses = true`) or legacy Townstead reactions |
 
-**Languages:** English (`en_us`) and Brazilian Portuguese (`pt_br`) are complete across menus, dialogue, all 21 personality overlays, and Chat Mode (40,939 key/value entries per locale across 23 namespaces). European Portuguese (`pt_pt`) is also completely translated across menus, the 15,099-key base dialogue pool, Townstead emotions, Chronicle entries, and Chat Mode.
+**Languages:** English (`en_us`) and Brazilian Portuguese (`pt_br`) are complete across menus, the
+Social Journal, dialogue, all 21 personality overlays, and Chat Mode (**41,326** key/value entries
+per locale across **23** namespaces). European Portuguese (`pt_pt`) is also completely translated
+across menus and the Social Journal (`1,160` keys), the **15,099**-key base dialogue pool
+(`16,259` asset keys total), Townstead emotions, Chronicle entries, and Chat Mode.
 
 > This is an **add-on** — MCA Reborn must be installed for it to do anything. Every optional mod above
-> is a soft dependency: install any, all, or none of them.
+> is a soft dependency: install any, all, or none of them, or remove them later without breaking saves.
 
 ---
 
@@ -352,37 +308,38 @@ Three files, generated on first run:
 
 | File | Scope | Holds |
 |---|---|---|
-| `config/mcaconversations-common.toml` | per installation | feature switches and debug flags |
-| `<world>/serverconfig/mcaconversations-server.toml` | per world, synchronised to every client | gameplay values: hearing distance, the heart economy, disposition movement and decay, how often a villager may speak first, history caps |
-| `config/mcaconversations-client.toml` | per player, client only | presentation: the portrait, the line reveal, motion, sound, numbered responses |
+| `config/mcaconversations-common.toml` | per installation | feature switches, optional-mod toggles, gossip timings, gesture/attention server policies, `firstLoadGracefulFallback`, and debug flags |
+| `<world>/serverconfig/mcaconversations-server.toml` | per world, synchronised to every client | gameplay values: hearing distance, heart economy, social thresholds, disposition movement/decay, `[social20]` initiatives/invitations/correspondence/activities/event budgets, and history caps |
+| `config/mcaconversations-client.toml` | per player, client only | presentation: `CINEMATIC` / `RESPONSIVE` / `MINIMAL` / `MCA_ORIGINAL` card styles, `[camera]` framing, `[emotions]` typography/animations/typewriter pacing, `[journal]` (`J`), motion, sound, gestures, overhead bubbles, and numbered responses |
 
-You can turn the whole Chat replacement off and get vanilla MCA Chat back, or keep both. Topics,
-moods, templated lines, weather and season lines, and village gossip switch on and off
-independently, as do the relationship vector, dialogue checks and four-tier outcomes — each falls
-back to a simpler documented behavior, all the way down to the classic pre-RPG experience. Turn
-branching off entirely and topics go back to their old one-line answers, payout and all. If you'd
-rather the heart economy were gentler or harsher, there's a global multiplier, separate daily caps
-for hearts gained and lost, and a stronger-negatives switch.
+You can keep MCA's vanilla Chat alongside the hub (`ADDITIVE`), replace it (`REPLACE`), or hide the
+hub (`HIDDEN`). Topics, moods, templated lines, weather and season lines, village gossip, checks,
+four-tier outcomes, gestures, camera framing, emotional text effects, and 2.0.0 social-life features
+all switch on and off independently — disabled features degrade cleanly without breaking
+mid-conversation. Full details are in the project's `CONFIG.md` and `docs/CONFIGURATION.md`.
 
-Disabled features degrade to graceful fallback lines rather than breaking mid-conversation. Full
-details are in the project's `CONFIG.md`.
-
-> **Upgrading from before 1.5.0?** The gameplay values moved out of the common file into the new
-> per-world server file. Anything you customised needs copying across; anything you didn't keeps the
-> same default.
+> **Upgrading from `1.8.x`?** Existing `1.8.x` world data migrates non-destructively on startup (back
+> up your world first as good practice). If you play with **MCA: Quests**, both mods bind **`J`** by
+> default — rebind one in Controls or open the Social Journal with `/conversations journal`.
 
 ---
 
-## For datapack & modpack authors
+## For datapack, resource-pack & mod authors
 
-Almost all of the dialogue is **data**, not code. MCA merges same-named questions across namespaces,
-so packs can add topics, extend the hub, or plug into a category without touching Java. The Java side
-only registers a handful of custom dialogue conditions and actions into MCA's public registries. See
-the project's `DATAPACK.md` for the full JSON vocabulary.
+- **Datapacks:** Almost all dialogue and multi-turn `social_dialogues` are data-driven, with
+  draft-2020-12 JSON schemas and **15 ready-to-inspect sample packs** in `datapack_samples/`. Add
+  topics, branching arcs, shared activities, custom gestures, or Chat Mode synonyms without touching
+  Java. See `DATAPACK.md` and `docs/PACK_AUTHORS.md`.
+- **Resource packs:** Customize emotional text colors, styles, and motion profiles via
+  `assets/<namespace>/emotion_profiles/*.json`, or reskin the Cinematic UI panels and icons.
+- **Companion mods (`api.v1`):** Compile against the clean standalone `mcaconversations-<version>-api.jar`
+  to query social identity/emotions/relationships/memories, subscribe to `SocialEventPostedEvent`, or
+  register custom SPI providers (topics, activities, games, mail carriers, standing, craft provenance,
+  or Cinematic menu extensions) with zero static MCA coupling. See `docs/PUBLIC_API.md`.
 
 ---
 
 ## Status & license
 
-Alpha — actively developed; feedback and bug reports welcome. Licensed **GPL-3.0-only**, matching
+Actively developed; feedback and bug reports welcome. Licensed **GPL-3.0-only**, matching
 MCA Reborn.

@@ -1,5 +1,6 @@
 package dev.otectus.mcaconversations.client.dialogue;
 
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionLineLayout;
 import net.minecraft.util.FormattedCharSequence;
 
 import java.util.List;
@@ -9,6 +10,7 @@ public record PreparedDialogueCard(
         long offerRevision,
         DialogueChoiceLayout.Layout layout,
         List<FormattedCharSequence> questionLines,
+        EmotionLineLayout questionLayout,
         List<PreparedChoiceRow> visibleRows,
         int lineStep,
         int numberColumn,
@@ -17,6 +19,17 @@ public record PreparedDialogueCard(
     public PreparedDialogueCard {
         questionLines = List.copyOf(questionLines);
         visibleRows = List.copyOf(visibleRows);
+    }
+
+    public PreparedDialogueCard(
+            long offerRevision,
+            DialogueChoiceLayout.Layout layout,
+            List<FormattedCharSequence> questionLines,
+            List<PreparedChoiceRow> visibleRows,
+            int lineStep,
+            int numberColumn,
+            boolean compact) {
+        this(offerRevision, layout, questionLines, null, visibleRows, lineStep, numberColumn, compact);
     }
 
     /**

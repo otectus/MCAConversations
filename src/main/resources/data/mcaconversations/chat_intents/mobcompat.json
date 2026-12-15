@@ -1,0 +1,387 @@
+{
+  "_comment": [
+    "Typed entries into MCA: Mob Compatibility's species and role topics ('Kindred & Outsiders').",
+    "Bound to the same catalog rows the GUI uses; gated to matching species via TopicGate."
+  ],
+  "intents": {
+    "mobcompat.illager_ways": {
+      "question": "conversations.cat.mobcompat",
+      "answer": "illager_ways",
+      "keywords": {
+        "illager": 1.8,
+        "pillager": 1.8,
+        "vindicator": 1.8,
+        "evoker": 1.8,
+        "raid": 1.4,
+        "saque": 1.6,
+        "outpost": 1.4,
+        "posto": 1.3
+      },
+      "requiresAny": [
+        "illager",
+        "pillager",
+        "vindicator",
+        "evoker",
+        "raid",
+        "saque"
+      ],
+      "phrases": [
+        "tell me about illager ways",
+        "what drives the pillager raids",
+        "fale sobre os costumes illager",
+        "por que os saqueadores vivem em guerra"
+      ],
+      "category": "topics"
+    },
+    "mobcompat.witch_craft": {
+      "question": "conversations.cat.mobcompat",
+      "answer": "witch_craft",
+      "keywords": {
+        "cauldron": 1.8,
+        "brew": 1.6,
+        "potion": 1.5,
+        "witch": 1.8,
+        "hex": 1.6,
+        "caldeirao": 1.8,
+        "pocao": 1.5,
+        "bruxaria": 1.8
+      },
+      "requiresAny": [
+        "cauldron",
+        "brew",
+        "potion",
+        "witch",
+        "hex",
+        "caldeirao",
+        "bruxaria"
+      ],
+      "phrases": [
+        "what are you brewing in that cauldron",
+        "tell me about your witch craft",
+        "o que voce anda fervendo no caldeirao",
+        "me conta sobre a sua bruxaria"
+      ],
+      "category": "topics"
+    },
+    "mobcompat.ribbit_ways": {
+      "question": "conversations.cat.mobcompat",
+      "answer": "ribbit_ways",
+      "keywords": {
+        "ribbit": 1.8,
+        "frog": 1.6,
+        "lilypad": 1.6,
+        "croak": 1.6,
+        "swamp": 1.4,
+        "sapo": 1.7,
+        "pantano": 1.5,
+        "brejo": 1.6
+      },
+      "requiresAny": [
+        "ribbit",
+        "frog",
+        "lilypad",
+        "croak",
+        "swamp",
+        "sapo",
+        "brejo"
+      ],
+      "phrases": [
+        "how is life out in the ribbit swamp",
+        "do you miss the lilypads and rain",
+        "como e a vida no brejo dos ribbits",
+        "voces sentem falta da chuva no pantano"
+      ],
+      "category": "topics"
+    },
+    "mobcompat.dwarf_ways": {
+      "question": "conversations.cat.mobcompat",
+      "answer": "dwarf_ways",
+      "keywords": {
+        "dwarf": 1.8,
+        "dwarven": 1.8,
+        "ale": 1.5,
+        "forge": 1.4,
+        "anvil": 1.4,
+        "anao": 1.8,
+        "anoes": 1.8,
+        "forja": 1.5,
+        "cerveja": 1.5
+      },
+      "requiresAny": [
+        "dwarf",
+        "dwarven",
+        "ale",
+        "anao",
+        "anoes",
+        "forja"
+      ],
+      "phrases": [
+        "tell me about the dwarven halls",
+        "how do dwarfs work stone and steel",
+        "me fale sobre os saloes dos anoes",
+        "como vai o trabalho na forja ana"
+      ],
+      "category": "topics"
+    },
+    "mobcompat.goblin_ways": {
+      "question": "conversations.cat.mobcompat",
+      "answer": "goblin_ways",
+      "keywords": {
+        "goblin": 1.8,
+        "goblins": 1.8,
+        "trinket": 1.5,
+        "bargain": 1.4,
+        "scrap": 1.4,
+        "bugiganga": 1.6,
+        "pechincha": 1.6,
+        "sucata": 1.5
+      },
+      "requiresAny": [
+        "goblin",
+        "goblins",
+        "trinket",
+        "bugiganga",
+        "pechincha"
+      ],
+      "phrases": [
+        "what are goblins always scheming",
+        "show me your finest goblin bargain",
+        "o que os goblins andam tramando",
+        "tem alguma pechincha goblin ai"
+      ],
+      "category": "topics"
+    },
+    "mobcompat.kobold_ways": {
+      "question": "conversations.cat.mobcompat",
+      "answer": "kobold_ways",
+      "keywords": {
+        "kobold": 1.8,
+        "kobolds": 1.8,
+        "hoard": 1.7,
+        "shiny": 1.6,
+        "warren": 1.6,
+        "toca": 1.6,
+        "tesouro": 1.5,
+        "brilhante": 1.6
+      },
+      "requiresAny": [
+        "kobold",
+        "kobolds",
+        "hoard",
+        "warren",
+        "brilhante"
+      ],
+      "phrases": [
+        "how does a kobold guard its hoard",
+        "tell me about life in the kobold warren",
+        "como um kobold guarda o tesouro",
+        "como e a vida na toca dos kobolds"
+      ],
+      "category": "topics"
+    },
+    "mobcompat.sea_dweller_ways": {
+      "question": "conversations.cat.mobcompat",
+      "answer": "sea_dweller_ways",
+      "keywords": {
+        "mermorph": 1.8,
+        "seadweller": 1.8,
+        "tide": 1.6,
+        "coral": 1.6,
+        "ocean": 1.5,
+        "mare": 1.7,
+        "oceano": 1.6,
+        "tritao": 1.8
+      },
+      "requiresAny": [
+        "mermorph",
+        "seadweller",
+        "tide",
+        "coral",
+        "mare",
+        "oceano"
+      ],
+      "phrases": [
+        "what lies beneath the open tide",
+        "tell me about life among the mermorphs",
+        "o que existe sob as ondas do oceano",
+        "como e a vida entre os mermorphs"
+      ],
+      "category": "topics"
+    },
+    "mobcompat.wanderer_ways": {
+      "question": "conversations.cat.mobcompat",
+      "answer": "wanderer_ways",
+      "keywords": {
+        "llama": 1.7,
+        "caravan": 1.7,
+        "vinery": 1.6,
+        "winemaker": 1.8,
+        "itinerant": 1.7,
+        "lhama": 1.7,
+        "caravana": 1.7,
+        "vinhateiro": 1.8
+      },
+      "requiresAny": [
+        "llama",
+        "caravan",
+        "vinery",
+        "winemaker",
+        "itinerant",
+        "lhama",
+        "vinhateiro"
+      ],
+      "phrases": [
+        "where have your caravan roads taken you",
+        "how do the llamas hold up on the road",
+        "por quais estradas sua caravana ja passou",
+        "como e viajar sempre pela estrada"
+      ],
+      "category": "topics"
+    },
+    "mobcompat.arcane_ways": {
+      "question": "conversations.cat.mobcompat",
+      "answer": "arcane_ways",
+      "keywords": {
+        "arcane": 1.8,
+        "mana": 1.8,
+        "spellbook": 1.8,
+        "pyromancer": 1.8,
+        "cryomancer": 1.8,
+        "arcano": 1.8,
+        "grimorio": 1.8,
+        "feiticaria": 1.7
+      },
+      "requiresAny": [
+        "arcane",
+        "mana",
+        "spellbook",
+        "pyromancer",
+        "cryomancer",
+        "arcano",
+        "grimorio"
+      ],
+      "phrases": [
+        "how do you discipline your arcane spells",
+        "tell me about the art of spellcraft",
+        "como voce domina sua magia arcana",
+        "fale sobre o estudo do grimorio"
+      ],
+      "category": "topics"
+    },
+    "mobcompat.service_ways": {
+      "question": "conversations.cat.mobcompat",
+      "answer": "service_ways",
+      "keywords": {
+        "patrol": 1.6,
+        "watchtower": 1.6,
+        "recruit": 1.8,
+        "banner": 1.6,
+        "barracks": 1.7,
+        "quartel": 1.7,
+        "recruta": 1.8,
+        "patrulha": 1.6
+      },
+      "requiresAny": [
+        "patrol",
+        "watchtower",
+        "recruit",
+        "banner",
+        "barracks",
+        "quartel",
+        "recruta",
+        "patrulha"
+      ],
+      "phrases": [
+        "how is duty on patrol lately",
+        "tell me about life in the garrison and service",
+        "como anda o servico na patrulha",
+        "me conta como e servir na guarnicao"
+      ],
+      "category": "topics"
+    },
+    "mobcompat.surrender_parley": {
+      "question": "conversations.cat.mobcompat",
+      "answer": "surrender_parley",
+      "keywords": {
+        "surrender": 1.9,
+        "parley": 1.8,
+        "truce": 1.7,
+        "mercy": 1.6,
+        "rendicao": 1.9,
+        "tregua": 1.7,
+        "clemencia": 1.6
+      },
+      "requiresAny": [
+        "surrender",
+        "parley",
+        "truce",
+        "mercy",
+        "rendicao",
+        "tregua",
+        "clemencia"
+      ],
+      "phrases": [
+        "let us talk about your surrender and truce",
+        "why did you ask for mercy in surrender",
+        "vamos falar da sua rendicao e tregua",
+        "quero entender sua rendicao"
+      ],
+      "category": "topics"
+    },
+    "mobcompat.redeemed_life": {
+      "question": "conversations.cat.mobcompat",
+      "answer": "redeemed_life",
+      "keywords": {
+        "redeemed": 1.9,
+        "redemption": 1.8,
+        "second": 1.3,
+        "settled": 1.5,
+        "redimido": 1.9,
+        "redencao": 1.8,
+        "recomeco": 1.6
+      },
+      "requiresAny": [
+        "redeemed",
+        "redemption",
+        "settled",
+        "redimido",
+        "redencao",
+        "recomeco"
+      ],
+      "phrases": [
+        "how is your redeemed life in town",
+        "how does redemption feel now you settled here",
+        "como vai sua nova vida depois da redencao",
+        "como e viver redimido na vila"
+      ],
+      "category": "topics"
+    },
+    "mobcompat.offer_redemption": {
+      "question": "conversations.cat.mobcompat",
+      "answer": "offer_redemption",
+      "keywords": {
+        "redeem": 2.0,
+        "forgive": 1.8,
+        "spare": 1.6,
+        "join": 1.4,
+        "redimir": 2.0,
+        "perdoar": 1.8,
+        "acolher": 1.7
+      },
+      "requiresAny": [
+        "redeem",
+        "forgive",
+        "redimir",
+        "perdoar",
+        "acolher"
+      ],
+      "phrases": [
+        "i want to redeem you into the village",
+        "let me forgive and redeem you",
+        "quero redimir voce na vila",
+        "aceite minha oferta para perdoar e acolher voce"
+      ],
+      "category": "topics"
+    }
+  }
+}

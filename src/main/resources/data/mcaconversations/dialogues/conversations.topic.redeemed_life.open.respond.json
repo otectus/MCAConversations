@@ -1,0 +1,109 @@
+{
+  "answers": [
+    {
+      "name": "ask_fitting_in",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "redeemed_life.open.neighbors_described"
+            },
+            "conversations_disposition_apply": {
+              "topic": "redeemed_life.transition",
+              "deltas": {
+                "warmth": 2,
+                "trust": 2
+              }
+            },
+            "next": "conversations.topic.redeemed_life.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.redeemed_life.open.neighbors_described"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "encourage_fresh_start",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "redeemed_life.open.encouraged"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.redeemed_life.encouraged",
+              "delta": 2,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "redeemed_life.transition",
+              "deltas": {
+                "trust": 3,
+                "warmth": 3,
+                "respect": 2
+              }
+            },
+            "next": "conversations.topic.redeemed_life.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.redeemed_life.open.encouraged"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "doubt_redemption",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "redeemed_life.open.stung_by_doubt"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.redeemed_life.doubted",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "redeemed_life.transition",
+              "deltas": {
+                "warmth": -2,
+                "tension": 3
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.redeemed_life.open.stung_by_doubt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.redeemed_life.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

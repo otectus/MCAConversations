@@ -75,6 +75,10 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
     static final String FALLBACK_GATED_SCOPE_MIXIN =
             "dev.otectus.mcaconversations.mixin.client.DialogueTypeGatedOverlayScopeMixin";
 
+    /** Optional Townstead RPG-dialogue gate override (0.8.0+; skipped cleanly on 0.7.6). */
+    static final String TOWNSTEAD_CONFIG_OVERRIDE_MIXIN =
+            "dev.otectus.mcaconversations.mixin.client.TownsteadConfigDialogueOverrideMixin";
+
     /** The shapes of {@code followPlayer} this mod has a handler for. */
     public enum FollowShape { VILLAGER, VILLAGER_AND_TIME }
 
@@ -101,6 +105,10 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
             ApplyFallbackShape shape = applyFallbackShape(classBytes(owner, targetClassName));
             return shape != null && mixinClassName.equals(
                     shape == ApplyFallbackShape.KEY_ONLY ? FALLBACK_SCOPE_MIXIN : FALLBACK_GATED_SCOPE_MIXIN);
+        }
+        if (TOWNSTEAD_CONFIG_OVERRIDE_MIXIN.equals(mixinClassName)) {
+            byte[] bytes = classBytes(owner, targetClassName);
+            return bytes == null || hasIsRpgDialogueEnabled(bytes);
         }
         return !LEGACY_PANEL_MIXIN.equals(mixinClassName) || !Boolean.TRUE.equals(present("townstead", CLIENT_API_V1));
     }
@@ -222,6 +230,27 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
             return found;
         } catch (Throwable t) {
             return null;
+        }
+    }
+
+    /** True when {@code TownsteadConfig} declares static {@code boolean isRpgDialogueEnabled()}. */
+    public static boolean hasIsRpgDialogueEnabled(byte[] bytes) {
+        if (bytes == null) {
+            return false;
+        }
+        try {
+            ClassNode node = new ClassNode();
+            new org.objectweb.asm.ClassReader(bytes).accept(node, org.objectweb.asm.ClassReader.SKIP_CODE);
+            for (org.objectweb.asm.tree.MethodNode method : node.methods) {
+                if ("isRpgDialogueEnabled".equals(method.name)
+                        && (method.access & org.objectweb.asm.Opcodes.ACC_STATIC) != 0
+                        && "()Z".equals(method.desc)) {
+                    return true;
+                }
+            }
+            return false;
+        } catch (Throwable t) {
+            return false;
         }
     }
 

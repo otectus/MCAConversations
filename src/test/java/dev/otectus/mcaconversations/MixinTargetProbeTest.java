@@ -94,7 +94,10 @@ class MixinTargetProbeTest {
         INJECTION_POINTS.put("NetworkHandlerMixin", List.of("sendToPlayer"));
         INJECTION_POINTS.put("DialoguesMixin", List.of("getQuestion"));
         INJECTION_POINTS.put("QuestionMixin", List.of("getValidAnswers"));
+        INJECTION_POINTS.put("EntityCommandHandlerMixin", List.of("stopInteracting"));
+        INJECTION_POINTS.put("InteractionDialogueInitMessageMixin", List.of("receive"));
         INJECTION_POINTS.put("InteractionDialogueMessageMixin", List.of("receive"));
+        INJECTION_POINTS.put("InteractionVillagerMessageMixin", List.of("receive"));
         // MCA's walk-toward-the-player step, cancelled while a managed discussion holds the villager.
         // Private, and deliberately chosen over the Behavior lifecycle methods, whose names differ
         // between 7.6.20 and everything after it; followPlayer is the one name stable across the
@@ -111,7 +114,7 @@ class MixinTargetProbeTest {
         INJECTION_POINTS.put("DialogueTypeGatedOverlayScopeMixin", List.of("applyFallback"));
         INJECTION_POINTS.put("VillagerMessageMixin", List.of("<init>", "getMessage", "getContent"));
         INJECTION_POINTS.put("InteractScreenChoiceMixin", List.of("<init>", "m_88315_", "m_7933_",
-                "m_6375_", "m_6050_", "m_7379_", "m_86600_", "setLastPhrase"));
+                "m_6375_", "m_6050_", "m_7379_", "m_86600_", "setLastPhrase", "setSpouse"));
     }
 
     @Test

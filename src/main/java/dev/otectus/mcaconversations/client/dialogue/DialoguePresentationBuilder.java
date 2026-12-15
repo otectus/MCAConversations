@@ -1,5 +1,11 @@
 package dev.otectus.mcaconversations.client.dialogue;
 
+import dev.otectus.mcaconversations.McaConversationsConfig;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionClientSettings;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionLineLayout;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionMarkupParser;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionProfile;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionSourceResolver;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -18,6 +24,7 @@ public final class DialoguePresentationBuilder {
             int screenHeight,
             int fontLineHeight,
             List<FormattedCharSequence> questionLines,
+            EmotionLineLayout questionLayout,
             List<Component> answers,
             List<List<FormattedCharSequence>> answerLines,
             List<Integer> normalHeights,
@@ -35,6 +42,24 @@ public final class DialoguePresentationBuilder {
             compactHeights = List.copyOf(compactHeights);
         }
 
+        public Model(
+                long offerRevision,
+                int screenWidth,
+                int screenHeight,
+                int fontLineHeight,
+                List<FormattedCharSequence> questionLines,
+                List<Component> answers,
+                List<List<FormattedCharSequence>> answerLines,
+                List<Integer> normalHeights,
+                List<Integer> compactHeights,
+                DialogueChoiceLayout.PageMap pageMap,
+                DialogueChoiceLayout.HeaderSpec header,
+                int numberColumn,
+                boolean footer) {
+            this(offerRevision, screenWidth, screenHeight, fontLineHeight, questionLines, null,
+                    answers, answerLines, normalHeights, compactHeights, pageMap, header, numberColumn, footer);
+        }
+
         /**
          * Re-packs pages for a different footer reservation. Only the page map depends on whether a
          * footer strip is reserved, so this reuses the wrapped text rather than splitting every
@@ -49,7 +74,7 @@ public final class DialoguePresentationBuilder {
             DialogueChoiceLayout.HeaderSpec resolved = DialogueChoiceLayout.headerFor(screenWidth,
                     screenHeight, fontLineHeight, header.hasPortrait(), footer, false);
             return new Model(offerRevision, screenWidth, screenHeight, fontLineHeight, questionLines,
-                    answers, answerLines, normalHeights, compactHeights,
+                    questionLayout, answers, answerLines, normalHeights, compactHeights,
                     DialogueChoiceLayout.packPages(screenHeight, questionLines.size(), fontLineHeight,
                             normalHeights, compactHeights, footer, resolved),
                     resolved, numberColumn, footer);
@@ -104,12 +129,22 @@ public final class DialoguePresentationBuilder {
                 screenWidth, screenHeight, font.lineHeight, portrait, footer, false);
         FormattedText question = exactQuestion != null ? exactQuestion
                 : SpeakerTextStyler.fromLegacy(legacyQuestion);
-        question = SpeakerTextStyler.style(question, speakerName, silent);
-        List<FormattedCharSequence> questionLines = List.copyOf(
-                font.split(question, DialogueChoiceLayout.questionTextWidth(screenWidth, header)));
-        if (questionLines.isEmpty()) {
-            questionLines = List.of(FormattedCharSequence.EMPTY);
-        }
+        EmotionMarkupParser.ParsedDialogue parsedQuestion = EmotionSourceResolver
+                .resolve(question, speakerName, silent)
+                .withLeadingSpeakerAccent(speakerName, silent, ClientChoiceController.speakerNameAccent());
+        EmotionLineLayout questionLayout = EmotionLineLayout.build(
+                parsedQuestion,
+                font,
+                DialogueChoiceLayout.questionTextWidth(screenWidth, header),
+                EmotionProfile.SurfaceTone.DARK,
+                EmotionClientSettings.formattingEnabled(),
+                ClientChoiceController.questionRevealMode(),
+                McaConversationsConfig.textSpeedMultiplier(),
+                EmotionClientSettings.typewriterPacingEnabled(),
+                offer.revision());
+        List<FormattedCharSequence> questionLines = questionLayout.staticSequences().isEmpty()
+                ? List.of(FormattedCharSequence.EMPTY)
+                : questionLayout.staticSequences();
 
         // The badge gutter follows the active font, so a wide font widens the column rather than
         // letting the badge sit underneath the first character of every answer.
@@ -120,10 +155,11 @@ public final class DialoguePresentationBuilder {
         List<Integer> normal = new ArrayList<>(offer.answerIds().size());
         List<Integer> compact = new ArrayList<>(offer.answerIds().size());
         for (String answerId : offer.answerIds()) {
-            Component answer = answerTextOverride != null
+            Component rawAnswer = answerTextOverride != null
                     ? answerTextOverride.apply(answerId)
                     : attentionLabel(offer, answerId)
                             .orElseGet(() -> Component.translatable("dialogue." + offer.questionId() + "." + answerId));
+            Component answer = EmotionMarkupParser.stripToPlainComponent(rawAnswer);
             List<FormattedCharSequence> wrapped = List.copyOf(font.split(answer, answerWidth));
             if (wrapped.isEmpty()) {
                 wrapped = List.of(FormattedCharSequence.EMPTY);
@@ -136,7 +172,7 @@ public final class DialoguePresentationBuilder {
         DialogueChoiceLayout.PageMap pages = DialogueChoiceLayout.packPages(screenHeight,
                 questionLines.size(), font.lineHeight, normal, compact, footer, header);
         return new Model(offer.revision(), screenWidth, screenHeight, font.lineHeight,
-                questionLines, answers, lines, normal, compact, pages, header, numberColumn, footer);
+                questionLines, questionLayout, answers, lines, normal, compact, pages, header, numberColumn, footer);
     }
 
     public static PreparedDialogueCard page(Model model, ClientChoiceState state) {
@@ -188,7 +224,7 @@ public final class DialoguePresentationBuilder {
                     model.answers().get(absolute), model.answerLines().get(absolute),
                     outside, absolute == expanded));
         }
-        return new PreparedDialogueCard(model.offerRevision(), layout, model.questionLines(), rows,
+        return new PreparedDialogueCard(model.offerRevision(), layout, model.questionLines(), model.questionLayout(), rows,
                 DialogueChoiceLayout.lineStep(model.fontLineHeight()), model.numberColumn(), compact);
     }
 }

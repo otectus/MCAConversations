@@ -1,0 +1,108 @@
+{
+  "answers": [
+    {
+      "name": "ask_music",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "ribbit_ways.open.music_told"
+            },
+            "conversations_disposition_apply": {
+              "topic": "ribbit_ways.swamp",
+              "deltas": {
+                "warmth": 2,
+                "familiarity": 2
+              }
+            },
+            "next": "conversations.topic.ribbit_ways.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.ribbit_ways.open.music_told"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "praise_village",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "ribbit_ways.open.cheered"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.ribbit_ways.praised",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "ribbit_ways.swamp",
+              "deltas": {
+                "warmth": 3,
+                "respect": 1
+              }
+            },
+            "next": "conversations.topic.ribbit_ways.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.ribbit_ways.open.cheered"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tease_mud",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "ribbit_ways.open.pouted"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.ribbit_ways.dismissed",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "ribbit_ways.swamp",
+              "deltas": {
+                "warmth": -2,
+                "tension": 1
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.ribbit_ways.open.pouted"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.ribbit_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -37,6 +37,8 @@ class MixinsJsonLintTest {
                 "un-gated DialogueType overlay-scope mixin missing");
         assertTrue(clientNames.contains("client.DialogueTypeGatedOverlayScopeMixin"),
                 "gated DialogueType overlay-scope mixin missing");
+        assertTrue(clientNames.contains("client.TownsteadConfigDialogueOverrideMixin"),
+                "Townstead RPG dialogue override mixin missing");
         assertTrue(clientNames.contains("client.VillagerMessageMixin"),
                 "villager-line reuse mixin missing (UI and chat would draw variants independently)");
 

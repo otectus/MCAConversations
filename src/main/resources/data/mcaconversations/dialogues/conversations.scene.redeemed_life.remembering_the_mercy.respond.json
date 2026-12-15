@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "honor_turning_point",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "redeemed_life.remembering_the_mercy.open.deeply_moved"
+            },
+            "conversations_disposition_apply": {
+              "topic": "redeemed_life.surrender_memory",
+              "deltas": {
+                "trust": 3,
+                "respect": 3
+              }
+            },
+            "next": "conversations.scene.redeemed_life.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.redeemed_life.remembering_the_mercy.deeply_moved"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_old_haunts",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "redeemed_life.remembering_the_mercy.open.bittersweet_past"
+            },
+            "conversations_disposition_apply": {
+              "topic": "redeemed_life.surrender_memory",
+              "deltas": {
+                "warmth": 2
+              }
+            },
+            "next": "conversations.scene.redeemed_life.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.redeemed_life.remembering_the_mercy.bittersweet_past"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.redeemed_life.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

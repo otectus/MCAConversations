@@ -1,0 +1,597 @@
+{
+  "topic": "surrender_parley",
+  "repeatable": true,
+  "mobcompat_surrender_state": ["calmly_surrendered"],
+  "entry": {
+    "question": "conversations.cat.mobcompat",
+    "answer": "surrender_parley"
+  },
+  "return_question": "conversations.cat.mobcompat",
+  "leave_lines": {
+    "en": [
+      "Both hands stay visible. Do not test that truce lightly.",
+      "Keep your distance and neither of us spills blood today.",
+      "I am still right here under watch, stranger."
+    ],
+    "pt": [
+      "As duas maos seguem visiveis. Nao teste essa tregua a toa.",
+      "Mantenha distancia e nenhum de nos derrama sangue hoje.",
+      "Continuo aqui sob vigilancia, forasteiro."
+    ]
+  },
+  "ages": ["teen", "adult"],
+  "leave_label": {
+    "en": "Stay calm. We are done talking for now.",
+    "pt": "Fique calmo. Terminamos nossa conversa por agora."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Hands down and steel dropped. What else do you want to ask?",
+      "pt": "Armas no chao e maos vazias. O que mais voce quer perguntar?"
+    },
+    "leave": {
+      "en": "Hold this truce while I step back.",
+      "pt": "Mantenha a tregua enquanto eu me afasto."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "My weapon is down. Speak plainly and tell me what kind of mercy or bargain this is.",
+        "I surrendered so the bloodshed stops here. Ask what you came to ask.",
+        "Both palms remain open in the dust. Name the terms of our truce."
+      ],
+      "pt": [
+        "Minha arma esta no chao. Fale claro e diga que tipo de acordo ou clemencia e essa.",
+        "Eu me rendi para encerrar esse combate. Pergunte o que veio saber.",
+        "As duas palmas seguem abertas diante de voce. Diga os termos da nossa tregua."
+      ]
+    },
+    "open": {
+      "subject": "surrender_parley.truce",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": ["clarify", "acknowledge"],
+      "prompt": {
+        "en": "Spoken over dropped arms and shallow breath.",
+        "pt": "Dito sobre armas caidas e folego curto."
+      },
+      "lines": {
+        "en": [
+          "The fight is out of me for now. Say whether you want answers, tribute, or a new start.",
+          "Hands empty and ears open. Talk fast before nerves turn sour again.",
+          "You spared a breathless foe—now state clearly what comes next."
+        ],
+        "pt": [
+          "A luta acabou para mim por hora. Diga se quer respostas, acordo ou recomeco.",
+          "Maos vazias e ouvidos atentos. Fale logo antes que os nervos azedem.",
+          "Voce poupou quem baixou a guarda—agora diga claro o que vem depois."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_terms",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What made you finally lay down your weapons?",
+            "pt": "O que fez voce finalmente baixar suas armas?"
+          },
+          "phrases": ["why did you lay down weapons", "what made you surrender"],
+          "phrases_pt": ["por que voce baixou suas armas", "o que levou voce a render"],
+          "requires_any": ["weapons", "surrender", "armas", "render"],
+          "disposition": {"trust": 1, "respect": 2},
+          "reaction": {
+            "id": "reason_given",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "A broken edge and clear odds. Only fools die proud over nothing.",
+                "Watching steel fly out of empty hands wakes a soldier faster than any lecture.",
+                "Maybe I am simply tired of bleeding on unfamiliar dirt for banners that forget names."
+              ],
+              "pt": [
+                "Lamina perdida e conta simples. So tolos morrem por vaidade vazia.",
+                "Ver o ferro voar das maos acorda qualquer combatente mais rapido que sermao.",
+                "Talvez eu esteja cansado de sangrar em terra estranha por quem esquece nossos nomes."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 3
+          }
+        },
+        {
+          "name": "reassure_safety",
+          "stance": "empathy",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Keep peace and hold the truce, and nobody hurts you.",
+            "pt": "Guarde a paz e cumpra esta tregua que ninguem vai ferir voce."
+          },
+          "phrases": ["keep peace and hold the truce", "stay peaceful and stay safe"],
+          "phrases_pt": ["guarde a paz e fique seguro", "cumpra esta tregua sem medo"],
+          "requires_any": ["truce", "peace", "peaceful", "paz", "tregua"],
+          "disposition": {"trust": 3, "warmth": 2, "tension": -3},
+          "affection": {
+            "decision": "topic.surrender_parley.reassured",
+            "delta": 2,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "truce_kept",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Strange words to hear after a brawl, yet your voice rings steady. I will hold still.",
+                "Then my side of the bargain stands too: clean hands, quiet boots.",
+                "Bring a fair peace token when you mean it—perhaps this exile does not need a grave."
+              ],
+              "pt": [
+                "Palavras raras depois de um confronto, mas sua voz parece firme. Vou aguardar.",
+                "Entao cumpro minha parte: maos limpas e passos quietos.",
+                "Traga um sinal digno de paz quando quiser selar isso—talvez esse exilio tenha outro fim."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 3
+          }
+        },
+        {
+          "name": "warn_betrayal_cost",
+          "stance": "dismissal",
+          "answers": ["acknowledge"],
+          "tone": "blunt",
+          "outcome": "resisted",
+          "label": {
+            "en": "Try reaching for stealth steel and this truce ends right there.",
+            "pt": "Tente puxar ferro escondido e essa tregua acaba na hora."
+          },
+          "phrases": ["reach for stealth steel and truce ends", "make one wrong move in surrender"],
+          "phrases_pt": ["tente puxar ferro e acabou", "um passo errado quebra a rendicao"],
+          "requires_any": ["steel", "wrong", "ferro", "passo"],
+          "disposition": {"respect": 1, "tension": 3},
+          "affection": {
+            "decision": "topic.surrender_parley.warned",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "bristled",
+            "act": "qualify",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Keep your own swing clean too, then. Strike a kneeling captive and truce turns to ashes.",
+                "I know the bargain cuts both ways. Do not pretend only one blade draws first.",
+                "Watch your own temper before lecturing mine."
+              ],
+              "pt": [
+                "Mantenha seu golpe limpo tambem. Ferir quem baixou a guarda transforma tregua em cinzas.",
+                "Sei bem que esse trato vale para os dois lados. Nao finja virtude barata.",
+                "Vigie sua propria furia antes de medir a minha."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 3
+          }
+        }
+      ],
+      "epistemic": "inferred"
+    },
+    "more": {
+      "subject": "surrender_parley.terms",
+      "act": "explain",
+      "polarity": "mixed",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "shape": "debate",
+      "obligations": ["clarify", "acknowledge"],
+      "prompt": {
+        "en": "What lies beyond dropping arms.",
+        "pt": "O que existe alem de largar as armas."
+      },
+      "lines": {
+        "en": [
+          "Living without a banner feels strange at first—every road looks longer when you walk it alone.",
+          "If someone brings an honest peace offering and open hands, I might actually put my craft to quiet work.",
+          "Do not mistake quiet breathing for apathy. Folks remember who spared them and who struck twice."
+        ],
+        "pt": [
+          "Viver sem estandarte parece estranho no comeco—toda estrada fica maior a pe sozinho.",
+          "Se alguem trouxer um sinal honesto de paz e maos abertas, talvez eu possa usar meu oficio em paz.",
+          "Nao confunda silencio com descaso. Todo mundo lembra quem poupou e quem bateu duas vezes."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_future_trade",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What honest trade would you take up if cleared to stay?",
+            "pt": "Qual oficio honesto voce escolheria se ficasse aqui?"
+          },
+          "phrases": ["what honest trade would you take up", "what work would you do here"],
+          "phrases_pt": ["qual oficio honesto voce faria aqui", "em que trabalharia na vila"],
+          "requires_any": ["trade", "work", "oficio", "trabalharia"],
+          "disposition": {"respect": 2, "trust": 1},
+          "reaction": {
+            "id": "trade_pondered",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Mending palisades, watching night roads, or tending herbs—better than waiting on ambush bells.",
+                "Anything needing steady wrists instead of looted gold. Even an old scout knows mortar and oak.",
+                "Maybe sweeping ash from a smithy floor. Quiet work beats frostbite under dark pines."
+              ],
+              "pt": [
+                "Consertar cercas, vigiar estradas a noite ou cuidar de ervas—melhor que viver de emboscada.",
+                "Qualquer servico que peca firmeza em vez de saque. Ate velho batedor entende de madeira.",
+                "Talvez varrer cinzas numa ferraria. Trabalho calmo supera frio sob pinheiros."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 3
+          }
+        },
+        {
+          "name": "affirm_word_counts",
+          "stance": "empathy",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Actions steady the town faster than any old reputation.",
+            "pt": "Atos firmam a vila mais depressa do que qualquer fama antiga."
+          },
+          "phrases": ["actions outweigh old reputations", "steady deeds earn clean trust"],
+          "phrases_pt": ["atos pesam mais que fama antiga", "acoes firmes trazem confianca"],
+          "requires_any": ["actions", "deeds", "atos", "acoes"],
+          "disposition": {"trust": 2, "warmth": 2},
+          "reaction": {
+            "id": "fair_standard",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Now that is a measure even an outcast can respect. Watch my steps closely.",
+                "Deeds leave cleaner ink than speeches. Keep that rule between us.",
+                "Agreed cleanly—may tomorrow judge straighter than yesterday."
+              ],
+              "pt": [
+                "Essa e uma medida que ate um proscrito respeita. Observe meus passos.",
+                "Atos escrevem mais firme que discursos. Guardemos essa regra.",
+                "Combinado com honra—que o amanha julgue melhor que o ontem."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 3
+          }
+        }
+      ],
+      "epistemic": "inferred"
+    }
+  },
+  "scenes": [
+    {
+      "name": "pleading_and_mercy",
+      "subject": "surrender_parley.mercy",
+      "shape": "problem_solve",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "opinion",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.surrender_stage", "is": "surrendered", "unknown": "fail"},
+        {"field": "mobcompat.betrayal_count", "is": 0, "unknown": "pass"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 40,
+      "prompt": {"en": "Asking whether mercy reaches an outlaw.", "pt": "Perguntando se a clemencia alcanca um proscrito."},
+      "lines": {
+        "en": [
+          "Look at me without banner or blade: if someone brings a token of mercy, would your town really let an outcast live inside the walls?",
+          "Most folk want a trophy or a corpse. Very few stop long enough to ask whether a scarred fighter wants another chance.",
+          "Hold your steel steady and answer true—could a fresh oath wash out old marches against this village?"
+        ],
+        "pt": [
+          "Olhe para mim sem estandarte nem lamina: se alguem trouxer um sinal de clemencia, a vila deixaria mesmo um exilado viver nos muros?",
+          "Quase todos querem trofeu ou cova. Poucos param para perguntar se um exilado quer recomecar.",
+          "Segure seu aco e responda direito—um juramento novo apaga antigas marchas contra esta vila?"
+        ]
+      },
+      "replies": [
+        {
+          "name": "promise_chance",
+          "stance": "empathy",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Hold steady with patience and peace can open the village gates.",
+            "pt": "Espere com paciencia pois a paz abre as portas da vila."
+          },
+          "phrases": ["patience can open the village gates", "you deserve a fresh village chance"],
+          "phrases_pt": ["paciencia abre as portas da vila", "voce merece recomecar em paz"],
+          "requires_any": ["gates", "chance", "portas", "recomecar"],
+          "disposition": {"trust": 4, "warmth": 3, "tension": -3},
+          "affection": {
+            "decision": "topic.surrender_parley.promise",
+            "delta": 2,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "humbled",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Then I will endure the stares and wait on a token of grace. Do not break faith while my hands lie bare.",
+                "Kindness cuts deeper than iron when you least expect it. I remember faces that kept their word.",
+                "Bring peace honestly and I will lay old slogans in the dirt for good."
+              ],
+              "pt": [
+                "Entao aguento os olhares e espero um gesto de paz. Nao quebre sua palavra comigo desarmado.",
+                "Bondade fere mais fundo que ferro quando surge na queda. Guardo quem manteve a palavra.",
+                "Traga paz sincera e enterro os velhos gritos de guerra de uma vez."
+              ]
+            }
+          }
+        },
+        {
+          "name": "ask_why_fought",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Why did your company march against settled towns at all?",
+            "pt": "Por que sua companhia marchou contra vilas pacatas?"
+          },
+          "phrases": ["why did your company raid settled towns", "why march against villagers"],
+          "phrases_pt": ["por que marchavam contra as vilas", "por que atacavam os aldeoes"],
+          "requires_any": ["company", "villagers", "vilas", "aldeoes"],
+          "disposition": {"respect": 2},
+          "reaction": {
+            "id": "explained_past",
+            "act": "explain",
+            "polarity": "mixed",
+            "lines": {
+              "en": [
+                "Because captains feed hungry camps on pride and plunder, and never ask what winters wait inside a cottage.",
+                "When all you are taught is siegehorn and tally-notch, peace looks like weakness until someone spares you.",
+                "Old blood debts, cold rations, and orders nobody dared question aloud."
+              ],
+              "pt": [
+                "Porque capitaes alimentam acampamentos com orgulho e saque, sem pensar em quem vive nas casas.",
+                "Quando so ensinavam cerco e pilhagem, a paz parecia fraqueza ate alguem poupar sua vida.",
+                "Dividas antigas, frio e ordens que ninguem ousava contestar."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "defiant_bargain",
+      "subject": "surrender_parley.bargain",
+      "shape": "debate",
+      "act": "resist",
+      "polarity": "mixed",
+      "predicate": "opinion",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.surrender_stage", "is": "surrendered", "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 32,
+      "prompt": {"en": "Weighing terms rather than begging.", "pt": "Negociando termos sem mendigar."},
+      "lines": {
+        "en": [
+          "Do not mistake yielded ground for broken pride. State your terms over this peace offering like an equal.",
+          "Should I barter knowledge of patrol routes and craft for freedom from chains?",
+          "Captors love sermons; pragmatic travelers trade peace for useful hands."
+        ],
+        "pt": [
+          "Nao confunda terreno cedido com orgulho quebrado. Trate dos termos de paz de igual para igual.",
+          "Se eu trocar segredos de patrulha e oficio por liberdade limpa, fechamos negocio?",
+          "Carcereiros adoram sermoes; viajantes espertos trocam clemencia por bracos uteis."
+        ]
+      },
+      "replies": [
+        {
+          "name": "value_useful_hands",
+          "stance": "practical_help",
+          "answers": ["acknowledge"],
+          "tone": "plain",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Practical skills count more inside a town than endless brawls.",
+            "pt": "Oficio util vale mais dentro da vila do que brigas sem fim."
+          },
+          "phrases": ["practical skills count more than brawls", "useful work beats fighting"],
+          "phrases_pt": ["oficio util vale mais que briga", "trabalho honesto supera combate"],
+          "requires_any": ["skills", "fighting", "oficio", "combate"],
+          "disposition": {"respect": 3, "trust": 1},
+          "reaction": {
+            "id": "respected",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Now you speak sense. Iron bends faster around an anvil than against a shield wall.",
+                "Fair measure. Give work worthy of salt and nobody misses outpost banners.",
+                "At least you bargain straight instead of preening."
+              ],
+              "pt": [
+                "Agora falou com juizo. Ferro rende mais na bigorna do que contra escudo.",
+                "Medida justa. De trabalho que mereca sal e ninguem sentira saudade de saque.",
+                "Ao menos voce negocia direito em vez de posar de santo."
+              ]
+            }
+          }
+        },
+        {
+          "name": "challenge_pride",
+          "stance": "respectful_disagreement",
+          "answers": ["clarify"],
+          "tone": "blunt",
+          "outcome": "engaged",
+          "label": {
+            "en": "Pride never fed an empty camp after defeat, either.",
+            "pt": "Orgulho sozinho tambem nunca sustentou acampamento derrotado."
+          },
+          "phrases": ["pride never fed a camp after defeat", "stubborn pride gets nobody far"],
+          "phrases_pt": ["orgulho sozinho nao sustenta derrota", "teimosia nao leva longe"],
+          "requires_any": ["pride", "defeat", "orgulho", "derrota"],
+          "disposition": {"respect": 2, "tension": 1},
+          "reaction": {
+            "id": "smirked",
+            "act": "qualify",
+            "polarity": "mixed",
+            "lines": {
+              "en": [
+                "Ha—sharp tongue on you. Perhaps that is why my steel sits in the grass and yours does not.",
+                "True enough. Pride warms cold nights poorly once winter wind finds the tent seam.",
+                "Fair blow with words too. We shall see which lasts longer—your grace or my caution."
+              ],
+              "pt": [
+                "Ha—lingua afiada a sua. Talvez por isso meu ferro ficou no mato.",
+                "Verdade dura. Orgulho esquenta pouco quando o vento frio rasga a lona.",
+                "Golpe certeiro com palavras. Veremos o que dura mais—sua graca ou minha cautela."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "after_betrayal_warning",
+      "subject": "surrender_parley.betrayed",
+      "shape": "repair",
+      "act": "explain",
+      "polarity": "negative",
+      "predicate": "memory",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.surrender_stage", "is": "surrendered", "unknown": "fail"},
+        {"field": "mobcompat.betrayal_count", "at_least": 1, "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 55,
+      "prompt": {"en": "Remembering a broken truce vividly.", "pt": "Lembrando nitidamente da tregua quebrada."},
+      "lines": {
+        "en": [
+          "Do not step so close with iron handy. I still remember what it felt like being struck after yielding.",
+          "A truce once bruised heals slowly. Speak calmly—and keep both shoulders clear of an attack.",
+          "Fool me once into kneeling while steel swings; next mistake stays etched deep."
+        ],
+        "pt": [
+          "Nao chegue tao perto com ferro em punho. Ainda lembro bem do golpe depois que baixei a guarda.",
+          "Tregua ferida cicatriza devagar. Fale calmo—e mantenha a lamina longe.",
+          "Golpear quem ja estava rendido deixa marca funda que nao some cedo."
+        ]
+      },
+      "replies": [
+        {
+          "name": "apologize_betrayal",
+          "stance": "candor",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "accepted",
+          "label": {
+            "en": "I crossed a line striking while you were unarmed. I mean to mend that.",
+            "pt": "Eu passei do limite ao ferir voce desarmado. Quero reparar isso."
+          },
+          "phrases": ["sorry for hitting you while surrendered", "i crossed a line during surrender"],
+          "phrases_pt": ["desculpa por ferir voce desarmado", "passei do limite na rendicao"],
+          "requires_any": ["line", "surrendered", "unarmed", "desarmado", "rendicao"],
+          "disposition": {"trust": 2, "respect": 2, "tension": -2},
+          "affection": {
+            "decision": "topic.surrender_parley.apology",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "wary_acceptance",
+            "act": "qualify",
+            "polarity": "mixed",
+            "lines": {
+              "en": [
+                "Words are cheap after a bruise, yet owning a bad blow takes nerve. Keep proving it.",
+                "Maybe you mean it. Time and quiet hands will tell better than apologies.",
+                "I hear you. Leave the edge sheathed from here out."
+              ],
+              "pt": [
+                "Palavras custam pouco depois do golpe, mas admitir erro pede coragem. Prove agora.",
+                "Talvez seja sincero. O tempo e maos tranquilas dizem mais que desculpas.",
+                "Entendido. Deixe o ferro na bainha daqui em diante."
+              ]
+            }
+          }
+        },
+        {
+          "name": "keep_wary_distance",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How do you steady yourself after fighting turns bitter?",
+            "pt": "Como voce mantem a calma depois que o combate azedou?"
+          },
+          "phrases": ["how do you calm down after betrayal", "steady yourself after fighting"],
+          "phrases_pt": ["como manter a calma depois do golpe", "acalmar depois do combate"],
+          "requires_any": ["betrayal", "fighting", "calma", "combate"],
+          "disposition": {"respect": 1},
+          "reaction": {
+            "id": "guarded_answer",
+            "act": "explain",
+            "polarity": "mixed",
+            "lines": {
+              "en": [
+                "By watching hands instead of eyes, and never sitting with my back toward a closed door.",
+                "Counting breaths until rage settles beneath caution. Better alert than dead.",
+                "Old habits keep pulse slow even when ribs still ache."
+              ],
+              "pt": [
+                "Olhando as maos antes dos olhos e nunca virando as costas para porta fechada.",
+                "Contando a respiracao ate a furia ceder para a cautela. Melhor atento que morto.",
+                "Habito antigo segura o pulso mesmo quando as costelas ainda doem."
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

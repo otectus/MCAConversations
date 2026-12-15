@@ -38,6 +38,7 @@ class EcosystemBridgeIsolationTest {
         assertTrue(all.containsKey("mca_reputation"));
         assertTrue(all.containsKey("mca_crime"));
         assertTrue(all.containsKey("townstead"));
+        assertTrue(all.containsKey("mca_mob_compat"));
         assertTrue(all.containsKey("runic_skills"));
         assertTrue(all.containsKey("runic_classes"));
         assertTrue(all.containsKey("runic_races"));

@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "ask_crossbow",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "illager_ways.pillager_watch.open.answered"
+            },
+            "conversations_disposition_apply": {
+              "topic": "illager_ways.pillager",
+              "deltas": {
+                "respect": 2
+              }
+            },
+            "next": "conversations.scene.illager_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.illager_ways.pillager_watch.answered"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "respect_aim",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "illager_ways.pillager_watch.open.accepted"
+            },
+            "conversations_disposition_apply": {
+              "topic": "illager_ways.pillager",
+              "deltas": {
+                "respect": 2,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.scene.illager_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.illager_ways.pillager_watch.accepted"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.illager_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

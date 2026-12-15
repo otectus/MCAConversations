@@ -45,7 +45,7 @@ public final class ConversationPresenceTracker {
         }
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.getConnection() == null
-                || !ClientChoiceMessages.isOwnedDialogueScreen(minecraft.screen)) {
+                || !ClientChoiceMessages.isPresenceHeldScreen(minecraft.screen)) {
             ticksSincePing = PING_INTERVAL_TICKS;
             return;
         }

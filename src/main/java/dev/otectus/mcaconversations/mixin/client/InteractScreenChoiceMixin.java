@@ -10,9 +10,14 @@ import dev.otectus.mcaconversations.client.dialogue.DialogueChoiceRenderer;
 import dev.otectus.mcaconversations.client.dialogue.ClientUtteranceLedger;
 import dev.otectus.mcaconversations.client.dialogue.DialogueHitTarget;
 import dev.otectus.mcaconversations.client.dialogue.UtteranceAgreement;
+import dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicDialogueGui;
+import dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicHudSuppressor;
+import dev.otectus.mcaconversations.client.dialogue.cinematic.McaClientScreenBridge;
+import dev.otectus.mcaconversations.client.dialogue.emotion.NativeInteractEmotionOverlay;
 import dev.otectus.mcaconversations.conversation.UtteranceTag;
 import dev.otectus.mcaconversations.conversation.ConversationSession;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
@@ -46,13 +51,21 @@ public abstract class InteractScreenChoiceMixin {
     @Shadow(remap = false) private String dialogAnswerHover;
     @Shadow(remap = false) private List<FormattedCharSequence> dialogQuestionText;
     @Shadow(remap = false) private String dialogQuestionId;
+    @Shadow(remap = false) private boolean inGiftMode;
+    @Shadow(remap = false) private String father;
+    @Shadow(remap = false) private String mother;
+    @Shadow(remap = false) private Component spouse;
 
     @Unique private final DialogueChoiceRenderer mcaconversations$renderer = new DialogueChoiceRenderer();
+    @Unique private final CinematicDialogueGui mcaconversations$cinematic = new CinematicDialogueGui();
+    @Unique private final NativeInteractEmotionOverlay mcaconversations$nativeOverlay =
+            new NativeInteractEmotionOverlay();
     @Unique private final UUID mcaconversations$historyConversation = UUID.randomUUID();
     @Unique private List<FormattedCharSequence> mcaconversations$savedQuestion;
     @Unique private UUID mcaconversations$villagerId;
     @Unique private Component mcaconversations$speakerName;
     @Unique private LivingEntity mcaconversations$speaker;
+    @Unique private String mcaconversations$marriageStateKey = "";
     @Unique private FormattedText mcaconversations$questionComponent;
     @Unique private long mcaconversations$questionRevision;
     @Unique private UtteranceTag.Id mcaconversations$questionUtterance;
@@ -78,6 +91,13 @@ public abstract class InteractScreenChoiceMixin {
         ClientChoiceMessages.screenOpened(this, mcaconversations$villagerId);
     }
 
+    @Inject(method = "setSpouse", at = @At("TAIL"), require = 0, remap = false)
+    private void mcaconversations$captureMarriageState(@Coerce Object state, String spouseName,
+                                                       CallbackInfo ci) {
+        mcaconversations$marriageStateKey = state == null ? ""
+                : state.toString().toLowerCase(java.util.Locale.ROOT);
+    }
+
     @Inject(method = "setLastPhrase", at = @At("HEAD"), require = 0, remap = false)
     private void mcaconversations$captureSilentQuestion(MutableComponent phrase, boolean silent,
                                                         CallbackInfo ci) {
@@ -92,6 +112,9 @@ public abstract class InteractScreenChoiceMixin {
                 ? component.copy() : question;
         mcaconversations$questionRevision++;
         mcaconversations$questionUtterance = null;
+        Component[] storedOut = new Component[1];
+        Component cleanStatic = mcaconversations$nativeOverlay.onPhraseCaptured(
+                question, mcaconversations$speakerName, mcaconversations$silentQuestion, storedOut);
         // The one point where this client has the villager's line as a resolved component. Recording
         // it here is what keeps the history the conversation that happened: a pooled line asked for
         // again resolves to a different sentence, so an id kept for later would not be this line.
@@ -110,9 +133,9 @@ public abstract class InteractScreenChoiceMixin {
                             ? ClientDialogueHistory.spokenIdentity(utterance)
                             : ClientDialogueHistory.spokenIdentity(mcaconversations$historyConversation,
                                     mcaconversations$questionRevision),
-                    mcaconversations$speakerName, spoken);
+                    mcaconversations$speakerName, storedOut[0] != null ? storedOut[0] : spoken);
         }
-        return question;
+        return cleanStatic;
     }
 
     @Unique
@@ -138,25 +161,52 @@ public abstract class InteractScreenChoiceMixin {
     @Inject(method = {"tick", "m_86600_"}, at = @At("TAIL"), require = 0, remap = false)
     private void mcaconversations$tickChoiceCard(CallbackInfo ci) {
         mcaconversations$renderer.tick();
+        mcaconversations$cinematic.tick();
+        mcaconversations$nativeOverlay.tick(mcaconversations$active(), dialogQuestionText != null);
     }
 
-    @Inject(method = {"render", "m_88315_"}, at = @At("HEAD"), require = 0, remap = false)
+    @Inject(method = {"render", "m_88315_"}, at = @At("HEAD"),
+            cancellable = true, require = 0, remap = false)
     private void mcaconversations$hideLegacyChoices(GuiGraphics graphics, int mouseX, int mouseY,
                                                     float partialTick, CallbackInfo ci) {
         // Unconditional: a confirmation key released while no offer is up is still a release, and
         // the next press has to be able to act on it.
         mcaconversations$restoreReofferedChoices();
         mcaconversations$renderer.syncConfirmationInput();
+        mcaconversations$cinematic.syncConfirmationInput();
         if (mcaconversations$active() || mcaconversations$renderer.hasOutgoingPresentation()) {
+            if (ClientChoiceController.cinematicDialogueEnabled()) {
+                CinematicHudSuppressor.update(true, inGiftMode);
+                mcaconversations$cinematic.render(graphics, mouseX, mouseY, partialTick,
+                        mcaconversations$cinematicInput());
+                ci.cancel();
+                return;
+            }
+            CinematicHudSuppressor.clear();
             mcaconversations$savedQuestion = dialogQuestionText;
             dialogQuestionText = null;
             mcaconversations$suppressed = true;
+        } else {
+            CinematicHudSuppressor.clear();
+            List<FormattedCharSequence> blanks = mcaconversations$nativeOverlay.beforeNativeRender(
+                    mcaconversations$questionComponent, mcaconversations$speakerName, mcaconversations$silentQuestion,
+                    mcaconversations$presentationRevision(), dialogQuestionText, partialTick);
+            if (blanks != null) {
+                dialogQuestionText = blanks;
+            }
         }
     }
 
     @Inject(method = {"render", "m_88315_"}, at = @At("TAIL"), require = 0, remap = false)
     private void mcaconversations$renderChoiceCard(GuiGraphics graphics, int mouseX, int mouseY,
                                                    float partialTick, CallbackInfo ci) {
+        Screen self = (Screen) (Object) this;
+        List<FormattedCharSequence> restored = mcaconversations$nativeOverlay.afterNativeRender(
+                graphics, self.width, self.height, partialTick);
+        if (restored != null) {
+            dialogQuestionText = restored;
+            return;
+        }
         if (!mcaconversations$suppressed) {
             return;
         }
@@ -178,6 +228,16 @@ public abstract class InteractScreenChoiceMixin {
     private void mcaconversations$keyPressed(int keyCode, int scanCode, int modifiers,
                                              CallbackInfoReturnable<Boolean> cir) {
         if (!mcaconversations$active()) {
+            if ((keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER || keyCode == GLFW.GLFW_KEY_SPACE)
+                    && mcaconversations$nativeOverlay.skipRevealIfInProgress(dialogQuestionText)) {
+                cir.setReturnValue(true);
+            }
+            return;
+        }
+        if (ClientChoiceController.cinematicDialogueEnabled()) {
+            if (mcaconversations$cinematic.keyPressed(keyCode, scanCode, modifiers)) {
+                cir.setReturnValue(true);
+            }
             return;
         }
         if (ClientChoiceMessages.state().lapseFor(ConversationSession.Frontend.GUI,
@@ -235,13 +295,30 @@ public abstract class InteractScreenChoiceMixin {
     private void mcaconversations$keyReleased(int keyCode, int scanCode, int modifiers,
                                               CallbackInfoReturnable<Boolean> cir) {
         mcaconversations$renderer.confirmRelease(keyCode);
+        mcaconversations$cinematic.confirmRelease(keyCode);
     }
 
-    @Inject(method = {"mouseReleased", "m_6348_"}, at = @At("HEAD"), require = 0, remap = false)
+    @Inject(method = {"mouseReleased", "m_6348_"}, at = @At("HEAD"),
+            cancellable = true, require = 0, remap = false)
     private void mcaconversations$mouseReleased(double mouseX, double mouseY, int button,
                                                 CallbackInfoReturnable<Boolean> cir) {
         if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             mcaconversations$renderer.confirmRelease(ConfirmationArming.POINTER);
+        }
+        if (mcaconversations$active() && ClientChoiceController.cinematicDialogueEnabled()
+                && mcaconversations$cinematic.mouseReleased(mouseX, mouseY, button)) {
+            cir.setReturnValue(true);
+        }
+    }
+
+    @Inject(method = {"mouseDragged", "m_7979_"}, at = @At("HEAD"),
+            cancellable = true, require = 0, remap = false)
+    private void mcaconversations$mouseDragged(double mouseX, double mouseY, int button,
+                                               double dragX, double dragY,
+                                               CallbackInfoReturnable<Boolean> cir) {
+        if (mcaconversations$active() && ClientChoiceController.cinematicDialogueEnabled()
+                && mcaconversations$cinematic.mouseDragged(mouseX, mouseY, button)) {
+            cir.setReturnValue(true);
         }
     }
 
@@ -249,7 +326,20 @@ public abstract class InteractScreenChoiceMixin {
             cancellable = true, require = 0, remap = false)
     private void mcaconversations$mouseClicked(double mouseX, double mouseY, int button,
                                                CallbackInfoReturnable<Boolean> cir) {
-        if (!mcaconversations$active() || button != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+        if (!mcaconversations$active()) {
+            if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT
+                    && mcaconversations$nativeOverlay.skipRevealIfInProgress(dialogQuestionText)) {
+                cir.setReturnValue(true);
+            }
+            return;
+        }
+        if (ClientChoiceController.cinematicDialogueEnabled()) {
+            if (mcaconversations$cinematic.mouseClicked(mouseX, mouseY, button)) {
+                cir.setReturnValue(true);
+            }
+            return;
+        }
+        if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             return;
         }
         DialogueHitTarget target = mcaconversations$renderer.click(mouseX, mouseY);
@@ -274,6 +364,12 @@ public abstract class InteractScreenChoiceMixin {
     private void mcaconversations$mouseScrolled(double mouseX, double mouseY, double delta,
                                                 CallbackInfoReturnable<Boolean> cir) {
         if (mcaconversations$active()) {
+            if (ClientChoiceController.cinematicDialogueEnabled()) {
+                if (mcaconversations$cinematic.mouseScrolled(mouseX, mouseY, delta)) {
+                    cir.setReturnValue(true);
+                }
+                return;
+            }
             // The renderer routes the wheel to the region it is over. An event it does not claim is
             // consumed and dropped: it must never turn the answer page from over the question, or
             // from a reading region that has simply reached its end.
@@ -310,7 +406,15 @@ public abstract class InteractScreenChoiceMixin {
         }
         ClientChoiceMessages.screenClosed(this);
         mcaconversations$renderer.reset();
+        mcaconversations$cinematic.reset();
+        dev.otectus.mcaconversations.client.dialogue.cinematic.quests.QuestCinematicBridge
+                .onDialogueClosed(mcaconversations$villagerId);
+        dev.otectus.mcaconversations.client.dialogue.cinematic.crime.CrimeCinematicBridge
+                .onDialogueClosed(mcaconversations$villagerId);
+        CinematicHudSuppressor.clear();
         mcaconversations$speaker = null;
+        mcaconversations$marriageStateKey = "";
+        mcaconversations$nativeOverlay.reset();
         dev.otectus.mcaconversations.client.camera.ConversationCameraController.release();
     }
 
@@ -341,6 +445,9 @@ public abstract class InteractScreenChoiceMixin {
      */
     @Unique
     private boolean mcaconversations$active() {
+        if (ClientChoiceController.cinematicDialogueEnabled()) {
+            return ClientChoiceController.numberingEnabled();
+        }
         if (ClientChoiceController.numberingEnabled()
                 && ClientChoiceMessages.state().lapseFor(ConversationSession.Frontend.GUI,
                         mcaconversations$villagerId)) {
@@ -374,12 +481,50 @@ public abstract class InteractScreenChoiceMixin {
             mcaconversations$renderer.announceWaiting();
             return false;
         }
-        if (!ClientChoiceController.select(absoluteIndex, mcaconversations$villagerId,
-                mcaconversations$renderer.answerText(absoluteIndex))) {
+        Component answerText = ClientChoiceController.cinematicDialogueEnabled()
+                ? mcaconversations$cinematic.answerText(absoluteIndex)
+                : mcaconversations$renderer.answerText(absoluteIndex);
+        if (!ClientChoiceController.select(absoluteIndex, mcaconversations$villagerId, answerText)) {
             return false;
         }
         dialogAnswerHover = null;
         dialogAnswers = List.of();
         return true;
+    }
+
+    @Unique
+    private CinematicDialogueGui.RenderInput mcaconversations$cinematicInput() {
+        Object self = this;
+        Screen host = self instanceof Screen screen ? screen : null;
+        return new CinematicDialogueGui.RenderInput(
+                host,
+                mcaconversations$villagerId,
+                mcaconversations$speakerName,
+                mcaconversations$speaker,
+                mcaconversations$questionComponent,
+                mcaconversations$presentationRevision(),
+                mcaconversations$silentQuestion,
+                dialogQuestionText,
+                dialogQuestionId,
+                dialogAnswers,
+                inGiftMode,
+                father,
+                mother,
+                mcaconversations$marriageStateKey,
+                spouse,
+                null,
+                () -> {
+                    inGiftMode = false;
+                    McaClientScreenBridge.setLayout(host, "main");
+                },
+                this::mcaconversations$select,
+                (questionId, answerId) -> {
+                    if (McaClientScreenBridge.sendMcaDialogueAnswer(
+                            host, mcaconversations$villagerId, questionId, answerId)) {
+                        dialogAnswerHover = null;
+                        dialogAnswers = List.of();
+                    }
+                },
+                () -> dialogAnswerHover = null);
     }
 }

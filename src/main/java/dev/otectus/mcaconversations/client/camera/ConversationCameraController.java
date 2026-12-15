@@ -50,6 +50,9 @@ public final class ConversationCameraController {
     private static float smoothedYaw;
     private static float smoothedPitch;
     private static boolean hadPose;
+    private static int consecutiveCameraFailures;
+    private static boolean autoFallbackTriggered;
+    private static double lastTargetEyeHeight = 1.62D;
 
     private ConversationCameraController() {
     }
@@ -58,6 +61,25 @@ public final class ConversationCameraController {
         blendProgress = 0.0F;
         smoothedCamPos = null;
         hadPose = false;
+        lastTargetEyeHeight = 1.62D;
+    }
+
+    public static void resetFallbackForTest() {
+        consecutiveCameraFailures = 0;
+        autoFallbackTriggered = false;
+    }
+
+    public static boolean isAutoFallbackActive() {
+        return autoFallbackTriggered;
+    }
+
+    public static boolean recordCameraFailure() {
+        consecutiveCameraFailures++;
+        if (consecutiveCameraFailures >= 2) {
+            autoFallbackTriggered = true;
+            release();
+        }
+        return autoFallbackTriggered;
     }
 
     public static boolean isActive() {
@@ -101,20 +123,21 @@ public final class ConversationCameraController {
         release();
     }
 
-    public static boolean shouldFrame(Minecraft mc) {
+    public static boolean isDialogueScreenEligibleForFraming(Minecraft mc) {
         if (mc == null || mc.player == null || mc.level == null || !mc.player.isAlive() || mc.player.isSleeping()) {
             return false;
         }
-        if (!ClientChoiceController.cinematicDialogueEnabled()
+        if (mc.getCameraEntity() != mc.player) {
+            return false;
+        }
+        if (autoFallbackTriggered
+                || !ClientChoiceController.cinematicDialogueEnabled()
                 || !McaConversationsConfig.cinematicCameraEnabled()
                 || ClientChoiceController.motionMode() == McaConversationsConfig.MotionMode.OFF) {
             return false;
         }
-        if (mc.player.hurtTime > 0) {
-            return false;
-        }
         Object currentScreen = mc.screen;
-        if (currentScreen == null) {
+        if (currentScreen == null || currentScreen instanceof net.minecraft.client.gui.screens.ChatScreen) {
             return false;
         }
         if (McaConversationsConfig.cinematicYieldToTownstead()
@@ -124,6 +147,14 @@ public final class ConversationCameraController {
         return ClientChoiceMessages.isOwnedDialogueScreen(currentScreen);
     }
 
+    public static boolean wantsDialogueFraming(Minecraft mc) {
+        return isDialogueScreenEligibleForFraming(mc) && mc.player.hurtTime <= 0;
+    }
+
+    public static boolean shouldFrame(Minecraft mc) {
+        return wantsDialogueFraming(mc) && !DialogueShoulderSurfingHandler.shouldSuppressCinematicCamera(mc);
+    }
+
     public static void applyToCamera(
             Camera camera,
             BlockGetter level,
@@ -131,39 +162,54 @@ public final class ConversationCameraController {
             float partialTick,
             PosSetter posSetter,
             RotSetter rotSetter) {
-        if (blendProgress <= 0.01F || camera == null || level == null || cameraEntity == null) {
+        if (autoFallbackTriggered || blendProgress <= 0.01F || camera == null || level == null || cameraEntity == null) {
             return;
         }
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null) {
-            return;
-        }
-        Vec3 targetFocus = resolveFocusPoint(mc, partialTick);
-        if (targetFocus == null) {
-            return;
-        }
+        try {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.level == null || mc.player == null) {
+                return;
+            }
+            Vec3 targetFocus = resolveFocusPoint(mc, partialTick);
+            if (targetFocus == null) {
+                return;
+            }
 
-        Vec3 basePos = camera.getPosition();
-        Vec3 eye = cameraEntity.getEyePosition(partialTick);
-        FramingPose ideal = computeIdealFraming(eye, targetFocus, blendProgress, McaConversationsConfig.cinematicFovOffset());
-        Vec3 clippedPos = resolveCollisionClip(level, eye, ideal.cameraPos(), cameraEntity);
-        Vec3 blendedPos = basePos.lerp(clippedPos, easeCubic(blendProgress));
+            Vec3 basePos = camera.getPosition();
+            float baseYaw = camera.getYRot();
+            float basePitch = camera.getXRot();
+            Vec3 eye = cameraEntity.getEyePosition(partialTick);
+            FramingPose ideal = computeCinematicFraming(
+                    eye, targetFocus, lastTargetEyeHeight, 1.0F, McaConversationsConfig.cinematicFovOffset());
+            Vec3 clippedPos = resolveCollisionClip(level, eye, ideal.cameraPos(), cameraEntity);
+            Vec3 speakerClipped = resolveCollisionClip(level, targetFocus, clippedPos, cameraEntity);
+            if (speakerClipped.distanceToSqr(targetFocus) >= 0.7225D) {
+                clippedPos = speakerClipped;
+            }
+            float eased = (float) easeCubic(blendProgress);
+            Vec3 blendedPos = basePos.lerp(clippedPos, eased);
+            float targetYaw = Mth.rotLerp(eased, baseYaw, ideal.yaw());
+            float targetPitch = Mth.lerp(eased, basePitch, ideal.pitch());
 
-        double smoothRate = ClientChoiceController.motionMode() == McaConversationsConfig.MotionMode.REDUCED
-                ? Math.min(1.0D, McaConversationsConfig.cinematicSmoothness() * 1.8D)
-                : McaConversationsConfig.cinematicSmoothness();
-        if (!hadPose || smoothedCamPos == null) {
-            smoothedCamPos = blendedPos;
-            smoothedYaw = ideal.yaw();
-            smoothedPitch = ideal.pitch();
-            hadPose = true;
-        } else {
-            smoothedCamPos = smoothedCamPos.lerp(blendedPos, smoothRate);
-            smoothedYaw = Mth.rotLerp((float) smoothRate, smoothedYaw, ideal.yaw());
-            smoothedPitch = Mth.lerp((float) smoothRate, smoothedPitch, ideal.pitch());
+            double smoothRate = ClientChoiceController.motionMode() == McaConversationsConfig.MotionMode.REDUCED
+                    ? Math.min(1.0D, McaConversationsConfig.cinematicSmoothness() * 1.8D)
+                    : McaConversationsConfig.cinematicSmoothness();
+            if (!hadPose || smoothedCamPos == null) {
+                smoothedCamPos = blendedPos;
+                smoothedYaw = targetYaw;
+                smoothedPitch = targetPitch;
+                hadPose = true;
+            } else {
+                smoothedCamPos = smoothedCamPos.lerp(blendedPos, smoothRate);
+                smoothedYaw = Mth.rotLerp((float) smoothRate, smoothedYaw, targetYaw);
+                smoothedPitch = Mth.lerp((float) smoothRate, smoothedPitch, targetPitch);
+            }
+            posSetter.set(smoothedCamPos.x, smoothedCamPos.y, smoothedCamPos.z);
+            rotSetter.set(smoothedYaw, smoothedPitch);
+            consecutiveCameraFailures = 0;
+        } catch (Throwable t) {
+            recordCameraFailure();
         }
-        posSetter.set(smoothedCamPos.x, smoothedCamPos.y, smoothedCamPos.z);
-        rotSetter.set(smoothedYaw, smoothedPitch);
     }
 
     /** Pure framing calculation supporting both single speaker and group conversation targets. */
@@ -183,6 +229,39 @@ public final class ConversationCameraController {
                 .add(0.0D, 0.15D * eased, 0.0D);
 
         Vec3 lookPoint = targetFocus.add(0.0D, -0.05D, 0.0D);
+        Vec3 dir = lookPoint.subtract(camPos);
+        double horiz = Math.hypot(dir.x, dir.z);
+        float yaw = (float) (Mth.atan2(dir.z, dir.x) * (180.0D / Math.PI)) - 90.0F;
+        float pitch = (float) -(Mth.atan2(dir.y, Math.max(1.0E-4D, horiz)) * (180.0D / Math.PI));
+        return new FramingPose(camPos, yaw, Mth.clamp(pitch, -45.0F, 45.0F), fovOffset * eased);
+    }
+
+    /**
+     * Framing calculation for the CINEMATIC RPG layout: places the speaker cleanly in the
+     * upper-left-center viewport while keeping the upper-right parchment box and lower menu clear,
+     * adapting distance and height to children, adults, and taller entities.
+     */
+    public static FramingPose computeCinematicFraming(
+            Vec3 playerEye, Vec3 targetFocus, double targetEyeHeight, float alpha, double fovOffset) {
+        double eased = easeCubic(Math.max(0.0F, Math.min(1.0F, alpha)));
+        Vec3 toTarget = targetFocus.subtract(playerEye);
+        double flatLen = Math.hypot(toTarget.x, toTarget.z);
+        Vec3 forward = flatLen > 1.0E-4D
+                ? new Vec3(toTarget.x / flatLen, 0.0D, toTarget.z / flatLen)
+                : new Vec3(0.0D, 0.0D, 1.0D);
+        Vec3 right = new Vec3(-forward.z, 0.0D, forward.x);
+
+        double heightScale = Mth.clamp(targetEyeHeight / 1.62D, 0.45D, 1.6D);
+        double desiredDist = Mth.clamp(2.15D * Math.sqrt(heightScale), 1.55D, 2.85D);
+        Vec3 fullCamPos = new Vec3(
+                targetFocus.x - forward.x * desiredDist + right.x * 0.34D,
+                targetFocus.y - 0.05D * heightScale,
+                targetFocus.z - forward.z * desiredDist + right.z * 0.34D);
+        Vec3 camPos = playerEye.lerp(fullCamPos, eased);
+
+        Vec3 lookPoint = targetFocus
+                .add(right.scale(0.44D * Math.sqrt(heightScale) * eased))
+                .add(0.0D, -0.24D * heightScale * eased, 0.0D);
         Vec3 dir = lookPoint.subtract(camPos);
         double horiz = Math.hypot(dir.x, dir.z);
         float yaw = (float) (Mth.atan2(dir.z, dir.x) * (180.0D / Math.PI)) - 90.0F;
@@ -223,27 +302,40 @@ public final class ConversationCameraController {
     }
 
     private static Vec3 resolveFocusPoint(Minecraft mc, float partialTick) {
+        UUID activeSpeakerId = ClientChoiceMessages.screenVillagerId();
         var groupOpt = ClientSocialSink.activeGroup();
         if (groupOpt.isPresent() && !groupOpt.get().participantVillagerIds().isEmpty()) {
             List<UUID> ids = groupOpt.get().participantVillagerIds();
             Vec3 sum = Vec3.ZERO;
+            Vec3 speakerPos = null;
+            double speakerHeight = 1.62D;
             int count = 0;
             for (Entity entity : mc.level.entitiesForRendering()) {
                 if (ids.contains(entity.getUUID())) {
-                    sum = sum.add(entity.getEyePosition(partialTick));
+                    Vec3 pos = entity.getEyePosition(partialTick);
+                    sum = sum.add(pos);
                     count++;
+                    if (activeSpeakerId != null && activeSpeakerId.equals(entity.getUUID())) {
+                        speakerPos = pos;
+                        speakerHeight = entity.getEyeHeight();
+                    }
                 }
             }
             if (count > 0) {
-                return sum.scale(1.0D / count);
+                Vec3 centroid = sum.scale(1.0D / count);
+                if (speakerPos != null) {
+                    lastTargetEyeHeight = speakerHeight;
+                    return centroid.lerp(speakerPos, 0.65D);
+                }
+                return centroid;
             }
         }
-        UUID speakerId = ClientChoiceMessages.screenVillagerId();
-        if (speakerId == null) {
+        if (activeSpeakerId == null) {
             return null;
         }
         for (Entity entity : mc.level.entitiesForRendering()) {
-            if (speakerId.equals(entity.getUUID())) {
+            if (activeSpeakerId.equals(entity.getUUID())) {
+                lastTargetEyeHeight = entity.getEyeHeight();
                 return entity.getEyePosition(partialTick);
             }
         }

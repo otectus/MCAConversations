@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "joke_umbrella",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "ribbit_ways.more.laughed"
+            },
+            "conversations_disposition_apply": {
+              "topic": "ribbit_ways.rain_love",
+              "deltas": {
+                "warmth": 2
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.ribbit_ways.more.laughed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "wish_rain",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "ribbit_ways.more.hopeful"
+            },
+            "conversations_disposition_apply": {
+              "topic": "ribbit_ways.rain_love",
+              "deltas": {
+                "warmth": 2,
+                "familiarity": 1
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.ribbit_ways.more.hopeful"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.ribbit_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

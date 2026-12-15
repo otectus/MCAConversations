@@ -47,7 +47,7 @@ public final class McaConversationsConfig {
     }
 
     /** How the villager's line is revealed. Opt-in: the base experience shows it at once. */
-    public enum QuestionReveal { OFF, FAST }
+    public enum QuestionReveal { OFF, NORMAL, FAST }
 
     public static final DialogueMenuStyle DEFAULT_DIALOGUE_MENU_STYLE = DialogueMenuStyle.CINEMATIC;
 
@@ -161,6 +161,14 @@ public final class McaConversationsConfig {
         } catch (Throwable t) {
             return HubEntryMode.ADDITIVE;
         }
+    }
+
+    /**
+     * Whether native MCA dialogue selections and in-GUI actions keep the Conversations GUI open
+     * and route villager replies into its speech bubble rather than closing out to chat.
+     */
+    public static boolean keepDialogueGuiOpen() {
+        return read(COMMON.keepDialogueGuiOpen::get, true);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -426,6 +434,7 @@ public final class McaConversationsConfig {
 
     public static final class Common {
         public final ForgeConfigSpec.EnumValue<HubEntryMode> hubEntryMode;
+        public final ForgeConfigSpec.BooleanValue keepDialogueGuiOpen;
         public final ForgeConfigSpec.BooleanValue enableTopics;
         public final ForgeConfigSpec.BooleanValue enableStates;
         public final ForgeConfigSpec.BooleanValue enableTemplates;
@@ -519,6 +528,17 @@ public final class McaConversationsConfig {
         public final ForgeConfigSpec.IntValue capitalsContextCacheTicks;
         public final ForgeConfigSpec.BooleanValue capitalsDebug;
 
+        // --- MCA: Mob Compatibility (species & role personality) -----------------------------
+        public final ForgeConfigSpec.BooleanValue mobCompatEnabled;
+        public final ForgeConfigSpec.BooleanValue mobCompatSpeciesVoices;
+        public final ForgeConfigSpec.BooleanValue mobCompatSpeciesMannerisms;
+        public final ForgeConfigSpec.BooleanValue mobCompatSpeciesTopics;
+        public final ForgeConfigSpec.BooleanValue mobCompatSpeciesBehavior;
+        public final ForgeConfigSpec.BooleanValue mobCompatRootGreetings;
+        public final ForgeConfigSpec.BooleanValue mobCompatSurrenderDialogue;
+        public final ForgeConfigSpec.BooleanValue mobCompatSurrenderGossip;
+        public final ForgeConfigSpec.BooleanValue mobCompatSurrenderMemories;
+
         // --- Living histories (spec §22.5) ---------------------------------------------------------
         public final ForgeConfigSpec.BooleanValue dynamicEnabled;
         public final ForgeConfigSpec.BooleanValue identityEnabled;
@@ -570,6 +590,13 @@ public final class McaConversationsConfig {
                     "SCREEN only - it is unrelated to enableChatMode (talking to villagers in normal chat),",
                     "and no mode affects MCA's own AI chat, which never routes through the dialogue system.")
                     .defineEnum("hubEntryMode", HubEntryMode.ADDITIVE);
+            keepDialogueGuiOpen = b.comment(
+                    "Keep the Conversations GUI open after clicking native MCA dialogue buttons",
+                    "(Chat, Rumors, Tell joke, Tell story, Hug, Flirt, Kiss, Apologize, Rock Paper Scissors, etc.)",
+                    "and non-screen-switching actions/work buttons, displaying the villager's response inside",
+                    "the Conversations GUI instead of closing out to chat. Trade, Inventory, and deliberate",
+                    "exits (Esc/Close) still close or switch screens as expected.")
+                    .define("keepDialogueGuiOpen", true);
             enableTopics = b.comment("Enable the Conversations conversation topics (heart-gated personal questions).")
                     .define("enableTopics", true);
             enableStates = b.comment("Enable conversation states (e.g. gratitude after a gift influences dialogue).")
@@ -930,6 +957,39 @@ public final class McaConversationsConfig {
                     .define("debug", false);
             b.pop();
 
+            b.push("mobcompat");
+            mobCompatEnabled = b.comment(
+                    "Master switch for deep MCA: Mob Compatibility integration (requires optional mod mcamobcompat).",
+                    "Gives Illagers, Witches, Ribbits, Dwarves, Goblins, Kobolds, Sea Dwellers, Wandering Traders,",
+                    "Arcane Wizards, Guards, Recruits, and Workers authentic species voices, topics, mannerisms,",
+                    "and behavioral tendencies. When false, MobCompat proxies behave like standard villagers.")
+                    .define("enabled", true);
+            mobCompatSpeciesVoices = b.comment(
+                    "Remap chat-mode greetings, farewells, insults, and reactions to species- and role-specific lines.")
+                    .define("speciesVoices", true);
+            mobCompatSpeciesMannerisms = b.comment(
+                    "Wrap selected non-species dialogue lines in subtle, register-aware species mannerisms.")
+                    .define("speciesMannerisms", true);
+            mobCompatSpeciesTopics = b.comment(
+                    "Enable the dedicated MobCompat species conversation category and multi-scene species topics.")
+                    .define("speciesTopics", true);
+            mobCompatSpeciesBehavior = b.comment(
+                    "Apply species behavioral tendencies (greeting cadence, reply latency, disposition scaling, gesture restraint).")
+                    .define("speciesBehavior", true);
+            mobCompatRootGreetings = b.comment(
+                    "Use species- and role-aware root dialogue greetings when opening MCA interaction screens.")
+                    .define("rootGreetings", true);
+            mobCompatSurrenderDialogue = b.comment(
+                    "Enable contextual surrender dialogue, in-dialogue redemption, and betrayal/redemption speech for MobCompat 0.4.1+.")
+                    .define("surrenderDialogue", true);
+            mobCompatSurrenderGossip = b.comment(
+                    "Seed village gossip and trigger nearby villager witness reactions/opinions when outlaws surrender, betray truce, or redeem.")
+                    .define("surrenderGossip", true);
+            mobCompatSurrenderMemories = b.comment(
+                    "Record lasting MCA, SocialMemory, Relationship, Disposition, and Emotion memories from MobCompat surrender and redemption encounters.")
+                    .define("surrenderMemories", true);
+            b.pop();
+
             // --- Living histories -------------------------------------------------------------------
             //
             // Every switch here has an OFF state that reproduces the static conversation exactly, because
@@ -1169,6 +1229,11 @@ public final class McaConversationsConfig {
         public final ForgeConfigSpec.BooleanValue enableGroupConversations;
         public final ForgeConfigSpec.BooleanValue enableOffscreenSocialDevelopment;
         public final ForgeConfigSpec.IntValue socialEventBudgetPerTick;
+        public final ForgeConfigSpec.BooleanValue pauseSocialClocksWhenServerEmpty;
+        public final ForgeConfigSpec.BooleanValue allowBackgroundCivicAdvancement;
+        public final ForgeConfigSpec.IntValue personalGraceDays;
+        public final ForgeConfigSpec.IntValue backpressureDeferThresholdMicros;
+        public final ForgeConfigSpec.IntValue backpressureShedThresholdMicros;
 
         Server(ForgeConfigSpec.Builder b) {
             b.comment("Values the server decides for everyone connected to it. Stored per world under",
@@ -1420,6 +1485,21 @@ public final class McaConversationsConfig {
                     .define("enableOffscreenSocialDevelopment", true);
             socialEventBudgetPerTick = b.comment("Maximum queued social bus events drained per server tick.")
                     .defineInRange("socialEventBudgetPerTick", 32, 4, 256);
+            pauseSocialClocksWhenServerEmpty = b.comment(
+                    "Pause ambient/offscreen social clock advancement when zero players are online so idle servers never generate a disaster backlog.")
+                    .define("pauseSocialClocksWhenServerEmpty", true);
+            allowBackgroundCivicAdvancement = b.comment(
+                    "Allow bounded civic clock progression even while the server has zero online players.")
+                    .define("allowBackgroundCivicAdvancement", false);
+            personalGraceDays = b.comment(
+                    "Active player days of personal grace before missed social commitments trigger gentle follow-up reminders.")
+                    .defineInRange("personalGraceDays", 3, 1, 30);
+            backpressureDeferThresholdMicros = b.comment(
+                    "Microseconds per SOCIAL_SYSTEMS pass above which non-urgent ambient rumor sweeps are deferred.")
+                    .defineInRange("backpressureDeferThresholdMicros", 2500, 200, 50000);
+            backpressureShedThresholdMicros = b.comment(
+                    "Microseconds per SOCIAL_SYSTEMS pass above which decorative NPC social pulses are shed while preserving interactive actions and transfers.")
+                    .defineInRange("backpressureShedThresholdMicros", 5000, 500, 100000);
             b.pop();
         }
     }
@@ -1436,6 +1516,7 @@ public final class McaConversationsConfig {
         public final ForgeConfigSpec.BooleanValue showSpeakerPortrait;
         public final ForgeConfigSpec.EnumValue<QuestionReveal> questionRevealMode;
         public final ForgeConfigSpec.IntValue deliveredHistoryEntries;
+        public final ForgeConfigSpec.BooleanValue overrideTownsteadDialogueGui;
         public final ForgeConfigSpec.BooleanValue chatModeSpeech;
         // [expressions] / [signals] (1.8.3)
         public final ForgeConfigSpec.EnumValue<VillagerGestures> villagerGestures;
@@ -1453,9 +1534,19 @@ public final class McaConversationsConfig {
         public final ForgeConfigSpec.DoubleValue cinematicFovOffset;
         public final ForgeConfigSpec.DoubleValue cinematicSmoothness;
         public final ForgeConfigSpec.BooleanValue cinematicYieldToTownstead;
+        public final ForgeConfigSpec.BooleanValue cinematicHideHud;
+        public final ForgeConfigSpec.BooleanValue cinematicAutoOpenDialogue;
+        public final ForgeConfigSpec.BooleanValue cinematicShowPortrait;
         public final ForgeConfigSpec.BooleanValue socialJournalEnabled;
         public final ForgeConfigSpec.DoubleValue dialogueScale;
         public final ForgeConfigSpec.DoubleValue textSpeedMultiplier;
+        // [emotions] (2.0.1)
+        public final ForgeConfigSpec.BooleanValue emotionalDialogueEnabled;
+        public final ForgeConfigSpec.BooleanValue emotionAnimationsEnabled;
+        public final ForgeConfigSpec.DoubleValue emotionAnimationIntensity;
+        public final ForgeConfigSpec.DoubleValue emotionAnimationDurationSeconds;
+        public final ForgeConfigSpec.BooleanValue emotionTypewriterPacing;
+        public final ForgeConfigSpec.BooleanValue emotionChatFormatting;
 
         Client(ForgeConfigSpec.Builder b) {
             b.push("display");
@@ -1466,9 +1557,11 @@ public final class McaConversationsConfig {
                     .define("numberedResponses", true);
             dialogueMenuStyle = b.comment(
                     "Dialogue menu presentation.",
-                    "RESPONSIVE   - the full MCA: Conversations responsive card.",
-                    "MINIMAL      - the same menu with flat graphics; recommended, and the default",
-                    "               for a key that is absent since 1.7.0 (it was RESPONSIVE before).",
+                    "CINEMATIC    - the medieval-fantasy RPG dialogue interface (default since 2.0.0):",
+                    "               parchment dialogue box, category sidebar, live villager framing,",
+                    "               and dynamic keybind hints.",
+                    "RESPONSIVE   - the 1.5.1 MCA: Conversations responsive card.",
+                    "MINIMAL      - the same menu with flat graphics.",
                     "MCA_ORIGINAL - let MCA Reborn draw and control its original dialogue menu.",
                     "An existing config file already states this key, so upgrading never changes it.")
                     .defineEnum("dialogueMenuStyle", DEFAULT_DIALOGUE_MENU_STYLE);
@@ -1503,9 +1596,9 @@ public final class McaConversationsConfig {
                     "Shown only where the style supports it; MINIMAL intentionally omits it.")
                     .define("showSpeakerPortrait", true);
             questionRevealMode = b.comment(
-                    "How the villager's line appears: OFF shows it at once, FAST reveals it over a",
-                    "few ticks. Ignored when motionMode is OFF and under MCA_ORIGINAL, and any input",
-                    "completes it immediately.")
+                    "How the villager's line appears: OFF shows it at once, NORMAL uses a steady",
+                    "typewriter cadence, and FAST reveals it over a few ticks. Ignored when",
+                    "motionMode is OFF and under MCA_ORIGINAL; any input completes it immediately.")
                     .defineEnum("questionRevealMode", QuestionReveal.OFF);
             deliveredHistoryEntries = b.comment(
                     "How many delivered lines and sent responses the dialogue card's history drawer",
@@ -1513,6 +1606,12 @@ public final class McaConversationsConfig {
                     "actually received, is cleared on disconnect and world change, and is never written",
                     "to disk or exported. 0 disables the drawer entirely.")
                     .defineInRange("deliveredHistoryEntries", 64, 0, 256);
+            overrideTownsteadDialogueGui = b.comment(
+                    "Override Townstead's RPG interaction GUI (RpgDialogueScreen) by default so MCA:",
+                    "Conversations renders its own dialogue interface and camera framing without modifying",
+                    "Townstead's configuration. Set false to keep Townstead's RPG dialogue screen when",
+                    "Townstead has useRpgDialogue enabled. Townstead Costume NPCs keep their own dialogue.")
+                    .define("overrideTownsteadDialogueGui", true);
             b.pop();
 
             b.push("speech");
@@ -1584,6 +1683,12 @@ public final class McaConversationsConfig {
                     .defineInRange("cinematicSmoothness", 0.18D, 0.05D, 1.0D);
             cinematicYieldToTownstead = b.comment("Yield cinematic camera control whenever Townstead draws its own screen.")
                     .define("cinematicYieldToTownstead", true);
+            cinematicHideHud = b.comment("Hide crosshair and distracting HUD bars while the CINEMATIC dialogue interface is open.")
+                    .define("cinematicHideHud", true);
+            cinematicAutoOpenDialogue = b.comment("Automatically open the villager's conversation choices when entering CINEMATIC mode.")
+                    .define("cinematicAutoOpenDialogue", true);
+            cinematicShowPortrait = b.comment("Show the live villager bust portrait beside the speaker nameplate in CINEMATIC mode.")
+                    .define("cinematicShowPortrait", true);
             b.pop();
 
             b.push("accessibility");
@@ -1596,6 +1701,33 @@ public final class McaConversationsConfig {
             b.push("journal");
             socialJournalEnabled = b.comment("Allow opening the restrained player social journal (default key J).")
                     .define("socialJournalEnabled", true);
+            b.pop();
+
+            b.push("emotions");
+            emotionalDialogueEnabled = b.comment(
+                    "Interpret inline emotion tags (such as <happy>, <sad>, <nervous>) and render",
+                    "restrained fantasy-RPG colors and typography. Raw markup is always stripped",
+                    "from player-facing dialogue even when disabled.")
+                    .define("emotionalDialogueEnabled", true);
+            emotionAnimationsEnabled = b.comment(
+                    "Enable subtle per-glyph emotional text animations inside dialogue screens and",
+                    "FULL-motion spoken-line bubbles. Automatically disabled when motionMode is OFF.")
+                    .define("emotionAnimationsEnabled", true);
+            emotionAnimationIntensity = b.comment(
+                    "Multiplier for glyph displacement and pulse amplitude (0.0 = static, 1.0 = default).")
+                    .defineInRange("emotionAnimationIntensity", 1.0D, 0.0D, 1.5D);
+            emotionAnimationDurationSeconds = b.comment(
+                    "Maximum seconds an ongoing emotion animation plays per line before settling",
+                    "smoothly to rest (0.0 = continuous while the line stays open; REDUCED motion caps at 2.5s).")
+                    .defineInRange("emotionAnimationDurationSeconds", 6.0D, 0.0D, 60.0D);
+            emotionTypewriterPacing = b.comment(
+                    "Modulate question reveal speed with emotion cadence, punctuation pauses, and",
+                    "deterministic variance when questionRevealMode is NORMAL or FAST.")
+                    .define("emotionTypewriterPacing", true);
+            emotionChatFormatting = b.comment(
+                    "Apply static restrained emotion formatting to villager lines in chat, proximity",
+                    "chat, and spoken-line bubbles when emotionalDialogueEnabled is true.")
+                    .define("emotionChatFormatting", true);
             b.pop();
         }
     }
@@ -1766,6 +1898,11 @@ public final class McaConversationsConfig {
         return read(CLIENT.spokenLineTicks::get, 120);
     }
 
+    /** {@code [display] overrideTownsteadDialogueGui}; true whenever the client spec cannot be read. */
+    public static boolean overrideTownsteadDialogueGui() {
+        return read(CLIENT.overrideTownsteadDialogueGui::get, true);
+    }
+
     /** {@code [speech] chatModeSpeech}; false whenever the client spec cannot be read. */
     public static boolean chatModeSpeech() {
         try {
@@ -1793,6 +1930,18 @@ public final class McaConversationsConfig {
         return read(CLIENT.cinematicYieldToTownstead::get, true);
     }
 
+    public static boolean cinematicHideHud() {
+        return read(CLIENT.cinematicHideHud::get, true);
+    }
+
+    public static boolean cinematicAutoOpenDialogue() {
+        return read(CLIENT.cinematicAutoOpenDialogue::get, true);
+    }
+
+    public static boolean cinematicShowPortrait() {
+        return read(CLIENT.cinematicShowPortrait::get, true);
+    }
+
     public static double dialogueScale() {
         return read(CLIENT.dialogueScale::get, 1.0D);
     }
@@ -1803,6 +1952,30 @@ public final class McaConversationsConfig {
 
     public static boolean socialJournalEnabled() {
         return read(CLIENT.socialJournalEnabled::get, true);
+    }
+
+    public static boolean emotionalDialogueEnabled() {
+        return read(CLIENT.emotionalDialogueEnabled::get, true);
+    }
+
+    public static boolean emotionAnimationsEnabled() {
+        return read(CLIENT.emotionAnimationsEnabled::get, true);
+    }
+
+    public static double emotionAnimationIntensity() {
+        return read(CLIENT.emotionAnimationIntensity::get, 1.0D);
+    }
+
+    public static double emotionAnimationDurationSeconds() {
+        return read(CLIENT.emotionAnimationDurationSeconds::get, 6.0D);
+    }
+
+    public static boolean emotionTypewriterPacing() {
+        return read(CLIENT.emotionTypewriterPacing::get, true);
+    }
+
+    public static boolean emotionChatFormatting() {
+        return read(CLIENT.emotionChatFormatting::get, true);
     }
 
     public static boolean enableSocialInitiative() {
@@ -1851,5 +2024,61 @@ public final class McaConversationsConfig {
 
     public static int socialEventBudgetPerTick() {
         return serverInt(SERVER.socialEventBudgetPerTick, 32);
+    }
+
+    public static boolean pauseSocialClocksWhenServerEmpty() {
+        return serverBool(SERVER.pauseSocialClocksWhenServerEmpty, true);
+    }
+
+    public static boolean allowBackgroundCivicAdvancement() {
+        return serverBool(SERVER.allowBackgroundCivicAdvancement, false);
+    }
+
+    public static int personalGraceDays() {
+        return serverInt(SERVER.personalGraceDays, 3);
+    }
+
+    public static int backpressureDeferThresholdMicros() {
+        return serverInt(SERVER.backpressureDeferThresholdMicros, 2500);
+    }
+
+    public static int backpressureShedThresholdMicros() {
+        return serverInt(SERVER.backpressureShedThresholdMicros, 5000);
+    }
+
+    public static boolean mobCompatEnabled() {
+        return read(COMMON.mobCompatEnabled::get, true);
+    }
+
+    public static boolean mobCompatVoicesEnabled() {
+        return mobCompatEnabled() && read(COMMON.mobCompatSpeciesVoices::get, true);
+    }
+
+    public static boolean mobCompatMannerismsEnabled() {
+        return mobCompatEnabled() && read(COMMON.mobCompatSpeciesMannerisms::get, true);
+    }
+
+    public static boolean mobCompatTopicsEnabled() {
+        return mobCompatEnabled() && read(COMMON.mobCompatSpeciesTopics::get, true);
+    }
+
+    public static boolean mobCompatBehaviorEnabled() {
+        return mobCompatEnabled() && read(COMMON.mobCompatSpeciesBehavior::get, true);
+    }
+
+    public static boolean mobCompatRootGreetingsEnabled() {
+        return mobCompatEnabled() && read(COMMON.mobCompatRootGreetings::get, true);
+    }
+
+    public static boolean mobCompatSurrenderDialogueEnabled() {
+        return mobCompatEnabled() && read(COMMON.mobCompatSurrenderDialogue::get, true);
+    }
+
+    public static boolean mobCompatSurrenderGossipEnabled() {
+        return mobCompatEnabled() && read(COMMON.mobCompatSurrenderGossip::get, true);
+    }
+
+    public static boolean mobCompatSurrenderMemoriesEnabled() {
+        return mobCompatEnabled() && read(COMMON.mobCompatSurrenderMemories::get, true);
     }
 }

@@ -1,12 +1,19 @@
 package dev.otectus.mcaconversations.social.information;
 
+import dev.otectus.mcaconversations.api.v1.event.CorrectionEvent;
 import dev.otectus.mcaconversations.api.v1.event.SocialEventType;
 import dev.otectus.mcaconversations.api.v1.event.SocialEventVisibility;
 import dev.otectus.mcaconversations.api.v1.model.EpistemicLevel;
 import dev.otectus.mcaconversations.api.v1.model.InformationView;
+import dev.otectus.mcaconversations.api.v1.model.VisibilityScope;
+import dev.otectus.mcaconversations.api.v1.spi.InformationSourceProvider;
+import dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry;
 import dev.otectus.mcaconversations.social.budget.SocialBudgets;
+import dev.otectus.mcaconversations.social.clock.SocialClockGovernor;
 import dev.otectus.mcaconversations.social.event.SocialEventBus;
 import dev.otectus.mcaconversations.social.journal.SocialLifeSavedData;
+import dev.otectus.mcaconversations.social.memory.SocialMemorySavedData;
+import dev.otectus.mcaconversations.social.memory.SocialMemoryService;
 import dev.otectus.mcaconversations.social.network.NpcRelationEdge;
 import dev.otectus.mcaconversations.social.network.SocialNetworkSavedData;
 import dev.otectus.mcaconversations.util.WorldClock;
@@ -15,8 +22,11 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -24,8 +34,9 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Bounded, provenance-tracked information and rumor propagation ledger with strict privacy and
- * settlement-boundary enforcement.
+ * Bounded, provenance-tracked information and rumor propagation ledger with strict privacy,
+ * single-origin witness deduplication ({@code (originEventId, originWitnessId)}), route-propagated
+ * {@link CorrectionEvent} trails, and settlement-boundary enforcement.
  */
 public final class InformationLedger {
 
@@ -39,7 +50,7 @@ public final class InformationLedger {
             return false;
         }
         MinecraftServer server = level.getServer();
-        long today = WorldClock.gameDay(server);
+        long today = SocialClockGovernor.businessDay(server);
         long nowTick = WorldClock.gameTime(server);
         SocialLifeSavedData data = SocialLifeSavedData.get(server);
         if (!contributePure(data, view, Set.of(), today)) {
@@ -54,8 +65,9 @@ public final class InformationLedger {
                 view.settlementId(),
                 today,
                 nowTick,
-                view.privateRecord() ? SocialEventVisibility.PRIVATE : SocialEventVisibility.LOCAL_SETTLEMENT,
+                view.privateRecord() ? SocialEventVisibility.PRIVATE : view.visibilityScope().toEventVisibility(),
                 Map.of("info_id", view.infoId().toString(),
+                        "origin_event_id", view.originEventId(),
                         "level", view.epistemicLevel().name(),
                         "claim", view.claimKey().toString()));
         return true;
@@ -81,6 +93,180 @@ public final class InformationLedger {
     }
 
     /**
+     * Contact-gated secondhand relay (Runecraft II-01): e.g. Nell relays an attributed
+     * {@code SECONDHAND} account to Ivo only after a loaded encounter or dispatch handoff, carrying
+     * the original {@code (originEventId, originWitnessId)}.
+     */
+    public static boolean relayBetweenNpcs(
+            SocialLifeSavedData life,
+            SocialMemorySavedData memories,
+            UUID speakerNpcId,
+            UUID listenerNpcId,
+            String originEventId,
+            long businessDay) {
+        if (life == null || speakerNpcId == null || listenerNpcId == null
+                || speakerNpcId.equals(listenerNpcId) || originEventId == null || originEventId.isBlank()) {
+            return false;
+        }
+        String normOrigin = originEventId.trim();
+        boolean relayed = false;
+        for (InformationRecord rec : new ArrayList<>(life.allInformation())) {
+            if (!rec.originEventId().equals(normOrigin) || !rec.holdsVillager(speakerNpcId)) {
+                continue;
+            }
+            var speakerKnowledge = rec.knowledgeOf(speakerNpcId);
+            if (speakerKnowledge.isPresent() && speakerKnowledge.get().supersededByCorrectionId().isPresent()) {
+                continue;
+            }
+            if (rec.visibilityScope() == VisibilityScope.PRIVATE_CONFIDANT) {
+                continue;
+            }
+            EpistemicLevel transmitted = degradeLevel(speakerKnowledge
+                    .map(InformationRecord.HolderKnowledge::level)
+                    .orElse(rec.epistemicLevel()));
+            float baseRel = speakerKnowledge
+                    .map(InformationRecord.HolderKnowledge::confidence)
+                    .orElse(rec.reliability());
+            float degradedRel = degradeReliability(rec.epistemicLevel(), baseRel);
+            int nextHops = speakerKnowledge.map(InformationRecord.HolderKnowledge::routeHops).orElse(rec.routeHops()) + 1;
+
+            InformationRecord updated = rec.withRelayedHolder(listenerNpcId, speakerNpcId, degradedRel, transmitted, businessDay);
+            life.putInformation(updated);
+
+            if (memories != null) {
+                UUID witnessId = rec.originWitnessId().orElse(speakerNpcId);
+                SocialMemoryService.recordSecondhand(
+                        memories,
+                        listenerNpcId,
+                        rec.involvedIds().stream().findFirst(),
+                        normOrigin,
+                        witnessId,
+                        speakerNpcId,
+                        nextHops,
+                        degradedRel,
+                        businessDay,
+                        rec.claimKey().getPath(),
+                        rec.originMod());
+            }
+            relayed = true;
+        }
+        return relayed;
+    }
+
+    /**
+     * Single-Origin Witness Deduplication (T05 / Runecraft Ch. 08): groups strictly by
+     * {@code originWitnessId}, guaranteeing that ten villagers repeating Nell's account count as
+     * exactly {@code 1} account rather than manufacturing independent witnesses.
+     */
+    public static int countDistinctOrigins(
+            SocialLifeSavedData life,
+            Collection<UUID> speakers,
+            String originEventId) {
+        if (life == null || speakers == null || speakers.isEmpty() || originEventId == null || originEventId.isBlank()) {
+            return 0;
+        }
+        String normOrigin = originEventId.trim();
+        Set<UUID> distinctWitnesses = new LinkedHashSet<>();
+        for (InformationRecord rec : life.allInformation()) {
+            if (!rec.originEventId().equals(normOrigin)) {
+                continue;
+            }
+            for (UUID speaker : speakers) {
+                if (!rec.holdsVillager(speaker)) {
+                    continue;
+                }
+                var hk = rec.knowledgeOf(speaker);
+                if (hk.isPresent() && hk.get().supersededByCorrectionId().isPresent()) {
+                    continue;
+                }
+                rec.originWitnessId().or(rec::immediateSourceId).ifPresent(distinctWitnesses::add);
+            }
+        }
+        return distinctWitnesses.size();
+    }
+
+    /**
+     * Applies an official {@link CorrectionEvent}: local residents inside {@code issuingSettlementId}
+     * amend immediately while distant settlements retain their prior account until news reaches them
+     * via {@link #deliverCorrectionAlongRoute}.
+     */
+    public static int applyCorrection(
+            SocialLifeSavedData life,
+            SocialMemorySavedData memories,
+            CorrectionEvent correction,
+            Map<UUID, Integer> villagerSettlements) {
+        if (life == null || correction == null || correction.targetOriginEventId().isBlank()) {
+            return 0;
+        }
+        life.recordCorrection(correction);
+        Set<UUID> localHolders = new LinkedHashSet<>();
+        Optional<Integer> issuingSettlement = correction.issuingSettlementId();
+        if (issuingSettlement.isPresent() && villagerSettlements != null) {
+            for (Map.Entry<UUID, Integer> e : villagerSettlements.entrySet()) {
+                if (issuingSettlement.get().equals(e.getValue())) {
+                    localHolders.add(e.getKey());
+                }
+            }
+        }
+        int amendedCount = 0;
+        for (InformationRecord rec : new ArrayList<>(life.allInformation())) {
+            if (!rec.originEventId().equals(correction.targetOriginEventId())) {
+                continue;
+            }
+            if (issuingSettlement.isEmpty()) {
+                life.putInformation(rec.withCorrectionForHolders(null, correction.correctionId(), correction.issuedBusinessDay()));
+                amendedCount++;
+            } else if (!localHolders.isEmpty()) {
+                life.putInformation(rec.withCorrectionForHolders(localHolders, correction.correctionId(), correction.issuedBusinessDay()));
+                amendedCount++;
+            }
+        }
+        if (memories != null) {
+            memories.supersedeByOrigin(
+                    issuingSettlement.isEmpty() ? null : localHolders,
+                    correction.targetOriginEventId(),
+                    correction.correctionId(),
+                    correction.issuedBusinessDay());
+        }
+        return amendedCount;
+    }
+
+    /**
+     * Propagates an existing {@link CorrectionEvent} to a distant settlement when a carrier, traveler,
+     * or letter traverses a valid route.
+     */
+    public static int deliverCorrectionAlongRoute(
+            SocialLifeSavedData life,
+            SocialMemorySavedData memories,
+            UUID correctionId,
+            Collection<UUID> settlementResidents,
+            long arrivalBusinessDay) {
+        if (life == null || correctionId == null || settlementResidents == null || settlementResidents.isEmpty()) {
+            return 0;
+        }
+        Optional<CorrectionEvent> corrOpt = life.correction(correctionId);
+        if (corrOpt.isEmpty()) {
+            return 0;
+        }
+        CorrectionEvent correction = corrOpt.get();
+        int amended = 0;
+        for (InformationRecord rec : new ArrayList<>(life.allInformation())) {
+            if (rec.originEventId().equals(correction.targetOriginEventId())) {
+                life.putInformation(rec.withCorrectionForHolders(settlementResidents, correctionId, arrivalBusinessDay));
+                amended++;
+            }
+        }
+        if (memories != null) {
+            memories.supersedeByOrigin(
+                    settlementResidents,
+                    correction.targetOriginEventId(),
+                    correctionId,
+                    arrivalBusinessDay);
+        }
+        return amended;
+    }
+
+    /**
      * Propagates eligible public/local information across sparse NPC bonds up to the per-sweep
      * budget. Strictly blocks propagation of private records and cross-settlement crime/local leaks
      * unless explicitly permitted by dissemination attributes.
@@ -91,7 +277,7 @@ public final class InformationLedger {
         if (server == null) {
             return 0;
         }
-        long today = WorldClock.gameDay(server);
+        long today = SocialClockGovernor.businessDay(server);
         long nowTick = WorldClock.gameTime(server);
         List<InformationRecord> propagated = propagateSweepPure(
                 SocialLifeSavedData.get(server),
@@ -110,6 +296,7 @@ public final class InformationLedger {
                     nowTick,
                     SocialEventVisibility.LOCAL_SETTLEMENT,
                     Map.of("info_id", rec.infoId().toString(),
+                            "origin_event_id", rec.originEventId(),
                             "level", rec.epistemicLevel().name(),
                             "claim", rec.claimKey().toString()));
         }
@@ -132,7 +319,10 @@ public final class InformationLedger {
             if (budget <= 0) {
                 break;
             }
-            if (rec.privateRecord() || rec.isExpired(today)
+            if (rec.privateRecord()
+                    || rec.visibilityScope() == VisibilityScope.PRIVATE_CONFIDANT
+                    || rec.visibilityScope() == VisibilityScope.PARTICIPANTS_ONLY
+                    || rec.isExpired(today)
                     || rec.holderVillagerIds().size() >= InformationRecord.MAX_HOLDERS_PER_RECORD) {
                 continue;
             }
@@ -163,7 +353,7 @@ public final class InformationLedger {
                     }
                     EpistemicLevel transmittedTier = degradeLevel(rec.epistemicLevel());
                     float degradedReliability = degradeReliability(rec.epistemicLevel(), rec.reliability());
-                    InformationRecord updated = rec.withAdditionalHolder(target, degradedReliability, transmittedTier);
+                    InformationRecord updated = rec.withRelayedHolder(target, holder, degradedReliability, transmittedTier, today);
                     data.putInformation(updated);
                     events.add(updated);
                     rec = updated;
@@ -182,12 +372,39 @@ public final class InformationLedger {
         if (level == null || level.getServer() == null || limit <= 0) {
             return List.of();
         }
-        return queryPure(
+        long today = SocialClockGovernor.businessDay(level.getServer());
+        Map<UUID, InformationView> merged = new LinkedHashMap<>();
+        for (InformationView iv : queryPure(
                 SocialLifeSavedData.get(level.getServer()),
                 settlementId,
                 holderVillagerId,
-                WorldClock.gameDay(level.getServer()),
-                limit);
+                today,
+                limit)) {
+            merged.put(iv.infoId(), iv);
+        }
+        if (holderVillagerId != null && holderVillagerId.isPresent()) {
+            UUID listener = holderVillagerId.get();
+            for (InformationSourceProvider provider : SocialExtensionRegistry.instance().informationProviders()) {
+                try {
+                    List<InformationView> external = provider.collectInformation(
+                            level, settlementId == null ? Optional.empty() : settlementId, listener);
+                    if (external == null) {
+                        continue;
+                    }
+                    for (InformationView iv : external) {
+                        if (iv != null && iv.infoId() != null && (iv.expiresGameDay() <= 0L || today <= iv.expiresGameDay())) {
+                            merged.putIfAbsent(iv.infoId(), iv);
+                        }
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+        return merged.values().stream()
+                .sorted(Comparator.comparingLong(InformationView::createdGameDay).reversed()
+                        .thenComparingDouble(InformationView::reliability).reversed())
+                .limit(limit)
+                .toList();
     }
 
     public static List<InformationView> queryPure(
@@ -199,20 +416,28 @@ public final class InformationLedger {
         if (data == null || limit <= 0) {
             return List.of();
         }
+        boolean hasHolder = holderVillagerId != null && holderVillagerId.isPresent();
+        UUID holder = hasHolder ? holderVillagerId.get() : null;
         return data.allInformation().stream()
                 .filter(rec -> !rec.isExpired(today))
                 .filter(rec -> {
-                    if (holderVillagerId != null && holderVillagerId.isPresent()) {
-                        return rec.holdsVillager(holderVillagerId.get());
+                    if (hasHolder) {
+                        return rec.holdsVillager(holder);
                     }
-                    return !rec.privateRecord();
+                    return !rec.privateRecord()
+                            && rec.visibilityScope() != VisibilityScope.PRIVATE_CONFIDANT
+                            && rec.visibilityScope() != VisibilityScope.PARTICIPANTS_ONLY;
                 })
                 .filter(rec -> settlementId == null || settlementId.isEmpty()
                         || rec.settlementId().filter(settlementId.get()::equals).isPresent())
                 .sorted(Comparator.comparingLong(InformationRecord::createdGameDay).reversed()
                         .thenComparingDouble(InformationRecord::reliability).reversed())
                 .limit(limit)
-                .map(InformationRecord::toApiView)
+                .map(rec -> hasHolder
+                        ? rec.toApiViewForHolder(holder)
+                        : (rec.visibilityScope().stripsPrivateActorIds()
+                                ? rec.toPublicSummaryView()
+                                : rec.toApiView()))
                 .toList();
     }
 

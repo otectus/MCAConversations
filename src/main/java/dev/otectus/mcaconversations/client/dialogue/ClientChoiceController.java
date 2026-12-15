@@ -130,6 +130,30 @@ public final class ClientChoiceController {
         }
     }
 
+    public static boolean cinematicHideHud() {
+        return McaConversationsConfig.cinematicHideHud();
+    }
+
+    public static boolean cinematicAutoOpenDialogue() {
+        return McaConversationsConfig.cinematicAutoOpenDialogue();
+    }
+
+    public static boolean cinematicShowPortrait() {
+        return McaConversationsConfig.cinematicShowPortrait();
+    }
+
+    public static boolean cinematicCameraEnabled() {
+        return McaConversationsConfig.cinematicCameraEnabled();
+    }
+
+    public static double dialogueScale() {
+        return McaConversationsConfig.dialogueScale();
+    }
+
+    public static double textSpeedMultiplier() {
+        return McaConversationsConfig.textSpeedMultiplier();
+    }
+
     public static boolean select(int absoluteIndex, UUID villagerId) {
         return select(absoluteIndex, villagerId, null);
     }

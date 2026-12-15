@@ -25,6 +25,10 @@
     "aliases": {
       "type": "object",
       "additionalProperties": { "type": "string" }
+    },
+    "cultural_clues": {
+      "type": "array",
+      "items": { "type": "string" }
     }
   }
 }

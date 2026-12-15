@@ -98,9 +98,76 @@ public final class PresentationSettings {
         default void muteCategory(String category, boolean muted) {
         }
 
+        // --- 2.0.0+ CINEMATIC preferences. Defaults keep older stores and tests working cleanly. ---
+
+        default boolean cinematicCamera() {
+            return true;
+        }
+
+        default void cinematicCamera(boolean value) {
+        }
+
+        default boolean cinematicHideHud() {
+            return true;
+        }
+
+        default void cinematicHideHud(boolean value) {
+        }
+
+        default boolean cinematicAutoOpenDialogue() {
+            return true;
+        }
+
+        default void cinematicAutoOpenDialogue(boolean value) {
+        }
+
+        default double textSpeed() {
+            return 1.0D;
+        }
+
+        default void textSpeed(double value) {
+        }
+
+        default boolean emotionalDialogue() {
+            return true;
+        }
+
+        default void emotionalDialogue(boolean value) {
+        }
+
+        default boolean emotionAnimations() {
+            return true;
+        }
+
+        default void emotionAnimations(boolean value) {
+        }
+
+        default double emotionIntensity() {
+            return 1.0D;
+        }
+
+        default void emotionIntensity(double value) {
+        }
+
+        default double emotionDurationSeconds() {
+            return 6.0D;
+        }
+
+        default void emotionDurationSeconds(double value) {
+        }
+
+        default boolean emotionPacing() {
+            return true;
+        }
+
+        default void emotionPacing(boolean value) {
+        }
+
         /** Persists whatever was changed. */
         void save();
     }
+
+    static final double[] EMOTION_DURATION_PRESETS = {0.0D, 3.0D, 6.0D, 10.0D, 15.0D, 30.0D};
 
     /** Volume steps, so one key press is a usable change rather than a hundredth. */
     static final double VOLUME_STEP = 0.05D;
@@ -122,6 +189,39 @@ public final class PresentationSettings {
                 motionName(store.motion())));
         rows.add(new Row("reveal", Component.translatable("gui.mcaconversations.settings.reveal"),
                 revealName(store.reveal())));
+        if (store.reveal() != QuestionReveal.OFF) {
+            rows.add(new Row("text_speed", Component.translatable("gui.mcaconversations.settings.text_speed"),
+                    Component.literal(String.format(java.util.Locale.ROOT, "%.2fx", store.textSpeed()))));
+        }
+        rows.add(new Row("emotion_formatting",
+                Component.translatable("gui.mcaconversations.settings.emotion_formatting"),
+                onOff(store.emotionalDialogue())));
+        if (store.emotionalDialogue()) {
+            rows.add(new Row("emotion_animations",
+                    Component.translatable("gui.mcaconversations.settings.emotion_animations"),
+                    onOff(store.emotionAnimations())));
+            if (store.emotionAnimations()) {
+                rows.add(new Row("emotion_intensity",
+                        Component.translatable("gui.mcaconversations.settings.emotion_intensity"),
+                        Component.literal(Math.round(store.emotionIntensity() * 100.0D) + "%")));
+                rows.add(new Row("emotion_duration",
+                        Component.translatable("gui.mcaconversations.settings.emotion_duration"),
+                        emotionDurationValue(store.emotionDurationSeconds())));
+            }
+            if (store.reveal() != QuestionReveal.OFF) {
+                rows.add(new Row("emotion_pacing",
+                        Component.translatable("gui.mcaconversations.settings.emotion_pacing"),
+                        onOff(store.emotionPacing())));
+            }
+        }
+        if (store.style() == DialogueMenuStyle.CINEMATIC) {
+            rows.add(new Row("cinematic_camera", Component.translatable("gui.mcaconversations.settings.cinematic_camera"),
+                    onOff(store.cinematicCamera())));
+            rows.add(new Row("cinematic_hide_hud", Component.translatable("gui.mcaconversations.settings.cinematic_hide_hud"),
+                    onOff(store.cinematicHideHud())));
+            rows.add(new Row("cinematic_auto_dialogue", Component.translatable("gui.mcaconversations.settings.cinematic_auto_dialogue"),
+                    onOff(store.cinematicAutoOpenDialogue())));
+        }
         rows.add(new Row("volume", Component.translatable("gui.mcaconversations.settings.volume"),
                 Component.literal(Math.round(store.volume() * 100.0D) + "%")));
         rows.add(new Row("hints", Component.translatable("gui.mcaconversations.settings.hints"),
@@ -177,6 +277,30 @@ public final class PresentationSettings {
             case "style" -> store.style(next(DialogueMenuStyle.values(), store.style(), direction));
             case "motion" -> store.motion(next(MotionMode.values(), store.motion(), direction));
             case "reveal" -> store.reveal(next(QuestionReveal.values(), store.reveal(), direction));
+            case "text_speed" -> {
+                double wanted = Math.max(0.5D, Math.min(3.0D,
+                        Math.round((store.textSpeed() + direction * 0.25D) * 100.0D) / 100.0D));
+                if (wanted == store.textSpeed()) {
+                    return false;
+                }
+                store.textSpeed(wanted);
+            }
+            case "emotion_formatting" -> store.emotionalDialogue(!store.emotionalDialogue());
+            case "emotion_animations" -> store.emotionAnimations(!store.emotionAnimations());
+            case "emotion_intensity" -> {
+                double wanted = Math.max(0.0D, Math.min(1.5D,
+                        Math.round((store.emotionIntensity() + direction * 0.25D) * 100.0D) / 100.0D));
+                if (wanted == store.emotionIntensity()) {
+                    return false;
+                }
+                store.emotionIntensity(wanted);
+            }
+            case "emotion_duration" -> store.emotionDurationSeconds(
+                    nextDurationPreset(store.emotionDurationSeconds(), direction));
+            case "emotion_pacing" -> store.emotionPacing(!store.emotionPacing());
+            case "cinematic_camera" -> store.cinematicCamera(!store.cinematicCamera());
+            case "cinematic_hide_hud" -> store.cinematicHideHud(!store.cinematicHideHud());
+            case "cinematic_auto_dialogue" -> store.cinematicAutoOpenDialogue(!store.cinematicAutoOpenDialogue());
             case "volume" -> {
                 double wanted = Math.max(0.0D, Math.min(1.0D,
                         Math.round((store.volume() + direction * VOLUME_STEP) * 100.0D) / 100.0D));
@@ -249,6 +373,25 @@ public final class PresentationSettings {
         if (!store.signals()) {
             changes.add(change("gui.mcaconversations.settings.signals", onOff(false), onOff(true)));
         }
+        if (!store.emotionalDialogue()) {
+            changes.add(change("gui.mcaconversations.settings.emotion_formatting", onOff(false), onOff(true)));
+        }
+        if (!store.emotionAnimations()) {
+            changes.add(change("gui.mcaconversations.settings.emotion_animations", onOff(false), onOff(true)));
+        }
+        if (Math.abs(store.emotionIntensity() - 1.0D) > 0.01D) {
+            changes.add(change("gui.mcaconversations.settings.emotion_intensity",
+                    Component.literal(Math.round(store.emotionIntensity() * 100.0D) + "%"),
+                    Component.literal("100%")));
+        }
+        if (Math.abs(store.emotionDurationSeconds() - 6.0D) > 0.01D) {
+            changes.add(change("gui.mcaconversations.settings.emotion_duration",
+                    emotionDurationValue(store.emotionDurationSeconds()),
+                    emotionDurationValue(6.0D)));
+        }
+        if (!store.emotionPacing()) {
+            changes.add(change("gui.mcaconversations.settings.emotion_pacing", onOff(false), onOff(true)));
+        }
         return List.copyOf(changes);
     }
 
@@ -266,8 +409,38 @@ public final class PresentationSettings {
         store.hints(true);
         store.gestures(McaConversationsConfig.VillagerGestures.FOLLOW_MOTION);
         store.signals(true);
+        store.emotionalDialogue(true);
+        store.emotionAnimations(true);
+        store.emotionIntensity(1.0D);
+        store.emotionDurationSeconds(6.0D);
+        store.emotionPacing(true);
         store.save();
         return true;
+    }
+
+    public static Component emotionDurationValue(double seconds) {
+        if (seconds <= 0.01D) {
+            return Component.translatable("gui.mcaconversations.settings.emotion_duration_continuous");
+        }
+        long rounded = Math.round(seconds);
+        String text = Math.abs(seconds - rounded) < 0.05D
+                ? Long.toString(rounded)
+                : String.format(java.util.Locale.ROOT, "%.1f", seconds);
+        return Component.translatable("gui.mcaconversations.settings.emotion_duration_seconds", text);
+    }
+
+    private static double nextDurationPreset(double current, int direction) {
+        int closest = 0;
+        double bestDist = Double.MAX_VALUE;
+        for (int i = 0; i < EMOTION_DURATION_PRESETS.length; i++) {
+            double d = Math.abs(EMOTION_DURATION_PRESETS[i] - current);
+            if (d < bestDist) {
+                bestDist = d;
+                closest = i;
+            }
+        }
+        return EMOTION_DURATION_PRESETS[Math.floorMod(closest + (direction < 0 ? -1 : 1),
+                EMOTION_DURATION_PRESETS.length)];
     }
 
     private static Component change(String labelKey, Component from, Component to) {
@@ -295,9 +468,13 @@ public final class PresentationSettings {
     }
 
     public static Component revealName(QuestionReveal reveal) {
-        return Component.translatable(reveal == QuestionReveal.FAST
-                ? "gui.mcaconversations.settings.reveal_fast"
-                : "gui.mcaconversations.settings.reveal_off");
+        if (reveal == QuestionReveal.FAST) {
+            return Component.translatable("gui.mcaconversations.settings.reveal_fast");
+        }
+        if (reveal == QuestionReveal.NORMAL) {
+            return Component.translatable("gui.mcaconversations.settings.reveal_normal");
+        }
+        return Component.translatable("gui.mcaconversations.settings.reveal_off");
     }
 
     private static Component onOff(boolean on) {

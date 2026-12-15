@@ -38,6 +38,12 @@ class Protocol7PacketCodecTest {
                 UUID.randomUUID(), 42, "greeting", "mcaconversations.initiative.greeting"));
         roundTrip(SocialActivityHudS2CPacket.class, new SocialActivityHudS2CPacket(
                 UUID.randomUUID(), "mcaconversations:chess", "active", 2, 3));
+        roundTrip(SocialJournalActionC2SPacket.class, new SocialJournalActionC2SPacket(
+                SocialJournalActionC2SPacket.Action.LETTER_CLAIM_ATTACHMENT, Optional.of(UUID.randomUUID()), "click-1"));
+        roundTrip(SocialRunecraftSyncS2CPacket.class, new SocialRunecraftSyncS2CPacket(
+                List.of(new SocialRunecraftSyncS2CPacket.StandingSummaryEntry("settlement_commons", "trusted", "fair_trade")),
+                List.of(new SocialRunecraftSyncS2CPacket.ReturnCardEntry("letter:1", "Nell wrote from Cinderbank.", 14L)),
+                true, false, List.of("reedwater"), List.of("share_secret_herb")));
     }
 
     private static <T> void roundTrip(Class<T> type, T instance) throws Exception {

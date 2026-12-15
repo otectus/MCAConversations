@@ -24,7 +24,7 @@ public final class DialogueChoiceNarrator {
      * twice is the failure players actually hear -- and they cannot be exercised through a live
      * {@code Minecraft} instance.
      */
-    DialogueChoiceNarrator(Consumer<Component> sink) {
+    public DialogueChoiceNarrator(Consumer<Component> sink) {
         this.sink = sink;
     }
 
@@ -114,7 +114,7 @@ public final class DialogueChoiceNarrator {
 
     private void say(Component component) {
         try {
-            sink.accept(component);
+            sink.accept(stripForNarration(component));
         } catch (Throwable ignored) {
             // Narration is additive accessibility feedback, never a screen-ownership requirement.
         }
@@ -122,9 +122,89 @@ public final class DialogueChoiceNarrator {
 
     private static void sayThroughNarrator(Component component) {
         try {
-            Minecraft.getInstance().getNarrator().sayNow(component);
+            Minecraft.getInstance().getNarrator().sayNow(stripForNarration(component));
         } catch (Throwable ignored) {
             // Narration is additive accessibility feedback, never a screen-ownership requirement.
         }
+    }
+
+    static Component stripForNarration(Component component) {
+        if (component == null) {
+            return Component.empty();
+        }
+        Component stripped = stripMarkupTree(component);
+        if (dev.otectus.mcaconversations.client.dialogue.emotion.EmotionMarkupParser
+                .containsPotentialMarkup(stripped.getString())) {
+            return dev.otectus.mcaconversations.client.dialogue.emotion.EmotionMarkupParser
+                    .stripToPlainComponent(stripped);
+        }
+        return stripped;
+    }
+
+    private static Component stripMarkupTree(Component node) {
+        if (node == null) {
+            return Component.empty();
+        }
+        boolean changed = false;
+        net.minecraft.network.chat.MutableComponent copy;
+        if (node.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc) {
+            Object[] origArgs = tc.getArgs();
+            Object[] nextArgs = origArgs;
+            for (int i = 0; i < origArgs.length; i++) {
+                if (origArgs[i] instanceof Component argComp) {
+                    Component cleanArg = stripMarkupTree(argComp);
+                    if (cleanArg != argComp) {
+                        if (nextArgs == origArgs) {
+                            nextArgs = origArgs.clone();
+                        }
+                        nextArgs[i] = cleanArg;
+                        changed = true;
+                    }
+                } else if (origArgs[i] instanceof String s
+                        && dev.otectus.mcaconversations.client.dialogue.emotion.EmotionMarkupParser
+                                .containsPotentialMarkup(s)) {
+                    String clean = dev.otectus.mcaconversations.client.dialogue.emotion.EmotionMarkupParser
+                            .stripToPlainText(s);
+                    if (!clean.equals(s)) {
+                        if (nextArgs == origArgs) {
+                            nextArgs = origArgs.clone();
+                        }
+                        nextArgs[i] = clean;
+                        changed = true;
+                    }
+                }
+            }
+            if (!changed && node.getSiblings().isEmpty()) {
+                return node;
+            }
+            copy = tc.getFallback() == null
+                    ? Component.translatable(tc.getKey(), nextArgs)
+                    : Component.translatableWithFallback(tc.getKey(), tc.getFallback(), nextArgs);
+            copy.setStyle(node.getStyle());
+        } else if (node.getContents() instanceof net.minecraft.network.chat.contents.LiteralContents lc) {
+            String raw = lc.text();
+            String clean = dev.otectus.mcaconversations.client.dialogue.emotion.EmotionMarkupParser
+                    .stripToPlainText(raw);
+            if (!clean.equals(raw)) {
+                changed = true;
+                copy = Component.literal(clean).setStyle(node.getStyle());
+            } else if (node.getSiblings().isEmpty()) {
+                return node;
+            } else {
+                copy = node.plainCopy().setStyle(node.getStyle());
+            }
+        } else if (node.getSiblings().isEmpty()) {
+            return node;
+        } else {
+            copy = node.plainCopy().setStyle(node.getStyle());
+        }
+        for (Component child : node.getSiblings()) {
+            Component cleanChild = stripMarkupTree(child);
+            if (cleanChild != child) {
+                changed = true;
+            }
+            copy.append(cleanChild);
+        }
+        return changed ? copy : node;
     }
 }

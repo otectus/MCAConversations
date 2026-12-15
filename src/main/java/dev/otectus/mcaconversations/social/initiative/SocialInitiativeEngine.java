@@ -7,6 +7,7 @@ import dev.otectus.mcaconversations.conversation.ConversationPresence;
 import dev.otectus.mcaconversations.identity.Identity;
 import dev.otectus.mcaconversations.social.emotion.EmotionEngine;
 import dev.otectus.mcaconversations.social.emotion.EmotionalState;
+import dev.otectus.mcaconversations.social.invitation.PlayerQuietPreferences;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -158,6 +159,30 @@ public final class SocialInitiativeEngine {
                 true,
                 nowTick,
                 today);
+    }
+
+    /** Quiet-preference-aware wrapper suppressing voluntary initiatives when player muted or DND is active. */
+    public static Optional<InitiativeOpportunity> evaluateWithQuietPrefsPure(
+            PlayerQuietPreferences.Entry quietPrefs,
+            UUID villagerId,
+            UUID playerId,
+            Optional<String> settlementId,
+            boolean inNightQuietHours,
+            float greetingWillingness,
+            String dominantEmotion,
+            boolean panicking,
+            boolean grieving,
+            float resentment,
+            long daysSinceLastTalk,
+            boolean playerSafeAndAvailable,
+            long nowTick,
+            long today) {
+        if (quietPrefs != null && quietPrefs.isSuppressedFor(villagerId, settlementId, inNightQuietHours)) {
+            return Optional.empty();
+        }
+        return evaluatePure(
+                villagerId, playerId, greetingWillingness, dominantEmotion, panicking, grieving,
+                resentment, daysSinceLastTalk, playerSafeAndAvailable, nowTick, today);
     }
 
     /** Pure deterministic evaluator for social initiative selection and non-intrusion gating. */

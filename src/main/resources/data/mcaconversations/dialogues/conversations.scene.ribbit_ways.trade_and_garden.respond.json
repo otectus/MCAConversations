@@ -1,0 +1,71 @@
+{
+  "answers": [
+    {
+      "name": "ask_specialty",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "ribbit_ways.trade_and_garden.open.shared"
+            },
+            "conversations_disposition_apply": {
+              "topic": "ribbit_ways.craft",
+              "deltas": {
+                "respect": 2,
+                "familiarity": 1
+              }
+            },
+            "next": "conversations.scene.ribbit_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.ribbit_ways.trade_and_garden.shared"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "praise_craft",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "ribbit_ways.trade_and_garden.open.beamed"
+            },
+            "conversations_disposition_apply": {
+              "topic": "ribbit_ways.craft",
+              "deltas": {
+                "warmth": 2,
+                "respect": 1
+              }
+            },
+            "next": "conversations.scene.ribbit_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.ribbit_ways.trade_and_garden.beamed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.ribbit_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

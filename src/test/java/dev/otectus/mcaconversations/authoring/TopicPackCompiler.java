@@ -38,6 +38,8 @@ final class TopicPackCompiler {
     private final String entryQuestion;
     private final String entryAnswer;
     private final List<String> ages;
+    private final List<String> mobcompatSpecies;
+    private final List<String> mobcompatSurrenderStates;
 
     TopicPackCompiler(ContentCompiler out, JsonObject source, Path file) {
         this.out = out;
@@ -71,12 +73,32 @@ final class TopicPackCompiler {
             throw new IllegalStateException(where + " has a non-boolean repeatable");
         }
         out.ownTopicRepeatable(topic, source.has("repeatable") && source.get("repeatable").getAsBoolean());
+        this.mobcompatSpecies = ContentCompiler.strings(source, "mobcompat_species");
+        for (String sp : mobcompatSpecies) {
+            if (dev.otectus.mcaconversations.compat.mobcompat.MobCompatSpecies.byId(sp).isEmpty()) {
+                throw new IllegalStateException(where + " lists unknown mobcompat_species '" + sp + "'");
+            }
+        }
+        out.ownTopicMobcompatSpecies(topic, mobcompatSpecies);
+        this.mobcompatSurrenderStates = ContentCompiler.strings(source, "mobcompat_surrender_state");
+        for (String st : mobcompatSurrenderStates) {
+            if (!ALLOWED_SURRENDER_STATES.contains(st)) {
+                throw new IllegalStateException(where + " lists unknown mobcompat_surrender_state '" + st + "'");
+            }
+        }
+        out.ownTopicMobcompatSurrenderStates(topic, mobcompatSurrenderStates);
     }
+
+    private static final java.util.Set<String> ALLOWED_SURRENDER_STATES = java.util.Set.of(
+            "calmly_surrendered", "surrendered", "retaliating", "redeemed",
+            "ever_surrendered", "betrayed", "triggered_by_player", "none");
 
     void compile() {
         // The owner is whoever last wrote content, and a topic pack that inherits the previous
         // profession pack's owner ends up filed under a mod it has nothing to do with.
-        out.beginOwner("");
+        String defaultOwner = (mobcompatSpecies.isEmpty() && mobcompatSurrenderStates.isEmpty())
+                ? "" : "mcamobcompat";
+        out.beginOwner(defaultOwner);
         compileSlotLang();
         JsonArray scenes = source.getAsJsonArray("scenes");
         if (scenes == null || scenes.isEmpty()) {
@@ -85,8 +107,11 @@ final class TopicPackCompiler {
         for (JsonElement element : scenes) {
             compileScene(element.getAsJsonObject());
         }
+        out.beginOwner(defaultOwner);
         compileEpisodes(scenes);
+        out.beginOwner(defaultOwner);
         compileFollowup();
+        out.beginOwner(defaultOwner);
         compileFunnel();
     }
 

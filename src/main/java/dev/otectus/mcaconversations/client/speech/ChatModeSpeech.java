@@ -4,6 +4,9 @@ import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.McaConversationsConfig;
 import dev.otectus.mcaconversations.client.dialogue.ClientUtteranceLedger;
 import dev.otectus.mcaconversations.client.dialogue.dev.ClientDiagnostics;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionClientSettings;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionProfile;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionSourceResolver;
 import dev.otectus.mcaconversations.compat.mca.McaHandles;
 import dev.otectus.mcaconversations.conversation.UtteranceTag;
 import net.minecraft.client.Minecraft;
@@ -56,9 +59,26 @@ public final class ChatModeSpeech {
                 return;
             }
             Component spoken = SpeechAssociation.beforeSpeech(carrier, id.speaker());
+            spoken = EmotionSourceResolver.sanitizeForSpeech(spoken);
             McaHandles.Speech.onChatMessage(spoken, id.speaker());
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("chat-mode speech hand-off failed; the line is shown, not spoken", t);
+        }
+    }
+
+    /** Formats an incoming system chat message statically so raw emotion markup never reaches chat or narration. */
+    public static Component formatIncomingSystemMessage(Component message) {
+        if (message == null) {
+            return null;
+        }
+        try {
+            return EmotionSourceResolver.formatForChat(
+                    message,
+                    EmotionClientSettings.chatFormattingEnabled(),
+                    EmotionProfile.SurfaceTone.DARK);
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("emotion chat formatting failed; leaving message unchanged", t);
+            return message;
         }
     }
 

@@ -138,5 +138,19 @@ public enum HubDomain {
             Map.entry("family", FAMILY),
             Map.entry("ask_parent", FAMILY),
             Map.entry("checkin_child", FAMILY),
-            Map.entry("their_children", FAMILY));
+            Map.entry("their_children", FAMILY),
+
+            // MCA: Mob Compatibility species topics ("Kindred & Outsiders").
+            Map.entry("illager_ways", VILLAGE),
+            Map.entry("witch_craft", VILLAGE),
+            Map.entry("ribbit_ways", VILLAGE),
+            Map.entry("dwarf_ways", VILLAGE),
+            Map.entry("goblin_ways", VILLAGE),
+            Map.entry("kobold_ways", VILLAGE),
+            Map.entry("sea_dweller_ways", VILLAGE),
+            Map.entry("wanderer_ways", VILLAGE),
+            Map.entry("arcane_ways", WORK),
+            Map.entry("service_ways", WORK),
+            Map.entry("surrender_parley", PERSONAL),
+            Map.entry("redeemed_life", PERSONAL));
 }

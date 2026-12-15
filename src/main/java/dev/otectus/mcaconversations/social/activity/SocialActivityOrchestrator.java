@@ -2,6 +2,9 @@ package dev.otectus.mcaconversations.social.activity;
 
 import dev.otectus.mcaconversations.api.v1.event.SocialEventType;
 import dev.otectus.mcaconversations.api.v1.event.SocialEventVisibility;
+import dev.otectus.mcaconversations.api.v1.model.ActivityLifecycleState;
+import dev.otectus.mcaconversations.api.v1.model.ActivityMicroChoice;
+import dev.otectus.mcaconversations.api.v1.model.ActivityOutcomeArtifact;
 import dev.otectus.mcaconversations.api.v1.model.ActivitySessionView;
 import dev.otectus.mcaconversations.api.v1.model.MemoryCategory;
 import dev.otectus.mcaconversations.api.v1.spi.SocialActivityAdapter;
@@ -40,6 +43,7 @@ public final class SocialActivityOrchestrator {
 
     public static final int MAX_ACTIVE_SESSIONS = 128;
     public static final long SESSION_IDLE_TIMEOUT_TICKS = 6_000L;
+    public static final long PATHING_BLOCK_TICKS = 200L;
 
     private static final ResourceLocation SOURCE = ResourceLocation.tryBuild("mcaconversations", "activities");
     private static final AtomicBoolean BUILTINS_REGISTERED = new AtomicBoolean(false);
@@ -57,11 +61,16 @@ public final class SocialActivityOrchestrator {
         final long startedGameDay;
         final int targetSteps;
         String state;
+        ActivityLifecycleState lifecycleState = ActivityLifecycleState.ACTIVE;
         int progressSteps;
         boolean playerParticipated;
         long lastActivityTick;
+        long pausedSinceTick = -1L;
+        long pathBlockedTicks = 0L;
         int gameRound;
         String lastGameSummary = "";
+        final List<ActivityMicroChoice> selectedChoices = new ArrayList<>();
+        final List<ActivityOutcomeArtifact> producedArtifacts = new ArrayList<>();
 
         MutableSession(
                 UUID sessionId,
@@ -168,6 +177,78 @@ public final class SocialActivityOrchestrator {
         return Optional.of(session.toView());
     }
 
+    /** Pure deterministic session starter for server/simulation callers. */
+    public static ActivitySessionView startSessionPure(
+            ResourceLocation activityId,
+            UUID hostVillagerId,
+            Set<UUID> participantIds,
+            Optional<BlockPos> location,
+            long businessDay,
+            long nowTick,
+            int targetSteps) {
+        registerBuiltInAdapters();
+        MutableSession session = new MutableSession(
+                UUID.randomUUID(), activityId, hostVillagerId,
+                participantIds == null ? Set.of() : participantIds,
+                location, businessDay, Math.max(1, targetSteps), nowTick);
+        SESSIONS.put(session.sessionId, session);
+        return session.toView();
+    }
+
+    /** Micro-choices contextualized to the active shared activity (CONV-204). */
+    public static List<ActivityMicroChoice> availableMicroChoices(ResourceLocation activityId) {
+        String path = activityId == null ? "" : activityId.getPath();
+        return switch (path) {
+            case "cooking", "share_meal" -> List.of(
+                    new ActivityMicroChoice("share_secret_herb", "mcaconversations.activity.choice.herb", "recipe_note", 0.06F),
+                    new ActivityMicroChoice("steady_broth", "mcaconversations.activity.choice.broth", "recipe_note", 0.04F));
+            case "chess", "dice" -> List.of(
+                    new ActivityMicroChoice("cautious_opening", "mcaconversations.activity.choice.cautious", "play_habit", 0.04F),
+                    new ActivityMicroChoice("bold_gambit", "mcaconversations.activity.choice.gambit", "play_habit", 0.05F));
+            case "fishing" -> List.of(
+                    new ActivityMicroChoice("mend_line_together", "mcaconversations.activity.choice.line", "shared_catch", 0.05F),
+                    new ActivityMicroChoice("quiet_watch", "mcaconversations.activity.choice.watch", "shared_catch", 0.04F));
+            case "hunting_tracking" -> List.of(
+                    new ActivityMicroChoice("read_mud_tracks", "mcaconversations.activity.choice.tracks", "trail_note", 0.05F),
+                    new ActivityMicroChoice("share_thermos", "mcaconversations.activity.choice.warmth", "trail_note", 0.05F));
+            case "tavern_drinks" -> List.of(
+                    new ActivityMicroChoice("raise_lantern_toast", "mcaconversations.activity.choice.toast", "hearth_toast", 0.06F),
+                    new ActivityMicroChoice("swap_road_song", "mcaconversations.activity.choice.song", "hearth_toast", 0.05F));
+            default -> List.of(
+                    new ActivityMicroChoice("share_anecdote", "mcaconversations.activity.choice.anecdote", "shared_keepsake", 0.04F),
+                    new ActivityMicroChoice("take_a_breather", "mcaconversations.activity.choice.breather", "shared_keepsake", 0.03F));
+        };
+    }
+
+    public static Optional<ActivityMicroChoice> selectMicroChoice(
+            ServerLevel level, UUID sessionId, ServerPlayer actor, String choiceId) {
+        if (level == null || level.getServer() == null || actor == null) {
+            return Optional.empty();
+        }
+        return selectMicroChoicePure(sessionId, actor.getUUID(), choiceId, WorldClock.gameTime(level.getServer()));
+    }
+
+    public static Optional<ActivityMicroChoice> selectMicroChoicePure(
+            UUID sessionId, UUID actorId, String choiceId, long nowTick) {
+        MutableSession session = sessionId == null ? null : SESSIONS.get(sessionId);
+        if (session == null || actorId == null || !session.participantIds.contains(actorId)
+                || session.lifecycleState != ActivityLifecycleState.ACTIVE) {
+            return Optional.empty();
+        }
+        ActivityMicroChoice matched = availableMicroChoices(session.activityId).stream()
+                .filter(c -> c.choiceId().equalsIgnoreCase(choiceId == null ? "" : choiceId.trim()))
+                .findFirst()
+                .orElse(null);
+        if (matched == null) {
+            return Optional.empty();
+        }
+        session.selectedChoices.add(matched);
+        session.playerParticipated = true;
+        session.progressSteps++;
+        session.lastActivityTick = nowTick;
+        return Optional.of(matched);
+    }
+
     public static Optional<ActivitySessionView> advanceStep(
             ServerLevel level,
             UUID sessionId,
@@ -261,6 +342,10 @@ public final class SocialActivityOrchestrator {
                 rel.add(RelationshipDimension.FAMILIARITY, 0.08F);
                 rel.add(RelationshipDimension.AFFECTION, 0.06F);
                 rel.add(RelationshipDimension.TRUST, 0.04F);
+                for (ActivityMicroChoice choice : session.selectedChoices) {
+                    rel.add(RelationshipDimension.AFFECTION, choice.warmthDelta() * 0.5F);
+                }
+                recordOutcomeArtifactsPure(rel, session, Optional.empty(), today);
                 rel.recordInteractionMetadata(
                         "activity:" + session.activityId.getPath(), today, nowTick, true);
                 relData.markModified();
@@ -293,7 +378,131 @@ public final class SocialActivityOrchestrator {
                             "activity_id", session.activityId.toString(),
                             "steps", Integer.toString(session.progressSteps)));
         }
+        session.lifecycleState = genuineCompletion ? ActivityLifecycleState.COMPLETED : ActivityLifecycleState.CANCELLED_CLEAN;
         return Optional.of(finalView);
+    }
+
+    /** Completes a session purely for tests/simulation, recording durable {@code RecipeNote}/{@code PlayHabitTag} artifacts. */
+    public static Optional<List<ActivityOutcomeArtifact>> completePureForTest(
+            RelationshipSavedData relData,
+            UUID sessionId,
+            Optional<String> partnerName,
+            long businessDay,
+            long nowTick) {
+        MutableSession session = sessionId == null ? null : SESSIONS.remove(sessionId);
+        if (session == null || !session.playerParticipated || session.progressSteps < session.targetSteps) {
+            return Optional.empty();
+        }
+        session.state = "completed";
+        session.lifecycleState = ActivityLifecycleState.COMPLETED;
+        session.lastActivityTick = nowTick;
+        if (relData != null) {
+            for (UUID participant : session.participantIds) {
+                RelationshipRecord rel = relData.getOrCreate(session.hostVillagerId, participant);
+                rel.add(RelationshipDimension.FAMILIARITY, 0.08F);
+                rel.add(RelationshipDimension.AFFECTION, 0.06F);
+                rel.add(RelationshipDimension.TRUST, 0.04F);
+                for (ActivityMicroChoice choice : session.selectedChoices) {
+                    rel.add(RelationshipDimension.AFFECTION, choice.warmthDelta() * 0.5F);
+                }
+                recordOutcomeArtifactsPure(rel, session, partnerName, businessDay);
+                relData.markModified();
+            }
+        }
+        return Optional.of(List.copyOf(session.producedArtifacts));
+    }
+
+    private static void recordOutcomeArtifactsPure(
+            RelationshipRecord rel,
+            MutableSession session,
+            Optional<String> partnerName,
+            long businessDay) {
+        String path = session.activityId.getPath();
+        String chosenTag = session.selectedChoices.isEmpty()
+                ? path : session.selectedChoices.get(session.selectedChoices.size() - 1).choiceId();
+        ActivityOutcomeArtifact artifact;
+        if ("cooking".equals(path) || "share_meal".equals(path)) {
+            String recipeId = "shared_" + path + "_" + chosenTag;
+            rel.addRecipeNote(new RecipeNote(recipeId, "mcaconversations.recipe_note." + path, partnerName, businessDay));
+            artifact = new ActivityOutcomeArtifact("recipe_note", recipeId, businessDay, partnerName);
+        } else if ("chess".equals(path) || "dice".equals(path)) {
+            rel.recordPlayHabit(path, chosenTag, partnerName, businessDay);
+            artifact = new ActivityOutcomeArtifact("play_habit", path + ":" + chosenTag, businessDay, partnerName);
+        } else if ("fishing".equals(path)) {
+            artifact = new ActivityOutcomeArtifact("shared_catch", chosenTag, businessDay, partnerName);
+        } else if ("hunting_tracking".equals(path)) {
+            artifact = new ActivityOutcomeArtifact("trail_note", chosenTag, businessDay, partnerName);
+        } else if ("tavern_drinks".equals(path)) {
+            artifact = new ActivityOutcomeArtifact("hearth_toast", chosenTag, businessDay, partnerName);
+        } else {
+            artifact = new ActivityOutcomeArtifact("shared_keepsake", chosenTag, businessDay, partnerName);
+        }
+        session.producedArtifacts.add(artifact);
+    }
+
+    /** Seven-state interruption handler (CONV-204): preserves progress on pause/disconnect with zero penalty. */
+    public static Optional<ActivitySessionView> interruptSessionPure(
+            UUID sessionId,
+            ActivityLifecycleState reason,
+            long nowTick) {
+        MutableSession session = sessionId == null ? null : SESSIONS.get(sessionId);
+        if (session == null || reason == null || session.lifecycleState.isTerminal()) {
+            return Optional.empty();
+        }
+        if (reason == ActivityLifecycleState.CANCELLED_CLEAN) {
+            SESSIONS.remove(sessionId);
+            session.lifecycleState = ActivityLifecycleState.CANCELLED_CLEAN;
+            session.state = "cancelled";
+            return Optional.of(session.toView());
+        }
+        if (reason == ActivityLifecycleState.COMPLETED) {
+            session.lifecycleState = ActivityLifecycleState.COMPLETED;
+            session.state = "completed";
+            return Optional.of(session.toView());
+        }
+        session.lifecycleState = reason;
+        session.state = reason.stateKey();
+        session.pausedSinceTick = nowTick;
+        session.lastActivityTick = nowTick;
+        return Optional.of(session.toView());
+    }
+
+    /** Resumes a paused/interrupted activity cleanly without losing accumulated progress. */
+    public static Optional<ActivitySessionView> resumeSessionPure(UUID sessionId, long nowTick) {
+        MutableSession session = sessionId == null ? null : SESSIONS.get(sessionId);
+        if (session == null || !session.lifecycleState.isPausedOrInterrupted()) {
+            return Optional.empty();
+        }
+        session.lifecycleState = ActivityLifecycleState.ACTIVE;
+        session.state = "active";
+        session.pausedSinceTick = -1L;
+        session.pathBlockedTicks = 0L;
+        session.lastActivityTick = nowTick;
+        return Optional.of(session.toView());
+    }
+
+    /** Pathing-block watchdog: transitions to {@link ActivityLifecycleState#INTERRUPTED_PATHING_BLOCKED} after 200 blocked ticks. */
+    public static Optional<ActivityLifecycleState> recordPathingTickPure(
+            UUID sessionId, boolean blocked, long deltaTicks, long nowTick) {
+        MutableSession session = sessionId == null ? null : SESSIONS.get(sessionId);
+        if (session == null || session.lifecycleState != ActivityLifecycleState.ACTIVE) {
+            return Optional.empty();
+        }
+        if (!blocked) {
+            session.pathBlockedTicks = 0L;
+            return Optional.of(ActivityLifecycleState.ACTIVE);
+        }
+        session.pathBlockedTicks += Math.max(1L, deltaTicks);
+        if (session.pathBlockedTicks >= PATHING_BLOCK_TICKS) {
+            interruptSessionPure(sessionId, ActivityLifecycleState.INTERRUPTED_PATHING_BLOCKED, nowTick);
+            return Optional.of(ActivityLifecycleState.INTERRUPTED_PATHING_BLOCKED);
+        }
+        return Optional.of(ActivityLifecycleState.ACTIVE);
+    }
+
+    public static Optional<ActivityLifecycleState> getLifecycleState(UUID sessionId) {
+        MutableSession session = sessionId == null ? null : SESSIONS.get(sessionId);
+        return session == null ? Optional.empty() : Optional.of(session.lifecycleState);
     }
 
     public static boolean cancelSession(MinecraftServer server, UUID sessionId, UUID requesterId) {
@@ -355,6 +564,26 @@ public final class SocialActivityOrchestrator {
         return expired.size();
     }
 
+    /**
+     * Resolves any still-open active sessions across a sleep day-boundary jump in a single pass
+     * without erasing progress or double-penalizing participants.
+     */
+    public static int onSleepDayBoundaryCrossed(MinecraftServer server, long crossedBusinessDay) {
+        if (server == null || server.overworld() == null || SESSIONS.isEmpty()) {
+            return 0;
+        }
+        List<UUID> staleCrossDay = new ArrayList<>();
+        for (MutableSession s : SESSIONS.values()) {
+            if ("active".equals(s.state) && crossedBusinessDay > s.startedGameDay) {
+                staleCrossDay.add(s.sessionId);
+            }
+        }
+        for (UUID id : staleCrossDay) {
+            finish(server.overworld(), id, false);
+        }
+        return staleCrossDay.size();
+    }
+
     public static void onVillagerRemoved(UUID villagerId) {
         if (villagerId == null) {
             return;
@@ -382,7 +611,11 @@ public final class SocialActivityOrchestrator {
         VISIT_GATHERING_PLACE("visit_gathering_place", 2, false),
         WATCH_SUN("watch_sun", 2, false),
         EXCHANGE_STORIES("exchange_stories", 3, false),
-        INFORMAL_CELEBRATION("informal_celebration", 3, false);
+        INFORMAL_CELEBRATION("informal_celebration", 3, false),
+        FISHING("fishing", 3, true),
+        HUNTING_TRACKING("hunting_tracking", 3, true),
+        COOKING("cooking", 2, false),
+        TAVERN_DRINKS("tavern_drinks", 2, false);
 
         final String key;
         final int steps;

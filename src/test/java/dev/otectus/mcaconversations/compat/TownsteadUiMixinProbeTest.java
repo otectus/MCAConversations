@@ -55,6 +55,16 @@ class TownsteadUiMixinProbeTest {
                 // Townstead 0.8.0+: the panel decoration is never applied (MixinTargetPlugin), selection goes
                 // through the public API (TownsteadApiV1ProbeTest pins it), and no private layout is needed.
                 System.out.println("[probe] Townstead client API v1 present: legacy panel shadows not required");
+                Class<?> config = Class.forName(
+                        "com.aetherianartificer.townstead.TownsteadConfig", false, loader);
+                boolean hasRpgGate = java.util.Arrays.stream(config.getDeclaredMethods())
+                        .anyMatch(m -> m.getName().equals("isRpgDialogueEnabled")
+                                && java.lang.reflect.Modifier.isStatic(m.getModifiers())
+                                && m.getParameterCount() == 0
+                                && m.getReturnType() == boolean.class);
+                if (!hasRpgGate) {
+                    problems.add("TownsteadConfig.isRpgDialogueEnabled() is missing");
+                }
             } else {
                 Class<?> panel = Class.forName(
                         "com.aetherianartificer.townstead.client.gui.dialogue.ChoicePanel", false, loader);

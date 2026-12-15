@@ -143,6 +143,9 @@ public final class ConversationsNetwork {
         CHANNEL.registerMessage(20, SocialActivityHudS2CPacket.class,
                 SocialActivityHudS2CPacket::encode, SocialActivityHudS2CPacket::decode, SocialActivityHudS2CPacket::handle,
                 java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(21, SocialRunecraftSyncS2CPacket.class,
+                SocialRunecraftSyncS2CPacket::encode, SocialRunecraftSyncS2CPacket::decode, SocialRunecraftSyncS2CPacket::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     public static void sendOpenJournal(ServerPlayer player, OpenSocialJournalS2CPacket message) {
@@ -170,6 +173,12 @@ public final class ConversationsNetwork {
     }
 
     public static void sendActivityHud(ServerPlayer player, SocialActivityHudS2CPacket message) {
+        if (player != null && !player.hasDisconnected()) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+        }
+    }
+
+    public static void sendRunecraftSync(ServerPlayer player, SocialRunecraftSyncS2CPacket message) {
         if (player != null && !player.hasDisconnected()) {
             CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
         }

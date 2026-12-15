@@ -1,0 +1,71 @@
+{
+  "answers": [
+    {
+      "name": "ask_future_trade",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "surrender_parley.more.trade_pondered"
+            },
+            "conversations_disposition_apply": {
+              "topic": "surrender_parley.terms",
+              "deltas": {
+                "respect": 2,
+                "trust": 1
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.surrender_parley.more.trade_pondered"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "affirm_word_counts",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "surrender_parley.more.fair_standard"
+            },
+            "conversations_disposition_apply": {
+              "topic": "surrender_parley.terms",
+              "deltas": {
+                "trust": 2,
+                "warmth": 2
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.surrender_parley.more.fair_standard"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.surrender_parley.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

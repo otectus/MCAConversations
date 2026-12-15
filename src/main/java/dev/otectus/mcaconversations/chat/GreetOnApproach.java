@@ -150,6 +150,8 @@ public final class GreetOnApproach {
             dev.otectus.mcaconversations.conversation.SocialFacts facts =
                     dev.otectus.mcaconversations.conversation.Relationships.facts(c.entity(), player);
             double weight = personalityWeight(McaCompat.getPersonality(c.entity()).orElse(""))
+                    * dev.otectus.mcaconversations.compat.mobcompat.MobCompatTendencies
+                            .greetMultiplier(c.entity())
                     * GreetingPolicy.frequency(
                             dev.otectus.mcaconversations.conversation.SocialPolicy.band(facts,
                                     McaConversationsConfig.socialThresholds(),

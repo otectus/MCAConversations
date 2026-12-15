@@ -22,6 +22,7 @@ MCA: Conversations uses Forge/NeoForge's TOML configuration specs (and uses the 
 | Key | Default | Values / Range | Effect |
 |---|---|---|---|
 | `hubEntryMode` | `ADDITIVE` | `ADDITIVE`, `REPLACE`, `HIDDEN` | `ADDITIVE`: keeps MCA's **Chat** button and adds **Let's have a proper chat**. `REPLACE`: redirects MCA's **Chat** button to the hub and hides the extra button. `HIDDEN`: hides the hub button while keeping Chat Mode, gossip, and histories active |
+| `keepDialogueGuiOpen` | `true` | `true` / `false` | Keeps the Conversations GUI open after clicking native MCA dialogue buttons (`Chat`, `Rumors`, `Tell joke`, `Hug`, etc.) and in-GUI actions, showing villager replies inside the GUI instead of closing out to chat |
 | `enableTopics` | `true` | `true` / `false` | Master toggle for converted branching topics; `false` forces legacy one-line fallback results |
 | `enableStates` | `true` | `true` / `false` | Enables short-lived mood flags (`grateful`, `grieving`, `elated`, `annoyed`, `smitten`, `proud`) |
 | `enableTemplates` | `true` | `true` / `false` | Enables dynamic template substitutions (gift item names, villager/spouse/village names); `false` uses neutral fallbacks |
@@ -147,6 +148,20 @@ MCA: Conversations uses Forge/NeoForge's TOML configuration specs (and uses the 
 | `roleRemarkDays` | `7` | `1`–`60` | Days a title change counts as fresh |
 | `contextCacheTicks` | `200` | `0`–`6000` | Ticks to cache villager-to-capital lookups |
 | `debug` | `false` | `true` / `false` | Verbose logging for Capitals lookups |
+
+### `[mobcompat]` *(Mob Compatibility integration)*
+
+| Key | Default | Values | Effect |
+|---|---|---|---|
+| `enabled` | `true` | `true` / `false` | Master toggle for **MCA: Mob Compatibility** integration |
+| `speciesVoices` | `true` | `true` / `false` | Remaps chat-mode speech to species/role dialogue pools |
+| `speciesMannerisms` | `true` | `true` / `false` | Wraps selected lines in register-aware species mannerisms |
+| `speciesTopics` | `true` | `true` / `false` | Enables `conversations.cat.mobcompat` and species/role topics |
+| `speciesBehavior` | `true` | `true` / `false` | Applies species cadence, latency, disposition, and gesture tendencies |
+| `rootGreetings` | `true` | `true` / `false` | Enables species-, role-, surrender-, and redemption-aware root dialogue greetings |
+| `surrenderDialogue` | `true` | `true` / `false` | Enables MobCompat `0.4.1+` surrender/betrayal/redemption speech, `surrender_parley`, `redeemed_life`, and in-dialogue redemption |
+| `surrenderGossip` | `true` | `true` / `false` | Seeds surrender/betrayed/redeemed gossip and triggers witness barks/opinions |
+| `surrenderMemories` | `true` | `true` / `false` | Records lasting MCA memories, `SocialMemory` turning points, relationship/disposition shifts, and emotion causes |
 
 ### `[dynamic]`, `[history]`, `[group]`, and `[debug]` *(1.4.0+)*
 
@@ -296,6 +311,7 @@ Synced to every client on connect.
 | `showSpeakerPortrait` | `true` | `true` / `false` | Shows live villager portrait in `RESPONSIVE` style when screen size permits (`MINIMAL` omits it) |
 | `questionRevealMode` | `OFF` | `OFF`, `FAST` | Gradually reveals villager dialogue text (`FAST` skipped when `motionMode = OFF`) |
 | `deliveredHistoryEntries` | `64` | `0`–`256` | In-memory capacity of the `H` Recent Lines drawer (`0` disables drawer; cleared on disconnect) |
+| `overrideTownsteadDialogueGui` | `true` | `true` / `false` | Overrides Townstead's optional RPG dialogue GUI without mutating `townstead-client.toml` (`CostumeTalk` preserved) *(2.0.1+)* |
 
 ### `[speech]`, `[expressions]`, and `[signals]`
 
@@ -324,3 +340,14 @@ Synced to every client on connect.
 | `[accessibility] dialogueScale` | `1.0` | `0.75`–`1.5` | Scale multiplier for conversation overlays where adjustable |
 | `[accessibility] textSpeedMultiplier` | `1.0` | `0.5`–`3.0` | Multiplier for question text reveal speed when `questionRevealMode = FAST` |
 | `[journal] socialJournalEnabled` | `true` | `true` / `false` | Allows opening the restrained player Social Journal (default key `J`, or `/conversations journal`) |
+
+### `[emotions]` *(2.0.1+, client-only — exposed in the in-game Presentation drawer)*
+
+| Key | Default | Values / Range | Effect |
+|---|---|---|---|
+| `emotionalDialogueEnabled` | `true` | `true` / `false` | Enables emotional color, typography, and emphasis formatting across dialogue screens, chat, and bubbles; disabling never exposes raw `<tag>` markup |
+| `emotionAnimationsEnabled` | `true` | `true` / `false` | Enables subtle per-glyph animations inside dialogue screens and `FULL`-motion spoken-line bubbles |
+| `emotionAnimationIntensity` | `1.0` | `0.0`–`1.5` | Amplitude multiplier for emotional animations (`motionMode = REDUCED` further dampens amplitude to 40%; `OFF` suppresses motion) |
+| `emotionAnimationDurationSeconds` | `6.0` | `0.0`–`60.0` | Maximum animation duration (seconds) per line before settling smoothly (`0.0` = continuous until the line closes) |
+| `emotionTypewriterPacing` | `true` | `true` / `false` | Enables per-emotion speed, deterministic jitter, and punctuation pauses during typewriter reveal |
+| `emotionChatFormatting` | `true` | `true` / `false` | Applies restrained static emotion styling to villager lines in chat and proximity chat |

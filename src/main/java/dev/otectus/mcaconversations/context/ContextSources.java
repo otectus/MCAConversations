@@ -39,6 +39,7 @@ public final class ContextSources {
         register(new CivicContextSource());
         register(new RealmContextSource());
         register(new TownsteadContextSource());
+        register(new MobCompatContextSource());
         register(new SocialIdentityContextSource());
         register(new EmotionalContextSource());
         register(new MemoryContextSource());

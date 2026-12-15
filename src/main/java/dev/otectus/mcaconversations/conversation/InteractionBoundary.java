@@ -110,7 +110,7 @@ public final class InteractionBoundary {
         }
         AABB box = player.getBoundingBox().inflate(SEARCH_RADIUS);
         for (Entity candidate : player.level().getEntities(player, box,
-                e -> McaCompat.isMcaVillager(e) && !MobCompatPersons.isHostilePerson(e))) {
+                e -> McaCompat.isMcaVillager(e) && MobCompatPersons.isTalkablePerson(e))) {
             if (owns(candidate, player)) {
                 return Optional.of(candidate);
             }

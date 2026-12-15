@@ -51,9 +51,8 @@ public final class VillagerFinder {
                 LivingEntity.class,
                 player.getBoundingBox().inflate(radius),
                 e -> McaCompat.isMcaVillager(e) && e.isAlive() && !e.isSleeping()
-                        // A Pillager's, Witch's or Illager's hidden person is an MCA villager to MCA, but never one
-                        // to greet, raise something with, reply to or overhear: a raider is no villager to talk to.
-                        && !MobCompatPersons.isHostilePerson(e)
+                        // Raiders' hidden persons cannot parley unless calmly surrendered in MobCompat 0.4.0.
+                        && MobCompatPersons.isTalkablePerson(e)
                         // A Townstead Persona keeps its own authored interaction: typed chat, ambient
                         // replies and greetings never pick one as a generic partner.
                         && dev.otectus.mcaconversations.compat.TownsteadStoryPolicy.genericAllowed(e, player));

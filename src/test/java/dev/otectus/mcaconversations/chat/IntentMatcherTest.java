@@ -187,6 +187,20 @@ class IntentMatcherTest {
         t.put("what is the court like", "capitals.court");
         t.put("do you belong to a house", "capitals.house");
         t.put("how do things stand beyond the walls", "capitals.realm");
+        // mobcompat species/role starters (global, runtime-gated by MobCompat species)
+        t.put("tell me about illager ways", "mobcompat.illager_ways");
+        t.put("what are you brewing in that cauldron", "mobcompat.witch_craft");
+        t.put("how is life out in the ribbit swamp", "mobcompat.ribbit_ways");
+        t.put("tell me about the dwarven halls", "mobcompat.dwarf_ways");
+        t.put("what are goblins always scheming", "mobcompat.goblin_ways");
+        t.put("how does a kobold guard its hoard", "mobcompat.kobold_ways");
+        t.put("tell me about life among the mermorphs", "mobcompat.sea_dweller_ways");
+        t.put("where have your caravan roads taken you", "mobcompat.wanderer_ways");
+        t.put("how do you discipline your arcane spells", "mobcompat.arcane_ways");
+        t.put("tell me about life in the garrison and service", "mobcompat.service_ways");
+        t.put("let us talk about your surrender and truce", "mobcompat.surrender_parley");
+        t.put("how is your redeemed life in town", "mobcompat.redeemed_life");
+        t.put("i want to redeem you into the village", "mobcompat.offer_redemption");
         return t;
     }
 

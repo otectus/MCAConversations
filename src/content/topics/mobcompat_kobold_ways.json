@@ -1,0 +1,638 @@
+{
+  "topic": "kobold_ways",
+  "repeatable": true,
+  "mobcompat_species": ["kobold"],
+  "entry": {
+    "question": "conversations.cat.mobcompat",
+    "answer": "kobold_ways"
+  },
+  "return_question": "conversations.cat.mobcompat",
+  "leave_lines": {
+    "en": [
+      "Yip! Watch out for tripwires down low corridors!",
+      "Keep shinies gleaming till next meet!",
+      "Stay nimble on wet flagstone!"
+    ],
+    "pt": [
+      "Yip! Olho aberto para armadilhas no corredor baixo!",
+      "Guarde suas moedas brilhando ate a proxima!",
+      "Passo ligeiro nas pedras escorregadias!"
+    ]
+  },
+  "ages": ["teen", "adult"],
+  "leave_label": {
+    "en": "I'll let you get back to the warren.",
+    "pt": "Vou deixar voce voltar para a toca."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Curiosity sniffing around another tunnel?",
+      "pt": "Ainda farejando outro segredo da toca?"
+    },
+    "leave": {
+      "en": "On my way now.",
+      "pt": "Ja vou seguindo meu caminho."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Small claws dig cleverer tunnels than clumsy iron shovels—every corner hides an escape hatch!",
+        "Real wealth is dry candles, sharp spears, and shiny brass sorted neatly by glint!",
+        "Big folk stare straight ahead and miss half the treasure hiding below knee height!"
+      ],
+      "pt": [
+        "Garras ligeiras cavam tuneis mais espertos que pas pesadas—cada curva tem saida secreta!",
+        "Riqueza de verdade e vela seca, lanca afiada e latao brilhante em ordem!",
+        "Gente grande so olha para cima e perde metade do tesouro abaixo do joelho!"
+      ]
+    },
+    "open": {
+      "subject": "kobold_ways.warren",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": ["clarify", "acknowledge"],
+      "prompt": {
+        "en": "Tunnels, candles, and glittering hoards.",
+        "pt": "Tuneis, velas e tesouros brilhantes."
+      },
+      "lines": {
+        "en": [
+          "Sniff first, step second! Kobolds map every cold breeze in a cavern before raising a pick.",
+          "Tall travelers bump helmets on low ceiling arches—better duck low if you visit a warren!",
+          "Keep bright brass or quartz nearby and even grumpy den-elders tilt an ear to listen."
+        ],
+        "pt": [
+          "Farejar primeiro, pisar depois! Kobolds sentem cada corrente de ar antes de cavar.",
+          "Viajantes altos batem o elmo no arco da entrada—abaixe a cabeca ao visitar nossa toca!",
+          "Quem traz quartzo limpo ou moeda reluzente ganha logo a atencao dos anciãos."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_hoard",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What earns pride of place inside a Kobold hoard?",
+            "pt": "O que ganha lugar de honra no tesouro de um Kobold?"
+          },
+          "phrases": ["what earns pride of place in a kobold hoard", "what treasures do kobolds prize"],
+          "phrases_pt": ["o que um kobold mais valoriza no tesouro", "que brilho um kobold mais admira"],
+          "requires_any": ["hoard", "prize", "tesouro", "valoriza", "brilho", "honra"],
+          "disposition": {"warmth": 1, "familiarity": 2},
+          "reaction": {
+            "id": "hoard_explained",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Not plain stone nuggets—anything that catches candle-spark! Colored glass, silver buttons, carved bone!",
+                "Even more prized: honest gifts nobody stole, polished twice and hung where lanterns reach.",
+                "Smallest bead from a loyal packmate outranks a dull king's boulder!"
+              ],
+              "pt": [
+                "Nao qualquer pedra sem graca—tudo que devolve luz de vela! Vidro colorido, botao de prata, osso talhado!",
+                "Mais valioso ainda: presente dado em confianca e polido ate reluzir na lanterna.",
+                "Uma conta pequena de aliado fiel vale mais que bloco pesado de ouro frio!"
+              ]
+            }
+          }
+        },
+        {
+          "name": "praise_clevertunnels",
+          "stance": "encouragement",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Smart defense beats sheer brute size underground.",
+            "pt": "Defesa esperta vence tamanho bruto debaixo da terra."
+          },
+          "phrases": ["clever traps beat brute size underground", "kobold tunnel craft is clever"],
+          "phrases_pt": ["esperteza subterranea vence forca bruta", "tuneis dos kobolds sao muito espertos"],
+          "requires_any": ["traps", "clever", "defense", "underground", "esperta", "esperteza", "espertos"],
+          "disposition": {"respect": 3, "warmth": 1},
+          "affection": {
+            "decision": "topic.kobold_ways.praised",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "proud",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Yip! Hear how tall folk learn! One well-placed tripwire turns three giants backwards!",
+                "Pack teamwork makes sharp work—nobody digs hungry when tunnels link smoothly!",
+                "Sharp compliments travel far in our den!"
+              ],
+              "pt": [
+                "Yip! Enfim alguem grande entende! Um fio bem posto manda tres gigantes de volta!",
+                "Trabalho em bando resolve tudo—ninguem fica desprotegido em galeria bem ligada!",
+                "Elogio sincero ecoa longe na nossa toca!"
+              ]
+            }
+          }
+        },
+        {
+          "name": "scoff_pack",
+          "stance": "dismissal",
+          "answers": ["acknowledge"],
+          "tone": "blunt",
+          "outcome": "resisted",
+          "label": {
+            "en": "Just petty tunnel-vermin hoarding scraps.",
+            "pt": "So bichos de tunel acumulando tralha."
+          },
+          "phrases": ["kobolds are just petty tunnel vermin", "just hoarding shiny junk underground"],
+          "phrases_pt": ["kobolds sao so bichos juntando tralha", "so acumulam sucata no buraco"],
+          "requires_any": ["vermin", "petty", "junk", "bichos", "tralha", "sucata"],
+          "disposition": {"warmth": -2, "tension": 3},
+          "affection": {
+            "decision": "topic.kobold_ways.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "snapped",
+            "act": "deflect",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Grr—call them scraps when you trip over spring-darts in pitch darkness!",
+                "Loud steps make loud targets, clumsy boot!",
+                "Pack remembers insults longer than copper lasts in damp earth!"
+              ],
+              "pt": [
+                "Grr—chame de tralha quando pisar num gatilho no escuro fechado!",
+                "Bota pesada faz barulho demais e cai facil no buraco!",
+                "O bando lembra de insulto por mais tempo do que cobre dura na umidade!"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "more": {
+      "subject": "kobold_ways.pack",
+      "act": "explain",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": ["clarify", "acknowledge"],
+      "prompt": {
+        "en": "Signals, snouts, and loyalty.",
+        "pt": "Sinais, faro e lealdade de bando."
+      },
+      "lines": {
+        "en": [
+          "Pack signals say half a warning before breath leaves lungs—flick ears for caves-in, tap tail for clear passage!",
+          "Every Kobold wears at least two pouches: one for urgent tools, one for lucky charms!",
+          "Shared lantern oil means nobody marches down cold drips alone."
+        ],
+        "pt": [
+          "Sinais do bando avisam antes da voz sair: orelha erguida indica desabamento, batida dupla libera passagem!",
+          "Todo Kobold carrega duas bolsas: uma de ferramentas e outra de amuletos!",
+          "Oleo de lamparina dividido garante que ninguem fique no escuro!"
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_signals",
+          "stance": "humor",
+          "answers": ["acknowledge"],
+          "tone": "playful",
+          "outcome": "engaged",
+          "label": {
+            "en": "Do tail signals work cleanly even in crowded warrens?",
+            "pt": "Os sinais de cauda funcionam mesmo nos tuneis apertados?"
+          },
+          "phrases": ["do kobold tail signals work in tight caves"],
+          "phrases_pt": ["sinais de cauda funcionam em caverna apertada"],
+          "requires_any": ["signals", "tight", "cauda", "apertados"],
+          "disposition": {"warmth": 2},
+          "reaction": {
+            "id": "chirped",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Haha, mostly—unless two cousins argue over emerald ore and tangle three lanterns together!",
+                "Works faster than shouting when creepers lurk round cornerstones!",
+                "Even sleepy miners notice a sharp whip-tap against shin armor!"
+              ],
+              "pt": [
+                "Rá, quase sempre—menos quando dois primos discutem pepita e embolam as lanternas!",
+                "Funciona mais rapido que grito quando ha creepers na esquina!",
+                "Ate minerador sonolento nota um toque firme na canela!"
+              ]
+            }
+          }
+        },
+        {
+          "name": "praise_loyalty",
+          "stance": "practical_help",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Packs that watch each other's backs survive anything.",
+            "pt": "Bando que protege uns aos outros sobrevive a tudo."
+          },
+          "phrases": ["packs watching each others backs survive anything"],
+          "phrases_pt": ["bando unido enfrenta qualquer perigo"],
+          "requires_any": ["backs", "survive", "protege", "sobrevive", "bando"],
+          "disposition": {"trust": 2, "respect": 2},
+          "reaction": {
+            "id": "honored",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Yip-yip! That is the oldest law carved above den gates!",
+                "Share food, share spark, stand shoulder-to-knee when storms break!",
+                "Good mind behind those tall eyes—remember us kindly!"
+              ],
+              "pt": [
+                "Yip! Essa e a primeira lei gravada na entrada das tocas!",
+                "Divida comida, divida faisca e fique firme lado a lado!",
+                "Cabeca boa voce tem—guarde amizade pelo nosso povo!"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "name": "den_craft",
+      "subject": "kobold_ways.den",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "kobold", "unknown": "fail"},
+        {"field": "mobcompat.subrole", "any_of": ["kobold_general", "kobold_enchanter", "kobold_engineer"], "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 30,
+      "prompt": {"en": "Gadgets, runes, and candle stubs.", "pt": "Engenhocas, runas e velas."},
+      "lines": {
+        "en": [
+          "Spring latches, flint sparks, and lapis scratches keep curious golems busy for hours!",
+          "Enchanted chisels sing clean over limestone when moonlight reaches deep shaft vents.",
+          "Little gearwork never needs flashy gold—copper wire and sticky resin hold whole bridges fast!"
+        ],
+        "pt": [
+          "Molas ligeiras, faisca e runas de lapis seguram qualquer curioso longe da dispensa!",
+          "Formoes encantados cantam fino na rocha quando a lua entra pelas frestas.",
+          "Engrenagem boa nao exige ouro caro—fio de cobre e resina seguram pontes inteiras!"
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_gadgets",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "What is your favorite clever trap or invention?", "pt": "Qual a invencao ou armadilha mais esperta da toca?"},
+          "phrases": ["favorite clever kobold trap or invention"],
+          "phrases_pt": ["qual invencao ou armadilha mais esperta dos kobolds"],
+          "requires_any": ["invention", "trap", "invencao", "armadilha"],
+          "disposition": {"respect": 2},
+          "reaction": {
+            "id": "bragged",
+            "act": "explain",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "False copper chests weighted on sand—anyone greedy trips bells three corridors away!",
+                "Pressure-tile bucket traps drop freezing well-water clean onto blazing creepers!",
+                "Glow-ink runes wake softly ONLY when stranger boots disturb threshold grit!"
+              ],
+              "pt": [
+                "Baus falsos sobre areia fina—qualquer mao boba toca sinos tres tuneis adiante!",
+                "Placas escondidas despejam agua gelada direto sobre invasores apressados!",
+                "Runas de tinta brilhante so piscam quando bota estranha pisa na soleira!"
+              ]
+            }
+          }
+        },
+        {
+          "name": "commend_craft",
+          "stance": "practical_help",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {"en": "Clever engineering beats careless brute force every time.", "pt": "Engenharia esperta sempre supera forca cega."},
+          "phrases": ["clever engineering always beats brute force"],
+          "phrases_pt": ["engenharia esperta sempre supera forca bruta"],
+          "requires_any": ["engineering", "force", "engenharia", "forca"],
+          "disposition": {"respect": 2, "warmth": 1},
+          "reaction": {
+            "id": "happy",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Sss-t! Hear that? Tall traveler knows gearwork!",
+                "Brains make claws twice as dangerous and shelters twice as snug!",
+                "Never underestimate three wire spools and patient claws!"
+              ],
+              "pt": [
+                "Sss-t! Ouviu isso? Viajante grande respeita engrenagem!",
+                "Inteligencia dobra a forca das garras e deixa a toca segura!",
+                "Nunca subestime tres bobinas de cobre e paciencia!"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "warrior_spearline",
+      "subject": "kobold_ways.warrior",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "kobold", "unknown": "fail"},
+        {"field": "mobcompat.subrole", "is": "kobold_warrior", "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 34,
+      "prompt": {"en": "Sharp spear and scarred snout.", "pt": "Lanca afiada e postura firme."},
+      "lines": {
+        "en": [
+          "Shields tall enough to cover snout and knees—when five spears brace together, spiders think twice!",
+          "Keep spear-tip oiled before patrol. Damp limestone rusts cheap blades overnight.",
+          "Brave means staying in formation when cave bats scatter torches dark."
+        ],
+        "pt": [
+          "Escudos firmes do focinho aos joelhos—cinco lancas juntas fazem qualquer aranha recuar!",
+          "Mantenha a ponta untada antes da ronda. Calcario umido enferruja ferro descuidado.",
+          "Coragem e segurar a linha quando morcegos apagam as tochas."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_training",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "How do Kobold warriors drill against larger foes?", "pt": "Como guerreiros Kobolds treinam contra inimigos maiores?"},
+          "phrases": ["how do kobold warriors fight larger foes"],
+          "phrases_pt": ["como guerreiros kobolds enfrentam inimigos grandes"],
+          "requires_any": ["larger", "drill", "maiores", "treinam", "guerreiros"],
+          "disposition": {"respect": 2},
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Strike low ankles, duck wide swings, and never stay directly below an ogre's heel!",
+                "Use narrow side-passages where big arms jam against timber props!",
+                "Two shield-mates bait while flankers thrust cleanly beneath shield rims!"
+              ],
+              "pt": [
+                "Golpear baixo, desviar dos arcos largos e nunca parar debaixo do calcanhar alheio!",
+                "Puxar a luta para tuneis estreitos onde bracos longos batem nas vigas!",
+                "Dois seguram a frente enquanto os flancos atacam sem folga!"
+              ]
+            }
+          }
+        },
+        {
+          "name": "respect_courage",
+          "stance": "encouragement",
+          "answers": ["acknowledge"],
+          "tone": "plain",
+          "outcome": "appreciated",
+          "label": {"en": "Hold that spearline—nobody walks through lightly.", "pt": "Segure essa lanca firme—ninguem passa facil."},
+          "phrases": ["nobody gets past a tight kobold spearline"],
+          "phrases_pt": ["ninguem atravessa facil essa fileira de lancas"],
+          "requires_any": ["spearline", "lightly", "lanca", "facil"],
+          "disposition": {"respect": 3},
+          "reaction": {
+            "id": "saluted",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Yip! Steel upright, heels braced—our den sleeps easy behind sharp iron!",
+                "Good travelers earn clear passage—watch footing down the stairs!",
+                "Honor in battle isn't about towering height; it's refusing to run!"
+              ],
+              "pt": [
+                "Yip! Aco firme, pes fincados—a toca descansa segura atras de nossas lancas!",
+                "Viajante honesto tem passagem livre—cuidado nos degraus molhados!",
+                "Honra de guarda nao vem da altura, e sim de nao recuar!"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pirate_plunder",
+      "subject": "kobold_ways.pirate",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "kobold", "unknown": "fail"},
+        {"field": "mobcompat.subrole", "any_of": ["kobold_pirate", "kobold_captain"], "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 34,
+      "prompt": {"en": "Salt spray and sunken chests.", "pt": "Maresia e baus naufragados."},
+      "lines": {
+        "en": [
+          "Cave cousins love dark earth, yet salt wind and buried shipwrecks shine brighter by half!",
+          "Barnacles cut claws fierce if you pry brass cannons bare-handed—keep gauntlets greased!",
+          "Half a tattered sea chart beats ten tame sermons about staying ashore."
+        ],
+        "pt": [
+          "Primos da serra gostam de terra funda, mas vento salgado e navio afundado brilham em dobro!",
+          "Cracas cortam garras sem luva—sempre leve ferro bom ao abrir baus submersos!",
+          "Metade de um mapa rasgado vale mais que dez conselhos para ficar no porto."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_voyage",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "playful",
+          "outcome": "engaged",
+          "label": {"en": "What sunken prize makes a Kobold captain grin widest?", "pt": "Qual achado do mar faz o capitao sorrir mais?"},
+          "phrases": ["what sunken treasure makes a kobold captain grin"],
+          "phrases_pt": ["qual tesouro do mar anima mais um capitao kobold"],
+          "requires_any": ["sunken", "captain", "mar", "capitao"],
+          "disposition": {"familiarity": 2},
+          "reaction": {
+            "id": "boasted",
+            "act": "explain",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Dry emerald chests wrapped tight in waxed sailcloth—plus brass spyglasses untouched by rust!",
+                "Buried compasses sealed inside beeswax jars still swing north steady through squalls!",
+                "Even a barrel of salted limes saves a crew through three weeks of doldrums!"
+              ],
+              "pt": [
+                "Baus secos cheios de esmeralda em lona encerada—e lunetas de latao sem ferrugem!",
+                "Bussolas antigas lacradas em cera ainda apontam o norte firme na tempestade!",
+                "Ate barril de comida bem salgada salva a tripulacao quando falta vento!"
+              ]
+            }
+          }
+        },
+        {
+          "name": "toast_sailor",
+          "stance": "humor",
+          "answers": ["acknowledge"],
+          "tone": "playful",
+          "outcome": "appreciated",
+          "label": {"en": "Fair winds and dry powder to your ship!", "pt": "Bons ventos e polvora seca para sua tripulacao!"},
+          "phrases": ["fair winds and dry powder to the ship"],
+          "phrases_pt": ["bons ventos e polvora seca para o navio"],
+          "requires_any": ["winds", "powder", "ventos", "polvora"],
+          "disposition": {"warmth": 2, "trust": 1},
+          "reaction": {
+            "id": "cheered",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Har-yip! Now THERE speaks a deck-hand worth splitting salt pork with!",
+                "Keep sea-chart corners dry and waves friendly, mate!",
+                "May your sails catch sun while rivals bail bilge water!"
+              ],
+              "pt": [
+                "Har-yip! Assim fala alguem com quem da gosto dividir provisoes no conves!",
+                "Ventos favoraveis nas suas velas tambem, marujo!",
+                "Que o mar lhe entregue achados inteiros e calmaria boa!"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "rascal_mischief",
+      "subject": "kobold_ways.rascal",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "kobold", "unknown": "fail"},
+        {"field": "mobcompat.subrole", "is": "kobold_rascal", "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 34,
+      "prompt": {"en": "Restless pockets and riddles.", "pt": "Olhos travessos e adivinhas."},
+      "lines": {
+        "en": [
+          "Only BORROWED one boot-buckle yesterday—put back two apples in fair trade! Nobody loses!",
+          "Tall guards march so stiff you can swap pewter mugs behind their backs cleanly!",
+          "Got three riddles tucked under my hat—care to test quick wits?"
+        ],
+        "pt": [
+          "So PEGUEI EMPRESTADO um botao ontem—deixei duas macas no lugar! Troca justa!",
+          "Guardas altos andam tao duros que nem notam quem passa entre as sombras!",
+          "Tenho tres charadas na manga—quer testar a rapidez da cabeca?"
+        ]
+      },
+      "replies": [
+        {
+          "name": "hear_riddle",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "playful",
+          "outcome": "engaged",
+          "label": {"en": "Alright—hit me with your sharpest riddle.", "pt": "Certo—mande sua melhor charada."},
+          "phrases": ["tell me your sharpest riddle"],
+          "phrases_pt": ["conte a sua melhor charada"],
+          "requires_any": ["riddle", "sharpest", "charada", "mande"],
+          "disposition": {"warmth": 2, "familiarity": 1},
+          "reaction": {
+            "id": "riddled",
+            "act": "explain",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Heh! Eats iron locks, hates wet puddles, hides beneath quiet caves—rust! Think faster next time!",
+                "Sings loudest in rain, wears green without cloth, never buys shoes—Ribbit cousin! Haha!",
+                "Sharp ears win half the riddle before tongues answer!"
+              ],
+              "pt": [
+                "Hehe! Morde ferro forte, foge de pano seco e adora umidade—ferrugem! Pense mais rapido!",
+                "Canta forte na chuva, veste verde sem costura e nunca calca bota—o primo Ribbit!",
+                "Ouvido esperto acerta metade da charada antes mesmo de responder!"
+              ]
+            }
+          }
+        },
+        {
+          "name": "warn_playful",
+          "stance": "humor",
+          "answers": ["acknowledge"],
+          "tone": "playful",
+          "outcome": "engaged",
+          "label": {"en": "Just leave OTHER people's boot buckles bolted down!", "pt": "So deixe os botoes dos outros no lugar certo!"},
+          "phrases": ["leave other peoples buckles where they belong"],
+          "phrases_pt": ["deixe os pertences alheios onde estavam"],
+          "requires_any": ["buckles", "belong", "botoes", "lugar", "pertences"],
+          "disposition": {"warmth": 2},
+          "reaction": {
+            "id": "grinned",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Aw, spoilsport! Fine—ONLY loose pennies dropped past sunset!",
+                "Promise I only swap turnips with folk who can take a grin!",
+                "Sharp eyes on you—now we watch each other's pockets!"
+              ],
+              "pt": [
+                "Ah, sem graca! Tudo bem—so moedas perdidas na beira da estrada!",
+                "Prometo so brincar com quem sabe rir de volta!",
+                "Voce fica de olho vivo—gostei de conversar assim!"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

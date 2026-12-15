@@ -1,0 +1,42 @@
+package dev.otectus.mcaconversations.mixin;
+
+import dev.otectus.mcaconversations.conversation.NativeGuiIntegration;
+import net.minecraft.server.level.ServerPlayer;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import java.util.UUID;
+
+/**
+ * Runs in-GUI MCA interaction commands ({@code follow}, {@code stay}, {@code armor}, chores, etc.)
+ * without letting {@code InteractionVillagerMessage.receive} immediately call
+ * {@code stopInteracting()} afterwards, while leaving container-opening commands ({@code trade},
+ * {@code inventory}) untouched.
+ */
+@Pseudo
+@Mixin(targets = {
+        "forge.net.mca.network.c2s.InteractionVillagerMessage",
+        "forge.net.conczin.mca.network.c2s.InteractionVillagerMessage",
+}, remap = false)
+public abstract class InteractionVillagerMessageMixin {
+
+    @Shadow(remap = false)
+    @Final
+    private String command;
+
+    @Shadow(remap = false)
+    @Final
+    private UUID villagerUUID;
+
+    @Inject(method = "receive", at = @At("HEAD"), cancellable = true, require = 0)
+    private void mcaconversations$keepGuiOpenForCommand(ServerPlayer player, CallbackInfo ci) {
+        if (NativeGuiIntegration.tryHandleVillagerCommand(player, villagerUUID, command)) {
+            ci.cancel();
+        }
+    }
+}

@@ -1,0 +1,107 @@
+{
+  "answers": [
+    {
+      "name": "ask_goblins",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "dwarf_ways.open.grudge_spoken"
+            },
+            "conversations_disposition_apply": {
+              "topic": "dwarf_ways.hold",
+              "deltas": {
+                "respect": 2
+              }
+            },
+            "next": "conversations.topic.dwarf_ways.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.dwarf_ways.open.grudge_spoken"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "praise_stonework",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "dwarf_ways.open.pleased"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.dwarf_ways.praised",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "dwarf_ways.hold",
+              "deltas": {
+                "respect": 3,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.topic.dwarf_ways.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.dwarf_ways.open.pleased"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tease_stubborn",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "dwarf_ways.open.scoffed"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.dwarf_ways.mocked",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "dwarf_ways.hold",
+              "deltas": {
+                "respect": -1,
+                "tension": 2
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.dwarf_ways.open.scoffed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.dwarf_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

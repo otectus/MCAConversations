@@ -61,8 +61,17 @@ public final class TemplateContextFactory {
                         });
                 case TIME_OF_DAY -> context.with(var,
                         Component.translatable(timeOfDayKey(player.serverLevel().getDayTime() % 24000L)));
-                case PROFESSION_NAME -> McaCompat.getProfessionText(villager)
-                        .ifPresent(text -> context.with(var, text));
+                case PROFESSION_NAME -> {
+                    String profId = McaCompat.getProfessionId(villager).orElse("");
+                    if (profId.isEmpty() || "minecraft:none".equals(profId)) {
+                        var mobCompat = dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver.profileOf(villager);
+                        if (mobCompat.isPresent()) {
+                            context.with(var, Component.translatable(mobCompat.get().subRole().roleTitleKey()));
+                            break;
+                        }
+                    }
+                    McaCompat.getProfessionText(villager).ifPresent(text -> context.with(var, text));
+                }
                 case WEATHER -> context.with(var, Component.translatable("mcaconversations.weather."
                         + WorldContext.weatherBucket(McaCompat.isRaining(villager), McaCompat.isThundering(villager))));
                 case SEASON -> context.with(var,
@@ -117,6 +126,29 @@ public final class TemplateContextFactory {
                 case CIVIC_ORGANIZATION -> CivicBridge.speakerContext(player, villager)
                         .ifPresent(contact -> context.with(var, Component.translatable(contact.nameKey())));
                 case TOWNSTEAD_ROOT, TOWNSTEAD_SPECIES, TOWNSTEAD_ANCESTRY, TOWNSTEAD_LINEAGE, TOWNSTEAD_LIFE_STAGE, TOWNSTEAD_APPARENT_AGE, TOWNSTEAD_AGE_DESCRIPTION, TOWNSTEAD_PERSONALITY, TOWNSTEAD_PROFESSION_TIER, TOWNSTEAD_PROFESSION_XP, TOWNSTEAD_NEED_STATE, TOWNSTEAD_SCHEDULE_ACTIVITY, TOWNSTEAD_SCHEDULE_TEMPLATE, TOWNSTEAD_CALENDAR_DATE, TOWNSTEAD_CALENDAR_MONTH, TOWNSTEAD_CALENDAR_WEEKDAY, TOWNSTEAD_SEASON, TOWNSTEAD_BUILDING, TOWNSTEAD_SPIRIT_READOUT, TOWNSTEAD_SPIRIT_TIER, TOWNSTEAD_PRIMARY_SPIRIT, TOWNSTEAD_SECONDARY_SPIRIT, TOWNSTEAD_HERITAGE_SUMMARY, TOWNSTEAD_WORK_PRODUCT, TOWNSTEAD_VENUE -> townsteadVariable(context, var, villager);
+                case MOBCOMPAT_SPECIES_NAME -> dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver
+                        .profileOf(villager)
+                        .ifPresent(p -> context.with(var, Component.translatable(p.species().speciesNameKey())));
+                case MOBCOMPAT_ROLE_TITLE -> dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver
+                        .profileOf(villager)
+                        .ifPresent(p -> context.with(var, Component.translatable(p.subRole().roleTitleKey())));
+                case MOBCOMPAT_HOMELAND -> dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver
+                        .profileOf(villager)
+                        .ifPresent(p -> context.with(var, Component.translatable(p.species().homelandKey())));
+                case MOBCOMPAT_REDEMPTION_ITEM -> dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge
+                        .redemptionItemDisplayName()
+                        .ifPresent(item -> context.with(var, item));
+                case MOBCOMPAT_FORMER_ROLE -> dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver
+                        .profileOf(villager)
+                        .ifPresent(p -> {
+                            String adapter = p.formerAdapter().isBlank() ? p.adapter() : p.formerAdapter();
+                            String actorType = p.formerActorType().isBlank() ? p.actorType() : p.formerActorType();
+                            dev.otectus.mcaconversations.compat.mobcompat.MobCompatClassifier
+                                    .classify(adapter, actorType, "", "hostile", "released", true, false, false)
+                                    .ifPresentOrElse(
+                                            former -> context.with(var, Component.translatable(former.subRole().roleTitleKey())),
+                                            () -> context.with(var, Component.translatable(p.subRole().roleTitleKey())));
+                        });
             }
         }
         return context;

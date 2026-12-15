@@ -7,6 +7,7 @@ import dev.otectus.mcaconversations.conversation.ConversationHandle;
 import dev.otectus.mcaconversations.conversation.ConversationSessions;
 import dev.otectus.mcaconversations.conversation.ConversationSession;
 import dev.otectus.mcaconversations.conversation.InteractionBoundary;
+import dev.otectus.mcaconversations.conversation.NativeGuiIntegration;
 import dev.otectus.mcaconversations.conversation.OfferDispatch;
 import dev.otectus.mcaconversations.conversation.UtteranceStamp;
 import dev.otectus.mcaconversations.network.ChoiceClearS2C;
@@ -80,7 +81,8 @@ public abstract class NetworkHandlerMixin {
                         && ChatModeSession.deliverQuestion(player, McaHandles.questionText(message),
                                 McaHandles.isSilentQuestion(message))) {
                     ci.cancel();
-                } else if (UtteranceStamp.restampQuestion(player, message)) {
+                } else if (!NativeGuiIntegration.isSendingSideReply()
+                        && UtteranceStamp.restampQuestion(player, message)) {
                     // MCA's own line in a managed discussion, already re-sent carrying its utterance
                     // tag; the untagged original must not follow it.
                     ci.cancel();
@@ -131,6 +133,10 @@ public abstract class NetworkHandlerMixin {
                 }
             } else if (McaHandles.isAnalysisResults(message)) {
                 if (ChatModeSession.swallowAnalysis(player)) {
+                    ci.cancel();
+                }
+            } else if (McaHandles.isVillagerMessage(message)) {
+                if (NativeGuiIntegration.redirectVillagerMessageToGui(player, message)) {
                     ci.cancel();
                 }
             }

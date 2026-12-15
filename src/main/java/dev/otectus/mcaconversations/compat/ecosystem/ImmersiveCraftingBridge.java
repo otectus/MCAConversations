@@ -1,7 +1,12 @@
 package dev.otectus.mcaconversations.compat.ecosystem;
 
+import dev.otectus.mcaconversations.api.v1.model.ItemProvenanceRecord;
+import dev.otectus.mcaconversations.api.v1.spi.CraftProvenanceSpi;
+import dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -58,6 +63,157 @@ public final class ImmersiveCraftingBridge {
     }
 
     public record CraftProvenance(String qualityTier, Optional<String> makerName) {
+    }
+
+    /**
+     * Resolves rich item provenance via {@link CraftProvenanceSpi} first, then inspects all six
+     * Immersive Crafting Series mods plus Lorecraft tags while separating maker/courier/installer
+     * credits and rejecting reproductions.
+     */
+    public static Optional<ItemProvenanceRecord> inspectRichProvenance(ServerLevel level, ItemStack stack) {
+        if (stack == null || stack.isEmpty()) {
+            return Optional.empty();
+        }
+        for (CraftProvenanceSpi spi : SocialExtensionRegistry.instance().craftProvenanceProviders()) {
+            try {
+                Optional<ItemProvenanceRecord> provided = spi.inspectItem(level, stack);
+                if (provided.isPresent()) {
+                    return provided;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return stack.hasTag() ? inspectTagRich(stack.getTag()) : Optional.empty();
+    }
+
+    /** Pure NBT inspector covering all 6 Immersive mods + Lorecraft + reproduction detection. */
+    public static Optional<ItemProvenanceRecord> inspectTagRich(CompoundTag tag) {
+        if (tag == null) {
+            return Optional.empty();
+        }
+        boolean reproduction = tag.getBoolean("Reproduction")
+                || tag.getBoolean("IsReproduction")
+                || "reproduction".equalsIgnoreCase(tag.getString("CraftQuality"))
+                || "reproduction".equalsIgnoreCase(tag.getString("Quality"));
+        Optional<String> courier = nonBlank(firstNonEmpty(tag, "CourierName", "DeliveredBy"));
+        Optional<String> installer = nonBlank(firstNonEmpty(tag, "InstallerName", "InstalledBy"));
+        Optional<String> workshop = nonBlank(firstNonEmpty(tag, "Workshop", "ForgeName"));
+        Optional<String> lore = Optional.empty();
+        if (tag.contains("rpglore", Tag.TAG_COMPOUND)) {
+            CompoundTag sub = tag.getCompound("rpglore");
+            lore = nonBlank(firstNonEmpty(sub, "LoreTitle", "Inscription", "CodexEntry"));
+            reproduction |= sub.getBoolean("Reproduction");
+        } else if (tag.contains("Lorecraft", Tag.TAG_COMPOUND)) {
+            CompoundTag sub = tag.getCompound("Lorecraft");
+            lore = nonBlank(firstNonEmpty(sub, "Title", "Inscription"));
+            reproduction |= sub.getBoolean("Reproduction");
+        } else {
+            lore = nonBlank(firstNonEmpty(tag, "LoreInscription", "LoreTitle"));
+        }
+
+        if (tag.contains("immersive_smithing", Tag.TAG_COMPOUND)) {
+            CompoundTag sub = tag.getCompound("immersive_smithing");
+            reproduction |= sub.getBoolean("Reproduction");
+            String quality = firstNonEmpty(sub, "Quality", "Tier");
+            Optional<String> maker = nonBlank(firstNonEmpty(sub, "SmithName", "Maker"));
+            if (!quality.isBlank() || maker.isPresent()) {
+                return Optional.of(new ItemProvenanceRecord(
+                        ResourceLocation.tryBuild("immersive_smithing", "craft"),
+                        maker, courier, installer, workshop,
+                        reproduction ? "reproduction" : (quality.isBlank() ? "crafted" : quality),
+                        reproduction, lore));
+            }
+        }
+        if (tag.contains("immersive_tanning", Tag.TAG_COMPOUND)) {
+            CompoundTag sub = tag.getCompound("immersive_tanning");
+            reproduction |= sub.getBoolean("Reproduction");
+            String quality = sub.contains("Workmanship", Tag.TAG_ANY_NUMERIC) ? tierForScore(sub.getInt("Workmanship")) : "";
+            Optional<String> maker = nonBlank(firstNonEmpty(sub, "Crafter", "Tanner"));
+            if (!quality.isBlank() || maker.isPresent()) {
+                return Optional.of(new ItemProvenanceRecord(
+                        ResourceLocation.tryBuild("immersive_tanning", "craft"),
+                        maker, courier, installer, workshop,
+                        reproduction ? "reproduction" : (quality.isBlank() ? "crafted" : quality),
+                        reproduction, lore));
+            }
+        }
+        if (tag.contains("immersive_jewelry", Tag.TAG_COMPOUND)) {
+            CompoundTag sub = tag.getCompound("immersive_jewelry");
+            reproduction |= sub.getBoolean("Reproduction");
+            String quality = sub.contains("Workmanship", Tag.TAG_ANY_NUMERIC) ? tierForScore(sub.getInt("Workmanship")) : "";
+            Optional<String> maker = nonBlank(firstNonEmpty(sub, "Maker", "Jeweler"));
+            if (!quality.isBlank() || maker.isPresent()) {
+                return Optional.of(new ItemProvenanceRecord(
+                        ResourceLocation.tryBuild("immersive_jewelry", "craft"),
+                        maker, courier, installer, workshop,
+                        reproduction ? "reproduction" : (quality.isBlank() ? "crafted" : quality),
+                        reproduction, lore));
+            }
+        }
+        if (tag.contains("immersive_enchanting", Tag.TAG_COMPOUND)) {
+            CompoundTag sub = tag.getCompound("immersive_enchanting");
+            reproduction |= sub.getBoolean("Reproduction");
+            String quality = firstNonEmpty(sub, "Attunement", "Quality");
+            Optional<String> maker = nonBlank(firstNonEmpty(sub, "Enchanter", "Inscriber"));
+            if (!quality.isBlank() || maker.isPresent()) {
+                return Optional.of(new ItemProvenanceRecord(
+                        ResourceLocation.tryBuild("immersive_enchanting", "craft"),
+                        maker, courier, installer, workshop,
+                        reproduction ? "reproduction" : (quality.isBlank() ? "crafted" : quality),
+                        reproduction, lore));
+            }
+        }
+        if (tag.contains("immersive_brewing", Tag.TAG_COMPOUND)) {
+            CompoundTag sub = tag.getCompound("immersive_brewing");
+            reproduction |= sub.getBoolean("Reproduction");
+            String quality = sub.contains("Q", Tag.TAG_ANY_NUMERIC) ? tierForScore(sub.getInt("Q")) : "";
+            Optional<String> maker = nonBlank(firstNonEmpty(sub, "brewerName", "Brewer"));
+            if (!quality.isBlank() || maker.isPresent()) {
+                return Optional.of(new ItemProvenanceRecord(
+                        ResourceLocation.tryBuild("immersive_brewing", "craft"),
+                        maker, courier, installer, workshop,
+                        reproduction ? "reproduction" : (quality.isBlank() ? "crafted" : quality),
+                        reproduction, lore));
+            }
+        }
+        if (tag.contains("immersive_wool", Tag.TAG_COMPOUND)) {
+            CompoundTag sub = tag.getCompound("immersive_wool");
+            reproduction |= sub.getBoolean("Reproduction");
+            String quality = sub.contains("Weave", Tag.TAG_ANY_NUMERIC) ? tierForScore(sub.getInt("Weave")) : firstNonEmpty(sub, "Grade", "Quality");
+            Optional<String> maker = nonBlank(firstNonEmpty(sub, "Weaver", "Spinner"));
+            if (!quality.isBlank() || maker.isPresent()) {
+                return Optional.of(new ItemProvenanceRecord(
+                        ResourceLocation.tryBuild("immersive_wool", "craft"),
+                        maker, courier, installer, workshop,
+                        reproduction ? "reproduction" : (quality.isBlank() ? "crafted" : quality),
+                        reproduction, lore));
+            }
+        }
+        Optional<CraftProvenance> basic = inspectTag(tag);
+        if (basic.isPresent() || lore.isPresent() || reproduction) {
+            return Optional.of(new ItemProvenanceRecord(
+                    ResourceLocation.tryBuild(lore.isPresent() && basic.isEmpty() ? "rpg_lore" : "mcaconversations", "craft"),
+                    basic.flatMap(CraftProvenance::makerName),
+                    courier, installer, workshop,
+                    reproduction ? "reproduction" : basic.map(CraftProvenance::qualityTier).orElse("inscribed"),
+                    reproduction, lore));
+        }
+        return Optional.empty();
+    }
+
+    private static String firstNonEmpty(CompoundTag tag, String... keys) {
+        if (tag == null) {
+            return "";
+        }
+        for (String key : keys) {
+            if (tag.contains(key, Tag.TAG_STRING)) {
+                String v = tag.getString(key);
+                if (!v.isBlank()) {
+                    return v.trim();
+                }
+            }
+        }
+        return "";
     }
 
     /** Inspects an item stack's genuine maker's mark / craft quality NBT without inventing provenance. */

@@ -4,244 +4,14 @@
   "target_mc": "1.21.1",
   "target_loader": "neoforge-21.1.268",
   "summary": {
-    "identical_files": 2411,
-    "adapted_or_split_entries": 532,
+    "identical_files": 2589,
+    "adapted_or_split_entries": 255,
     "unexplained_main_java_or_content_diffs": []
   },
   "files": {
-    "CHANGELOG.md": {
-      "forge": "5d402ccf1dad7c800fd332a8df320b7c3559060c530e6c8e3282d260134e47a1",
-      "neoforge": "334a049851752c59c7d0ee2fbfb4a916390f291981288f0562072c076dc889cf",
-      "reason": "NeoForge 1.21.1 platform versions, MCA 7.7.13-7.8.2+1.21.1 matrix, and benchmark documentation."
-    },
-    "CONFIG.md": {
-      "forge": "d283a0fe563c8b179695059651b29e5d7e8bc648b85e9bd3475d33d798151202",
-      "neoforge": "d01f44ae751a49f2302a4ebc9c418ddd377f0e84ecf546b54ea7a04071a89ec2",
-      "reason": "NeoForge 1.21.1 platform versions, MCA 7.7.13-7.8.2+1.21.1 matrix, and benchmark documentation."
-    },
-    "datapack_samples/01-first-topic/README.md": {
-      "forge": "9fbc99fcd947653768a10bb4e26d84689133d605605132984b9665acadf4ac65",
-      "neoforge": "6f61e1d225d4ec3781e83fbb418555aa9f9ca15ad97a37814dbb932255862f91",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/01-first-topic/assets/sample_sleep/lang/en_us.json": {
-      "forge": "1525b4454c0e4d2df5678c372fc41a75db57c2786d936957d35d31c70192d40b",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/01-first-topic/data/sample_sleep/chat_intents/sleep.json": {
-      "forge": "ee88f6db45ab0c8396a6f371e4c13a831984afce63262750c70382024b15e45e",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/01-first-topic/data/sample_sleep/conversation_beats/sleep.json": {
-      "forge": "8ea23731c272efc1981a566d3fd1a814b98a9215dfa79380b5612c06f5bead82",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/01-first-topic/data/sample_sleep/conversation_catalog/sleep.json": {
-      "forge": "08fda64a0db5d540dabe2e52aea0086bef0dd3fe26808677980722f456bffd02",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/01-first-topic/data/sample_sleep/dialogues/conversations.cat.chitchat.json": {
-      "forge": "b36d2ef1ccf59513b50eeaa3763d53d77af08475d20761f0969884c2f05f9aa9",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/01-first-topic/data/sample_sleep/dialogues/sleep.close.json": {
-      "forge": "ac4aeae967a9989040e700afcefdc0100a2c04ed83b414442f7f7eeeacd3a0e0",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/01-first-topic/data/sample_sleep/dialogues/sleep.respond.json": {
-      "forge": "0c267b92b8ee98fb404ae0eaccd47cf32198a3e5a39f3ffac79bb55288bd45de",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/01-first-topic/data/sample_sleep/dialogues/sleep.rough.respond.json": {
-      "forge": "88ae1070a41867ac7f18e34c0056002475302133bd072f1ad50179c986526a5f",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/01-first-topic/datapack/data/sample_sleep/chat_intents/sleep.json": {
-      "forge": null,
-      "neoforge": "ee88f6db45ab0c8396a6f371e4c13a831984afce63262750c70382024b15e45e",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/01-first-topic/datapack/data/sample_sleep/conversation_beats/sleep.json": {
-      "forge": null,
-      "neoforge": "8ea23731c272efc1981a566d3fd1a814b98a9215dfa79380b5612c06f5bead82",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/01-first-topic/datapack/data/sample_sleep/conversation_catalog/sleep.json": {
-      "forge": null,
-      "neoforge": "08fda64a0db5d540dabe2e52aea0086bef0dd3fe26808677980722f456bffd02",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/01-first-topic/datapack/data/sample_sleep/dialogues/conversations.cat.chitchat.json": {
-      "forge": null,
-      "neoforge": "b36d2ef1ccf59513b50eeaa3763d53d77af08475d20761f0969884c2f05f9aa9",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/01-first-topic/datapack/data/sample_sleep/dialogues/sleep.close.json": {
-      "forge": null,
-      "neoforge": "ac4aeae967a9989040e700afcefdc0100a2c04ed83b414442f7f7eeeacd3a0e0",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/01-first-topic/datapack/data/sample_sleep/dialogues/sleep.respond.json": {
-      "forge": null,
-      "neoforge": "0c267b92b8ee98fb404ae0eaccd47cf32198a3e5a39f3ffac79bb55288bd45de",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/01-first-topic/datapack/data/sample_sleep/dialogues/sleep.rough.respond.json": {
-      "forge": null,
-      "neoforge": "88ae1070a41867ac7f18e34c0056002475302133bd072f1ad50179c986526a5f",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/01-first-topic/datapack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "f3ef8ed1ceadf9af56756603e4a3775a322bb0732d6cc1061e473d604f367b8e",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/01-first-topic/pack.mcmeta": {
-      "forge": "48fe0bbcceacad1f2612c58fb6f1f908721847ecf7c85fe6f02a37fe73f65280",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/01-first-topic/resourcepack/assets/sample_sleep/lang/en_us.json": {
-      "forge": null,
-      "neoforge": "1525b4454c0e4d2df5678c372fc41a75db57c2786d936957d35d31c70192d40b",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/01-first-topic/resourcepack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "886bb0f52664fa47cd13e53428ab77bad2bb33e236e53622794150ee6af26ff0",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/README.md": {
-      "forge": "b42d9544382e2d9087b4a3105e3f19cabdcc79d66e053a28590f7b63daefcaa9",
-      "neoforge": "e16cec97fcb0f5ba203f71c9c6acaa99e94f570bb4ead0c524b7b5c6a5631047",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/assets/sample_pastimes/lang/en_us.json": {
-      "forge": "1f0760f247d80f1db7a5b4bb62a1a77467c595df718b4de1fec3da4c98c42ac6",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/data/sample_pastimes/chat_intents/pastimes.json": {
-      "forge": "168737e0677d1ed40da9b76671b5def7ef3c5163fe02844dc4aba10ff4cebe89",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/data/sample_pastimes/conversation_beats/pastimes.json": {
-      "forge": "72f10f133bfb73ac42aeb63831a91512cfafdf81eccc34b9b38559ab8152c059",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/data/sample_pastimes/conversation_catalog/pastimes.json": {
-      "forge": "3d8dcbd338b028f9a3890781e18ee7d5c1c60eb40f334ac221a5f2d636ce5e27",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/data/sample_pastimes/dialogues/conversations.json": {
-      "forge": "82510805b1b54388cb79c84ed87ffada5c1fdba7f889a9f4a28cd6393d21a915",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/data/sample_pastimes/dialogues/main.json": {
-      "forge": "6deec277e02dd7ec63e5f406355578ad890a417e50d244d02dc6bab3f3b11cf1",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/data/sample_pastimes/dialogues/pastimes.cat.json": {
-      "forge": "7b073495010dcbd37646720201f2ea29fe952ee2bb3c5430c1efe02cf023bb03",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/data/sample_pastimes/dialogues/pastimes.close.json": {
-      "forge": "8cd0ba8ee0067b6e559f206d26673a860a8bb7b900a06f1c5a7489b01654b29a",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
     "datapack_samples/02-new-category/data/sample_pastimes/dialogues/pastimes.games.respond.json": {
       "forge": "7ec55a8ebefff6b3b69ed16cd27cb9969fd1a4376dcfebba58a01a3de6509091",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/data/sample_pastimes/dialogues/pastimes.music.respond.json": {
-      "forge": "4bd4fc8c4af103c59a1cc4dc1dd46a19edaddbc9955a50a5e29e8e8ef9aceb49",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/datapack/data/sample_pastimes/chat_intents/pastimes.json": {
-      "forge": null,
-      "neoforge": "168737e0677d1ed40da9b76671b5def7ef3c5163fe02844dc4aba10ff4cebe89",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/datapack/data/sample_pastimes/conversation_beats/pastimes.json": {
-      "forge": null,
-      "neoforge": "72f10f133bfb73ac42aeb63831a91512cfafdf81eccc34b9b38559ab8152c059",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/datapack/data/sample_pastimes/conversation_catalog/pastimes.json": {
-      "forge": null,
-      "neoforge": "3d8dcbd338b028f9a3890781e18ee7d5c1c60eb40f334ac221a5f2d636ce5e27",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/datapack/data/sample_pastimes/dialogues/conversations.json": {
-      "forge": null,
-      "neoforge": "82510805b1b54388cb79c84ed87ffada5c1fdba7f889a9f4a28cd6393d21a915",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/datapack/data/sample_pastimes/dialogues/main.json": {
-      "forge": null,
-      "neoforge": "6deec277e02dd7ec63e5f406355578ad890a417e50d244d02dc6bab3f3b11cf1",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/datapack/data/sample_pastimes/dialogues/pastimes.cat.json": {
-      "forge": null,
-      "neoforge": "7b073495010dcbd37646720201f2ea29fe952ee2bb3c5430c1efe02cf023bb03",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/datapack/data/sample_pastimes/dialogues/pastimes.close.json": {
-      "forge": null,
-      "neoforge": "8cd0ba8ee0067b6e559f206d26673a860a8bb7b900a06f1c5a7489b01654b29a",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/datapack/data/sample_pastimes/dialogues/pastimes.games.respond.json": {
-      "forge": null,
       "neoforge": "d0cdfa3a51fb102fe9238653b7d9762caec084a969a3afba60ca348069fe1f3c",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/datapack/data/sample_pastimes/dialogues/pastimes.music.respond.json": {
-      "forge": null,
-      "neoforge": "4bd4fc8c4af103c59a1cc4dc1dd46a19edaddbc9955a50a5e29e8e8ef9aceb49",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/datapack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "9f25217724545a3576b536570c8aff5d8f398e3da724988cb96ac6f2e831e88d",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/pack.mcmeta": {
-      "forge": "72c11620aadaa25f5eb5520697df5374c632c58adb3f0bb9333dad7878b6e3c6",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/resourcepack/assets/sample_pastimes/lang/en_us.json": {
-      "forge": null,
-      "neoforge": "1f0760f247d80f1db7a5b4bb62a1a77467c595df718b4de1fec3da4c98c42ac6",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/02-new-category/resourcepack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "8c0515663e1473575984eb86e884fa603115d12ccaa0a672ee9fc083528fc34f",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/README.md": {
-      "forge": "c99ce247ee1ac0ed5ec0c2018d643ca54b144e34ca8ce46eadd090ae42a65777",
-      "neoforge": "a69d66cd13f2a46e09b733857a2d17666588541cb2707ebe55609a577a59a50a",
       "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
     },
     "datapack_samples/03-checks-and-dispositions/assets/mca_dialogue_confident/lang/en_us.json": {
@@ -249,1190 +19,30 @@
       "neoforge": null,
       "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
     },
-    "datapack_samples/03-checks-and-dispositions/assets/mca_dialogue_gloomy/lang/en_us.json": {
-      "forge": "b06724c00df765739cfc390e024f2e7a5ebe5f5ef8f723502e12c509f1732908",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/assets/sample_courage/lang/en_us.json": {
-      "forge": "a0f89127f80a11e73475f61ee5b8b76efe132917d5485aec1e3166fc6356da6b",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/data/sample_courage/chat_intents/sample_courage.json": {
-      "forge": "7d87235fdf647ea2f80e3f669cfafc76e366f698af3736e1fec21b5ac3d58698",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/data/sample_courage/conversation_beats/sample_courage.json": {
-      "forge": "7b5dc77f8290b911e0b9496f2f11fa19cfe38def6bee7373efb3f2998ac86697",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/data/sample_courage/conversation_catalog/sample_courage.json": {
-      "forge": "a3ec590d62975a7fb9b00c70c30b7ca4320f771c75a7b3d28dacc0e3d16a6e0c",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/data/sample_courage/dialogues/conversations.cat.personal.json": {
-      "forge": "00813dfa91eab41ba5f34d8ec487b05aeb8a3809059665d20b7a29f8e0a4e56b",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/data/sample_courage/dialogues/courage.close.landed.json": {
-      "forge": "39c2524a675137aae990cd6211b3ec1b0812486702e1b6838ab4f028b11b2c20",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/data/sample_courage/dialogues/courage.close.rebuffed.json": {
-      "forge": "30157a05b7ef2da1ec3f02509156ee1155766d1ea3034abad806e0d5eb13583e",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/data/sample_courage/dialogues/courage.respond.json": {
-      "forge": "e1c44d36955870e89d7c3e65444219fe10f197e9b4e3d6c599931ffa5767af8f",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
+    "datapack_samples/03-checks-and-dispositions/assets/mca_dialogue_extroverted/lang/en_us.json": {
+      "forge": null,
+      "neoforge": "770318a80c2742f7f9f243b6d438104caeecf54e18113c7b369e7e37dc9def51",
+      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34) and MCA 1.21.1 personality IDs."
     },
     "datapack_samples/03-checks-and-dispositions/data/sample_courage/interiority/sample_courage.json": {
       "forge": "51c898ef7f9a87a41280e89d30b9f859f36b6a85eb1506e7415af898084909bd",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/datapack/data/sample_courage/chat_intents/sample_courage.json": {
-      "forge": null,
-      "neoforge": "7d87235fdf647ea2f80e3f669cfafc76e366f698af3736e1fec21b5ac3d58698",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/datapack/data/sample_courage/conversation_beats/sample_courage.json": {
-      "forge": null,
-      "neoforge": "7b5dc77f8290b911e0b9496f2f11fa19cfe38def6bee7373efb3f2998ac86697",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/datapack/data/sample_courage/conversation_catalog/sample_courage.json": {
-      "forge": null,
-      "neoforge": "a3ec590d62975a7fb9b00c70c30b7ca4320f771c75a7b3d28dacc0e3d16a6e0c",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/datapack/data/sample_courage/dialogues/conversations.cat.personal.json": {
-      "forge": null,
-      "neoforge": "00813dfa91eab41ba5f34d8ec487b05aeb8a3809059665d20b7a29f8e0a4e56b",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/datapack/data/sample_courage/dialogues/courage.close.landed.json": {
-      "forge": null,
-      "neoforge": "39c2524a675137aae990cd6211b3ec1b0812486702e1b6838ab4f028b11b2c20",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/datapack/data/sample_courage/dialogues/courage.close.rebuffed.json": {
-      "forge": null,
-      "neoforge": "30157a05b7ef2da1ec3f02509156ee1155766d1ea3034abad806e0d5eb13583e",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/datapack/data/sample_courage/dialogues/courage.respond.json": {
-      "forge": null,
-      "neoforge": "e1c44d36955870e89d7c3e65444219fe10f197e9b4e3d6c599931ffa5767af8f",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/datapack/data/sample_courage/interiority/sample_courage.json": {
-      "forge": null,
       "neoforge": "0a960eccb42d29dd3d574f28cbb861e0f2b29967e0d0241d2d20880f74cc66a8",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/datapack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "e5d9e2d7f9c4da971525ae712fdc12f3acd9dec59afc42ad61ad2a7b6cb77ce7",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/pack.mcmeta": {
-      "forge": "b1059f97acc21c5034cc027db7c5c69d954bff7b45dbcabc246d48990492dd16",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/resourcepack/assets/mca_dialogue_extroverted/lang/en_us.json": {
-      "forge": null,
-      "neoforge": "770318a80c2742f7f9f243b6d438104caeecf54e18113c7b369e7e37dc9def51",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/resourcepack/assets/mca_dialogue_gloomy/lang/en_us.json": {
-      "forge": null,
-      "neoforge": "b06724c00df765739cfc390e024f2e7a5ebe5f5ef8f723502e12c509f1732908",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/resourcepack/assets/sample_courage/lang/en_us.json": {
-      "forge": null,
-      "neoforge": "a0f89127f80a11e73475f61ee5b8b76efe132917d5485aec1e3166fc6356da6b",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/03-checks-and-dispositions/resourcepack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "de9299a6282c01eb02f1c2ee7504c85abb90f41f5ed387b1f1fc6e9f267d195d",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/README.md": {
-      "forge": "bcc6e49934c54042397b3c2a1af8d5c99289c1367df010d38c59d7453e96e8fb",
-      "neoforge": "d53f5c671017ac56b73d3508025e5abfb013be7ea36cfe86ed0172eaa5c3499f",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/assets/sample_ledger/lang/en_us.json": {
-      "forge": "28d496a512227638dface70d0a93a79b52cadaea0ae8a65468c5f66ed2f295a0",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/data/sample_ledger/chat_intents/sample_ledger.json": {
-      "forge": "7ada4076dc1af1602e141c673d129b133971fef5bce28f32f542a99737d1d5ba",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/data/sample_ledger/commitment_templates/sample_ledger.json": {
-      "forge": "0045f1f3ce0ecb89e8639a7e60f79c0d708da3e915b6ab20e933f3f32ca99326",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/data/sample_ledger/conversation_beats/sample_ledger.json": {
-      "forge": "ed01a71f536a7484d4eb128ab615d263f47539768d5d4e0a1c41e0a2d71ef699",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/data/sample_ledger/conversation_catalog/sample_ledger.json": {
-      "forge": "8a961378d5032e9258dbcb4ec73ee4aed1a562cf0560cb46664ea90b7e11bb2a",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/data/sample_ledger/dialogues/conversations.cat.village.json": {
-      "forge": "46908090a132a8a5d64ae4d6dafd419ef7dfbbb854563f0c9b7ecd4848f8090c",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/data/sample_ledger/dialogues/ledger.followup.json": {
-      "forge": "2aedb0bb3fd8f62cbc1ca57af9e311266f5f544d93d6053c758362304618a674",
-      "neoforge": null,
       "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
     },
     "datapack_samples/04-arcs-and-promises/data/sample_ledger/dialogues/ledger.respond.json": {
       "forge": "fdbafd84c52810699729a22776bbcdee6bd4ee2decc27920699693d31e33a31c",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/datapack/data/sample_ledger/chat_intents/sample_ledger.json": {
-      "forge": null,
-      "neoforge": "7ada4076dc1af1602e141c673d129b133971fef5bce28f32f542a99737d1d5ba",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/datapack/data/sample_ledger/commitment_templates/sample_ledger.json": {
-      "forge": null,
-      "neoforge": "0045f1f3ce0ecb89e8639a7e60f79c0d708da3e915b6ab20e933f3f32ca99326",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/datapack/data/sample_ledger/conversation_beats/sample_ledger.json": {
-      "forge": null,
-      "neoforge": "ed01a71f536a7484d4eb128ab615d263f47539768d5d4e0a1c41e0a2d71ef699",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/datapack/data/sample_ledger/conversation_catalog/sample_ledger.json": {
-      "forge": null,
-      "neoforge": "8a961378d5032e9258dbcb4ec73ee4aed1a562cf0560cb46664ea90b7e11bb2a",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/datapack/data/sample_ledger/dialogues/conversations.cat.village.json": {
-      "forge": null,
-      "neoforge": "46908090a132a8a5d64ae4d6dafd419ef7dfbbb854563f0c9b7ecd4848f8090c",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/datapack/data/sample_ledger/dialogues/ledger.followup.json": {
-      "forge": null,
-      "neoforge": "2aedb0bb3fd8f62cbc1ca57af9e311266f5f544d93d6053c758362304618a674",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/datapack/data/sample_ledger/dialogues/ledger.respond.json": {
-      "forge": null,
       "neoforge": "c5c95baeca2beaa62f685a300a0b11bbb0df5fced569b0cadc693f0476d80713",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/datapack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "ab23dea3c51ca437c065632365f28937988d14ceeb97e796e59f2e7861d78948",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/pack.mcmeta": {
-      "forge": "a3ce36794f4031f8454ed4aa7fe66b433511ee6d4eb678aa27c07eac760240dd",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/resourcepack/assets/sample_ledger/lang/en_us.json": {
-      "forge": null,
-      "neoforge": "28d496a512227638dface70d0a93a79b52cadaea0ae8a65468c5f66ed2f295a0",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/04-arcs-and-promises/resourcepack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "c8cd53cecfc949153d4ede27de9dbb1ba62d2376d1c383f04a385ae7ab295780",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/README.md": {
-      "forge": "a67c2f5eb3f3fb72c9d345588ba367e4aa718fef12ee9f8142eed495e98e7306",
-      "neoforge": "8359d48229c3f7c217c262604eb3e2b7dfb9a77e4404706e0c9094a5ec34b675",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/assets/sample_beekeeper/lang/en_us.json": {
-      "forge": "cd6ae6781cfe3823b9b6316ea6715384219eda785558de7302e69844aeb4a424",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/05-living-histories/data/sample_beekeeper/chat_intents/sample_beekeeper.json": {
-      "forge": "5e693a3f63f3a787857b63787e76b3321d77f5787f9255a18ddc8178cb10627a",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/05-living-histories/data/sample_beekeeper/conversation_beats/sample_beekeeper.json": {
-      "forge": "48f36a779db1fc2594ed2d027b2290759dcbd821d3be4b54bac045e531e1e103",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/05-living-histories/data/sample_beekeeper/conversation_scenes/sample_beekeeper.json": {
-      "forge": "96a79a8ff1dad71223d68292e567a7d56467119efe035ddd5fac6187201e0c8c",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/05-living-histories/data/sample_beekeeper/dialogues/bees.followup.json": {
-      "forge": "c21899753662f04a5972f4fb49a4249899e090cc98374aaecff51a4b027d5809",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/05-living-histories/data/sample_beekeeper/dialogues/bees.plain.respond.json": {
-      "forge": "b88ed4b02b8886ddf23980961eff758b9db04411ad7cd4caf7a2d2c82d27895d",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/05-living-histories/data/sample_beekeeper/dialogues/bees.scene.hives.evergreen.respond.json": {
-      "forge": "627a1916f417c8a8dfaa28dbd9b50d36dbb6f64c922ac905af41acb8bdf7ba99",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/05-living-histories/data/sample_beekeeper/dialogues/bees.scene.hives.season_ahead.respond.json": {
-      "forge": "42643bdcd975b57f526e2c870d07ca8f4756dac2a060bdfd6949f7ab1964cf80",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/05-living-histories/data/sample_beekeeper/dialogues/bees.scene.wet_hive.blocked.respond.json": {
-      "forge": "8fd0b36e0d08aeb51e5baa606c0f07aeed2c1ecab2b7c389b9fa6d4e1c32e2ab",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/05-living-histories/data/sample_beekeeper/dialogues/bees.scene.wet_hive.recovered.respond.json": {
-      "forge": "8e3307e31020656861961d08079ce08fc12caf4614b9cbdc6ac0d858f0753fdd",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/05-living-histories/data/sample_beekeeper/dialogues/conversations.cat.profession.json": {
-      "forge": "e39afd060ea4571bf51c44e51528c74a93db3a1ba389202f795557041562eaca",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/05-living-histories/data/sample_beekeeper/episode_templates/sample_beekeeper.json": {
-      "forge": "0ba103a8206016650b4d5268df41e7365f3f2d22d96f17918e51fcb3e8fe8bc1",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/05-living-histories/data/sample_beekeeper/identity_tokens/sample_beekeeper.json": {
-      "forge": "e1e819411657e58cbb33a139355ec66bc31d3518e1692dc5ca2d59919d1a903e",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/05-living-histories/data/sample_beekeeper/thread_templates/sample_beekeeper.json": {
-      "forge": "193f19934a5f709c0d74611c71001632aa26a758cfa9f253fc9802266636df79",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/05-living-histories/datapack/data/sample_beekeeper/chat_intents/sample_beekeeper.json": {
-      "forge": null,
-      "neoforge": "5e693a3f63f3a787857b63787e76b3321d77f5787f9255a18ddc8178cb10627a",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/datapack/data/sample_beekeeper/conversation_beats/sample_beekeeper.json": {
-      "forge": null,
-      "neoforge": "48f36a779db1fc2594ed2d027b2290759dcbd821d3be4b54bac045e531e1e103",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/datapack/data/sample_beekeeper/conversation_scenes/sample_beekeeper.json": {
-      "forge": null,
-      "neoforge": "96a79a8ff1dad71223d68292e567a7d56467119efe035ddd5fac6187201e0c8c",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/datapack/data/sample_beekeeper/dialogues/bees.followup.json": {
-      "forge": null,
-      "neoforge": "c21899753662f04a5972f4fb49a4249899e090cc98374aaecff51a4b027d5809",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/datapack/data/sample_beekeeper/dialogues/bees.plain.respond.json": {
-      "forge": null,
-      "neoforge": "b88ed4b02b8886ddf23980961eff758b9db04411ad7cd4caf7a2d2c82d27895d",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/datapack/data/sample_beekeeper/dialogues/bees.scene.hives.evergreen.respond.json": {
-      "forge": null,
-      "neoforge": "627a1916f417c8a8dfaa28dbd9b50d36dbb6f64c922ac905af41acb8bdf7ba99",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/datapack/data/sample_beekeeper/dialogues/bees.scene.hives.season_ahead.respond.json": {
-      "forge": null,
-      "neoforge": "42643bdcd975b57f526e2c870d07ca8f4756dac2a060bdfd6949f7ab1964cf80",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/datapack/data/sample_beekeeper/dialogues/bees.scene.wet_hive.blocked.respond.json": {
-      "forge": null,
-      "neoforge": "8fd0b36e0d08aeb51e5baa606c0f07aeed2c1ecab2b7c389b9fa6d4e1c32e2ab",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/datapack/data/sample_beekeeper/dialogues/bees.scene.wet_hive.recovered.respond.json": {
-      "forge": null,
-      "neoforge": "8e3307e31020656861961d08079ce08fc12caf4614b9cbdc6ac0d858f0753fdd",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/datapack/data/sample_beekeeper/dialogues/conversations.cat.profession.json": {
-      "forge": null,
-      "neoforge": "e39afd060ea4571bf51c44e51528c74a93db3a1ba389202f795557041562eaca",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/datapack/data/sample_beekeeper/episode_templates/sample_beekeeper.json": {
-      "forge": null,
-      "neoforge": "0ba103a8206016650b4d5268df41e7365f3f2d22d96f17918e51fcb3e8fe8bc1",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/datapack/data/sample_beekeeper/identity_tokens/sample_beekeeper.json": {
-      "forge": null,
-      "neoforge": "e1e819411657e58cbb33a139355ec66bc31d3518e1692dc5ca2d59919d1a903e",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/datapack/data/sample_beekeeper/thread_templates/sample_beekeeper.json": {
-      "forge": null,
-      "neoforge": "193f19934a5f709c0d74611c71001632aa26a758cfa9f253fc9802266636df79",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/datapack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "eb6c66792617702d569f952eb27de2278ed97ba7103cc0880cb0058d5f3ef2c8",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/pack.mcmeta": {
-      "forge": "5326c44a4540ab9eb1e40f050dd5009b4958c58e3940ae3ee78366550cf0a864",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/resourcepack/assets/sample_beekeeper/lang/en_us.json": {
-      "forge": null,
-      "neoforge": "cd6ae6781cfe3823b9b6316ea6715384219eda785558de7302e69844aeb4a424",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/05-living-histories/resourcepack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "69d5ab75efc3cba4c4d9573b61d898cd99bfea64d24f87d72d5fc0671f820b98",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/README.md": {
-      "forge": "d8501e0b0913107ad7a9a3f0e21ec5016ef2df16172ae4d2772f470ef4534f68",
-      "neoforge": "cba57f969246148a063c8331fe4534c4c081a4cf4db0a633fd0d4fec70c25326",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/assets/sample_commons/lang/en_us.json": {
-      "forge": "f92f43c7c78e1bcba5b1fb039008b11000b7ed95dda6b373032676d45d1b72b3",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/data/sample_commons/chat_intents/sample_commons.json": {
-      "forge": "22cde58f78eae7dc6442f36a44b6c1698df714be70bda51ea342a8f7acd5613e",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/data/sample_commons/conversation_beats/sample_commons.json": {
-      "forge": "fca38c2f9e66837e188bb4ba9508498ec2bff6ee07984f1064eb708f4550fd72",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/data/sample_commons/conversation_scenes/sample_commons.json": {
-      "forge": "1741316f90e1f28670d488bb39ce07ff188656c133a975509d85c3a1a93fac85",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/data/sample_commons/dialogues/commons.followup.json": {
-      "forge": "80b5a9187a7e2b78508bdcc1540407165f00cecf4ec3b0e9f312b759eabc63e8",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/data/sample_commons/dialogues/commons.plain.respond.json": {
-      "forge": "4accf9406230bb514e90bcec593cc687dfed8d192b6655beed2b57b5636a9c5c",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/data/sample_commons/dialogues/commons.scene.borrowed_tool.active.respond.json": {
-      "forge": "d84e65c9246b04aa20eea1ecafc781c64b9c73301d9a38c21db4e5e6d44c4830",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/data/sample_commons/dialogues/commons.scene.borrowed_tool.settled.respond.json": {
-      "forge": "9595e78038f027a9d10c7e174f770f5ccdc1bc57888444095bf69a4b91fc178c",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/data/sample_commons/dialogues/commons.scene.mill.hearsay.respond.json": {
-      "forge": "31b6d16b5024bdcfd0b19b389b0a4abf54ea3a11159abe88901dd937be2ce324",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/data/sample_commons/dialogues/commons.scene.supper.endorsed.respond.json": {
-      "forge": "258a044ddd950aaa8a20d3c5f0949356791d001659081a22dc4d575d4f3fe231",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/data/sample_commons/dialogues/commons.scene.supper.questioned.respond.json": {
-      "forge": "e4b39c32520d4526666ea2193b3306953c1fdabad98535719435d8f0236d816d",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/data/sample_commons/dialogues/commons.scene.village.evergreen.respond.json": {
-      "forge": "fa117511c07f685ea475ea104351fc4037dfeeb6d4b178cfcc3fa9f8c3557adc",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/data/sample_commons/dialogues/conversations.cat.village.json": {
-      "forge": "af17aa8ed7fc8fa17ef18298bbd5e6dae71e0be6e3f8d3e13079a3d4c446137f",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/data/sample_commons/episode_templates/sample_commons.json": {
-      "forge": "5d99f95bae5c6da4a887edf936ffcc4f8080f232344aae5938067bf1d6a6f663",
-      "neoforge": null,
       "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
     },
     "datapack_samples/06-village-culture/data/sample_commons/identity_tokens/sample_commons.json": {
       "forge": "5657073c3415153198a515ab35d41a6e2c79eab140d596ededa3e14dddb866ec",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/data/sample_commons/thread_templates/sample_commons.json": {
-      "forge": "e2d5122ae2ec2866d7b336e74ebfa732a2044cf2bed9a14563ba8b316664d874",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/data/sample_commons/village_culture/sample_commons.json": {
-      "forge": "e98268ad9443b1d2c0147c1faf752c76223ed204de9c1a936104caa369016861",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/data/sample_commons/chat_intents/sample_commons.json": {
-      "forge": null,
-      "neoforge": "22cde58f78eae7dc6442f36a44b6c1698df714be70bda51ea342a8f7acd5613e",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/data/sample_commons/conversation_beats/sample_commons.json": {
-      "forge": null,
-      "neoforge": "fca38c2f9e66837e188bb4ba9508498ec2bff6ee07984f1064eb708f4550fd72",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/data/sample_commons/conversation_scenes/sample_commons.json": {
-      "forge": null,
-      "neoforge": "1741316f90e1f28670d488bb39ce07ff188656c133a975509d85c3a1a93fac85",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/data/sample_commons/dialogues/commons.followup.json": {
-      "forge": null,
-      "neoforge": "80b5a9187a7e2b78508bdcc1540407165f00cecf4ec3b0e9f312b759eabc63e8",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/data/sample_commons/dialogues/commons.plain.respond.json": {
-      "forge": null,
-      "neoforge": "4accf9406230bb514e90bcec593cc687dfed8d192b6655beed2b57b5636a9c5c",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/data/sample_commons/dialogues/commons.scene.borrowed_tool.active.respond.json": {
-      "forge": null,
-      "neoforge": "d84e65c9246b04aa20eea1ecafc781c64b9c73301d9a38c21db4e5e6d44c4830",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/data/sample_commons/dialogues/commons.scene.borrowed_tool.settled.respond.json": {
-      "forge": null,
-      "neoforge": "9595e78038f027a9d10c7e174f770f5ccdc1bc57888444095bf69a4b91fc178c",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/data/sample_commons/dialogues/commons.scene.mill.hearsay.respond.json": {
-      "forge": null,
-      "neoforge": "31b6d16b5024bdcfd0b19b389b0a4abf54ea3a11159abe88901dd937be2ce324",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/data/sample_commons/dialogues/commons.scene.supper.endorsed.respond.json": {
-      "forge": null,
-      "neoforge": "258a044ddd950aaa8a20d3c5f0949356791d001659081a22dc4d575d4f3fe231",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/data/sample_commons/dialogues/commons.scene.supper.questioned.respond.json": {
-      "forge": null,
-      "neoforge": "e4b39c32520d4526666ea2193b3306953c1fdabad98535719435d8f0236d816d",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/data/sample_commons/dialogues/commons.scene.village.evergreen.respond.json": {
-      "forge": null,
-      "neoforge": "fa117511c07f685ea475ea104351fc4037dfeeb6d4b178cfcc3fa9f8c3557adc",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/data/sample_commons/dialogues/conversations.cat.village.json": {
-      "forge": null,
-      "neoforge": "af17aa8ed7fc8fa17ef18298bbd5e6dae71e0be6e3f8d3e13079a3d4c446137f",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/data/sample_commons/episode_templates/sample_commons.json": {
-      "forge": null,
-      "neoforge": "5d99f95bae5c6da4a887edf936ffcc4f8080f232344aae5938067bf1d6a6f663",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/data/sample_commons/identity_tokens/sample_commons.json": {
-      "forge": null,
       "neoforge": "a150b685b246437ed5ad8aeb68f581ca5024e547c5e8a768fa4f9bdeb113c3d8",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/data/sample_commons/thread_templates/sample_commons.json": {
-      "forge": null,
-      "neoforge": "e2d5122ae2ec2866d7b336e74ebfa732a2044cf2bed9a14563ba8b316664d874",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/data/sample_commons/village_culture/sample_commons.json": {
-      "forge": null,
-      "neoforge": "e98268ad9443b1d2c0147c1faf752c76223ed204de9c1a936104caa369016861",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/datapack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "17e6f193de446f543cb435c24053d0f01d6c6001f1f476cc675996554df0900b",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/pack.mcmeta": {
-      "forge": "86842477e0586cb8dfdfc7b0410aaf9aca1ced3a4ffbdaba49f208ab213b781b",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/resourcepack/assets/sample_commons/lang/en_us.json": {
-      "forge": null,
-      "neoforge": "f92f43c7c78e1bcba5b1fb039008b11000b7ed95dda6b373032676d45d1b72b3",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/06-village-culture/resourcepack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "a785a62d62762db5b8c311b9f5a05ef95e06cfa9c2fa3b7fb45393dc66fe113a",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/README.md": {
-      "forge": "d61fbd9d9405b17e394ca01d51d6a57f5d0d604b4b49f859d7130c7e65c0ae51",
-      "neoforge": "5ad43e25f8cf460048779d72802a5e481b7e1d175bc40ef50bfca0f1038f0da1",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/assets/sample_almanac/lang/en_us.json": {
-      "forge": "6631d982af9b47c5ee7ab1ed35b851c6b861e32a9cab1f55971bcbeb5c3b4b77",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/07-world-and-compat/data/sample_almanac/chat_intents/sample_almanac.json": {
-      "forge": "32f13d552cda8f6dca79cf6a4807dc4a9cf814a257892976613983239be2afa8",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/07-world-and-compat/data/sample_almanac/conversation_beats/sample_almanac.json": {
-      "forge": "6d2fde5f742deb0fc6f9bff38171e30f2538d544444202a8681af18879b633f1",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/07-world-and-compat/data/sample_almanac/conversation_catalog/sample_almanac.json": {
-      "forge": "c32d0abffe3de02dbc3a5d9faf64f1c62680aa2cf0589ac8ab5ed32c3193ba37",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/07-world-and-compat/data/sample_almanac/conversation_scenes/sample_almanac.json": {
-      "forge": "0f8d86f2a2d1ade6980657b0f4ab21e5078dafeb9eb2f9b17707d6349a147180",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/07-world-and-compat/data/sample_almanac/dialogues/almanac.court.respond.json": {
-      "forge": "cbb95cd80f60ff0c48cb398a99ba6a64495ace3a14897fb203697a9d93aaaadc",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/07-world-and-compat/data/sample_almanac/dialogues/almanac.gossip.respond.json": {
-      "forge": "7b380d18e32c74a16f1e7791277d4051a4c30d6f1f8ccf20457fd619883baa92",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/07-world-and-compat/data/sample_almanac/dialogues/almanac.plain.respond.json": {
-      "forge": "2623d0bde9e3a64cfb956845494183cd80b3345f5dba24fcd003989af1230dc4",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/07-world-and-compat/data/sample_almanac/dialogues/almanac.quest.respond.json": {
-      "forge": "e9d484c68f2cc7ed535cd356e4a3a5fd9b8bb2c90060156510dc609eb14a33ba",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/07-world-and-compat/data/sample_almanac/dialogues/almanac.standing.respond.json": {
-      "forge": "ce07000a8db96dd3dee0ae60c907af08728bc45b0b4ac2bfb3b7e76613d4b9c0",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/07-world-and-compat/data/sample_almanac/dialogues/almanac.standing.wary.respond.json": {
-      "forge": "df1a8c0b64457ce0888f459b42a474066f7a8a424872af28d68d5d32d744d539",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/07-world-and-compat/data/sample_almanac/dialogues/almanac.world.respond.json": {
-      "forge": "481ed6dc952a04fd823414636f8ce4b282f15d48ae676640da44014a0edb860d",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/07-world-and-compat/data/sample_almanac/dialogues/conversations.cat.events.json": {
-      "forge": "1e49753dd860546a9c3f546a30e8818b96f9f576e471fadd8e6b9b64343ec731",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/07-world-and-compat/datapack/data/sample_almanac/chat_intents/sample_almanac.json": {
-      "forge": null,
-      "neoforge": "32f13d552cda8f6dca79cf6a4807dc4a9cf814a257892976613983239be2afa8",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/datapack/data/sample_almanac/conversation_beats/sample_almanac.json": {
-      "forge": null,
-      "neoforge": "6d2fde5f742deb0fc6f9bff38171e30f2538d544444202a8681af18879b633f1",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/datapack/data/sample_almanac/conversation_catalog/sample_almanac.json": {
-      "forge": null,
-      "neoforge": "c32d0abffe3de02dbc3a5d9faf64f1c62680aa2cf0589ac8ab5ed32c3193ba37",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/datapack/data/sample_almanac/conversation_scenes/sample_almanac.json": {
-      "forge": null,
-      "neoforge": "0f8d86f2a2d1ade6980657b0f4ab21e5078dafeb9eb2f9b17707d6349a147180",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/datapack/data/sample_almanac/dialogues/almanac.court.respond.json": {
-      "forge": null,
-      "neoforge": "cbb95cd80f60ff0c48cb398a99ba6a64495ace3a14897fb203697a9d93aaaadc",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/datapack/data/sample_almanac/dialogues/almanac.gossip.respond.json": {
-      "forge": null,
-      "neoforge": "7b380d18e32c74a16f1e7791277d4051a4c30d6f1f8ccf20457fd619883baa92",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/datapack/data/sample_almanac/dialogues/almanac.plain.respond.json": {
-      "forge": null,
-      "neoforge": "2623d0bde9e3a64cfb956845494183cd80b3345f5dba24fcd003989af1230dc4",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/datapack/data/sample_almanac/dialogues/almanac.quest.respond.json": {
-      "forge": null,
-      "neoforge": "e9d484c68f2cc7ed535cd356e4a3a5fd9b8bb2c90060156510dc609eb14a33ba",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/datapack/data/sample_almanac/dialogues/almanac.standing.respond.json": {
-      "forge": null,
-      "neoforge": "ce07000a8db96dd3dee0ae60c907af08728bc45b0b4ac2bfb3b7e76613d4b9c0",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/datapack/data/sample_almanac/dialogues/almanac.standing.wary.respond.json": {
-      "forge": null,
-      "neoforge": "df1a8c0b64457ce0888f459b42a474066f7a8a424872af28d68d5d32d744d539",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/datapack/data/sample_almanac/dialogues/almanac.world.respond.json": {
-      "forge": null,
-      "neoforge": "481ed6dc952a04fd823414636f8ce4b282f15d48ae676640da44014a0edb860d",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/datapack/data/sample_almanac/dialogues/conversations.cat.events.json": {
-      "forge": null,
-      "neoforge": "1e49753dd860546a9c3f546a30e8818b96f9f576e471fadd8e6b9b64343ec731",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/datapack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "9987775c717b9ec08230c0ea86527606b4d84f866629e0f94876f0aae0848ce1",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/pack.mcmeta": {
-      "forge": "435c443c4db02a6e35561c57c03cd9ec86ae6df98ba6ecc8f502dba4ba8ae929",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/resourcepack/assets/sample_almanac/lang/en_us.json": {
-      "forge": null,
-      "neoforge": "6631d982af9b47c5ee7ab1ed35b851c6b861e32a9cab1f55971bcbeb5c3b4b77",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/07-world-and-compat/resourcepack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "b36570fdb66fd5804e520d692d96e95764786d59d6b30efeca4eb9ddf97e6fbe",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/README.md": {
-      "forge": "1ac12c438fbb4830694b46677a96d6473decc6b6c30c9c141245e25a454b2886",
-      "neoforge": "817fd8af83758cd747dd0b453563f6d83c6d38271f398c3ea3673a7497bc3245",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/assets/sample_chandler/lang/en_us.json": {
-      "forge": "a6bf4b56c8fb5a8fc272017ff7fbccf4a0c4c5e11d3d57e3003ac1ce8233300c",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/data/sample_chandler/chat_intents/profession_examplemod.json": {
-      "forge": "5d5a0fbe0a38e22e5eaf2c59580a9575c48a057082d52a6a4796a1b4606d5026",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/data/sample_chandler/conversation_beats/work_examplemod.json": {
-      "forge": "ff42dca861eec8863c0287df690c979cc19ee9be0ad440af2f3a38cb945ed56a",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/data/sample_chandler/dialogues/chandler.followup.json": {
-      "forge": "91ad2f7a4c4b34c36c0c7e71fbeec3088606d8d996aa5d739268932776ff9026",
-      "neoforge": null,
       "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
     },
     "datapack_samples/08-profession-pack/data/sample_chandler/dialogues/chandler.respond.json": {
       "forge": "39809fef7f61e3975fdee6b1147a66e422e85ec9ce00cd666762eb2407bd74bf",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/data/sample_chandler/dialogues/conversations.work.json": {
-      "forge": "9cb10ccd2cfb00c0f0f9cd520230b078ac26bf3d57ced493f7a7f010d9128f91",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/data/sample_chandler/profession_profiles/examplemod.json": {
-      "forge": "654f21caeca97ee1907518d02f4a06dba4ab884a21a5d9c4ea66ac1e0916ac43",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/datapack/data/sample_chandler/chat_intents/profession_examplemod.json": {
-      "forge": null,
-      "neoforge": "5d5a0fbe0a38e22e5eaf2c59580a9575c48a057082d52a6a4796a1b4606d5026",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/datapack/data/sample_chandler/conversation_beats/work_examplemod.json": {
-      "forge": null,
-      "neoforge": "ff42dca861eec8863c0287df690c979cc19ee9be0ad440af2f3a38cb945ed56a",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/datapack/data/sample_chandler/dialogues/chandler.followup.json": {
-      "forge": null,
-      "neoforge": "91ad2f7a4c4b34c36c0c7e71fbeec3088606d8d996aa5d739268932776ff9026",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/datapack/data/sample_chandler/dialogues/chandler.respond.json": {
-      "forge": null,
       "neoforge": "9fc395472071979914f2e2cb236e854eea05709f13cfbe038f5cfd5e4bf6dd0f",
       "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/datapack/data/sample_chandler/dialogues/conversations.work.json": {
-      "forge": null,
-      "neoforge": "9cb10ccd2cfb00c0f0f9cd520230b078ac26bf3d57ced493f7a7f010d9128f91",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/datapack/data/sample_chandler/profession_profiles/examplemod.json": {
-      "forge": null,
-      "neoforge": "654f21caeca97ee1907518d02f4a06dba4ab884a21a5d9c4ea66ac1e0916ac43",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/datapack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "dd5bef44d5aec618455c742624081f85beb4917bd91d09af2360e8eb4a1878f1",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/pack.mcmeta": {
-      "forge": "3ff0f1a5c08ec59e8b56dec152dd250a26621c4ecb61dad375b779060b41eff1",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/resourcepack/assets/sample_chandler/lang/en_us.json": {
-      "forge": null,
-      "neoforge": "a6bf4b56c8fb5a8fc272017ff7fbccf4a0c4c5e11d3d57e3003ac1ce8233300c",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/08-profession-pack/resourcepack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "04a1553e5c9e9cd477fcdb2cee7ed2dbe18f6e135c43577f4cfaebdfd5511457",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/09-modify-native/README.md": {
-      "forge": "a608118a6daa4fdc7edc766850954dd1d211c39a0f07f3d3d1fbc73e87ac4507",
-      "neoforge": "747bd5450236414b7252887d01426eddc1afd4f815bed6ed839e7911afe13e55",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/09-modify-native/assets/mca_dialogue/lang/en_us.json": {
-      "forge": "e5feca913de82d4af4768a743216255afc40a0c326ac8f8f47bd5dc528195788",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/09-modify-native/assets/sample_retune/lang/en_us.json": {
-      "forge": "9ff7c172bc0f012a79fdfda0bc9dc24774c0ae7a2e1356b259d6928562cdb179",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/09-modify-native/data/sample_retune/chat_intents/retune_moon.json": {
-      "forge": "e0e23f6ed8ca588a8cb72f45b74e1a2de33add4f756ffceb33f11ce8ca53ba9e",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/09-modify-native/data/sample_retune/chat_intents/retune_rekeyword.json": {
-      "forge": "23a4161985a9d007c40293ddae1c05c18c13e5703e5c19bafeabc976299f1452",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/09-modify-native/data/sample_retune/chat_intents/retune_synonyms.json": {
-      "forge": "5316d949eaff80d1995816a4271bd6a8f8f9b0a1a8909bbc98c6fc5002a744d9",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/09-modify-native/data/sample_retune/conversation_scenes/sample_retune.json": {
-      "forge": "f78f37917f58c556f13d4750e4295b5fa2c8595f87b4a82ffac39af613f87c71",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/09-modify-native/data/sample_retune/dialogues/conversations.cat.chitchat.json": {
-      "forge": "e248e6d133e1bcbf466767f34a3d0e2c6099e256b1aab36f27dd6377115ff626",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/09-modify-native/data/sample_retune/dialogues/retune.moon.respond.json": {
-      "forge": "5511b6a2b951c869fc79d01a5426b22af1e374dbf8a7502e1299f26ef7a0c210",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/09-modify-native/data/sample_retune/interiority/sample_retune.json": {
-      "forge": "1646a0ab45fe0a8e9acff4b09307a16f2840b70ecbb34bfb822a3b30226bb3e6",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/09-modify-native/datapack/data/sample_retune/chat_intents/retune_moon.json": {
-      "forge": null,
-      "neoforge": "e0e23f6ed8ca588a8cb72f45b74e1a2de33add4f756ffceb33f11ce8ca53ba9e",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/09-modify-native/datapack/data/sample_retune/chat_intents/retune_rekeyword.json": {
-      "forge": null,
-      "neoforge": "23a4161985a9d007c40293ddae1c05c18c13e5703e5c19bafeabc976299f1452",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/09-modify-native/datapack/data/sample_retune/chat_intents/retune_synonyms.json": {
-      "forge": null,
-      "neoforge": "5316d949eaff80d1995816a4271bd6a8f8f9b0a1a8909bbc98c6fc5002a744d9",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/09-modify-native/datapack/data/sample_retune/conversation_scenes/sample_retune.json": {
-      "forge": null,
-      "neoforge": "f78f37917f58c556f13d4750e4295b5fa2c8595f87b4a82ffac39af613f87c71",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/09-modify-native/datapack/data/sample_retune/dialogues/conversations.cat.chitchat.json": {
-      "forge": null,
-      "neoforge": "e248e6d133e1bcbf466767f34a3d0e2c6099e256b1aab36f27dd6377115ff626",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/09-modify-native/datapack/data/sample_retune/dialogues/retune.moon.respond.json": {
-      "forge": null,
-      "neoforge": "5511b6a2b951c869fc79d01a5426b22af1e374dbf8a7502e1299f26ef7a0c210",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/09-modify-native/datapack/data/sample_retune/interiority/sample_retune.json": {
-      "forge": null,
-      "neoforge": "1646a0ab45fe0a8e9acff4b09307a16f2840b70ecbb34bfb822a3b30226bb3e6",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/09-modify-native/datapack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "eca8d7f6f1ba2cfd2805b1f41baff1999ae1165f88111d97e1e2ae06f16a5588",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/09-modify-native/pack.mcmeta": {
-      "forge": "4b68c8d1885a290d5275b9dbaaaba3c3f85e68734fb7500c4c6c38cc7718cc4b",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/09-modify-native/resourcepack/assets/mca_dialogue/lang/en_us.json": {
-      "forge": null,
-      "neoforge": "e5feca913de82d4af4768a743216255afc40a0c326ac8f8f47bd5dc528195788",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/09-modify-native/resourcepack/assets/sample_retune/lang/en_us.json": {
-      "forge": null,
-      "neoforge": "9ff7c172bc0f012a79fdfda0bc9dc24774c0ae7a2e1356b259d6928562cdb179",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/09-modify-native/resourcepack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "b1b4d2ae3258592c174fc1a112d11c3022a90cb53312e31d91573acaf3848ab8",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/10-remove-native/README.md": {
-      "forge": "fb74bc4a97f58a0f9d7e43aa933263ddd63bdde1be04f2cca1fd4c85ae298a8d",
-      "neoforge": "7e8e587377155298297fc3b08888c17aa4fabd2ef50782f733f72471462c745d",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/10-remove-native/data/mcaconversations/chat_intents/chitchat.json": {
-      "forge": "874e03be42efaa97232ef5a5108f620e5d99bbe4f1be7206fc6ef3775fc8fd84",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/10-remove-native/data/mcaconversations/conversation_scenes/generated.json": {
-      "forge": "153218ae1daba2fcea82a495761699f902a9372af7240c25a9e44a1f945231bf",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/10-remove-native/data/mcaconversations/dialogues/conversations.json": {
-      "forge": "b7286bc914e3a780b019e2c22e19d0efb168b444e2f300bcfb9ae35ac2aede52",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/10-remove-native/data/sample_trim/chat_intents/trim_neutralise.json": {
-      "forge": "d53db1669de161cb834aeb77beac0c6b5fde26734901ab7bff2b1e33a15cb93e",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/10-remove-native/datapack/data/mcaconversations/chat_intents/chitchat.json": {
-      "forge": null,
-      "neoforge": "874e03be42efaa97232ef5a5108f620e5d99bbe4f1be7206fc6ef3775fc8fd84",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/10-remove-native/datapack/data/mcaconversations/conversation_scenes/generated.json": {
-      "forge": null,
-      "neoforge": "153218ae1daba2fcea82a495761699f902a9372af7240c25a9e44a1f945231bf",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/10-remove-native/datapack/data/mcaconversations/dialogues/conversations.json": {
-      "forge": null,
-      "neoforge": "b7286bc914e3a780b019e2c22e19d0efb168b444e2f300bcfb9ae35ac2aede52",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/10-remove-native/datapack/data/sample_trim/chat_intents/trim_neutralise.json": {
-      "forge": null,
-      "neoforge": "d53db1669de161cb834aeb77beac0c6b5fde26734901ab7bff2b1e33a15cb93e",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/10-remove-native/datapack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "6ad191790575290cdcb4e5e7c790a7cd0313332ea277e24c08677a86585ff077",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/10-remove-native/pack.mcmeta": {
-      "forge": "ee33f43a15756d6b084d889b466815f4c08fb207d8958bf4dcb696119d9cdd5c",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/11-gestures-and-signals/README.md": {
-      "forge": "2c28843189e5ac210650e4bb1b78a6c3c954136b3a11febb2afa0d46481c1d53",
-      "neoforge": "d1a31037472f04f5e189b52cdac99676a2760e54d8f71ce94e2928dbfa248ae3",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/11-gestures-and-signals/data/mcaconversations/conversation_attention/known_situation_village.json": {
-      "forge": "60bb93711ea7249c33db8c2c69bce0e912992ec3f65877ab53d2d317f6eea7ba",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/11-gestures-and-signals/data/mcaconversations/conversation_expressions/greeting_familiar.json": {
-      "forge": "2bfa4576d35c6d0207c190e0c31d5fb8777df486a36266e8f95edb8dc4da5ea1",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/11-gestures-and-signals/data/mcaconversations/conversation_expressions/reply_news.json": {
-      "forge": "6032a3aca0694d9a6dc48167f149b7664662b8dcd3c9408650a67e4d89852cb2",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/11-gestures-and-signals/datapack/data/mcaconversations/conversation_attention/known_situation_village.json": {
-      "forge": null,
-      "neoforge": "60bb93711ea7249c33db8c2c69bce0e912992ec3f65877ab53d2d317f6eea7ba",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/11-gestures-and-signals/datapack/data/mcaconversations/conversation_expressions/greeting_familiar.json": {
-      "forge": null,
-      "neoforge": "2bfa4576d35c6d0207c190e0c31d5fb8777df486a36266e8f95edb8dc4da5ea1",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/11-gestures-and-signals/datapack/data/mcaconversations/conversation_expressions/reply_news.json": {
-      "forge": null,
-      "neoforge": "6032a3aca0694d9a6dc48167f149b7664662b8dcd3c9408650a67e4d89852cb2",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/11-gestures-and-signals/datapack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "a9ce6d557b391ad35273a0940802e7b9d268a6e1e1e7c87bf8032e9c3c35a6ba",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/11-gestures-and-signals/pack.mcmeta": {
-      "forge": "d7621bc84eead682b318953fbe1967a2fc9d767e988fe8069fc160681b12abfb",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/12-social-everyday-life/README.md": {
-      "forge": "bec5e096b6cc80d56b7400beaecff93fb848aeb4db76246b36157d56021c05de",
-      "neoforge": "e1bb5e0573e583650aae207cd1c999457180a5c3f52e47a6ac71ec5e4d2627bb",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/12-social-everyday-life/assets/sample_social12/lang/en_us.json": {
-      "forge": "4ecf1396f28dc2270165316981dd3cff1f6544d7506f572a70f6ae4f3e8ac755",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/12-social-everyday-life/data/sample_social12/social_dialogues/everyday.json": {
-      "forge": "d295b1f8a1112472b612680ffce6899cc4047e0f17c201db2bf132d3ae8c55e8",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/12-social-everyday-life/datapack/data/sample_social12/social_dialogues/everyday.json": {
-      "forge": null,
-      "neoforge": "d295b1f8a1112472b612680ffce6899cc4047e0f17c201db2bf132d3ae8c55e8",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/12-social-everyday-life/datapack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "5ba0c5e0bc4151285d2a1b67803d3a39720ed36e9d16d9c38846f87755285eae",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/12-social-everyday-life/pack.mcmeta": {
-      "forge": "fecff4723737c63f7a88b49e394d4828173fa5c781be77d7959f5f282964df98",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/12-social-everyday-life/resourcepack/assets/sample_social12/lang/en_us.json": {
-      "forge": null,
-      "neoforge": "4ecf1396f28dc2270165316981dd3cff1f6544d7506f572a70f6ae4f3e8ac755",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/12-social-everyday-life/resourcepack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "1e27e5dc1c4c40ae6e55b0d6e6bc6f67002830acf50f4218d54e1d769a2a1661",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/13-branching-relationship-arc/assets/sample_social13/lang/en_us.json": {
-      "forge": "08991e765115484b2b09390d5f530e5b84ef16a555beaf72bf3ebce51fb4e5a6",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/13-branching-relationship-arc/data/sample_social13/social_dialogues/mentorship_arc.json": {
-      "forge": "5bc6b1ee9af0ae99b5aad0dfbe6ef47575f2f1b38ea9dc4e722291fb5a737766",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/13-branching-relationship-arc/datapack/data/sample_social13/social_dialogues/mentorship_arc.json": {
-      "forge": null,
-      "neoforge": "5bc6b1ee9af0ae99b5aad0dfbe6ef47575f2f1b38ea9dc4e722291fb5a737766",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/13-branching-relationship-arc/datapack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "73d9bd5ae9752549d2931927f1662e1f4be8874de345b9b45e9e1f55eda3859e",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/13-branching-relationship-arc/pack.mcmeta": {
-      "forge": "063ad4cb512be1a23c77d8498f3e06a8dd304dca7e29983cd3911c66d380df98",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/13-branching-relationship-arc/resourcepack/assets/sample_social13/lang/en_us.json": {
-      "forge": null,
-      "neoforge": "08991e765115484b2b09390d5f530e5b84ef16a555beaf72bf3ebce51fb4e5a6",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/13-branching-relationship-arc/resourcepack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "eaa6d0f4780c107fa42013e4d4b5eb1d7131d5b96ab8cc099975dc960a32d026",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/14-shared-activity-and-invitations/assets/sample_social14/lang/en_us.json": {
-      "forge": "0374a6ecc15718c4c26a3400148ab7700cbb9adc3871595fea9bb603abad9745",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/14-shared-activity-and-invitations/data/sample_social14/social_dialogues/fishing_outing.json": {
-      "forge": "9b894d51b98b8e27f23f0ddfac6f95303e595e63d1f15a7ed45c8f68beafc20b",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/14-shared-activity-and-invitations/datapack/data/sample_social14/social_dialogues/fishing_outing.json": {
-      "forge": null,
-      "neoforge": "9b894d51b98b8e27f23f0ddfac6f95303e595e63d1f15a7ed45c8f68beafc20b",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/14-shared-activity-and-invitations/datapack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "2767a787a6c2cc3ea9114dbd8eb1a5d1bfca1521331d9e3678c383983f6daad5",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/14-shared-activity-and-invitations/pack.mcmeta": {
-      "forge": "1e602a0ba6c9776d3c4f3c7c3bced256c24710886e2eecedd6c320d98e0bc03e",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/14-shared-activity-and-invitations/resourcepack/assets/sample_social14/lang/en_us.json": {
-      "forge": null,
-      "neoforge": "0374a6ecc15718c4c26a3400148ab7700cbb9adc3871595fea9bb603abad9745",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/14-shared-activity-and-invitations/resourcepack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "1aaa52d5dcc5c068a61cdf5c9247dde102e9f2670d3f48f521a15a437cea7e8a",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/15-ecosystem-integration-hooks/assets/sample_social15/lang/en_us.json": {
-      "forge": "d8cca56e9ca4846a1741ab46d419c0cbfbfdc5b286365680cffc7fcceb99eb0d",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/15-ecosystem-integration-hooks/data/sample_social15/social_dialogues/ecosystem_hooks.json": {
-      "forge": "2243f0e8de4ce8eb04137db32088727c195bdc745cb479b0c302e9ecfeec9076",
-      "neoforge": null,
-      "reason": "Intentional cross-loader adaptation."
-    },
-    "datapack_samples/15-ecosystem-integration-hooks/datapack/data/sample_social15/social_dialogues/ecosystem_hooks.json": {
-      "forge": null,
-      "neoforge": "2243f0e8de4ce8eb04137db32088727c195bdc745cb479b0c302e9ecfeec9076",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/15-ecosystem-integration-hooks/datapack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "ddf00cb1300715f1557806829976f2b56be6deeb7aa14b8265e558ae5e010521",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/15-ecosystem-integration-hooks/pack.mcmeta": {
-      "forge": "65a1097da0e195307006eb691a1eff4e72980545ee429e0197adc723be783d47",
-      "neoforge": null,
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/15-ecosystem-integration-hooks/resourcepack/assets/sample_social15/lang/en_us.json": {
-      "forge": null,
-      "neoforge": "d8cca56e9ca4846a1741ab46d419c0cbfbfdc5b286365680cffc7fcceb99eb0d",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/15-ecosystem-integration-hooks/resourcepack/pack.mcmeta": {
-      "forge": null,
-      "neoforge": "d30e00dfd54da39704fff3f09f1531aa7ccb1b001e2c737c39b03ac96ebb91b2",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "datapack_samples/README.md": {
-      "forge": "c5385b46344703dc449ac77816769ebcba56a329067429a889abe983cdf3519c",
-      "neoforge": "d43a819c517eed10e6c983b65481d4a67648bbf1b16cfb7277b962e3ca16a047",
-      "reason": "1.21.1 split datapack/resourcepack layout (pack_format 48 / 34), MCA 1.21.1 personality IDs, or sample docs."
-    },
-    "docs/COMPATIBILITY.md": {
-      "forge": "90ad859a5a9572ff9a68a53a759258fd496c703bc7f40ee6c9e9174b99d137e5",
-      "neoforge": "81c510ebaa4556c81345961d0c1faf02ff67ae0ad297ae611e00fcfaffdc4b46",
-      "reason": "NeoForge 1.21.1 platform versions, MCA 7.7.13-7.8.2+1.21.1 matrix, and benchmark documentation."
-    },
-    "docs/IMPLEMENTATION_REPORT_2_0_0.md": {
-      "forge": "db25fba278711441f2d9b486f493e06787a979d6aa9ecad81b81ee37c0d2564f",
-      "neoforge": "c65ae5cebbcfe42b1ea8068e75c039d0240de87b08fa91fba90fe7979e7f22db",
-      "reason": "NeoForge 1.21.1 platform versions, MCA 7.7.13-7.8.2+1.21.1 matrix, and benchmark documentation."
-    },
-    "docs/PUBLIC_API.md": {
-      "forge": "6cc886ba803622ab44a69c6c86573e5756c02c96ebdc27919dac88cd1fd9564d",
-      "neoforge": "c5d8729ca248b28a069db9dd6f5a7f13938013f91db488753ef47c8945a33cbd",
-      "reason": "NeoForge 1.21.1 platform versions, MCA 7.7.13-7.8.2+1.21.1 matrix, and benchmark documentation."
     },
     "src/main/java/dev/otectus/mcaconversations/FeatureId.java": {
       "forge": "7a09da1e174554cb899db00aacdce6ced1b1fad91c1175b0436b1bce9c56d36d",
@@ -1445,8 +55,8 @@
       "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
     },
     "src/main/java/dev/otectus/mcaconversations/McaConversationsConfig.java": {
-      "forge": "e8492031f68da8ef711c22e3ba4c8feb82470712ea898634021e957e8dc1e855",
-      "neoforge": "1d887f3c02ff76c7ea15313f829ba4169827f7aff0fd8b65c5ffd695a05e640f",
+      "forge": "accd324b7e18bbb21ecdfa5ad0b41f224a4eb2a902a95e9eea29f845732c91e2",
+      "neoforge": "58771c6c0e1da422a997b7367003bed1a3773ad3db6cccd874e856dc51f1fcf1",
       "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
     },
     "src/main/java/dev/otectus/mcaconversations/api/v1/event/SocialEventPostedEvent.java": {
@@ -1495,8 +105,8 @@
       "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
     },
     "src/main/java/dev/otectus/mcaconversations/client/ClientSocialSink.java": {
-      "forge": "3cd4b6decf69dc3cd5b8b76c1c6791fa8ba089322e87cf054ce2d5ecffaf9ff4",
-      "neoforge": "f1b770bae2061dce0f92898075fea5b5960c9ce7d231fe3fede9e71707f53ece",
+      "forge": "81589516633aee604ef64eca5d8a99e071231aead363d479a7c202ec269bb0be",
+      "neoforge": "20c39292ae5580bd401b9b6db465b87eac47a2c8882950d20ad73efe2f3e1b21",
       "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
     },
     "src/main/java/dev/otectus/mcaconversations/client/ClientUiResourceGeneration.java": {
@@ -1510,8 +120,8 @@
       "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
     },
     "src/main/java/dev/otectus/mcaconversations/client/ConversationsClient.java": {
-      "forge": "c543372c6dc6d4e584f9085b70a537e1654ff70dcf66c78230fbdefc5411f4f5",
-      "neoforge": "6a6c1bd378214ffb5852666e1a2617ea3e35f22ff05e97cc32010b1d8ea58eed",
+      "forge": "106f05e48d11da58725ce90e02effb768cfe657a70bab9e15ac1d16f5ae30405",
+      "neoforge": "4d18014792780abfd0d172d25784c590f00192095ef2627354770b81df704fda",
       "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
     },
     "src/main/java/dev/otectus/mcaconversations/client/attention/AttentionRenderer.java": {
@@ -1525,29 +135,44 @@
       "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
     },
     "src/main/java/dev/otectus/mcaconversations/client/camera/ConversationCameraController.java": {
-      "forge": "a141df17fb04ee157f30ddf1b41afbaf19951a27d0322a971df7865f528c4893",
-      "neoforge": "54578ed4f58db8e80e12a1d3445c0b6ca45036de61ca31ea79c461194a3186c8",
+      "forge": "354f8db336b3317ab84df34d63f6ab15c15dcfad653e3a1a0bb875b6841454ce",
+      "neoforge": "565fd4ce45add2db3bc406258120a75a82a99a4a2ddc95ae1f00e52bef2c238c",
       "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
     },
     "src/main/java/dev/otectus/mcaconversations/client/dialogue/ClientChoiceController.java": {
-      "forge": "3ccee19ad96b3a51ab81448dc85d2550bb5ba242c4f9223a7a21c63724ea04e0",
-      "neoforge": "898daf2a355f0a861c5f8375d74538a175413f55763112f641f63bc3681b4fa6",
+      "forge": "ad0ac9a9b6b0f2b12f0336b9046643ccb1d7f0b404028019e7f5a606a9ddd3bc",
+      "neoforge": "e5e89068336cb57b1d43d74d5bb27333e86bb08a2a70368506ba9d698cff1d22",
       "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
     },
     "src/main/java/dev/otectus/mcaconversations/client/dialogue/ConfigPresentationStore.java": {
-      "forge": "e0b549bf95a9eec88e7c292aa44507ab89bba727b831978f3db4f880bc79c5fb",
-      "neoforge": "a525e79852527f0a087ae5e0730cc47308f498d6d7f96ab63cc2e8ee1273c6d1",
+      "forge": "bd444b8876195141d00402e0fbd3c1be0a5c39ff977a6371fc8f9c0bdcf14786",
+      "neoforge": "419bcf9d8553e321c9912780169fd955b058700a6086ae61dad3c5c4d404549f",
       "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
     },
     "src/main/java/dev/otectus/mcaconversations/client/dialogue/DialogueCardSkin.java": {
-      "forge": "b821bfbb0395d406e6e93c1fe7a6e51408415ac1c58cbef5d6253551b5185662",
-      "neoforge": "c810695be9d8cf1d30bafc858659077d144b94b3e1346f81ab71a91cc7abe069",
+      "forge": "6fbb5c2f20882232ea7d0642dbc1a0e86ae722b6c62d5f1c14f5e8ce2192e51b",
+      "neoforge": "b3953a50266ca83ce136b9c57a4b7078af94d603221889cac053c95aa0b767d4",
       "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
     },
     "src/main/java/dev/otectus/mcaconversations/client/dialogue/DialogueChoiceRenderer.java": {
-      "forge": "99bcea60a5cd35ea075666286664bfcd0571099e492dfb6c537c2359d83b79c3",
-      "neoforge": "30b4ee2ced9200eccaf24880c229ec776de762a7eb4c4d827ba1153c79220959",
+      "forge": "396aa8edbcf187134f3148ae96c55209cf9fb8d49f41bef912ae2122758669e7",
+      "neoforge": "2f338f1c619c3a88d6468faa0ebead70cc1d5c62728207f91f3e4d0dbe0768a5",
       "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/cinematic/CinematicDialogueGui.java": {
+      "forge": "e93c42709b389920a81a61ba9d53f41a46771297c7fe44f24d94d90ad7f7e28d",
+      "neoforge": "7f4fd694141e8b22cc342635d57a29f08dc631a011dceddfb4b7ad9c446a50a7",
+      "reason": "1.21.1 InventoryScreen.renderEntityInInventoryFollowsAngle bounding-box signature."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/cinematic/CinematicDialogueKeybinds.java": {
+      "forge": "32426f64ae10f78e795229a4b7c84b540a57b3dde25fc2b31e3972b300dd00a9",
+      "neoforge": "8693bc795a0482a32f90963465767a364033ce7606d3c33546153f485aa646aa",
+      "reason": "NeoForge 1.21.1 RegisterKeyMappingsEvent and KeyConflictContext package imports."
+    },
+    "src/main/java/dev/otectus/mcaconversations/client/dialogue/cinematic/CinematicHudSuppressor.java": {
+      "forge": "12f3deafd88c242fb7ee5d5113901165913d0484bea1c38de8f7d23501116799",
+      "neoforge": "060e1ea137521fdda2a7830d217e44374d5c4af05727a703c928c3d062879239",
+      "reason": "NeoForge 1.21.1 EventBusSubscriber and RenderGuiLayerEvent.Pre replacing Forge RenderGuiOverlayEvent.Pre."
     },
     "src/main/java/dev/otectus/mcaconversations/client/dialogue/dev/ClientDiagnosticsCommand.java": {
       "forge": "8382c4f98005c6eabced2226b8540e540dc202991e41ec9dfadba8f184fe0ae7",
@@ -1555,8 +180,8 @@
       "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
     },
     "src/main/java/dev/otectus/mcaconversations/client/dialogue/dev/DialogueCardPreviewScreen.java": {
-      "forge": "79d44da092eb63ba9d5fbda22193c4b112d42cf72dddcf2d4aada4ad60e08273",
-      "neoforge": "aa07af215002049e24a63059f882e054a1a6497425b82aaca0916d16477ccdab",
+      "forge": "7e9721623e02c26eb07d263b1fb923bdd7506b14e245d967d2c045539590eb05",
+      "neoforge": "b2e4baee817ed62737a6c33a5bbced3df5667afd93b12a0c5f73b310043f91c4",
       "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
     },
     "src/main/java/dev/otectus/mcaconversations/client/dialogue/dev/DialoguePreviewCommand.java": {
@@ -1585,13 +210,13 @@
       "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
     },
     "src/main/java/dev/otectus/mcaconversations/client/journal/SocialJournalKeybind.java": {
-      "forge": "4f52ec1b0e71237b2a59248362c50146b28e8bdfc8f1d961f2bfeddf19a91602",
-      "neoforge": "40dd677d3223f531c4b1d3e323cd2449525366189fd73a1992cb677fed8e8131",
+      "forge": "891cfc754ae5f9732485db5c47ae038001803980a2bb61cd4c246d0f23448100",
+      "neoforge": "1f301ceca2fde69851c1cec75600a47813d47c3ec0be15eb7666e8ea5d0f8273",
       "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
     },
     "src/main/java/dev/otectus/mcaconversations/client/journal/SocialJournalScreen.java": {
-      "forge": "9174defbb9c377e2ba76ff1b8871dda70b363c674bfce6d2b52b02ba9737b740",
-      "neoforge": "b4481aa79dace343cc9d45a44cbaea248a26007a1cd034a522c78994f1e55034",
+      "forge": "510d114f9c1a90c5340dc87fde003ffbd8e739e0004de260e94a53b803734b09",
+      "neoforge": "d6b64544a9e80e86891f6e9ec909430d04ff58371ce9e4c3b0ce6bb26d854e87",
       "reason": "NeoForge 1.21.1 client bus events, Screen.renderBackground blur order, or ModConfigSpec APIs."
     },
     "src/main/java/dev/otectus/mcaconversations/command/ConversationsCommand.java": {
@@ -1665,8 +290,8 @@
       "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
     },
     "src/main/java/dev/otectus/mcaconversations/compat/ecosystem/ImmersiveCraftingBridge.java": {
-      "forge": "f995eab30b0f6e23097a8be29ef6c49b7e92679907b268171262308b21ef43c5",
-      "neoforge": "9e15e638a4a99ae3376a0ae4467876c76560320b32ed080d4f49a285b548ee04",
+      "forge": "a8491b3093114cd494f4ee8453b27eca00df46e70522e465e085fa177502a257",
+      "neoforge": "680f550e7daad289472ec68ffc9932b229f5320d9a304a0b84a1614ce7f27646",
       "reason": "1.21.1 DataComponents.CUSTOM_DATA + CustomData component access replacing ItemStack NBT."
     },
     "src/main/java/dev/otectus/mcaconversations/compat/ecosystem/IntegrationRegistry.java": {
@@ -1750,8 +375,8 @@
       "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
     },
     "src/main/java/dev/otectus/mcaconversations/event/ConversationsEvents.java": {
-      "forge": "77737960f9bd31a62731df3b7bddb883ec31849eadfd4f6de9a0b5ac0fbd8cec",
-      "neoforge": "54a835f268b8cb706c6ce0d8ae7e89168992048bc0a99af208ee0bf80dc4dfbe",
+      "forge": "6b3e8263ce56f3967a71638dc62438fd747a9085b0d7c2a9db19d2ee168b0aec",
+      "neoforge": "b0300b0959db53d73d0766d01d38487c2f756ed417a7237c115870b610d3507a",
       "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
     },
     "src/main/java/dev/otectus/mcaconversations/expression/ExpressionDirector.java": {
@@ -1870,8 +495,8 @@
       "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
     },
     "src/main/java/dev/otectus/mcaconversations/mixin/client/InteractScreenChoiceMixin.java": {
-      "forge": "f5cdbb70a16dae2e3e962853c4dc5a283a0598e30f5ab2e75ffcffca54f7844d",
-      "neoforge": "ac2a2c4cb282b80d0e02bc54f32e6cc2539f7267270beb8b983b2f5eab28c52b",
+      "forge": "7490adcf35ac4a0ff5a81d07a2e8810d145aadecf5f6b8b2e3c113e023640f4c",
+      "neoforge": "e70cb5504f1abe8cab48afc50b0e24c4c7cb2f5a6cdbcf6cc694553938a345f3",
       "reason": "NeoForge net.conczin.mca.* / Mojmap mixin targets, reflection handles, or 1.21.1 legacy attachment migration."
     },
     "src/main/java/dev/otectus/mcaconversations/mixin/client/MCAClientMixin.java": {
@@ -1955,8 +580,8 @@
       "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
     },
     "src/main/java/dev/otectus/mcaconversations/network/ConversationsNetwork.java": {
-      "forge": "fce6d9bfc08783069e9e2222e45c6792f2662f3ecc5f1ea7b45bd182d72cff1d",
-      "neoforge": "026fa2019ea2bc05cd70c2fb736436a707eeb1b95fb97a624fac8aa00ae7d0d4",
+      "forge": "53937128c46b16e9830b5e35a7c7d3a0ffdb606c0c7e1c194ab5faa57a8e9e37",
+      "neoforge": "d136891fd52d2cdf41a32eed727ce260c81ad85c64fbcc6d2a3fb13f6cb3358c",
       "reason": "NeoForge 1.21.1 CustomPacketPayload + StreamCodec networking (Protocol 7)."
     },
     "src/main/java/dev/otectus/mcaconversations/network/ExpressionStartS2C.java": {
@@ -1995,14 +620,19 @@
       "reason": "NeoForge 1.21.1 CustomPacketPayload + StreamCodec networking (Protocol 7)."
     },
     "src/main/java/dev/otectus/mcaconversations/network/SocialJournalActionC2SPacket.java": {
-      "forge": "d6816b9b736f5476cb15e56bba614a07157b4811b8849c7c2e6362c296bb234e",
-      "neoforge": "b7da4e155d11291797cc65590801a137b172f6f61ed763e1c688ef31fb7fa64c",
+      "forge": "0daf37f80c5dfcdb850f5616f31e954bdb540ae144e0ad7d5e9872ad9a0676b2",
+      "neoforge": "a9cc1e84bd197e2156b2f16c3b4422fe1dc6edfe332a136b4da006a96b54e496",
       "reason": "NeoForge 1.21.1 CustomPacketPayload + StreamCodec networking (Protocol 7)."
     },
     "src/main/java/dev/otectus/mcaconversations/network/SocialJournalSyncS2CPacket.java": {
       "forge": "a3a861ae9830603f53e543f6b93db65d8bcbf13e568cee58ee1a3567c74d0b95",
       "neoforge": "cc9297e6e643b6c74f6a7b854b99eb682f629f228f144033dfe223f8d04bd800",
       "reason": "NeoForge 1.21.1 CustomPacketPayload + StreamCodec networking (Protocol 7)."
+    },
+    "src/main/java/dev/otectus/mcaconversations/network/SocialRunecraftSyncS2CPacket.java": {
+      "forge": "d3c31773444c18502878fd3ad519601bc4239266cc196cdc95f4ceb6ecc65414",
+      "neoforge": "bb8c0c16d0e2d4328e32f286a1a6f03766014cdd09450ce192a36125b7ec3dcd",
+      "reason": "NeoForge 1.21.1 CustomPacketPayload/StreamCodec and PayloadRegistrar adaptation for Protocol 7."
     },
     "src/main/java/dev/otectus/mcaconversations/network/TypingStatusC2S.java": {
       "forge": null,
@@ -2020,9 +650,14 @@
       "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
     },
     "src/main/java/dev/otectus/mcaconversations/social/ambition/AmbitionSavedData.java": {
-      "forge": "7052dd02aae13914e585395e440a5b9b32014cbd3db1ff83468df9db6c205fef",
-      "neoforge": "d9e019b99f473b98a527132482efe1bd1329eb4b946e6c217bb0c2969e228a84",
+      "forge": "eaf59beee7e88ca897276299ec67a6cf30e21189b9022cb0e2b1dcd424797709",
+      "neoforge": "65a4fc5da5b2dfdc35d6654ba4120fd9855b9d973f749de3ccc688fb96bdfc3c",
       "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
+    },
+    "src/main/java/dev/otectus/mcaconversations/social/clock/SocialClockSavedData.java": {
+      "forge": "487888db341fadfa98db231d9ebaa514b142fc44d15268573bfda1e7bcf1c22f",
+      "neoforge": "285b1f1eaaa382392fb3f0e15baf32aef2a9fc2d352e9b35a5548c225f1b17be",
+      "reason": "NeoForge 1.21.1 SavedData.Factory and HolderLookup.Provider save signature alongside 1-arg save bridge."
     },
     "src/main/java/dev/otectus/mcaconversations/social/emotion/EmotionSavedData.java": {
       "forge": "feb1c148981067226c0d67c834dffcc35e9eaaceb16e33febbd382a2596cbdbc",
@@ -2030,28 +665,33 @@
       "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
     },
     "src/main/java/dev/otectus/mcaconversations/social/event/SocialEventBus.java": {
-      "forge": "53d73ee4faf81cd45054aeb825e7a7513fe602bed157b54ccb7e5992b4ad2903",
-      "neoforge": "751eef27776b8272b5f99ae5c4e15783f20fbad35d05374d8a3b36cb3f75440b",
+      "forge": "f0b8ad08127641d0c81915aee97dd27336413c37c9d1dbdadb6468b97752b91b",
+      "neoforge": "3bcbc45184e89a5bf478f90fb54127c8a430c62e200ed11520ce75ad6d5cff84",
       "reason": "NeoForge event/config APIs, Minecraft 1.21.1 registry/ResourceLocation.fromNamespaceAndPath APIs, or corresponding behavior."
     },
+    "src/main/java/dev/otectus/mcaconversations/social/institution/SiteInstitutionSavedData.java": {
+      "forge": "8a787e2524548cba7026849045fed7e56138ec36787afa16dd91b1ad353faaea",
+      "neoforge": "f3ae688ae37d64d4b67cf90641eeb33d6e8b2e2a2cba3025bc8a12fb0803c8b5",
+      "reason": "NeoForge 1.21.1 SavedData.Factory and HolderLookup.Provider save signature alongside 1-arg save bridge."
+    },
     "src/main/java/dev/otectus/mcaconversations/social/journal/SocialLifeSavedData.java": {
-      "forge": "f764d2ec3a3269c17a5de96a80e606db2159e0fbcc3848e9ba527cf9ec23f4d9",
-      "neoforge": "a5b5ae1ef13992c0ae8a9d84a8bc1e2468edda9273cea0c81dbc110ec0285447",
+      "forge": "c7b18ea96704e8fc4ac8b960819e03b246e36b3fa7590e6ad8b065380872331a",
+      "neoforge": "20e22d5ca04da63ab3f6f66e98fc84dd303b7a5b66fc2a035c137e993999009a",
       "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
     },
     "src/main/java/dev/otectus/mcaconversations/social/memory/SocialMemorySavedData.java": {
-      "forge": "546966d398750bdf3b93ef0bd316138523dee22b4c0fa814481315634b67772a",
-      "neoforge": "166f0b6abae208ababaf1ec5371dff28ddfdb5e34bafcf25c86c576dab03876a",
+      "forge": "7b977050f1c11d34e055f5425e755e4535f7869cba758031f5fc6af6d84a25de",
+      "neoforge": "ffda905208534e20400d09d289c3ae8e577766f5f0b90cf596899ae5a84ac630",
       "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
     },
     "src/main/java/dev/otectus/mcaconversations/social/network/SocialNetworkSavedData.java": {
-      "forge": "aa099a094c3b48ecaf3824cfd71976c7c09db2183e64b6c456a55649e1cba352",
-      "neoforge": "f5f526c62ddc8a7fbe9ab0adbdfe95f1f5804fb3cd9d632af0abe405de6e9797",
+      "forge": "029c4e0ab4de7b8383990af6595c04b86769875074495fa1fb2595391705b13e",
+      "neoforge": "3f601f5097879efc748c1228601f6481b5779933aeaf902d10e9fb3036e7d74c",
       "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
     },
     "src/main/java/dev/otectus/mcaconversations/social/relationship/RelationshipSavedData.java": {
-      "forge": "8d1f774d591571fafd5a90813a4ee163f9c85bc41358b97629b11cab174397f1",
-      "neoforge": "1342dd102628da3ae92f199cbd8bdd3c0f4ea277c65030afafc456e9d1dc0e3b",
+      "forge": "0a026bcbca3b4e7984d1a8e6f1bd527b4946ae462417578dadb064d37e8bc614",
+      "neoforge": "e0bead5b2f750754855110fd96fdd00f19fbabd9097b818149a163cc45a33510",
       "reason": "1.21.1 SavedData.Factory + save(CompoundTag, HolderLookup.Provider) signatures."
     },
     "src/main/java/dev/otectus/mcaconversations/template/SlotRenderer.java": {
@@ -2090,8 +730,8 @@
       "reason": "Platform resource metadata."
     },
     "src/test/java/dev/otectus/mcaconversations/ConfigSpecTest.java": {
-      "forge": "575e1a1e0d792541564b639a5e059241f9206703997c0659201ef5e7a4feef47",
-      "neoforge": "383e2ea79a7a148eb51719bc8945b6c73a0237ce7db06053e0dae0df56a99f2e",
+      "forge": "55fc2efa0a83960ce195bc974ae96122a42a5cded96fd5d48baef4eb32556ea3",
+      "neoforge": "56b132a36c622041ffbb4e6276443334b7be1859ba876406dffc571a503f368c",
       "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
     },
     "src/test/java/dev/otectus/mcaconversations/FeatureIdTest.java": {
@@ -2105,8 +745,8 @@
       "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
     },
     "src/test/java/dev/otectus/mcaconversations/MixinTargetProbeTest.java": {
-      "forge": "8afacc3e0ac14c89a653c96d3358ae64e3fb2a604708ca0f891a23db756363e9",
-      "neoforge": "c71dc437aecf7361839f7feffca72843fb0e5647b27ac5965dc223fca394ebee",
+      "forge": "119c266c25037d1d01c8f48a9e3d3b267e9dc4bb86d7aeb03e91d8fbf11d7612",
+      "neoforge": "b99c81191412b8aac24f24a65326782114445d5e8479664fc64ff275a82ea9ce",
       "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
     },
     "src/test/java/dev/otectus/mcaconversations/NoCapitalsStaticLinkTest.java": {
@@ -2585,8 +1225,8 @@
       "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
     },
     "src/test/java/dev/otectus/mcaconversations/network/Protocol7PacketCodecTest.java": {
-      "forge": "dd5c20fe667f9443d88c3a4d612595bf9ec07c4afd69f8642ed47750eacf14e7",
-      "neoforge": "94b611c03b4640346418379d5257741705feae26d73cf9c24c1a3cf9bd013207",
+      "forge": "82951ba0084730ed3467311da169df81e8aaa6264562ebfeb80201776ffb51b7",
+      "neoforge": "0f5670602a6a0d6315f20bc6eb94fd35fe2faea565ee600fc019febb4c79f936",
       "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
     },
     "src/test/java/dev/otectus/mcaconversations/network/TypingStatusPayloadTest.java": {
@@ -2642,31 +1282,6 @@
     "src/test/java/dev/otectus/mcaconversations/village/VillageCultureTest.java": {
       "forge": "664801054a9b912c9a6b07a89b4067d6d2c7befdd899e6de5302bf5c2bcd022a",
       "neoforge": "83d751901522cab2e1fd765480eb4b4263a606c32280fe8f93b090919ab6ad9f",
-      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
-    },
-    "src/test/resources/fixtures/fabric-player-no-forgecaps.dat": {
-      "forge": null,
-      "neoforge": "3c49d515f5bc51e531f09253de703b3888296782f6d2628250fb288dae33bb8f",
-      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
-    },
-    "src/test/resources/fixtures/forge-player-both.dat": {
-      "forge": null,
-      "neoforge": "c555a97d650955354ad3cdcfb117de052f659d0102a10285476a9a8aab3106a0",
-      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
-    },
-    "src/test/resources/fixtures/forge-player-chat-only.dat": {
-      "forge": null,
-      "neoforge": "df70156eef4b39cca36e34890ef01e3829e9fdf0ec65b6909f63dedd2fd66a83",
-      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
-    },
-    "src/test/resources/fixtures/forge-player-gift-only.dat": {
-      "forge": null,
-      "neoforge": "2d8b643e44fbb0559c5062f4353dad6b333d63d1ffdad61b842f139b61a19b5d",
-      "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
-    },
-    "src/test/resources/fixtures/forge-player-malformed.dat": {
-      "forge": null,
-      "neoforge": "db71edc9bafabc4deb3e8690672abfd74bb8ea7eb1f1b762f0f4971e1357849d",
       "reason": "NeoForge ModDevGradle TestPaths resolution, CustomPacketPayload STREAM_CODEC, ModConfigSpec, or NeoForge MCA probe expectations."
     }
   }

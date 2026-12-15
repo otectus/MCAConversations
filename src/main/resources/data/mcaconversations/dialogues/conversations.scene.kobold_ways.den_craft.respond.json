@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "ask_gadgets",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "kobold_ways.den_craft.open.bragged"
+            },
+            "conversations_disposition_apply": {
+              "topic": "kobold_ways.den",
+              "deltas": {
+                "respect": 2
+              }
+            },
+            "next": "conversations.scene.kobold_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.kobold_ways.den_craft.bragged"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "commend_craft",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "kobold_ways.den_craft.open.happy"
+            },
+            "conversations_disposition_apply": {
+              "topic": "kobold_ways.den",
+              "deltas": {
+                "respect": 2,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.scene.kobold_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.kobold_ways.den_craft.happy"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.kobold_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

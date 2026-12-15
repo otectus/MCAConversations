@@ -2,6 +2,10 @@ package dev.otectus.mcaconversations.client.dialogue;
 
 import dev.otectus.mcaconversations.McaConversationsConfig.DialogueMenuStyle;
 import dev.otectus.mcaconversations.client.ClientUiResourceGeneration;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionClientSettings;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionProfile;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionSourceResolver;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionTextRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -707,28 +711,49 @@ public final class DialogueChoiceRenderer {
         int first = Math.min(reading.questionScroll(),
                 Math.max(0, card.questionLines().size() - visibleLines));
         int questionY = card.layout().questionY();
-        int budget = revealBudget(motion, partialTick, visibleLines);
         graphics.enableScissor(region.x(), region.y(),
                 region.x() + region.width(), region.y() + region.height());
         try {
-            for (int i = first; i < Math.min(card.questionLines().size(), first + visibleLines); i++) {
-                FormattedCharSequence line = card.questionLines().get(i);
-                if (budget >= 0) {
-                    if (budget == 0) {
-                        break;
-                    }
-                    int length = QuestionReveal.length(line);
-                    if (budget < length) {
-                        line = QuestionReveal.limit(line, budget);
-                        budget = 0;
-                    } else {
-                        budget -= length;
-                    }
+            if (card.questionLayout() != null) {
+                dev.otectus.mcaconversations.McaConversationsConfig.QuestionReveal revealMode =
+                        ClientChoiceController.questionRevealMode();
+                boolean revealCompleteNow = revealComplete
+                        || revealMode == dev.otectus.mcaconversations.McaConversationsConfig.QuestionReveal.OFF
+                        || motion.mode() == dev.otectus.mcaconversations.McaConversationsConfig.MotionMode.OFF;
+                float elapsedTicks = visual.questionElapsedTicks(partialTick);
+                if (!revealCompleteNow && card.questionLayout().typewriter().isComplete(elapsedTicks)) {
+                    revealComplete = true;
+                    revealCompleteNow = true;
                 }
-                graphics.drawString(font, line, card.layout().questionX(), questionY,
-                        ConversationPalette.withAlpha(ConversationPalette.TEXT, alpha),
-                        CARD_TEXT_SHADOW);
-                questionY += card.lineStep();
+                float timeSeconds = visual.time(partialTick) / 20.0F;
+                EmotionTextRenderer.drawLines(
+                        graphics, font, card.questionLayout(),
+                        card.layout().questionX(), questionY, card.lineStep(),
+                        first, visibleLines,
+                        ConversationPalette.TEXT, alpha,
+                        CARD_TEXT_SHADOW, false, 0,
+                        elapsedTicks, timeSeconds, revealCompleteNow, motion.mode());
+            } else {
+                int budget = revealBudget(motion, partialTick, visibleLines);
+                for (int i = first; i < Math.min(card.questionLines().size(), first + visibleLines); i++) {
+                    FormattedCharSequence line = card.questionLines().get(i);
+                    if (budget >= 0) {
+                        if (budget == 0) {
+                            break;
+                        }
+                        int length = QuestionReveal.length(line);
+                        if (budget < length) {
+                            line = QuestionReveal.limit(line, budget);
+                            budget = 0;
+                        } else {
+                            budget -= length;
+                        }
+                    }
+                    graphics.drawString(font, line, card.layout().questionX(), questionY,
+                            ConversationPalette.withAlpha(ConversationPalette.TEXT, alpha),
+                            CARD_TEXT_SHADOW);
+                    questionY += card.lineStep();
+                }
             }
         } finally {
             graphics.disableScissor();
@@ -840,9 +865,10 @@ public final class DialogueChoiceRenderer {
      * moment the player does anything, because input must never wait on an animation.
      */
     private int revealBudget(ConversationMotionSpec motion, float partialTick, int questionLines) {
+        dev.otectus.mcaconversations.McaConversationsConfig.QuestionReveal revealMode =
+                ClientChoiceController.questionRevealMode();
         if (revealComplete
-                || ClientChoiceController.questionRevealMode()
-                        != dev.otectus.mcaconversations.McaConversationsConfig.QuestionReveal.FAST
+                || revealMode == dev.otectus.mcaconversations.McaConversationsConfig.QuestionReveal.OFF
                 || motion.mode() == dev.otectus.mcaconversations.McaConversationsConfig.MotionMode.OFF) {
             return -1;
         }
@@ -850,7 +876,10 @@ public final class DialogueChoiceRenderer {
         for (int i = 0; i < questionLines; i++) {
             total += QuestionReveal.length(card.questionLines().get(i));
         }
-        float progress = visual.questionRevealProgress(partialTick, QuestionReveal.revealTicks(total));
+        float progress = visual.questionRevealProgress(partialTick,
+                QuestionReveal.revealTicks(total,
+                        dev.otectus.mcaconversations.McaConversationsConfig.textSpeedMultiplier(),
+                        revealMode));
         if (progress >= 1.0F) {
             revealComplete = true;
             return -1;
@@ -1127,10 +1156,12 @@ public final class DialogueChoiceRenderer {
             }
             for (DeliveredLine line : lines) {
                 Component status = line.statusLabel();
+                Component renderedText = EmotionSourceResolver.formatStatic(
+                        line.text(), EmotionProfile.SurfaceTone.DARK, EmotionClientSettings.formattingEnabled());
                 Component text = line.kind() == DeliveredLine.Kind.RESPONSE
-                        ? Component.translatable("gui.mcaconversations.history.you", line.text())
+                        ? Component.translatable("gui.mcaconversations.history.you", renderedText)
                         : Component.translatable("gui.mcaconversations.history.said",
-                                line.speaker(), line.text());
+                                line.speaker(), renderedText);
                 entries.add(new DialogueUtilityView.Entry(text, status, false));
             }
             return entries;
@@ -1225,7 +1256,8 @@ public final class DialogueChoiceRenderer {
         Font font = Minecraft.getInstance().font;
         int screenWidth = graphics.guiWidth();
         int screenHeight = graphics.guiHeight();
-        int panelWidth = DialogueChoiceLayout.panelWidth(screenWidth);
+        int panelWidth = DialogueChoiceLayout.panelWidth(screenWidth,
+                dev.otectus.mcaconversations.McaConversationsConfig.dialogueScale());
         int textWidth = panelWidth - DialogueChoiceLayout.INNER_PADDING * 2;
         List<FormattedCharSequence> lines = font.split(
                 ClientChoiceMessages.explanation(lapse.reason()), textWidth);
@@ -1332,7 +1364,8 @@ public final class DialogueChoiceRenderer {
         result = 31 * result + Boolean.hashCode(ClientChoiceController.showHints());
         result = 31 * result + Boolean.hashCode(ClientChoiceController.speakerNameAccent());
         result = 31 * result + Boolean.hashCode(ClientChoiceController.showSpeakerPortrait());
-        return 31 * result + ClientChoiceController.questionRevealMode().hashCode();
+        result = 31 * result + ClientChoiceController.questionRevealMode().hashCode();
+        return 31 * result + EmotionClientSettings.cacheStamp();
     }
 
     private record ModelKey(long revision, long questionRevision, int width, int height,

@@ -1,0 +1,108 @@
+{
+  "answers": [
+    {
+      "name": "ask_far_lands",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "wanderer_ways.open.stories_told"
+            },
+            "conversations_disposition_apply": {
+              "topic": "wanderer_ways.roads",
+              "deltas": {
+                "familiarity": 2,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.topic.wanderer_ways.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.wanderer_ways.open.stories_told"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "praise_resilience",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "wanderer_ways.open.pleased"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.wanderer_ways.appreciated",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "wanderer_ways.roads",
+              "deltas": {
+                "warmth": 2,
+                "respect": 2
+              }
+            },
+            "next": "conversations.topic.wanderer_ways.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.wanderer_ways.open.pleased"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "grumble_prices",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "wanderer_ways.open.defended"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.wanderer_ways.mocked",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "wanderer_ways.roads",
+              "deltas": {
+                "warmth": -2,
+                "tension": 1
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.wanderer_ways.open.defended"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.wanderer_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

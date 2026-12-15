@@ -40,7 +40,33 @@ public record TopicEntry(String id,
                          boolean repeatable,
                          Optional<PlayerRole> playerRole,
                          Optional<FamilyRequirement> family,
-                         boolean realmContact) {
+                         boolean realmContact,
+                         Set<String> mobcompatSpecies,
+                         Set<String> mobcompatSurrenderStates) {
+
+    /** A topic with no MobCompat surrender-state restriction. */
+    public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
+                      Set<AgeGroup> ages, Set<StanceFamily> requiredStanceFamilies, boolean chatRequired,
+                      Optional<Arc> arc, Set<String> milestones, Map<String, Set<String>> exclusiveGroups,
+                      Optional<KingdomGateSpec> kingdomGate, boolean civicContact, boolean townstead,
+                      boolean repeatable, Optional<PlayerRole> playerRole, Optional<FamilyRequirement> family,
+                      boolean realmContact, Set<String> mobcompatSpecies) {
+        this(id, entryQuestion, entryAnswer, depth, returnQuestion, ages, requiredStanceFamilies, chatRequired,
+                arc, milestones, exclusiveGroups, kingdomGate, civicContact, townstead, repeatable, playerRole, family,
+                realmContact, mobcompatSpecies, Set.of());
+    }
+
+    /** A topic with no MobCompat species restriction. */
+    public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
+                      Set<AgeGroup> ages, Set<StanceFamily> requiredStanceFamilies, boolean chatRequired,
+                      Optional<Arc> arc, Set<String> milestones, Map<String, Set<String>> exclusiveGroups,
+                      Optional<KingdomGateSpec> kingdomGate, boolean civicContact, boolean townstead,
+                      boolean repeatable, Optional<PlayerRole> playerRole, Optional<FamilyRequirement> family,
+                      boolean realmContact) {
+        this(id, entryQuestion, entryAnswer, depth, returnQuestion, ages, requiredStanceFamilies, chatRequired,
+                arc, milestones, exclusiveGroups, kingdomGate, civicContact, townstead, repeatable, playerRole, family,
+                realmContact, Set.of());
+    }
 
     /** A topic with no MCA: Kingdoms realm requirement, as every topic before 1.8.4 was. */
     public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
@@ -234,10 +260,53 @@ public record TopicEntry(String id,
             realmContact = flag.getAsBoolean();
         }
 
+        // Offered only for specific MCA: Mob Compatibility species.
+        Set<String> mobcompatSpecies = new LinkedHashSet<>();
+        if (json.has("mobcompat_species")) {
+            for (JsonElement element : requireArray(json, "mobcompat_species", id)) {
+                if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isString()) {
+                    throw new IllegalArgumentException("topic '" + id + "' mobcompat_species entries must be strings");
+                }
+                String sp = element.getAsString().trim().toLowerCase(java.util.Locale.ROOT);
+                if (dev.otectus.mcaconversations.compat.mobcompat.MobCompatSpecies.byId(sp).isEmpty()) {
+                    throw new IllegalArgumentException(
+                            "topic '" + id + "' lists unknown mobcompat_species '" + sp + "'");
+                }
+                mobcompatSpecies.add(sp);
+            }
+        }
+
+        // Offered only when MobCompat 0.4.0 surrender/redemption state matches (e.g. calmly_surrendered, redeemed).
+        Set<String> mobcompatSurrenderStates = new LinkedHashSet<>();
+        if (json.has("mobcompat_surrender_state")) {
+            for (JsonElement element : requireArray(json, "mobcompat_surrender_state", id)) {
+                if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isString()) {
+                    throw new IllegalArgumentException(
+                            "topic '" + id + "' mobcompat_surrender_state entries must be strings");
+                }
+                String token = element.getAsString().trim().toLowerCase(java.util.Locale.ROOT);
+                if (!ALLOWED_SURRENDER_STATES.contains(token)) {
+                    throw new IllegalArgumentException(
+                            "topic '" + id + "' lists unknown mobcompat_surrender_state '" + token + "'");
+                }
+                mobcompatSurrenderStates.add(token);
+            }
+        }
+
         return new TopicEntry(id, entryQuestion, entryAnswer, depth, returnQuestion,
                 Set.copyOf(ages), Set.copyOf(families), chatRequired, arc,
                 Set.copyOf(milestones), Map.copyOf(exclusiveGroups), kingdomGate, civicContact, townstead,
-                repeatable, playerRole, family, realmContact);
+                repeatable, playerRole, family, realmContact,
+                Set.copyOf(mobcompatSpecies), Set.copyOf(mobcompatSurrenderStates));
+    }
+
+    private static final Set<String> ALLOWED_SURRENDER_STATES = Set.of(
+            "calmly_surrendered", "surrendered", "retaliating", "redeemed",
+            "ever_surrendered", "betrayed", "triggered_by_player", "none");
+
+    /** True when the topic is restricted to MCA: Mob Compatibility species or surrender state. */
+    public boolean mobcompatGated() {
+        return !mobcompatSpecies.isEmpty() || !mobcompatSurrenderStates.isEmpty();
     }
 
     /** True when the topic says what the player must be to the speaker, or what the speaker must have. */

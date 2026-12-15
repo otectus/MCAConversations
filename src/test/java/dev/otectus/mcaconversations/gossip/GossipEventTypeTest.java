@@ -51,6 +51,13 @@ class GossipEventTypeTest {
     }
 
     @Test
+    void theMobCompatSurrenderTypesMatchLangKeys() {
+        assertEquals("outlaw_surrendered", GossipEventType.OUTLAW_SURRENDERED.jsonName());
+        assertEquals("outlaw_redeemed", GossipEventType.OUTLAW_REDEEMED.jsonName());
+        assertEquals("surrender_betrayed", GossipEventType.SURRENDER_BETRAYED.jsonName());
+    }
+
+    @Test
     void byJsonNameIsCaseInsensitiveAndRejectsUnknown() {
         assertEquals(Optional.of(GossipEventType.ARRIVAL), GossipEventType.byJsonName("ARRIVAL"));
         assertFalse(GossipEventType.byJsonName("nonsense").isPresent());

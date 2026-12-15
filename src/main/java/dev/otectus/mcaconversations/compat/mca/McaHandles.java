@@ -85,6 +85,7 @@ public final class McaHandles {
     private static final Class<?> QUESTION_RESPONSE = R.cls(McaBinding.QUESTION_RESPONSE_CLASS);
     private static final Class<?> DIALOGUE_RESPONSE = R.cls(McaBinding.DIALOGUE_RESPONSE_CLASS);
     private static final Class<?> ANALYSIS_RESULTS = R.cls(McaBinding.ANALYSIS_RESULTS_CLASS);
+    private static final Class<?> VILLAGER_MESSAGE = R.cls(McaBinding.VILLAGER_MESSAGE_CLASS);
     private static final Class<?> ACTIONS_FACTORY = R.cls(McaBinding.ACTIONS_FACTORY_CLASS);
     private static final Class<?> ACTIONS_ACTION = R.cls(McaBinding.ACTIONS_ACTION_CLASS);
     private static final Class<?> GIFT_FACTORY = R.cls(McaBinding.GIFT_FACTORY_CLASS);
@@ -133,10 +134,19 @@ public final class McaHandles {
     private static final MethodHandle H_SAVE_FAMILY_ENTRY = R.handle(McaBinding.PLAYER_SAVE_FAMILY_ENTRY);
     private static final MethodHandle H_INTERACTING_PLAYER = R.handle(McaBinding.GET_INTERACTING_PLAYER);
     private static final MethodHandle H_STOP_INTERACTING = R.handle(McaBinding.STOP_INTERACTING);
+    private static final MethodHandle H_SET_INTERACTING_PLAYER = R.handle(McaBinding.SET_INTERACTING_PLAYER);
+    private static final MethodHandle H_COMMAND_HANDLE = R.handle(McaBinding.COMMAND_HANDLER_HANDLE);
     private static final MethodHandle H_DIALOGUES = R.handle(McaBinding.DIALOGUES_GET_INSTANCE);
     private static final MethodHandle H_SELECT_ANSWER = R.handle(McaBinding.DIALOGUES_SELECT_ANSWER);
     private static final MethodHandle H_GET_QUESTION = R.handle(McaBinding.DIALOGUES_GET_QUESTION);
+    private static final MethodHandle H_QUESTION_GET_NAME = R.handle(McaBinding.QUESTION_GET_NAME);
+    private static final MethodHandle H_QUESTION_IS_AUTO = R.handle(McaBinding.QUESTION_IS_AUTO);
+    private static final MethodHandle H_QUESTION_GET_RANDOM_ANSWER = R.handle(McaBinding.QUESTION_GET_RANDOM_ANSWER);
     private static final MethodHandle H_GET_ANSWER = R.handle(McaBinding.QUESTION_GET_ANSWER);
+    private static final MethodHandle H_ANSWER_GET_NAME = R.handle(McaBinding.ANSWER_GET_NAME);
+    private static final MethodHandle H_QUESTION_GET_ANSWERS = R.handle(McaBinding.QUESTION_GET_ANSWERS);
+    private static final MethodHandle H_ANSWER_GET_RESULTS = R.handle(McaBinding.ANSWER_GET_RESULTS);
+    private static final MethodHandle H_RESULT_FROM_JSON = R.handle(McaBinding.RESULT_FROM_JSON);
     private static final MethodHandle H_VALID_FOR_CONSTRAINT = R.handle(McaBinding.ANSWER_VALID_FOR_CONSTRAINT);
     private static final MethodHandle H_ALL_MATCHING = R.handle(McaBinding.CONSTRAINT_ALL_MATCHING);
     private static final MethodHandle H_SEND_TO_PLAYER = R.handle(McaBinding.NETWORK_SEND_TO_PLAYER);
@@ -146,6 +156,8 @@ public final class McaHandles {
     private static final MethodHandle H_QUESTION_SILENT = R.handle(McaBinding.QUESTION_RESPONSE_SILENT);
     private static final MethodHandle H_RESPONSE_QUESTION = R.handle(McaBinding.DIALOGUE_RESPONSE_QUESTION);
     private static final MethodHandle H_RESPONSE_ANSWERS = R.handle(McaBinding.DIALOGUE_RESPONSE_ANSWERS);
+    private static final MethodHandle H_VILLAGER_MESSAGE_UUID = R.handle(McaBinding.VILLAGER_MESSAGE_UUID);
+    private static final MethodHandle H_VILLAGER_MESSAGE_TEXT = R.handle(McaBinding.VILLAGER_MESSAGE_TEXT);
     private static final MethodHandle H_CONFIG_INSTANCE = R.handle(McaBinding.CONFIG_GET_INSTANCE);
     private static final MethodHandle H_ONLINE_TTS = R.handle(McaBinding.CONFIG_ONLINE_TTS);
     private static final MethodHandle H_ACTIONS_REGISTER = R.handle(McaBinding.ACTIONS_REGISTER);
@@ -230,6 +242,12 @@ public final class McaHandles {
     /** True for MCA's analysis packet, which has no chat equivalent and is dropped. */
     public static boolean isAnalysisResults(Object message) {
         Class<?> type = ANALYSIS_RESULTS;
+        return type != null && type.isInstance(message);
+    }
+
+    /** True for MCA's villager chat S2C packet. */
+    public static boolean isVillagerMessage(Object message) {
+        Class<?> type = VILLAGER_MESSAGE;
         return type != null && type.isInstance(message);
     }
 
@@ -372,11 +390,12 @@ public final class McaHandles {
      * Ends MCA's own interaction with this villager, but only while it still belongs to
      * {@code playerId} (teardown stage 6, spec §4.5).
      *
-     * <p>The condition is the whole point. {@code stopInteracting} clears whoever the interacting
-     * player currently is and closes <em>their</em> screen; calling it unconditionally from one
-     * player's teardown is how a second player, who has since been handed the villager, loses the
-     * window they are reading. So the current holder is read first, and a villager who has moved on
-     * to somebody else — or to no one — is left alone.
+     * <p>Clears {@code EntityCommandHandler.interactingPlayer} directly instead of invoking MCA's
+     * {@code stopInteracting()}, because {@code stopInteracting()} calls
+     * {@code ServerPlayer#closeContainer()}, sending {@code ClientboundContainerClosePacket(0)} and
+     * force-closing whatever non-MCA screen (such as a companion quest screen) the player currently
+     * has open. Stage 7 ({@code ConversationClosedS2C} -> {@code ClientChoiceMessages#closeHostScreen})
+     * still closes MCA's own {@code InteractScreen} cleanly when it is actually on top.
      *
      * @return true when MCA's interaction was actually ended
      */
@@ -393,7 +412,11 @@ public final class McaHandles {
             return false;
         }
         try {
-            H_STOP_INTERACTING.invoke(handler);
+            if (R.has(McaBinding.SET_INTERACTING_PLAYER)) {
+                H_SET_INTERACTING_PLAYER.invoke(handler, (Object) null);
+            } else {
+                H_STOP_INTERACTING.invoke(handler);
+            }
             return true;
         } catch (Throwable t) {
             // A native close that fails costs one stale MCA screen, never the teardown that called it.
@@ -544,6 +567,33 @@ public final class McaHandles {
         return List.of();
     }
 
+    /** The villager UUID carried by MCA's {@code VillagerMessage} packet, or null. */
+    public static UUID villagerMessageUuid(Object message) {
+        return isVillagerMessage(message) && ref(H_VILLAGER_MESSAGE_UUID, message) instanceof UUID id ? id : null;
+    }
+
+    /**
+     * Extracts the spoken content component directly from {@code VillagerMessage}'s {@code message}
+     * field without invoking client-mixed getters on an integrated server.
+     */
+    public static MutableComponent villagerMessageContent(Object message) {
+        if (!isVillagerMessage(message)) {
+            return null;
+        }
+        Object raw = ref(H_VILLAGER_MESSAGE_TEXT, message);
+        if (raw instanceof Component component) {
+            return component.copy();
+        }
+        if (raw instanceof String json && !json.isBlank()) {
+            try {
+                return Component.Serializer.fromJson(json);
+            } catch (Throwable t) {
+                return null;
+            }
+        }
+        return null;
+    }
+
     // ==============================================================================================
     // The dialogue engine
     // ==============================================================================================
@@ -583,6 +633,70 @@ public final class McaHandles {
         }
     }
 
+    /** True when all reflective handles required for root dialogue initialization resolved. */
+    public static boolean supportsDialogueInit() {
+        return R.has(McaBinding.DIALOGUES_GET_INSTANCE)
+                && R.has(McaBinding.DIALOGUES_GET_QUESTION)
+                && R.has(McaBinding.QUESTION_GET_NAME)
+                && R.has(McaBinding.QUESTION_IS_AUTO)
+                && R.has(McaBinding.QUESTION_GET_RANDOM_ANSWER)
+                && R.has(McaBinding.ANSWER_GET_NAME)
+                && R.has(McaBinding.DIALOGUES_SELECT_ANSWER)
+                && R.has(McaBinding.DIALOGUE_RESPONSE_NEW)
+                && R.has(McaBinding.NETWORK_SEND_TO_PLAYER);
+    }
+
+    /** Replicates MCA's {@code InteractionDialogueInitMessage} server flow. */
+    public static boolean initRootDialogue(Object villager, ServerPlayer player) {
+        if (!isVillager(villager) || player == null || !supportsDialogueInit()) {
+            return false;
+        }
+        Object dialogues = dialogues();
+        Object root = ref(H_GET_QUESTION, dialogues, "root");
+        if (root == null) {
+            return false;
+        }
+        try {
+            boolean auto = (boolean) H_QUESTION_IS_AUTO.invoke(root);
+            if (auto) {
+                Object answer = H_QUESTION_GET_RANDOM_ANSWER.invoke(root);
+                String qName = ref(H_QUESTION_GET_NAME, root) instanceof String s ? s : "root";
+                String aName = ref(H_ANSWER_GET_NAME, answer) instanceof String s ? s : null;
+                if (aName == null) {
+                    return false;
+                }
+                H_SELECT_ANSWER.invoke(dialogues, villager, player, qName, aName);
+                return true;
+            }
+            Object packet = H_NEW_DIALOGUE_RESPONSE.invoke(root, player, villager);
+            H_SEND_TO_PLAYER.invoke(packet, player);
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** True when MCA's {@code EntityCommandHandler#handle(ServerPlayer, String)} resolved. */
+    public static boolean supportsVillagerCommand() {
+        return R.has(McaBinding.GET_INTERACTIONS) && R.has(McaBinding.COMMAND_HANDLER_HANDLE);
+    }
+
+    /** Dispatches an interaction command directly without trailing {@code stopInteracting()}. */
+    public static boolean handleVillagerCommand(Object villager, ServerPlayer player, String command) {
+        if (!isVillagerLike(villager) || player == null || command == null || !supportsVillagerCommand()) {
+            return false;
+        }
+        Object handler = ref(H_INTERACTIONS, villager);
+        if (handler == null) {
+            return false;
+        }
+        try {
+            return (boolean) H_COMMAND_HANDLE.invoke(handler, player, command);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     /**
      * Re-runs the constraint check the GUI does at render time, because MCA's {@code selectAnswer}
      * trusts the click and does not re-validate. <b>Fails closed</b>: any unreadable step is
@@ -610,6 +724,53 @@ public final class McaHandles {
     private static Object dialogues() {
         try {
             return H_DIALOGUES.invoke();
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** True when MCA's {@code Question#getAnswers}, {@code Answer#getResults}, and {@code Result.fromJson} bound. */
+    public static boolean supportsRootResultInjection() {
+        return R.has(McaBinding.QUESTION_GET_ANSWERS)
+                && R.has(McaBinding.ANSWER_GET_RESULTS)
+                && R.has(McaBinding.RESULT_FROM_JSON);
+    }
+
+    /** Answers list of an opaque MCA {@code Question}, or empty on miss. */
+    @SuppressWarnings("unchecked")
+    public static List<Object> questionAnswers(Object question) {
+        if (question == null || !R.has(McaBinding.QUESTION_GET_ANSWERS)) {
+            return List.of();
+        }
+        try {
+            Object list = H_QUESTION_GET_ANSWERS.invoke(question);
+            return list instanceof List<?> raw ? (List<Object>) raw : List.of();
+        } catch (Throwable t) {
+            return List.of();
+        }
+    }
+
+    /** Mutable results list of an opaque MCA {@code Answer}, or null if unavailable. */
+    @SuppressWarnings("unchecked")
+    public static List<Object> answerResults(Object answer) {
+        if (answer == null || !R.has(McaBinding.ANSWER_GET_RESULTS)) {
+            return null;
+        }
+        try {
+            Object list = H_ANSWER_GET_RESULTS.invoke(answer);
+            return list instanceof List<?> raw ? (List<Object>) raw : null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** Parses an opaque MCA {@code Result} from JSON using {@code Result.fromJson}, or null on failure. */
+    public static Object resultFromJson(JsonObject json) {
+        if (json == null || !R.has(McaBinding.RESULT_FROM_JSON)) {
+            return null;
+        }
+        try {
+            return H_RESULT_FROM_JSON.invoke(json);
         } catch (Throwable t) {
             return null;
         }

@@ -4,8 +4,16 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.McaConversationsConfig;
-import dev.otectus.mcaconversations.attention.AttentionCategory;
 import dev.otectus.mcaconversations.McaConversationsConfig.MotionMode;
+import dev.otectus.mcaconversations.attention.AttentionCategory;
+import dev.otectus.mcaconversations.client.ClientUiResourceGeneration;
+import dev.otectus.mcaconversations.client.dialogue.ClientChoiceController;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionClientSettings;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionLineLayout;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionMarkupParser;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionProfile;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionSourceResolver;
+import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionTextRenderer;
 import dev.otectus.mcaconversations.network.AttentionEntry;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -109,8 +117,9 @@ public final class AttentionRenderer {
         }
     }
 
-    /** A spoken line wrapped for one language: its rows in visual order, and their widths. */
-    private record Layout(SpokenLines.Line line, Language language, List<FormattedCharSequence> rows, int[] widths,
+    /** A spoken line wrapped for one language and emotion setting: its pre-laid-out rows and widths. */
+    private record Layout(SpokenLines.Line line, Language language, int emotionStamp, int resGen,
+                          EmotionLineLayout emotionLayout, List<FormattedCharSequence> rows, int[] widths,
                           int width) {
     }
 
@@ -241,7 +250,7 @@ public final class AttentionRenderer {
                         balloon(buffers.getBuffer(RenderType.textBackground()), matrix, layout, font.lineHeight, a,
                                 contrast);
                     } else {
-                        text(font, buffers, matrix, layout, a, contrast);
+                        text(font, buffers, matrix, layout, a, contrast, now, partialTick);
                     }
                 } else if (pass == 0) {
                     VertexConsumer consumer = buffers.getBuffer(RenderType.text(frame));
@@ -279,27 +288,39 @@ public final class AttentionRenderer {
      */
     private static Layout layout(Font font, SpokenLines.Line line) {
         Language language = Language.getInstance();
+        int emotionStamp = EmotionClientSettings.cacheStamp();
+        int resGen = ClientUiResourceGeneration.current();
         Layout cached = LAYOUTS.get(line.speaker());
-        if (cached != null && cached.line() == line && cached.language() == language) {
+        if (cached != null && cached.line() == line && cached.language() == language
+                && cached.emotionStamp() == emotionStamp && cached.resGen() == resGen) {
             return cached;
         }
-        List<FormattedText> split = font.getSplitter().splitLines(line.text(), TEXT_WIDTH, Style.EMPTY);
-        List<FormattedText> kept = new ArrayList<>(split.subList(0, Math.min(MAX_ROWS, split.size())));
-        if (split.size() > MAX_ROWS) {
-            FormattedText last = kept.get(MAX_ROWS - 1);
-            kept.set(MAX_ROWS - 1, FormattedText.composite(
-                    font.substrByWidth(last, TEXT_WIDTH - font.width(ELLIPSIS)), ELLIPSIS));
-        }
-        List<FormattedCharSequence> rows = new ArrayList<>(kept.size());
-        int[] widths = new int[kept.size()];
+        EmotionMarkupParser.ParsedDialogue parsed = EmotionSourceResolver.resolve(line.text(), null, false);
+        EmotionLineLayout emotionLayout = EmotionLineLayout.build(
+                        parsed,
+                        font,
+                        TEXT_WIDTH,
+                        EmotionProfile.SurfaceTone.LIGHT,
+                        EmotionClientSettings.formattingEnabled(),
+                        McaConversationsConfig.QuestionReveal.OFF,
+                        1.0D,
+                        false,
+                        line.receivedTick())
+                .truncateWithEllipsis(MAX_ROWS, TEXT_WIDTH, font, ELLIPSIS.getString());
+        List<EmotionLineLayout.Line> eLines = emotionLayout.lines();
+        List<FormattedCharSequence> rows = new ArrayList<>(eLines.size());
+        int[] widths = new int[eLines.size()];
         int width = 0;
-        for (int i = 0; i < kept.size(); i++) {
-            FormattedCharSequence row = language.getVisualOrder(kept.get(i));
+        for (int i = 0; i < eLines.size(); i++) {
+            EmotionLineLayout.Line eLine = eLines.get(i);
+            FormattedCharSequence row = eLine.staticSequence();
             rows.add(row);
-            widths[i] = font.width(row);
+            widths[i] = Math.max(eLine.width(), font.width(row));
             width = Math.max(width, widths[i]);
         }
-        Layout built = width <= 0 ? null : new Layout(line, language, List.copyOf(rows), widths, width);
+        Layout built = width <= 0
+                ? null
+                : new Layout(line, language, emotionStamp, resGen, emotionLayout, List.copyOf(rows), widths, width);
         if (LAYOUTS.size() >= SpokenLines.MAX_SPEAKERS * 2) {
             Set<UUID> live = new HashSet<>();
             SpokenLines.all().forEach(shown -> live.add(shown.speaker()));
@@ -334,13 +355,19 @@ public final class AttentionRenderer {
     }
 
     private static void text(Font font, MultiBufferSource buffers, Matrix4f matrix, Layout layout, int alpha,
-                             boolean contrast) {
-        int color = (alpha << 24) | (contrast ? 0x000000 : INK);
+                             boolean contrast, long now, float partialTick) {
+        int baseRgb = contrast ? 0x000000 : INK;
         float textH = layout.rows().size() * font.lineHeight - 1;
         float top = -TAIL - textH - PAD_Y;
-        for (int i = 0; i < layout.rows().size(); i++) {
-            font.drawInBatch(layout.rows().get(i), -layout.widths()[i] / 2.0F, top + i * font.lineHeight, color, false,
-                    matrix, buffers, Font.DisplayMode.POLYGON_OFFSET, 0, LightTexture.FULL_BRIGHT);
+        MotionMode motion = ClientChoiceController.motionMode();
+        float lineElapsedSeconds = Math.max(0.0F, (now - layout.line().receivedTick() + partialTick) / 20.0F);
+        float timeSeconds = (now + partialTick) / 20.0F;
+        List<EmotionLineLayout.Line> eLines = layout.emotionLayout().lines();
+        for (int i = 0; i < eLines.size(); i++) {
+            EmotionTextRenderer.drawLineInWorld(
+                    font, buffers, matrix, eLines.get(i),
+                    -layout.widths()[i] / 2.0F, top + i * font.lineHeight,
+                    baseRgb, alpha, lineElapsedSeconds, timeSeconds, motion);
         }
     }
 

@@ -13,6 +13,11 @@ import dev.otectus.mcaconversations.compat.ecosystem.KingdomsSocialBridge;
 import dev.otectus.mcaconversations.compat.ecosystem.QuestsNarrativeBridge;
 import dev.otectus.mcaconversations.compat.ecosystem.ReputationSocialBridge;
 import dev.otectus.mcaconversations.compat.ecosystem.RunicEcosystemBridge;
+import dev.otectus.mcaconversations.social.economy.MarketExplanationService;
+import dev.otectus.mcaconversations.social.progression.SkillVerbRegistry;
+import dev.otectus.mcaconversations.social.relationship.RelationshipRecord;
+import dev.otectus.mcaconversations.social.relationship.RelationshipSavedData;
+import dev.otectus.mcaconversations.social.standing.SixAudienceStandingResolver;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 
@@ -88,12 +93,41 @@ public final class EcosystemContextSource implements ConversationContextSource {
         RunicEcosystemBridge.playerDeityTag(request.player()).ifPresent(deity -> builder.put(
                 ContextKey.custom(ResourceLocation.tryBuild("mcaconversations", "eco_runic_deity"), String.class),
                 deity));
-        var craftProv = ImmersiveCraftingBridge.inspectProvenance(request.player().getMainHandItem());
-        if (craftProv.isPresent()) {
-            craftRecognition = craftProv.get().makerName()
-                    .map(m -> craftProv.get().qualityTier() + " by " + m)
-                    .orElse(craftProv.get().qualityTier());
+        var richProv = ImmersiveCraftingBridge.inspectRichProvenance(level, request.player().getMainHandItem());
+        if (richProv.isPresent()) {
+            var rp = richProv.get();
+            craftRecognition = rp.makerName()
+                    .map(m -> rp.qualityTier() + " by " + m)
+                    .orElse(rp.qualityTier());
+            builder.put(ContextKey.custom(
+                    ResourceLocation.tryBuild("mcaconversations", "eco_provenance_authentic"), Boolean.class),
+                    rp.isAuthenticMasterwork());
+        } else {
+            var craftProv = ImmersiveCraftingBridge.inspectProvenance(request.player().getMainHandItem());
+            if (craftProv.isPresent()) {
+                craftRecognition = craftProv.get().makerName()
+                        .map(m -> craftProv.get().qualityTier() + " by " + m)
+                        .orElse(craftProv.get().qualityTier());
+            }
         }
+        RelationshipRecord rel = RelationshipSavedData.get(level.getServer())
+                .peek(request.villager().getUUID(), request.player().getUUID())
+                .orElse(null);
+        var standingMap = SixAudienceStandingResolver.resolveAll(level, request.player(), Optional.empty(), rel);
+        builder.put(ContextKey.custom(
+                ResourceLocation.tryBuild("mcaconversations", "eco_standing_summary"), String.class),
+                standingMap.values().stream()
+                        .map(v -> v.audience().key() + ":" + v.standingBandKey())
+                        .collect(java.util.stream.Collectors.joining(",")));
+        var unlockedVerbs = SkillVerbRegistry.collectUnlockedVerbs(request.player());
+        if (!unlockedVerbs.isEmpty()) {
+            builder.put(ContextKey.custom(
+                    ResourceLocation.tryBuild("mcaconversations", "eco_skill_verbs"), String.class),
+                    String.join(",", unlockedVerbs));
+        }
+        MarketExplanationService.explainCommodity(level, "wheat", Optional.empty()).ifPresent(exp -> builder.put(
+                ContextKey.custom(ResourceLocation.tryBuild("mcaconversations", "eco_market_cause"), String.class),
+                exp.causeTranslationKey()));
 
         SocialExtensionRegistry reg = SocialExtensionRegistry.instance();
         for (GuildSocialProvider guildProvider : reg.guildProviders()) {

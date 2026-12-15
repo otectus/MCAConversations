@@ -48,6 +48,27 @@ public final class TopicGate {
         if (entry.civicContact() && CivicBridge.speakerContext(player, villager).isEmpty()) return false;
         if (entry.realmContact() && !dev.otectus.mcaconversations.compat.RealmDialogue.test(
                 new dev.otectus.mcaconversations.compat.RealmDialogue.Query(null, true, null, null), player, villager)) return false;
+        if (entry.mobcompatGated()) {
+            if (!dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver
+                    .shouldShowMobCompatCategory(villager)) {
+                return false;
+            }
+            if (!entry.mobcompatSpecies().isEmpty()
+                    && !dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver
+                            .matchesSpeciesIds(villager, entry.mobcompatSpecies())) {
+                return false;
+            }
+            if (!entry.mobcompatSurrenderStates().isEmpty()) {
+                if (!dev.otectus.mcaconversations.McaConversationsConfig.mobCompatSurrenderDialogueEnabled()) {
+                    return false;
+                }
+                java.util.UUID playerId = player == null ? null : player.getUUID();
+                if (!dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver
+                        .matchesSurrenderState(villager, entry.mobcompatSurrenderStates(), playerId)) {
+                    return false;
+                }
+            }
+        }
         // The perspective the topic is written from (1.8.0): a belt beside MCA's kids/parent constraint,
         // read from the same family tree, so no entry path can offer a child's lines to a parent.
         return allowsFamily(entry, () -> Relationships.rolesOf(villager, player),
@@ -114,7 +135,6 @@ public final class TopicGate {
                 () -> false, townsteadEvaluator, exhaustedEvaluator, roles, familyEvaluator);
     }
 
-    /** Full pure seam including realm-contact gate evaluation. */
     static boolean allows(ConversationCatalog catalog, String question, String answer, AgeGroup age,
                           Predicate<KingdomGateSpec> kingdomEvaluator,
                           java.util.function.BooleanSupplier civicContactEvaluator,
@@ -123,10 +143,44 @@ public final class TopicGate {
                           Predicate<TopicEntry> exhaustedEvaluator,
                           java.util.function.Supplier<RelationshipRoles> roles,
                           Predicate<FamilyRequirement> familyEvaluator) {
+        return allows(catalog, question, answer, age, kingdomEvaluator, civicContactEvaluator,
+                realmContactEvaluator, townsteadEvaluator, exhaustedEvaluator, roles, familyEvaluator,
+                required -> false);
+    }
+
+    /** Full pure seam including realm-contact, MobCompat species, and surrender-state gate evaluation. */
+    static boolean allows(ConversationCatalog catalog, String question, String answer, AgeGroup age,
+                          Predicate<KingdomGateSpec> kingdomEvaluator,
+                          java.util.function.BooleanSupplier civicContactEvaluator,
+                          java.util.function.BooleanSupplier realmContactEvaluator,
+                          java.util.function.BooleanSupplier townsteadEvaluator,
+                          Predicate<TopicEntry> exhaustedEvaluator,
+                          java.util.function.Supplier<RelationshipRoles> roles,
+                          Predicate<FamilyRequirement> familyEvaluator,
+                          Predicate<java.util.Set<String>> mobcompatSpeciesEvaluator) {
+        return allows(catalog, question, answer, age, kingdomEvaluator, civicContactEvaluator,
+                realmContactEvaluator, townsteadEvaluator, exhaustedEvaluator, roles, familyEvaluator,
+                mobcompatSpeciesEvaluator, required -> false);
+    }
+
+    static boolean allows(ConversationCatalog catalog, String question, String answer, AgeGroup age,
+                          Predicate<KingdomGateSpec> kingdomEvaluator,
+                          java.util.function.BooleanSupplier civicContactEvaluator,
+                          java.util.function.BooleanSupplier realmContactEvaluator,
+                          java.util.function.BooleanSupplier townsteadEvaluator,
+                          Predicate<TopicEntry> exhaustedEvaluator,
+                          java.util.function.Supplier<RelationshipRoles> roles,
+                          Predicate<FamilyRequirement> familyEvaluator,
+                          Predicate<java.util.Set<String>> mobcompatSpeciesEvaluator,
+                          Predicate<java.util.Set<String>> mobcompatSurrenderEvaluator) {
         if (catalog == null || question == null || answer == null) return true;
         return catalog.byStarter(question, answer)
                 .map(entry -> entry.allowsAge(age)
                         && (!entry.townstead() || townsteadEvaluator.getAsBoolean())
+                        && (entry.mobcompatSpecies().isEmpty()
+                                || mobcompatSpeciesEvaluator.test(entry.mobcompatSpecies()))
+                        && (entry.mobcompatSurrenderStates().isEmpty()
+                                || mobcompatSurrenderEvaluator.test(entry.mobcompatSurrenderStates()))
                         && entry.kingdomGate().map(kingdomEvaluator::test).orElse(true)
                         && (!entry.civicContact() || civicContactEvaluator.getAsBoolean())
                         && (!entry.realmContact() || realmContactEvaluator.getAsBoolean())

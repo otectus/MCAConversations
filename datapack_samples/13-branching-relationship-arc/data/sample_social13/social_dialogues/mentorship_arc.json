@@ -6,6 +6,8 @@
       "weight": 15,
       "cooldown_days": 3,
       "entry_node": "opening",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": true,
       "conditions": {
         "min_respect": 0.3,
         "min_familiarity": 0.25,

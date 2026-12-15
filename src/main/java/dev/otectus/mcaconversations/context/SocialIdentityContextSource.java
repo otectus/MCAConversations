@@ -57,7 +57,11 @@ public final class SocialIdentityContextSource implements ConversationContextSou
         }
         VillagerIdentityRecord record = profile.get();
         builder.put(ContextKeys.SOCIAL_IDENTITY_HOBBIES, record.hobbies());
-        builder.put(ContextKeys.SOCIAL_IDENTITY_CULTURAL_BACKGROUND, record.culturalBackground());
+        Optional<String> culturalBackground = dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver
+                .profileOf(request.villager())
+                .map(dev.otectus.mcaconversations.compat.mobcompat.MobCompatProfile::cultureId)
+                .or(record::culturalBackground);
+        builder.put(ContextKeys.SOCIAL_IDENTITY_CULTURAL_BACKGROUND, culturalBackground);
         builder.put(ContextKeys.SOCIAL_IDENTITY_RELIGIOUS_INTEREST, record.religiousInterest());
         builder.put(ContextKeys.SOCIAL_IDENTITY_FAMILIAR_LOCATIONS, record.familiarLocations());
 

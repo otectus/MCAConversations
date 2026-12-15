@@ -1,5 +1,6 @@
 package dev.otectus.mcaconversations.client.speech;
 
+import net.minecraft.network.chat.Component;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -94,5 +95,15 @@ class SpeechAssociationTest {
         assertTrue(SpeechAssociation.owned("dialogue.conversations.x"));
         assertTrue(SpeechAssociation.owned("dialogue.chatmode.y"));
         assertTrue(!SpeechAssociation.owned("dialogue.main") && !SpeechAssociation.owned(null));
+    }
+
+    @Test
+    void mannerismWrapperUnwrapsToInnerDialogueKey() {
+        Component inner = Component.translatable("#Efriendly.dialogue.conversations.family");
+        Component wrapped = Component.translatable("mcaconversations.mannerism.dwarf.casual/1", inner);
+        var resolved = SpeechAssociation.translatable(wrapped);
+        assertEquals("#Efriendly.dialogue.conversations.family", resolved.getKey());
+        assertEquals(Optional.of("dialogue.conversations.family"),
+                exact(resolved.getKey(), true, new ArrayList<>()));
     }
 }
