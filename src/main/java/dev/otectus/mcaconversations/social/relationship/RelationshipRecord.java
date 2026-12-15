@@ -21,6 +21,9 @@ import java.util.UUID;
  */
 public final class RelationshipRecord {
 
+    public static final int MAX_RECIPE_NOTES = 16;
+    public static final int MAX_PLAY_HABITS = 8;
+
     private final EnumMap<RelationshipDimension, Float> dimensions = new EnumMap<>(RelationshipDimension.class);
     private final EnumSet<RelationshipRole> roles = EnumSet.noneOf(RelationshipRole.class);
     private CourtshipStage courtshipStage = CourtshipStage.NONE;
@@ -31,6 +34,9 @@ public final class RelationshipRecord {
     private int varietyMask;
     private long lastGainTick;
     private String lastCategoryTag = "";
+    private final FavorLedger favorLedger = new FavorLedger();
+    private final java.util.List<dev.otectus.mcaconversations.social.activity.RecipeNote> recipeNotes = new java.util.ArrayList<>();
+    private final java.util.List<dev.otectus.mcaconversations.social.activity.PlayHabitTag> playHabits = new java.util.ArrayList<>();
 
     public RelationshipRecord() {
         for (RelationshipDimension dim : RelationshipDimension.values()) {
@@ -112,6 +118,49 @@ public final class RelationshipRecord {
 
     public String lastCategoryTag() {
         return lastCategoryTag;
+    }
+
+    public FavorLedger favorLedger() {
+        return favorLedger;
+    }
+
+    public java.util.List<dev.otectus.mcaconversations.social.activity.RecipeNote> recipeNotes() {
+        return java.util.List.copyOf(recipeNotes);
+    }
+
+    public void addRecipeNote(dev.otectus.mcaconversations.social.activity.RecipeNote note) {
+        if (note == null || note.recipeId().isBlank()) {
+            return;
+        }
+        recipeNotes.removeIf(r -> r.recipeId().equalsIgnoreCase(note.recipeId()));
+        if (recipeNotes.size() >= MAX_RECIPE_NOTES) {
+            recipeNotes.remove(0);
+        }
+        recipeNotes.add(note);
+    }
+
+    public java.util.List<dev.otectus.mcaconversations.social.activity.PlayHabitTag> playHabits() {
+        return java.util.List.copyOf(playHabits);
+    }
+
+    public void recordPlayHabit(String gameId, String habitKey, java.util.Optional<String> partnerName, long day) {
+        if (gameId == null || gameId.isBlank() || habitKey == null || habitKey.isBlank()) {
+            return;
+        }
+        String normGame = gameId.trim().toLowerCase(java.util.Locale.ROOT);
+        String normHabit = habitKey.trim().toLowerCase(java.util.Locale.ROOT);
+        for (int i = 0; i < playHabits.size(); i++) {
+            dev.otectus.mcaconversations.social.activity.PlayHabitTag existing = playHabits.get(i);
+            if (existing.gameId().equalsIgnoreCase(normGame) && existing.habitKey().equalsIgnoreCase(normHabit)) {
+                playHabits.set(i, existing.increment(day));
+                return;
+            }
+        }
+        if (playHabits.size() >= MAX_PLAY_HABITS) {
+            playHabits.remove(0);
+        }
+        playHabits.add(new dev.otectus.mcaconversations.social.activity.PlayHabitTag(
+                normGame, normHabit, partnerName, 1, day));
     }
 
     /**
@@ -213,6 +262,21 @@ public final class RelationshipRecord {
         if (!lastCategoryTag.isEmpty()) {
             tag.putString("last_cat", lastCategoryTag);
         }
+        favorLedger.saveInto(tag);
+        if (!recipeNotes.isEmpty()) {
+            ListTag notes = new ListTag();
+            for (var n : recipeNotes) {
+                notes.add(n.save());
+            }
+            tag.put("recipe_notes", notes);
+        }
+        if (!playHabits.isEmpty()) {
+            ListTag habits = new ListTag();
+            for (var h : playHabits) {
+                habits.add(h.save());
+            }
+            tag.put("play_habits", habits);
+        }
         return tag;
     }
 
@@ -245,6 +309,25 @@ public final class RelationshipRecord {
         rec.varietyMask = tag.getInt("variety_mask");
         rec.lastGainTick = tag.getLong("last_gain_tick");
         rec.lastCategoryTag = tag.getString("last_cat");
+        rec.favorLedger.loadFrom(tag);
+        if (tag.contains("recipe_notes", Tag.TAG_LIST)) {
+            ListTag list = tag.getList("recipe_notes", Tag.TAG_COMPOUND);
+            for (int i = 0; i < list.size(); i++) {
+                var note = dev.otectus.mcaconversations.social.activity.RecipeNote.load(list.getCompound(i));
+                if (note != null) {
+                    rec.addRecipeNote(note);
+                }
+            }
+        }
+        if (tag.contains("play_habits", Tag.TAG_LIST)) {
+            ListTag list = tag.getList("play_habits", Tag.TAG_COMPOUND);
+            for (int i = 0; i < list.size(); i++) {
+                var habit = dev.otectus.mcaconversations.social.activity.PlayHabitTag.load(list.getCompound(i));
+                if (habit != null) {
+                    rec.playHabits.add(habit);
+                }
+            }
+        }
         return rec;
     }
 }

@@ -1,0 +1,71 @@
+{
+  "answers": [
+    {
+      "name": "value_useful_hands",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "surrender_parley.defiant_bargain.open.respected"
+            },
+            "conversations_disposition_apply": {
+              "topic": "surrender_parley.bargain",
+              "deltas": {
+                "respect": 3,
+                "trust": 1
+              }
+            },
+            "next": "conversations.scene.surrender_parley.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.surrender_parley.defiant_bargain.respected"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "challenge_pride",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "surrender_parley.defiant_bargain.open.smirked"
+            },
+            "conversations_disposition_apply": {
+              "topic": "surrender_parley.bargain",
+              "deltas": {
+                "respect": 2,
+                "tension": 1
+              }
+            },
+            "next": "conversations.scene.surrender_parley.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.surrender_parley.defiant_bargain.smirked"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.surrender_parley.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

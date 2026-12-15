@@ -1,6 +1,7 @@
 package dev.otectus.mcaconversations.client.dialogue;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
@@ -49,6 +50,8 @@ public final class DialogueCardSkin implements DialogueSkin {
             ResourceLocation.withDefaultNamespace("widget/button");
     private static final ResourceLocation BUTTON_SPRITE_HOVERED =
             ResourceLocation.withDefaultNamespace("widget/button_highlighted");
+    private static final ResourceLocation STONEBORN_PANEL_TEXTURE =
+            ResourceLocation.fromNamespaceAndPath("mcaconversations", "textures/gui/dialogue_panel_nine_slice.png");
 
     /** Width of a vanilla list scrollbar, and the gutter the renderer must keep clear for it. */
     public static final int SCROLLBAR_WIDTH = 6;
@@ -67,7 +70,21 @@ public final class DialogueCardSkin implements DialogueSkin {
     @Override
     public void panel(GuiGraphics graphics, DialogueChoiceLayout.Rect panel,
                              DialogueChoiceLayout.Rect listBody, float alpha) {
-        fill(graphics, panel, ConversationPalette.withAlpha(ConversationPalette.PANEL_BACKING, alpha));
+        boolean customTex = hasCustomPanelTexture();
+        if (customTex) {
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
+            try {
+                graphics.setColor(1.0F, 1.0F, 1.0F, Math.max(0.0F, Math.min(1.0F, alpha)));
+                graphics.blit(STONEBORN_PANEL_TEXTURE, panel.x(), panel.y(), 0, 0,
+                        panel.width(), panel.height(), 64, 64);
+            } finally {
+                graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+                RenderSystem.disableBlend();
+            }
+        } else {
+            fill(graphics, panel, ConversationPalette.withAlpha(ConversationPalette.PANEL_BACKING, alpha));
+        }
         if (listBody != null && listBody.width() > 0 && listBody.height() > 0) {
             fill(graphics, listBody, ConversationPalette.withAlpha(ConversationPalette.LIST_BACKING, alpha));
             // The two shading bands vanilla puts at the ends of a list, standing in for the divider
@@ -79,7 +96,19 @@ public final class DialogueCardSkin implements DialogueSkin {
             graphics.fillGradient(listBody.x(), listBody.y(), right, listBody.y() + 4, shade, clear);
             graphics.fillGradient(listBody.x(), bottom - 4, right, bottom, clear, shade);
         }
-        outline(graphics, panel, ConversationPalette.withAlpha(ConversationPalette.PANEL_EDGE, alpha), 1);
+        if (!customTex) {
+            outline(graphics, panel, ConversationPalette.withAlpha(ConversationPalette.PANEL_EDGE, alpha), 1);
+        }
+    }
+
+    private static boolean hasCustomPanelTexture() {
+        try {
+            Minecraft mc = Minecraft.getInstance();
+            return mc != null && mc.getResourceManager() != null
+                    && mc.getResourceManager().getResource(STONEBORN_PANEL_TEXTURE).isPresent();
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     /**

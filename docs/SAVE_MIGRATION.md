@@ -24,17 +24,19 @@ All existing `1.8.x` overworld `SavedData` stores load directly without breaking
 
 - `VillagerIdentityRecord` (`schemaVersion = 2`) keeps all v1 anchors (`profileSeed`, `interests`, `values`, `comfort`, `aversion`, `workStyle`, `socialStyle`, `disclosureStyle`, `originMotif`, `formativeEvent`, `formerProfession`, `lastLifeChangeDay`) untouched.
 - `SocialMigrationManager.migrateIdentityTagV1ToV2(CompoundTag)` upgrades v1 profile compounds idempotently to `v = 2`, initializing empty v2 containers (`hobbies`, `familiar_locations`, `institutional_attitudes`, `personality_overrides`) without rerolling `profileSeed` or existing traits.
-- `SocialMigrationManager.verifyOrMigrateAll(server)` runs automatically during `ServerStartedEvent` (and manually via `/conversations social20 migrate`) and verifies identity, disposition, and court stores cleanly.
+- `SocialMigrationManager.verifyOrMigrateAll(server)` runs automatically during `ServerStartedEvent` (and manually via `/conversations social20 migrate`) and verifies/migrates all `1.8.x` and `2.0.0` stores (`VillagerIdentitySavedData`, `DispositionSavedData`, `CourtMemorySavedData`, `SocialClockSavedData`, `SocialMemorySavedData` via `migrateAllRecordsToV200()`, `SocialNetworkSavedData`, `RelationshipSavedData`, `SocialLifeSavedData`, `AmbitionSavedData`, and `SiteInstitutionSavedData`), tagging unattributed legacy records with `UNKNOWN_LEGACY`, redirecting legacy topic/site IDs via `AliasRedirectTable`, and preserving foreign companion-mod NBT keys (`preserveForeignKeys`).
 
 ### New `2.0.0` stores (lazy initialization)
 
-The six new `2.0.0` `SavedData` files under `<world>/data/` initialize lazily on first use:
-- `mcaconversations_relationships_v2.dat` (`RelationshipSavedData` — 10-axis relationships and 17 coexisting roles)
-- `mcaconversations_social_memory.dat` (`SocialMemorySavedData` — 3-tier provenance-strict memories & `deceasedMemorials`)
+The eight new `2.0.0` `SavedData` files under `<world>/data/` initialize lazily on first use:
+- `mcaconversations_relationships_v2.dat` (`RelationshipSavedData` — 10-axis relationships, `FavorLedger`, `RecipeNote`, `PlayHabitTag`, and 17 coexisting roles)
+- `mcaconversations_social_memory.dat` (`SocialMemorySavedData` — 5-tier provenance-strict memories, turning points, promises, secondhand accounts, `PublicRecordRef`, and `deceasedMemorials`)
 - `mcaconversations_emotions.dat` (`EmotionSavedData` — cause-backed half-life emotional state)
-- `mcaconversations_ambitions.dat` (`AmbitionSavedData` — personal aspirations)
-- `mcaconversations_social_network.dat` (`SocialNetworkSavedData` — sparse NPC-to-NPC graph)
-- `mcaconversations_social_life.dat` (`SocialLifeSavedData` — invitations, correspondence, information ledger, and disclosed player Social Journals)
+- `mcaconversations_ambitions.dat` (`AmbitionSavedData` — event-driven aspirations & commitment conflicts)
+- `mcaconversations_social_network.dat` (`SocialNetworkSavedData` — sparse NPC-to-NPC graph with `epistemicTrust` and up to 4 `SubjectStanceConflict`s)
+- `mcaconversations_social_life.dat` (`SocialLifeSavedData` — invitations, letters with attachments/late pivots, `InformationLedger` + `CorrectionEvent`s, introductions, `PlayerQuietPreferences`, `ClientActionIdempotencyBuffer`, `CulturalClueService`, return-summary dismissals, and disclosed player Social Journals)
+- `mcaconversations_social_clock.dat` (`SocialClockSavedData` — monotonic business day & active-simulation clock)
+- `mcaconversations_site_institutions.dat` (`SiteInstitutionSavedData` — decoupled site leases, signature menus, consenting contracts, and handover ledgers)
 
 > [!TIP]
 > Always take a backup of `<world>/` before upgrading a modpack or migrating across loaders.

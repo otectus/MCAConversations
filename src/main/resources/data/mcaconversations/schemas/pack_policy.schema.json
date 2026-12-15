@@ -10,6 +10,11 @@
     "relationship_progression_scale": { "type": "number", "minimum": 0.0, "maximum": 4.0 },
     "initiative_frequency_scale": { "type": "number", "minimum": 0.0, "maximum": 4.0 },
     "rumor_propagation_enabled": { "type": "boolean" },
-    "disabled_topics": { "type": "array", "items": { "type": "string" } }
+    "disabled_topics": { "type": "array", "items": { "type": "string" } },
+    "auto_hide_absent_providers": { "type": "boolean" },
+    "alias_redirects": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
   }
 }

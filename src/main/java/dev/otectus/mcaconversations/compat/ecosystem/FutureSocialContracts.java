@@ -12,7 +12,7 @@ import java.util.List;
  */
 public final class FutureSocialContracts {
 
-    private static final int BUILTIN_ACTIVITY_ADAPTER_FLOOR = 10;
+    private static final int BUILTIN_ACTIVITY_ADAPTER_FLOOR = 14;
 
     private FutureSocialContracts() {
     }

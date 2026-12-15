@@ -253,6 +253,10 @@ test {
                 .flatten()
                 .findAll { it.name.contains('mca-neoforge') }
                 .join(File.pathSeparator)
+        def ssJar = project.findProperty('shoulderSurfingJar') ?: System.getProperty('mcaconversations.shouldersurfing.probe.jar')
+        if (ssJar != null && !ssJar.toString().isBlank()) {
+            systemProperty 'mcaconversations.shouldersurfing.probe.jar', ssJar.toString()
+        }
     }
 }
 

@@ -17,6 +17,14 @@
           "weight": { "type": "integer", "minimum": 1 },
           "cooldown_days": { "type": "integer", "minimum": 0 },
           "entry_node": { "type": "string", "minLength": 1 },
+          "priority_tier": {
+            "type": "string",
+            "enum": [
+              "IMMEDIATE_DANGER_INTERRUPTION", "WARM_GREETING", "RETURNING_PLAYER_SUMMARY",
+              "DISCOVERY_QUEST_NOTICE", "ORDINARY_CONVERSATION", "BACKGROUND_AMBIENT_CHATTER"
+            ]
+          },
+          "preserve_warm_greeting": { "type": "boolean" },
           "conditions": {
             "type": "object",
             "properties": {
@@ -32,6 +40,11 @@
               "ages": { "type": "array", "items": { "type": "string" } },
               "cultures": { "type": "array", "items": { "type": "string" } },
               "required_integrations": { "type": "array", "items": { "type": "string" } },
+              "epistemic_requirement": { "type": "string" },
+              "audience_standing_check": { "type": "string" },
+              "skill_verb_gate": { "type": "string" },
+              "item_provenance_check": { "type": "boolean" },
+              "cultural_clue_or_root": { "type": "array", "items": { "type": "string" } },
               "min_personality": {
                 "type": "object",
                 "additionalProperties": { "type": "number", "minimum": -1.0, "maximum": 1.0 }

@@ -91,6 +91,14 @@ These contracts power `/conversations social20 integrations` (`CONTRACT_ONLY` un
 | `TraditionSocialProvider` | `registerTraditionProvider(...)` | `mca_traditions` | Active settlement celebrations, seasonal rites, upcoming ceremonies (`TraditionContext`) |
 | `WorldChronicleBridge` | `registerWorldChronicleBridge(...)` | `runic_chronicles` | Records historic social events + fetches recent world chronicles |
 | `PackPolicyProvider` | `registerPackPolicyProvider(...)` | `runecraft_core` | Supplies pack-level `PolicyOverrides` (initiative/relationship multipliers, greeting and feature overrides) |
+| `PublicRecordResolverSpi` | `registerPublicRecordResolver(...)` | *domain-owned* | Dereferences `PublicRecordRef` entries to live external records (`ResolvedPublicRecord`) |
+| `EconomicReceiptSpi` | `registerEconomicReceiptProvider(...)` | *commerce/quests* | Supplies `DeliverySettledReceipt`, `ContractOfferCard`, and `ContractFailureKind` |
+| `MarketExplanationSpi` | `registerMarketExplanationProvider(...)` | *commerce* | Supplies `MarketPriceState` cause codes and `MarketQuantitySnapshot` supply levels |
+| `CivicCouncilDebateSpi` | `registerCivicCouncilDebateProvider(...)` | *kingdoms* | Supplies active `CouncilDebateView` motions per settlement |
+| `WarfareStatusSpi` | `registerWarfareStatusProvider(...)` | *kingdoms* | Supplies settlement-scoped `WarfareStatusView` threat and contested-route data |
+| `AudienceStandingSpi` | `registerAudienceStandingProvider(...)` | *reputation/guilds* | Supplies standing for each of the `6` `StandingAudience` axes (`AudienceStandingView`) |
+| `CraftProvenanceSpi` | `registerCraftProvenanceProvider(...)` | *crafting/lore* | Supplies verified `ItemProvenanceRecord` tags (maker, courier, installer, authenticity) |
+| `SkillVerbSpi` | `registerSkillVerbProvider(...)` | *skills/runic* | Exposes `SkillVerbDiscipline` levels and unlocked conversational verb tags |
 
 ---
 
@@ -111,9 +119,9 @@ Significant social transitions enqueue `SocialEventView` records onto `SocialEve
 | `MAX_EVENT_RECURSION_DEPTH` | `4` | Blocks re-entrant listener cascades |
 | `MAX_CROSS_MOD_HOPS` | `12` | Rejects runaway cross-mod event ping-pong |
 
-### 18 `SocialEventType` values & 4 visibility tiers
+### 19 `SocialEventType` values & 4 visibility tiers
 
-`INDIVIDUALS_INTRODUCED`, `CONVERSATION_INITIATED`, `MEANINGFUL_TOPIC_DISCUSSED`, `FRIENDSHIP_MILESTONE_REACHED`, `PERSONAL_MEMORY_RECORDED`, `TRUST_CHANGED`, `SOCIAL_CONFLICT_OCCURRED`, `APOLOGY_ACCEPTED`, `RELATIONSHIP_RECONCILED`, `INVITATION_ISSUED`, `INVITATION_ACCEPTED`, `INVITATION_DECLINED`, `COMMITMENT_FULFILLED`, `SHARED_ACTIVITY_COMPLETED`, `PERSONAL_MILESTONE_ACHIEVED`, `CORRESPONDENCE_SENT`, `INFORMATION_LEARNED`, `NEWS_COMMUNICATED`.
+`INDIVIDUALS_INTRODUCED`, `CONVERSATION_INITIATED`, `MEANINGFUL_TOPIC_DISCUSSED`, `FRIENDSHIP_MILESTONE_REACHED`, `PERSONAL_MEMORY_RECORDED`, `TRUST_CHANGED`, `SOCIAL_CONFLICT_OCCURRED`, `APOLOGY_ACCEPTED`, `RELATIONSHIP_RECONCILED`, `INVITATION_ISSUED`, `INVITATION_ACCEPTED`, `INVITATION_DECLINED`, `COMMITMENT_FULFILLED`, `SHARED_ACTIVITY_COMPLETED`, `PERSONAL_MILESTONE_ACHIEVED`, `CORRESPONDENCE_SENT`, `INFORMATION_LEARNED`, `NEWS_COMMUNICATED`, `CORRECTION_ISSUED`.
 
 Every `SocialEventView` declares an explicit `SocialEventVisibility` (`PUBLIC`, `LOCAL_SETTLEMENT`, `PARTICIPANTS_ONLY`, or `PRIVATE`). Companion listeners must respect `PRIVATE` and `PARTICIPANTS_ONLY` scopes and never broadcast them settlement-wide.
 

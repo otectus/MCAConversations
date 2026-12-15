@@ -25,5 +25,11 @@ class ConversationsEmotionTagsTest {
         assertNull(index.byPlain().get("Same words."), "a collision answers nothing rather than guessing");
         assertFalse(index.byPlain().containsKey("No tags at all."));
         assertEquals("So tired. Sorry.", ConversationsEmotionTags.strip("<sleepy>So tired.</sleepy> Sorry."));
+        assertEquals("Stephan: <sleepy>So tired.</sleepy> Sorry.",
+                ConversationsEmotionTags.lookupByResolvedText(index, "Stephan: So tired. Sorry."));
+        assertEquals("<happy>Bright morning!</happy>",
+                ConversationsEmotionTags.filterForTownstead("<happy>Bright morning!</happy>"));
+        assertNull(ConversationsEmotionTags.filterForTownstead("<custom_pack_emotion>Whoa!</custom_pack_emotion>"),
+                "non-Townstead custom pack tags must not be fed into Townstead's parser");
     }
 }

@@ -154,7 +154,8 @@ public final class GreetOnApproach {
                             dev.otectus.mcaconversations.conversation.SocialPolicy.band(facts,
                                     McaConversationsConfig.socialThresholds(),
                                     McaConversationsConfig.relationshipAwareDialogue()),
-                            dev.otectus.mcaconversations.conversation.SocialPolicy.contact(facts));
+                            dev.otectus.mcaconversations.conversation.SocialPolicy.contact(facts))
+                    * dev.otectus.mcaconversations.compat.mobcompat.MobCompatTendencies.greetMultiplier(c.entity());
             if (!rollGreet(c.entity().getUUID(), player.getUUID(), gameDay, baseChance * weight)) {
                 continue; // not the greeting type today — no memory spent, tomorrow re-rolls
             }

@@ -1,0 +1,2929 @@
+{
+  "answers": [
+    {
+      "name": "illager_ways",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.illager_ways.pillager_watch"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.illager_ways.pillager_watch",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "illager_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "illager_ways.pillager_watch.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.illager_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.illager_ways.pillager_watch.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.illager_ways.pillager_watch"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.illager_ways.vindicator_edge"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.illager_ways.vindicator_edge",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "illager_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "illager_ways.vindicator_edge.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.illager_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.illager_ways.vindicator_edge.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.illager_ways.vindicator_edge"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.illager_ways.evoker_arcana"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.illager_ways.evoker_arcana",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "illager_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "illager_ways.evoker_arcana.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.illager_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.illager_ways.evoker_arcana.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.illager_ways.evoker_arcana"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.illager_ways.uneasy_parley"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.illager_ways.uneasy_parley",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "illager_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "illager_ways.uneasy_parley.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.illager_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.illager_ways.uneasy_parley.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.illager_ways.uneasy_parley"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.illager_ways.pillager_watch"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.illager_ways.vindicator_edge"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.illager_ways.evoker_arcana"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.illager_ways.uneasy_parley"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "illager_ways",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "illager_ways.open"
+            },
+            "next": "conversations.topic.illager_ways.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.illager_ways.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.illager_ways.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "witch_craft",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.witch_craft.swamp_cauldron"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.witch_craft.swamp_cauldron",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "witch_craft",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "witch_craft.swamp_cauldron.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.witch_craft",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.witch_craft.swamp_cauldron.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.witch_craft.swamp_cauldron"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.witch_craft.volatile_specials"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.witch_craft.volatile_specials",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "witch_craft",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "witch_craft.volatile_specials.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.witch_craft",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.witch_craft.volatile_specials.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.witch_craft.volatile_specials"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.witch_craft.storm_reagents"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.witch_craft.storm_reagents",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "witch_craft",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "witch_craft.storm_reagents.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.witch_craft",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.witch_craft.storm_reagents.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.witch_craft.storm_reagents"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.witch_craft.swamp_cauldron"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.witch_craft.volatile_specials"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.witch_craft.storm_reagents"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "witch_craft",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "witch_craft.open"
+            },
+            "next": "conversations.topic.witch_craft.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.witch_craft.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.witch_craft.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ribbit_ways",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.ribbit_ways.rain_choir"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.ribbit_ways.rain_choir",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "ribbit_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "ribbit_ways.rain_choir.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.ribbit_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.ribbit_ways.rain_choir.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.ribbit_ways.rain_choir"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.ribbit_ways.trade_and_garden"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.ribbit_ways.trade_and_garden",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "ribbit_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "ribbit_ways.trade_and_garden.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.ribbit_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.ribbit_ways.trade_and_garden.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.ribbit_ways.trade_and_garden"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.ribbit_ways.ribbit_sorcerer"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.ribbit_ways.ribbit_sorcerer",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "ribbit_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "ribbit_ways.ribbit_sorcerer.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.ribbit_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.ribbit_ways.ribbit_sorcerer.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.ribbit_ways.ribbit_sorcerer"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.ribbit_ways.ribbit_guard_post"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.ribbit_ways.ribbit_guard_post",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "ribbit_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "ribbit_ways.ribbit_guard_post.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.ribbit_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.ribbit_ways.ribbit_guard_post.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.ribbit_ways.ribbit_guard_post"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.ribbit_ways.rain_choir"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.ribbit_ways.trade_and_garden"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.ribbit_ways.ribbit_sorcerer"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.ribbit_ways.ribbit_guard_post"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "ribbit_ways",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "ribbit_ways.open"
+            },
+            "next": "conversations.topic.ribbit_ways.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.ribbit_ways.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.ribbit_ways.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dwarf_ways",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.dwarf_ways.forge_and_gems"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.dwarf_ways.forge_and_gems",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "dwarf_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "dwarf_ways.forge_and_gems.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.dwarf_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.dwarf_ways.forge_and_gems.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.dwarf_ways.forge_and_gems"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.dwarf_ways.tavern_hearth"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.dwarf_ways.tavern_hearth",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "dwarf_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "dwarf_ways.tavern_hearth.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.dwarf_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.dwarf_ways.tavern_hearth.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.dwarf_ways.tavern_hearth"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.dwarf_ways.iron_wall_watch"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.dwarf_ways.iron_wall_watch",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "dwarf_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "dwarf_ways.iron_wall_watch.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.dwarf_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.dwarf_ways.iron_wall_watch.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.dwarf_ways.iron_wall_watch"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.dwarf_ways.mountain_crown"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.dwarf_ways.mountain_crown",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "dwarf_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "dwarf_ways.mountain_crown.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.dwarf_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.dwarf_ways.mountain_crown.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.dwarf_ways.mountain_crown"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.dwarf_ways.forge_and_gems"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.dwarf_ways.tavern_hearth"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.dwarf_ways.iron_wall_watch"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.dwarf_ways.mountain_crown"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "dwarf_ways",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "dwarf_ways.open"
+            },
+            "next": "conversations.topic.dwarf_ways.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.dwarf_ways.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.dwarf_ways.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "goblin_ways",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.goblin_ways.goblin_market"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.goblin_ways.goblin_market",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "goblin_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "goblin_ways.goblin_market.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.goblin_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.goblin_ways.goblin_market.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.goblin_ways.goblin_market"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.goblin_ways.goblin_tavern_chaos"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.goblin_ways.goblin_tavern_chaos",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "goblin_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "goblin_ways.goblin_tavern_chaos.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.goblin_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.goblin_ways.goblin_tavern_chaos.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.goblin_ways.goblin_tavern_chaos"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.goblin_ways.goblin_tinker"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.goblin_ways.goblin_tinker",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "goblin_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "goblin_ways.goblin_tinker.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.goblin_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.goblin_ways.goblin_tinker.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.goblin_ways.goblin_tinker"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.goblin_ways.goblin_ballads"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.goblin_ways.goblin_ballads",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "goblin_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "goblin_ways.goblin_ballads.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.goblin_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.goblin_ways.goblin_ballads.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.goblin_ways.goblin_ballads"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.goblin_ways.goblin_market"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.goblin_ways.goblin_tavern_chaos"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.goblin_ways.goblin_tinker"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.goblin_ways.goblin_ballads"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "goblin_ways",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "goblin_ways.open"
+            },
+            "next": "conversations.topic.goblin_ways.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.goblin_ways.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.goblin_ways.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kobold_ways",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.kobold_ways.den_craft"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kobold_ways.den_craft",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kobold_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "kobold_ways.den_craft.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.kobold_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.kobold_ways.den_craft.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.kobold_ways.den_craft"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.kobold_ways.warrior_spearline"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kobold_ways.warrior_spearline",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kobold_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "kobold_ways.warrior_spearline.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.kobold_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.kobold_ways.warrior_spearline.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.kobold_ways.warrior_spearline"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.kobold_ways.pirate_plunder"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kobold_ways.pirate_plunder",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kobold_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "kobold_ways.pirate_plunder.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.kobold_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.kobold_ways.pirate_plunder.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.kobold_ways.pirate_plunder"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.kobold_ways.rascal_mischief"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kobold_ways.rascal_mischief",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kobold_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "kobold_ways.rascal_mischief.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.kobold_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.kobold_ways.rascal_mischief.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.kobold_ways.rascal_mischief"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kobold_ways.den_craft"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kobold_ways.warrior_spearline"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kobold_ways.pirate_plunder"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kobold_ways.rascal_mischief"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kobold_ways",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "kobold_ways.open"
+            },
+            "next": "conversations.topic.kobold_ways.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.kobold_ways.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.kobold_ways.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sea_dweller_ways",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.sea_dweller_ways.pelagic_depths"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.sea_dweller_ways.pelagic_depths",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "sea_dweller_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "sea_dweller_ways.pelagic_depths.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.sea_dweller_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.sea_dweller_ways.pelagic_depths.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.sea_dweller_ways.pelagic_depths"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.sea_dweller_ways.coral_and_forge"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.sea_dweller_ways.coral_and_forge",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "sea_dweller_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "sea_dweller_ways.coral_and_forge.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.sea_dweller_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.sea_dweller_ways.coral_and_forge.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.sea_dweller_ways.coral_and_forge"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.sea_dweller_ways.polar_and_cavern"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.sea_dweller_ways.polar_and_cavern",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "sea_dweller_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "sea_dweller_ways.polar_and_cavern.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.sea_dweller_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.sea_dweller_ways.polar_and_cavern.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.sea_dweller_ways.polar_and_cavern"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.sea_dweller_ways.river_and_axolotl"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.sea_dweller_ways.river_and_axolotl",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "sea_dweller_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "sea_dweller_ways.river_and_axolotl.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.sea_dweller_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.sea_dweller_ways.river_and_axolotl.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.sea_dweller_ways.river_and_axolotl"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.sea_dweller_ways.pelagic_depths"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.sea_dweller_ways.coral_and_forge"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.sea_dweller_ways.polar_and_cavern"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.sea_dweller_ways.river_and_axolotl"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "sea_dweller_ways",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "sea_dweller_ways.open"
+            },
+            "next": "conversations.topic.sea_dweller_ways.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.sea_dweller_ways.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.sea_dweller_ways.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wanderer_ways",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.wanderer_ways.trader_llamas"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.wanderer_ways.trader_llamas",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "wanderer_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "wanderer_ways.trader_llamas.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.wanderer_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.wanderer_ways.trader_llamas.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.wanderer_ways.trader_llamas"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.wanderer_ways.vinery_winemaker"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.wanderer_ways.vinery_winemaker",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "wanderer_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "wanderer_ways.vinery_winemaker.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.wanderer_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.wanderer_ways.vinery_winemaker.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.wanderer_ways.vinery_winemaker"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.wanderer_ways.curiosities_road"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.wanderer_ways.curiosities_road",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "wanderer_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "wanderer_ways.curiosities_road.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.wanderer_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.wanderer_ways.curiosities_road.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.wanderer_ways.curiosities_road"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.wanderer_ways.trader_llamas"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.wanderer_ways.vinery_winemaker"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.wanderer_ways.curiosities_road"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "wanderer_ways",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "wanderer_ways.open"
+            },
+            "next": "conversations.topic.wanderer_ways.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.wanderer_ways.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.wanderer_ways.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "arcane_ways",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.arcane_ways.elemental_discipline"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.arcane_ways.elemental_discipline",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "arcane_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "arcane_ways.elemental_discipline.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.arcane_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.arcane_ways.elemental_discipline.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.arcane_ways.elemental_discipline"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.arcane_ways.sacred_wards"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.arcane_ways.sacred_wards",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "arcane_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "arcane_ways.sacred_wards.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.arcane_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.arcane_ways.sacred_wards.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.arcane_ways.sacred_wards"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.arcane_ways.apothecary_elixirs"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.arcane_ways.apothecary_elixirs",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "arcane_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "arcane_ways.apothecary_elixirs.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.arcane_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.arcane_ways.apothecary_elixirs.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.arcane_ways.apothecary_elixirs"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.arcane_ways.spellbook_craft"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.arcane_ways.spellbook_craft",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "arcane_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "arcane_ways.spellbook_craft.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.arcane_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.arcane_ways.spellbook_craft.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.arcane_ways.spellbook_craft"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.arcane_ways.elemental_discipline"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.arcane_ways.sacred_wards"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.arcane_ways.apothecary_elixirs"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.arcane_ways.spellbook_craft"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "arcane_ways",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "arcane_ways.open"
+            },
+            "next": "conversations.topic.arcane_ways.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.arcane_ways.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.arcane_ways.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "service_ways",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.service_ways.village_watch"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.service_ways.village_watch",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "service_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "service_ways.village_watch.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.service_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.service_ways.village_watch.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.service_ways.village_watch"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.service_ways.recruit_banner"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.service_ways.recruit_banner",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "service_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "service_ways.recruit_banner.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.service_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.service_ways.recruit_banner.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.service_ways.recruit_banner"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.service_ways.noble_commission"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.service_ways.noble_commission",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "service_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "service_ways.noble_commission.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.service_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.service_ways.noble_commission.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.service_ways.noble_commission"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.service_ways.honest_trades_and_hearth"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.service_ways.honest_trades_and_hearth",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "service_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "service_ways.honest_trades_and_hearth.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.service_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.service_ways.honest_trades_and_hearth.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.service_ways.honest_trades_and_hearth"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.service_ways.village_watch"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.service_ways.recruit_banner"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.service_ways.noble_commission"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.service_ways.honest_trades_and_hearth"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "service_ways",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "service_ways.open"
+            },
+            "next": "conversations.topic.service_ways.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.service_ways.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.service_ways.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "surrender_parley",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.surrender_parley.pleading_and_mercy"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.surrender_parley.pleading_and_mercy",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "surrender_parley",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "surrender_parley.pleading_and_mercy.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.surrender_parley",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.surrender_parley.pleading_and_mercy.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.surrender_parley.pleading_and_mercy"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.surrender_parley.defiant_bargain"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.surrender_parley.defiant_bargain",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "surrender_parley",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "surrender_parley.defiant_bargain.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.surrender_parley",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.surrender_parley.defiant_bargain.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.surrender_parley.defiant_bargain"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.surrender_parley.after_betrayal_warning"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.surrender_parley.after_betrayal_warning",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "surrender_parley",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "surrender_parley.after_betrayal_warning.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.surrender_parley",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.surrender_parley.after_betrayal_warning.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.surrender_parley.after_betrayal_warning"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.surrender_parley.pleading_and_mercy"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.surrender_parley.defiant_bargain"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.surrender_parley.after_betrayal_warning"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "surrender_parley",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "surrender_parley.open"
+            },
+            "next": "conversations.topic.surrender_parley.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.surrender_parley.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.surrender_parley.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "redeemed_life",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.redeemed_life.remembering_the_mercy"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.redeemed_life.remembering_the_mercy",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "redeemed_life",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "redeemed_life.remembering_the_mercy.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.redeemed_life",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.redeemed_life.remembering_the_mercy.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.redeemed_life.remembering_the_mercy"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.redeemed_life.healing_betrayal_scar"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.redeemed_life.healing_betrayal_scar",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "redeemed_life",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "redeemed_life.healing_betrayal_scar.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.redeemed_life",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.redeemed_life.healing_betrayal_scar.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.redeemed_life.healing_betrayal_scar"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.redeemed_life.remembering_the_mercy"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.redeemed_life.healing_betrayal_scar"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "redeemed_life",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "redeemed_life.open"
+            },
+            "next": "conversations.topic.redeemed_life.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.redeemed_life.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.redeemed_life.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "offer_redemption",
+      "constraints": "!baby,!toddler",
+      "priority": 50,
+      "results": [
+        {
+          "baseChance": 100,
+          "conditions": [
+            {
+              "chance": -5000,
+              "conversations_mobcompat": {
+                "surrender_stage": "surrendered",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "mobcompat_surrender"
+            }
+          ],
+          "actions": {
+            "conversations_mobcompat_redeem": true,
+            "next": "conversations.cat.mobcompat"
+          }
+        }
+      ]
+    },
+    {
+      "name": "back",
+      "priority": 1000,
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -168,15 +168,21 @@ public final class ChoiceSelectionService {
         session.setFrontend(offer.frontend());
         session.touch(now);
         ChoiceOutcome outcome;
+        boolean suppressedClose = false;
         try {
             if (offer.frontend() == ConversationSession.Frontend.CHAT) {
                 outcome = ChatModeDispatcher.selectOfferedChoice(villager, player, question, answer, now);
             } else {
                 dev.otectus.mcaconversations.scene.ConversationPlanner
                         .onAnswerSubmitted(villager, player, question, answer);
-                try (ConversationOutcomes.Submission submission = ConversationOutcomes.begin(villager, player,
-                        question, answer, ConversationSession.Frontend.GUI)) {
+                try (NativeGuiIntegration.GuiStayScope stay = McaConversationsConfig.keepDialogueGuiOpen()
+                        ? NativeGuiIntegration.openStayScope(player, villager.getUUID(),
+                                !ConversationGuard.isOurQuestion(question))
+                        : NativeGuiIntegration.GuiStayScope.NOOP;
+                        ConversationOutcomes.Submission submission = ConversationOutcomes.begin(villager, player,
+                                question, answer, ConversationSession.Frontend.GUI)) {
                     boolean ran = McaCompat.selectAnswer(villager, player, question, answer);
+                    suppressedClose = stay.suppressedClose();
                     submission.succeeded(ran);
                     outcome = ran ? ChoiceOutcome.CONSUMED : ChoiceOutcome.EXECUTION_FAILED;
                 }
@@ -188,6 +194,9 @@ public final class ChoiceSelectionService {
         if (outcome.ok()) {
             if (MeaningfulExchange.counts(question, answer)) {
                 Relationships.creditContact(villager, player);
+            }
+            if (suppressedClose) {
+                NativeGuiIntegration.reopenMainIfStillTerminal(player, villager, question, revision);
             }
             reofferAfterTerminal(player, villager, question, revision, now);
             ConversationsNetwork.clearOffer(player, revision, ChoiceClearS2C.Reason.CONSUMED);

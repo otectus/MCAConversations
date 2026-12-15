@@ -145,6 +145,10 @@ public final class McaBinding {
         return new Member(Kind.CLASS, ownerRelative, "<class>", void.class, 0, null, true);
     }
 
+    private static Member optionalCls(String ownerRelative) {
+        return new Member(Kind.CLASS, ownerRelative, "<class>", void.class, 0, null, false);
+    }
+
     private static Member virtual(String ownerRelative, String name, Class<?> ret, int arity) {
         return new Member(Kind.VIRTUAL, ownerRelative, name, ret, arity, null, true);
     }
@@ -226,9 +230,11 @@ public final class McaBinding {
     private static final String C_QUESTION_RESPONSE = "network.s2c.InteractionDialogueQuestionResponse";
     private static final String C_DIALOGUE_RESPONSE = "network.s2c.InteractionDialogueResponse";
     private static final String C_ANALYSIS_RESULTS = "network.s2c.AnalysisResults";
+    private static final String C_VILLAGER_MESSAGE = "network.s2c.VillagerMessage";
     private static final String C_DIALOGUES = "resources.Dialogues";
     private static final String C_QUESTION = "resources.data.dialogue.Question";
     private static final String C_ANSWER = "resources.data.dialogue.Answer";
+    private static final String C_RESULT = "resources.data.dialogue.Result";
     private static final String C_ACTIONS = "resources.data.dialogue.Actions";
     private static final String C_ACTIONS_FACTORY = "resources.data.dialogue.Actions$Factory";
     private static final String C_ACTIONS_ACTION = "resources.data.dialogue.Actions$Action";
@@ -250,6 +256,7 @@ public final class McaBinding {
     public static final Member QUESTION_RESPONSE_CLASS = cls(C_QUESTION_RESPONSE);
     public static final Member DIALOGUE_RESPONSE_CLASS = cls(C_DIALOGUE_RESPONSE);
     public static final Member ANALYSIS_RESULTS_CLASS = cls(C_ANALYSIS_RESULTS);
+    public static final Member VILLAGER_MESSAGE_CLASS = cls(C_VILLAGER_MESSAGE);
 
     // The four SAM interfaces our dialogue conditions and actions are handed back to MCA as. Declared
     // here so the Class comes from the probed root: writing either name as a literal at the proxy site
@@ -360,17 +367,26 @@ public final class McaBinding {
      */
     public static final Member STOP_INTERACTING =
             virtual(C_COMMAND_HANDLER, "stopInteracting", void.class, 0);
+    public static final Member SET_INTERACTING_PLAYER =
+            setter(C_COMMAND_HANDLER, "interactingPlayer");
+    public static final Member COMMAND_HANDLER_HANDLE =
+            virtual(C_COMMAND_HANDLER, "handle", boolean.class, 2);
 
     // The dialogue engine, driven as a GUI click would -------------------------------------------------
     public static final Member DIALOGUES_GET_INSTANCE = statik(C_DIALOGUES, "getInstance", Object.class, 0);
     public static final Member DIALOGUES_SELECT_ANSWER = virtual(C_DIALOGUES, "selectAnswer", void.class, 4);
     public static final Member DIALOGUES_GET_QUESTION = virtual(C_DIALOGUES, "getQuestion", Object.class, 1);
+    public static final Member QUESTION_GET_NAME = virtual(C_QUESTION, "getName", Object.class, 0);
+    public static final Member QUESTION_IS_AUTO = virtual(C_QUESTION, "isAuto", boolean.class, 0);
+    public static final Member QUESTION_GET_RANDOM_ANSWER =
+            virtual(C_QUESTION, "getRandomAnswer", Object.class, 0);
     public static final Member QUESTION_GET_ANSWER = virtual(C_QUESTION, "getAnswer", Object.class, 1);
+    public static final Member ANSWER_GET_NAME = virtual(C_ANSWER, "getName", Object.class, 0);
     public static final Member ANSWER_VALID_FOR_CONSTRAINT =
             virtual(C_ANSWER, "isValidForConstraint", boolean.class, 1);
     public static final Member CONSTRAINT_ALL_MATCHING = statik(C_CONSTRAINT, "allMatching", Object.class, 2);
 
-    // Chat-mode delivery -------------------------------------------------------------------------------
+    // Chat-mode and native GUI delivery ----------------------------------------------------------------
     public static final Member NETWORK_SEND_TO_PLAYER = statik(C_NETWORK, "sendToPlayer", void.class, 2);
     public static final Member QUESTION_RESPONSE_NEW = constructor(C_QUESTION_RESPONSE, 2);
     // A record on 1.21.1, so the accessor carries the component name rather than a get- prefix.
@@ -380,6 +396,8 @@ public final class McaBinding {
     public static final Member QUESTION_RESPONSE_SILENT = getter(C_QUESTION_RESPONSE, "silent");
     public static final Member DIALOGUE_RESPONSE_QUESTION = getter(C_DIALOGUE_RESPONSE, "question");
     public static final Member DIALOGUE_RESPONSE_ANSWERS = getter(C_DIALOGUE_RESPONSE, "answers");
+    public static final Member VILLAGER_MESSAGE_UUID = getter(C_VILLAGER_MESSAGE, "uuid");
+    public static final Member VILLAGER_MESSAGE_TEXT = getter(C_VILLAGER_MESSAGE, "message");
 
     // MCA's config, for the one client-side guard the locale hook must preserve verbatim ---------------
     public static final Member CONFIG_GET_INSTANCE = statik(C_CONFIG, "getInstance", Object.class, 0);
@@ -496,10 +514,17 @@ public final class McaBinding {
             optionalVirtual(C_VILLAGE, "getMaxPopulation", int.class, 0);
     public static final Member VILLAGE_GET_TAXES = optionalVirtual(C_VILLAGE, "getTaxes", float.class, 0);
 
+    // Optional dialogue result builders (used for MobCompat species/role/surrender root greetings)
+    public static final Member RESULT_CLASS = optionalCls(C_RESULT);
+    public static final Member QUESTION_GET_ANSWERS = optionalVirtual(C_QUESTION, "getAnswers", Object.class, 0);
+    public static final Member ANSWER_GET_RESULTS = optionalVirtual(C_ANSWER, "getResults", Object.class, 0);
+    public static final Member RESULT_FROM_JSON = optionalStatik(C_RESULT, "fromJson", Object.class, 1);
+
     /** Every member above, in declaration order. The single source of truth for what MCA must provide. */
     public static final List<Member> MANIFEST = List.of(
             VILLAGER_CLASS, VILLAGER_LIKE_CLASS, QUESTION_RESPONSE_CLASS, DIALOGUE_RESPONSE_CLASS,
-            ANALYSIS_RESULTS_CLASS, ACTIONS_FACTORY_CLASS, ACTIONS_ACTION_CLASS, GIFT_FACTORY_CLASS,
+            ANALYSIS_RESULTS_CLASS, VILLAGER_MESSAGE_CLASS,
+            ACTIONS_FACTORY_CLASS, ACTIONS_ACTION_CLASS, GIFT_FACTORY_CLASS,
             GIFT_CONDITION_CLASS,
             GET_VILLAGER_BRAIN, GET_LONG_TERM_MEMORY, GET_RESIDENCY, GET_INTERACTIONS, GET_TRANSLATABLE,
             GET_PROFESSION_TEXT, GET_AGE_STATE,
@@ -512,11 +537,12 @@ public final class McaBinding {
             GET_RELATIONSHIP_WORLD, GET_RELATIONSHIP_UUID,
             FAMILY_TREE_GET, FAMILY_TREE_GET_OR_EMPTY, NODE_GET_NAME, NODE_SET_NAME,
             PLAYER_SAVE_GET, PLAYER_SAVE_ENTITY_DATA, PLAYER_SAVE_FAMILY_ENTRY,
-            GET_INTERACTING_PLAYER, STOP_INTERACTING,
-            DIALOGUES_GET_INSTANCE, DIALOGUES_SELECT_ANSWER, DIALOGUES_GET_QUESTION, QUESTION_GET_ANSWER,
+            GET_INTERACTING_PLAYER, STOP_INTERACTING, SET_INTERACTING_PLAYER, COMMAND_HANDLER_HANDLE,
+            DIALOGUES_GET_INSTANCE, DIALOGUES_SELECT_ANSWER, DIALOGUES_GET_QUESTION,
+            QUESTION_GET_NAME, QUESTION_IS_AUTO, QUESTION_GET_RANDOM_ANSWER, QUESTION_GET_ANSWER, ANSWER_GET_NAME,
             ANSWER_VALID_FOR_CONSTRAINT, CONSTRAINT_ALL_MATCHING,
             NETWORK_SEND_TO_PLAYER, QUESTION_RESPONSE_NEW, DIALOGUE_RESPONSE_NEW, QUESTION_RESPONSE_TEXT, QUESTION_RESPONSE_SILENT,
-            DIALOGUE_RESPONSE_QUESTION, DIALOGUE_RESPONSE_ANSWERS,
+            DIALOGUE_RESPONSE_QUESTION, DIALOGUE_RESPONSE_ANSWERS, VILLAGER_MESSAGE_UUID, VILLAGER_MESSAGE_TEXT,
             CONFIG_GET_INSTANCE, CONFIG_ONLINE_TTS,
             ACTIONS_REGISTER, GIFT_REGISTER,
             GET_PROFESSION_ID, GET_VILLAGER_INVENTORY, VILLAGER_INVENTORY_FIELD,
@@ -532,7 +558,8 @@ public final class McaBinding {
             NODE_IS_RELATIVE, NODE_IS_BLOOD_RELATIVE, NODE_IS_GRAND_PARENT, NODE_IS_UNCLE, NODE_GENDER,
             BRAIN_GET_MOOD_VALUE, BRAIN_GET_MOVE_STATE, MEMORIES_GET_FATIGUE, MEMORIES_GET_LAST_SEEN,
             VILLAGER_GET_NICKNAME, VILLAGE_GET_CENTER, VILLAGE_HAS_BUILDING, VILLAGE_GET_MAX_POPULATION,
-            VILLAGE_GET_TAXES);
+            VILLAGE_GET_TAXES,
+            RESULT_CLASS, QUESTION_GET_ANSWERS, ANSWER_GET_RESULTS, RESULT_FROM_JSON);
 
     // ---------------------------------------------------------------------------------------------
     // The client manifest: MCA's speech association (feedback remediation §2.2).

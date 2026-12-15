@@ -69,6 +69,148 @@
         "opening_beat": "age_and_life.time_passes_others.open"
       }
     },
+    "topic.arcane_ways.apothecary_elixirs": {
+      "purpose": "topic:arcane_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "arcane_wizard",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "wizard_apothecarist",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.arcane_ways.apothecary_elixirs.respond",
+        "opening_beat": "arcane_ways.apothecary_elixirs.open"
+      }
+    },
+    "topic.arcane_ways.elemental_discipline": {
+      "purpose": "topic:arcane_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "arcane_wizard",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "any_of": [
+              "wizard_pyromancer",
+              "wizard_cryomancer"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.arcane_ways.elemental_discipline.respond",
+        "opening_beat": "arcane_ways.elemental_discipline.open"
+      }
+    },
+    "topic.arcane_ways.sacred_wards": {
+      "purpose": "topic:arcane_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "arcane_wizard",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "wizard_priest",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.arcane_ways.sacred_wards.respond",
+        "opening_beat": "arcane_ways.sacred_wards.open"
+      }
+    },
+    "topic.arcane_ways.spellbook_craft": {
+      "purpose": "topic:arcane_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "arcane_wizard",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 18,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.arcane_ways.spellbook_craft.respond",
+        "opening_beat": "arcane_ways.spellbook_craft.open"
+      }
+    },
     "topic.calendar.festival_days": {
       "purpose": "topic:calendar",
       "shape": "observe",
@@ -1545,6 +1687,156 @@
         "opening_beat": "dreams.the_small_version.open"
       }
     },
+    "topic.dwarf_ways.forge_and_gems": {
+      "purpose": "topic:dwarf_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "dwarf",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "any_of": [
+              "dwarf_blacksmith",
+              "dwarf_jeweler"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.dwarf_ways.forge_and_gems.respond",
+        "opening_beat": "dwarf_ways.forge_and_gems.open"
+      }
+    },
+    "topic.dwarf_ways.iron_wall_watch": {
+      "purpose": "topic:dwarf_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "dwarf",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "dwarf_guard",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.dwarf_ways.iron_wall_watch.respond",
+        "opening_beat": "dwarf_ways.iron_wall_watch.open"
+      }
+    },
+    "topic.dwarf_ways.mountain_crown": {
+      "purpose": "topic:dwarf_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "dwarf",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "dwarf_king",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 38,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.dwarf_ways.mountain_crown.respond",
+        "opening_beat": "dwarf_ways.mountain_crown.open"
+      }
+    },
+    "topic.dwarf_ways.tavern_hearth": {
+      "purpose": "topic:dwarf_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "dwarf",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "any_of": [
+              "dwarf_innkeeper",
+              "dwarf_villager"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 30,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.dwarf_ways.tavern_hearth.respond",
+        "opening_beat": "dwarf_ways.tavern_hearth.open"
+      }
+    },
     "topic.fears.the_doorway_one": {
       "purpose": "topic:fears",
       "shape": "observe",
@@ -1972,6 +2264,156 @@
       "route": {
         "question": "conversations.scene.future.the_decision_between_us.respond",
         "opening_beat": "future.the_decision_between_us.open"
+      }
+    },
+    "topic.goblin_ways.goblin_ballads": {
+      "purpose": "topic:goblin_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "goblin",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "goblin_bard",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.goblin_ways.goblin_ballads.respond",
+        "opening_beat": "goblin_ways.goblin_ballads.open"
+      }
+    },
+    "topic.goblin_ways.goblin_market": {
+      "purpose": "topic:goblin_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "goblin",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "any_of": [
+              "goblin_merchant",
+              "goblin_wanderer"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.goblin_ways.goblin_market.respond",
+        "opening_beat": "goblin_ways.goblin_market.open"
+      }
+    },
+    "topic.goblin_ways.goblin_tavern_chaos": {
+      "purpose": "topic:goblin_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "goblin",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "any_of": [
+              "goblin_bartender",
+              "goblin_drunk"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.goblin_ways.goblin_tavern_chaos.respond",
+        "opening_beat": "goblin_ways.goblin_tavern_chaos.open"
+      }
+    },
+    "topic.goblin_ways.goblin_tinker": {
+      "purpose": "topic:goblin_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "goblin",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "goblin_blacksmith",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.goblin_ways.goblin_tinker.respond",
+        "opening_beat": "goblin_ways.goblin_tinker.open"
       }
     },
     "topic.guild_contact.commissions_ready": {
@@ -2554,6 +2996,159 @@
         "opening_beat": "house.the_words_we_say.open"
       }
     },
+    "topic.illager_ways.evoker_arcana": {
+      "purpose": "topic:illager_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "illager",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "any_of": [
+              "illager_conjurer",
+              "illager_illusionist",
+              "illager_necromancer",
+              "illager_alchemist",
+              "illager_pyromancer",
+              "illager_cryomancer",
+              "illager_scholar",
+              "illager_engineer"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.illager_ways.evoker_arcana.respond",
+        "opening_beat": "illager_ways.evoker_arcana.open"
+      }
+    },
+    "topic.illager_ways.pillager_watch": {
+      "purpose": "topic:illager_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "illager",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "any_of": [
+              "pillager"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.illager_ways.pillager_watch.respond",
+        "opening_beat": "illager_ways.pillager_watch.open"
+      }
+    },
+    "topic.illager_ways.uneasy_parley": {
+      "purpose": "topic:illager_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "illager",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 18,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.illager_ways.uneasy_parley.respond",
+        "opening_beat": "illager_ways.uneasy_parley.open"
+      }
+    },
+    "topic.illager_ways.vindicator_edge": {
+      "purpose": "topic:illager_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "illager",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "any_of": [
+              "illager_brute",
+              "illager_heavy"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.illager_ways.vindicator_edge.respond",
+        "opening_beat": "illager_ways.vindicator_edge.open"
+      }
+    },
     "topic.interests.the_hour_for_it": {
       "purpose": "topic:interests",
       "shape": "observe",
@@ -2658,6 +3253,157 @@
       "route": {
         "question": "conversations.scene.interests.the_part_that_still_amuses_me.respond",
         "opening_beat": "interests.the_part_that_still_amuses_me.open"
+      }
+    },
+    "topic.kobold_ways.den_craft": {
+      "purpose": "topic:kobold_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "kobold",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "any_of": [
+              "kobold_general",
+              "kobold_enchanter",
+              "kobold_engineer"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 30,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.kobold_ways.den_craft.respond",
+        "opening_beat": "kobold_ways.den_craft.open"
+      }
+    },
+    "topic.kobold_ways.pirate_plunder": {
+      "purpose": "topic:kobold_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "kobold",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "any_of": [
+              "kobold_pirate",
+              "kobold_captain"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.kobold_ways.pirate_plunder.respond",
+        "opening_beat": "kobold_ways.pirate_plunder.open"
+      }
+    },
+    "topic.kobold_ways.rascal_mischief": {
+      "purpose": "topic:kobold_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "kobold",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "kobold_rascal",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.kobold_ways.rascal_mischief.respond",
+        "opening_beat": "kobold_ways.rascal_mischief.open"
+      }
+    },
+    "topic.kobold_ways.warrior_spearline": {
+      "purpose": "topic:kobold_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "kobold",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "kobold_warrior",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.kobold_ways.warrior_spearline.respond",
+        "opening_beat": "kobold_ways.warrior_spearline.open"
       }
     },
     "topic.life.a_long_life": {
@@ -4266,6 +5012,78 @@
         "opening_beat": "realm_court.work_ready.open"
       }
     },
+    "topic.redeemed_life.healing_betrayal_scar": {
+      "purpose": "topic:redeemed_life",
+      "shape": "repair",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.redeemed",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.betrayal_count",
+            "at_least": 1,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 50,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.redeemed_life.healing_betrayal_scar.respond",
+        "opening_beat": "redeemed_life.healing_betrayal_scar.open"
+      }
+    },
+    "topic.redeemed_life.remembering_the_mercy": {
+      "purpose": "topic:redeemed_life",
+      "shape": "reminisce",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.redeemed",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.betrayal_count",
+            "is": 0,
+            "unknown": "pass"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 36,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.redeemed_life.remembering_the_mercy.respond",
+        "opening_beat": "redeemed_life.remembering_the_mercy.open"
+      }
+    },
     "topic.regrets.the_old_one": {
       "purpose": "topic:regrets",
       "shape": "confide",
@@ -4353,6 +5171,157 @@
       "route": {
         "question": "conversations.scene.regrets.the_small_one.respond",
         "opening_beat": "regrets.the_small_one.open"
+      }
+    },
+    "topic.ribbit_ways.rain_choir": {
+      "purpose": "topic:ribbit_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "ribbit",
+            "unknown": "fail"
+          },
+          {
+            "field": "weather.state",
+            "any_of": [
+              "rain",
+              "storm"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.ribbit_ways.rain_choir.respond",
+        "opening_beat": "ribbit_ways.rain_choir.open"
+      }
+    },
+    "topic.ribbit_ways.ribbit_guard_post": {
+      "purpose": "topic:ribbit_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "ribbit",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "ribbit_guard",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.ribbit_ways.ribbit_guard_post.respond",
+        "opening_beat": "ribbit_ways.ribbit_guard_post.open"
+      }
+    },
+    "topic.ribbit_ways.ribbit_sorcerer": {
+      "purpose": "topic:ribbit_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "ribbit",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "ribbit_sorcerer",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.ribbit_ways.ribbit_sorcerer.respond",
+        "opening_beat": "ribbit_ways.ribbit_sorcerer.open"
+      }
+    },
+    "topic.ribbit_ways.trade_and_garden": {
+      "purpose": "topic:ribbit_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "ribbit",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "any_of": [
+              "ribbit_gardener",
+              "ribbit_merchant",
+              "ribbit_fisherman"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 30,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.ribbit_ways.trade_and_garden.respond",
+        "opening_beat": "ribbit_ways.trade_and_garden.open"
       }
     },
     "topic.roots.a_long_line": {
@@ -4618,6 +5587,165 @@
         "opening_beat": "rumors.whispers_out_of_the_hall.open"
       }
     },
+    "topic.sea_dweller_ways.coral_and_forge": {
+      "purpose": "topic:sea_dweller_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "sea_dweller",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "any_of": [
+              "mermorph_coral",
+              "mermorph_architect",
+              "mermorph_blacksmith",
+              "mermorph_farmer"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.sea_dweller_ways.coral_and_forge.respond",
+        "opening_beat": "sea_dweller_ways.coral_and_forge.open"
+      }
+    },
+    "topic.sea_dweller_ways.pelagic_depths": {
+      "purpose": "topic:sea_dweller_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "sea_dweller",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "any_of": [
+              "mermorph_pelagic",
+              "mermorph_hunter",
+              "mermorph_collector"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 30,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.sea_dweller_ways.pelagic_depths.respond",
+        "opening_beat": "sea_dweller_ways.pelagic_depths.open"
+      }
+    },
+    "topic.sea_dweller_ways.polar_and_cavern": {
+      "purpose": "topic:sea_dweller_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "sea_dweller",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "any_of": [
+              "mermorph_polar",
+              "mermorph_cavern"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.sea_dweller_ways.polar_and_cavern.respond",
+        "opening_beat": "sea_dweller_ways.polar_and_cavern.open"
+      }
+    },
+    "topic.sea_dweller_ways.river_and_axolotl": {
+      "purpose": "topic:sea_dweller_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "sea_dweller",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "any_of": [
+              "mermorph_river",
+              "mermorph_axolotl"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.sea_dweller_ways.river_and_axolotl.respond",
+        "opening_beat": "sea_dweller_ways.river_and_axolotl.open"
+      }
+    },
     "topic.season.by_the_calendar": {
       "purpose": "topic:season",
       "shape": "observe",
@@ -4813,6 +5941,153 @@
       "route": {
         "question": "conversations.scene.secret.holding_somebody_elses.respond",
         "opening_beat": "secret.holding_somebody_elses.open"
+      }
+    },
+    "topic.service_ways.honest_trades_and_hearth": {
+      "purpose": "topic:service_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "worker",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "any_of": [
+              "worker_laborer",
+              "worker_cook"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.service_ways.honest_trades_and_hearth.respond",
+        "opening_beat": "service_ways.honest_trades_and_hearth.open"
+      }
+    },
+    "topic.service_ways.noble_commission": {
+      "purpose": "topic:service_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "recruit",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "recruit_noble",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 36,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.service_ways.noble_commission.respond",
+        "opening_beat": "service_ways.noble_commission.open"
+      }
+    },
+    "topic.service_ways.recruit_banner": {
+      "purpose": "topic:service_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "recruit",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "recruit_soldier",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.service_ways.recruit_banner.respond",
+        "opening_beat": "service_ways.recruit_banner.open"
+      }
+    },
+    "topic.service_ways.village_watch": {
+      "purpose": "topic:service_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "village_guard",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "village_guard",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.service_ways.village_watch.respond",
+        "opening_beat": "service_ways.village_watch.open"
       }
     },
     "topic.shared_history.i_took_it_the_wrong_way": {
@@ -5385,6 +6660,109 @@
         "opening_beat": "standing.still_being_read.open"
       }
     },
+    "topic.surrender_parley.after_betrayal_warning": {
+      "purpose": "topic:surrender_parley",
+      "shape": "repair",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.surrender_stage",
+            "is": "surrendered",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.betrayal_count",
+            "at_least": 1,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 55,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.surrender_parley.after_betrayal_warning.respond",
+        "opening_beat": "surrender_parley.after_betrayal_warning.open"
+      }
+    },
+    "topic.surrender_parley.defiant_bargain": {
+      "purpose": "topic:surrender_parley",
+      "shape": "debate",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.surrender_stage",
+            "is": "surrendered",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.surrender_parley.defiant_bargain.respond",
+        "opening_beat": "surrender_parley.defiant_bargain.open"
+      }
+    },
+    "topic.surrender_parley.pleading_and_mercy": {
+      "purpose": "topic:surrender_parley",
+      "shape": "problem_solve",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.surrender_stage",
+            "is": "surrendered",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.betrayal_count",
+            "is": 0,
+            "unknown": "pass"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 40,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.surrender_parley.pleading_and_mercy.respond",
+        "opening_beat": "surrender_parley.pleading_and_mercy.open"
+      }
+    },
     "topic.values.the_one_i_put_down": {
       "purpose": "topic:values",
       "shape": "reminisce",
@@ -5724,6 +7102,109 @@
         "opening_beat": "village.we_are_a_capital_now.open"
       }
     },
+    "topic.wanderer_ways.curiosities_road": {
+      "purpose": "topic:wanderer_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "wandering_trader",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 18,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.wanderer_ways.curiosities_road.respond",
+        "opening_beat": "wanderer_ways.curiosities_road.open"
+      }
+    },
+    "topic.wanderer_ways.trader_llamas": {
+      "purpose": "topic:wanderer_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "wandering_trader",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "wandering_trader",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 30,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.wanderer_ways.trader_llamas.respond",
+        "opening_beat": "wanderer_ways.trader_llamas.open"
+      }
+    },
+    "topic.wanderer_ways.vinery_winemaker": {
+      "purpose": "topic:wanderer_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "wandering_trader",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "wandering_winemaker",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.wanderer_ways.vinery_winemaker.respond",
+        "opening_beat": "wanderer_ways.vinery_winemaker.open"
+      }
+    },
     "topic.weather.the_long_dry": {
       "purpose": "topic:weather",
       "shape": "observe",
@@ -5926,6 +7407,117 @@
       "route": {
         "question": "conversations.scene.wellbeing.worn_out.respond",
         "opening_beat": "wellbeing.worn_out.open"
+      }
+    },
+    "topic.witch_craft.storm_reagents": {
+      "purpose": "topic:witch_craft",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "witch",
+            "unknown": "fail"
+          },
+          {
+            "field": "weather.state",
+            "any_of": [
+              "rain",
+              "storm"
+            ],
+            "unknown": "pass"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 22,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.witch_craft.storm_reagents.respond",
+        "opening_beat": "witch_craft.storm_reagents.open"
+      }
+    },
+    "topic.witch_craft.swamp_cauldron": {
+      "purpose": "topic:witch_craft",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "witch",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "witch_swamp",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 30,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.witch_craft.swamp_cauldron.respond",
+        "opening_beat": "witch_craft.swamp_cauldron.open"
+      }
+    },
+    "topic.witch_craft.volatile_specials": {
+      "purpose": "topic:witch_craft",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "witch",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "witch_special",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.witch_craft.volatile_specials.respond",
+        "opening_beat": "witch_craft.volatile_specials.open"
       }
     },
     "topic.worries.the_late_one": {

@@ -1,0 +1,178 @@
+{
+  "topics": {
+    "social20_runecraft_market_ledger": {
+      "domain": "commerce",
+      "schema_version": 2,
+      "weight": 12,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": true,
+      "conditions": {
+        "max_resentment": 0.6,
+        "required_integrations": ["mca_commerce"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.runecraft.market.start",
+          "responses": [
+            {
+              "id": "ask_supply",
+              "label": "mcaconversations.social20.runecraft.market.r.ask",
+              "attitude": "curious",
+              "next": "explained",
+              "deltas": { "respect": 0.04 }
+            }
+          ]
+        },
+        "explained": {
+          "phrase": "mcaconversations.social20.runecraft.market.explained",
+          "responses": [
+            {
+              "id": "fair_ledger",
+              "label": "mcaconversations.social20.runecraft.market.r.fair",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "trust": 0.04 },
+              "emotion": "contentment"
+            }
+          ]
+        }
+      }
+    },
+    "social20_runecraft_guarantor_vouch": {
+      "domain": "community",
+      "schema_version": 2,
+      "weight": 14,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "priority_tier": "DISCOVERY_QUEST_NOTICE",
+      "preserve_warm_greeting": true,
+      "conditions": {
+        "min_trust": 0.45,
+        "max_resentment": 0.4
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.runecraft.vouch.start",
+          "responses": [
+            {
+              "id": "request_seal",
+              "label": "mcaconversations.social20.runecraft.vouch.r.seal",
+              "attitude": "formal",
+              "next": "sealed",
+              "deltas": { "trust": 0.05, "reliability": 0.05 },
+              "emotion": "pride",
+              "memory": "agreement"
+            },
+            {
+              "id": "thank_warmly",
+              "label": "mcaconversations.social20.runecraft.vouch.r.thank",
+              "attitude": "friendly",
+              "end": true
+            }
+          ]
+        },
+        "sealed": {
+          "phrase": "mcaconversations.social20.runecraft.vouch.sealed",
+          "responses": [
+            {
+              "id": "honor_bond",
+              "label": "mcaconversations.social20.runecraft.vouch.r.honor",
+              "attitude": "friendly",
+              "end": true
+            }
+          ]
+        }
+      }
+    },
+    "social20_runecraft_craft_provenance": {
+      "domain": "professions",
+      "schema_version": 2,
+      "weight": 13,
+      "cooldown_days": 1,
+      "entry_node": "start",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": true,
+      "conditions": {
+        "item_provenance_check": true,
+        "max_resentment": 0.7
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.runecraft.craft.start",
+          "responses": [
+            {
+              "id": "name_maker_courier",
+              "label": "mcaconversations.social20.runecraft.craft.r.makers",
+              "attitude": "formal",
+              "end": true,
+              "deltas": { "respect": 0.06, "familiarity": 0.04 },
+              "emotion": "pride",
+              "memory": "personal_achievement"
+            }
+          ]
+        }
+      }
+    },
+    "social20_runecraft_scholar_discovery": {
+      "domain": "news",
+      "schema_version": 2,
+      "weight": 13,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "priority_tier": "DISCOVERY_QUEST_NOTICE",
+      "preserve_warm_greeting": false,
+      "conditions": {
+        "epistemic_requirement": "firsthand",
+        "skill_verb_gate": "scholarship:1",
+        "max_resentment": 0.6
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.runecraft.discovery.start",
+          "responses": [
+            {
+              "id": "archive_record",
+              "label": "mcaconversations.social20.runecraft.discovery.r.publish",
+              "attitude": "curious",
+              "end": true,
+              "deltas": { "respect": 0.06, "trust": 0.04 },
+              "emotion": "excitement",
+              "memory": "discovery"
+            }
+          ]
+        }
+      }
+    },
+    "social20_runecraft_hearth_tradition": {
+      "domain": "community",
+      "schema_version": 2,
+      "weight": 12,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "priority_tier": "RETURNING_PLAYER_SUMMARY",
+      "preserve_warm_greeting": true,
+      "conditions": {
+        "cultural_clue_or_root": ["reedwater_hearth_grace"],
+        "max_resentment": 0.5
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.runecraft.tradition.start",
+          "responses": [
+            {
+              "id": "share_hearth",
+              "label": "mcaconversations.social20.runecraft.tradition.r.hearth",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "affection": 0.06, "familiarity": 0.05 },
+              "emotion": "contentment",
+              "memory": "celebration"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

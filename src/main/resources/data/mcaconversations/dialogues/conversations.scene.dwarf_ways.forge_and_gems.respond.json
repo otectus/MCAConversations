@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "ask_secret",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "dwarf_ways.forge_and_gems.open.explained"
+            },
+            "conversations_disposition_apply": {
+              "topic": "dwarf_ways.forge",
+              "deltas": {
+                "respect": 2
+              }
+            },
+            "next": "conversations.scene.dwarf_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.dwarf_ways.forge_and_gems.explained"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "admire_skill",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "dwarf_ways.forge_and_gems.open.accepted"
+            },
+            "conversations_disposition_apply": {
+              "topic": "dwarf_ways.forge",
+              "deltas": {
+                "respect": 2,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.scene.dwarf_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.dwarf_ways.forge_and_gems.accepted"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.dwarf_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

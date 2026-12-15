@@ -1,4 +1,4 @@
-> **Current release: 1.8.7.** Verified against Forge `1.8.7` via [parity-1.8.7-adaptations.json](tools/parity/parity-1.8.7-adaptations.json) (`tools/verify_release_parity.py`) and [Compatibility and integrations](docs/COMPATIBILITY.md).
+> **Current status: `2.0.1` + MCA: Mob Compatibility (`0.3.4+` / `0.4.1+`) parity.** See [CHANGELOG.md](CHANGELOG.md) and [Compatibility and integrations](docs/COMPATIBILITY.md) for current platform requirements, Living Social World `2.0.x`, and MobCompat Surrender & Redemption parity.
 > The older 1.6.0 inventory below is retained as historical port documentation.
 
 # PARITY.md — MCA: Conversations 1.20.1 Forge (v1.6.0) → 1.21.1 NeoForge

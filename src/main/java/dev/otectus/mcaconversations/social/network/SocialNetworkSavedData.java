@@ -44,6 +44,10 @@ public final class SocialNetworkSavedData extends SavedData {
     private SocialNetworkSavedData() {
     }
 
+    public static SocialNetworkSavedData createEmptyForTest() {
+        return new SocialNetworkSavedData();
+    }
+
     public static SocialNetworkSavedData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
                 new SavedData.Factory<>(
@@ -178,12 +182,38 @@ public final class SocialNetworkSavedData extends SavedData {
         }
     }
 
+    public NpcRelationEdge getOrCreateEdge(UUID u1, UUID u2, long day) {
+        EdgeKey key = EdgeKey.of(u1, u2);
+        NpcRelationEdge existing = edges.get(key);
+        if (existing == null) {
+            enforceHardDegreeCap(key.a(), SocialBudgets.MAX_NPC_NETWORK_EDGES_HARD);
+            enforceHardDegreeCap(key.b(), SocialBudgets.MAX_NPC_NETWORK_EDGES_HARD);
+            existing = new NpcRelationEdge(key.a(), key.b(), day);
+            edges.put(key, existing);
+            adjacency.computeIfAbsent(key.a(), k -> new ArrayList<>()).add(key);
+            adjacency.computeIfAbsent(key.b(), k -> new ArrayList<>()).add(key);
+            setDirty();
+        }
+        return existing;
+    }
+
+    public int countSchemaVersionBelow(int targetVersion) {
+        int count = 0;
+        for (NpcRelationEdge edge : edges.values()) {
+            if (edge.schemaVersion() < targetVersion) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     @Override
     public CompoundTag save(CompoundTag root, HolderLookup.Provider registries) {
         return save(root);
     }
 
     public CompoundTag save(CompoundTag root) {
+        root.putInt("schema_version", NpcRelationEdge.SCHEMA_VERSION);
         ListTag list = new ListTag();
         for (Map.Entry<EdgeKey, NpcRelationEdge> entry : new TreeMap<>(edges).entrySet()) {
             list.add(entry.getValue().save());

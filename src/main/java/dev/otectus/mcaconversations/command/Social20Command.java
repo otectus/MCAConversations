@@ -235,10 +235,20 @@ public final class Social20Command {
     private static int inspectPerf(CommandSourceStack source) {
         PerfCounters.Stats stats = PerfCounters.SERVER.all().get(PerfCounters.Section.SOCIAL_SYSTEMS);
         int npcs = SocialNetworkSavedData.get(source.getServer()).totalEdgeCount();
+        int queueDepth = SocialEventBus.pendingCount();
+        long oldestAge = SocialEventBus.oldestQueuedAgeTicks(WorldClock.gameTime(source.getServer()));
+        var backpressure = SocialBudgets.evaluateBackpressure(stats.p95() / 1000L, queueDepth);
+        long forcedByConversations = PerfCounters.SERVER.count(PerfCounters.Count.FORCED_CHUNK_TICKETS_ADDED);
+        Map<String, Long> saveBytes = SocialBudgets.estimateSocialSaveBytes(source.getServer());
         source.sendSuccess(() -> Component.literal("[Social 2.0 Perf] SOCIAL_SYSTEMS p50="
                 + String.format("%.1f", stats.p50() / 1000.0D) + "us p95="
-                + String.format("%.1f", stats.p95() / 1000.0D) + "us max="
-                + String.format("%.1f", stats.max() / 1000.0D) + "us | networkEdges=" + npcs), false);
+                + String.format("%.1f", stats.p95() / 1000.0D) + "us p99="
+                + String.format("%.1f", stats.p99() / 1000.0D) + "us max="
+                + String.format("%.1f", stats.max() / 1000.0D) + "us | queue=" + queueDepth
+                + " (oldest=" + oldestAge + "t) stage=" + backpressure
+                + " forcedTickets=" + forcedByConversations
+                + " networkEdges=" + npcs
+                + " saveBytes=" + saveBytes), false);
         return Command.SINGLE_SUCCESS;
     }
 
@@ -264,7 +274,10 @@ public final class Social20Command {
                 idOpt.map(VillagerIdentityRecord::interests).map(Set::copyOf).orElse(Set.of()),
                 McaCompat.getProfessionId(v).orElse("villager"),
                 McaCompat.getAgeGroup(v).orElse("adult"),
-                idOpt.flatMap(VillagerIdentityRecord::culturalBackground).orElse(""),
+                dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver.profileOf(v)
+                        .map(dev.otectus.mcaconversations.compat.mobcompat.MobCompatProfile::cultureId)
+                        .or(() -> idOpt.flatMap(VillagerIdentityRecord::culturalBackground))
+                        .orElse(""),
                 Set.of(),
                 Map.of(),
                 Set.of());

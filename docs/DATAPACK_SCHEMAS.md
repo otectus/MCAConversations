@@ -19,7 +19,8 @@ During server startup and `/reload`, `ContentStaging.socialDialogues` runs `Soci
 
 ## Built-In 2.0.0 Social Dialogues & Sample Packs
 
-- **Built-in Content (`data/mcaconversations/social_dialogues/`)**: 6 modular JSON packs (`01`..`06`) delivering 26 complete themes across `en_us`, `pt_br`, and `pt_pt` with zero placeholder errors or untranslated keys.
+- **Built-in Content (`data/mcaconversations/social_dialogues/`)**: Modular JSON packs (`01`..`06` core, `07`..`08` Runecraft/succession, plus optional `09_mobcompat_species.json` and `10_mobcompat_surrender_redemption.json` for `MCA: Mob Compatibility`) across `en_us`, `pt_br`, and `pt_pt` with zero placeholder errors or untranslated keys.
+- **Topic Catalog MobCompat Gates (`conversation_catalog/topics.json`)**: Topics may declare `"mobcompat_species"` and/or `"mobcompat_surrender_state"` arrays (`calmly_surrendered`, `surrendered`, `retaliating`, `redeemed`, `ever_surrendered`, `betrayed`, `triggered_by_player`, `none`), evaluated by `TopicGate` and emitted by `TopicPackCompiler`.
 - **Worked Examples (`datapack_samples/`)**:
   - `12-social-everyday-life`: Hobby-gated stargazing conversation.
   - `13-branching-relationship-arc`: Respect/familiarity-gated mentorship branching arc.

@@ -41,17 +41,32 @@ final class PerfCommand {
     private static int status(CommandSourceStack source) {
         PerfCounters perf = PerfCounters.SERVER;
         send(source, "Conversations tick sections over the last " + Math.min(perf.ticks(), PerfCounters.WINDOW_TICKS - 1L)
-                + " ticks (microseconds: p50 / p95 / max / total, ticks run):");
+                + " ticks (microseconds: p50 / p95 / p99 / max / total, ticks run):");
         for (Map.Entry<PerfCounters.Section, PerfCounters.Stats> entry : perf.all().entrySet()) {
             PerfCounters.Stats stats = entry.getValue();
-            send(source, String.format("  %-18s %8.1f %8.1f %8.1f %10.1f  %d", entry.getKey(),
-                    micros(stats.p50()), micros(stats.p95()), micros(stats.max()), micros(stats.total()),
+            send(source, String.format("  %-18s %8.1f %8.1f %8.1f %8.1f %10.1f  %d", entry.getKey(),
+                    micros(stats.p50()), micros(stats.p95()), micros(stats.p99()), micros(stats.max()), micros(stats.total()),
                     stats.ticksRun()));
         }
+        long gameTime = source.getServer().overworld().getGameTime();
+        var clockData = dev.otectus.mcaconversations.social.clock.SocialClockSavedData.get(source.getServer());
+        int queueDepth = dev.otectus.mcaconversations.social.event.SocialEventBus.pendingCount();
+        long oldestAge = dev.otectus.mcaconversations.social.event.SocialEventBus.oldestQueuedAgeTicks(gameTime);
+        var socialStats = perf.stats(PerfCounters.Section.SOCIAL_SYSTEMS);
+        var backpressure = dev.otectus.mcaconversations.social.budget.SocialBudgets.evaluateBackpressure(
+                socialStats.p95() / 1000L, queueDepth);
         send(source, "Live: sessions=" + ConversationSessions.size()
                 + " discussions=" + ConversationPresence.handles().size()
                 + " holds=" + VillagerAttention.activeHolds().size()
-                + " queuedReplies=" + ChatModeScheduler.size());
+                + " queuedReplies=" + ChatModeScheduler.size()
+                + " socialQueue=" + queueDepth
+                + " oldestSocialAgeTicks=" + oldestAge
+                + " businessDay=" + clockData.monotonicBusinessDay()
+                + " backpressure=" + backpressure
+                + " zeroChunkTicketAssertion=" + (perf.count(PerfCounters.Count.FORCED_CHUNK_TICKETS_ADDED) == 0L ? "PASS" : "FAIL"));
+        Map<String, Long> saveBytes = dev.otectus.mcaconversations.social.budget.SocialBudgets.estimateSocialSaveBytes(source.getServer());
+        long totalSaveBytes = saveBytes.values().stream().mapToLong(Long::longValue).sum();
+        send(source, "Social save bytes (total=" + totalSaveBytes + "): " + saveBytes);
         StringBuilder counts = new StringBuilder("Examined since reset:");
         for (PerfCounters.Count count : PerfCounters.Count.values()) {
             counts.append(' ').append(count.name().toLowerCase(java.util.Locale.ROOT)).append('=')

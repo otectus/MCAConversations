@@ -66,6 +66,17 @@ public final class SocialEventBus {
         }
     }
 
+    /** Age in ticks of the oldest currently queued social event, or {@code 0} when empty. */
+    public static long oldestQueuedAgeTicks(long currentGameTime) {
+        synchronized (LOCK) {
+            SocialEventView head = QUEUE.peekFirst();
+            if (head == null) {
+                return 0L;
+            }
+            return Math.max(0L, currentGameTime - head.gameTime());
+        }
+    }
+
     public static boolean publish(SocialEventView event) {
         if (event == null || event.type() == null || event.eventId() == null) {
             return false;
@@ -176,9 +187,27 @@ public final class SocialEventBus {
                 McaConversations.LOGGER.debug("Internal social event subscriber failed for {}", event.type(), t);
             }
         }
+        SocialEventView publicSafeEvent = event.visibilityScope().stripsPrivateActorIds()
+                ? new SocialEventView(
+                        event.eventId(),
+                        event.type(),
+                        event.sourceMod(),
+                        Optional.empty(),
+                        Optional.empty(),
+                        Set.of(),
+                        event.settlementId(),
+                        event.gameDay(),
+                        event.gameTime(),
+                        event.correlationId(),
+                        event.hopDepth(),
+                        event.visibility(),
+                        event.publicSummary(),
+                        event.visibilityScope(),
+                        event.publicSummary())
+                : event;
         for (SocialEventListener listener : SocialExtensionRegistry.instance().eventListeners()) {
             try {
-                listener.onSocialEvent(server, event);
+                listener.onSocialEvent(server, publicSafeEvent);
             } catch (Throwable t) {
                 SocialBudgets.recordListenerError();
                 McaConversations.LOGGER.debug(
@@ -187,7 +216,7 @@ public final class SocialEventBus {
         }
         if (server != null) {
             try {
-                NeoForge.EVENT_BUS.post(new SocialEventPostedEvent(server, event));
+                NeoForge.EVENT_BUS.post(new SocialEventPostedEvent(server, publicSafeEvent));
             } catch (Throwable t) {
                 SocialBudgets.recordListenerError();
                 McaConversations.LOGGER.debug("NeoForge bus post failed for social event {}", event.type(), t);

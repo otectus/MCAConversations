@@ -109,6 +109,7 @@ public final class ChatDelivery {
         MinecraftServer server = player.getServer();
         long now = server != null ? server.overworld().getGameTime() : 0L;
         int delay = ChatModeScheduler.computeDelayTicks(cfg.chatModeReplyDelayTicks.get(), voiced.length());
+        delay = dev.otectus.mcaconversations.compat.mobcompat.MobCompatTendencies.scaleReplyDelayTicks(villager, delay);
         delay += Math.max(0, extraDelayTicks);
         UtteranceAudience classified = audience == null ? classify(villager, player) : audience;
         boolean publicReplies = cfg.chatModePublicReplies.get() && classified.bystandersMayHear();
@@ -292,7 +293,15 @@ public final class ChatDelivery {
     private static Voiced voice(Component line, Entity villager, ServerPlayer player) {
         LineVoice.Voiced voiced = LineVoice.pin(line, villager, player);
         int length = voiced.length() > 0 ? voiced.length() : typedLength(voiced.line().getString());
-        return new Voiced(voiced.line(), length);
+        String rawKey = "";
+        if (line != null && line.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc) {
+            rawKey = tc.getKey();
+        } else if (voiced.line().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc2) {
+            rawKey = tc2.getKey();
+        }
+        Component framed = dev.otectus.mcaconversations.compat.mobcompat.MobCompatMannerisms
+                .maybeWrap(voiced.line(), villager, player, rawKey, false);
+        return new Voiced(framed, length);
     }
 
     /**

@@ -60,7 +60,8 @@ public abstract class VillagerMessageSpeechMixin {
         try {
             Component spoken = SpeechAssociation.beforeSpeech(message, null);
             mcaconversations$sighted(message);
-            return spoken;
+            return dev.otectus.mcaconversations.client.dialogue.emotion.EmotionSourceResolver
+                    .sanitizeForSpeech(spoken);
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("speech association before speech failed; MCA's behaviour stands", t);
             return message;

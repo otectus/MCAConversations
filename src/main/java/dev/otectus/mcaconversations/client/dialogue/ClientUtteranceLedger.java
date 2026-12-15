@@ -189,7 +189,7 @@ public final class ClientUtteranceLedger {
 
     /** The sentence as speech would read it: the drawn text with emotion markup stripped. */
     static String plainText(Component display) {
-        return dev.otectus.mcaconversations.client.townstead.ConversationsEmotionTags
-                .strip(display.getString());
+        return dev.otectus.mcaconversations.client.dialogue.emotion.EmotionMarkupParser
+                .stripToPlainText(display == null ? "" : display.getString());
     }
 }

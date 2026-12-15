@@ -92,7 +92,14 @@ public enum TemplateVariable {
     /** What the villager's top unpaused production order makes, by the item's own name. */
     TOWNSTEAD_WORK_PRODUCT("mcaconversations.fallback.townstead_work_product"),
     /** The hangout venue the villager is visiting, in plain words. */
-    TOWNSTEAD_VENUE("mcaconversations.fallback.townstead_venue");
+    TOWNSTEAD_VENUE("mcaconversations.fallback.townstead_venue"),
+
+    // --- MCA: Mob Compatibility ---
+    MOBCOMPAT_SPECIES_NAME("mcaconversations.fallback.mobcompat_species"),
+    MOBCOMPAT_ROLE_TITLE("mcaconversations.fallback.mobcompat_role"),
+    MOBCOMPAT_HOMELAND("mcaconversations.fallback.mobcompat_homeland"),
+    MOBCOMPAT_REDEMPTION_ITEM("mcaconversations.fallback.mobcompat_redemption_item"),
+    MOBCOMPAT_FORMER_ROLE("mcaconversations.fallback.mobcompat_former_role");
 
     private final String fallbackKey;
 

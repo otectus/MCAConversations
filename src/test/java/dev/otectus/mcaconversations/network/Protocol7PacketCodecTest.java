@@ -72,6 +72,22 @@ class Protocol7PacketCodecTest {
                 new SocialActivityHudS2CPacket(
                         UUID.randomUUID(), "mcaconversations:chess", "active", 2, 3),
                 "social_activity_hud");
+        roundTrip(
+                SocialJournalActionC2SPacket.TYPE,
+                SocialJournalActionC2SPacket.STREAM_CODEC,
+                new SocialJournalActionC2SPacket(
+                        SocialJournalActionC2SPacket.Action.LETTER_CLAIM_ATTACHMENT,
+                        Optional.of(UUID.randomUUID()),
+                        "click-1"),
+                "social_journal_action");
+        roundTrip(
+                SocialRunecraftSyncS2CPacket.TYPE,
+                SocialRunecraftSyncS2CPacket.STREAM_CODEC,
+                new SocialRunecraftSyncS2CPacket(
+                        List.of(new SocialRunecraftSyncS2CPacket.StandingSummaryEntry("settlement_commons", "trusted", "fair_trade")),
+                        List.of(new SocialRunecraftSyncS2CPacket.ReturnCardEntry("letter:1", "Nell wrote from Cinderbank.", 14L)),
+                        true, false, List.of("reedwater"), List.of("share_secret_herb")),
+                "social_runecraft_sync");
     }
 
     @Test

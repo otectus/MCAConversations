@@ -51,6 +51,7 @@ one you have trimmed by hand) picks up the new default.
 | `showSpeakerPortrait` | `true` | Show the speaking villager's portrait in the dialogue card header where the style supports it. The `MINIMAL` style intentionally omits the portrait; `RESPONSIVE` shows it when this is enabled and space allows; `MCA_ORIGINAL` follows MCA's own behavior |
 | `questionRevealMode` | `OFF` | How the villager's line appears: `OFF` shows it at once; `FAST` reveals it over a few ticks (ignored when `motionMode` is `OFF` and in `MCA_ORIGINAL` mode). Any input completes the reveal instantly |
 | `deliveredHistoryEntries` | `64` | How many delivered lines and sent responses the card's history drawer keeps in memory. The drawer is collapsed by default, holds only what this client actually received, is cleared on disconnect and world change, and is never written to disk or exported. `0` disables the drawer |
+| `overrideTownsteadDialogueGui` | `true` | *(2.0.1+)* Override Townstead's RPG dialogue screen by default (`true`) so MCA: Conversations owns dialogue presentation without editing `townstead-client.toml` (`CostumeTalk` preserved). Set `false` to let Townstead draw its RPG dialogue screen |
 
 #### The two card utilities
 
@@ -173,6 +174,19 @@ decides, and turning either off tells the server, which then stops sending it to
 | `[signals] spokenLineBubbles` | `false` | Also show a villager's typed-chat line, briefly, in their bubble: up to three short wrapped lines (the rest ends in "…"), in place of their attention icon, which returns afterwards — never two bubbles over one villager. Only lines that already reached your chat (replies, greetings, farewells, public replies you overheard), and never options, heart changes or a private line the server did not send you; the full line stays in chat. Lines shown in the dialogue screen are not repeated, and a bubble is never narrated or spoken |
 | `[signals] spokenLineTicks` | `120` | How long a spoken-line bubble stays (40–400 client ticks); it fades out over the last 10 under `FULL` and `REDUCED` motion |
 
+## `[emotions]` (client) — 2.0.1
+
+Expressive typography, WCAG-checked colors, per-glyph motion, and emotion-aware typewriter cadence for inline `<emotion>` tags and sidecars. Purely client-side and cosmetic: disabling visual effects strips tags cleanly so literal markup never appears in UI, chat, history, bubbles, TTS, or narration.
+
+| Option | Default | Range | Meaning |
+|---|---|---|---|
+| `emotionalDialogueEnabled` | `true` | | Master toggle for emotional colors, emphasis, and animation across Conversations, native MCA, chat, and bubbles. When `false`, markup is still parsed and stripped cleanly |
+| `emotionAnimationsEnabled` | `true` | | Enable per-glyph emotional text motion inside dialogue screens and full-motion spoken bubbles |
+| `emotionAnimationIntensity` | `1.0` | `0.0`–`1.5` | Multiplier on glyph displacement amplitudes (`motionMode = REDUCED` scales further to 40%; `OFF` stops motion cleanly) |
+| `emotionAnimationDurationSeconds` | `6.0` | `0.0`–`60.0` | Maximum seconds an ongoing emotion animation plays per line before smoothly settling (`0.0` keeps continuous motion active indefinitely) |
+| `emotionTypewriterPacing` | `true` | | Modulate question reveal speed with emotion cadence, deterministic jitter, and punctuation pauses (respects `questionRevealMode` and `motionMode`) |
+| `emotionChatFormatting` | `true` | | Apply static emotion styling (colors/italic/underline/bold without motion) to villager lines in chat and proximity chat |
+
 The card's settings pane carries the everyday switches — villager gestures, attention bubbles, spoken lines in bubbles — and,
 while you are talking to a villager who is showing you a signal, *remind me later* (hides that signal
 for the server's snooze interval; it stays new), *hide this villager's signals* (until
@@ -191,6 +205,7 @@ for the server's snooze interval; it stays new), *hide this villager's signals* 
 | `enableCrime` | `true` | MCA: Crime integration is inert: the four `conversations_crime_*` conditions score 0, the `crime.*` context fields read UNAVAILABLE, witnesses write no memory and Crime's guard lines are not voiced. Only ever active when the `mcacrime` mod is installed (1.8.0). |
 | `enableWeatherLines` | `true` | weather-aware lines are off; the `conversations_weather` condition and the `world` feature flag score as disabled |
 | `enableBranching` | `true` | converted topics fall back to their 1.0.0 one-line result and return to the category, payout and all. Nothing is ever left as an empty page: each starter carries an explicit legacy fallback |
+| `keepDialogueGuiOpen` | `true` | native MCA dialogue buttons (`Chat`, `Rumors`, `Tell joke`, `Hug`, etc.) and non-container actions revert to MCA's default behavior of closing the GUI screen and printing replies only in chat |
 
 ### `hubEntryMode` (default `ADDITIVE`)
 
@@ -610,6 +625,22 @@ Run `/conversations context capabilities` in game to see the live context fields
 | `contextCacheTicks` | `200` | 0–6000 | how long a resolved villager-to-capital lookup is reused, in ticks. 0 re-resolves every read, which is correct but scans the capital registry far more often |
 | `debug` | `false` | | verbose logging for the Capitals binding and context reads |
 
+## `[mobcompat]`
+
+Optional [MCA: Mob Compatibility](docs/COMPATIBILITY.md) (`0.3.4+` / `0.4.1+`) integration. **Without MobCompat installed, none of this runs and standard villager dialogue is unchanged.**
+
+| Option | Default | Meaning |
+|---|---|---|
+| `enabled` | `true` | Master toggle for MobCompat species, roles, and characters integration |
+| `speciesVoices` | `true` | Remap chat-mode speech onto species and role dialogue pools across all 12 MobCompat archetypes |
+| `speciesMannerisms` | `true` | Wrap selected non-species lines in register-aware species mannerisms |
+| `speciesTopics` | `true` | Enable the MobCompat category (`conversations.cat.mobcompat`) and species/role topics |
+| `speciesBehavior` | `true` | Apply species greeting cadence, reply latency, disposition scaling, and gesture restraint |
+| `rootGreetings` | `true` | Use species-, role-, surrender-, and redemption-aware root dialogue greetings |
+| `surrenderDialogue` | `true` | Enable contextual surrender/betrayal/redemption speech, `surrender_parley` & `redeemed_life` topics, and in-dialogue redemption (`0.4.1+`) |
+| `surrenderGossip` | `true` | Seed village gossip (`outlaw_surrendered`, `outlaw_redeemed`, `surrender_betrayed`) and nearby villager witness barks/opinions (`0.4.1+`) |
+| `surrenderMemories` | `true` | Record lasting MCA memories, `SocialMemory` turning points, relationship/disposition shifts, and emotional causes from surrender encounters (`0.4.1+`) |
+
 ## `[debug]`
 
 | Option | Default | Meaning |
@@ -626,7 +657,7 @@ Optional API build overrides (`mcaQuestsApiPath`, `mcaReputationApiPath`) are Gr
 ## 2.0.0 Presentation & Living Social World Options
 
 ### Client `[camera]`, `[accessibility]`, and `[journal]` (`mcaconversations-client.toml`)
-- `display.dialogueMenuStyle` default is **`CINEMATIC`** in 2.0.0 (`CINEMATIC`, `RESPONSIVE`, `MINIMAL`, `MCA_ORIGINAL`); existing saved files retain their explicitly stored preference.
+- `display.dialogueMenuStyle` default is **`CINEMATIC`** in 2.0.0 (`CINEMATIC`, `RESPONSIVE`, `MINIMAL`, `MCA_ORIGINAL`); existing saved files retain their explicitly stored preference. `display.overrideTownsteadDialogueGui` (`true`, `2.0.1+`) overrides Townstead's RPG dialogue screen by default.
 - `[camera]`: `cinematicCameraEnabled` (`true`), `cinematicFovOffset` (`-10.0`, range `-25.0..0.0`), `cinematicSmoothness` (`0.18`, range `0.05..1.0`), `cinematicYieldToTownstead` (`true`).
 - `[accessibility]`: `dialogueScale` (`1.0`, range `0.75..1.5`), `textSpeedMultiplier` (`1.0`, range `0.5..3.0`).
 - `[journal]`: `socialJournalEnabled` (`true`).

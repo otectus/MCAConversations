@@ -100,6 +100,8 @@ public final class Dispositions {
                 deltas = new java.util.EnumMap<>(deltas);
                 deltas.remove(DispositionAxis.ATTRACTION);
             }
+            deltas = dev.otectus.mcaconversations.compat.mobcompat.MobCompatTendencies
+                    .scaleDispositionDeltas(villager, deltas);
             if (deltas.isEmpty()) {
                 return;
             }

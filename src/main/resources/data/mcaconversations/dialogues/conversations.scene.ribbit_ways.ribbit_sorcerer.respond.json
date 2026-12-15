@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "ask_staff",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "ribbit_ways.ribbit_sorcerer.open.explained"
+            },
+            "conversations_disposition_apply": {
+              "topic": "ribbit_ways.sorcerer",
+              "deltas": {
+                "respect": 2
+              }
+            },
+            "next": "conversations.scene.ribbit_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.ribbit_ways.ribbit_sorcerer.explained"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "respect_lore",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "ribbit_ways.ribbit_sorcerer.open.nodded"
+            },
+            "conversations_disposition_apply": {
+              "topic": "ribbit_ways.sorcerer",
+              "deltas": {
+                "warmth": 2,
+                "respect": 2
+              }
+            },
+            "next": "conversations.scene.ribbit_ways.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.ribbit_ways.ribbit_sorcerer.nodded"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.ribbit_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

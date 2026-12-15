@@ -65,7 +65,16 @@ public enum FeatureId {
     VILLAGE_CULTURE("village_culture", () -> McaConversationsConfig.COMMON.dynamicEnabled.get()
             && McaConversationsConfig.COMMON.villageCultureEnabled.get()),
     GROUP("group", () -> McaConversationsConfig.COMMON.dynamicEnabled.get()
-            && McaConversationsConfig.COMMON.groupEnabled.get());
+            && McaConversationsConfig.COMMON.groupEnabled.get()),
+
+    // MCA: Mob Compatibility features.
+    MOBCOMPAT("mobcompat", () -> McaConversationsConfig.COMMON.mobCompatEnabled.get()),
+    MOBCOMPAT_TOPICS("mobcompat_topics", () -> McaConversationsConfig.COMMON.mobCompatEnabled.get()
+            && McaConversationsConfig.COMMON.mobCompatSpeciesTopics.get()),
+    MOBCOMPAT_ROOT("mobcompat_root", () -> McaConversationsConfig.COMMON.mobCompatEnabled.get()
+            && McaConversationsConfig.COMMON.mobCompatRootGreetings.get()),
+    MOBCOMPAT_SURRENDER("mobcompat_surrender", () -> McaConversationsConfig.COMMON.mobCompatEnabled.get()
+            && McaConversationsConfig.COMMON.mobCompatSurrenderDialogue.get());
 
     private static final Map<String, FeatureId> BY_NAME = index();
 

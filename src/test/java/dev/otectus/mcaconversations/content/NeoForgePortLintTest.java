@@ -94,7 +94,7 @@ class NeoForgePortLintTest {
                         + "and its target constructors no longer exist");
         String config = Files.readString(RESOURCES.resolve("mcaconversations.mixins.json"),
                 StandardCharsets.UTF_8);
-        assertFalse(config.contains("VillagerMessageMixin"));
+        assertFalse(containsToken(config, "VillagerMessageMixin"));
     }
 
     @Test

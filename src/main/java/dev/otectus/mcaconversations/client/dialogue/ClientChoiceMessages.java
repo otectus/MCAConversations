@@ -190,6 +190,11 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
                 && STATE.activeFor(ConversationSession.Frontend.CHAT);
     }
 
+    /** True when {@code candidateScreen} is a companion child screen parked over an active dialogue screen. */
+    public static boolean isChildDialogueScreen(Object candidateScreen) {
+        return false;
+    }
+
     /**
      * Reconciles the claim against the window.
      *

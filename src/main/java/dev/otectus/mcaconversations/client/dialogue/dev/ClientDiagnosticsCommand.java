@@ -85,9 +85,12 @@ public final class ClientDiagnosticsCommand {
         String screen = minecraft.screen == null ? "none" : minecraft.screen.getClass().getSimpleName();
         lines.add("  style=" + ClientChoiceController.dialogueMenuStyle() + " screen=" + screen
                 + " townstead=" + ModList.get().isLoaded("townstead")
+                + " overrideTownsteadGui=" + McaConversationsConfig.overrideTownsteadDialogueGui()
                 + " onlineTTS=" + McaHandles.onlineTtsEnabled() + " model=" + McaHandles.Speech.onlineTtsModel()
                 + " voicePack=" + voicePack + " chatModeSpeech=" + McaConversationsConfig.chatModeSpeech()
                 + " speechTrace=" + ClientDiagnostics.speechTrace());
+        lines.add("  shoulderSurfing: "
+                + dev.otectus.mcaconversations.client.camera.DialogueShoulderSurfingHandler.statusSummary());
         // 1.8.3: gestures and signals on this client (counts only).
         lines.add("  gestures: amplitude=" + McaConversationsConfig.gestureAmplitude() + " clips="
                 + dev.otectus.mcaconversations.client.expression.AnimationAssets.current().clips().size()

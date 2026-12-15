@@ -75,7 +75,8 @@ class ContentLintTest {
                     "conversations_profile", "conversations_context", "conversations_episode",
                     "conversations_thread", "conversations_commitment", "conversations_claim",
                     "conversations_opinion", "conversations_role", "conversations_culture",
-                    "conversations_recent", "conversations_scene", "conversations_exchange").stream(),
+                    "conversations_recent", "conversations_scene", "conversations_exchange",
+                    "conversations_mobcompat").stream(),
             TownsteadConditions.TYPES.stream())
             .collect(java.util.stream.Collectors.toUnmodifiableSet());
 
@@ -92,7 +93,8 @@ class ContentLintTest {
             // Living histories. Every one instantiates an authored template rather than a
             // shape, so a result can never invent an episode kind or an unregistered promise.
             "conversations_episode", "conversations_thread", "conversations_commitment",
-            "conversations_claim", "conversations_opinion", "conversations_role");
+            "conversations_claim", "conversations_opinion", "conversations_role",
+            "conversations_mobcompat_redeem");
 
     /** The four quest-aware condition keys, whose values are objects ({scope,min}), not MCA enum strings. */
     private static final Set<String> QUEST_CONDITION_KEYS = Set.of(
@@ -820,6 +822,16 @@ class ContentLintTest {
             // dialogue.conversations.topics.nothing_new is said from TopicExhaustion when a category
             // page has no unfinished topic left; no dialogue file names it.
             if (base.equals("dialogue." + TopicExhaustion.NOTHING_NEW_PHRASE)) {
+                continue;
+            }
+            // dialogue.conversations.mobcompat.{root,surrender,betrayed,redeemed,witness,redeem}.* are
+            // species/role/surrender/redemption pools referenced from Java.
+            if (base.startsWith("dialogue.conversations.mobcompat.root.")
+                    || base.startsWith("dialogue.conversations.mobcompat.surrender.")
+                    || base.startsWith("dialogue.conversations.mobcompat.betrayed.")
+                    || base.startsWith("dialogue.conversations.mobcompat.redeemed.")
+                    || base.startsWith("dialogue.conversations.mobcompat.witness.")
+                    || base.startsWith("dialogue.conversations.mobcompat.redeem.")) {
                 continue;
             }
             if (!referenced.contains(base) && !mcaPoolBases.contains(base)) {

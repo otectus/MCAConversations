@@ -56,8 +56,12 @@ public abstract class TownsteadRpgDialogueScreenMixin implements DialogueHostScr
 
     @Inject(method = "<init>", at = @At("RETURN"), require = 0, remap = false)
     private void mcaconversations$claimDialogueScreen(@Coerce Object villager, CallbackInfo ci) {
-        mcaconversations$released = false;
         mcaconversations$closedByServer = false;
+        if (dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride.shouldSuppressScreen(this)) {
+            mcaconversations$released = true;
+            return;
+        }
+        mcaconversations$released = false;
         ClientChoiceMessages.screenOpened(this, villagerUUID);
     }
 

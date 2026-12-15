@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "ask_signals",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "kobold_ways.more.chirped"
+            },
+            "conversations_disposition_apply": {
+              "topic": "kobold_ways.pack",
+              "deltas": {
+                "warmth": 2
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.kobold_ways.more.chirped"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "praise_loyalty",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "kobold_ways.more.honored"
+            },
+            "conversations_disposition_apply": {
+              "topic": "kobold_ways.pack",
+              "deltas": {
+                "trust": 2,
+                "respect": 2
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.kobold_ways.more.honored"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.kobold_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

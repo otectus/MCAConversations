@@ -6,10 +6,13 @@
       "weight": 14,
       "cooldown_days": 2,
       "entry_node": "start",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": true,
       "conditions": {
         "min_familiarity": 0.3,
         "max_resentment": 0.3,
-        "hobbies": ["fishing"]
+        "hobbies": ["fishing"],
+        "skill_verb_gate": "tracking_survey:1"
       },
       "nodes": {
         "start": {

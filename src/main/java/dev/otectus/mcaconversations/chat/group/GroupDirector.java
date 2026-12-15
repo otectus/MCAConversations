@@ -155,7 +155,20 @@ public final class GroupDirector {
                 continue;
             }
             GroupRelation relation = observe(level, lead, bystander, subject.orElse(null));
-            for (GroupShape shape : shapesForBeat(relation, topicSubject, act, subject.orElse(null))) {
+            List<GroupShape> shapes = new ArrayList<>(shapesForBeat(relation, topicSubject, act, subject.orElse(null)));
+            if (!shapes.contains(GroupShape.FRIENDLY_DISAGREEMENT) && level.getServer() != null
+                    && !topicSubject.isBlank()) {
+                net.minecraft.resources.ResourceLocation subjId =
+                        net.minecraft.resources.ResourceLocation.tryBuild("mcaconversations", topicSubject.replace('.', '/'));
+                if (subjId != null && dev.otectus.mcaconversations.social.network.SocialNetworkSavedData
+                        .get(level.getServer())
+                        .peek(lead.getUUID(), bystander.getUUID())
+                        .flatMap(e -> e.activeConflictFor(subjId))
+                        .isPresent()) {
+                    shapes.add(GroupShape.FRIENDLY_DISAGREEMENT);
+                }
+            }
+            for (GroupShape shape : shapes) {
                 offers.add(new GroupInterjection(shape, bystander.getUUID(), leadBeat,
                         relation.knowledge().orElse(KnowledgeSource.UNKNOWN_RUMOR)));
             }

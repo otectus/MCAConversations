@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "ask_elements",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "witch_craft.volatile_specials.open.explained"
+            },
+            "conversations_disposition_apply": {
+              "topic": "witch_craft.special",
+              "deltas": {
+                "respect": 2
+              }
+            },
+            "next": "conversations.scene.witch_craft.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.witch_craft.volatile_specials.explained"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "admire_nerve",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "witch_craft.volatile_specials.open.praised"
+            },
+            "conversations_disposition_apply": {
+              "topic": "witch_craft.special",
+              "deltas": {
+                "respect": 2,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.scene.witch_craft.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.witch_craft.volatile_specials.praised"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.witch_craft.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

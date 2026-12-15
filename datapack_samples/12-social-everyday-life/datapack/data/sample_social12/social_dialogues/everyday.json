@@ -6,6 +6,8 @@
       "weight": 12,
       "cooldown_days": 2,
       "entry_node": "start",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": true,
       "conditions": {
         "max_resentment": 0.4,
         "hobbies": ["stargazing"]

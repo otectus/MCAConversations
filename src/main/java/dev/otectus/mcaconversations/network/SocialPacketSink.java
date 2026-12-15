@@ -23,4 +23,7 @@ public interface SocialPacketSink {
 
     default void socialActivityHud(SocialActivityHudS2CPacket message) {
     }
+
+    default void syncRunecraftSocial(SocialRunecraftSyncS2CPacket message) {
+    }
 }

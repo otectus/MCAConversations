@@ -1,0 +1,107 @@
+{
+  "answers": [
+    {
+      "name": "ask_ink",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "arcane_ways.open.explained"
+            },
+            "conversations_disposition_apply": {
+              "topic": "arcane_ways.discipline",
+              "deltas": {
+                "respect": 2
+              }
+            },
+            "next": "conversations.topic.arcane_ways.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.arcane_ways.open.explained"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "respect_discipline",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "arcane_ways.open.endorsed"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.arcane_ways.respected",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "arcane_ways.discipline",
+              "deltas": {
+                "respect": 3,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.topic.arcane_ways.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.arcane_ways.open.endorsed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "doubt_magic",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "arcane_ways.open.rebutted"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.arcane_ways.dismissed",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "arcane_ways.discipline",
+              "deltas": {
+                "respect": -1,
+                "tension": 2
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.arcane_ways.open.rebutted"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.arcane_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,7 @@ class PerfCountersTest {
         PerfCounters.Stats stats = perf.stats(PerfCounters.Section.GOSSIP_SCAN);
         assertEquals(50_000L, stats.p50());
         assertEquals(95_000L, stats.p95());
+        assertEquals(99_000L, stats.p99());
         assertEquals(100_000L, stats.max());
         assertEquals(5_050_000L, stats.total());
         assertEquals(100, stats.ticksRun());

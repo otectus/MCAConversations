@@ -167,7 +167,7 @@ public final class PlayerEmoteResponses {
         double r2 = radius * radius;
         List<Entity> nearby = new ArrayList<>(level.getEntities((Entity) null, player.getBoundingBox().inflate(radius),
                 entity -> entity.isAlive() && McaCompat.isMcaVillager(entity)
-                        && !dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons.isHostilePerson(entity)
+                        && !dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons.isNonSocialPerson(entity)
                         && entity.distanceToSqr(player) <= r2));
         Vec3 eye = player.getEyePosition();
         Vec3 look = player.getViewVector(1.0F);

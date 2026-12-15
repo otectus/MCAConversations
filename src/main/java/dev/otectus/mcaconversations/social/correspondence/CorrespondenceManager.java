@@ -1,11 +1,14 @@
 package dev.otectus.mcaconversations.social.correspondence;
 
+import dev.otectus.mcaconversations.McaConversationsConfig;
 import dev.otectus.mcaconversations.api.v1.event.SocialEventType;
 import dev.otectus.mcaconversations.api.v1.event.SocialEventVisibility;
+import dev.otectus.mcaconversations.api.v1.model.LetterLifecycleState;
 import dev.otectus.mcaconversations.api.v1.model.MemoryCategory;
 import dev.otectus.mcaconversations.api.v1.model.MemoryView;
 import dev.otectus.mcaconversations.api.v1.spi.CorrespondenceDeliveryAdapter;
 import dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry;
+import dev.otectus.mcaconversations.debug.PerfCounters;
 import dev.otectus.mcaconversations.identity.VillagerIdentityRecord;
 import dev.otectus.mcaconversations.identity.VillagerIdentitySavedData;
 import dev.otectus.mcaconversations.social.budget.SocialBudgets;
@@ -37,6 +40,7 @@ import java.util.UUID;
 public final class CorrespondenceManager {
 
     public static final long DEFAULT_DELIVERY_TICKS = 1200L;
+    public static final long MAX_ROUTE_DELAY_TICKS = 7200L;
     public static final long RECONNECT_ABSENCE_DAYS = 5L;
     private static final ResourceLocation SOURCE = ResourceLocation.tryBuild("mcaconversations", "correspondence");
 
@@ -99,6 +103,19 @@ public final class CorrespondenceManager {
         return created;
     }
 
+    public static long computeRouteDelayTicks(
+            Optional<BlockPos> origin, Optional<BlockPos> destination, boolean crossDimension) {
+        if (crossDimension) {
+            return MAX_ROUTE_DELAY_TICKS;
+        }
+        if (origin != null && origin.isPresent() && destination != null && destination.isPresent()) {
+            double dist = Math.sqrt(origin.get().distSqr(destination.get()));
+            long scaled = 600L + Math.round(dist * 4.0D);
+            return Math.max(600L, Math.min(MAX_ROUTE_DELAY_TICKS, scaled));
+        }
+        return DEFAULT_DELIVERY_TICKS;
+    }
+
     public static Optional<LetterRecord> composePure(
             SocialLifeSavedData data,
             UUID senderVillagerId,
@@ -114,14 +131,39 @@ public final class CorrespondenceManager {
             long nowTick,
             long deliveryDelayTicks,
             Optional<String> trackingId) {
+        return composeWithAttachmentsPure(
+                data, senderVillagerId, senderName, recipientPlayerId, kind, subjectKey, bodyKey,
+                tokens, settlementName, originPos, today, nowTick, deliveryDelayTicks, trackingId, List.of());
+    }
+
+    public static Optional<LetterRecord> composeWithAttachmentsPure(
+            SocialLifeSavedData data,
+            UUID senderVillagerId,
+            String senderName,
+            UUID recipientPlayerId,
+            LetterKind kind,
+            String subjectKey,
+            String bodyKey,
+            Map<String, String> tokens,
+            Optional<String> settlementName,
+            Optional<BlockPos> originPos,
+            long today,
+            long nowTick,
+            long deliveryDelayTicks,
+            Optional<String> trackingId,
+            List<LetterAttachment> attachments) {
         if (data == null || senderVillagerId == null || recipientPlayerId == null) {
             return Optional.empty();
         }
-        if (data.lettersSentToPlayerOnDay(recipientPlayerId, today) >= SocialBudgets.CORRESPONDENCE_PER_PLAYER_DAY_CAP) {
+        int cap = Math.max(0, McaConversationsConfig.correspondenceDailyCap());
+        if (data.lettersSentToPlayerOnDay(recipientPlayerId, today) >= cap) {
             return Optional.empty();
         }
         LetterKind safeKind = kind == null ? LetterKind.FRIENDLY_LETTER : kind;
-        long deliverAt = nowTick + Math.max(0L, deliveryDelayTicks);
+        long delay = Math.max(0L, deliveryDelayTicks);
+        long deliverAt = nowTick + delay;
+        List<LetterAttachment> safeAtts = attachments == null ? List.of() : List.copyOf(attachments);
+        LetterLifecycleState state = delay <= 0L ? LetterLifecycleState.DELIVERED : LetterLifecycleState.IN_TRANSIT;
         LetterRecord record = new LetterRecord(
                 UUID.randomUUID(),
                 senderVillagerId,
@@ -137,12 +179,112 @@ public final class CorrespondenceManager {
                 originPos,
                 today,
                 deliverAt,
-                deliveryDelayTicks <= 0L,
+                delay <= 0L,
                 false,
                 Optional.empty(),
-                trackingId);
+                trackingId,
+                state,
+                safeAtts,
+                false,
+                delay,
+                Optional.empty());
         data.putLetter(record);
         return Optional.of(record);
+    }
+
+    /** Idempotent single-claim enclosure extraction blocking duplicate claim attempts. */
+    public static Optional<List<LetterAttachment>> claimAttachments(
+            ServerPlayer player, UUID letterId, String actionNonce) {
+        if (player == null || player.getServer() == null) {
+            return Optional.empty();
+        }
+        return claimAttachmentsPure(
+                SocialLifeSavedData.get(player.getServer()), player.getUUID(), letterId, actionNonce);
+    }
+
+    public static Optional<List<LetterAttachment>> claimAttachmentsPure(
+            SocialLifeSavedData data, UUID playerId, UUID letterId, String actionNonce) {
+        if (data == null || playerId == null || letterId == null) {
+            return Optional.empty();
+        }
+        String nonceKey = "claim_att:" + letterId + (actionNonce == null || actionNonce.isBlank() ? "" : ":" + actionNonce.trim());
+        Optional<LetterRecord> opt = data.letter(letterId);
+        if (opt.isEmpty()) {
+            return Optional.empty();
+        }
+        LetterRecord rec = opt.get();
+        if (!playerId.equals(rec.recipientPlayerId()) || !rec.delivered() || rec.attachments().isEmpty()) {
+            return Optional.empty();
+        }
+        if (rec.attachmentsClaimed() || data.markActionProcessedOrDuplicate(playerId, "claim_att:" + letterId)) {
+            PerfCounters.SERVER.count(PerfCounters.Count.DUPLICATE_SETTLEMENT_BLOCKED, 1L);
+            return Optional.empty();
+        }
+        // Record optional extra nonce cleanly too if present
+        if (actionNonce != null && !actionNonce.isBlank()) {
+            data.markActionProcessedOrDuplicate(playerId, nonceKey);
+        }
+        data.putLetter(rec.claimAttachments());
+        return Optional.of(rec.attachments());
+    }
+
+    /** Transitions overdue unread letters beyond personal grace into {@link LetterLifecycleState#LATE_PIVOTED_FOLLOWUP}. */
+    public static int pivotLateUnreadLettersPure(
+            SocialLifeSavedData data, long currentBusinessDay, int personalGraceDays) {
+        if (data == null) {
+            return 0;
+        }
+        int grace = Math.max(1, personalGraceDays);
+        int pivoted = 0;
+        for (LetterRecord rec : List.copyOf(data.allLetters())) {
+            if (rec.delivered() && !rec.read() && rec.playerReplyKey().isEmpty()
+                    && rec.lifecycleState() != LetterLifecycleState.LATE_PIVOTED_FOLLOWUP
+                    && (currentBusinessDay - rec.sentGameDay()) >= grace) {
+                data.putLetter(rec.pivotForLateReturn("mcaconversations.letter.late_pivot.still_welcome"));
+                pivoted++;
+            }
+        }
+        return pivoted;
+    }
+
+    /** Handles graceful player follow-up on a late-pivoted letter without penalty. */
+    public static boolean respondToLateLetterPure(
+            SocialLifeSavedData data,
+            RelationshipSavedData relData,
+            UUID playerId,
+            UUID letterId,
+            String pivotAction,
+            long businessDay,
+            long nowTick) {
+        if (data == null || playerId == null || letterId == null || pivotAction == null || pivotAction.isBlank()) {
+            return false;
+        }
+        Optional<LetterRecord> opt = data.letter(letterId);
+        if (opt.isEmpty()) {
+            return false;
+        }
+        LetterRecord rec = opt.get();
+        if (!playerId.equals(rec.recipientPlayerId()) || rec.playerReplyKey().isPresent()) {
+            return false;
+        }
+        String normAction = pivotAction.trim().toLowerCase(java.util.Locale.ROOT);
+        if (!"apologize_delay".equals(normAction)
+                && !"reschedule".equals(normAction)
+                && !"acknowledge_warmly".equals(normAction)) {
+            return false;
+        }
+        if (data.markActionProcessedOrDuplicate(playerId, "late_pivot:" + letterId)) {
+            return false;
+        }
+        data.putLetter(rec.withReply(normAction));
+        if (relData != null) {
+            RelationshipRecord rel = relData.getOrCreate(rec.senderVillagerId(), playerId);
+            rel.add(RelationshipDimension.FAMILIARITY, 0.03F);
+            rel.add(RelationshipDimension.AFFECTION, 0.03F);
+            rel.recordInteractionMetadata("late_letter_pivot", businessDay, nowTick, true);
+            relData.markModified();
+        }
+        return true;
     }
 
     /**

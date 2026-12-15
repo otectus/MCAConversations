@@ -127,6 +127,7 @@ public final class ConversationSession {
     private dev.otectus.mcaconversations.scene.ConversationPlan plan;
     private dev.otectus.mcaconversations.context.ConversationContextSnapshot snapshot;
     private dev.otectus.mcaconversations.chat.group.GroupConversationSession groupSession;
+    private dev.otectus.mcaconversations.social.flow.ConversationTurnContext turnContext;
 
     private final Set<SemanticFact> turnFacts = new LinkedHashSet<>();
     private final Deque<String> recentBeats = new ArrayDeque<>();
@@ -152,6 +153,11 @@ public final class ConversationSession {
 
     public void setVillagerId(UUID villagerId) {
         if (this.villagerId != null && !this.villagerId.equals(villagerId)) {
+            if (this.turnContext != null) {
+                dev.otectus.mcaconversations.social.flow.InterruptedConversationCache
+                        .storeInterrupted(this.turnContext, lastActivityGameTime);
+                this.turnContext = null;
+            }
             // Switching target ends the old conversation: its budget must not carry over.
             resetTopic();
             // The handle named the old villager, so it no longer describes this session. Dropping it
@@ -159,6 +165,16 @@ public final class ConversationSession {
             this.handle = null;
         }
         this.villagerId = villagerId;
+        if (villagerId != null && this.turnContext == null) {
+            this.turnContext = dev.otectus.mcaconversations.social.flow.InterruptedConversationCache
+                    .popResumable(playerId, villagerId, lastActivityGameTime)
+                    .orElseGet(() -> new dev.otectus.mcaconversations.social.flow.ConversationTurnContext(
+                            utteranceIdentity(), villagerId, playerId, lastActivityGameTime));
+        }
+    }
+
+    public Optional<dev.otectus.mcaconversations.social.flow.ConversationTurnContext> turnContext() {
+        return Optional.ofNullable(turnContext);
     }
 
     /**
@@ -446,6 +462,11 @@ public final class ConversationSession {
         this.negativeApplied = 0;
         this.startedGameTime = now;
         this.lastActivityGameTime = now;
+        if (this.turnContext != null && topicId != null) {
+            this.turnContext.advanceTurn(
+                    dev.otectus.mcaconversations.social.flow.ConversationPhase.EXPLORATION,
+                    topicId, "", null, now);
+        }
         resetTurn();
     }
 
@@ -607,6 +628,11 @@ public final class ConversationSession {
         recentBeats.addLast(beat.id());
         while (recentBeats.size() > MAX_RECENT_BEATS) {
             recentBeats.removeFirst();
+        }
+        if (this.turnContext != null) {
+            this.turnContext.advanceTurn(
+                    dev.otectus.mcaconversations.social.flow.ConversationPhase.STORYTELLING,
+                    topicId, beat.id(), null, lastActivityGameTime);
         }
     }
 

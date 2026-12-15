@@ -1,0 +1,108 @@
+{
+  "answers": [
+    {
+      "name": "ask_hoard",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "kobold_ways.open.hoard_explained"
+            },
+            "conversations_disposition_apply": {
+              "topic": "kobold_ways.warren",
+              "deltas": {
+                "warmth": 1,
+                "familiarity": 2
+              }
+            },
+            "next": "conversations.topic.kobold_ways.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.kobold_ways.open.hoard_explained"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "praise_clevertunnels",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "kobold_ways.open.proud"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.kobold_ways.praised",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "kobold_ways.warren",
+              "deltas": {
+                "respect": 3,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.topic.kobold_ways.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.kobold_ways.open.proud"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "scoff_pack",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "kobold_ways.open.snapped"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.kobold_ways.dismissed",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "kobold_ways.warren",
+              "deltas": {
+                "warmth": -2,
+                "tension": 3
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.kobold_ways.open.snapped"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.kobold_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -31,6 +31,8 @@ public final class ClientUiResourceGeneration implements ResourceManagerReloadLi
 
     @Override
     public void onResourceManagerReload(ResourceManager resourceManager) {
+        dev.otectus.mcaconversations.client.dialogue.emotion.EmotionProfileRegistry.INSTANCE
+                .onResourceManagerReload(resourceManager);
         GENERATION.incrementAndGet();
     }
 }

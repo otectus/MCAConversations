@@ -40,6 +40,15 @@ public final class SocialExtensionRegistry {
     private final Map<ResourceLocation, WorldChronicleBridge> worldChronicleBridges = new ConcurrentHashMap<>();
     private final Map<ResourceLocation, PackPolicyProvider> packPolicyProviders = new ConcurrentHashMap<>();
     private final Map<ResourceLocation, CorrespondenceDeliveryAdapter> correspondenceAdapters = new ConcurrentHashMap<>();
+    private final Map<ResourceLocation, PublicRecordResolverSpi> publicRecordResolvers = new ConcurrentHashMap<>();
+    private final Map<ResourceLocation, EconomicReceiptSpi> economicReceiptProviders = new ConcurrentHashMap<>();
+    private final Map<ResourceLocation, MarketExplanationSpi> marketExplanationProviders = new ConcurrentHashMap<>();
+    private final Map<ResourceLocation, CivicCouncilDebateSpi> civicCouncilDebateProviders = new ConcurrentHashMap<>();
+    private final Map<ResourceLocation, WarfareStatusSpi> warfareStatusProviders = new ConcurrentHashMap<>();
+    private final Map<ResourceLocation, AudienceStandingSpi> audienceStandingProviders = new ConcurrentHashMap<>();
+    private final Map<ResourceLocation, CraftProvenanceSpi> craftProvenanceProviders = new ConcurrentHashMap<>();
+    private final Map<ResourceLocation, SkillVerbSpi> skillVerbProviders = new ConcurrentHashMap<>();
+    private final Map<ResourceLocation, CinematicGuiExtensionSpi> cinematicGuiExtensions = new ConcurrentHashMap<>();
 
     private SocialExtensionRegistry() {
     }
@@ -144,6 +153,51 @@ public final class SocialExtensionRegistry {
         correspondenceAdapters.put(Objects.requireNonNull(adapter.id(), "adapter.id()"), adapter);
     }
 
+    public void registerPublicRecordResolver(PublicRecordResolverSpi resolver) {
+        Objects.requireNonNull(resolver, "resolver");
+        publicRecordResolvers.put(Objects.requireNonNull(resolver.domainOwner(), "resolver.domainOwner()"), resolver);
+    }
+
+    public void registerEconomicReceiptProvider(EconomicReceiptSpi provider) {
+        Objects.requireNonNull(provider, "provider");
+        economicReceiptProviders.put(Objects.requireNonNull(provider.id(), "provider.id()"), provider);
+    }
+
+    public void registerMarketExplanationProvider(MarketExplanationSpi provider) {
+        Objects.requireNonNull(provider, "provider");
+        marketExplanationProviders.put(Objects.requireNonNull(provider.id(), "provider.id()"), provider);
+    }
+
+    public void registerCivicCouncilDebateProvider(CivicCouncilDebateSpi provider) {
+        Objects.requireNonNull(provider, "provider");
+        civicCouncilDebateProviders.put(Objects.requireNonNull(provider.id(), "provider.id()"), provider);
+    }
+
+    public void registerWarfareStatusProvider(WarfareStatusSpi provider) {
+        Objects.requireNonNull(provider, "provider");
+        warfareStatusProviders.put(Objects.requireNonNull(provider.id(), "provider.id()"), provider);
+    }
+
+    public void registerAudienceStandingProvider(AudienceStandingSpi provider) {
+        Objects.requireNonNull(provider, "provider");
+        audienceStandingProviders.put(Objects.requireNonNull(provider.id(), "provider.id()"), provider);
+    }
+
+    public void registerCraftProvenanceProvider(CraftProvenanceSpi provider) {
+        Objects.requireNonNull(provider, "provider");
+        craftProvenanceProviders.put(Objects.requireNonNull(provider.id(), "provider.id()"), provider);
+    }
+
+    public void registerSkillVerbProvider(SkillVerbSpi provider) {
+        Objects.requireNonNull(provider, "provider");
+        skillVerbProviders.put(Objects.requireNonNull(provider.id(), "provider.id()"), provider);
+    }
+
+    public void registerCinematicGuiExtension(CinematicGuiExtensionSpi provider) {
+        Objects.requireNonNull(provider, "provider");
+        cinematicGuiExtensions.put(Objects.requireNonNull(provider.id(), "provider.id()"), provider);
+    }
+
     public Collection<SocialContextProvider> contextProviders() {
         return Collections.unmodifiableCollection(contextProviders.values());
     }
@@ -220,6 +274,46 @@ public final class SocialExtensionRegistry {
         return Collections.unmodifiableCollection(correspondenceAdapters.values());
     }
 
+    public Optional<PublicRecordResolverSpi> publicRecordResolver(ResourceLocation domainOwner) {
+        return domainOwner == null ? Optional.empty() : Optional.ofNullable(publicRecordResolvers.get(domainOwner));
+    }
+
+    public Collection<PublicRecordResolverSpi> publicRecordResolvers() {
+        return Collections.unmodifiableCollection(publicRecordResolvers.values());
+    }
+
+    public Collection<EconomicReceiptSpi> economicReceiptProviders() {
+        return Collections.unmodifiableCollection(economicReceiptProviders.values());
+    }
+
+    public Collection<MarketExplanationSpi> marketExplanationProviders() {
+        return Collections.unmodifiableCollection(marketExplanationProviders.values());
+    }
+
+    public Collection<CivicCouncilDebateSpi> civicCouncilDebateProviders() {
+        return Collections.unmodifiableCollection(civicCouncilDebateProviders.values());
+    }
+
+    public Collection<WarfareStatusSpi> warfareStatusProviders() {
+        return Collections.unmodifiableCollection(warfareStatusProviders.values());
+    }
+
+    public Collection<AudienceStandingSpi> audienceStandingProviders() {
+        return Collections.unmodifiableCollection(audienceStandingProviders.values());
+    }
+
+    public Collection<CraftProvenanceSpi> craftProvenanceProviders() {
+        return Collections.unmodifiableCollection(craftProvenanceProviders.values());
+    }
+
+    public Collection<SkillVerbSpi> skillVerbProviders() {
+        return Collections.unmodifiableCollection(skillVerbProviders.values());
+    }
+
+    public Collection<CinematicGuiExtensionSpi> cinematicGuiExtensions() {
+        return Collections.unmodifiableCollection(cinematicGuiExtensions.values());
+    }
+
     /** Clears all dynamic extensions; intended for isolated unit test cleanup only. */
     public void clearAllForTesting() {
         contextProviders.clear();
@@ -240,5 +334,14 @@ public final class SocialExtensionRegistry {
         worldChronicleBridges.clear();
         packPolicyProviders.clear();
         correspondenceAdapters.clear();
+        publicRecordResolvers.clear();
+        economicReceiptProviders.clear();
+        marketExplanationProviders.clear();
+        civicCouncilDebateProviders.clear();
+        warfareStatusProviders.clear();
+        audienceStandingProviders.clear();
+        craftProvenanceProviders.clear();
+        skillVerbProviders.clear();
+        cinematicGuiExtensions.clear();
     }
 }

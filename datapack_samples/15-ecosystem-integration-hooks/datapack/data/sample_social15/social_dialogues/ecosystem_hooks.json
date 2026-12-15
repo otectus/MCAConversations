@@ -6,9 +6,12 @@
       "weight": 10,
       "cooldown_days": 3,
       "entry_node": "start",
+      "priority_tier": "DISCOVERY_QUEST_NOTICE",
+      "preserve_warm_greeting": true,
       "conditions": {
         "max_resentment": 0.4,
-        "required_integrations": ["mca_kingdoms"]
+        "required_integrations": ["mca_kingdoms"],
+        "audience_standing_check": "merchant_exchange:trusted"
       },
       "nodes": {
         "start": {

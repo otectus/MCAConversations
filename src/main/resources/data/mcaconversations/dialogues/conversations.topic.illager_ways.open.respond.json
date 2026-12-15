@@ -1,0 +1,107 @@
+{
+  "answers": [
+    {
+      "name": "ask_grievance",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "illager_ways.open.resentment_explained"
+            },
+            "conversations_disposition_apply": {
+              "topic": "illager_ways.creed",
+              "deltas": {
+                "respect": 2
+              }
+            },
+            "next": "conversations.topic.illager_ways.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.illager_ways.open.resentment_explained"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "respect_craft",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "illager_ways.open.acknowledged"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.illager_ways.respected",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "illager_ways.creed",
+              "deltas": {
+                "respect": 3,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.topic.illager_ways.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.illager_ways.open.acknowledged"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "dismiss_raiders",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "illager_ways.open.snapped"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.illager_ways.dismissed",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "illager_ways.creed",
+              "deltas": {
+                "respect": -1,
+                "tension": 3
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.illager_ways.open.snapped"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.illager_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

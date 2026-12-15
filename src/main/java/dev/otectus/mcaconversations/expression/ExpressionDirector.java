@@ -369,6 +369,13 @@ public final class ExpressionDirector {
             if (!outcomesAllowed() || !ambientAllowed()) {
                 return;
             }
+            if ((trigger == ExpressionTrigger.GREETING_DELIVERED
+                    || trigger == ExpressionTrigger.FAREWELL_DELIVERED)
+                    && !dev.otectus.mcaconversations.compat.mobcompat.MobCompatTendencies
+                            .ofEntity(receipt.speaker()).allowWarmWave()) {
+                STATS.count("suppressed_mobcompat_no_wave");
+                return;
+            }
             boolean publicEvent = receipt.context().audience().bystandersMayHear();
             ExpressionPolicy.Backend policy = backend();
             if (policy == ExpressionPolicy.Backend.TOWNSTEAD_LEGACY) {

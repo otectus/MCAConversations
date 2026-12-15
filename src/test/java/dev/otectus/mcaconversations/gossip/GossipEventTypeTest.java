@@ -48,6 +48,9 @@ class GossipEventTypeTest {
         assertEquals("alliance", GossipEventType.ALLIANCE.jsonName());
         assertEquals("capital_founded", GossipEventType.CAPITAL_FOUNDED.jsonName());
         assertEquals("court_news", GossipEventType.COURT_NEWS.jsonName());
+        assertEquals("outlaw_surrendered", GossipEventType.OUTLAW_SURRENDERED.jsonName());
+        assertEquals("outlaw_redeemed", GossipEventType.OUTLAW_REDEEMED.jsonName());
+        assertEquals("surrender_betrayed", GossipEventType.SURRENDER_BETRAYED.jsonName());
     }
 
     @Test

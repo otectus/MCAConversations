@@ -2,11 +2,16 @@ package dev.otectus.mcaconversations.network;
 
 import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator;
+import dev.otectus.mcaconversations.social.chronicle.ReturnSummaryService;
+import dev.otectus.mcaconversations.social.clock.SocialClockGovernor;
 import dev.otectus.mcaconversations.social.correspondence.CorrespondenceManager;
 import dev.otectus.mcaconversations.social.initiative.SocialInitiativeEngine;
 import dev.otectus.mcaconversations.social.invitation.InvitationManager;
 import dev.otectus.mcaconversations.social.invitation.InvitationState;
 import dev.otectus.mcaconversations.social.journal.SocialJournalService;
+import dev.otectus.mcaconversations.social.journal.SocialLifeSavedData;
+import dev.otectus.mcaconversations.social.relationship.RelationshipSavedData;
+import dev.otectus.mcaconversations.social.standing.GuarantorVouchInteraction;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -43,7 +48,13 @@ public record SocialJournalActionC2SPacket(
         LETTER_REPLY,
         ACTIVITY_STEP,
         ACTIVITY_CANCEL,
-        INITIATIVE_RESPOND
+        INITIATIVE_RESPOND,
+        LETTER_CLAIM_ATTACHMENT,
+        LETTER_LATE_PIVOT,
+        ACTIVITY_MICRO_CHOICE,
+        QUIET_PREF_UPDATE,
+        RETURN_SUMMARY_DISMISS,
+        GUARANTOR_VOUCH_REQUEST
     }
 
     public SocialJournalActionC2SPacket {
@@ -129,6 +140,64 @@ public record SocialJournalActionC2SPacket(
                         dev.otectus.mcaconversations.util.WorldClock.gameTime(sender.getServer()),
                         dev.otectus.mcaconversations.util.WorldClock.gameDay(sender.getServer()));
                 return true;
+            }).orElse(false);
+            case LETTER_CLAIM_ATTACHMENT -> message.targetId().map(id -> {
+                boolean ok = CorrespondenceManager.claimAttachments(sender, id, message.argument()).isPresent();
+                if (ok) SocialJournalService.sendSyncTo(sender);
+                return ok;
+            }).orElse(false);
+            case LETTER_LATE_PIVOT -> message.targetId().map(id -> {
+                var life = SocialLifeSavedData.get(sender.getServer());
+                var rels = RelationshipSavedData.get(sender.getServer());
+                boolean ok = CorrespondenceManager.respondToLateLetterPure(
+                        life, rels, sender.getUUID(), id, message.argument(),
+                        SocialClockGovernor.businessDay(sender.getServer()),
+                        dev.otectus.mcaconversations.util.WorldClock.gameTime(sender.getServer()));
+                if (ok) SocialJournalService.sendSyncTo(sender);
+                return ok;
+            }).orElse(false);
+            case ACTIVITY_MICRO_CHOICE -> message.targetId().map(sessionId -> {
+                boolean ok = SocialActivityOrchestrator.selectMicroChoice(
+                        sender.serverLevel(), sessionId, sender, message.argument()).isPresent();
+                if (ok) SocialJournalService.sendSyncTo(sender);
+                return ok;
+            }).orElse(false);
+            case QUIET_PREF_UPDATE -> {
+                var life = SocialLifeSavedData.get(sender.getServer());
+                String arg = message.argument().trim().toLowerCase(java.util.Locale.ROOT);
+                if ("toggle_dnd".equals(arg)) {
+                    var cur = life.quietPreferences().get(sender.getUUID());
+                    life.setQuietPreferences(sender.getUUID(), life.quietPreferences().setDoNotDisturb(sender.getUUID(), !cur.doNotDisturb()));
+                    SocialJournalService.sendSyncTo(sender);
+                    yield true;
+                }
+                if ("toggle_quiet_hours".equals(arg)) {
+                    var cur = life.quietPreferences().get(sender.getUUID());
+                    life.setQuietPreferences(sender.getUUID(), life.quietPreferences().setQuietHoursOnly(sender.getUUID(), !cur.quietHoursOnly()));
+                    SocialJournalService.sendSyncTo(sender);
+                    yield true;
+                }
+                yield false;
+            }
+            case RETURN_SUMMARY_DISMISS -> {
+                var life = SocialLifeSavedData.get(sender.getServer());
+                boolean ok = ReturnSummaryService.dismissCard(life, sender.getUUID(), message.argument());
+                if (ok) SocialJournalService.sendSyncTo(sender);
+                yield ok;
+            }
+            case GUARANTOR_VOUCH_REQUEST -> message.targetId().map(npcId -> {
+                var life = SocialLifeSavedData.get(sender.getServer());
+                if (life.markActionProcessedOrDuplicate(sender.getUUID(), "vouch:" + npcId + ":" + message.argument())) {
+                    return false;
+                }
+                var res = GuarantorVouchInteraction.requestGuarantorVouch(
+                        RelationshipSavedData.get(sender.getServer()),
+                        npcId,
+                        sender.getUUID(),
+                        message.argument().isBlank() ? "general_vouch" : message.argument(),
+                        SocialClockGovernor.businessDay(sender.getServer()));
+                if (res.approved()) SocialJournalService.sendSyncTo(sender);
+                return res.approved();
             }).orElse(false);
         };
     }

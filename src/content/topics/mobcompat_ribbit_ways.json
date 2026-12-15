@@ -1,0 +1,655 @@
+{
+  "topic": "ribbit_ways",
+  "repeatable": true,
+  "mobcompat_species": ["ribbit"],
+  "entry": {
+    "question": "conversations.cat.mobcompat",
+    "answer": "ribbit_ways"
+  },
+  "return_question": "conversations.cat.mobcompat",
+  "leave_lines": {
+    "en": [
+      "Hop safely down dry trails, croak!",
+      "Catch you after the next rain shower, ribbit!",
+      "Keep your boots damp and spirits bright!"
+    ],
+    "pt": [
+      "Pule em seguranca pela trilha, coax!",
+      "A gente se ve depois da proxima chuva, ribbit!",
+      "Mantenha as botas frescas e o animo leve!"
+    ]
+  },
+  "ages": ["teen", "adult"],
+  "leave_label": {
+    "en": "I'll let you hop back to the pond.",
+    "pt": "Vou deixar voce voltar para a lagoa."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Want another story from the swamp choir?",
+      "pt": "Quer ouvir mais do coro do brejo?"
+    },
+    "leave": {
+      "en": "Better hop on my way.",
+      "pt": "Melhor seguir saltando meu caminho."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Lilypads rock just right when swamp crickets tune up after sunset, croak!",
+        "Big folk build tall stone roofs; Ribbits weave marsh grass low where clouds feel close.",
+        "Raindrops beat a drum on wide green leaves—best concert in any bog!"
+      ],
+      "pt": [
+        "Vitorias-regias balancam no ritmo certo quando os grilos tocam ao poente, coax!",
+        "Gente grande ergue tetos altos; Ribbits trancam junco onde a chuva canta perto.",
+        "Gotas batendo nas folhas largas fazem o melhor show do pantano!"
+      ]
+    },
+    "open": {
+      "subject": "ribbit_ways.swamp",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": ["clarify", "acknowledge"],
+      "prompt": {
+        "en": "Swamp song and lilypad life.",
+        "pt": "Cancao do brejo e vida nas aguas."
+      },
+      "lines": {
+        "en": [
+          "Dry air tickles the throat after long hikes, yet green ponds always keep Ribbits humming.",
+          "Everything tastes better near mangrove roots—sweet fern shoots, plump beetles, and fresh rain!",
+          "Watch where you step on moss banks! Tiny tadpole cousins nap beneath cool reeds."
+        ],
+        "pt": [
+          "Ar seco faz coceira na garganta depois da marcha, mas lagoa verde anima qualquer Ribbit.",
+          "Tudo tem mais sabor perto do mangue: broto macio, agua limpa e chuva mansa!",
+          "Cuidado onde pisa nas margens de musgo! Sempre ha juncos cheios de musica por perto."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_music",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "What instruments does the Ribbit village band play?",
+            "pt": "Que instrumentos a banda da vila Ribbit toca?"
+          },
+          "phrases": ["what instruments do ribbit musicians play", "tell me about ribbit swamp music"],
+          "phrases_pt": ["que instrumentos os ribbits tocam", "conte sobre a musica do brejo"],
+          "requires_any": ["instruments", "musicians", "music", "instrumentos", "musica"],
+          "disposition": {"warmth": 2, "familiarity": 2},
+          "reaction": {
+            "id": "music_told",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Reed flutes, hollow swamp-drum logs, maracas stuffed with dry gourd seeds, and plucked bass vines!",
+                "When six frogs join the chorus at dusk, even sleepy slimes bob along on the beat!",
+                "Best part is nobody reads notes—everyone just listens to the water and jumps in on the croak!"
+              ],
+              "pt": [
+                "Flautas de junco, tambores de tronco oco, chocalhos de semente e cordas de cipo!",
+                "Quando seis sapos cantam juntos ao entardecer, ate o brejo inteiro acompanha!",
+                "Ninguem usa partitura por aqui—todo mundo escuta a agua e entra no compasso do coaxo!"
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 3
+          }
+        },
+        {
+          "name": "praise_village",
+          "stance": "encouragement",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Swamp stilts and mushroom lanterns look cozy as can be.",
+            "pt": "Palafitas no brejo e lanternas ficam bem aconchegantes."
+          },
+          "phrases": ["ribbit stilted huts look super cozy", "love your mushroom swamp roofs"],
+          "phrases_pt": ["as palafitas dos ribbits sao bem aconchegantes", "adoro os telhados do brejo"],
+          "requires_any": ["cozy", "stilted", "roofs", "aconchegantes", "palafitas", "telhados"],
+          "disposition": {"warmth": 3, "respect": 1},
+          "affection": {
+            "decision": "topic.ribbit_ways.praised",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "cheered",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Ribbit! Hear that—big boots praising mangrove joinery! Warm mud hearth sits open any day!",
+                "Keeps high water below floorboards and lets swamp breeze whisper underneath!",
+                "Lantern glow reflecting off still pond water makes whole clusters shimmer like fallen stars!"
+              ],
+              "pt": [
+                "Coax! Ouviu isso—elogiando nossa carpintaria de mangue! Nossa porta vive aberta!",
+                "Deixa a cheia passar por baixo e refresca a casa toda com a brisa da agua!",
+                "Com as lanternas refletindo na agua parada, a vila inteira brilha como vagalume gigante!"
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 3
+          }
+        },
+        {
+          "name": "tease_mud",
+          "stance": "dismissal",
+          "answers": ["acknowledge"],
+          "tone": "blunt",
+          "outcome": "resisted",
+          "label": {
+            "en": "Living knee-deep in bugs and mud sounds miserable.",
+            "pt": "Viver no meio da lama e dos mosquitos parece pessimo."
+          },
+          "phrases": ["living in swamp bugs and mud sounds awful"],
+          "phrases_pt": ["morar na lama com mosquitos parece horrivel"],
+          "requires_any": ["mud", "bugs", "mosquitos", "lama"],
+          "disposition": {"warmth": -2, "tension": 1},
+          "affection": {
+            "decision": "topic.ribbit_ways.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "pouted",
+            "act": "deflect",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Brr-ip... more crunchy beetles for us, then, dry-shoe!",
+                "Clearly never felt clean moss beneath bare toes after a thunderstorm.",
+                "Laugh all you like from dry dust—wait till summer heat cracks roads while marsh shade stays cool!"
+              ],
+              "pt": [
+                "Brr-ip... sobra mais petisco crocante para nos, botas-secas!",
+                "Claramente nunca sentiu musgo fresquinho depois da chuva de verao.",
+                "Ria da poeira seca quanto quiser—no verao bravo nosso brejo continua fresco!"
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 3
+          }
+        }
+      ],
+      "epistemic": "inferred"
+    },
+    "more": {
+      "subject": "ribbit_ways.rain_love",
+      "act": "explain",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": ["clarify", "acknowledge"],
+      "prompt": {
+        "en": "Rain, puddles, and wide leaves.",
+        "pt": "Chuva, pocas e folhas largas."
+      },
+      "lines": {
+        "en": [
+          "Humans pull hoods tight when rain falls. Ribbits fling doors open and hop straight under spouts!",
+          "Umbrella leaves stay dry enough for baskets while keeping throats cool all morning.",
+          "Fresh puddles turn ordinary footpaths into jumping lanes—best mornings start soaking wet!"
+        ],
+        "pt": [
+          "Humanos puxam capuz quando chove. Ribbits abrem a porta e pulam direto na enxurrada!",
+          "Folhas largas guardam cestos secos enquanto mantem a pele bem fresca.",
+          "Cada poca nova vira pista de salto—nao existe manha melhor que dia chuvoso!"
+        ]
+      },
+      "replies": [
+        {
+          "name": "joke_umbrella",
+          "stance": "humor",
+          "answers": ["acknowledge"],
+          "tone": "playful",
+          "outcome": "engaged",
+          "label": {
+            "en": "Why even hold a leaf if you love getting soaked?",
+            "pt": "Pra que segurar folha se voces adoram se molhar?"
+          },
+          "phrases": ["why carry a leaf umbrella if you love rain"],
+          "phrases_pt": ["pra que guarda-chuva de folha se adoram chuva"],
+          "requires_any": ["leaf", "umbrella", "folha", "guarda"],
+          "disposition": {"warmth": 2},
+          "reaction": {
+            "id": "laughed",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Hahaha, croak! Gotta keep parchment scrolls and bread crusts dry—wet crumbs sink!",
+                "Tradition, style, AND handy shade when noon sun bakes too fierce!",
+                "Plus a crisp green broad-leaf waves twice as cheerfully as any stiff wool cloak!"
+              ],
+              "pt": [
+                "Ra, coax! E pra nao molhar pergaminho nem farofa—farelo molhado afunda!",
+                "Estilo, tradicao E sombra pratica quando o sol do meio-dia aperta!",
+                "Sem contar que folha verde acena muito melhor que capa pesada!"
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 3
+          }
+        },
+        {
+          "name": "wish_rain",
+          "stance": "empathy",
+          "answers": ["clarify"],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "Hope the clouds bring a gentle shower soon.",
+            "pt": "Tomara que venha uma chuva mansa em breve."
+          },
+          "phrases": ["hope rain clouds roll through soon"],
+          "phrases_pt": ["tomara que chegue chuva boa logo"],
+          "requires_any": ["clouds", "shower", "chuva", "breve"],
+          "disposition": {"warmth": 2, "familiarity": 1},
+          "reaction": {
+            "id": "hopeful",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Ribbit-yes! Best concerts start the very second thunder rumbles over the reeds!",
+                "Promise to whistle a tune for you under the eaves when drops start falling!",
+                "Soon as mist rolls across dark bank water, the whole marsh hums awake!"
+              ],
+              "pt": [
+                "Coax, sim! Os melhores concertos comecam no instante em que o trovao ronca no brejo!",
+                "Prometo assoviar uma modinha para voce assim que as gotas pingarem!",
+                "Assim que a neblina tocar a margem, o pantano inteiro acorda cantando!"
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 3
+          }
+        }
+      ],
+      "epistemic": "inferred"
+    }
+  },
+  "scenes": [
+    {
+      "name": "rain_choir",
+      "subject": "ribbit_ways.rain_choir",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "ribbit", "unknown": "fail"},
+        {"field": "weather.state", "any_of": ["rain", "storm"], "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 34,
+      "prompt": {"en": "Raindrops drumming on pond water.", "pt": "Gotas tamborilando na agua."},
+      "lines": {
+        "en": [
+          "Croak! Listen to that rain—whole swamp smells green and clean right down to the mud!",
+          "Best weather in the world! Throat sings twice as clear when sky mist cools my cap!",
+          "Drops patter on every roof like tiny drummers welcoming old friends back to the marsh!"
+        ],
+        "pt": [
+          "Coax! Escute essa chuva—o brejo todo cheira a verde vivo e folha nova!",
+          "Melhor tempo do mundo! A voz sai duas vezes mais limpa com essa garoa fresca!",
+          "Pingo batendo na madeira parece tambor pequeno chamando todo mundo pro coro!"
+        ]
+      },
+      "replies": [
+        {
+          "name": "join_spirit",
+          "stance": "encouragement",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {"en": "Seeing you enjoy the storm lifts my spirits too.", "pt": "Ver voce curtir a chuva ate anima o meu dia."},
+          "phrases": ["watching you enjoy the storm lifts my spirits"],
+          "phrases_pt": ["ver voce curtindo a chuva anima o dia"],
+          "requires_any": ["spirits", "storm", "anima", "chuva"],
+          "disposition": {"warmth": 3},
+          "reaction": {
+            "id": "cheered",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Ribbit! Stand by the puddle edge and tap a heel—everyone sings better in rain!",
+                "Swamp hospitality means sharing good weather as freely as fresh berries!",
+                "Laughter splashes louder than boots in mud once you stop worrying about dry hems!"
+              ],
+              "pt": [
+                "Ribbit! Bata o pe perto da poca—ninguem canta triste debaixo de chuva boa!",
+                "Hospitalidade do pantano e dividir tempo bom com quem passa perto!",
+                "Risada combina demais com chuva mansa quando ninguem teme molhar a barra!"
+              ]
+            }
+          }
+        },
+        {
+          "name": "ask_songs",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "What are your rain tunes usually about?", "pt": "Sobre o que costumam ser essas modas de chuva?"},
+          "phrases": ["what are ribbit rain songs about"],
+          "phrases_pt": ["sobre o que falam as musicas da chuva"],
+          "requires_any": ["tunes", "songs", "modas", "musicas"],
+          "disposition": {"familiarity": 2},
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Fat dragonflies, steady boats, lucky puddles, and neighbors coming home dry-whiskered!",
+                "Simple verses—half croak, half flute, zero sorrow!",
+                "Wait till dusk falls: even old elders bounce twice on the third chorus!"
+              ],
+              "pt": [
+                "Libelulas gordas, canoas firmes, pocas fundas e amigos voltando para casa!",
+                "Versos simples—metade flauta, metade coaxar, zero tristeza!",
+                "Espere escurecer: ate os mais velhos batem palmas no terceiro refrao!"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "trade_and_garden",
+      "subject": "ribbit_ways.craft",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "ribbit", "unknown": "fail"},
+        {"field": "mobcompat.subrole", "any_of": ["ribbit_gardener", "ribbit_merchant", "ribbit_fisherman"], "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 30,
+      "prompt": {"en": "Swamp harvests and wicker packs.", "pt": "Colheitas do brejo e cestos de vime."},
+      "lines": {
+        "en": [
+          "Between mangrove blooms, pond-reed baskets, and plump fish crates, swamp folk never go hungry.",
+          "Everything good travels slowly by raft—haste ruins delicate roots and tangles fishing twine.",
+          "Dry towns trade steel and wheat, yet nobody beats fresh marsh melons or woven cattail mats!"
+        ],
+        "pt": [
+          "Entre flores do mangue, cestos de taboa e peixe fresco, nunca falta o que comer no brejo.",
+          "Coisa boa viaja devagar de balsa: pressa so estraga raiz tenra e embola a linha.",
+          "Vilas secas tem ferro e trigo, mas ninguem supera nossos cestos trancados nem pescado vivo!"
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_specialty",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "Which swamp catch or bloom takes the keenest knack?", "pt": "Qual colheita ou pesca do brejo exige mais jeito?"},
+          "phrases": ["what swamp harvest takes the most skill"],
+          "phrases_pt": ["qual pesca ou planta exige mais pratica"],
+          "requires_any": ["harvest", "bloom", "colheita", "pesca"],
+          "disposition": {"respect": 2, "familiarity": 1},
+          "reaction": {
+            "id": "shared",
+            "act": "explain",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Patience by muddy eddies! Mistake one snag for a nibble and your reed pole snaps!",
+                "Timing peat-moss sprouts takes eyes sharper than hawk feathers.",
+                "True bog-gardeners listen to soil warmth—plant early in silt chill and seeds sulk all spring!"
+              ],
+              "pt": [
+                "Paciencia no remanso fundo! Confundir galho com peixe quebra a vara de junco!",
+                "Saber a hora exata do broto exige olho treinado desde girino.",
+                "Bom jardineiro sente o calor da lama antes de plantar qualquer muda!"
+              ]
+            }
+          }
+        },
+        {
+          "name": "praise_craft",
+          "stance": "encouragement",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {"en": "Swamp merchants always pack cleaner goods than town carts.", "pt": "Comerciantes do brejo capricham mais que muitas caravanas."},
+          "phrases": ["swamp goods are always packed with care"],
+          "phrases_pt": ["mercadoria do brejo vem sempre bem cuidada"],
+          "requires_any": ["goods", "care", "mercadoria", "capricham"],
+          "disposition": {"warmth": 2, "respect": 1},
+          "reaction": {
+            "id": "beamed",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Croak! Honest weight and dry wrapping—no soggy turnips slipped under fair leaves!",
+                "Thank you kindly! A traveler who checks craft always earns top pick.",
+                "May your pack stay waterproof and every coin ring clear on dark timber!"
+              ],
+              "pt": [
+                "Coax! Peso honesto e embrulho bem feito—nada de enganacao debaixo de folha!",
+                "Muito obrigado! Viajante que repara no capricho sempre leva a melhor escolha.",
+                "Que sua mochila aguente chuva forte e cada moeda traga boa sorte!"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ribbit_sorcerer",
+      "subject": "ribbit_ways.sorcerer",
+      "shape": "observe",
+      "act": "explain",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "ribbit", "unknown": "fail"},
+        {"field": "mobcompat.subrole", "is": "ribbit_sorcerer", "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 34,
+      "prompt": {"en": "Bog charms and glowing staff.", "pt": "Encantos do pantano e cajado vivo."},
+      "lines": {
+        "en": [
+          "Wizards pore over stiff parchment towers. Ribbit sorcerers read ripples and firefly rings!",
+          "My old mangrove staff hums loudest when thunderstorm clouds gather far upstream.",
+          "Every eddy hides a quiet pattern—tap gently on the current and magic answers smoothly."
+        ],
+        "pt": [
+          "Magos estudam torres de papel seco. Feiticeiros Ribbit leem ondas na agua e vagalumes!",
+          "Meu cajado de mangue vibra mais forte antes mesmo de o trovoado cruzar o rio.",
+          "Cada redemoinho guarda um desenho silencioso—basta tocar leve na corrente."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_staff",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "How does pond magic differ from book wizardry?", "pt": "Como a magia da lagoa difere da dos livros?"},
+          "phrases": ["how does ribbit pond magic differ from wizardry"],
+          "phrases_pt": ["como a magia ribbit difere dos grimorios"],
+          "requires_any": ["magic", "wizardry", "magia", "livros"],
+          "disposition": {"respect": 2},
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Nothing forced, nothing shouted! Nudge current gently instead of boiling the pond!",
+                "Even small folk steer deep water if they listen before chanting.",
+                "Roots, mist, and frog-song weave wards stronger than iron spikes when left unbroken."
+              ],
+              "pt": [
+                "Nada forcado, nada aos berros! Voce guia a corrente em vez de ferver a lagoa!",
+                "Ate gente pequena desvia agua funda quando escuta antes de conjurar.",
+                "Raiz, neblina e canto antigo erguem defesas firmes sem arranhar a terra."
+              ]
+            }
+          }
+        },
+        {
+          "name": "respect_lore",
+          "stance": "encouragement",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {"en": "Water remembers things old towers forget.", "pt": "A agua lembra de coisas que as torres esquecem."},
+          "phrases": ["swamp water remembers old lore towers forget"],
+          "phrases_pt": ["a agua guarda saberes antigos"],
+          "requires_any": ["water", "remembers", "agua", "lembra"],
+          "disposition": {"warmth": 2, "respect": 2},
+          "reaction": {
+            "id": "nodded",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "True wisdom, croak! Tall stones crumble; springs keep bubbling through every age.",
+                "Stay patient and cool-headed, friend of the reeds.",
+                "Whoever listens to dark water walks safer than folk rushing loud through dusk."
+              ],
+              "pt": [
+                "Sabedoria pura, coax! Pedra alta desmorona; nascente continua brotando por seculos.",
+                "Guarde essa calma consigo pelos caminhos.",
+                "Quem aprende a ouvir a agua anda mais seguro que os apressados."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ribbit_guard_post",
+      "subject": "ribbit_ways.guard",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "ribbit", "unknown": "fail"},
+        {"field": "mobcompat.subrole", "is": "ribbit_guard", "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 34,
+      "prompt": {"en": "Leaf shield and reed-spear watch.", "pt": "Escudo e lanca em vigia."},
+      "lines": {
+        "en": [
+          "Small legs kick fast when bog-skeletons wade near lily-bridges, croak! Size never decides courage.",
+          "Watch post along the reed bank stays clear while my spear stays oiled!",
+          "Mud-cap polished, whistle on my cord, and eyes sharp across every drifting log."
+        ],
+        "pt": [
+          "Pernas pequenas saltam longe quando esqueletos rondam as pontes, coax! Coragem nao se mede por palmo.",
+          "Posto firme na beira do brejo enquanto minha lanca estiver pronta!",
+          "Capacete ajustado, apito no cordao e vista acesa sobre cada tronco flutuante."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_threats",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "What gives swamp patrols the hardest trouble at night?", "pt": "O que mais da trabalho na ronda noturna?"},
+          "phrases": ["what gives ribbit guards trouble at night"],
+          "phrases_pt": ["o que mais ameaca a patrulha ribbit de noite"],
+          "requires_any": ["trouble", "night", "ronda", "noturna", "noite"],
+          "disposition": {"respect": 2},
+          "reaction": {
+            "id": "briefed",
+            "act": "explain",
+            "polarity": "mixed",
+            "lines": {
+              "en": [
+                "Drowned sneaking up beneath lilypads and bold slimes flattening fence lamps!",
+                "Keep eyes on dark ripples—bubbles always betray an ambush before arrows fly!",
+                "Bogged bowmen hide behind crooked mangrove trunks unless patrols spot glowing moss first."
+              ],
+              "pt": [
+                "Afogados sorrateiros por baixo das folhas e slimes derrubando lanternas!",
+                "Olho vivo na espuma da agua—bolha na margem sempre entrega emboscada!",
+                "Esqueletos do pantano tentam se esconder atras das raizes quando a neblina baixa."
+              ]
+            }
+          }
+        },
+        {
+          "name": "salute_guard",
+          "stance": "encouragement",
+          "answers": ["acknowledge"],
+          "tone": "plain",
+          "outcome": "appreciated",
+          "label": {"en": "Fiercest sentinel in all the marsh, hands down.", "pt": "Sentinela mais brava do pantano inteiro."},
+          "phrases": ["fiercest little sentinel in the marsh"],
+          "phrases_pt": ["melhor sentinela de todo o brejo"],
+          "requires_any": ["sentinel", "marsh", "sentinela", "pantano"],
+          "disposition": {"respect": 3, "warmth": 1},
+          "reaction": {
+            "id": "proud",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Ribbit! Stand taller hearing that—none shall cross my mud-wall uninvited!",
+                "Keep marching safe, big friend—you carry marsh greetings wherever roads bend!",
+                "Should any swamp ambush try sneaking past here, my spear sings first!"
+              ],
+              "pt": [
+                "Ribbit! Ate estufo o peito ouvindo isso—ninguem passa dessa ponte sem licenca!",
+                "Siga seguro pelas estradas, amigo alto!",
+                "Qualquer ameaca que tentar cruzar esse brejo encontra minha lanca pela frente!"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

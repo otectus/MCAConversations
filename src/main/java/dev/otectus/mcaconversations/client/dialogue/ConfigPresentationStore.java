@@ -88,7 +88,8 @@ public final class ConfigPresentationStore implements PresentationSettings.Store
     @Override
     public boolean townsteadPresent() {
         try {
-            return ModList.get() != null && ModList.get().isLoaded("townstead");
+            return ModList.get() != null && ModList.get().isLoaded("townstead")
+                    && !McaConversationsConfig.overrideTownsteadDialogueGui();
         } catch (Throwable ignored) {
             return false;
         }
@@ -158,6 +159,96 @@ public final class ConfigPresentationStore implements PresentationSettings.Store
             current.remove(category);
         }
         write(() -> McaConversationsConfig.CLIENT.mutedSignalCategories.set(java.util.List.copyOf(current)));
+    }
+
+    @Override
+    public boolean cinematicCamera() {
+        return McaConversationsConfig.cinematicCameraEnabled();
+    }
+
+    @Override
+    public void cinematicCamera(boolean value) {
+        write(() -> McaConversationsConfig.CLIENT.cinematicCameraEnabled.set(value));
+    }
+
+    @Override
+    public boolean cinematicHideHud() {
+        return McaConversationsConfig.cinematicHideHud();
+    }
+
+    @Override
+    public void cinematicHideHud(boolean value) {
+        write(() -> McaConversationsConfig.CLIENT.cinematicHideHud.set(value));
+    }
+
+    @Override
+    public boolean cinematicAutoOpenDialogue() {
+        return McaConversationsConfig.cinematicAutoOpenDialogue();
+    }
+
+    @Override
+    public void cinematicAutoOpenDialogue(boolean value) {
+        write(() -> McaConversationsConfig.CLIENT.cinematicAutoOpenDialogue.set(value));
+    }
+
+    @Override
+    public double textSpeed() {
+        return McaConversationsConfig.textSpeedMultiplier();
+    }
+
+    @Override
+    public void textSpeed(double value) {
+        write(() -> McaConversationsConfig.CLIENT.textSpeedMultiplier.set(value));
+    }
+
+    @Override
+    public boolean emotionalDialogue() {
+        return McaConversationsConfig.emotionalDialogueEnabled();
+    }
+
+    @Override
+    public void emotionalDialogue(boolean value) {
+        write(() -> McaConversationsConfig.CLIENT.emotionalDialogueEnabled.set(value));
+    }
+
+    @Override
+    public boolean emotionAnimations() {
+        return McaConversationsConfig.emotionAnimationsEnabled();
+    }
+
+    @Override
+    public void emotionAnimations(boolean value) {
+        write(() -> McaConversationsConfig.CLIENT.emotionAnimationsEnabled.set(value));
+    }
+
+    @Override
+    public double emotionIntensity() {
+        return McaConversationsConfig.emotionAnimationIntensity();
+    }
+
+    @Override
+    public void emotionIntensity(double value) {
+        write(() -> McaConversationsConfig.CLIENT.emotionAnimationIntensity.set(value));
+    }
+
+    @Override
+    public double emotionDurationSeconds() {
+        return McaConversationsConfig.emotionAnimationDurationSeconds();
+    }
+
+    @Override
+    public void emotionDurationSeconds(double value) {
+        write(() -> McaConversationsConfig.CLIENT.emotionAnimationDurationSeconds.set(value));
+    }
+
+    @Override
+    public boolean emotionPacing() {
+        return McaConversationsConfig.emotionTypewriterPacing();
+    }
+
+    @Override
+    public void emotionPacing(boolean value) {
+        write(() -> McaConversationsConfig.CLIENT.emotionTypewriterPacing.set(value));
     }
 
     private static java.util.Optional<dev.otectus.mcaconversations.network.AttentionEntry> partnerEntry() {

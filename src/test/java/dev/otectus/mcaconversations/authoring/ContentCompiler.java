@@ -132,6 +132,20 @@ public final class ContentCompiler {
         topicRepeatable.put(topic, repeatable);
     }
 
+    /** Topics restricted to specific MobCompat species; written to the catalog row as mobcompat_species. */
+    private final Map<String, List<String>> topicMobcompatSpecies = new TreeMap<>();
+
+    void ownTopicMobcompatSpecies(String topic, List<String> species) {
+        topicMobcompatSpecies.put(topic, species == null ? List.of() : List.copyOf(species));
+    }
+
+    /** Topics restricted to MobCompat surrender/redemption states; written as mobcompat_surrender_state. */
+    private final Map<String, List<String>> topicMobcompatSurrenderStates = new TreeMap<>();
+
+    void ownTopicMobcompatSurrenderStates(String topic, List<String> states) {
+        topicMobcompatSurrenderStates.put(topic, states == null ? List.of() : List.copyOf(states));
+    }
+
     /** Matcher fixtures the intent test asserts, so every generated reply is typable. */
     private final List<String[]> matcherFixtures = new ArrayList<>();
     /** Answer names offered on each generated page, so a fixture is ranked the way play ranks it. */
@@ -688,6 +702,36 @@ public final class ContentCompiler {
             if (before == authored.getValue() && (authored.getValue() || !row.has("repeatable"))) continue;
             if (authored.getValue()) row.addProperty("repeatable", true);
             else row.remove("repeatable");
+            changed = true;
+        }
+        for (Map.Entry<String, List<String>> authored : topicMobcompatSpecies.entrySet()) {
+            JsonObject row = topics.has(authored.getKey()) && topics.get(authored.getKey()).isJsonObject()
+                    ? topics.getAsJsonObject(authored.getKey()) : null;
+            if (row == null) {
+                throw new IllegalStateException("authored topic '" + authored.getKey()
+                        + "' has no runtime catalog row");
+            }
+            JsonArray expected = authored.getValue().isEmpty() ? null : new JsonArray();
+            if (expected != null) authored.getValue().forEach(expected::add);
+            JsonElement before = row.get("mobcompat_species");
+            if (java.util.Objects.equals(before, expected)) continue;
+            if (expected == null) row.remove("mobcompat_species");
+            else row.add("mobcompat_species", expected);
+            changed = true;
+        }
+        for (Map.Entry<String, List<String>> authored : topicMobcompatSurrenderStates.entrySet()) {
+            JsonObject row = topics.has(authored.getKey()) && topics.get(authored.getKey()).isJsonObject()
+                    ? topics.getAsJsonObject(authored.getKey()) : null;
+            if (row == null) {
+                throw new IllegalStateException("authored topic '" + authored.getKey()
+                        + "' has no runtime catalog row");
+            }
+            JsonArray expected = authored.getValue().isEmpty() ? null : new JsonArray();
+            if (expected != null) authored.getValue().forEach(expected::add);
+            JsonElement before = row.get("mobcompat_surrender_state");
+            if (java.util.Objects.equals(before, expected)) continue;
+            if (expected == null) row.remove("mobcompat_surrender_state");
+            else row.add("mobcompat_surrender_state", expected);
             changed = true;
         }
         if (changed) writeJson(catalogFile, root);

@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "offer_respect",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "dwarf_ways.more.welcomed"
+            },
+            "conversations_disposition_apply": {
+              "topic": "dwarf_ways.hearth",
+              "deltas": {
+                "respect": 3,
+                "trust": 1
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.dwarf_ways.more.welcomed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_songs",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "dwarf_ways.more.sung_answer"
+            },
+            "conversations_disposition_apply": {
+              "topic": "dwarf_ways.hearth",
+              "deltas": {
+                "familiarity": 2
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.dwarf_ways.more.sung_answer"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.dwarf_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

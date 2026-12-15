@@ -17,6 +17,9 @@
     "subject_key": { "type": "string", "minLength": 1 },
     "body_key": { "type": "string", "minLength": 1 },
     "min_absence_days": { "type": "integer", "minimum": 0 },
-    "requires_memory": { "type": "boolean" }
+    "requires_memory": { "type": "boolean" },
+    "supports_attachments": { "type": "boolean" },
+    "route_delay_scale": { "type": "number", "minimum": 0.0, "maximum": 4.0 },
+    "late_pivot_actions": { "type": "array", "items": { "type": "string" } }
   }
 }

@@ -98,6 +98,11 @@ public final class DialogueChoiceVisualState {
         return durationProgress(time(partialTick) - contentAt, ticks);
     }
 
+    /** Ticks elapsed since the current question arrived. */
+    public float questionElapsedTicks(float partialTick) {
+        return Math.max(0.0F, time(partialTick) - contentAt);
+    }
+
     public float pageProgress(float partialTick, ConversationMotionSpec spec) {
         return ConversationMotionSpec.easeOutCubic(
                 durationProgress(time(partialTick) - pageAt, spec.pageTicks()));

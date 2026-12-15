@@ -7,9 +7,12 @@
   "mixins": [
     "BreedableRelationshipMixin",
     "DialoguesMixin",
+    "EntityCommandHandlerMixin",
     "InteractTaskMovementMixin",
     "InteractTaskMovementTimedMixin",
+    "InteractionDialogueInitMessageMixin",
     "InteractionDialogueMessageMixin",
+    "InteractionVillagerMessageMixin",
     "McaInteractionCloseMixin",
     "NetworkHandlerMixin",
     "PlayerLegacyDataMixin",
@@ -26,6 +29,7 @@
     "client.MCAClientMixin",
     "client.TownsteadAnimationBridgeMixin",
     "client.TownsteadChoicePanelMixin",
+    "client.TownsteadConfigDialogueOverrideMixin",
     "client.TownsteadEmotionTagOverridesMixin",
     "client.TownsteadRpgDialogueScreenMixin",
     "client.VillagerMessageSpeechMixin"

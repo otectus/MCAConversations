@@ -105,9 +105,12 @@ class MixinTargetProbeTest {
         INJECTION_POINTS.put("NetworkHandlerMixin", List.of("sendToPlayer"));
         INJECTION_POINTS.put("DialoguesMixin", List.of("getQuestion"));
         INJECTION_POINTS.put("QuestionMixin", List.of("getValidAnswers"));
+        INJECTION_POINTS.put("EntityCommandHandlerMixin", List.of("stopInteracting"));
+        INJECTION_POINTS.put("InteractionDialogueInitMessageMixin", List.of("handleServer"));
         // 1.21.1 MCA: InteractionDialogueMessage is a record payload; the server entry point is
         // handleServer(ServerPlayer), which replaced the 1.20.1 receive(...).
         INJECTION_POINTS.put("InteractionDialogueMessageMixin", List.of("handleServer"));
+        INJECTION_POINTS.put("InteractionVillagerMessageMixin", List.of("handleServer"));
         // MCA's walk-toward-the-player step, cancelled while a managed discussion holds the villager.
         // Private, and deliberately chosen over the Behavior lifecycle methods, whose names differ
         // across the MCA line; followPlayer is the one name stable on every probed build of both
@@ -127,7 +130,7 @@ class MixinTargetProbeTest {
         // Deviation 2). The speech association repair hooks the client handler instead (Deviation 25).
         INJECTION_POINTS.put("VillagerMessageSpeechMixin", List.of("handleVillagerMessage"));
         INJECTION_POINTS.put("InteractScreenChoiceMixin", List.of("<init>", "render", "keyPressed",
-                "mouseClicked", "mouseScrolled", "onClose", "tick", "setLastPhrase"));
+                "mouseClicked", "mouseScrolled", "onClose", "tick", "setLastPhrase", "setSpouse"));
     }
 
     @Test

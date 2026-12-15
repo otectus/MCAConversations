@@ -200,7 +200,14 @@ public final class ConversationLifecycle {
         try {
             // 2. The actionable state first: no offer, topic return or transaction may survive the
             //    close long enough for a queued client click to execute against it.
-            stage(handle, why, "session", () -> removed[0] = ConversationSessions.detach(handle, why));
+            stage(handle, why, "session", () -> {
+                removed[0] = ConversationSessions.detach(handle, why);
+                if (removed[0] != null && why != CloseReason.COMPLETED && why != CloseReason.DISCONNECTED) {
+                    removed[0].turnContext().ifPresent(ctx ->
+                            dev.otectus.mcaconversations.social.flow.InterruptedConversationCache
+                                    .storeInterrupted(ctx, System.currentTimeMillis()));
+                }
+            });
             // 3. Only this handle's attention. A villager taken over keeps the new owner's hold.
             stage(handle, why, "attention", () -> VillagerAttention.releaseIfOwned(handle.villagerId(), handle));
             // 4. Nothing THIS discussion scheduled may surface after it ended — and nothing the

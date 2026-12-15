@@ -45,11 +45,7 @@ public final class SocialJournalKeybind {
             return;
         }
         while (OPEN_JOURNAL.consumeClick()) {
-            ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
-                    SocialJournalActionC2SPacket.Action.REQUEST_SYNC,
-                    Optional.empty(),
-                    ""));
-            mc.setScreen(new SocialJournalScreen(0));
+            JournalSurfaceBridge.openSocialJournal(mc, 0);
         }
     }
 }

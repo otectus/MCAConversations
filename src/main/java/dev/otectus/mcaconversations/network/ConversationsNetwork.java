@@ -128,6 +128,8 @@ public final class ConversationsNetwork {
                 (payload, context) -> context.enqueueWork(() -> socialSink.socialInitiativePrompt(payload)));
         registrar.playToClient(SocialActivityHudS2CPacket.TYPE, SocialActivityHudS2CPacket.STREAM_CODEC,
                 (payload, context) -> context.enqueueWork(() -> socialSink.socialActivityHud(payload)));
+        registrar.playToClient(SocialRunecraftSyncS2CPacket.TYPE, SocialRunecraftSyncS2CPacket.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> socialSink.syncRunecraftSocial(payload)));
     }
 
     private static void handleSocialAction(SocialJournalActionC2SPacket payload, IPayloadContext context) {
@@ -201,6 +203,12 @@ public final class ConversationsNetwork {
     }
 
     public static void sendActivityHud(ServerPlayer player, SocialActivityHudS2CPacket message) {
+        if (player != null && !player.hasDisconnected()) {
+            PacketDistributor.sendToPlayer(player, message);
+        }
+    }
+
+    public static void sendRunecraftSync(ServerPlayer player, SocialRunecraftSyncS2CPacket message) {
         if (player != null && !player.hasDisconnected()) {
             PacketDistributor.sendToPlayer(player, message);
         }

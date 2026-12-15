@@ -1,0 +1,545 @@
+{
+  "topic": "wanderer_ways",
+  "repeatable": true,
+  "mobcompat_species": ["wandering_trader"],
+  "entry": {
+    "question": "conversations.cat.mobcompat",
+    "answer": "wanderer_ways"
+  },
+  "return_question": "conversations.cat.mobcompat",
+  "leave_lines": {
+    "en": [
+      "Long roads call, friend—llamas spit if kept waiting!",
+      "Keep an eye peeled down timber lanes for my blue hood!",
+      "Safe miles until our trails cross twice!"
+    ],
+    "pt": [
+      "Estrada chama, amigo—lhamas cospem se eu atrasar!",
+      "Olho vivo nas trilhas pelo meu capuz azul!",
+      "Boas milhas ate nossos caminhos se cruzarem de novo!"
+    ]
+  },
+  "ages": ["teen", "adult"],
+  "leave_label": {
+    "en": "I'll let you check on your pack beasts.",
+    "pt": "Vou deixar voce conferir suas mulas e cargas."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Curious about another road or vintage?",
+      "pt": "Quer saber mais sobre estradas ou safras?"
+    },
+    "leave": {
+      "en": "Safe travels ahead.",
+      "pt": "Boa viagem pela frente."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Blue kelp, jungle saplings, red desert cactus—every saddlebag holds three climates tied shut!",
+        "Innkeepers stay anchored beside one hearth; wanderers measure seasons by muddy crossroads!",
+        "Never ask how I hauled frost coral across warm savannas—trade secrets keep boots dry!"
+      ],
+      "pt": [
+        "Alga azul, muda da selva e cacto do deserto—cada alforge carrega tres climas juntos!",
+        "Estalajadeiros ficam numa lareira so; viajantes medem o ano pelos cruzamentos!",
+        "Nao pergunte como trouxe coral gelado pela savana—segredo de estrada!"
+      ]
+    },
+    "open": {
+      "subject": "wanderer_ways.roads",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": ["clarify", "acknowledge"],
+      "prompt": {
+        "en": "Dusty cloaks and exotic saddlebags.",
+        "pt": "Capas empoeiradas e alforges distantes."
+      },
+      "lines": {
+        "en": [
+          "Walked past two snowy peaks and an acacia grove before noon just to catch this village open!",
+          "Blue robes mean business—if folks aren't waving lead ropes, they're asking where blue orchid seeds grow!",
+          "Best thing on endless highways? Nobody argues with hot soup when storm wind rattles tent stakes."
+        ],
+        "pt": [
+          "Cruzei dois picos nevados e um bosque antes do almoco so para chegar com a feira aberta!",
+          "Manto azul ja entrega o oficio: quando nao procuro atalho, perguntam de sementes raras!",
+          "Melhor coisa da estrada sem fim? Ninguem recusa sopa quente quando o vento sacode a barraca."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_far_lands",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "Which distant biome proved trickiest to cross with pack animals?",
+            "pt": "Qual bioma distante deu mais trabalho cruzar com carga?"
+          },
+          "phrases": ["which biome was hardest to cross with cargo", "where was your toughest caravan road"],
+          "phrases_pt": ["qual estrada deu mais trabalho com carga", "qual bioma foi mais dificil viajar"],
+          "requires_any": ["biome", "hardest", "caravan", "bioma", "trabalho"],
+          "disposition": {"familiarity": 2, "warmth": 1},
+          "reaction": {
+            "id": "stories_told",
+            "act": "explain",
+            "polarity": "mixed",
+            "lines": {
+              "en": [
+                "Badlands canyons at dusk! Llamas glare at sheer terracotta cliffs like I pushed rocks there myself!",
+                "Mangrove mud-flats swallow sandal heels clear past your ankles—took four rope hitches to haul the mule free!",
+                "Shattered savanna bridges force tall mules down sheep paths—worth every view from the top though."
+              ],
+              "pt": [
+                "Desfiladeiros de mesa ao entardecer! As lhamas olham o abismo como se a culpa fosse minha!",
+                "Lama do mangue engole a sandalia inteira—precisamos de corda dupla para soltar a mula!",
+                "Pontes quebradas na savana pedem paciencia dobrada, mas a vista compensa!"
+              ]
+            }
+          }
+        },
+        {
+          "name": "praise_resilience",
+          "stance": "encouragement",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Every frontier village counts on wanderers bringing news and seeds.",
+            "pt": "Toda vila isolada conta com viajantes trazendo noticias e sementes."
+          },
+          "phrases": ["villages rely on wanderers bringing rare seeds and news"],
+          "phrases_pt": ["vilas precisam de mercadores trazendo sementes e noticias"],
+          "requires_any": ["seeds", "news", "sementes", "noticias"],
+          "disposition": {"warmth": 2, "respect": 2},
+          "affection": {
+            "decision": "topic.wanderer_ways.appreciated",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "pleased",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Warm words beat emerald change every once in a while! Always happy to connect distant neighbors.",
+                "Without road packs carrying kelp and bamboo inland, half these gardens would stay flat!",
+                "Remember a wanderer cheerfully and roads always bring fair curiosities back."
+              ],
+              "pt": [
+                "Palavra gentil vale mais que troco de esmeralda! Da gosto ligar vilarejos distantes.",
+                "Sem alforges trazendo bambu e corais para o interior, muito jardim ficaria sem graca!",
+                "Lembre do viajante com simpatia que sempre voltamos com novidades."
+              ]
+            }
+          }
+        },
+        {
+          "name": "grumble_prices",
+          "stance": "dismissal",
+          "answers": ["acknowledge"],
+          "tone": "blunt",
+          "outcome": "resisted",
+          "label": {
+            "en": "Charging five emeralds for one fern frond is pure highway robbery.",
+            "pt": "Cobrar cinco esmeraldas por uma mudinha e assalto na estrada."
+          },
+          "phrases": ["five emeralds for a fern is robbery", "wandering trader prices are outrageous"],
+          "phrases_pt": ["cinco esmeraldas numa muda e um absurdo", "precos de mercador ambulante sao roubo"],
+          "requires_any": ["emeralds", "robbery", "outrageous", "esmeraldas", "absurdo", "roubo"],
+          "disposition": {"warmth": -2, "tension": 1},
+          "affection": {
+            "decision": "topic.wanderer_ways.mocked",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "defended",
+            "act": "deflect",
+            "polarity": "negative",
+            "lines": {
+              "en": [
+                "Wait until you haul potted ferns fifteen thousand blocks past skeletons before griping at margins!",
+                "Nobody twists elbows toward the cart, friend—feel free hiking oceanward yourself!",
+                "Ha! Fine merchant haggling, though zero copper off today!"
+              ],
+              "pt": [
+                "Quero ver voce carregar vaso por quinze mil blocos fugindo de esqueleto antes de reclamar!",
+                "Ninguem obriga comprar, amigo—a estrada ate o oceano esta bem ali!",
+                "Pechincha dura, mas hoje nao cai nem um centavo!"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "more": {
+      "subject": "wanderer_ways.night",
+      "act": "explain",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": ["clarify", "acknowledge"],
+      "prompt": {
+        "en": "Campfire invisible tricks and star maps.",
+        "pt": "Truques de acampamento e mapas estelares."
+      },
+      "lines": {
+        "en": [
+          "Brewed invisibility before moonrise keeps stray zombies blind while pack bells stay quiet!",
+          "Always sip milk right at dawn so cobwebs never linger past sunrise bells.",
+          "Llamas guard better than half the hounds ashore—nobody sneaks behind grumpy spits!"
+        ],
+        "pt": [
+          "Pocao de invisibilidade ao anoitecer deixa zumbis perdidos enquanto o acampamento descansa!",
+          "Leite fresco de manha limpa qualquer cansaco antes do galo cantar.",
+          "Lhamas vigiam melhor que muito cao de guarda—ninguem encara uma cusparada!"
+        ]
+      },
+      "replies": [
+        {
+          "name": "laugh_llamas",
+          "stance": "humor",
+          "answers": ["acknowledge"],
+          "tone": "playful",
+          "outcome": "engaged",
+          "label": {
+            "en": "Llama spit might honestly be the finest caravan defense invented.",
+            "pt": "Cusparada de lhama deve ser a melhor defesa da estrada."
+          },
+          "phrases": ["llama spit is top caravan defense"],
+          "phrases_pt": ["cuspe de lhama e melhor defesa da caravana"],
+          "requires_any": ["llama", "spit", "lhama", "cusparada"],
+          "disposition": {"warmth": 2},
+          "reaction": {
+            "id": "laughed",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Ha! Never jams, zero arrows spent, and ruins pillagers' aim instantly!",
+                "Just stand clear of downwind harness knots yourself!",
+                "Loyalty comes with wet ears sometimes on mountain passes!"
+              ],
+              "pt": [
+                "Rá! Nunca falha, nao gasta flecha e estraga a mira de qualquer saqueador!",
+                "So cuidado para nao ficar na frente quando elas ficam irritadas!",
+                "Lealdade na serra as vezes vem acompanhada de cara fechada!"
+              ]
+            }
+          }
+        },
+        {
+          "name": "offer_rest",
+          "stance": "practical_help",
+          "answers": ["clarify"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Whenever your camp stops near town, share warm hearth coals freely.",
+            "pt": "Sempre que parar perto da vila, aproveite o fogo daqui."
+          },
+          "phrases": ["welcome to rest near town hearth coals anytime"],
+          "phrases_pt": ["pode descansar perto da fogueira da vila sempre"],
+          "requires_any": ["camp", "hearth", "fogo", "descansar"],
+          "disposition": {"warmth": 2, "trust": 1},
+          "reaction": {
+            "id": "grateful",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Kind offer beats windy hills every cold evening—I'll remember good roofs here!",
+                "Best rest a trader finds is a friendly village bench before frost hits.",
+                "May fair winds greet your doorstep too!"
+              ],
+              "pt": [
+                "Convite gentil vence qualquer serra ventosa—lembrarei bem deste lugar!",
+                "Melhor descanso do viajante e banco amigo antes do orvalho gelar.",
+                "Que boas novas cheguem sempre a sua porta!"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "name": "trader_llamas",
+      "subject": "wanderer_ways.trader",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "wandering_trader", "unknown": "fail"},
+        {"field": "mobcompat.subrole", "is": "wandering_trader", "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 30,
+      "prompt": {"en": "Matched carpets and spitting sentries.", "pt": "Tapetes coloridos e sentinelas teimosas."},
+      "lines": {
+        "en": [
+          "Every caravan llama insists on picking the exact fence post nobody wants wrapped twice!",
+          "Leads fray fastest near pine forests—carry spare string before crossing spruce hills.",
+          "Funny beasts: haughty as nobles until somebody pulls out golden carrots!"
+        ],
+        "pt": [
+          "Cada lhama escolhe exatamente o poste que mais enrola a corda na chegada!",
+          "Cabrestos gastam depressa no pinheiral—sempre leve corda reserva.",
+          "Bichos orgulhosos como nobres, ate alguem mostrar uma cenoura!"
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_cargo",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "What strange cargo sold out fastest on your last route?", "pt": "Que mercadoria estranha acabou primeiro na ultima rota?"},
+          "phrases": ["what cargo sold out fastest on your last route"],
+          "phrases_pt": ["qual mercadoria acabou mais rapido na ultima viagem"],
+          "requires_any": ["cargo", "sold", "mercadoria", "acabou"],
+          "disposition": {"familiarity": 2},
+          "reaction": {
+            "id": "answered",
+            "act": "explain",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Cherry saplings and glowstone coral! Builders go wild for pink blossoms miles from valleys!",
+                "Blue ice blocks vanished instantly in warm mesa outposts—cooks cheered all evening!",
+                "Nautilus shells always bring collectors running out of smithies!"
+              ],
+              "pt": [
+                "Mudas de cerejeira e coral brilhante! Construtores correm atras dessas cores!",
+                "Blocos de gelo azul sumiram num instante nas vilas quentes do deserto!",
+                "Conchas de nautilo sempre chamam colecionadores da praca inteira!"
+              ]
+            }
+          }
+        },
+        {
+          "name": "smile_llamas",
+          "stance": "humor",
+          "answers": ["acknowledge"],
+          "tone": "playful",
+          "outcome": "engaged",
+          "label": {"en": "Keeping those two untangled sounds harder than fighting zombies.", "pt": "Desembolar essas duas parece mais dificil que enfrentar zumbi."},
+          "phrases": ["untangling llamas sounds harder than fighting monsters"],
+          "phrases_pt": ["desembolar lhamas da mais trabalho que lutar"],
+          "requires_any": ["untangled", "llamas", "desembolar", "lhamas"],
+          "disposition": {"warmth": 2},
+          "reaction": {
+            "id": "chuckle",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Right half the week! Though wolves never argue back over fence turns!",
+                "True veteran wisdom right there—packs demand infinite patience!",
+                "Least they keep spirits lively along silent tundra roads!"
+              ],
+              "pt": [
+                "Metade da semana e exatamente isso! Mas pelo menos afastam saqueadores!",
+                "Verdade pura de quem entende a vida na estrada!",
+                "Pelo menos quebram o silencio nas marchas longas!"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "vinery_winemaker",
+      "subject": "wanderer_ways.winemaker",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "wandering_trader", "unknown": "fail"},
+        {"field": "mobcompat.subrole", "is": "wandering_winemaker", "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 34,
+      "prompt": {"en": "Oak casks and hillside vintages.", "pt": "Barris de carvalho e uvas colhidas."},
+      "lines": {
+        "en": [
+          "Good grape harvests need sunlit hillside frost-breaks and oak casks kept clean without vinegar.",
+          "My mule hauls vintage cuttings between warm valleys and cellar guilds—every bottle ages differently!",
+          "Apple pressers chase quantity; winemakers wait quietly until cellar dust settles sweet."
+        ],
+        "pt": [
+          "Boa colheita de uva pede encosta ensolarada e barril de carvalho bem lavado.",
+          "Minha mula leva mudas selecionadas entre vales e adegas—cada safra tem sua alma!",
+          "Quem tem pressa so colhe suco azedo; vinho bom espera o tempo certo na adega."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_vintage",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "What turns an ordinary harvest into a prized vintage?", "pt": "O que transforma uma colheita comum em safra especial?"},
+          "phrases": ["what makes a prized valley vintage special"],
+          "phrases_pt": ["o que torna uma safra de vinho especial"],
+          "requires_any": ["vintage", "harvest", "safra", "especial"],
+          "disposition": {"respect": 2, "warmth": 1},
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Dry late summers thicken grape skins cleanly while cool valley mist locks sweetness tight!",
+                "Zero shortcuts—patient resting inside charred oak rounds sharp edges smoothly.",
+                "Pick leaves gently after dawn dew lifts so nothing molds inside the press!"
+              ],
+              "pt": [
+                "Fins de verao secos concentram a doçura da uva enquanto a neblina noturna preserva o aroma!",
+                "Descanso paciente em carvalho tostado arredonda cada nota sem pressa.",
+                "Colher so depois que o orvalho seca evita qualquer azedume na prensa!"
+              ]
+            }
+          }
+        },
+        {
+          "name": "admire_craft",
+          "stance": "encouragement",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {"en": "Bringing fine vine craft down dusty roads cheers every harvest hall.", "pt": "Trazer bons vinhos pelas estradas alegra qualquer colheita."},
+          "phrases": ["fine cellar vintages cheer every village feast"],
+          "phrases_pt": ["bons vinhos alegram qualquer festa na vila"],
+          "requires_any": ["vine", "harvest", "vintages", "vinhos", "colheita"],
+          "disposition": {"warmth": 2, "respect": 1},
+          "reaction": {
+            "id": "delighted",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Ah, well said! Every feast sings sweeter when friends unstopper an honest cask!",
+                "Tending vineyards teaches gratitude for slow seasons rather than rushed weeks.",
+                "May your own cellar stay dry and abundant!"
+              ],
+              "pt": [
+                "Muito bem dito! Toda festa canta melhor quando amigos brindam safra honesta!",
+                "Cuidar de parreiras ensina a agradecer as estacoes sem afobacao.",
+                "Que sua despensa nunca falte fartura!"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "curiosities_road",
+      "subject": "wanderer_ways.curios",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "wandering_trader", "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 18,
+      "prompt": {"en": "Notes scribbled on worn maps.", "pt": "Anotacoes em mapas gastos."},
+      "lines": {
+        "en": [
+          "Drawn twenty margin notes this month alone—warm springs, wrecked ships, odd frog villages in marsh mist!",
+          "Maps stay outdated half a season out here; folk build towers overnight between valleys.",
+          "Stories pay for dry boots better than copper coins ever managed."
+        ],
+        "pt": [
+          "Ja anotei vinte marcos novos neste mes—recifes, torres antigas, vilas no pantano!",
+          "Mapas envelhecem depressa nessas terras; sempre nasce ponte nova entre vales.",
+          "Boas historias rendem amigos em cada estalagem do caminho."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_news",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {"en": "Heard any curious road rumors worth watching ahead?", "pt": "Ouviu algum boato curioso pelas estradas ultimamente?"},
+          "phrases": ["heard any road rumors worth watching"],
+          "phrases_pt": ["ouviu algum rumor interessante na estrada"],
+          "requires_any": ["rumors", "road", "boato", "rumor", "estradas"],
+          "disposition": {"familiarity": 2},
+          "reaction": {
+            "id": "rumored",
+            "act": "explain",
+            "polarity": "mixed",
+            "lines": {
+              "en": [
+                "Watch tall oak ridgelines at twilight—pillager scout torches blinked three valleys westward yesterday.",
+                "Saw coral Mermorphs bartering glowing pearls near sunken ruins east along the reef bay!",
+                "Keep apples handy: Dwarf innkeepers brew new barley batches whenever autumn haze falls!"
+              ],
+              "pt": [
+                "Fique atento as bordas da floresta escura—patrulhas Illager rondavam a oeste ontem.",
+                "Vi Mermorphs trocando perolas claras perto dos recifes do leste!",
+                "Os taberneiros Anoes andam testando novas receitas nesta estacao!"
+              ]
+            }
+          }
+        },
+        {
+          "name": "wish_road",
+          "stance": "practical_help",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {"en": "Keep lanterns trimmed and wheels turning safe.", "pt": "Mantenha a lanterna acesa e boa estrada pela frente."},
+          "phrases": ["keep your lantern bright along safe roads"],
+          "phrases_pt": ["boa estrada e lanterna firme na jornada"],
+          "requires_any": ["lanterns", "lantern", "turning", "lanterna", "estrada"],
+          "disposition": {"warmth": 2},
+          "reaction": {
+            "id": "thanked",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Blessing back to you, friend! Clear skies and gentle crossroads!",
+                "Always lighter shoulders when villages bid kind farewells!",
+                "We'll share another tally next circuit through this valley!"
+              ],
+              "pt": [
+                "O mesmo desejo a voce, amigo! Ceus limpos nos cruzamentos!",
+                "A mochila pesa bem menos depois de conversa amiga assim!",
+                "Trocamos novas novidades na proxima volta pelo vale!"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

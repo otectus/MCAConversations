@@ -5,10 +5,18 @@ import dev.otectus.mcaconversations.api.v1.model.SocialJournalSummaryView;
 import dev.otectus.mcaconversations.network.ConversationsNetwork;
 import dev.otectus.mcaconversations.network.OpenSocialJournalS2CPacket;
 import dev.otectus.mcaconversations.network.SocialJournalSyncS2CPacket;
+import dev.otectus.mcaconversations.network.SocialRunecraftSyncS2CPacket;
+import dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator;
+import dev.otectus.mcaconversations.social.chronicle.PerspectiveVoiceRenderer;
+import dev.otectus.mcaconversations.social.chronicle.ReturnSummaryService;
+import dev.otectus.mcaconversations.social.clock.SocialClockGovernor;
 import dev.otectus.mcaconversations.social.correspondence.LetterRecord;
+import dev.otectus.mcaconversations.social.institution.SiteInstitutionSavedData;
 import dev.otectus.mcaconversations.social.invitation.InvitationRecord;
+import dev.otectus.mcaconversations.social.memory.SocialMemorySavedData;
 import dev.otectus.mcaconversations.social.relationship.RelationshipRole;
 import dev.otectus.mcaconversations.social.relationship.RelationshipService;
+import dev.otectus.mcaconversations.social.standing.SixAudienceStandingResolver;
 import dev.otectus.mcaconversations.util.WorldClock;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -312,11 +320,51 @@ public final class SocialJournalService {
                 letterEntries);
     }
 
+    public static SocialRunecraftSyncS2CPacket buildRunecraftSyncPacket(ServerPlayer player) {
+        if (player == null || player.getServer() == null) {
+            return new SocialRunecraftSyncS2CPacket(List.of(), List.of(), false, false, List.of(), List.of());
+        }
+        var server = player.getServer();
+        var life = SocialLifeSavedData.get(server);
+        var memories = SocialMemorySavedData.get(server);
+        var sites = SiteInstitutionSavedData.get(server);
+        long businessDay = SocialClockGovernor.businessDay(server);
+
+        var standingMap = SixAudienceStandingResolver.resolveAll(
+                player.serverLevel(), player, Optional.empty(), null);
+        List<SocialRunecraftSyncS2CPacket.StandingSummaryEntry> standing = new ArrayList<>();
+        for (var view : standingMap.values()) {
+            standing.add(new SocialRunecraftSyncS2CPacket.StandingSummaryEntry(
+                    view.audience().key(),
+                    view.standingBandKey(),
+                    view.primaryReasonKey().orElse("")));
+        }
+
+        List<SocialRunecraftSyncS2CPacket.ReturnCardEntry> cards = new ArrayList<>();
+        for (var card : ReturnSummaryService.buildSummaryCards(
+                life, memories, sites, player.getUUID(),
+                PerspectiveVoiceRenderer.Voice.SETTLEMENT_CHRONICLER, businessDay)) {
+            cards.add(new SocialRunecraftSyncS2CPacket.ReturnCardEntry(
+                    card.cardId(), card.proseLine(), card.recordedDay()));
+        }
+
+        var quiet = life.quietPreferences().get(player.getUUID());
+        List<String> choiceIds = SocialActivityOrchestrator.activeSessionForPlayer(player.getUUID())
+                .map(s -> SocialActivityOrchestrator.availableMicroChoices(s.activityId())
+                        .stream().map(c -> c.choiceId()).toList())
+                .orElse(List.of());
+
+        return new SocialRunecraftSyncS2CPacket(
+                standing, cards, quiet.doNotDisturb(), quiet.quietHoursOnly(),
+                List.copyOf(quiet.mutedSettlements()), choiceIds);
+    }
+
     public static void sendSyncTo(ServerPlayer player) {
         if (player == null || player.hasDisconnected()) {
             return;
         }
         ConversationsNetwork.sendJournalSync(player, buildSyncPacket(player.serverLevel(), player.getUUID()));
+        ConversationsNetwork.sendRunecraftSync(player, buildRunecraftSyncPacket(player));
     }
 
     public static void openJournalFor(ServerPlayer player, int tab) {

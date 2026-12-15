@@ -1,5 +1,6 @@
 package dev.otectus.mcaconversations.client.dialogue;
 
+import dev.otectus.mcaconversations.McaConversationsConfig;
 import net.minecraft.util.FormattedCharSequence;
 
 /**
@@ -42,7 +43,27 @@ public final class QuestionReveal {
 
     /** How long a whole question of {@code totalCodePoints} should take to appear. */
     public static float revealTicks(int totalCodePoints) {
-        return Math.min(MAX_TICKS, Math.max(1.0F, totalCodePoints / RATE));
+        return revealTicks(totalCodePoints, 1.0D);
+    }
+
+    /** Speed-adjusted reveal duration wired to {@code McaConversationsConfig.textSpeedMultiplier()}. */
+    public static float revealTicks(int totalCodePoints, double speedMultiplier) {
+        return revealTicks(totalCodePoints, speedMultiplier, McaConversationsConfig.QuestionReveal.FAST);
+    }
+
+    /** Mode- and speed-adjusted reveal duration for OFF, NORMAL, and FAST typewriter pacing. */
+    public static float revealTicks(int totalCodePoints, double speedMultiplier,
+                                    McaConversationsConfig.QuestionReveal mode) {
+        if (mode == null || mode == McaConversationsConfig.QuestionReveal.OFF) {
+            return 0.0F;
+        }
+        double safeMult = Double.isFinite(speedMultiplier)
+                ? Math.max(0.5D, Math.min(3.0D, speedMultiplier))
+                : 1.0D;
+        float rate = mode == McaConversationsConfig.QuestionReveal.NORMAL ? 2.0F : RATE;
+        float cap = mode == McaConversationsConfig.QuestionReveal.NORMAL ? 45.0F : MAX_TICKS;
+        float base = Math.min(cap, Math.max(1.0F, totalCodePoints / rate));
+        return Math.max(1.0F, (float) (base / safeMult));
     }
 
     /**

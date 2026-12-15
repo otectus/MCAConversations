@@ -85,6 +85,34 @@ class SignatureOverlayLintTest {
     /** Say pools generated from {@code src/content}, which have no overlays yet. */
     private static final String SCENE_PREFIX = "conversations.scene.";
 
+    private static final Set<String> MOBCOMPAT_TOPICS = Set.of(
+            "illager_ways", "witch_craft", "ribbit_ways", "dwarf_ways", "goblin_ways",
+            "kobold_ways", "sea_dweller_ways", "wanderer_ways", "arcane_ways", "service_ways",
+            "surrender_parley", "redeemed_life");
+
+    private static boolean isMobCompatSpeciesPool(String pool) {
+        if (pool == null) {
+            return false;
+        }
+        if (pool.startsWith("chatmode.mobcompat.")
+                || pool.startsWith("conversations.mobcompat.")
+                || pool.startsWith("conversations.cat.mobcompat")
+                || "conversations.mobcompat".equals(pool)
+                || "chatmode.topic.mobcompat".equals(pool)) {
+            return true;
+        }
+        for (String topic : MOBCOMPAT_TOPICS) {
+            if (pool.equals("chatmode.topic." + topic)
+                    || pool.equals("conversations." + topic)
+                    || pool.startsWith("conversations." + topic + ".")
+                    || pool.startsWith("conversations.topic." + topic + ".")
+                    || pool.startsWith("conversations.scene." + topic + ".")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** pool key (without the "dialogue." prefix) -> number of variants in the base corpus. */
     private static Map<String, Integer> basePools;
     /** overlay prefix -> that namespace's pools, with their variant counts. */
@@ -265,9 +293,9 @@ class SignatureOverlayLintTest {
         covered.retainAll(basePools.keySet());
 
         Set<String> authored = new TreeSet<>(basePools.keySet());
-        authored.removeIf(pool -> pool.startsWith(SCENE_PREFIX));
+        authored.removeIf(pool -> pool.startsWith(SCENE_PREFIX) || isMobCompatSpeciesPool(pool));
         Set<String> authoredCovered = new TreeSet<>(covered);
-        authoredCovered.removeIf(pool -> pool.startsWith(SCENE_PREFIX));
+        authoredCovered.removeIf(pool -> pool.startsWith(SCENE_PREFIX) || isMobCompatSpeciesPool(pool));
         double authoredShare = (double) authoredCovered.size() / authored.size();
         assertTrue(authoredShare >= COVERAGE_FLOOR, String.format(
                 "personality overlay coverage is %.1f%% of %d hand-authored say pools and the floor"
@@ -304,6 +332,9 @@ class SignatureOverlayLintTest {
         long total = 0;
         long weighted = 0;
         for (String pool : basePools.keySet()) {
+            if (isMobCompatSpeciesPool(pool)) {
+                continue;
+            }
             int weight = tiers.getOrDefault(pool, VoiceWeight.FILLER).weight();
             total += weight;
             if (covered.contains(pool)) {

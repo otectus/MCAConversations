@@ -42,6 +42,8 @@ class MixinsJsonLintTest {
                 "un-gated DialogueType overlay-scope mixin missing");
         assertTrue(clientNames.contains("client.DialogueTypeGatedOverlayScopeMixin"),
                 "gated DialogueType overlay-scope mixin missing");
+        assertTrue(clientNames.contains("client.TownsteadConfigDialogueOverrideMixin"),
+                "Townstead RPG dialogue override mixin missing");
 
         // VillagerMessageMixin is gone for good. On 1.20.1 MCA's VillagerMessage carried the line as
         // JSON and re-parsed it per read, so the UI and the chat copy drew different random variants;

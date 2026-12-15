@@ -1,0 +1,178 @@
+{
+  "topics": {
+    "social20_lantern_nell_retirement": {
+      "domain": "ambitions",
+      "schema_version": 1,
+      "weight": 14,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": { "min_trust": 0.0 },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.lantern.nell.start",
+          "responses": [
+            {
+              "id": "ask_lease",
+              "label": "mcaconversations.social20.lantern.nell.r.lease",
+              "attitude": "curious",
+              "next": "counter_handoff"
+            },
+            {
+              "id": "wish_rest",
+              "label": "mcaconversations.social20.lantern.nell.r.rest",
+              "attitude": "sympathetic",
+              "end": true,
+              "deltas": { "trust": 0.05, "affection": 0.05 },
+              "emotion": "relief",
+              "memory": "personal_achievement"
+            }
+          ]
+        },
+        "counter_handoff": {
+          "phrase": "mcaconversations.social20.lantern.nell.handoff",
+          "responses": [
+            {
+              "id": "note_tamsin",
+              "label": "mcaconversations.social20.lantern.nell.r.tamsin",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "respect": 0.05 },
+              "emotion": "contentment"
+            }
+          ]
+        }
+      }
+    },
+    "social20_lantern_tamsin_decision": {
+      "domain": "professions",
+      "schema_version": 1,
+      "weight": 14,
+      "cooldown_days": 1,
+      "entry_node": "start",
+      "conditions": { "max_resentment": 0.8 },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.lantern.tamsin.start",
+          "responses": [
+            {
+              "id": "accept_inn",
+              "label": "mcaconversations.social20.lantern.tamsin.r.accept",
+              "attitude": "friendly",
+              "next": "accepted",
+              "deltas": { "trust": 0.06, "respect": 0.06 },
+              "emotion": "pride",
+              "memory": "agreement"
+            },
+            {
+              "id": "road_carrier",
+              "label": "mcaconversations.social20.lantern.tamsin.r.road",
+              "attitude": "curious",
+              "next": "seasonal_road",
+              "deltas": { "trust": 0.04 },
+              "emotion": "excitement",
+              "memory": "promise"
+            },
+            {
+              "id": "decline_lease",
+              "label": "mcaconversations.social20.lantern.tamsin.r.decline",
+              "attitude": "sympathetic",
+              "end": true,
+              "deltas": { "respect": 0.05 },
+              "emotion": "contentment",
+              "memory": "meaningful_conversation"
+            }
+          ]
+        },
+        "accepted": {
+          "phrase": "mcaconversations.social20.lantern.tamsin.accepted",
+          "responses": [
+            {
+              "id": "taste_cider",
+              "label": "mcaconversations.social20.lantern.tamsin.r.cider",
+              "attitude": "friendly",
+              "end": true
+            }
+          ]
+        },
+        "seasonal_road": {
+          "phrase": "mcaconversations.social20.lantern.tamsin.road",
+          "responses": [
+            {
+              "id": "wish_safe_miles",
+              "label": "mcaconversations.social20.lantern.tamsin.r.safe",
+              "attitude": "friendly",
+              "end": true
+            }
+          ]
+        }
+      }
+    },
+    "social20_lantern_regular_toast": {
+      "domain": "community",
+      "schema_version": 1,
+      "weight": 12,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": { "min_familiarity": 0.0 },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.lantern.regular.start",
+          "responses": [
+            {
+              "id": "raise_mug",
+              "label": "mcaconversations.social20.lantern.regular.r.toast",
+              "attitude": "friendly",
+              "next": "recommend",
+              "deltas": { "affection": 0.05 },
+              "emotion": "contentment",
+              "memory": "celebration"
+            },
+            {
+              "id": "ask_new_keeper",
+              "label": "mcaconversations.social20.lantern.regular.r.recommend",
+              "attitude": "curious",
+              "next": "recommend"
+            }
+          ]
+        },
+        "recommend": {
+          "phrase": "mcaconversations.social20.lantern.regular.recommend",
+          "responses": [
+            {
+              "id": "back_recommendation",
+              "label": "mcaconversations.social20.lantern.regular.r.back",
+              "attitude": "sympathetic",
+              "end": true,
+              "deltas": { "trust": 0.05 },
+              "memory": "assistance"
+            }
+          ]
+        }
+      }
+    },
+    "social20_lantern_counter_new_lease": {
+      "domain": "community",
+      "schema_version": 1,
+      "weight": 12,
+      "cooldown_days": 1,
+      "entry_node": "start",
+      "conditions": {},
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.lantern.counter.start",
+          "responses": [
+            {
+              "id": "ask_handover",
+              "label": "mcaconversations.social20.lantern.counter.r.handover",
+              "attitude": "formal",
+              "end": true,
+              "deltas": { "familiarity": 0.06, "trust": 0.04 },
+              "emotion": "contentment",
+              "memory": "first_meeting"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

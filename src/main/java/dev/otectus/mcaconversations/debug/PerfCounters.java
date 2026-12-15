@@ -47,11 +47,22 @@ public final class PerfCounters {
         /** Townstead state reads made to judge a held villager. */
         TOWNSTEAD_HOLD_READS,
         /** Held-villager judgements served from the cached Townstead read. */
-        TOWNSTEAD_HOLD_CACHED
+        TOWNSTEAD_HOLD_CACHED,
+        /** Forced chunk tickets added by Conversations (invariant: must remain 0). */
+        FORCED_CHUNK_TICKETS_ADDED,
+        /** Passes where non-urgent ambient sweeps were deferred due to backpressure. */
+        BACKPRESSURE_DEFERRED_PASSES,
+        /** Passes where decorative social pulse ticks were shed under heavy load. */
+        BACKPRESSURE_SHED_PASSES,
+        /** Duplicate economic/settlement attempts blocked by idempotency guards. */
+        DUPLICATE_SETTLEMENT_BLOCKED
     }
 
     /** One section over the window. Nanoseconds. */
-    public record Stats(long p50, long p95, long max, long total, int ticksRun) {
+    public record Stats(long p50, long p95, long p99, long max, long total, int ticksRun) {
+        public Stats(long p50, long p95, long max, long total, int ticksRun) {
+            this(p50, p95, p95, max, total, ticksRun);
+        }
     }
 
     /** The server's counters. */
@@ -114,7 +125,7 @@ public final class PerfCounters {
     public Stats stats(Section section) {
         int filled = (int) Math.min(ticks, WINDOW_TICKS - 1L);
         if (filled == 0) {
-            return new Stats(0L, 0L, 0L, 0L, 0);
+            return new Stats(0L, 0L, 0L, 0L, 0L, 0);
         }
         long[] ring = samples[section.ordinal()];
         long[] window = new long[filled];
@@ -130,7 +141,13 @@ public final class PerfCounters {
             }
         }
         Arrays.sort(window);
-        return new Stats(percentile(window, 50), percentile(window, 95), window[filled - 1], total, ran);
+        return new Stats(
+                percentile(window, 50),
+                percentile(window, 95),
+                percentile(window, 99),
+                window[filled - 1],
+                total,
+                ran);
     }
 
     /** Every section's statistics, in tick order. */

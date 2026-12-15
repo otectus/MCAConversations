@@ -4,8 +4,8 @@ import dev.otectus.mcaconversations.api.v1.event.SocialEventType;
 import dev.otectus.mcaconversations.api.v1.event.SocialEventVisibility;
 import dev.otectus.mcaconversations.compat.McaCompat;
 import dev.otectus.mcaconversations.social.budget.SocialBudgets;
+import dev.otectus.mcaconversations.social.clock.SocialClockGovernor;
 import dev.otectus.mcaconversations.social.event.SocialEventBus;
-import dev.otectus.mcaconversations.util.WorldClock;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -37,7 +37,7 @@ public final class NpcSocialPulse {
             return;
         }
         SocialBudgets.recordPulseBatch();
-        long today = WorldClock.dayOf(gameTime);
+        long today = SocialClockGovernor.businessDay(server);
         SocialNetworkSavedData network = SocialNetworkSavedData.get(server);
 
         List<ServerPlayer> players = server.getPlayerList().getPlayers();

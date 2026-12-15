@@ -1,0 +1,656 @@
+{
+  "topic": "illager_ways",
+  "repeatable": true,
+  "mobcompat_species": ["illager"],
+  "entry": {
+    "question": "conversations.cat.mobcompat",
+    "answer": "illager_ways"
+  },
+  "return_question": "conversations.cat.mobcompat",
+  "leave_lines": {
+    "en": [
+      "Step clear of the banner line, then.",
+      "Do not mistake silence for surrender.",
+      "Keep your distance and we stay civil."
+    ],
+    "pt": [
+      "Afaste-se da linha do estandarte, entao.",
+      "Nao confunda silencio com rendicao.",
+      "Mantenha distancia e seguimos sem atrito."
+    ]
+  },
+  "ages": ["teen", "adult"],
+  "leave_label": {
+    "en": "I'll leave you to your vigil.",
+    "pt": "Vou deixar voce na sua vigia."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Say what else you dare ask an outcast.",
+      "pt": "Diga o que mais ousa perguntar a um exilado."
+    },
+    "leave": {
+      "en": "Enough parley for today.",
+      "pt": "Chega de parlamento por hoje."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Villagers lock their gates and call it peace. We forge iron in the dark and take what holds.",
+        "Every banner we carry was stitched outside your walls. Respect strength or stand aside.",
+        "Ask the iron golem why patrols watch the tree line. Some grievances never cool."
+      ],
+      "pt": [
+        "Aldeoes trancam portoes e chamam isso de paz. Nos forjamos ferro no escuro.",
+        "Cada estandarte nosso foi costurado fora dos muros. Respeite a forca ou saia do caminho.",
+        "Pergunte ao golem por que vigia a borda da floresta. Certas rixas nao esfriam."
+      ]
+    },
+    "open": {
+      "subject": "illager_ways.creed",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": ["clarify", "acknowledge"],
+      "prompt": {
+        "en": "Spoken between uneasy truces.",
+        "pt": "Dito em uma tregua tensa."
+      },
+      "lines": {
+        "en": [
+          "Truce holds only because blades stay sheathed for the moment. Speak briefly.",
+          "Your emerald-counters think us mere brigands. They never lasted a winter on the outpost ridge.",
+          "Do not flatter me with soft town manners. Say plainly what you want of the Illager host."
+        ],
+        "pt": [
+          "A tregua so dura enquanto as laminas ficam na bainha. Seja breve.",
+          "Seus contadores de esmeraldas nos chamam de bandidos, mas nunca aguentaram um inverno no posto.",
+          "Poupe-me de cortesia macia da vila. Diga logo o que quer da hoste Illager."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_grievance",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Why did your people turn against the villages?",
+            "pt": "Por que seu povo se voltou contra as vilas?"
+          },
+          "phrases": ["why did illagers turn against villages", "what started the illager rift"],
+          "phrases_pt": ["por que os illagers odeiam as vilas", "como comecou essa rixa"] ,
+          "requires_any": ["villages", "against", "vilas", "odeiam", "rift", "rixa"],
+          "disposition": {"respect": 2},
+          "reaction": {
+            "id": "resentment_explained",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "They exiled anyone who tested dark ore or refused the bells. Exile teaches sharper lessons than mercy.",
+                "Generations ago the council banned half our arts and drove us into oak shadows. We adapted.",
+                "Peace in a walled town always rests on pretending nobody lives past the fence."
+              ],
+              "pt": [
+                "Exilaram quem ousou lidar com magia sombria. O exilio ensina licoes mais duras que a piedade.",
+                "Ha geracoes expulsaram os nossos para as sombras da floresta escura. Nos nos adaptamos.",
+                "A paz dos muros sempre finge que nao ha ninguem alem da cerca."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 3
+          }
+        },
+        {
+          "name": "respect_craft",
+          "stance": "practical_help",
+          "answers": ["acknowledge"],
+          "tone": "plain",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Your siege gear and banners look disciplined.",
+            "pt": "Seu equipamento e estandartes mostram disciplina."
+          },
+          "phrases": ["your siege banners show real discipline", "illager gear looks sharp"],
+          "phrases_pt": ["seus estandartes mostram disciplina", "equipamento illager bem feito"],
+          "requires_any": ["discipline", "banners", "gear", "disciplina", "estandartes", "equipamento"],
+          "disposition": {"respect": 3, "warmth": 1},
+          "affection": {
+            "decision": "topic.illager_ways.respected",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "acknowledged",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Good eye. Survival leaves no margin for crooked fletching or rusted axe-heads.",
+                "At least you recognize craft instead of reciting sermons. Carry that sense with you.",
+                "Every bolt and stitch carries our mark. Nobody marches under an ill-made banner."
+              ],
+              "pt": [
+                "Bom olho. Sobreviver nao admite flecha torta nem machado enferrujado.",
+                "Ao menos voce reconhece oficio em vez de repetir sermoes. Guarde esse juizo.",
+                "Cada virote e costura leva nossa marca. Ninguem marcha sob pano mal feito."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 3
+          }
+        },
+        {
+          "name": "dismiss_raiders",
+          "stance": "dismissal",
+          "answers": ["acknowledge"],
+          "tone": "blunt",
+          "outcome": "resisted",
+          "label": {
+            "en": "You are still raiders hiding behind old grudges.",
+            "pt": "Voces continuam sendo saqueadores cheios de desculpas."
+          },
+          "phrases": ["illagers are just raiders with excuses", "pillagers making flimsy excuses"],
+          "phrases_pt": ["voces sao so saqueadores com desculpas", "nao passam de bandidos"],
+          "requires_any": ["excuses", "desculpas", "raiders", "bandidos"],
+          "disposition": {"respect": -1, "tension": 3},
+          "affection": {
+            "decision": "topic.illager_ways.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "snapped",
+            "act": "deflect",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Keep talking like a herald and see how fast words run out.",
+                "Save your judgment for someone foolish enough to beg for your emerald scraps.",
+                "Then remember whose crossbow points straighter the next time horns sound at dusk."
+              ],
+              "pt": [
+                "Continue falando como arauto e veja como as palavras acabam rapido.",
+                "Guarde seu sermao para quem implora pelas suas esmeraldas.",
+                "Entao lembre-se de quem mira melhor na proxima trombeta ao cair da noite."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 3
+          }
+        }
+      ],
+      "epistemic": "inferred"
+    },
+    "more": {
+      "subject": "illager_ways.code",
+      "act": "explain",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": ["clarify", "acknowledge"],
+      "prompt": {
+        "en": "On order inside the warband.",
+        "pt": "Sobre a ordem no bando de guerra."
+      },
+      "lines": {
+        "en": [
+          "Command passes to whoever stands unbroken when ravagers charge. Birthright buys nothing here.",
+          "Do not imagine chaos inside an outpost. Every patrol keeps tally of iron, powder, and loyalty.",
+          "Captains eat last and march first when winter mist hides frontier roads."
+        ],
+        "pt": [
+          "O comando fica com quem nao recua diante do devastador. Berco nao compra posto aqui.",
+          "Nao imagine bagunca num posto avancado. Toda patrulha presta contas de ferro e lealdade.",
+          "Capitaes comem por ultimo e marcham na frente quando a nevoa fecha a estrada."
+        ]
+      },
+      "replies": [
+        {
+          "name": "counsel_restraint",
+          "stance": "respectful_disagreement",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Endless raids leave even strong warbands spent.",
+            "pt": "Saques sem fim esgotam ate os bandos mais fortes."
+          },
+          "phrases": ["endless raids wear even warbands down", "constant pillaging costs too much"],
+          "phrases_pt": ["saques sem fim cansam o proprio bando", "guerra constante custa caro demais"],
+          "requires_any": ["warbands", "pillaging", "saques", "constante"],
+          "disposition": {"respect": 2},
+          "reaction": {
+            "id": "grudging_nod",
+            "act": "qualify",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Spoken like someone who counts winters ahead. Perhaps the elders will hear it—or perhaps not.",
+                "True enough that steel dulls fast. Still, nobody drops a shield while arrows fly.",
+                "Wisdom rarely stops a horn-blow once pride heats up—yet words worth remembering stick."
+              ],
+              "pt": [
+                "Fala como quem conta os invernos pela frente. Talvez haja razao nisso.",
+                "Verdade que o aco perde o fio depressa. Mas ninguem abaixa o escudo sob flechas.",
+                "Bom senso raramente cala a trombeta na hora, mas conselho firme fica."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 3
+          }
+        },
+        {
+          "name": "acknowledge_strength",
+          "stance": "empathy",
+          "answers": ["acknowledge"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Hard winters carve hard folk.",
+            "pt": "Invernos duros moldam gente dura."
+          },
+          "phrases": ["hard winters shape tough soldiers", "harsh survival makes hard folk"],
+          "phrases_pt": ["invernos duros moldam soldados duros", "sobrevivencia aspera endurece qualquer um"],
+          "requires_any": ["winters", "harsh", "invernos", "sobrevivencia"],
+          "disposition": {"trust": 1, "respect": 2},
+          "reaction": {
+            "id": "steady_answer",
+            "act": "accept",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Finally a plains-walker who understands hunger in dark oak woods.",
+                "Keep your word sharp and your stride straight. That earns more tolerance than gold.",
+                "Hard ground weeds out boasters quickly enough—only steady folk endure."
+              ],
+              "pt": [
+                "Finalmente alguem das planicies que entende a dureza do carvalho escuro.",
+                "Mantenha a palavra firme. Isso compra mais respeito por aqui do que ouro.",
+                "Terra dura revela depressa quem aguenta o tranco."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 3
+          }
+        }
+      ],
+      "epistemic": "inferred"
+    }
+  },
+  "scenes": [
+    {
+      "name": "pillager_watch",
+      "subject": "illager_ways.pillager",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "illager", "unknown": "fail"},
+        {"field": "mobcompat.subrole", "any_of": ["pillager"], "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 32,
+      "prompt": {"en": "Crossbow string kept taut.", "pt": "Corda da besta sempre tensa."},
+      "lines": {
+        "en": [
+          "A crossbow takes patience before trigger-pull. Check wind, check cover, waste zero bolts.",
+          "Watchtowers give us every road for a mile. Villagers never look up until the horn blows.",
+          "String-wax smells sharper than town bread, and keeps a bolt flying dry through rain."
+        ],
+        "pt": [
+          "A besta exige paciencia antes do disparo. Cheque o vento, ache cobertura, nao perca virote.",
+          "As torres vigiam cada estrada por milhas. Os aldeoes so olham para cima quando a trombeta soa.",
+          "Cera de corda cheira melhor que pao de vila e segura o disparo mesmo na chuva."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_crossbow",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "How do you maintain a siege crossbow on patrol?", "pt": "Como mantem a besta firme em patrulha?"},
+          "phrases": ["how do you maintain your crossbow on patrol"],
+          "phrases_pt": ["como voce cuida da besta na patrulha"],
+          "requires_any": ["crossbow", "patrol", "besta", "patrulha"],
+          "disposition": {"respect": 2},
+          "reaction": {
+            "id": "answered",
+            "act": "explain",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Oiled oak prod, dry hemp cord, and never leaving the latch drawn past dusk.",
+                "Every captain checks our prod tensions before march. A snapped limb ruins an ambush.",
+                "Spare bowstring coiled inside dry oilcloth keeps rain from ruining the watch."
+              ],
+              "pt": [
+                "Arco de carvalho untado, corda seca e nunca deixar o gatilho armado apos o poente.",
+                "Todo capitao confere a tensao antes da marcha. Corda frouxa estraga a emboscada.",
+                "Corda extra guardada em pano encerado impede a chuva de estragar a vigia."
+              ]
+            }
+          }
+        },
+        {
+          "name": "respect_aim",
+          "stance": "practical_help",
+          "answers": ["acknowledge"],
+          "tone": "plain",
+          "outcome": "appreciated",
+          "label": {"en": "A sharp lookout keeps the whole column alive.", "pt": "Um vigia atento protege toda a coluna."},
+          "phrases": ["sharp lookouts keep the column safe"],
+          "phrases_pt": ["vigia atento garante a marcha inteira"],
+          "requires_any": ["lookout", "column", "vigia", "marcha"],
+          "disposition": {"respect": 2, "warmth": 1},
+          "reaction": {
+            "id": "accepted",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "True words. Keep walking past the fence line with that same awareness.",
+                "Glad someone outside the captain's tent actually gets what watch duty demands.",
+                "Every ambush fails when sentries keep steady eyes across dawn mist."
+              ],
+              "pt": [
+                "Verdade pura. Leve essa mesma atencao quando sair pelas estradas.",
+                "Bom ver alguem de fora entender o peso de manter a vigia limpa.",
+                "Nenhuma emboscada surpreende um vigia paciente na neblina."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "vindicator_edge",
+      "subject": "illager_ways.vindicator",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "negative",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "illager", "unknown": "fail"},
+        {"field": "mobcompat.subrole", "any_of": ["illager_brute", "illager_heavy"], "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 32,
+      "prompt": {"en": "Heavy steel and dark wood.", "pt": "Aco pesado e madeira escura."},
+      "lines": {
+        "en": [
+          "Iron axe stays honest: one swing tells you who trained and who only wore armor for show.",
+          "Mansions taught us to fight in narrow halls where shields lock and cowards trip backwards.",
+          "Keep your hands where eyes can see them. Close-quarters habits fade slowly."
+        ],
+        "pt": [
+          "Machado de ferro nao mente: um golpe mostra quem treinou e quem so veste armadura de enfeite.",
+          "As mansoes nos ensinaram a lutar em corredores estreitos onde covardes tropecam.",
+          "Mantenha as maos visiveis. Costumes de combate curto nao desaparecem facil."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_mansion",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "What is life like inside the woodland mansions?", "pt": "Como e a vida nas mansoes da floresta?"},
+          "phrases": ["what is life inside woodland mansions like"],
+          "phrases_pt": ["como e viver dentro das mansoes sombrias"],
+          "requires_any": ["mansion", "mansions", "mansoes", "floresta"],
+          "disposition": {"respect": 2},
+          "reaction": {
+            "id": "mansion_told",
+            "act": "explain",
+            "polarity": "mixed",
+            "lines": {
+              "en": [
+                "Damp timber, ringing whetstones, and torches guarded against creeping vines.",
+                "Quiet corridors by night, drill yards by dawn, and wool banners hung higher than trees.",
+                "Thick oak staircases built to choke crowds if unwanted guests break the door."
+              ],
+              "pt": [
+                "Madeira umida, pedra de amolar chiando e tochas vigiadas contra as trepadeiras.",
+                "Corredores mudos de noite, treino ao amanhecer e estandartes pendurados no alto.",
+                "Escadas pesadas de carvalho erguidas para segurar qualquer invasor no portao."
+              ]
+            }
+          }
+        },
+        {
+          "name": "counsel_calm",
+          "stance": "empathy",
+          "answers": ["acknowledge"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "Even warriors need somewhere to lower their axe.", "pt": "Ate guerreiros precisam descansar o machado."},
+          "phrases": ["even warriors need to lower the axe sometimes"],
+          "phrases_pt": ["ate guerreiros precisam baixar o machado"],
+          "requires_any": ["axe", "lower", "machado", "baixar"],
+          "disposition": {"warmth": 1, "respect": 1},
+          "reaction": {
+            "id": "acknowledged",
+            "act": "qualify",
+            "polarity": "mixed",
+            "lines": {
+              "en": [
+                "Hmph. Perhaps beside a safe hearth—once we are sure who guards the doorway.",
+                "Maybe so. Still feels lighter in the hand than idle.",
+                "Truce nights are strange—yet arms do grow stiff after years gripping ash handles."
+              ],
+              "pt": [
+                "Talvez diante de uma lareira segura, sabendo quem vigia a porta.",
+                "Pode ate ser. Mas o punho ainda pesa menos em guarda.",
+                "Noites de tregua parecem estranhas, mas o braco cansa apos anos sem repouso."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "evoker_arcana",
+      "subject": "illager_ways.arcana",
+      "shape": "observe",
+      "act": "explain",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "illager", "unknown": "fail"},
+        {"field": "mobcompat.subrole", "any_of": ["illager_conjurer", "illager_illusionist", "illager_necromancer", "illager_alchemist", "illager_pyromancer", "illager_cryomancer", "illager_scholar", "illager_engineer"], "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 32,
+      "prompt": {"en": "Forbidden arts and old totems.", "pt": "Artes proibidas e totens antigos."},
+      "lines": {
+        "en": [
+          "Lapis dust, vex echoes, and golden totems—every village priest feared what we refused to burn.",
+          "Summoning fangs from bare floor is mathematics of shadow and will, nothing wild about it.",
+          "Think of totems what you like. Defying death once is craft no librarian ever wrote."
+        ],
+        "pt": [
+          "Po de lapis, ecos de vex e totens dourados: todo clerigo temeu o que recusamos queimar.",
+          "Erguer presas do chao e calculo frio de sombra e vontade, nada de improviso.",
+          "Pense o que quiser dos totens. Enganar a morte uma vez e arte que nenhum bibliotecario domina."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_totem",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "How did Evokers discover totem weaving?", "pt": "Como os Evokers descobriram os totens?"},
+          "phrases": ["how did evokers discover totem magic"],
+          "phrases_pt": ["como voces criaram os totens da imortalidade"],
+          "requires_any": ["totem", "evokers", "totens", "imortalidade"],
+          "disposition": {"respect": 3},
+          "reaction": {
+            "id": "totem_explained",
+            "act": "explain",
+            "polarity": "mixed",
+            "lines": {
+              "en": [
+                "Gold holds emerald essence longer than flesh. Bind both in breath, and death snags on metal instead.",
+                "Countless failures came before one golden idol caught a falling soul cleanly.",
+                "Carved eyes stare steadily toward dawn while mortal lungs refill for one more breath."
+              ],
+              "pt": [
+                "Ouro segura a centelha da esmeralda melhor que carne. Quando a morte vem, morde o metal.",
+                "Inumeras tentativas falharam antes de um idolo de ouro segurar a alma na queda.",
+                "Olhos talhados encaram a aurora enquanto o folego retorna ao peito."
+              ]
+            }
+          }
+        },
+        {
+          "name": "warn_price",
+          "stance": "respectful_disagreement",
+          "answers": ["acknowledge"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "Cheating death usually leaves a steep bill.", "pt": "Enganar a morte sempre cobra um preco alto."},
+          "phrases": ["cheating death always leaves a heavy cost"],
+          "phrases_pt": ["enganar a morte sempre cobra caro"],
+          "requires_any": ["death", "cost", "morte", "caro"],
+          "disposition": {"respect": 2},
+          "reaction": {
+            "id": "weighed",
+            "act": "qualify",
+            "polarity": "mixed",
+            "lines": {
+              "en": [
+                "Every craft takes its toll. Better to pay in gold and soot than in a grave.",
+                "Wisdom speaks in warnings too. Still, a live scholar studies longer than a dead saint.",
+                "Rarely does anything worth forging cost zero sleep or zero risk."
+              ],
+              "pt": [
+                "Todo oficio cobra seu preco. Prefiro pagar em ouro e fuligem do que na cova.",
+                "Conselho sensato. Mesmo assim, um sabio vivo estuda mais tempo que um santo morto.",
+                "Raramente algo poderoso nasce sem risco ou cansaco."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "uneasy_parley",
+      "subject": "illager_ways.parley",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "illager", "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 18,
+      "prompt": {"en": "Standing under a strange truce.", "pt": "De pe sob uma tregua incomum."},
+      "lines": {
+        "en": [
+          "Strangest thing about staying still near townsfolk is watching them trade turnips without a guard.",
+          "Peace looks fragile from out here—one spark near dry thatch and everybody reaches for steel.",
+          "Yet quiet wells and unscarred roofs hold a steadier weight than burned barns ever left behind."
+        ],
+        "pt": [
+          "Estranho ficar parado perto da vila vendo gente trocar nabos sem vigia armado.",
+          "A paz parece fragil vista daqui: basta uma faisca e todos puxam o aco.",
+          "Ainda assim, pocos inteiros e telhados firmes valem mais que celeiros em cinzas."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_truce",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "What keeps an uneasy truce from breaking?", "pt": "O que evita que uma tregua assim se quebre?"},
+          "phrases": ["what keeps a truce from breaking"],
+          "phrases_pt": ["o que segura uma tregua dessas inteira"],
+          "requires_any": ["truce", "breaking", "tregua", "quebre"],
+          "disposition": {"trust": 1, "respect": 1},
+          "reaction": {
+            "id": "parley_noted",
+            "act": "explain",
+            "polarity": "mixed",
+            "lines": {
+              "en": [
+                "Neither side pretending to be harmless, and both keeping promises once spoken.",
+                "Clear borders and plain speech. Most wars start over unspoken insults.",
+                "Respecting steel without reaching for it first hour something surprises you."
+              ],
+              "pt": [
+                "Nenhum lado fingir ser inofensivo, e ambos cumprirem o que prometeram.",
+                "Fronteiras claras e fala direta. Quase toda guerra nasce de ofensa engolida.",
+                "Respeitar a lamina alheia sem sacar no primeiro susto."
+              ]
+            }
+          }
+        },
+        {
+          "name": "keep_peace",
+          "stance": "practical_help",
+          "answers": ["acknowledge"],
+          "tone": "plain",
+          "outcome": "appreciated",
+          "label": {"en": "While you keep your word, no steel leaves my sheath.", "pt": "Enquanto mantiver a palavra, nenhuma lamina sai da bainha."},
+          "phrases": ["keep your word and blades stay sheathed"],
+          "phrases_pt": ["enquanto cumprir a palavra ficamos em paz"],
+          "requires_any": ["word", "sheathed", "palavra", "bainha"],
+          "disposition": {"trust": 2, "respect": 2},
+          "reaction": {
+            "id": "pact",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Fair pact. Walk upright and neither bolt nor spell comes your way.",
+                "Agreed. An honest boundary beats a smiling liar any day.",
+                "Clean truce, clear eyes—both camps sleep easier tonight."
+              ],
+              "pt": [
+                "Pacto justo. Ande reto e nenhum virote nem feitico cruzara seu caminho.",
+                "Combinado. Limite honesto vale mais que sorriso falso.",
+                "Tregua limpa, olhar firme—dois lados descansam melhor hoje."
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

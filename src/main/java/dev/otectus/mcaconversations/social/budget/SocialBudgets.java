@@ -1,5 +1,23 @@
 package dev.otectus.mcaconversations.social.budget;
 
+import dev.otectus.mcaconversations.McaConversationsConfig;
+import dev.otectus.mcaconversations.social.ambition.AmbitionSavedData;
+import dev.otectus.mcaconversations.social.clock.SocialClockSavedData;
+import dev.otectus.mcaconversations.social.emotion.EmotionSavedData;
+import dev.otectus.mcaconversations.social.institution.SiteInstitutionSavedData;
+import dev.otectus.mcaconversations.social.journal.SocialLifeSavedData;
+import dev.otectus.mcaconversations.social.memory.SocialMemorySavedData;
+import dev.otectus.mcaconversations.social.network.SocialNetworkSavedData;
+import dev.otectus.mcaconversations.social.relationship.RelationshipSavedData;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.server.MinecraftServer;
+
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
@@ -19,6 +37,8 @@ public final class SocialBudgets {
     public static final int MAX_SHORT_TERM_MEMORIES_PER_PAIR = 16;
     public static final int MAX_RECURRING_MEMORIES_PER_PAIR = 24;
     public static final int MAX_LONG_TERM_MEMORIES_PER_VILLAGER = 64;
+    public static final int MAX_TURNING_POINTS_PER_PAIR = 16;
+    public static final int MAX_SECONDHAND_BUFFER_PER_NPC = 24;
 
     public static final int SOCIAL_PULSE_NPCS_PER_BATCH = 8;
     public static final int RUMOR_PROPAGATION_PER_SWEEP = 8;
@@ -26,6 +46,17 @@ public final class SocialBudgets {
 
     public static final int GROUP_MAX_NPCS = 4;
     public static final int GROUP_MAX_PLAYERS = 4;
+
+    /**
+     * Two-stage backpressure shedding policy (Runecraft Ch. 17):
+     * interactive actions and economic transfers always execute; ambient sweeps defer first, then
+     * decorative NPC social pulses shed under heavy pass latency or queue depth.
+     */
+    public enum BackpressureStage {
+        NORMAL,
+        DEFER_AMBIENT,
+        SHED_DECORATIVE
+    }
 
     private static final AtomicLong EVENTS_PUBLISHED = new AtomicLong();
     private static final AtomicLong EVENTS_DRAINED = new AtomicLong();
@@ -83,6 +114,73 @@ public final class SocialBudgets {
                 EVENTS_RECURSION_GUARDED.get(),
                 LISTENER_ERRORS.get(),
                 PULSE_BATCHES.get());
+    }
+
+    public static BackpressureStage evaluateBackpressure(long lastPassMicros, int queueDepth) {
+        return evaluateBackpressure(
+                lastPassMicros,
+                queueDepth,
+                McaConversationsConfig.backpressureDeferThresholdMicros(),
+                McaConversationsConfig.backpressureShedThresholdMicros());
+    }
+
+    public static BackpressureStage evaluateBackpressure(
+            long lastPassMicros,
+            int queueDepth,
+            int deferThresholdMicros,
+            int shedThresholdMicros) {
+        int safeDefer = Math.max(200, deferThresholdMicros);
+        int safeShed = Math.max(safeDefer + 100, shedThresholdMicros);
+        if (lastPassMicros >= safeShed || queueDepth >= (MAX_EVENT_QUEUE_CAPACITY * 3) / 4) {
+            return BackpressureStage.SHED_DECORATIVE;
+        }
+        if (lastPassMicros >= safeDefer || queueDepth >= MAX_EVENT_QUEUE_CAPACITY / 2) {
+            return BackpressureStage.DEFER_AMBIENT;
+        }
+        return BackpressureStage.NORMAL;
+    }
+
+    public static long measureTagBytes(CompoundTag tag) {
+        if (tag == null) {
+            return 0L;
+        }
+        CountingOutputStream counter = new CountingOutputStream();
+        try (DataOutputStream dos = new DataOutputStream(counter)) {
+            NbtIo.write(tag, dos);
+        } catch (IOException ignored) {
+            return 0L;
+        }
+        return counter.bytes;
+    }
+
+    public static Map<String, Long> estimateSocialSaveBytes(MinecraftServer server) {
+        Map<String, Long> out = new LinkedHashMap<>();
+        if (server == null || server.overworld() == null) {
+            return out;
+        }
+        out.put("memories", measureTagBytes(SocialMemorySavedData.get(server).save(new CompoundTag())));
+        out.put("relationships_v2", measureTagBytes(RelationshipSavedData.get(server).save(new CompoundTag())));
+        out.put("social_life", measureTagBytes(SocialLifeSavedData.get(server).save(new CompoundTag())));
+        out.put("social_network", measureTagBytes(SocialNetworkSavedData.get(server).save(new CompoundTag())));
+        out.put("ambitions", measureTagBytes(AmbitionSavedData.get(server).save(new CompoundTag())));
+        out.put("emotions", measureTagBytes(EmotionSavedData.get(server).save(new CompoundTag())));
+        out.put("social_clock", measureTagBytes(SocialClockSavedData.get(server).save(new CompoundTag())));
+        out.put("site_institutions", measureTagBytes(SiteInstitutionSavedData.get(server).save(new CompoundTag())));
+        return out;
+    }
+
+    private static final class CountingOutputStream extends OutputStream {
+        long bytes;
+
+        @Override
+        public void write(int b) {
+            bytes++;
+        }
+
+        @Override
+        public void write(byte[] b, int off, int len) {
+            bytes += len;
+        }
     }
 
     public static void resetCounters() {

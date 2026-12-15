@@ -1,12 +1,16 @@
 package dev.otectus.mcaconversations.compat.ecosystem;
 
+import dev.otectus.mcaconversations.api.v1.model.SkillVerbDiscipline;
+import dev.otectus.mcaconversations.social.progression.SkillVerbRegistry;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalInt;
 
 /**
  * Reflection-only ecosystem facade for the Runic suite ({@code runicskills}, {@code runicclasses},
@@ -143,5 +147,29 @@ public final class RunicEcosystemBridge {
 
     public static boolean hasCodexIntegration() {
         return codexService.isPresent();
+    }
+
+    public static OptionalInt querySkillDisciplineLevel(ServerPlayer player, SkillVerbDiscipline discipline) {
+        OptionalInt spiLevel = SkillVerbRegistry.highestLevel(player, discipline);
+        if (spiLevel.isPresent() || player == null || discipline == null || skillsCap.isEmpty()) {
+            return spiLevel;
+        }
+        try {
+            CompoundTag data = player.getPersistentData();
+            if (data.contains("runicskills", Tag.TAG_COMPOUND)) {
+                CompoundTag skills = data.getCompound("runicskills");
+                String key = discipline.key();
+                if (skills.contains(key, Tag.TAG_ANY_NUMERIC)) {
+                    return OptionalInt.of(skills.getInt(key));
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return OptionalInt.empty();
+    }
+
+    /** Honors player narrative freedom: never locks NPC social access to starting class tags. */
+    public static boolean locksSocialAccessToStartingClass() {
+        return false;
     }
 }

@@ -22,7 +22,8 @@ import java.util.UUID;
 
 /**
  * Multi-participant conversation coordinator supporting bounded groups (up to 4 NPCs and 4 players),
- * real NPC-to-NPC conversational turns, privacy containment, and clean interruption teardown.
+ * subject-scoped NPC-to-NPC conversational turns, mediation meals, privacy containment, and clean
+ * interruption teardown.
  */
 public final class GroupConversationManager {
 
@@ -34,6 +35,12 @@ public final class GroupConversationManager {
             long gameTick) {
     }
 
+    public enum MediationResolution {
+        COMPROMISE_REACHED,
+        GIVEN_SPACE_SOFTENED,
+        UNRESOLVED
+    }
+
     public static final class GroupSession {
         private final UUID sessionId;
         private final boolean privateSession;
@@ -43,6 +50,7 @@ public final class GroupConversationManager {
         private final List<TurnEntry> turns = new ArrayList<>();
         private UUID activeSpeakerId;
         private Optional<UUID> intendedAudienceId = Optional.empty();
+        private Optional<ResourceLocation> mediationSubject = Optional.empty();
         private long lastTurnTick;
 
         GroupSession(UUID sessionId, UUID hostNpcId, UUID firstPlayerId, boolean privateSession, long nowTick) {
@@ -80,12 +88,20 @@ public final class GroupConversationManager {
             return intendedAudienceId;
         }
 
+        public Optional<ResourceLocation> mediationSubject() {
+            return mediationSubject;
+        }
+
         public List<TurnEntry> turns() {
             return List.copyOf(turns);
         }
 
         public long lastTurnTick() {
             return lastTurnTick;
+        }
+
+        void setMediationSubject(ResourceLocation subject) {
+            this.mediationSubject = Optional.ofNullable(subject);
         }
 
         void invitePlayer(UUID playerId) {
@@ -163,6 +179,53 @@ public final class GroupConversationManager {
         return session;
     }
 
+    public static GroupSession startMediationMeal(
+            UUID hostNpcId,
+            UUID counterpartNpcId,
+            UUID playerId,
+            ResourceLocation subjectTag,
+            long nowTick) {
+        GroupSession session = create(hostNpcId, playerId, true, nowTick);
+        session.addNpc(counterpartNpcId);
+        session.setMediationSubject(subjectTag);
+        return session;
+    }
+
+    public static MediationResolution resolveMediationMealPure(
+            SocialNetworkSavedData network,
+            UUID sessionId,
+            UUID npcA,
+            UUID npcB,
+            ResourceLocation subjectTag,
+            boolean diplomacyCheckPassed,
+            boolean giveSpaceInstead,
+            long businessDay) {
+        GroupSession session = SESSIONS.get(sessionId);
+        if (session == null || network == null || npcA == null || npcB == null || subjectTag == null) {
+            return MediationResolution.UNRESOLVED;
+        }
+        Optional<NpcRelationEdge> edgeOpt = network.peek(npcA, npcB);
+        if (edgeOpt.isEmpty()) {
+            return MediationResolution.UNRESOLVED;
+        }
+        NpcRelationEdge edge = edgeOpt.get();
+        if (diplomacyCheckPassed) {
+            boolean settled = edge.settleConflict(subjectTag, businessDay);
+            if (settled) {
+                network.setDirty();
+                return MediationResolution.COMPROMISE_REACHED;
+            }
+        }
+        if (giveSpaceInstead) {
+            boolean softened = edge.softenConflict(subjectTag, 25, businessDay);
+            if (softened) {
+                network.setDirty();
+                return MediationResolution.GIVEN_SPACE_SOFTENED;
+            }
+        }
+        return MediationResolution.UNRESOLVED;
+    }
+
     public static Optional<GroupSession> session(UUID sessionId) {
         return sessionId == null ? Optional.empty() : Optional.ofNullable(SESSIONS.get(sessionId));
     }
@@ -186,7 +249,7 @@ public final class GroupConversationManager {
         return session != null && session.addPlayer(playerId);
     }
 
-    /** Records an NPC speaking directly to a player or another NPC participant, reflecting their edge tone. */
+    /** Backwards-compatible 6-arg overload delegating with no active subject tag. */
     public static Optional<TurnEntry> recordTurn(
             MinecraftServer server,
             UUID sessionId,
@@ -194,35 +257,65 @@ public final class GroupConversationManager {
             Optional<UUID> targetAudienceId,
             String lineKey,
             long nowTick) {
+        return recordTurn(server, sessionId, speakerNpcId, targetAudienceId, Optional.empty(), lineKey, nowTick);
+    }
+
+    /**
+     * Records an NPC speaking directly to a player or another NPC participant, checking
+     * subject-specific stance conflicts first before falling back to the pair's baseline bond tone.
+     */
+    public static Optional<TurnEntry> recordTurn(
+            MinecraftServer server,
+            UUID sessionId,
+            UUID speakerNpcId,
+            Optional<UUID> targetAudienceId,
+            Optional<ResourceLocation> subjectTag,
+            String lineKey,
+            long nowTick) {
+        SocialNetworkSavedData network = server == null ? null : SocialNetworkSavedData.get(server);
+        Optional<TurnEntry> entry = recordTurnPure(
+                network, sessionId, speakerNpcId, targetAudienceId, subjectTag, lineKey, nowTick,
+                WorldClock.dayOf(nowTick));
+        if (entry.isPresent() && server != null && targetAudienceId != null && targetAudienceId.isPresent()) {
+            GroupSession session = SESSIONS.get(sessionId);
+            if (session != null && session.npcParticipants().contains(targetAudienceId.get())) {
+                long today = WorldClock.dayOf(nowTick);
+                SocialEventBus.emit(SocialEventType.CONVERSATION_INITIATED, SOURCE_GROUP,
+                        Optional.of(speakerNpcId), targetAudienceId,
+                        session.npcParticipants(), Optional.empty(), today, nowTick,
+                        session.isPrivate() ? SocialEventVisibility.PARTICIPANTS_ONLY : SocialEventVisibility.LOCAL_SETTLEMENT,
+                        Map.of("tone", entry.get().toneTag(), "line", lineKey));
+            }
+        }
+        return entry;
+    }
+
+    public static Optional<TurnEntry> recordTurnPure(
+            SocialNetworkSavedData network,
+            UUID sessionId,
+            UUID speakerNpcId,
+            Optional<UUID> targetAudienceId,
+            Optional<ResourceLocation> subjectTag,
+            String lineKey,
+            long nowTick,
+            long businessDay) {
         GroupSession session = SESSIONS.get(sessionId);
         if (session == null || speakerNpcId == null || !session.npcParticipants().contains(speakerNpcId)
                 || lineKey == null || lineKey.isBlank()) {
             return Optional.empty();
         }
         String tone = "polite_neutral";
-        if (targetAudienceId.isPresent() && session.npcParticipants().contains(targetAudienceId.get())
-                && server != null) {
+        if (targetAudienceId != null && targetAudienceId.isPresent()
+                && session.npcParticipants().contains(targetAudienceId.get()) && network != null) {
             UUID targetNpc = targetAudienceId.get();
-            Optional<NpcRelationEdge> edge = SocialNetworkSavedData.get(server).peek(speakerNpcId, targetNpc);
+            Optional<NpcRelationEdge> edge = network.peek(speakerNpcId, targetNpc);
             if (edge.isPresent()) {
-                NpcRelationEdge rel = edge.get();
-                if (rel.rivalry() >= 0.45F || rel.roles().contains("rival")) {
-                    tone = "tense_rival";
-                } else if (rel.familiarity() >= 0.55F && rel.trust() >= 0.35F) {
-                    tone = "warm_friend";
-                } else if (rel.roles().contains("colleague")) {
-                    tone = "collegial";
-                }
+                tone = edge.get().resolveToneForSubject(subjectTag);
             }
-            if (server != null) {
-                long today = WorldClock.dayOf(nowTick);
-                SocialNetworkSavedData.get(server).recordInteraction(
-                        speakerNpcId, targetNpc, "acquaintance", 0.03F, 0.02F, 0.02F, 0.0F, 0.0F, today);
-                SocialEventBus.emit(SocialEventType.CONVERSATION_INITIATED, SOURCE_GROUP,
-                        Optional.of(speakerNpcId), Optional.of(targetNpc),
-                        session.npcParticipants(), Optional.empty(), today, nowTick,
-                        session.isPrivate() ? SocialEventVisibility.PARTICIPANTS_ONLY : SocialEventVisibility.LOCAL_SETTLEMENT,
-                        Map.of("tone", tone, "line", lineKey));
+            // Only bump baseline familiarity/trust slightly on ordinary non-debate exchanges
+            if (!tone.startsWith("subject_debate:")) {
+                network.recordInteraction(
+                        speakerNpcId, targetNpc, "acquaintance", 0.03F, 0.02F, 0.02F, 0.0F, 0.0F, businessDay);
             }
         }
         session.recordTurn(speakerNpcId, targetAudienceId, tone, lineKey, nowTick);

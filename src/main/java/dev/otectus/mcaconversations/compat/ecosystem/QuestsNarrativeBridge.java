@@ -1,10 +1,17 @@
 package dev.otectus.mcaconversations.compat.ecosystem;
 
+import dev.otectus.mcaconversations.api.v1.model.ContractFailureKind;
+import dev.otectus.mcaconversations.api.v1.model.ContractOfferCard;
+import dev.otectus.mcaconversations.api.v1.spi.EconomicReceiptSpi;
+import dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry;
 import dev.otectus.mcaconversations.compat.QuestsBridge;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -85,5 +92,41 @@ public final class QuestsNarrativeBridge {
 
     public static Optional<Class<?>> narrativeApiClass() {
         return Optional.ofNullable(narrativeApiClass);
+    }
+
+    public static List<ContractOfferCard> activeOffersForSettlement(
+            ServerLevel level, Optional<String> settlementId) {
+        List<ContractOfferCard> out = new ArrayList<>();
+        for (EconomicReceiptSpi spi : SocialExtensionRegistry.instance().economicReceiptProviders()) {
+            try {
+                List<ContractOfferCard> offers = spi.activeContractOffers(level, settlementId);
+                if (offers != null) {
+                    out.addAll(offers);
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return List.copyOf(out);
+    }
+
+    public static Optional<ContractFailureKind> resolveFailureKind(ServerLevel level, String contractId) {
+        if (contractId == null || contractId.isBlank()) {
+            return Optional.empty();
+        }
+        for (EconomicReceiptSpi spi : SocialExtensionRegistry.instance().economicReceiptProviders()) {
+            try {
+                Optional<ContractFailureKind> found = spi.classifyContractFailure(level, contractId);
+                if (found.isPresent()) {
+                    return found;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return Optional.empty();
+    }
+
+    public static String narrateContractFailureKey(ContractFailureKind kind) {
+        ContractFailureKind safe = kind == null ? ContractFailureKind.EXPIRED_UNFILLED : kind;
+        return "mcaconversations.quests.failure." + safe.key();
     }
 }
