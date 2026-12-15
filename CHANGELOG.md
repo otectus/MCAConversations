@@ -3,6 +3,49 @@
 All notable changes to this project will be documented in this file. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer.
 
+## [2.0.3] - 2026-12-15
+
+**Per-Quest Completion Filtering & MCA: Activities Busy-State Gating** (compatibility and initiative gating update; preserves `network_protocol = 7` on Minecraft 1.21.1 / NeoForge).
+
+### Added
+- **Per-Quest Completion Filtering (`QuestConditionQuery`, `QuestsBridge`, `ConversationsQuestsCompat`, `ConversationsMcaRegistrar`)**:
+  - Added an optional `"quest": "namespace:path"` filter to `conversations_quest_completed` dialogue conditions (defaulting `scope` to `"any"` when `"quest"` is specified, and validating namespaced `ResourceLocation` syntax via `QuestConditionQuery.fromJson`), backed by `QuestsBridge.completedCountForQuest` and `QuestHistory.completionCount` / `completionCountByGiver`.
+  - Added unit coverage in `QuestConditionQueryTest.parsesOptionalQuestFilterAndRejectsInvalidId`.
+- **MCA: Activities Busy-State Gating (`BusyState.IN_ACTIVITY`, `InitiativeGateTest`)**:
+  - Added hard `BusyState.IN_ACTIVITY` state that reflectively queries `dev.otectus.mcaactivities.McaActivitiesMod` when `mcaactivities` is loaded (`net.neoforged.fml.ModList`) so proactive conversation initiatives defer while a villager is actively participating in an activity or gathering.
+
+## [2.0.2] - 2026-12-15
+
+**Default-On Overhead Speech Bubbles & Full Add-On Villager Chat Interception** (client-side presentation and interception update; preserves `network_protocol = 7` on Minecraft 1.21.1 / NeoForge).
+
+### Changed
+- **Enabled `[signals] spokenLineBubbles = true` by default** in `McaConversationsConfig` and `PresentationSettings` (including recommended preset resets).
+- **Expanded Overhead Speech Bubble Readability (`AttentionRenderer`, `SpokenLines`)**:
+  - Increased bubble layout bounds (`TEXT_WIDTH = 150`, `MAX_ROWS = 8`), scaled display duration gently for longer lines (`SpokenLines.durationTicks`), widened active spoken-line render visibility (`MIN_SPOKEN_RANGE = 24.0`), prioritized spoken lines over attention icons, and allowed sleeping villagers who speak to display their line.
+  - Added `AttentionRenderer.normalizeForLightBubble` so dark-chat default `WHITE`/`GRAY` text and legacy `§` formatting codes normalize to crisp parchment ink and emotion colors while keeping `TranslatableContents` keys intact and adapting low-contrast custom colors to `>= 4.5:1`.
+  - Added reflection-only `MobCompatClientBridge` (`ProxyPairs.clientGuardOf`) so hidden MobCompat MCA villager proxies anchor their bubbles over their visible guard/recruit/surrendered actor body.
+
+### Added
+- **Three-Tier Villager Message Interception & Chat Suppression (`VillagerChatInterceptor`, `VillagerChatParser`, `VillagerSpeakerMatcher`)**:
+  - **Tier 2 (MCA Reborn `VillagerMessage`)**: Correlates `VillagerMessageSpeechMixin` (`ClientHandlerImpl.handleVillagerMessage` + `McaHandles.villagerMessageUuid` / `McaHandles.villagerMessageContent`, plus `InteractScreenChoiceMixin` GUI scope) with `ChatListener.handleSystemMessage`, suppressing chat for both dialogue GUI lines (without redundant bubbles) and non-GUI villager chatter (routed into `SpokenLines` with original emotion markup) while leaving MCA `SpeechManager` and Townstead literal TTS intact, including Townstead's `<tag>`-stripped re-dispatch, with zero static MCA types.
+  - **Tier 1 (MCA: Conversations `UtteranceTag`)**: Suppresses `NPC_LINE` spoken lines from chat while preserving interactive Chat Mode options (`FEEDBACK` subtrees carrying `ClickEvent`s) cleanly trimmed in chat and showing heart-only feedback deltas on the action bar (`Gui.setOverlayMessage`). Stamped remaining server chat fallbacks in `McaCompat`, `MobCompatSurrenderDirector`, and `NativeGuiIntegration`.
+  - **Tier 3 (Townstead & External MCA Add-Ons)**: Parses `Name: body`, CJK `Name：body`, `<Name> body`, `[Name] body`, `§7Name: §obody` (`StoryCalls`), `mcacrime.dialogue.line`, `mcaquests.hint.says`, and custom `chatModeMessageFormat` lines, matching live tracked `VillagerLike` entities while rejecting player chat, `ClickEvent` lines, indented debug output, and non-speech system translation keys.
+- **Diagnostics & Tests**: Added `intercepted`/`suppressed` counters to `ClientDiagnostics` / `/conversations client diagnose`, updated `PresentationSettingsTest`, `SpokenLinesTest`, and `BundledExpressionContentTest`, added `VillagerChatInterceptionTest`, and added `tools/expressions/signal_icons.py`.
+
+### Fixed
+- **Speech Bubble Flickering Under Shaders & Rendering Fixes (`AttentionRenderer`, `ShaderRenderGuard`, `ClientPresentation`)**:
+  - Replaced `balloon`'s 7 coplanar overlapping `RenderType.textBackground()` quads (which caused severe intra-balloon Z-fighting, quad-sort flipping, double-blended translucency during fades, and Oculus/Iris format mismatches) with strictly disjoint axis-aligned quads textured with a bundled 2x2 opaque white `pixel.png` on `RenderType.text(...)`.
+  - Added geometric camera-distance-scaled depth separation (`-backgroundDepthOffset`: `0.008`–`0.045` blocks along 1.21.1's `Camera.FORWARDS` negative-Z convention) between pass-0 frames/balloons and pass-1 text/icons so text and `BakedGlyph` effects stay cleanly in front across depth buffers, rather than relying solely on polygon offset.
+  - Moved bubble rendering from `AFTER_ENTITIES` to `RenderLevelStageEvent.Stage.AFTER_PARTICLES`, added reflection-only Oculus/Iris shadow-pass skipping (`ShaderRenderGuard`), sorted drawn bubbles deterministically back-to-front by camera distance, clamped entrance alpha cleanly, cleared `LAST_VISIBLE` when `maxVisibleBubbles <= 0`, included `ClientChoiceMessages.screenVillagerId()` in active-partner suppression, and anchored attention icons on MobCompat visible bodies (`MobCompatClientBridge.visibleBodyOf`).
+  - Reset `DIALOGUE_GUI_PHRASE_DEPTH` on client tick/boundary resets in `VillagerChatInterceptor.clearPending()` and computed distance/look-at from MobCompat visible bodies in `VillagerChatInterceptor.collectVillagerCandidates`.
+- **MobCompat Approach Greeting & Redemption Dialogue Fixes**:
+  - Skip proactive approach greetings in `GreetOnApproach` when `MobCompatTendencies.greetMultiplier(entity) <= 0.0`.
+  - Match both current (`message.mcamobcompat.redeem.wrong_item` / `message.mcamobcompat.redeem.retaliating`) and legacy redemption refusal keys in `ConversationsMcaRegistrar`.
+  - Raised surrender and redeemed root greeting weights (`10000`–`10400`) above MobCompat's owner weight (`100`), added mutual-exclusion heart bounds (`<= 24` vs `>= 25`) on redeemed root entries, and added `surrendered` / `redeemed` sink conditions to species/subrole root greetings (`MobCompatRootDialogue`, `MobCompatRootDialogueTest`).
+  - Tuned post-redemption relationship and disposition deltas (`MobCompatSurrenderDirector`) and tightened `redeemed_life` entry thresholds (`min_trust: 0.25`, `min_familiarity: 0.15`, `preserve_warm_greeting: false` in `10_mobcompat_surrender_redemption.json`).
+- **NeoForge `neoforge/1.21.1` GitHub Actions CI & Build Reliability**:
+  - Restored executable permissions (`100755`) on `gradlew`, added `.gitattributes` LF/CRLF normalization so Windows checkouts match UTF-8 UNIX test fixtures, normalized `ContentCompiler` generated line endings to `"\n"`, upgraded GitHub Actions workflow actions (`actions/checkout@v7`, `actions/setup-java@v6`, `gradle/actions/setup-gradle@v6`, `actions/upload-artifact@v7`), and aligned `dedicated-server-smoke` log synchronization, villager summon coordinates, `ContentReloadCoordinator` assertions, and active server mixin checks (`InteractTaskMovementTimedMixin`).
+
 ## [2.0.1] - 2026-12-14
 
 **Expressive Emotional Dialogue Presentation, Ecosystem Depth & Compatibility Update** (client-side presentation, integration, and compatibility update; preserves `network_protocol = 7` and full save/datapack/optional-mod compatibility on Minecraft 1.21.1 / NeoForge).

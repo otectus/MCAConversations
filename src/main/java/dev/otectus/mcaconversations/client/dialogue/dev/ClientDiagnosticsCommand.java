@@ -105,7 +105,9 @@ public final class ClientDiagnosticsCommand {
                 + dev.otectus.mcaconversations.client.attention.ClientAttentionState.discarded() + " muted="
                 + McaConversationsConfig.mutedSignalCategories() + " spokenLines="
                 + McaConversationsConfig.spokenLineBubbles() + " showing="
-                + dev.otectus.mcaconversations.client.attention.SpokenLines.size());
+                + dev.otectus.mcaconversations.client.attention.SpokenLines.size()
+                + " intercepted=" + ClientDiagnostics.bubblesIntercepted()
+                + " suppressed=" + ClientDiagnostics.chatSuppressed());
         List<ClientUtteranceLedger.Entry> recent = ClientUtteranceLedger.get().recent(8);
         lines.add("  ledger: " + ClientUtteranceLedger.get().size() + " held, last displayed="
                 + ClientUtteranceLedger.get().lastDisplayed().map(Object::toString).orElse("none"));

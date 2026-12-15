@@ -4,6 +4,8 @@ import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.client.dialogue.ClientUtteranceLedger;
 import dev.otectus.mcaconversations.client.dialogue.dev.ClientDiagnostics;
 import dev.otectus.mcaconversations.client.speech.SpeechAssociation;
+import dev.otectus.mcaconversations.client.speech.VillagerChatInterceptor;
+import dev.otectus.mcaconversations.compat.mca.McaHandles;
 import dev.otectus.mcaconversations.conversation.UtteranceTag;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -11,9 +13,13 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Coerce;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Makes MCA's speech say the line that was shown (feedback remediation §2.2, WP-B1), on 1.21.1.
@@ -37,17 +43,46 @@ import java.util.List;
 @Mixin(targets = "net.conczin.mca.network.ClientHandlerImpl", remap = false)
 public abstract class VillagerMessageSpeechMixin {
 
+    @Unique
+    private UUID mcaconversations$pendingUuid;
+
+    @Unique
+    private Component mcaconversations$pendingContent;
+
+    @Inject(method = "handleVillagerMessage", at = @At("HEAD"), require = 0)
+    private void mcaconversations$captureVillagerMessage(@Coerce Object payload, CallbackInfo ci) {
+        mcaconversations$pendingUuid = null;
+        mcaconversations$pendingContent = null;
+        try {
+            mcaconversations$pendingUuid = McaHandles.villagerMessageUuid(payload);
+            mcaconversations$pendingContent = McaHandles.villagerMessageContent(payload);
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("villager-message capture failed; continuing with fallback", t);
+        }
+    }
+
     @ModifyArg(method = "handleVillagerMessage", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/multiplayer/chat/ChatListener;handleSystemMessage(Lnet/minecraft/network/chat/Component;Z)V"),
             index = 0, require = 0)
     private Component mcaconversations$beforeChat(Component chat) {
         try {
             ClientDiagnostics.fired(ClientDiagnostics.Hook.VILLAGER_MESSAGE);
-            SpeechAssociation.beforeChat(mcaconversations$message(chat));
+            Component fallbackContent = mcaconversations$message(chat);
+            SpeechAssociation.beforeChat(fallbackContent);
+            Component content = mcaconversations$pendingContent != null
+                    ? mcaconversations$pendingContent : fallbackContent;
+            VillagerChatInterceptor.armVillagerMessage(
+                    mcaconversations$pendingUuid, content, chat, VillagerChatInterceptor.inDialogueGuiPhrase());
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("speech association before chat failed; MCA's behaviour stands", t);
         }
         return chat;
+    }
+
+    @Inject(method = "handleVillagerMessage", at = @At("RETURN"), require = 0)
+    private void mcaconversations$clearPendingVillagerMessage(CallbackInfo ci) {
+        mcaconversations$pendingUuid = null;
+        mcaconversations$pendingContent = null;
     }
 
     // Named without its owner on purpose: MCA's SpeechManager is the only onChatMessage(Component, UUID)

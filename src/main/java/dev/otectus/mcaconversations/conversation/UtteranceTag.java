@@ -229,6 +229,37 @@ public final class UtteranceTag {
         return Optional.ofNullable(feedback);
     }
 
+    /** The first {@link Kind#FEEDBACK} tag anywhere in {@code component}, if present. */
+    public static Optional<Located> locateFeedback(Component component) {
+        if (component == null) {
+            return Optional.empty();
+        }
+        Deque<Component> pending = new ArrayDeque<>();
+        pending.add(component);
+        int visited = 0;
+        while (!pending.isEmpty() && visited++ < MAX_NODES) {
+            Component node = pending.removeFirst();
+            if (node.getContents() instanceof TranslatableContents contents) {
+                Object[] args = contents.getArgs();
+                for (int i = args.length - 1; i >= 0; i--) {
+                    if (args[i] instanceof Component arg) {
+                        Optional<Id> id = decode(arg.getStyle().getInsertion());
+                        if (id.isPresent() && id.get().kind() == Kind.FEEDBACK) {
+                            return Optional.of(new Located(id.get(), node));
+                        }
+                    }
+                }
+                for (Object arg : args) {
+                    if (arg instanceof Component nested && decode(nested.getStyle().getInsertion()).isEmpty()) {
+                        pending.addLast(nested);
+                    }
+                }
+            }
+            pending.addAll(node.getSiblings());
+        }
+        return Optional.empty();
+    }
+
     /**
      * The component a speech backend should be handed for a tagged line: the line itself for a
      * translatable, and the original literal for a wrapped one. MCA speaks a {@code LiteralContents}

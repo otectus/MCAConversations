@@ -13,24 +13,16 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Spoken-line bubbles (handoff §5.1, §6.4): a short excerpt of a villager line this client has already
- * been sent, drawn for a few seconds in that villager's bubble in place of its attention icon. Off by
- * default ({@code [signals] spokenLineBubbles}). Client thread only.
+ * Spoken-line bubbles (handoff §5.1, §6.4): a villager's spoken line shown in that villager's
+ * overhead bubble in place of its attention icon. Enabled by default ({@code [signals]
+ * spokenLineBubbles}). Client thread only.
  *
  * <h2>Which lines</h2>
  *
- * <p>Only what the server already chose to send this player, exactly as received: a chat message this
- * mod tagged as a villager's own line ({@link UtteranceTag.Kind#NPC_LINE}) whose tag names the villager
- * speaking — typed-chat replies, greetings and farewells, and the public replies this player overheard
- * because the server sent them. The excerpt is the tagged component itself, so its translation,
- * personality overlay, template values and styling are the chat line's own; the speaker's name prefix,
- * a heart suffix and an options block are not part of it (they sit outside it, the last two under a
- * {@code FEEDBACK} tag), and an untagged chat message is never read at all. Graphical lines carry no
- * speaker in their tag and are already on the card, so they never become bubbles.
- *
- * <p>Nothing is sent anywhere and nothing is rebroadcast: who may see a line was decided on the server
- * when it was delivered, and this only lays it out for the one client that received it. The line stays
- * in chat, which remains the place it is read in full.
+ * <p>Covers both MCA: Conversations' tagged villager lines ({@link UtteranceTag.Kind#NPC_LINE}) and
+ * untagged/external villager chat lines intercepted from MCA Reborn, Townstead, and other MCA add-ons
+ * via {@link #offerExternal(UUID, Component, int, long, int)}. Options blocks, heart feedback, player
+ * chat, and non-speech system notices never become spoken-line bubbles.
  *
  * <h2>Identity, not text</h2>
  *
@@ -44,6 +36,8 @@ public final class SpokenLines {
     static final int RECENT_IDS = 64;
     /** Ticks a line fades out over at the end of its time (under FULL and REDUCED motion). */
     public static final int FADE_OUT_TICKS = 10;
+    private static final UUID EXTERNAL_CONVERSATION_ID =
+            UUID.fromString("00000000-0000-4000-8000-6d6361657874");
 
     /**
      * One line on show.
@@ -62,6 +56,7 @@ public final class SpokenLines {
     private static final Map<UUID, Line> BY_SPEAKER = new LinkedHashMap<>();
     private static final Map<UUID, Long> ENDED = new LinkedHashMap<>();
     private static final Deque<UtteranceTag.Id> RECENT = new ArrayDeque<>();
+    private static long nextExternalSeq = 1L;
 
     private SpokenLines() {
     }
@@ -100,6 +95,38 @@ public final class SpokenLines {
         BY_SPEAKER.put(id.speaker(), new Line(id.speaker(), entityId, id, text, now, now + durationTicks));
         ENDED.remove(id.speaker());
         return true;
+    }
+
+    /**
+     * Offers an external/untagged villager chat line (e.g. from MCA Reborn, Townstead, or another
+     * add-on) by minting a client-local monotonic utterance identity for it.
+     */
+    public static boolean offerExternal(UUID speaker, Component text, int entityId, long now, int durationTicks) {
+        if (speaker == null || text == null || entityId < 0 || durationTicks <= 0) {
+            return false;
+        }
+        String plain = dev.otectus.mcaconversations.client.dialogue.emotion.EmotionMarkupParser
+                .stripToPlainText(text.getString()).trim();
+        if (plain.isEmpty()) {
+            return false;
+        }
+        UtteranceTag.Id synthetic = new UtteranceTag.Id(
+                EXTERNAL_CONVERSATION_ID, nextExternalSeq++, UtteranceTag.Kind.NPC_LINE, speaker);
+        return offer(synthetic, text, entityId, now, durationTicks);
+    }
+
+    /** Scales {@code baseTicks} upward gently for longer lines so multi-sentence messages remain readable. */
+    public static int durationTicks(int baseTicks, Component text) {
+        if (baseTicks <= 0 || text == null) {
+            return baseTicks;
+        }
+        String plain = dev.otectus.mcaconversations.client.dialogue.emotion.EmotionMarkupParser
+                .stripToPlainText(text.getString()).trim();
+        int len = plain.length();
+        if (len <= 80) {
+            return baseTicks;
+        }
+        return Math.min(Math.max(baseTicks, 320), baseTicks + (len - 80) / 2);
     }
 
     /** Once per client tick: lines whose time is up go, and the tick they went at is kept briefly. */
@@ -147,6 +174,7 @@ public final class SpokenLines {
         BY_SPEAKER.clear();
         ENDED.clear();
         RECENT.clear();
+        nextExternalSeq = 1L;
     }
 
     public static int size() {

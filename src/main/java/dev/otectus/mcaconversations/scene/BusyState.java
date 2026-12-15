@@ -5,7 +5,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.fml.ModList;
 
+import java.lang.reflect.Method;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -43,6 +45,9 @@ public enum BusyState {
 
     /** In someone else's interaction screen. Their conversation, not this player's. */
     WITH_ANOTHER_PLAYER("with_another_player", true),
+
+    /** Actively participating in an MCA: Activities gathering or game. */
+    IN_ACTIVITY("in_activity", true),
 
     /** Bereaved. Not an emergency, and not a moment for small talk either. */
     GRIEVING("grieving", false),
@@ -118,6 +123,9 @@ public enum BusyState {
             if (interacting.isPresent() && !interacting.get().equals(player)) {
                 return WITH_ANOTHER_PLAYER;
             }
+            if (isInMcaActivity(villager)) {
+                return IN_ACTIVITY;
+            }
             if (McaCompat.isGrieving(villager)) {
                 return GRIEVING;
             }
@@ -134,5 +142,34 @@ public enum BusyState {
     /** Convenience for the common case of a player entity. */
     public static BusyState of(Entity villager, Player player) {
         return of(villager, player == null ? null : player.getUUID());
+    }
+
+    private record ActivitiesHandles(Method runtime, Method activityManager, Method isEntityInActivity) {}
+    private static volatile ActivitiesHandles activitiesHandles;
+    private static volatile boolean activitiesUnavailable;
+
+    private static boolean isInMcaActivity(Entity villager) {
+        if (villager.level().isClientSide() || activitiesUnavailable || !ModList.get().isLoaded("mcaactivities")) {
+            return false;
+        }
+        try {
+            ActivitiesHandles handles = activitiesHandles;
+            if (handles == null) {
+                Class<?> modClass = Class.forName("dev.otectus.mcaactivities.McaActivitiesMod");
+                Method runtime = modClass.getMethod("runtime");
+                Method activityManager = runtime.getReturnType().getMethod("activityManager");
+                Method isEntityInActivity = activityManager.getReturnType().getMethod("isEntityInActivity", UUID.class);
+                handles = new ActivitiesHandles(runtime, activityManager, isEntityInActivity);
+                activitiesHandles = handles;
+            }
+            Object rt = handles.runtime().invoke(null);
+            if (rt == null) return false;
+            Object mgr = handles.activityManager().invoke(rt);
+            if (mgr == null) return false;
+            return Boolean.TRUE.equals(handles.isEntityInActivity().invoke(mgr, villager.getUUID()));
+        } catch (Throwable t) {
+            activitiesUnavailable = true;
+            return false;
+        }
     }
 }

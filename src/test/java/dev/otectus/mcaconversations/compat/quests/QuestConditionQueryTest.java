@@ -45,4 +45,20 @@ class QuestConditionQueryTest {
                 () -> QuestConditionQuery.fromJson(bad));
         assertNull(q);
     }
+
+    @Test
+    void parsesOptionalQuestFilterAndRejectsInvalidId() {
+        QuestConditionQuery q = QuestConditionQuery.fromJson(obj("{\"quest\":\"ultima:expeditions/oath_and_sun\"}"));
+        assertTrue(!q.thisVillagerOnly());
+        assertEquals(1, q.min());
+        assertEquals("ultima:expeditions/oath_and_sun", q.quest().orElseThrow());
+
+        QuestConditionQuery scoped = QuestConditionQuery.fromJson(
+                obj("{\"scope\":\"this\",\"min\":2,\"quest\":\"ultima:expeditions/oath_and_sun\"}"));
+        assertTrue(scoped.thisVillagerOnly());
+        assertEquals(2, scoped.min());
+
+        assertThrows(IllegalArgumentException.class, () -> QuestConditionQuery.fromJson(obj("{\"quest\":\"no_namespace\"}")));
+        assertThrows(IllegalArgumentException.class, () -> QuestConditionQuery.fromJson(obj("{\"quest\":\"INVALID:bad\"}")));
+    }
 }

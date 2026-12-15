@@ -53,6 +53,11 @@ public final class QuestsBridge {
         /** Count of quests the player completed — for this villager, or in total. */
         int completedCount(ServerPlayer player, Entity villager, boolean thisVillagerOnly);
 
+        /** Completion count of a specific quest id — for this villager, or in total. */
+        default int completedCountForQuest(ServerPlayer player, Entity villager, String questId, boolean thisVillagerOnly) {
+            return 0;
+        }
+
         /** Opens this villager's Quests menu for the player (server-side). */
         void openMenu(ServerPlayer player, Entity villager);
 

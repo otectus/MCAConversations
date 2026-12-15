@@ -31,7 +31,7 @@ dev.otectus.mcaconversations.chat                    26 files
 dev.otectus.mcaconversations.chat.group              5 files
 dev.otectus.mcaconversations.check                   8 files
 dev.otectus.mcaconversations.client                  6 files
-dev.otectus.mcaconversations.client.attention        4 files
+dev.otectus.mcaconversations.client.attention        5 files
 dev.otectus.mcaconversations.client.camera           4 files
 dev.otectus.mcaconversations.client.dialogue         35 files
 dev.otectus.mcaconversations.client.dialogue.cinematic 13 files
@@ -42,7 +42,7 @@ dev.otectus.mcaconversations.client.dialogue.emotion 10 files
 dev.otectus.mcaconversations.client.emotecraft       1 file
 dev.otectus.mcaconversations.client.expression       6 files
 dev.otectus.mcaconversations.client.journal          3 files
-dev.otectus.mcaconversations.client.speech           2 files
+dev.otectus.mcaconversations.client.speech           6 files
 dev.otectus.mcaconversations.client.townstead        5 files
 dev.otectus.mcaconversations.command                 8 files
 dev.otectus.mcaconversations.compat                  67 files
@@ -156,9 +156,10 @@ Run `check_mod.py` for a full consistency check (missing models, lang keys, text
 
 
 
+
 ## Current focus
 
-2.0.0 (NeoForge `1.21.1`, **protocol 7** `CustomPacketPayload`, full parity with Forge `1.20.1` `2.0.0` tracked in [`tools/parity/parity-2.0.0-adaptations.json`](tools/parity/parity-2.0.0-adaptations.json)). Built on NeoForge `21.1.268` (`[21.1.234,21.2)`) and MCA Reborn `7.8.2+1.21.1`, verified across the 6-version MCA matrix (`7.7.13`, `7.7.33`, `7.7.36-beta.3`, `7.8.0-beta.1`, `7.8.1`, `7.8.2+1.21.1`), Townstead (`0.7.6+1.21.1` & `0.8.1+1.21.1`), MCA Capitals `1.3.5`, and sibling APIs `mcaquests 1.9.3`, `mcareputation 0.6.6`, `mcacrime 0.9.7`.
+2.0.3 (NeoForge `1.21.1`, **protocol 7** `CustomPacketPayload`, full parity with Forge `1.20.1` `2.0.3` over `2.0.0` baseline tracked in [`tools/parity/parity-2.0.0-adaptations.json`](tools/parity/parity-2.0.0-adaptations.json)). Built on NeoForge `21.1.268` (`[21.1.234,21.2)`) and MCA Reborn `7.8.2+1.21.1`, verified across the 6-version MCA matrix (`7.7.13`, `7.7.33`, `7.7.36-beta.3`, `7.8.0-beta.1`, `7.8.1`, `7.8.2+1.21.1`), Townstead (`0.7.6+1.21.1` & `0.8.1+1.21.1`), MCA Capitals `1.3.5`, and sibling APIs `mcaquests 1.9.3`, `mcareputation 0.6.6`, `mcacrime 0.9.7`.
 
 ## Roadmap
 
@@ -173,6 +174,7 @@ Open release history and changelog live in [`CHANGELOG.md`](CHANGELOG.md). Relea
 - **SavedData & Attachments**: NeoForge 1.21.1 uses `HolderLookup.Provider` / `SavedData.Factory` on all world stores (`gossip`, `dispositions`, `progress`, `identity`, `history`, `culture`, `court`, plus 2.0.0 `ambition`, `emotion`, `social_life`, `social_memory`, `social_network`, `relationship_v2`) and `ConversationsAttachments` (`gift_memory`, `chat_mode`) with `PlayerLegacyDataMixin` migration.
 - **CINEMATIC dialogue UI (`client/dialogue/cinematic`)**: default `DialogueMenuStyle.CINEMATIC` pairs nine-slice pixel-art panels (`textures/gui/cinematic/*`), overlapping live portrait, upper-right parchment dialogue box, left category sidebar, contextual drawers, dynamic keybind hints (`CinematicDialogueKeybinds`), `ConversationCameraController` speaker framing, and `RenderGuiLayerEvent.Pre` HUD suppression (`CinematicHudSuppressor`), extensible via `CinematicGuiExtensionSpi` and `EcosystemWidgetHarvester`.
 - **Shoulder Surfing & Townstead RPG GUI override (`client/camera`, `client/townstead`)**: `ShoulderSurfingBridge` resolves Shoulder Surfing v5/v4 reflectively with zero static links; `DialoguePerspectiveCoordinator` + `DialogueShoulderSurfingHandler` temporarily switch `SHOULDER_SURFING` -> `FIRST_PERSON` via `changePerspective` (never persisting config) before Frame 1 of affected dialogue framing (`CINEMATIC` or Townstead `RpgDialogueScreen`), hold one view through replies/submenus/zoom-out blending, and yield to manual perspective changes, external temporary first-person, or world/disconnect teardown. `[display] overrideTownsteadDialogueGui` (`true` by default) suppresses Townstead's `RpgDialogueScreen` via `TownsteadConfigDialogueOverrideMixin` (`0.8.0+`) / `TownsteadDialogueGuiOverride` without mutating `townstead-client.toml` while preserving `CostumeTalk`.
+- **Default-on overhead speech bubbles, villager chat interception, quest filter & activity gating (2.0.2–2.0.3, `client/speech`, `client/attention`, `compat/quests`, `scene`)**: `[signals] spokenLineBubbles` defaults to `true`, intercepting MCA villager lines at `ChatListenerSpeechMixin` (`ChatListener.handleSystemMessage`) via `VillagerChatInterceptor` before chat display/narration while leaving TTS (`SpeechManager` / `TownsteadLiteralTts` / `ChatModeSpeech`) intact: Tier 2 correlates `VillagerMessageSpeechMixin` (`ClientHandlerImpl.handleVillagerMessage` + `@Coerce Object` via `McaHandles.villagerMessageUuid` / `McaHandles.villagerMessageContent`, plus `InteractScreenChoiceMixin` GUI scope) across MCA and Townstead's literal re-dispatch with zero static MCA types; Tier 1 handles `UtteranceTag` lines (splitting interactive `ClickEvent` options back to chat and sending heart deltas to `Gui.setOverlayMessage`); Tier 3 uses `VillagerChatParser` + `VillagerSpeakerMatcher` against tracked `VillagerLike` entities (and reflection-only `MobCompatClientBridge` proxy bodies) to catch Townstead `StoryCalls`, MCA: Crime, MCA: Quests, MCA: Activities, and third-party add-ons without touching player chat or system notices. `AttentionRenderer` renders strictly disjoint `pixel.png` textured quads with `AFTER_PARTICLES` depth separation (`-backgroundDepthOffset` along 1.21.1's `Camera.FORWARDS`), Oculus/Iris `ShaderRenderGuard` shadow-pass skip, dark-chat color normalization, `TEXT_WIDTH = 150`, `MAX_ROWS = 8`, `MIN_SPOKEN_RANGE = 24.0`, and `SpokenLines.durationTicks`. 2.0.3 adds optional `"quest"` filtering on `conversations_quest_completed` (`QuestConditionQuery`) and hard `BusyState.IN_ACTIVITY` gating when `mcaactivities` reports active participation.
 
 ## Known issues
 

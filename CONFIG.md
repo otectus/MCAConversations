@@ -171,8 +171,8 @@ decides, and turning either off tells the server, which then stops sending it to
 | `[signals] bubbleOpacity` | `1.0` | Opacity (0.2–1.0) |
 | `[signals] highContrast` | `false` | The white, heavy-outlined bubble frame |
 | `[signals] mutedCategories` | `[]` | Categories never drawn on this client: `warning`, `follow_up`, `romance`, `friendship`, `family`, `gratitude`, `concern`, `food`, `drink`, `rest`, `temperature`, `quest`, `work`, `news`, `general` |
-| `[signals] spokenLineBubbles` | `false` | Also show a villager's typed-chat line, briefly, in their bubble: up to three short wrapped lines (the rest ends in "…"), in place of their attention icon, which returns afterwards — never two bubbles over one villager. Only lines that already reached your chat (replies, greetings, farewells, public replies you overheard), and never options, heart changes or a private line the server did not send you; the full line stays in chat. Lines shown in the dialogue screen are not repeated, and a bubble is never narrated or spoken |
-| `[signals] spokenLineTicks` | `120` | How long a spoken-line bubble stays (40–400 client ticks); it fades out over the last 10 under `FULL` and `REDUCED` motion |
+| `[signals] spokenLineBubbles` | `true` | Displays ALL MCA villager messages (MCA: Conversations, MCA Reborn, Townstead, and other add-ons) as overhead speech bubbles instead of chat, while keeping interactive Chat Mode options, player chat, and system notices in chat; dialogue GUI lines stay on screen without duplicating to chat. Bubble lines wrap up to eight rows, scale duration gently for long replies, adapt dark-chat colors for parchment contrast, and are never narrated or re-spoken |
+| `[signals] spokenLineTicks` | `120` | Base duration a spoken-line bubble stays (40–400 client ticks); longer messages extend slightly automatically, and fade out over the last 10 ticks under `FULL` and `REDUCED` motion |
 
 ## `[emotions]` (client) — 2.0.1
 

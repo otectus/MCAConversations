@@ -25,7 +25,7 @@ class InitiativeGateTest {
     @DisplayName("a sleeping villager is not available for anything but an emergency")
     void hardStatesRefuseEverythingButAcute() {
         for (BusyState state : List.of(BusyState.SLEEPING, BusyState.PANICKING,
-                BusyState.FIGHTING, BusyState.WITH_ANOTHER_PLAYER)) {
+                BusyState.FIGHTING, BusyState.WITH_ANOTHER_PLAYER, BusyState.IN_ACTIVITY)) {
             assertTrue(state.isHard(), state + " should be a hard state");
             assertTrue(state.suppresses(ScenePurpose.GREETING), state + " should refuse a greeting");
             assertTrue(state.suppresses(ScenePurpose.DUE_COMMITMENT),

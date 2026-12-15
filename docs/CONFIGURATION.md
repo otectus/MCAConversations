@@ -326,8 +326,8 @@ Synced to every client on connect.
 | `[signals] bubbleOpacity` | `1.0` | `0.2`–`1.0` | Opacity multiplier for bubbles *(1.8.3+)* |
 | `[signals] highContrast` | `false` | `true` / `false` | Uses the high-contrast white bubble frame *(1.8.3+)* |
 | `[signals] mutedCategories` | `[]` | List of category IDs | Hides specific signal categories (`warning`, `follow_up`, `romance`, `friendship`, `family`, `gratitude`, `concern`, `food`, `drink`, `rest`, `temperature`, `quest`, `work`, `news`, `general`) *(1.8.3+)* |
-| `[signals] spokenLineBubbles` | `false` | `true` / `false` | Briefly displays typed-chat villager lines in their bubble *(1.8.3+)* |
-| `[signals] spokenLineTicks` | `120` | `40`–`400` | Display duration (ticks) for spoken-line bubbles *(1.8.3+)* |
+| `[signals] spokenLineBubbles` | `true` | `true` / `false` | Displays ALL MCA villager messages (MCA: Conversations, MCA Reborn, Townstead, and other add-ons) in overhead speech bubbles instead of chat *(default `true` since 2.0.2)* |
+| `[signals] spokenLineTicks` | `120` | `40`–`400` | Base display duration (ticks) for spoken-line bubbles (longer lines extend slightly) *(1.8.3+)* |
 
 ### `[camera]`, `[accessibility]`, and `[journal]` *(2.0.0+, Forge 1.20.1 & NeoForge 1.21.1)*
 
