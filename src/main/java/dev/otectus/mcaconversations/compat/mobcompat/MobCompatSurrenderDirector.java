@@ -417,17 +417,17 @@ public final class MobCompatSurrenderDirector {
 
         float forgivenessScale = priorBetrayalCount > 0 ? 0.45F : 1.0F;
         EnumMap<RelationshipDimension, Float> relDeltas = new EnumMap<>(RelationshipDimension.class);
-        relDeltas.put(RelationshipDimension.GRATITUDE, 0.35F * forgivenessScale);
-        relDeltas.put(RelationshipDimension.TRUST, 0.18F * forgivenessScale);
-        relDeltas.put(RelationshipDimension.RESPECT, 0.15F * forgivenessScale);
-        relDeltas.put(RelationshipDimension.FAMILIARITY, 0.15F);
+        relDeltas.put(RelationshipDimension.GRATITUDE, 0.22F * forgivenessScale);
+        relDeltas.put(RelationshipDimension.TRUST, 0.10F * forgivenessScale);
+        relDeltas.put(RelationshipDimension.RESPECT, 0.10F * forgivenessScale);
+        relDeltas.put(RelationshipDimension.FAMILIARITY, 0.04F);
         RelationshipService.applyInteraction(redeemedPerson, player, "mobcompat.redemption", relDeltas, false);
 
         EnumMap<DispositionAxis, Integer> dispDeltas = new EnumMap<>(DispositionAxis.class);
-        dispDeltas.put(DispositionAxis.TRUST, priorBetrayalCount > 0 ? 4 : 8);
-        dispDeltas.put(DispositionAxis.WARMTH, priorBetrayalCount > 0 ? 3 : 7);
-        dispDeltas.put(DispositionAxis.RESPECT, 6);
-        dispDeltas.put(DispositionAxis.TENSION, -8);
+        dispDeltas.put(DispositionAxis.TRUST, priorBetrayalCount > 0 ? 3 : 5);
+        dispDeltas.put(DispositionAxis.WARMTH, priorBetrayalCount > 0 ? 1 : 3);
+        dispDeltas.put(DispositionAxis.RESPECT, 4);
+        dispDeltas.put(DispositionAxis.TENSION, -6);
         Dispositions.apply(redeemedPerson, player, new DispositionApply("mobcompat.redemption", dispDeltas));
     }
 
@@ -567,12 +567,17 @@ public final class MobCompatSurrenderDirector {
         }
         if (speaker.distanceToSqr(player) <= PLAYER_HEAR_RADIUS * PLAYER_HEAR_RADIUS) {
             Component resolved = LineVoice.pinned(raw, speaker, player);
+            Component stamped = dev.otectus.mcaconversations.conversation.UtteranceStamp.stamp(
+                    player, resolved,
+                    dev.otectus.mcaconversations.conversation.UtteranceTag.Kind.NPC_LINE,
+                    dev.otectus.mcaconversations.conversation.ConversationSession.Frontend.CHAT,
+                    speaker.getUUID());
             Component name = McaCompat.getVillagerName(speaker)
                     .filter(n -> !n.isBlank())
                     .<Component>map(Component::literal)
                     .orElseGet(speaker::getDisplayName);
             MutableComponent msg = Component.literal("<").append(name).append("> ")
-                    .append(resolved.copy().withStyle(style ->
+                    .append(stamped.copy().withStyle(style ->
                             style.getColor() == null ? style.withColor(ChatFormatting.GRAY) : style));
             player.sendSystemMessage(msg);
         }

@@ -36,11 +36,11 @@ public final class MobCompatRootDialogue {
     private static final String ROOT_QUESTION = "root";
     private static final int SPECIES_WEIGHT = 80;
     private static final int SUBROLE_WEIGHT = 85;
-    private static final int REDEEMED_WEIGHT = 88;
-    private static final int REDEEMED_WARM_WEIGHT = 90;
-    private static final int REDEEMED_BETRAYED_WEIGHT = 91;
-    private static final int SURRENDER_WEIGHT = 92;
-    private static final int SURRENDER_BETRAYED_WEIGHT = 94;
+    private static final int REDEEMED_WEIGHT = 10000;
+    private static final int REDEEMED_WARM_WEIGHT = 10050;
+    private static final int REDEEMED_BETRAYED_WEIGHT = 10100;
+    private static final int SURRENDER_WEIGHT = 10200;
+    private static final int SURRENDER_BETRAYED_WEIGHT = 10400;
     private static final int SINK_WEIGHT = -5000;
 
     private static final Set<Object> EXTENDED_ANSWERS = Collections.synchronizedSet(
@@ -204,6 +204,15 @@ public final class MobCompatRootDialogue {
             heartsMiss.addProperty("chance", SINK_WEIGHT);
             heartsMiss.addProperty("hearts_max", 24);
             conditions.add(heartsMiss);
+        } else if (!requireBetrayed) {
+            JsonObject heartsMax = new JsonObject();
+            heartsMax.addProperty("chance", 0);
+            heartsMax.addProperty("hearts_max", 24);
+            conditions.add(heartsMax);
+            JsonObject heartsOverflow = new JsonObject();
+            heartsOverflow.addProperty("chance", SINK_WEIGHT);
+            heartsOverflow.addProperty("hearts_min", 25);
+            conditions.add(heartsOverflow);
         }
 
         root.add("conditions", conditions);
@@ -233,6 +242,7 @@ public final class MobCompatRootDialogue {
         notQuery.addProperty("not", true);
         miss.add("conversations_mobcompat", notQuery);
         conditions.add(miss);
+        addSurrenderAndRedeemedSinks(conditions);
 
         if (warm) {
             JsonObject hearts = new JsonObject();
@@ -274,10 +284,27 @@ public final class MobCompatRootDialogue {
         notQuery.addProperty("not", true);
         miss.add("conversations_mobcompat", notQuery);
         conditions.add(miss);
+        addSurrenderAndRedeemedSinks(conditions);
 
         root.add("conditions", conditions);
         root.add("actions", sayAndMain("conversations.mobcompat.root.role." + role.id()));
         return root;
+    }
+
+    private static void addSurrenderAndRedeemedSinks(JsonArray conditions) {
+        JsonObject surrenderedSink = new JsonObject();
+        surrenderedSink.addProperty("chance", SINK_WEIGHT);
+        JsonObject surrenderedQuery = new JsonObject();
+        surrenderedQuery.addProperty("surrender_stage", "surrendered");
+        surrenderedSink.add("conversations_mobcompat", surrenderedQuery);
+        conditions.add(surrenderedSink);
+
+        JsonObject redeemedSink = new JsonObject();
+        redeemedSink.addProperty("chance", SINK_WEIGHT);
+        JsonObject redeemedQuery = new JsonObject();
+        redeemedQuery.addProperty("redeemed", true);
+        redeemedSink.add("conversations_mobcompat", redeemedQuery);
+        conditions.add(redeemedSink);
     }
 
     private static JsonObject featureCond(String key, String featureId, int chance) {

@@ -148,7 +148,7 @@ class BundledExpressionContentTest {
                 "gui.mcaconversations.signal.temperature.hot", "gui.mcaconversations.signal.temperature.cold")) {
             assertTrue(en.containsKey(key) && ptBr.containsKey(key) && ptPt.containsKey(key), key);
         }
-        for (String frame : List.of("frame.png", "frame_contrast.png")) {
+        for (String frame : List.of("frame.png", "frame_contrast.png", "pixel.png")) {
             assertTrue(Files.isRegularFile(ASSETS.resolve("textures/gui/conversation_signals/" + frame)), frame);
         }
     }

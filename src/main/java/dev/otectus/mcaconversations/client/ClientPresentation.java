@@ -90,32 +90,68 @@ public final class ClientPresentation implements PresentationPacketSink {
         return ClientAttentionState.entry(villager);
     }
 
-    /** How far from the player a speaker is looked for when its line arrives; bubbles draw nearer than this. */
-    static final double SPOKEN_LINE_LOOKUP = 48.0D;
-
     /**
-     * A tagged villager line reached this client's chat log (from {@code ChatModeSpeech}, which located
-     * it). With {@code [signals] spokenLineBubbles} on, its speaker's bubble shows it for a while. The
+     * A tagged villager line reached this client's chat log (from {@code VillagerChatInterceptor}).
+     * With {@code [signals] spokenLineBubbles} on, its speaker's bubble shows it for a while. The
      * speaker is looked up once, here, among the entities this client already tracks; one that is not
      * loaded gets no bubble.
      */
-    public static void spokenLine(dev.otectus.mcaconversations.conversation.UtteranceTag.Id id,
-                                  net.minecraft.network.chat.Component line) {
+    public static boolean spokenLine(dev.otectus.mcaconversations.conversation.UtteranceTag.Id id,
+                                     net.minecraft.network.chat.Component line) {
         if (!McaConversationsConfig.spokenLineBubbles() || !SpokenLines.eligible(id)) {
-            return;
+            return false;
         }
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.level == null || minecraft.player == null) {
-            return;
+        if (minecraft.level == null) {
+            return false;
         }
-        int entityId = -1;
-        for (net.minecraft.world.entity.Entity entity : minecraft.level.getEntities((net.minecraft.world.entity.Entity) null,
-                minecraft.player.getBoundingBox().inflate(SPOKEN_LINE_LOOKUP),
-                candidate -> id.speaker().equals(candidate.getUUID()))) {
-            entityId = entity.getId();
-            break;
+        int entityId = findEntityId(minecraft.level, id.speaker());
+        if (entityId < 0) {
+            return false;
         }
-        SpokenLines.offer(id, line, entityId, ClientAttentionState.clientTick(), McaConversationsConfig.spokenLineTicks());
+        int ticks = SpokenLines.durationTicks(McaConversationsConfig.spokenLineTicks(), line);
+        return SpokenLines.offer(id, line, entityId, ClientAttentionState.clientTick(), ticks);
+    }
+
+    /**
+     * Routes an intercepted MCA Reborn, Townstead, or external add-on villager line into the
+     * speaker's overhead bubble when {@code [signals] spokenLineBubbles} is enabled. Preserves
+     * existing {@link dev.otectus.mcaconversations.conversation.UtteranceTag} identity when present.
+     */
+    public static boolean spokenExternalOrTaggedLine(UUID speaker, net.minecraft.network.chat.Component line) {
+        if (!McaConversationsConfig.spokenLineBubbles() || speaker == null || line == null) {
+            return false;
+        }
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.level == null) {
+            return false;
+        }
+        int entityId = findEntityId(minecraft.level, speaker);
+        if (entityId < 0) {
+            return false;
+        }
+        int ticks = SpokenLines.durationTicks(McaConversationsConfig.spokenLineTicks(), line);
+        Optional<dev.otectus.mcaconversations.conversation.UtteranceTag.Located> located =
+                dev.otectus.mcaconversations.conversation.UtteranceTag.locate(line);
+        if (located.isPresent()
+                && located.get().id().kind() == dev.otectus.mcaconversations.conversation.UtteranceTag.Kind.NPC_LINE) {
+            dev.otectus.mcaconversations.conversation.UtteranceTag.Id orig = located.get().id();
+            dev.otectus.mcaconversations.conversation.UtteranceTag.Id resolved = orig.speaker() != null ? orig
+                    : new dev.otectus.mcaconversations.conversation.UtteranceTag.Id(
+                            orig.identity(), orig.seq(), orig.kind(), speaker);
+            return SpokenLines.offer(resolved, located.get().carrier(), entityId,
+                    ClientAttentionState.clientTick(), ticks);
+        }
+        return SpokenLines.offerExternal(speaker, line, entityId, ClientAttentionState.clientTick(), ticks);
+    }
+
+    private static int findEntityId(net.minecraft.client.multiplayer.ClientLevel level, UUID speaker) {
+        for (net.minecraft.world.entity.Entity entity : level.entitiesForRendering()) {
+            if (speaker.equals(entity.getUUID())) {
+                return entity.getId();
+            }
+        }
+        return -1;
     }
 
     /** "Remind me later" (or, with {@code mute}, "stop showing this villager's signals") for one villager. */
@@ -146,11 +182,13 @@ public final class ClientPresentation implements PresentationPacketSink {
                 SpokenLines.clear();
             }
         }
+        dev.otectus.mcaconversations.client.speech.VillagerChatInterceptor.clearPending();
     }
 
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
-        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
+        // Render in AFTER_PARTICLES (post-translucent/deferred phase) so shader packs, water, and entity batches are clean.
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
             try {
                 AttentionRenderer.render(event.getPoseStack(), event.getCamera(), event.getPartialTick());
             } catch (Throwable t) {
@@ -182,6 +220,7 @@ public final class ClientPresentation implements PresentationPacketSink {
         VillagerExpressionController.disconnected();
         ClientAttentionState.clear();
         SpokenLines.clear();
+        dev.otectus.mcaconversations.client.speech.VillagerChatInterceptor.clearPending();
         sendCapabilities();
     }
 
@@ -190,6 +229,7 @@ public final class ClientPresentation implements PresentationPacketSink {
         VillagerExpressionController.disconnected();
         ClientAttentionState.clear();
         SpokenLines.clear();
+        dev.otectus.mcaconversations.client.speech.VillagerChatInterceptor.clearPending();
         AttentionRenderer.forget();
         dev.otectus.mcaconversations.client.expression.TownsteadPoseRoute.forget();
     }
@@ -200,6 +240,7 @@ public final class ClientPresentation implements PresentationPacketSink {
         VillagerExpressionController.clear();
         ClientAttentionState.clear();
         SpokenLines.clear();
+        dev.otectus.mcaconversations.client.speech.VillagerChatInterceptor.clearPending();
         AttentionRenderer.forget();
         dev.otectus.mcaconversations.client.expression.TownsteadPoseRoute.forget();
     }

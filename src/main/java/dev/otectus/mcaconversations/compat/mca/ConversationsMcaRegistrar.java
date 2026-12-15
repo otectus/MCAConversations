@@ -775,7 +775,8 @@ public final class ConversationsMcaRegistrar {
                             return;
                         }
                         String msgKey = result.messageKey();
-                        if ("mcamobcompat.redemption.need_item".equals(msgKey)) {
+                        if ("message.mcamobcompat.redeem.wrong_item".equals(msgKey)
+                                || "mcamobcompat.redemption.need_item".equals(msgKey)) {
                             net.minecraft.network.chat.Component itemName =
                                     dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge
                                             .redemptionItemDisplayName()
@@ -783,7 +784,8 @@ public final class ConversationsMcaRegistrar {
                                                     "mcaconversations.fallback.mobcompat_redemption_item"));
                             McaCompat.sayInDialogue(villager, player,
                                     "conversations.mobcompat.redeem.missing_item", itemName);
-                        } else if ("mcamobcompat.redemption.retaliating".equals(msgKey)) {
+                        } else if ("message.mcamobcompat.redeem.retaliating".equals(msgKey)
+                                || "mcamobcompat.redemption.retaliating".equals(msgKey)) {
                             McaCompat.sayInDialogue(villager, player,
                                     "conversations.mobcompat.redeem.retaliating");
                         } else {
@@ -1167,7 +1169,9 @@ public final class ConversationsMcaRegistrar {
                 case AVAILABLE -> q.hasEligibleOffer(player, villager);
                 case ACTIVE -> q.hasActive(player, villager, thisOnly, query.min());
                 case READY -> q.hasReadyTurnIn(player, villager, thisOnly);
-                case COMPLETED -> q.completedCount(player, villager, thisOnly) >= query.min();
+                case COMPLETED -> query.quest().isPresent()
+                        ? q.completedCountForQuest(player, villager, query.quest().get(), thisOnly) >= query.min()
+                        : q.completedCount(player, villager, thisOnly) >= query.min();
             };
             return match ? 1.0f : 0.0f;
         } catch (Throwable t) {

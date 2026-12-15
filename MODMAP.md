@@ -32,7 +32,7 @@ dev.otectus.mcaconversations.chat                    27 files
 dev.otectus.mcaconversations.chat.group              5 files
 dev.otectus.mcaconversations.check                   8 files
 dev.otectus.mcaconversations.client                  6 files
-dev.otectus.mcaconversations.client.attention        4 files
+dev.otectus.mcaconversations.client.attention        5 files
 dev.otectus.mcaconversations.client.camera           4 files
 dev.otectus.mcaconversations.client.dialogue         35 files
 dev.otectus.mcaconversations.client.dialogue.cinematic 13 files
@@ -43,7 +43,7 @@ dev.otectus.mcaconversations.client.dialogue.emotion 10 files
 dev.otectus.mcaconversations.client.emotecraft       1 file
 dev.otectus.mcaconversations.client.expression       6 files
 dev.otectus.mcaconversations.client.journal          3 files
-dev.otectus.mcaconversations.client.speech           2 files
+dev.otectus.mcaconversations.client.speech           6 files
 dev.otectus.mcaconversations.client.townstead        5 files
 dev.otectus.mcaconversations.command                 8 files
 dev.otectus.mcaconversations.compat                  67 files
@@ -142,6 +142,9 @@ _No datagen providers detected — assets and data JSON are hand-written._
 Run `check_mod.py` for a full consistency check (missing models, lang keys, textures).
 
 <!-- MODMAP:AUTO:END — everything below is hand-maintained and preserved -->
+
+
+
 
 
 
@@ -286,6 +289,8 @@ manual perspective changes, external temporary first-person, or world/disconnect
 `[display] overrideTownsteadDialogueGui` (`true` by default) suppresses Townstead's `RpgDialogueScreen`
 via `TownsteadConfigDialogueOverrideMixin` (`0.8.0+`) / `TownsteadDialogueGuiOverride` (`0.7.6`) without
 mutating `townstead-client.toml` while preserving `CostumeTalk`.
+
+**Default-on overhead speech bubbles & three-tier villager chat interception (2.0.2, `client/speech`, `client/attention`):** `[signals] spokenLineBubbles` defaults to `true`, intercepting MCA villager lines at `ChatListenerSpeechMixin` (`ChatListener.handleSystemMessage`) via `VillagerChatInterceptor` before chat display/narration while leaving TTS (`SpeechManager` / `TownsteadLiteralTts` / `ChatModeSpeech`) intact: Tier 2 correlates `VillagerMessageMixin.getMessage()` (`uuid`, pre-formatted component, and `InteractScreenChoiceMixin.setLastPhrase` GUI scope) across MCA and Townstead's literal re-dispatch; Tier 1 handles `UtteranceTag` lines (splitting interactive `ClickEvent` options back to chat and sending heart deltas to `Gui.setOverlayMessage`); Tier 3 uses `VillagerChatParser` + `VillagerSpeakerMatcher` against tracked `VillagerLike` entities (and reflection-only `MobCompatClientBridge` proxy bodies) to catch Townstead `StoryCalls`, MCA: Crime, MCA: Quests, MCA: Activities, and third-party add-ons without touching player chat or system notices. `AttentionRenderer` normalizes dark-chat defaults (`WHITE`/`GRAY` -> `null`, low-contrast custom colors adapted) and scales layout/duration (`TEXT_WIDTH = 150`, `MAX_ROWS = 8`, `MIN_SPOKEN_RANGE = 24.0`, `SpokenLines.durationTicks`).
 
 ## Content pipeline
 

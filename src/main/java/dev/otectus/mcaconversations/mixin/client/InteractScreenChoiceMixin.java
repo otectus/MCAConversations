@@ -102,6 +102,13 @@ public abstract class InteractScreenChoiceMixin {
     private void mcaconversations$captureSilentQuestion(MutableComponent phrase, boolean silent,
                                                         CallbackInfo ci) {
         mcaconversations$silentQuestion = silent;
+        dev.otectus.mcaconversations.client.speech.VillagerChatInterceptor.enterDialogueGuiPhrase();
+    }
+
+    @Inject(method = "setLastPhrase", at = @At("RETURN"), require = 0, remap = false)
+    private void mcaconversations$exitDialogueGuiPhrase(MutableComponent phrase, boolean silent,
+                                                        CallbackInfo ci) {
+        dev.otectus.mcaconversations.client.speech.VillagerChatInterceptor.exitDialogueGuiPhrase();
     }
 
     @ModifyArg(method = "setLastPhrase", at = @At(value = "INVOKE",

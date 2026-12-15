@@ -129,6 +129,11 @@ public final class GreetOnApproach {
             if (!entered.contains(c.entity().getUUID())) {
                 continue;
             }
+            double mobCompatGreet = dev.otectus.mcaconversations.compat.mobcompat.MobCompatTendencies
+                    .greetMultiplier(c.entity());
+            if (mobCompatGreet <= 0.0D) {
+                continue;
+            }
             // Something real outranks a hello. It is the same single line either way, so a villager
             // who is owed torches leads with the torches rather than spending the moment on "morning"
             // and leaving the promise for the player to remember. Its own budget, gate and cooldown
@@ -150,8 +155,7 @@ public final class GreetOnApproach {
             dev.otectus.mcaconversations.conversation.SocialFacts facts =
                     dev.otectus.mcaconversations.conversation.Relationships.facts(c.entity(), player);
             double weight = personalityWeight(McaCompat.getPersonality(c.entity()).orElse(""))
-                    * dev.otectus.mcaconversations.compat.mobcompat.MobCompatTendencies
-                            .greetMultiplier(c.entity())
+                    * mobCompatGreet
                     * GreetingPolicy.frequency(
                             dev.otectus.mcaconversations.conversation.SocialPolicy.band(facts,
                                     McaConversationsConfig.socialThresholds(),

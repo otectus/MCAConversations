@@ -4,6 +4,7 @@ import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.client.dialogue.ClientUtteranceLedger;
 import dev.otectus.mcaconversations.client.dialogue.dev.ClientDiagnostics;
 import dev.otectus.mcaconversations.client.speech.SpeechAssociation;
+import dev.otectus.mcaconversations.client.speech.VillagerChatInterceptor;
 import dev.otectus.mcaconversations.conversation.UtteranceTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -87,6 +88,10 @@ public abstract class VillagerMessageMixin {
     @Final
     private String message;
 
+    @Shadow(remap = false)
+    @Final
+    private UUID uuid;
+
     @Unique
     private transient MutableComponent mcaconversations$prefix;
 
@@ -124,7 +129,10 @@ public abstract class VillagerMessageMixin {
                 }
             }
             // copy(): MCA appends the message to this very prefix instance after we return.
-            cir.setReturnValue(mcaconversations$prefix.copy().append(displayed));
+            MutableComponent result = mcaconversations$prefix.copy().append(displayed);
+            VillagerChatInterceptor.armVillagerMessage(
+                    uuid, mcaconversations$message, result, VillagerChatInterceptor.inDialogueGuiPhrase());
+            cir.setReturnValue(result);
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("villager-message reuse failed; falling back to re-parse", t);
         }

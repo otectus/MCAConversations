@@ -1,22 +1,16 @@
 package dev.otectus.mcaconversations.client.speech;
 
 import dev.otectus.mcaconversations.McaConversations;
-import dev.otectus.mcaconversations.McaConversationsConfig;
-import dev.otectus.mcaconversations.client.dialogue.ClientUtteranceLedger;
 import dev.otectus.mcaconversations.client.dialogue.dev.ClientDiagnostics;
 import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionClientSettings;
 import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionProfile;
 import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionSourceResolver;
-import dev.otectus.mcaconversations.compat.mca.McaHandles;
 import dev.otectus.mcaconversations.conversation.UtteranceTag;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-
-import java.util.Optional;
 
 /**
  * The optional speech for chat-mode lines (feedback remediation WP-B3; {@code [speech]
- * chatModeSpeech}, off by default). Client-only.
+ * chatModeSpeech}, off by default) and entry point for system-chat bubble interception. Client-only.
  *
  * <p>Chat-mode lines are plain system messages, and nobody speaks them today. With the toggle on, a
  * tagged chat-mode villager line is handed to MCA's own speech once — the same call MCA makes for the
@@ -33,36 +27,21 @@ public final class ChatModeSpeech {
     private ChatModeSpeech() {
     }
 
-    /** Vanilla {@code ChatListener.handleSystemMessage} HEAD. Never cancels, never throws. */
-    public static void onSystemMessage(Component message, boolean overlay) {
+    /**
+     * Vanilla {@code ChatListener.handleSystemMessage} HEAD. Never throws; returns whether the
+     * incoming system message should be suppressed from chat or replaced (e.g. leaving interactive
+     * options after moving the villager's spoken line into an overhead speech bubble).
+     */
+    public static VillagerChatInterceptor.Result onSystemMessage(Component message, boolean overlay) {
         ClientDiagnostics.fired(ClientDiagnostics.Hook.CHAT_LISTENER);
         if (overlay || message == null) {
-            return;
+            return VillagerChatInterceptor.Result.PASS;
         }
         try {
-            Optional<UtteranceTag.Located> located = UtteranceTag.locate(message);
-            if (located.isEmpty()) {
-                return;
-            }
-            UtteranceTag.Id id = located.get().id();
-            Component carrier = located.get().carrier();
-            long tick = clientTick();
-            ClientUtteranceLedger ledger = ClientUtteranceLedger.get();
-            ledger.record(id, carrier, ClientUtteranceLedger.Surface.CHAT, tick);
-            // The optional spoken-line bubble reads the same located line, once per identity; it never
-            // speaks and never narrates, so speech below stays the one reading of this line.
-            dev.otectus.mcaconversations.client.ClientPresentation.spokenLine(id, carrier);
-            if (!McaConversationsConfig.chatModeSpeech() || !speakable(id) || townsteadScreenOpen()) {
-                return;
-            }
-            if (!ledger.claimSpeech(id, carrier, tick)) {
-                return;
-            }
-            Component spoken = SpeechAssociation.beforeSpeech(carrier, id.speaker());
-            spoken = EmotionSourceResolver.sanitizeForSpeech(spoken);
-            McaHandles.Speech.onChatMessage(spoken, id.speaker());
+            return VillagerChatInterceptor.interceptSystemMessage(message, false);
         } catch (Throwable t) {
-            McaConversations.LOGGER.debug("chat-mode speech hand-off failed; the line is shown, not spoken", t);
+            McaConversations.LOGGER.debug("chat-mode speech / bubble hand-off failed; leaving chat unchanged", t);
+            return VillagerChatInterceptor.Result.PASS;
         }
     }
 
@@ -85,16 +64,5 @@ public final class ChatModeSpeech {
     /** A chat-mode villager line: a spoken kind, and a tag that names the villager speaking it. */
     static boolean speakable(UtteranceTag.Id id) {
         return id != null && id.kind().speakable() && id.speaker() != null;
-    }
-
-    private static boolean townsteadScreenOpen() {
-        Minecraft minecraft = Minecraft.getInstance();
-        return minecraft.screen != null
-                && minecraft.screen.getClass().getName().endsWith(".RpgDialogueScreen");
-    }
-
-    private static long clientTick() {
-        Minecraft minecraft = Minecraft.getInstance();
-        return minecraft.player == null ? 0L : minecraft.player.tickCount;
     }
 }

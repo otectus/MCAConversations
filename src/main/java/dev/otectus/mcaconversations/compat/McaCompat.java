@@ -227,9 +227,17 @@ public final class McaCompat {
         }
         McaConversations.LOGGER.debug("MCA sayInDialogue({}) failed; falling back to chat", phrase);
         try {
-            Component fallback = villager == null ? line.get()
+            Component chatLine = line.get();
+            if (villager != null && !chat) {
+                chatLine = dev.otectus.mcaconversations.conversation.UtteranceStamp.stamp(
+                        player, framed,
+                        dev.otectus.mcaconversations.conversation.UtteranceTag.Kind.NPC_LINE,
+                        dev.otectus.mcaconversations.conversation.ConversationSession.Frontend.CHAT,
+                        villager.getUUID());
+            }
+            Component fallback = villager == null ? chatLine
                     : Component.empty().append(villager.getDisplayName()).append(": ")
-                            .append(line.get().copy().withStyle(style -> style.getColor() == null
+                            .append(chatLine.copy().withStyle(style -> style.getColor() == null
                                     ? style.withColor(ChatFormatting.GRAY) : style));
             player.sendSystemMessage(fallback);
         } catch (Throwable t2) {

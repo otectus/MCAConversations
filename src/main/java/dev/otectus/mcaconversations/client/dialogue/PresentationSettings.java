@@ -68,9 +68,9 @@ public final class PresentationSettings {
         default void signals(boolean value) {
         }
 
-        /** {@code [signals] spokenLineBubbles}: a villager's chat line shown briefly in their bubble. */
+        /** {@code [signals] spokenLineBubbles}: villager lines shown in overhead bubbles instead of chat. */
         default boolean spokenLines() {
-            return false;
+            return true;
         }
 
         default void spokenLines(boolean value) {
@@ -373,6 +373,9 @@ public final class PresentationSettings {
         if (!store.signals()) {
             changes.add(change("gui.mcaconversations.settings.signals", onOff(false), onOff(true)));
         }
+        if (!store.spokenLines()) {
+            changes.add(change("gui.mcaconversations.settings.spoken_lines", onOff(false), onOff(true)));
+        }
         if (!store.emotionalDialogue()) {
             changes.add(change("gui.mcaconversations.settings.emotion_formatting", onOff(false), onOff(true)));
         }
@@ -409,6 +412,7 @@ public final class PresentationSettings {
         store.hints(true);
         store.gestures(McaConversationsConfig.VillagerGestures.FOLLOW_MOTION);
         store.signals(true);
+        store.spokenLines(true);
         store.emotionalDialogue(true);
         store.emotionAnimations(true);
         store.emotionIntensity(1.0D);

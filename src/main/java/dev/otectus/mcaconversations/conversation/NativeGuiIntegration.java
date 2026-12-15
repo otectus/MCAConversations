@@ -358,7 +358,9 @@ public final class NativeGuiIntegration {
         // Player closed the screen before MCA's background rumor worker completed: preserve the reply in chat.
         Entity villager = player.serverLevel().getEntity(senderId);
         if (villager != null) {
-            player.sendSystemMessage(Component.empty().append(villager.getDisplayName()).append(": ").append(content));
+            Component stamped = UtteranceStamp.stamp(player, content,
+                    UtteranceTag.Kind.NPC_LINE, ConversationSession.Frontend.CHAT, senderId);
+            player.sendSystemMessage(Component.empty().append(villager.getDisplayName()).append(": ").append(stamped));
         }
     }
 

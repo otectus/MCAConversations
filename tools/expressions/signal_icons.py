@@ -359,6 +359,7 @@ def main(resources):
     grid_to_image(frame, (24, 24)).save(os.path.join(textures, "frame.png"))
     contrast = {"k": PALETTE["K"], "l": PALETTE["W"], "d": (226, 226, 226, 255)}
     grid_to_image(frame, (24, 24), contrast).save(os.path.join(textures, "frame_contrast.png"))
+    Image.new("RGBA", (2, 2), (255, 255, 255, 255)).save(os.path.join(textures, "pixel.png"))
     providers = []
     for index, (key, rows) in enumerate(ICONS.items()):
         if len(rows) != 16:

@@ -48,23 +48,25 @@ class MobCompatRootDialogueTest {
             }
             assertTrue(hasEnabledGate && hasDisabledSink, "Root entry must gate on mobcompat_root");
             assertTrue(hasMatch && hasNotMiss, "Root entry must include positive and negative conversations_mobcompat gates");
-            assertTrue(weight > 0 && weight < 100, "Must yield to MCAMobCompatibility owner weight 100: " + weight);
 
             String phrase = spec.getAsJsonObject("actions").getAsJsonObject("conversations_say").get("phrase").getAsString();
             if (phrase.startsWith("conversations.mobcompat.root.surrendered.")) {
-                assertTrue(weight == 92 || weight == 94);
+                assertTrue(weight == 10200 || weight == 10400, "Expected surrender override weight: " + weight);
                 surrenderedCount++;
             } else if (phrase.startsWith("conversations.mobcompat.root.redeemed.")) {
-                assertTrue(weight == 88 || weight == 90 || weight == 91);
+                assertTrue(weight == 10000 || weight == 10050 || weight == 10100, "Expected redeemed override weight: " + weight);
                 redeemedCount++;
             } else if (phrase.startsWith("conversations.mobcompat.root.role.")) {
                 assertEquals(85, weight);
+                assertTrue(weight > 0 && weight < 100, "Must yield to MCAMobCompatibility owner weight 100: " + weight);
                 subroleCount++;
             } else if (phrase.endsWith(".warm")) {
                 assertEquals(82, weight);
+                assertTrue(weight > 0 && weight < 100, "Must yield to MCAMobCompatibility owner weight 100: " + weight);
                 warmCount++;
             } else {
                 assertEquals(80, weight);
+                assertTrue(weight > 0 && weight < 100, "Must yield to MCAMobCompatibility owner weight 100: " + weight);
                 speciesCount++;
             }
         }

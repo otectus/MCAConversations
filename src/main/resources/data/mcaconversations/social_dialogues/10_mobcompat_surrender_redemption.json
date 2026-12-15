@@ -58,10 +58,11 @@
       "cooldown_days": 3,
       "entry_node": "start",
       "priority_tier": "ORDINARY_CONVERSATION",
-      "preserve_warm_greeting": true,
+      "preserve_warm_greeting": false,
       "conditions": {
         "max_resentment": 0.55,
-        "min_trust": 0.05,
+        "min_trust": 0.25,
+        "min_familiarity": 0.15,
         "cultures": ["mobcompat_illager", "mobcompat_witch"],
         "required_integrations": ["mca_mob_compat"]
       },

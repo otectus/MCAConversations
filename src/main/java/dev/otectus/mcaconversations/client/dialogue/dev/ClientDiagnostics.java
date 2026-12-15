@@ -34,8 +34,28 @@ public final class ClientDiagnostics {
 
     private static final Set<Hook> FIRED = EnumSet.noneOf(Hook.class);
     private static volatile boolean speechTrace;
+    private static final java.util.concurrent.atomic.AtomicLong BUBBLES_INTERCEPTED =
+            new java.util.concurrent.atomic.AtomicLong();
+    private static final java.util.concurrent.atomic.AtomicLong CHAT_SUPPRESSED =
+            new java.util.concurrent.atomic.AtomicLong();
 
     private ClientDiagnostics() {
+    }
+
+    public static void recordBubbleIntercepted() {
+        BUBBLES_INTERCEPTED.incrementAndGet();
+    }
+
+    public static long bubblesIntercepted() {
+        return BUBBLES_INTERCEPTED.get();
+    }
+
+    public static void recordChatSuppressed() {
+        CHAT_SUPPRESSED.incrementAndGet();
+    }
+
+    public static long chatSuppressed() {
+        return CHAT_SUPPRESSED.get();
     }
 
     /** Called by an injector each time it runs; cheap after the first. */

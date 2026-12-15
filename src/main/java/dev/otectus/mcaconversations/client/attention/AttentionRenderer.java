@@ -7,14 +7,17 @@ import dev.otectus.mcaconversations.McaConversationsConfig;
 import dev.otectus.mcaconversations.McaConversationsConfig.MotionMode;
 import dev.otectus.mcaconversations.attention.AttentionCategory;
 import dev.otectus.mcaconversations.client.ClientUiResourceGeneration;
-import dev.otectus.mcaconversations.client.dialogue.ClientChoiceController;
+import dev.otectus.mcaconversations.client.dialogue.ClientChoiceMessages;
 import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionClientSettings;
 import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionLineLayout;
 import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionMarkupParser;
 import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionProfile;
 import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionSourceResolver;
 import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionTextRenderer;
+import dev.otectus.mcaconversations.client.speech.MobCompatClientBridge;
+import dev.otectus.mcaconversations.client.townstead.TownsteadClientV1;
 import dev.otectus.mcaconversations.network.AttentionEntry;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -25,8 +28,13 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.locale.Language;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
+import net.minecraft.network.chat.contents.LiteralContents;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.Entity;
@@ -61,14 +69,15 @@ import java.util.UUID;
  *
  * <h2>Spoken lines</h2>
  *
- * <p>With {@code [signals] spokenLineBubbles} on, a villager who just said something to this player (or
- * within their hearing) shows it here for a while ({@link SpokenLines}): the same balloon, widened to
- * hold at most {@value #MAX_ROWS} short wrapped lines, in the same anchor — one bubble per villager,
- * never two stacked — and the attention icon comes back, with its entrance, when the line is gone. The
- * line is laid out with the client's own font splitter and bidirectional ordering, so its translation,
- * styles, right-to-left scripts and unspaced CJK text wrap as chat would wrap them, and a glyph the
- * font lacks falls back exactly as it does in chat. Laid out once per line and language, never per
- * frame. Typing a reply in the chat screen keeps the partner's line visible; any other screen hides it.
+ * <p>With {@code [signals] spokenLineBubbles} on (the default), MCA villager messages from
+ * Conversations, MCA Reborn, Townstead, and other add-ons are intercepted out of chat and shown in
+ * this world balloon ({@link SpokenLines}): widened to hold up to {@value #MAX_ROWS} wrapped lines,
+ * in the same anchor — one bubble per villager, never two stacked — and the attention icon comes back,
+ * with its entrance, when the line is gone. The line is laid out with the client's own font splitter
+ * and bidirectional ordering, so its translation, styles, right-to-left scripts and unspaced CJK text
+ * wrap cleanly, and a glyph the font lacks falls back naturally. Laid out once per line and language,
+ * never per frame. Typing a reply in the chat screen keeps the partner's line visible; any dialogue
+ * screen hides it for the active partner.
  */
 public final class AttentionRenderer {
 
@@ -81,9 +90,11 @@ public final class AttentionRenderer {
     /** Distance over which a bubble fades at the edge of the visible range. */
     static final double FADE = 2.0D;
     static final int ENTRANCE_TICKS = 4;
-    /** Font pixels one wrapped spoken line may take; with {@link #TEXT_SCALE} about two blocks at most. */
-    static final int TEXT_WIDTH = 120;
-    static final int MAX_ROWS = 3;
+    /** Font pixels one wrapped spoken line may take; wider than icon mode so full lines remain readable. */
+    static final int TEXT_WIDTH = 150;
+    static final int MAX_ROWS = 8;
+    /** Minimum visible range for spoken-line bubbles when chat suppression is active. */
+    static final double MIN_SPOKEN_RANGE = 24.0D;
     /** A spoken-line balloon is drawn a little smaller than one icon pixel per font pixel. */
     static final float TEXT_SCALE = 0.8F;
     static final int PAD_X = 4;
@@ -99,15 +110,21 @@ public final class AttentionRenderer {
     private static final int CONTRAST_INTERIOR = 0xFFFFFF;
 
     private static final Map<String, ResourceLocation> ICONS = new HashMap<>();
+    private static final ResourceLocation PIXEL_TEXTURE =
+            new ResourceLocation(NAMESPACE, "textures/gui/conversation_signals/pixel.png");
     private static final ResourceLocation FRAME = new ResourceLocation(NAMESPACE, "textures/gui/conversation_signals/frame.png");
     private static final ResourceLocation FRAME_CONTRAST =
             new ResourceLocation(NAMESPACE, "textures/gui/conversation_signals/frame_contrast.png");
     private static final Set<UUID> LAST_VISIBLE = new HashSet<>();
     private static final Map<UUID, Layout> LAYOUTS = new HashMap<>();
 
+    /** One axis-aligned balloon quad in local bubble pixel coordinates. */
+    record BalloonQuad(float x0, float y0, float x1, float y1, int rgb) {
+    }
+
     /** One balloon to draw: an icon entry, or a spoken line, never both. */
-    private record Visible(Entity entity, AttentionEntry entry, SpokenLines.Line line, long appeared, double distance,
-                           boolean looked) {
+    private record Visible(Entity entity, Vec3 base, double lift, AttentionEntry entry, SpokenLines.Line line,
+                           long appeared, double distance, double cameraDistance, boolean looked, double maxRange) {
         UUID actor() {
             return line != null ? line.speaker() : entry.actor();
         }
@@ -127,6 +144,9 @@ public final class AttentionRenderer {
     }
 
     public static void render(PoseStack pose, Camera camera, float partialTick) {
+        if (ShaderRenderGuard.isRenderingShadowPass()) {
+            return;
+        }
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
         LocalPlayer player = minecraft.player;
@@ -138,59 +158,83 @@ public final class AttentionRenderer {
         }
         int cap = McaConversationsConfig.maxVisibleBubbles();
         if (cap <= 0) {
+            LAST_VISIBLE.clear();
             return;
         }
         double range = McaConversationsConfig.bubbleDistance();
+        double spokenRange = Math.max(range, MIN_SPOKEN_RANGE);
         Set<String> muted = McaConversationsConfig.mutedSignalCategories();
-        boolean townsteadDialogue = dev.otectus.mcaconversations.client.townstead.TownsteadClientV1
-                .isDialogueScreen(minecraft.screen);
+        boolean townsteadDialogue = TownsteadClientV1.isDialogueScreen(minecraft.screen);
         boolean dialogueScreen = (minecraft.screen != null && !(minecraft.screen instanceof ChatScreen))
                 || townsteadDialogue;
-        UUID partner = minecraft.screen == null ? null
-                : dev.otectus.mcaconversations.client.dialogue.ClientChoiceMessages.currentRef().villagerId();
-        if (partner == null && dialogueScreen && minecraft.crosshairPickEntity != null) {
-            partner = minecraft.crosshairPickEntity.getUUID();
+        UUID partner = null;
+        if (minecraft.screen != null) {
+            partner = ClientChoiceMessages.screenVillagerId();
+            if (partner == null) {
+                partner = ClientChoiceMessages.currentRef().villagerId();
+            }
+            if (partner == null && dialogueScreen && minecraft.crosshairPickEntity != null) {
+                partner = minecraft.crosshairPickEntity.getUUID();
+            }
         }
         Vec3 eye = player.getEyePosition(partialTick);
         Vec3 look = player.getViewVector(partialTick);
+        Vec3 cameraPosition = camera.getPosition();
+        boolean townstead = townsteadLoaded();
         long now = ClientAttentionState.clientTick();
         Map<UUID, Visible> byActor = new LinkedHashMap<>();
         if (spoken) {
             for (SpokenLines.Line line : SpokenLines.all()) {
                 Entity entity = level.getEntity(line.entityId());
-                if (!drawable(entity, line.speaker(), player) || dialogueScreen && line.speaker().equals(partner)) {
+                if (dialogueScreen && line.speaker().equals(partner)) {
                     continue;
                 }
-                double distance = entity.getPosition(partialTick).distanceTo(eye);
-                if (distance <= range) {
-                    byActor.put(line.speaker(), new Visible(entity, null, line, line.receivedTick(), distance,
-                            looked(entity, eye, look, partialTick)));
+                Entity visibleBody = MobCompatClientBridge.visibleBodyOf(entity);
+                Entity anchor = visibleBody != null && visibleBody.isAlive() && !visibleBody.isRemoved()
+                        ? visibleBody : entity;
+                if (!drawableSpoken(entity, anchor, line.speaker(), player)) {
+                    continue;
+                }
+                Vec3 base = anchor.getPosition(partialTick);
+                double distance = base.distanceTo(eye);
+                if (distance <= spokenRange) {
+                    double lift = bubbleLift(anchor, townstead);
+                    double cameraDistance = cameraPosition.distanceTo(base.add(0.0D, lift, 0.0D));
+                    byActor.put(line.speaker(), new Visible(anchor, base, lift, null, line, line.receivedTick(),
+                            distance, cameraDistance, looked(anchor, eye, look, partialTick), spokenRange));
                 }
             }
         }
         if (icons) {
             for (ClientAttentionState.Shown shown : ClientAttentionState.all()) {
                 AttentionEntry entry = shown.entry();
-                if (byActor.containsKey(entry.actor()) || muted.contains(entry.category())) {
+                if (byActor.containsKey(entry.actor()) || muted.contains(entry.category())
+                        || entry.actor().equals(partner)) {
                     continue;
                 }
                 Entity entity = level.getEntity(entry.entityId());
-                if (!drawable(entity, entry.actor(), player) || entity.getUUID().equals(partner)) {
+                Entity visibleBody = MobCompatClientBridge.visibleBodyOf(entity);
+                Entity anchor = visibleBody != null && visibleBody.isAlive() && !visibleBody.isRemoved()
+                        ? visibleBody : entity;
+                if (!drawableIcon(entity, anchor, entry.actor(), player)) {
                     continue;
                 }
-                double distance = entity.getPosition(partialTick).distanceTo(eye);
+                Vec3 base = anchor.getPosition(partialTick);
+                double distance = base.distanceTo(eye);
                 if (distance > range) {
                     continue;
                 }
                 // Back from a spoken line: the icon makes its entrance again rather than popping in.
                 long appeared = Math.max(shown.appearedTick(), SpokenLines.endedAt(entry.actor()));
-                byActor.put(entry.actor(), new Visible(entity, entry, null, appeared, distance,
-                        looked(entity, eye, look, partialTick)));
+                double lift = bubbleLift(anchor, townstead);
+                double cameraDistance = cameraPosition.distanceTo(base.add(0.0D, lift, 0.0D));
+                byActor.put(entry.actor(), new Visible(anchor, base, lift, entry, null, appeared,
+                        distance, cameraDistance, looked(anchor, eye, look, partialTick), range));
             }
         }
         List<Visible> candidates = new ArrayList<>(byActor.values());
-        candidates.sort(Comparator.<Visible>comparingInt(v -> v.looked() ? 0 : 1)
-                .thenComparingInt(v -> v.line() != null ? 0 : 1)
+        candidates.sort(Comparator.<Visible>comparingInt(v -> v.line() != null ? 0 : 1)
+                .thenComparingInt(v -> v.looked() ? 0 : 1)
                 .thenComparingInt(v -> -v.urgency())
                 .thenComparingInt(v -> LAST_VISIBLE.contains(v.actor()) ? 0 : 1)
                 .thenComparingInt(v -> (int) (v.distance() / 2.0D))
@@ -200,6 +244,13 @@ public final class AttentionRenderer {
         if (drawn.isEmpty()) {
             return;
         }
+        for (Visible visible : drawn) {
+            LAST_VISIBLE.add(visible.actor());
+        }
+        // Draw back-to-front so overlapping bubbles depth-cull and alpha-blend cleanly without sorting flip.
+        List<Visible> drawOrder = new ArrayList<>(drawn);
+        drawOrder.sort(Comparator.comparingDouble(Visible::cameraDistance).reversed()
+                .thenComparing(Visible::actor));
         MotionMode motion = McaConversationsConfig.motionMode();
         float opacity = (float) McaConversationsConfig.bubbleOpacity();
         float scale = (float) McaConversationsConfig.bubbleScale();
@@ -207,20 +258,17 @@ public final class AttentionRenderer {
         ResourceLocation frame = contrast ? FRAME_CONTRAST : FRAME;
         MultiBufferSource.BufferSource buffers = minecraft.renderBuffers().bufferSource();
         Font font = minecraft.font;
-        Vec3 cameraPosition = camera.getPosition();
-        // Frames first, icons and text after: equal depth, and the second pass's polygon offset keeps it in front.
+        // Frames first (pushed slightly away from camera), then icons and text cleanly in front at z = 0.
         for (int pass = 0; pass < 2; pass++) {
-            for (Visible visible : drawn) {
-                if (pass == 0) {
-                    LAST_VISIBLE.add(visible.actor());
-                }
+            for (Visible visible : drawOrder) {
                 Layout layout = visible.line() == null ? null : layout(font, visible.line());
                 if (visible.line() != null && layout == null) {
                     continue;
                 }
                 float entrance = motion == MotionMode.OFF ? 1.0F
-                        : Math.min(1.0F, (now - visible.appeared() + partialTick) / ENTRANCE_TICKS);
-                float alpha = opacity * entrance * (float) Math.max(0.0D, Math.min(1.0D, (range - visible.distance()) / FADE));
+                        : Math.max(0.0F, Math.min(1.0F, (now - visible.appeared() + partialTick) / ENTRANCE_TICKS));
+                float alpha = opacity * entrance * (float) Math.max(0.0D, Math.min(1.0D,
+                        (visible.maxRange() - visible.distance()) / FADE));
                 if (visible.line() != null && motion != MotionMode.OFF) {
                     float left = visible.line().expiresTick() - now - partialTick;
                     alpha *= Math.max(0.0F, Math.min(1.0F, left / SpokenLines.FADE_OUT_TICKS));
@@ -229,28 +277,28 @@ public final class AttentionRenderer {
                     continue;
                 }
                 float size = scale * (motion == MotionMode.FULL ? 0.85F + 0.15F * entrance : 1.0F);
-                if (visible.distance() < 2.0D) {
-                    // Never fill the screen with a bubble from a villager standing right in front of you.
-                    size *= (float) Math.max(0.5D, visible.distance() / 2.0D);
+                if (visible.cameraDistance() < 2.0D) {
+                    // Never fill the screen with a bubble from a villager standing right in front of the camera.
+                    size *= (float) Math.max(0.5D, visible.cameraDistance() / 2.0D);
                 }
-                Entity entity = visible.entity();
-                Vec3 base = entity.getPosition(partialTick);
-                double lift = entity.getBbHeight() + 0.3D
-                        + (entity.hasCustomName() ? 0.25D : 0.0D)
-                        + (townsteadLoaded() ? 0.28D : 0.0D);
+                Vec3 base = visible.base();
                 pose.pushPose();
-                pose.translate(base.x - cameraPosition.x, base.y + lift - cameraPosition.y, base.z - cameraPosition.z);
+                pose.translate(base.x - cameraPosition.x, base.y + visible.lift() - cameraPosition.y,
+                        base.z - cameraPosition.z);
                 pose.mulPose(camera.rotation());
+                if (pass == 0) {
+                    pose.translate(0.0F, 0.0F, backgroundDepthOffset(visible.cameraDistance()));
+                }
                 float unit = PIXEL * size * (layout == null ? 1.0F : TEXT_SCALE);
                 pose.scale(-unit, -unit, unit);
                 Matrix4f matrix = pose.last().pose();
                 int a = Math.round(alpha * 255.0F);
                 if (layout != null) {
                     if (pass == 0) {
-                        balloon(buffers.getBuffer(RenderType.textBackground()), matrix, layout, font.lineHeight, a,
+                        balloon(buffers.getBuffer(RenderType.text(PIXEL_TEXTURE)), matrix, layout, font.lineHeight, a,
                                 contrast);
                     } else {
-                        text(font, buffers, matrix, layout, a, contrast, now, partialTick);
+                        text(font, buffers, matrix, layout, a, contrast, now, partialTick, motion);
                     }
                 } else if (pass == 0) {
                     VertexConsumer consumer = buffers.getBuffer(RenderType.text(frame));
@@ -266,14 +314,41 @@ public final class AttentionRenderer {
         }
     }
 
+    private static double bubbleLift(Entity entity, boolean townstead) {
+        return entity.getBbHeight() + 0.3D
+                + (entity.hasCustomName() ? 0.25D : 0.0D)
+                + (townstead ? 0.28D : 0.0D);
+    }
+
+    /**
+     * World-space Z separation (+camera.forwards, away from the camera) between the pass-0
+     * background frame/balloon and pass-1 text/icon so they never Z-fight under shader depth buffers.
+     */
+    static float backgroundDepthOffset(double cameraDistance) {
+        return (float) Math.max(0.008D, Math.min(0.045D, Math.max(0.0D, cameraDistance) * 0.0025D));
+    }
+
     private static boolean townsteadLoaded() {
         net.minecraftforge.fml.ModList list = net.minecraftforge.fml.ModList.get();
         return list != null && list.isLoaded("townstead");
     }
 
-    private static boolean drawable(Entity entity, UUID actor, LocalPlayer player) {
-        return entity != null && entity.getUUID().equals(actor) && entity.isAlive() && !entity.isRemoved()
-                && !entity.isInvisibleTo(player) && !(entity instanceof LivingEntity living && living.isSleeping());
+    private static boolean drawableIcon(Entity speakerEntity, Entity anchor, UUID actor, LocalPlayer player) {
+        return speakerEntity != null && anchor != null
+                && speakerEntity.getUUID().equals(actor)
+                && speakerEntity.isAlive() && !speakerEntity.isRemoved()
+                && anchor.isAlive() && !anchor.isRemoved()
+                && !anchor.isInvisibleTo(player)
+                && !(speakerEntity instanceof LivingEntity living && living.isSleeping())
+                && !(anchor instanceof LivingEntity livingAnchor && livingAnchor.isSleeping());
+    }
+
+    private static boolean drawableSpoken(Entity speakerEntity, Entity anchor, UUID actor, LocalPlayer player) {
+        return speakerEntity != null && anchor != null
+                && speakerEntity.getUUID().equals(actor)
+                && speakerEntity.isAlive() && !speakerEntity.isRemoved()
+                && anchor.isAlive() && !anchor.isRemoved()
+                && !anchor.isInvisibleTo(player);
     }
 
     private static boolean looked(Entity entity, Vec3 eye, Vec3 look, float partialTick) {
@@ -295,7 +370,8 @@ public final class AttentionRenderer {
                 && cached.emotionStamp() == emotionStamp && cached.resGen() == resGen) {
             return cached;
         }
-        EmotionMarkupParser.ParsedDialogue parsed = EmotionSourceResolver.resolve(line.text(), null, false);
+        EmotionMarkupParser.ParsedDialogue parsed = EmotionSourceResolver.resolve(
+                normalizeForLightBubble(line.text()), null, false);
         EmotionLineLayout emotionLayout = EmotionLineLayout.build(
                         parsed,
                         font,
@@ -332,34 +408,62 @@ public final class AttentionRenderer {
         return built;
     }
 
-    /** The balloon behind a spoken line: outline, interior, the lower-edge shade, and a short tail. */
-    private static void balloon(VertexConsumer consumer, Matrix4f matrix, Layout layout, int lineHeight, int alpha,
-                                boolean contrast) {
+    /** Builds the disjoint pixel-art balloon quads so coplanar quads never Z-fight or double-blend. */
+    static List<BalloonQuad> balloonQuads(int textWidth, int rowCount, int lineHeight, boolean contrast) {
         int outline = contrast ? CONTRAST_OUTLINE : INK;
         int interior = contrast ? CONTRAST_INTERIOR : INTERIOR;
-        float textH = layout.rows().size() * lineHeight - 1;
-        float left = -layout.width() / 2.0F - PAD_X;
-        float right = layout.width() / 2.0F + PAD_X;
+        int rows = Math.max(1, rowCount);
+        int textH = Math.max(1, rows * lineHeight - 1);
+        float left = -textWidth / 2.0F - PAD_X;
+        float right = textWidth / 2.0F + PAD_X;
         float bottom = -TAIL;
         float top = bottom - textH - 2 * PAD_Y;
-        rect(consumer, matrix, left - 1, top - 1, right + 1, bottom + 1, outline, alpha);
-        rect(consumer, matrix, left, top, right, bottom, interior, alpha);
-        if (!contrast) {
-            rect(consumer, matrix, left, bottom - 1, right, bottom, SHADE, alpha);
+        float tailLeft = Math.max(left, -2.0F);
+        float tailRight = Math.min(right, 2.0F);
+
+        List<BalloonQuad> quads = new ArrayList<>(12);
+        // Outer top, left, and right borders
+        quads.add(new BalloonQuad(left - 1.0F, top - 1.0F, right + 1.0F, top, outline));
+        quads.add(new BalloonQuad(left - 1.0F, top, left, bottom, outline));
+        quads.add(new BalloonQuad(right, top, right + 1.0F, bottom, outline));
+        // Interior fill and optional bottom parchment shade strip
+        if (contrast) {
+            quads.add(new BalloonQuad(left, top, right, bottom, interior));
+        } else {
+            quads.add(new BalloonQuad(left, top, right, bottom - 1.0F, interior));
+            quads.add(new BalloonQuad(left, bottom - 1.0F, right, bottom, SHADE));
         }
-        // The tail: three stepped rows down to the anchor, opening into the balloon's interior.
-        rect(consumer, matrix, -2, bottom, 2, bottom + 1, interior, alpha);
-        rect(consumer, matrix, -2, bottom + 1, 2, bottom + 2, outline, alpha);
-        rect(consumer, matrix, -1, bottom + 1, 1, bottom + 2, interior, alpha);
-        rect(consumer, matrix, -1, bottom + 2, 1, bottom + 3, outline, alpha);
+        // Bottom border split around the tail opening [-2, 2]
+        if (tailLeft > left - 1.0F) {
+            quads.add(new BalloonQuad(left - 1.0F, bottom, tailLeft, bottom + 1.0F, outline));
+        }
+        if (tailRight > tailLeft) {
+            quads.add(new BalloonQuad(tailLeft, bottom, tailRight, bottom + 1.0F, interior));
+        }
+        if (right + 1.0F > tailRight) {
+            quads.add(new BalloonQuad(tailRight, bottom, right + 1.0F, bottom + 1.0F, outline));
+        }
+        // Stepped tail rows below bottom + 1
+        quads.add(new BalloonQuad(-2.0F, bottom + 1.0F, -1.0F, bottom + 2.0F, outline));
+        quads.add(new BalloonQuad(-1.0F, bottom + 1.0F, 1.0F, bottom + 2.0F, interior));
+        quads.add(new BalloonQuad(1.0F, bottom + 1.0F, 2.0F, bottom + 2.0F, outline));
+        quads.add(new BalloonQuad(-1.0F, bottom + 2.0F, 1.0F, bottom + 3.0F, outline));
+        return quads;
+    }
+
+    /** The balloon behind a spoken line: disjoint outline, interior, lower-edge shade, and tail quads. */
+    private static void balloon(VertexConsumer consumer, Matrix4f matrix, Layout layout, int lineHeight, int alpha,
+                                boolean contrast) {
+        for (BalloonQuad q : balloonQuads(layout.width(), layout.rows().size(), lineHeight, contrast)) {
+            rect(consumer, matrix, q.x0(), q.y0(), q.x1(), q.y1(), q.rgb(), alpha);
+        }
     }
 
     private static void text(Font font, MultiBufferSource buffers, Matrix4f matrix, Layout layout, int alpha,
-                             boolean contrast, long now, float partialTick) {
+                             boolean contrast, long now, float partialTick, MotionMode motion) {
         int baseRgb = contrast ? 0x000000 : INK;
         float textH = layout.rows().size() * font.lineHeight - 1;
         float top = -TAIL - textH - PAD_Y;
-        MotionMode motion = ClientChoiceController.motionMode();
         float lineElapsedSeconds = Math.max(0.0F, (now - layout.line().receivedTick() + partialTick) / 20.0F);
         float timeSeconds = (now + partialTick) / 20.0F;
         List<EmotionLineLayout.Line> eLines = layout.emotionLayout().lines();
@@ -377,10 +481,10 @@ public final class AttentionRenderer {
         int g = rgb >> 8 & 0xFF;
         int b = rgb & 0xFF;
         int light = LightTexture.FULL_BRIGHT;
-        consumer.vertex(matrix, x0, y1, 0.0F).color(r, g, b, alpha).uv2(light).endVertex();
-        consumer.vertex(matrix, x1, y1, 0.0F).color(r, g, b, alpha).uv2(light).endVertex();
-        consumer.vertex(matrix, x1, y0, 0.0F).color(r, g, b, alpha).uv2(light).endVertex();
-        consumer.vertex(matrix, x0, y0, 0.0F).color(r, g, b, alpha).uv2(light).endVertex();
+        consumer.vertex(matrix, x0, y1, 0.0F).color(r, g, b, alpha).uv(0.0F, 1.0F).uv2(light).endVertex();
+        consumer.vertex(matrix, x1, y1, 0.0F).color(r, g, b, alpha).uv(1.0F, 1.0F).uv2(light).endVertex();
+        consumer.vertex(matrix, x1, y0, 0.0F).color(r, g, b, alpha).uv(1.0F, 0.0F).uv2(light).endVertex();
+        consumer.vertex(matrix, x0, y0, 0.0F).color(r, g, b, alpha).uv(0.0F, 0.0F).uv2(light).endVertex();
     }
 
     private static void quad(VertexConsumer consumer, Matrix4f matrix, float x0, float y0, float x1, float y1, int alpha) {
@@ -395,6 +499,126 @@ public final class AttentionRenderer {
     static ResourceLocation icon(String category) {
         String key = AttentionCategory.byId(category).map(AttentionCategory::key).orElse(AttentionCategory.GENERAL.key());
         return ICONS.computeIfAbsent(key, k -> new ResourceLocation(NAMESPACE, "textures/gui/conversation_signals/" + k + ".png"));
+    }
+
+    /**
+     * Normalizes dark-chat component colors for crisp readability on the light parchment bubble
+     * ({@code INTERIOR = 0xF2EFE6}): expands legacy {@code §} formatting into {@link Style}s, clears
+     * dark-chat default {@code WHITE}/{@code GRAY} colors so ink defaults and emotion colors apply,
+     * and adapts any remaining low-contrast custom colors to {@code >= 4.5:1} contrast while keeping
+     * {@link TranslatableContents} keys and siblings intact.
+     */
+    static Component normalizeForLightBubble(Component source) {
+        if (source == null) {
+            return Component.empty();
+        }
+        return normalizeNode(source);
+    }
+
+    private static Component normalizeNode(Component node) {
+        Style origStyle = node.getStyle();
+        Style cleanStyle = normalizeStyle(origStyle);
+
+        if (node.getContents() instanceof LiteralContents lc && lc.text().indexOf('\u00A7') >= 0) {
+            MutableComponent expanded = expandLegacyLiteral(lc.text(), cleanStyle);
+            for (Component sib : node.getSiblings()) {
+                expanded.append(normalizeNode(sib));
+            }
+            return expanded;
+        }
+
+        boolean argsChanged = false;
+        Object[] mappedArgs = null;
+        if (node.getContents() instanceof TranslatableContents tc) {
+            Object[] origArgs = tc.getArgs();
+            for (int i = 0; i < origArgs.length; i++) {
+                if (origArgs[i] instanceof Component argComp) {
+                    Component mapped = normalizeNode(argComp);
+                    if (mapped != argComp) {
+                        if (!argsChanged) {
+                            mappedArgs = origArgs.clone();
+                            argsChanged = true;
+                        }
+                        mappedArgs[i] = mapped;
+                    }
+                }
+            }
+        }
+
+        List<Component> siblings = node.getSiblings();
+        boolean siblingsChanged = false;
+        List<Component> mappedSiblings = siblings.isEmpty() ? List.of() : new ArrayList<>(siblings.size());
+        for (Component child : siblings) {
+            Component mapped = normalizeNode(child);
+            if (mapped != child) {
+                siblingsChanged = true;
+            }
+            mappedSiblings.add(mapped);
+        }
+
+        if (cleanStyle.equals(origStyle) && !argsChanged && !siblingsChanged) {
+            return node;
+        }
+
+        MutableComponent copy;
+        if (argsChanged && node.getContents() instanceof TranslatableContents tc) {
+            copy = tc.getFallback() == null
+                    ? Component.translatable(tc.getKey(), mappedArgs)
+                    : Component.translatableWithFallback(tc.getKey(), tc.getFallback(), mappedArgs);
+            copy.setStyle(cleanStyle);
+        } else {
+            copy = node.plainCopy().setStyle(cleanStyle);
+        }
+        for (Component child : mappedSiblings) {
+            copy.append(child);
+        }
+        return copy;
+    }
+
+    private static MutableComponent expandLegacyLiteral(String text, Style baseStyle) {
+        MutableComponent out = Component.empty();
+        Style current = baseStyle;
+        StringBuilder buf = new StringBuilder();
+        int len = text.length();
+        for (int i = 0; i < len; i++) {
+            char ch = text.charAt(i);
+            if (ch == '\u00A7' && i + 1 < len) {
+                ChatFormatting fmt = ChatFormatting.getByCode(text.charAt(i + 1));
+                if (buf.length() > 0) {
+                    out.append(Component.literal(buf.toString()).setStyle(normalizeStyle(current)));
+                    buf.setLength(0);
+                }
+                if (fmt != null) {
+                    current = current.applyLegacyFormat(fmt);
+                }
+                i++;
+                continue;
+            }
+            buf.append(ch);
+        }
+        if (buf.length() > 0) {
+            out.append(Component.literal(buf.toString()).setStyle(normalizeStyle(current)));
+        }
+        return out;
+    }
+
+    private static Style normalizeStyle(Style style) {
+        if (style == null) {
+            return Style.EMPTY;
+        }
+        TextColor color = style.getColor();
+        if (color == null) {
+            return style;
+        }
+        int rgb = color.getValue() & 0xFFFFFF;
+        if (rgb == 0xFFFFFF || rgb == 0xAAAAAA) {
+            return style.withColor((TextColor) null);
+        }
+        if (EmotionProfile.contrastRatio(rgb, INTERIOR) < 4.5D) {
+            return style.withColor(TextColor.fromRgb(
+                    EmotionProfile.adaptForSurface(rgb, EmotionProfile.SurfaceTone.LIGHT)));
+        }
+        return style;
     }
 
     public static void forget() {

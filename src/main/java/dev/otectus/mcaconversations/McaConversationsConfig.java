@@ -1662,13 +1662,15 @@ public final class McaConversationsConfig {
                     .defineListAllowEmpty(java.util.List.of("mutedCategories"), java.util.List::of,
                             value -> value instanceof String text && text.matches("[a-z_]{1,32}"));
             spokenLineBubbles = b.comment(
-                    "Also show a villager's chat line, briefly, in their bubble: up to three short lines of what",
-                    "they just said to you or within your hearing, in place of their attention icon, which comes",
-                    "back afterwards. Off by default. Only typed-chat lines (replies, greetings, farewells,",
-                    "public replies you overheard) that already reached your chat, which keeps the full line;",
-                    "never options, heart changes or anyone's private line that was not sent to you.")
-                    .define("spokenLineBubbles", false);
-            spokenLineTicks = b.comment("How long a spoken-line bubble stays, in client ticks (20 = one second).")
+                    "When true (default), show ALL MCA villager messages (MCA: Conversations, MCA Reborn,",
+                    "Townstead, and other MCA add-ons) as overhead speech bubbles and keep them out of",
+                    "the chat log. Interactive Chat Mode options, player chat, and system notices remain",
+                    "in chat; dialogue GUI lines stay on screen without duplicating to chat. Set false to",
+                    "restore traditional chat messages.")
+                    .define("spokenLineBubbles", true);
+            spokenLineTicks = b.comment(
+                    "Base duration a spoken-line bubble stays, in client ticks (20 = one second).",
+                    "Longer messages automatically extend slightly for readability.")
                     .defineInRange("spokenLineTicks", 120, 40, 400);
             b.pop();
 
@@ -1889,9 +1891,14 @@ public final class McaConversationsConfig {
         return java.util.Set.copyOf(raw);
     }
 
-    /** {@code [signals] spokenLineBubbles}: off whenever unreadable, like the default. */
+    /** {@code [signals] spokenLineBubbles}: on whenever unreadable, like the default. */
     public static boolean spokenLineBubbles() {
-        return read(CLIENT.spokenLineBubbles::get, false);
+        return read(CLIENT.spokenLineBubbles::get, true);
+    }
+
+    /** {@code [chat] chatModeMessageFormat} as configured; {@code "%1$s: %2$s"} when unreadable. */
+    public static String chatModeMessageFormat() {
+        return read(COMMON.chatModeMessageFormat::get, "%1$s: %2$s");
     }
 
     public static int spokenLineTicks() {

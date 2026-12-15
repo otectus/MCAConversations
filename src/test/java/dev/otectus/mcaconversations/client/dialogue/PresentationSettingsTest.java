@@ -25,7 +25,7 @@ class PresentationSettingsTest {
         boolean townstead;
         McaConversationsConfig.VillagerGestures gestures = McaConversationsConfig.VillagerGestures.FOLLOW_MOTION;
         boolean signals = true;
-        boolean spoken;
+        boolean spoken = true;
         int saves;
 
         @Override public McaConversationsConfig.VillagerGestures gestures() { return gestures; }
@@ -134,18 +134,23 @@ class PresentationSettingsTest {
     }
 
     @Test
-    void spokenLineBubblesAreAnOffByDefaultRowThatTogglesAndSaves() {
+    void spokenLineBubblesAreAnOnByDefaultRowThatTogglesSavesAndResets() {
         FakeStore store = new FakeStore();
         PresentationSettings settings = new PresentationSettings(store);
         int row = rowIndex(settings, "spoken_lines");
         assertEquals("gui.mcaconversations.settings.spoken_lines", key(settings.rows().get(row).label()));
-        assertEquals("gui.mcaconversations.settings.off", key(settings.rows().get(row).value()));
-        assertTrue(settings.cycle(row, 1));
-        assertTrue(store.spoken);
-        assertEquals(1, store.saves);
         assertEquals("gui.mcaconversations.settings.on", key(settings.rows().get(row).value()));
-        assertTrue(new PresentationSettings(store).recommendedChanges().isEmpty(),
-                "a cosmetic opt-in is not something 'reset to recommended' undoes");
+        assertTrue(settings.cycle(row, 1));
+        assertFalse(store.spoken);
+        assertEquals(1, store.saves);
+        assertEquals("gui.mcaconversations.settings.off", key(settings.rows().get(row).value()));
+
+        PresentationSettings afterToggle = new PresentationSettings(store);
+        assertEquals(1, afterToggle.recommendedChanges().size(),
+                "disabling default-on spoken line bubbles belongs in recommended reset");
+        assertTrue(afterToggle.applyRecommended());
+        assertTrue(store.spoken);
+        assertTrue(new PresentationSettings(store).recommendedChanges().isEmpty());
     }
 
     private static int rowIndex(PresentationSettings settings, String id) {

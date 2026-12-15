@@ -117,6 +117,26 @@ public final class ConversationsQuestsCompat implements QuestsBridge.QuestQuerie
     }
 
     @Override
+    public int completedCountForQuest(ServerPlayer player, Entity villager, String questId, boolean thisVillagerOnly) {
+        try {
+            ResourceLocation id = ResourceLocation.tryParse(questId);
+            if (id == null) {
+                return 0;
+            }
+            Optional<PlayerQuestData> data = QuestCapabilities.get(player);
+            if (data.isEmpty()) {
+                return 0;
+            }
+            return thisVillagerOnly
+                    ? data.get().history().completionCountByGiver(id, villager.getUUID())
+                    : data.get().history().completionCount(id);
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("Quests completedCountForQuest({}) failed; defaulting 0", questId, t);
+            return 0;
+        }
+    }
+
+    @Override
     public void openMenu(ServerPlayer player, Entity villager) {
         try {
             QuestManager.open(player, villager);
