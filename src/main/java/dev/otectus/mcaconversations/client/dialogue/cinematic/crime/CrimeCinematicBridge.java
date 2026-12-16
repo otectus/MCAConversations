@@ -1,6 +1,7 @@
 package dev.otectus.mcaconversations.client.dialogue.cinematic.crime;
 
 import dev.otectus.mcaconversations.McaConversations;
+import dev.otectus.mcaconversations.client.dialogue.ClientChoiceMessages;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -244,6 +245,7 @@ public final class CrimeCinematicBridge {
             rows.sort(Comparator.comparing((Row r) -> !r.enabled()).thenComparingInt(Row::sortOrder));
 
             event.setCanceled(true);
+            ClientChoiceMessages.unregisterChildScreen(candidate);
             PENDING.remove(targetId);
             if (request.discarded() || event.getCurrentScreen() != request.hostScreen()) {
                 captured = null;
@@ -386,6 +388,7 @@ public final class CrimeCinematicBridge {
             captured = null;
             PENDING.remove(targetId);
             publish(null, State.IDLE, List.of());
+            ClientChoiceMessages.registerChildScreen(focused, targetId);
             Minecraft.getInstance().setScreen(focused);
         } catch (Throwable t) {
             McaConversations.LOGGER.warn("Could not open focused MCA: Crime screen for {}", actionId, t);

@@ -129,8 +129,10 @@ class MixinTargetProbeTest {
         // Components and the JSON re-parse bug it worked around no longer exists (PORT_STATUS.md,
         // Deviation 2). The speech association repair hooks the client handler instead (Deviation 25).
         INJECTION_POINTS.put("VillagerMessageSpeechMixin", List.of("handleVillagerMessage"));
+        INJECTION_POINTS.put("DialogueLineFallbackMixin", List.of("handleDialogueQuestionResponse"));
         INJECTION_POINTS.put("InteractScreenChoiceMixin", List.of("<init>", "render", "keyPressed",
-                "mouseClicked", "mouseScrolled", "onClose", "tick", "setLastPhrase", "setSpouse"));
+                "mouseClicked", "mouseScrolled", "onClose", "tick", "setLastPhrase", "setSpouse",
+                "buttonPressed"));
     }
 
     @Test

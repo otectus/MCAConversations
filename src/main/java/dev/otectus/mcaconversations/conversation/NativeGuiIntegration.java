@@ -34,8 +34,17 @@ public final class NativeGuiIntegration {
     private static final Set<String> SCREEN_EXITING_COMMANDS = Set.of(
             "trade",
             "inventory",
-            "pick_up"
+            "pick_up",
+            "mcamobcompat_other"
     );
+
+    /**
+     * Commands whose whole point is that the villager walks away. While MCA counts the player as
+     * interacting, its {@code InteractTask} holds the villager in place and drops the walk target the
+     * command just set, so keeping the window open would turn the order into a spoken promise and
+     * nothing else. MCA ends the interaction itself for these, and this mod lets it.
+     */
+    private static final Set<String> DEPARTING_COMMANDS = Set.of("gohome");
 
     private static final ThreadLocal<GuiStayScope> CURRENT_SCOPE = new ThreadLocal<>();
     private static final ThreadLocal<Integer> SIDE_REPLY_DEPTH = ThreadLocal.withInitial(() -> 0);
@@ -111,7 +120,13 @@ public final class NativeGuiIntegration {
      */
     public static boolean shouldStayOpenForCommand(String rawCommand) {
         String normalized = normalizeCommand(rawCommand);
-        return !normalized.isEmpty() && !SCREEN_EXITING_COMMANDS.contains(normalized);
+        return !normalized.isEmpty() && !SCREEN_EXITING_COMMANDS.contains(normalized)
+                && !isDepartingCommand(normalized);
+    }
+
+    /** Whether this command sends the villager away, and so has to end the conversation to work. */
+    public static boolean isDepartingCommand(String rawCommand) {
+        return DEPARTING_COMMANDS.contains(normalizeCommand(rawCommand));
     }
 
     /** Opens a stay-in-GUI scope if the integration feature is enabled and both UUIDs are present. */
@@ -247,11 +262,18 @@ public final class NativeGuiIntegration {
     /**
      * Handles MCA's {@code InteractionVillagerMessage} for in-GUI actions/chores without closing
      * the interaction container, while letting screen-switching commands ({@code trade},
-     * {@code inventory}, {@code pick_up}) execute natively.
+     * {@code inventory}, {@code pick_up}) execute natively. A departing command ({@code gohome}) also
+     * runs natively, but only after this player's own discussion has been ended, so that nothing is
+     * left holding the villager and the spoken reply goes to chat instead of a closing window.
      */
     public static boolean tryHandleVillagerCommand(ServerPlayer player, UUID villagerId, String command) {
-        if (!McaConversationsConfig.keepDialogueGuiOpen() || !McaHandles.supportsVillagerCommand()
-                || !shouldStayOpenForCommand(command) || player == null || villagerId == null) {
+        if (player == null || villagerId == null) {
+            return false;
+        }
+        // Our own hold on the villager is there whether or not the window is kept open.
+        boolean departing = isDepartingCommand(command);
+        if (!departing && (!McaConversationsConfig.keepDialogueGuiOpen()
+                || !McaHandles.supportsVillagerCommand() || !shouldStayOpenForCommand(command))) {
             return false;
         }
         if (player.hasDisconnected() || !player.isAlive() || player.isSpectator()) {
@@ -264,6 +286,12 @@ public final class NativeGuiIntegration {
             return false;
         }
         if (McaCompat.isMcaVillager(villager) && !TownsteadStoryPolicy.genericAllowed(villager, player)) {
+            return false;
+        }
+        if (departing) {
+            ConversationPresence.ofPlayer(player.getUUID())
+                    .filter(handle -> villagerId.equals(handle.villagerId()))
+                    .ifPresent(handle -> ConversationLifecycle.terminate(handle, CloseReason.COMPLETED));
             return false;
         }
         try (GuiStayScope stay = openStayScope(player, villagerId, false)) {

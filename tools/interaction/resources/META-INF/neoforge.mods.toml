@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0-only"
+[[mods]]
+modId="mca_interaction_checks"
+version="1"
+displayName="MCA interaction screen checks"
+[[dependencies.mca_interaction_checks]]
+modId="mca"
+type="required"
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"

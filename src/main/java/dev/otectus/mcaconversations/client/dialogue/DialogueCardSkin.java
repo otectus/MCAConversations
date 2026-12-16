@@ -1,6 +1,7 @@
 package dev.otectus.mcaconversations.client.dialogue;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicNineSlice;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
@@ -72,16 +73,8 @@ public final class DialogueCardSkin implements DialogueSkin {
                              DialogueChoiceLayout.Rect listBody, float alpha) {
         boolean customTex = hasCustomPanelTexture();
         if (customTex) {
-            RenderSystem.enableBlend();
-            RenderSystem.defaultBlendFunc();
-            try {
-                graphics.setColor(1.0F, 1.0F, 1.0F, Math.max(0.0F, Math.min(1.0F, alpha)));
-                graphics.blit(STONEBORN_PANEL_TEXTURE, panel.x(), panel.y(), 0, 0,
-                        panel.width(), panel.height(), 64, 64);
-            } finally {
-                graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
-                RenderSystem.disableBlend();
-            }
+            CinematicNineSlice.blitNineSlice(graphics, STONEBORN_PANEL_TEXTURE, 64, 64, 8,
+                    panel.x(), panel.y(), panel.width(), panel.height(), alpha);
         } else {
             fill(graphics, panel, ConversationPalette.withAlpha(ConversationPalette.PANEL_BACKING, alpha));
         }

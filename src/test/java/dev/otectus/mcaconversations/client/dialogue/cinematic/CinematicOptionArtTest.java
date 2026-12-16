@@ -26,6 +26,25 @@ class CinematicOptionArtTest {
     }
 
     @Test
+    void everyStatIconHasUniqueValidCoordinatesWithin128x16Sheet() {
+        Set<String> coords = new HashSet<>();
+        for (CinematicTextures.StatIcon icon : CinematicTextures.StatIcon.values()) {
+            assertTrue(icon.u() >= 0 && icon.u() + CinematicTextures.STAT_ICON_CELL <= CinematicTextures.STAT_ICON_ATLAS_W,
+                    icon + " u out of bounds: " + icon.u());
+            assertTrue(icon.v() >= 0 && icon.v() + CinematicTextures.STAT_ICON_CELL <= CinematicTextures.STAT_ICON_ATLAS_H,
+                    icon + " v out of bounds: " + icon.v());
+            assertTrue(icon.tightU() >= icon.u()
+                            && icon.tightU() + CinematicTextures.STAT_ICON_DRAW_SIZE <= icon.u() + CinematicTextures.STAT_ICON_CELL,
+                    icon + " tightU out of bounds: " + icon.tightU());
+            assertTrue(icon.tightV() >= icon.v()
+                            && icon.tightV() + CinematicTextures.STAT_ICON_DRAW_SIZE <= icon.v() + CinematicTextures.STAT_ICON_CELL,
+                    icon + " tightV out of bounds: " + icon.tightV());
+            String coord = icon.u() + "," + icon.v();
+            assertTrue(coords.add(coord), "duplicate stat icon slot " + coord + " on " + icon);
+        }
+    }
+
+    @Test
     void mcaNativeMainOptionsHaveDistinctIcons() {
         assertAllUnique(CinematicMenuModel.CAT_CONVERSATIONS, "main", List.of(
                 "rock_paper_scissor", "hire", "stay", "apologize", "rumors", "chat", "joke", "story",

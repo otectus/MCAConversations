@@ -67,6 +67,7 @@ public abstract class InteractScreenChoiceMixin {
     @Unique private UtteranceTag.Id mcaconversations$questionUtterance;
     @Unique private boolean mcaconversations$silentQuestion;
     @Unique private boolean mcaconversations$suppressed;
+    @Unique private int mcaconversations$refreshIn;
 
     @Inject(method = "<init>", at = @At("RETURN"), require = 0, remap = false)
     private void mcaconversations$captureVillager(@Coerce Object villager, CallbackInfo ci) {
@@ -98,6 +99,13 @@ public abstract class InteractScreenChoiceMixin {
     private void mcaconversations$captureSilentQuestion(Component phrase, boolean silent,
                                                         CallbackInfo ci) {
         mcaconversations$silentQuestion = silent;
+        // MCA's popup draws the question and then walks the answers, and only its dialogue response
+        // ever sets those. A villager line shown before the first question (the reply to a chore or a
+        // home order, which the server sends here to keep this window open) would leave them null,
+        // and the next frame would end the game.
+        if (dialogAnswers == null) {
+            dialogAnswers = List.of();
+        }
         dev.otectus.mcaconversations.client.speech.VillagerChatInterceptor.enterDialogueGuiPhrase();
     }
 
@@ -166,6 +174,10 @@ public abstract class InteractScreenChoiceMixin {
         mcaconversations$renderer.tick();
         mcaconversations$cinematic.tick();
         mcaconversations$nativeOverlay.tick(mcaconversations$active(), dialogQuestionText != null);
+        if (mcaconversations$refreshIn > 0 && --mcaconversations$refreshIn == 0
+                && !((Screen) (Object) this).children().isEmpty()) {
+            McaClientScreenBridge.requestInteractDataRefresh((Screen) (Object) this, mcaconversations$speaker);
+        }
     }
 
     @Inject(method = "render", at = @At("HEAD"),
@@ -288,6 +300,21 @@ public abstract class InteractScreenChoiceMixin {
                 }
             }
         }
+    }
+
+    /**
+     * Re-reads the villager's state after one of MCA's own buttons has changed it.
+     *
+     * <p>MCA builds its buttons from constraints it asks for once, when the window opens, because its
+     * own commands always close the window. Kept open, the window would go on offering "Follow" to a
+     * villager who is already following. The menus are rebuilt only while they are on display: the
+     * delayed check is what keeps a question the player has since opened from being covered by them.
+     * The cinematic presentation schedules its own refresh.
+     */
+    @Inject(method = "buttonPressed", at = @At("TAIL"), require = 0, remap = false)
+    private void mcaconversations$refreshAfterCommand(@Coerce Object button, CallbackInfo ci) {
+        mcaconversations$refreshIn = McaClientScreenBridge.notifiesServer(button)
+                && !ClientChoiceController.cinematicDialogueEnabled() ? 3 : 0;
     }
 
     /**

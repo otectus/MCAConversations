@@ -116,7 +116,7 @@ class CinematicMenuModelTest {
                 branchOffer,
                 null,
                 Set.of(),
-                "fishing",
+                "fish",
                 "",
                 mainBtns,
                 List.of(),
@@ -365,6 +365,30 @@ class CinematicMenuModelTest {
         assertEquals("gui.professions.archer", actions.get(2).mcaButtonId());
     }
 
+    @Test
+    void customSubLayoutIncludesBackButtonAndSubLayoutOptions() {
+        UUID villagerId = UUID.randomUUID();
+        AtomicBoolean backCalled = new AtomicBoolean(false);
+        List<McaClientScreenBridge.McaButtonSpec> subBtns = List.of(
+                new McaClientScreenBridge.McaButtonSpec(new Object(), "gui.button.backarrow", true, false, true),
+                new McaClientScreenBridge.McaButtonSpec(new Object(), "townstead.dialogue.persona", true, false, true),
+                new McaClientScreenBridge.McaButtonSpec(new Object(), "townstead.dialogue.shift", true, false, true));
+
+        CinematicMenuModel.Snapshot snap = CinematicMenuModel.build(new CinematicMenuModel.Input(
+                villagerId, Component.literal("Kael"), "townstead_more", "", List.of(), null, null, Set.of(),
+                "", "", List.of(), List.of(), List.of(), List.of(), List.of(), subBtns, () -> backCalled.set(true),
+                null, null, null, false, false, null, false, false, null, false, null));
+
+        List<CinematicMenuModel.OptionEntry> actions = snap.optionsFor(CinematicMenuModel.CAT_ACTIONS);
+        assertEquals(3, actions.size());
+        assertEquals("townstead_more:back", actions.get(0).id());
+        assertEquals(CinematicMenuModel.ActionKind.CUSTOM_CALLBACK, actions.get(0).actionKind());
+        actions.get(0).customAction().run();
+        assertTrue(backCalled.get());
+        assertEquals("townstead.dialogue.persona", actions.get(1).mcaButtonId());
+        assertEquals("townstead.dialogue.shift", actions.get(2).mcaButtonId());
+    }
+
     @SuppressWarnings("unchecked")
     private static EcosystemWidgetHarvester harvesterWith(Map<String, EcosystemWidgetHarvester.HarvestedWidget> entries)
             throws Exception {
@@ -375,5 +399,23 @@ class CinematicMenuModelTest {
                 (Map<String, EcosystemWidgetHarvester.HarvestedWidget>) f.get(harvester);
         map.putAll(entries);
         return harvester;
+    }
+
+    /** MCA's chore names are stems; its buttons are gerunds. Every one of them has to line up. */
+    @Test
+    void everyChoreMarksItsOwnButtonAndNoOther() {
+        java.util.Map<String, String> buttonByChore = java.util.Map.of(
+                "harvest", "gui.button.harvesting",
+                "chop", "gui.button.chopping",
+                "hunt", "gui.button.hunting",
+                "fish", "gui.button.fishing",
+                "prospect", "gui.button.prospecting");
+        buttonByChore.forEach((chore, own) -> buttonByChore.values().forEach(button ->
+                assertEquals(own.equals(button), CinematicMenuModel.isChoreButtonFor(button, chore),
+                        chore + " against " + button)));
+        assertFalse(CinematicMenuModel.isChoreButtonFor("gui.button.stopworking", "none"));
+        assertFalse(CinematicMenuModel.isChoreButtonFor("gui.button.harvesting", "none"));
+        assertFalse(CinematicMenuModel.isChoreButtonFor("gui.button.harvesting", ""));
+        assertFalse(CinematicMenuModel.isChoreButtonFor(null, "harvest"));
     }
 }

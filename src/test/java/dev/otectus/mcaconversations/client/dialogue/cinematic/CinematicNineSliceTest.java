@@ -43,6 +43,36 @@ class CinematicNineSliceTest {
         assertTrue(CinematicNineSlice.computePatches(0, 0, 48, 48, 12, 0, 0, 20, -4).isEmpty());
     }
 
+    @Test
+    void horizontalThreeSliceCoversNormalNarrowExactAndZeroWidthsWithoutOverlaps() {
+        List<CinematicNineSlice.Patch> normal = CinematicNineSlice.computeHorizontalThreeSlice(
+                0, 18, 24, 6, 3, 10, 20, 80);
+        assertEquals(3, normal.size());
+        assertExactCoverage(normal, 10, 20, 80, 6);
+        assertAllPositiveSourceSizes(normal);
+
+        List<CinematicNineSlice.Patch> exactCaps = CinematicNineSlice.computeHorizontalThreeSlice(
+                0, 18, 24, 6, 3, 5, 7, 6);
+        assertEquals(2, exactCaps.size());
+        assertExactCoverage(exactCaps, 5, 7, 6, 6);
+        assertAllPositiveSourceSizes(exactCaps);
+
+        List<CinematicNineSlice.Patch> narrow = CinematicNineSlice.computeHorizontalThreeSlice(
+                28, 18, 24, 4, 2, 12, 14, 4);
+        assertEquals(2, narrow.size());
+        assertExactCoverage(narrow, 12, 14, 4, 4);
+        assertAllPositiveSourceSizes(narrow);
+
+        assertTrue(CinematicNineSlice.computeHorizontalThreeSlice(
+                0, 18, 24, 6, 3, 0, 0, 0).isEmpty());
+    }
+
+    private static void assertAllPositiveSourceSizes(List<CinematicNineSlice.Patch> patches) {
+        for (CinematicNineSlice.Patch p : patches) {
+            assertTrue(p.uWidth() > 0 && p.vHeight() > 0, "source rect must be positive: " + p);
+        }
+    }
+
     private static void assertExactCoverage(
             List<CinematicNineSlice.Patch> patches, int x, int y, int width, int height) {
         int areaSum = 0;

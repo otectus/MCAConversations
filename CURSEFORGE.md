@@ -13,6 +13,12 @@ what you've talked about before.
 
 ---
 
+## New in 2.0.2
+
+- **Cinematic Feature Parity & Crisp Sprites:** Adds an **Ambient Needs Strip** and a 3-tab scrollable **Villager Info Drawer** (`Overview`, `Genes`, `Needs & World`) to `CINEMATIC` style showing MCA genetics, traits, family, village, Townstead hunger/thirst/fatigue/temperature, and dynamic `townstead_more` actions, with crisp aspect-preserving icons across all conversation screens.
+- **Default-On Overhead Speech Bubbles & Chat Suppression:** Moves villager chat lines into shader-safe parchment speech bubbles overhead while keeping Chat Mode choices and TTS working cleanly.
+- **Quest Filtering, Activity Gating & Screen Fixes:** Adds optional `"quest"` filtering on `conversations_quest_completed`, defers initiative while villagers participate in `mcaactivities`, fixes chore/location reply crashes in non-Cinematic styles, keeps conversations open across quest/crime child screens, and exits cleanly on **Go Home** and MCA: Mob Compatibility's **Other** button.
+
 ## New in 1.8.7
 
 - **Portuguese (`pt_br` & `pt_pt`) dialogue and Chat Mode fixes.** Fixed native MCA lines falling back to English when playing in **Português (Brasil)** (`pt_br`) by scoping personality-overlay lookup widening strictly to keys covered by MCA: Conversations, added complete **Português (Portugal)** (`pt_pt`) base UI/dialogue translations, added Portuguese Chat Mode recognition across every topic and hub prompt, and cleaned up English/Portuguese wording issues.

@@ -1,0 +1,17 @@
+// Opt-in packaged client fixture (--init-script); never part of the release jar.
+allprojects {
+    afterEvaluate {
+        sourceSets {
+            interactionRuntime {
+                java.srcDir 'tools/interaction/java'
+                compileClasspath = sourceSets.main.compileClasspath
+            }
+        }
+        tasks.register('interactionRuntimeJar', Jar) {
+            dependsOn tasks.named('interactionRuntimeClasses')
+            archiveFileName = 'mca-interaction-checks-1.21.1.jar'
+            from sourceSets.interactionRuntime.output
+            from('tools/interaction/resources')
+        }
+    }
+}

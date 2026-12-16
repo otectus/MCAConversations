@@ -36,7 +36,11 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
     private static Object connection;
     private static Object screen;
     private static UUID screenVillagerId;
+    private static UUID lastVillagerId;
     private static boolean screenShown;
+    private static Object childScreen;
+    private static UUID childVillagerId;
+    private static boolean childShown;
 
     /**
      * How many dismissed discussions to remember. Bounded on purpose: this only has to outlive the
@@ -75,8 +79,10 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
             STATE.clearLocal(ConversationSession.Frontend.GUI);
             ClientUtteranceLedger.get().screenOpened();
         }
+        clearChildScreen();
         screen = owner;
         screenVillagerId = villagerId;
+        lastVillagerId = villagerId;
         screenShown = false;
     }
 
@@ -85,9 +91,39 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
         if (owner != null && screen != owner) {
             return;
         }
+        clearChildScreen();
         screen = null;
         screenVillagerId = null;
         screenShown = false;
+    }
+
+    /**
+     * Parks the active conversation claim beneath a companion child screen (such as a villager's
+     * quest or crime screen) so the presence heartbeat stays alive while the player browses it.
+     */
+    public static void registerChildScreen(Object child, UUID villagerId) {
+        if (child == null || screen == null) {
+            return;
+        }
+        if (villagerId != null && screenVillagerId != null && !villagerId.equals(screenVillagerId)) {
+            return;
+        }
+        childScreen = child;
+        childVillagerId = villagerId != null ? villagerId : screenVillagerId;
+        childShown = false;
+    }
+
+    /** Clears a previously registered companion child screen if it is still the active child. */
+    public static void unregisterChildScreen(Object child) {
+        if (child == null || childScreen == child) {
+            clearChildScreen();
+        }
+    }
+
+    private static void clearChildScreen() {
+        childScreen = null;
+        childVillagerId = null;
+        childShown = false;
     }
 
     /**
@@ -167,13 +203,35 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
         return screenVillagerId;
     }
 
+    static Object claimedChildScreenForTest() {
+        return childScreen;
+    }
+
     static boolean isClaimedOwnerForTest(Object candidateScreen) {
         return candidateScreen != null && screen != null && candidateScreen == screen;
     }
+
+    static boolean isPresenceHeldForTest(Object candidateScreen) {
+        if (candidateScreen == null) {
+            return false;
+        }
+        if (screen != null && (candidateScreen == screen || candidateScreen == childScreen)) {
+            return true;
+        }
+        return candidateScreen instanceof net.minecraft.client.gui.screens.ChatScreen
+                && STATE.activeFor(ConversationSession.Frontend.CHAT);
+    }
+
     /** The villager whose interaction screen is open on this client, or null if none is. */
     public static UUID screenVillagerId() {
         synchronizeScreen();
         return screenVillagerId;
+    }
+
+    /** The villager whose interaction screen was opened last on this connection, open or not. */
+    public static UUID lastVillagerId() {
+        synchronizeConnection();
+        return lastVillagerId;
     }
 
     /** True when {@code candidateScreen} is an active GUI or chat dialogue owned by Conversations. */
@@ -192,7 +250,19 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
 
     /** True when {@code candidateScreen} is a companion child screen parked over an active dialogue screen. */
     public static boolean isChildDialogueScreen(Object candidateScreen) {
-        return false;
+        synchronizeConnection();
+        synchronizeScreen();
+        return candidateScreen != null && childScreen != null && candidateScreen == childScreen;
+    }
+
+    /**
+     * True while {@code candidateScreen} should keep the GUI presence heartbeat alive: either the
+     * owned dialogue host screen itself, or a registered companion child screen parked over it.
+     */
+    public static boolean isPresenceHeldScreen(Object candidateScreen) {
+        synchronizeConnection();
+        synchronizeScreen();
+        return isPresenceHeldForTest(candidateScreen);
     }
 
     /**
@@ -202,18 +272,39 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
      * dialog — never runs its close path, so the claim is also checked against what is actually
      * displayed. The {@code screenShown} latch is what makes that safe during construction: a screen
      * claims before {@code setScreen} installs it, and a claim that has never been displayed is not
-     * yet evidence of anything.
+     * yet evidence of anything. A companion screen registered via {@link #registerChildScreen}
+     * follows the same latch while temporarily parked over the host screen.
      */
     private static void synchronizeScreen() {
         if (screen == null) {
+            clearChildScreen();
             return;
         }
-        Object current = Minecraft.getInstance().screen;
+        reconcileScreen(Minecraft.getInstance().screen);
+    }
+
+    static void reconcileScreen(Object current) {
+        if (screen == null) {
+            clearChildScreen();
+            return;
+        }
         if (current == screen) {
             screenShown = true;
+            if (childShown) {
+                clearChildScreen();
+            }
             return;
         }
-        if (!screenShown) {
+        if (childScreen != null) {
+            if (current == childScreen) {
+                childShown = true;
+                return;
+            }
+            if (!childShown) {
+                return;
+            }
+            clearChildScreen();
+        } else if (!screenShown) {
             return;
         }
         screen = null;
@@ -231,8 +322,10 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
             // path: leaving a world leaves nothing behind in memory to be re-read later.
             ClientDialogueHistory.clear();
             ClientUtteranceLedger.get().clear();
+            clearChildScreen();
             screen = null;
             screenVillagerId = null;
+            lastVillagerId = null;
             screenShown = false;
             handleSessionId = null;
             handleVillagerId = null;
@@ -279,9 +372,15 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
         handleSessionId = null;
         handleVillagerId = null;
         if (villager == null || villager.equals(screenVillagerId())) {
+            clearChildScreen();
             STATE.clearLocal(ConversationSession.Frontend.GUI);
             explain(message.reason());
             closeHostScreen();
+            if (screen != null && Minecraft.getInstance().screen != screen) {
+                screen = null;
+                screenVillagerId = null;
+                screenShown = false;
+            }
         }
         STATE.clearLocal(ConversationSession.Frontend.CHAT);
     }

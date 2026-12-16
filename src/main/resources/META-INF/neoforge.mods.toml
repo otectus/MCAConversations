@@ -119,3 +119,10 @@ description='''${mod_description}'''
     versionRange="[0.7,)"
     ordering="AFTER"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="mcamobcompat"
+    type="optional"
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"

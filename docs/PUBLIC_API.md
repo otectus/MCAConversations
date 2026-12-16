@@ -100,6 +100,10 @@ These contracts power `/conversations social20 integrations` (`CONTRACT_ONLY` un
 | `CraftProvenanceSpi` | `registerCraftProvenanceProvider(...)` | *crafting/lore* | Supplies verified `ItemProvenanceRecord` tags (maker, courier, installer, authenticity) |
 | `SkillVerbSpi` | `registerSkillVerbProvider(...)` | *skills/runic* | Exposes `SkillVerbDiscipline` levels and unlocked conversational verb tags |
 
+### Cinematic UI extension models (`2.0.2+`)
+
+`CinematicHeaderActionSpec` and `CinematicOptionSpec` expose backward-compatible overloads carrying explicit `iconWidth` and `iconHeight` parameters alongside `textureWidth` and `textureHeight` (defaulting to `16x16` when omitted) so companion extensions can supply aspect-exact header and option sprites without distortion.
+
 ---
 
 ## Bounded `SocialEventBus` & `SocialEventPostedEvent`

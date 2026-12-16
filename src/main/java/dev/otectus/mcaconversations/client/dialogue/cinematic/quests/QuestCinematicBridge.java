@@ -1,6 +1,7 @@
 package dev.otectus.mcaconversations.client.dialogue.cinematic.quests;
 
 import dev.otectus.mcaconversations.McaConversations;
+import dev.otectus.mcaconversations.client.dialogue.ClientChoiceMessages;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -236,6 +237,14 @@ public final class QuestCinematicBridge {
         }
     }
 
+    /** Cancels any pending capture/discard guard before an explicit user-triggered Quests menu open. */
+    public static void cancelPendingCapture(@Nullable UUID villagerId) {
+        Pending inFlight = pending;
+        if (inFlight != null && (villagerId == null || villagerId.equals(inFlight.villagerId()))) {
+            pending = null;
+        }
+    }
+
     /**
      * Stops presenting rows for a dialogue. An already-sent reply is still consumed and discarded so
      * it cannot unexpectedly replace the next screen after the conversation closes.
@@ -277,6 +286,7 @@ public final class QuestCinematicBridge {
             // Opening is cancellable on Forge 47. Cancelling consumes the native response without
             // closing or re-initializing the cinematic host; the retained screen can be opened later.
             event.setCanceled(true);
+            ClientChoiceMessages.unregisterChildScreen(newScreen);
             pending = null;
             if (request.discard() || event.getCurrentScreen() != request.hostScreen()) {
                 captured = null;
@@ -408,6 +418,7 @@ public final class QuestCinematicBridge {
         }
         captured = null;
         publish(null, State.IDLE, List.of());
+        ClientChoiceMessages.registerChildScreen(menu.screen(), villagerId);
         Minecraft.getInstance().setScreen(menu.screen());
     }
 

@@ -168,6 +168,10 @@ final class NpcGraphAutonomyAndLanternSuccessionTest {
                 life, player, sponsorWarm, targetSmith.toString(), Optional.of("cinderbank"),
                 "letter_of_craft_vouch", 10L);
         assertTrue(intro1.isPresent());
+        assertFalse(SocialIntroductionService.redeemIntroduction(
+                life, network, relationships, player, targetSmith, "blacksmith", Optional.empty(), 11L).redeemed());
+        assertFalse(SocialIntroductionService.redeemIntroduction(
+                life, network, relationships, player, targetSmith, "blacksmith", Optional.of("elsewhere"), 11L).redeemed());
 
         var res1 = SocialIntroductionService.redeemIntroduction(
                 life, network, relationships, player, targetSmith, "blacksmith", Optional.of("cinderbank"), 11L);

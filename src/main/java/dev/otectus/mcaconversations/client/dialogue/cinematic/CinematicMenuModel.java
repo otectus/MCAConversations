@@ -105,6 +105,8 @@ public final class CinematicMenuModel {
             ResourceLocation customIconTexture,
             int customU,
             int customV,
+            int customW,
+            int customH,
             int texW,
             int texH,
             OptionState state,
@@ -127,9 +129,28 @@ public final class CinematicMenuModel {
 
         public OptionEntry {
             iconStack = iconStack == null ? Optional.empty() : iconStack;
+            customW = customW <= 0 ? 16 : customW;
+            customH = customH <= 0 ? 16 : customH;
             badgeText = badgeText == null ? "" : badgeText;
             badgeKind = badgeKind == null ? BadgeKind.NONE : badgeKind;
-            tooltipLines = tooltipLines == null ? List.of() : List.copyOf(tooltipLines);
+            tooltipLines = tooltipLines == null ? List.of() : List.of(tooltipLines.toArray(Component[]::new));
+        }
+
+        public OptionEntry(
+                String id, String categoryId, Component label, Component disabledReason,
+                CinematicTextures.Icon fallbackIcon, Optional<ItemStack> iconStack,
+                ResourceLocation customIconTexture, int customU, int customV, int texW, int texH,
+                OptionState state, boolean informational, String badgeText, BadgeKind badgeKind,
+                List<Component> tooltipLines, ActionKind actionKind, int dialogueIndex, int shortcutNumber,
+                String mcaLayout, String mcaButtonId, Object rawMcaButton,
+                EcosystemWidgetHarvester.HarvestedWidget harvestedWidget, Runnable customAction,
+                UUID invitationId, ResourceLocation spiExtensionId, ResourceLocation spiOptionId,
+                int sortOrder) {
+            this(id, categoryId, label, disabledReason, fallbackIcon, iconStack,
+                    customIconTexture, customU, customV, 16, 16, texW, texH,
+                    state, informational, badgeText, badgeKind, tooltipLines,
+                    actionKind, dialogueIndex, shortcutNumber, mcaLayout, mcaButtonId, rawMcaButton,
+                    harvestedWidget, customAction, invitationId, spiExtensionId, spiOptionId, sortOrder);
         }
 
         public boolean enabled() {
@@ -173,6 +194,7 @@ public final class CinematicMenuModel {
             List<McaClientScreenBridge.McaButtonSpec> workButtons,
             List<McaClientScreenBridge.McaButtonSpec> locationButtons,
             List<McaClientScreenBridge.McaButtonSpec> professionButtons,
+            List<McaClientScreenBridge.McaButtonSpec> activeLayoutButtons,
             Runnable returnToMainLayout,
             EcosystemWidgetHarvester harvester,
             SocialJournalSyncS2CPacket socialSync,
@@ -185,6 +207,44 @@ public final class CinematicMenuModel {
             CrimeCinematicBridge.Snapshot crimeSnapshot,
             boolean crimeModLoaded,
             java.util.function.Function<String, Component> previewAnswerResolver) {
+
+        /** Backward-compatible 27-arg constructor preserved for callers and tests without activeLayoutButtons. */
+        public Input(
+                UUID villagerId,
+                Component villagerName,
+                String activeLayout,
+                String activeQuestionId,
+                List<String> mcaDialogAnswers,
+                ClientChoiceState.ClientChoiceOffer offer,
+                ClientChoiceState.Lapse lapse,
+                Set<String> constraints,
+                String currentJob,
+                String moveState,
+                List<McaClientScreenBridge.McaButtonSpec> mainButtons,
+                List<McaClientScreenBridge.McaButtonSpec> interactButtons,
+                List<McaClientScreenBridge.McaButtonSpec> workButtons,
+                List<McaClientScreenBridge.McaButtonSpec> locationButtons,
+                List<McaClientScreenBridge.McaButtonSpec> professionButtons,
+                Runnable returnToMainLayout,
+                EcosystemWidgetHarvester harvester,
+                SocialJournalSyncS2CPacket socialSync,
+                SocialActivityHudS2CPacket activeActivity,
+                boolean groupActive,
+                boolean socialJournalEnabled,
+                QuestCinematicBridge.Snapshot questSnapshot,
+                boolean questsModLoaded,
+                boolean hasReadyQuestBadge,
+                CrimeCinematicBridge.Snapshot crimeSnapshot,
+                boolean crimeModLoaded,
+                java.util.function.Function<String, Component> previewAnswerResolver) {
+            this(villagerId, villagerName, activeLayout, activeQuestionId, mcaDialogAnswers,
+                    offer, lapse, constraints, currentJob, moveState,
+                    mainButtons, interactButtons, workButtons, locationButtons, professionButtons,
+                    List.of(), returnToMainLayout,
+                    harvester, socialSync, activeActivity, groupActive, socialJournalEnabled,
+                    questSnapshot, questsModLoaded, hasReadyQuestBadge, crimeSnapshot, crimeModLoaded,
+                    previewAnswerResolver);
+        }
 
         /** Backward-compatible 20-arg constructor preserved for existing callers and tests. */
         public Input(
@@ -211,7 +271,7 @@ public final class CinematicMenuModel {
             this(villagerId, villagerName, activeLayout, activeQuestionId, mcaDialogAnswers,
                     offer, lapse, constraints, currentJob, moveState,
                     mainButtons, interactButtons, workButtons, locationButtons,
-                    List.of(), null,
+                    List.of(), List.of(), null,
                     harvester, socialSync, activeActivity, groupActive, socialJournalEnabled,
                     null, false, false, null, false, previewAnswerResolver);
         }
@@ -334,13 +394,23 @@ public final class CinematicMenuModel {
                     -1, null, 1));
         }
 
-        // 2. Actions category (Professions sub-layout OR deduplicated MCA main + interact + locations)
+        // 2. Actions category (Sub-layouts like Professions/Townstead More OR deduplicated MCA main + interact + locations)
         List<OptionEntry> actionOptions = byCategory.get(CAT_ACTIONS);
         int actionOrder = 0;
-        if ("professions".equals(in.activeLayout())
-                && in.professionButtons() != null && !in.professionButtons().isEmpty()) {
+        String activeLayout = in.activeLayout() == null ? "main" : in.activeLayout();
+        boolean isCoreLayout = activeLayout.isBlank()
+                || "main".equals(activeLayout)
+                || "interact".equals(activeLayout)
+                || "locations".equals(activeLayout)
+                || "work".equals(activeLayout)
+                || "dialogue".equals(activeLayout)
+                || "dialogue_tree".equals(activeLayout);
+        List<McaClientScreenBridge.McaButtonSpec> subLayoutButtons = "professions".equals(activeLayout)
+                ? in.professionButtons()
+                : (!isCoreLayout ? in.activeLayoutButtons() : List.of());
+        if (!isCoreLayout && subLayoutButtons != null && !subLayoutButtons.isEmpty()) {
             actionOptions.add(simpleAction(
-                    "professions:back",
+                    activeLayout + ":back",
                     CAT_ACTIONS,
                     Component.translatable("gui.mcaconversations.utility.back"),
                     CinematicTextures.Icon.BACK,
@@ -351,11 +421,11 @@ public final class CinematicMenuModel {
                     -1,
                     in.returnToMainLayout(),
                     actionOrder++));
-            for (McaClientScreenBridge.McaButtonSpec btn : deduplicateButtons(in.professionButtons())) {
+            for (McaClientScreenBridge.McaButtonSpec btn : deduplicateButtons(subLayoutButtons)) {
                 if ("gui.button.backarrow".equals(btn.identifier())) {
                     continue;
                 }
-                actionOptions.add(fromMcaButton("professions", btn, CAT_ACTIONS, OptionState.AVAILABLE, "", actionOrder++));
+                actionOptions.add(fromMcaButton(activeLayout, btn, CAT_ACTIONS, OptionState.AVAILABLE, "", actionOrder++));
             }
         } else {
             if (in.mainButtons() != null) {
@@ -423,7 +493,7 @@ public final class CinematicMenuModel {
                 if ("gui.button.backarrow".equals(btn.identifier())) {
                     continue;
                 }
-                boolean isActiveChore = !job.isEmpty() && btn.identifier().toLowerCase(Locale.ROOT).endsWith("." + job);
+                boolean isActiveChore = isChoreButtonFor(btn.identifier(), job);
                 OptionState state = isActiveChore ? OptionState.ACTIVE
                         : (btn.validForConstraints() ? OptionState.AVAILABLE : OptionState.DISABLED);
                 String badge = isActiveChore
@@ -612,6 +682,7 @@ public final class CinematicMenuModel {
                                 CinematicTextures.Icon.ACTIVITIES, Optional.empty(),
                                 spec.iconTexture(),
                                 spec.iconU(), spec.iconV(),
+                                spec.iconWidth(), spec.iconHeight(),
                                 spec.textureWidth(), spec.textureHeight(),
                                 st, false,
                                 spec.badgeText(), bk, List.of(),
@@ -866,7 +937,7 @@ public final class CinematicMenuModel {
                 out.add(new OptionEntry(
                         o.id(), o.categoryId(), o.label(), o.disabledReason(),
                         o.fallbackIcon(), o.iconStack(),
-                        o.customIconTexture(), o.customU(), o.customV(), o.texW(), o.texH(),
+                        o.customIconTexture(), o.customU(), o.customV(), o.customW(), o.customH(), o.texW(), o.texH(),
                         o.state(), o.informational(), o.badgeText(), o.badgeKind(), o.tooltipLines(),
                         o.actionKind(), o.dialogueIndex(), nextNum++,
                         o.mcaLayout(), o.mcaButtonId(), o.rawMcaButton(), o.harvestedWidget(),
@@ -1006,7 +1077,7 @@ public final class CinematicMenuModel {
         }
         return Component.translatable("gui.mcaconversations.cinematic.cat.conversations")
                 .append(" \u203A ")
-                .append(Component.literal(questionId));
+                .append(CinematicLabelResolver.resolveBreadcrumbTopic(questionId));
     }
 
     private static CinematicTextures.Icon iconForSignalCategory(String category) {
@@ -1047,5 +1118,20 @@ public final class CinematicMenuModel {
         return EmotionMarkupParser.containsPotentialMarkup(raw.getString())
                 ? EmotionMarkupParser.stripToPlainComponent(raw)
                 : raw;
+    }
+
+    /**
+     * Whether a work-menu button assigns the chore the villager is doing. MCA names the chore with a
+     * stem ({@code HARVEST}, {@code CHOP}, {@code HUNT}, {@code FISH}) and the button with its
+     * gerund ({@code gui.button.harvesting}, {@code gui.button.chopping}), so the two never match
+     * outright. {@code NONE} is not a chore.
+     */
+    static boolean isChoreButtonFor(String buttonId, String job) {
+        if (buttonId == null || job == null || job.isBlank() || "none".equalsIgnoreCase(job)) {
+            return false;
+        }
+        String command = buttonId.toLowerCase(Locale.ROOT);
+        command = command.substring(command.lastIndexOf('.') + 1);
+        return command.startsWith(job.toLowerCase(Locale.ROOT));
     }
 }

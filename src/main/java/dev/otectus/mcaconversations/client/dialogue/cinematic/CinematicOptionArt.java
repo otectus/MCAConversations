@@ -14,20 +14,21 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Resolves unique, cohesive 16x16 RPG pixel-art icons from {@link CinematicTextures#ICONS} (and
+ * Resolves unique, cohesive 32x32 RPG pixel-art icons from {@link CinematicTextures#ICONS} (and
  * optional verified external sprites) so every option across every CINEMATIC menu and drawer is
  * visually distinct without stamped blotches or raw block textures.
  */
 public final class CinematicOptionArt {
 
-    public record Sprite(ResourceLocation texture, int u, int v, int width, int height) {
+    public record Sprite(ResourceLocation texture, int u, int v, int srcW, int srcH, int width, int height) {
         static Sprite icon(Icon icon) {
             return new Sprite(CinematicTextures.ICONS, icon.u(), icon.v(),
+                    CinematicTextures.ICON_SIZE, CinematicTextures.ICON_SIZE,
                     CinematicTextures.ICON_ATLAS_SIZE, CinematicTextures.ICON_ATLAS_SIZE);
         }
 
         void draw(GuiGraphics g, int x, int y, float alpha) {
-            CinematicNineSlice.blitSprite(g, texture, x, y, 16, 16, u, v, 16, 16, width, height, alpha);
+            CinematicNineSlice.blitSprite(g, texture, x, y, 16, 16, u, v, srcW, srcH, width, height, alpha);
         }
     }
 
@@ -160,7 +161,8 @@ public final class CinematicOptionArt {
         put(Icon.DAILY_SUNDIAL, "daily_rhythm");
         put(Icon.MASTERY_HAMMER, "mastery");
         put(Icon.AGE_OAK, "age_and_life");
-        put(Icon.ROOTS_GOLD, "roots");
+        put(Icon.ROOTS_GOLD, "roots", "open_heritage", "heritage");
+        put(Icon.TOWNSTEAD_LANTERN, "townstead", "townstead_more", "pose", "give_hat", "townstead_persona_leave");
         put(Icon.HOME, "home_and_place", "home");
         put(Icon.CAMPFIRE_NIGHT, "community");
         put(Icon.CALENDAR_PAGE, "calendar");
@@ -491,7 +493,7 @@ public final class CinematicOptionArt {
     static Sprite forOption(CinematicMenuModel.OptionEntry option, UniqueResolver resolver) {
         if (option.customIconTexture() != null && isTextureAvailable(option.customIconTexture())) {
             return new Sprite(option.customIconTexture(), option.customU(), option.customV(),
-                    option.texW(), option.texH());
+                    option.customW(), option.customH(), option.texW(), option.texH());
         }
         String key = option.mcaButtonId().isEmpty()
                 ? EcosystemWidgetHarvester.extractKey(option.label())

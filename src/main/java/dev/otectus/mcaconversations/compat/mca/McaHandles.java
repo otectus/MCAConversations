@@ -686,6 +686,10 @@ public final class McaHandles {
         try {
             return (boolean) H_COMMAND_HANDLE.invoke(handler, player, command);
         } catch (Throwable t) {
+            // The caller has taken this command over from MCA, so a failure here is a button that does
+            // nothing. Say so: without this line the player's report has no trace in any log.
+            dev.otectus.mcaconversations.McaConversations.LOGGER.warn(
+                    "MCA's villager command '{}' failed", command, t);
             return false;
         }
     }
