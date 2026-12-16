@@ -36,6 +36,7 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
     private static Object connection;
     private static Object screen;
     private static UUID screenVillagerId;
+    private static UUID lastVillagerId;
     private static boolean screenShown;
     private static Object childScreen;
     private static UUID childVillagerId;
@@ -81,6 +82,7 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
         clearChildScreen();
         screen = owner;
         screenVillagerId = villagerId;
+        lastVillagerId = villagerId;
         screenShown = false;
     }
 
@@ -226,6 +228,12 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
         return screenVillagerId;
     }
 
+    /** The villager whose interaction screen was opened last on this connection, open or not. */
+    public static UUID lastVillagerId() {
+        synchronizeConnection();
+        return lastVillagerId;
+    }
+
     /** True when {@code candidateScreen} is an active GUI or chat dialogue owned by Conversations. */
     public static boolean isOwnedDialogueScreen(Object candidateScreen) {
         synchronizeConnection();
@@ -317,6 +325,7 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
             clearChildScreen();
             screen = null;
             screenVillagerId = null;
+            lastVillagerId = null;
             screenShown = false;
             handleSessionId = null;
             handleVillagerId = null;

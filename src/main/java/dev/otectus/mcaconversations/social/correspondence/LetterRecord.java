@@ -67,7 +67,7 @@ public record LetterRecord(
         }
     }
 
-    /** Backwards-compatible 16-arg constructor for 1.8.x/pre-2.0.4 callers. */
+    /** Backwards-compatible 16-arg constructor for 1.8.x/pre-2.0.2 callers. */
     public LetterRecord(
             UUID letterId,
             UUID senderVillagerId,

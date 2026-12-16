@@ -12,6 +12,21 @@ Deeper, less repetitive villager conversations for **Minecraft Comes Alive: Rebo
 
 Start with the [documentation hub](docs/README.md) or [Getting Started](docs/GETTING_STARTED.md) for player guides, multi-version/loader setup, [commands](docs/COMMANDS.md), [configuration](docs/CONFIGURATION.md), [compatibility](docs/COMPATIBILITY.md), [pack authoring](docs/PACK_AUTHORS.md), and the [FAQ](docs/FAQ.md).
 
+## Features (2.0.2)
+
+- **Cinematic feature parity & crisp sprites.** Adds an **Ambient Needs Strip** and a 3-tab scrollable
+  **Villager Info Drawer** (`Overview`, `Genes`, `Needs & World`) to `CINEMATIC` mode exposing MCA
+  genetics, traits, family, village, Townstead hunger/thirst/fatigue/temperature, and dynamic
+  `townstead_more` actions (`en_us`, `pt_br`, `pt_pt`), alongside undistorted icon/nine-slice sprite
+  rendering across all styles and the Social Journal plus explicit `iconWidth`/`iconHeight` SPI overloads.
+- **Default-on overhead speech bubbles & three-tier chat suppression.** Intercepts MCA, Townstead, and
+  add-on villager lines into shader-safe parchment speech bubbles while keeping Chat Mode choices and TTS
+  intact.
+- **Per-quest filtering, activity gating & screen stability.** Adds optional `"quest"` filtering on
+  `conversations_quest_completed`, defers initiatives while villagers are busy in `mcaactivities`, fixes
+  chore/location reply crashes in non-Cinematic styles, and exits the dialogue GUI cleanly on **Go Home**
+  and **Other** (`mcamobcompat_other`).
+
 ## Features (1.8.7)
 
 - **Portuguese localization & Chat Mode parity (`pt_br` + `pt_pt`).** Scoped personality-overlay

@@ -4,6 +4,7 @@ import dev.otectus.mcaconversations.api.v1.event.SocialEventType;
 import dev.otectus.mcaconversations.api.v1.event.SocialEventVisibility;
 import dev.otectus.mcaconversations.api.v1.model.MemoryCategory;
 import dev.otectus.mcaconversations.identity.Identity;
+import dev.otectus.mcaconversations.compat.McaCompat;
 import dev.otectus.mcaconversations.social.emotion.EmotionEngine;
 import dev.otectus.mcaconversations.social.emotion.EmotionalState;
 import dev.otectus.mcaconversations.social.event.SocialEventBus;
@@ -59,7 +60,11 @@ public final class ConflictService {
         if (severity.reliabilityDelta() != 0.0F) {
             record.add(RelationshipDimension.RELIABILITY, severity.reliabilityDelta());
         }
-        RelationshipService.syncAuthoritativeRoles(record, 0, false, false, false, false);
+        RelationshipService.syncAuthoritativeRoles(record, McaCompat.getHearts(player, villager),
+                McaCompat.isMarriedToPlayer(villager, player.getUUID()),
+                McaCompat.isEngagedWith(villager, player.getUUID()),
+                McaCompat.isPromisedTo(villager, player.getUUID()),
+                McaCompat.isRelative(player.serverLevel(), villager.getUUID(), player.getUUID()));
         data.markModified();
 
         String safeCause = (causeKey == null || causeKey.isBlank()) ? severity.name().toLowerCase(java.util.Locale.ROOT) : causeKey;
@@ -130,6 +135,10 @@ public final class ConflictService {
 
         RelationshipSavedData data = RelationshipSavedData.get(server);
         RelationshipRecord record = data.getOrCreate(villager.getUUID(), player.getUUID());
+        float resentment = record.get(RelationshipDimension.RESENTMENT);
+        if (resentment <= 0 || ("apology".equals(record.lastCategoryTag()) && record.lastInteractionDay() == today)) {
+            return ApologyOutcome.REFUSED;
+        }
         PersonalityVector vec = Identity.personalityVector(villager);
 
         ApologyOutcome outcome = evaluateApologyPure(vec, record, severityHint, withRestitution);
@@ -138,8 +147,14 @@ public final class ConflictService {
         }
         float reliefScale = outcome == ApologyOutcome.RECONCILED ? 0.45F : 0.20F;
         record.add(RelationshipDimension.RESENTMENT, -reliefScale);
-        record.add(RelationshipDimension.TRUST, outcome == ApologyOutcome.RECONCILED ? 0.14F : 0.06F);
-        RelationshipService.syncAuthoritativeRoles(record, 0, false, false, false, false);
+        // Relief may only restore a fraction of the trust lost to a disagreement.
+        record.add(RelationshipDimension.TRUST, Math.min(resentment, reliefScale) * 0.25F);
+        record.recordInteractionMetadata("apology", today, nowTick, true);
+        RelationshipService.syncAuthoritativeRoles(record, McaCompat.getHearts(player, villager),
+                McaCompat.isMarriedToPlayer(villager, player.getUUID()),
+                McaCompat.isEngagedWith(villager, player.getUUID()),
+                McaCompat.isPromisedTo(villager, player.getUUID()),
+                McaCompat.isRelative(player.serverLevel(), villager.getUUID(), player.getUUID()));
         data.markModified();
 
         SocialMemoryService.recordVerified(

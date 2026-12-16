@@ -3,46 +3,61 @@
 All notable changes to this project will be documented in this file. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer.
 
-## [2.0.3] - 2026-12-15
+## [2.0.5] - 2026-12-16
 
-**Per-Quest Completion Filtering & MCA: Activities Busy-State Gating** (compatibility and initiative gating update; preserves `network_protocol = 7`).
+- Ask a friend for a local introduction with `/conversations journal introduction`. Repeat the command near the named villager to redeem it once.
+- Villagers remember player-caused harm. Use `/conversations journal apologize` near the affected villager or `/conversations journal traditions` to see local observances.
+
+**Cinematic feature parity, sprite fidelity, overhead speech bubbles, quest/activity gating, and chore/location crash fixes** (preserves `network_protocol = 7`: `2.0.5` works cleanly with `2.0.x` on the other side, with client presentation, Cinematic drawer, and crash fixes requiring the client update).
 
 ### Added
-- **Per-Quest Completion Filtering (`QuestConditionQuery`, `QuestsBridge`, `ConversationsQuestsCompat`, `ConversationsMcaRegistrar`)**:
+- **Cinematic Style Feature Parity (`CinematicDialogueGui`, `CinematicMenuModel`, `McaClientScreenBridge`, `TownsteadClientInfoBridge`, `en_us`/`pt_br`/`pt_pt`):**
+  - Added a compact **Ambient Needs Strip** on the Cinematic dialogue card surfacing live hunger, thirst, fatigue/energy, and Townstead ambient/body temperature (plus mood/health indicators) dynamically whenever Townstead or supported attributes are present.
+  - Added a 3-tab scrollable **Villager Info Drawer** (`Overview`, `Genes`, `Needs & World`) exposing full MCA genetics, traits, personality, mood, family, village, and profession details alongside Townstead physiological needs, temperature, careers/shifts, and dynamic `townstead_more` submenu actions (`CinematicMenuModel`), localized across `en_us`, `pt_br`, and `pt_pt` (`30` new `gui.mcaconversations.cinematic.info.*` keys; unit coverage in `McaClientScreenBridgeTest`, `TownsteadClientInfoBridgeTest`, `CinematicMenuModelTest`).
+- **Cinematic SPI Explicit Icon Sizing (`CinematicHeaderActionSpec`, `CinematicOptionSpec`, `CinematicApiExtensionTest`):**
+  - Added backward-compatible `iconWidth` / `iconHeight` overloads so companion mods (such as MCA: Quests) can supply square or custom-sized icons without distortion.
+- **Per-Quest Completion Filtering (`QuestConditionQuery`, `QuestsBridge`, `ConversationsQuestsCompat`, `ConversationsMcaRegistrar`):**
   - Added an optional `"quest": "namespace:path"` filter to `conversations_quest_completed` dialogue conditions (defaulting `scope` to `"any"` when `"quest"` is specified, and validating namespaced `ResourceLocation` syntax via `QuestConditionQuery.fromJson`), backed by `QuestsBridge.completedCountForQuest` and `QuestHistory.completionCount` / `completionCountByGiver`.
   - Added unit coverage in `QuestConditionQueryTest.parsesOptionalQuestFilterAndRejectsInvalidId`.
-- **MCA: Activities Busy-State Gating (`BusyState.IN_ACTIVITY`, `InitiativeGateTest`)**:
+- **MCA: Activities Busy-State Gating (`BusyState.IN_ACTIVITY`, `InitiativeGateTest`):**
   - Added hard `BusyState.IN_ACTIVITY` state that reflectively queries `dev.otectus.mcaactivities.McaActivitiesMod` when `mcaactivities` is loaded so proactive conversation initiatives defer while a villager is actively participating in an activity or gathering.
-
-## [2.0.2] - 2026-12-15
-
-**Default-On Overhead Speech Bubbles & Full Add-On Villager Chat Interception** (client-side presentation and interception update; preserves `network_protocol = 7`).
-
-### Changed
-- **Enabled `[signals] spokenLineBubbles = true` by default** in `McaConversationsConfig` and `PresentationSettings` (including recommended preset resets).
-- **Expanded Overhead Speech Bubble Readability (`AttentionRenderer`, `SpokenLines`)**:
-  - Increased bubble layout bounds (`TEXT_WIDTH = 150`, `MAX_ROWS = 8`), scaled display duration gently for longer lines (`SpokenLines.durationTicks`), widened active spoken-line render visibility (`MIN_SPOKEN_RANGE = 24.0`), prioritized spoken lines over attention icons, and allowed sleeping villagers who speak to display their line.
-  - Added `AttentionRenderer.normalizeForLightBubble` so dark-chat default `WHITE`/`GRAY` text and legacy `§` formatting codes normalize to crisp parchment ink and emotion colors while keeping `TranslatableContents` keys intact and adapting low-contrast custom colors to `>= 4.5:1`.
-  - Added reflection-only `MobCompatClientBridge` (`ProxyPairs.clientGuardOf`) so hidden MobCompat MCA villager proxies anchor their bubbles over their visible guard/recruit/surrendered actor body.
-
-### Added
-- **Three-Tier Villager Message Interception & Chat Suppression (`VillagerChatInterceptor`, `VillagerChatParser`, `VillagerSpeakerMatcher`)**:
+- **Three-Tier Villager Message Interception & Chat Suppression (`VillagerChatInterceptor`, `VillagerChatParser`, `VillagerSpeakerMatcher`):**
   - **Tier 2 (MCA Reborn `VillagerMessage`)**: Correlates `VillagerMessageMixin.getMessage()` (`uuid`, original pre-formatted `Component`, and `InteractScreen.setLastPhrase` GUI scope) with `ChatListener.handleSystemMessage`, suppressing chat for both dialogue GUI lines (without redundant bubbles) and non-GUI villager chatter (routed into `SpokenLines` with original emotion markup) while leaving MCA `SpeechManager` and Townstead literal TTS intact, including Townstead's `<tag>`-stripped re-dispatch.
   - **Tier 1 (MCA: Conversations `UtteranceTag`)**: Suppresses `NPC_LINE` spoken lines from chat while preserving interactive Chat Mode options (`FEEDBACK` subtrees carrying `ClickEvent`s) cleanly trimmed in chat and showing heart-only feedback deltas on the action bar (`Gui.setOverlayMessage`). Stamped remaining server chat fallbacks in `McaCompat`, `MobCompatSurrenderDirector`, and `NativeGuiIntegration`.
   - **Tier 3 (Townstead & External MCA Add-Ons)**: Parses `Name: body`, CJK `Name：body`, `<Name> body`, `[Name] body`, `§7Name: §obody` (`StoryCalls`), `mcacrime.dialogue.line`, `mcaquests.hint.says`, and custom `chatModeMessageFormat` lines, matching live tracked `VillagerLike` entities while rejecting player chat, `ClickEvent` lines, indented debug output, and non-speech system translation keys.
 - **Diagnostics & Tests**: Added `intercepted`/`suppressed` counters to `ClientDiagnostics` / `/conversations client diagnose`, updated `PresentationSettingsTest` and `SpokenLinesTest`, and added `VillagerChatInterceptionTest`.
 
+### Changed
+- **Enabled `[signals] spokenLineBubbles = true` by default** in `McaConversationsConfig` and `PresentationSettings` (including recommended preset resets).
+- **Expanded Overhead Speech Bubble Readability (`AttentionRenderer`, `SpokenLines`):**
+  - Increased bubble layout bounds (`TEXT_WIDTH = 150`, `MAX_ROWS = 8`), scaled display duration gently for longer lines (`SpokenLines.durationTicks`), widened active spoken-line render visibility (`MIN_SPOKEN_RANGE = 24.0`), prioritized spoken lines over attention icons, and allowed sleeping villagers who speak to display their line.
+  - Added `AttentionRenderer.normalizeForLightBubble` so dark-chat default `WHITE`/`GRAY` text and legacy `§` formatting codes normalize to crisp parchment ink and emotion colors while keeping `TranslatableContents` keys intact and adapting low-contrast custom colors to `>= 4.5:1`.
+  - Added reflection-only `MobCompatClientBridge` (`ProxyPairs.clientGuardOf`) so hidden MobCompat MCA villager proxies anchor their bubbles over their visible guard/recruit/surrendered actor body.
+
 ### Fixed
-- **Speech Bubble Flickering Under Shaders & Rendering Fixes (`AttentionRenderer`, `ShaderRenderGuard`, `ClientPresentation`)**:
+- **Distorted & Compressed Sprites Across Conversation Interfaces (`CinematicDialogueGui`, `CinematicLayout`, `DialogueCardSkin`, `SocialJournalScreen`, `CinematicOptionArt`):**
+  - Fixed non-uniform sprite scaling, compressed header action buttons (`CinematicLayout` `btnSize = 20`), nine-slice stretching in `DialogueCardSkin`, and icon atlas/UV dimension mismatches across Cinematic controls, options, indicators, and Social Journal screens so pixel art renders at crisp proportions across GUI scales and aspect ratios.
+- **MCA: Mob Compatibility `"Other"` Button Interaction Closing (`NativeGuiIntegration`, `CinematicDialogueGui`, `NativeGuiIntegrationTest`):**
+  - Added `"mcamobcompat_other"` to `NativeGuiIntegration.SCREEN_EXITING_COMMANDS` and `CinematicDialogueGui.isScreenExitingButton` so selecting **Other** exits the conversation screen cleanly before handing off to the native merchant/character screen rather than keeping the character held in an active session.
+- **Setting a home or giving a chore no longer crashes the game.** Since 2.0.1 the dialogue window stays open and shows the villager's reply. MCA's own screen cannot draw a reply that arrives before any question was asked, and threw a `NullPointerException` ("`this.dialogAnswers` is null") on the next frame. Chores and locations are exactly such replies. It affected the `RESPONSIVE`, `MINIMAL` and `MCA_ORIGINAL` styles, with or without Townstead; `CINEMATIC` draws its own window and was not affected (`InteractScreenChoiceMixin`).
+- **Go Home sends the villager home.** The villager said so and then stayed, because the open conversation held them in place. Go Home now ends the conversation and closes the window, whatever `keepDialogueGuiOpen` says (`NativeGuiIntegration`).
+- **The cinematic Work list marks the chore the villager is doing** (`CinematicMenuModel`).
+- **Follow, Stay and Move buttons update after use** in the styles that use MCA's own screen, instead of offering the order that was just given (`InteractScreenChoiceMixin`).
+- **Replies are no longer lost behind another screen.** A line that arrives while the Family Tree or another window covers the dialogue is shown in chat (`DialogueLineFallbackMixin`, `OffscreenDialogueLines`).
+- **Failed MCA villager orders log clearly:** A villager order that fails inside MCA is logged as a warning instead of being dropped (`McaHandles`).
+- **Speech Bubble Flickering Under Shaders & Rendering Fixes (`AttentionRenderer`, `ShaderRenderGuard`, `ClientPresentation`):**
   - Replaced `balloon`'s 7 coplanar overlapping `RenderType.textBackground()` quads (which caused severe intra-balloon Z-fighting, quad-sort flipping, double-blended translucency during fades, and Oculus `ShaderKey.TEXT_BG` / ImmediatelyFast `sortOnUpload` format mismatches) with strictly disjoint axis-aligned quads textured with a bundled 2x2 opaque white `pixel.png` on `RenderType.text(...)`.
   - Added geometric camera-distance-scaled depth separation (`backgroundDepthOffset`: `0.008`–`0.045` blocks along `+camera.forwards`) between pass-0 frames/balloons and pass-1 text/icons so text and `BakedGlyph` effects stay cleanly in front across depth buffers, rather than relying solely on polygon offset.
   - Moved bubble rendering from `AFTER_ENTITIES` to `RenderLevelStageEvent.Stage.AFTER_PARTICLES` (post-`beginTranslucents`/deferred pass), added reflection-only Oculus/Iris shadow-pass skipping (`ShaderRenderGuard`), sorted drawn bubbles deterministically back-to-front by camera distance, clamped entrance alpha cleanly, cleared `LAST_VISIBLE` when `maxVisibleBubbles <= 0`, included `ClientChoiceMessages.screenVillagerId()` in active-partner suppression, and anchored attention icons on MobCompat visible bodies (`MobCompatClientBridge.visibleBodyOf`).
   - Reset `DIALOGUE_GUI_PHRASE_DEPTH` on client tick/boundary resets in `VillagerChatInterceptor.clearPending()` and computed distance/look-at from MobCompat visible bodies in `VillagerChatInterceptor.collectVillagerCandidates`.
-- **MobCompat Approach Greeting & Redemption Dialogue Fixes**:
+- **MobCompat Approach Greeting & Redemption Dialogue Fixes:**
   - Skip proactive approach greetings in `GreetOnApproach` when `MobCompatTendencies.greetMultiplier(entity) <= 0.0`.
   - Match both current (`message.mcamobcompat.redeem.wrong_item` / `message.mcamobcompat.redeem.retaliating`) and legacy redemption refusal keys in `ConversationsMcaRegistrar`.
   - Raised surrender and redeemed root greeting weights (`10000`–`10400`) above MobCompat's owner weight (`100`), added mutual-exclusion heart bounds (`<= 24` vs `>= 25`) on redeemed root entries, and added `surrendered` / `redeemed` sink conditions to species/subrole root greetings (`MobCompatRootDialogue`, `MobCompatRootDialogueTest`).
   - Tuned post-redemption relationship and disposition deltas (`MobCompatSurrenderDirector`) and tightened `redeemed_life` entry thresholds (`min_trust: 0.25`, `min_familiarity: 0.15`, `preserve_warm_greeting: false` in `10_mobcompat_surrender_redemption.json`).
+
+### Development
+- Added `tools/interaction/`: a scripted player that runs the packaged mods in a real client and presses every chore, location and movement button in every dialogue style, checking the result on the server.
 
 ## [2.0.1] - 2026-12-14
 

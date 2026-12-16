@@ -124,7 +124,7 @@ public final class CinematicLayout {
                 : null;
 
         int btnCount = Math.max(1, Math.min(6, utilityCount));
-        int btnSize = 18;
+        int btnSize = 20;
         int btnGap = 2;
         int utilTotalW = btnCount * btnSize + (btnCount - 1) * btnGap;
         int utilRight = dlgX + dlgW - 8;
@@ -163,7 +163,8 @@ public final class CinematicLayout {
         // 8. Gift mode compact top banner + subtle toast notification strip
         int giftW = Math.min(screenW - margin * 2, Math.max(220, (int) Math.round(320 * safeScale)));
         Rect giftBanner = new Rect((screenW - giftW) / 2, margin, giftW, Math.max(28, lineH * 2 + 12));
-        Rect notificationBanner = new Rect(lowerX, Math.max(margin, lowerY - lineH - 12), lowerW, lineH + 8);
+        Rect notificationBanner = new Rect(lowerX, Math.max(margin, lowerY - Math.max(20, lineH + 8) - 4),
+                lowerW, Math.max(20, lineH + 8));
 
         return new Layout(
                 dialogueBox, dialogueBody, portraitFrame, nameplate, speechTail,

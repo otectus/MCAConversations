@@ -32,6 +32,9 @@ import dev.otectus.mcaconversations.social.network.SocialNetworkSavedData;
 import dev.otectus.mcaconversations.social.personality.PersonalityDimension;
 import dev.otectus.mcaconversations.social.personality.PersonalityVector;
 import dev.otectus.mcaconversations.social.relationship.RelationshipService;
+import dev.otectus.mcaconversations.social.relationship.RelationshipSavedData;
+import dev.otectus.mcaconversations.social.relationship.SocialIntroductionService;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons;
 import dev.otectus.mcaconversations.util.WorldClock;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -65,6 +68,9 @@ public final class Social20Command {
 
     public static LiteralArgumentBuilder<CommandSourceStack> journalSubtree() {
         return Commands.literal("journal")
+                .then(Commands.literal("introduction").executes(ctx -> introduction(ctx.getSource())))
+                .then(Commands.literal("apologize").executes(ctx -> apologize(ctx.getSource())))
+                .then(Commands.literal("traditions").executes(ctx -> traditions(ctx.getSource())))
                 .executes(ctx -> openJournal(ctx.getSource()));
     }
 
@@ -86,6 +92,86 @@ public final class Social20Command {
                 .then(Commands.literal("terminate").executes(ctx -> terminateSessions(ctx.getSource())))
                 .then(Commands.literal("migrate").executes(ctx -> runMigration(ctx.getSource())))
                 .then(Commands.literal("export-diagnostics").executes(ctx -> exportDiagnostics(ctx.getSource())));
+    }
+
+    private static int introduction(CommandSourceStack source) throws CommandSyntaxException {
+        var player = source.getPlayerOrException();
+        if (!McaConversationsConfig.socialJournalEnabled() || !McaConversationsConfig.relationshipAwareDialogue()
+                || !player.isAlive() || player.isSpectator()) return 0;
+        var level = player.serverLevel();
+        var server = source.getServer();
+        var contact = nearestVillager(player).filter(v -> v.isAlive() && !MobCompatPersons.isHostilePerson(v)
+                && player.distanceToSqr(v) <= 25 && player.hasLineOfSight(v)).orElse(null);
+        if (contact != null && McaCompat.getHomeVillageId(contact).isPresent()) {
+            int village = McaCompat.getHomeVillageId(contact).getAsInt();
+            var scope = Optional.of(level.dimension().location() + "|" + village);
+            var life = SocialLifeSavedData.get(server);
+            var network = SocialNetworkSavedData.get(server);
+            var playerId = player.getUUID();
+            long day = WorldClock.gameDay(server);
+            var relationship = RelationshipService.inspect(server, contact, player);
+            if (relationship.activeRoles().contains("stranger")
+                    && SocialIntroductionService.redeemIntroduction(life, network, RelationshipSavedData.get(server),
+                    playerId, contact.getUUID(), "", scope, day).redeemed()) {
+                player.sendSystemMessage(Component.translatable("mcaconversations.journal.met", contact.getName()));
+                return Command.SINGLE_SUCCESS;
+            }
+            if (relationship.activeRoles().contains("friend") && relationship.resentment() <= 0) {
+                var letters = life.introductionsForPlayer(playerId);
+                var candidate = McaCompat.loadedVillageResidents(level, village).stream()
+                        .filter(v -> v.isAlive() && v != contact && McaCompat.isMcaVillager(v)
+                                && !MobCompatPersons.isHostilePerson(v) && McaCompat.isAdult(v)
+                                && network.peek(contact.getUUID(), v.getUUID()).isPresent()
+                                && RelationshipService.inspect(server, v, player).activeRoles().contains("stranger")
+                                && letters.stream().noneMatch(letter -> letter.targetNpcOrRole().equals(v.getStringUUID())))
+                        .min(Comparator.comparingDouble(v -> v.distanceToSqr(player)));
+                if (candidate.isPresent()) {
+                    var villager = candidate.get();
+                    if (SocialIntroductionService.issueIntroduction(life, playerId, contact.getUUID(),
+                            villager.getStringUUID(), scope, "friend", day).isPresent()) {
+                        player.sendSystemMessage(Component.translatable("mcaconversations.journal.vouched",
+                                contact.getName(), villager.getName()));
+                        return Command.SINGLE_SUCCESS;
+                    }
+                }
+            }
+        }
+        source.sendFailure(Component.translatable("mcaconversations.journal.no_introduction"));
+        return 0;
+    }
+
+    private static int apologize(CommandSourceStack source) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        var target = nearestVillager(player).filter(v -> v.isAlive() && player.distanceToSqr(v) <= 25
+                && player.hasLineOfSight(v) && !dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons.isHostilePerson(v));
+        if (!McaConversationsConfig.socialJournalEnabled() || !McaConversationsConfig.relationshipAwareDialogue()
+                || !McaConversationsConfig.COMMON.enableStates.get() || player.isSpectator() || !player.isAlive()
+                || target.isEmpty() || RelationshipService.inspect(source.getServer(), target.get(), player).resentment() <= 0) {
+            source.sendFailure(Component.translatable("mcaconversations.journal.no_conflict"));
+            return 0;
+        }
+        var outcome = dev.otectus.mcaconversations.social.conflict.ConflictService.offerApology(target.get(), player,
+                dev.otectus.mcaconversations.social.conflict.ConflictSeverity.MINOR_DISAGREEMENT, false);
+        player.sendSystemMessage(Component.translatable(switch (outcome) {
+            case RECONCILED -> "mcaconversations.social20.apologies.accepted";
+            case ACKNOWLEDGED_STILL_HURT -> "mcaconversations.journal.still_hurt";
+            case REFUSED -> "mcaconversations.journal.refused";
+        }));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int traditions(CommandSourceStack source) throws CommandSyntaxException {
+        if (!McaConversationsConfig.socialJournalEnabled()) return 0;
+        var player = source.getPlayerOrException();
+        var village = nearestVillager(player).map(McaCompat::getHomeVillageId).orElse(java.util.OptionalInt.empty());
+        var entries = dev.otectus.mcaconversations.social.tradition.TraditionsService.upcomingObservances(
+                player.serverLevel(), village, WorldClock.gameDay(source.getServer()));
+        for (var entry : entries) {
+            player.sendSystemMessage(Component.translatable(entry.activeToday() ? "mcaconversations.journal.today"
+                    : "mcaconversations.journal.upcoming", Component.translatableWithFallback(entry.displayKey(),
+                    entry.observanceId().replace('_', ' '))));
+        }
+        return entries.size();
     }
 
     private static int openJournal(CommandSourceStack source) throws CommandSyntaxException {

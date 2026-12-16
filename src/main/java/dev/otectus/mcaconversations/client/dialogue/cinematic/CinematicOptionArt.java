@@ -161,7 +161,8 @@ public final class CinematicOptionArt {
         put(Icon.DAILY_SUNDIAL, "daily_rhythm");
         put(Icon.MASTERY_HAMMER, "mastery");
         put(Icon.AGE_OAK, "age_and_life");
-        put(Icon.ROOTS_GOLD, "roots");
+        put(Icon.ROOTS_GOLD, "roots", "open_heritage", "heritage");
+        put(Icon.TOWNSTEAD_LANTERN, "townstead", "townstead_more", "pose", "give_hat", "townstead_persona_leave");
         put(Icon.HOME, "home_and_place", "home");
         put(Icon.CAMPFIRE_NIGHT, "community");
         put(Icon.CALENDAR_PAGE, "calendar");
@@ -492,7 +493,7 @@ public final class CinematicOptionArt {
     static Sprite forOption(CinematicMenuModel.OptionEntry option, UniqueResolver resolver) {
         if (option.customIconTexture() != null && isTextureAvailable(option.customIconTexture())) {
             return new Sprite(option.customIconTexture(), option.customU(), option.customV(),
-                    16, 16, option.texW(), option.texH());
+                    option.customW(), option.customH(), option.texW(), option.texH());
         }
         String key = option.mcaButtonId().isEmpty()
                 ? EcosystemWidgetHarvester.extractKey(option.label())

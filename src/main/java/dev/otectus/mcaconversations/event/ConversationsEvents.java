@@ -439,6 +439,10 @@ public final class ConversationsEvents {
         if (McaCompat.isMcaVillager(target) && !MobCompatPersons.isHostilePerson(target)
                 && event.getSource().getEntity() instanceof ServerPlayer player) {
             StateTracker.apply(target, player, ConversationState.ANNOYED);
+            if (McaConversationsConfig.relationshipAwareDialogue()) {
+                dev.otectus.mcaconversations.social.conflict.ConflictService.recordConflict(target, player,
+                        dev.otectus.mcaconversations.social.conflict.ConflictSeverity.MINOR_DISAGREEMENT, "hurt");
+            }
         }
     }
 

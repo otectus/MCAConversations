@@ -73,9 +73,8 @@ public final class SocialIntroductionService {
             String t = candidate.targetNpcOrRole().toLowerCase(Locale.ROOT);
             boolean targetMatches = t.equals(targetUuidStr) || (!normRole.isEmpty() && t.equals(normRole));
             boolean settlementMatches = candidate.targetSettlementId().isEmpty()
-                    || targetSettlementId == null
-                    || targetSettlementId.isEmpty()
-                    || candidate.targetSettlementId().get().equalsIgnoreCase(targetSettlementId.get());
+                    || (targetSettlementId != null && targetSettlementId.isPresent()
+                    && candidate.targetSettlementId().get().equalsIgnoreCase(targetSettlementId.get()));
             if (targetMatches && settlementMatches) {
                 match = candidate;
                 break;

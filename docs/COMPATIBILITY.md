@@ -6,8 +6,8 @@ MCA: Conversations resolves MCA Reborn classes reflectively by name at runtime (
 
 | Version / Loader | Mod Version | Required MCA Reborn | Other Hard Dependencies | Notes |
 |---|---|---|---|---|
-| **1.20.1 Forge** | `2.0.0` | `[7.6,8)` (built on `7.7.0-beta.2`, verified on `7.6.20`–`7.7.2`) | Forge `47.x+` (built `47.4.10`) | **Do not use MCA `7.7.0-beta.1`** (broken upstream refmap). **Architectury API** is only needed if you run MCA `7.6.x`; MCA `7.7+` dropped it, and MCA: Conversations never depends on it |
-| **1.21.1 NeoForge** | `2.0.0` | `[7.7.13,8)` (built on `7.8.2+1.21.1`, verified on `7.7.13`–`7.8.2+1.21.1`) | NeoForge `21.1.234+` (`21.1.268`) | `1.8.4+` handles MCA `7.8.0-beta.1`'s `InteractTask.followPlayer` signature and `mca:grieve` brain activity; `2.0.0` achieves full parity with Forge `2.0.0` and binds all optional `2.0.0` MCA members on `7.8.1` / `7.8.2` |
+| **1.20.1 Forge** | `2.0.2` | `[7.6,8)` (built on `7.7.0-beta.2`, verified on `7.6.20`–`7.7.5`) | Forge `47.x+` (built `47.4.10`) | **Do not use MCA `7.7.0-beta.1`** (broken upstream refmap). **Architectury API** is only needed if you run MCA `7.6.x`; MCA `7.7+` dropped it, and MCA: Conversations never depends on it |
+| **1.21.1 NeoForge** | `2.0.2` | `[7.7.13,8)` (built on `7.8.2+1.21.1`, verified on `7.7.13`–`7.8.2+1.21.1`) | NeoForge `21.1.234+` (`21.1.268`) | `1.8.4+` handles MCA `7.8.0-beta.1`'s `InteractTask.followPlayer` signature and `mca:grieve` brain activity; `2.0.2` maintains full parity with Forge `2.0.2`, binds all optional MCA members on `7.8.1` / `7.8.2`, and includes the Cinematic Info Drawer & Needs Strip |
 | **26.2 Fabric** | `1.6.4` | `>=8.1.11` | Fabric Loader `0.19.5+`, Fabric API, **Forge Config API Port** `>=26.2.1` | Protocol `3` configuration-phase handshake. Automatically migrates existing Forge `1.20.1` / NeoForge `1.21.1` world stores and player data (see below) |
 | **1.20.1 Fabric** | `1.2.1` | `>=7.6.0 <8.0.0` (built on `7.6.20`) | Fabric Loader `>=0.16.14`, Fabric API `>=0.92.0`, **Forge Config API Port** `>=8.0.3` (plus Architectury API for MCA `7.6`) | Earlier `1.2.1` feature set. Do not pair with MCA `7.7.0-beta.2` on `1.20.1` Fabric (its `ClassTweaker v1` access widener requires a newer Fabric Loader) |
 
@@ -19,7 +19,7 @@ MCA: Conversations resolves MCA Reborn classes reflectively by name at runtime (
 
 | Port | Protocol | Behavior on Mismatch |
 |---|---|---|
-| Forge `1.20.1` (`2.0.0`) & NeoForge `1.21.1` (`2.0.0`) | `7` | Connection refused on mismatch (`ConversationsNetwork.PROTOCOL`; `CustomPacketPayload` registrar on NeoForge) |
+| Forge `1.20.1` (`2.0.x`) & NeoForge `1.21.1` (`2.0.x`) | `7` | Connection refused on mismatch (`ConversationsNetwork.PROTOCOL`; `CustomPacketPayload` registrar on NeoForge) |
 | Forge `1.20.1` (`1.8.3`–`1.8.7`) & NeoForge `1.21.1` (`1.8.3`–`1.8.7`) | `6` | Connection refused by Forge/NeoForge channel version check |
 | Fabric `26.2` (`1.6.4`) | `3` | Mandatory configuration-phase handshake disconnects mismatched or missing clients with both versions named |
 | Fabric `1.20.1` (`1.2.1`) | `1` | Channel version `1` |
@@ -52,6 +52,7 @@ All optional integrations load lazily and fail gracefully — removing any of th
   - Chronicle story belief coloring and one-time Chronicle milestone publications (`mcaconversations:promise_kept`, `mcaconversations:reconciled`).
   - **Persona protection**: Authored Townstead Personas retain their own screens and stories untouched; Conversations withholds generic topics/chat and masks undisclosed family names.
   - **Default RPG Dialogue GUI override (`2.0.1+`)**: `[display] overrideTownsteadDialogueGui` defaults to `true`, disabling Townstead's `RpgDialogueScreen` override (`TownsteadConfigDialogueOverrideMixin` on `0.8.0+`, `TownsteadDialogueGuiOverride` on `0.7.6`) without modifying `townstead-client.toml` so MCA: Conversations' dialogue presentation runs out of the box (Townstead `CostumeTalk` still runs as authored). Set `overrideTownsteadDialogueGui = false` in `mcaconversations-client.toml` to restore Townstead's RPG dialogue screen.
+  - **Cinematic feature parity (`2.0.2+`)**: Surfaces a live **Ambient Needs Strip** (hunger, thirst, fatigue/energy, Townstead ambient/body temperature) on the Cinematic dialogue card, populates the `Needs & World` tab of the 3-tab Villager Info Drawer, and forwards dynamic `townstead_more` submenu actions cleanly (`TownsteadClientInfoBridge`).
 
 ### Shoulder Surfing Reloaded (`shouldersurfing`, optional)
 
@@ -59,7 +60,7 @@ All optional integrations load lazily and fail gracefully — removing any of th
 - **Automatic temporary first person**: When Shoulder Surfing is actively in `SHOULDER_SURFING` view and an affected dialogue camera activates (`CINEMATIC` `ConversationCameraController` or Townstead `RpgDialogueScreen`), `DialoguePerspectiveCoordinator` and `DialogueShoulderSurfingHandler` switch cleanly to `FIRST_PERSON` via `changePerspective` before the first framed frame and hold a single continuous perspective across replies, submenus, child screens, and NPC handoffs.
 - **Exact restoration & yielding**: Waits until zoom-out blending completes before restoring `SHOULDER_SURFING` with your original shoulder side, offset, distance, and controls intact (without persisting config); respects near-wall automatic first person, yields immediately if you manually change perspective or disconnect/change worlds, leaves text-only chat and vanilla perspectives alone, and safely suppresses conflicting `CINEMATIC` framing if a future version lacks `changePerspective`.
 
-### MCA: Quests (`[0.8,)`, verified on `2.0.0`)
+### MCA: Quests (`[0.8,)`, verified on `2.0.2`)
 
 - Registers the `mcaconversations:talk_about` objective (triggered when a topic's cooldown is first written, not on repeat clicks) and `mcaconversations:unlock_topic` reward.
 - Adds 4 dialogue conditions (`conversations_quest_available`, `_active`, `_ready`, `_completed`), `conversations_quest_open`, and the `quest_state` commitment resolver.

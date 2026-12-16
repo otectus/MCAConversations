@@ -112,4 +112,40 @@ class CinematicApiExtensionTest {
         assertTrue(snap.headerActions().get(0).spec().hasBadge());
         assertEquals(1, snap.notifications().size());
     }
+
+    @Test
+    void specConstructorsPreserveExplicitAndLegacySourceIconDimensions() {
+        ResourceLocation icon = ResourceLocation.tryBuild("samplemod", "textures/gui/icons.png");
+        ResourceLocation catId = ResourceLocation.tryBuild("samplemod", "cat");
+
+        CinematicHeaderActionSpec sizedHeader = new CinematicHeaderActionSpec(
+                ResourceLocation.tryBuild("samplemod", "h1"),
+                Component.literal("Header"),
+                icon, 32, 0, 32, 32, 512, 512, true, 5);
+        assertEquals(32, sizedHeader.iconWidth());
+        assertEquals(32, sizedHeader.iconHeight());
+
+        CinematicHeaderActionSpec legacyHeader = new CinematicHeaderActionSpec(
+                ResourceLocation.tryBuild("samplemod", "h2"),
+                Component.literal("Legacy"),
+                icon, 16, 0, 256, 256, false, 6);
+        assertEquals(16, legacyHeader.iconWidth());
+        assertEquals(16, legacyHeader.iconHeight());
+
+        CinematicOptionSpec sizedOption = new CinematicOptionSpec(
+                ResourceLocation.tryBuild("samplemod", "o1"),
+                catId, Component.literal("Opt"), null, null,
+                icon, 64, 32, 32, 32, 512, 512,
+                true, false, false, 1, "");
+        assertEquals(32, sizedOption.iconWidth());
+        assertEquals(32, sizedOption.iconHeight());
+
+        CinematicOptionSpec legacyOption = new CinematicOptionSpec(
+                ResourceLocation.tryBuild("samplemod", "o2"),
+                catId, Component.literal("Legacy Opt"), null, null,
+                icon, 16, 16, 256, 256,
+                true, false, false, 2, "");
+        assertEquals(16, legacyOption.iconWidth());
+        assertEquals(16, legacyOption.iconHeight());
+    }
 }

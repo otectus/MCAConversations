@@ -34,7 +34,7 @@ dev.otectus.mcaconversations.check                   8 files
 dev.otectus.mcaconversations.client                  6 files
 dev.otectus.mcaconversations.client.attention        5 files
 dev.otectus.mcaconversations.client.camera           4 files
-dev.otectus.mcaconversations.client.dialogue         35 files
+dev.otectus.mcaconversations.client.dialogue         36 files
 dev.otectus.mcaconversations.client.dialogue.cinematic 13 files
 dev.otectus.mcaconversations.client.dialogue.cinematic.crime 1 file
 dev.otectus.mcaconversations.client.dialogue.cinematic.quests 1 file
@@ -44,7 +44,7 @@ dev.otectus.mcaconversations.client.emotecraft       1 file
 dev.otectus.mcaconversations.client.expression       6 files
 dev.otectus.mcaconversations.client.journal          3 files
 dev.otectus.mcaconversations.client.speech           6 files
-dev.otectus.mcaconversations.client.townstead        5 files
+dev.otectus.mcaconversations.client.townstead        6 files
 dev.otectus.mcaconversations.command                 8 files
 dev.otectus.mcaconversations.compat                  67 files
 dev.otectus.mcaconversations.compat.capitals         3 files
@@ -73,7 +73,7 @@ dev.otectus.mcaconversations.identity                10 files
 dev.otectus.mcaconversations.interiority             2 files
 dev.otectus.mcaconversations.locale                  3 files
 dev.otectus.mcaconversations.mixin                   11 files
-dev.otectus.mcaconversations.mixin.client            14 files
+dev.otectus.mcaconversations.mixin.client            15 files
 dev.otectus.mcaconversations.network                 30 files
 dev.otectus.mcaconversations.personality             3 files
 dev.otectus.mcaconversations.profession              4 files
@@ -162,10 +162,11 @@ Run `check_mod.py` for a full consistency check (missing models, lang keys, text
 
 
 
+
 ## Current focus
 
-1.8.7 (released; **protocol 6**, mirrored to NeoForge 1.21.1 via `tools/parity/parity-1.8.7-adaptations.json`):
-Brazilian Portuguese (`pt_br`) native MCA dialogue fix (scoping `MCAClientMixin` personality-overlay widening strictly to overlay-covered keys via `OverlayLocales` and `DialogueTypeOverlayScopeMixin` / `DialogueTypeGatedOverlayScopeMixin`), complete European Portuguese (`pt_pt`) base localization across UI/dialogue/Townstead/Chronicle, full Portuguese (`pt_br` + `pt_pt`) Chat Mode & hub prompt support (NFKD diacritic folding, `_system.json` + all 18 topic/context `chat_intents`, and `ProfessionPackCompiler`), cleanup of `en_us`/`pt_br` translation defects, and extended parity/regression tests.
+2.0.2 (Forge `1.20.1`, **protocol 7** `SimpleChannel`, full feature parity with NeoForge `1.21.1` `2.0.2`):
+Living Social World `2.0.0` (schema v2 identity, 14 emotions, 10-axis relationships, provenance-strict 5-tier memory, invitations, correspondence, shared activities/games, standalone `api.v1`), unified client emotion parser & contrast profiles (`2.0.1`), default-on shader-safe overhead speech bubbles & three-tier chat interception, optional `"quest"` filtering on `conversations_quest_completed`, `BusyState.IN_ACTIVITY` gating for `mcaactivities`, non-Cinematic chore/location reply crash fixes (`InteractScreenChoiceMixin`), `gohome`/`mcamobcompat_other` screen-exit handling (`NativeGuiIntegration`), crisp aspect-exact sprite rendering (`CinematicLayout`, `DialogueCardSkin`, `SocialJournalScreen`), explicit `iconWidth`/`iconHeight` SPI overloads (`CinematicHeaderActionSpec`, `CinematicOptionSpec`), and full Cinematic Style Feature Parity via the Ambient Needs Strip + 3-tab Villager Info Drawer (`Overview`, `Genes`, `Needs & World`, `TownsteadClientInfoBridge`).
 
 ## History Summary (1.8.0 – 1.8.7)
 
@@ -213,7 +214,7 @@ Player and pack-maker documentation lives in [`docs/README.md`](docs/README.md).
 
 ## Decisions
 
-**Native GUI integration (`keepDialogueGuiOpen`):** `conversation/NativeGuiIntegration.java` keeps the player inside the open dialogue GUI across native MCA options and in-GUI actions/chores when `[features] keepDialogueGuiOpen = true` (default). `EntityCommandHandlerMixin` cancels `stopInteracting()` within an active `GuiStayScope` (while still closing on disconnect, death/removal, or explicit screen-switching commands `trade`/`inventory`/`pick_up`), `InteractionVillagerMessageMixin` and `InteractionDialogueInitMessageMixin` run commands and `root` inside `GuiStayScope`, `InteractionDialogueMessageMixin` routes non-owned native answers through stay-open scopes, `NetworkHandlerMixin` redirects `VillagerMessage` packets for active GUI partners (untagged outside turns so `UtteranceAgreement` stays actionable), `ChoiceSelectionService` re-sends `"main"` via `McaCompat.sendDialogueMenu` after terminal native answers, and `CinematicDialogueGui` schedules `GetInteractDataRequest` refreshes and renders Gift Mode reactions in a parchment bubble.
+**Native GUI integration (`keepDialogueGuiOpen`):** `conversation/NativeGuiIntegration.java` keeps the player inside the open dialogue GUI across native MCA options and in-GUI actions/chores when `[features] keepDialogueGuiOpen = true` (default). `EntityCommandHandlerMixin` cancels `stopInteracting()` within an active `GuiStayScope` (while still closing on disconnect, death/removal, or explicit screen-switching commands `trade`/`inventory`/`pick_up`, or `gohome`, which terminates the conversation so `InteractTask` stops holding the villager), `InteractionVillagerMessageMixin` and `InteractionDialogueInitMessageMixin` run commands and `root` inside `GuiStayScope`, `InteractionDialogueMessageMixin` routes non-owned native answers through stay-open scopes, `NetworkHandlerMixin` redirects `VillagerMessage` packets for active GUI partners (untagged outside turns so `UtteranceAgreement` stays actionable), `ChoiceSelectionService` re-sends `"main"` via `McaCompat.sendDialogueMenu` after terminal native answers, and `CinematicDialogueGui` schedules `GetInteractDataRequest` refreshes and renders Gift Mode reactions in a parchment bubble.
 
 **anim-core is embedded, relocated, client-only:** `libs/vendor/anim-core-0.4.0.jar` is pinned in
 `gradle/vendored-libs.properties`, checked by `verifyVendoredLibs`, rewritten from `dev.kosmx.playerAnim`
@@ -272,13 +273,7 @@ the interval and the 40-tick player scans across the players; the store prunes a
 run in bounded, resumable batches (`util/ResumableSweep`). `debug/PerfCounters` times each section
 for `/conversations perf status`.
 
-**CINEMATIC dialogue UI (`client/dialogue/cinematic`):** default `DialogueMenuStyle.CINEMATIC` renders
-pixel-art nine-slice panels, an upper-right parchment dialogue box with overlapping live bust portrait
-and speaker nameplate, dynamic category sidebar, scrollable choice list, in-place utility drawers,
-dynamic `CinematicDialogueKeybinds` hints bar, height-responsive `ConversationCameraController` framing,
-and `CinematicHudSuppressor` overlay hiding directly over MCA's `InteractScreen` (`InteractScreenChoiceMixin`),
-with extensible category/option/header/notification hooks via `api/v1/spi/CinematicGuiExtensionSpi`
-and sibling-mod button harvesting via `EcosystemWidgetHarvester`.
+**CINEMATIC dialogue UI & Feature Parity (`client/dialogue/cinematic`, `client/townstead/TownsteadClientInfoBridge`):** default `DialogueMenuStyle.CINEMATIC` renders aspect-exact pixel-art nine-slice panels (`DialogueCardSkin`, `CinematicLayout` `btnSize = 20`), an upper-right parchment dialogue box with overlapping live bust portrait and speaker nameplate, dynamic category sidebar (including `townstead_more`), compact **Ambient Needs Strip**, 3-tab scrollable **Villager Info Drawer** (`Overview`, `Genes`, `Needs & World`), scrollable choice list, in-place utility drawers, dynamic `CinematicDialogueKeybinds` hints bar, height-responsive `ConversationCameraController` framing, and `CinematicHudSuppressor` overlay hiding directly over MCA's `InteractScreen` (`InteractScreenChoiceMixin`), with extensible category/option/header/notification hooks via `api/v1/spi/CinematicGuiExtensionSpi` (`CinematicHeaderActionSpec`/`CinematicOptionSpec` `iconWidth`/`iconHeight` overloads) and sibling-mod button harvesting via `EcosystemWidgetHarvester`. `NativeGuiIntegration` exits cleanly on `trade`, `inventory`, `pick_up`, `gohome`, and `mcamobcompat_other`.
 
 **Shoulder Surfing & Townstead RPG GUI override (`client/camera`, `client/townstead`):** `ShoulderSurfingBridge`
 resolves Shoulder Surfing v5/v4 reflectively with zero static links; `DialoguePerspectiveCoordinator` +

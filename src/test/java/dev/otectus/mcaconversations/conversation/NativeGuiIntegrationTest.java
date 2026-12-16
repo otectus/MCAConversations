@@ -31,16 +31,33 @@ class NativeGuiIntegrationTest {
         assertFalse(NativeGuiIntegration.shouldStayOpenForCommand("gui.button.inventory"));
         assertFalse(NativeGuiIntegration.shouldStayOpenForCommand("pick_up"));
         assertFalse(NativeGuiIntegration.shouldStayOpenForCommand("gui.button.pick_up"));
+        assertFalse(NativeGuiIntegration.shouldStayOpenForCommand("mcamobcompat_other"));
+        assertFalse(NativeGuiIntegration.shouldStayOpenForCommand("gui.button.mcamobcompat_other"));
 
         assertTrue(NativeGuiIntegration.shouldStayOpenForCommand("follow"));
         assertTrue(NativeGuiIntegration.shouldStayOpenForCommand("stay"));
         assertTrue(NativeGuiIntegration.shouldStayOpenForCommand("gui.button.armor"));
-        assertTrue(NativeGuiIntegration.shouldStayOpenForCommand("gohome"));
         assertTrue(NativeGuiIntegration.shouldStayOpenForCommand("hire"));
         assertTrue(NativeGuiIntegration.shouldStayOpenForCommand("adopt"));
         assertTrue(NativeGuiIntegration.shouldStayOpenForCommand("divorce"));
         assertTrue(NativeGuiIntegration.shouldStayOpenForCommand("procreate"));
         assertTrue(NativeGuiIntegration.shouldStayOpenForCommand("chores"));
+    }
+
+    /**
+     * MCA holds a villager in place for as long as somebody is interacting with them, so "go home"
+     * said into a window that stays open is an order that never happens.
+     */
+    @Test
+    void goHomeEndsTheConversationSoTheVillagerCanLeave() {
+        assertTrue(NativeGuiIntegration.isDepartingCommand("gohome"));
+        assertTrue(NativeGuiIntegration.isDepartingCommand("gui.button.goHome"));
+        assertFalse(NativeGuiIntegration.shouldStayOpenForCommand("gui.button.gohome"));
+
+        assertFalse(NativeGuiIntegration.isDepartingCommand(null));
+        assertFalse(NativeGuiIntegration.isDepartingCommand("sethome"));
+        assertTrue(NativeGuiIntegration.shouldStayOpenForCommand("sethome"));
+        assertTrue(NativeGuiIntegration.shouldStayOpenForCommand("setworkplace"));
     }
 
     @Test

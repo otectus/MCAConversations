@@ -3,6 +3,7 @@ package dev.otectus.mcaconversations.client.journal;
 import dev.otectus.mcaconversations.client.ClientSocialSink;
 import dev.otectus.mcaconversations.client.dialogue.DialogueChoiceLayout;
 import dev.otectus.mcaconversations.client.dialogue.DialogueChoiceLayout.Rect;
+import dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicLabelResolver;
 import dev.otectus.mcaconversations.client.dialogue.DialogueUiSounds;
 import dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicNineSlice;
 import dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicPalette;
@@ -353,16 +354,16 @@ public final class SocialJournalScreen extends Screen {
         CinematicNineSlice.blitNineSlice(g, CinematicTextures.NAMEPLATE_FRAME, 36, 24, 8,
                 plaque.x(), plaque.y(), plaque.width(), plaque.height(), 1.0F);
 
-        int contentW = 14 + 5 + this.font.width(titleStr);
+        int contentW = 16 + 5 + this.font.width(titleStr);
         int startX = plaque.x() + Math.max(8, (plaque.width() - contentW) / 2);
         CinematicNineSlice.blitSprite(g, CinematicTextures.ICONS,
-                startX, plaque.y() + (plaque.height() - 14) / 2, 14, 14,
+                startX, plaque.y() + (plaque.height() - 16) / 2, 16, 16,
                 Icon.SOCIAL_JOURNAL.u(), Icon.SOCIAL_JOURNAL.v(),
                 CinematicTextures.ICON_SIZE, CinematicTextures.ICON_SIZE,
                 CinematicTextures.ICON_ATLAS_SIZE, CinematicTextures.ICON_ATLAS_SIZE, 1.0F);
-        int maxTextW = Math.max(24, plaque.x() + plaque.width() - 8 - (startX + 19));
+        int maxTextW = Math.max(24, plaque.x() + plaque.width() - 8 - (startX + 21));
         String shown = clampString(this.font, titleStr, maxTextW);
-        g.drawString(this.font, shown, startX + 19,
+        g.drawString(this.font, shown, startX + 21,
                 DialogueChoiceLayout.centeredTextY(plaque, this.font.lineHeight),
                 CinematicPalette.SPEAKER_GOLD, true);
     }
@@ -374,7 +375,7 @@ public final class SocialJournalScreen extends Screen {
                 closeButtonRect.x(), closeButtonRect.y(), closeButtonRect.width(), closeButtonRect.height(),
                 hovered ? 20 : 0, 0, 20, 20, 60, 20, 1.0F);
         CinematicNineSlice.blitSprite(g, CinematicTextures.ICONS,
-                closeButtonRect.x() + 4, closeButtonRect.y() + 4, 12, 12,
+                closeButtonRect.x() + 2, closeButtonRect.y() + 2, 16, 16,
                 Icon.VERB_DECLINE.u(), Icon.VERB_DECLINE.v(),
                 CinematicTextures.ICON_SIZE, CinematicTextures.ICON_SIZE,
                 CinematicTextures.ICON_ATLAS_SIZE, CinematicTextures.ICON_ATLAS_SIZE, 1.0F);
@@ -437,9 +438,9 @@ public final class SocialJournalScreen extends Screen {
 
             int badgeCount = counts[i];
             if (compact) {
-                int iconX = r.x() + (r.width() - 14) / 2;
-                int iconY = r.y() + (r.height() - 14) / 2;
-                CinematicNineSlice.blitSprite(g, CinematicTextures.ICONS, iconX, iconY, 14, 14,
+                int iconX = r.x() + (r.width() - 16) / 2;
+                int iconY = r.y() + (r.height() - 16) / 2;
+                CinematicNineSlice.blitSprite(g, CinematicTextures.ICONS, iconX, iconY, 16, 16,
                         icons[i].u(), icons[i].v(),
                         CinematicTextures.ICON_SIZE, CinematicTextures.ICON_SIZE,
                         CinematicTextures.ICON_ATLAS_SIZE, CinematicTextures.ICON_ATLAS_SIZE, 1.0F);
@@ -453,8 +454,8 @@ public final class SocialJournalScreen extends Screen {
                 }
             } else {
                 int iconX = r.x() + 5;
-                int iconY = r.y() + (r.height() - 12) / 2;
-                CinematicNineSlice.blitSprite(g, CinematicTextures.ICONS, iconX, iconY, 12, 12,
+                int iconY = r.y() + (r.height() - 16) / 2;
+                CinematicNineSlice.blitSprite(g, CinematicTextures.ICONS, iconX, iconY, 16, 16,
                         icons[i].u(), icons[i].v(),
                         CinematicTextures.ICON_SIZE, CinematicTextures.ICON_SIZE,
                         CinematicTextures.ICON_ATLAS_SIZE, CinematicTextures.ICON_ATLAS_SIZE, 1.0F);
@@ -473,7 +474,7 @@ public final class SocialJournalScreen extends Screen {
                             CinematicPalette.CYAN_TEXT, false);
                 }
 
-                int textX = iconX + 15;
+                int textX = iconX + 19;
                 int maxTextW = Math.max(14, r.x() + r.width() - (badgeW > 0 ? badgeW + 8 : 5) - textX);
                 String raw = labels[i].getString();
                 String shown = clampString(this.font, raw, maxTextW);
@@ -763,11 +764,16 @@ public final class SocialJournalScreen extends Screen {
                         width, CinematicPalette.PARCHMENT_INK_MUTED, 3);
             }
             if (!n.disclosedAmbition().isBlank()) {
-                addParagraph(out, Component.translatable("mcaconversations.journal.ambition", localizeComponent(n.disclosedAmbition())),
+                addParagraph(out, Component.translatable("mcaconversations.journal.ambition",
+                                CinematicLabelResolver.resolveKeyOrHumanize(n.disclosedAmbition())),
                         width, CinematicPalette.PARCHMENT_INK, 3);
             }
             if (!n.interests().isEmpty()) {
-                addParagraph(out, Component.translatable("mcaconversations.journal.interests", String.join(", ", n.interests())),
+                List<String> formatted = new ArrayList<>(n.interests().size());
+                for (String token : n.interests()) {
+                    formatted.add(localizeOrFormat(token));
+                }
+                addParagraph(out, Component.translatable("mcaconversations.journal.interests", String.join(", ", formatted)),
                         width, CinematicPalette.PARCHMENT_INK, 3);
             }
             if (!n.familyLinks().isEmpty()) {
@@ -906,7 +912,7 @@ public final class SocialJournalScreen extends Screen {
         List<ActionSpec> current = new ArrayList<>();
         int curW = 0;
         for (ActionSpec spec : actions) {
-            int w = Math.min(maxRowW, Math.max(48, this.font.width(spec.label()) + 24));
+            int w = Math.min(maxRowW, Math.max(52, this.font.width(spec.label()) + 28));
             if (!current.isEmpty() && curW + gapX + w > maxRowW) {
                 rows.add(current);
                 current = new ArrayList<>();
@@ -924,7 +930,7 @@ public final class SocialJournalScreen extends Screen {
         for (List<ActionSpec> row : rows) {
             int x = page.x() + 10;
             for (ActionSpec spec : row) {
-                int w = Math.min(maxRowW, Math.max(48, this.font.width(spec.label()) + 24));
+                int w = Math.min(maxRowW, Math.max(52, this.font.width(spec.label()) + 28));
                 Rect r = new Rect(x, y, w, btnH);
                 placedActions.add(new PlacedRect<>(r, spec));
                 boolean hovered = r.contains(mouseX, mouseY);
@@ -933,13 +939,13 @@ public final class SocialJournalScreen extends Screen {
                         hovered ? 36 : 32, hovered ? 24 : 20, hovered ? 8 : 6,
                         r.x(), r.y(), r.width(), r.height(), 1.0F);
                 CinematicNineSlice.blitSprite(g, CinematicTextures.ICONS,
-                        r.x() + 5, r.y() + (r.height() - 12) / 2, 12, 12,
+                        r.x() + 5, r.y() + (r.height() - 16) / 2, 16, 16,
                         spec.icon().u(), spec.icon().v(),
                         CinematicTextures.ICON_SIZE, CinematicTextures.ICON_SIZE,
                         CinematicTextures.ICON_ATLAS_SIZE, CinematicTextures.ICON_ATLAS_SIZE, 1.0F);
-                int maxLblW = Math.max(16, r.width() - 22);
+                int maxLblW = Math.max(16, r.width() - 27);
                 String shown = clampString(this.font, spec.label().getString(), maxLblW);
-                g.drawString(this.font, shown, r.x() + 19,
+                g.drawString(this.font, shown, r.x() + 23,
                         DialogueChoiceLayout.centeredTextY(r, this.font.lineHeight),
                         hovered ? CinematicPalette.TEXT_FOCUSED : CinematicPalette.TEXT_PRIMARY, true);
                 x += w + gapX;

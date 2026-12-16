@@ -22,7 +22,7 @@ MCA: Conversations uses Forge/NeoForge's TOML configuration specs (and uses the 
 | Key | Default | Values / Range | Effect |
 |---|---|---|---|
 | `hubEntryMode` | `ADDITIVE` | `ADDITIVE`, `REPLACE`, `HIDDEN` | `ADDITIVE`: keeps MCA's **Chat** button and adds **Let's have a proper chat**. `REPLACE`: redirects MCA's **Chat** button to the hub and hides the extra button. `HIDDEN`: hides the hub button while keeping Chat Mode, gossip, and histories active |
-| `keepDialogueGuiOpen` | `true` | `true` / `false` | Keeps the Conversations GUI open after clicking native MCA dialogue buttons (`Chat`, `Rumors`, `Tell joke`, `Hug`, etc.) and in-GUI actions, showing villager replies inside the GUI instead of closing out to chat |
+| `keepDialogueGuiOpen` | `true` | `true` / `false` | Keeps the Conversations GUI open after clicking native MCA dialogue buttons (`Chat`, `Rumors`, `Tell joke`, `Hug`, etc.) and in-GUI actions, showing villager replies inside the GUI instead of closing out to chat. `Trade`, `Inventory`, `Pick up`, *(2.0.2+)* `Go home`, and `Other` (`mcamobcompat_other`) always leave the GUI |
 | `enableTopics` | `true` | `true` / `false` | Master toggle for converted branching topics; `false` forces legacy one-line fallback results |
 | `enableStates` | `true` | `true` / `false` | Enables short-lived mood flags (`grateful`, `grieving`, `elated`, `annoyed`, `smitten`, `proud`) |
 | `enableTemplates` | `true` | `true` / `false` | Enables dynamic template substitutions (gift item names, villager/spouse/village names); `false` uses neutral fallbacks |

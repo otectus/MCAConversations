@@ -1,4 +1,4 @@
-# Player Guide — MCA: Conversations 2.0.0
+# Player Guide — MCA: Conversations 2.0.2
 
 ## First Arrival & Natural Connections
 
@@ -15,6 +15,9 @@ Press `J` (rebindable in Controls under **MCA: Conversations**) to open your **S
 
 Accepting or starting a shared pastime (`sit_together`, `share_meal`, `short_walk`, `campfire_chat`, `visit_gathering_place`, `watch_sun`, `exchange_stories`, `informal_celebration`, `chess`, or `dice`) builds friendship through shared experiences without forcing material quest rewards.
 
-## Camera & Comfort Options
+## Cinematic Dialogue View & Character Info Drawer
 
-`CINEMATIC` presentation softly frames the speaking villager (or conversation group centroid) while pulling forward automatically near walls. You can switch anytime in configuration or settings between `CINEMATIC`, `RESPONSIVE`, `MINIMAL`, or `MCA_ORIGINAL`, or enable reduced motion / turn off cinematic framing (`[camera] cinematicCameraEnabled = false`).
+`CINEMATIC` presentation renders pixel-art nine-slice cards and category icons calibrated to stay sharp and undistorted across GUI scales and window aspect ratios, framing the speaking villager (or conversation group centroid) while pulling forward automatically near walls:
+- **Ambient Needs Strip**: Displays compact live indicators for hunger, thirst, fatigue/energy, mood, health, and Townstead ambient/body temperature directly on the card whenever Townstead or supported attributes are active.
+- **3-Tab Villager Info Drawer (`Overview`, `Genes`, `Needs & World`)**: Open the villager info drawer directly from the card header to browse full MCA genetics, traits, personality, family, village, and profession data alongside Townstead physiological needs, temperature, careers/shifts, and dynamic Townstead submenu actions (`townstead_more`).
+- You can switch anytime in configuration or the Presentation drawer (`P`) between `CINEMATIC`, `RESPONSIVE`, `MINIMAL`, or `MCA_ORIGINAL`, or enable reduced motion / turn off cinematic framing (`[camera] cinematicCameraEnabled = false`).

@@ -294,7 +294,7 @@ public final class DialogueCardSkin implements DialogueSkin {
             graphics.setColor(1.0F, 1.0F, 1.0F, Math.max(0.0F, Math.min(1.0F, alpha)));
             for (Patch patch : patches) {
                 graphics.blit(sheet, patch.x(), patch.y(), patch.width(), patch.height(),
-                        patch.u(), patch.v(), patch.uWidth(), patch.vHeight(), 256, 256);
+                        patch.u(), patch.v(), patch.uWidth(), patch.vHeight(), sourceWidth, sourceHeight);
             }
         } finally {
             graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);

@@ -23,9 +23,51 @@ public final class CinematicTextures {
     public static final ResourceLocation UTILITY_BUTTON = tex("textures/gui/cinematic/utility_button.png");
     public static final ResourceLocation ORNAMENTS = tex("textures/gui/cinematic/ornaments.png");
     public static final ResourceLocation ICONS = tex("textures/gui/cinematic/icons.png");
+    public static final ResourceLocation STAT_ICONS = tex("textures/gui/cinematic/stat_icons.png");
+    public static final ResourceLocation STAT_WIDGETS = tex("textures/gui/cinematic/stat_widgets.png");
 
     public static final int ICON_ATLAS_SIZE = 512;
     public static final int ICON_SIZE = 32;
+    public static final int STAT_ICON_ATLAS_W = 128;
+    public static final int STAT_ICON_ATLAS_H = 16;
+    public static final int STAT_ICON_CELL = 16;
+    public static final int STAT_ICON_DRAW_SIZE = 12;
+    public static final int STAT_WIDGETS_W = 64;
+    public static final int STAT_WIDGETS_H = 32;
+
+    /** Crisp 12x12 pixel-art stat icons centered inside 16x16 cells in {@link #STAT_ICONS}. */
+    public enum StatIcon {
+        HEALTH(0),
+        HUNGER(1),
+        THIRST(2),
+        ENERGY(3),
+        TEMPERATURE(4),
+        SCHEDULE(5),
+        FARMER(6),
+        COOK(7);
+
+        private final int col;
+
+        StatIcon(int col) {
+            this.col = col;
+        }
+
+        public int u() {
+            return col * STAT_ICON_CELL;
+        }
+
+        public int v() {
+            return 0;
+        }
+
+        public int tightU() {
+            return col * STAT_ICON_CELL + 2;
+        }
+
+        public int tightV() {
+            return 2;
+        }
+    }
 
     /** Coordinates inside the 512x512 {@link #ICONS} atlas (16x16 grid of 32x32 pixel-art sprites). */
     public enum Icon {

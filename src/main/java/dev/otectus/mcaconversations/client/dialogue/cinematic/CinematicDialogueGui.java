@@ -33,6 +33,7 @@ import dev.otectus.mcaconversations.client.dialogue.UtteranceAgreement;
 import dev.otectus.mcaconversations.client.dialogue.cinematic.crime.CrimeCinematicBridge;
 import dev.otectus.mcaconversations.client.dialogue.cinematic.quests.QuestCinematicBridge;
 import dev.otectus.mcaconversations.client.journal.JournalSurfaceBridge;
+import dev.otectus.mcaconversations.client.townstead.TownsteadClientInfoBridge;
 import dev.otectus.mcaconversations.conversation.ConversationSession;
 import dev.otectus.mcaconversations.network.ConversationsNetwork;
 import dev.otectus.mcaconversations.network.SocialJournalActionC2SPacket;
@@ -52,8 +53,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.lwjgl.glfw.GLFW;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalInt;
@@ -118,18 +121,46 @@ public final class CinematicDialogueGui {
     private record PlacedCategory(Rect rect, int index, CinematicMenuModel.CategoryEntry entry) {
     }
 
+    private enum InfoTab {
+        OVERVIEW,
+        NEEDS,
+        TRAITS_GENES
+    }
+
+    private record PlacedInfoTab(Rect rect, InfoTab tab) {
+    }
+
+    private record PlacedNeedChip(Rect rect, List<Component> tooltip) {
+    }
+
     private record DrawerEntry(Component label, Component value, boolean actionable, Runnable onClick,
-                               int colorArgb, boolean header) {
+                               int colorArgb, boolean header, float barRatio, int barColorArgb,
+                               @Nullable CinematicTextures.StatIcon statIcon) {
         static DrawerEntry header(Component label) {
-            return new DrawerEntry(label, null, false, null, CinematicPalette.GOLD_ACCENT, true);
+            return new DrawerEntry(label, null, false, null, CinematicPalette.GOLD_ACCENT, true, -1.0F, 0, null);
         }
 
         static DrawerEntry info(Component label, Component value, int colorArgb) {
-            return new DrawerEntry(label, value, false, null, colorArgb, false);
+            return new DrawerEntry(label, value, false, null, colorArgb, false, -1.0F, 0, null);
+        }
+
+        static DrawerEntry info(Component label, Component value, int colorArgb,
+                                @Nullable CinematicTextures.StatIcon statIcon) {
+            return new DrawerEntry(label, value, false, null, colorArgb, false, -1.0F, 0, statIcon);
+        }
+
+        static DrawerEntry infoBar(Component label, Component value, int colorArgb, float barRatio, int barColorArgb) {
+            return infoBar(label, value, colorArgb, barRatio, barColorArgb, null);
+        }
+
+        static DrawerEntry infoBar(Component label, Component value, int colorArgb, float barRatio, int barColorArgb,
+                                   @Nullable CinematicTextures.StatIcon statIcon) {
+            return new DrawerEntry(label, value, false, null, colorArgb, false,
+                    Math.max(0.0F, Math.min(1.0F, barRatio)), barColorArgb, statIcon);
         }
 
         static DrawerEntry action(Component label, Component value, Runnable onClick) {
-            return new DrawerEntry(label, value, true, onClick, CinematicPalette.TEXT_PRIMARY, false);
+            return new DrawerEntry(label, value, true, onClick, CinematicPalette.TEXT_PRIMARY, false, -1.0F, 0, null);
         }
     }
 
@@ -151,8 +182,10 @@ public final class CinematicDialogueGui {
     private int optionsScroll;
     private int dialogueScroll;
     private UtilityDrawer activeDrawer = UtilityDrawer.NONE;
+    private InfoTab activeInfoTab = InfoTab.OVERVIEW;
     private int drawerSelectedIndex;
     private int drawerScroll;
+    private String lastSyncedLayout = "main";
     private ResourceLocation activeExtensionDrawerExtId;
     private ResourceLocation activeExtensionDrawerPanelId;
 
@@ -179,6 +212,8 @@ public final class CinematicDialogueGui {
     private final List<Rect> rawOptionDocRects = new ArrayList<>();
     private final List<PlacedDrawerRow> placedDrawerRows = new ArrayList<>();
     private final List<Rect> rawDrawerDocRects = new ArrayList<>();
+    private final List<PlacedInfoTab> placedInfoTabs = new ArrayList<>();
+    private final List<PlacedNeedChip> placedNeedChips = new ArrayList<>();
     private int optionsDocHeight;
     private int drawerDocHeight;
     private int lastDrawerBodyHeight;
@@ -216,8 +251,12 @@ public final class CinematicDialogueGui {
         optionsScroll = 0;
         dialogueScroll = 0;
         activeDrawer = UtilityDrawer.NONE;
+        activeInfoTab = InfoTab.OVERVIEW;
         drawerSelectedIndex = 0;
         drawerScroll = 0;
+        lastSyncedLayout = "main";
+        placedInfoTabs.clear();
+        placedNeedChips.clear();
         activeExtensionDrawerExtId = null;
         activeExtensionDrawerPanelId = null;
         syncRequested = false;
@@ -280,6 +319,8 @@ public final class CinematicDialogueGui {
         boolean mouseMoved = mouseX != lastMouseX || mouseY != lastMouseY;
         pendingTooltip = null;
         pendingTooltipLines = null;
+        placedNeedChips.clear();
+        placedInfoTabs.clear();
         syncConfirmationArming();
 
         Minecraft mc = Minecraft.getInstance();
@@ -334,6 +375,27 @@ public final class CinematicDialogueGui {
                 ? McaClientScreenBridge.buttonsForLayout(in.hostScreen(), "locations") : List.of();
         List<McaClientScreenBridge.McaButtonSpec> professionBtns = in.hostScreen() != null
                 ? McaClientScreenBridge.buttonsForLayout(in.hostScreen(), "professions") : List.of();
+        String currentMcaLayout = in.hostScreen() != null ? McaClientScreenBridge.activeScreen(in.hostScreen()) : "main";
+        boolean isCoreMcaLayout = currentMcaLayout.isBlank()
+                || "main".equals(currentMcaLayout)
+                || "interact".equals(currentMcaLayout)
+                || "locations".equals(currentMcaLayout)
+                || "work".equals(currentMcaLayout)
+                || "dialogue".equals(currentMcaLayout)
+                || "dialogue_tree".equals(currentMcaLayout)
+                || "professions".equals(currentMcaLayout);
+        List<McaClientScreenBridge.McaButtonSpec> activeLayoutBtns = (in.hostScreen() != null && !isCoreMcaLayout)
+                ? McaClientScreenBridge.buttonsForLayout(in.hostScreen(), currentMcaLayout)
+                : List.of();
+        if (!currentMcaLayout.equals(lastSyncedLayout)) {
+            if (!isCoreMcaLayout || "professions".equals(currentMcaLayout)) {
+                selectedCategoryId = CinematicMenuModel.CAT_ACTIONS;
+                focusedOptionIndex = 0;
+                optionsScroll = 0;
+                activeDrawer = UtilityDrawer.NONE;
+            }
+            lastSyncedLayout = currentMcaLayout;
+        }
 
         boolean questsModLoaded = in.hostScreen() != null && in.villagerId() != null
                 && QuestCinematicBridge.isQuestsLoaded();
@@ -362,7 +424,7 @@ public final class CinematicDialogueGui {
         CinematicMenuModel.Snapshot snapshot = CinematicMenuModel.build(new CinematicMenuModel.Input(
                 in.villagerId(),
                 profile.name() != null && !profile.name().getString().isBlank() ? profile.name() : in.speakerName(),
-                in.hostScreen() != null ? McaClientScreenBridge.activeScreen(in.hostScreen()) : "main",
+                currentMcaLayout,
                 in.activeQuestionId(),
                 in.mcaDialogAnswers(),
                 offer,
@@ -375,6 +437,7 @@ public final class CinematicDialogueGui {
                 workBtns,
                 locationBtns,
                 professionBtns,
+                activeLayoutBtns,
                 in.hostScreen() != null ? () -> McaClientScreenBridge.setLayout(in.hostScreen(), "main") : null,
                 harvester,
                 ClientSocialSink.latestSync().orElse(null),
@@ -641,20 +704,21 @@ public final class CinematicDialogueGui {
         ClientSocialSink.activeGroup().ifPresent(group -> {
             if (group.participantVillagerIds().size() > 1) {
                 int gx = metaCursorX[0];
-                int gy = np.y() + (np.height() - 12) / 2;
-                if (gx + 28 < utilLeft) {
-                    CinematicNineSlice.blitSprite(g, CinematicTextures.ICONS, gx, gy, 12, 12,
+                int gy = np.y() + (np.height() - 16) / 2;
+                if (gx + 32 < utilLeft) {
+                    CinematicNineSlice.blitSprite(g, CinematicTextures.ICONS, gx, gy, 16, 16,
                             CinematicTextures.Icon.GROUP.u(), CinematicTextures.Icon.GROUP.v(),
                             CinematicTextures.ICON_SIZE, CinematicTextures.ICON_SIZE,
                             CinematicTextures.ICON_ATLAS_SIZE, CinematicTextures.ICON_ATLAS_SIZE, openAlpha);
                     g.drawString(font, String.valueOf(group.participantVillagerIds().size()),
-                            gx + 13, gy + 2, CinematicPalette.withAlpha(CinematicPalette.CYAN_TEXT, openAlpha), true);
-                    metaCursorX[0] = gx + 28;
+                            gx + 17, DialogueChoiceLayout.centeredTextY(np, font.lineHeight),
+                            CinematicPalette.withAlpha(CinematicPalette.CYAN_TEXT, openAlpha), true);
+                    metaCursorX[0] = gx + 32;
                 }
             }
         });
         if (lastProfile != null && !lastProfile.professionOrAge().getString().isBlank()) {
-            String roleStr = lastProfile.professionOrAge().getString();
+            String roleStr = CinematicLabelResolver.resolveComponentOrHumanize(lastProfile.professionOrAge()).getString();
             int availRoleW = utilLeft - 6 - metaCursorX[0];
             if (availRoleW >= 26) {
                 int roleTextW = Math.min(availRoleW - 10, font.width(roleStr));
@@ -662,15 +726,15 @@ public final class CinematicDialogueGui {
                         ? font.plainSubstrByWidth(roleStr, Math.max(8, roleTextW - font.width(".."))) + ".."
                         : roleStr;
                 int pillW = font.width(shownRole) + 10;
-                int pillH = Math.max(12, font.lineHeight + 4);
+                int pillH = Math.max(14, font.lineHeight + 5);
                 int pillY = np.y() + (np.height() - pillH) / 2;
-                g.fill(metaCursorX[0], pillY, metaCursorX[0] + pillW, pillY + pillH,
-                        CinematicPalette.withAlpha(CinematicPalette.PLAQUE, spkAlpha));
-                g.renderOutline(metaCursorX[0], pillY, pillW, pillH,
-                        CinematicPalette.withAlpha(CinematicPalette.GOLD_DIVIDER, spkAlpha));
+                CinematicNineSlice.blitNineSliceRegion(g, CinematicTextures.STAT_WIDGETS,
+                        0, 0, 24, 16, 4,
+                        CinematicTextures.STAT_WIDGETS_W, CinematicTextures.STAT_WIDGETS_H,
+                        metaCursorX[0], pillY, pillW, pillH, spkAlpha);
                 g.drawString(font, shownRole, metaCursorX[0] + 5,
                         DialogueChoiceLayout.centeredTextY(new Rect(metaCursorX[0], pillY, pillW, pillH), font.lineHeight),
-                        CinematicPalette.withAlpha(CinematicPalette.GOLD_MUTED, spkAlpha), false);
+                        CinematicPalette.withAlpha(CinematicPalette.GOLD_MUTED, spkAlpha), true);
             }
         }
 
@@ -717,6 +781,146 @@ public final class CinematicDialogueGui {
             g.fill(sb.x() + 1, thumbY, sb.x() + sb.width() - 1, thumbY + thumbH,
                     CinematicPalette.withAlpha(CinematicPalette.PARCHMENT_SCROLL_THUMB, openAlpha));
         }
+
+        drawAmbientNeedsStrip(g, font, layout, box, openAlpha, mouseX, mouseY);
+    }
+
+    private void drawAmbientNeedsStrip(
+            GuiGraphics g, Font font, CinematicLayout.Layout layout,
+            Rect box, float openAlpha, int mouseX, int mouseY) {
+        if (lastProfile == null) {
+            return;
+        }
+        TownsteadClientInfoBridge.TownsteadCharacterSnapshot ts =
+                lastProfile.townstead() != null ? lastProfile.townstead() : TownsteadClientInfoBridge.TownsteadCharacterSnapshot.EMPTY;
+        boolean showHealth = lastProfile.maxHealth() > 0.0F;
+        if (!showHealth && !ts.anyNeedShown()) {
+            return;
+        }
+        int stripLeft = box.x() + 38;
+        int stripRight = box.x() + box.width() - 8;
+        int availW = stripRight - stripLeft;
+        if (availW < 36) {
+            return;
+        }
+        List<NeedChipSpec> chips = new ArrayList<>(5);
+        if (showHealth) {
+            int curHp = Math.round(lastProfile.health());
+            int maxHp = Math.round(lastProfile.maxHealth());
+            float hpPct = Math.max(0.0F, Math.min(1.0F, lastProfile.health() / lastProfile.maxHealth()));
+            List<Component> tip = List.of(
+                    Component.translatable("gui.mcaconversations.cinematic.info.need_chip.health", curHp, maxHp),
+                    Component.translatable("gui.mcaconversations.cinematic.info.need_chip.hint"));
+            chips.add(new NeedChipSpec(CinematicTextures.StatIcon.HEALTH, curHp + "/" + maxHp,
+                    healthColor(hpPct), tip));
+        }
+        if (ts.hungerShown()) {
+            List<Component> tip = new ArrayList<>();
+            tip.add(Component.translatable("gui.mcaconversations.cinematic.info.need_chip.hunger",
+                    ts.hungerState(), ts.hunger()));
+            if (!ts.workBlockedReasonKey().isEmpty()) {
+                tip.add(CinematicLabelResolver.resolveKeyOrHumanize(ts.workBlockedReasonKey()));
+            }
+            tip.add(Component.translatable("gui.mcaconversations.cinematic.info.need_chip.hint"));
+            chips.add(new NeedChipSpec(CinematicTextures.StatIcon.HUNGER,
+                    Integer.toString(ts.hunger()), ts.hungerColorArgb(), tip));
+        }
+        if (ts.thirstShown()) {
+            List<Component> tip = List.of(
+                    Component.translatable("gui.mcaconversations.cinematic.info.need_chip.thirst",
+                            ts.thirstState(), ts.thirst()),
+                    Component.translatable("gui.mcaconversations.cinematic.info.need_chip.hint"));
+            chips.add(new NeedChipSpec(CinematicTextures.StatIcon.THIRST,
+                    Integer.toString(ts.thirst()), ts.thirstColorArgb(), tip));
+        }
+        if (ts.fatigueShown()) {
+            List<Component> tip = new ArrayList<>();
+            tip.add(Component.translatable("gui.mcaconversations.cinematic.info.need_chip.energy",
+                    ts.fatigueState(), ts.energy()));
+            if (ts.collapsed()) {
+                tip.add(Component.translatable("gui.mcaconversations.cinematic.info.status.collapsed"));
+            }
+            tip.add(Component.translatable("gui.mcaconversations.cinematic.info.need_chip.hint"));
+            chips.add(new NeedChipSpec(CinematicTextures.StatIcon.ENERGY,
+                    Integer.toString(ts.energy()), ts.fatigueColorArgb(), tip));
+        }
+        if (ts.temperatureShown()) {
+            String tempStr = formatTenths(ts.bodyTempTenths(), ts.fahrenheit());
+            List<Component> tip = new ArrayList<>();
+            if (!ts.tempTooltip().getString().isBlank()) {
+                tip.add(ts.tempTooltip());
+            } else {
+                tip.add(Component.translatable("gui.mcaconversations.cinematic.info.temperature")
+                        .append(": ").append(ts.tempTier()));
+            }
+            tip.add(Component.translatable("gui.mcaconversations.cinematic.info.need_chip.hint"));
+            chips.add(new NeedChipSpec(CinematicTextures.StatIcon.TEMPERATURE,
+                    tempStr, ts.tempColorArgb(), tip));
+        }
+        if (chips.isEmpty()) {
+            return;
+        }
+        int gap = 3;
+        int chipH = Math.max(16, font.lineHeight + 7);
+        int maxAllowedBottom = layout.lowerPanel().y() - 3;
+        int chipY = Math.min(box.y() + box.height() - chipH / 2, maxAllowedBottom - chipH);
+
+        List<NeedChipSpec> fitted = new ArrayList<>(chips.size());
+        List<Integer> fittedWidths = new ArrayList<>(chips.size());
+        int usedW = 0;
+        for (NeedChipSpec chip : chips) {
+            int w = 4 + CinematicTextures.STAT_ICON_DRAW_SIZE + 2 + font.width(chip.text()) + 4;
+            int nextW = fitted.isEmpty() ? w : usedW + gap + w;
+            if (nextW > availW) {
+                break;
+            }
+            fitted.add(chip);
+            fittedWidths.add(w);
+            usedW = nextW;
+        }
+        if (fitted.isEmpty()) {
+            return;
+        }
+
+        int cursorRight = stripRight;
+        for (int i = fitted.size() - 1; i >= 0; i--) {
+            NeedChipSpec chip = fitted.get(i);
+            int w = fittedWidths.get(i);
+            int x = cursorRight - w;
+            Rect r = new Rect(x, chipY, w, chipH);
+            placedNeedChips.add(new PlacedNeedChip(r, chip.tooltip()));
+            boolean hovered = r.contains(mouseX, mouseY);
+            CinematicNineSlice.blitNineSliceRegion(g, CinematicTextures.STAT_WIDGETS,
+                    hovered ? 24 : 0, 0, 24, 16, 4,
+                    CinematicTextures.STAT_WIDGETS_W, CinematicTextures.STAT_WIDGETS_H,
+                    r.x(), r.y(), r.width(), r.height(), openAlpha);
+            CinematicNineSlice.blitSprite(g, CinematicTextures.STAT_ICONS,
+                    r.x() + 4, r.y() + (r.height() - CinematicTextures.STAT_ICON_DRAW_SIZE) / 2,
+                    CinematicTextures.STAT_ICON_DRAW_SIZE, CinematicTextures.STAT_ICON_DRAW_SIZE,
+                    chip.icon().tightU(), chip.icon().tightV(),
+                    CinematicTextures.STAT_ICON_DRAW_SIZE, CinematicTextures.STAT_ICON_DRAW_SIZE,
+                    CinematicTextures.STAT_ICON_ATLAS_W, CinematicTextures.STAT_ICON_ATLAS_H, openAlpha);
+            g.drawString(font, chip.text(), r.x() + 18,
+                    DialogueChoiceLayout.centeredTextY(r, font.lineHeight),
+                    CinematicPalette.withAlpha(chip.colorArgb(), openAlpha), true);
+            if (hovered) {
+                pendingTooltipLines = chip.tooltip();
+            }
+            cursorRight = x - gap;
+        }
+    }
+
+    private static int healthColor(float hpPct) {
+        if (hpPct >= 0.6F) {
+            return 0xFF7CB86B;
+        }
+        if (hpPct >= 0.3F) {
+            return 0xFFDCA840;
+        }
+        return 0xFFD45B56;
+    }
+
+    private record NeedChipSpec(CinematicTextures.StatIcon icon, String text, int colorArgb, List<Component> tooltip) {
     }
 
     private void drawEntityPortrait(GuiGraphics graphics, Rect frame, LivingEntity speaker) {
@@ -769,7 +973,7 @@ public final class CinematicDialogueGui {
                         r.x(), r.y(), r.width(), r.height(),
                         uOffset, 0, 20, 20, 60, 20, alpha);
                 CinematicNineSlice.blitSprite(g, CinematicTextures.ICONS,
-                        r.x() + (r.width() - 12) / 2, r.y() + (r.height() - 12) / 2, 12, 12,
+                        r.x() + (r.width() - 16) / 2, r.y() + (r.height() - 16) / 2, 16, 16,
                         icons[i].u(), icons[i].v(), CinematicTextures.ICON_SIZE, CinematicTextures.ICON_SIZE,
                         CinematicTextures.ICON_ATLAS_SIZE, CinematicTextures.ICON_ATLAS_SIZE, alpha);
                 if (hovered) {
@@ -788,8 +992,9 @@ public final class CinematicDialogueGui {
                             uOffset, 0, 20, 20, 60, 20, alpha);
                     if (ext.spec().iconTexture() != null) {
                         CinematicNineSlice.blitSprite(g, ext.spec().iconTexture(),
-                                r.x() + (r.width() - 12) / 2, r.y() + (r.height() - 12) / 2, 12, 12,
-                                ext.spec().iconU(), ext.spec().iconV(), 16, 16,
+                                r.x() + (r.width() - 16) / 2, r.y() + (r.height() - 16) / 2, 16, 16,
+                                ext.spec().iconU(), ext.spec().iconV(),
+                                ext.spec().iconWidth(), ext.spec().iconHeight(),
                                 ext.spec().textureWidth(), ext.spec().textureHeight(), alpha);
                     }
                     if (ext.spec().hasBadge()) {
@@ -820,9 +1025,9 @@ public final class CinematicDialogueGui {
                 b.x(), b.y(), b.width(), b.height(), openAlpha);
         int textX = b.x() + 10;
         if (n.iconTexture() != null) {
-            CinematicNineSlice.blitSprite(g, n.iconTexture(), b.x() + 8, b.y() + (b.height() - 12) / 2,
-                    12, 12, 0, 0, 16, 16, 16, 16, openAlpha);
-            textX += 16;
+            CinematicNineSlice.blitSprite(g, n.iconTexture(), b.x() + 8, b.y() + (b.height() - 16) / 2,
+                    16, 16, 0, 0, 16, 16, 16, 16, openAlpha);
+            textX += 20;
         }
         int color = n.accentColor() != 0 ? n.accentColor() : CinematicPalette.CYAN_TEXT;
         g.drawString(font, font.plainSubstrByWidth(n.text().getString(), Math.max(40, b.width() - (textX - b.x()) - 8)),
@@ -913,7 +1118,7 @@ public final class CinematicDialogueGui {
                     int textX = iconX + 19;
                     int reserve = cat.hasNewBadge() ? 12 : 4;
                     int maxLabelW = Math.max(16, r.x() + r.width() - reserve - textX);
-                    String str = cat.label().getString();
+                    String str = CinematicLabelResolver.resolveComponentOrHumanize(cat.label()).getString();
                     String shown = font.width(str) > maxLabelW
                             ? font.plainSubstrByWidth(str, Math.max(8, maxLabelW - font.width(".."))) + ".."
                             : str;
@@ -969,17 +1174,18 @@ public final class CinematicDialogueGui {
                         32, 20, 6, breadcrumbBackRect.x(), breadcrumbBackRect.y(),
                         breadcrumbBackRect.width(), breadcrumbBackRect.height(), alpha);
                 CinematicNineSlice.blitSprite(g, CinematicTextures.ICONS,
-                        breadcrumbBackRect.x() + 4, breadcrumbBackRect.y() + (breadcrumbBackRect.height() - 10) / 2,
-                        10, 10, CinematicTextures.Icon.BACK.u(), CinematicTextures.Icon.BACK.v(),
+                        breadcrumbBackRect.x() + 4, breadcrumbBackRect.y() + (breadcrumbBackRect.height() - 8) / 2,
+                        8, 8, CinematicTextures.Icon.BACK.u(), CinematicTextures.Icon.BACK.v(),
                         CinematicTextures.ICON_SIZE, CinematicTextures.ICON_SIZE,
                         CinematicTextures.ICON_ATLAS_SIZE, CinematicTextures.ICON_ATLAS_SIZE, alpha);
-                g.drawString(font, back, breadcrumbBackRect.x() + 16,
+                g.drawString(font, back, breadcrumbBackRect.x() + 14,
                         DialogueChoiceLayout.centeredTextY(breadcrumbBackRect, font.lineHeight),
                         CinematicPalette.withAlpha(CinematicPalette.TEXT_PRIMARY, alpha), true);
             }
             int crumbX = breadcrumbBackRect != null ? breadcrumbBackRect.x() + breadcrumbBackRect.width() + 8 : hdr.x();
             int crumbW = Math.max(20, hdr.x() + hdr.width() - crumbX);
-            String crumb = font.plainSubstrByWidth(snapshot.breadcrumb().getString(), crumbW);
+            String crumb = font.plainSubstrByWidth(
+                    CinematicLabelResolver.resolveComponentOrHumanize(snapshot.breadcrumb()).getString(), crumbW);
             g.drawString(font, crumb, crumbX, DialogueChoiceLayout.centeredTextY(hdr, font.lineHeight),
                     CinematicPalette.withAlpha(CinematicPalette.GOLD_ACCENT, alpha), true);
         }
@@ -998,9 +1204,10 @@ public final class CinematicDialogueGui {
             CinematicMenuModel.OptionEntry opt = options.get(i);
             int keycapW = (showNums && opt.shortcutNumber() > 0) ? 16 : 0;
             int badgeW = !opt.badgeText().isEmpty() ? font.width(opt.badgeText()) + 12 : 0;
-            int lockW = (opt.state() == CinematicMenuModel.OptionState.DISABLED && !opt.informational()) ? 14 : 0;
+            int lockW = (opt.state() == CinematicMenuModel.OptionState.DISABLED && !opt.informational()) ? 20 : 0;
             int textW = Math.max(40, vp.width() - 30 - keycapW - badgeW - lockW - 8);
-            List<FormattedCharSequence> lines = font.split(opt.label(), textW);
+            Component resolvedOptLabel = CinematicLabelResolver.resolveComponentOrHumanize(opt.label());
+            List<FormattedCharSequence> lines = font.split(resolvedOptLabel, textW);
             if (lines.isEmpty()) {
                 lines = List.of(FormattedCharSequence.EMPTY);
             }
@@ -1078,7 +1285,7 @@ public final class CinematicDialogueGui {
                 int textX = iconX + 22;
                 if (showNums && opt.shortcutNumber() > 0) {
                     int reserve = opt.badgeText().isEmpty()
-                            ? ((disabled && !opt.informational()) ? 15 : 0)
+                            ? ((disabled && !opt.informational()) ? 20 : 0)
                             : font.width(opt.badgeText()) + 12;
                     int keyX = r.x() + r.width() - reserve - 20;
                     drawHintKeycap(g, font, Integer.toString(opt.shortcutNumber()), keyX,
@@ -1110,7 +1317,7 @@ public final class CinematicDialogueGui {
                             CinematicPalette.withAlpha(badgeColors[2], alpha), false);
                 } else if (disabled && !opt.informational()) {
                     CinematicNineSlice.blitSprite(g, CinematicTextures.ICONS,
-                            r.x() + r.width() - 18, r.y() + (r.height() - 12) / 2, 12, 12,
+                            r.x() + r.width() - 21, r.y() + (r.height() - 16) / 2, 16, 16,
                             CinematicTextures.Icon.LOCKED.u(), CinematicTextures.Icon.LOCKED.v(),
                             CinematicTextures.ICON_SIZE, CinematicTextures.ICON_SIZE,
                             CinematicTextures.ICON_ATLAS_SIZE, CinematicTextures.ICON_ATLAS_SIZE, alpha * 0.85F);
@@ -1140,10 +1347,10 @@ public final class CinematicDialogueGui {
         rawDrawerDocRects.clear();
         Rect vp = layout.optionsViewport();
         int step = DialogueChoiceLayout.lineStep(font.lineHeight);
-        int headerH = font.lineHeight + 7;
+        int headerH = Math.max(20, font.lineHeight + 8);
 
         Component backLabel = Component.translatable("gui.mcaconversations.utility.back");
-        int backW = Math.max(42, font.width(backLabel) + 18);
+        int backW = Math.max(46, font.width(backLabel) + 25);
         drawerBackRect = new Rect(vp.x() + vp.width() - backW, vp.y(), backW, headerH);
         boolean backHovered = drawerBackRect.contains(mouseX, mouseY);
 
@@ -1163,16 +1370,55 @@ public final class CinematicDialogueGui {
                 backHovered ? 36 : 32, backHovered ? 24 : 20, backHovered ? 8 : 6,
                 drawerBackRect.x(), drawerBackRect.y(), drawerBackRect.width(), drawerBackRect.height(), alpha);
         CinematicNineSlice.blitSprite(g, CinematicTextures.ICONS,
-                drawerBackRect.x() + 5, drawerBackRect.y() + (drawerBackRect.height() - 10) / 2,
-                10, 10, CinematicTextures.Icon.BACK.u(), CinematicTextures.Icon.BACK.v(),
+                drawerBackRect.x() + 3, drawerBackRect.y() + (drawerBackRect.height() - 16) / 2,
+                16, 16, CinematicTextures.Icon.BACK.u(), CinematicTextures.Icon.BACK.v(),
                 CinematicTextures.ICON_SIZE, CinematicTextures.ICON_SIZE,
                 CinematicTextures.ICON_ATLAS_SIZE, CinematicTextures.ICON_ATLAS_SIZE, alpha);
-        g.drawString(font, backLabel, drawerBackRect.x() + 17,
+        g.drawString(font, backLabel, drawerBackRect.x() + 21,
                 DialogueChoiceLayout.centeredTextY(drawerBackRect, font.lineHeight),
                 CinematicPalette.withAlpha(CinematicPalette.TEXT_PRIMARY, alpha), true);
 
+        int bodyTopOffset = headerH + 4;
+        if (activeDrawer == UtilityDrawer.INFO) {
+            int tabY = vp.y() + headerH + 3;
+            int tabH = Math.max(15, font.lineHeight + 6);
+            int tabGap = 4;
+            InfoTab[] tabs = InfoTab.values();
+            Component[] tabLabels = {
+                    Component.translatable("gui.mcaconversations.cinematic.info.tab.overview"),
+                    Component.translatable("gui.mcaconversations.cinematic.info.tab.needs"),
+                    Component.translatable("gui.mcaconversations.cinematic.info.tab.genetics")
+            };
+            int tabW = Math.max(40, (vp.width() - tabGap * (tabs.length - 1)) / tabs.length);
+            int tx = vp.x();
+            for (int i = 0; i < tabs.length; i++) {
+                int w = (i == tabs.length - 1) ? (vp.x() + vp.width() - tx) : tabW;
+                Rect tr = new Rect(tx, tabY, w, tabH);
+                placedInfoTabs.add(new PlacedInfoTab(tr, tabs[i]));
+                boolean active = tabs[i] == activeInfoTab;
+                boolean hovered = tr.contains(mouseX, mouseY);
+                CinematicNineSlice.blitNineSlice(g,
+                        active ? CinematicTextures.SELECTION_CYAN
+                                : (hovered ? CinematicTextures.ROW_HOVER : CinematicTextures.ROW_IDLE),
+                        active ? 36 : 32, active ? 24 : 20, active ? 8 : 6,
+                        tr.x(), tr.y(), tr.width(), tr.height(), alpha);
+                String raw = tabLabels[i].getString();
+                String shown = font.width(raw) > tr.width() - 8
+                        ? font.plainSubstrByWidth(raw, Math.max(8, tr.width() - 8 - font.width(".."))) + ".."
+                        : raw;
+                g.drawCenteredString(font, shown, tr.x() + tr.width() / 2,
+                        DialogueChoiceLayout.centeredTextY(tr, font.lineHeight),
+                        CinematicPalette.withAlpha(active ? CinematicPalette.TEXT_FOCUSED : CinematicPalette.TEXT_PRIMARY, alpha));
+                if (hovered && !shown.equals(raw)) {
+                    pendingTooltip = tabLabels[i];
+                }
+                tx += w + tabGap;
+            }
+            bodyTopOffset = headerH + tabH + 6;
+        }
+
         List<DrawerEntry> entries = buildDrawerEntries();
-        Rect body = new Rect(vp.x(), vp.y() + headerH + 4, vp.width(), Math.max(step, vp.height() - headerH - 4));
+        Rect body = new Rect(vp.x(), vp.y() + bodyTopOffset, vp.width(), Math.max(step, vp.height() - bodyTopOffset));
         lastDrawerBodyHeight = body.height();
         int valCol = 0;
         for (DrawerEntry e : entries) {
@@ -1184,12 +1430,16 @@ public final class CinematicDialogueGui {
         List<List<FormattedCharSequence>> wrapped = new ArrayList<>(entries.size());
         int docH = 0;
         for (DrawerEntry e : entries) {
-            List<FormattedCharSequence> lines = font.split(e.label(), e.actionable() ? Math.max(16, labelW - 21) : labelW);
+            int leftIndent = e.actionable() ? 21 : (e.statIcon() != null ? 15 : 0);
+            List<FormattedCharSequence> lines = font.split(e.label(), Math.max(16, labelW - leftIndent));
             if (lines.isEmpty()) {
                 lines = List.of(FormattedCharSequence.EMPTY);
             }
             wrapped.add(lines);
-            int rowH = e.actionable() ? Math.max(20, lines.size() * step + 6) : lines.size() * step + 2;
+            int barExtra = e.barRatio() >= 0.0F ? 8 : 0;
+            int minContentH = e.actionable() ? Math.max(20, lines.size() * step + 6)
+                    : (e.statIcon() != null ? Math.max(14, lines.size() * step + 2) : lines.size() * step + 2);
+            int rowH = minContentH + barExtra;
             rawDrawerDocRects.add(new Rect(body.x(), docH, body.width(), rowH));
             docH += rowH + 2;
         }
@@ -1207,6 +1457,7 @@ public final class CinematicDialogueGui {
                 int y = body.y() + docRect.y() - drawerScroll;
                 int rowH = docRect.height();
                 Rect r = new Rect(body.x(), y, body.width(), rowH);
+                int barReserve = e.barRatio() >= 0.0F ? 8 : 0;
                 if (e.actionable()) {
                     boolean hovered = r.contains(mouseX, mouseY) && body.contains(mouseX, mouseY);
                     if (mouseMoved && hovered) {
@@ -1227,17 +1478,45 @@ public final class CinematicDialogueGui {
                         placedDrawerRows.add(new PlacedDrawerRow(
                                 new Rect(r.x(), clipTop, r.width(), clipBot - clipTop), i, e));
                     }
+                } else if (e.statIcon() != null) {
+                    int iy = y + (rowH - barReserve - CinematicTextures.STAT_ICON_DRAW_SIZE) / 2;
+                    CinematicNineSlice.blitSprite(g, CinematicTextures.STAT_ICONS,
+                            r.x() + 5, iy,
+                            CinematicTextures.STAT_ICON_DRAW_SIZE, CinematicTextures.STAT_ICON_DRAW_SIZE,
+                            e.statIcon().tightU(), e.statIcon().tightV(),
+                            CinematicTextures.STAT_ICON_DRAW_SIZE, CinematicTextures.STAT_ICON_DRAW_SIZE,
+                            CinematicTextures.STAT_ICON_ATLAS_W, CinematicTextures.STAT_ICON_ATLAS_H, alpha);
                 }
-                int ly = y + (rowH - wrapped.get(i).size() * step) / 2;
+                int textX = r.x() + (e.actionable() ? 27 : (e.statIcon() != null ? 21 : 6));
+                int ly = y + (rowH - barReserve - wrapped.get(i).size() * step) / 2;
                 for (FormattedCharSequence line : lines) {
-                    g.drawString(font, line, r.x() + (e.actionable() ? 27 : 6), ly,
+                    g.drawString(font, line, textX, ly,
                             CinematicPalette.withAlpha(e.colorArgb(), alpha), true);
                     ly += step;
                 }
                 if (e.value() != null) {
                     int vw = font.width(e.value());
-                    g.drawString(font, e.value(), r.x() + r.width() - 6 - vw, y + (rowH - font.lineHeight) / 2,
+                    g.drawString(font, e.value(), r.x() + r.width() - 6 - vw, y + (rowH - barReserve - font.lineHeight) / 2,
                             CinematicPalette.withAlpha(CinematicPalette.GOLD_ACCENT, alpha), true);
+                }
+                if (e.barRatio() >= 0.0F) {
+                    int bx = r.x() + 6;
+                    int bw = Math.max(12, r.width() - 12);
+                    int by = r.y() + rowH - 7;
+                    CinematicNineSlice.blitThreeSliceHorizontal(
+                            g, CinematicTextures.STAT_WIDGETS,
+                            0, 18, 24, 6, 3,
+                            CinematicTextures.STAT_WIDGETS_W, CinematicTextures.STAT_WIDGETS_H,
+                            bx, by, bw, alpha);
+                    int innerW = Math.max(0, bw - 2);
+                    int fillW = Math.round(innerW * e.barRatio());
+                    if (fillW > 0) {
+                        CinematicNineSlice.blitThreeSliceHorizontalTinted(
+                                g, CinematicTextures.STAT_WIDGETS,
+                                28, 18, 24, 4, 2,
+                                CinematicTextures.STAT_WIDGETS_W, CinematicTextures.STAT_WIDGETS_H,
+                                bx + 1, by + 1, fillW, e.barColorArgb(), alpha);
+                    }
                 }
             }
         } finally {
@@ -1278,17 +1557,100 @@ public final class CinematicDialogueGui {
                     null, CinematicPalette.TEXT_MUTED));
             return;
         }
+        switch (activeInfoTab) {
+            case OVERVIEW -> buildInfoOverviewEntries(out, p);
+            case NEEDS -> buildInfoNeedsEntries(out, p);
+            case TRAITS_GENES -> buildInfoGeneticsEntries(out, p);
+        }
+    }
+
+    private void buildInfoOverviewEntries(List<DrawerEntry> out, McaClientScreenBridge.VillagerProfile p) {
         Component unknown = Component.translatable("gui.mcaconversations.cinematic.info.unknown");
+        TownsteadClientInfoBridge.TownsteadCharacterSnapshot ts =
+                p.townstead() != null ? p.townstead() : TownsteadClientInfoBridge.TownsteadCharacterSnapshot.EMPTY;
+
         out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.profession"),
-                p.professionOrAge().getString().isBlank() ? unknown : p.professionOrAge(),
+                p.professionOrAge().getString().isBlank() ? unknown : CinematicLabelResolver.resolveComponentOrHumanize(p.professionOrAge()),
                 CinematicPalette.TEXT_PRIMARY));
+        if (ts.careerTier() > 0) {
+            out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.career_tier"),
+                    Component.translatable("gui.mcaconversations.cinematic.info.tier", ts.careerTier()),
+                    CinematicPalette.GOLD_ACCENT));
+        }
+
+        // Age & Townstead Life Stage
+        Component ageValue = buildAgeSummary(p, ts);
+        if (!ageValue.getString().isBlank()) {
+            out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.age"),
+                    ageValue, CinematicPalette.TEXT_PRIMARY));
+        }
+        if (ts.birthdayStamped() && !ts.birthMonth().getString().isBlank()) {
+            MutableComponent bday = Component.literal(ts.birthDay() + " ").append(ts.birthMonth());
+            if (ts.immortal()) {
+                bday.append(" · ").append(Component.translatable("gui.mcaconversations.cinematic.info.immortal"));
+            } else if (ts.ageless()) {
+                bday.append(" · ").append(Component.translatable("gui.mcaconversations.cinematic.info.ageless"));
+            }
+            out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.birthday"),
+                    bday, CinematicPalette.TEXT_MUTED));
+        }
+
+        if (!p.genderName().getString().isBlank()) {
+            out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.gender"),
+                    CinematicLabelResolver.resolveComponentOrHumanize(p.genderName()), CinematicPalette.TEXT_PRIMARY));
+        }
+        if (p.maxHealth() > 0.0F) {
+            float hpPct = Math.max(0.0F, Math.min(1.0F, p.health() / p.maxHealth()));
+            out.add(DrawerEntry.infoBar(
+                    Component.translatable("gui.mcaconversations.cinematic.info.health"),
+                    Component.literal(Math.round(p.health()) + "/" + Math.round(p.maxHealth())),
+                    CinematicPalette.TEXT_PRIMARY, hpPct, healthColor(hpPct), CinematicTextures.StatIcon.HEALTH));
+        }
+        if (p.infected() || p.pregnant() || ts.collapsed() || !ts.workBlockedReasonKey().isEmpty()) {
+            List<Component> statuses = new ArrayList<>();
+            if (p.infected()) {
+                statuses.add(Component.translatable("gui.mcaconversations.cinematic.info.status.infected"));
+            }
+            if (p.pregnant()) {
+                statuses.add(Component.translatable("gui.mcaconversations.cinematic.info.status.pregnant"));
+            }
+            if (ts.collapsed()) {
+                statuses.add(Component.translatable("gui.mcaconversations.cinematic.info.status.collapsed"));
+            }
+            if (!ts.workBlockedReasonKey().isEmpty()) {
+                statuses.add(CinematicLabelResolver.resolveKeyOrHumanize(ts.workBlockedReasonKey()));
+            }
+            MutableComponent joinedStatus = Component.empty();
+            for (int i = 0; i < statuses.size(); i++) {
+                if (i > 0) {
+                    joinedStatus.append(", ");
+                }
+                joinedStatus.append(statuses.get(i));
+            }
+            out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.status"),
+                    joinedStatus, CinematicPalette.CRIME_TEXT));
+        }
+
         if (!p.moodText().getString().isBlank()) {
             out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.mood"),
-                    p.moodText(), warmMoodColor(p.moodColorArgb())));
+                    CinematicLabelResolver.resolveComponentOrHumanize(p.moodText()), warmMoodColor(p.moodColorArgb())));
         }
         if (!p.personalityName().getString().isBlank()) {
             out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.personality"),
-                    p.personalityName(), CinematicPalette.TEXT_PRIMARY));
+                    CinematicLabelResolver.resolveComponentOrHumanize(p.personalityName()), CinematicPalette.TEXT_PRIMARY));
+        }
+        if (!ts.scheduleActivity().getString().isBlank()) {
+            out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.schedule"),
+                    CinematicLabelResolver.resolveComponentOrHumanize(ts.scheduleActivity()),
+                    CinematicPalette.CYAN_TEXT, CinematicTextures.StatIcon.SCHEDULE));
+        }
+        if (!p.moveState().isBlank()) {
+            out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.move_state"),
+                    CinematicLabelResolver.resolveMoveState(p.moveState()), CinematicPalette.TEXT_MUTED));
+        }
+        if (!p.currentJob().isBlank() && !"none".equalsIgnoreCase(p.currentJob())) {
+            out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.current_job"),
+                    CinematicLabelResolver.resolveChore(p.currentJob()), CinematicPalette.TEXT_MUTED));
         }
         if (!p.traits().isEmpty()) {
             MutableComponent joined = Component.empty();
@@ -1296,7 +1658,7 @@ public final class CinematicDialogueGui {
                 if (i > 0) {
                     joined.append(", ");
                 }
-                joined.append(p.traits().get(i));
+                joined.append(CinematicLabelResolver.resolveComponentOrHumanize(p.traits().get(i)));
             }
             out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.traits"),
                     joined, CinematicPalette.TEXT_MUTED));
@@ -1307,19 +1669,34 @@ public final class CinematicDialogueGui {
                         : (p.hearts() < 0 ? CinematicPalette.CRIME_TEXT : CinematicPalette.TEXT_PRIMARY)));
         if (!p.spouse().getString().isBlank() || !p.marriageStateKey().isBlank()) {
             out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.marriage"),
-                    p.spouse().getString().isBlank() ? Component.literal(p.marriageStateKey()) : p.spouse(),
+                    formatMarriageState(p.marriageStateKey(), p.spouse()),
                     CinematicPalette.TEXT_PRIMARY));
         }
         if ((p.father() != null && !p.father().isBlank()) || (p.mother() != null && !p.mother().isBlank())) {
-            String f = p.father() == null || p.father().isBlank() ? unknown.getString() : p.father();
-            String m = p.mother() == null || p.mother().isBlank() ? unknown.getString() : p.mother();
+            Component parentUnknown = Component.translatable("gui.interact.label.parentUnknown");
+            String f = p.father() == null || p.father().isBlank() ? parentUnknown.getString() : p.father();
+            String m = p.mother() == null || p.mother().isBlank() ? parentUnknown.getString() : p.mother();
             out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.parents"),
                     Component.literal(f + " & " + m), CinematicPalette.TEXT_MUTED));
         }
-        if (!p.analysisSummands().isEmpty()) {
-            out.add(DrawerEntry.header(Component.translatable("gui.mcaconversations.cinematic.info.analysis")));
-            for (String s : p.analysisSummands()) {
-                out.add(DrawerEntry.info(Component.literal(s), null, CinematicPalette.TEXT_MUTED));
+        if (!p.analysisEntries().isEmpty() || !p.analysisSummands().isEmpty()) {
+            Component totalVal = p.analysisTotal().isBlank() ? null : Component.literal(p.analysisTotal());
+            out.add(totalVal != null
+                    ? DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.analysis"),
+                            totalVal, CinematicPalette.GOLD_ACCENT)
+                    : DrawerEntry.header(Component.translatable("gui.mcaconversations.cinematic.info.analysis")));
+            if (!p.analysisEntries().isEmpty()) {
+                for (McaClientScreenBridge.AnalysisEntry entry : p.analysisEntries()) {
+                    int color = entry.value() > 0 ? 0xFF8BE28B
+                            : (entry.value() < 0 ? CinematicPalette.CRIME_TEXT : CinematicPalette.TEXT_MUTED);
+                    out.add(DrawerEntry.info(
+                            CinematicLabelResolver.resolveComponentOrHumanize(entry.label()),
+                            Component.literal(entry.formattedValue()), color));
+                }
+            } else {
+                for (String s : p.analysisSummands()) {
+                    out.add(DrawerEntry.info(Component.literal(s), null, CinematicPalette.TEXT_MUTED));
+                }
             }
         }
         SocialJournalSyncS2CPacket sync = ClientSocialSink.latestSync().orElse(null);
@@ -1330,23 +1707,210 @@ public final class CinematicDialogueGui {
                 }
                 out.add(DrawerEntry.header(Component.translatable("gui.mcaconversations.cinematic.info.relationship")));
                 out.add(DrawerEntry.info(
-                        Component.translatable("mcaconversations.relationship.prose." + note.relationshipLabelKey()),
+                        CinematicLabelResolver.resolveKeyOrHumanize("mcaconversations.relationship.prose." + note.relationshipLabelKey()),
                         null, CinematicPalette.CYAN_TEXT));
                 if (!note.settlementName().isBlank()) {
                     out.add(DrawerEntry.info(Component.translatable("mcaconversations.journal.settlement", note.settlementName()),
                             null, CinematicPalette.TEXT_MUTED));
                 }
                 if (!note.disclosedAmbition().isBlank()) {
-                    out.add(DrawerEntry.info(Component.translatable("mcaconversations.journal.ambition", note.disclosedAmbition()),
+                    out.add(DrawerEntry.info(Component.translatable("mcaconversations.journal.ambition",
+                                    CinematicLabelResolver.resolveKeyOrHumanize(note.disclosedAmbition())),
                             null, CinematicPalette.TEXT_MUTED));
                 }
                 if (!note.interests().isEmpty()) {
+                    List<String> formattedInterests = new ArrayList<>(note.interests().size());
+                    for (String interest : note.interests()) {
+                        formattedInterests.add(CinematicLabelResolver.resolveKeyOrHumanize(interest).getString());
+                    }
                     out.add(DrawerEntry.info(Component.translatable("mcaconversations.journal.interests",
-                            String.join(", ", note.interests())), null, CinematicPalette.TEXT_MUTED));
+                            String.join(", ", formattedInterests)), null, CinematicPalette.TEXT_MUTED));
                 }
                 break;
             }
         }
+    }
+
+    private void buildInfoNeedsEntries(List<DrawerEntry> out, McaClientScreenBridge.VillagerProfile p) {
+        TownsteadClientInfoBridge.TownsteadCharacterSnapshot ts =
+                p.townstead() != null ? p.townstead() : TownsteadClientInfoBridge.TownsteadCharacterSnapshot.EMPTY;
+        if (ts.hungerShown()) {
+            out.add(DrawerEntry.infoBar(
+                    Component.translatable("gui.mcaconversations.cinematic.info.hunger"),
+                    ts.hungerState().copy().append(" (" + ts.hunger() + "/100)"),
+                    CinematicPalette.TEXT_PRIMARY, ts.hunger() / 100.0F, ts.hungerColorArgb(),
+                    CinematicTextures.StatIcon.HUNGER));
+        }
+        if (ts.thirstShown()) {
+            out.add(DrawerEntry.infoBar(
+                    Component.translatable("gui.mcaconversations.cinematic.info.thirst"),
+                    ts.thirstState().copy().append(" (" + ts.thirst() + "/20)"),
+                    CinematicPalette.TEXT_PRIMARY, ts.thirst() / 20.0F, ts.thirstColorArgb(),
+                    CinematicTextures.StatIcon.THIRST));
+        }
+        if (ts.fatigueShown()) {
+            MutableComponent val = ts.fatigueState().copy().append(" (" + ts.energy() + "/20)");
+            if (ts.collapsed()) {
+                val.append(" · ").append(Component.translatable("gui.mcaconversations.cinematic.info.status.collapsed"));
+            }
+            out.add(DrawerEntry.infoBar(
+                    Component.translatable("gui.mcaconversations.cinematic.info.energy"),
+                    val, CinematicPalette.TEXT_PRIMARY, ts.energy() / 20.0F, ts.fatigueColorArgb(),
+                    CinematicTextures.StatIcon.ENERGY));
+        }
+        if (ts.temperatureShown()) {
+            String bodyStr = formatTenths(ts.bodyTempTenths(), ts.fahrenheit());
+            String ambStr = formatTenths(ts.ambientTempTenths(), ts.fahrenheit());
+            MutableComponent tempVal = ts.tempTier().copy().append(" (" + bodyStr + " / " + ambStr + ")");
+            out.add(DrawerEntry.info(
+                    Component.translatable("gui.mcaconversations.cinematic.info.temperature"),
+                    tempVal, ts.tempColorArgb(), CinematicTextures.StatIcon.TEMPERATURE));
+            if (!ts.tempTooltip().getString().isBlank()) {
+                out.add(DrawerEntry.info(ts.tempTooltip(), null, CinematicPalette.TEXT_MUTED));
+            }
+        }
+        if (!ts.scheduleActivity().getString().isBlank()) {
+            out.add(DrawerEntry.info(
+                    Component.translatable("gui.mcaconversations.cinematic.info.schedule"),
+                    CinematicLabelResolver.resolveComponentOrHumanize(ts.scheduleActivity()),
+                    CinematicPalette.CYAN_TEXT, CinematicTextures.StatIcon.SCHEDULE));
+        }
+        if (!ts.workBlockedReasonKey().isEmpty()) {
+            out.add(DrawerEntry.info(
+                    Component.translatable("gui.mcaconversations.cinematic.info.status.work_blocked"),
+                    CinematicLabelResolver.resolveKeyOrHumanize(ts.workBlockedReasonKey()), CinematicPalette.CRIME_TEXT));
+        }
+        if (ts.farmerTier() > 0 || ts.cookTier() > 0) {
+            if (ts.farmerTier() > 0) {
+                float pct = ts.farmerXpToNext() > 0 ? Math.min(1.0F, ts.farmerXp() / (float) ts.farmerXpToNext()) : 1.0F;
+                Component val = ts.farmerXpToNext() > 0
+                        ? Component.translatable("gui.mcaconversations.cinematic.info.tier_progress",
+                                ts.farmerTier(), ts.farmerXp(), ts.farmerXpToNext())
+                        : Component.translatable("gui.mcaconversations.cinematic.info.tier", ts.farmerTier());
+                out.add(DrawerEntry.infoBar(
+                        Component.translatable("gui.mcaconversations.cinematic.info.career.farmer"),
+                        val, CinematicPalette.GOLD_ACCENT, pct, 0xFFC7B58E, CinematicTextures.StatIcon.FARMER));
+            }
+            if (ts.cookTier() > 0) {
+                float pct = ts.cookXpToNext() > 0 ? Math.min(1.0F, ts.cookXp() / (float) ts.cookXpToNext()) : 1.0F;
+                Component val = ts.cookXpToNext() > 0
+                        ? Component.translatable("gui.mcaconversations.cinematic.info.tier_progress",
+                                ts.cookTier(), ts.cookXp(), ts.cookXpToNext())
+                        : Component.translatable("gui.mcaconversations.cinematic.info.tier", ts.cookTier());
+                out.add(DrawerEntry.infoBar(
+                        Component.translatable("gui.mcaconversations.cinematic.info.career.cook"),
+                        val, CinematicPalette.GOLD_ACCENT, pct, 0xFFC7B58E, CinematicTextures.StatIcon.COOK));
+            }
+        }
+        if (!ts.anyNeedShown()) {
+            out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.needs.none"),
+                    null, CinematicPalette.TEXT_MUTED));
+        }
+        if (p.maxHealth() > 0.0F) {
+            float hpPct = Math.max(0.0F, Math.min(1.0F, p.health() / p.maxHealth()));
+            out.add(DrawerEntry.infoBar(
+                    Component.translatable("gui.mcaconversations.cinematic.info.health"),
+                    Component.literal(Math.round(p.health()) + "/" + Math.round(p.maxHealth())),
+                    CinematicPalette.TEXT_PRIMARY, hpPct, healthColor(hpPct), CinematicTextures.StatIcon.HEALTH));
+        }
+    }
+
+    private void buildInfoGeneticsEntries(List<DrawerEntry> out, McaClientScreenBridge.VillagerProfile p) {
+        TownsteadClientInfoBridge.TownsteadCharacterSnapshot ts =
+                p.townstead() != null ? p.townstead() : TownsteadClientInfoBridge.TownsteadCharacterSnapshot.EMPTY;
+        if (ts.heritageAvailable() && p.villagerId() != null) {
+            Screen parent = lastInput != null ? lastInput.hostScreen() : null;
+            out.add(DrawerEntry.action(
+                    Component.translatable("gui.mcaconversations.cinematic.info.open_heritage"),
+                    null,
+                    () -> TownsteadClientInfoBridge.openHeritage(p.villagerId(), parent)));
+        }
+        if (!p.personalityName().getString().isBlank()) {
+            out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.personality"),
+                    CinematicLabelResolver.resolveComponentOrHumanize(p.personalityName()), CinematicPalette.GOLD_ACCENT));
+            if (!p.personalityDescription().getString().isBlank()) {
+                out.add(DrawerEntry.info(CinematicLabelResolver.resolveComponentOrHumanize(p.personalityDescription()),
+                        null, CinematicPalette.TEXT_MUTED));
+            }
+        }
+        if (!p.traitDetails().isEmpty()) {
+            out.add(DrawerEntry.header(Component.translatable("gui.mcaconversations.cinematic.info.traits")));
+            for (McaClientScreenBridge.TraitEntry tr : p.traitDetails()) {
+                out.add(DrawerEntry.info(CinematicLabelResolver.resolveComponentOrHumanize(tr.name()),
+                        null, CinematicPalette.TEXT_PRIMARY));
+                if (!tr.description().getString().isBlank()) {
+                    out.add(DrawerEntry.info(CinematicLabelResolver.resolveComponentOrHumanize(tr.description()),
+                            null, CinematicPalette.TEXT_MUTED));
+                }
+            }
+        } else if (!p.traits().isEmpty()) {
+            out.add(DrawerEntry.header(Component.translatable("gui.mcaconversations.cinematic.info.traits")));
+            for (Component tr : p.traits()) {
+                out.add(DrawerEntry.info(CinematicLabelResolver.resolveComponentOrHumanize(tr),
+                        null, CinematicPalette.TEXT_PRIMARY));
+            }
+        }
+        if (!p.genes().isEmpty()) {
+            out.add(DrawerEntry.header(Component.translatable("gui.mcaconversations.cinematic.info.genes")));
+            for (McaClientScreenBridge.GeneEntry gene : p.genes()) {
+                float pct = Math.max(0.0F, Math.min(1.0F, gene.value()));
+                int percentInt = Math.round(pct * 100.0F);
+                out.add(DrawerEntry.infoBar(
+                        CinematicLabelResolver.resolveComponentOrHumanize(gene.label()),
+                        Component.literal(percentInt + "%"),
+                        CinematicPalette.TEXT_PRIMARY, pct, CinematicPalette.GOLD_ACCENT));
+            }
+        } else {
+            out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.genes.empty"),
+                    null, CinematicPalette.TEXT_MUTED));
+        }
+    }
+
+    private static Component buildAgeSummary(
+            McaClientScreenBridge.VillagerProfile p,
+            TownsteadClientInfoBridge.TownsteadCharacterSnapshot ts) {
+        MutableComponent out = Component.empty();
+        if (!ts.lifeStageLabel().getString().isBlank()) {
+            out.append(ts.lifeStageLabel());
+            if (ts.ageYears() > 0) {
+                out.append(" (" + ts.ageYears() + "y)");
+            }
+            return out;
+        }
+        if (!p.ageStageName().getString().isBlank()) {
+            return p.ageStageName();
+        }
+        return out;
+    }
+
+    private static Component formatMarriageState(String stateKey, Component spouse) {
+        String k = stateKey == null ? "" : stateKey.toLowerCase(Locale.ROOT);
+        boolean hasSpouse = spouse != null && !spouse.getString().isBlank();
+        return switch (k) {
+            case "married_to_villager", "married_to_player", "married" ->
+                    hasSpouse ? Component.translatable("gui.interact.label.married", spouse)
+                            : Component.translatable("gui.interact.label.notmarried");
+            case "engaged" -> hasSpouse
+                    ? Component.translatable("gui.interact.label.engaged", spouse)
+                    : Component.translatable("gui.interact.label.notmarried");
+            case "promised" -> hasSpouse
+                    ? Component.translatable("gui.interact.label.promised", spouse)
+                    : Component.translatable("gui.interact.label.notmarried");
+            case "widow" -> Component.translatable("gui.interact.label.widow");
+            case "single", "notmarried", "" -> hasSpouse
+                    ? spouse : Component.translatable("gui.interact.label.notmarried");
+            default -> k.contains(".") ? CinematicLabelResolver.resolveKeyOrHumanize(k)
+                    : (hasSpouse ? spouse : CinematicLabelResolver.resolveKeyOrHumanize(stateKey));
+        };
+    }
+
+    private static String formatTenths(int tenths, boolean fahrenheit) {
+        if (fahrenheit) {
+            double c = tenths / 10.0D;
+            double f = c * 9.0D / 5.0D + 32.0D;
+            return Math.round(f) + "°F";
+        }
+        return String.format(Locale.ROOT, "%.1f°C", tenths / 10.0D);
     }
 
     private void buildCommunityEntries(List<DrawerEntry> out) {
@@ -1377,8 +1941,8 @@ public final class CinematicDialogueGui {
                 out.add(DrawerEntry.header(Component.translatable("gui.mcaconversations.cinematic.community.standing")));
                 for (var st : rSync.standingEntries()) {
                     out.add(DrawerEntry.info(
-                            Component.translatable("mcaconversations.standing.audience." + st.audienceKey()),
-                            Component.literal(st.bandKey()), CinematicPalette.TEXT_MUTED));
+                            CinematicLabelResolver.resolveKeyOrHumanize("mcaconversations.standing.audience." + st.audienceKey()),
+                            CinematicLabelResolver.resolveKeyOrHumanize(st.bandKey()), CinematicPalette.TEXT_MUTED));
                 }
             }
         });
@@ -1627,6 +2191,20 @@ public final class CinematicDialogueGui {
             return true;
         }
 
+        // Check ambient need chips (jumps directly to Info -> Needs)
+        for (PlacedNeedChip chip : placedNeedChips) {
+            if (chip.rect().contains(mouseX, mouseY)) {
+                activeInfoTab = InfoTab.NEEDS;
+                if (activeDrawer != UtilityDrawer.INFO) {
+                    toggleUtilityDrawer(UtilityDrawer.INFO);
+                } else {
+                    drawerScroll = 0;
+                    DialogueUiSounds.focus();
+                }
+                return true;
+            }
+        }
+
         // Complete typewriter if user clicks inside parchment dialogue body
         if (lastLayout != null && lastLayout.dialogueBox().contains(mouseX, mouseY)) {
             if (!motion.isRevealComplete()) {
@@ -1687,11 +2265,22 @@ public final class CinematicDialogueGui {
             return true;
         }
 
-        // Check utility drawer back & rows
+        // Check utility drawer back, Info tabs & rows
         if (activeDrawer != UtilityDrawer.NONE) {
             if (drawerBackRect != null && drawerBackRect.contains(mouseX, mouseY)) {
                 closeUtilityDrawer();
                 return true;
+            }
+            for (PlacedInfoTab tab : placedInfoTabs) {
+                if (tab.rect().contains(mouseX, mouseY)) {
+                    if (activeInfoTab != tab.tab()) {
+                        activeInfoTab = tab.tab();
+                        drawerScroll = 0;
+                        drawerSelectedIndex = 0;
+                        DialogueUiSounds.focus();
+                    }
+                    return true;
+                }
             }
             for (PlacedDrawerRow dr : placedDrawerRows) {
                 if (dr.rect().contains(mouseX, mouseY)) {
@@ -2297,7 +2886,9 @@ public final class CinematicDialogueGui {
         }
         return switch (id) {
             case "gui.button.trade", "gui.button.inventory", "gui.button.pick_up",
-                    "gui.button.ridehorse", "gui.button.family_tree", "gui.button.gift" -> true;
+                    "gui.button.ridehorse", "gui.button.family_tree", "gui.button.gift",
+                    "gui.button.mcamobcompat_other", "gui.button.pose",
+                    "gui.button.townstead_persona_leave" -> true;
             default -> false;
         };
     }

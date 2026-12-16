@@ -1,11 +1,16 @@
 package dev.otectus.mcaconversations.client.dialogue.cinematic;
 
 import dev.otectus.mcaconversations.McaConversations;
+import dev.otectus.mcaconversations.client.townstead.TownsteadClientInfoBridge;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
 import java.lang.reflect.Constructor;
@@ -39,6 +44,15 @@ public final class McaClientScreenBridge {
             boolean notifyServer) {
     }
 
+    public record GeneEntry(String key, Component label, float value) {
+    }
+
+    public record TraitEntry(Component name, Component description) {
+    }
+
+    public record AnalysisEntry(Component label, int value, String formattedValue) {
+    }
+
     public record VillagerProfile(
             UUID villagerId,
             Component name,
@@ -46,7 +60,16 @@ public final class McaClientScreenBridge {
             Component moodText,
             int moodColorArgb,
             Component personalityName,
+            Component personalityDescription,
             List<Component> traits,
+            List<TraitEntry> traitDetails,
+            List<GeneEntry> genes,
+            Component genderName,
+            Component ageStageName,
+            float health,
+            float maxHealth,
+            boolean infected,
+            boolean pregnant,
             int hearts,
             String marriageStateKey,
             Component spouse,
@@ -55,7 +78,37 @@ public final class McaClientScreenBridge {
             String currentJob,
             String moveState,
             List<String> analysisSummands,
-            String analysisTotal) {
+            List<AnalysisEntry> analysisEntries,
+            String analysisTotal,
+            TownsteadClientInfoBridge.TownsteadCharacterSnapshot townstead) {
+
+        /** Backward-compatible 16-arg constructor for synthetic preview providers and tests. */
+        public VillagerProfile(
+                UUID villagerId,
+                Component name,
+                Component professionOrAge,
+                Component moodText,
+                int moodColorArgb,
+                Component personalityName,
+                List<Component> traits,
+                int hearts,
+                String marriageStateKey,
+                Component spouse,
+                String father,
+                String mother,
+                String currentJob,
+                String moveState,
+                List<String> analysisSummands,
+                String analysisTotal) {
+            this(villagerId, name, professionOrAge, moodText, moodColorArgb,
+                    personalityName, Component.empty(),
+                    traits == null ? List.of() : traits, List.of(), List.of(),
+                    Component.empty(), Component.empty(), 20.0F, 20.0F, false, false,
+                    hearts, marriageStateKey, spouse, father, mother, currentJob, moveState,
+                    analysisSummands == null ? List.of() : analysisSummands, List.of(),
+                    analysisTotal == null ? "" : analysisTotal,
+                    TownsteadClientInfoBridge.TownsteadCharacterSnapshot.EMPTY);
+        }
     }
 
     private static Class<?> cachedScreenClass;
@@ -245,6 +298,16 @@ public final class McaClientScreenBridge {
                 return List.of();
             }
             Set<Object> constraints = rawConstraints(screen);
+            Set<String> hiddenButtonKeys = Set.of();
+            if (layoutName.equals(activeScreen(screen))) {
+                hiddenButtonKeys = new HashSet<>();
+                for (GuiEventListener child : screen.children()) {
+                    if (child instanceof AbstractWidget widget && !widget.visible
+                            && widget.getMessage().getContents() instanceof TranslatableContents tc) {
+                        hiddenButtonKeys.add(tc.getKey());
+                    }
+                }
+            }
             List<McaButtonSpec> result = new ArrayList<>(buttons.length);
             for (Object btn : buttons) {
                 if (btn == null) {
@@ -255,7 +318,7 @@ public final class McaClientScreenBridge {
                 boolean valid = btnIsValidMethod == null || Boolean.TRUE.equals(btnIsValidMethod.invoke(btn, constraints));
                 boolean hideOnFail = btnHideOnFailMethod != null && Boolean.TRUE.equals(btnHideOnFailMethod.invoke(btn));
                 boolean notifyServer = btnNotifyServerMethod != null && Boolean.TRUE.equals(btnNotifyServerMethod.invoke(btn));
-                if (!valid && hideOnFail) {
+                if ((!valid && hideOnFail) || (!id.isEmpty() && hiddenButtonKeys.contains(id))) {
                     continue;
                 }
                 result.add(new McaButtonSpec(btn, id, valid, hideOnFail, notifyServer));
@@ -437,6 +500,11 @@ public final class McaClientScreenBridge {
         }
     }
 
+    /** Whether one of MCA's layout buttons sends its command to the server when pressed. */
+    public static boolean notifiesServer(Object mcaButton) {
+        return Boolean.TRUE.equals(invokeZero(mcaButton, "notifyServer"));
+    }
+
     private static synchronized void ensureDialogueNetworkHandles(Screen screen) {
         Class<?> cls = screen.getClass();
         if (cls == cachedNetworkScreenClass) {
@@ -542,18 +610,29 @@ public final class McaClientScreenBridge {
         Component moodText = Component.empty();
         int moodColorArgb = 0xFFE8E2D4;
         Component personalityName = Component.empty();
+        Component personalityDescription = Component.empty();
         List<Component> traits = new ArrayList<>();
+        List<TraitEntry> traitDetails = new ArrayList<>();
+        List<GeneEntry> genes = new ArrayList<>();
+        Component genderName = Component.empty();
+        Component ageStageName = Component.empty();
+        float health = entity instanceof LivingEntity le ? le.getHealth() : 0.0F;
+        float maxHealth = entity instanceof LivingEntity le ? le.getMaxHealth() : 0.0F;
+        boolean infected = false;
+        boolean pregnant = false;
         int hearts = 0;
         String currentJob = "";
         String moveState = "";
 
         if (villagerLike != null) {
-            boolean isBaby = entity instanceof net.minecraft.world.entity.LivingEntity le && le.isBaby();
+            Object ageState = invokeZero(villagerLike, "getAgeState");
+            if (ageState != null && invokeZero(ageState, "getName") instanceof Component ac) {
+                ageStageName = ac;
+            }
+            boolean isBaby = entity instanceof LivingEntity le && le.isBaby();
             if (isBaby) {
-                Object ageState = invokeZero(villagerLike, "getAgeState");
-                Object ageName = invokeZero(ageState, "getName");
-                if (ageName instanceof Component c) {
-                    professionOrAge = c;
+                if (!ageStageName.getString().isBlank()) {
+                    professionOrAge = ageStageName;
                 }
             } else {
                 Optional<Component> mobCompatRole = MobCompatClientRoleBridge.roleTitle(entity);
@@ -564,6 +643,17 @@ public final class McaClientScreenBridge {
                     if (prof instanceof Component c) {
                         professionOrAge = c;
                     }
+                }
+            }
+
+            if (invokeZero(villagerLike, "isInfected") instanceof Boolean inf) {
+                infected = inf;
+            }
+            Object rels = invokeZero(villagerLike, "getRelationships");
+            if (rels != null) {
+                Object preg = invokeZero(rels, "getPregnancy");
+                if (preg != null && invokeZero(preg, "isPregnant") instanceof Boolean pr) {
+                    pregnant = pr;
                 }
             }
 
@@ -579,8 +669,13 @@ public final class McaClientScreenBridge {
                     }
                 }
                 Object personality = invokeZero(brain, "getPersonality");
-                if (personality != null && invokeZero(personality, "getName") instanceof Component pc) {
-                    personalityName = pc;
+                if (personality != null) {
+                    if (invokeZero(personality, "getName") instanceof Component pc) {
+                        personalityName = pc;
+                    }
+                    if (invokeZero(personality, "getDescription") instanceof Component pd) {
+                        personalityDescription = pd;
+                    }
                 }
                 Player player = Minecraft.getInstance().player;
                 if (player != null) {
@@ -604,12 +699,40 @@ public final class McaClientScreenBridge {
                 for (Object trait : iterable) {
                     if (trait != null && invokeZero(trait, "getName") instanceof Component tc) {
                         traits.add(tc);
+                        Component desc = invokeZero(trait, "getDescription") instanceof Component dc ? dc : Component.empty();
+                        traitDetails.add(new TraitEntry(tc, desc));
+                    }
+                }
+            }
+
+            Object geneticsObj = invokeZero(villagerLike, "getGenetics");
+            if (geneticsObj != null) {
+                Object genderObj = invokeZero(geneticsObj, "getGender");
+                if (genderObj != null) {
+                    genderName = resolveGenderText(genderObj);
+                }
+                if (geneticsObj instanceof Iterable<?> geneIter) {
+                    for (Object gene : geneIter) {
+                        if (gene == null) {
+                            continue;
+                        }
+                        Object type = invokeZero(gene, "getType");
+                        Object rawVal = invokeZero(gene, "get");
+                        if (type != null && rawVal instanceof Number num) {
+                            String key = invokeZero(type, "getTranslationKey") instanceof String k
+                                    ? k
+                                    : (invokeZero(type, "key") instanceof String k2 ? "gene." + k2 : "");
+                            if (!key.isBlank()) {
+                                genes.add(new GeneEntry(key, Component.translatable(key), num.floatValue()));
+                            }
+                        }
                     }
                 }
             }
         }
 
         List<String> summands = new ArrayList<>();
+        List<AnalysisEntry> analysisEntries = new ArrayList<>();
         String analysisTotal = "";
         if (screen != null) {
             ensureScreenHandles(screen);
@@ -623,10 +746,13 @@ public final class McaClientScreenBridge {
                         if (analysis instanceof Iterable<?> iter) {
                             for (Object elem : iter) {
                                 if (elem != null) {
-                                    Object k = invokeZero(elem, "getKey");
-                                    Object v = invokeZero(elem, "getValue");
-                                    if (k != null && v != null) {
-                                        summands.add(k + ": " + v);
+                                    String summand = analysisSummand(elem);
+                                    if (summand != null) {
+                                        summands.add(summand);
+                                    }
+                                    AnalysisEntry localized = analysisEntry(elem);
+                                    if (localized != null) {
+                                        analysisEntries.add(localized);
                                     }
                                 }
                             }
@@ -637,6 +763,15 @@ public final class McaClientScreenBridge {
             }
         }
 
+        TownsteadClientInfoBridge.TownsteadCharacterSnapshot townstead =
+                TownsteadClientInfoBridge.snapshot(entity, villagerLike != null);
+        if (!townstead.customPersonalityName().getString().isBlank()) {
+            personalityName = townstead.customPersonalityName();
+        }
+        if (!townstead.customPersonalityDesc().getString().isBlank()) {
+            personalityDescription = townstead.customPersonalityDesc();
+        }
+
         return new VillagerProfile(
                 id,
                 name,
@@ -644,7 +779,16 @@ public final class McaClientScreenBridge {
                 moodText,
                 moodColorArgb,
                 personalityName,
+                personalityDescription,
                 List.copyOf(traits),
+                List.copyOf(traitDetails),
+                List.copyOf(genes),
+                genderName,
+                ageStageName,
+                health,
+                maxHealth,
+                infected,
+                pregnant,
                 hearts,
                 marriageStateKey == null ? "" : marriageStateKey,
                 spouse == null ? Component.empty() : spouse,
@@ -653,7 +797,60 @@ public final class McaClientScreenBridge {
                 currentJob,
                 moveState,
                 List.copyOf(summands),
-                analysisTotal);
+                List.copyOf(analysisEntries),
+                analysisTotal,
+                townstead);
+    }
+
+    private static Component resolveGenderText(Object genderObj) {
+        try {
+            Method m = genderObj.getClass().getMethod("getText", genderObj.getClass());
+            Object res = m.invoke(null, genderObj);
+            if (res instanceof Component c) {
+                return c;
+            }
+        } catch (Throwable ignored) {
+        }
+        if (invokeZero(genderObj, "getName") instanceof Component c) {
+            return c;
+        }
+        String raw = invokeZero(genderObj, "getDataName") instanceof String dn ? dn : genderObj.toString().toLowerCase(Locale.ROOT);
+        return raw.isBlank() ? Component.empty() : Component.translatable("gui.villager_editor." + raw);
+    }
+
+    static AnalysisEntry analysisEntry(Object element) {
+        Object keyObj = invokeZero(element, "getKey");
+        if (keyObj == null) {
+            keyObj = invokeZero(element, "key");
+        }
+        Object valObj = invokeZero(element, "getValue");
+        if (valObj == null) {
+            valObj = invokeZero(element, "value");
+        }
+        if (keyObj == null || !(valObj instanceof Number num)) {
+            return null;
+        }
+        String key = keyObj.toString();
+        int value = num.intValue();
+        String formatted = (value > 0 ? "+" : "") + value;
+        Component label = key.contains(".") ? Component.translatable(key) : Component.translatable("analysis." + key);
+        return new AnalysisEntry(label, value, formatted);
+    }
+
+    /**
+     * One line of MCA's interaction analysis as {@code key: value}. On 1.20.1 the element is a bean
+     * ({@code getKey}/{@code getValue}); on 1.21.1 it is a record ({@code key}/{@code value}).
+     */
+    static String analysisSummand(Object element) {
+        Object key = invokeZero(element, "getKey");
+        if (key == null) {
+            key = invokeZero(element, "key");
+        }
+        Object value = invokeZero(element, "getValue");
+        if (value == null) {
+            value = invokeZero(element, "value");
+        }
+        return key == null || value == null ? null : key + ": " + value;
     }
 
     private static Object invokeZero(Object target, String name) {

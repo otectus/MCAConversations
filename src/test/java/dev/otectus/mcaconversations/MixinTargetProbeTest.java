@@ -113,8 +113,9 @@ class MixinTargetProbeTest {
         INJECTION_POINTS.put("DialogueTypeOverlayScopeMixin", List.of("applyFallback"));
         INJECTION_POINTS.put("DialogueTypeGatedOverlayScopeMixin", List.of("applyFallback"));
         INJECTION_POINTS.put("VillagerMessageMixin", List.of("<init>", "getMessage", "getContent"));
+        INJECTION_POINTS.put("DialogueLineFallbackMixin", List.of("handleDialogueQuestionResponse"));
         INJECTION_POINTS.put("InteractScreenChoiceMixin", List.of("<init>", "m_88315_", "m_7933_",
-                "m_6375_", "m_6050_", "m_7379_", "m_86600_", "setLastPhrase", "setSpouse"));
+                "m_6375_", "m_6050_", "m_7379_", "m_86600_", "setLastPhrase", "setSpouse", "buttonPressed"));
     }
 
     @Test

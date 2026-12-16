@@ -144,6 +144,80 @@ public final class CinematicNineSlice {
         }
     }
 
+    /** Computes non-overlapping horizontal 3-slice patches covering {@code width}. */
+    public static List<Patch> computeHorizontalThreeSlice(
+            int u0, int v0, int srcWidth, int height, int capWidth,
+            int x, int y, int targetWidth) {
+        List<Patch> patches = new ArrayList<>(3);
+        if (targetWidth <= 0 || srcWidth <= 0 || height <= 0) {
+            return patches;
+        }
+        int safeCap = Math.max(0, Math.min(capWidth, srcWidth / 2));
+        int cap = Math.min(safeCap, targetWidth / 2);
+        int midW = targetWidth - cap * 2;
+        int srcMidW = Math.max(1, srcWidth - safeCap * 2);
+        if (cap > 0) {
+            patches.add(new Patch(x, y, cap, height, u0, v0, cap, height));
+        }
+        if (midW > 0) {
+            patches.add(new Patch(x + cap, y, midW, height, u0 + safeCap, v0, srcMidW, height));
+        }
+        if (cap > 0) {
+            patches.add(new Patch(x + targetWidth - cap, y, cap, height, u0 + srcWidth - cap, v0, cap, height));
+        }
+        return patches;
+    }
+
+    public static void blitThreeSliceHorizontal(
+            GuiGraphics graphics,
+            ResourceLocation texture,
+            int u0, int v0, int srcWidth, int height, int capWidth,
+            int textureWidth, int textureHeight,
+            int x, int y, int targetWidth,
+            float alpha) {
+        blitThreeSliceHorizontalTinted(graphics, texture, u0, v0, srcWidth, height, capWidth,
+                textureWidth, textureHeight, x, y, targetWidth, 0xFFFFFFFF, alpha);
+    }
+
+    public static void blitThreeSliceHorizontalTinted(
+            GuiGraphics graphics,
+            ResourceLocation texture,
+            int u0, int v0, int srcWidth, int height, int capWidth,
+            int textureWidth, int textureHeight,
+            int x, int y, int targetWidth,
+            int argb,
+            float alpha) {
+        if (texture == null || targetWidth <= 0 || height <= 0 || alpha <= 0.005F) {
+            return;
+        }
+        List<Patch> patches = computeHorizontalThreeSlice(u0, v0, srcWidth, height, capWidth, x, y, targetWidth);
+        if (patches.isEmpty()) {
+            return;
+        }
+        float r = ((argb >>> 16) & 0xFF) / 255.0F;
+        float g = ((argb >>> 8) & 0xFF) / 255.0F;
+        float b = (argb & 0xFF) / 255.0F;
+        float baseAlpha = ((argb >>> 24) & 0xFF) / 255.0F;
+        float finalAlpha = Math.max(0.0F, Math.min(1.0F, alpha)) * (baseAlpha <= 0.0F ? 1.0F : baseAlpha);
+        if (finalAlpha <= 0.005F) {
+            return;
+        }
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        try {
+            graphics.setColor(r, g, b, finalAlpha);
+            for (int i = 0; i < patches.size(); i++) {
+                Patch p = patches.get(i);
+                graphics.blit(texture, p.x(), p.y(), p.width(), p.height(),
+                        (float) p.u(), (float) p.v(), p.uWidth(), p.vHeight(),
+                        textureWidth, textureHeight);
+            }
+        } finally {
+            graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+            RenderSystem.disableBlend();
+        }
+    }
+
     public static void blitSprite(
             GuiGraphics graphics,
             ResourceLocation texture,

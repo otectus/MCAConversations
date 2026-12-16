@@ -2437,6 +2437,253 @@ def generate_icons():
     return atlas
 
 
+def generate_stat_widgets():
+    """
+    64x32 chip & progress bar sheet (Stoneborn-harmonized chrome & tintable fill):
+      (0, 0, 24, 16)  - ambient chip / role pill idle (4px nine-slice)
+      (24, 0, 24, 16) - ambient chip / role pill hover (4px nine-slice)
+      (0, 18, 24, 6)  - recessed progress bar track (3px horizontal three-slice)
+      (28, 18, 24, 4) - neutral light-bevel progress fill (2px horizontal three-slice, tinted via setColor)
+    """
+    img = new_img(64, 32)
+    chips = [
+        (0, CHARCOAL_MID, GOLD_LIGHT, BRONZE_DARK, GOLD_MID, CHARCOAL_DEEP),
+        (24, ROW_HOVER_BG, ACCENT_WHITE, GOLD_BRIGHT, GOLD_LIGHT, CHARCOAL_MID),
+    ]
+    for ox, fill_col, top_bevel, bot_bevel, side_bevel, corner_shadow in chips:
+        w, h = 24, 16
+        fill_rect(img, ox + 1, 1, ox + w - 1, h - 1, fill_col)
+        hline(img, ox + 1, ox + w - 2, 0, OBSIDIAN)
+        hline(img, ox + 1, ox + w - 2, h - 1, OBSIDIAN)
+        vline(img, ox, 1, h - 2, OBSIDIAN)
+        vline(img, ox + w - 1, 1, h - 2, OBSIDIAN)
+
+        px(img, ox, 0, TRANSPARENT)
+        px(img, ox + w - 1, 0, TRANSPARENT)
+        px(img, ox, h - 1, TRANSPARENT)
+        px(img, ox + w - 1, h - 1, TRANSPARENT)
+
+        hline(img, ox + 2, ox + w - 3, 1, top_bevel)
+        hline(img, ox + 2, ox + w - 3, h - 2, bot_bevel)
+        vline(img, ox + 1, 2, h - 3, side_bevel)
+        vline(img, ox + w - 2, 2, h - 3, bot_bevel)
+
+        for cx, cy in [(ox + 1, 1), (ox + w - 2, 1), (ox + 1, h - 2), (ox + w - 2, h - 2)]:
+            px(img, cx, cy, OBSIDIAN)
+        px(img, ox + 2, 2, corner_shadow)
+        px(img, ox + w - 3, 2, corner_shadow)
+
+    # Progress bar track at (0, 18, 24, 6) -> 1px obsidian rim + 4px recessed trough
+    tx, ty, tw, th = 0, 18, 24, 6
+    hline(img, tx, tx + tw - 1, ty, OBSIDIAN)
+    hline(img, tx, tx + tw - 1, ty + th - 1, OBSIDIAN)
+    vline(img, tx, ty, ty + th - 1, OBSIDIAN)
+    vline(img, tx + tw - 1, ty, ty + th - 1, OBSIDIAN)
+    hline(img, tx + 1, tx + tw - 2, ty + 1, c("#141618"))
+    hline(img, tx + 1, tx + tw - 2, ty + 2, c("#1B1E21"))
+    hline(img, tx + 1, tx + tw - 2, ty + 3, c("#202327"))
+    hline(img, tx + 1, tx + tw - 2, ty + 4, c("#272B2F"))
+    px(img, tx + 1, ty + 1, BRONZE_DARK)
+    px(img, tx + tw - 2, ty + 1, BRONZE_DARK)
+
+    # Neutral light-bevel progress bar fill at (28, 18, 24, 4) for multiplicative tinting
+    fx, fy, fw = 28, 18, 24
+    hline(img, fx + 1, fx + fw - 2, fy + 0, (255, 255, 255, 255))
+    hline(img, fx + 1, fx + fw - 2, fy + 1, (238, 238, 238, 255))
+    hline(img, fx + 1, fx + fw - 2, fy + 2, (212, 212, 212, 255))
+    hline(img, fx + 1, fx + fw - 2, fy + 3, (176, 176, 176, 255))
+    for end_x in (fx, fx + fw - 1):
+        px(img, end_x, fy + 0, (232, 232, 232, 255))
+        px(img, end_x, fy + 1, (214, 214, 214, 255))
+        px(img, end_x, fy + 2, (190, 190, 190, 255))
+        px(img, end_x, fy + 3, (158, 158, 158, 255))
+    return img
+
+
+def generate_stat_icons():
+    """
+    128x16 pixel-art stat icon atlas (eight 16x16 cells, 12x12 art centered at +2,+2):
+      0 HEALTH, 1 HUNGER, 2 THIRST, 3 ENERGY, 4 TEMPERATURE, 5 SCHEDULE, 6 FARMER, 7 COOK
+    """
+    atlas = new_img(128, 16)
+    pal = {
+        ".": TRANSPARENT,
+        "K": IC_OUTLINE,
+        # Ruby (heart & thermometer mercury)
+        "r": R_RUBY[0],
+        "d": R_RUBY[1],
+        "m": R_RUBY[2],
+        "l": R_RUBY[3],
+        "p": c("#F6DCD5"),
+        # Roasted meat / Bronze / Pot
+        "o": R_BRONZE[1],
+        "n": R_BRONZE[2],
+        "c": R_BRONZE[3],
+        "a": R_AMBER[3],
+        "z": R_AMBER[4],
+        # Gold / Lightning / Wheat / Clock bezel
+        "g": R_GOLD[2],
+        "y": R_GOLD[3],
+        "Y": c("#FFF0B5"),
+        # Paper / Bone / Clock dial / Steam
+        "s": R_PAPER[0],
+        "w": R_PAPER[2],
+        "b": R_PAPER[4],
+        # Water droplet
+        "U": c("#1C4952"),
+        "u": c("#2C6E79"),
+        "v": c("#4B99A3"),
+        "q": c("#83CDD4"),
+        "Q": c("#DCF7F9"),
+        # Pewter / Glass / Thermometer tube
+        "i": R_PEWTER[1],
+        "I": R_PEWTER[2],
+        "j": R_PEWTER[3],
+        # Leather wheat band
+        "t": R_LEATHER[1],
+        "T": R_LEATHER[2],
+    }
+
+    icons = [
+        # 0: HEALTH (classic shaded ruby RPG heart)
+        [
+            "..KKK..KKK..",
+            ".KlmlKKmmdK.",
+            "KlpmlmmmmmdK",
+            "KlpmmmmmmmdK",
+            "KlmmmmmmmmdK",
+            "KlmmmmmmmddK",
+            ".KmmmmmmmdK.",
+            "..KmmmmddK..",
+            "...KmmddK...",
+            "....KmdK....",
+            ".....KK.....",
+            "............",
+        ],
+        # 1: HUNGER (roasted meat drumstick)
+        [
+            "..KKKKK.....",
+            ".KzccnnK....",
+            "KzcnnnnoK...",
+            "KacnnnnooK..",
+            "KcnnnnoooK..",
+            ".KnnnoooK...",
+            "..KKnoobbK..",
+            "....KKKbwKK.",
+            "......KbbbwK",
+            "......KbwssK",
+            ".......KKKK.",
+            "............",
+        ],
+        # 2: THIRST (crisp shaded water droplet)
+        [
+            ".....KK.....",
+            "....KvvK....",
+            "....KqvK....",
+            "...KQqvuK...",
+            "...KqvuuK...",
+            "..KQvuuuuK..",
+            ".KQqvuuuuUK.",
+            ".KqvuuuuUUK.",
+            ".KvuuuuUUUK.",
+            "..KuuuUUUK..",
+            "...KUUUUK...",
+            "....KKKK....",
+        ],
+        # 3: ENERGY (golden lightning bolt)
+        [
+            "....KKKKKK..",
+            "...KyYwwyK..",
+            "..KyYwwygK..",
+            ".KyYwwyKK...",
+            ".KYwwwwKKKK.",
+            ".KyYwwYYyyK.",
+            "..KKKKYwygK.",
+            "....KYwygK..",
+            "...KYwygK...",
+            "..KyygKK....",
+            "..KyKK......",
+            "..KK........",
+        ],
+        # 4: TEMPERATURE (pewter/glass thermometer with ruby bulb & graduation ticks)
+        [
+            "....KKKK....",
+            "....KbjK.j..",
+            "....KbIK....",
+            "....KbmK.j..",
+            "....KlmK....",
+            "...KKlmKKj..",
+            "..KplmmmdK..",
+            "..KlmmmmdK..",
+            "..KmmmmddK..",
+            "..KmmmdddK..",
+            "...KddddK...",
+            "....KKKK....",
+        ],
+        # 5: SCHEDULE (brass pocket sundial / clock)
+        [
+            "...KKKKK....",
+            "..KgyYygK...",
+            ".KgbwbbwgK..",
+            "KgbwbKwbbgK.",
+            "KgbwbKwbbgK.",
+            "KgbwwKKKbgK.",
+            "KgbwbbwbsgK.",
+            "KgbwbbwssgK.",
+            ".KgbwsssgK..",
+            "..KgggggK...",
+            "...KKKKK....",
+            "............",
+        ],
+        # 6: FARMER (tied golden wheat sheaf)
+        [
+            "..KK.KK.KK..",
+            ".KyYKYyKYyK.",
+            ".KgyKgyKgyK.",
+            ".KyYKYyKYyK.",
+            ".KgyKgyKgyK.",
+            "..KKgygyKK..",
+            "...KTttTK...",
+            "...KTttTK...",
+            "..KgygygyK..",
+            ".KgygKKgygK.",
+            ".KooK..KooK.",
+            "..KK....KK..",
+        ],
+        # 7: COOK (steaming copper-bronze stew pot)
+        [
+            "...w....b...",
+            "....b..w....",
+            "...w....b...",
+            "..KKKKKKKK..",
+            ".KjzaaaaoIK.",
+            "KKcnnnnnnoKK",
+            "KjcnnnnnnoiK",
+            "KKnnnnnnnoKK",
+            ".KcnnnnnooK.",
+            ".KnnnnnoooK.",
+            "..KooooooK..",
+            "...KKKKKK...",
+        ],
+    ]
+
+    for col_idx, grid in enumerate(icons):
+        assert len(grid) == 12, f"stat icon {col_idx} height {len(grid)} != 12"
+        for ry, row in enumerate(grid):
+            assert len(row) == 12, f"stat icon {col_idx} row {ry} width {len(row)} != 12: {row!r}"
+            for rx, ch in enumerate(row):
+                skip_outline = (col_idx == 7 and ry < 3) or (col_idx == 4 and rx == 9 and ry in (1, 3, 5))
+                if ch not in (".", "K") and not skip_outline:
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        nx, ny = rx + dx, ry + dy
+                        assert 0 <= nx < 12 and 0 <= ny < 12, f"icon {col_idx} edge leak at ({rx},{ry})"
+                        assert grid[ny][nx] != ".", f"icon {col_idx} un-outlined pixel at ({rx},{ry}) -> ({nx},{ny})"
+                color = pal[ch]
+                if color[3] > 0:
+                    px(atlas, col_idx * 16 + 2 + rx, 2 + ry, color)
+    return atlas
+
+
 def save_all(out_dir, preview_path=None):
     out_dir.mkdir(parents=True, exist_ok=True)
     generated = {
@@ -2452,6 +2699,8 @@ def save_all(out_dir, preview_path=None):
         "utility_button.png": generate_utility_button(),
         "ornaments.png": generate_ornaments(),
         "icons.png": generate_icons(),
+        "stat_widgets.png": generate_stat_widgets(),
+        "stat_icons.png": generate_stat_icons(),
     }
     for name, img in generated.items():
         img.save(out_dir / name, format="PNG", optimize=True)
