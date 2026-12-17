@@ -49,6 +49,36 @@ public final class McaConversationsConfig {
     /** How the villager's line is revealed. Opt-in: the base experience shows it at once. */
     public enum QuestionReveal { OFF, NORMAL, FAST }
 
+    /** How Conversations coordinates overlapping simulation domains when both Townstead and Heartstead are present. */
+    public enum HeartsteadTownsteadPolicy {
+        AUTO,
+        PREFER_TOWNSTEAD,
+        PREFER_HEARTSTEAD,
+        SEPARATE
+    }
+
+    /** Which mod owns the primary villager interaction interface when Heartstead is installed. */
+    public enum HeartsteadInteractionOwnership {
+        UNIFIED_CONVERSATIONS,
+        HEARTSTEAD_NATIVE,
+        SEPARATE_MENUS,
+        COMPAT_NO_UI_REPLACEMENT
+    }
+
+    /** Which mod renders world-space overhead villager speech bubbles when Heartstead is installed. */
+    public enum HeartsteadSpeechBubbleOwner {
+        CONVERSATIONS,
+        HEARTSTEAD,
+        COEXIST_STACKED
+    }
+
+    /** Which mod has animation priority when Conversations expressions and Heartstead poses interact. */
+    public enum HeartsteadAnimationOwner {
+        COORDINATED,
+        HEARTSTEAD_PRIORITY,
+        CONVERSATIONS_PRIORITY
+    }
+
     public static final DialogueMenuStyle DEFAULT_DIALOGUE_MENU_STYLE = DialogueMenuStyle.CINEMATIC;
 
     /** The motion profile for an absent {@code motionMode}; see {@link #DEFAULT_DIALOGUE_MENU_STYLE}. */
@@ -539,6 +569,30 @@ public final class McaConversationsConfig {
         public final ForgeConfigSpec.BooleanValue mobCompatSurrenderGossip;
         public final ForgeConfigSpec.BooleanValue mobCompatSurrenderMemories;
 
+        // --- Heartstead (pueblovivo) ---------------------------------------------------------------
+        public final ForgeConfigSpec.BooleanValue heartsteadEnabled;
+        public final ForgeConfigSpec.BooleanValue heartsteadNeedsSync;
+        public final ForgeConfigSpec.BooleanValue heartsteadMoodWriteback;
+        public final ForgeConfigSpec.BooleanValue heartsteadPersonalityFacets;
+        public final ForgeConfigSpec.BooleanValue heartsteadRelationshipSync;
+        public final ForgeConfigSpec.BooleanValue heartsteadMemoryIngest;
+        public final ForgeConfigSpec.BooleanValue heartsteadScheduleAwareness;
+        public final ForgeConfigSpec.BooleanValue heartsteadActivitiesAndInvitations;
+        public final ForgeConfigSpec.BooleanValue heartsteadNpcGroupCoordination;
+        public final ForgeConfigSpec.BooleanValue heartsteadBusinessesEnabled;
+        public final ForgeConfigSpec.BooleanValue heartsteadPetsZooEnabled;
+        public final ForgeConfigSpec.BooleanValue heartsteadSettlementsEnabled;
+        public final ForgeConfigSpec.BooleanValue heartsteadQuestsEnabled;
+        public final ForgeConfigSpec.BooleanValue heartsteadRpgEnabled;
+        public final ForgeConfigSpec.BooleanValue heartsteadChatDeduplication;
+        public final ForgeConfigSpec.BooleanValue heartsteadGiftDeduplication;
+        public final ForgeConfigSpec.EnumValue<HeartsteadTownsteadPolicy> heartsteadTownsteadPolicy;
+        public final ForgeConfigSpec.IntValue heartsteadSweepBatchSize;
+        public final ForgeConfigSpec.IntValue heartsteadActionCooldownTicks;
+        public final ForgeConfigSpec.IntValue heartsteadMoodletCooldownTicks;
+        public final ForgeConfigSpec.DoubleValue heartsteadAutonomousFrequencyScale;
+        public final ForgeConfigSpec.BooleanValue heartsteadDebugLogging;
+
         // --- Living histories (spec §22.5) ---------------------------------------------------------
         public final ForgeConfigSpec.BooleanValue dynamicEnabled;
         public final ForgeConfigSpec.BooleanValue identityEnabled;
@@ -988,6 +1042,86 @@ public final class McaConversationsConfig {
             mobCompatSurrenderMemories = b.comment(
                     "Record lasting MCA, SocialMemory, Relationship, Disposition, and Emotion memories from MobCompat surrender and redemption encounters.")
                     .define("surrenderMemories", true);
+            b.pop();
+
+            b.push("heartstead");
+            heartsteadEnabled = b.comment(
+                    "Master switch for deep optional Heartstead (mod id 'pueblovivo') integration.",
+                    "When false or when Heartstead is absent, Conversations runs completely standalone.")
+                    .define("enabled", true);
+            heartsteadNeedsSync = b.comment(
+                    "Synchronize Heartstead villager needs (hunger, energy, social, fun, comfort) and moodlets",
+                    "into Conversations emotions and dialogue context, respecting Townstead ownership when loaded.")
+                    .define("needsSync", true);
+            heartsteadMoodWriteback = b.comment(
+                    "Allow meaningful conversation responses to apply bounded Heartstead moodlets and reactions.",
+                    "Never refills physical hunger or energy through dialogue.")
+                    .define("moodWriteback", true);
+            heartsteadPersonalityFacets = b.comment(
+                    "Enrich villager voice, initiative, and outing affinity from Heartstead tastes, skills, and chronotype",
+                    "without altering existing Conversations PersonalityVector seeds.")
+                    .define("personalityFacets", true);
+            heartsteadRelationshipSync = b.comment(
+                    "Expose Heartstead NPC friendships, rivalries, crushes, and conflicts in Conversations social graphs",
+                    "without duplicating MCA hearts.")
+                    .define("relationshipSync", true);
+            heartsteadMemoryIngest = b.comment(
+                    "Ingest verified Heartstead life events (meals, outings, favors, pets, settlement milestones) into",
+                    "Living Histories, Social Memories, and village gossip with deduplication.")
+                    .define("memoryIngest", true);
+            heartsteadScheduleAwareness = b.comment(
+                    "Respect Heartstead schedules, active tasks, and urgent needs during initiative checks and dialogue.")
+                    .define("scheduleAwareness", true);
+            heartsteadActivitiesAndInvitations = b.comment(
+                    "Enable shared Heartstead-backed invitations and outings (dining out, fishing, strolls, zoo, pets, dates).")
+                    .define("activitiesAndInvitations", true);
+            heartsteadNpcGroupCoordination = b.comment(
+                    "Coordinate Heartstead autonomous NPC encounters and plaza gatherings with Conversations group dialogue",
+                    "and prevent overlapping autonomous social triggers.")
+                    .define("npcGroupCoordination", true);
+            heartsteadBusinessesEnabled = b.comment(
+                    "Expose Heartstead restaurants, cafes, bakeries, taverns, sushi spots, reviews, and chef roles in dialogue.")
+                    .define("businessesEnabled", true);
+            heartsteadPetsZooEnabled = b.comment(
+                    "Expose Heartstead pet care, village pets, and zoo habitats/stars in dialogue and outings.")
+                    .define("petsZooEnabled", true);
+            heartsteadSettlementsEnabled = b.comment(
+                    "Expose Heartstead living house levels, village rank tiers, and clan identity in dialogue and gossip.")
+                    .define("settlementsEnabled", true);
+            heartsteadQuestsEnabled = b.comment(
+                    "Integrate Heartstead villager favors (offer, accept, progress, complete, abandon) with dialogue and",
+                    "coordinate cleanly with MCA: Quests without duplicating rewards.")
+                    .define("questsEnabled", true);
+            heartsteadRpgEnabled = b.comment(
+                    "Expose Heartstead RPG combat classes, skills, soldier status, and troop orders in dialogue and respect active combat.")
+                    .define("rpgEnabled", true);
+            heartsteadChatDeduplication = b.comment(
+                    "Prevent Heartstead Talk.onChat from double-replying or double-awarding hearts on messages already handled by Chat Mode.")
+                    .define("chatDeduplication", true);
+            heartsteadGiftDeduplication = b.comment(
+                    "Deduplicate gift memories and provenance when both Heartstead Gifts and Conversations record an accepted gift.")
+                    .define("giftDeduplication", true);
+            heartsteadTownsteadPolicy = b.comment(
+                    "Provider authority when both Townstead and Heartstead are installed:",
+                    "  AUTO              - Townstead owns hunger/fatigue/thirst/temp/shift; Heartstead owns social/fun/comfort/activities.",
+                    "  PREFER_TOWNSTEAD  - Prefer Townstead for all overlapping physiological/schedule state.",
+                    "  PREFER_HEARTSTEAD - Prefer Heartstead views where both mods expose data.",
+                    "  SEPARATE          - Surface non-conflicting summaries from both without cross-suppression.")
+                    .defineEnum("townsteadPolicy", HeartsteadTownsteadPolicy.AUTO);
+            heartsteadSweepBatchSize = b.comment(
+                    "Maximum loaded villagers inspected per bounded Heartstead ingestion sweep step.")
+                    .defineInRange("sweepBatchSize", 16, 4, 64);
+            heartsteadActionCooldownTicks = b.comment(
+                    "Minimum ticks between server-side Heartstead social/moodlet dialogue mutations per pair.")
+                    .defineInRange("actionCooldownTicks", 2400, 200, 24000);
+            heartsteadMoodletCooldownTicks = b.comment(
+                    "Minimum ticks between moodlet writebacks from Conversations onto the same villager.")
+                    .defineInRange("moodletCooldownTicks", 2400, 200, 24000);
+            heartsteadAutonomousFrequencyScale = b.comment(
+                    "Scaling factor for Heartstead-driven social initiatives and outing suggestions.")
+                    .defineInRange("autonomousFrequencyScale", 1.0D, 0.0D, 2.0D);
+            heartsteadDebugLogging = b.comment("Verbose diagnostics for Heartstead binding, caching, and event ingestion.")
+                    .define("debugLogging", false);
             b.pop();
 
             // --- Living histories -------------------------------------------------------------------
@@ -1547,6 +1681,15 @@ public final class McaConversationsConfig {
         public final ForgeConfigSpec.DoubleValue emotionAnimationDurationSeconds;
         public final ForgeConfigSpec.BooleanValue emotionTypewriterPacing;
         public final ForgeConfigSpec.BooleanValue emotionChatFormatting;
+        // [heartstead] (2.0.3)
+        public final ForgeConfigSpec.EnumValue<HeartsteadInteractionOwnership> heartsteadInteractionOwnership;
+        public final ForgeConfigSpec.EnumValue<HeartsteadSpeechBubbleOwner> heartsteadSpeechBubbleOwner;
+        public final ForgeConfigSpec.EnumValue<HeartsteadAnimationOwner> heartsteadAnimationOwner;
+        public final ForgeConfigSpec.BooleanValue heartsteadSyncFacialExpressions;
+        public final ForgeConfigSpec.BooleanValue heartsteadSuppressDuplicateVoices;
+        public final ForgeConfigSpec.BooleanValue heartsteadShowInNeedsStrip;
+        public final ForgeConfigSpec.BooleanValue heartsteadShowInInfoDrawer;
+        public final ForgeConfigSpec.BooleanValue heartsteadYieldCameraToAerial;
 
         Client(ForgeConfigSpec.Builder b) {
             b.push("display");
@@ -1730,6 +1873,43 @@ public final class McaConversationsConfig {
                     "Apply static restrained emotion formatting to villager lines in chat, proximity",
                     "chat, and spoken-line bubbles when emotionalDialogueEnabled is true.")
                     .define("emotionChatFormatting", true);
+            b.pop();
+
+            b.push("heartstead");
+            heartsteadInteractionOwnership = b.comment(
+                    "Controls dialogue UI ownership when Heartstead is installed:",
+                    "  UNIFIED_CONVERSATIONS    - Default: Conversations owns the dialogue screen & embeds Heartstead actions/quests/RPG.",
+                    "  HEARTSTEAD_NATIVE        - Yield dialogue UI to Heartstead's bottom box, radial menu, and info sheet.",
+                    "  SEPARATE_MENUS           - Default to Conversations UI with an in-screen toggle to view Heartstead's native UI.",
+                    "  COMPAT_NO_UI_REPLACEMENT - Suppress conflicting Heartstead/Conversations overlays without custom UI embedding.")
+                    .defineEnum("interactionOwnership", HeartsteadInteractionOwnership.UNIFIED_CONVERSATIONS);
+            heartsteadSpeechBubbleOwner = b.comment(
+                    "Controls overhead villager speech bubble ownership when both mods are installed:",
+                    "  CONVERSATIONS   - Conversations renders spoken lines cleanly (suppressing duplicate Heartstead speech bubbles).",
+                    "  HEARTSTEAD      - Heartstead renders spoken bubbles.",
+                    "  COEXIST_STACKED - Allow both and offset Conversations bubbles above active Heartstead bubbles.")
+                    .defineEnum("speechBubbleOwner", HeartsteadSpeechBubbleOwner.CONVERSATIONS);
+            heartsteadAnimationOwner = b.comment(
+                    "Controls body animation priority between Conversations expressions and Heartstead Animator:",
+                    "  COORDINATED            - Heartstead active gestures/work win; Conversations poses apply during calm speech.",
+                    "  HEARTSTEAD_PRIORITY    - Always prefer Heartstead body animations.",
+                    "  CONVERSATIONS_PRIORITY - Prefer Conversations expressions over non-combat Heartstead idles.")
+                    .defineEnum("animationOwner", HeartsteadAnimationOwner.COORDINATED);
+            heartsteadSyncFacialExpressions = b.comment(
+                    "Mirror Conversations emotions and speaking lip-sync into Heartstead's villager face textures.")
+                    .define("syncFacialExpressions", true);
+            heartsteadSuppressDuplicateVoices = b.comment(
+                    "Suppress Heartstead's duplicate MCA villager voice triggers when Conversations/MCA speech already handles the line.")
+                    .define("suppressDuplicateVoices", true);
+            heartsteadShowInNeedsStrip = b.comment(
+                    "Show Heartstead Social/Fun/Comfort indicators inside the CINEMATIC Ambient Needs Strip.")
+                    .define("showInNeedsStrip", true);
+            heartsteadShowInInfoDrawer = b.comment(
+                    "Show Heartstead needs, moodlets, skills, tastes, venue/pet/settlement status, and RPG info in the CINEMATIC Info Drawer.")
+                    .define("showInInfoDrawer", true);
+            heartsteadYieldCameraToAerial = b.comment(
+                    "Automatically yield Conversations cinematic camera framing when Heartstead's Sims-style Aerial View or gesture camera is active.")
+                    .define("yieldCameraToAerial", true);
             b.pop();
         }
     }
@@ -2087,5 +2267,128 @@ public final class McaConversationsConfig {
 
     public static boolean mobCompatSurrenderMemoriesEnabled() {
         return mobCompatEnabled() && read(COMMON.mobCompatSurrenderMemories::get, true);
+    }
+
+    // --- Heartstead (2.0.3) never-throw accessors ------------------------------------------------
+
+    public static boolean heartsteadEnabled() {
+        return read(COMMON.heartsteadEnabled::get, true);
+    }
+
+    public static boolean heartsteadNeedsSync() {
+        return heartsteadEnabled() && read(COMMON.heartsteadNeedsSync::get, true);
+    }
+
+    public static boolean heartsteadMoodWriteback() {
+        return heartsteadEnabled() && read(COMMON.heartsteadMoodWriteback::get, true);
+    }
+
+    public static boolean heartsteadPersonalityFacets() {
+        return heartsteadEnabled() && read(COMMON.heartsteadPersonalityFacets::get, true);
+    }
+
+    public static boolean heartsteadRelationshipSync() {
+        return heartsteadEnabled() && read(COMMON.heartsteadRelationshipSync::get, true);
+    }
+
+    public static boolean heartsteadMemoryIngest() {
+        return heartsteadEnabled() && read(COMMON.heartsteadMemoryIngest::get, true);
+    }
+
+    public static boolean heartsteadScheduleAwareness() {
+        return heartsteadEnabled() && read(COMMON.heartsteadScheduleAwareness::get, true);
+    }
+
+    public static boolean heartsteadActivitiesAndInvitations() {
+        return heartsteadEnabled() && read(COMMON.heartsteadActivitiesAndInvitations::get, true);
+    }
+
+    public static boolean heartsteadNpcGroupCoordination() {
+        return heartsteadEnabled() && read(COMMON.heartsteadNpcGroupCoordination::get, true);
+    }
+
+    public static boolean heartsteadBusinessesEnabled() {
+        return heartsteadEnabled() && read(COMMON.heartsteadBusinessesEnabled::get, true);
+    }
+
+    public static boolean heartsteadPetsZooEnabled() {
+        return heartsteadEnabled() && read(COMMON.heartsteadPetsZooEnabled::get, true);
+    }
+
+    public static boolean heartsteadSettlementsEnabled() {
+        return heartsteadEnabled() && read(COMMON.heartsteadSettlementsEnabled::get, true);
+    }
+
+    public static boolean heartsteadQuestsEnabled() {
+        return heartsteadEnabled() && read(COMMON.heartsteadQuestsEnabled::get, true);
+    }
+
+    public static boolean heartsteadRpgEnabled() {
+        return heartsteadEnabled() && read(COMMON.heartsteadRpgEnabled::get, true);
+    }
+
+    public static boolean heartsteadChatDeduplication() {
+        return heartsteadEnabled() && read(COMMON.heartsteadChatDeduplication::get, true);
+    }
+
+    public static boolean heartsteadGiftDeduplication() {
+        return heartsteadEnabled() && read(COMMON.heartsteadGiftDeduplication::get, true);
+    }
+
+    public static HeartsteadTownsteadPolicy heartsteadTownsteadPolicy() {
+        return read(COMMON.heartsteadTownsteadPolicy::get, HeartsteadTownsteadPolicy.AUTO);
+    }
+
+    public static int heartsteadSweepBatchSize() {
+        return read(COMMON.heartsteadSweepBatchSize::get, 16);
+    }
+
+    public static int heartsteadActionCooldownTicks() {
+        return read(COMMON.heartsteadActionCooldownTicks::get, 2400);
+    }
+
+    public static int heartsteadMoodletCooldownTicks() {
+        return read(COMMON.heartsteadMoodletCooldownTicks::get, 2400);
+    }
+
+    public static double heartsteadAutonomousFrequencyScale() {
+        return read(COMMON.heartsteadAutonomousFrequencyScale::get, 1.0D);
+    }
+
+    public static boolean heartsteadDebugLogging() {
+        return read(COMMON.heartsteadDebugLogging::get, false);
+    }
+
+    public static HeartsteadInteractionOwnership heartsteadInteractionOwnership() {
+        return read(CLIENT.heartsteadInteractionOwnership::get,
+                HeartsteadInteractionOwnership.UNIFIED_CONVERSATIONS);
+    }
+
+    public static HeartsteadSpeechBubbleOwner heartsteadSpeechBubbleOwner() {
+        return read(CLIENT.heartsteadSpeechBubbleOwner::get, HeartsteadSpeechBubbleOwner.CONVERSATIONS);
+    }
+
+    public static HeartsteadAnimationOwner heartsteadAnimationOwner() {
+        return read(CLIENT.heartsteadAnimationOwner::get, HeartsteadAnimationOwner.COORDINATED);
+    }
+
+    public static boolean heartsteadSyncFacialExpressions() {
+        return read(CLIENT.heartsteadSyncFacialExpressions::get, true);
+    }
+
+    public static boolean heartsteadSuppressDuplicateVoices() {
+        return read(CLIENT.heartsteadSuppressDuplicateVoices::get, true);
+    }
+
+    public static boolean heartsteadShowInNeedsStrip() {
+        return read(CLIENT.heartsteadShowInNeedsStrip::get, true);
+    }
+
+    public static boolean heartsteadShowInInfoDrawer() {
+        return read(CLIENT.heartsteadShowInInfoDrawer::get, true);
+    }
+
+    public static boolean heartsteadYieldCameraToAerial() {
+        return read(CLIENT.heartsteadYieldCameraToAerial::get, true);
     }
 }

@@ -1,4 +1,4 @@
-# Player Guide — MCA: Conversations 2.0.2
+# Player Guide — MCA: Conversations 2.0.3
 
 ## First Arrival & Natural Connections
 

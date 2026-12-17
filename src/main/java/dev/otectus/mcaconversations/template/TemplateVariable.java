@@ -99,7 +99,25 @@ public enum TemplateVariable {
     MOBCOMPAT_ROLE_TITLE("mcaconversations.fallback.mobcompat_role"),
     MOBCOMPAT_HOMELAND("mcaconversations.fallback.mobcompat_homeland"),
     MOBCOMPAT_REDEMPTION_ITEM("mcaconversations.fallback.mobcompat_redemption_item"),
-    MOBCOMPAT_FORMER_ROLE("mcaconversations.fallback.mobcompat_former_role");
+    MOBCOMPAT_FORMER_ROLE("mcaconversations.fallback.mobcompat_former_role"),
+
+    // --- Heartstead (2.0.3). Every variable degrades safely to its fallback when pueblovivo is
+    // absent or disabled, or when the villager has no matching state yet. ---
+    HEARTSTEAD_MOOD("mcaconversations.fallback.heartstead_mood"),
+    HEARTSTEAD_MOODLET("mcaconversations.fallback.heartstead_moodlet"),
+    HEARTSTEAD_LOWEST_NEED("mcaconversations.fallback.heartstead_lowest_need"),
+    HEARTSTEAD_ACTIVITY("mcaconversations.fallback.heartstead_activity"),
+    HEARTSTEAD_FAVORITE_FOOD("mcaconversations.fallback.heartstead_favorite_food"),
+    HEARTSTEAD_HOBBY("mcaconversations.fallback.heartstead_hobby"),
+    HEARTSTEAD_TOP_SKILL("mcaconversations.fallback.heartstead_top_skill"),
+    HEARTSTEAD_FRIEND("mcaconversations.fallback.heartstead_friend"),
+    HEARTSTEAD_RIVAL("mcaconversations.fallback.heartstead_rival"),
+    HEARTSTEAD_VENUE("mcaconversations.fallback.heartstead_venue"),
+    HEARTSTEAD_PET("mcaconversations.fallback.heartstead_pet"),
+    HEARTSTEAD_VILLAGE_RANK("mcaconversations.fallback.heartstead_village_rank"),
+    HEARTSTEAD_QUEST_TITLE("mcaconversations.fallback.heartstead_quest_title"),
+    HEARTSTEAD_RPG_CLASS("mcaconversations.fallback.heartstead_rpg_class"),
+    HEARTSTEAD_RPG_LEVEL("mcaconversations.fallback.heartstead_rpg_level");
 
     private final String fallbackKey;
 

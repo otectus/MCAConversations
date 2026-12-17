@@ -33,6 +33,10 @@ public final class ConversationsClient {
         // Townstead 0.8.0+: Townstead draws its own choice numbers, at our display preference. Asked
         // once per client session (the request is last-caller-wins); a no-op without that API.
         event.enqueueWork(dev.otectus.mcaconversations.client.townstead.TownsteadClientV1::installNumberingPolicy);
+        // 2.0.3: register Heartstead CINEMATIC UI extension SPI (safe no-op when pueblovivo is absent).
+        event.enqueueWork(() -> dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry.instance()
+                .registerCinematicGuiExtension(
+                        dev.otectus.mcaconversations.client.heartstead.HeartsteadCinematicExtension.INSTANCE));
     }
 
     @SubscribeEvent

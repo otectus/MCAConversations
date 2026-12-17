@@ -1,0 +1,106 @@
+{
+  "answers": [
+    {
+      "name": "offer_favor_help",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_favors_quests.open.glad_volunteer"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.heartstead_favors.offer_help",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_favors_quests.mutual_aid",
+              "deltas": {
+                "trust": 2,
+                "warmth": 2
+              }
+            },
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "nod",
+              "duration_ticks": 50
+            },
+            "next": "conversations.topic.heartstead_favors_quests.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_favors_quests.open.glad_volunteer"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_favor_motives",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_favors_quests.open.described_favors"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_favors_quests.mutual_aid",
+              "deltas": {
+                "familiarity": 2
+              }
+            },
+            "next": "conversations.topic.heartstead_favors_quests.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_favors_quests.open.described_favors"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "encourage_reciprocity",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_favors_quests.open.nodded_unity"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_favors_quests.mutual_aid",
+              "deltas": {
+                "warmth": 1,
+                "respect": 2
+              }
+            },
+            "next": "conversations.topic.heartstead_favors_quests.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_favors_quests.open.nodded_unity"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_favors_quests.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

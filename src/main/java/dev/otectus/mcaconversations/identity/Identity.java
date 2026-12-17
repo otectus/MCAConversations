@@ -163,7 +163,9 @@ public final class Identity {
                             ? server.overworld().getSeed() : 0L;
                     return VillagerIdentityGenerator.seedFor(worldSeed, villager.getUUID());
                 });
-        return PersonalityVector.derive(mcaPersonality, seed, record.orElse(null));
+        PersonalityVector base = PersonalityVector.derive(mcaPersonality, seed, record.orElse(null));
+        return base.withModifiers(dev.otectus.mcaconversations.social.heartstead.HeartsteadPersonalityBridge
+                .additiveFacets(villager));
     }
 
     /** Records a familiar location motif on an existing or newly generated villager profile. */

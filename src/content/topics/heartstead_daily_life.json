@@ -1,0 +1,641 @@
+{
+  "_comment": [
+    "Heartstead daily schedules, active physical routines, hobbies, and practical skills."
+  ],
+  "topic": "heartstead_daily_life",
+  "repeatable": true,
+  "heartstead": true,
+  "entry": {
+    "question": "conversations.cat.heartstead",
+    "answer": "heartstead_daily_life"
+  },
+  "return_question": "conversations.cat.heartstead",
+  "leave_lines": {
+    "en": [
+      "Alright, back to the rhythm of the day. Catch you around sundown.",
+      "Good talking with you — time to keep my schedule moving.",
+      "See you on my next break around the square."
+    ],
+    "pt": [
+      "Beleza, voltando pro ritmo do dia. A gente se vê mais tarde.",
+      "Bom conversar contigo — hora de seguir minha rotina.",
+      "Te vejo na minha próxima pausa pela praça."
+    ]
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "I won't keep you from your day.",
+    "pt": "Não vou te segurar na sua rotina."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Anything else about your routine today?",
+      "pt": "Mais alguma novidade no seu dia?"
+    },
+    "leave": {
+      "en": "Have a smooth rest of the day.",
+      "pt": "Tenha um ótimo resto de dia."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Every hour brings a different task — mornings for work, afternoons for errands and neighbors, nights for real rest.",
+        "I try to follow a steady rhythm so nothing slips through the cracks before dusk.",
+        "Between keeping busy and catching a quiet hobby, the village clock keeps everyone moving."
+      ],
+      "pt": [
+        "Cada hora pede uma coisa — manhã pro serviço, tarde pras andanças e noite pro descanso.",
+        "Tento seguir um ritmo firme pra não deixar nada pra trás antes de escurecer.",
+        "Entre o trabalho e algum passatempo tranquilo, o relógio da vila não deixa ninguém parado."
+      ]
+    },
+    "open": {
+      "subject": "heartstead_daily_life.current_rhythm",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "vars_used": [
+        "heartstead_activity",
+        "heartstead_top_skill"
+      ],
+      "prompt": {
+        "en": "What you're busy with right now.",
+        "pt": "O que você está fazendo agora."
+      },
+      "lines": {
+        "en": [
+          "Right now I'm in the middle of %2$s, though I always keep an eye on %3$s when time allows.",
+          "Caught me right during %2$s! Keeps my hands busy while %3$s stays sharp.",
+          "Today's schedule has me focused on %2$s, and practicing %3$s has been paying off lately."
+        ],
+        "pt": [
+          "Agora mesmo estou cuidando de %2$s, mas sempre dou atenção a %3$s quando sobra um tempo.",
+          "Me pegou bem na hora de %2$s! Mantém a cabeça ocupada enquanto treino %3$s.",
+          "O horário de hoje me botou em %2$s, e treinar %3$s já está dando resultado."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_daily_progress",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What's been going smoothly in your routine?",
+            "pt": "O que tem dado certo na sua rotina?"
+          },
+          "phrases": [
+            "whats been going smoothly in your routine"
+          ],
+          "phrases_pt": [
+            "o que tem dado certo na sua rotina"
+          ],
+          "requires_any": [
+            "smoothly",
+            "routine",
+            "certo",
+            "rotina"
+          ],
+          "disposition": {
+            "familiarity": 2,
+            "respect": 1
+          },
+          "reaction": {
+            "id": "proud_progress",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Having set hours for actual rest instead of burning straight through midnight changed everything.",
+                "Honestly, bumping into neighbors mid-errand keeps the whole day from turning mechanical."
+              ],
+              "pt": [
+                "Ter hora certa pra descansar em vez de varar a noite mudou tudo.",
+                "Cruzar com os vizinhos no meio das entregas deixa o dia bem mais leve."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "praise_dedication",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "You keep a steadier rhythm than half the town.",
+            "pt": "Você mantém um ritmo mais firme que metade da vila."
+          },
+          "phrases": [
+            "you keep a steady rhythm"
+          ],
+          "phrases_pt": [
+            "voce mantem um ritmo firme"
+          ],
+          "requires_any": [
+            "steady",
+            "rhythm",
+            "ritmo",
+            "firme"
+          ],
+          "disposition": {
+            "respect": 2,
+            "warmth": 1
+          },
+          "affection": {
+            "decision": "topic.heartstead_daily.praise_dedication",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "nod",
+              "duration_ticks": 60
+            }
+          },
+          "reaction": {
+            "id": "appreciated_praise",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Coming from you, that actually puts a little extra bounce in my step.",
+                "Ha! Takes trial and error, trust me, though today's clock is finally behaving."
+              ],
+              "pt": [
+                "Ouvindo isso de você até dá um gás extra pra continuar.",
+                "Haha! Foi na base da tentativa e erro, mas hoje tudo encaixou bem."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "invite_walk_later",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "Want company for a walk once this wraps up?",
+            "pt": "Quer companhia pra uma caminhada quando terminar?"
+          },
+          "phrases": [
+            "want company for a walk"
+          ],
+          "phrases_pt": [
+            "quer companhia pra uma caminhada"
+          ],
+          "requires_any": [
+            "walk",
+            "company",
+            "caminhada",
+            "companhia"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "familiarity": 2
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_order": {
+              "order": "walk"
+            }
+          },
+          "reaction": {
+            "id": "accepted_walk",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Would love that! Let's take the path past the lanterns.",
+                "Always down for a quiet stroll with good company."
+              ],
+              "pt": [
+                "Com certeza! Vamos pegar a trilha lá perto das lanternas.",
+                "Sempre topo uma caminhada tranquila em boa companhia."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    },
+    "more": {
+      "subject": "heartstead_daily_life.hobbies_and_habits",
+      "act": "disclose",
+      "polarity": "positive",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "shape": "confide",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "vars_used": [
+        "heartstead_hobby"
+      ],
+      "prompt": {
+        "en": "Hobbies outside work hours.",
+        "pt": "O que você gosta fora do serviço."
+      },
+      "lines": {
+        "en": [
+          "Off the clock, %2$s is honestly what keeps life from feeling like endless chores.",
+          "Whenever nobody's looking for tools or bread, I sneak in time for %2$s.",
+          "Every villager needs something purely theirs — mine has always been %2$s."
+        ],
+        "pt": [
+          "Fora do expediente, %2$s é o que não deixa a vida virar só obrigação.",
+          "Quando ninguém está chamando, eu dou um jeito de curtir %2$s.",
+          "Todo mundo precisa de um gosto só seu — o meu sempre foi %2$s."
+        ]
+      },
+      "replies": [
+        {
+          "name": "show_interest_hobby",
+          "stance": "empathy",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Tell me what you enjoy most about it.",
+            "pt": "Me conta o que você mais curte nisso."
+          },
+          "phrases": [
+            "tell me what you enjoy most about it"
+          ],
+          "phrases_pt": [
+            "me conta o que voce mais curte nisso"
+          ],
+          "requires_any": [
+            "enjoy",
+            "most",
+            "curte",
+            "conta"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "shared_passion",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "There's a quiet satisfaction in doing something just because you love it, with nobody grading you.",
+                "Makes the whole village feel like a real home instead of just a place you work."
+              ],
+              "pt": [
+                "Dá uma paz enorme fazer algo só porque você gosta, sem cobrança nenhuma.",
+                "Faz a vila parecer casa de verdade, não só lugar de serviço."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "dismiss_leisure",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "Hobbies are fine, just keep the work done first.",
+            "pt": "Passatempo é bom, mas o serviço vem primeiro."
+          },
+          "phrases": [
+            "hobbies are fine work comes first"
+          ],
+          "phrases_pt": [
+            "passatempo e bom mas o servico vem primeiro"
+          ],
+          "requires_any": [
+            "hobbies",
+            "first",
+            "passatempo",
+            "primeiro"
+          ],
+          "disposition": {
+            "warmth": -1,
+            "tension": 1
+          },
+          "reaction": {
+            "id": "stiff_reply",
+            "act": "qualify",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Don't worry, my tasks get finished before I sit down.",
+                "Sure thing. Work first, always."
+              ],
+              "pt": [
+                "Pode deixar, eu termino tudo antes de descansar.",
+                "Com certeza. Serviço primeiro, sempre."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          },
+          "affection": {
+            "decision": "topic.heartstead_daily_life.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          }
+        }
+      ],
+      "epistemic": "observed"
+    }
+  },
+  "scenes": [
+    {
+      "name": "active_fishing_routine",
+      "subject": "heartstead_daily_life.active_fishing",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "heartstead.activity",
+          "any_of": [
+            "fishing",
+            "pescar"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "pueblovivo"
+      ],
+      "base_priority": 45,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Out by the water with a fishing line.",
+        "pt": "Pescando tranquilo perto da água."
+      },
+      "lines": {
+        "en": [
+          "Told myself I'd stay out by the river just till something bites — best excuse for quiet time all day.",
+          "If you hear splashing down by the bank, that's either supper tugging my line or me dropping bait again.",
+          "Honestly, half the joy of fishing here is watching the water slow down the whole village."
+        ],
+        "pt": [
+          "Prometi ficar na beira do rio até algum peixe morder — melhor desculpa pra ter sossego hoje.",
+          "Se ouvir barulho na margem, ou peguei o jantar ou deixei a isca cair de novo.",
+          "Metade da graça de pescar é ver a água acalmar o ritmo da vila inteira."
+        ]
+      },
+      "replies": [
+        {
+          "name": "fish_together",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Mind if I cast a line alongside you?",
+            "pt": "Posso jogar uma linha aí do seu lado?"
+          },
+          "phrases": [
+            "mind if i cast a line alongside you"
+          ],
+          "phrases_pt": [
+            "posso jogar uma linha ai do seu lado"
+          ],
+          "requires_any": [
+            "cast",
+            "line",
+            "jogar",
+            "linha"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "familiarity": 2
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_order": {
+              "order": "fish"
+            },
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "wave",
+              "duration_ticks": 60
+            }
+          },
+          "reaction": {
+            "id": "shared_bank",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Plop down right beside me — plenty of river for two.",
+                "Always better with another patient soul on the bank."
+              ],
+              "pt": [
+                "Senta aqui do lado — tem rio que chega pros dois.",
+                "Sempre fica melhor com mais alguém paciente na margem."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_best_catch",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Anything biting in this stretch?",
+            "pt": "Está pegando alguma coisa nesse trecho?"
+          },
+          "phrases": [
+            "anything biting in this stretch"
+          ],
+          "phrases_pt": [
+            "esta pegando alguma coisa nesse trecho"
+          ],
+          "requires_any": [
+            "biting",
+            "stretch",
+            "pegando",
+            "trecho"
+          ],
+          "disposition": {
+            "familiarity": 1
+          },
+          "reaction": {
+            "id": "river_report",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Wait till shadows hit the reeds — that's when the fat salmon start cruising.",
+                "Couple nibbles already. Even if the bucket stays light, the afternoon's well spent."
+              ],
+              "pt": [
+                "Espera a sombra bater na margem — é quando os peixes grandes encostam.",
+                "Já deu umas beliscadas. Mesmo se o balde voltar leve, valeu a tarde."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    },
+    {
+      "name": "urgent_task_postpone",
+      "subject": "heartstead_daily_life.urgent_task",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "heartstead.urgent",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "pueblovivo"
+      ],
+      "base_priority": 48,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "prompt": {
+        "en": "Pressed for time right now.",
+        "pt": "Com pressa bem agora."
+      },
+      "lines": {
+        "en": [
+          "I'm genuinely glad you stopped by, just caught right on the edge of something urgent!",
+          "Hold that thought for five minutes if you can — I have an immediate duty calling me.",
+          "Can we pick this back up in a bit? My hands are full right this second."
+        ],
+        "pt": [
+          "Que bom que passou aqui, só me pegou bem na correria de algo urgente!",
+          "Guarda esse assunto por um minutinho se der — preciso resolver isso já.",
+          "A gente continua jájá? Estou com uma obrigação urgente agora mesmo."
+        ]
+      },
+      "replies": [
+        {
+          "name": "respect_urgency",
+          "stance": "empathy",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Go handle it — we'll catch up right afterward.",
+            "pt": "Vai lá resolver — a gente conversa depois."
+          },
+          "phrases": [
+            "go handle it well catch up afterward"
+          ],
+          "phrases_pt": [
+            "vai la resolver a gente conversa depois"
+          ],
+          "requires_any": [
+            "handle",
+            "afterward",
+            "resolver",
+            "depois"
+          ],
+          "disposition": {
+            "respect": 2,
+            "warmth": 1
+          },
+          "reaction": {
+            "id": "grateful_release",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "You're a lifesaver. Catch you the moment I'm free!",
+                "Appreciated — promise I won't disappear on you!"
+              ],
+              "pt": [
+                "Você me salvou. Te procuro assim que terminar!",
+                "Valeu mesmo — prometo que volto já já!"
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    }
+  ]
+}

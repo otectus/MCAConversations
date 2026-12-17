@@ -1,6 +1,8 @@
 package dev.otectus.mcaconversations.content;
 
 import dev.otectus.mcaconversations.FeatureId;
+import dev.otectus.mcaconversations.compat.HeartsteadActions;
+import dev.otectus.mcaconversations.compat.HeartsteadConditions;
 import dev.otectus.mcaconversations.compat.TownsteadConditions;
 import dev.otectus.mcaconversations.conversation.TopicExhaustion;
 import dev.otectus.mcaconversations.scene.InitiativePlanner;
@@ -75,25 +77,30 @@ class ContentLintTest {
                     "conversations_opinion", "conversations_role", "conversations_culture",
                     "conversations_recent", "conversations_scene", "conversations_exchange",
                     "conversations_mobcompat").stream(),
-            TownsteadConditions.TYPES.stream())
+            java.util.stream.Stream.concat(
+                    TownsteadConditions.TYPES.stream(),
+                    HeartsteadConditions.TYPES.stream()))
             .collect(java.util.stream.Collectors.toUnmodifiableSet());
 
     /** MCA 7.6.23 action vocabulary (from Actions registrations) + ours. */
-    private static final Set<String> ACTION_KEYS = Set.of(
-            "next", "say", "positive", "negative", "command", "quit", "remember",
-            "conversations_record", "conversations_say", "conversations_gossip_say",
-            "conversations_disposition_apply", "conversations_quest_open",
-            "conversations_session", "conversations_affection_apply", "conversations_progress_apply",
-            "conversations_reputation_signal", "conversations_civic", "conversations_realm",
-            "conversations_townstead_react",
-            // 1.8.3: the hub's attention entry and explicit expression metadata on a result.
-            "conversations_open_attention", "conversations_expression",
-            // Living histories. Every one instantiates an authored template rather than a
-            // shape, so a result can never invent an episode kind or an unregistered promise.
-            "conversations_episode", "conversations_thread", "conversations_commitment",
-            "conversations_claim", "conversations_opinion", "conversations_role",
-            // MCA: Mob Compatibility 0.4.0 surrender & redemption action.
-            "conversations_mobcompat_redeem");
+    private static final Set<String> ACTION_KEYS = java.util.stream.Stream.concat(
+            Set.of(
+                    "next", "say", "positive", "negative", "command", "quit", "remember",
+                    "conversations_record", "conversations_say", "conversations_gossip_say",
+                    "conversations_disposition_apply", "conversations_quest_open",
+                    "conversations_session", "conversations_affection_apply", "conversations_progress_apply",
+                    "conversations_reputation_signal", "conversations_civic", "conversations_realm",
+                    "conversations_townstead_react",
+                    // 1.8.3: the hub's attention entry and explicit expression metadata on a result.
+                    "conversations_open_attention", "conversations_expression",
+                    // Living histories. Every one instantiates an authored template rather than a
+                    // shape, so a result can never invent an episode kind or an unregistered promise.
+                    "conversations_episode", "conversations_thread", "conversations_commitment",
+                    "conversations_claim", "conversations_opinion", "conversations_role",
+                    // MCA: Mob Compatibility 0.4.0 surrender & redemption action.
+                    "conversations_mobcompat_redeem").stream(),
+            HeartsteadActions.TYPES.stream())
+            .collect(java.util.stream.Collectors.toUnmodifiableSet());
 
     /** The four quest-aware condition keys, whose values are objects ({scope,min}), not MCA enum strings. */
     private static final Set<String> QUEST_CONDITION_KEYS = Set.of(

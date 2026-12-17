@@ -57,8 +57,11 @@ public abstract class BreedableRelationshipMixin {
                                                @Coerce Object memories, CallbackInfo ci) {
         try {
             McaHandles.relationshipVillager(this)
-                    .ifPresent(villager -> GiftTracker.recordAcceptedGift(villager, player,
-                            stack.copyWithCount(1)));
+                    .ifPresent(villager -> {
+                        dev.otectus.mcaconversations.compat.HeartsteadChatCoordination
+                                .wasRecentlyHandledByHeartsteadGift(villager, player);
+                        GiftTracker.recordAcceptedGift(villager, player, stack.copyWithCount(1));
+                    });
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("Gift-detection hook failed; ignoring", t);
         }

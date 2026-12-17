@@ -3,8 +3,8 @@
   "project_title": "MCA: Conversations",
   "mod_id": "mcaconversations",
   "publish_to_site": true,
-  "versions": ["1.20.1", "1.21.1", "26.2"],
-  "loaders": ["Forge", "NeoForge", "Fabric"],
+  "versions": ["1.20.1", "1.21.1"],
+  "loaders": ["Forge", "NeoForge"],
   "guides": [
     {
       "file": "GETTING_STARTED.md",
@@ -13,7 +13,7 @@
       "nav_title": "Getting Started",
       "section": "players",
       "order": 1,
-      "summary": "Supported versions and loaders (2.0.0 on Forge 1.20.1 & NeoForge 1.21.1), dependencies, Journal (J) and card controls, CINEMATIC framing, and your first 10 minutes."
+      "summary": "Supported CurseForge versions and loaders (2.0.3 on Forge 1.20.1 & NeoForge 1.21.1, plus in-repo Fabric 26.2 notes), dependencies, Journal (J), CINEMATIC cards, and your first 10 minutes."
     },
     {
       "file": "BRANCHING_DIALOGUE.md",
@@ -22,7 +22,7 @@
       "nav_title": "Branching Dialogue",
       "section": "players",
       "order": 2,
-      "summary": "The Conversations hub, 50 catalog topics, 26 modular social_dialogues themes across 6 packs, 12 phases, 7 player attitudes, initiative, and CINEMATIC cards."
+      "summary": "The Conversations hub, 70 catalog topics, 51 modular social_dialogues themes across 11 packs, 12 phases, 7 player attitudes, initiative, and CINEMATIC cards."
     },
     {
       "file": "CHAT_MODE.md",
@@ -58,7 +58,7 @@
       "nav_title": "Journal, Invitations & Activities",
       "section": "players",
       "order": 6,
-      "summary": "The restrained Social Journal (J), 14 invitation kinds with non-punitive declining, 8 shared activities plus chess/dice, distant letters, and the epistemic ledger."
+      "summary": "The restrained Social Journal (J), 14 invitation kinds with non-punitive declining, 12 shared activities plus chess/dice, distant letters, and the epistemic ledger."
     },
     {
       "file": "COMMANDS.md",
@@ -67,7 +67,7 @@
       "nav_title": "Commands",
       "section": "pack-makers",
       "order": 7,
-      "summary": "Reference for /conversations journal, all 15 /conversations social20 subcommands, and player, client-diagnostic, and operator commands."
+      "summary": "Reference for /conversations journal (including introduction, apologize, traditions), /conversations compat heartstead, all 15 /conversations social20 subcommands, and player/diagnostic/operator commands."
     },
     {
       "file": "CONFIGURATION.md",
@@ -85,7 +85,16 @@
       "nav_title": "Compatibility",
       "section": "pack-makers",
       "order": 9,
-      "summary": "MCA Reborn compatibility, Protocol 7 sync, world migration, companion bridges (Townstead, Quests, Kingdoms, Capitals, Crime, Runic, Immersive), and contract SPIs."
+      "summary": "MCA Reborn compatibility, Protocol 7 sync, world migration, companion bridges (Heartstead, Townstead, Quests, Kingdoms, Capitals, Crime, Runic, Immersive), and contract SPIs."
+    },
+    {
+      "file": "HEARTSTEAD_INTEGRATION.md",
+      "slug": "mca-conversations-heartstead-integration",
+      "title": "MCA: Conversations: Heartstead Integration",
+      "nav_title": "Heartstead Integration",
+      "section": "pack-makers",
+      "order": 10,
+      "summary": "Real-JAR verified Heartstead (pueblovivo 1.27.2/1.27.0) integration: ownership matrix, UI/camera/bubble coordination, [heartstead] config, datapack hooks, and manual test scenarios."
     },
     {
       "file": "PACK_AUTHORS.md",
@@ -103,7 +112,7 @@
       "nav_title": "Public API & Events",
       "section": "pack-makers",
       "order": 11,
-      "summary": "Bytecode-isolated apiJar artifact, McaConversationsApi query/write entrypoints, 17 SocialExtensionRegistry SPIs, and the bounded SocialEventBus."
+      "summary": "Bytecode-isolated apiJar artifact, McaConversationsApi query/write entrypoints, 26 SocialExtensionRegistry SPIs, and the bounded SocialEventBus."
     },
     {
       "file": "SAVE_MIGRATION.md",
@@ -121,7 +130,7 @@
       "nav_title": "Architecture (2.0.0)",
       "section": "pack-makers",
       "order": 13,
-      "summary": "Modular social package topology, 12-phase conversation lifecycle, 18 context sources, bounded event bus guarantees, and server tick scalability."
+      "summary": "Modular social package topology, 12-phase conversation lifecycle, 20 context sources, bounded event bus guarantees, and server tick scalability."
     },
     {
       "file": "FAQ.md",

@@ -1,0 +1,107 @@
+{
+  "answers": [
+    {
+      "name": "ask_friendship_story",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_relationships_romance.open.friend_origin"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_relationships_romance.social_circle",
+              "deltas": {
+                "familiarity": 2,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.topic.heartstead_relationships_romance.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_relationships_romance.open.friend_origin"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "compliment_heart",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_relationships_romance.open.touched"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.heartstead_rel.compliment_heart",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_relationships_romance.social_circle",
+              "deltas": {
+                "warmth": 3,
+                "familiarity": 2
+              }
+            },
+            "conversations_heartstead_react": {
+              "emotion": "love",
+              "gesture": "wave",
+              "duration_ticks": 60
+            },
+            "next": "conversations.topic.heartstead_relationships_romance.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_relationships_romance.open.touched"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "offer_mediation",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_relationships_romance.open.glad_mediator"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_relationships_romance.social_circle",
+              "deltas": {
+                "trust": 2,
+                "respect": 1
+              }
+            },
+            "next": "conversations.topic.heartstead_relationships_romance.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_relationships_romance.open.glad_mediator"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_relationships_romance.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

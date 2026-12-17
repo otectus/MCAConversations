@@ -149,6 +149,11 @@ public final class TemplateContextFactory {
                                             former -> context.with(var, Component.translatable(former.subRole().roleTitleKey())),
                                             () -> context.with(var, Component.translatable(p.subRole().roleTitleKey())));
                         });
+                case HEARTSTEAD_MOOD, HEARTSTEAD_MOODLET, HEARTSTEAD_LOWEST_NEED, HEARTSTEAD_ACTIVITY,
+                        HEARTSTEAD_FAVORITE_FOOD, HEARTSTEAD_HOBBY, HEARTSTEAD_TOP_SKILL,
+                        HEARTSTEAD_FRIEND, HEARTSTEAD_RIVAL, HEARTSTEAD_VENUE, HEARTSTEAD_PET,
+                        HEARTSTEAD_VILLAGE_RANK, HEARTSTEAD_QUEST_TITLE, HEARTSTEAD_RPG_CLASS,
+                        HEARTSTEAD_RPG_LEVEL -> heartsteadVariable(context, var, villager, player);
             }
         }
         return context;
@@ -400,6 +405,70 @@ public final class TemplateContextFactory {
         } catch (Throwable t) {
             dev.otectus.mcaconversations.McaConversations.LOGGER.debug(
                     "Townstead template variable {} failed; using its fallback", var, t);
+        }
+    }
+
+    private static void heartsteadVariable(TemplateContext context, TemplateVariable var,
+                                           Entity villager, ServerPlayer player) {
+        if (villager == null || !dev.otectus.mcaconversations.compat.Heartstead.active()) {
+            return;
+        }
+        try {
+            var s = dev.otectus.mcaconversations.compat.Heartstead.snapshot(villager, player);
+            if (!s.known()) {
+                return;
+            }
+            switch (var) {
+                case HEARTSTEAD_MOOD -> {
+                    if (!s.needs().emotion().isBlank() && !"neutral".equals(s.needs().emotion())) {
+                        literal(context, var, humanize(s.needs().emotion()));
+                    }
+                }
+                case HEARTSTEAD_MOODLET -> {
+                    if (!s.needs().moodlets().isEmpty()) {
+                        literal(context, var, s.needs().moodlets().get(0).text());
+                    }
+                }
+                case HEARTSTEAD_LOWEST_NEED -> {
+                    if (!"none".equals(s.needs().lowestNeed())) {
+                        literal(context, var, humanize(s.needs().lowestNeed()));
+                    }
+                }
+                case HEARTSTEAD_ACTIVITY -> {
+                    String act = s.schedule().activeActivity().isBlank()
+                            ? humanize(s.schedule().activeActivityKey())
+                            : s.schedule().activeActivity();
+                    literal(context, var, act);
+                }
+                case HEARTSTEAD_FAVORITE_FOOD -> literal(context, var, humanize(s.identity().favTaste1()));
+                case HEARTSTEAD_HOBBY -> literal(context, var, humanize(s.identity().favTaste2()));
+                case HEARTSTEAD_TOP_SKILL -> literal(context, var, humanize(s.identity().topSkillId()));
+                case HEARTSTEAD_FRIEND -> literal(context, var, s.social().bestFriendName());
+                case HEARTSTEAD_RIVAL -> literal(context, var, s.social().rivalName());
+                case HEARTSTEAD_VENUE -> {
+                    String venue = !s.business().chefVenueName().isBlank()
+                            ? s.business().chefVenueName() : s.business().nearestVenueName();
+                    literal(context, var, venue);
+                }
+                case HEARTSTEAD_PET -> literal(context, var, s.petZoo().petName());
+                case HEARTSTEAD_VILLAGE_RANK -> {
+                    String rank = !s.settlement().nationTierTitle().isBlank()
+                            ? s.settlement().nationTierTitle() : humanize(s.settlement().nationTierId());
+                    literal(context, var, rank);
+                }
+                case HEARTSTEAD_QUEST_TITLE -> literal(context, var, s.quest().title());
+                case HEARTSTEAD_RPG_CLASS -> literal(context, var, humanize(s.rpg().rpgClass()));
+                case HEARTSTEAD_RPG_LEVEL -> {
+                    if (s.rpg().isCombatant() && s.rpg().level() > 0) {
+                        literal(context, var, Integer.toString(s.rpg().level()));
+                    }
+                }
+                default -> {
+                }
+            }
+        } catch (Throwable t) {
+            dev.otectus.mcaconversations.McaConversations.LOGGER.debug(
+                    "Heartstead template variable {} failed; using its fallback", var, t);
         }
     }
 

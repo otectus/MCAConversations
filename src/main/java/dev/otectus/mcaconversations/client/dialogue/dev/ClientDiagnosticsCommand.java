@@ -86,9 +86,16 @@ public final class ClientDiagnosticsCommand {
         lines.add("  style=" + ClientChoiceController.dialogueMenuStyle() + " screen=" + screen
                 + " townstead=" + ModList.get().isLoaded("townstead")
                 + " overrideTownsteadGui=" + McaConversationsConfig.overrideTownsteadDialogueGui()
+                + " heartstead=" + ModList.get().isLoaded("pueblovivo")
+                + " heartsteadBridge=" + dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge.isLoaded()
+                + " heartsteadOwnership=" + McaConversationsConfig.heartsteadInteractionOwnership()
+                + " heartsteadBubbles=" + McaConversationsConfig.heartsteadSpeechBubbleOwner()
+                + " heartsteadAnim=" + McaConversationsConfig.heartsteadAnimationOwner()
                 + " onlineTTS=" + McaHandles.onlineTtsEnabled() + " model=" + McaHandles.Speech.onlineTtsModel()
                 + " voicePack=" + voicePack + " chatModeSpeech=" + McaConversationsConfig.chatModeSpeech()
                 + " speechTrace=" + ClientDiagnostics.speechTrace());
+        lines.add("  heartsteadPose: "
+                + dev.otectus.mcaconversations.client.heartstead.HeartsteadPoseRoute.describe());
         lines.add("  shoulderSurfing: "
                 + dev.otectus.mcaconversations.client.camera.DialogueShoulderSurfingHandler.statusSummary());
         // 1.8.3: gestures and signals on this client (counts only).

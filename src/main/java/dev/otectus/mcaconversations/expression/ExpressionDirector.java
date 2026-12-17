@@ -470,6 +470,10 @@ public final class ExpressionDirector {
         if (outcome != ExpressionBackend.Outcome.STARTED) {
             return false;
         }
+        ExpressionBackend.Outcome hsOutcome = HeartsteadExpressionBackend.INSTANCE.mirrorFromDirector(event, plan.actor());
+        if (hsOutcome != ExpressionBackend.Outcome.UNAVAILABLE) {
+            STATS.count("heartstead_" + hsOutcome.name().toLowerCase(java.util.Locale.ROOT));
+        }
         ACTIVE.put(actorId, new Active(withRecipients(event, recipients), rank));
         QUEUED.remove(actorId);
         if (plan.spendLimits()) {

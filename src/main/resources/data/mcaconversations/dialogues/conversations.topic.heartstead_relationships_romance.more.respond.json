@@ -1,0 +1,90 @@
+{
+  "answers": [
+    {
+      "name": "express_sincere_care",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "heartstead_relationships_romance.more.warm_bond"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_relationships_romance.romantic_and_trust",
+              "deltas": {
+                "trust": 2,
+                "warmth": 3,
+                "familiarity": 1
+              }
+            },
+            "conversations_heartstead_react": {
+              "emotion": "love",
+              "gesture": "nod",
+              "duration_ticks": 60
+            },
+            "conversations_heartstead_moodlet": {
+              "id": "mcaconversations_cherished",
+              "label": "Heard sincere words",
+              "delta": 1,
+              "duration_ticks": 4800,
+              "icon": "heart"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_relationships_romance.more.warm_bond"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "brush_off_talk",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "heartstead_relationships_romance.more.pulled_back"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.heartstead_relationships_romance.dismissed",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_relationships_romance.romantic_and_trust",
+              "deltas": {
+                "warmth": -2,
+                "tension": 1
+              }
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_relationships_romance.more.pulled_back"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_relationships_romance.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

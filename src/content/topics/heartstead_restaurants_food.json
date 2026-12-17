@@ -1,0 +1,551 @@
+{
+  "_comment": [
+    "Heartstead restaurants, bakeries, cafes, taverns, chefs, favorite foods, and dining outings."
+  ],
+  "topic": "heartstead_restaurants_food",
+  "repeatable": true,
+  "heartstead": true,
+  "entry": {
+    "question": "conversations.cat.heartstead",
+    "answer": "heartstead_restaurants_food"
+  },
+  "return_question": "conversations.cat.heartstead",
+  "leave_lines": {
+    "en": [
+      "Save a seat for me if you hit the tables later!",
+      "All this talk of food made my mouth water. See you around dinner.",
+      "Enjoy your next warm plate out there."
+    ],
+    "pt": [
+      "Guarda um lugar pra mim se passar nas mesas mais tarde!",
+      "Só de falar em comida já deu água na boca. Até a janta.",
+      "Bom apetite por aí!"
+    ]
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "Let's wrap up this food talk.",
+    "pt": "Chega de passar vontade por hoje."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Hungry for another recommendation?",
+      "pt": "Quer mais alguma dica da cozinha?"
+    },
+    "leave": {
+      "en": "Catch you around suppertime.",
+      "pt": "A gente se vê na hora do jantar."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Nothing ties a village together faster than a warm stove, fresh loaves, and a table big enough for friends.",
+        "Good kitchens turn tired workers back into smiling neighbors before the plates are cleared.",
+        "Everybody around here has one dish they'll cross half the settlement to taste."
+      ],
+      "pt": [
+        "Nada une uma vila mais depressa que fogão quente, pão fresco e mesa cheia de amigos.",
+        "Uma cozinha boa transforma qualquer trabalhador cansado em vizinho sorridente.",
+        "Todo mundo aqui tem um prato favorito pelo qual atravessa a vila inteira."
+      ]
+    },
+    "open": {
+      "subject": "heartstead_restaurants_food.local_fare",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "vars_used": [
+        "heartstead_favorite_food",
+        "heartstead_venue"
+      ],
+      "prompt": {
+        "en": "Favorite dishes and local dining spots.",
+        "pt": "Pratos favoritos e lugares pra comer."
+      },
+      "lines": {
+        "en": [
+          "If anybody sets %2$s on a plate over at %3$s, you'll find me seated there before it cools.",
+          "Hard to beat %2$s on an evening off — especially anywhere cozy like %3$s.",
+          "Been craving %2$s lately. You caught the scent drifting near %3$s earlier?"
+        ],
+        "pt": [
+          "Se servirem %2$s lá no %3$s, já pode contar comigo na primeira mesa.",
+          "Nada bate %2$s num fim de tarde — ainda mais num canto bom como %3$s.",
+          "Ando com uma vontade danada de %2$s. Já sentiu o cheiro perto de %3$s?"
+        ]
+      },
+      "replies": [
+        {
+          "name": "invite_for_meal",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Want to meet up and share a meal together?",
+            "pt": "Quer ir comer junto comigo?"
+          },
+          "phrases": [
+            "want to meet up and share a meal"
+          ],
+          "phrases_pt": [
+            "quer ir comer junto comigo"
+          ],
+          "requires_any": [
+            "share",
+            "meal",
+            "comer",
+            "junto"
+          ],
+          "disposition": {
+            "warmth": 3,
+            "familiarity": 2
+          },
+          "affection": {
+            "decision": "topic.heartstead_food.invite_meal",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_order": {
+              "order": "eat"
+            },
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "clap",
+              "duration_ticks": 60
+            }
+          },
+          "reaction": {
+            "id": "glad_dinner",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "You never have to ask me twice for dinner! Let's head for a table.",
+                "Count me right in — warm food tastes twice as good with company."
+              ],
+              "pt": [
+                "Pra jantar você nem precisa chamar duas vezes! Bora pra mesa.",
+                "Tô dentro — comida quente fica duas vezes melhor acompanhada."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_food_reviews",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How's the kitchen quality holding up lately?",
+            "pt": "Como anda a qualidade da cozinha ultimamente?"
+          },
+          "phrases": [
+            "hows the kitchen quality holding up"
+          ],
+          "phrases_pt": [
+            "como anda a qualidade da cozinha"
+          ],
+          "requires_any": [
+            "kitchen",
+            "quality",
+            "qualidade",
+            "cozinha"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "gave_review",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Crisp crusts, hot broth, and honest portions — folks actually linger at the tables now.",
+                "Better every week. Cooks put real pride into keeping shelves stocked."
+              ],
+              "pt": [
+                "Massa crocante, caldo quente e porção honesta — o pessoal até fica proseando depois.",
+                "Cada semana melhor. Quem cozinha coloca capricho de verdade."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "praise_local_cooks",
+          "stance": "empathy",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Hot meals keep the whole settlement upright.",
+            "pt": "Comida quente mantém a vila inteira de pé."
+          },
+          "phrases": [
+            "hot meals keep the settlement upright"
+          ],
+          "phrases_pt": [
+            "comida quente mantem a vila de pe"
+          ],
+          "requires_any": [
+            "meals",
+            "upright",
+            "quente",
+            "vila"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "respect": 1
+          },
+          "reaction": {
+            "id": "agreed_meals",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "True words. A well-fed village doesn't pick half as many pointless fights.",
+                "Could not agree more. Every good establishment pays for itself twice over in morale."
+              ],
+              "pt": [
+                "Verdade pura. Gente bem alimentada nem arranja metade das brigas.",
+                "Assino embaixo. Um bom lugar de comer levanta o ânimo de todo mundo."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    },
+    "more": {
+      "subject": "heartstead_restaurants_food.tastes_and_atmosphere",
+      "act": "disclose",
+      "polarity": "positive",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "shape": "confide",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Why shared meals matter here.",
+        "pt": "O que faz um restaurante especial."
+      },
+      "lines": {
+        "en": [
+          "Eating alone over an anvil keeps you alive, sure, but sitting across from friends actually feels like living.",
+          "Half the best rumors and quiet reconciliations happen over stew bowls and mugs.",
+          "Whenever a new kitchen opens, the whole neighborhood tests it out together within two sunsets."
+        ],
+        "pt": [
+          "Comer em pé no serviço mata a fome, mas sentar com amigos faz você sentir que está vivendo.",
+          "Metade das boas notícias e das pazes acontecem dividindo pão e bebida.",
+          "Sempre que abre um novo comércio de comida, a vizinhança inteira aparece pra prestigiar."
+        ]
+      },
+      "replies": [
+        {
+          "name": "encourage_gathering",
+          "stance": "encouragement",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "We should make dinners together a habit.",
+            "pt": "A gente devia transformar esses jantares em costume."
+          },
+          "phrases": [
+            "make dinners together a habit"
+          ],
+          "phrases_pt": [
+            "transformar esses jantares em costume"
+          ],
+          "requires_any": [
+            "dinners",
+            "habit",
+            "jantares",
+            "costume"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "familiarity": 2
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "nod",
+              "duration_ticks": 60
+            }
+          },
+          "reaction": {
+            "id": "glad_tradition",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Now that's a village tradition I'll gladly protect!",
+                "Hold me to that — next free evening, pick the spot!"
+              ],
+              "pt": [
+                "Aí sim uma tradição da vila que faço questão de manter!",
+                "Combinado — na próxima noite tranquila, você escolhe o lugar!"
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "dismiss_dining",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "Bread in a satchel works just as well.",
+            "pt": "Um pão na mochila já resolve do mesmo jeito."
+          },
+          "phrases": [
+            "bread in a satchel works just as well"
+          ],
+          "phrases_pt": [
+            "pao na mochila ja resolve"
+          ],
+          "requires_any": [
+            "satchel",
+            "bread",
+            "mochila",
+            "pao"
+          ],
+          "disposition": {
+            "warmth": -1
+          },
+          "reaction": {
+            "id": "defended_table",
+            "act": "qualify",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Keeps you walking, sure — just misses half the warmth of town life.",
+                "Practical, I'll grant you. Maybe try sitting down next week anyway."
+              ],
+              "pt": [
+                "Mata a pressa, claro — só perde metade do aconchego da vila.",
+                "Prático até é. Mas tenta sentar com calma qualquer dia desses."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          },
+          "affection": {
+            "decision": "topic.heartstead_restaurants_food.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          }
+        }
+      ],
+      "epistemic": "observed"
+    }
+  },
+  "scenes": [
+    {
+      "name": "chef_talking_kitchen",
+      "subject": "heartstead_restaurants_food.chef_pride",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "heartstead.is_chef",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "pueblovivo"
+      ],
+      "base_priority": 48,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [
+        "heartstead_venue"
+      ],
+      "prompt": {
+        "en": "Running the stoves at %2$s.",
+        "pt": "Cuidando da cozinha em %2$s."
+      },
+      "lines": {
+        "en": [
+          "Running %2$s means flour in my hair and burns on my thumbs, yet seeing folks finish every crumb pays for it.",
+          "If you ever swing by %2$s hungry, tell the front desk — my proudest recipes come out right before dusk.",
+          "Keeping %2$s stocked takes half the morning, and listening to diners trade stories takes the best part of evening."
+        ],
+        "pt": [
+          "Tocar %2$s deixa farinha até na roupa, mas ver o povo raspar o prato recompensa tudo.",
+          "Se passar por %2$s com fome, avisa — minhas melhores receitas saem pertinho do entardecer.",
+          "Abastecer %2$s dá trabalho cedo, mas ouvir as conversas nas mesas faz o dia valer."
+        ]
+      },
+      "replies": [
+        {
+          "name": "order_with_chef",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "I'd love to taste whatever you're cooking today.",
+            "pt": "Quero experimentar o que você preparar hoje."
+          },
+          "phrases": [
+            "id love to taste what youre cooking"
+          ],
+          "phrases_pt": [
+            "quero experimentar o que voce preparar"
+          ],
+          "requires_any": [
+            "taste",
+            "cooking",
+            "experimentar",
+            "preparar"
+          ],
+          "disposition": {
+            "warmth": 3,
+            "respect": 2
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_order": {
+              "order": "eat"
+            },
+            "conversations_heartstead_moodlet": {
+              "id": "mcaconversations_chef_praise",
+              "label": "Praised as a chef",
+              "delta": 2,
+              "duration_ticks": 4800,
+              "icon": "cake"
+            }
+          },
+          "reaction": {
+            "id": "honored_chef",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Seat yourself down! Going to serve you something worth talking about all week.",
+                "Now you made my whole shift. Watch how fast a fresh plate hits that table!"
+              ],
+              "pt": [
+                "Pode escolher a mesa! Vou preparar algo que vai dar o que falar a semana toda.",
+                "Agora sim ganhou meu dia! Já vai sair um prato caprichado."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_signature_dish",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What dish are guests ordering fastest?",
+            "pt": "Qual prato o pessoal mais pede?"
+          },
+          "phrases": [
+            "what dish are guests ordering fastest"
+          ],
+          "phrases_pt": [
+            "qual prato o pessoal mais pede"
+          ],
+          "requires_any": [
+            "dish",
+            "guests",
+            "prato",
+            "pede"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "shared_specialty",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "vars_used": [
+              "heartstead_favorite_food"
+            ],
+            "lines": {
+              "en": [
+                "Hands down %2$s whenever ingredients cooperate — folks practically line up by the door.",
+                "Fresh %2$s vanishes faster than I can plate the second batch!"
+              ],
+              "pt": [
+                "Sem dúvida %2$s quando os ingredientes chegam frescos — quase faz fila!",
+                "%2$s sai tão rápido que mal dá tempo de tirar a segunda remessa!"
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    }
+  ]
+}

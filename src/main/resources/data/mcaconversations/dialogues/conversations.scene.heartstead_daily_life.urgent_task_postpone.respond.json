@@ -1,0 +1,46 @@
+{
+  "answers": [
+    {
+      "name": "respect_urgency",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_daily_life.urgent_task_postpone.open.grateful_release"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_daily_life.urgent_task",
+              "deltas": {
+                "respect": 2,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.scene.heartstead_daily_life.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_daily_life.urgent_task_postpone.grateful_release"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_daily_life.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

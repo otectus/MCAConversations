@@ -8,7 +8,7 @@
 
 ## The Social Journal (`J` or `/conversations journal`)
 
-Press **`J`** (`key.mcaconversations.open_journal`, under category **MCA: Conversations**) or run `/conversations journal` to open `SocialJournalScreen`. You can switch between the three tabs with keys `1`, `2`, and `3` and browse entries with `<` / `>` (or `Left` / `Right` arrows). Controlled per client via `[journal] socialJournalEnabled = true`.
+Press **`J`** (`key.mcaconversations.open_journal`, under category **MCA: Conversations**) or run `/conversations journal` to open `SocialJournalScreen`. You can switch between the **5 tabs** (`1` People, `2` Invitations, `3` Letters, `4` Standing, `5` Summary) and browse entries with `<` / `>` (or `Left` / `Right` arrows). Controlled per client via `[journal] socialJournalEnabled = true`.
 
 > [!NOTE]
 > Both **MCA: Conversations `2.0.0+`** and **MCA: Quests** bind **`J`** by default. If you play with both mods installed, rebind one key in Options → Controls → Key Binds (or open the journal via `/conversations journal`).
@@ -48,7 +48,9 @@ Each invitation progresses through `InvitationState` (`PENDING`, `ACCEPTED`, `PO
 
 Enabled by `[social20] enableSharedActivities = true`, villagers can join you in shared pastimes and turn-based games (up to `MAX_ACTIVE_SESSIONS = 128` concurrent sessions server-wide, timing out cleanly after `SESSION_IDLE_TIMEOUT_TICKS = 6,000` / 5 minutes of inactivity).
 
-### 8 built-in shared activities (`BuiltInActivityKind`)
+![Villager interaction card showing Rock Paper Scissors and shared dialogue mini-activity actions](/screenshots/docs/mca-conversations/villager-rock-paper-scissors-activity.webp "Interactive conversation activities and context-sensitive responses replace bare buttons.")
+
+### 12 built-in shared activities (`BuiltInActivityKind`)
 
 | Activity ID | Default Target Steps | Participants |
 |---|---|---|
@@ -60,6 +62,10 @@ Enabled by `[social20] enableSharedActivities = true`, villagers can join you in
 | `mcaconversations:watch_sun` | `2` | `1`–`4` |
 | `mcaconversations:exchange_stories` | `3` | `1`–`4` |
 | `mcaconversations:informal_celebration` | `3` | `1`–`4` |
+| `mcaconversations:fishing` | `3` *(requires location)* | `1`–`4` |
+| `mcaconversations:hunting_tracking` | `3` *(requires location)* | `1`–`4` |
+| `mcaconversations:cooking` | `2` | `1`–`4` |
+| `mcaconversations:tavern_drinks` | `2` | `1`–`4` |
 
 ### 2 built-in social games (`SocialGameAdapter`)
 

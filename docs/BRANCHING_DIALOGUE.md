@@ -20,7 +20,7 @@ None of these modes alters MCA's own built-in AI chat if you have it enabled in 
 
 ## Hub categories and topic catalog
 
-The hub groups **50 cataloged topics** into clean categories instead of one flat list. Empty or ineligible categories hide automatically (for example, **Talk about us and family.** only appears for spouses and family members, and **How's town life?** only appears when Townstead is installed).
+The hub groups **70 cataloged topics** (including **8** optional Heartstead topics, **12** MCA: Mob Compatibility topics, and Lantern/Runecraft topics alongside the core sets) into clean categories instead of one flat list. Empty or ineligible categories hide automatically (for example, **Talk about us and family.** only appears for spouses and family members, **How's town life?** only appears when Townstead is installed, and **Village Life (Heartstead)** only appears when Heartstead `pueblovivo` is installed).
 
 | Hub Entry / Sub-Menu | Button Prompt | Topics Included |
 |---|---|---|
@@ -32,6 +32,7 @@ The hub groups **50 cataloged topics** into clean categories instead of one flat
 | **Personal** (`conversations.cat.personal`) | *"Ask something personal"* | `interests`, `origin`, `player`, `values`, `dreams`, `fears`, `hopes`, `life`, `feelings`, `regrets`, `secret` |
 | **Relationships** (`conversations.cat.relationships`) | *"Talk about us and family."* | `their_children` (when the villager has children) · **Spouse sub-menu (`conversations.us`)**: `firstmet`, `happy`, `future`, `worries` · **Family sub-menu (`conversations.family`)**: `ask_parent` (when you are the child), `checkin_child` (when you are the parent), `memories` |
 | **Life here** (`conversations.cat.townstead`) | *"How's town life?"* | *(Townstead installed, teens/adults)* `wellbeing`, `daily_rhythm`, `mastery`, `age_and_life`, `roots`, `home_and_place`, `community`, `calendar` |
+| **Village Life** (`conversations.cat.heartstead`) | *"Village life & bonds"* | *(Heartstead `pueblovivo` installed, teens/adults)* `heartstead_needs_moods`, `heartstead_daily_life`, `heartstead_relationships_romance`, `heartstead_restaurants_food`, `heartstead_pets_zoo`, `heartstead_settlement_village`, `heartstead_favors_quests`, `heartstead_rpg_military` |
 | **Greeting sub-topic** (`greet`) | — | `checkin` (greeting follow-up available to all non-baby ages) |
 
 Above the fixed categories, **up to 3 dynamic slots** (`dynamicTopicSlots`) can appear when the Living Histories director has a high-priority contextual lead for this villager and player (*Continue...*, *What's on your mind?*, *Ask about...*).
@@ -89,6 +90,7 @@ Above the fixed categories, **up to 3 dynamic slots** (`dynamicTopicSlots`) can 
 | `home_and_place` | Life here (Townstead) | `quick` | teen, adult | No | Registered building they are in and settlement attachment |
 | `community` | Life here (Townstead) | `quick` | teen, adult | No | Village spirit, settlement culture, governance, and Chronicles |
 | `calendar` | Life here (Townstead) | `quick` | teen, adult | Yes | Townstead calendar date, month, weekday, and mapped holidays |
+| `heartstead_needs_moods` .. `heartstead_rpg_military` | Village Life (Heartstead) | `quick` | teen, adult | Yes | **Heartstead (`pueblovivo`)**: 8 topic packs spanning needs/moodlets, daily routine, bonds, dining/venues, pets & zoo, settlement tier, favors, and RPG/troops (each gated `heartstead: true`) |
 | `checkin` | Greet | `quick` | toddler, child, teen, adult | Yes | Quick check-in reachable from MCA's `greet` menu |
 
 > [!NOTE]
@@ -130,9 +132,9 @@ MCA: Conversations avoids repetitive lines through layered pools and overlays:
 
 ## 2.0.0 Social Dialogue System (`social_dialogues`)
 
-Alongside the 50 MCA catalog topics, **MCA: Conversations `2.0.0`** introduces `SocialDialogueCatalog` (`data/<ns>/social_dialogues/*.json`), a declarative multi-turn DAG dialogue layer validated at startup and `/reload` (cyclic graphs and dangling `next` targets are rejected cleanly).
+Alongside the 70 MCA catalog topics, **MCA: Conversations `2.0.0+`** introduces `SocialDialogueCatalog` (`data/<ns>/social_dialogues/*.json`), a declarative multi-turn DAG dialogue layer validated at startup and `/reload` (cyclic graphs and dangling `next` targets are rejected cleanly).
 
-### 26 built-in themes across 6 modular packs
+### 51 built-in themes across 11 modular packs
 
 Bundled under `data/mcaconversations/social_dialogues/` with complete `en_us`, `pt_br`, and `pt_pt` translations:
 
@@ -144,6 +146,11 @@ Bundled under `data/mcaconversations/social_dialogues/` with complete `en_us`, `
 | `04_community_celebrations_and_travel.json` | 5 | `social20_community_developments`, `social20_celebrations`, `social20_travel_stories`, `social20_religious_discussion`, `social20_local_news` |
 | `05_conflict_apology_and_reconciliation.json` | 3 | `social20_disagreements`, `social20_apologies`, `social20_reconciliation` |
 | `06_invitations_activities_and_correspondence.json` | 4 | `social20_invitations`, `social20_shared_activities`, `social20_group_conversations`, `social20_correspondence` |
+| `07_lantern_succession.json` | 4 | `social20_lantern_nell_retirement`, `social20_lantern_tamsin_decision`, `social20_lantern_regular_toast`, `social20_lantern_counter_new_lease` |
+| `08_runecraft_stories.json` | 5 | `social20_runecraft_market_ledger`, `social20_runecraft_guarantor_vouch`, `social20_runecraft_craft_provenance`, `social20_runecraft_scholar_discovery`, `social20_runecraft_hearth_tradition` |
+| `09_mobcompat_species.json` | 10 | `social20_mobcompat_illager_parley`, `social20_mobcompat_witch_cauldron`, `social20_mobcompat_ribbit_chorus`, `social20_mobcompat_dwarf_goblin_rivalry`, `social20_mobcompat_goblin_scheming`, `social20_mobcompat_kobold_appraisal`, `social20_mobcompat_seadweller_tide`, `social20_mobcompat_wanderer_atlas`, `social20_mobcompat_wizard_theory`, `social20_mobcompat_service_rest` |
+| `10_mobcompat_surrender_redemption.json` | 2 | `social20_mobcompat_surrender_reckoning`, `social20_mobcompat_redeemed_hearth` |
+| `11_heartstead_living_village.json` | 4 | `heartstead_shared_dining`, `heartstead_zoo_companionship`, `heartstead_village_milestone`, `heartstead_watch_comradeship` |
 
 ### Conversation phases, player attitudes, resumption, and initiative
 

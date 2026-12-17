@@ -1,0 +1,76 @@
+{
+  "answers": [
+    {
+      "name": "commend_discipline",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_rpg_military.combatant_class_identity.open.stood_tall"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_rpg_military.combatant_identity",
+              "deltas": {
+                "respect": 3,
+                "warmth": 1
+              }
+            },
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "nod",
+              "duration_ticks": 60
+            },
+            "next": "conversations.scene.heartstead_rpg_military.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_rpg_military.combatant_class_identity.stood_tall"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_skill_aspirations",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_rpg_military.combatant_class_identity.open.shared_goal"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_rpg_military.combatant_identity",
+              "deltas": {
+                "familiarity": 2,
+                "respect": 1
+              }
+            },
+            "next": "conversations.scene.heartstead_rpg_military.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_rpg_military.combatant_class_identity.shared_goal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_rpg_military.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

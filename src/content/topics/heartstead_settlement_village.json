@@ -1,0 +1,541 @@
+{
+  "_comment": [
+    "Heartstead settlement rank, prosperity, buildings, housing quality, and community hopes."
+  ],
+  "topic": "heartstead_settlement_village",
+  "repeatable": true,
+  "heartstead": true,
+  "entry": {
+    "question": "conversations.cat.heartstead",
+    "answer": "heartstead_settlement_village"
+  },
+  "return_question": "conversations.cat.heartstead",
+  "leave_lines": {
+    "en": [
+      "Here's to seeing even sturdier roofs go up next season.",
+      "Always good talking about where the settlement is headed. Take care!",
+      "Catch you at the next building raising."
+    ],
+    "pt": [
+      "Que venham telhados ainda mais firmes na próxima estação.",
+      "Bom demais conversar sobre o futuro da nossa vila. Até mais!",
+      "A gente se vê na próxima construção!"
+    ]
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "Let's check the town again another time.",
+    "pt": "Depois a gente olha como a vila cresceu."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Anything else about the village buildings?",
+      "pt": "Mais alguma coisa sobre a vila?"
+    },
+    "leave": {
+      "en": "Keep building smart out there.",
+      "pt": "Boas construções por aí."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Fresh timber, busy kitchens, and sturdy homes make every villager walk a little taller.",
+        "Every new blueprint raised around the square changes how safe and proud this community feels.",
+        "You can tell how a settlement is doing just by listening to morning hammers and evening laughter."
+      ],
+      "pt": [
+        "Madeira nova, cozinhas funcionando e casas firmes deixam todo morador mais orgulhoso.",
+        "Cada construção nova na praça muda o ânimo e a segurança de toda a comunidade.",
+        "Dá pra medir a saúde da vila só ouvindo os martelos de manhã e as risadas à noite."
+      ]
+    },
+    "open": {
+      "subject": "heartstead_settlement_village.growth_outlook",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "vars_used": [
+        "heartstead_village_rank"
+      ],
+      "prompt": {
+        "en": "How the village is growing.",
+        "pt": "O crescimento e o astral da vila."
+      },
+      "lines": {
+        "en": [
+          "Standing here looking over a proper %2$s makes all the stone-hauling feel worth every blister.",
+          "People walk different once a village hits %2$s — prouder roofs, cleaner lanes, busier porches.",
+          "Not bad at all watching us turn bare grass into a real %2$s together."
+        ],
+        "pt": [
+          "Olhar ao redor e ver uma verdadeira %2$s faz todo o esforço carregando pedra valer a pena.",
+          "O povo anda com outra postura quando a gente chega em %2$s — casas firmes e praça viva.",
+          "Bom demais ver o que antes era mato virando uma %2$s de respeito."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_needed_buildings",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What does the settlement need most right now?",
+            "pt": "Do que a vila mais precisa agora?"
+          },
+          "phrases": [
+            "what does the settlement need most"
+          ],
+          "phrases_pt": [
+            "do que a vila mais precisa agora"
+          ],
+          "requires_any": [
+            "settlement",
+            "need",
+            "vila",
+            "precisa"
+          ],
+          "disposition": {
+            "respect": 2,
+            "familiarity": 1
+          },
+          "reaction": {
+            "id": "listed_hopes",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Warm gathering places, solid workshops, and homes folks don't mind coming back to after rain.",
+                "Every kitchen, cozy hearth, and garden bench stretches how long neighbors stay happy here."
+              ],
+              "pt": [
+                "Lugares de encontro quentes, oficinas firmes e casas boas pra voltar depois da chuva.",
+                "Cada cozinha, banco de praça e casa melhorada levanta o moral de todo mundo."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "celebrate_growth",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "You've all built something genuinely worth being proud of.",
+            "pt": "Vocês construíram um lugar de se orgulhar."
+          },
+          "phrases": [
+            "built something worth being proud of"
+          ],
+          "phrases_pt": [
+            "construiram um lugar de se orgulhar"
+          ],
+          "requires_any": [
+            "proud",
+            "built",
+            "orgulhar",
+            "construiram"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "respect": 2
+          },
+          "affection": {
+            "decision": "topic.heartstead_settlement.celebrate",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "clap",
+              "duration_ticks": 60
+            },
+            "conversations_heartstead_moodlet": {
+              "id": "mcaconversations_civic_pride",
+              "label": "Proud of village progress",
+              "delta": 1,
+              "duration_ticks": 4800,
+              "icon": "emerald"
+            }
+          },
+          "reaction": {
+            "id": "beamed_pride",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Couldn't have pulled half of it off without your hand in the blueprints either!",
+                "Feels damn good hearing an outsider call it proper home."
+              ],
+              "pt": [
+                "Metade disso só saiu do papel com a sua ajuda também!",
+                "Dá um orgulho danado ouvir alguém elogiar nossa vila assim."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_home_comfort",
+          "stance": "empathy",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "How are your own roof and hearth holding up?",
+            "pt": "E a sua própria casa, como está?"
+          },
+          "phrases": [
+            "how is your own roof holding up"
+          ],
+          "phrases_pt": [
+            "como esta a sua propria casa"
+          ],
+          "requires_any": [
+            "roof",
+            "hearth",
+            "casa",
+            "propria"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "familiarity": 1
+          },
+          "reaction": {
+            "id": "described_home",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Dry planks overhead, good neighbors next door, and enough room to breathe — no complaints.",
+                "Every upgrade makes evenings indoors feel twice as restful."
+              ],
+              "pt": [
+                "Telhado seco, vizinho bom por perto e espaço pra respirar — zero reclamações.",
+                "Cada melhoria deixa a volta pra casa no fim do dia muito mais gostosa."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    },
+    "more": {
+      "subject": "heartstead_settlement_village.community_future",
+      "act": "disclose",
+      "polarity": "positive",
+      "predicate": "disclosure",
+      "temporal": "future",
+      "shape": "confide",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "What the next stage looks like.",
+        "pt": "O que vem pela frente na vila."
+      },
+      "lines": {
+        "en": [
+          "Once word spreads about prosperous towns, travelers stop passing through and start asking where the inns are.",
+          "My dream is a settlement so sturdy nobody goes cold, hungry, or forgotten during bad storms.",
+          "Every banner raised at the hall means more responsibility — and more folks cheering together."
+        ],
+        "pt": [
+          "Quando a fama de uma vila próspera se espalha, viajante nenhum passa reto sem parar.",
+          "Meu sonho é ver o lugar tão firme que ninguém passe frio, fome ou solidão nas tempestades.",
+          "Cada marco conquistado traz mais trabalho — e mais festa junto na praça."
+        ]
+      },
+      "replies": [
+        {
+          "name": "commit_help_grow",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "Let's keep improving the neighborhood together.",
+            "pt": "Vamos continuar melhorando a vila juntos."
+          },
+          "phrases": [
+            "keep improving the neighborhood together"
+          ],
+          "phrases_pt": [
+            "continuar melhorando a vila juntos"
+          ],
+          "requires_any": [
+            "improving",
+            "neighborhood",
+            "melhorando",
+            "juntos"
+          ],
+          "disposition": {
+            "respect": 2,
+            "trust": 1
+          },
+          "reaction": {
+            "id": "aligned_vision",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Say the word when the next foundation's staked — my sleeves are already rolled.",
+                "Best partner a growing town could ask for."
+              ],
+              "pt": [
+                "É só marcar o próximo canteiro de obras — já estou pronto pra ajudar.",
+                "Melhor parceria que uma vila em crescimento podia ter."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "future",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "dismiss_expansion",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "Bigger settlements only mean bigger headaches.",
+            "pt": "Vila grande só traz dor de cabeça maior."
+          },
+          "phrases": [
+            "bigger settlements only mean headaches"
+          ],
+          "phrases_pt": [
+            "vila grande so traz dor de cabeca"
+          ],
+          "requires_any": [
+            "headaches",
+            "bigger",
+            "grande",
+            "cabeca"
+          ],
+          "disposition": {
+            "warmth": -1
+          },
+          "reaction": {
+            "id": "mild_pushback",
+            "act": "qualify",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "True enough if nobody keeps order — that's why building thoughtfully matters.",
+                "Fair warning. Still beats shivering under leaky canvas."
+              ],
+              "pt": [
+                "Se perder a mão, é verdade — por isso construímos com calma.",
+                "Faz sentido o alerta. Mesmo assim, prefiro muro firme a barraca furada."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          },
+          "affection": {
+            "decision": "topic.heartstead_settlement_village.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          }
+        }
+      ],
+      "epistemic": "observed"
+    }
+  },
+  "scenes": [
+    {
+      "name": "prosperous_settlement_pride",
+      "subject": "heartstead_settlement_village.prosperity_milestone",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "heartstead.prosperity",
+          "min": 3,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "pueblovivo"
+      ],
+      "base_priority": 44,
+      "cooldown_days": 2,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [
+        "heartstead_village_rank"
+      ],
+      "prompt": {
+        "en": "Celebrating our flourishing %2$s.",
+        "pt": "Orgulho da nossa próspera %2$s."
+      },
+      "lines": {
+        "en": [
+          "Look at us — a thriving %2$s with full lanterns and neighbors actually smiling at sunrise.",
+          "Somebody passed through yesterday and asked how our %2$s grew this lively so fast!",
+          "Between kitchens, gardens, and sturdy halls, reaching %2$s put real spring in everyone's step."
+        ],
+        "pt": [
+          "Olha só pra gente — uma %2$s viva, iluminada e cheia de gente animada logo cedo!",
+          "Um viajante passou ontem e não acreditou como nossa %2$s cresceu tão forte!",
+          "Com cozinhas, casas boas e movimento, chegar em %2$s deu outro astral pro povo."
+        ]
+      },
+      "replies": [
+        {
+          "name": "toast_village",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Every hand in town earned this milestone.",
+            "pt": "Todo morador daqui mereceu essa conquista."
+          },
+          "phrases": [
+            "every hand in town earned this milestone"
+          ],
+          "phrases_pt": [
+            "todo morador mereceu essa conquista"
+          ],
+          "requires_any": [
+            "milestone",
+            "earned",
+            "conquista",
+            "mereceu"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "respect": 2
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "clap",
+              "duration_ticks": 60
+            }
+          },
+          "reaction": {
+            "id": "celebrated",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Hear, hear! Next celebration round belongs in the square.",
+                "And you're right at the front of that honor roll."
+              ],
+              "pt": [
+                "Apoiado! A próxima comemoração merece ser na praça toda.",
+                "E você merece estar bem na frente dessa comemoração."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_next_priority",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What's missing before the next rank?",
+            "pt": "O que falta pro próximo nível da vila?"
+          },
+          "phrases": [
+            "whats missing before the next rank"
+          ],
+          "phrases_pt": [
+            "o que falta pro proximo nivel"
+          ],
+          "requires_any": [
+            "missing",
+            "rank",
+            "falta",
+            "nivel"
+          ],
+          "disposition": {
+            "familiarity": 1,
+            "respect": 1
+          },
+          "reaction": {
+            "id": "outlined_next",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "More well-kept homes, busy shops, and villagers thriving day-to-day — steady work does the rest.",
+                "Keep housing bright and trades running, and the banner goes up before we blink."
+              ],
+              "pt": [
+                "Mais casas arrumadas, comércios ativos e o povo feliz no dia a dia — o resto vem natural.",
+                "Mantendo as moradias boas e as bancas rodando, o próximo marco logo aparece."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "future",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    }
+  ]
+}

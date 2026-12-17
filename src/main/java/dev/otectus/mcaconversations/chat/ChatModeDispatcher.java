@@ -1506,4 +1506,24 @@ public final class ChatModeDispatcher {
                 .map(ChatModePlayerState::isEnabled)
                 .orElse(McaConversationsConfig.COMMON.chatModeDefaultOn.get());
     }
+
+    /**
+     * Lightweight pre-filter checked on {@code ServerChatEvent} so Conversations only suppresses
+     * Heartstead's free-text chat listener when the player is opted into Chat Mode, already in an
+     * active villager chat session, and sending a non-command message.
+     */
+    public static boolean shouldClaimChatForHeartstead(ServerPlayer player, String rawMessage) {
+        if (player == null || rawMessage == null || player.hasDisconnected()
+                || !player.isAlive() || player.isSpectator()) {
+            return false;
+        }
+        if (!McaConversationsConfig.COMMON.enableChatMode.get() || !isOptedIn(player)) {
+            return false;
+        }
+        String trimmed = rawMessage.strip();
+        if (trimmed.isEmpty() || trimmed.startsWith("/")) {
+            return false;
+        }
+        return ChatModeSession.activeFor(player);
+    }
 }

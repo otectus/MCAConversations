@@ -90,7 +90,8 @@ public final class TownsteadCommand {
                                         .then(Commands.argument("answer", StringArgumentType.string())
                                                 .executes(ctx -> explain(ctx.getSource(),
                                                         StringArgumentType.getString(ctx, "question"),
-                                                        StringArgumentType.getString(ctx, "answer")))))));
+                                                        StringArgumentType.getString(ctx, "answer")))))))
+                .then(HeartsteadCommand.subtree());
     }
 
     // --- namespace -----------------------------------------------------------------------------
@@ -100,6 +101,10 @@ public final class TownsteadCommand {
         TownsteadBridge bridge = Townstead.bridge();
         say(source, "Townstead: " + (bridge.isAvailable()
                 ? bridge.detectedVersion() + ", compiled against MCA root " + bridge.variant().orElse("unknown")
+                : "not bound"));
+        var hsBridge = dev.otectus.mcaconversations.compat.Heartstead.bridge();
+        say(source, "Heartstead (pueblovivo): " + (hsBridge.isAvailable()
+                ? hsBridge.detectedVersion() + ", compiled against MCA root " + hsBridge.variant().orElse("unknown")
                 : "not bound"));
         return Command.SINGLE_SUCCESS;
     }

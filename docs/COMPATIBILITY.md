@@ -6,9 +6,9 @@ MCA: Conversations resolves MCA Reborn classes reflectively by name at runtime (
 
 | Version / Loader | Mod Version | Required MCA Reborn | Other Hard Dependencies | Notes |
 |---|---|---|---|---|
-| **1.20.1 Forge** | `2.0.2` | `[7.6,8)` (built on `7.7.0-beta.2`, verified on `7.6.20`–`7.7.5`) | Forge `47.x+` (built `47.4.10`) | **Do not use MCA `7.7.0-beta.1`** (broken upstream refmap). **Architectury API** is only needed if you run MCA `7.6.x`; MCA `7.7+` dropped it, and MCA: Conversations never depends on it |
-| **1.21.1 NeoForge** | `2.0.2` | `[7.7.13,8)` (built on `7.8.2+1.21.1`, verified on `7.7.13`–`7.8.2+1.21.1`) | NeoForge `21.1.234+` (`21.1.268`) | `1.8.4+` handles MCA `7.8.0-beta.1`'s `InteractTask.followPlayer` signature and `mca:grieve` brain activity; `2.0.2` maintains full parity with Forge `2.0.2`, binds all optional MCA members on `7.8.1` / `7.8.2`, and includes the Cinematic Info Drawer & Needs Strip |
-| **26.2 Fabric** | `1.6.4` | `>=8.1.11` | Fabric Loader `0.19.5+`, Fabric API, **Forge Config API Port** `>=26.2.1` | Protocol `3` configuration-phase handshake. Automatically migrates existing Forge `1.20.1` / NeoForge `1.21.1` world stores and player data (see below) |
+| **1.20.1 Forge** | `2.0.3` | `[7.6,8)` (built on `7.7.0-beta.2`, verified on `7.6.20`–`7.7.5`) | Forge `47.x+` (built `47.4.10`) | **Do not use MCA `7.7.0-beta.1`** (broken upstream refmap). **Architectury API** is only needed if you run MCA `7.6.x`; MCA `7.7+` dropped it, and MCA: Conversations never depends on it |
+| **1.21.1 NeoForge** | `2.0.3` | `[7.7.13,8)` (built on `7.8.2+1.21.1`, verified on `7.7.13`–`7.8.2+1.21.1`) | NeoForge `21.1.234+` (`21.1.268`) | `1.8.4+` handles MCA `7.8.0-beta.1`'s `InteractTask.followPlayer` signature and `mca:grieve` brain activity; `2.0.3` maintains full parity with Forge `2.0.3`, binds all optional MCA members on `7.8.1` / `7.8.2`, includes optional **Heartstead (`pueblovivo`)** deep integration, Cinematic Ambient Needs Strip, 3-tab Villager Info Drawer, per-quest completion filtering, `BusyState.IN_ACTIVITY` gating, and shader-safe overhead speech bubbles |
+| **26.2 Fabric** *(in-repo port)* | `1.6.4` | `>=8.1.11` | Fabric Loader `0.19.5+`, Fabric API, **Forge Config API Port** `>=26.2.1` | Protocol `3` configuration-phase handshake. Automatically migrates existing Forge `1.20.1` / NeoForge `1.21.1` world stores and player data (see below) |
 | **1.20.1 Fabric** | `1.2.1` | `>=7.6.0 <8.0.0` (built on `7.6.20`) | Fabric Loader `>=0.16.14`, Fabric API `>=0.92.0`, **Forge Config API Port** `>=8.0.3` (plus Architectury API for MCA `7.6`) | Earlier `1.2.1` feature set. Do not pair with MCA `7.7.0-beta.2` on `1.20.1` Fabric (its `ClassTweaker v1` access widener requires a newer Fabric Loader) |
 
 ---
@@ -52,7 +52,12 @@ All optional integrations load lazily and fail gracefully — removing any of th
   - Chronicle story belief coloring and one-time Chronicle milestone publications (`mcaconversations:promise_kept`, `mcaconversations:reconciled`).
   - **Persona protection**: Authored Townstead Personas retain their own screens and stories untouched; Conversations withholds generic topics/chat and masks undisclosed family names.
   - **Default RPG Dialogue GUI override (`2.0.1+`)**: `[display] overrideTownsteadDialogueGui` defaults to `true`, disabling Townstead's `RpgDialogueScreen` override (`TownsteadConfigDialogueOverrideMixin` on `0.8.0+`, `TownsteadDialogueGuiOverride` on `0.7.6`) without modifying `townstead-client.toml` so MCA: Conversations' dialogue presentation runs out of the box (Townstead `CostumeTalk` still runs as authored). Set `overrideTownsteadDialogueGui = false` in `mcaconversations-client.toml` to restore Townstead's RPG dialogue screen.
-  - **Cinematic feature parity (`2.0.2+`)**: Surfaces a live **Ambient Needs Strip** (hunger, thirst, fatigue/energy, Townstead ambient/body temperature) on the Cinematic dialogue card, populates the `Needs & World` tab of the 3-tab Villager Info Drawer, and forwards dynamic `townstead_more` submenu actions cleanly (`TownsteadClientInfoBridge`).
+  - **Cinematic feature parity (`2.0.3`)**: Surfaces a live **Ambient Needs Strip** (hunger, thirst, fatigue/energy, Townstead ambient/body temperature) on the Cinematic dialogue card, populates the `Needs & World` tab of the 3-tab Villager Info Drawer, and forwards dynamic `townstead_more` submenu actions cleanly (`TownsteadClientInfoBridge`).
+
+### Heartstead (`pueblovivo`, verified on `1.27.2` & `1.27.0`, Forge `1.20.1` & NeoForge `1.21.1`)
+
+- **Zero static links (`NoHeartsteadStaticLinkTest`, `heartsteadProbeTest`)**: Uses `HeartsteadBinding` `MethodHandle`s and `@Pseudo` mixins gated cleanly by `MixinTargetPlugin`. Real-JAR probes pass on `heartstead-1.27.2` (`FULL`, `15/15` server capabilities + all client targets) and degrade safely on `heartstead-1.27.0` (`PARTIAL`, `14/15`, `READ_SETTINGS` absent). *(Fabric `1.27.2` targets Fabric `1.21.1`, while `MCAConversations_Fabric` is `1.20.1` / `26.2`, so no matching Fabric pair exists.)*
+- **Single-authoritative coordination with Townstead, MCA: Quests, and MCA: Activities**: Coordinates under `heartstead.townsteadPolicy` (`AUTO` default), deduplicates Chat Mode (`Talk.onChat`) and gifts (`Gifts.onGift`), integrates CINEMATIC interaction ownership (`UNIFIED_CONVERSATIONS` / `HEARTSTEAD_NATIVE` / `SEPARATE_MENUS` / `COMPAT_NO_UI_REPLACEMENT`), yields camera to Aerial View, and exposes 8 branching topics + 6 shared outing adapters. See the dedicated [Heartstead integration reference](HEARTSTEAD_INTEGRATION.md).
 
 ### Shoulder Surfing Reloaded (`shouldersurfing`, optional)
 
@@ -66,7 +71,7 @@ All optional integrations load lazily and fail gracefully — removing any of th
 - Adds 4 dialogue conditions (`conversations_quest_available`, `_active`, `_ready`, `_completed`), `conversations_quest_open`, and the `quest_state` commitment resolver.
 - Villagers react to active/finished quests, gain the `proud` mood on completion, speak quest prompts in their MCA personality voice, and seed quest gossip.
 
-### MCA: Reputation (`[0.2,)` / `0.6.0+`, verified on `0.6.6`)
+### MCA: Reputation (`[0.2,)` / `0.6.0+`, verified on `0.7.2`)
 
 - Integrates `conversations_reputation`, `conversations_reputation_incident`, and (`0.6.0+`) `conversations_reputation_profile` + `standing.*` context fields (`speaker_knows_player`, `speaker_recognition_tier`, `speaker_known_for`).
 - Enables courteous `respected_stranger` greetings when respected in a village, speaker-filtered remarks about what that villager actually heard you did, and deduplicated deed/apology recording via `conversations_reputation_signal`.
@@ -80,7 +85,7 @@ All optional integrations load lazily and fail gracefully — removing any of th
 
 - Adds `crown`, `court`, `house`, and `realm` topics for capital villages, reads `capital.*` context fields (sovereign, heir, house, court title, alliances/wars, mourning), turns capital chronicle entries and title changes into gossip, and prompts one-time title-change remarks. Read-only (`Capitals` owns all decrees and actions).
 
-### MCA: Crime (`1.8.0+`, verified on `0.9.7`)
+### MCA: Crime (`1.8.0+`, verified on `1.0.1`)
 
 - Adds `conversations_crime_wanted`, `conversations_crime_band` (`lawful` / `neutral` / `outlaw`), `conversations_crime_jailed`, `conversations_crime_heat`, and `crime.*` context fields.
 - Guards/archers voice legal challenges in personality; crime witnesses record `mcaconversations.crime.saw.<id>`.

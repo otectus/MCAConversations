@@ -144,7 +144,9 @@ public final class AttentionRenderer {
     }
 
     public static void render(PoseStack pose, Camera camera, float partialTick) {
-        if (ShaderRenderGuard.isRenderingShadowPass()) {
+        if (ShaderRenderGuard.isRenderingShadowPass()
+                || dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge.isAerialCameraActive()) {
+            LAST_VISIBLE.clear();
             return;
         }
         Minecraft minecraft = Minecraft.getInstance();
@@ -195,10 +197,21 @@ public final class AttentionRenderer {
                 if (!drawableSpoken(entity, anchor, line.speaker(), player)) {
                     continue;
                 }
+                McaConversationsConfig.HeartsteadSpeechBubbleOwner hsBubbleOwner =
+                        McaConversationsConfig.heartsteadSpeechBubbleOwner();
+                boolean hsShowing = dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge
+                        .isBubbleShowing(anchor.getId());
+                if (McaConversationsConfig.heartsteadEnabled() && hsShowing
+                        && hsBubbleOwner == McaConversationsConfig.HeartsteadSpeechBubbleOwner.HEARTSTEAD) {
+                    continue;
+                }
                 Vec3 base = anchor.getPosition(partialTick);
                 double distance = base.distanceTo(eye);
                 if (distance <= spokenRange) {
-                    double lift = bubbleLift(anchor, townstead);
+                    double lift = bubbleLift(anchor, townstead)
+                            + (McaConversationsConfig.heartsteadEnabled() && hsShowing
+                            && hsBubbleOwner == McaConversationsConfig.HeartsteadSpeechBubbleOwner.COEXIST_STACKED
+                            ? 0.30D : 0.0D);
                     double cameraDistance = cameraPosition.distanceTo(base.add(0.0D, lift, 0.0D));
                     byActor.put(line.speaker(), new Visible(anchor, base, lift, null, line, line.receivedTick(),
                             distance, cameraDistance, looked(anchor, eye, look, partialTick), spokenRange));
@@ -219,6 +232,14 @@ public final class AttentionRenderer {
                 if (!drawableIcon(entity, anchor, entry.actor(), player)) {
                     continue;
                 }
+                McaConversationsConfig.HeartsteadSpeechBubbleOwner hsBubbleOwner =
+                        McaConversationsConfig.heartsteadSpeechBubbleOwner();
+                boolean hsShowing = dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge
+                        .isBubbleShowing(anchor.getId());
+                if (McaConversationsConfig.heartsteadEnabled() && hsShowing
+                        && hsBubbleOwner == McaConversationsConfig.HeartsteadSpeechBubbleOwner.HEARTSTEAD) {
+                    continue;
+                }
                 Vec3 base = anchor.getPosition(partialTick);
                 double distance = base.distanceTo(eye);
                 if (distance > range) {
@@ -226,7 +247,10 @@ public final class AttentionRenderer {
                 }
                 // Back from a spoken line: the icon makes its entrance again rather than popping in.
                 long appeared = Math.max(shown.appearedTick(), SpokenLines.endedAt(entry.actor()));
-                double lift = bubbleLift(anchor, townstead);
+                double lift = bubbleLift(anchor, townstead)
+                        + (McaConversationsConfig.heartsteadEnabled() && hsShowing
+                        && hsBubbleOwner == McaConversationsConfig.HeartsteadSpeechBubbleOwner.COEXIST_STACKED
+                        ? 0.30D : 0.0D);
                 double cameraDistance = cameraPosition.distanceTo(base.add(0.0D, lift, 0.0D));
                 byActor.put(entry.actor(), new Visible(anchor, base, lift, entry, null, appeared,
                         distance, cameraDistance, looked(anchor, eye, look, partialTick), range));

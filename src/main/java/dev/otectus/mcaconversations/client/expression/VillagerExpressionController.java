@@ -97,6 +97,10 @@ public final class VillagerExpressionController {
         return active != null && active.actor.equals(entity.getUUID()) ? Optional.of(active) : Optional.empty();
     }
 
+    public static boolean hasActiveFor(LivingEntity entity) {
+        return entity != null && activeFor(entity).isPresent();
+    }
+
     public static void start(ExpressionStartS2C message) {
         if (message.epoch() < epoch) {
             count("dropped_old_epoch");

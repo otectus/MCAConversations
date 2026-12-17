@@ -413,6 +413,90 @@ public final class ContextKeys {
     public static final ContextKey<Boolean> MOBCOMPAT_TRIGGER_PLAYER =
             ContextKey.volatileOf("mobcompat.trigger_player", Boolean.class);
 
+    // --- Heartstead (pueblovivo, owned by HeartsteadContextSource) -----------------------------
+    public static final ContextKey<Boolean> HEARTSTEAD_PRESENT =
+            ContextKey.of("heartstead.present", Boolean.class);
+    public static final ContextKey<String> HEARTSTEAD_NEEDS_OWNER =
+            ContextKey.of("heartstead.needs_owner", String.class);
+    public static final ContextKey<String> HEARTSTEAD_SCHEDULE_OWNER =
+            ContextKey.of("heartstead.schedule_owner", String.class);
+    public static final ContextKey<String> HEARTSTEAD_HUNGER =
+            ContextKey.volatileOf("heartstead.hunger", String.class);
+    public static final ContextKey<String> HEARTSTEAD_ENERGY =
+            ContextKey.volatileOf("heartstead.energy", String.class);
+    public static final ContextKey<String> HEARTSTEAD_SOCIAL =
+            ContextKey.volatileOf("heartstead.social", String.class);
+    public static final ContextKey<String> HEARTSTEAD_FUN =
+            ContextKey.volatileOf("heartstead.fun", String.class);
+    public static final ContextKey<String> HEARTSTEAD_COMFORT =
+            ContextKey.volatileOf("heartstead.comfort", String.class);
+    public static final ContextKey<String> HEARTSTEAD_LOWEST_NEED =
+            ContextKey.volatileOf("heartstead.lowest_need", String.class);
+    public static final ContextKey<String> HEARTSTEAD_MOOD =
+            ContextKey.volatileOf("heartstead.mood", String.class);
+    public static final ContextKey<String> HEARTSTEAD_TOP_MOODLET =
+            ContextKey.volatileOf("heartstead.top_moodlet", String.class);
+    public static final ContextKey<String> HEARTSTEAD_ACTIVITY =
+            ContextKey.volatileOf("heartstead.activity", String.class);
+    public static final ContextKey<String> HEARTSTEAD_ROUTINE_SLOT =
+            ContextKey.volatileOf("heartstead.routine_slot", String.class);
+    public static final ContextKey<Boolean> HEARTSTEAD_URGENT =
+            ContextKey.volatileOf("heartstead.urgent", Boolean.class);
+    public static final ContextKey<String> HEARTSTEAD_TEMPERAMENT =
+            ContextKey.of("heartstead.temperament", String.class);
+    public static final ContextKey<String> HEARTSTEAD_HOBBY =
+            ContextKey.of("heartstead.hobby", String.class);
+    public static final ContextKey<String> HEARTSTEAD_FAVORITE_FOOD =
+            ContextKey.of("heartstead.favorite_food", String.class);
+    public static final ContextKey<String> HEARTSTEAD_TOP_SKILL =
+            ContextKey.of("heartstead.top_skill", String.class);
+    public static final ContextKey<String> HEARTSTEAD_BEST_FRIEND =
+            ContextKey.of("heartstead.best_friend", String.class);
+    public static final ContextKey<String> HEARTSTEAD_RIVAL =
+            ContextKey.of("heartstead.rival", String.class);
+    public static final ContextKey<Integer> HEARTSTEAD_BOND_COUNT =
+            ContextKey.of("heartstead.bond_count", Integer.class);
+    public static final ContextKey<String> HEARTSTEAD_RECENT_GOSSIP =
+            ContextKey.volatileOf("heartstead.recent_gossip", String.class);
+    public static final ContextKey<Boolean> HEARTSTEAD_IS_CHEF =
+            ContextKey.of("heartstead.is_chef", Boolean.class);
+    public static final ContextKey<String> HEARTSTEAD_VENUE_NAME =
+            ContextKey.of("heartstead.venue_name", String.class);
+    public static final ContextKey<String> HEARTSTEAD_VENUE_TYPE =
+            ContextKey.of("heartstead.venue_type", String.class);
+    public static final ContextKey<Integer> HEARTSTEAD_VENUE_COUNT =
+            ContextKey.of("heartstead.venue_count", Integer.class);
+    public static final ContextKey<Boolean> HEARTSTEAD_HAS_PET =
+            ContextKey.of("heartstead.has_pet", Boolean.class);
+    public static final ContextKey<String> HEARTSTEAD_PET_NAME =
+            ContextKey.of("heartstead.pet_name", String.class);
+    public static final ContextKey<Integer> HEARTSTEAD_ZOO_COUNT =
+            ContextKey.of("heartstead.zoo_count", Integer.class);
+    public static final ContextKey<String> HEARTSTEAD_FAVORITE_ANIMAL =
+            ContextKey.of("heartstead.favorite_animal", String.class);
+    public static final ContextKey<String> HEARTSTEAD_VILLAGE_RANK =
+            ContextKey.of("heartstead.village_rank", String.class);
+    public static final ContextKey<Integer> HEARTSTEAD_PROSPERITY =
+            ContextKey.of("heartstead.prosperity", Integer.class);
+    public static final ContextKey<String> HEARTSTEAD_HOUSE_QUALITY =
+            ContextKey.of("heartstead.house_quality", String.class);
+    public static final ContextKey<Integer> HEARTSTEAD_BUILDING_COUNT =
+            ContextKey.of("heartstead.building_count", Integer.class);
+    public static final ContextKey<Boolean> HEARTSTEAD_HAS_QUEST =
+            ContextKey.volatileOf("heartstead.has_quest", Boolean.class);
+    public static final ContextKey<String> HEARTSTEAD_QUEST_STATE =
+            ContextKey.volatileOf("heartstead.quest_state", String.class);
+    public static final ContextKey<String> HEARTSTEAD_QUEST_TITLE =
+            ContextKey.volatileOf("heartstead.quest_title", String.class);
+    public static final ContextKey<Boolean> HEARTSTEAD_IS_COMBATANT =
+            ContextKey.of("heartstead.is_combatant", Boolean.class);
+    public static final ContextKey<String> HEARTSTEAD_RPG_CLASS =
+            ContextKey.of("heartstead.rpg_class", String.class);
+    public static final ContextKey<Integer> HEARTSTEAD_RPG_LEVEL =
+            ContextKey.of("heartstead.rpg_level", Integer.class);
+    public static final ContextKey<String> HEARTSTEAD_TROOP_ORDER =
+            ContextKey.volatileOf("heartstead.troop_order", String.class);
+
     /**
      * Forces this class to initialise.
      *

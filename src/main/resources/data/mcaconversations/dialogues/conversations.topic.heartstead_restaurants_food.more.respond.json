@@ -1,0 +1,81 @@
+{
+  "answers": [
+    {
+      "name": "encourage_gathering",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "heartstead_restaurants_food.more.glad_tradition"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_restaurants_food.tastes_and_atmosphere",
+              "deltas": {
+                "warmth": 2,
+                "familiarity": 2
+              }
+            },
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "nod",
+              "duration_ticks": 60
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_restaurants_food.more.glad_tradition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "dismiss_dining",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "heartstead_restaurants_food.more.defended_table"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.heartstead_restaurants_food.dismissed",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_restaurants_food.tastes_and_atmosphere",
+              "deltas": {
+                "warmth": -1
+              }
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_restaurants_food.more.defended_table"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_restaurants_food.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

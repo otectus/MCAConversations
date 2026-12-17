@@ -74,7 +74,20 @@ public enum FeatureId {
     MOBCOMPAT_ROOT("mobcompat_root", () -> McaConversationsConfig.COMMON.mobCompatEnabled.get()
             && McaConversationsConfig.COMMON.mobCompatRootGreetings.get()),
     MOBCOMPAT_SURRENDER("mobcompat_surrender", () -> McaConversationsConfig.COMMON.mobCompatEnabled.get()
-            && McaConversationsConfig.COMMON.mobCompatSurrenderDialogue.get());
+            && McaConversationsConfig.COMMON.mobCompatSurrenderDialogue.get()),
+
+    // Heartstead (pueblovivo) features.
+    HEARTSTEAD("heartstead", () -> McaConversationsConfig.COMMON.heartsteadEnabled.get()),
+    HEARTSTEAD_NEEDS("heartstead_needs", () -> McaConversationsConfig.COMMON.heartsteadEnabled.get()
+            && McaConversationsConfig.COMMON.heartsteadNeedsSync.get()),
+    HEARTSTEAD_QUESTS("heartstead_quests", () -> McaConversationsConfig.COMMON.heartsteadEnabled.get()
+            && McaConversationsConfig.COMMON.heartsteadQuestsEnabled.get()),
+    HEARTSTEAD_BUSINESSES("heartstead_businesses", () -> McaConversationsConfig.COMMON.heartsteadEnabled.get()
+            && McaConversationsConfig.COMMON.heartsteadBusinessesEnabled.get()),
+    HEARTSTEAD_PETS_ZOO("heartstead_pets_zoo", () -> McaConversationsConfig.COMMON.heartsteadEnabled.get()
+            && McaConversationsConfig.COMMON.heartsteadPetsZooEnabled.get()),
+    HEARTSTEAD_RPG("heartstead_rpg", () -> McaConversationsConfig.COMMON.heartsteadEnabled.get()
+            && McaConversationsConfig.COMMON.heartsteadRpgEnabled.get());
 
     private static final Map<String, FeatureId> BY_NAME = index();
 

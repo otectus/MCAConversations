@@ -367,6 +367,34 @@ tasks.register('capitalsProbeTest', Test) {
     }
 }
 
+// Resolves HeartsteadBinding's manifest (and optional client mixin targets) against a real
+// Heartstead (pueblovivo) jar in an isolated URLClassLoader.
+//
+//     ./gradlew heartsteadProbeTest -PheartsteadJar=/path/heartstead-1.27.2-forge.jar
+tasks.register('heartsteadProbeTest', Test) {
+    group = 'verification'
+    description = 'Verifies the Heartstead (pueblovivo) binding manifest against a supplied Heartstead jar.'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform()
+    filter {
+        includeTestsMatching 'dev.otectus.mcaconversations.compat.HeartsteadBindingProbeTest'
+        includeTestsMatching 'dev.otectus.mcaconversations.compat.HeartsteadClientMixinProbeTest'
+    }
+    outputs.upToDateWhen { false }
+    testLogging { showStandardStreams = true }
+    doFirst {
+        systemProperty 'mcaconversations.heartstead.probe.jar',
+                project.hasProperty('heartsteadJar') ? project.property('heartsteadJar').toString() : ''
+        systemProperty 'mcaconversations.probe.jars', mcaProbeVersions.indices
+                .findAll { i -> mcaProbeVersions[i].startsWith('7.7.1') || mcaProbeVersions[i].startsWith('7.7.2') }
+                .collect { i -> configurations.getByName("mcaProbe${i}").files }
+                .flatten()
+                .findAll { it.name.contains('minecraft-comes-alive') }
+                .join(File.pathSeparator)
+    }
+}
+
 // The content compiler: expands src/content/ authoring sources into runtime resources (spec 19).
 //
 // Deliberately NOT wired into processResources. The compiler lives in the test source set - it is

@@ -1,0 +1,115 @@
+{
+  "answers": [
+    {
+      "name": "cheer_with_joke",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "heartstead_needs_moods.more.smiled_back"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.heartstead_needs.cheer_with_joke",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_needs_moods.keeping_steady",
+              "deltas": {
+                "warmth": 2,
+                "respect": 1
+              }
+            },
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "laugh",
+              "duration_ticks": 60
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_needs_moods.more.smiled_back"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_small_joy",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "heartstead_needs_moods.more.shared_hobby"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_needs_moods.keeping_steady",
+              "deltas": {
+                "familiarity": 2
+              }
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_needs_moods.more.shared_hobby",
+              "slots": [
+                "heartstead_hobby"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "brush_off_feelings",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "heartstead_needs_moods.more.kept_guarded"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.heartstead_needs_moods.dismissed",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_needs_moods.keeping_steady",
+              "deltas": {
+                "warmth": -2,
+                "tension": 1
+              }
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_needs_moods.more.kept_guarded"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_needs_moods.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -204,7 +204,7 @@ for the server's snooze interval; it stays new), *hide this villager's signals* 
 | `enableCrime` | `true` | MCA: Crime integration is inert: the four `conversations_crime_*` conditions score 0, the `crime.*` context fields read UNAVAILABLE, witnesses write no memory and Crime's guard lines are not voiced. Only ever active when the `mcacrime` mod is installed (1.8.0). |
 | `enableWeatherLines` | `true` | weather-aware lines are off; the `conversations_weather` condition and the `world` feature flag score as disabled |
 | `enableBranching` | `true` | converted topics fall back to their 1.0.0 one-line result and return to the category, payout and all. Nothing is ever left as an empty page: each starter carries an explicit legacy fallback |
-| `keepDialogueGuiOpen` | `true` | native MCA dialogue buttons (`Chat`, `Rumors`, `Tell joke`, `Hug`, etc.) and non-container actions revert to MCA's default behavior of closing the GUI screen and printing replies only in chat. `Trade`, `Inventory`, `Pick up`, *(2.0.2+)* `Go home`, and `Other` (`mcamobcompat_other`) always leave the GUI |
+| `keepDialogueGuiOpen` | `true` | native MCA dialogue buttons (`Chat`, `Rumors`, `Tell joke`, `Hug`, etc.) and non-container actions revert to MCA's default behavior of closing the GUI screen and printing replies only in chat. `Trade`, `Inventory`, `Pick up`, *(2.0.3)* `Go home`, and `Other` (`mcamobcompat_other`) always leave the GUI |
 
 ### `hubEntryMode` (default `ADDITIVE`)
 
@@ -639,6 +639,10 @@ Optional [MCA: Mob Compatibility](docs/COMPATIBILITY.md) (`0.3.4+` / `0.4.1+`) i
 | `surrenderDialogue` | `true` | Enable contextual surrender/betrayal/redemption speech, `surrender_parley` & `redeemed_life` topics, and in-dialogue redemption (`0.4.1+`) |
 | `surrenderGossip` | `true` | Seed village gossip (`outlaw_surrendered`, `outlaw_redeemed`, `surrender_betrayed`) and nearby villager witness barks/opinions (`0.4.1+`) |
 | `surrenderMemories` | `true` | Record lasting MCA memories, `SocialMemory` turning points, relationship/disposition shifts, and emotional causes from surrender encounters (`0.4.1+`) |
+
+## `[heartstead]`
+
+Optional [Heartstead (`pueblovivo`)](docs/HEARTSTEAD_INTEGRATION.md) (`1.27.2` / `1.27.0`) integration. **Without Heartstead installed, none of this runs and standalone Conversations is unchanged.** See [Heartstead Integration Reference](docs/HEARTSTEAD_INTEGRATION.md) for all `22` Common `[heartstead]` settings (`enabled`, `needsSync`, `moodWriteback`, `personalityFacets`, `relationshipSync`, `memoryIngest`, `scheduleAwareness`, `activitiesAndInvitations`, `npcGroupCoordination`, `businessesEnabled`, `petsZooEnabled`, `settlementsEnabled`, `questsEnabled`, `rpgEnabled`, `chatDeduplication`, `giftDeduplication`, `townsteadPolicy = "AUTO"`, `sweepBatchSize = 16`, `actionCooldownTicks = 2400`, `moodletCooldownTicks = 2400`, `autonomousFrequencyScale = 1.0`, `debugLogging = false`) and all `8` Client `[heartstead]` presentation ownership toggles (`interactionOwnership`, `speechBubbleOwner`, `animationOwner`, `syncFacialExpressions`, `suppressDuplicateVoices`, `showInNeedsStrip`, `showInInfoDrawer`, `yieldCameraToAerial`).
 
 ## `[debug]`
 

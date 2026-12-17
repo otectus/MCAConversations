@@ -1,0 +1,93 @@
+{
+  "answers": [
+    {
+      "name": "stay_and_talk",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_needs_moods.lonely_craving_company.open.warmed"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.heartstead_needs.stay_and_talk",
+              "delta": 1,
+              "budget": "standard",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_needs_moods.lonely_craving_company",
+              "deltas": {
+                "warmth": 3,
+                "trust": 2,
+                "familiarity": 2
+              }
+            },
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "hug",
+              "duration_ticks": 60
+            },
+            "conversations_heartstead_moodlet": {
+              "id": "mcaconversations_company",
+              "label": "Had heartfelt company",
+              "delta": 2,
+              "duration_ticks": 6000,
+              "icon": "heart"
+            },
+            "next": "conversations.scene.heartstead_needs_moods.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_needs_moods.lonely_craving_company.warmed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "invite_social_walk",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_needs_moods.lonely_craving_company.open.joined_stroll"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_needs_moods.lonely_craving_company",
+              "deltas": {
+                "warmth": 2,
+                "familiarity": 2
+              }
+            },
+            "conversations_heartstead_order": {
+              "order": "walk"
+            },
+            "next": "conversations.scene.heartstead_needs_moods.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_needs_moods.lonely_craving_company.joined_stroll"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_needs_moods.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

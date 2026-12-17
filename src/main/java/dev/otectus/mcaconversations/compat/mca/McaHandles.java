@@ -1377,6 +1377,26 @@ public final class McaHandles {
                 : Optional.empty();
     }
 
+    /** Opaque MCA {@code Building} handle at {@code pos}, or null. */
+    public static Optional<Object> buildingHandleAt(ServerLevel level, int villageId, BlockPos pos) {
+        if (level == null || pos == null) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(unwrap(ref(H_BUILDING_AT, village(level, villageId), pos)));
+    }
+
+    /** Id of an opaque MCA {@code Building} handle, or empty if unreadable. */
+    public static OptionalInt buildingId(Object buildingHandle) {
+        if (buildingHandle == null) {
+            return OptionalInt.empty();
+        }
+        try {
+            return OptionalInt.of((int) H_BUILDING_ID.invoke(buildingHandle));
+        } catch (Throwable t) {
+            return OptionalInt.empty();
+        }
+    }
+
     /**
      * Every building MCA has registered for a village, as id to lowercase type token. Empty when the
      * village cannot be read — which callers must treat as "unknown", never as "everything is gone".

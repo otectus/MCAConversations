@@ -1,0 +1,82 @@
+{
+  "answers": [
+    {
+      "name": "tell_joke_now",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_needs_moods.bored_or_uncomfortable.open.entertained"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_needs_moods.bored_or_uncomfortable",
+              "deltas": {
+                "warmth": 2,
+                "familiarity": 2
+              }
+            },
+            "conversations_heartstead_action": {
+              "action": "joke"
+            },
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "laugh",
+              "duration_ticks": 60
+            },
+            "next": "conversations.scene.heartstead_needs_moods.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_needs_moods.bored_or_uncomfortable.entertained"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "invite_fishing_outing",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_needs_moods.bored_or_uncomfortable.open.fishing_mood"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_needs_moods.bored_or_uncomfortable",
+              "deltas": {
+                "warmth": 2,
+                "familiarity": 1
+              }
+            },
+            "conversations_heartstead_order": {
+              "order": "fish"
+            },
+            "next": "conversations.scene.heartstead_needs_moods.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_needs_moods.bored_or_uncomfortable.fishing_mood"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_needs_moods.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "answers": [
+    {
+      "name": "show_interest_hobby",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "heartstead_daily_life.more.shared_passion"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_daily_life.hobbies_and_habits",
+              "deltas": {
+                "warmth": 2,
+                "familiarity": 2
+              }
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_daily_life.more.shared_passion"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "dismiss_leisure",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "heartstead_daily_life.more.stiff_reply"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.heartstead_daily_life.dismissed",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_daily_life.hobbies_and_habits",
+              "deltas": {
+                "warmth": -1,
+                "tension": 1
+              }
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_daily_life.more.stiff_reply"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_daily_life.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

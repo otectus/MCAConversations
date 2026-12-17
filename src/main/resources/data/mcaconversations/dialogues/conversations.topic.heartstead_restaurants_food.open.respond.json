@@ -1,0 +1,109 @@
+{
+  "answers": [
+    {
+      "name": "invite_for_meal",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_restaurants_food.open.glad_dinner"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.heartstead_food.invite_meal",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_restaurants_food.local_fare",
+              "deltas": {
+                "warmth": 3,
+                "familiarity": 2
+              }
+            },
+            "conversations_heartstead_order": {
+              "order": "eat"
+            },
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "clap",
+              "duration_ticks": 60
+            },
+            "next": "conversations.topic.heartstead_restaurants_food.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_restaurants_food.open.glad_dinner"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_food_reviews",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_restaurants_food.open.gave_review"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_restaurants_food.local_fare",
+              "deltas": {
+                "familiarity": 2
+              }
+            },
+            "next": "conversations.topic.heartstead_restaurants_food.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_restaurants_food.open.gave_review"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "praise_local_cooks",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_restaurants_food.open.agreed_meals"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_restaurants_food.local_fare",
+              "deltas": {
+                "warmth": 2,
+                "respect": 1
+              }
+            },
+            "next": "conversations.topic.heartstead_restaurants_food.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_restaurants_food.open.agreed_meals"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_restaurants_food.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

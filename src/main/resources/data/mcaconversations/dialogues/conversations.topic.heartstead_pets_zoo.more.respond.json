@@ -1,0 +1,80 @@
+{
+  "answers": [
+    {
+      "name": "cheer_pet_bond",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "heartstead_pets_zoo.more.hoped_well"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_pets_zoo.companionship_value",
+              "deltas": {
+                "warmth": 2
+              }
+            },
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "nod",
+              "duration_ticks": 50
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_pets_zoo.more.hoped_well"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "dismiss_animals",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "heartstead_pets_zoo.more.disappointed"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.heartstead_pets_zoo.dismissed",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_pets_zoo.companionship_value",
+              "deltas": {
+                "warmth": -2
+              }
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_pets_zoo.more.disappointed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_pets_zoo.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
