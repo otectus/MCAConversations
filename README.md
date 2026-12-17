@@ -8,20 +8,21 @@
 
 Deeper, less repetitive villager conversations for **Minecraft Comes Alive: Reborn**.
 
-Shared gameplay and content track the Forge 1.20.1 line at **2.0.2**. Start with the
+Shared gameplay and content track the Forge 1.20.1 line at **2.0.3**. Start with the
 [documentation hub](docs/README.md) or [Getting Started](docs/GETTING_STARTED.md) for player guides,
 [commands](docs/COMMANDS.md), [configuration](docs/CONFIGURATION.md), [compatibility](docs/COMPATIBILITY.md),
 [pack authoring](docs/PACK_AUTHORS.md), and the [FAQ](docs/FAQ.md). The parity manifest for each release
 lives in `tools/parity/`.
 
-## Features (2.0.2)
+## Features (2.0.3)
 
+- **Heartstead (`pueblovivo`) deep optional integration.** Reflectively integrates Heartstead `1.27.2` / `1.27.0` (zero static bytecode links) across needs, bounded moodlets, personality facets, NPC social bonds, settlements, restaurants/cafés/taverns, pets & zoos, villager favors (non-overlapping with `MCA: Quests`), and RPG/troops, with configurable dialogue UI, camera, overhead bubble, and animation ownership plus 8 Heartstead branching topics (`conversations.cat.heartstead`), 4 social20 dialogues, 6 shared outing adapters, and `/conversations compat heartstead`. See [Heartstead Integration](docs/HEARTSTEAD_INTEGRATION.md).
 - **Cinematic feature parity & crisp sprites.** Adds an **Ambient Needs Strip** and a 3-tab scrollable
   **Villager Info Drawer** (`Overview`, `Genes`, `Needs & World`) to `CINEMATIC` mode exposing MCA
-  genetics, traits, family, village, Townstead hunger/thirst/fatigue/temperature, and dynamic
-  `townstead_more` actions (`en_us`, `pt_br`, `pt_pt`), alongside undistorted icon/nine-slice sprite
+  genetics, traits, family, village, Townstead hunger/thirst/fatigue/temperature, Heartstead emotions/skills/tastes/RPG info, and dynamic
+  `townstead_more` / Heartstead actions (`en_us`, `pt_br`, `pt_pt`), alongside undistorted icon/nine-slice sprite
   rendering across all styles and the Social Journal plus explicit `iconWidth`/`iconHeight` SPI overloads.
-- **Default-on overhead speech bubbles & three-tier chat suppression.** Intercepts MCA, Townstead, and
+- **Default-on overhead speech bubbles & three-tier chat suppression.** Intercepts MCA, Townstead, Heartstead, and
   add-on villager lines into shader-safe parchment speech bubbles while keeping Chat Mode choices and TTS
   intact.
 - **Per-quest filtering, activity gating & screen stability.** Adds optional `"quest"` filtering on

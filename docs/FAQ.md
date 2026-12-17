@@ -34,7 +34,7 @@ The Social Journal is intentionally restrained: relationships appear in natural 
 No. Declining (`DECLINED`) or postponing (`POSTPONED`, `+2` days / `+48,000` ticks) a casual invitation imposes **zero** relationship penalty, and unaccepted invitations that expire (`EXPIRED`) carry no penalty either. Only explicitly accepting a `strictCommitment` invitation and then cancelling inside its window (`-0.02F` reliability) or missing it (`-0.04F` reliability, `MISSED_STRICT`) applies a small reliability nudge.
 
 **Why don't Townstead villagers use the `P` card settings?**
-When **Townstead** is installed, Townstead owns and renders its own RPG dialogue screen. MCA: Conversations' `P` settings govern Conversations' own card only (though `numberedResponses` and `numericResponseShortcuts` do carry over to Townstead `0.8.0+` RPG screens).
+When **Townstead** is installed, `[display] overrideTownsteadDialogueGui` defaults to **`true`**, giving MCA: Conversations' `CINEMATIC` card priority over Townstead's RPG dialogue screen (without modifying `townstead-client.toml`; `CostumeTalk` stays intact) so `P` settings apply normally. If you set `overrideTownsteadDialogueGui = false` in `mcaconversations-client.toml`, Townstead renders its own RPG dialogue screen instead and Conversations' `P` settings govern Conversations' own card only (while `numberedResponses` and `numericResponseShortcuts` carry over to Townstead `0.8.0+`).
 
 ---
 
@@ -75,7 +75,7 @@ MCA Reborn `7.7.0-beta.1` ships a broken `forge-mca.refmap.json` upstream and cr
 
 **Multiplayer kicks me with a protocol mismatch.**
 Client and server must run matching network protocols:
-- Forge `1.20.1` `2.0.0` & NeoForge `1.21.1` `2.0.0` → **protocol `7`**
+- Forge `1.20.1` `2.0.3` (`2.0.x`) & NeoForge `1.21.1` `2.0.3` (`2.0.x`) → **protocol `7`**
 - Forge `1.20.1` `1.8.3`–`1.8.7` & NeoForge `1.21.1` `1.8.3`–`1.8.7` → **protocol `6`**
 - Fabric `26.2` `1.6.4` → **protocol `3`** (cannot connect to Forge/NeoForge)
 - Fabric `1.20.1` `1.2.1` → **protocol `1`**
@@ -89,10 +89,10 @@ Since `2.0.0`, `[dynamic] firstLoadGracefulFallback = true` (default) quarantine
 
 When reporting an issue, please include:
 
-1. **Versions & loader**: Minecraft version, loader (Forge / NeoForge / Fabric), MCA: Conversations version, MCA Reborn version, and any optional mods installed (Townstead, Quests, Reputation, Kingdoms, Capitals, Crime, Mob Compatibility, Emotecraft, Serene Seasons).
+1. **Versions & loader**: Minecraft version, loader (Forge / NeoForge / Fabric), MCA: Conversations version, MCA Reborn version, and any optional mods installed (Heartstead `pueblovivo`, Townstead, Quests, Reputation, Kingdoms, Capitals, Crime, Mob Compatibility, Emotecraft, Serene Seasons).
 2. **Client diagnostics** (if UI, speech, gestures, or bubbles are involved): output of `/conversations client diagnose` (and `/conversations client speech-trace on` if reporting a speech/TTS mismatch).
 3. **Server/dialogue state** (if a topic, greeting, or chat line misbehaved):
    - `/conversations context snapshot`
    - `/conversations chat debug <message>` or `/conversations chat debug-ask <question> <answer>`
-   - `/conversations social inspect` / `/conversations scene plan` / `/conversations compat townstead status` / `/conversations expressions status` / `/conversations attention inspect` (whichever applies)
+   - `/conversations social inspect` / `/conversations scene plan` / `/conversations compat townstead status` / `/conversations compat heartstead status` / `/conversations expressions status` / `/conversations attention inspect` (whichever applies)
 4. **`logs/latest.log`** (client and server if multiplayer).

@@ -65,7 +65,8 @@ public final class McaPoseAdapter {
         if (!VillagerExpressionController.any() || entity == null) {
             return;
         }
-        if (TownsteadPoseRoute.handles(entity)) {
+        if (TownsteadPoseRoute.handles(entity)
+                || dev.otectus.mcaconversations.client.heartstead.HeartsteadPoseRoute.handles(entity)) {
             return;
         }
         apply(model, entity, ageInTicks);
@@ -73,7 +74,15 @@ public final class McaPoseAdapter {
 
     /** From inside Townstead's bridge, after its sources and before its dependent-part sync (no yield check here). */
     static void applyFromTownstead(HumanoidModel<?> model, LivingEntity entity, float ageInTicks) {
-        if (VillagerExpressionController.any() && entity != null) {
+        if (VillagerExpressionController.any() && entity != null
+                && !dev.otectus.mcaconversations.client.heartstead.HeartsteadPoseRoute.handles(entity)) {
+            apply(model, entity, ageInTicks);
+        }
+    }
+
+    /** From inside external animation routes (such as Heartstead), applying at most once per render pass. */
+    public static void applyFromExternalRoute(HumanoidModel<?> model, LivingEntity entity, float ageInTicks) {
+        if (VillagerExpressionController.any() && entity != null && !DIRTY.containsKey(model)) {
             apply(model, entity, ageInTicks);
         }
     }

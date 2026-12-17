@@ -1,0 +1,532 @@
+{
+  "_comment": [
+    "Heartstead village favors and errands, cleanly separated from MCA: Quests quest offers."
+  ],
+  "topic": "heartstead_favors_quests",
+  "repeatable": true,
+  "heartstead": true,
+  "entry": {
+    "question": "conversations.cat.heartstead",
+    "answer": "heartstead_favors_quests"
+  },
+  "return_question": "conversations.cat.heartstead",
+  "leave_lines": {
+    "en": [
+      "Good luck with your errands around town — appreciate the help!",
+      "Thanks for listening either way. Flag me down when your pack's light.",
+      "See you once the dust settles from today's favors."
+    ],
+    "pt": [
+      "Boa sorte nas entregas pela vila — valeu mesmo pela força!",
+      "Obrigado por ouvir de qualquer forma. Me chama quando tiver livre.",
+      "A gente se vê assim que resolver os favores de hoje."
+    ]
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "We'll sort out favors later.",
+    "pt": "Depois a gente vê esses favores."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Anything else about village favors?",
+      "pt": "Mais alguma coisa sobre os favores?"
+    },
+    "leave": {
+      "en": "Happy to help when time allows.",
+      "pt": "Sempre às ordens quando der tempo."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Between harvests, deliveries, and lost tools, neighbors always appreciate an extra pair of hands.",
+        "Most village favors aren't grand quests — just honest chores someone needed done before dark.",
+        "Whenever you help someone out here, folks remember you came through."
+      ],
+      "pt": [
+        "Entre colheitas, recados e ferramentas perdidas, uma mão amiga sempre salva o dia.",
+        "Quase todo favor por aqui é coisa simples — só alguém precisando de ajuda antes de escurecer.",
+        "Quando você ajuda um vizinho, o pessoal não esquece tão cedo."
+      ]
+    },
+    "open": {
+      "subject": "heartstead_favors_quests.mutual_aid",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Small favors and neighborly help.",
+        "pt": "Favores e ajuda entre vizinhos."
+      },
+      "lines": {
+        "en": [
+          "Sometimes a missing bundle of goods holds up somebody's entire afternoon until a traveler steps in.",
+          "Neighbors trade small favors all week — fetch this, deliver that, keep the whole town turning.",
+          "Whenever I've got an errand lined up, I try to explain why it matters rather than barking orders."
+        ],
+        "pt": [
+          "Às vezes falta uma entrega boba que trava a tarde inteira até alguém dar uma força.",
+          "O pessoal troca favores a semana toda — busca ali, entrega acolá, e a vila não para.",
+          "Quando peço algum favor, prefiro explicar o motivo direito em vez de sair mandando."
+        ]
+      },
+      "replies": [
+        {
+          "name": "offer_favor_help",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Any time you're short on hands, just ask plainly.",
+            "pt": "Sempre que precisar de ajuda, pode pedir numa boa."
+          },
+          "phrases": [
+            "any time youre short on hands just ask"
+          ],
+          "phrases_pt": [
+            "sempre que precisar de ajuda pode pedir"
+          ],
+          "requires_any": [
+            "short",
+            "hands",
+            "precisar",
+            "pedir"
+          ],
+          "disposition": {
+            "trust": 2,
+            "warmth": 2
+          },
+          "affection": {
+            "decision": "topic.heartstead_favors.offer_help",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "nod",
+              "duration_ticks": 50
+            }
+          },
+          "reaction": {
+            "id": "glad_volunteer",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "You never dodge hard work — folks notice that faster than you think.",
+                "Appreciated! Half the relief is knowing who actually keeps their word."
+              ],
+              "pt": [
+                "Você nunca foge de ajudar — o povo repara nisso bem rápido.",
+                "Valeu! Só de saber quem cumpre a palavra já dá um alívio danado."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_favor_motives",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What kinds of errands usually pop up around here?",
+            "pt": "Que tipo de favor costuma aparecer por aqui?"
+          },
+          "phrases": [
+            "what kinds of errands usually pop up"
+          ],
+          "phrases_pt": [
+            "que tipo de favor costuma aparecer"
+          ],
+          "requires_any": [
+            "errands",
+            "kinds",
+            "favor",
+            "aparecer"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "described_favors",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Pantry supplies running dry, timber shortages, messages for another block — honest everyday bottlenecks.",
+                "Things anyone on foot with room in their satchel can usually patch in one trip!"
+              ],
+              "pt": [
+                "Despensa vazia, falta de material, recado pro outro lado da rua — coisas do dia a dia.",
+                "Coisas que quem anda por fora resolve rápido e ainda fortalece a amizade."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "encourage_reciprocity",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "A village that backs each other up stands through anything.",
+            "pt": "Vila unida assim aguenta qualquer aperto."
+          },
+          "phrases": [
+            "village that backs each other stands through"
+          ],
+          "phrases_pt": [
+            "vila unida aguenta qualquer aperto"
+          ],
+          "requires_any": [
+            "backs",
+            "stands",
+            "unida",
+            "aperto"
+          ],
+          "disposition": {
+            "warmth": 1,
+            "respect": 2
+          },
+          "reaction": {
+            "id": "nodded_unity",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Truth. Nobody builds a thriving town alone.",
+                "Couldn't have phrased it clearer myself."
+              ],
+              "pt": [
+                "Pura verdade. Ninguém levanta uma vila forte sozinho.",
+                "Falou tudo."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    },
+    "more": {
+      "subject": "heartstead_favors_quests.gratitude_memory",
+      "act": "disclose",
+      "polarity": "positive",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "shape": "confide",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Why coming through on favors sticks in memory.",
+        "pt": "Por que cumprir um favor marca tanto."
+      },
+      "lines": {
+        "en": [
+          "Anybody can pocket coin; I remember the person who remembered why I needed the help.",
+          "Failing an errand hurts far less when somebody's honest about hitting a wall instead of vanishing.",
+          "Keep an eye on Heartstead's mission board whenever you feel like pitching in cleanly."
+        ],
+        "pt": [
+          "Moeda qualquer um gasta; eu guardo é quem lembrou do motivo pelo qual pedi ajuda.",
+          "Quando alguém não consegue cumprir e avisa direito, já respeitamos mil vezes mais.",
+          "Sempre vale conferir as missões da vila quando quiser dar uma mão."
+        ]
+      },
+      "replies": [
+        {
+          "name": "value_honest_word",
+          "stance": "empathy",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Honesty matters whether a job succeeds or stalls.",
+            "pt": "Sinceridade vale tanto quando dá certo quanto quando atrasa."
+          },
+          "phrases": [
+            "honesty matters whether a job succeeds"
+          ],
+          "phrases_pt": [
+            "sinceridade vale quando da certo ou atrasa"
+          ],
+          "requires_any": [
+            "honesty",
+            "succeeds",
+            "sinceridade",
+            "atrasa"
+          ],
+          "disposition": {
+            "trust": 2,
+            "respect": 1
+          },
+          "reaction": {
+            "id": "appreciated_candor",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Always. Word travels fast when someone shoots straight around here.",
+                "Exactly right — trust is the hardest currency to mint."
+              ],
+              "pt": [
+                "Sempre. Gente direita ganha respeito rápido aqui.",
+                "Exato — confiança é a moeda mais valiosa de todas."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "dismiss_favors",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "I've got enough problems of my own right now.",
+            "pt": "Já tenho problema meu que chegue agora."
+          },
+          "phrases": [
+            "got enough problems of my own"
+          ],
+          "phrases_pt": [
+            "ja tenho problema meu que chegue"
+          ],
+          "requires_any": [
+            "problems",
+            "own",
+            "problema",
+            "chegue"
+          ],
+          "disposition": {
+            "warmth": -1
+          },
+          "reaction": {
+            "id": "understood_pass",
+            "act": "qualify",
+            "polarity": "neutral",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Fair enough. Nobody expects you to carry the whole settlement alone.",
+                "Suit yourself. Catch me if things ever quiet down."
+              ],
+              "pt": [
+                "Justo. Ninguém espera que você carregue a vila nas costas sozinho.",
+                "Sem estresse. Quando desafogar, a gente conversa."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          },
+          "affection": {
+            "decision": "topic.heartstead_favors_quests.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          }
+        }
+      ],
+      "epistemic": "observed"
+    }
+  },
+  "scenes": [
+    {
+      "name": "active_favor_checkin",
+      "subject": "heartstead_favors_quests.active_favor",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "heartstead.has_quest",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "pueblovivo"
+      ],
+      "base_priority": 49,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [
+        "heartstead_quest_title"
+      ],
+      "prompt": {
+        "en": "Checking in on \"%2$s\".",
+        "pt": "Sobre o favor \"%2$s\"."
+      },
+      "lines": {
+        "en": [
+          "Still thinking about \"%2$s\" — having you around makes sorting it out way less stressful.",
+          "Whenever you're ready on \"%2$s\", we can settle it right through Heartstead's quest panel.",
+          "Appreciated your interest in \"%2$s\" — means a lot not having to scramble alone."
+        ],
+        "pt": [
+          "Ainda pensando em \"%2$s\" — ter você por perto já tira metade do peso.",
+          "Quando estiver tudo pronto para \"%2$s\", dá pra concluir certinho pelo painel de missões.",
+          "Valeu por olhar com carinho para \"%2$s\" — faz diferença não resolver tudo sozinho."
+        ]
+      },
+      "replies": [
+        {
+          "name": "confirm_on_it",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "I'm keeping an eye on it for you.",
+            "pt": "Pode deixar que estou cuidando disso."
+          },
+          "phrases": [
+            "im keeping an eye on it for you"
+          ],
+          "phrases_pt": [
+            "pode deixar que estou cuidando disso"
+          ],
+          "requires_any": [
+            "keeping",
+            "cuidando",
+            "deixar",
+            "eye"
+          ],
+          "disposition": {
+            "trust": 2,
+            "warmth": 1
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "nod",
+              "duration_ticks": 50
+            }
+          },
+          "reaction": {
+            "id": "relieved_requester",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "You never leave folks hanging — shout when you're ready!",
+                "Takes a load off my shoulders hearing that."
+              ],
+              "pt": [
+                "Você não deixa ninguém na mão — só chamar quando terminar!",
+                "Já me dá um baita alívio ouvir isso."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_why_urgent",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Remind me why this favor came up?",
+            "pt": "Por que mesmo você precisou disso?"
+          },
+          "phrases": [
+            "remind me why this favor came up"
+          ],
+          "phrases_pt": [
+            "por que voce precisou disso"
+          ],
+          "requires_any": [
+            "remind",
+            "favor",
+            "precisou",
+            "disso"
+          ],
+          "disposition": {
+            "familiarity": 1
+          },
+          "reaction": {
+            "id": "explained_context",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "observe",
+            "vars_used": [
+              "heartstead_quest_title"
+            ],
+            "lines": {
+              "en": [
+                "Stock slipped behind while everyone focused on daily work — finishing \"%2$s\" gets things rolling again.",
+                "Just one of those bottlenecks around \"%2$s\" I couldn't untangle solo in time."
+              ],
+              "pt": [
+                "O estoque atrasou enquanto todo mundo estava ocupado — fechar \"%2$s\" destrava tudo.",
+                "É um daqueles nós envolvendo \"%2$s\" que eu não ia dar conta sozinho a tempo."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    }
+  ]
+}

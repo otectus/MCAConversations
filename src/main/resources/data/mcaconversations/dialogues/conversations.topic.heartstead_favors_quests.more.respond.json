@@ -1,0 +1,76 @@
+{
+  "answers": [
+    {
+      "name": "value_honest_word",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "heartstead_favors_quests.more.appreciated_candor"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_favors_quests.gratitude_memory",
+              "deltas": {
+                "trust": 2,
+                "respect": 1
+              }
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_favors_quests.more.appreciated_candor"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "dismiss_favors",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "heartstead_favors_quests.more.understood_pass"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.heartstead_favors_quests.dismissed",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_favors_quests.gratitude_memory",
+              "deltas": {
+                "warmth": -1
+              }
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_favors_quests.more.understood_pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_favors_quests.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

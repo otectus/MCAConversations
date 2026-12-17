@@ -68,6 +68,7 @@ class NoOptionalEcosystemStaticLinkTest {
             "dev/otectus/mcacrime/",
             "dev/otectus/mcakingdoms/",
             "com/aetherianartificer/townstead/",
+            "com/delirium/pueblovivo/",
             "com/majesttyx/mcacapitals/",
             "forge/net/mca/",
             "net/conczin/mca/"

@@ -44,6 +44,7 @@ public final class IntegrationRegistry {
         register(next, ReputationSocialBridge.probe());
         register(next, CrimeSocialBridge.probe());
         register(next, TownsteadSocialBridge.probe());
+        register(next, HeartsteadSocialBridge.probe());
         register(next, dev.otectus.mcaconversations.compat.mobcompat.MobCompatSocialBridge.probe());
         for (Entry e : RunicEcosystemBridge.probeAll()) {
             register(next, e);

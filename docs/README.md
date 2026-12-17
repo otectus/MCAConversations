@@ -8,12 +8,12 @@ Read these roughly in order the first time; each guide stands on its own afterwa
 
 | Page | What it covers |
 |---|---|
-| [Getting started](GETTING_STARTED.md) | Supported Minecraft versions and loaders (`2.0.0` on Forge `1.20.1` & NeoForge `1.21.1`), dependencies, Journal (`J`) & card controls, and your first 10 minutes |
-| [Branching dialogue and topics](BRANCHING_DIALOGUE.md) | The Conversations hub, 50 catalog topics, 26 `social_dialogues` themes across 6 packs, 12 phases, 7 attitudes, initiative, and `CINEMATIC` cards |
+| [Getting started](GETTING_STARTED.md) | Supported Minecraft versions and loaders (`2.0.3` on Forge `1.20.1` & NeoForge `1.21.1`), dependencies, Journal (`J`) & card controls, and your first 10 minutes |
+| [Branching dialogue and topics](BRANCHING_DIALOGUE.md) | The Conversations hub, 70 catalog topics, 51 `social_dialogues` themes across 11 packs, 12 phases, 7 attitudes, initiative, and `CINEMATIC` cards |
 | [Chat mode and living villages](CHAT_MODE.md) | Talking to villagers in normal chat, addressing rules, approach greetings, movement holds, `GroupConversationManager`, and speech TTS |
 | [Relationships, reputation, and crime](RELATIONSHIPS_AND_REPUTATION.md) | Social bands, 6-axis dispositions, 10-axis `RelationshipRecord`, 17 roles, 14-state half-life emotions, conflict recovery, ambitions, sparse NPC graph, Reputation, and Crime |
 | [Living histories, gestures, and bubbles](LIVING_HISTORIES.md) | 73 identity tokens across 9 families (with hobbies), 15-axis personality vectors, 3-tier provenance-strict memory, episodes, promises, gestures, and attention bubbles |
-| [Journal, invitations & activities](INVITATIONS_AND_ACTIVITIES.md) | The restrained Social Journal (`J`), 14 non-punitive invitation kinds, 8 shared activities plus chess/dice, distant letters, and the epistemic `InformationLedger` |
+| [Journal, invitations & activities](INVITATIONS_AND_ACTIVITIES.md) | The restrained Social Journal (`J`), 14 non-punitive invitation kinds, 12 shared activities plus chess/dice, distant letters, and the epistemic `InformationLedger` |
 | [FAQ and troubleshooting](FAQ.md) | Common questions (`CINEMATIC` framing, `J` keybind conflict, Social Journal privacy, non-punitive invites), loader/protocol notes, and bug-report checklist |
 
 ## For server owners, pack makers, and mod developers
@@ -22,8 +22,9 @@ Read these roughly in order the first time; each guide stands on its own afterwa
 |---|---|
 | [Commands](COMMANDS.md) | Every `/conversations` player, client-diagnostic, operator, and `/conversations social20` command with permissions and arguments |
 | [Configuration](CONFIGURATION.md) | Common, server (`[social20]`), and client (`[camera]`, `[accessibility]`, `[journal]`) TOML files, `defaultconfigs/`, sync rules, and all defaults/ranges |
-| [Compatibility and integrations](COMPATIBILITY.md) | MCA Reborn versions, Protocol `7` sync, world migration, and integrations with Townstead, Quests, Reputation, Kingdoms, Capitals, Crime, Mob Compatibility, Runic, Immersive Crafting, Effective Instruments, Emotecraft, and Serene Seasons |
+| [Compatibility and integrations](COMPATIBILITY.md) | MCA Reborn versions, Protocol `7` sync, world migration, and integrations with Heartstead (`pueblovivo`), Townstead, Quests, Reputation, Kingdoms, Capitals, Crime, Mob Compatibility, Runic, Immersive Crafting, Effective Instruments, Emotecraft, and Serene Seasons |
+| [Heartstead integration reference](HEARTSTEAD_INTEGRATION.md) | Real-JAR compatibility audit (`1.27.2`/`1.27.0`), simulation ownership, UI/bubble/camera/animation coordination, `[heartstead]` config keys, datapack hooks, diagnostics, and manual test scenarios |
 | [Pack authors](PACK_AUTHORS.md) | All 16 datapack sections, `social_dialogues` authoring, 6 Draft-2020-12 JSON schemas, `v2` conditions, sample packs `01`–`15`, and resource-pack layouts |
-| [Public API & events](PUBLIC_API.md) | Standalone `apiJar` artifact, `McaConversationsApi`, 17 `SocialExtensionRegistry` SPIs, and the bounded `SocialEventBus` / `SocialEventPostedEvent` |
+| [Public API & events](PUBLIC_API.md) | Standalone `apiJar` artifact, `McaConversationsApi`, 26 `SocialExtensionRegistry` SPIs, and the bounded `SocialEventBus` / `SocialEventPostedEvent` |
 | [Save migration (2.0.0)](SAVE_MIGRATION.md) | Non-destructive `1.8.x` → `2.0.0` store upgrades, `ForgeCaps` → NeoForge player migration, optional mod removal, deceased memorials, and recovery commands |
-| [Architecture (2.0.0)](ARCHITECTURE.md) | Modular social package topology, 12-phase conversation lifecycle, 18 context sources, bounded event bus safety caps, and server tick cadences |
+| [Architecture (2.0.0)](ARCHITECTURE.md) | Modular social package topology, 12-phase conversation lifecycle, 20 context sources, bounded event bus safety caps, and server tick cadences |

@@ -37,7 +37,8 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
     /** Target package prefix → the mod whose jar must contain the class (the one {@code McaBinding} root). */
     private static final Map<String, String> OWNERS = Map.of(
             "net.conczin.mca.", "mca",
-            "com.aetherianartificer.townstead.", "townstead");
+            "com.aetherianartificer.townstead.", "townstead",
+            "com.delirium.pueblovivo.", "pueblovivo");
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -72,6 +73,11 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
     static final String TOWNSTEAD_CONFIG_OVERRIDE_MIXIN =
             "dev.otectus.mcaconversations.mixin.client.TownsteadConfigDialogueOverrideMixin";
 
+    /** Priority-900 guard capturing MCA InteractScreen state before Heartstead clears dialogQuestionText. */
+    static final String HEARTSTEAD_INTERACT_GUARD_MIXIN =
+            "dev.otectus.mcaconversations.mixin.client.HeartsteadInteractGuardMixin";
+    static final String HEARTSTEAD_DIALOGUE_UI = "com.delirium.pueblovivo.client.DialogueUi";
+
     /** The shapes of {@code followPlayer} this mod has a handler for. */
     public enum FollowShape { VILLAGER, VILLAGER_AND_TIME }
 
@@ -102,6 +108,9 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
         if (TOWNSTEAD_CONFIG_OVERRIDE_MIXIN.equals(mixinClassName)) {
             byte[] bytes = classBytes(owner, targetClassName);
             return bytes == null || hasIsRpgDialogueEnabled(bytes);
+        }
+        if (HEARTSTEAD_INTERACT_GUARD_MIXIN.equals(mixinClassName)) {
+            return Boolean.TRUE.equals(present("pueblovivo", HEARTSTEAD_DIALOGUE_UI));
         }
         return !LEGACY_PANEL_MIXIN.equals(mixinClassName) || !Boolean.TRUE.equals(present("townstead", CLIENT_API_V1));
     }

@@ -56,7 +56,12 @@ class CinematicOptionArtTest {
     void conversationsRootAndSubcategoryHubsHaveDistinctIcons() {
         assertAllUnique(CinematicMenuModel.CAT_CONVERSATIONS, "conversations", List.of(
                 "attention", "chitchat", "profession", "village", "events",
-                "personal", "relationships", "townstead", "mobcompat", "babble", "back"
+                "personal", "relationships", "townstead", "heartstead", "mobcompat", "babble", "back"
+        ));
+        assertAllUnique(CinematicMenuModel.CAT_CONVERSATIONS, "conversations.cat.heartstead", List.of(
+                "heartstead_needs_moods", "heartstead_daily_life", "heartstead_relationships_romance",
+                "heartstead_restaurants_food", "heartstead_pets_zoo", "heartstead_settlement_village",
+                "heartstead_favors_quests", "heartstead_rpg_military", "back"
         ));
         assertAllUnique(CinematicMenuModel.CAT_CONVERSATIONS, "conversations.cat.chitchat", List.of(
                 "day", "food", "weather", "season", "routine", "back"

@@ -90,7 +90,12 @@ class SignatureOverlayLintTest {
             "kobold_ways", "sea_dweller_ways", "wanderer_ways", "arcane_ways", "service_ways",
             "surrender_parley", "redeemed_life");
 
-    private static boolean isMobCompatSpeciesPool(String pool) {
+    private static final Set<String> HEARTSTEAD_TOPICS = Set.of(
+            "heartstead_needs_moods", "heartstead_daily_life", "heartstead_relationships_romance",
+            "heartstead_restaurants_food", "heartstead_pets_zoo", "heartstead_settlement_village",
+            "heartstead_favors_quests", "heartstead_rpg_military");
+
+    private static boolean isOptionalIntegrationPool(String pool) {
         if (pool == null) {
             return false;
         }
@@ -98,10 +103,22 @@ class SignatureOverlayLintTest {
                 || pool.startsWith("conversations.mobcompat.")
                 || pool.startsWith("conversations.cat.mobcompat")
                 || "conversations.mobcompat".equals(pool)
-                || "chatmode.topic.mobcompat".equals(pool)) {
+                || "chatmode.topic.mobcompat".equals(pool)
+                || pool.startsWith("conversations.heartstead")
+                || pool.startsWith("conversations.cat.heartstead")
+                || pool.startsWith("chatmode.topic.heartstead_")) {
             return true;
         }
         for (String topic : MOBCOMPAT_TOPICS) {
+            if (pool.equals("chatmode.topic." + topic)
+                    || pool.equals("conversations." + topic)
+                    || pool.startsWith("conversations." + topic + ".")
+                    || pool.startsWith("conversations.topic." + topic + ".")
+                    || pool.startsWith("conversations.scene." + topic + ".")) {
+                return true;
+            }
+        }
+        for (String topic : HEARTSTEAD_TOPICS) {
             if (pool.equals("chatmode.topic." + topic)
                     || pool.equals("conversations." + topic)
                     || pool.startsWith("conversations." + topic + ".")
@@ -293,9 +310,9 @@ class SignatureOverlayLintTest {
         covered.retainAll(basePools.keySet());
 
         Set<String> authored = new TreeSet<>(basePools.keySet());
-        authored.removeIf(pool -> pool.startsWith(SCENE_PREFIX) || isMobCompatSpeciesPool(pool));
+        authored.removeIf(pool -> pool.startsWith(SCENE_PREFIX) || isOptionalIntegrationPool(pool));
         Set<String> authoredCovered = new TreeSet<>(covered);
-        authoredCovered.removeIf(pool -> pool.startsWith(SCENE_PREFIX) || isMobCompatSpeciesPool(pool));
+        authoredCovered.removeIf(pool -> pool.startsWith(SCENE_PREFIX) || isOptionalIntegrationPool(pool));
         double authoredShare = (double) authoredCovered.size() / authored.size();
         assertTrue(authoredShare >= COVERAGE_FLOOR, String.format(
                 "personality overlay coverage is %.1f%% of %d hand-authored say pools and the floor"
@@ -332,7 +349,7 @@ class SignatureOverlayLintTest {
         long total = 0;
         long weighted = 0;
         for (String pool : basePools.keySet()) {
-            if (isMobCompatSpeciesPool(pool)) {
+            if (isOptionalIntegrationPool(pool)) {
                 continue;
             }
             int weight = tiers.getOrDefault(pool, VoiceWeight.FILLER).weight();

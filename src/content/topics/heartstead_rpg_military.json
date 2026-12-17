@@ -1,0 +1,534 @@
+{
+  "_comment": [
+    "Heartstead RPG combat specializations, troop morale, patrols, bravery, and comradeship."
+  ],
+  "topic": "heartstead_rpg_military",
+  "repeatable": true,
+  "heartstead": true,
+  "entry": {
+    "question": "conversations.cat.heartstead",
+    "answer": "heartstead_rpg_military"
+  },
+  "return_question": "conversations.cat.heartstead",
+  "leave_lines": {
+    "en": [
+      "Keep your blade sharp and your eyes along the treeline.",
+      "Good talking guard-watch with you — stay safe beyond the lanterns.",
+      "See you on the next muster around the square."
+    ],
+    "pt": [
+      "Mantém a arma afiada e o olho na linha das árvores.",
+      "Boa conversa de patrulha — cuidado além das lanternas.",
+      "Até a próxima ronda pela praça."
+    ]
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "Stay sharp on patrol.",
+    "pt": "Fica firme na vigia."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Anything else about defense and training?",
+      "pt": "Mais alguma coisa sobre treino e defesa?"
+    },
+    "leave": {
+      "en": "Watch your flank out there.",
+      "pt": "Olho vivo por aí."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Every wall around this settlement stays standing because villagers trained hard enough to hold the gate.",
+        "Skill trees take bruised knuckles first, steady instincts second, and teamwork every night after.",
+        "Nobody signs up for guard duty expecting ease — you do it so neighbors can sleep soundly."
+      ],
+      "pt": [
+        "Cada muro desta vila fica de pé porque tem morador que treinou pesado pra segurar a entrada.",
+        "Treinar habilidades começa no calo da mão, passa pelo reflexo e termina em companheirismo.",
+        "Ninguém assume a defesa achando que vai ser fácil — a gente faz pro povo dormir em paz."
+      ]
+    },
+    "open": {
+      "subject": "heartstead_rpg_military.watch_and_training",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Training, readiness, and village defense.",
+        "pt": "Treino, preparo e defesa da vila."
+      },
+      "lines": {
+        "en": [
+          "Drills look simple by daylight until arrows fly out of dark grass and footwork saves your skin.",
+          "Everyone thinks fighting is about swinging harder, till one tight formation outlasts three panicked swings.",
+          "Even folks not marching patrol feel safer seeing defenders actually practice instead of leaning on spears."
+        ],
+        "pt": [
+          "De dia o treino parece fácil, até aparecer perigo no escuro e o preparo salvar a pele.",
+          "Muita gente acha que combate é força bruta, até ver que disciplina segura qualquer ataque.",
+          "Até quem não faz ronda dorme melhor sabendo que a defesa leva o treino a sério."
+        ]
+      },
+      "replies": [
+        {
+          "name": "praise_courage",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Standing watch takes steady nerve. Folks count on it.",
+            "pt": "Segurar a guarda pede coragem. Todo mundo conta com isso."
+          },
+          "phrases": [
+            "standing watch takes steady nerve"
+          ],
+          "phrases_pt": [
+            "segurar a guarda pede coragem"
+          ],
+          "requires_any": [
+            "watch",
+            "nerve",
+            "guarda",
+            "coragem"
+          ],
+          "disposition": {
+            "respect": 3,
+            "warmth": 1
+          },
+          "affection": {
+            "decision": "topic.heartstead_rpg.praise_courage",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "nod",
+              "duration_ticks": 50
+            }
+          },
+          "reaction": {
+            "id": "steered_resolve",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Appreciate hearing that — makes long night shifts far easier to stomach.",
+                "And knowing you've got our backs in a scrap counts double."
+              ],
+              "pt": [
+                "Valeu mesmo — faz até a ronda da madrugada ficar bem mais leve.",
+                "E saber que dá pra contar contigo numa hora difícil vale o dobro."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_training_tips",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What's been the biggest jump in your training?",
+            "pt": "O que mais evoluiu no seu treinamento?"
+          },
+          "phrases": [
+            "biggest jump in your training"
+          ],
+          "phrases_pt": [
+            "o que mais evoluiu no seu treinamento"
+          ],
+          "requires_any": [
+            "training",
+            "jump",
+            "treinamento",
+            "evoluiu"
+          ],
+          "disposition": {
+            "respect": 1,
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "shared_drill",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Timing dodges instead of eating every hit head-on — leaves plenty more fight in the tank.",
+                "Trusting comrades on the flanks instead of trying to guard all four directions alone."
+              ],
+              "pt": [
+                "Aprender a esquivar na hora certa em vez de tomar todo golpe de frente — poupa fôlego.",
+                "Confiar nos companheiros dos flancos em vez de tentar segurar tudo sozinho."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "check_gear_morale",
+          "stance": "empathy",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Just make sure bruises and rest don't get ignored.",
+            "pt": "Só não deixa ferimento e cansaço passarem sem cuidado."
+          },
+          "phrases": [
+            "make sure bruises and rest arent ignored"
+          ],
+          "phrases_pt": [
+            "nao deixa ferimento e cansaco sem cuidado"
+          ],
+          "requires_any": [
+            "bruises",
+            "ignored",
+            "ferimento",
+            "cuidado"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "trust": 1
+          },
+          "reaction": {
+            "id": "promised_care",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Fair reminder — dead heroes don't guard anybody's gate tomorrow.",
+                "I patch up after every patrol, promise."
+              ],
+              "pt": [
+                "Bem lembrado — ninguém defende o portão amanhã se quebrar hoje.",
+                "Sempre me cuido depois da ronda, pode deixar."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    },
+    "more": {
+      "subject": "heartstead_rpg_military.camaraderie_under_pressure",
+      "act": "disclose",
+      "polarity": "mixed",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "confide",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Nerve, fear, and comradeship.",
+        "pt": "Medo, coragem e companheirismo."
+      },
+      "lines": {
+        "en": [
+          "Anybody claiming they never felt a cold knot in their ribs before a raid is lying cleanly.",
+          "Bravery isn't forgetting fear; it's planting boots anyway because someone behind you relies on it.",
+          "After a rough skirmish, sitting beside comrades without saying much feels better than any medal."
+        ],
+        "pt": [
+          "Quem jura que nunca sentiu frio na barriga antes de um combate está mentindo feio.",
+          "Coragem não é perder o medo — é ficar firme mesmo com ele porque tem gente atrás de você.",
+          "Depois de um susto grande, sentar quieto perto dos companheiros vale mais que qualquer medalha."
+        ]
+      },
+      "replies": [
+        {
+          "name": "honor_service",
+          "stance": "encouragement",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "That kind of honesty makes a stronger defender, not a weaker one.",
+            "pt": "Assumir isso torna o defensor mais forte, nunca mais fraco."
+          },
+          "phrases": [
+            "honesty makes a stronger defender"
+          ],
+          "phrases_pt": [
+            "assumir isso torna o defensor mais forte"
+          ],
+          "requires_any": [
+            "defender",
+            "stronger",
+            "defensor",
+            "forte"
+          ],
+          "disposition": {
+            "respect": 2,
+            "trust": 2
+          },
+          "reaction": {
+            "id": "deep_respect",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Feels rare finding someone who actually gets what watch duty costs inside.",
+                "Thank you. Truly."
+              ],
+              "pt": [
+                "Raro achar alguém que entende o peso de verdade de estar na linha de frente.",
+                "Obrigado. De coração."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "dismiss_watch",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "Save the philosophy for the tavern, soldier.",
+            "pt": "Guarda esse discurso pra taverna."
+          },
+          "phrases": [
+            "save the philosophy for the tavern"
+          ],
+          "phrases_pt": [
+            "guarda esse discurso pra taverna"
+          ],
+          "requires_any": [
+            "philosophy",
+            "soldier",
+            "discurso",
+            "taverna"
+          ],
+          "disposition": {
+            "warmth": -2,
+            "tension": 1
+          },
+          "reaction": {
+            "id": "saluted_coldly",
+            "act": "qualify",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "As you say. Back to watching the gate.",
+                "Understood."
+              ],
+              "pt": [
+                "Como quiser. De volta ao portão.",
+                "Entendido."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          },
+          "affection": {
+            "decision": "topic.heartstead_rpg_military.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          }
+        }
+      ],
+      "epistemic": "observed"
+    }
+  },
+  "scenes": [
+    {
+      "name": "combatant_class_identity",
+      "subject": "heartstead_rpg_military.combatant_identity",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "heartstead.is_combatant",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "pueblovivo"
+      ],
+      "base_priority": 48,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [
+        "heartstead_rpg_class",
+        "heartstead_rpg_level"
+      ],
+      "prompt": {
+        "en": "Serving as %2$s (Level %3$s).",
+        "pt": "Atuando como %2$s (Nível %3$s)."
+      },
+      "lines": {
+        "en": [
+          "Training as a %2$s — already up to tier %3$s — taught me never to waste motion when trouble spawns.",
+          "Between drills and watches, reaching %3$s in the %2$s discipline keeps half the perimeter safe.",
+          "If things go sideways outside the gate, a %2$s at %3$s stands ready to answer the bell."
+        ],
+        "pt": [
+          "Treinar como %2$s — já no nível %3$s — me ensinou a não desperdiçar um movimento quando o perigo aparece.",
+          "Entre treinos e rondas, chegar ao nível %3$s de %2$s garante paz nas redondezas.",
+          "Se der problema fora dos muros, um %2$s de nível %3$s não recua."
+        ]
+      },
+      "replies": [
+        {
+          "name": "commend_discipline",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Impressive dedication — the town sleeps safer for it.",
+            "pt": "Dedicação impressionante — a vila dorme tranquila por sua causa."
+          },
+          "phrases": [
+            "impressive dedication town sleeps safer"
+          ],
+          "phrases_pt": [
+            "dedicacao impressionante a vila dorme tranquila"
+          ],
+          "requires_any": [
+            "dedication",
+            "safer",
+            "dedicacao",
+            "tranquila"
+          ],
+          "disposition": {
+            "respect": 3,
+            "warmth": 1
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "nod",
+              "duration_ticks": 60
+            }
+          },
+          "reaction": {
+            "id": "stood_tall",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Always sharpening up — next time threats test our perimeter, they'll regret crossing the ridge.",
+                "Honored to earn your trust out on the line."
+              ],
+              "pt": [
+                "Seguimos treinando — se alguma ameaça testar a cerca, vai se arrepender.",
+                "Honra enorme ganhar sua confiança na linha de frente."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_skill_aspirations",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Which skill branch are you honing next?",
+            "pt": "Qual ramo de habilidade quer melhorar agora?"
+          },
+          "phrases": [
+            "which skill branch are you honing"
+          ],
+          "phrases_pt": [
+            "qual ramo quer melhorar agora"
+          ],
+          "requires_any": [
+            "branch",
+            "honing",
+            "ramo",
+            "melhorar"
+          ],
+          "disposition": {
+            "familiarity": 2,
+            "respect": 1
+          },
+          "reaction": {
+            "id": "shared_goal",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Tighter footwork and heavier strikes — plus keeping allies upright when chaos breaks out.",
+                "Every point in Heartstead's skill tree counts once wolves or raiders test the fence."
+              ],
+              "pt": [
+                "Esquiva mais rápida e golpes firmes — além de proteger os aliados no aperto.",
+                "Cada ponto nas habilidades faz diferença real quando atacam de noite."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "future",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    }
+  ]
+}

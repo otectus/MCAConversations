@@ -141,6 +141,15 @@ public final class ConversationCameraController {
                 && currentScreen.getClass().getName().startsWith("com.aetherianartificer.townstead.")) {
             return false;
         }
+        if (dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge
+                .shouldYieldInteractUiToHeartstead()) {
+            return false;
+        }
+        if (McaConversationsConfig.heartsteadYieldCameraToAerial()
+                && (dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge.isAerialCameraActive()
+                || dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge.isCinematicGestureActive())) {
+            return false;
+        }
         return ClientChoiceMessages.isOwnedDialogueScreen(currentScreen);
     }
 

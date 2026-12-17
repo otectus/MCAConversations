@@ -171,8 +171,8 @@ class ContextKeyOwnershipTest {
         // vacuum.
         assertTrue(ContextKey.all().size() >= 55,
                 "expected the full context vocabulary, found " + ContextKey.all().size());
-        assertEquals(19, ContextSources.registered().size(),
-                "12 core/compat sources (including mobcompat) + 7 2.0.0 social context sources (social_identity, emotion, "
-                        + "social_memory, relationship_v2, information, social_life, ecosystem)");
+        assertEquals(20, ContextSources.registered().size(),
+                "13 core/compat sources (including mobcompat and heartstead) + 7 2.0.0 social context sources "
+                        + "(social_identity, emotion, social_memory, relationship_v2, information, social_life, ecosystem)");
     }
 }

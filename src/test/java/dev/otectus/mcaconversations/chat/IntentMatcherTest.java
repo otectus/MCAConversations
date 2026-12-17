@@ -82,6 +82,15 @@ class IntentMatcherTest {
         t.put("tell me about this building", "townstead.home_and_place");
         t.put("what is the spirit of this village", "townstead.community");
         t.put("what is the date today", "townstead.calendar");
+        // Heartstead's "Village Life" (2.0.3): typed entries into the catalog rows & topic packs.
+        t.put("how is your mood today", "heartstead.needs_moods");
+        t.put("what errand are you doing", "heartstead.daily_life");
+        t.put("tell me about your friends or rivals", "heartstead.relationships_romance");
+        t.put("recommend a restaurant or bakery", "heartstead.restaurants_food");
+        t.put("lets talk about the zoo", "heartstead.pets_zoo");
+        t.put("how is our settlement growing", "heartstead.settlement_village");
+        t.put("need help with a favor", "heartstead.favors_quests");
+        t.put("how is patrol and combat training", "heartstead.rpg_military");
         // chit-chat: weather
         t.put("what is the weather like", "chitchat.weather");
         t.put("is it going to rain", "chitchat.weather");

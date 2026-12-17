@@ -191,6 +191,17 @@ public final class ConversationsMcaRegistrar {
         }
     }
 
+    private static void safeHeartsteadAction(
+            dev.otectus.mcaconversations.compat.HeartsteadActions.ActionSpec spec,
+            net.minecraft.world.entity.Entity villager,
+            net.minecraft.server.level.ServerPlayer player) {
+        try {
+            dev.otectus.mcaconversations.compat.HeartsteadActions.execute(spec, villager, player);
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("Heartstead action failed; ignoring", t);
+        }
+    }
+
     private ConversationsMcaRegistrar() {
     }
 
@@ -497,6 +508,22 @@ public final class ConversationsMcaRegistrar {
                             () -> dev.otectus.mcaconversations.compat.TownsteadConditions.parse(type, json)),
                     query -> (villager, stack, player) -> townsteadScore(() ->
                             dev.otectus.mcaconversations.compat.TownsteadConditions.test(query, villager, player)));
+        }
+
+        // --- Heartstead (2.0.3): pure-Minecraft condition queries, scoring 0 when pueblovivo is absent/off ---
+        for (String type : dev.otectus.mcaconversations.compat.HeartsteadConditions.TYPES) {
+            McaHandles.registerCondition(type,
+                    (json, name) -> SafeParse.orNull(type, json,
+                            () -> dev.otectus.mcaconversations.compat.HeartsteadConditions.parse(type, json)),
+                    query -> (villager, stack, player) -> {
+                        try {
+                            return dev.otectus.mcaconversations.compat.HeartsteadConditions
+                                    .test(query, villager, player) ? 1.0f : 0.0f;
+                        } catch (Throwable t) {
+                            McaConversations.LOGGER.debug("Heartstead condition {} failed; defaulting 0", type, t);
+                            return 0.0f;
+                        }
+                    });
         }
 
         // --- RPG layer (1.0.0): disposition vector + dialogue checks ---
@@ -857,6 +884,28 @@ public final class ConversationsMcaRegistrar {
                         McaConversations.LOGGER.debug("conversations_expression failed; ignoring", t);
                     }
                 });
+
+        // --- Heartstead (2.0.3): server-validated, anti-farming dialogue actions ---
+        McaHandles.registerAction("conversations_heartstead_action",
+                (json, name) -> SafeParse.orNull("conversations_heartstead_action", json,
+                        () -> dev.otectus.mcaconversations.compat.HeartsteadActions.parseSocialAction(json)),
+                spec -> (villager, player) -> safeHeartsteadAction(spec, villager, player));
+        McaHandles.registerAction("conversations_heartstead_moodlet",
+                (json, name) -> SafeParse.orNull("conversations_heartstead_moodlet", json,
+                        () -> dev.otectus.mcaconversations.compat.HeartsteadActions.parseMoodlet(json)),
+                spec -> (villager, player) -> safeHeartsteadAction(spec, villager, player));
+        McaHandles.registerAction("conversations_heartstead_order",
+                (json, name) -> SafeParse.orNull("conversations_heartstead_order", json,
+                        () -> dev.otectus.mcaconversations.compat.HeartsteadActions.parseOrder(json)),
+                spec -> (villager, player) -> safeHeartsteadAction(spec, villager, player));
+        McaHandles.registerAction("conversations_heartstead_react",
+                (json, name) -> SafeParse.orNull("conversations_heartstead_react", json,
+                        () -> dev.otectus.mcaconversations.compat.HeartsteadActions.parseReact(json)),
+                spec -> (villager, player) -> safeHeartsteadAction(spec, villager, player));
+        McaHandles.registerAction("conversations_heartstead_reconcile",
+                (json, name) -> SafeParse.orNull("conversations_heartstead_reconcile", json,
+                        () -> dev.otectus.mcaconversations.compat.HeartsteadActions.parseReconcile(json)),
+                spec -> (villager, player) -> safeHeartsteadAction(spec, villager, player));
 
         // The one guarded route from authored content to a visible heart change. Runs the full chain:
         // duplicate-transaction refusal, replay policy, per-conversation budget, per-day budget, then

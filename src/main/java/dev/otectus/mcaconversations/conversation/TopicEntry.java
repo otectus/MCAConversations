@@ -42,7 +42,20 @@ public record TopicEntry(String id,
                          Optional<FamilyRequirement> family,
                          boolean realmContact,
                          Set<String> mobcompatSpecies,
-                         Set<String> mobcompatSurrenderStates) {
+                         Set<String> mobcompatSurrenderStates,
+                         boolean heartstead) {
+
+    /** A topic with no Heartstead requirement, preserving all pre-2.0.3 callers. */
+    public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
+                      Set<AgeGroup> ages, Set<StanceFamily> requiredStanceFamilies, boolean chatRequired,
+                      Optional<Arc> arc, Set<String> milestones, Map<String, Set<String>> exclusiveGroups,
+                      Optional<KingdomGateSpec> kingdomGate, boolean civicContact, boolean townstead,
+                      boolean repeatable, Optional<PlayerRole> playerRole, Optional<FamilyRequirement> family,
+                      boolean realmContact, Set<String> mobcompatSpecies, Set<String> mobcompatSurrenderStates) {
+        this(id, entryQuestion, entryAnswer, depth, returnQuestion, ages, requiredStanceFamilies, chatRequired,
+                arc, milestones, exclusiveGroups, kingdomGate, civicContact, townstead, repeatable, playerRole, family,
+                realmContact, mobcompatSpecies, mobcompatSurrenderStates, false);
+    }
 
     /** A topic with no MobCompat surrender-state restriction. */
     public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
@@ -293,11 +306,20 @@ public record TopicEntry(String id,
             }
         }
 
+        boolean heartstead = false;
+        if (json.has("heartstead")) {
+            JsonElement flag = json.get("heartstead");
+            if (!flag.isJsonPrimitive() || !flag.getAsJsonPrimitive().isBoolean()) {
+                throw new IllegalArgumentException("topic '" + id + "' has a non-boolean \"heartstead\"");
+            }
+            heartstead = flag.getAsBoolean();
+        }
+
         return new TopicEntry(id, entryQuestion, entryAnswer, depth, returnQuestion,
                 Set.copyOf(ages), Set.copyOf(families), chatRequired, arc,
                 Set.copyOf(milestones), Map.copyOf(exclusiveGroups), kingdomGate, civicContact, townstead,
                 repeatable, playerRole, family, realmContact,
-                Set.copyOf(mobcompatSpecies), Set.copyOf(mobcompatSurrenderStates));
+                Set.copyOf(mobcompatSpecies), Set.copyOf(mobcompatSurrenderStates), heartstead);
     }
 
     private static final Set<String> ALLOWED_SURRENDER_STATES = Set.of(

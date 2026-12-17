@@ -14,9 +14,13 @@ All server and client commands live under `/conversations`. Player opt-in/snooze
 | `/conversations attention snooze` | Forge `1.20.1` (`1.8.3+`), NeoForge `1.21.1` (`1.8.3+`) | Snoozes the current attention bubble on the villager you are looking at (within `12` blocks) |
 | `/conversations attention snooze <category>` | Forge `1.20.1` (`1.8.3+`), NeoForge `1.21.1` (`1.8.3+`) | Snoozes only a specific attention category (`warning`, `follow_up`, `romance`, `friendship`, `family`, `gratitude`, `concern`, `food`, `drink`, `rest`, `temperature`, `quest`, `work`, `news`, `general`) on the villager you are looking at |
 | `/conversations attention clear-snooze` | Forge `1.20.1` (`1.8.3+`), NeoForge `1.21.1` (`1.8.3+`) | Clears all active snoozes and hidden signals you set on the villager you are looking at |
-| `/conversations compat namespace` | Forge `1.20.1` (`1.8.0+`), NeoForge `1.21.1` (`1.8.0+`) | Prints the bound MCA Reborn package root and Townstead bridge version/root |
+| `/conversations compat namespace` | Forge `1.20.1` (`1.8.0+`), NeoForge `1.21.1` (`1.8.0+`) | Prints the bound MCA Reborn package root, Townstead bridge version/root, and Heartstead (`pueblovivo`) bridge version/root |
 | `/conversations compat townstead status` | Forge `1.20.1` (`1.8.0+`), NeoForge `1.21.1` (`1.8.0+`) | Prints a read-only summary of Townstead status, adapter (`api-v1` vs `legacy`), capabilities bound, world Switchboard state, Chronicle availability, cache stats, and event feed counters |
+| `/conversations compat heartstead status` | Forge `1.20.1` (`2.0.3`), NeoForge `1.21.1` (`2.0.3`) | Prints a read-only summary of Heartstead (`pueblovivo`) status, capabilities bound, dialogue/bubble/animation ownership, Townstead coordination authority, cache stats, and deduplication counters |
 | `/conversations journal` | Forge `1.20.1` (`2.0.0+`), NeoForge `1.21.1` (`2.0.0+`) | Opens the restrained Social Journal showing only disclosed villager notes, open invitations, and correspondence (respects `[journal] socialJournalEnabled`) |
+| `/conversations journal introduction` | Forge `1.20.1` (`2.0.3`), NeoForge `1.21.1` (`2.0.3`) | Ask a friend within `5` blocks for an introduction to an unacquainted village resident, or run the same command while looking at the named villager within `5` blocks to redeem it once |
+| `/conversations journal apologize` | Forge `1.20.1` (`2.0.3`), NeoForge `1.21.1` (`2.0.3`) | Offer a direct apology (`ConflictService.offerApology`) to the nearby villager you harmed within `5` blocks |
+| `/conversations journal traditions` | Forge `1.20.1` (`2.0.3`), NeoForge `1.21.1` (`2.0.3`) | Lists today's and upcoming seasonal observances and civic traditions for your nearest villager's settlement |
 
 ---
 
@@ -76,6 +80,9 @@ Unless a `[villager]` entity selector is supplied, villager-targeted commands op
 | `/conversations compat townstead snapshot` | Level `2` | Prints Townstead needs, schedule, life stage, origin, profession/skills, custom personality, building, village spirit, calendar, and active context tags for the nearest villager |
 | `/conversations compat townstead snapshot genes` | **Level `3`** | Includes Townstead's underlying heritage fractions, carried variants, expressed alleles, and fertility simulation flag |
 | `/conversations compat townstead explain <question> <answer>` | Level `2` | Evaluates Townstead conditions, `conversations_check` + `townstead_fit`, and `conversations_townstead_react` gates on a specific `(question, answer)` without mutating state |
+| `/conversations compat heartstead probe` | Level `2` | Prints Heartstead capability-by-capability binding status (`bound` vs `MISSING`) and unresolved members |
+| `/conversations compat heartstead snapshot` | Level `2` | Prints the nearest villager's live Heartstead needs, moodlets, schedule, tastes, bonds, business, pet/zoo, settlement, favor, and RPG snapshot |
+| `/conversations compat heartstead explain <question> <answer>` | Level `2` | Evaluates Heartstead condition gates on `(question, answer)` for the nearest villager without mutating state |
 | `/conversations mobcompat status` | Level `0` | Reports MCA: Mob Compatibility load/binding state, all `[mobcompat]` config flags, and event observer status |
 | `/conversations mobcompat inspect` | Level `2` | Inspects the nearest MobCompat character's classified species, sub-role, standing, surrender/redemption state, behavioral tendencies, and sample chat-mode voice remapping |
 | `/conversations expressions status` | Level `2` | *(1.8.3+)* Shows gesture system enabled state, backend, outcome gesture status, intensity, catalog profile/rule counts, active/pending gestures, counters, Townstead reaction state, and Emotecraft emote observer status |

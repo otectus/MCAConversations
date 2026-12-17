@@ -1,0 +1,78 @@
+{
+  "answers": [
+    {
+      "name": "offer_dine_out",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_needs_moods.hungry_for_real_food.open.headed_to_eat"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_needs_moods.hungry_for_real_food",
+              "deltas": {
+                "warmth": 3,
+                "familiarity": 2
+              }
+            },
+            "conversations_heartstead_order": {
+              "order": "eat"
+            },
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "clap",
+              "duration_ticks": 60
+            },
+            "next": "conversations.scene.heartstead_needs_moods.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_needs_moods.hungry_for_real_food.headed_to_eat"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_why_skipped",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_needs_moods.hungry_for_real_food.open.excuse_given"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_needs_moods.hungry_for_real_food",
+              "deltas": {
+                "familiarity": 2
+              }
+            },
+            "next": "conversations.scene.heartstead_needs_moods.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_needs_moods.hungry_for_real_food.excuse_given"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_needs_moods.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -125,6 +125,13 @@ public final class ContentCompiler {
         topicTownstead.put(topic, required);
     }
 
+    /** Topics offered only while Heartstead's content is live; written to the catalog row as a flag. */
+    private final Map<String, Boolean> topicHeartstead = new TreeMap<>();
+
+    void ownTopicHeartstead(String topic, boolean required) {
+        topicHeartstead.put(topic, required);
+    }
+
     /** Topics never hidden by hideExhaustedTopics; written to the catalog row as a flag. */
     private final Map<String, Boolean> topicRepeatable = new TreeMap<>();
 
@@ -632,8 +639,10 @@ public final class ContentCompiler {
 
     /** Mirrors all top-level provider gates from authored topic sources into the runtime catalog. */
     void syncTopicGates(Path catalogFile) throws IOException {
-        if (topicKingdomGates.isEmpty() && topicCivicContacts.isEmpty() && topicRealmContacts.isEmpty() && topicTownstead.isEmpty()
-                && topicRepeatable.isEmpty() || !Files.exists(catalogFile)) return;
+        if (topicKingdomGates.isEmpty() && topicCivicContacts.isEmpty() && topicRealmContacts.isEmpty()
+                && topicTownstead.isEmpty() && topicHeartstead.isEmpty()
+                && topicRepeatable.isEmpty() && topicMobcompatSpecies.isEmpty()
+                && topicMobcompatSurrenderStates.isEmpty() || !Files.exists(catalogFile)) return;
         JsonObject root = JsonParser.parseString(Files.readString(catalogFile)).getAsJsonObject();
         JsonObject topics = root.getAsJsonObject("topics");
         if (topics == null) throw new IllegalStateException(catalogFile + " has no topics object");
@@ -689,6 +698,19 @@ public final class ContentCompiler {
             if (before == authored.getValue() && (authored.getValue() || !row.has("townstead"))) continue;
             if (authored.getValue()) row.addProperty("townstead", true);
             else row.remove("townstead");
+            changed = true;
+        }
+        for (Map.Entry<String, Boolean> authored : topicHeartstead.entrySet()) {
+            JsonObject row = topics.has(authored.getKey()) && topics.get(authored.getKey()).isJsonObject()
+                    ? topics.getAsJsonObject(authored.getKey()) : null;
+            if (row == null) {
+                throw new IllegalStateException("authored topic '" + authored.getKey()
+                        + "' has no runtime catalog row");
+            }
+            boolean before = row.has("heartstead") && row.get("heartstead").getAsBoolean();
+            if (before == authored.getValue() && (authored.getValue() || !row.has("heartstead"))) continue;
+            if (authored.getValue()) row.addProperty("heartstead", true);
+            else row.remove("heartstead");
             changed = true;
         }
         for (Map.Entry<String, Boolean> authored : topicRepeatable.entrySet()) {

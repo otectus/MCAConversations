@@ -793,8 +793,14 @@ public final class CinematicDialogueGui {
         }
         TownsteadClientInfoBridge.TownsteadCharacterSnapshot ts =
                 lastProfile.townstead() != null ? lastProfile.townstead() : TownsteadClientInfoBridge.TownsteadCharacterSnapshot.EMPTY;
+        dev.otectus.mcaconversations.client.heartstead.HeartsteadClientInfoBridge.HeartsteadCharacterSnapshot hs =
+                lastProfile.heartstead() != null
+                        ? lastProfile.heartstead()
+                        : dev.otectus.mcaconversations.client.heartstead.HeartsteadClientInfoBridge.HeartsteadCharacterSnapshot.EMPTY;
+        boolean hsStrip = dev.otectus.mcaconversations.McaConversationsConfig.heartsteadShowInNeedsStrip()
+                && hs.anyShown();
         boolean showHealth = lastProfile.maxHealth() > 0.0F;
-        if (!showHealth && !ts.anyNeedShown()) {
+        if (!showHealth && !ts.anyNeedShown() && !hsStrip) {
             return;
         }
         int stripLeft = box.x() + 38;
@@ -856,6 +862,24 @@ public final class CinematicDialogueGui {
             tip.add(Component.translatable("gui.mcaconversations.cinematic.info.need_chip.hint"));
             chips.add(new NeedChipSpec(CinematicTextures.StatIcon.TEMPERATURE,
                     tempStr, ts.tempColorArgb(), tip));
+        }
+        if (hsStrip && ts.scheduleActivity().getString().isBlank() && !hs.activeActivity().isEmpty()) {
+            List<Component> tip = List.of(
+                    Component.translatable("gui.mcaconversations.heartstead.sheet.activity", hs.activeActivity()),
+                    Component.translatable("gui.mcaconversations.cinematic.info.need_chip.hint"));
+            String compact = hs.activeActivity().length() > 14
+                    ? hs.activeActivity().substring(0, 13) + "…" : hs.activeActivity();
+            chips.add(new NeedChipSpec(CinematicTextures.StatIcon.SCHEDULE, compact, 0xFF7AD7D0, tip));
+        }
+        if (hsStrip && !hs.emotion().isEmpty()) {
+            List<Component> tip = new ArrayList<>();
+            tip.add(Component.translatable("gui.mcaconversations.heartstead.sheet.emotion", hs.emotion()));
+            if (!hs.thoughtItem().isEmpty()) {
+                tip.add(Component.translatable("gui.mcaconversations.heartstead.sheet.thought", hs.thoughtItem()));
+            }
+            tip.add(Component.translatable("gui.mcaconversations.cinematic.info.need_chip.hint"));
+            String compact = hs.emotion().length() > 12 ? hs.emotion().substring(0, 11) + "…" : hs.emotion();
+            chips.add(new NeedChipSpec(CinematicTextures.StatIcon.ENERGY, compact, 0xFFE6C875, tip));
         }
         if (chips.isEmpty()) {
             return;
@@ -1645,6 +1669,40 @@ public final class CinematicDialogueGui {
             out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.move_state"),
                     CinematicLabelResolver.resolveMoveState(p.moveState()), CinematicPalette.TEXT_MUTED));
         }
+        dev.otectus.mcaconversations.client.heartstead.HeartsteadClientInfoBridge.HeartsteadCharacterSnapshot hs =
+                p.heartstead() != null
+                        ? p.heartstead()
+                        : dev.otectus.mcaconversations.client.heartstead.HeartsteadClientInfoBridge.HeartsteadCharacterSnapshot.EMPTY;
+        if (hs.anyShown() && dev.otectus.mcaconversations.McaConversationsConfig.heartsteadShowInInfoDrawer()) {
+            if (!hs.emotion().isEmpty()) {
+                out.add(DrawerEntry.info(
+                        Component.translatable("gui.mcaconversations.heartstead.drawer.emotion"),
+                        Component.literal(hs.emotion()), CinematicPalette.GOLD_ACCENT));
+            }
+            if (ts.scheduleActivity().getString().isBlank() && !hs.activeActivity().isEmpty()) {
+                out.add(DrawerEntry.info(
+                        Component.translatable("gui.mcaconversations.cinematic.info.schedule"),
+                        Component.literal(hs.activeActivity()), CinematicPalette.CYAN_TEXT,
+                        CinematicTextures.StatIcon.SCHEDULE));
+            }
+            if (hs.combatant()) {
+                String rpgText = (hs.rpgRole().isEmpty() ? "Combatant" : hs.rpgRole())
+                        + (hs.rpgLevel() > 0 ? " (Lv " + hs.rpgLevel() + ")" : "");
+                out.add(DrawerEntry.info(
+                        Component.translatable("gui.mcaconversations.heartstead.drawer.rpg"),
+                        Component.literal(rpgText), CinematicPalette.TEXT_PRIMARY));
+                if (!hs.rpgOrder().isEmpty()) {
+                    out.add(DrawerEntry.info(
+                            Component.translatable("gui.mcaconversations.heartstead.drawer.order"),
+                            Component.literal(hs.rpgOrder()), CinematicPalette.TEXT_MUTED));
+                }
+            }
+            if (!hs.thoughtItem().isEmpty()) {
+                out.add(DrawerEntry.info(
+                        Component.translatable("gui.mcaconversations.heartstead.drawer.thought"),
+                        Component.literal(hs.thoughtItem()), CinematicPalette.TEXT_MUTED));
+            }
+        }
         if (!p.currentJob().isBlank() && !"none".equalsIgnoreCase(p.currentJob())) {
             out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.current_job"),
                     CinematicLabelResolver.resolveChore(p.currentJob()), CinematicPalette.TEXT_MUTED));
@@ -1799,7 +1857,49 @@ public final class CinematicDialogueGui {
                         val, CinematicPalette.GOLD_ACCENT, pct, 0xFFC7B58E, CinematicTextures.StatIcon.COOK));
             }
         }
-        if (!ts.anyNeedShown()) {
+        dev.otectus.mcaconversations.client.heartstead.HeartsteadClientInfoBridge.HeartsteadCharacterSnapshot hs =
+                p.heartstead() != null
+                        ? p.heartstead()
+                        : dev.otectus.mcaconversations.client.heartstead.HeartsteadClientInfoBridge.HeartsteadCharacterSnapshot.EMPTY;
+        boolean hsDrawer = hs.anyShown()
+                && dev.otectus.mcaconversations.McaConversationsConfig.heartsteadShowInInfoDrawer();
+        if (hsDrawer) {
+            out.add(DrawerEntry.header(Component.translatable("gui.mcaconversations.heartstead.drawer.header")));
+            if (!hs.emotion().isEmpty()) {
+                out.add(DrawerEntry.info(
+                        Component.translatable("gui.mcaconversations.heartstead.drawer.emotion"),
+                        Component.literal(hs.emotion()), CinematicPalette.GOLD_ACCENT));
+            }
+            if (!hs.activeActivity().isEmpty()) {
+                out.add(DrawerEntry.info(
+                        Component.translatable("gui.mcaconversations.heartstead.drawer.activity"),
+                        Component.literal(hs.activeActivity()), CinematicPalette.CYAN_TEXT,
+                        CinematicTextures.StatIcon.SCHEDULE));
+            }
+            for (var skill : hs.topSkills()) {
+                float pct = Math.max(0.05F, Math.min(1.0F, (skill.xp() % 100) / 100.0F));
+                out.add(DrawerEntry.infoBar(
+                        Component.literal(skill.label()),
+                        Component.literal("Lv " + skill.level()),
+                        CinematicPalette.TEXT_PRIMARY, pct, 0xFFC7B58E));
+            }
+            if (!hs.likes().isEmpty()) {
+                out.add(DrawerEntry.info(
+                        Component.translatable("gui.mcaconversations.heartstead.drawer.likes"),
+                        Component.literal(String.join(", ", hs.likes())), CinematicPalette.TEXT_PRIMARY));
+            }
+            if (!hs.dislikes().isEmpty()) {
+                out.add(DrawerEntry.info(
+                        Component.translatable("gui.mcaconversations.heartstead.drawer.dislikes"),
+                        Component.literal(String.join(", ", hs.dislikes())), CinematicPalette.TEXT_MUTED));
+            }
+            if (!hs.lastMemory().isEmpty()) {
+                out.add(DrawerEntry.info(
+                        Component.translatable("gui.mcaconversations.heartstead.drawer.memory"),
+                        Component.literal(hs.lastMemory()), CinematicPalette.TEXT_MUTED));
+            }
+        }
+        if (!ts.anyNeedShown() && !hsDrawer) {
             out.add(DrawerEntry.info(Component.translatable("gui.mcaconversations.cinematic.info.needs.none"),
                     null, CinematicPalette.TEXT_MUTED));
         }

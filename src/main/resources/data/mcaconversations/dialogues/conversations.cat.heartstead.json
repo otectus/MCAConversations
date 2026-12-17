@@ -1,0 +1,1080 @@
+{
+  "answers": [
+    {
+      "name": "heartstead_needs_moods",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.heartstead_needs_moods.lonely_craving_company"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_needs_moods.lonely_craving_company",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_needs_moods",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "heartstead_needs_moods.lonely_craving_company.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.heartstead_needs_moods",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.heartstead_needs_moods.lonely_craving_company.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_needs_moods.lonely_craving_company"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.heartstead_needs_moods.hungry_for_real_food"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_needs_moods.hungry_for_real_food",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_needs_moods",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "heartstead_needs_moods.hungry_for_real_food.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.heartstead_needs_moods",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.heartstead_needs_moods.hungry_for_real_food.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_needs_moods.hungry_for_real_food",
+              "vars": [
+                "heartstead_favorite_food"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.heartstead_needs_moods.bored_or_uncomfortable"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_needs_moods.bored_or_uncomfortable",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_needs_moods",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "heartstead_needs_moods.bored_or_uncomfortable.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.heartstead_needs_moods",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.heartstead_needs_moods.bored_or_uncomfortable.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_needs_moods.bored_or_uncomfortable"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_needs_moods.lonely_craving_company"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_needs_moods.hungry_for_real_food"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_needs_moods.bored_or_uncomfortable"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_needs_moods",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "heartstead_needs_moods.open"
+            },
+            "next": "conversations.topic.heartstead_needs_moods.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_needs_moods.open",
+              "slots": [
+                "heartstead_mood",
+                "heartstead_lowest_need"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_needs_moods.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "heartstead_daily_life",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.heartstead_daily_life.active_fishing_routine"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_daily_life.active_fishing_routine",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_daily_life",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "heartstead_daily_life.active_fishing_routine.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.heartstead_daily_life",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.heartstead_daily_life.active_fishing_routine.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_daily_life.active_fishing_routine"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.heartstead_daily_life.urgent_task_postpone"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_daily_life.urgent_task_postpone",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_daily_life",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "heartstead_daily_life.urgent_task_postpone.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.heartstead_daily_life",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.heartstead_daily_life.urgent_task_postpone.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_daily_life.urgent_task_postpone"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_daily_life.active_fishing_routine"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_daily_life.urgent_task_postpone"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_daily_life",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "heartstead_daily_life.open"
+            },
+            "next": "conversations.topic.heartstead_daily_life.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_daily_life.open",
+              "slots": [
+                "heartstead_activity",
+                "heartstead_top_skill"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_daily_life.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "heartstead_relationships_romance",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.heartstead_relationships_romance.rival_friction_gossip"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_relationships_romance.rival_friction_gossip",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_relationships_romance",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "heartstead_relationships_romance.rival_friction_gossip.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.heartstead_relationships_romance",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.heartstead_relationships_romance.rival_friction_gossip.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_relationships_romance.rival_friction_gossip",
+              "vars": [
+                "heartstead_rival"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.heartstead_relationships_romance.player_conflict_reconciliation"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_relationships_romance.player_conflict_reconciliation",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_relationships_romance",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "heartstead_relationships_romance.player_conflict_reconciliation.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.heartstead_relationships_romance",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.heartstead_relationships_romance.player_conflict_reconciliation.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_relationships_romance.player_conflict_reconciliation"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_relationships_romance.rival_friction_gossip"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_relationships_romance.player_conflict_reconciliation"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_relationships_romance",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "heartstead_relationships_romance.open"
+            },
+            "next": "conversations.topic.heartstead_relationships_romance.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_relationships_romance.open",
+              "slots": [
+                "heartstead_friend"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_relationships_romance.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "heartstead_restaurants_food",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.heartstead_restaurants_food.chef_talking_kitchen"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_restaurants_food.chef_talking_kitchen",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_restaurants_food",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "heartstead_restaurants_food.chef_talking_kitchen.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.heartstead_restaurants_food",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.heartstead_restaurants_food.chef_talking_kitchen.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_restaurants_food.chef_talking_kitchen",
+              "vars": [
+                "heartstead_venue"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_restaurants_food.chef_talking_kitchen"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_restaurants_food",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "heartstead_restaurants_food.open"
+            },
+            "next": "conversations.topic.heartstead_restaurants_food.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_restaurants_food.open",
+              "slots": [
+                "heartstead_favorite_food",
+                "heartstead_venue"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_restaurants_food.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "heartstead_pets_zoo",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.heartstead_pets_zoo.talking_about_own_pet"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_pets_zoo.talking_about_own_pet",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_pets_zoo",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "heartstead_pets_zoo.talking_about_own_pet.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.heartstead_pets_zoo",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.heartstead_pets_zoo.talking_about_own_pet.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_pets_zoo.talking_about_own_pet",
+              "vars": [
+                "heartstead_pet"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_pets_zoo.talking_about_own_pet"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_pets_zoo",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "heartstead_pets_zoo.open"
+            },
+            "next": "conversations.topic.heartstead_pets_zoo.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_pets_zoo.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_pets_zoo.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "heartstead_settlement_village",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.heartstead_settlement_village.prosperous_settlement_pride"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_settlement_village.prosperous_settlement_pride",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_settlement_village",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "heartstead_settlement_village.prosperous_settlement_pride.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.heartstead_settlement_village",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.heartstead_settlement_village.prosperous_settlement_pride.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_settlement_village.prosperous_settlement_pride",
+              "vars": [
+                "heartstead_village_rank"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_settlement_village.prosperous_settlement_pride"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_settlement_village",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "heartstead_settlement_village.open"
+            },
+            "next": "conversations.topic.heartstead_settlement_village.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_settlement_village.open",
+              "slots": [
+                "heartstead_village_rank"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_settlement_village.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "heartstead_favors_quests",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.heartstead_favors_quests.active_favor_checkin"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_favors_quests.active_favor_checkin",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_favors_quests",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "heartstead_favors_quests.active_favor_checkin.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.heartstead_favors_quests",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.heartstead_favors_quests.active_favor_checkin.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_favors_quests.active_favor_checkin",
+              "vars": [
+                "heartstead_quest_title"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_favors_quests.active_favor_checkin"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_favors_quests",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "heartstead_favors_quests.open"
+            },
+            "next": "conversations.topic.heartstead_favors_quests.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_favors_quests.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_favors_quests.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "heartstead_rpg_military",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.heartstead_rpg_military.combatant_class_identity"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_rpg_military.combatant_class_identity",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_rpg_military",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "heartstead_rpg_military.combatant_class_identity.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.heartstead_rpg_military",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.heartstead_rpg_military.combatant_class_identity.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_rpg_military.combatant_class_identity",
+              "vars": [
+                "heartstead_rpg_class",
+                "heartstead_rpg_level"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.heartstead_rpg_military.combatant_class_identity"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "heartstead_rpg_military",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "heartstead_rpg_military.open"
+            },
+            "next": "conversations.topic.heartstead_rpg_military.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_rpg_military.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_rpg_military.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "back",
+      "priority": 1000,
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations"
+          }
+        }
+      ]
+    }
+  ]
+}

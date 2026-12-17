@@ -1,0 +1,212 @@
+{
+  "_comment": [
+    "Typed entries into Heartstead's Village Life & Bonds topics. Bound to the same catalog rows the GUI uses; hidden when pueblovivo is absent or disabled."
+  ],
+  "intents": {
+    "heartstead.needs_moods": {
+      "question": "conversations.cat.heartstead",
+      "answer": "heartstead_needs_moods",
+      "keywords": {
+        "mood": 1.6,
+        "lonely": 1.6,
+        "bored": 1.5,
+        "humor": 1.5,
+        "solidao": 1.6,
+        "tedio": 1.5,
+        "animo": 1.4
+      },
+      "requiresAny": [
+        "mood",
+        "lonely",
+        "bored",
+        "humor",
+        "solidao",
+        "tedio",
+        "animo"
+      ],
+      "phrases": [
+        "how is your mood today",
+        "feeling lonely or bored",
+        "como anda seu humor",
+        "sentindo tedio ou solidao"
+      ],
+      "category": "topics"
+    },
+    "heartstead.daily_life": {
+      "question": "conversations.cat.heartstead",
+      "answer": "heartstead_daily_life",
+      "keywords": {
+        "errand": 1.6,
+        "errands": 1.6,
+        "pastimes": 1.5,
+        "passatempo": 1.5,
+        "afazeres": 1.6
+      },
+      "requiresAny": [
+        "errand",
+        "errands",
+        "pastimes",
+        "passatempo",
+        "afazeres"
+      ],
+      "phrases": [
+        "what errand are you doing",
+        "what are your favorite pastimes",
+        "quais seus afazeres hoje",
+        "quais seus passatempos"
+      ],
+      "category": "topics"
+    },
+    "heartstead.relationships_romance": {
+      "question": "conversations.cat.heartstead",
+      "answer": "heartstead_relationships_romance",
+      "keywords": {
+        "friend": 1.4,
+        "rival": 1.6,
+        "romance": 1.6,
+        "amizade": 1.4,
+        "desentendimento": 1.5
+      },
+      "requiresAny": [
+        "rival",
+        "romance",
+        "friend",
+        "amizade",
+        "desentendimento"
+      ],
+      "phrases": [
+        "tell me about your friends or rivals",
+        "como anda sua amizade e romance",
+        "como esta com seu rival"
+      ],
+      "category": "topics"
+    },
+    "heartstead.restaurants_food": {
+      "question": "conversations.cat.heartstead",
+      "answer": "heartstead_restaurants_food",
+      "keywords": {
+        "bakery": 1.6,
+        "restaurant": 1.6,
+        "tavern": 1.5,
+        "chef": 1.5,
+        "padaria": 1.6,
+        "restaurante": 1.6,
+        "cozinheiro": 1.5
+      },
+      "requiresAny": [
+        "bakery",
+        "restaurant",
+        "tavern",
+        "chef",
+        "padaria",
+        "restaurante",
+        "cozinheiro"
+      ],
+      "phrases": [
+        "recommend a restaurant or bakery",
+        "any good food at the tavern",
+        "recomenda um restaurante ou padaria"
+      ],
+      "category": "topics"
+    },
+    "heartstead.pets_zoo": {
+      "question": "conversations.cat.heartstead",
+      "answer": "heartstead_pets_zoo",
+      "keywords": {
+        "pet": 1.6,
+        "pets": 1.6,
+        "zoo": 1.7,
+        "animals": 1.4,
+        "mascote": 1.6,
+        "zoologico": 1.7,
+        "bichos": 1.4
+      },
+      "requiresAny": [
+        "pet",
+        "pets",
+        "zoo",
+        "mascote",
+        "zoologico",
+        "bichos"
+      ],
+      "phrases": [
+        "how is your pet",
+        "lets talk about the zoo",
+        "como vai seu pet ou zoologico"
+      ],
+      "category": "topics"
+    },
+    "heartstead.settlement_village": {
+      "question": "conversations.cat.heartstead",
+      "answer": "heartstead_settlement_village",
+      "keywords": {
+        "prosperity": 1.6,
+        "settlement": 1.5,
+        "buildings": 1.5,
+        "prosperidade": 1.6,
+        "construcoes": 1.5
+      },
+      "requiresAny": [
+        "prosperity",
+        "settlement",
+        "buildings",
+        "prosperidade",
+        "construcoes"
+      ],
+      "phrases": [
+        "how is our settlement growing",
+        "prosperity and new buildings",
+        "como vai a prosperidade e construcoes"
+      ],
+      "category": "topics"
+    },
+    "heartstead.favors_quests": {
+      "question": "conversations.cat.heartstead",
+      "answer": "heartstead_favors_quests",
+      "keywords": {
+        "favor": 1.6,
+        "favors": 1.6,
+        "mission": 1.5,
+        "favores": 1.6,
+        "missao": 1.5
+      },
+      "requiresAny": [
+        "favor",
+        "favors",
+        "mission",
+        "favores",
+        "missao"
+      ],
+      "phrases": [
+        "need help with a favor",
+        "precisa de ajuda com algum favor"
+      ],
+      "category": "topics"
+    },
+    "heartstead.rpg_military": {
+      "question": "conversations.cat.heartstead",
+      "answer": "heartstead_rpg_military",
+      "keywords": {
+        "combat": 1.6,
+        "patrol": 1.6,
+        "troop": 1.6,
+        "combate": 1.6,
+        "patrulha": 1.6,
+        "tropa": 1.6
+      },
+      "requiresAny": [
+        "combat",
+        "patrol",
+        "troop",
+        "combate",
+        "patrulha",
+        "tropa"
+      ],
+      "phrases": [
+        "how is patrol and combat training",
+        "como anda o treino e patrulha"
+      ],
+      "category": "topics"
+    }
+  }
+}

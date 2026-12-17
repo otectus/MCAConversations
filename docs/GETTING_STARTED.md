@@ -16,9 +16,9 @@ Install **MCA: Conversations** on **both the client and the server** in multipla
 
 | Minecraft | Loader | Latest Mod Version | Network Protocol | Required Dependencies | Optional Integrations Supported |
 |---|---|---|---|---|---|
-| **1.20.1** | **Forge** (`47.x+`, built `47.4.10`, Java 17) | `2.0.2` | `7` | **MCA Reborn** `[7.6,8)` (Architectury API needed only if running MCA `7.6.x`) | MCA: Quests (`2.0.2` / `[0.8,)`), MCA: Reputation (`0.6.6` / `[0.2,)`), MCA: Capitals `[1.3,)`, MCA: Kingdoms `[0.1,)` / `ultima_kingdoms`, MCA: Crime (`0.9.7` / `[0.7,)`), MCA: Mob Compatibility (`0.3.4+` / `0.4.2`), Townstead `[0.7.5,0.9)`, Runic Skills/Classes/Races/Gods & RPG Lore, Immersive Crafting series (`smithing`, `tanning`, `jewelry`, `enchanting`, `brewing`, `wool`), Effective Instruments, Serene Seasons, Emotecraft |
-| **1.21.1** | **NeoForge** (`21.1.234+`, built `21.1.268`, Java 21) | `2.0.2` | `7` | **MCA Reborn** `[7.7.13,8)` (verified up to `7.8.2+1.21.1`; no Architectury required) | Same optional integrations as Forge `1.20.1` (including Townstead `0.7.6`/`0.8.1`, MCA: Quests `2.0.2`, MCA: Reputation `0.6.6`, MCA: Crime `0.9.7`, MCA: Mob Compatibility `0.4.2`, and full `2.0.2` parity) |
-| **26.2** | **Fabric** (`0.19.5+`, Java 25) | `1.6.4` | `3` | **Fabric API** (`0.160.0+26.2`), **MCA Reborn** `>=8.1.11`, **Forge Config API Port** `>=26.2.1` | MCA: Quests, MCA: Reputation, Serene Seasons (+ GlitchCore); Townstead/Capitals bridges are present but inert until those mods release for Fabric 26.2. Feature parity is at the `1.6.3` level (no `1.7.x` UI overlays, `1.8.0` social bands/Townstead/Crime, `1.8.3` gestures/bubbles, or `2.0.0` Living Social World yet) |
+| **1.20.1** | **Forge** (`47.x+`, built `47.4.10`, Java 17) | `2.0.3` | `7` | **MCA Reborn** `[7.6,8)` (Architectury API needed only if running MCA `7.6.x`) | MCA: Quests (`2.0.2` / `[0.8,)`), MCA: Reputation (`0.7.2` / `[0.2,)`), MCA: Capitals `[1.3,)`, MCA: Kingdoms `[0.1,)` / `ultima_kingdoms`, MCA: Crime (`1.0.1` / `[0.7,)`), MCA: Mob Compatibility (`0.3.4+` / `0.4.2`), MCA: Activities, **Heartstead** (`pueblovivo` `1.27.2` / `1.27.0`), Townstead `[0.7.5,0.9)`, Runic Skills/Classes/Races/Gods & RPG Lore, Immersive Crafting series (`smithing`, `tanning`, `jewelry`, `enchanting`, `brewing`, `wool`), Effective Instruments, Serene Seasons, Emotecraft |
+| **1.21.1** | **NeoForge** (`21.1.234+`, built `21.1.268`, Java 21) | `2.0.3` | `7` | **MCA Reborn** `[7.7.13,8)` (verified up to `7.8.2+1.21.1`; no Architectury required) | Same optional integrations as Forge `1.20.1` (including **Heartstead** `1.27.2` / `1.27.0`, Townstead `0.7.6`/`0.8.1`, MCA: Quests `2.0.2`, MCA: Reputation `0.7.2`, MCA: Crime `1.0.1`, MCA: Mob Compatibility `0.4.2`, MCA: Activities, Ambient Needs Strip, 3-tab Villager Info Drawer, and shader-safe speech bubbles) |
+| **26.2** *(in-repo Fabric port)* | **Fabric** (`0.19.5+`, Java 25) | `1.6.4` | `3` | **Fabric API** (`0.160.0+26.2`), **MCA Reborn** `>=8.1.11`, **Forge Config API Port** `>=26.2.1` | MCA: Quests, MCA: Reputation, Serene Seasons (+ GlitchCore); Townstead/Capitals bridges are present but inert until those mods release for Fabric 26.2. Feature parity is at the `1.6.3` level (no `1.7.x` UI overlays, `1.8.0` social bands/Townstead/Crime, `1.8.3` gestures/bubbles, or `2.0.0` Living Social World yet) |
 | **1.20.1** | **Fabric** (`0.16.14+`, Java 17) | `1.2.1` | `1` | **Fabric API** `>=0.92.0`, **MCA Reborn** `>=7.6.0 <8.0.0` (tested on `7.6.20` + Architectury API), **Forge Config API Port** `>=8.0.3` | MCA: Quests `>=0.8.0`, MCA: Reputation `>=0.2.0`, Serene Seasons. Feature parity is at the `1.2.1` level (branching dialogue, dispositions/checks, chat mode, gossip, moods, professions, weather/seasons/holidays; no Living Histories, server config split, gestures, bubbles, or `2.0.0` systems) |
 
 > [!WARNING]
@@ -32,9 +32,10 @@ See [Compatibility and integrations](COMPATIBILITY.md) for full details on clien
 
 ## Controls and shortcuts
 
-Since `2.0.0` (Forge `1.20.1` and NeoForge `1.21.1`), MCA: Conversations registers **one** keybind in Minecraft's Controls menu (under category **MCA: Conversations**, `key.categories.mcaconversations`):
+Since `2.0.0` (Forge `1.20.1` and NeoForge `1.21.1`), MCA: Conversations registers **7** keybinds in Minecraft's Controls menu (under category **MCA: Conversations**, `key.categories.mcaconversations`):
 
-- **`J`** (`key.mcaconversations.open_journal`): Opens the **Social Journal** (known villagers, disclosed notes, invitations, and correspondence). Rebindable in Options → Controls → Key Binds, or via `/conversations journal`.
+- **`J`** (`key.mcaconversations.open_journal`): Opens the **Social Journal** (known villagers, disclosed notes, invitations, correspondence, public standing, and return summary). Rebindable in Options → Controls → Key Binds, or via `/conversations journal`.
+- **`CinematicDialogueKeybinds` (`6` GUI bindings)**: **Select** (`E`, `key.mcaconversations.cinematic_select`), **Back / Category** (`Q`, `key.mcaconversations.cinematic_back`), **Navigate Up** (`Up`, `key.mcaconversations.cinematic_nav_up`), **Navigate Down** (`Down`, `key.mcaconversations.cinematic_nav_down`), **Previous Category** (`Left`, `key.mcaconversations.cinematic_cat_prev`), and **Next Category** (`Right`, `key.mcaconversations.cinematic_cat_next`).
 
 > [!NOTE]
 > **Default `J` keybind conflict with MCA: Quests:** Both MCA: Conversations (`2.0.0+`) and MCA: Quests bind **`J`** by default (Social Journal vs. HUD pin toggle). If you install both mods together, rebind one of them in Options → Controls → Key Binds (or use `/conversations journal`).
@@ -44,7 +45,8 @@ All other shortcuts operate directly inside the conversation card, the Social Jo
 | Where | Input | Action |
 |---|---|---|
 | **In-game** *(2.0.0+)* | `J` *(rebindable)* | Open the **Social Journal** (`key.mcaconversations.open_journal`) |
-| **Social Journal** *(2.0.0+)* | `1` / `2` / `3`, `Left` / `Right` | Switch between People, Invitations, and Letters tabs, or cycle entries |
+| **Social Journal** *(2.0.0+)* | `1`–`5`, `Left` / `Right` | Switch between People, Invitations, Letters, Standing, and Summary tabs, or cycle entries |
+| **Dialogue card (`CINEMATIC`)** *(2.0.0+)* | `E` / `Q`, `Up` / `Down`, `Left` / `Right` | Rebindable `CinematicDialogueKeybinds`: select option, go back, navigate options, and switch categories |
 | **Dialogue card** (`CINEMATIC` / `RESPONSIVE` / `MINIMAL`) | `1`–`9` (top row or Numpad) | Select the visible response numbered `1`–`9` (when `numericResponseShortcuts` is on) |
 | **Dialogue card** | `Up` / `Down` | Move focus up/down, or scroll when reading the question or an expanded clipped response |
 | **Dialogue card** | `Enter` or `Space` | Confirm the focused response |

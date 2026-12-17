@@ -48,8 +48,22 @@ public final class CinematicOptionArt {
         put(Icon.MIND, "personal", "mind");
         put(Icon.RELATIONSHIPS, "relationships", "familytree");
         put(Icon.TOWNSTEAD_LANTERN, "townstead");
+        put(Icon.FAMILY_HEARTH, "heartstead");
         put(Icon.GROUP, "mobcompat");
         put(Icon.BABBLE, "babble");
+
+        // Heartstead subtopics & actions
+        put(Icon.WELLBEING_POTION, "heartstead_needs_moods");
+        put(Icon.DAILY_SUNDIAL, "heartstead_daily_life");
+        put(Icon.US_TWIN_HEARTS, "heartstead_relationships_romance");
+        put(Icon.FOOD_BREAD, "heartstead_restaurants_food");
+        put(Icon.JOKE_ANIMAL, "heartstead_pets_zoo");
+        put(Icon.VILLAGE_ROOFS, "heartstead_settlement_village");
+        put(Icon.QUESTS, "heartstead_favors_quests");
+        put(Icon.PROF_GUARD, "heartstead_rpg_military");
+        put(Icon.UTIL_SETTINGS, "open_heartstead_aerial", "open_heartstead_skills", "open_heartstead_missions");
+        put(Icon.QUEST_COMBAT, "recruit_troop", "guard_patrol", "defend_village");
+        put(Icon.ACTIVITIES, "invite_dinner", "invite_zoo", "invite_walk", "invite_fish", "comfort", "encourage", "celebrate");
 
         // MCA native main dialogue options
         put(Icon.RPS_HAND, "rock_paper_scissor");

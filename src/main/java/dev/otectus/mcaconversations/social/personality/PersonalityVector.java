@@ -103,6 +103,18 @@ public final class PersonalityVector {
         return new PersonalityVector(vec);
     }
 
+    /** Returns a copy modulated by bounded transient integration modifiers without mutating disk records. */
+    public PersonalityVector withModifiers(Map<PersonalityDimension, Float> modifiers) {
+        if (modifiers == null || modifiers.isEmpty()) {
+            return this;
+        }
+        EnumMap<PersonalityDimension, Float> next = new EnumMap<>(PersonalityDimension.class);
+        for (PersonalityDimension dim : PersonalityDimension.values()) {
+            next.put(dim, clamp11(get(dim) + modifiers.getOrDefault(dim, 0.0F)));
+        }
+        return new PersonalityVector(next);
+    }
+
     private static void applyMcaBaseline(EnumMap<PersonalityDimension, Float> vec, String mca) {
         switch (mca) {
             case "extroverted", "social" -> {

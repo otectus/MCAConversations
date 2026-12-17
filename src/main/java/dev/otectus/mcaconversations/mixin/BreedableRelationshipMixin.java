@@ -78,8 +78,11 @@ public abstract class BreedableRelationshipMixin {
             // One item is what MCA is about to split off and accept; the rest stays with the
             // player. Recording stack.getCount() here would remember a whole stack as gifted.
             McaHandles.relationshipVillager(this)
-                    .ifPresent(villager -> GiftTracker.recordAcceptedGift(villager, player,
-                            stack.copyWithCount(1)));
+                    .ifPresent(villager -> {
+                        dev.otectus.mcaconversations.compat.HeartsteadChatCoordination
+                                .wasRecentlyHandledByHeartsteadGift(villager, player);
+                        GiftTracker.recordAcceptedGift(villager, player, stack.copyWithCount(1));
+                    });
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("Gift-detection hook failed; ignoring", t);
         }

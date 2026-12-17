@@ -13,9 +13,10 @@ what you've talked about before.
 
 ---
 
-## New in 2.0.2
+## New in 2.0.3
 
-- **Cinematic Feature Parity & Crisp Sprites:** Adds an **Ambient Needs Strip** and a 3-tab scrollable **Villager Info Drawer** (`Overview`, `Genes`, `Needs & World`) to `CINEMATIC` style showing MCA genetics, traits, family, village, Townstead hunger/thirst/fatigue/temperature, and dynamic `townstead_more` actions, with crisp aspect-preserving icons across all conversation screens.
+- **Heartstead (`pueblovivo`) Deep Integration (Optional):** Full reflection-only compatibility with Heartstead `1.27.2` (and `1.27.0`), unifying CINEMATIC dialogue, Aerial View / skill tree / mission access, needs & bounded moodlets, Townstead priority coordination, chat/gift deduplication, restaurants, pets & zoos, settlement progression, 8 branching topics, 6 shared outing adapters, and `/conversations compat heartstead`.
+- **Cinematic Feature Parity & Crisp Sprites:** Adds an **Ambient Needs Strip** and a 3-tab scrollable **Villager Info Drawer** (`Overview`, `Genes`, `Needs & World`) to `CINEMATIC` style showing MCA genetics, traits, family, village, Townstead hunger/thirst/fatigue/temperature, Heartstead emotions/skills/tastes/RPG info, and dynamic `townstead_more` actions, with crisp aspect-preserving icons across all conversation screens.
 - **Default-On Overhead Speech Bubbles & Chat Suppression:** Moves villager chat lines into shader-safe parchment speech bubbles overhead while keeping Chat Mode choices and TTS working cleanly.
 - **Quest Filtering, Activity Gating & Screen Fixes:** Adds optional `"quest"` filtering on `conversations_quest_completed`, defers initiative while villagers participate in `mcaactivities`, fixes chore/location reply crashes in non-Cinematic styles, keeps conversations open across quest/crime child screens, and exits cleanly on **Go Home** and MCA: Mob Compatibility's **Other** button.
 

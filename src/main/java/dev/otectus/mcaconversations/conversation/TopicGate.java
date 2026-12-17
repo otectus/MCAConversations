@@ -42,6 +42,7 @@ public final class TopicGate {
         if (!dev.otectus.mcaconversations.compat.TownsteadStoryPolicy.genericAllowed(villager, player)) return false;
         if (entry.townstead() && !dev.otectus.mcaconversations.compat.Townstead.contentEnabled()) return false;
         if (entry.townstead() && !TownsteadTopics.systemsOn(entry.id())) return false;
+        if (entry.heartstead() && !allowsHeartsteadSubFeature(entry.id())) return false;
         if (entry.kingdomGate().map(gate -> KingdomBridge.allows(gate, player, villager)).orElse(true) == false) {
             return false;
         }
@@ -73,6 +74,41 @@ public final class TopicGate {
         // read from the same family tree, so no entry path can offer a child's lines to a parent.
         return allowsFamily(entry, () -> Relationships.rolesOf(villager, player),
                 requirement -> requirement.test(villager));
+    }
+
+    /** Sub-feature gate for Heartstead topic packs based on topic id prefix. */
+    public static boolean allowsHeartsteadSubFeature(String topicId) {
+        if (!dev.otectus.mcaconversations.compat.Heartstead.active()) {
+            return false;
+        }
+        if (topicId == null) {
+            return true;
+        }
+        if (topicId.startsWith("heartstead_needs")) {
+            return dev.otectus.mcaconversations.McaConversationsConfig.heartsteadNeedsSync();
+        }
+        if (topicId.startsWith("heartstead_daily_life")) {
+            return dev.otectus.mcaconversations.McaConversationsConfig.heartsteadScheduleAwareness();
+        }
+        if (topicId.startsWith("heartstead_relationships")) {
+            return dev.otectus.mcaconversations.McaConversationsConfig.heartsteadRelationshipSync();
+        }
+        if (topicId.startsWith("heartstead_restaurants")) {
+            return dev.otectus.mcaconversations.McaConversationsConfig.heartsteadBusinessesEnabled();
+        }
+        if (topicId.startsWith("heartstead_pets")) {
+            return dev.otectus.mcaconversations.McaConversationsConfig.heartsteadPetsZooEnabled();
+        }
+        if (topicId.startsWith("heartstead_settlement")) {
+            return dev.otectus.mcaconversations.McaConversationsConfig.heartsteadSettlementsEnabled();
+        }
+        if (topicId.startsWith("heartstead_favors")) {
+            return dev.otectus.mcaconversations.McaConversationsConfig.heartsteadQuestsEnabled();
+        }
+        if (topicId.startsWith("heartstead_rpg")) {
+            return dev.otectus.mcaconversations.McaConversationsConfig.heartsteadRpgEnabled();
+        }
+        return true;
     }
 
     /**
@@ -177,6 +213,7 @@ public final class TopicGate {
         return catalog.byStarter(question, answer)
                 .map(entry -> entry.allowsAge(age)
                         && (!entry.townstead() || townsteadEvaluator.getAsBoolean())
+                        && !entry.heartstead()
                         && (entry.mobcompatSpecies().isEmpty()
                                 || mobcompatSpeciesEvaluator.test(entry.mobcompatSpecies()))
                         && (entry.mobcompatSurrenderStates().isEmpty()

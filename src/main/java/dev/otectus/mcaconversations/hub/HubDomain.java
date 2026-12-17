@@ -152,5 +152,14 @@ public enum HubDomain {
             Map.entry("arcane_ways", WORK),
             Map.entry("service_ways", WORK),
             Map.entry("surrender_parley", PERSONAL),
-            Map.entry("redeemed_life", PERSONAL));
+            Map.entry("redeemed_life", PERSONAL),
+            // Heartstead (2.0.3): "Village Life & Bonds"
+            Map.entry("heartstead_needs_moods", PERSONAL),
+            Map.entry("heartstead_daily_life", EVERYDAY),
+            Map.entry("heartstead_relationships_romance", PERSONAL),
+            Map.entry("heartstead_restaurants_food", EVERYDAY),
+            Map.entry("heartstead_pets_zoo", EVERYDAY),
+            Map.entry("heartstead_settlement_village", VILLAGE),
+            Map.entry("heartstead_favors_quests", VILLAGE),
+            Map.entry("heartstead_rpg_military", WORK));
 }

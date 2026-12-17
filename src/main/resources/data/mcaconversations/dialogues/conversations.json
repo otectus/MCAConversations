@@ -109,6 +109,18 @@
       ]
     },
     {
+      "name": "heartstead",
+      "constraints": "!toddler,!baby",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.heartstead"
+          }
+        }
+      ]
+    },
+    {
       "name": "babble",
       "constraints": "baby",
       "results": [

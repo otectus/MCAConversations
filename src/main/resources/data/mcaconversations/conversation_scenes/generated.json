@@ -2631,6 +2631,390 @@
         "opening_beat": "happy.glad_of_you.open"
       }
     },
+    "topic.heartstead_daily_life.active_fishing_routine": {
+      "purpose": "topic:heartstead_daily_life",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "heartstead.activity",
+            "any_of": [
+              "fishing",
+              "pescar"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "pueblovivo"
+        ]
+      },
+      "selection": {
+        "base_priority": 45,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.heartstead_daily_life.active_fishing_routine.respond",
+        "opening_beat": "heartstead_daily_life.active_fishing_routine.open"
+      }
+    },
+    "topic.heartstead_daily_life.urgent_task_postpone": {
+      "purpose": "topic:heartstead_daily_life",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "heartstead.urgent",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "pueblovivo"
+        ]
+      },
+      "selection": {
+        "base_priority": 48,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.heartstead_daily_life.urgent_task_postpone.respond",
+        "opening_beat": "heartstead_daily_life.urgent_task_postpone.open"
+      }
+    },
+    "topic.heartstead_favors_quests.active_favor_checkin": {
+      "purpose": "topic:heartstead_favors_quests",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "heartstead.has_quest",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "pueblovivo"
+        ]
+      },
+      "selection": {
+        "base_priority": 49,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.heartstead_favors_quests.active_favor_checkin.respond",
+        "opening_beat": "heartstead_favors_quests.active_favor_checkin.open"
+      }
+    },
+    "topic.heartstead_needs_moods.bored_or_uncomfortable": {
+      "purpose": "topic:heartstead_needs_moods",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "heartstead.fun",
+            "any_of": [
+              "low",
+              "critical"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "pueblovivo"
+        ]
+      },
+      "selection": {
+        "base_priority": 40,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.heartstead_needs_moods.bored_or_uncomfortable.respond",
+        "opening_beat": "heartstead_needs_moods.bored_or_uncomfortable.open"
+      }
+    },
+    "topic.heartstead_needs_moods.hungry_for_real_food": {
+      "purpose": "topic:heartstead_needs_moods",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "heartstead.hunger",
+            "any_of": [
+              "low",
+              "critical"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "pueblovivo"
+        ]
+      },
+      "selection": {
+        "base_priority": 44,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.heartstead_needs_moods.hungry_for_real_food.respond",
+        "opening_beat": "heartstead_needs_moods.hungry_for_real_food.open"
+      }
+    },
+    "topic.heartstead_needs_moods.lonely_craving_company": {
+      "purpose": "topic:heartstead_needs_moods",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "heartstead.social",
+            "any_of": [
+              "low",
+              "critical"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "pueblovivo"
+        ]
+      },
+      "selection": {
+        "base_priority": 42,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.heartstead_needs_moods.lonely_craving_company.respond",
+        "opening_beat": "heartstead_needs_moods.lonely_craving_company.open"
+      }
+    },
+    "topic.heartstead_pets_zoo.talking_about_own_pet": {
+      "purpose": "topic:heartstead_pets_zoo",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "heartstead.has_pet",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "pueblovivo"
+        ]
+      },
+      "selection": {
+        "base_priority": 46,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.heartstead_pets_zoo.talking_about_own_pet.respond",
+        "opening_beat": "heartstead_pets_zoo.talking_about_own_pet.open"
+      }
+    },
+    "topic.heartstead_relationships_romance.player_conflict_reconciliation": {
+      "purpose": "topic:heartstead_relationships_romance",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "rel.has_conflict",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "pueblovivo"
+        ]
+      },
+      "selection": {
+        "base_priority": 52,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.heartstead_relationships_romance.player_conflict_reconciliation.respond",
+        "opening_beat": "heartstead_relationships_romance.player_conflict_reconciliation.open"
+      }
+    },
+    "topic.heartstead_relationships_romance.rival_friction_gossip": {
+      "purpose": "topic:heartstead_relationships_romance",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "heartstead.rival",
+            "present": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "pueblovivo"
+        ]
+      },
+      "selection": {
+        "base_priority": 44,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.heartstead_relationships_romance.rival_friction_gossip.respond",
+        "opening_beat": "heartstead_relationships_romance.rival_friction_gossip.open"
+      }
+    },
+    "topic.heartstead_restaurants_food.chef_talking_kitchen": {
+      "purpose": "topic:heartstead_restaurants_food",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "heartstead.is_chef",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "pueblovivo"
+        ]
+      },
+      "selection": {
+        "base_priority": 48,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.heartstead_restaurants_food.chef_talking_kitchen.respond",
+        "opening_beat": "heartstead_restaurants_food.chef_talking_kitchen.open"
+      }
+    },
+    "topic.heartstead_rpg_military.combatant_class_identity": {
+      "purpose": "topic:heartstead_rpg_military",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "heartstead.is_combatant",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "pueblovivo"
+        ]
+      },
+      "selection": {
+        "base_priority": 48,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.heartstead_rpg_military.combatant_class_identity.respond",
+        "opening_beat": "heartstead_rpg_military.combatant_class_identity.open"
+      }
+    },
+    "topic.heartstead_settlement_village.prosperous_settlement_pride": {
+      "purpose": "topic:heartstead_settlement_village",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "heartstead.prosperity",
+            "min": 3,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "pueblovivo"
+        ]
+      },
+      "selection": {
+        "base_priority": 44,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.heartstead_settlement_village.prosperous_settlement_pride.respond",
+        "opening_beat": "heartstead_settlement_village.prosperous_settlement_pride.open"
+      }
+    },
     "topic.home_and_place.this_building": {
       "purpose": "topic:home_and_place",
       "shape": "observe",

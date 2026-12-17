@@ -1,6 +1,7 @@
 package dev.otectus.mcaconversations.client.dialogue.cinematic;
 
 import dev.otectus.mcaconversations.McaConversations;
+import dev.otectus.mcaconversations.client.heartstead.HeartsteadClientInfoBridge;
 import dev.otectus.mcaconversations.client.townstead.TownsteadClientInfoBridge;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -79,7 +80,45 @@ public final class McaClientScreenBridge {
             List<String> analysisSummands,
             List<AnalysisEntry> analysisEntries,
             String analysisTotal,
-            TownsteadClientInfoBridge.TownsteadCharacterSnapshot townstead) {
+            TownsteadClientInfoBridge.TownsteadCharacterSnapshot townstead,
+            HeartsteadClientInfoBridge.HeartsteadCharacterSnapshot heartstead) {
+
+        /** Backward-compatible 27-arg constructor before Heartstead snapshot support. */
+        public VillagerProfile(
+                UUID villagerId,
+                Component name,
+                Component professionOrAge,
+                Component moodText,
+                int moodColorArgb,
+                Component personalityName,
+                Component personalityDescription,
+                List<Component> traits,
+                List<TraitEntry> traitDetails,
+                List<GeneEntry> genes,
+                Component genderName,
+                Component ageStageName,
+                float health,
+                float maxHealth,
+                boolean infected,
+                boolean pregnant,
+                int hearts,
+                String marriageStateKey,
+                Component spouse,
+                String father,
+                String mother,
+                String currentJob,
+                String moveState,
+                List<String> analysisSummands,
+                List<AnalysisEntry> analysisEntries,
+                String analysisTotal,
+                TownsteadClientInfoBridge.TownsteadCharacterSnapshot townstead) {
+            this(villagerId, name, professionOrAge, moodText, moodColorArgb,
+                    personalityName, personalityDescription, traits, traitDetails, genes,
+                    genderName, ageStageName, health, maxHealth, infected, pregnant,
+                    hearts, marriageStateKey, spouse, father, mother, currentJob, moveState,
+                    analysisSummands, analysisEntries, analysisTotal, townstead,
+                    HeartsteadClientInfoBridge.HeartsteadCharacterSnapshot.EMPTY);
+        }
 
         /** Backward-compatible 16-arg constructor for synthetic preview providers and tests. */
         public VillagerProfile(
@@ -106,7 +145,8 @@ public final class McaClientScreenBridge {
                     hearts, marriageStateKey, spouse, father, mother, currentJob, moveState,
                     analysisSummands == null ? List.of() : analysisSummands, List.of(),
                     analysisTotal == null ? "" : analysisTotal,
-                    TownsteadClientInfoBridge.TownsteadCharacterSnapshot.EMPTY);
+                    TownsteadClientInfoBridge.TownsteadCharacterSnapshot.EMPTY,
+                    HeartsteadClientInfoBridge.HeartsteadCharacterSnapshot.EMPTY);
         }
     }
 
@@ -764,6 +804,8 @@ public final class McaClientScreenBridge {
 
         TownsteadClientInfoBridge.TownsteadCharacterSnapshot townstead =
                 TownsteadClientInfoBridge.snapshot(entity, villagerLike != null);
+        HeartsteadClientInfoBridge.HeartsteadCharacterSnapshot heartstead =
+                HeartsteadClientInfoBridge.snapshot(entity, villagerLike != null);
         if (!townstead.customPersonalityName().getString().isBlank()) {
             personalityName = townstead.customPersonalityName();
         }
@@ -798,7 +840,8 @@ public final class McaClientScreenBridge {
                 List.copyOf(summands),
                 List.copyOf(analysisEntries),
                 analysisTotal,
-                townstead);
+                townstead,
+                heartstead);
     }
 
     private static Component resolveGenderText(Object genderObj) {

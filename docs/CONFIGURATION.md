@@ -22,7 +22,7 @@ MCA: Conversations uses Forge/NeoForge's TOML configuration specs (and uses the 
 | Key | Default | Values / Range | Effect |
 |---|---|---|---|
 | `hubEntryMode` | `ADDITIVE` | `ADDITIVE`, `REPLACE`, `HIDDEN` | `ADDITIVE`: keeps MCA's **Chat** button and adds **Let's have a proper chat**. `REPLACE`: redirects MCA's **Chat** button to the hub and hides the extra button. `HIDDEN`: hides the hub button while keeping Chat Mode, gossip, and histories active |
-| `keepDialogueGuiOpen` | `true` | `true` / `false` | Keeps the Conversations GUI open after clicking native MCA dialogue buttons (`Chat`, `Rumors`, `Tell joke`, `Hug`, etc.) and in-GUI actions, showing villager replies inside the GUI instead of closing out to chat. `Trade`, `Inventory`, `Pick up`, *(2.0.2+)* `Go home`, and `Other` (`mcamobcompat_other`) always leave the GUI |
+| `keepDialogueGuiOpen` | `true` | `true` / `false` | Keeps the Conversations GUI open after clicking native MCA dialogue buttons (`Chat`, `Rumors`, `Tell joke`, `Hug`, etc.) and in-GUI actions, showing villager replies inside the GUI instead of closing out to chat. `Trade`, `Inventory`, `Pick up`, *(2.0.3)* `Go home`, and `Other` (`mcamobcompat_other`) always leave the GUI |
 | `enableTopics` | `true` | `true` / `false` | Master toggle for converted branching topics; `false` forces legacy one-line fallback results |
 | `enableStates` | `true` | `true` / `false` | Enables short-lived mood flags (`grateful`, `grieving`, `elated`, `annoyed`, `smitten`, `proud`) |
 | `enableTemplates` | `true` | `true` / `false` | Enables dynamic template substitutions (gift item names, villager/spouse/village names); `false` uses neutral fallbacks |
@@ -163,6 +163,10 @@ MCA: Conversations uses Forge/NeoForge's TOML configuration specs (and uses the 
 | `surrenderGossip` | `true` | `true` / `false` | Seeds surrender/betrayed/redeemed gossip and triggers witness barks/opinions |
 | `surrenderMemories` | `true` | `true` / `false` | Records lasting MCA memories, `SocialMemory` turning points, relationship/disposition shifts, and emotion causes |
 
+### `[heartstead]` *(2.0.3, optional Heartstead / `pueblovivo` integration)*
+
+See [Heartstead Integration Reference](HEARTSTEAD_INTEGRATION.md) for the complete 22-key Common `[heartstead]` table (`enabled`, `needsSync`, `moodWriteback`, `personalityFacets`, `relationshipSync`, `memoryIngest`, `scheduleAwareness`, `activitiesAndInvitations`, `npcGroupCoordination`, `businessesEnabled`, `petsZooEnabled`, `settlementsEnabled`, `questsEnabled`, `rpgEnabled`, `chatDeduplication`, `giftDeduplication`, `townsteadPolicy = "AUTO"`, `sweepBatchSize = 16`, `actionCooldownTicks = 2400`, `moodletCooldownTicks = 2400`, `autonomousFrequencyScale = 1.0`, `debugLogging = false`).
+
 ### `[dynamic]`, `[history]`, `[group]`, and `[debug]` *(1.4.0+)*
 
 | Section & Key | Default | Values / Range | Effect |
@@ -291,6 +295,11 @@ Synced to every client on connect.
 | `enableGroupConversations` | `true` | `true` / `false` | Allows bounded multi-participant conversations (`<=4` NPCs, `<=4` players) |
 | `enableOffscreenSocialDevelopment` | `true` | `true` / `false` | Allows lightweight offscreen correspondence and abstract progression without loading chunks |
 | `socialEventBudgetPerTick` | `32` | `4`–`256` | Maximum queued `SocialEventBus` events drained per server tick |
+| `pauseSocialClocksWhenServerEmpty` | `true` | `true` / `false` | Pauses ambient/offscreen social clock advancement when zero players are online so idle servers never accumulate backlogs |
+| `allowBackgroundCivicAdvancement` | `false` | `true` / `false` | Allows bounded civic clock progression even while the server has zero online players |
+| `personalGraceDays` | `3` | `1`–`30` | Active player days of personal grace before missed social commitments trigger gentle follow-up reminders |
+| `backpressureDeferThresholdMicros` | `2500` | `200`–`50000` | Microseconds per `SOCIAL_SYSTEMS` pass above which non-urgent ambient rumor sweeps are deferred |
+| `backpressureShedThresholdMicros` | `5000` | `500`–`100000` | Microseconds per `SOCIAL_SYSTEMS` pass above which decorative NPC social pulses are shed while preserving interactive actions and transfers |
 
 ---
 
@@ -326,7 +335,7 @@ Synced to every client on connect.
 | `[signals] bubbleOpacity` | `1.0` | `0.2`–`1.0` | Opacity multiplier for bubbles *(1.8.3+)* |
 | `[signals] highContrast` | `false` | `true` / `false` | Uses the high-contrast white bubble frame *(1.8.3+)* |
 | `[signals] mutedCategories` | `[]` | List of category IDs | Hides specific signal categories (`warning`, `follow_up`, `romance`, `friendship`, `family`, `gratitude`, `concern`, `food`, `drink`, `rest`, `temperature`, `quest`, `work`, `news`, `general`) *(1.8.3+)* |
-| `[signals] spokenLineBubbles` | `true` | `true` / `false` | Displays ALL MCA villager messages (MCA: Conversations, MCA Reborn, Townstead, and other add-ons) in overhead speech bubbles instead of chat *(default `true` since 2.0.2)* |
+| `[signals] spokenLineBubbles` | `true` | `true` / `false` | Displays ALL MCA villager messages (MCA: Conversations, MCA Reborn, Townstead, and other add-ons) in overhead speech bubbles instead of chat *(default `true` since 2.0.3)* |
 | `[signals] spokenLineTicks` | `120` | `40`–`400` | Base display duration (ticks) for spoken-line bubbles (longer lines extend slightly) *(1.8.3+)* |
 
 ### `[camera]`, `[accessibility]`, and `[journal]` *(2.0.0+, Forge 1.20.1 & NeoForge 1.21.1)*
@@ -337,6 +346,9 @@ Synced to every client on connect.
 | `[camera] cinematicFovOffset` | `-10.0` | `-25.0`–`0.0` | Subtle FOV delta applied while cinematic framing is active |
 | `[camera] cinematicSmoothness` | `0.18` | `0.05`–`1.0` | Camera interpolation smoothing factor per frame |
 | `[camera] cinematicYieldToTownstead` | `true` | `true` / `false` | Automatically yields cinematic camera control whenever a Townstead screen owns focus |
+| `[camera] cinematicHideHud` | `true` | `true` / `false` | Hides the crosshair and distracting HUD bars while the `CINEMATIC` dialogue interface is open |
+| `[camera] cinematicAutoOpenDialogue` | `true` | `true` / `false` | Automatically opens the villager's conversation choices when entering `CINEMATIC` mode |
+| `[camera] cinematicShowPortrait` | `true` | `true` / `false` | Shows the live villager bust portrait beside the speaker nameplate in `CINEMATIC` mode |
 | `[accessibility] dialogueScale` | `1.0` | `0.75`–`1.5` | Scale multiplier for conversation overlays where adjustable |
 | `[accessibility] textSpeedMultiplier` | `1.0` | `0.5`–`3.0` | Multiplier for question text reveal speed when `questionRevealMode = FAST` |
 | `[journal] socialJournalEnabled` | `true` | `true` / `false` | Allows opening the restrained player Social Journal (default key `J`, or `/conversations journal`) |
@@ -351,3 +363,16 @@ Synced to every client on connect.
 | `emotionAnimationDurationSeconds` | `6.0` | `0.0`–`60.0` | Maximum animation duration (seconds) per line before settling smoothly (`0.0` = continuous until the line closes) |
 | `emotionTypewriterPacing` | `true` | `true` / `false` | Enables per-emotion speed, deterministic jitter, and punctuation pauses during typewriter reveal |
 | `emotionChatFormatting` | `true` | `true` / `false` | Applies restrained static emotion styling to villager lines in chat and proximity chat |
+
+### `[heartstead]` *(2.0.3, client-only — `mcaconversations-client.toml`)*
+
+| Key | Default | Values | Effect |
+|---|---|---|---|
+| `interactionOwnership` | `UNIFIED_CONVERSATIONS` | `UNIFIED_CONVERSATIONS`, `HEARTSTEAD_NATIVE`, `SEPARATE_MENUS`, `COMPAT_NO_UI_REPLACEMENT` | Selects GUI ownership when Heartstead is installed (`UNIFIED_CONVERSATIONS` embeds Heartstead social actions, favors, skills, and Aerial View access inside `CINEMATIC` UI) |
+| `speechBubbleOwner` | `CONVERSATIONS` | `CONVERSATIONS`, `HEARTSTEAD`, `COEXIST_STACKED` | Selects overhead speech bubble owner (`COEXIST_STACKED` offsets Conversations bubbles `+0.30` blocks above active Heartstead bubbles) |
+| `animationOwner` | `COORDINATED` | `COORDINATED`, `HEARTSTEAD_PRIORITY`, `CONVERSATIONS_PRIORITY` | Arbitrates Heartstead `Animator` poses and Conversations gestures |
+| `syncFacialExpressions` | `true` | `true` / `false` | Mirrors Conversations emotions and speaking lip-sync into Heartstead face textures |
+| `suppressDuplicateVoices` | `true` | `true` / `false` | Suppresses duplicate Heartstead `Voice.blip`/`say` playback when Conversations owns dialogue UI |
+| `showInNeedsStrip` | `true` | `true` / `false` | Shows active Heartstead activity/emotion chips in the CINEMATIC Ambient Needs Strip |
+| `showInInfoDrawer` | `true` | `true` / `false` | Displays Heartstead skills, tastes, RPG role, thought item, and memory in the CINEMATIC Info Drawer |
+| `yieldCameraToAerial` | `true` | `true` / `false` | Yields `CINEMATIC` camera framing when Heartstead's Aerial View or gesture camera is active |

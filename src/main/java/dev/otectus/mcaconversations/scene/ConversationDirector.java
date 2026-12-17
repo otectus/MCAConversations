@@ -449,8 +449,12 @@ public final class ConversationDirector {
             return true;
         }
         try {
+            String normalized = modId.trim().toLowerCase(Locale.ROOT);
+            if ("pueblovivo".equals(normalized) || "heartstead".equals(normalized)) {
+                return dev.otectus.mcaconversations.compat.Heartstead.active();
+            }
             // MCA: Kingdoms counts under either loader id (it was ultima_kingdoms before 0.1.1).
-            return dev.otectus.mcaconversations.compat.KingdomsIdentity.isLoaded(modId.trim().toLowerCase(Locale.ROOT));
+            return dev.otectus.mcaconversations.compat.KingdomsIdentity.isLoaded(normalized);
         } catch (Throwable t) {
             return false;
         }

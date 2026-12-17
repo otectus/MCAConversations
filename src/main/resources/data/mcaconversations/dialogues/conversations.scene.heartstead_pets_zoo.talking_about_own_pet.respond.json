@@ -1,0 +1,84 @@
+{
+  "answers": [
+    {
+      "name": "spend_time_with_pet",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_pets_zoo.talking_about_own_pet.open.delighted_owner"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_pets_zoo.own_pet",
+              "deltas": {
+                "warmth": 3,
+                "familiarity": 2
+              }
+            },
+            "conversations_heartstead_order": {
+              "order": "pet"
+            },
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "clap",
+              "duration_ticks": 60
+            },
+            "next": "conversations.scene.heartstead_pets_zoo.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_pets_zoo.talking_about_own_pet.delighted_owner",
+              "vars": [
+                "heartstead_pet"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_pet_tricks",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_pets_zoo.talking_about_own_pet.open.boasted_tricks"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_pets_zoo.own_pet",
+              "deltas": {
+                "familiarity": 2
+              }
+            },
+            "next": "conversations.scene.heartstead_pets_zoo.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_pets_zoo.talking_about_own_pet.boasted_tricks",
+              "vars": [
+                "heartstead_pet"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_pets_zoo.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

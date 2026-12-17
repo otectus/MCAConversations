@@ -1,0 +1,78 @@
+{
+  "answers": [
+    {
+      "name": "confirm_on_it",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_favors_quests.active_favor_checkin.open.relieved_requester"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_favors_quests.active_favor",
+              "deltas": {
+                "trust": 2,
+                "warmth": 1
+              }
+            },
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "nod",
+              "duration_ticks": 50
+            },
+            "next": "conversations.scene.heartstead_favors_quests.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_favors_quests.active_favor_checkin.relieved_requester"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_why_urgent",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_favors_quests.active_favor_checkin.open.explained_context"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_favors_quests.active_favor",
+              "deltas": {
+                "familiarity": 1
+              }
+            },
+            "next": "conversations.scene.heartstead_favors_quests.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_favors_quests.active_favor_checkin.explained_context",
+              "vars": [
+                "heartstead_quest_title"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_favors_quests.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

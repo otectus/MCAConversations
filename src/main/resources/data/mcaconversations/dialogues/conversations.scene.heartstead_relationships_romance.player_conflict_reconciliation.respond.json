@@ -1,0 +1,81 @@
+{
+  "answers": [
+    {
+      "name": "sincere_apology",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_relationships_romance.player_conflict_reconciliation.open.began_mending"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_relationships_romance.conflict_reconciliation",
+              "deltas": {
+                "trust": 2,
+                "warmth": 2,
+                "tension": -2
+              }
+            },
+            "conversations_heartstead_reconcile": {
+              "severity": "minor_disagreement",
+              "note": "dialogue_apology"
+            },
+            "conversations_heartstead_react": {
+              "emotion": "neutral",
+              "gesture": "nod",
+              "duration_ticks": 60
+            },
+            "next": "conversations.scene.heartstead_relationships_romance.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_relationships_romance.player_conflict_reconciliation.began_mending"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_how_to_rebuild",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_relationships_romance.player_conflict_reconciliation.open.stated_boundary"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_relationships_romance.conflict_reconciliation",
+              "deltas": {
+                "trust": 1,
+                "respect": 1
+              }
+            },
+            "next": "conversations.scene.heartstead_relationships_romance.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_relationships_romance.player_conflict_reconciliation.stated_boundary"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_relationships_romance.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

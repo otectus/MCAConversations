@@ -1,0 +1,547 @@
+{
+  "_comment": [
+    "Heartstead pets, companion bonding, tricks, and village zoo habitats."
+  ],
+  "topic": "heartstead_pets_zoo",
+  "repeatable": true,
+  "heartstead": true,
+  "entry": {
+    "question": "conversations.cat.heartstead",
+    "answer": "heartstead_pets_zoo"
+  },
+  "return_question": "conversations.cat.heartstead",
+  "leave_lines": {
+    "en": [
+      "Give the critters a scratch behind the ears if you pass the pens.",
+      "Always makes my afternoon talking about animals. Catch you later!",
+      "Off to check on bowls and bedding — see you soon."
+    ],
+    "pt": [
+      "Faz um carinho nos bichos se passar pelos cercados.",
+      "Sempre alegra minha tarde falar dos animais. Até mais!",
+      "Vou conferir a água e a cama deles — até logo."
+    ]
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "Say hi to the animals for me.",
+    "pt": "Manda um oi pros animais por mim."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Want to talk more about pets or the zoo?",
+      "pt": "Quer falar mais dos pets ou do zoológico?"
+    },
+    "leave": {
+      "en": "See you near the enclosures.",
+      "pt": "A gente se vê perto dos cercados."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Critters around this village have more personality than half our merchants.",
+        "Whether it's a loyal pet underfoot or an enclosure at the zoo, caring for animals keeps the place alive.",
+        "Even quiet folks light right up the second a friendly muzzle nudges their sleeve."
+      ],
+      "pt": [
+        "Os bichos dessa vila têm mais personalidade do que metade dos feirantes.",
+        "Seja um pet fiel seguindo os passos ou um cercado no zoológico, cuidar deles dá vida ao lugar.",
+        "Até quem vive quieto abre o sorriso quando um focinho amigável encosta na manga."
+      ]
+    },
+    "open": {
+      "subject": "heartstead_pets_zoo.animals_around_town",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Pets, habitats, and animal company.",
+        "pt": "Companhia dos animais e do zoológico."
+      },
+      "lines": {
+        "en": [
+          "Looking after animals teaches patience faster than any trade — one ear twitch tells you their whole mood.",
+          "Between neighborhood pets and village habitats, there's always a tail wagging or beak tapping somewhere nearby.",
+          "Funny how five minutes tossing treats or watching an enclosure resets a terrible morning."
+        ],
+        "pt": [
+          "Cuidar dos bichos ensina paciência mais rápido que qualquer ofício — basta olhar o jeito deles.",
+          "Entre os pets dos vizinhos e o zoológico, sempre tem um focinho curioso por perto.",
+          "Impressionante como cinco minutos brincando com os animais salva uma manhã difícil."
+        ]
+      },
+      "replies": [
+        {
+          "name": "visit_zoo_together",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Fancy walking over to look at the zoo animals?",
+            "pt": "Topa dar um pulo lá pra ver os animais do zoológico?"
+          },
+          "phrases": [
+            "fancy walking over to the zoo"
+          ],
+          "phrases_pt": [
+            "topa ir ver os animais do zoologico"
+          ],
+          "requires_any": [
+            "zoo",
+            "animals",
+            "zoologico",
+            "animais"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "familiarity": 2
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_order": {
+              "order": "zoo"
+            },
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "wave",
+              "duration_ticks": 60
+            }
+          },
+          "reaction": {
+            "id": "zoo_bound",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Always! Let's see how the enclosures are looking today.",
+                "Best excuse to step away from errands all week. Lead the way!"
+              ],
+              "pt": [
+                "Com certeza! Vamos ver como estão os cercados hoje.",
+                "Melhor desculpa pra dar uma pausa nas entregas! Pode ir na frente."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_animal_stories",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Any funny animal habits around here lately?",
+            "pt": "Alguma história engraçada dos bichos por aqui?"
+          },
+          "phrases": [
+            "any funny animal habits lately"
+          ],
+          "phrases_pt": [
+            "alguma historia engracada dos bichos"
+          ],
+          "requires_any": [
+            "habits",
+            "funny",
+            "bichos",
+            "engracada"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "told_antics",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Catch them right after feeding time — they strut around like they own the settlement charter.",
+                "Every creature here picks one favorite sunny corner and refuses to budge till dusk."
+              ],
+              "pt": [
+                "Olha eles logo depois de comer — andam pela vila como se fossem os donos do lugar.",
+                "Cada bicho escolhe seu canto favorito de sol e não sai de lá nem com reza."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "praise_animal_care",
+          "stance": "empathy",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Clean pens and calm animals say a lot about folks here.",
+            "pt": "Animais bem cuidados mostram muito carinho dessa vila."
+          },
+          "phrases": [
+            "calm animals say a lot about folks"
+          ],
+          "phrases_pt": [
+            "animais bem cuidados mostram carinho"
+          ],
+          "requires_any": [
+            "calm",
+            "care",
+            "cuidados",
+            "carinho"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "respect": 1
+          },
+          "affection": {
+            "decision": "topic.heartstead_pets.praise_care",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "proud_caretaker",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Means a lot hearing you notice — critters pay back every ounce of kindness.",
+                "True! You treat animals gently, the whole neighborhood feels gentler too."
+              ],
+              "pt": [
+                "Bom demais ver que você repara — os bichos devolvem todo o cuidado em dobro.",
+                "Verdade! Quando tratam bem os animais, a vila inteira fica mais humana."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    },
+    "more": {
+      "subject": "heartstead_pets_zoo.companionship_value",
+      "act": "disclose",
+      "polarity": "positive",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "shape": "confide",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "What having animals around brings to daily life.",
+        "pt": "O que ter bichos por perto traz pra rotina."
+      },
+      "lines": {
+        "en": [
+          "Even kids who stay shy around grownups will spend an hour chatting gently to a tame companion.",
+          "Whenever winter winds rattle the shutters, a warm coat of fur sleeping near the hearth fixes everything.",
+          "Watching new habitats grow brings half the neighbors out to trade tips and smiles."
+        ],
+        "pt": [
+          "Até criança tímida passa uma hora inteira conversando baixinho com um bichinho manso.",
+          "Nos dias frios em que o vento bate na janela, ter um pet quieto perto de casa aquece a alma.",
+          "Cada cercado novo que abre junta vizinho de todo canto só pra admirar."
+        ]
+      },
+      "replies": [
+        {
+          "name": "cheer_pet_bond",
+          "stance": "encouragement",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Hope the enclosures keep thriving.",
+            "pt": "Tomara que os cercados continuem sempre bem cuidados."
+          },
+          "phrases": [
+            "hope the enclosures keep thriving"
+          ],
+          "phrases_pt": [
+            "tomara que os cercados continuem bem"
+          ],
+          "requires_any": [
+            "enclosures",
+            "thriving",
+            "cercados",
+            "cuidados"
+          ],
+          "disposition": {
+            "warmth": 2
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "nod",
+              "duration_ticks": 50
+            }
+          },
+          "reaction": {
+            "id": "hoped_well",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "With folks pitching in like this, they definitely will.",
+                "Amen to that — healthy creatures make a happy village."
+              ],
+              "pt": [
+                "Com todo mundo ajudando assim, com certeza vão.",
+                "Tomara mesmo — bicho saudável traz alegria pra vila toda."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "dismiss_animals",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "Extra mouths to feed, nothing more.",
+            "pt": "Só mais bocas pra alimentar, e nada mais."
+          },
+          "phrases": [
+            "extra mouths to feed nothing more"
+          ],
+          "phrases_pt": [
+            "so mais bocas pra alimentar"
+          ],
+          "requires_any": [
+            "mouths",
+            "feed",
+            "bocas",
+            "alimentar"
+          ],
+          "disposition": {
+            "warmth": -2
+          },
+          "reaction": {
+            "id": "disappointed",
+            "act": "qualify",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Some things give back in ways no ledger measures.",
+                "Glad most neighbors see a bit further than grain sacks."
+              ],
+              "pt": [
+                "Tem companhia que nenhuma conta em moeda consegue medir.",
+                "Ainda bem que a maioria aqui pensa diferente."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          },
+          "affection": {
+            "decision": "topic.heartstead_pets_zoo.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          }
+        }
+      ],
+      "epistemic": "observed"
+    }
+  },
+  "scenes": [
+    {
+      "name": "talking_about_own_pet",
+      "subject": "heartstead_pets_zoo.own_pet",
+      "shape": "confide",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "heartstead.has_pet",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "pueblovivo"
+      ],
+      "base_priority": 46,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [
+        "heartstead_pet"
+      ],
+      "prompt": {
+        "en": "Bragging about %2$s.",
+        "pt": "Falando com carinho de %2$s."
+      },
+      "lines": {
+        "en": [
+          "Have you seen %2$s trotting around today? Smartest little companion in three chunks.",
+          "Whenever I get home worn out, %2$s meets me right by the steps like clockwork.",
+          "Swear %2$s understands half of what I say before I finish the sentence."
+        ],
+        "pt": [
+          "Já viu %2$s correndo por aí hoje? O bichinho mais esperto de toda a vila!",
+          "Toda vez que volto cansado, %2$s já está esperando na porta sem falhar um dia.",
+          "Juro que %2$s entende metade do que falo antes mesmo de terminar a frase."
+        ]
+      },
+      "replies": [
+        {
+          "name": "spend_time_with_pet",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Let's go check on your pet and play a bit!",
+            "pt": "Vamos lá dar atenção e brincar um pouco com seu pet!"
+          },
+          "phrases": [
+            "lets go check on your pet"
+          ],
+          "phrases_pt": [
+            "vamos dar atencao ao seu pet"
+          ],
+          "requires_any": [
+            "pet",
+            "play",
+            "brincar",
+            "atencao"
+          ],
+          "disposition": {
+            "warmth": 3,
+            "familiarity": 2
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_order": {
+              "order": "pet"
+            },
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "clap",
+              "duration_ticks": 60
+            }
+          },
+          "reaction": {
+            "id": "delighted_owner",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "vars_used": [
+              "heartstead_pet"
+            ],
+            "lines": {
+              "en": [
+                "Ooh, %2$s is going to love the extra attention!",
+                "Careful, %2$s might adopt you right back once treats come out!"
+              ],
+              "pt": [
+                "Ah, %2$s vai adorar ganhar mais atenção!",
+                "Cuidado que %2$s vai acabar te adotando também!"
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_pet_tricks",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Have you taught them any tricks yet?",
+            "pt": "Já ensinou algum truque pra ele?"
+          },
+          "phrases": [
+            "have you taught them any tricks"
+          ],
+          "phrases_pt": [
+            "ja ensinou algum truque"
+          ],
+          "requires_any": [
+            "tricks",
+            "taught",
+            "truque",
+            "ensinou"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "boasted_tricks",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "vars_used": [
+              "heartstead_pet"
+            ],
+            "lines": {
+              "en": [
+                "Working on sitting on cue and fetching! Only half the village treats go missing during practice.",
+                "Wait till %2$s shows off next time you're outside — pure talent!"
+              ],
+              "pt": [
+                "Estamos treinando sentar e dar a patinha! Já acerta quase sempre — quando quer.",
+                "Espera só ver %2$s se exibindo da próxima vez — talento puro!"
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    }
+  ]
+}

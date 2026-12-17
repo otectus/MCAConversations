@@ -1,0 +1,77 @@
+{
+  "answers": [
+    {
+      "name": "honor_service",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "heartstead_rpg_military.more.deep_respect"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_rpg_military.camaraderie_under_pressure",
+              "deltas": {
+                "respect": 2,
+                "trust": 2
+              }
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_rpg_military.more.deep_respect"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "dismiss_watch",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "heartstead_rpg_military.more.saluted_coldly"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.heartstead_rpg_military.dismissed",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_rpg_military.camaraderie_under_pressure",
+              "deltas": {
+                "warmth": -2,
+                "tension": 1
+              }
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_rpg_military.more.saluted_coldly"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_rpg_military.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

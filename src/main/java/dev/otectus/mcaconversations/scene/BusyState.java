@@ -119,6 +119,16 @@ public enum BusyState {
             if (villager instanceof LivingEntity living && living.isSleeping()) {
                 return SLEEPING;
             }
+            if (dev.otectus.mcaconversations.compat.Heartstead.active()
+                    && dev.otectus.mcaconversations.McaConversationsConfig.heartsteadScheduleAwareness()) {
+                if (dev.otectus.mcaconversations.compat.Heartstead.bridge().isVillagerAsleep(villager)) {
+                    return SLEEPING;
+                }
+                var rpg = dev.otectus.mcaconversations.compat.Heartstead.rpg(villager);
+                if (rpg.hasOrder() && (rpg.order().contains("atac") || rpg.order().contains("defend"))) {
+                    return FIGHTING;
+                }
+            }
             Optional<UUID> interacting = McaCompat.isInteractingWith(villager);
             if (interacting.isPresent() && !interacting.get().equals(player)) {
                 return WITH_ANOTHER_PLAYER;
@@ -128,6 +138,13 @@ public enum BusyState {
             }
             if (McaCompat.isGrieving(villager)) {
                 return GRIEVING;
+            }
+            if (dev.otectus.mcaconversations.compat.Heartstead.active()
+                    && dev.otectus.mcaconversations.McaConversationsConfig.heartsteadScheduleAwareness()) {
+                var sched = dev.otectus.mcaconversations.compat.Heartstead.schedule(villager);
+                if (sched.known() && sched.inActivity() && !sched.activityInterruptible()) {
+                    return ON_A_CHORE;
+                }
             }
             String chore = McaCompat.getCurrentChore(villager).orElse("none");
             if (!chore.isBlank() && !"none".equals(chore)) {
@@ -147,6 +164,10 @@ public enum BusyState {
     private record ActivitiesHandles(Method runtime, Method activityManager, Method isEntityInActivity) {}
     private static volatile ActivitiesHandles activitiesHandles;
     private static volatile boolean activitiesUnavailable;
+
+    public static boolean isInExternalMcaActivity(Entity villager) {
+        return villager != null && isInMcaActivity(villager);
+    }
 
     private static boolean isInMcaActivity(Entity villager) {
         if (villager.level().isClientSide() || activitiesUnavailable || !ModList.get().isLoaded("mcaactivities")) {

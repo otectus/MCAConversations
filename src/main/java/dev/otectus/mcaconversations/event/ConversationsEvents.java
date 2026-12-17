@@ -10,6 +10,7 @@ import dev.otectus.mcaconversations.chat.GreetOnApproach;
 import dev.otectus.mcaconversations.chat.VillagerAttention;
 import dev.otectus.mcaconversations.command.ConversationsCommand;
 import dev.otectus.mcaconversations.compat.CapitalsBridge;
+import dev.otectus.mcaconversations.compat.HeartsteadChatCoordination;
 import dev.otectus.mcaconversations.compat.McaBridge;
 import dev.otectus.mcaconversations.compat.McaCompat;
 import dev.otectus.mcaconversations.compat.ServerEpoch;
@@ -112,6 +113,7 @@ public final class ConversationsEvents {
         // Releases Townstead's event subscriptions too: they are process-static on Townstead's side and
         // would otherwise deliver the next world's events to listeners built for this one.
         dev.otectus.mcaconversations.compat.Townstead.serverStopped();
+        dev.otectus.mcaconversations.compat.Heartstead.serverStopped();
         dev.otectus.mcaconversations.compat.TownsteadChronicles.reset();
         dev.otectus.mcaconversations.chat.TownsteadChatPolicy.Facts.resetHolds();
         dev.otectus.mcaconversations.gift.GiftNeedObservation.reset();
@@ -153,8 +155,19 @@ public final class ConversationsEvents {
         if (!McaBridge.isAvailable() || !McaConversationsConfig.COMMON.enableChatMode.get()) {
             return;
         }
-        ChatModeDispatcher.interceptLocalChat(event); // no-op unless chatModeLocalChat is on
+        if (ChatModeDispatcher.interceptLocalChat(event)) {
+            String raw = event.getRawText();
+            if (raw != null && !raw.isBlank()) {
+                HeartsteadChatCoordination.markChatHandledByConversations(event.getPlayer(), raw);
+            }
+            return;
+        }
         if (!event.isCanceled()) {
+            String raw = event.getRawText();
+            String text = (raw != null && !raw.isBlank()) ? raw : event.getMessage().getString();
+            if (ChatModeDispatcher.shouldClaimChatForHeartstead(event.getPlayer(), text)) {
+                HeartsteadChatCoordination.markChatHandledByConversations(event.getPlayer(), text);
+            }
             ChatModeDispatcher.onChat(event);
         }
     }
@@ -197,6 +210,7 @@ public final class ConversationsEvents {
         // event feed is subscribed per world and released again on stop (plan "Respect the effective
         // Switchboard", "Replace missed transitions with a controlled event stream").
         dev.otectus.mcaconversations.compat.Townstead.serverStarted(event.getServer());
+        dev.otectus.mcaconversations.compat.Heartstead.serverStarted(event.getServer());
         // Emotecraft's server emote event, by name, once per JVM: the source of players' own emotes
         // for [expressions] playerEmoteResponses. Accepting only while a server runs.
         dev.otectus.mcaconversations.compat.emotecraft.EmotecraftEmoteObserver.serverStarted(
@@ -575,6 +589,10 @@ public final class ConversationsEvents {
             }
 
             int interval = McaConversationsConfig.COMMON.gossipScanIntervalTicks.get();
+            // Staggered Heartstead world-state sweep (loaded villagers near online players only).
+            if (Math.floorMod(tick, 40L) == 17L) {
+                dev.otectus.mcaconversations.social.heartstead.HeartsteadEventIngest.sweep(server, gameTime);
+            }
             if (MaintenanceSchedule.due(MaintenanceSchedule.Job.GOSSIP, tick, interval)) {
                 started = PerfCounters.start();
                 GossipDetectors.scan(server);

@@ -49,14 +49,13 @@ All methods on `dev.otectus.mcaconversations.api.v1.McaConversationsApi` safely 
 
 ### Immutable API view models (`api.v1.model.*`)
 
-All returned views are Java `record`s with defensive immutable collections:
-`ActivitySessionView`, `EmotionalStateView`, `InformationView`, `InvitationView`, `MemoryView`, `NpcRelationView`, `PersonalityVectorView`, `RelationshipView`, `SocialIdentityView`, `SocialJournalSummaryView`, plus enums `EpistemicLevel` (`8` tiers), `MemoryCategory` (`19` categories), and `MemoryTier` (`SHORT_TERM`, `RECURRING`, `LONG_TERM`).
+All returned views (`28` immutable Java `record`s + `13` enums) are defensive value types including core state views (`ActivitySessionView`, `EmotionalStateView`, `InformationView`, `InvitationView`, `MemoryView`, `NpcRelationView`, `PersonalityVectorView`, `RelationshipView`, `SocialIdentityView`, `SocialIntroductionView`, `SocialJournalSummaryView`), companion/economic records (`ActivityMicroChoice`, `ActivityOutcomeArtifact`, `AudienceStandingView`, `ContractOfferCard`, `CouncilDebateView`, `DeliverySettledReceipt`, `ItemProvenanceRecord`, `MarketPriceState`, `MarketQuantitySnapshot`, `PublicRecordRef`, `SubjectStanceConflict`, `WarfareStatusView`), and `CINEMATIC` UI specs (`CinematicCategorySpec`, `CinematicExtensionContext`, `CinematicHeaderActionSpec`, `CinematicNotificationSpec`, `CinematicOptionSpec`), paired with `13` enums (`ActivityLifecycleState`, `ContractFailureKind`, `DialoguePriorityTier`, `EpistemicLevel`, `LetterLifecycleState`, `MemoryArchetype`, `MemoryCategory`, `MemoryTier`, `NpcBondBaseline`, `PromiseState`, `SkillVerbDiscipline`, `StandingAudience`, `VisibilityScope`).
 
 ---
 
 ## Extension SPIs (`SocialExtensionRegistry.instance()`)
 
-Companion mods register providers during `FMLCommonSetupEvent` or server startup via `McaConversationsApi.extensions()` (`SocialExtensionRegistry.instance()`). Conversations ships **17 SPI interfaces**:
+Companion mods register providers during `FMLCommonSetupEvent` or server startup via `McaConversationsApi.extensions()` (`SocialExtensionRegistry.instance()`). Conversations ships **26 SPI interfaces**:
 
 ### Core social & dialogue SPIs
 
@@ -100,9 +99,9 @@ These contracts power `/conversations social20 integrations` (`CONTRACT_ONLY` un
 | `CraftProvenanceSpi` | `registerCraftProvenanceProvider(...)` | *crafting/lore* | Supplies verified `ItemProvenanceRecord` tags (maker, courier, installer, authenticity) |
 | `SkillVerbSpi` | `registerSkillVerbProvider(...)` | *skills/runic* | Exposes `SkillVerbDiscipline` levels and unlocked conversational verb tags |
 
-### Cinematic UI extension models (`2.0.2+`)
+### Cinematic UI extension models & SPI (`2.0.3`)
 
-`CinematicHeaderActionSpec` and `CinematicOptionSpec` expose backward-compatible overloads carrying explicit `iconWidth` and `iconHeight` parameters alongside `textureWidth` and `textureHeight` (defaulting to `16x16` when omitted) so companion extensions can supply aspect-exact header and option sprites without distortion.
+`CinematicGuiExtensionSpi` (registered via `registerCinematicGuiExtension(...)`) lets companion mods add custom categories, contextual options, header action buttons, supplemental panels, and notifications to the `CINEMATIC` dialogue UI without touching internal classes. `CinematicHeaderActionSpec` and `CinematicOptionSpec` expose backward-compatible overloads carrying explicit `iconWidth` and `iconHeight` parameters alongside `textureWidth` and `textureHeight` (defaulting to `16x16` when omitted) so companion extensions can supply aspect-exact header and option sprites without distortion.
 
 ---
 

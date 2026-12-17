@@ -588,6 +588,16 @@ public final class McaCompat {
         return McaHandles.buildingTypeAt(level, villageId, pos);
     }
 
+    /** Opaque MCA {@code Building} handle at {@code pos}, for guarded compat adapters only. */
+    public static Optional<Object> buildingHandleAt(ServerLevel level, int villageId, BlockPos pos) {
+        return McaHandles.buildingHandleAt(level, villageId, pos);
+    }
+
+    /** Numeric building id of an opaque MCA {@code Building} handle. */
+    public static OptionalInt buildingId(Object buildingHandle) {
+        return McaHandles.buildingId(buildingHandle);
+    }
+
     /** Every registered building of a village, id to type; empty when the village cannot be read. */
     public static Optional<Map<Integer, String>> villageBuildings(ServerLevel level, int villageId) {
         return McaHandles.villageBuildings(level, villageId);

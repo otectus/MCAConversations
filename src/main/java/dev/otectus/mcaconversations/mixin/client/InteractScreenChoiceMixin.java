@@ -40,7 +40,7 @@ import java.util.UUID;
 
 /** Narrow responsive-choice adapter for MCA's existing interaction screen. */
 @Pseudo
-@Mixin(targets = "net.conczin.mca.client.gui.InteractScreen", remap = false)
+@Mixin(targets = "net.conczin.mca.client.gui.InteractScreen", priority = 1100, remap = false)
 public abstract class InteractScreenChoiceMixin {
 
     @Shadow(remap = false) private List<String> dialogAnswers;
@@ -184,6 +184,19 @@ public abstract class InteractScreenChoiceMixin {
             cancellable = true, require = 0, remap = false)
     private void mcaconversations$hideLegacyChoices(GuiGraphics graphics, int mouseX, int mouseY,
                                                     float partialTick, CallbackInfo ci) {
+        if (dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge
+                .shouldYieldInteractUiToHeartstead()) {
+            CinematicHudSuppressor.clear();
+            return;
+        }
+        if (dialogQuestionText == null) {
+            List<FormattedCharSequence> restored =
+                    dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge
+                            .consumeStashedQuestion(this);
+            if (restored != null) {
+                dialogQuestionText = restored;
+            }
+        }
         mcaconversations$restoreReofferedChoices();
         // Unconditional: a confirmation key released while no offer is up is still a release, and
         // the next press has to be able to act on it.
@@ -242,6 +255,10 @@ public abstract class InteractScreenChoiceMixin {
             cancellable = true, require = 0, remap = false)
     private void mcaconversations$keyPressed(int keyCode, int scanCode, int modifiers,
                                              CallbackInfoReturnable<Boolean> cir) {
+        if (dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge
+                .shouldYieldInteractUiToHeartstead()) {
+            return;
+        }
         if (!mcaconversations$active()) {
             if ((keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER || keyCode == GLFW.GLFW_KEY_SPACE)
                     && mcaconversations$nativeOverlay.skipRevealIfInProgress(dialogQuestionText)) {
@@ -335,6 +352,10 @@ public abstract class InteractScreenChoiceMixin {
         if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             mcaconversations$renderer.confirmRelease(ConfirmationArming.POINTER);
         }
+        if (dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge
+                .shouldYieldInteractUiToHeartstead()) {
+            return;
+        }
         if (mcaconversations$active() && ClientChoiceController.cinematicDialogueEnabled()
                 && mcaconversations$cinematic.mouseReleased(mouseX, mouseY, button)) {
             cir.setReturnValue(true);
@@ -346,6 +367,10 @@ public abstract class InteractScreenChoiceMixin {
     private void mcaconversations$mouseDragged(double mouseX, double mouseY, int button,
                                                double dragX, double dragY,
                                                CallbackInfoReturnable<Boolean> cir) {
+        if (dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge
+                .shouldYieldInteractUiToHeartstead()) {
+            return;
+        }
         if (mcaconversations$active() && ClientChoiceController.cinematicDialogueEnabled()
                 && mcaconversations$cinematic.mouseDragged(mouseX, mouseY, button)) {
             cir.setReturnValue(true);
@@ -356,6 +381,10 @@ public abstract class InteractScreenChoiceMixin {
             cancellable = true, require = 0, remap = false)
     private void mcaconversations$mouseClicked(double mouseX, double mouseY, int button,
                                                CallbackInfoReturnable<Boolean> cir) {
+        if (dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge
+                .shouldYieldInteractUiToHeartstead()) {
+            return;
+        }
         if (!mcaconversations$active()) {
             if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT
                     && mcaconversations$nativeOverlay.skipRevealIfInProgress(dialogQuestionText)) {
@@ -396,6 +425,10 @@ public abstract class InteractScreenChoiceMixin {
                                                 CallbackInfoReturnable<Boolean> cir) {
         // 1.21.1 splits the old single scroll delta into two axes; the vertical one is that delta.
         double delta = scrollY;
+        if (dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge
+                .shouldYieldInteractUiToHeartstead()) {
+            return;
+        }
         if (mcaconversations$active()) {
             if (ClientChoiceController.cinematicDialogueEnabled()) {
                 if (mcaconversations$cinematic.mouseScrolled(mouseX, mouseY, delta)) {
@@ -448,6 +481,7 @@ public abstract class InteractScreenChoiceMixin {
         mcaconversations$speaker = null;
         mcaconversations$marriageStateKey = "";
         mcaconversations$nativeOverlay.reset();
+        dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge.clearInteractState();
         dev.otectus.mcaconversations.client.camera.ConversationCameraController.release();
     }
 

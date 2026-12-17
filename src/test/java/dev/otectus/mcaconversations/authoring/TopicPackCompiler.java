@@ -38,6 +38,7 @@ final class TopicPackCompiler {
     private final String entryQuestion;
     private final String entryAnswer;
     private final List<String> ages;
+    private final boolean isHeartstead;
     private final List<String> mobcompatSpecies;
     private final List<String> mobcompatSurrenderStates;
 
@@ -68,6 +69,13 @@ final class TopicPackCompiler {
             throw new IllegalStateException(where + " has a non-boolean townstead");
         }
         out.ownTopicTownstead(topic, source.has("townstead") && source.get("townstead").getAsBoolean());
+        if (source.has("heartstead") && (!source.get("heartstead").isJsonPrimitive()
+                || !source.get("heartstead").getAsJsonPrimitive().isBoolean())) {
+            throw new IllegalStateException(where + " has a non-boolean heartstead");
+        }
+        boolean isHeartstead = source.has("heartstead") && source.get("heartstead").getAsBoolean();
+        out.ownTopicHeartstead(topic, isHeartstead);
+        this.isHeartstead = isHeartstead;
         if (source.has("repeatable") && (!source.get("repeatable").isJsonPrimitive()
                 || !source.get("repeatable").getAsJsonPrimitive().isBoolean())) {
             throw new IllegalStateException(where + " has a non-boolean repeatable");
@@ -96,8 +104,9 @@ final class TopicPackCompiler {
     void compile() {
         // The owner is whoever last wrote content, and a topic pack that inherits the previous
         // profession pack's owner ends up filed under a mod it has nothing to do with.
-        String defaultOwner = (mobcompatSpecies.isEmpty() && mobcompatSurrenderStates.isEmpty())
-                ? "" : "mcamobcompat";
+        String defaultOwner = !mobcompatSpecies.isEmpty() || !mobcompatSurrenderStates.isEmpty()
+                ? "mcamobcompat"
+                : (isHeartstead ? "pueblovivo" : "");
         out.beginOwner(defaultOwner);
         compileSlotLang();
         JsonArray scenes = source.getAsJsonArray("scenes");
@@ -540,6 +549,7 @@ final class TopicPackCompiler {
             advance.addProperty("state", reply.get("advance").getAsString());
             actions.add("conversations_episode", advance);
         }
+        appendHeartsteadActions(reply, actions, replyKey);
         // The page the beat says it opens and the page the result actually opens have to be the same
         // one, or the contract describes a route nothing plays.
         actions.addProperty("next", hasFollowOn ? followOnQuestion : followupQuestionId());
@@ -898,8 +908,9 @@ final class TopicPackCompiler {
             }
             actions.addProperty("conversations_realm", realmAction);
         }
+        appendHeartsteadActions(reply, actions, replyKey);
         actions.addProperty("next", responseQuestion);
-        actions.add("conversations_say", sayAction(reactionSay, List.of()));
+        actions.add("conversations_say", sayAction(reactionSay, ContentCompiler.strings(reaction, "vars_used")));
 
         JsonObject result = new JsonObject();
         result.addProperty("baseChance", 1);
@@ -1171,6 +1182,21 @@ final class TopicPackCompiler {
      * goes through the same compiler and can itself carry a further page. Nothing here caps the depth
      * — the authoring does, by choosing where to stop writing.
      */
+    private static void appendHeartsteadActions(JsonObject reply, JsonObject actions, String replyKey) {
+        JsonObject hs = ContentCompiler.object(reply, "heartstead_actions");
+        if (hs == null) {
+            return;
+        }
+        for (Map.Entry<String, JsonElement> entry : hs.entrySet()) {
+            String key = entry.getKey();
+            if (!dev.otectus.mcaconversations.compat.HeartsteadActions.TYPES.contains(key)) {
+                throw new IllegalStateException(replyKey + " has unknown heartstead_actions key '" + key + "'");
+            }
+            dev.otectus.mcaconversations.compat.HeartsteadActions.validateJson(key, entry.getValue());
+            actions.add(key, entry.getValue().deepCopy());
+        }
+    }
+
     private void compileFollowOnPage(JsonObject scene, String sceneName, JsonObject reaction,
                                      JsonArray replies, String questionId, String inboundBeat,
                                      String inboundSay, String subject, List<String> inboundSlots,

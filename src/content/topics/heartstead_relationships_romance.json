@@ -1,0 +1,707 @@
+{
+  "_comment": [
+    "Heartstead NPC friendships, rivalries, romantic chemistry, gossip, and conflict reconciliation."
+  ],
+  "topic": "heartstead_relationships_romance",
+  "repeatable": true,
+  "heartstead": true,
+  "entry": {
+    "question": "conversations.cat.heartstead",
+    "answer": "heartstead_relationships_romance"
+  },
+  "return_question": "conversations.cat.heartstead",
+  "leave_lines": {
+    "en": [
+      "Neighbors keep life interesting, even on prickly days.",
+      "Glad I could talk that through without turning it into square-wide drama.",
+      "Take care — tell folks I said hello if you cross paths."
+    ],
+    "pt": [
+      "Os vizinhos deixam a vida animada, até nos dias mais complicados.",
+      "Bom poder conversar sobre isso sem virar fofoca na praça toda.",
+      "Se cuida — manda um abraço pro pessoal se cruzar com eles."
+    ]
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "Let's leave folks to their own business for now.",
+    "pt": "Deixa o pessoal com as histórias deles por hoje."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Anyone else around town on your mind?",
+      "pt": "Mais alguém da vila que você queria comentar?"
+    },
+    "leave": {
+      "en": "Keep the peace out there.",
+      "pt": "Fica em paz por aí."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Living elbow-to-elbow means friendships spark quickly, rivalries flare up, and hearts keep everybody guessing.",
+        "Between old friends, stubborn rivals, and quiet affection, nobody around here is ever truly a stranger for long.",
+        "Half the stories in town start over shared bread and end with somebody holding a grudge or catching feelings."
+      ],
+      "pt": [
+        "Viver lado a lado faz amizades crescerem rápido, rixas aparecerem e corações mudarem de rumo.",
+        "Entre grandes amigos, rivais teimosos e afetos discretos, ninguém fica desconhecido por muito tempo.",
+        "Metade das histórias daqui começa numa mesa dividida e termina em reconciliação ou romance."
+      ]
+    },
+    "open": {
+      "subject": "heartstead_relationships_romance.social_circle",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "confide",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "vars_used": [
+        "heartstead_friend"
+      ],
+      "prompt": {
+        "en": "The people closest to you around the village.",
+        "pt": "As pessoas mais próximas de você na vila."
+      },
+      "lines": {
+        "en": [
+          "Lately I've been counting on %2$s whenever the week gets noisy. Good friends are worth gold.",
+          "Funny how one steady ally like %2$s makes every setback in this village bearable.",
+          "If I'm ever looking for real company around sunset, odds are %2$s is where I head first."
+        ],
+        "pt": [
+          "Ultimamente tenho contado muito com %2$s quando a semana aperta. Amizade assim vale ouro.",
+          "Engraçado como ter alguém firme como %2$s deixa qualquer perrengue mais leve.",
+          "Quando procuro companhia sincera no fim da tarde, quase sempre é com %2$s que converso."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_friendship_story",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What brought the two of you closer?",
+            "pt": "O que aproximou vocês dois?"
+          },
+          "phrases": [
+            "what brought you closer together"
+          ],
+          "phrases_pt": [
+            "o que aproximou voces dois"
+          ],
+          "requires_any": [
+            "closer",
+            "together",
+            "aproximou",
+            "voces"
+          ],
+          "disposition": {
+            "familiarity": 2,
+            "warmth": 1
+          },
+          "reaction": {
+            "id": "friend_origin",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Just trading jokes between shifts until one day we realized we'd trust each other with anything.",
+                "Honestly? Showing up on a rainy evening when nobody else bothered."
+              ],
+              "pt": [
+                "Só trocando conversa entre os turnos até perceber que confiava de olhos fechados.",
+                "Aparecendo num dia chuvoso em que mais ninguém lembrou."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "compliment_heart",
+          "stance": "empathy",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "You're easy to warm up to once folks know you.",
+            "pt": "Fica fácil gostar de você quando a gente te conhece."
+          },
+          "phrases": [
+            "youre easy to warm up to"
+          ],
+          "phrases_pt": [
+            "fica facil gostar de voce"
+          ],
+          "requires_any": [
+            "warm",
+            "easy",
+            "gostar",
+            "conhece"
+          ],
+          "disposition": {
+            "warmth": 3,
+            "familiarity": 2
+          },
+          "affection": {
+            "decision": "topic.heartstead_rel.compliment_heart",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_react": {
+              "emotion": "love",
+              "gesture": "wave",
+              "duration_ticks": 60
+            }
+          },
+          "reaction": {
+            "id": "touched",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Careful, you're going to make me blush right here in the street.",
+                "Takes one kind soul to recognize another. Appreciate hearing that from you."
+              ],
+              "pt": [
+                "Cuidado que assim você me deixa sem jeito aqui na rua.",
+                "Um coração bom reconhece o outro. Adorei ouvir isso de você."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "offer_mediation",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "If there's tension with anyone, let's smooth it out.",
+            "pt": "Se tiver algum atrito com alguém, posso ajudar a resolver."
+          },
+          "phrases": [
+            "if theres tension lets smooth it out"
+          ],
+          "phrases_pt": [
+            "se tiver atrito posso ajudar a resolver"
+          ],
+          "requires_any": [
+            "tension",
+            "smooth",
+            "atrito",
+            "resolver"
+          ],
+          "disposition": {
+            "trust": 2,
+            "respect": 1
+          },
+          "reaction": {
+            "id": "glad_mediator",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Good to know somebody around here cares about keeping the village steady.",
+                "I'll remember that — most arguments shrink fast once both sides slow down."
+              ],
+              "pt": [
+                "Bom saber que alguém se importa em manter a paz da vila.",
+                "Vou lembrar disso — quase toda briga diminui quando os dois param pra ouvir."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    },
+    "more": {
+      "subject": "heartstead_relationships_romance.romantic_and_trust",
+      "act": "disclose",
+      "polarity": "mixed",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "confide",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "What makes a bond last around here.",
+        "pt": "O que faz um laço durar de verdade."
+      },
+      "lines": {
+        "en": [
+          "Anyone can laugh when tables are full; you learn who really cares when tempers fray.",
+          "Flirting is easy in sunny weather, though real loyalty takes honest apologies when words slip.",
+          "I remember small gestures way longer than grand speeches."
+        ],
+        "pt": [
+          "Qualquer um sorri com a mesa farta; você conhece as pessoas de verdade quando o clima fecha.",
+          "Galanteio em dia bonito é fácil, mas lealdade pede pedido de desculpas sincero quando erramos.",
+          "Eu guardo gestos pequenos na memória por muito mais tempo que grandes discursos."
+        ]
+      },
+      "replies": [
+        {
+          "name": "express_sincere_care",
+          "stance": "encouragement",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Remembering you matters to me too.",
+            "pt": "Cuidar de você também importa muito pra mim."
+          },
+          "phrases": [
+            "caring for you matters to me too"
+          ],
+          "phrases_pt": [
+            "cuidar de voce importa muito pra mim"
+          ],
+          "requires_any": [
+            "caring",
+            "matters",
+            "cuidar",
+            "importa"
+          ],
+          "disposition": {
+            "trust": 2,
+            "warmth": 3,
+            "familiarity": 1
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_react": {
+              "emotion": "love",
+              "gesture": "nod",
+              "duration_ticks": 60
+            },
+            "conversations_heartstead_moodlet": {
+              "id": "mcaconversations_cherished",
+              "label": "Heard sincere words",
+              "delta": 1,
+              "duration_ticks": 4800,
+              "icon": "heart"
+            }
+          },
+          "reaction": {
+            "id": "warm_bond",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Saying it plainly like that means more than flowers ever could.",
+                "Hold onto that — folks like us don't cross paths every season."
+              ],
+              "pt": [
+                "Falar com essa sinceridade vale mais que qualquer presente.",
+                "Guarda isso — gente que se entende assim é rara."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "brush_off_talk",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "rebuffed",
+          "label": {
+            "en": "Sounds overly dramatic for a small village.",
+            "pt": "Parece drama demais pra uma vila tão pequena."
+          },
+          "phrases": [
+            "sounds overly dramatic for a small village"
+          ],
+          "phrases_pt": [
+            "parece drama demais pra uma vila pequena"
+          ],
+          "requires_any": [
+            "dramatic",
+            "village",
+            "drama",
+            "vila"
+          ],
+          "disposition": {
+            "warmth": -2,
+            "tension": 1
+          },
+          "reaction": {
+            "id": "pulled_back",
+            "act": "qualify",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Fair enough. Small villages still have real people inside them, though.",
+                "I'll keep my thoughts to myself then."
+              ],
+              "pt": [
+                "Tudo bem. Mesmo numa vila pequena as pessoas têm coração.",
+                "Então vou guardar isso comigo."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          },
+          "affection": {
+            "decision": "topic.heartstead_relationships_romance.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          }
+        }
+      ],
+      "epistemic": "observed"
+    }
+  },
+  "scenes": [
+    {
+      "name": "rival_friction_gossip",
+      "subject": "heartstead_relationships_romance.rival_friction",
+      "shape": "confide",
+      "act": "complain",
+      "polarity": "negative",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "heartstead.rival",
+          "present": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "pueblovivo"
+      ],
+      "base_priority": 44,
+      "cooldown_days": 2,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [
+        "heartstead_rival"
+      ],
+      "prompt": {
+        "en": "Friction with %2$s.",
+        "pt": "Clima pesado com %2$s."
+      },
+      "lines": {
+        "en": [
+          "Don't repeat this all over the tavern, but every time %2$s walks past, my jaw clenches.",
+          "Had words with %2$s recently and neither of us backed down half an inch.",
+          "I try to keep things civil, yet %2$s knows every single button to push."
+        ],
+        "pt": [
+          "Não espalha na taverna, mas toda vez que %2$s passa por perto já fecha o tempo.",
+          "Bati boca com %2$s faz pouco tempo e nenhum dos dois cedeu um centímetro.",
+          "Eu tento manter a educação, mas %2$s parece escolher o jeito certo de me tirar do sério."
+        ]
+      },
+      "replies": [
+        {
+          "name": "counsel_reconciliation",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "Take a breath first — grudges rot faster than apples.",
+            "pt": "Respira fundo antes — mágoa estraga o dia de quem carrega."
+          },
+          "phrases": [
+            "grudges rot faster than apples"
+          ],
+          "phrases_pt": [
+            "magoa estraga o dia de quem carrega"
+          ],
+          "requires_any": [
+            "grudges",
+            "apples",
+            "magoa",
+            "estraga"
+          ],
+          "disposition": {
+            "respect": 2,
+            "trust": 1
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_react": {
+              "emotion": "neutral",
+              "gesture": "nod",
+              "duration_ticks": 50
+            }
+          },
+          "reaction": {
+            "id": "cooled_down",
+            "act": "accept",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Ugh... hate when you make sense. Give me a day and I'll try talking civilly.",
+                "Maybe I flared up quicker than needed. Appreciate the steady voice."
+              ],
+              "pt": [
+                "Afe... pior que você tem razão. Me dá um tempo e tento conversar numa boa.",
+                "Talvez eu tenha esquentado rápido demais. Valeu pelo conselho sensato."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_what_happened",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What kicked the argument off?",
+            "pt": "O que começou essa discussão?"
+          },
+          "phrases": [
+            "what kicked the argument off"
+          ],
+          "phrases_pt": [
+            "o que comecou essa discussao"
+          ],
+          "requires_any": [
+            "kicked",
+            "argument",
+            "comecou",
+            "discussao"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "recounted_spat",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Pride, mostly — one sharp remark in front of neighbors and neither of us swallowed it.",
+                "Started over something small, and now both of us forgot half the reason why."
+              ],
+              "pt": [
+                "Orgulho, na maior parte — uma resposta atravessada na frente de todo mundo.",
+                "Começou por bobagem, e agora virou teimosia dos dois lados."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    },
+    {
+      "name": "player_conflict_reconciliation",
+      "subject": "heartstead_relationships_romance.conflict_reconciliation",
+      "shape": "confide",
+      "act": "complain",
+      "polarity": "negative",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "rel.has_conflict",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "pueblovivo"
+      ],
+      "base_priority": 52,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "prompt": {
+        "en": "Things have been tense between the two of us.",
+        "pt": "O clima ficou estranho entre nós dois."
+      },
+      "lines": {
+        "en": [
+          "We've got unfinished tension between us, and pretending everything's fine won't mend it.",
+          "Look, I still remember how sharp things got last time we fell out.",
+          "If we want to patch things up properly, it takes patience — not one rushed line."
+        ],
+        "pt": [
+          "Tem coisa mal resolvida entre nós dois, e fingir que nada aconteceu não conserta.",
+          "Olha, eu ainda lembro bem da última vez que a gente se desentendeu.",
+          "Se você quer fazer as pazes de verdade, leva tempo e sinceridade."
+        ]
+      },
+      "replies": [
+        {
+          "name": "sincere_apology",
+          "stance": "empathy",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "I'm truly sorry. I want to make this right over time.",
+            "pt": "Me desculpa de verdade. Quero consertar isso aos poucos."
+          },
+          "phrases": [
+            "im sorry i want to make this right"
+          ],
+          "phrases_pt": [
+            "me desculpa quero consertar isso"
+          ],
+          "requires_any": [
+            "sorry",
+            "right",
+            "desculpa",
+            "consertar"
+          ],
+          "disposition": {
+            "trust": 2,
+            "warmth": 2,
+            "tension": -2
+          },
+          "heartstead_actions": {
+            "conversations_heartstead_reconcile": {
+              "severity": "minor_disagreement",
+              "note": "dialogue_apology"
+            },
+            "conversations_heartstead_react": {
+              "emotion": "neutral",
+              "gesture": "nod",
+              "duration_ticks": 60
+            }
+          },
+          "reaction": {
+            "id": "began_mending",
+            "act": "accept",
+            "polarity": "mixed",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "It'll take more than one evening to forget completely, though hearing you own it is a real start.",
+                "Alright. Let's take it step by step and earn back what slipped."
+              ],
+              "pt": [
+                "Não apaga tudo numa hora, mas ouvir você assumir já é um recomeço honesto.",
+                "Tá bom. Vamos aos poucos, um passo de cada vez."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_how_to_rebuild",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What would help rebuild trust between us?",
+            "pt": "O que ajudaria a reconstruir nossa confiança?"
+          },
+          "phrases": [
+            "what would help rebuild trust"
+          ],
+          "phrases_pt": [
+            "o que ajudaria a reconstruir confianca"
+          ],
+          "requires_any": [
+            "rebuild",
+            "trust",
+            "reconstruir",
+            "confianca"
+          ],
+          "disposition": {
+            "trust": 1,
+            "respect": 1
+          },
+          "reaction": {
+            "id": "stated_boundary",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Consistency. Show up decently tomorrow and the day after, without empty promises.",
+                "Mean what you say, listen when I speak, and let time prove the rest."
+              ],
+              "pt": [
+                "Constância. Trata direito amanhã e depois, sem promessa vazia.",
+                "Fala sério, escuta quando eu responder, e deixa o tempo provar."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    }
+  ]
+}

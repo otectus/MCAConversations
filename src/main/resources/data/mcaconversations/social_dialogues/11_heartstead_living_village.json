@@ -1,0 +1,141 @@
+{
+  "topics": {
+    "heartstead_shared_dining": {
+      "domain": "invitations",
+      "schema_version": 1,
+      "weight": 11,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": {
+        "min_familiarity": 0.25,
+        "max_resentment": 0.3,
+        "required_integrations": ["heartstead"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.heartstead.dining.start",
+          "responses": [
+            {
+              "id": "gladly_dine",
+              "label": "mcaconversations.social20.heartstead.dining.r.accept",
+              "attitude": "friendly",
+              "next": "table",
+              "deltas": { "affection": 0.04, "familiarity": 0.04 },
+              "emotion": "anticipation"
+            },
+            {
+              "id": "busy_right_now",
+              "label": "mcaconversations.social20.heartstead.dining.r.raincheck",
+              "attitude": "formal",
+              "end": true
+            }
+          ]
+        },
+        "table": {
+          "phrase": "mcaconversations.social20.heartstead.dining.table",
+          "responses": [
+            {
+              "id": "savor_together",
+              "label": "mcaconversations.social20.heartstead.dining.r.toast",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "affection": 0.04, "familiarity": 0.04 },
+              "emotion": "happiness",
+              "memory": "shared_activity"
+            }
+          ]
+        }
+      }
+    },
+    "heartstead_zoo_companionship": {
+      "domain": "activities",
+      "schema_version": 1,
+      "weight": 10,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "conditions": {
+        "min_familiarity": 0.2,
+        "max_resentment": 0.35,
+        "required_integrations": ["heartstead"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.heartstead.zoo.start",
+          "responses": [
+            {
+              "id": "visit_enclosures",
+              "label": "mcaconversations.social20.heartstead.zoo.r.visit",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "familiarity": 0.04, "affection": 0.03 },
+              "emotion": "happiness",
+              "memory": "shared_activity"
+            },
+            {
+              "id": "ask_pet_habits",
+              "label": "mcaconversations.social20.heartstead.zoo.r.ask",
+              "attitude": "humorous",
+              "end": true,
+              "deltas": { "familiarity": 0.03 },
+              "emotion": "contentment"
+            }
+          ]
+        }
+      }
+    },
+    "heartstead_village_milestone": {
+      "domain": "community",
+      "schema_version": 1,
+      "weight": 9,
+      "cooldown_days": 3,
+      "entry_node": "start",
+      "conditions": {
+        "max_resentment": 0.4,
+        "required_integrations": ["heartstead"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.heartstead.settlement.start",
+          "responses": [
+            {
+              "id": "celebrate_growth",
+              "label": "mcaconversations.social20.heartstead.settlement.r.celebrate",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "respect": 0.04, "familiarity": 0.03 },
+              "emotion": "pride",
+              "memory": "celebration"
+            }
+          ]
+        }
+      }
+    },
+    "heartstead_watch_comradeship": {
+      "domain": "community",
+      "schema_version": 1,
+      "weight": 9,
+      "cooldown_days": 3,
+      "entry_node": "start",
+      "conditions": {
+        "min_respect": 0.2,
+        "max_resentment": 0.4,
+        "required_integrations": ["heartstead"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.heartstead.rpg.start",
+          "responses": [
+            {
+              "id": "stand_shoulder_to_shoulder",
+              "label": "mcaconversations.social20.heartstead.rpg.r.stand",
+              "attitude": "respectful",
+              "end": true,
+              "deltas": { "trust": 0.04, "respect": 0.04 },
+              "emotion": "pride"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

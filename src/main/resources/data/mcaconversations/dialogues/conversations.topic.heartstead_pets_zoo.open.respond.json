@@ -1,0 +1,109 @@
+{
+  "answers": [
+    {
+      "name": "visit_zoo_together",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_pets_zoo.open.zoo_bound"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_pets_zoo.animals_around_town",
+              "deltas": {
+                "warmth": 2,
+                "familiarity": 2
+              }
+            },
+            "conversations_heartstead_order": {
+              "order": "zoo"
+            },
+            "conversations_heartstead_react": {
+              "emotion": "happy",
+              "gesture": "wave",
+              "duration_ticks": 60
+            },
+            "next": "conversations.topic.heartstead_pets_zoo.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_pets_zoo.open.zoo_bound"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_animal_stories",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_pets_zoo.open.told_antics"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_pets_zoo.animals_around_town",
+              "deltas": {
+                "familiarity": 2
+              }
+            },
+            "next": "conversations.topic.heartstead_pets_zoo.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_pets_zoo.open.told_antics"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "praise_animal_care",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "heartstead_pets_zoo.open.proud_caretaker"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.heartstead_pets.praise_care",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "heartstead_pets_zoo.animals_around_town",
+              "deltas": {
+                "warmth": 2,
+                "respect": 1
+              }
+            },
+            "next": "conversations.topic.heartstead_pets_zoo.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.heartstead_pets_zoo.open.proud_caretaker"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.heartstead",
+            "conversations_say": {
+              "phrase": "conversations.scene.heartstead_pets_zoo.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
