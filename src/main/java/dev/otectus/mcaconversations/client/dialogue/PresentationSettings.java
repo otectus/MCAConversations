@@ -52,6 +52,29 @@ public final class PresentationSettings {
         /** True when Townstead is present and owns a dialogue presentation of its own. */
         boolean townsteadPresent();
 
+        /** True when the Townstead mod is installed (even while Conversations owns the UI). */
+        default boolean townsteadLoaded() {
+            return townsteadPresent();
+        }
+
+        /** True when the installed Townstead jar exposes its RPG dialogue screen. */
+        default boolean townsteadSupported() {
+            return true;
+        }
+
+        /** True when Townstead's own {@code [dialogue] useRpgDialogue} switch is enabled. */
+        default boolean townsteadRpgEnabled() {
+            return true;
+        }
+
+        /** {@code [display] overrideTownsteadDialogueGui}: true = MCA: Conversations, false = Townstead RPG. */
+        default boolean overrideTownsteadDialogueGui() {
+            return !townsteadPresent();
+        }
+
+        default void overrideTownsteadDialogueGui(boolean value) {
+        }
+
         // --- 1.8.3: villager gestures and attention signals. Defaults keep older stores working. ---
 
         default McaConversationsConfig.VillagerGestures gestures() {
@@ -172,7 +195,10 @@ public final class PresentationSettings {
     /** Volume steps, so one key press is a usable change rather than a hundredth. */
     static final double VOLUME_STEP = 0.05D;
 
-    public record Row(String id, Component label, Component value) {
+    public record Row(String id, Component label, Component value, Component tooltip) {
+        public Row(String id, Component label, Component value) {
+            this(id, label, value, null);
+        }
     }
 
     private final Store store;
@@ -181,8 +207,31 @@ public final class PresentationSettings {
         this.store = store;
     }
 
+    public dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.Resolution dialogueMenuResolution() {
+        return dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.resolve(
+                store.overrideTownsteadDialogueGui(),
+                store.townsteadLoaded(),
+                store.townsteadSupported(),
+                store.townsteadRpgEnabled());
+    }
+
+    public Component dialogueMenuValue() {
+        return dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.choiceLabel(
+                dialogueMenuResolution().configured());
+    }
+
     public List<Row> rows() {
-        List<Row> rows = new ArrayList<>(5);
+        List<Row> rows = new ArrayList<>(6);
+        var menuResolution = dialogueMenuResolution();
+        if (menuResolution.townsteadLoaded()
+                || menuResolution.configured()
+                        == dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.Choice.TOWNSTEAD_RPG) {
+            rows.add(new Row("dialogue_menu",
+                    Component.translatable("gui.mcaconversations.settings.dialogue_menu"),
+                    dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.choiceLabel(
+                            menuResolution.configured()),
+                    Component.translatable("gui.mcaconversations.settings.dialogue_menu.tooltip")));
+        }
         rows.add(new Row("style", Component.translatable("gui.mcaconversations.settings.style"),
                 styleValue()));
         rows.add(new Row("motion", Component.translatable("gui.mcaconversations.settings.motion"),
@@ -262,10 +311,10 @@ public final class PresentationSettings {
                 styleName(configured), styleName(effective));
     }
 
-    /** The sentence about Townstead's own presentation, or null when Townstead is not installed. */
+    /** Status note about Townstead/Conversations dialogue menu ownership or fallback reason, or null. */
     public Component townsteadNote() {
-        return store.townsteadPresent()
-                ? Component.translatable("gui.mcaconversations.settings.townstead") : null;
+        return dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.statusNote(
+                dialogueMenuResolution());
     }
 
     /** Cycles one row by {@code direction}; true when the stored value actually changed. */
@@ -274,6 +323,7 @@ public final class PresentationSettings {
             return false;
         }
         switch (rows().get(rowIndex).id()) {
+            case "dialogue_menu" -> store.overrideTownsteadDialogueGui(!store.overrideTownsteadDialogueGui());
             case "style" -> store.style(next(DialogueMenuStyle.values(), store.style(), direction));
             case "motion" -> store.motion(next(MotionMode.values(), store.motion(), direction));
             case "reveal" -> store.reveal(next(QuestionReveal.values(), store.reveal(), direction));

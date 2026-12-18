@@ -196,6 +196,9 @@ public final class McaHandles {
     private static final MethodHandle H_REL_ENGAGED_WITH = R.handle(McaBinding.REL_IS_ENGAGED_WITH);
     private static final MethodHandle H_REL_PROMISED = R.handle(McaBinding.REL_IS_PROMISED);
     private static final MethodHandle H_REL_PROMISED_TO = R.handle(McaBinding.REL_IS_PROMISED_TO);
+    private static final MethodHandle H_SAVE_GET_IF_PRESENT = R.handle(McaBinding.PLAYER_SAVE_GET_IF_PRESENT);
+    private static final MethodHandle H_NODE_IS_PLAYER = R.handle(McaBinding.NODE_IS_PLAYER);
+    private static final MethodHandle H_NODE_REL_STATE = R.handle(McaBinding.NODE_RELATIONSHIP_STATE);
     private static final MethodHandle H_NODE_RELATIVE = R.handle(McaBinding.NODE_IS_RELATIVE);
     private static final MethodHandle H_NODE_BLOOD_RELATIVE = R.handle(McaBinding.NODE_IS_BLOOD_RELATIVE);
     private static final MethodHandle H_NODE_GRAND_PARENT = R.handle(McaBinding.NODE_IS_GRAND_PARENT);
@@ -1350,6 +1353,125 @@ public final class McaHandles {
             return Optional.empty();
         }
         return Optional.ofNullable(enumName(ref(H_NODE_GENDER, familyNode(level, villagerUuid))));
+    }
+
+    /**
+     * Reads MCA's {@code PlayerSaveData.getRelationshipState()} for an online player without
+     * mutating save data, falling back to their family tree node when needed.
+     */
+    public static Optional<String> playerRelationshipState(ServerPlayer player) {
+        if (player == null) {
+            return Optional.empty();
+        }
+        Object data = staticRef(H_SAVE_GET, player);
+        if (data != null && R.has(McaBinding.REL_GET_STATE)) {
+            String state = enumName(ref(H_REL_STATE, data));
+            if (state != null) {
+                return Optional.of(state);
+            }
+        }
+        return playerRelationshipState(player.serverLevel(), player.getUUID());
+    }
+
+    /**
+     * Reads MCA's relationship state for a UUID using {@code PlayerSaveData.getIfPresent(level, uuid)}
+     * (never creating empty save data) and falling back to the family tree node.
+     */
+    public static Optional<String> playerRelationshipState(ServerLevel level, UUID playerUuid) {
+        if (level == null || playerUuid == null) {
+            return Optional.empty();
+        }
+        Object data = playerSaveIfPresent(level, playerUuid);
+        if (data != null && R.has(McaBinding.REL_GET_STATE)) {
+            String state = enumName(ref(H_REL_STATE, data));
+            if (state != null) {
+                return Optional.of(state);
+            }
+        }
+        if (R.has(McaBinding.NODE_RELATIONSHIP_STATE)) {
+            String state = enumName(ref(H_NODE_REL_STATE, familyNode(level, playerUuid)));
+            if (state != null) {
+                return Optional.of(state);
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** Reads MCA's partner UUID for an online player. */
+    public static Optional<UUID> playerPartnerUuid(ServerPlayer player) {
+        if (player == null) {
+            return Optional.empty();
+        }
+        Object data = staticRef(H_SAVE_GET, player);
+        if (data != null) {
+            Object raw = unwrap(ref(H_PARTNER_UUID, data));
+            if (raw instanceof UUID uuid
+                    && (uuid.getMostSignificantBits() != 0L || uuid.getLeastSignificantBits() != 0L)) {
+                return Optional.of(uuid);
+            }
+            Object node = ref(H_SAVE_FAMILY_ENTRY, data);
+            Optional<UUID> fromNode = nodeUuid(H_NODE_PARTNER, node);
+            if (fromNode.isPresent()) {
+                return fromNode;
+            }
+        }
+        return playerPartnerUuid(player.serverLevel(), player.getUUID());
+    }
+
+    /** Reads MCA's partner UUID for a UUID without creating empty {@code PlayerSaveData}. */
+    public static Optional<UUID> playerPartnerUuid(ServerLevel level, UUID playerUuid) {
+        if (level == null || playerUuid == null) {
+            return Optional.empty();
+        }
+        Object data = playerSaveIfPresent(level, playerUuid);
+        if (data != null) {
+            Object raw = unwrap(ref(H_PARTNER_UUID, data));
+            if (raw instanceof UUID uuid
+                    && (uuid.getMostSignificantBits() != 0L || uuid.getLeastSignificantBits() != 0L)) {
+                return Optional.of(uuid);
+            }
+        }
+        return nodeUuid(H_NODE_PARTNER, familyNode(level, playerUuid));
+    }
+
+    /** Reads MCA's partner display name for an online player. */
+    public static Optional<String> playerPartnerName(ServerPlayer player) {
+        if (player == null) {
+            return Optional.empty();
+        }
+        Object data = staticRef(H_SAVE_GET, player);
+        if (data != null && unwrap(ref(H_PARTNER_NAME, data)) instanceof Component c) {
+            String s = c.getString();
+            if (s != null && !s.isBlank()) {
+                return Optional.of(s);
+            }
+        }
+        return playerPartnerUuid(player).flatMap(uuid -> familyTreeName(player.serverLevel(), uuid));
+    }
+
+    /** True when the family-tree entry represents a player rather than an NPC villager. */
+    public static boolean isFamilyNodePlayer(ServerLevel level, UUID entityUuid) {
+        if (level == null || entityUuid == null) {
+            return false;
+        }
+        if (R.has(McaBinding.NODE_IS_PLAYER)) {
+            Object node = familyNode(level, entityUuid);
+            if (node != null && boolOf(H_NODE_IS_PLAYER, node)) {
+                return true;
+            }
+        }
+        return level.getServer() != null && level.getServer().getPlayerList().getPlayer(entityUuid) != null;
+    }
+
+    private static Object playerSaveIfPresent(ServerLevel level, UUID playerUuid) {
+        if (level == null || playerUuid == null || !R.has(McaBinding.PLAYER_SAVE_GET_IF_PRESENT)) {
+            return null;
+        }
+        try {
+            return unwrap(H_SAVE_GET_IF_PRESENT.invoke(level, playerUuid));
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     // --- Village and buildings --------------------------------------------------------------------

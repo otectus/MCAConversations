@@ -18,7 +18,10 @@ public abstract class TownsteadConfigDialogueOverrideMixin {
 
     @Inject(method = "isRpgDialogueEnabled", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
     private static void mcaconversations$overrideRpgDialogue(CallbackInfoReturnable<Boolean> cir) {
-        if (TownsteadDialogueGuiOverride.isOverrideActive()) {
+        if (dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.isBypassingConfigMixin()) {
+            return;
+        }
+        if (TownsteadDialogueGuiOverride.shouldOverrideConfigGate()) {
             cir.setReturnValue(false);
         }
     }

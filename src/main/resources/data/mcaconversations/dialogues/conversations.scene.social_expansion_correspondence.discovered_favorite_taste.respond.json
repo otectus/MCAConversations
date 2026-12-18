@@ -1,0 +1,67 @@
+{
+  "answers": [
+    {
+      "name": "note_discovered_taste",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "social_expansion_correspondence.discovered_favorite_taste.open.warm_taste_reply"
+            },
+            "conversations_disposition_apply": {
+              "topic": "social_expansion_correspondence.discovered_favorite",
+              "deltas": {
+                "warmth": 1,
+                "familiarity": 1
+              }
+            },
+            "next": "conversations.scene.social_expansion_correspondence.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_correspondence.discovered_favorite_taste.warm_taste_reply"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "open_device_from_taste",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "social_expansion_correspondence.discovered_favorite_taste.open.opened_from_taste"
+            },
+            "conversations_social_expansion_action": {
+              "action": "open_contact_device"
+            },
+            "next": "conversations.scene.social_expansion_correspondence.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_correspondence.discovered_favorite_taste.opened_from_taste"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_correspondence.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

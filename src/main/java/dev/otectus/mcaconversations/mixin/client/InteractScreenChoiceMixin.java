@@ -237,9 +237,15 @@ public abstract class InteractScreenChoiceMixin {
                 graphics, self.width, self.height, partialTick);
         if (restored != null) {
             dialogQuestionText = restored;
+            dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
+                    .renderNonCinematicActionPills(self, graphics, mouseX, mouseY, mcaconversations$villagerId);
             return;
         }
         if (!mcaconversations$suppressed) {
+            if (!mcaconversations$active() || !ClientChoiceController.cinematicDialogueEnabled()) {
+                dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
+                        .renderNonCinematicActionPills(self, graphics, mouseX, mouseY, mcaconversations$villagerId);
+            }
             return;
         }
         dialogQuestionText = mcaconversations$savedQuestion;
@@ -253,6 +259,8 @@ public abstract class InteractScreenChoiceMixin {
                 mcaconversations$speaker);
         mcaconversations$renderer.lapseReturn(() -> ClientChoiceController.returnToTopics(
                 mcaconversations$villagerId));
+        dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
+                .renderNonCinematicActionPills(self, graphics, mouseX, mouseY, mcaconversations$villagerId);
     }
 
     @Inject(method = {"keyPressed", "m_7933_"}, at = @At("HEAD"),
@@ -391,6 +399,13 @@ public abstract class InteractScreenChoiceMixin {
         }
         if (!mcaconversations$active()) {
             if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT
+                    && dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
+                            .clickNonCinematicActionPill((Screen) (Object) this, mouseX, mouseY,
+                                    mcaconversations$villagerId)) {
+                cir.setReturnValue(true);
+                return;
+            }
+            if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT
                     && mcaconversations$nativeOverlay.skipRevealIfInProgress(dialogQuestionText)) {
                 cir.setReturnValue(true);
             }
@@ -403,6 +418,11 @@ public abstract class InteractScreenChoiceMixin {
             return;
         }
         if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            return;
+        }
+        if (dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
+                .clickNonCinematicActionPill((Screen) (Object) this, mouseX, mouseY, mcaconversations$villagerId)) {
+            cir.setReturnValue(true);
             return;
         }
         DialogueHitTarget target = mcaconversations$renderer.click(mouseX, mouseY);
@@ -465,6 +485,12 @@ public abstract class InteractScreenChoiceMixin {
      */
     @Unique
     private void mcaconversations$releaseScreen() {
+        if (dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
+                .isSuspendingParentRelease(this)) {
+            CinematicHudSuppressor.clear();
+            dev.otectus.mcaconversations.client.camera.ConversationCameraController.release();
+            return;
+        }
         ClientChoiceMessages.state().clearLocal(ConversationSession.Frontend.GUI);
         if (!ClientChoiceMessages.retiredByServer()) {
             // The one exception: this window is closing because the server already ended the

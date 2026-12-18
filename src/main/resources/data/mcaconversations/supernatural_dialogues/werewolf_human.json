@@ -1,0 +1,102 @@
+{
+  "npc_type": "werewolf_human",
+  "role_badge": "gui.mcaconversations.native_dialogue.badge.werewolf_human",
+  "nodes": {
+    "root": {
+      "allow_back": false,
+      "prompts": [
+        {
+          "conditions": {
+            "full_moon": true
+          },
+          "prompt": "gui.mcaconversations.native_dialogue.werewolf.prompt.fullmoon"
+        },
+        {
+          "conditions": {
+            "has_memory": ["asked_werewolf_change"]
+          },
+          "prompt": "gui.mcaconversations.native_dialogue.werewolf.prompt.known"
+        },
+        {
+          "prompt": "gui.mcaconversations.native_dialogue.werewolf.prompt.neutral"
+        }
+      ],
+      "choices": [
+        {
+          "id": "after_change",
+          "label": "gui.mcaconversations.native_dialogue.werewolf.choice.change",
+          "cooldown_ticks": 1200,
+          "memory": "asked_werewolf_change",
+          "next_node": "moon_followup",
+          "replies": [
+            {
+              "conditions": {
+                "full_moon": true
+              },
+              "reply": "gui.mcaconversations.native_dialogue.werewolf.reply.change_fullmoon"
+            },
+            {
+              "reply": "gui.mcaconversations.native_dialogue.werewolf.reply.change_calm"
+            }
+          ]
+        },
+        {
+          "id": "keeping_restraint",
+          "label": "gui.mcaconversations.native_dialogue.werewolf.choice.restraint",
+          "cooldown_ticks": 1200,
+          "memory": "asked_werewolf_restraint",
+          "next_node": "moon_followup",
+          "replies": [
+            {
+              "conditions": {
+                "viewer_public_faction": ["werewolf"]
+              },
+              "reply": "gui.mcaconversations.native_dialogue.werewolf.reply.restraint_pack"
+            },
+            {
+              "reply": "gui.mcaconversations.native_dialogue.werewolf.reply.restraint_neutral"
+            }
+          ]
+        },
+        {
+          "id": "close_werewolf",
+          "label": "gui.mcaconversations.native_dialogue.werewolf.choice.farewell",
+          "close_on_select": true,
+          "replies": [
+            {
+              "reply": "gui.mcaconversations.native_dialogue.werewolf.reply.farewell"
+            }
+          ]
+        }
+      ]
+    },
+    "moon_followup": {
+      "allow_back": true,
+      "prompts": [
+        {
+          "prompt": "gui.mcaconversations.native_dialogue.werewolf.prompt.moon_branch"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ask_moon_cycles",
+          "label": "gui.mcaconversations.native_dialogue.werewolf.choice.moon_cycles",
+          "cooldown_ticks": 1200,
+          "memory": "asked_werewolf_cycles",
+          "next_node": "moon_followup",
+          "replies": [
+            {
+              "conditions": {
+                "full_moon": true
+              },
+              "reply": "gui.mcaconversations.native_dialogue.werewolf.reply.moon_tonight"
+            },
+            {
+              "reply": "gui.mcaconversations.native_dialogue.werewolf.reply.moon_distant"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

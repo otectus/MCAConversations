@@ -124,6 +124,10 @@ public final class SocialInitiativeEngine {
         if (ConversationPresence.ofPlayer(player.getUUID()).isPresent()) {
             return false;
         }
+        if (McaConversationsConfig.romanticExpansionQuietDuringPairedActivity()
+                && dev.otectus.mcaconversations.compat.RomanticExpansion.isPlayerInPairedActivity(player)) {
+            return false;
+        }
         int lastHurt = player.getLastHurtByMobTimestamp();
         if (lastHurt > 0 && (player.tickCount - lastHurt) < COMBAT_QUIET_TICKS) {
             return false;

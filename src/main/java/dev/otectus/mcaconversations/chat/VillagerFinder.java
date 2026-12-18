@@ -51,6 +51,8 @@ public final class VillagerFinder {
                 LivingEntity.class,
                 player.getBoundingBox().inflate(radius),
                 e -> McaCompat.isMcaVillager(e) && e.isAlive() && !e.isSleeping()
+                        // A transformed Townstead werewolf cannot talk or enter Chat Mode.
+                        && dev.otectus.mcaconversations.compat.Townstead.canTalk(e)
                         // Raiders' hidden persons cannot parley unless calmly surrendered in MobCompat 0.4.0.
                         && MobCompatPersons.isTalkablePerson(e)
                         // A Townstead Persona keeps its own authored interaction: typed chat, ambient

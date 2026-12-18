@@ -339,16 +339,153 @@ public final class McaCompat {
     }
 
     /**
+     * Authoritative MCA partnership view for a player, separating player spouses/fiances from
+     * MCA NPC villagers (avoiding upstream {@code IRelationshipManager.isEngaged} confusion).
+     */
+    public record PlayerPartnerView(
+            Optional<UUID> partnerUuid,
+            Optional<String> partnerName,
+            String relationshipState,
+            boolean partnerIsPlayer,
+            boolean marriedToPlayer,
+            boolean marriedToVillager,
+            boolean engagedWithPlayer,
+            boolean engagedWithVillager) {
+        public static final PlayerPartnerView SINGLE = new PlayerPartnerView(
+                Optional.empty(), Optional.empty(), "single",
+                false, false, false, false, false);
+    }
+
+    /**
+     * Resolves a player's authoritative MCA partnership state without misclassifying an NPC marriage
+     * as a player engagement.
+     */
+    public static PlayerPartnerView playerPartner(ServerPlayer player) {
+        if (player == null) {
+            return PlayerPartnerView.SINGLE;
+        }
+        Optional<UUID> partnerUuid = McaHandles.playerPartnerUuid(player);
+        Optional<String> partnerName = McaHandles.playerPartnerName(player);
+        String state = McaHandles.playerRelationshipState(player).orElse("single");
+        boolean partnerIsPlayer = partnerUuid.isPresent()
+                && ("married_to_player".equals(state)
+                || McaHandles.isFamilyNodePlayer(player.serverLevel(), partnerUuid.get()));
+        boolean marriedToPlayer = partnerUuid.isPresent()
+                && ("married_to_player".equals(state)
+                || ("married".equals(state) && partnerIsPlayer));
+        boolean marriedToVillager = partnerUuid.isPresent()
+                && ("married_to_villager".equals(state)
+                || ("married".equals(state) && !partnerIsPlayer));
+        boolean engagedWithPlayer = partnerUuid.isPresent()
+                && ("engaged".equals(state) || "promised".equals(state)) && partnerIsPlayer;
+        boolean engagedWithVillager = partnerUuid.isPresent()
+                && ("engaged".equals(state) || "promised".equals(state)) && !partnerIsPlayer;
+        return new PlayerPartnerView(
+                partnerUuid, partnerName, state, partnerIsPlayer,
+                marriedToPlayer, marriedToVillager, engagedWithPlayer, engagedWithVillager);
+    }
+
+    /** Resolves an MCA partnership view by UUID without creating empty player save data. */
+    public static PlayerPartnerView playerPartner(ServerLevel level, UUID playerUuid) {
+        if (level == null || playerUuid == null) {
+            return PlayerPartnerView.SINGLE;
+        }
+        if (level.getServer() != null) {
+            ServerPlayer online = level.getServer().getPlayerList().getPlayer(playerUuid);
+            if (online != null) {
+                return playerPartner(online);
+            }
+        }
+        Optional<UUID> partnerUuid = McaHandles.playerPartnerUuid(level, playerUuid);
+        Optional<String> partnerName = partnerUuid.flatMap(id -> McaHandles.familyTreeName(level, id));
+        String state = McaHandles.playerRelationshipState(level, playerUuid).orElse("single");
+        boolean partnerIsPlayer = partnerUuid.isPresent()
+                && ("married_to_player".equals(state)
+                || McaHandles.isFamilyNodePlayer(level, partnerUuid.get()));
+        boolean marriedToPlayer = partnerUuid.isPresent()
+                && ("married_to_player".equals(state)
+                || ("married".equals(state) && partnerIsPlayer));
+        boolean marriedToVillager = partnerUuid.isPresent()
+                && ("married_to_villager".equals(state)
+                || ("married".equals(state) && !partnerIsPlayer));
+        boolean engagedWithPlayer = partnerUuid.isPresent()
+                && ("engaged".equals(state) || "promised".equals(state)) && partnerIsPlayer;
+        boolean engagedWithVillager = partnerUuid.isPresent()
+                && ("engaged".equals(state) || "promised".equals(state)) && !partnerIsPlayer;
+        return new PlayerPartnerView(
+                partnerUuid, partnerName, state, partnerIsPlayer,
+                marriedToPlayer, marriedToVillager, engagedWithPlayer, engagedWithVillager);
+    }
+
+    public static boolean isFamilyNodePlayer(ServerLevel level, UUID entityUuid) {
+        return McaHandles.isFamilyNodePlayer(level, entityUuid);
+    }
+
+    /**
+     * True when MCA's family tree records a prohibited close/blood family bond between the villager
+     * and the player (never force-loads chunks; reads {@code FamilyTree} SavedData).
+     */
+    public static boolean isProhibitedFamilyRelation(Entity villager, ServerPlayer player) {
+        if (villager == null || player == null || !(villager.level() instanceof ServerLevel level)) {
+            return false;
+        }
+        UUID vId = villager.getUUID();
+        UUID pId = player.getUUID();
+        if (vId.equals(pId)) {
+            return true;
+        }
+        return isRelative(level, vId, pId)
+                || isRelative(level, pId, vId)
+                || isGrandParent(level, vId, pId)
+                || isGrandParent(level, pId, vId)
+                || isUncle(level, vId, pId)
+                || isUncle(level, pId, vId)
+                || McaHandles.parentsOf(level, vId).contains(pId)
+                || McaHandles.parentsOf(level, pId).contains(vId)
+                || McaHandles.siblingsOf(level, vId).contains(pId)
+                || McaHandles.childrenOf(level, vId).contains(pId);
+    }
+
+    /** Pure romance eligibility evaluator for deterministic unit testing and server validation. */
+    public static boolean isRomanceEligiblePure(
+            boolean isAdult,
+            boolean villagerMarriedToThisPlayer,
+            boolean villagerCommittedToOther,
+            boolean playerHasOtherPartner,
+            boolean prohibitedFamilyRelation) {
+        if (!isAdult || prohibitedFamilyRelation) {
+            return false;
+        }
+        if (villagerMarriedToThisPlayer) {
+            return true;
+        }
+        return !villagerCommittedToOther && !playerHasOtherPartner;
+    }
+
+    /**
      * The structural romance gate for the Attraction axis and all romantic content: the villager
-     * must be an adult, and either married to this player or not married at all. <b>Fails closed</b> —
-     * any MCA read failure means not eligible; a compat break must never open romance toward a
-     * child, teen, or someone else's spouse.
+     * must be an adult, non-relatives, and either married to this player or free of competing
+     * marriages/engagements on either side. <b>Fails closed</b> — any MCA read failure means not
+     * eligible; a compat break must never open romance toward a child, teen, close relative, or
+     * someone else's partner.
      */
     public static boolean isRomanceEligible(Entity villager, ServerPlayer player) {
         if (villager == null || player == null || !isAdult(villager)) {
             return false;
         }
-        return isMarriedToPlayer(villager, player.getUUID()) || !isMarried(villager);
+        UUID playerUuid = player.getUUID();
+        UUID villagerUuid = villager.getUUID();
+        boolean prohibited = isProhibitedFamilyRelation(villager, player);
+        boolean villagerMarriedToPlayer = isMarriedToPlayer(villager, playerUuid);
+        boolean villagerCommittedToOther = (isMarried(villager) && !villagerMarriedToPlayer)
+                || (isEngaged(villager) && !isEngagedWith(villager, playerUuid));
+        PlayerPartnerView partner = playerPartner(player);
+        boolean playerHasOtherPartner = (partner.marriedToPlayer() || partner.marriedToVillager()
+                || partner.engagedWithPlayer() || partner.engagedWithVillager())
+                && partner.partnerUuid().map(id -> !id.equals(villagerUuid)).orElse(true);
+        return isRomanceEligiblePure(
+                true, villagerMarriedToPlayer, villagerCommittedToOther,
+                playerHasOtherPartner, prohibited);
     }
 
     /** True when the villager's MCA age state is BABY (used for birth detection). Safe default: false. */

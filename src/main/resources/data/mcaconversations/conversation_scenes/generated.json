@@ -5708,6 +5708,392 @@
         "opening_beat": "ribbit_ways.trade_and_garden.open"
       }
     },
+    "topic.romantic_engagement_and_vows.bouquet_reflection": {
+      "purpose": "topic:romantic_engagement_and_vows",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "romantic.had_bouquet",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "romantic.engaged_to_player",
+            "is": false,
+            "unknown": "fail"
+          },
+          {
+            "field": "romantic.married_to_player",
+            "is": false,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "romantic_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 66,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.romantic_engagement_and_vows.bouquet_reflection.respond",
+        "opening_beat": "romantic_engagement_and_vows.bouquet_reflection.open"
+      }
+    },
+    "topic.romantic_engagement_and_vows.confidant_engagement_advice": {
+      "purpose": "topic:romantic_engagement_and_vows",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "romantic.engaged_to_player",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "romantic.confidant_knows_engagement",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "romantic.confidant_prefers_listen",
+            "is": false,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "romantic_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 75,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.romantic_engagement_and_vows.confidant_engagement_advice.respond",
+        "opening_beat": "romantic_engagement_and_vows.confidant_engagement_advice.open"
+      }
+    },
+    "topic.romantic_engagement_and_vows.confidant_engagement_listen": {
+      "purpose": "topic:romantic_engagement_and_vows",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "romantic.engaged_to_player",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "romantic.confidant_knows_engagement",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "romantic.confidant_prefers_listen",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "romantic_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 78,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.romantic_engagement_and_vows.confidant_engagement_listen.respond",
+        "opening_beat": "romantic_engagement_and_vows.confidant_engagement_listen.open"
+      }
+    },
+    "topic.romantic_engagement_and_vows.confide_engagement": {
+      "purpose": "topic:romantic_engagement_and_vows",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "romantic.engaged_to_player",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "romantic.confidant_knows_engagement",
+            "is": false,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "romantic_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 74,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 4
+      },
+      "route": {
+        "question": "conversations.scene.romantic_engagement_and_vows.confide_engagement.respond",
+        "opening_beat": "romantic_engagement_and_vows.confide_engagement.open"
+      }
+    },
+    "topic.romantic_engagement_and_vows.post_wedding_confidant_followup": {
+      "purpose": "topic:romantic_engagement_and_vows",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "romantic.married_to_player",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "romantic.confidant_can_follow_up_wedding",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "romantic_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 84,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.romantic_engagement_and_vows.post_wedding_confidant_followup.respond",
+        "opening_beat": "romantic_engagement_and_vows.post_wedding_confidant_followup.open"
+      }
+    },
+    "topic.romantic_engagement_and_vows.post_wedding_open_share": {
+      "purpose": "topic:romantic_engagement_and_vows",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "romantic.married_to_player",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "romantic.confidant_can_follow_up_wedding",
+            "is": false,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "romantic_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 68,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.romantic_engagement_and_vows.post_wedding_open_share.respond",
+        "opening_beat": "romantic_engagement_and_vows.post_wedding_open_share.open"
+      }
+    },
+    "topic.romantic_engagement_and_vows.separation_support": {
+      "purpose": "topic:romantic_engagement_and_vows",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "romantic.separated_recently",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "romantic.married_to_player",
+            "is": false,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "romantic_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 82,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.romantic_engagement_and_vows.separation_support.respond",
+        "opening_beat": "romantic_engagement_and_vows.separation_support.open"
+      }
+    },
+    "topic.romantic_shared_umbrella.rainy_day_umbrella_fond_recall": {
+      "purpose": "topic:romantic_shared_umbrella",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "romantic.confidant_can_recall_rainy_umbrella",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "romantic.confidant_umbrella_fond",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "weather.state",
+            "any_of": [
+              "rain",
+              "storm"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "romantic_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 88,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.romantic_shared_umbrella.rainy_day_umbrella_fond_recall.respond",
+        "opening_beat": "romantic_shared_umbrella.rainy_day_umbrella_fond_recall.open"
+      }
+    },
+    "topic.romantic_shared_umbrella.rainy_day_umbrella_mishap_recall": {
+      "purpose": "topic:romantic_shared_umbrella",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "romantic.confidant_can_recall_rainy_umbrella",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "romantic.confidant_umbrella_mishap",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "weather.state",
+            "any_of": [
+              "rain",
+              "storm"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "romantic_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 88,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.romantic_shared_umbrella.rainy_day_umbrella_mishap_recall.respond",
+        "opening_beat": "romantic_shared_umbrella.rainy_day_umbrella_mishap_recall.open"
+      }
+    },
+    "topic.romantic_shared_umbrella.share_umbrella_story": {
+      "purpose": "topic:romantic_shared_umbrella",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "romantic.had_shared_umbrella",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "romantic.confidant_knows_umbrella",
+            "is": false,
+            "unknown": "fail"
+          },
+          {
+            "field": "romantic.separated_recently",
+            "is": false,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "romantic_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 79,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.romantic_shared_umbrella.share_umbrella_story.respond",
+        "opening_beat": "romantic_shared_umbrella.share_umbrella_story.open"
+      }
+    },
     "topic.roots.a_long_line": {
       "purpose": "topic:roots",
       "shape": "observe",
@@ -6788,6 +7174,279 @@
         "thread": "shared_history.advice"
       }
     },
+    "topic.social_expansion_correspondence.discovered_favorite_taste": {
+      "purpose": "topic:social_expansion_correspondence",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "social_expansion.is_contact",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "social_expansion.discovered_favorite",
+            "is": "",
+            "not": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "social_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 64,
+        "cooldown_days": 3,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.social_expansion_correspondence.discovered_favorite_taste.respond",
+        "opening_beat": "social_expansion_correspondence.discovered_favorite_taste.open"
+      }
+    },
+    "topic.social_expansion_correspondence.pickup_completed_exchange": {
+      "purpose": "topic:social_expansion_correspondence",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "social_expansion.is_contact",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "social_expansion.completed_exchange",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "social_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 82,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 4
+      },
+      "route": {
+        "question": "conversations.scene.social_expansion_correspondence.pickup_completed_exchange.respond",
+        "opening_beat": "social_expansion_correspondence.pickup_completed_exchange.open"
+      }
+    },
+    "topic.social_expansion_correspondence.reunion_checkin": {
+      "purpose": "topic:social_expansion_correspondence",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "social_expansion.is_contact",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "social_expansion.has_reunion",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "social_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 74,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.social_expansion_correspondence.reunion_checkin.respond",
+        "opening_beat": "social_expansion_correspondence.reunion_checkin.open"
+      }
+    },
+    "topic.social_expansion_repair.reconciled_later_checkin": {
+      "purpose": "topic:social_expansion_repair",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "social_expansion.is_contact",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "social_expansion.reconciled_checkin_ready",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "social_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 89,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.social_expansion_repair.reconciled_later_checkin.respond",
+        "opening_beat": "social_expansion_repair.reconciled_later_checkin.open"
+      }
+    },
+    "topic.social_expansion_repair.strained_contact_apology": {
+      "purpose": "topic:social_expansion_repair",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "social_expansion.is_contact",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "social_expansion.tension",
+            "min": 1,
+            "unknown": "fail"
+          },
+          {
+            "field": "social_expansion.can_apologize",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "social_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 90,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 5
+      },
+      "route": {
+        "question": "conversations.scene.social_expansion_repair.strained_contact_apology.respond",
+        "opening_beat": "social_expansion_repair.strained_contact_apology.open"
+      }
+    },
+    "topic.social_expansion_repair.strained_contact_cooldown": {
+      "purpose": "topic:social_expansion_repair",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "social_expansion.is_contact",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "social_expansion.tension",
+            "min": 1,
+            "unknown": "fail"
+          },
+          {
+            "field": "social_expansion.can_apologize",
+            "is": false,
+            "unknown": "fail"
+          },
+          {
+            "field": "social_expansion.can_reconcile",
+            "is": false,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "social_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 86,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 4
+      },
+      "route": {
+        "question": "conversations.scene.social_expansion_repair.strained_contact_cooldown.respond",
+        "opening_beat": "social_expansion_repair.strained_contact_cooldown.open"
+      }
+    },
+    "topic.social_expansion_repair.strained_contact_reconcile": {
+      "purpose": "topic:social_expansion_repair",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "social_expansion.is_contact",
+            "is": true,
+            "unknown": "fail"
+          },
+          {
+            "field": "social_expansion.tension",
+            "min": 1,
+            "unknown": "fail"
+          },
+          {
+            "field": "social_expansion.can_reconcile",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "social_expansion"
+        ]
+      },
+      "selection": {
+        "base_priority": 92,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 5
+      },
+      "route": {
+        "question": "conversations.scene.social_expansion_repair.strained_contact_reconcile.respond",
+        "opening_beat": "social_expansion_repair.strained_contact_reconcile.open"
+      }
+    },
     "topic.standing.before_the_crown": {
       "purpose": "topic:standing",
       "shape": "confide",
@@ -7212,6 +7871,176 @@
       "route": {
         "question": "conversations.scene.values.what_it_cost_lately.respond",
         "opening_beat": "values.what_it_cost_lately.open"
+      }
+    },
+    "topic.vampirism_hunter_watch.hunter_comrades": {
+      "purpose": "topic:vampirism_hunter_watch",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "supernatural.speaker_faction",
+            "is": "hunter",
+            "unknown": "fail"
+          },
+          {
+            "field": "supernatural.viewer_public_faction",
+            "is": "hunter",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "vampirism"
+        ]
+      },
+      "selection": {
+        "base_priority": 62,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.vampirism_hunter_watch.hunter_comrades.respond",
+        "opening_beat": "vampirism_hunter_watch.hunter_comrades.open"
+      }
+    },
+    "topic.vampirism_night_routine.hunter_caution": {
+      "purpose": "topic:vampirism_night_routine",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "supernatural.speaker_faction",
+            "is": "vampire",
+            "unknown": "fail"
+          },
+          {
+            "field": "supernatural.viewer_public_faction",
+            "is": "hunter",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "vampirism"
+        ]
+      },
+      "selection": {
+        "base_priority": 64,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.vampirism_night_routine.hunter_caution.respond",
+        "opening_beat": "vampirism_night_routine.hunter_caution.open"
+      }
+    },
+    "topic.vampirism_night_routine.kin_shared_night": {
+      "purpose": "topic:vampirism_night_routine",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "supernatural.speaker_faction",
+            "is": "vampire",
+            "unknown": "fail"
+          },
+          {
+            "field": "supernatural.viewer_public_faction",
+            "is": "vampire",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "vampirism"
+        ]
+      },
+      "selection": {
+        "base_priority": 62,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.vampirism_night_routine.kin_shared_night.respond",
+        "opening_beat": "vampirism_night_routine.kin_shared_night.open"
+      }
+    },
+    "topic.vampirism_village_shadow.contested_totem_alarm": {
+      "purpose": "topic:vampirism_village_shadow",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "supernatural.village_contested",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "vampirism"
+        ]
+      },
+      "selection": {
+        "base_priority": 72,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.vampirism_village_shadow.contested_totem_alarm.respond",
+        "opening_beat": "vampirism_village_shadow.contested_totem_alarm.open"
+      }
+    },
+    "topic.vampirism_village_shadow.vampire_controlled_village": {
+      "purpose": "topic:vampirism_village_shadow",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "supernatural.village_faction",
+            "is": "vampire",
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "vampirism"
+        ]
+      },
+      "selection": {
+        "base_priority": 66,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.vampirism_village_shadow.vampire_controlled_village.respond",
+        "opening_beat": "vampirism_village_shadow.vampire_controlled_village.open"
       }
     },
     "topic.village.a_village_in_black": {
@@ -7791,6 +8620,42 @@
       "route": {
         "question": "conversations.scene.wellbeing.worn_out.respond",
         "opening_beat": "wellbeing.worn_out.open"
+      }
+    },
+    "topic.werewolves_after_the_change.human_form_struggle": {
+      "purpose": "topic:werewolves_after_the_change",
+      "shape": "confide",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "supernatural.speaker_form",
+            "is": "human",
+            "unknown": "fail"
+          },
+          {
+            "field": "supernatural.speaker_can_talk",
+            "is": true,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "werewolves"
+        ]
+      },
+      "selection": {
+        "base_priority": 60,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.werewolves_after_the_change.human_form_struggle.respond",
+        "opening_beat": "werewolves_after_the_change.human_form_struggle.open"
       }
     },
     "topic.witch_craft.storm_reagents": {

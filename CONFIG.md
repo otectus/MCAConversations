@@ -50,7 +50,7 @@ one you have trimmed by hand) picks up the new default.
 | `showSpeakerPortrait` | `true` | Show the speaking villager's portrait in the dialogue card header where the style supports it. The `MINIMAL` style intentionally omits the portrait; `RESPONSIVE` shows it when this is enabled and space allows; `MCA_ORIGINAL` follows MCA's own behavior |
 | `questionRevealMode` | `OFF` | How the villager's line appears: `OFF` shows it at once; `FAST` reveals it over a few ticks (ignored when `motionMode` is `OFF` and in `MCA_ORIGINAL` mode). Any input completes the reveal instantly |
 | `deliveredHistoryEntries` | `64` | How many delivered lines and sent responses the card's history drawer keeps in memory. The drawer is collapsed by default, holds only what this client actually received, is cleared on disconnect and world change, and is never written to disk or exported. `0` disables the drawer |
-| `overrideTownsteadDialogueGui` | `true` | *(2.0.1+)* Override Townstead's RPG dialogue screen by default (`true`) so MCA: Conversations owns dialogue presentation without editing `townstead-client.toml` (`CostumeTalk` preserved). Set `false` to let Townstead draw its RPG dialogue screen |
+| `overrideTownsteadDialogueGui` | `true` | *(2.0.1+, UI selector `Dialogue menu` in `2.0.3+`)* Single client source of truth for **Dialogue menu**: `true` = **MCA: Conversations** (overrides Townstead's RPG dialogue screen cleanly at the presentation layer without touching `townstead-client.toml`), `false` = **Townstead RPG** (yields ordinary villager dialogue — both MCA Talk and Townstead's Talk key `R` — to Townstead's `RpgDialogueScreen` whenever Townstead is installed, supported, and its `[dialogue] useRpgDialogue` is `true`; otherwise falls back safely with a clear localized reason while keeping `false` saved). Also configurable via Presentation settings (`P`), NeoForge/Forge Mod Config (`ConversationsClientSettingsScreen`), and `/conversations client settings|menu`. Townstead `CostumeTalk` and special interactions run unmodified in either mode |
 
 #### The two card utilities
 
@@ -644,6 +644,56 @@ Optional [MCA: Mob Compatibility](docs/COMPATIBILITY.md) (`0.3.4+` / `0.4.1+`) i
 
 Optional [Heartstead (`pueblovivo`)](docs/HEARTSTEAD_INTEGRATION.md) (`1.27.2` / `1.27.0`) integration. **Without Heartstead installed, none of this runs and standalone Conversations is unchanged.** See [Heartstead Integration Reference](docs/HEARTSTEAD_INTEGRATION.md) for all `22` Common `[heartstead]` settings (`enabled`, `needsSync`, `moodWriteback`, `personalityFacets`, `relationshipSync`, `memoryIngest`, `scheduleAwareness`, `activitiesAndInvitations`, `npcGroupCoordination`, `businessesEnabled`, `petsZooEnabled`, `settlementsEnabled`, `questsEnabled`, `rpgEnabled`, `chatDeduplication`, `giftDeduplication`, `townsteadPolicy = "AUTO"`, `sweepBatchSize = 16`, `actionCooldownTicks = 2400`, `moodletCooldownTicks = 2400`, `autonomousFrequencyScale = 1.0`, `debugLogging = false`) and all `8` Client `[heartstead]` presentation ownership toggles (`interactionOwnership`, `speechBubbleOwner`, `animationOwner`, `syncFacialExpressions`, `suppressDuplicateVoices`, `showInNeedsStrip`, `showInInfoDrawer`, `yieldCameraToAerial`).
 
+## `[vampirism]`
+
+Optional [Vampirism](docs/COMPATIBILITY.md#vampirism--werewolves-203) integration (`mcaconversations-common.toml`). With Vampirism absent, zero classes load and vanilla/MCA dialogue is unchanged.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `enabled` | `true` | Master toggle for native Vampirism reflection binding (`VampirismCapability` / `VampirismBinding`) and supernatural context source |
+| `topicsEnabled` | `true` | Enable contextual Vampirism branching topics (`vampirism_night_routine`, `vampirism_hunter_watch`, `vampirism_village_shadow`) and supernatural scene checks |
+| `nativeNpcDialogueEnabled` | `true` | Enable scoped server-authoritative dialogue (`NativeNpcDialogueService`) for eligible native Vampirism NPCs (`BasicHunterEntity`, `AdvancedHunterEntity`, `BasicVampireEntity`, `AdvancedVampireEntity`) when vanilla/mod interaction returns `PASS`, while preserving native trainer/task/basic menus and hostile exclusions |
+| `debugLogging` | `false` | Verbose diagnostic logging for Vampirism binding, identity resolution, and native NPC session checks |
+
+## `[werewolves]`
+
+Optional [Werewolves](docs/COMPATIBILITY.md#vampirism--werewolves-203) integration (`mcaconversations-common.toml`, requires Vampirism). With Werewolves absent, none of this runs.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `enabled` | `true` | Master toggle for Werewolves capability binding (`WerewolvesCapability` / `WerewolvesBinding`) and form/talkability tracking |
+| `topicsEnabled` | `true` | Enable the human-form werewolf branching topic (`werewolves_after_the_change`) and form context checks |
+| `nativeNpcDialogueEnabled` | `true` | Enable scoped server-authoritative dialogue (`NativeNpcDialogueService`) for eligible `HumanWerewolfEntity` NPCs in human form; suppresses all offers/replies/greetings cleanly when transformed or hostile |
+| `debugLogging` | `false` | Verbose diagnostic logging for Werewolves binding, form transitions, and session invalidation |
+
+## `[romantic_expansion]`
+
+Optional [MCA: Romantic Expansion (`mcaromanticexpansion`)](docs/ROMANTIC_EXPANSION_INTEGRATION.md) integration (`mcaconversations-common.toml` + `[romantic_expansion] yieldHudAndCamera` in `mcaconversations-client.toml`). Absent or disabled leaves all standalone Conversations flows unchanged.
+
+| Option | Scope | Default | Meaning |
+|---|---|---|---|
+| `enabled` | common | `true` | Master toggle for Romantic Expansion reflective binding (`RomanticExpansionBridge`) |
+| `dialogueTopics` | common | `true` | Enable engagement, wedding, umbrella, family, and separation topics (`romantic_engagement_and_vows`, `romantic_shared_umbrella`) |
+| `confidantMemory` | common | `true` | Allow per-(player, villager) private confidant memories, listening preferences, and rainy-day recalls |
+| `quietDuringPairedActivity` | common | `true` | Suppress NPC proactive initiatives while sharing an umbrella or participating in a carry interaction |
+| `debugLogging` | common | `false` | Verbose diagnostic logging for binding, reconciliation, and event observation (never logs letter text) |
+| `yieldHudAndCamera` | client | `true` | Yield Conversations cinematic camera, focus, and HUD cleanly while a Romantic Expansion screen or carry interaction is active |
+
+## `[social_expansion]`
+
+Optional [MCA Social Expansion (`mcasocial`)](docs/SOCIAL_EXPANSION_INTEGRATION.md) integration (`mcaconversations-common.toml` + client toggles in `mcaconversations-client.toml`). Absent or disabled leaves all native Social Expansion interfaces and standalone Conversations untouched.
+
+| Option | Scope | Default | Meaning |
+|---|---|---|---|
+| `enabled` | common | `true` | Master toggle for Social Expansion reflective binding (`SocialExpansionBridge`) |
+| `dialogueContinuity` | common | `true` | Enable finished-exchange continuity, reunions, check-ins, and discovered gift preferences in in-person dialogue |
+| `conflictIntegration` | common | `true` | Delegate in-person apology/reconciliation dialogue steps once through `mcasocial`'s `SocialActionService` |
+| `contextualContactRoute` | common | `true` | Enable one validated contextual shortcut to open a native contact screen when holding a social device |
+| `syncIntervalTicks` | common | `40` | Server ticks (`20`–`200`) between bounded online-player contact/exchange/deletion sweeps |
+| `debugLogging` | common | `false` | Verbose diagnostic logging for binding, ingestion, and Delete Contact / `/mcasocial forget` purges |
+| `showContextualAction` | client | `true` | Show the contextual Open Contact button in `CINEMATIC` dialogue when holding a valid social device |
+| `yieldCameraToScreens` | client | `true` | Yield Conversations cinematic camera and focus cleanly whenever a Social Expansion screen is open |
+
 ## `[debug]`
 
 | Option | Default | Meaning |
@@ -660,7 +710,7 @@ Optional API build overrides (`mcaQuestsApiPath`, `mcaReputationApiPath`) are Gr
 ## 2.0.0 Presentation & Living Social World Options
 
 ### Client `[camera]`, `[accessibility]`, and `[journal]` (`mcaconversations-client.toml`)
-- `display.dialogueMenuStyle` default is **`CINEMATIC`** in 2.0.0 (`CINEMATIC`, `RESPONSIVE`, `MINIMAL`, `MCA_ORIGINAL`); existing saved files retain their explicitly stored preference. `display.overrideTownsteadDialogueGui` (`true`, `2.0.1+`) overrides Townstead's RPG dialogue screen by default.
+- `display.dialogueMenuStyle` default is **`CINEMATIC`** in 2.0.0 (`CINEMATIC`, `RESPONSIVE`, `MINIMAL`, `MCA_ORIGINAL`); existing saved files retain their explicitly stored preference. `display.overrideTownsteadDialogueGui` (`true` default for new configs; UI **Dialogue menu**: `MCA: Conversations` vs `Townstead RPG`) selects presentation only (`true` overrides Townstead's RPG dialogue screen cleanly; `false` yields ordinary Talk routes to Townstead's `RpgDialogueScreen` when available and enabled).
 - `[camera]`: `cinematicCameraEnabled` (`true`), `cinematicFovOffset` (`-10.0`, range `-25.0..0.0`), `cinematicSmoothness` (`0.18`, range `0.05..1.0`), `cinematicYieldToTownstead` (`true`).
 - `[accessibility]`: `dialogueScale` (`1.0`, range `0.75..1.5`), `textSpeedMultiplier` (`1.0`, range `0.5..3.0`).
 - `[journal]`: `socialJournalEnabled` (`true`).

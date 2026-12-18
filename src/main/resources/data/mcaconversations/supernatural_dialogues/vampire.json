@@ -1,0 +1,131 @@
+{
+  "npc_type": "vampire",
+  "role_badge": "gui.mcaconversations.native_dialogue.badge.vampire",
+  "nodes": {
+    "root": {
+      "allow_back": false,
+      "prompts": [
+        {
+          "conditions": {
+            "viewer_public_faction": ["vampire"]
+          },
+          "prompt": "gui.mcaconversations.native_dialogue.vampire.prompt.kin"
+        },
+        {
+          "prompt": "gui.mcaconversations.native_dialogue.vampire.prompt.guarded"
+        }
+      ],
+      "choices": [
+        {
+          "id": "night_routine",
+          "label": "gui.mcaconversations.native_dialogue.vampire.choice.routine",
+          "cooldown_ticks": 1200,
+          "memory": "asked_vampire_routine",
+          "next_node": "night_followup",
+          "replies": [
+            {
+              "conditions": {
+                "viewer_public_faction": ["vampire"],
+                "viewer_min_rank": 4
+              },
+              "reply": "gui.mcaconversations.native_dialogue.vampire.reply.routine_elder"
+            },
+            {
+              "conditions": {
+                "viewer_public_faction": ["vampire"]
+              },
+              "reply": "gui.mcaconversations.native_dialogue.vampire.reply.routine_kin"
+            },
+            {
+              "reply": "gui.mcaconversations.native_dialogue.vampire.reply.routine_guarded"
+            }
+          ]
+        },
+        {
+          "id": "territory_check",
+          "label": "gui.mcaconversations.native_dialogue.vampire.choice.territory",
+          "cooldown_ticks": 1200,
+          "memory": "asked_vampire_territory",
+          "next_node": "territory_followup",
+          "replies": [
+            {
+              "conditions": {
+                "village_faction": ["vampire"]
+              },
+              "reply": "gui.mcaconversations.native_dialogue.vampire.reply.territory_vampire"
+            },
+            {
+              "conditions": {
+                "village_faction": ["hunter"]
+              },
+              "reply": "gui.mcaconversations.native_dialogue.vampire.reply.territory_hunter"
+            },
+            {
+              "reply": "gui.mcaconversations.native_dialogue.vampire.reply.territory_neutral"
+            }
+          ]
+        },
+        {
+          "id": "close_night",
+          "label": "gui.mcaconversations.native_dialogue.vampire.choice.farewell",
+          "close_on_select": true,
+          "replies": [
+            {
+              "reply": "gui.mcaconversations.native_dialogue.vampire.reply.farewell"
+            }
+          ]
+        }
+      ]
+    },
+    "night_followup": {
+      "allow_back": true,
+      "prompts": [
+        {
+          "prompt": "gui.mcaconversations.native_dialogue.vampire.prompt.night_branch"
+        }
+      ],
+      "choices": [
+        {
+          "id": "sunlight_precautions",
+          "label": "gui.mcaconversations.native_dialogue.vampire.choice.sunlight",
+          "cooldown_ticks": 1200,
+          "memory": "asked_vampire_sunlight",
+          "next_node": "night_followup",
+          "replies": [
+            {
+              "conditions": {
+                "viewer_public_faction": ["vampire"]
+              },
+              "reply": "gui.mcaconversations.native_dialogue.vampire.reply.sunlight_kin"
+            },
+            {
+              "reply": "gui.mcaconversations.native_dialogue.vampire.reply.sunlight_guarded"
+            }
+          ]
+        }
+      ]
+    },
+    "territory_followup": {
+      "allow_back": true,
+      "prompts": [
+        {
+          "prompt": "gui.mcaconversations.native_dialogue.vampire.prompt.territory_branch"
+        }
+      ],
+      "choices": [
+        {
+          "id": "local_truce",
+          "label": "gui.mcaconversations.native_dialogue.vampire.choice.truce",
+          "cooldown_ticks": 1200,
+          "memory": "asked_vampire_truce",
+          "next_node": "territory_followup",
+          "replies": [
+            {
+              "reply": "gui.mcaconversations.native_dialogue.vampire.reply.truce"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -87,7 +87,27 @@ public enum FeatureId {
     HEARTSTEAD_PETS_ZOO("heartstead_pets_zoo", () -> McaConversationsConfig.COMMON.heartsteadEnabled.get()
             && McaConversationsConfig.COMMON.heartsteadPetsZooEnabled.get()),
     HEARTSTEAD_RPG("heartstead_rpg", () -> McaConversationsConfig.COMMON.heartsteadEnabled.get()
-            && McaConversationsConfig.COMMON.heartsteadRpgEnabled.get());
+            && McaConversationsConfig.COMMON.heartsteadRpgEnabled.get()),
+
+    // MCA: Romantic Expansion features.
+    ROMANTIC_EXPANSION("romantic_expansion",
+            () -> McaConversationsConfig.COMMON.romanticExpansionEnabled.get()),
+    ROMANTIC_EXPANSION_DIALOGUE("romantic_expansion_dialogue",
+            () -> McaConversationsConfig.COMMON.romanticExpansionEnabled.get()
+                    && McaConversationsConfig.COMMON.romanticExpansionDialogueTopics.get()),
+    ROMANTIC_EXPANSION_CONFIDANT("romantic_expansion_confidant",
+            () -> McaConversationsConfig.COMMON.romanticExpansionEnabled.get()
+                    && McaConversationsConfig.COMMON.romanticExpansionConfidantMemory.get()),
+
+    // MCA Social Expansion features.
+    SOCIAL_EXPANSION("social_expansion",
+            () -> McaConversationsConfig.COMMON.socialExpansionEnabled.get()),
+    SOCIAL_EXPANSION_CONTINUITY("social_expansion_continuity",
+            () -> McaConversationsConfig.COMMON.socialExpansionEnabled.get()
+                    && McaConversationsConfig.COMMON.socialExpansionDialogueContinuity.get()),
+    SOCIAL_EXPANSION_CONFLICT("social_expansion_conflict",
+            () -> McaConversationsConfig.COMMON.socialExpansionEnabled.get()
+                    && McaConversationsConfig.COMMON.socialExpansionConflictIntegration.get());
 
     private static final Map<String, FeatureId> BY_NAME = index();
 

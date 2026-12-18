@@ -6256,6 +6256,262 @@
       ]
     },
     {
+      "name": "vampirism_hunter_watch",
+      "constraints": "!toddler,!baby",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.vampirism_hunter_watch.hunter_comrades"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.vampirism_hunter_watch.hunter_comrades",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "vampirism_hunter_watch",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "vampirism_hunter_watch.hunter_comrades.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.vampirism_hunter_watch",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.vampirism_hunter_watch.hunter_comrades.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.vampirism_hunter_watch.hunter_comrades"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.vampirism_hunter_watch.hunter_comrades"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "vampirism_hunter_watch",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "vampirism_hunter_watch.open"
+            },
+            "next": "conversations.topic.vampirism_hunter_watch.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.vampirism_hunter_watch.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.vampirism_hunter_watch.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vampirism_village_shadow",
+      "constraints": "!toddler,!baby",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.vampirism_village_shadow.contested_totem_alarm"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.vampirism_village_shadow.contested_totem_alarm",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "vampirism_village_shadow",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "vampirism_village_shadow.contested_totem_alarm.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.vampirism_village_shadow",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.vampirism_village_shadow.contested_totem_alarm.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.vampirism_village_shadow.contested_totem_alarm"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.vampirism_village_shadow.vampire_controlled_village"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.vampirism_village_shadow.vampire_controlled_village",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "vampirism_village_shadow",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "vampirism_village_shadow.vampire_controlled_village.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.vampirism_village_shadow",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.vampirism_village_shadow.vampire_controlled_village.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.vampirism_village_shadow.vampire_controlled_village"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.vampirism_village_shadow.contested_totem_alarm"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.vampirism_village_shadow.vampire_controlled_village"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "vampirism_village_shadow",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "vampirism_village_shadow.open"
+            },
+            "next": "conversations.topic.vampirism_village_shadow.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.vampirism_village_shadow.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.vampirism_village_shadow.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "back",
       "priority": 1000,
       "results": [

@@ -359,6 +359,24 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
     }
 
     @Override
+    public void townsteadActions(dev.otectus.mcaconversations.network.TownsteadSpecialActionsS2C message) {
+        synchronizeConnection();
+        dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient.accept(message);
+    }
+
+    @Override
+    public void nativeDialogueOpen(dev.otectus.mcaconversations.network.NativeNpcDialogueOpenS2C message) {
+        synchronizeConnection();
+        NativeNpcDialogueScreen.handleOpen(message);
+    }
+
+    @Override
+    public void nativeDialogueClose(dev.otectus.mcaconversations.network.NativeNpcDialogueCloseS2C message) {
+        synchronizeConnection();
+        NativeNpcDialogueScreen.handleClose(message);
+    }
+
+    @Override
     public void closed(ConversationClosedS2C message) {
         synchronizeConnection();
         UUID session = message.handle().sessionId();

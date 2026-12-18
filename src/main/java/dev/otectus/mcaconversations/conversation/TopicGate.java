@@ -43,6 +43,15 @@ public final class TopicGate {
         if (entry.townstead() && !dev.otectus.mcaconversations.compat.Townstead.contentEnabled()) return false;
         if (entry.townstead() && !TownsteadTopics.systemsOn(entry.id())) return false;
         if (entry.heartstead() && !allowsHeartsteadSubFeature(entry.id())) return false;
+        if (entry.vampirism() && !allowsVampirismTopic(entry.id(), villager, player)) return false;
+        if (entry.werewolves() && !allowsWerewolvesTopic(entry.id(), villager, player)) return false;
+        if (entry.romanticExpansion() && (!dev.otectus.mcaconversations.compat.RomanticExpansion.active()
+                || !dev.otectus.mcaconversations.McaConversationsConfig.romanticExpansionDialogueTopics())) {
+            return false;
+        }
+        if (entry.socialExpansion() && !allowsSocialExpansionTopic(entry.id(), villager, player)) {
+            return false;
+        }
         if (entry.kingdomGate().map(gate -> KingdomBridge.allows(gate, player, villager)).orElse(true) == false) {
             return false;
         }
@@ -109,6 +118,63 @@ public final class TopicGate {
             return dev.otectus.mcaconversations.McaConversationsConfig.heartsteadRpgEnabled();
         }
         return true;
+    }
+
+    private static boolean allowsSocialExpansionTopic(
+            String topicId,
+            net.minecraft.world.entity.Entity villager,
+            @javax.annotation.Nullable ServerPlayer player) {
+        if (player == null || !dev.otectus.mcaconversations.compat.SocialExpansion.active()) {
+            return false;
+        }
+        var snap = dev.otectus.mcaconversations.compat.SocialExpansion.snapshot(player, villager);
+        if (!snap.hasContact() || snap.deceased()) {
+            return false;
+        }
+        if (topicId != null && topicId.startsWith("social_expansion_repair")) {
+            return dev.otectus.mcaconversations.McaConversationsConfig.socialExpansionConflictIntegration()
+                    && (snap.tension() > 0 || dev.otectus.mcaconversations.social.socialexpansion
+                    .SocialExpansionEventIngest.evaluateCondition("reconciled_checkin_ready", villager, player));
+        }
+        return dev.otectus.mcaconversations.McaConversationsConfig.socialExpansionDialogueContinuity()
+                && (dev.otectus.mcaconversations.social.socialexpansion.SocialExpansionEventIngest
+                        .evaluateCondition("has_completed_exchange", villager, player)
+                || !snap.discoveredFavoriteCategory().isBlank()
+                || snap.hasReunionMoment());
+    }
+
+    private static boolean allowsVampirismTopic(
+            String topicId,
+            net.minecraft.world.entity.Entity villager,
+            @javax.annotation.Nullable net.minecraft.world.entity.player.Player player) {
+        if (!dev.otectus.mcaconversations.compat.vampirism.VampirismCompat.topicsEnabled()) {
+            return false;
+        }
+        var snap = dev.otectus.mcaconversations.compat.vampirism.VampirismCompat.snapshot(villager, player);
+        if (!snap.loaded()) {
+            return false;
+        }
+        if ("vampirism_night_routine".equals(topicId)) {
+            return snap.speakerIsVampire();
+        }
+        if ("vampirism_hunter_watch".equals(topicId)) {
+            return snap.speakerIsHunter();
+        }
+        if ("vampirism_village_shadow".equals(topicId)) {
+            return !snap.speakerIsVampire();
+        }
+        return true;
+    }
+
+    private static boolean allowsWerewolvesTopic(
+            String topicId,
+            net.minecraft.world.entity.Entity villager,
+            @javax.annotation.Nullable net.minecraft.world.entity.player.Player player) {
+        if (!dev.otectus.mcaconversations.compat.werewolves.WerewolvesCompat.topicsEnabled()) {
+            return false;
+        }
+        var snap = dev.otectus.mcaconversations.compat.werewolves.WerewolvesCompat.snapshot(villager, player);
+        return snap.loaded() && snap.speakerIsWerewolf() && snap.speakerHumanLike() && snap.speakerCanTalk();
     }
 
     /**
@@ -214,6 +280,10 @@ public final class TopicGate {
                 .map(entry -> entry.allowsAge(age)
                         && (!entry.townstead() || townsteadEvaluator.getAsBoolean())
                         && !entry.heartstead()
+                        && !entry.vampirism()
+                        && !entry.werewolves()
+                        && !entry.romanticExpansion()
+                        && !entry.socialExpansion()
                         && (entry.mobcompatSpecies().isEmpty()
                                 || mobcompatSpeciesEvaluator.test(entry.mobcompatSpecies()))
                         && (entry.mobcompatSurrenderStates().isEmpty()

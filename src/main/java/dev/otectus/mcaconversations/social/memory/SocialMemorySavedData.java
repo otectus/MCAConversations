@@ -295,6 +295,31 @@ public final class SocialMemorySavedData extends SavedData {
         return removedTotal;
     }
 
+    /**
+     * Purges only memories owned by {@code (villagerId, playerId)} whose {@code sourceMod} equals
+     * {@code targetSource}, preserving all unrelated Conversations memories for that pair.
+     */
+    public int removePairMemoriesBySource(UUID villagerId, UUID playerId, net.minecraft.resources.ResourceLocation targetSource) {
+        if (villagerId == null || playerId == null || targetSource == null) {
+            return 0;
+        }
+        List<SocialMemoryRecord> list = byVillager.get(villagerId);
+        if (list == null || list.isEmpty()) {
+            return 0;
+        }
+        int before = list.size();
+        list.removeIf(rec -> targetSource.equals(rec.sourceMod())
+                && rec.otherParticipantId().map(playerId::equals).orElse(false));
+        int removed = before - list.size();
+        if (removed > 0) {
+            if (list.isEmpty()) {
+                byVillager.remove(villagerId);
+            }
+            setDirty();
+        }
+        return removed;
+    }
+
     private static boolean isLegacyTierExpired(SocialMemoryRecord rec, long today, double retentionMult) {
         long age = Math.max(0L, today - rec.recordedGameDay());
         return switch (rec.tier()) {

@@ -91,7 +91,9 @@ public final class TownsteadCommand {
                                                 .executes(ctx -> explain(ctx.getSource(),
                                                         StringArgumentType.getString(ctx, "question"),
                                                         StringArgumentType.getString(ctx, "answer")))))))
-                .then(HeartsteadCommand.subtree());
+                .then(HeartsteadCommand.subtree())
+                .then(RomanticExpansionCommand.subtree())
+                .then(SocialExpansionCommand.subtree());
     }
 
     // --- namespace -----------------------------------------------------------------------------
@@ -106,6 +108,14 @@ public final class TownsteadCommand {
         say(source, "Heartstead (pueblovivo): " + (hsBridge.isAvailable()
                 ? hsBridge.detectedVersion() + ", compiled against MCA root " + hsBridge.variant().orElse("unknown")
                 : "not bound"));
+        var romBridge = dev.otectus.mcaconversations.compat.RomanticExpansion.bridge();
+        say(source, "Romantic Expansion (mcaromanticexpansion): " + (romBridge.isAvailable()
+                ? romBridge.detectedVersion() + ", API " + romBridge.apiVersion().orElse("unknown")
+                : romBridge.status().name().toLowerCase()));
+        var seBridge = dev.otectus.mcaconversations.compat.SocialExpansion.bridge();
+        say(source, "MCA Social Expansion (mcasocial): " + (seBridge.isAvailable()
+                ? seBridge.detectedVersion() + " (" + seBridge.capabilities().size() + " capabilities)"
+                : seBridge.status().name().toLowerCase()));
         return Command.SINGLE_SUCCESS;
     }
 

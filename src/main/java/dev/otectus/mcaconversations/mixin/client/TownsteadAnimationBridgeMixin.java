@@ -49,6 +49,13 @@ public abstract class TownsteadAnimationBridgeMixin {
         TownsteadPoseRoute.beforeSources();
     }
 
+    /** Townstead 0.8.2+: {@code clearStaleResidue} was renamed to {@code clearHostResidue}. */
+    @Inject(method = "apply", at = @At(value = "INVOKE", target = "clearHostResidue", shift = At.Shift.AFTER),
+            require = 0)
+    private static void mcaconversations$beforeSourcesHost(CallbackInfo ci) {
+        TownsteadPoseRoute.beforeSources();
+    }
+
     /** Townstead's sources ran: yield if they posed the villager, else apply the Conversations gesture. */
     @Inject(method = "apply", at = @At(value = "INVOKE", target = "syncMcaDependentParts"), require = 0)
     private static void mcaconversations$beforeSync(CallbackInfo ci) {

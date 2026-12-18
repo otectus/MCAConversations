@@ -289,6 +289,47 @@ public final class SocialLifeSavedData extends SavedData {
         setDirty();
     }
 
+    /**
+     * Removes only journal memory/milestone keys matching {@code memoryPrefix}/{@code milestonePrefix}
+     * for {@code (playerId, villagerId)}, leaving all unrelated Conversations memories intact.
+     */
+    public boolean stripNoteKeysByPrefix(UUID playerId, UUID villagerId, String memoryPrefix, String milestonePrefix) {
+        if (playerId == null || villagerId == null) {
+            return false;
+        }
+        Map<UUID, DisclosedNpcNote> map = disclosedJournals.get(playerId);
+        if (map == null) {
+            return false;
+        }
+        DisclosedNpcNote existing = map.get(villagerId);
+        if (existing == null) {
+            return false;
+        }
+        List<String> nextMemories = new ArrayList<>();
+        for (String key : existing.sharedMemoryKeys()) {
+            if (memoryPrefix == null || !key.startsWith(memoryPrefix)) {
+                nextMemories.add(key);
+            }
+        }
+        List<String> nextMilestones = new ArrayList<>();
+        for (String key : existing.milestoneKeys()) {
+            if (milestonePrefix == null || !key.startsWith(milestonePrefix)) {
+                nextMilestones.add(key);
+            }
+        }
+        if (nextMemories.size() == existing.sharedMemoryKeys().size()
+                && nextMilestones.size() == existing.milestoneKeys().size()) {
+            return false;
+        }
+        map.put(villagerId, new DisclosedNpcNote(
+                existing.villagerId(), existing.displayName(), existing.knownProfession(),
+                existing.lastKnownSettlement(), existing.disclosedInterests(), existing.disclosedAmbition(),
+                existing.knownFamilyLinks(), existing.relationshipLabelKey(),
+                nextMemories, nextMilestones, existing.firstMetDay(), existing.lastSpokenDay(), existing.deceased()));
+        setDirty();
+        return true;
+    }
+
     public long lastJournalUpdateDay(UUID playerId) {
         return lastJournalUpdateDay.getOrDefault(playerId, 0L);
     }

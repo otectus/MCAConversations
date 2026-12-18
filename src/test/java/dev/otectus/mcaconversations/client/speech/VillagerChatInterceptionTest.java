@@ -224,6 +224,14 @@ class VillagerChatInterceptionTest {
                 VillagerChatInterceptor.decideTagged(true,
                         UtteranceTag.locate(feedbackWithOptions).orElseThrow(),
                         UtteranceTag.locateFeedback(feedbackWithOptions).orElse(null)));
+
+        // Townstead RpgDialogueScreen open in any state -> always PASS so typewriter keeps raw tags & no duplicate bubbles
+        Component emotionTaggedLine = Component.literal("<happy>Watch the gate tonight.</happy>");
+        Component taggedRaw = UtteranceTag.apply(emotionTaggedLine, npcId);
+        assertEquals(VillagerChatInterceptor.Result.PASS,
+                VillagerChatInterceptor.decideTagged(true, true,
+                        UtteranceTag.locate(taggedRaw).orElseThrow(), null),
+                "When Townstead RpgDialogueScreen is open, tagged lines must pass raw without suppression");
     }
 
     @Test

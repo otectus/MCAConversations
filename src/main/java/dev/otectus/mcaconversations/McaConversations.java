@@ -85,6 +85,10 @@ public final class McaConversations {
         // Optional Heartstead (pueblovivo) integration, strictly reflection-only.
         event.enqueueWork(dev.otectus.mcaconversations.compat.HeartsteadCompat::init);
         event.enqueueWork(dev.otectus.mcaconversations.social.heartstead.HeartsteadActivityAdapters::register);
+        // Optional MCA: Romantic Expansion integration, strictly reflection-only.
+        event.enqueueWork(dev.otectus.mcaconversations.compat.RomanticExpansionCompat::init);
+        // Optional MCA Social Expansion integration, strictly reflection-only.
+        event.enqueueWork(dev.otectus.mcaconversations.compat.SocialExpansionCompat::init);
         // Probe all optional ecosystem companion bridges & future SPI contract status reflectively.
         event.enqueueWork(dev.otectus.mcaconversations.compat.ecosystem.IntegrationRegistry::bootstrap);
     }

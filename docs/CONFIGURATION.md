@@ -167,6 +167,35 @@ MCA: Conversations uses Forge/NeoForge's TOML configuration specs (and uses the 
 
 See [Heartstead Integration Reference](HEARTSTEAD_INTEGRATION.md) for the complete 22-key Common `[heartstead]` table (`enabled`, `needsSync`, `moodWriteback`, `personalityFacets`, `relationshipSync`, `memoryIngest`, `scheduleAwareness`, `activitiesAndInvitations`, `npcGroupCoordination`, `businessesEnabled`, `petsZooEnabled`, `settlementsEnabled`, `questsEnabled`, `rpgEnabled`, `chatDeduplication`, `giftDeduplication`, `townsteadPolicy = "AUTO"`, `sweepBatchSize = 16`, `actionCooldownTicks = 2400`, `moodletCooldownTicks = 2400`, `autonomousFrequencyScale = 1.0`, `debugLogging = false`).
 
+### `[vampirism]` and `[werewolves]` *(2.0.3+, optional Vampirism / Werewolves integrations)*
+
+Both sections live in `config/mcaconversations-common.toml` (`McaConversationsConfig`), default to harmless no-ops when the corresponding mod is absent, and expose the same four keys:
+
+| Key | Default | Values | Effect |
+|---|---|---|---|
+| `enabled` | `true` | `true` / `false` | Master toggle for Vampirism (`[vampirism]`) or Werewolves (`[werewolves]`) reflective binding |
+| `topicsEnabled` | `true` | `true` / `false` | Enables branching topics (`vampirism_night_routine`, `vampirism_hunter_watch`, `vampirism_village_shadow`; `werewolves_after_the_change`) and supernatural scene context |
+| `nativeNpcDialogueEnabled` | `true` | `true` / `false` | Enables scoped server-authoritative dialogue (`NativeNpcDialogueService`) for eligible native Hunters, non-hostile Vampires, and human-form Werewolves while keeping native trainer/task/basic menus and hostile exclusions intact |
+| `debugLogging` | `false` | `true` / `false` | Logs reflective binding, identity resolution, and session invalidation details |
+
+### `[romantic_expansion]` and `[social_expansion]` *(2.0.3+, optional)*
+
+Both Common sections live in `config/mcaconversations-common.toml` (`McaConversationsConfig`) and disable cleanly without altering either expansion's native gameplay. See [Romantic Expansion Integration](ROMANTIC_EXPANSION_INTEGRATION.md) and [Social Expansion Integration](SOCIAL_EXPANSION_INTEGRATION.md).
+
+| Section & Key | Default | Values / Range | Effect |
+|---|---|---|---|
+| `[romantic_expansion] enabled` | `true` | `true` / `false` | Master toggle for MCA: Romantic Expansion reflective integration |
+| `[romantic_expansion] dialogueTopics` | `true` | `true` / `false` | Enables engagement, wedding, umbrella, family, and separation villager topics |
+| `[romantic_expansion] confidantMemory` | `true` | `true` / `false` | Enables private per-confidant disclosures, follow-ups, and rainy-day umbrella recalls |
+| `[romantic_expansion] quietDuringPairedActivity` | `true` | `true` / `false` | Suppresses NPC initiatives during shared umbrella or carry interactions |
+| `[romantic_expansion] debugLogging` | `false` | `true` / `false` | Logs binding/reconciliation events without private payloads |
+| `[social_expansion] enabled` | `true` | `true` / `false` | Master toggle for MCA Social Expansion reflective integration |
+| `[social_expansion] dialogueContinuity` | `true` | `true` / `false` | Surfaces finished exchanges, reunions, check-ins, and discovered favorites in dialogue |
+| `[social_expansion] conflictIntegration` | `true` | `true` / `false` | Delegates in-person apology/reconcile dialogue steps to `SocialActionService` once |
+| `[social_expansion] contextualContactRoute` | `true` | `true` / `false` | Permits one validated contextual shortcut when holding a social device |
+| `[social_expansion] syncIntervalTicks` | `40` | `20`–`200` | Server ticks between bounded online-player snapshot sweeps |
+| `[social_expansion] debugLogging` | `false` | `true` / `false` | Logs binding, exchange ingest, and forgotten-contact purge diagnostics |
+
 ### `[dynamic]`, `[history]`, `[group]`, and `[debug]` *(1.4.0+)*
 
 | Section & Key | Default | Values / Range | Effect |
@@ -322,7 +351,7 @@ Synced to every client on connect.
 | `showSpeakerPortrait` | `true` | `true` / `false` | Shows live villager portrait in `RESPONSIVE` style when screen size permits (`MINIMAL` omits it) |
 | `questionRevealMode` | `OFF` | `OFF`, `FAST` | Gradually reveals villager dialogue text (`FAST` skipped when `motionMode = OFF`) |
 | `deliveredHistoryEntries` | `64` | `0`–`256` | In-memory capacity of the `H` Recent Lines drawer (`0` disables drawer; cleared on disconnect) |
-| `overrideTownsteadDialogueGui` | `true` | `true` / `false` | Overrides Townstead's optional RPG dialogue GUI without mutating `townstead-client.toml` (`CostumeTalk` preserved) *(2.0.1+)* |
+| `overrideTownsteadDialogueGui` | `true` | `true` / `false` | Client-only **Dialogue menu** setting (`MCA: Conversations` = `true`, `Townstead RPG` = `false`); configurable in Presentation (`P`), Mod Config (`ConversationsClientSettingsScreen`), and `/conversations client settings|menu`. Preserves Townstead gameplay/actions, `CostumeTalk`, and `[dialogue] useRpgDialogue` fallback notice *(2.0.1+; UI selector `2.0.3+`)* |
 
 ### `[speech]`, `[expressions]`, and `[signals]`
 
@@ -378,3 +407,11 @@ Synced to every client on connect.
 | `showInNeedsStrip` | `true` | `true` / `false` | Shows active Heartstead activity/emotion chips in the CINEMATIC Ambient Needs Strip |
 | `showInInfoDrawer` | `true` | `true` / `false` | Displays Heartstead skills, tastes, RPG role, thought item, and memory in the CINEMATIC Info Drawer |
 | `yieldCameraToAerial` | `true` | `true` / `false` | Yields `CINEMATIC` camera framing when Heartstead's Aerial View or gesture camera is active |
+
+### `[romantic_expansion]` and `[social_expansion]` *(2.0.3+, client-only — `mcaconversations-client.toml`)*
+
+| Section & Key | Default | Values | Effect |
+|---|---|---|---|
+| `[romantic_expansion] yieldHudAndCamera` | `true` | `true` / `false` | Yields Conversations cinematic camera, focus, and HUD cleanly while a Romantic Expansion GUI or carry state is active |
+| `[social_expansion] showContextualAction` | `true` | `true` / `false` | Shows one contextual header button in `CINEMATIC` dialogue to open the native Social Expansion contact screen when holding a device |
+| `[social_expansion] yieldCameraToScreens` | `true` | `true` / `false` | Yields Conversations cinematic camera and focus cleanly whenever a Social Expansion screen is open |

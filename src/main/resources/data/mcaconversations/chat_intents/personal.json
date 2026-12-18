@@ -730,6 +730,158 @@
         "o que mais importa para ti"
       ],
       "category": "topics"
+    },
+    "personal.vampirism_night_routine": {
+      "question": "conversations.cat.personal",
+      "answer": "vampirism_night_routine",
+      "keywords": {
+        "vampire": 1.6,
+        "sunlight": 1.4,
+        "sundown": 1.4,
+        "vampiro": 1.6
+      },
+      "requiresAny": [
+        "vampire",
+        "sunlight",
+        "sundown",
+        "vampiro"
+      ],
+      "phrases": [
+        "how do you keep out of sunlight",
+        "tell me about your vampire night routine",
+        "como voce evita o sol hoje",
+        "como e sua rotina noturna de vampiro"
+      ],
+      "category": "topics"
+    },
+    "personal.werewolves_after_the_change": {
+      "question": "conversations.cat.personal",
+      "answer": "werewolves_after_the_change",
+      "keywords": {
+        "werewolf": 1.6,
+        "fullmoon": 1.3,
+        "restraint": 1.4,
+        "lobisomem": 1.6
+      },
+      "requiresAny": [
+        "werewolf",
+        "restraint",
+        "lobisomem"
+      ],
+      "phrases": [
+        "how is it living after the werewolf change",
+        "how do you keep restraint as a werewolf",
+        "como voce vive depois da mudanca de lobisomem",
+        "como controla a transformacao de lobisomem"
+      ],
+      "category": "topics"
+    },
+    "personal.romantic_engagement_and_vows": {
+      "question": "conversations.cat.personal",
+      "answer": "romantic_engagement_and_vows",
+      "keywords": {
+        "engagement": 1.6,
+        "engaged": 1.6,
+        "wedding": 1.6,
+        "vows": 1.5,
+        "ring": 1.2,
+        "noivado": 1.6,
+        "casamento": 1.6
+      },
+      "requiresAny": [
+        "engagement",
+        "engaged",
+        "wedding",
+        "vows",
+        "noivado",
+        "casamento"
+      ],
+      "phrases": [
+        "i wanted to tell you about our engagement",
+        "can i ask advice about our wedding and vows",
+        "queria conversar sobre meu noivado",
+        "queria pedir conselho sobre o casamento"
+      ],
+      "category": "topics"
+    },
+    "personal.romantic_shared_umbrella": {
+      "question": "conversations.cat.personal",
+      "answer": "romantic_shared_umbrella",
+      "keywords": {
+        "umbrella": 1.7,
+        "rain": 1.4,
+        "walk": 1.2,
+        "guarda-chuva": 1.7,
+        "sombrinha": 1.6,
+        "chuva": 1.4
+      },
+      "requiresAny": [
+        "umbrella",
+        "guarda-chuva",
+        "sombrinha"
+      ],
+      "phrases": [
+        "want to hear about our walk under one umbrella",
+        "we shared an umbrella in the rain",
+        "quer saber como foi nossa caminhada sob o mesmo guarda-chuva",
+        "dividimos um guarda-chuva na chuva"
+      ],
+      "category": "topics"
+    },
+    "personal.social_expansion_correspondence": {
+      "question": "conversations.cat.personal",
+      "answer": "social_expansion_correspondence",
+      "keywords": {
+        "message": 1.4,
+        "letter": 1.5,
+        "contact": 1.5,
+        "device": 1.3,
+        "recado": 1.5,
+        "mensagem": 1.5,
+        "carta": 1.5
+      },
+      "requiresAny": [
+        "letter",
+        "message",
+        "contact",
+        "recado",
+        "mensagem",
+        "carta"
+      ],
+      "phrases": [
+        "about your last letter and our correspondence",
+        "picking up our message exchange in person",
+        "sobre sua ultima mensagem e nossa conversa a distancia",
+        "sobre a sua ultima carta"
+      ],
+      "category": "topics"
+    },
+    "personal.social_expansion_repair": {
+      "question": "conversations.cat.personal",
+      "answer": "social_expansion_repair",
+      "keywords": {
+        "apology": 1.6,
+        "apologize": 1.6,
+        "reconcile": 1.7,
+        "tension": 1.5,
+        "desculpa": 1.6,
+        "reconciliar": 1.7
+      },
+      "requiresAny": [
+        "apology",
+        "apologize",
+        "reconcile",
+        "tension",
+        "desculpa",
+        "reconciliar"
+      ],
+      "phrases": [
+        "can we clear the tension and make things right",
+        "i want to apologize for earlier",
+        "podemos resolver esse mal-entendido",
+        "quero pedir desculpa pelo que houve"
+      ],
+      "category": "topics"
     }
   }
 }

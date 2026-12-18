@@ -453,6 +453,18 @@ public final class ConversationDirector {
             if ("pueblovivo".equals(normalized) || "heartstead".equals(normalized)) {
                 return dev.otectus.mcaconversations.compat.Heartstead.active();
             }
+            if ("vampirism".equals(normalized)) {
+                return dev.otectus.mcaconversations.compat.vampirism.VampirismCompat.isActive();
+            }
+            if ("werewolves".equals(normalized)) {
+                return dev.otectus.mcaconversations.compat.werewolves.WerewolvesCompat.isActive();
+            }
+            if ("mcaromanticexpansion".equals(normalized) || "romantic_expansion".equals(normalized)) {
+                return dev.otectus.mcaconversations.compat.RomanticExpansion.active();
+            }
+            if ("mcasocial".equals(normalized) || "social_expansion".equals(normalized)) {
+                return dev.otectus.mcaconversations.compat.SocialExpansion.active();
+            }
             // MCA: Kingdoms counts under either loader id (it was ultima_kingdoms before 0.1.1).
             return dev.otectus.mcaconversations.compat.KingdomsIdentity.isLoaded(normalized);
         } catch (Throwable t) {

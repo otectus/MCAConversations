@@ -226,6 +226,8 @@ public final class ChatModeDispatcher {
         double addressedRadius = McaConversationsConfig.chatModeAddressedRadius();
         List<VillagerCandidate> candidates = VillagerFinder.candidates(player, addressedRadius);
         if (candidates.isEmpty()) {
+            dev.otectus.mcaconversations.compat.supernatural.native_dialogue.NativeNpcDialogueService
+                    .tryHandleChat(player, rawMessage);
             return;
         }
         List<String> names = new ArrayList<>(candidates.size());

@@ -1,0 +1,83 @@
+{
+  "answers": [
+    {
+      "name": "praise_discipline",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "vampirism_hunter_watch.more.watch_steadied"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.vampirism_hunter_watch.steadied",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "vampirism_hunter_watch.readiness",
+              "deltas": {
+                "respect": 2,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.vampirism_hunter_watch.more.watch_steadied"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "dismiss_fuss",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "vampirism_hunter_watch.more.watch_shrugged"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.vampirism_hunter_watch.dismissed",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "vampirism_hunter_watch.readiness",
+              "deltas": {
+                "respect": -1,
+                "tension": 1
+              }
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.vampirism_hunter_watch.more.watch_shrugged"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.scene.vampirism_hunter_watch.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

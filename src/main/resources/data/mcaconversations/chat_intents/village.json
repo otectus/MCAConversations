@@ -2356,6 +2356,51 @@
         "fala me sobre a corte do reino"
       ],
       "category": "topics"
+    },
+    "village.vampirism_hunter_watch": {
+      "question": "conversations.cat.village",
+      "answer": "vampirism_hunter_watch",
+      "keywords": {
+        "hunter": 1.5,
+        "lodge": 1.5,
+        "stakes": 1.4,
+        "cacadores": 1.5
+      },
+      "requiresAny": [
+        "lodge",
+        "stakes",
+        "hunter",
+        "cacadores"
+      ],
+      "phrases": [
+        "how is the hunter patrol lodge watch going",
+        "what are hunters watching along the village fence",
+        "como anda a ronda no posto dos cacadores",
+        "como vai a vigia dos cacadores hoje"
+      ],
+      "category": "topics"
+    },
+    "village.vampirism_village_shadow": {
+      "question": "conversations.cat.village",
+      "answer": "vampirism_village_shadow",
+      "keywords": {
+        "totem": 1.6,
+        "shadow": 1.3,
+        "garlic": 1.4,
+        "alho": 1.4
+      },
+      "requiresAny": [
+        "totem",
+        "garlic",
+        "alho"
+      ],
+      "phrases": [
+        "what has everyone worried around the village totem",
+        "why is the village hanging garlic near the totem",
+        "por que o povo anda desconfiado perto do totem",
+        "como estao as coisas perto do totem da vila"
+      ],
+      "category": "topics"
     }
   }
 }

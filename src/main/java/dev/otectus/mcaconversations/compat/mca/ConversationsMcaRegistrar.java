@@ -733,6 +733,71 @@ public final class ConversationsMcaRegistrar {
                     }
                 });
 
+        // --- Vampirism & Werewolves conditions ---
+        McaHandles.registerCondition("conversations_vampirism",
+                (json, name) -> SafeParse.orNull("conversations_vampirism", json,
+                        () -> dev.otectus.mcaconversations.compat.vampirism.VampirismQuery.fromJson(json)),
+                query -> (villager, stack, player) -> {
+                    if (query == null) {
+                        return 0.0f;
+                    }
+                    try {
+                        return query.matches(
+                                dev.otectus.mcaconversations.compat.vampirism.VampirismCompat.snapshot(villager, player))
+                                ? 1.0f : 0.0f;
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_vampirism failed; defaulting 0", t);
+                        return 0.0f;
+                    }
+                });
+
+        McaHandles.registerCondition("conversations_werewolves",
+                (json, name) -> SafeParse.orNull("conversations_werewolves", json,
+                        () -> dev.otectus.mcaconversations.compat.werewolves.WerewolvesQuery.fromJson(json)),
+                query -> (villager, stack, player) -> {
+                    if (query == null) {
+                        return 0.0f;
+                    }
+                    try {
+                        return query.matches(
+                                dev.otectus.mcaconversations.compat.werewolves.WerewolvesCompat.snapshot(villager, player))
+                                ? 1.0f : 0.0f;
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_werewolves failed; defaulting 0", t);
+                        return 0.0f;
+                    }
+                });
+
+        // --- MCA: Romantic Expansion condition (0 when absent or disabled) ---
+        McaHandles.registerCondition(dev.otectus.mcaconversations.compat.RomanticExpansionConditions.CONDITION_ID,
+                (json, name) -> SafeParse.orNull(
+                        dev.otectus.mcaconversations.compat.RomanticExpansionConditions.CONDITION_ID, json,
+                        () -> dev.otectus.mcaconversations.compat.RomanticExpansionConditions.parse(json)),
+                query -> (villager, stack, player) -> {
+                    try {
+                        return dev.otectus.mcaconversations.compat.RomanticExpansionConditions
+                                .score(query, villager, player);
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_romantic_state failed; defaulting 0", t);
+                        return 0.0f;
+                    }
+                });
+
+        // --- MCA Social Expansion condition (0 when absent or disabled) ---
+        McaHandles.registerCondition(dev.otectus.mcaconversations.compat.SocialExpansionConditions.CONDITION_ID,
+                (json, name) -> SafeParse.orNull(
+                        dev.otectus.mcaconversations.compat.SocialExpansionConditions.CONDITION_ID, json,
+                        () -> dev.otectus.mcaconversations.compat.SocialExpansionConditions.parse(json)),
+                query -> (villager, stack, player) -> {
+                    try {
+                        return dev.otectus.mcaconversations.compat.SocialExpansionConditions
+                                .score(query, villager, player);
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_social_expansion failed; defaulting 0", t);
+                        return 0.0f;
+                    }
+                });
+
         // --- Actions ---
 
         McaHandles.registerAction("conversations_record",
@@ -906,6 +971,32 @@ public final class ConversationsMcaRegistrar {
                 (json, name) -> SafeParse.orNull("conversations_heartstead_reconcile", json,
                         () -> dev.otectus.mcaconversations.compat.HeartsteadActions.parseReconcile(json)),
                 spec -> (villager, player) -> safeHeartsteadAction(spec, villager, player));
+
+        // --- MCA: Romantic Expansion validated disclosure action ---
+        McaHandles.registerAction(dev.otectus.mcaconversations.compat.RomanticExpansionActions.ACTION_ID,
+                (json, name) -> SafeParse.orNull(
+                        dev.otectus.mcaconversations.compat.RomanticExpansionActions.ACTION_ID, json,
+                        () -> dev.otectus.mcaconversations.compat.RomanticExpansionActions.parse(json)),
+                spec -> (villager, player) -> {
+                    try {
+                        dev.otectus.mcaconversations.compat.RomanticExpansionActions.execute(spec, villager, player);
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_romantic_record failed; ignoring", t);
+                    }
+                });
+
+        // --- MCA Social Expansion validated continuity/conflict/route action ---
+        McaHandles.registerAction(dev.otectus.mcaconversations.compat.SocialExpansionActions.ACTION_ID,
+                (json, name) -> SafeParse.orNull(
+                        dev.otectus.mcaconversations.compat.SocialExpansionActions.ACTION_ID, json,
+                        () -> dev.otectus.mcaconversations.compat.SocialExpansionActions.parse(json)),
+                spec -> (villager, player) -> {
+                    try {
+                        dev.otectus.mcaconversations.compat.SocialExpansionActions.execute(spec, villager, player);
+                    } catch (Throwable t) {
+                        McaConversations.LOGGER.debug("conversations_social_expansion_action failed; ignoring", t);
+                    }
+                });
 
         // The one guarded route from authored content to a visible heart change. Runs the full chain:
         // duplicate-transaction refusal, replay policy, per-conversation budget, per-day budget, then

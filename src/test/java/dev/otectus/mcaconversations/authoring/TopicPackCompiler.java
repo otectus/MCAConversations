@@ -39,6 +39,10 @@ final class TopicPackCompiler {
     private final String entryAnswer;
     private final List<String> ages;
     private final boolean isHeartstead;
+    private final boolean isVampirism;
+    private final boolean isWerewolves;
+    private final boolean isRomanticExpansion;
+    private final boolean isSocialExpansion;
     private final List<String> mobcompatSpecies;
     private final List<String> mobcompatSurrenderStates;
 
@@ -76,6 +80,34 @@ final class TopicPackCompiler {
         boolean isHeartstead = source.has("heartstead") && source.get("heartstead").getAsBoolean();
         out.ownTopicHeartstead(topic, isHeartstead);
         this.isHeartstead = isHeartstead;
+        if (source.has("vampirism") && (!source.get("vampirism").isJsonPrimitive()
+                || !source.get("vampirism").getAsJsonPrimitive().isBoolean())) {
+            throw new IllegalStateException(where + " has a non-boolean vampirism");
+        }
+        boolean isVampirism = source.has("vampirism") && source.get("vampirism").getAsBoolean();
+        out.ownTopicVampirism(topic, isVampirism);
+        this.isVampirism = isVampirism;
+        if (source.has("werewolves") && (!source.get("werewolves").isJsonPrimitive()
+                || !source.get("werewolves").getAsJsonPrimitive().isBoolean())) {
+            throw new IllegalStateException(where + " has a non-boolean werewolves");
+        }
+        boolean isWerewolves = source.has("werewolves") && source.get("werewolves").getAsBoolean();
+        out.ownTopicWerewolves(topic, isWerewolves);
+        this.isWerewolves = isWerewolves;
+        if (source.has("romantic_expansion") && (!source.get("romantic_expansion").isJsonPrimitive()
+                || !source.get("romantic_expansion").getAsJsonPrimitive().isBoolean())) {
+            throw new IllegalStateException(where + " has a non-boolean romantic_expansion");
+        }
+        boolean isRomantic = source.has("romantic_expansion") && source.get("romantic_expansion").getAsBoolean();
+        out.ownTopicRomanticExpansion(topic, isRomantic);
+        this.isRomanticExpansion = isRomantic;
+        if (source.has("social_expansion") && (!source.get("social_expansion").isJsonPrimitive()
+                || !source.get("social_expansion").getAsJsonPrimitive().isBoolean())) {
+            throw new IllegalStateException(where + " has a non-boolean social_expansion");
+        }
+        boolean isSocialExp = source.has("social_expansion") && source.get("social_expansion").getAsBoolean();
+        out.ownTopicSocialExpansion(topic, isSocialExp);
+        this.isSocialExpansion = isSocialExp;
         if (source.has("repeatable") && (!source.get("repeatable").isJsonPrimitive()
                 || !source.get("repeatable").getAsJsonPrimitive().isBoolean())) {
             throw new IllegalStateException(where + " has a non-boolean repeatable");
@@ -106,7 +138,10 @@ final class TopicPackCompiler {
         // profession pack's owner ends up filed under a mod it has nothing to do with.
         String defaultOwner = !mobcompatSpecies.isEmpty() || !mobcompatSurrenderStates.isEmpty()
                 ? "mcamobcompat"
-                : (isHeartstead ? "pueblovivo" : "");
+                : (isHeartstead ? "pueblovivo"
+                : (isRomanticExpansion ? "romantic_expansion"
+                : (isSocialExpansion ? "social_expansion"
+                : ((isVampirism || isWerewolves) ? "supernatural" : ""))));
         out.beginOwner(defaultOwner);
         compileSlotLang();
         JsonArray scenes = source.getAsJsonArray("scenes");
@@ -193,7 +228,11 @@ final class TopicPackCompiler {
     private void compileScene(JsonObject definition) {
         String name = ContentCompiler.require(definition, "name", where);
         List<String> integrations = ContentCompiler.strings(definition, "integrations");
-        out.beginOwner(integrations.isEmpty() ? "" : integrations.get(0));
+        String sceneOwner = integrations.isEmpty() ? "" : integrations.get(0);
+        if ("vampirism".equals(sceneOwner) || "werewolves".equals(sceneOwner)) {
+            sceneOwner = "supernatural";
+        }
+        out.beginOwner(sceneOwner);
         String sceneId = "topic." + topic + "." + name;
         String questionId = "conversations.scene." + topic + "." + name + ".respond";
         String beatId = topic + "." + name + ".open";
@@ -553,6 +592,7 @@ final class TopicPackCompiler {
             actions.add("conversations_episode", advance);
         }
         appendHeartsteadActions(reply, actions, replyKey);
+        appendExpansionActions(reply, actions, replyKey);
         // The page the beat says it opens and the page the result actually opens have to be the same
         // one, or the contract describes a route nothing plays.
         actions.addProperty("next", hasFollowOn ? followOnQuestion : followupQuestionId());
@@ -912,6 +952,7 @@ final class TopicPackCompiler {
             actions.addProperty("conversations_realm", realmAction);
         }
         appendHeartsteadActions(reply, actions, replyKey);
+        appendExpansionActions(reply, actions, replyKey);
         actions.addProperty("next", responseQuestion);
         actions.add("conversations_say", sayAction(reactionSay, ContentCompiler.strings(reaction, "vars_used")));
 
@@ -1197,6 +1238,19 @@ final class TopicPackCompiler {
             }
             dev.otectus.mcaconversations.compat.HeartsteadActions.validateJson(key, entry.getValue());
             actions.add(key, entry.getValue().deepCopy());
+        }
+    }
+
+    private static void appendExpansionActions(JsonObject reply, JsonObject actions, String replyKey) {
+        if (reply.has("romantic_action")) {
+            JsonObject obj = ContentCompiler.object(reply, "romantic_action");
+            dev.otectus.mcaconversations.compat.RomanticExpansionActions.parse(obj);
+            actions.add(dev.otectus.mcaconversations.compat.RomanticExpansionActions.ACTION_ID, obj.deepCopy());
+        }
+        if (reply.has("social_expansion_action")) {
+            JsonObject obj = ContentCompiler.object(reply, "social_expansion_action");
+            dev.otectus.mcaconversations.compat.SocialExpansionActions.parse(obj);
+            actions.add(dev.otectus.mcaconversations.compat.SocialExpansionActions.ACTION_ID, obj.deepCopy());
         }
     }
 

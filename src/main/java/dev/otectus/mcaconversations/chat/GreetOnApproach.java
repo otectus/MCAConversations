@@ -126,7 +126,8 @@ public final class GreetOnApproach {
         // Nearest newly-entered villager that has something to say; at most one speaker per scan
         // per player, whichever of the two things they end up saying.
         for (VillagerCandidate c : candidates) { // already nearest-first
-            if (!entered.contains(c.entity().getUUID())) {
+            if (!entered.contains(c.entity().getUUID())
+                    || !dev.otectus.mcaconversations.compat.Townstead.canTalk(c.entity())) {
                 continue;
             }
             double mobCompatGreet = dev.otectus.mcaconversations.compat.mobcompat.MobCompatTendencies

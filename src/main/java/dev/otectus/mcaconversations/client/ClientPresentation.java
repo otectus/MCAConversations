@@ -234,6 +234,8 @@ public final class ClientPresentation implements PresentationPacketSink {
         dev.otectus.mcaconversations.client.expression.TownsteadPoseRoute.forget();
         dev.otectus.mcaconversations.client.heartstead.HeartsteadPoseRoute.forget();
         dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge.forget();
+        dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient.clear();
+        dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride.clearSessionState();
     }
 
     @SubscribeEvent
@@ -247,6 +249,8 @@ public final class ClientPresentation implements PresentationPacketSink {
         dev.otectus.mcaconversations.client.expression.TownsteadPoseRoute.forget();
         dev.otectus.mcaconversations.client.heartstead.HeartsteadPoseRoute.forget();
         dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge.forget();
+        dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient.clear();
+        dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride.clearSessionState();
     }
 
     /** MOD bus: the clip registry rebuilds with every client resource reload. */

@@ -1,0 +1,83 @@
+{
+  "answers": [
+    {
+      "name": "urge_facts",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "vampirism_village_shadow.more.fair_watch"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.vampirism_village_shadow.fair_judged",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "vampirism_village_shadow.watchfulness",
+              "deltas": {
+                "respect": 2,
+                "trust": 2
+              }
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.vampirism_village_shadow.more.fair_watch"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "brush_off_shadow",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "vampirism_village_shadow.more.shadow_dismissed"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.vampirism_village_shadow.brushed_off",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "vampirism_village_shadow.watchfulness",
+              "deltas": {
+                "warmth": -1,
+                "tension": 1
+              }
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.vampirism_village_shadow.more.shadow_dismissed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.scene.vampirism_village_shadow.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

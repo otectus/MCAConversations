@@ -317,7 +317,9 @@ public final class ChoiceSelectionService {
     }
 
     private static boolean alive(Entity villager) {
-        return villager != null && villager.isAlive() && McaCompat.isMcaVillager(villager);
+        return villager != null && villager.isAlive() && !villager.isRemoved()
+                && McaCompat.isMcaVillager(villager)
+                && dev.otectus.mcaconversations.compat.Townstead.canTalk(villager);
     }
 
     /**

@@ -130,6 +130,34 @@ public final class ContentCompiler {
         topicHeartstead.put(topic, required);
     }
 
+    /** Topics offered only while Vampirism content is live; written to the catalog row as a flag. */
+    private final Map<String, Boolean> topicVampirism = new TreeMap<>();
+
+    void ownTopicVampirism(String topic, boolean required) {
+        topicVampirism.put(topic, required);
+    }
+
+    /** Topics offered only while Werewolves content is live; written to the catalog row as a flag. */
+    private final Map<String, Boolean> topicWerewolves = new TreeMap<>();
+
+    void ownTopicWerewolves(String topic, boolean required) {
+        topicWerewolves.put(topic, required);
+    }
+
+    /** Topics gated behind MCA: Romantic Expansion; written to the catalog row as romantic_expansion. */
+    private final Map<String, Boolean> topicRomanticExpansion = new TreeMap<>();
+
+    void ownTopicRomanticExpansion(String topic, boolean required) {
+        topicRomanticExpansion.put(topic, required);
+    }
+
+    /** Topics gated behind MCA Social Expansion; written to the catalog row as social_expansion. */
+    private final Map<String, Boolean> topicSocialExpansion = new TreeMap<>();
+
+    void ownTopicSocialExpansion(String topic, boolean required) {
+        topicSocialExpansion.put(topic, required);
+    }
+
     /** Topics never hidden by hideExhaustedTopics; written to the catalog row as a flag. */
     private final Map<String, Boolean> topicRepeatable = new TreeMap<>();
 
@@ -639,6 +667,8 @@ public final class ContentCompiler {
     void syncTopicGates(Path catalogFile) throws IOException {
         if (topicKingdomGates.isEmpty() && topicCivicContacts.isEmpty() && topicRealmContacts.isEmpty()
                 && topicTownstead.isEmpty() && topicHeartstead.isEmpty()
+                && topicVampirism.isEmpty() && topicWerewolves.isEmpty()
+                && topicRomanticExpansion.isEmpty() && topicSocialExpansion.isEmpty()
                 && topicRepeatable.isEmpty() && topicMobcompatSpecies.isEmpty()
                 && topicMobcompatSurrenderStates.isEmpty() || !Files.exists(catalogFile)) return;
         JsonObject root = JsonParser.parseString(Files.readString(catalogFile)).getAsJsonObject();
@@ -709,6 +739,58 @@ public final class ContentCompiler {
             if (before == authored.getValue() && (authored.getValue() || !row.has("heartstead"))) continue;
             if (authored.getValue()) row.addProperty("heartstead", true);
             else row.remove("heartstead");
+            changed = true;
+        }
+        for (Map.Entry<String, Boolean> authored : topicVampirism.entrySet()) {
+            JsonObject row = topics.has(authored.getKey()) && topics.get(authored.getKey()).isJsonObject()
+                    ? topics.getAsJsonObject(authored.getKey()) : null;
+            if (row == null) {
+                throw new IllegalStateException("authored topic '" + authored.getKey()
+                        + "' has no runtime catalog row");
+            }
+            boolean before = row.has("vampirism") && row.get("vampirism").getAsBoolean();
+            if (before == authored.getValue() && (authored.getValue() || !row.has("vampirism"))) continue;
+            if (authored.getValue()) row.addProperty("vampirism", true);
+            else row.remove("vampirism");
+            changed = true;
+        }
+        for (Map.Entry<String, Boolean> authored : topicWerewolves.entrySet()) {
+            JsonObject row = topics.has(authored.getKey()) && topics.get(authored.getKey()).isJsonObject()
+                    ? topics.getAsJsonObject(authored.getKey()) : null;
+            if (row == null) {
+                throw new IllegalStateException("authored topic '" + authored.getKey()
+                        + "' has no runtime catalog row");
+            }
+            boolean before = row.has("werewolves") && row.get("werewolves").getAsBoolean();
+            if (before == authored.getValue() && (authored.getValue() || !row.has("werewolves"))) continue;
+            if (authored.getValue()) row.addProperty("werewolves", true);
+            else row.remove("werewolves");
+            changed = true;
+        }
+        for (Map.Entry<String, Boolean> authored : topicRomanticExpansion.entrySet()) {
+            JsonObject row = topics.has(authored.getKey()) && topics.get(authored.getKey()).isJsonObject()
+                    ? topics.getAsJsonObject(authored.getKey()) : null;
+            if (row == null) {
+                throw new IllegalStateException("authored topic '" + authored.getKey()
+                        + "' has no runtime catalog row");
+            }
+            boolean before = row.has("romantic_expansion") && row.get("romantic_expansion").getAsBoolean();
+            if (before == authored.getValue() && (authored.getValue() || !row.has("romantic_expansion"))) continue;
+            if (authored.getValue()) row.addProperty("romantic_expansion", true);
+            else row.remove("romantic_expansion");
+            changed = true;
+        }
+        for (Map.Entry<String, Boolean> authored : topicSocialExpansion.entrySet()) {
+            JsonObject row = topics.has(authored.getKey()) && topics.get(authored.getKey()).isJsonObject()
+                    ? topics.getAsJsonObject(authored.getKey()) : null;
+            if (row == null) {
+                throw new IllegalStateException("authored topic '" + authored.getKey()
+                        + "' has no runtime catalog row");
+            }
+            boolean before = row.has("social_expansion") && row.get("social_expansion").getAsBoolean();
+            if (before == authored.getValue() && (authored.getValue() || !row.has("social_expansion"))) continue;
+            if (authored.getValue()) row.addProperty("social_expansion", true);
+            else row.remove("social_expansion");
             changed = true;
         }
         for (Map.Entry<String, Boolean> authored : topicRepeatable.entrySet()) {

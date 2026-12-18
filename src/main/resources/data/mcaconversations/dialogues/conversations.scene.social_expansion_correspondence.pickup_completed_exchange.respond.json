@@ -1,0 +1,88 @@
+{
+  "answers": [
+    {
+      "name": "continue_last_exchange",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "social_expansion_correspondence.pickup_completed_exchange.open.continued_in_person"
+            },
+            "conversations_disposition_apply": {
+              "topic": "social_expansion_correspondence.completed_exchange",
+              "deltas": {
+                "familiarity": 2,
+                "warmth": 2
+              }
+            },
+            "conversations_social_expansion_action": {
+              "action": "mark_exchange_continued"
+            },
+            "next": "conversations.scene.social_expansion_correspondence.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_correspondence.pickup_completed_exchange.continued_in_person"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "open_native_contact_view",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "social_expansion_correspondence.pickup_completed_exchange.open.device_opened_or_checked"
+            },
+            "conversations_social_expansion_action": {
+              "action": "open_contact_device"
+            },
+            "next": "conversations.scene.social_expansion_correspondence.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_correspondence.pickup_completed_exchange.device_opened_or_checked"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave_exchange_as_is",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "social_expansion_correspondence.pickup_completed_exchange.open.left_thread_clean"
+            },
+            "next": "conversations.scene.social_expansion_correspondence.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_correspondence.pickup_completed_exchange.left_thread_clean"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_correspondence.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

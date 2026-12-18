@@ -1,0 +1,73 @@
+{
+  "answers": [
+    {
+      "name": "accept_quiet_support",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "romantic_engagement_and_vows.separation_support.open.neutral_fresh_start"
+            },
+            "conversations_disposition_apply": {
+              "topic": "romantic_engagement_and_vows.separation",
+              "deltas": {
+                "trust": 2,
+                "warmth": 2
+              }
+            },
+            "conversations_romantic_record": {
+              "action": "confide_separation"
+            },
+            "next": "conversations.scene.romantic_engagement_and_vows.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_engagement_and_vows.separation_support.neutral_fresh_start"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_steady_breathing_room",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "romantic_engagement_and_vows.separation_support.open.fresh_air_granted"
+            },
+            "conversations_disposition_apply": {
+              "topic": "romantic_engagement_and_vows.separation",
+              "deltas": {
+                "warmth": 1
+              }
+            },
+            "next": "conversations.scene.romantic_engagement_and_vows.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_engagement_and_vows.separation_support.fresh_air_granted"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_engagement_and_vows.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

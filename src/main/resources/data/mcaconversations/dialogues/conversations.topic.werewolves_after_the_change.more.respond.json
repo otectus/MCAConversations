@@ -1,0 +1,83 @@
+{
+  "answers": [
+    {
+      "name": "stand_beside_precautions",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "werewolves_after_the_change.more.allies_trusted"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.werewolves_after_the_change.trusted",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "werewolves_after_the_change.moon",
+              "deltas": {
+                "trust": 2,
+                "warmth": 2
+              }
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.werewolves_after_the_change.more.allies_trusted"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "refuse_risk",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "werewolves_after_the_change.more.wolf_backed_off"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.werewolves_after_the_change.distanced",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "werewolves_after_the_change.moon",
+              "deltas": {
+                "warmth": -2,
+                "tension": 2
+              }
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.werewolves_after_the_change.more.wolf_backed_off"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.scene.werewolves_after_the_change.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

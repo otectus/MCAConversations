@@ -1,0 +1,474 @@
+{
+  "_comment": [
+    "Vampirism: a hunter's patrol duty, lodge upkeep, and vigilance along the village perimeter."
+  ],
+  "topic": "vampirism_hunter_watch",
+  "repeatable": true,
+  "vampirism": true,
+  "entry": {
+    "question": "conversations.cat.village",
+    "answer": "vampirism_hunter_watch"
+  },
+  "return_question": "conversations.cat.village",
+  "leave_lines": {
+    "en": [
+      "Keep your cloak buckled if you head past the treeline.",
+      "Back to checking bowstrings before dusk.",
+      "Keep clear of dark alleys till morning light."
+    ],
+    "pt": [
+      "Feche o manto se passar da cerca da vila.",
+      "Hora de conferir a corda da besta antes de escurecer.",
+      "Evite os becos escuros até o sol raiar."
+    ]
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "I'll let you get back to the watch.",
+    "pt": "Vou deixar você seguir com a ronda."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Anything else about the patrols or the lodge?",
+      "pt": "Mais alguma pergunta sobre a ronda ou o posto?"
+    },
+    "leave": {
+      "en": "Stay sharp along the road.",
+      "pt": "Fique atento na estrada."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Every dusk starts with dry tinder, sharp bolts, and checking whose fences broke during daytime.",
+        "Half of hunter work is boring ledger entries — tracking tracks, drying garlic racks, keeping gates shut.",
+        "You keep watch so ordinary villagers can actually sleep when fog rolls off the ridge."
+      ],
+      "pt": [
+        "Todo fim de tarde começa com tocha acesa, virote afiado e conferência nas cercas.",
+        "Metade do trabalho de caçador é rotina simples — checar pegadas, secar alho e trancar portões.",
+        "A gente faz ronda para o resto da vila dormir em paz quando a névoa baixa."
+      ]
+    },
+    "open": {
+      "subject": "vampirism_hunter_watch.patrol",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Patrols, stakes, and lodge duties.",
+        "pt": "Rondas, estacas e deveres do posto."
+      },
+      "lines": {
+        "en": [
+          "Lodge rack stays busy before twilight — fresh garlic bundles, dry stakes, and checking which trail tracks turned back toward town.",
+          "People think patrolling means swinging stakes every midnight; mostly it's watching lantern corners so nobody panics at shadows.",
+          "You walk the boundary twice at dusk, once before dawn, and hope the hardest fight tonight is wet mud on your boots."
+        ],
+        "pt": [
+          "O posto não para antes do anoitecer — feixes de alho seco, estacas prontas e olho nas trilhas que descem para a vila.",
+          "Acham que vigiar é briga toda noite; na prática é iluminar os cantos e evitar pânico à toa.",
+          "A gente percorre a cerca duas vezes ao cair da tarde e espera que o maior trabalho seja lama na bota."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_lodge_upkeep",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What takes the most work back at the hunter lodge?",
+            "pt": "O que dá mais trabalho pelo posto dos caçadores?"
+          },
+          "phrases": [
+            "what takes the most work at the lodge",
+            "whats lodge upkeep like"
+          ],
+          "phrases_pt": [
+            "o que da mais trabalho pelo posto",
+            "como funciona a rotina do posto de cacadores"
+          ],
+          "requires_any": [
+            "lodge",
+            "upkeep",
+            "posto",
+            "cacadores",
+            "trabalho"
+          ],
+          "disposition": {
+            "respect": 1,
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "lodge_explained",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Keeping dry salt, curing garlic braids before rot sets in, and keeping crossbows oiled without rattling neighbors' nerves.",
+                "Sorting fresh lantern oil and recording strange sightings accurately instead of panicking over owls."
+              ],
+              "pt": [
+                "Secar alho direito antes de mofar e manter as bestas lubrificadas sem assustar o povo sem motivo.",
+                "Conferir óleo de lanterna e anotar rastros de verdade sem confundir coruja com ataque."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "thank_watch",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Glad someone checks the treeline before midnight.",
+            "pt": "Ainda bem que tem quem vigie a mata antes da meia-noite."
+          },
+          "phrases": [
+            "glad someone checks the treeline",
+            "thanks for keeping perimeter watch"
+          ],
+          "phrases_pt": [
+            "ainda bem que vigiam a mata",
+            "obrigado por manter a vigia da cerca"
+          ],
+          "requires_any": [
+            "treeline",
+            "perimeter",
+            "mata",
+            "vigia"
+          ],
+          "disposition": {
+            "respect": 2,
+            "warmth": 1
+          },
+          "reaction": {
+            "id": "duty_valued",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Appreciate that. Steady walls start with folks paying attention at dusk.",
+                "Hearing thanks beats another broken door frame any night of the week."
+              ],
+              "pt": [
+                "Agradeço. Portão firme começa com atenção antes que escureça.",
+                "Ouvir um reconhecimento desses vale bem mais que consertar porta arrombada."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    },
+    "more": {
+      "subject": "vampirism_hunter_watch.readiness",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Keeping calm discipline on the perimeter.",
+        "pt": "Mantendo disciplina firme na ronda."
+      },
+      "replies": [
+        {
+          "name": "praise_discipline",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "A calm watch keeps the whole square steady.",
+            "pt": "Ronda calma segura o ânimo da praça inteira."
+          },
+          "phrases": [
+            "a calm watch keeps the square steady",
+            "discipline keeps the village calmer"
+          ],
+          "phrases_pt": [
+            "ronda calma segura a praca",
+            "disciplina acalma a vila inteira"
+          ],
+          "requires_any": [
+            "discipline",
+            "square",
+            "calmer",
+            "disciplina",
+            "praca"
+          ],
+          "disposition": {
+            "respect": 2,
+            "warmth": 1
+          },
+          "affection": {
+            "decision": "topic.vampirism_hunter_watch.steadied",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "watch_steadied",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "That's the rule — sharp eyes, cool heads, no wild bolts fired at shadows.",
+                "Panic kills faster than fangs do when people scatter into woods."
+              ],
+              "pt": [
+                "Essa é a regra — olho vivo, cabeça fria e nenhum disparo no susto.",
+                "Pânico derruba mais rápido que qualquer emboscada quando o povo corre à toa."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "dismiss_fuss",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "resisted",
+          "label": {
+            "en": "Save the drills — nothing is out by the well anyway.",
+            "pt": "Poupe o discurso — não há nada perto do poço."
+          },
+          "phrases": [
+            "save the drills for calmer evenings",
+            "all quiet around the village well"
+          ],
+          "phrases_pt": [
+            "poupe o discurso para outra hora",
+            "tudo calmo perto do poco hoje"
+          ],
+          "requires_any": [
+            "drills",
+            "well",
+            "discurso",
+            "poco"
+          ],
+          "disposition": {
+            "respect": -1,
+            "tension": 1
+          },
+          "affection": {
+            "decision": "topic.vampirism_hunter_watch.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "watch_shrugged",
+            "act": "qualify",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Hope you're right, though I'm keeping my lantern lit regardless.",
+                "Suit yourself — someone still walks the fence while folks sleep."
+              ],
+              "pt": [
+                "Tomara que tenha razão, mas minha lanterna continua acesa mesmo assim.",
+                "Como quiser — alguém ainda precisa olhar a cerca enquanto o povo dorme."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    }
+  },
+  "scenes": [
+    {
+      "name": "hunter_comrades",
+      "subject": "vampirism_hunter_watch.comrades",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "supernatural.speaker_faction",
+          "is": "hunter",
+          "unknown": "fail"
+        },
+        {
+          "field": "supernatural.viewer_public_faction",
+          "is": "hunter",
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "vampirism"
+      ],
+      "base_priority": 62,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "prompt": {
+        "en": "Checking in with another hunter on the route.",
+        "pt": "Trocando relatório com outro caçador na ronda."
+      },
+      "lines": {
+        "en": [
+          "Good seeing another coat carrying proper bolts on this stretch of the road.",
+          "If your pouch is running thin on garlic salt, the lodge barrel still has spare.",
+          "Keep your eastern corner lit tonight — bats have been circling the old orchard."
+        ],
+        "pt": [
+          "Bom ver outro caçador bem equipado cobrindo este trecho da estrada.",
+          "Se seu alforje estiver curto de alho, o barril do posto ainda tem reserva.",
+          "Mantenha a quina leste iluminada hoje — rondaram o pomar velho ontem."
+        ]
+      },
+      "replies": [
+        {
+          "name": "compare_sector",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Which edge of the village looks thinnest tonight?",
+            "pt": "Qual lado da vila está mais desguarnecido hoje?"
+          },
+          "phrases": [
+            "which edge of the village looks thinnest",
+            "which village edge needs closer patrol"
+          ],
+          "phrases_pt": [
+            "qual lado da vila esta mais desguarnecido",
+            "qual lado precisa de patrulha firme"
+          ],
+          "requires_any": [
+            "thinnest",
+            "edge",
+            "desguarnecido",
+            "lado"
+          ],
+          "disposition": {
+            "respect": 2,
+            "trust": 2
+          },
+          "reaction": {
+            "id": "sector_marked",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Down by the smithy culvert — shadow collects deep where the roof overhangs.",
+                "North pasture gate. Keep one extra torch near that bend."
+              ],
+              "pt": [
+                "Perto da ponte da ferraria — a sombra fecha fundo ali debaixo.",
+                "Portão norte do pasto. Vale deixar uma tocha extra na curva."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "pledge_watch",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Count my boots on the east gate till sunrise.",
+            "pt": "Pode contar comigo vigiando o portão leste até raiar o dia."
+          },
+          "phrases": [
+            "count me on the east gate",
+            "ill cover the gate till sunrise"
+          ],
+          "phrases_pt": [
+            "pode contar comigo pelo portao leste",
+            "eu cubro o portao leste ate amanhecer"
+          ],
+          "requires_any": [
+            "east",
+            "gate",
+            "leste",
+            "portao"
+          ],
+          "disposition": {
+            "respect": 2,
+            "trust": 2
+          },
+          "reaction": {
+            "id": "comrade_reassured",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Glad for the backup. Dawn comes easier when two lamps watch the lane.",
+                "Steady partner makes all the difference before third bell."
+              ],
+              "pt": [
+                "Ótimo reforço. A madrugada passa melhor com duas lanternas na rua.",
+                "Parceiro firme faz toda diferença antes da alvorada."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    }
+  ]
+}

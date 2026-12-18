@@ -1,0 +1,58 @@
+{
+  "answers": [
+    {
+      "name": "sample_engaged_confide",
+      "constraints": "adult",
+      "results": [
+        {
+          "baseChance": 100,
+          "conditions": [
+            {
+              "chance": -1000,
+              "conversations_romantic_state": { "state": "engaged_to_player", "expected": false }
+            }
+          ],
+          "actions": {
+            "conversations_romantic_record": { "action": "confide_engagement" },
+            "next": "conversations.cat.personal",
+            "say": "expansions_sample.dialogue.engaged_secret"
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.personal",
+            "say": "expansions_sample.dialogue.fallback"
+          }
+        }
+      ]
+    },
+    {
+      "name": "sample_socialexp_pickup",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 100,
+          "conditions": [
+            {
+              "chance": -1000,
+              "conversations_social_expansion": { "state": "has_completed_exchange", "expected": false }
+            }
+          ],
+          "actions": {
+            "conversations_social_expansion_action": { "action": "mark_exchange_continued" },
+            "next": "conversations.cat.personal",
+            "say": "expansions_sample.dialogue.exchange_continued"
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.personal",
+            "say": "expansions_sample.dialogue.fallback"
+          }
+        }
+      ]
+    }
+  ]
+}

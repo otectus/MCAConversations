@@ -1,0 +1,71 @@
+{
+  "answers": [
+    {
+      "name": "keep_truce",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "vampirism_night_routine.hunter_caution.open.truce_acknowledged"
+            },
+            "conversations_disposition_apply": {
+              "topic": "vampirism_night_routine.hunter_distance",
+              "deltas": {
+                "respect": 2,
+                "trust": 1
+              }
+            },
+            "next": "conversations.scene.vampirism_night_routine.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.vampirism_night_routine.hunter_caution.truce_acknowledged"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "warn_strictly",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "vampirism_night_routine.hunter_caution.open.cold_stance"
+            },
+            "conversations_disposition_apply": {
+              "topic": "vampirism_night_routine.hunter_distance",
+              "deltas": {
+                "tension": 2,
+                "warmth": -1
+              }
+            },
+            "next": "conversations.scene.vampirism_night_routine.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.vampirism_night_routine.hunter_caution.cold_stance"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.scene.vampirism_night_routine.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

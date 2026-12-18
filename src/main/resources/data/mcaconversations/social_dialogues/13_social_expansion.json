@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "dialogues": {
+    "socialexp_distant_contact": {
+      "domain": "community",
+      "schema_version": 1,
+      "weight": 8,
+      "cooldown_days": 3,
+      "entry_node": "start",
+      "conditions": {
+        "max_resentment": 0.4,
+        "required_integrations": ["social_expansion"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.socialexp.contact.start",
+          "responses": [
+            {
+              "id": "value_messages",
+              "label": "mcaconversations.social20.socialexp.contact.r.value",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "familiarity": 0.04, "trust": 0.03 },
+              "emotion": "contentment"
+            },
+            {
+              "id": "keep_spacing",
+              "label": "mcaconversations.social20.socialexp.contact.r.pace",
+              "attitude": "respectful",
+              "end": true,
+              "deltas": { "respect": 0.04 },
+              "emotion": "calm"
+            }
+          ]
+        }
+      }
+    },
+    "socialexp_repair_bridge": {
+      "domain": "community",
+      "schema_version": 1,
+      "weight": 7,
+      "cooldown_days": 4,
+      "entry_node": "start",
+      "conditions": {
+        "required_integrations": ["social_expansion"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.socialexp.repair.start",
+          "responses": [
+            {
+              "id": "step_honestly",
+              "label": "mcaconversations.social20.socialexp.repair.r.honest",
+              "attitude": "respectful",
+              "end": true,
+              "deltas": { "respect": 0.04, "trust": 0.02 },
+              "emotion": "calm",
+              "memory": "repair_respect"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

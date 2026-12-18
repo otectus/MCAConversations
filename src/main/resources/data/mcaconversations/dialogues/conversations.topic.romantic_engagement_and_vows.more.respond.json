@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "thank_discretion",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "romantic_engagement_and_vows.more.discretion_honored"
+            },
+            "conversations_disposition_apply": {
+              "topic": "romantic_engagement_and_vows.quiet_company",
+              "deltas": {
+                "warmth": 1,
+                "trust": 1
+              }
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.romantic_engagement_and_vows.more.discretion_honored"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "move_back_to_village",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "romantic_engagement_and_vows.more.swapped_to_village"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.romantic_engagement_and_vows.dismissed",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.romantic_engagement_and_vows.more.swapped_to_village"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_engagement_and_vows.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

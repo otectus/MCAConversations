@@ -146,6 +146,19 @@ public final class ConversationsNetwork {
         CHANNEL.registerMessage(21, SocialRunecraftSyncS2CPacket.class,
                 SocialRunecraftSyncS2CPacket::encode, SocialRunecraftSyncS2CPacket::decode, SocialRunecraftSyncS2CPacket::handle,
                 java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        // Protocol 8 (2.0.3): Townstead special action handoffs and scoped native supernatural dialogue.
+        CHANNEL.registerMessage(22, TownsteadSpecialActionsS2C.class,
+                TownsteadSpecialActionsS2C::encode, TownsteadSpecialActionsS2C::decode, TownsteadSpecialActionsS2C::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(23, NativeNpcDialogueOpenS2C.class,
+                NativeNpcDialogueOpenS2C::encode, NativeNpcDialogueOpenS2C::decode, NativeNpcDialogueOpenS2C::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(24, NativeNpcDialogueCloseS2C.class,
+                NativeNpcDialogueCloseS2C::encode, NativeNpcDialogueCloseS2C::decode, NativeNpcDialogueCloseS2C::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(25, NativeNpcDialogueSelectC2S.class,
+                NativeNpcDialogueSelectC2S::encode, NativeNpcDialogueSelectC2S::decode, NativeNpcDialogueSelectC2S::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
     public static void sendOpenJournal(ServerPlayer player, OpenSocialJournalS2CPacket message) {
@@ -238,6 +251,36 @@ public final class ConversationsNetwork {
             return;
         }
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new ConversationOpenedS2C(handle, frontend));
+        if (frontend == dev.otectus.mcaconversations.conversation.ConversationSession.Frontend.GUI
+                && handle != null && handle.villagerId() != null) {
+            net.minecraft.world.entity.Entity target = player.serverLevel().getEntity(handle.villagerId());
+            dev.otectus.mcaconversations.compat.TownsteadSpecialActions.inspect(player, target)
+                    .ifPresent(pkt -> sendTownsteadSpecialActions(player, pkt));
+        }
+    }
+
+    public static void sendTownsteadSpecialActions(ServerPlayer player, TownsteadSpecialActionsS2C message) {
+        if (player != null && message != null && !player.hasDisconnected()) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+        }
+    }
+
+    public static void sendNativeDialogueOpen(ServerPlayer player, NativeNpcDialogueOpenS2C message) {
+        if (player != null && message != null && !player.hasDisconnected()) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+        }
+    }
+
+    public static void sendNativeDialogueClose(ServerPlayer player, NativeNpcDialogueCloseS2C message) {
+        if (player != null && message != null && !player.hasDisconnected()) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+        }
+    }
+
+    public static void sendNativeDialogueSelect(NativeNpcDialogueSelectC2S message) {
+        if (message != null) {
+            CHANNEL.sendToServer(message);
+        }
     }
 
     /**

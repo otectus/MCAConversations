@@ -473,6 +473,44 @@ public final class CinematicMenuModel {
                     actionOptions.add(fromMcaButton("locations", btn, CAT_ACTIONS, OptionState.AVAILABLE, "", actionOrder++));
                 }
             }
+            var tsActions = dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient
+                    .forVillager(in.villagerId());
+            if (tsActions.hasStory()) {
+                String rawLabel = tsActions.storyLabel();
+                Component storyComp = rawLabel.isBlank()
+                        ? Component.translatable("gui.mcaconversations.townstead.story_fallback")
+                        : (rawLabel.contains(".") && !rawLabel.contains(" ")
+                                ? Component.translatable(rawLabel)
+                                : Component.literal(rawLabel));
+                actionOptions.add(simpleAction(
+                        "townstead:story",
+                        CAT_ACTIONS,
+                        storyComp,
+                        CinematicTextures.Icon.TOWNSTEAD_LANTERN,
+                        OptionState.AVAILABLE,
+                        "",
+                        BadgeKind.NONE,
+                        ActionKind.CUSTOM_CALLBACK,
+                        -1,
+                        () -> dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
+                                .launchStoryFromCurrentScreen(in.villagerId(), tsActions.entityId()),
+                        actionOrder++));
+            }
+            if (tsActions.canOpenCareerTree()) {
+                actionOptions.add(simpleAction(
+                        "townstead:career_tree",
+                        CAT_ACTIONS,
+                        Component.translatable("gui.mcaconversations.townstead.career_tree"),
+                        CinematicTextures.Icon.TOWNSTEAD_LANTERN,
+                        OptionState.AVAILABLE,
+                        "",
+                        BadgeKind.NONE,
+                        ActionKind.CUSTOM_CALLBACK,
+                        -1,
+                        () -> dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
+                                .launchCareerTreeFromCurrentScreen(in.villagerId(), tsActions.entityId()),
+                        actionOrder++));
+            }
         }
 
         // 3. Work category (visible only when villager can be assigned work)

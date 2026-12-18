@@ -25,6 +25,11 @@ public final class ConversationsClient {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
+        net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(
+                net.minecraftforge.client.ConfigScreenHandler.ConfigScreenFactory.class,
+                () -> new net.minecraftforge.client.ConfigScreenHandler.ConfigScreenFactory(
+                        (mc, parent) -> new dev.otectus.mcaconversations.client.dialogue
+                                .ConversationsClientSettingsScreen(parent)));
         event.enqueueWork(() -> ConversationsNetwork.installSink(ClientChoiceMessages.INSTANCE));
         // 1.8.3: villager expressions and attention signals arrive through their own sink.
         event.enqueueWork(() -> ConversationsNetwork.installPresentationSink(ClientPresentation.INSTANCE));
@@ -37,6 +42,9 @@ public final class ConversationsClient {
         event.enqueueWork(() -> dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry.instance()
                 .registerCinematicGuiExtension(
                         dev.otectus.mcaconversations.client.heartstead.HeartsteadCinematicExtension.INSTANCE));
+        event.enqueueWork(() -> dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry.instance()
+                .registerCinematicGuiExtension(
+                        dev.otectus.mcaconversations.client.socialexpansion.SocialExpansionCinematicExtension.INSTANCE));
     }
 
     @SubscribeEvent

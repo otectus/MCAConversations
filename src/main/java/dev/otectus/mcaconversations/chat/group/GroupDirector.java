@@ -149,6 +149,7 @@ public final class GroupDirector {
             dev.otectus.mcaconversations.chat.ChatModeSession.Session chat =
                     dev.otectus.mcaconversations.chat.ChatModeSession.peek(player.getUUID());
             if (bystander == lead || !McaCompat.isMcaVillager(bystander) || !bystander.isAlive()
+                    || !dev.otectus.mcaconversations.compat.Townstead.canTalk(bystander)
                     || McaCompat.isBaby(bystander) || bystander.distanceToSqr(lead) > EARSHOT * EARSHOT
                     || McaCompat.isInteractingWith(bystander).isPresent()
                     || chat != null && chat.isMuted(bystander.getUUID(), now)) {

@@ -159,8 +159,8 @@ public abstract class VillagerMessageMixin {
     @Unique
     private static boolean mcaconversations$townsteadScreenOpen() {
         net.minecraft.client.Minecraft minecraft = net.minecraft.client.Minecraft.getInstance();
-        return minecraft.screen != null
-                && minecraft.screen.getClass().getName().endsWith(".RpgDialogueScreen");
+        return dev.otectus.mcaconversations.client.townstead.TownsteadClientV1
+                .isRpgDialogueScreen(minecraft.screen);
     }
 
     /**

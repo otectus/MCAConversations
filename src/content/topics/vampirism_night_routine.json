@@ -1,0 +1,627 @@
+{
+  "_comment": [
+    "Vampirism: a known vampire villager's changed routine, shade habits, and local standing."
+  ],
+  "topic": "vampirism_night_routine",
+  "repeatable": true,
+  "vampirism": true,
+  "entry": {
+    "question": "conversations.cat.personal",
+    "answer": "vampirism_night_routine"
+  },
+  "return_question": "conversations.cat.personal",
+  "leave_lines": {
+    "en": [
+      "Step carefully out under the eaves.",
+      "We can pick this thread back up after sundown.",
+      "Best stay clear of open timber when noon strikes."
+    ],
+    "pt": [
+      "Caminhe com cautela sob os beirais.",
+      "A gente retoma esse assunto depois do pôr do sol.",
+      "Melhor ficar longe do sol aberto perto do meio-dia."
+    ]
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "I won't keep you out near the threshold.",
+    "pt": "Não vou segurar você perto da porta."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Did you want to ask more about keeping these hours?",
+      "pt": "Quer perguntar mais sobre viver nesse horário?"
+    },
+    "leave": {
+      "en": "Walk safe before dawn breaks.",
+      "pt": "Vá com cuidado antes que amanheça."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Every chore shifts once daylight stops being kind — you learn every shadow between doorsteps.",
+        "Folks adjust slower than the sun does; some cross the lane faster, some leave curtains drawn.",
+        "Still have duties to keep after dusk, even when the square goes dead still."
+      ],
+      "pt": [
+        "Cada tarefa muda quando a luz do dia castiga — a gente decora cada sombra entre as portas.",
+        "O povo demora mais que o sol para se acostumar; alguns mudam de calçada, outros só observam.",
+        "Ainda tenho obrigações quando a noite cai e a praça esvazia."
+      ]
+    },
+    "open": {
+      "subject": "vampirism_night_routine.hours",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Shifting my hours out of the sun.",
+        "pt": "Trocando os horários longe do sol."
+      },
+      "lines": {
+        "en": [
+          "Once daylight bites back, your whole calendar flips inside out — shutters down at sunrise, real work after dusk.",
+          "People think the thirst is the whole story, though half the adjustment is simply learning which roofs throw clean shade.",
+          "Hardest part is measuring how much room neighbors want between their lanterns and my footsteps."
+        ],
+        "pt": [
+          "Quando a luz do dia passa a queimar, todo o relógio vira pelo avesso — janelas fechadas ao amanhecer, serviço só ao anoitecer.",
+          "Acham que a sede resume tudo, mas metade da mudança é decorar quais telhados dão sombra firme.",
+          "O mais difícil é medir quanta distância os vizinhos preferem entre as lanternas e os meus passos."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_shade_routine",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How do you manage chores while everyone else sleeps?",
+            "pt": "Como você dá conta do serviço enquanto a vila dorme?"
+          },
+          "phrases": [
+            "how do you manage chores while everyone sleeps",
+            "how does your night schedule work"
+          ],
+          "phrases_pt": [
+            "como voce da conta do servico de noite",
+            "como funciona sua rotina noturna"
+          ],
+          "requires_any": [
+            "chores",
+            "night",
+            "schedule",
+            "servico",
+            "rotina",
+            "noturna"
+          ],
+          "disposition": {
+            "familiarity": 2,
+            "respect": 1
+          },
+          "reaction": {
+            "id": "explained_hours",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "You mend indoors by afternoon candlelight, then haul water and tend benches once the moon climbs high.",
+                "Quiet hours aren't bad once you stop missing noon noise — just lonelier when you only see shutters."
+              ],
+              "pt": [
+                "A gente conserta as coisas dentro de casa à tarde e sai para ajeitar a vila quando a lua sobe.",
+                "A madrugada até rende bem depois que o silêncio vira hábito — só pesa ver tudo fechado."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "offer_steady_welcome",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "You still pull your weight around here — neighbors should remember that.",
+            "pt": "Você ainda ajuda esta vila — os vizinhos deviam lembrar disso."
+          },
+          "phrases": [
+            "you still pull your weight in the village",
+            "neighbors should remember how much you help"
+          ],
+          "phrases_pt": [
+            "voce ainda ajuda bastante a vila",
+            "os vizinhos deviam reconhecer seu esforco"
+          ],
+          "requires_any": [
+            "weight",
+            "neighbors",
+            "ajuda",
+            "vizinhos",
+            "esforco"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "trust": 1
+          },
+          "reaction": {
+            "id": "welcome_valued",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Hearing somebody say that out loud takes some frost off the doorstep. Thank you.",
+                "A few steady words in daylight go a long way after everyone locks their bolts."
+              ],
+              "pt": [
+                "Ouvir isso em voz alta já tira metade do frio da soleira. Obrigado.",
+                "Poucas palavras firmes valem muito quando todo mundo passa a tranca."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    },
+    "more": {
+      "subject": "vampirism_night_routine.welcome",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "confide",
+      "obligations": [
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Trying to stay welcome in a nervous village.",
+        "pt": "Tentando manter a paz numa vila desconfiada."
+      },
+      "replies": [
+        {
+          "name": "respect_boundaries",
+          "stance": "empathy",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Keep your peace clearly and people eventually breathe easier.",
+            "pt": "Mantendo o respeito às claras, o medo acaba cedendo."
+          },
+          "phrases": [
+            "keep your peace and people breathe easier",
+            "keeping peace calms the neighbors down"
+          ],
+          "phrases_pt": [
+            "mantendo o respeito o medo diminui",
+            "com respeito a vila sossega"
+          ],
+          "requires_any": [
+            "peace",
+            "breathe",
+            "respeito",
+            "sossega",
+            "medo"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "trust": 2
+          },
+          "affection": {
+            "decision": "topic.vampirism_night_routine.welcomed",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "peace_kept",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "That's the bargain I hold myself to every evening — predictable steps, no crossed thresholds uninvited.",
+                "Trust takes ten calm nights for every rumor, and I'm willing to count them out."
+              ],
+              "pt": [
+                "É o trato que sigo toda noite — passos claros e nenhuma porta cruzada sem convite.",
+                "Confiança exige dez noites tranquilas para cada boato, e eu não tenho pressa."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "keep_distance",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "resisted",
+          "label": {
+            "en": "Keep to the shadows then — folk have enough to watch for.",
+            "pt": "Fique então nas sombras — o povo já anda ocupado demais."
+          },
+          "phrases": [
+            "keep to the shadows then folk are busy",
+            "stay in the shadows for now"
+          ],
+          "phrases_pt": [
+            "fique nas sombras por enquanto",
+            "melhor se manter na sombra agora"
+          ],
+          "requires_any": [
+            "shadows",
+            "busy",
+            "sombra",
+            "sombras"
+          ],
+          "disposition": {
+            "warmth": -2,
+            "tension": 2
+          },
+          "affection": {
+            "decision": "topic.vampirism_night_routine.distanced",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "stepped_under_eaves",
+            "act": "qualify",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Fair enough. I know better than to linger where lanterns turn stiff.",
+                "Understood. You won't see me crossing past this beam tonight."
+              ],
+              "pt": [
+                "Certo. Sei bem a hora de recuar quando o olhar fica pesado.",
+                "Entendido. Não passo desta porta hoje à noite."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    }
+  },
+  "scenes": [
+    {
+      "name": "kin_shared_night",
+      "subject": "vampirism_night_routine.kin_bond",
+      "shape": "confide",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "supernatural.speaker_faction",
+          "is": "vampire",
+          "unknown": "fail"
+        },
+        {
+          "field": "supernatural.viewer_public_faction",
+          "is": "vampire",
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "vampirism"
+      ],
+      "base_priority": 62,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "prompt": {
+        "en": "Comparing notes with someone who also knows the dark.",
+        "pt": "Trocando ideia com quem também conhece a noite."
+      },
+      "lines": {
+        "en": [
+          "At least with you I don't have to pretend sunrise doesn't smell like scorched oak.",
+          "Relief talking to someone who understands why cool cellar stone beats a noon tavern.",
+          "How are your own nights holding up when hunters sweep the outer fences?"
+        ],
+        "pt": [
+          "Ao menos com você não preciso fingir que o amanhecer não queima como brasa.",
+          "Dá alívio falar com quem entende por que pedra fria vale mais que sol do meio-dia.",
+          "Como andam as suas noites quando os caçadores rondam a cerca?"
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_hunter_sweeps",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Where have the patrols been pressing closest lately?",
+            "pt": "Onde as patrulhas têm apertado mais por aqui?"
+          },
+          "phrases": [
+            "where have patrols been pressing closest",
+            "are hunter sweeps passing nearby"
+          ],
+          "phrases_pt": [
+            "onde as patrulhas estao apertando mais",
+            "os cacadores estao rondando perto"
+          ],
+          "requires_any": [
+            "patrols",
+            "sweeps",
+            "patrulhas",
+            "cacadores"
+          ],
+          "disposition": {
+            "trust": 2,
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "shared_watch",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "They hug the main crossroad lamps mostly — stick to covered paths and you stay clear of trouble.",
+                "Around the wellhouse before midnight. Keep your cape dry and your manners calmer than theirs."
+              ],
+              "pt": [
+                "Eles ficam pelas lanternas da estrada principal — pelos caminhos cobertos você evita problema.",
+                "Perto do poço antes da meia-noite. Mantenha a calma e evite confronto à toa."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "stand_by_kin",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Watch the rooftops — we both know how to outlast an uneasy week.",
+            "pt": "Vigie os telhados — nós dois sabemos atravessar uma semana tensa."
+          },
+          "phrases": [
+            "we know how to outlast an uneasy week",
+            "watch the rooftops and outlast the week"
+          ],
+          "phrases_pt": [
+            "sabemos atravessar uma semana tensa",
+            "vigie os telhados essa semana"
+          ],
+          "requires_any": [
+            "rooftops",
+            "outlast",
+            "telhados",
+            "semana"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "respect": 2
+          },
+          "reaction": {
+            "id": "kin_steady",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Good to know I'm not keeping the night shift completely solo.",
+                "Always easier when another pair of sharp ears shares the lane."
+              ],
+              "pt": [
+                "Bom saber que não estou segurando o turno da noite sozinho.",
+                "Fica bem mais fácil quando alguém de ouvido atento divide a rua."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    },
+    {
+      "name": "hunter_caution",
+      "subject": "vampirism_night_routine.hunter_distance",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "supernatural.speaker_faction",
+          "is": "vampire",
+          "unknown": "fail"
+        },
+        {
+          "field": "supernatural.viewer_public_faction",
+          "is": "hunter",
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "vampirism"
+      ],
+      "base_priority": 64,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Speaking carefully beside hunter iron and stakes.",
+        "pt": "Falando com cuidado diante de ferro de caçador."
+      },
+      "lines": {
+        "en": [
+          "I smell the garlic oil on your sleeves before you even reach the gate — keep your hands steady and so will I.",
+          "If you're wearing a hunter coat, you already know I keep inside town truce lines.",
+          "No sudden reaches near the crossbow strap, and we can speak like civilized folk."
+        ],
+        "pt": [
+          "Sinto o cheiro de alho nas suas mangas antes mesmo de chegar ao portão — mantenha a calma e eu também.",
+          "Se você veste casaco de caçador, sabe bem que respeito a trégua da vila.",
+          "Sem movimentos bruscos perto da besta, e conversamos como gente sensata."
+        ]
+      },
+      "replies": [
+        {
+          "name": "keep_truce",
+          "stance": "empathy",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "You haven't broken town peace; my bolt stays down.",
+            "pt": "Você não quebrou a paz da vila; minha besta fica abaixada."
+          },
+          "phrases": [
+            "you kept town peace my bolt stays down",
+            "holding hunter truce for now"
+          ],
+          "phrases_pt": [
+            "voce manteve a paz minha besta fica baixa",
+            "respeito a tregua enquanto mantiver a paz"
+          ],
+          "requires_any": [
+            "bolt",
+            "truce",
+            "besta",
+            "tregua"
+          ],
+          "disposition": {
+            "respect": 2,
+            "trust": 1
+          },
+          "reaction": {
+            "id": "truce_acknowledged",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Respect returns respect. Tell your lodge I still pay my roof tax cleanly.",
+                "Good. Better two wary guards than another shouting match under the bell."
+              ],
+              "pt": [
+                "Respeito paga respeito. Pode dizer no posto que continuo em paz aqui.",
+                "Ótimo. Melhor duas pessoas cautelosas do que gritaria na praça."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "warn_strictly",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "resisted",
+          "label": {
+            "en": "I'm watching the lanes either way — don't give me a reason.",
+            "pt": "Continuo vigiando as ruas — não me dê motivo."
+          },
+          "phrases": [
+            "watching the lanes carefully tonight",
+            "keeping watch over these village lanes"
+          ],
+          "phrases_pt": [
+            "estou vigiando as ruas hoje",
+            "fique atento nas ruas da vila"
+          ],
+          "requires_any": [
+            "lanes",
+            "reason",
+            "ruas",
+            "motivo"
+          ],
+          "disposition": {
+            "tension": 2,
+            "warmth": -1
+          },
+          "reaction": {
+            "id": "cold_stance",
+            "act": "qualify",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "I live quietly here. Watch the roads outside the fence if you want actual trouble.",
+                "Noted. Stay on your side of the lantern light then."
+              ],
+              "pt": [
+                "Eu vivo quieto aqui dentro. Vigie a estrada fora da cerca se procura problema real.",
+                "Anotado. Fique então do seu lado da luz."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    }
+  ]
+}

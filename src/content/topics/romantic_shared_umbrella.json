@@ -1,0 +1,861 @@
+{
+  "_comment": [
+    "MCA: Romantic Expansion shared umbrella experience, confidant disclosure (fond vs mishap), and rainy-day recall."
+  ],
+  "topic": "romantic_shared_umbrella",
+  "budget": "quick",
+  "repeatable": true,
+  "romantic_expansion": true,
+  "entry": {
+    "question": "conversations.cat.personal",
+    "answer": "romantic_shared_umbrella"
+  },
+  "return_question": "conversations.cat.personal",
+  "ages": [
+    "adult"
+  ],
+  "leave_lines": {
+    "en": [
+      "Stay dry when the next squall blows over the roofs.",
+      "Good walks stay warm long after your boots dry out.",
+      "Rain clears eventually — see you when the lane settles."
+    ],
+    "pt": [
+      "Se protege bem quando a próxima garoa apertar pelos telhados.",
+      "Boas caminhadas aquecem mesmo depois que a bota seca.",
+      "Daqui a pouco a chuva passa — até logo."
+    ]
+  },
+  "leave_label": {
+    "en": "Let's wrap up this rain talk.",
+    "pt": "Vamos deixar essa conversa de chuva por aqui."
+  },
+  "followup": {
+    "prompt": {
+      "en": "More stories from the lane when skies turn grey?",
+      "pt": "Mais alguma história dos dias cinzentos?"
+    },
+    "leave": {
+      "en": "Mind the puddles out there.",
+      "pt": "Cuidado com as poças lá fora."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Rain chases half the square indoors, though a sturdy canopy turns a downpour into decent company.",
+        "Nothing tests patience faster than wind bending canvas sideways along a muddy path.",
+        "When clouds hang low, folks remember who stood beside them out of the drizzle."
+      ],
+      "pt": [
+        "Chuva espanta metade da praça para dentro, mas um bom abrigo transforma temporal em companhia.",
+        "Nada testa mais a calma do que vento virando tecido na lama da estrada.",
+        "Quando fecha o tempo, a gente lembra de quem caminhou ao lado na garoa."
+      ]
+    },
+    "open": {
+      "subject": "romantic_shared_umbrella.ordinary_rain",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "habitual",
+      "shape": "observe",
+      "obligations": [
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Ordinary weather talk when no shared umbrella story has been confided.",
+        "pt": "Conversa comum sobre chuva sem histórias privadas envolvidas."
+      },
+      "lines": {
+        "en": [
+          "Carrying an umbrella only helps half the time — the other half, wind picks which shoulder stays wet.",
+          "Funny how town roofs drip louder than thunder once a light shower settles in for the afternoon.",
+          "Rain walks either turn miserable in three minutes or quiet enough to hear yourself think."
+        ],
+        "pt": [
+          "Levar guarda-chuva ajuda só metade do caminho — na outra metade o vento escolhe qual ombro molha.",
+          "Engraçado como a goteira no telhado parece mais alta que trovão quando a chuva firma à tarde.",
+          "Caminhar na chuva ou cansa em três minutos ou traz silêncio bom pra pensar."
+        ]
+      },
+      "replies": [
+        {
+          "name": "agree_on_muddy_lanes",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Muddy lanes and crooked umbrellas test anyone's patience.",
+            "pt": "Estrada enlameada e guarda-chuva torto testam qualquer paciência."
+          },
+          "phrases": [
+            "muddy lanes test anyone during heavy rain",
+            "wind always ruins a crooked umbrella walk"
+          ],
+          "phrases_pt": [
+            "estrada com lama testa qualquer paciencia na chuva",
+            "vento sempre atrapalha o guarda-chuva"
+          ],
+          "requires_any": [
+            "muddy",
+            "patience",
+            "umbrella",
+            "estrada",
+            "paciencia",
+            "guarda-chuva"
+          ],
+          "disposition": {
+            "familiarity": 1,
+            "warmth": 1
+          },
+          "reaction": {
+            "id": "ordinary_rain_nod",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "True words — dry socks by sunset count as a minor victory.",
+                "Least a soaked walk makes hearth smoke smell ten times better afterward."
+              ],
+              "pt": [
+                "Verdade pura — chegar em casa com o pé seco já é vitória.",
+                "Pelo menos depois da chuva a lareira cheira duas vezes melhor."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "habitual",
+            "min_variants": 2
+          },
+          "affection": {
+            "decision": "topic.romantic_shared_umbrella.honored",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          }
+        },
+        {
+          "name": "remark_on_clearing_skies",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "qualified",
+          "label": {
+            "en": "Let's hope the grey clouds break before farm chores.",
+            "pt": "Torço para o céu abrir antes dos serviços da tarde."
+          },
+          "phrases": [
+            "hope clouds break before farm chores",
+            "waiting for bright skies before farm chores"
+          ],
+          "phrases_pt": [
+            "torco para o ceu abrir antes da tarde",
+            "esperando o ceu limpar hoje"
+          ],
+          "requires_any": [
+            "clouds",
+            "skies",
+            "chores",
+            "abrir",
+            "limpar"
+          ],
+          "reaction": {
+            "id": "hoped_for_sun",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Fingers crossed — sun breaks fastest over eastern hills.",
+                "Either way, rain feeds the wheat fields cleanly."
+              ],
+              "pt": [
+                "Tomara mesmo — o sol costuma abrir primeiro atrás do morro.",
+                "De todo jeito, a lavoura agradece essa água."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "habitual",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    },
+    "more": {
+      "subject": "romantic_shared_umbrella.shelter",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "habitual",
+      "shape": "observe",
+      "obligations": [
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Waiting out wet skies.",
+        "pt": "Esperando o tempo abrir."
+      },
+      "replies": [
+        {
+          "name": "prefer_indoors",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "qualified",
+          "label": {
+            "en": "I'd rather wait out the drizzle indoors today.",
+            "pt": "Hoje prefiro esperar a garoa passar aqui dentro mesmo."
+          },
+          "phrases": [
+            "wait out the drizzle indoors",
+            "rather wait indoors away from the drizzle"
+          ],
+          "phrases_pt": [
+            "esperar a garoa passar aqui dentro",
+            "melhor ficar dentro de casa nessa garoa"
+          ],
+          "requires_any": [
+            "drizzle",
+            "indoors",
+            "garoa",
+            "dentro"
+          ],
+          "disposition": {
+            "familiarity": 1
+          },
+          "reaction": {
+            "id": "indoor_agreement",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Smart call — nobody won a medal for wet sleeves.",
+                "Stay comfortable while the eaves drip."
+              ],
+              "pt": [
+                "Boa escolha — ninguém ganha prêmio por camisa encharcada.",
+                "Melhor ficar seco enquanto pinga lá fora."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          },
+          "affection": {
+            "decision": "topic.romantic_shared_umbrella.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          }
+        },
+        {
+          "name": "head_back_out",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Sturdy boots handle wet cobbles well enough.",
+            "pt": "Botas firmes aguentam bem as pedras molhadas."
+          },
+          "phrases": [
+            "sturdy boots handle wet cobbles well",
+            "good boots keep paths tolerable in mist"
+          ],
+          "phrases_pt": [
+            "botas firmes aguentam pedras molhadas",
+            "botas boas ajudam na garoa"
+          ],
+          "requires_any": [
+            "boots",
+            "cobbles",
+            "botas",
+            "pedras",
+            "garoa"
+          ],
+          "disposition": {
+            "familiarity": 1
+          },
+          "reaction": {
+            "id": "boots_praised",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Oiled leather beats soggy wool every season.",
+                "True — good cobbler work earns its keep in autumn."
+              ],
+              "pt": [
+                "Couro bem cuidado ganha de meia molhada em qualquer estação.",
+                "Verdade — bom sapateiro salva qualquer caminhada."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "habitual",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    }
+  },
+  "scenes": [
+    {
+      "name": "share_umbrella_story",
+      "subject": "romantic_shared_umbrella.share_walk",
+      "shape": "confide",
+      "act": "ask",
+      "polarity": "positive",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "romantic.had_shared_umbrella",
+          "is": true,
+          "unknown": "fail"
+        },
+        {
+          "field": "romantic.confidant_knows_umbrella",
+          "is": false,
+          "unknown": "fail"
+        },
+        {
+          "field": "romantic.separated_recently",
+          "is": false,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "romantic_expansion"
+      ],
+      "base_priority": 79,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "prompt": {
+        "en": "Tell a friend how sharing an umbrella really went.",
+        "pt": "Contar a um amigo como foi dividir o guarda-chuva."
+      },
+      "lines": {
+        "en": [
+          "Looks like you caught a wet walk not long ago — was sharing an umbrella calm and sweet, or did puddles win?",
+          "You've still got rain droplets clinging to your cloak; did walking under one umbrella go smoothly or turn funny?",
+          "Two people squeezing under one small canopy always makes a story — fond memory or comical disaster?"
+        ],
+        "pt": [
+          "Parece que vocês caminharam na chuva há pouco — dividir um guarda-chuva foi doce ou rendeu tropeço na poça?",
+          "Ainda tem pingo de chuva na barra do casaco; a caminhada sob um guarda-chuva foi tranquila ou engraçada?",
+          "Duas pessoas tentando caber num só tecido sempre dá história — lembrança boa ou trapalhada cômica?"
+        ]
+      },
+      "replies": [
+        {
+          "name": "tell_fond_umbrella_memory",
+          "stance": "empathy",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Honestly, it felt fond and quiet — close enough to shut out the storm.",
+            "pt": "Foi uma lembrança gostosa e calma — o temporal até sumiu perto de nós."
+          },
+          "phrases": [
+            "walking under one umbrella felt fond and peaceful",
+            "quiet fond walk sharing an umbrella together"
+          ],
+          "phrases_pt": [
+            "lembranca gostosa dividindo o guarda-chuva na calma",
+            "caminhada gostosa de lembrar na chuva"
+          ],
+          "requires_any": [
+            "fond",
+            "peaceful",
+            "umbrella",
+            "lembranca",
+            "gostosa",
+            "guarda-chuva"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "trust": 2
+          },
+          "romantic_action": {
+            "action": "share_umbrella_fond"
+          },
+          "reaction": {
+            "id": "fond_walk_noted",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Now that's a rain worth getting caught in — I'll remember how softly you spoke of it.",
+                "Best kind of storm is one you barely notice. Won't spill a word to neighbors."
+              ],
+              "pt": [
+                "Essa chuva valeu cada passo — vou lembrar com carinho do que me contou.",
+                "O melhor temporal é o que passa sem ninguém notar. Fica só entre nós."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "tell_funny_umbrella_mishap",
+          "stance": "humor",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "playful",
+          "outcome": "engaged",
+          "label": {
+            "en": "Total mishap — wind flipped half the ribs and we laughed the whole way back!",
+            "pt": "Trapalhada completa — o vento virou a aba e rimos até chegar!"
+          },
+          "phrases": [
+            "funny mishap sharing the umbrella in wind",
+            "total mishap wind soaked us both and we laughed"
+          ],
+          "phrases_pt": [
+            "trapalhada engracada dividindo o guarda-chuva",
+            "mishap com vento e poça e rimos muito"
+          ],
+          "requires_any": [
+            "mishap",
+            "laughed",
+            "wind",
+            "trapalhada",
+            "vento",
+            "rimos"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "familiarity": 2
+          },
+          "romantic_action": {
+            "action": "share_umbrella_mishap"
+          },
+          "reaction": {
+            "id": "mishap_walk_noted",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Ha! Soaked boots and crooked canvas make better stories than dry dignity anyway — keeping it strictly between friends!",
+                "I can picture every puddle splash already — promise I won't tease you when skies clear!"
+              ],
+              "pt": [
+                "Haha! Pé molhado e risada valem mais que postura séria — guardo esse causo entre nós!",
+                "Já imaginei os dois tentando salvar o pano no vento — prometo segredo!"
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "keep_walk_private",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "qualified",
+          "label": {
+            "en": "Just caught a bit of mist — nothing special to tell.",
+            "pt": "Só garoa leve — prefiro guardar esse passeio comigo."
+          },
+          "phrases": [
+            "just caught light mist on the road",
+            "keeping that walk private for now"
+          ],
+          "phrases_pt": [
+            "so garoa leve pelo caminho",
+            "prefiro guardar esse passeio comigo"
+          ],
+          "requires_any": [
+            "mist",
+            "private",
+            "garoa",
+            "passeio"
+          ],
+          "disposition": {
+            "respect": 1
+          },
+          "reaction": {
+            "id": "left_walk_private",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Understood — quiet walks deserve quiet keeping.",
+                "Suit yourself; damp cloaks tell no tales."
+              ],
+              "pt": [
+                "Combinado — passeio tranquilo não precisa de platéia.",
+                "Certo; casaco úmido não conta nada."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    },
+    {
+      "name": "rainy_day_umbrella_fond_recall",
+      "subject": "romantic_shared_umbrella.rainy_recall_fond",
+      "shape": "confide",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "memory",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "romantic.confidant_can_recall_rainy_umbrella",
+          "is": true,
+          "unknown": "fail"
+        },
+        {
+          "field": "romantic.confidant_umbrella_fond",
+          "is": true,
+          "unknown": "fail"
+        },
+        {
+          "field": "weather.state",
+          "any_of": [
+            "rain",
+            "storm"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "romantic_expansion"
+      ],
+      "base_priority": 88,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Your friend recalls the fond umbrella walk you shared on a rainy day.",
+        "pt": "Seu amigo lembra da caminhada carinhosa sob o guarda-chuva num novo dia chuvoso."
+      },
+      "lines": {
+        "en": [
+          "Rain again today — made me smile remembering how peaceful that shared umbrella walk sounded when you told me!",
+          "Hearing drizzle on the shingles right now brought back your story of staying close and dry under one umbrella.",
+          "Grey skies don't seem half as dreary when you remember a fond walk like the one you shared with me."
+        ],
+        "pt": [
+          "Chovendo de novo — lembrei na hora do jeito calmo e feliz com que você me contou daquela caminhada sob um guarda-chuva!",
+          "Ouvir a garoa na telha trouxe à mente a sua história de dividir abrigo sem pressa nenhuma.",
+          "Tempo cinzento fica bem mais bonito lembrando daquele passeio carinhoso que você me confiou."
+        ]
+      },
+      "replies": [
+        {
+          "name": "smile_at_fond_recall",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Funny how rain brings that walk right back — glad I told you.",
+            "pt": "Verdade — chuva agora sempre me faz lembrar daquela calma."
+          },
+          "phrases": [
+            "rain always brings that peaceful walk back",
+            "glad i shared that walk under the rain"
+          ],
+          "phrases_pt": [
+            "chuva sempre lembra aquela caminhada calma",
+            "bom que contei aquela lembranca para voce"
+          ],
+          "requires_any": [
+            "rain",
+            "walk",
+            "chuva",
+            "caminhada",
+            "lembranca"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "trust": 1
+          },
+          "romantic_action": {
+            "action": "mark_umbrella_rain_recall"
+          },
+          "reaction": {
+            "id": "warm_rain_closed",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Always nice knowing a stormy sky holds at least one good memory.",
+                "Stay close to good shelter till the sun breaks through again!"
+              ],
+              "pt": [
+                "Sempre bom quando até temporal guarda uma lembrança boa.",
+                "Aproveitem a chuva calma até o sol abrir de novo!"
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "change_subject_quietly_fond",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "qualified",
+          "label": {
+            "en": "Better get out of these damp cloaks before work starts.",
+            "pt": "Melhor secar logo essas capas antes do serviço começar."
+          },
+          "phrases": [
+            "dry damp cloaks before work starts",
+            "step indoors out of wet weather"
+          ],
+          "phrases_pt": [
+            "secar capas antes do servico comecar",
+            "entrar para fugir do tempo umido"
+          ],
+          "requires_any": [
+            "cloaks",
+            "indoors",
+            "capas",
+            "entrar"
+          ],
+          "romantic_action": {
+            "action": "mark_umbrella_rain_recall"
+          },
+          "reaction": {
+            "id": "fond_recall_moved_on",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Right you are — warm fires first, stories later!",
+                "Stay dry today; glad that earlier rain left you grinning."
+              ],
+              "pt": [
+                "Tem razão — fogo quente primeiro, conversa depois!",
+                "Fique seco hoje; bom saber que aquela chuva rendeu boa lembrança."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    },
+    {
+      "name": "rainy_day_umbrella_mishap_recall",
+      "subject": "romantic_shared_umbrella.rainy_recall_mishap",
+      "shape": "confide",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "memory",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "romantic.confidant_can_recall_rainy_umbrella",
+          "is": true,
+          "unknown": "fail"
+        },
+        {
+          "field": "romantic.confidant_umbrella_mishap",
+          "is": true,
+          "unknown": "fail"
+        },
+        {
+          "field": "weather.state",
+          "any_of": [
+            "rain",
+            "storm"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "romantic_expansion"
+      ],
+      "base_priority": 88,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Your friend chuckles kindly about that comical umbrella mishap on another rainy day.",
+        "pt": "Seu amigo ri com carinho daquela trapalhada do guarda-chuva num dia chuvoso."
+      },
+      "lines": {
+        "en": [
+          "Here comes another downpour — tell me you checked the umbrella ribs this time before gusts flip them inside out again!",
+          "Heard thunder roll outside and immediately remembered you laughing through that soaked umbrella mishap!",
+          "Another muddy sky today! Better hold the handle with two hands so puddles don't claim a rematch."
+        ],
+        "pt": [
+          "Lá vem chuva forte de novo — conferiu as varetas dessa vez pra o vento não virar tudo do avesso outra vez?",
+          "Ouvi a chuva bater forte e lembrei direto da sua risada contando aquela trapalhada de guarda-chuva!",
+          "Mais tempo fechado hoje! Segurem bem o cabo antes que as poças peçam revanche."
+        ]
+      },
+      "replies": [
+        {
+          "name": "laugh_at_mishap_recall",
+          "stance": "humor",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "playful",
+          "outcome": "appreciated",
+          "label": {
+            "en": "My boots barely dried from our last umbrella walk!",
+            "pt": "Minha bota mal secou da última aventura com o guarda-chuva!"
+          },
+          "phrases": [
+            "boots barely dried from that umbrella mishap",
+            "laughing about keeping the umbrella straight in rain"
+          ],
+          "phrases_pt": [
+            "bota mal secou daquela aventura na chuva",
+            "rindo para segurar o guarda-chuva firme"
+          ],
+          "requires_any": [
+            "boots",
+            "umbrella",
+            "bota",
+            "aventura",
+            "guarda-chuva"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "familiarity": 2
+          },
+          "romantic_action": {
+            "action": "mark_umbrella_rain_recall"
+          },
+          "reaction": {
+            "id": "mishap_rain_closed",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Fair enough! Keep one dry towel waiting by the door anyway!",
+                "Never underestimate crosswinds in this valley — stay upright out there!"
+              ],
+              "pt": [
+                "Justo! Mas deixe uma toalha seca perto da porta por garantia!",
+                "Nunca duvide da ventania desse vale — boa sorte lá fora!"
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "head_dry_mishap",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "qualified",
+          "label": {
+            "en": "Let's check on the roof awnings before wind picks up again.",
+            "pt": "Melhor conferir os toldos antes que o vento aperte outra vez."
+          },
+          "phrases": [
+            "check roof awnings before wind picks up",
+            "tie down loose awnings against wind"
+          ],
+          "phrases_pt": [
+            "conferir toldos antes que o vento aperte",
+            "amarrar toldos contra a ventania"
+          ],
+          "requires_any": [
+            "awnings",
+            "wind",
+            "toldos",
+            "vento",
+            "ventania"
+          ],
+          "romantic_action": {
+            "action": "mark_umbrella_rain_recall"
+          },
+          "reaction": {
+            "id": "mishap_recall_moved_on",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Smart thinking — rope those poles down tight this time!",
+                "Good luck beating the squall indoors!"
+              ],
+              "pt": [
+                "Bem pensado — amarre firme dessa vez!",
+                "Corre antes que o aguaceiro aperte!"
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    }
+  ]
+}

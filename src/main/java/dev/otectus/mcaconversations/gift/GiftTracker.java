@@ -32,6 +32,9 @@ public final class GiftTracker {
         if (villager == null || player == null || stack == null || stack.isEmpty()) {
             return;
         }
+        if (PrivateItemGuard.shouldSkipGiftTracking(stack)) {
+            return;
+        }
         // An accepted gift is a real meeting whatever the gift-memory settings below say, so it
         // counts toward recognition on its own (Stability spec §8.5). It pays no familiarity.
         dev.otectus.mcaconversations.conversation.Relationships.creditContact(villager, player);
