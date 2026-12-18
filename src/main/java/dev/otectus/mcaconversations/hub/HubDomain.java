@@ -161,5 +161,15 @@ public enum HubDomain {
             Map.entry("heartstead_pets_zoo", EVERYDAY),
             Map.entry("heartstead_settlement_village", VILLAGE),
             Map.entry("heartstead_favors_quests", VILLAGE),
-            Map.entry("heartstead_rpg_military", WORK));
+            Map.entry("heartstead_rpg_military", WORK),
+            // Vampirism & Werewolves (2.0.3)
+            Map.entry("vampirism_night_routine", PERSONAL),
+            Map.entry("vampirism_hunter_watch", VILLAGE),
+            Map.entry("vampirism_village_shadow", VILLAGE),
+            Map.entry("werewolves_after_the_change", PERSONAL),
+            // MCA: Romantic Expansion & Social Expansion (2.0.3)
+            Map.entry("romantic_engagement_and_vows", PERSONAL),
+            Map.entry("romantic_shared_umbrella", PERSONAL),
+            Map.entry("social_expansion_correspondence", PERSONAL),
+            Map.entry("social_expansion_repair", PERSONAL));
 }

@@ -55,7 +55,8 @@ class OptionalProfessionIsolationTest {
     /** Mods this one really does declare, none of which owns a profession. */
     private static final Set<String> DECLARED_MODS =
             Set.of("neoforge", "minecraft", "mca", "mcaquests", "mcareputation", "townstead",
-                    "pueblovivo", "mcacapitals", "mcakingdoms", "ultima_kingdoms", "mcacrime", "mcamobcompat");
+                    "pueblovivo", "mcacapitals", "mcakingdoms", "ultima_kingdoms", "mcacrime", "mcamobcompat",
+                    "mcaromanticexpansion", "mcasocial");
 
     /**
      * Matches every shape a work id takes, hand-authored or generated.

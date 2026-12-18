@@ -197,6 +197,12 @@ public final class VillageCulture {
 
     private static boolean modPresent(String modId) {
         try {
+            if ("vampirism".equals(modId)) {
+                return dev.otectus.mcaconversations.compat.vampirism.VampirismCompat.isActive();
+            }
+            if ("werewolves".equals(modId)) {
+                return dev.otectus.mcaconversations.compat.werewolves.WerewolvesCompat.isActive();
+            }
             return modId != null && dev.otectus.mcaconversations.compat.KingdomsIdentity.isLoaded(modId);
         } catch (Throwable t) {
             return false;

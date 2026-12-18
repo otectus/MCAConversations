@@ -1,0 +1,824 @@
+{
+  "_comment": [
+    "MCA Social Expansion continuity across all five social devices: continuing completed remote exchanges in person, reunions, discovered gift preferences, and native device routing."
+  ],
+  "topic": "social_expansion_correspondence",
+  "budget": "quick",
+  "repeatable": true,
+  "social_expansion": true,
+  "entry": {
+    "question": "conversations.cat.personal",
+    "answer": "social_expansion_correspondence"
+  },
+  "return_question": "conversations.cat.personal",
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_lines": {
+    "en": [
+      "Good talking face to face — drop another note whenever you're out on the road.",
+      "Letters keep folks connected, yet real company beats parchment every time.",
+      "Until your next note or visit, stay well out there."
+    ],
+    "pt": [
+      "Bom conversar pessoalmente — manda notícias quando pegar a estrada.",
+      "Recados mantêm o vínculo vivo, mas conversar de perto sempre vale mais.",
+      "Até o próximo bilhete ou visita, cuide-se bem."
+    ]
+  },
+  "leave_label": {
+    "en": "Let's wrap up talking about correspondence.",
+    "pt": "Vamos deixar o assunto dos recados por aqui."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Anything else from our correspondence or visits to catch up on?",
+      "pt": "Mais alguma coisa dos nossos recados ou visitas para comentar?"
+    },
+    "leave": {
+      "en": "Write whenever you have a spare minute.",
+      "pt": "Escreve quando tiver um tempinho."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Between errands across biomes, keeping track of friends takes a bit of thought.",
+        "Always glad when folks remember one another even between long trips away from town.",
+        "Half the warmth of friendship is picking right up where the last greeting left off."
+      ],
+      "pt": [
+        "Com tanta correria pelos arredores, manter amizade viva pede cuidado e atenção.",
+        "Sempre bom quando as pessoas lembram umas das outras mesmo nas viagens longas.",
+        "Metade da boa amizade está em retomar a prosa exatamente de onde parou."
+      ]
+    },
+    "open": {
+      "subject": "social_expansion_correspondence.general",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "habitual",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Ordinary conversation about staying in touch.",
+        "pt": "Conversa comum sobre manter contato."
+      },
+      "lines": {
+        "en": [
+          "Trading notes across distance helps on long trips, though nothing beats greeting someone on solid cobbles.",
+          "Funny how one short message makes an unfamiliar road feel twice as close to home.",
+          "If we're exchanging words regularly, half the fun is picking threads back up when you visit."
+        ],
+        "pt": [
+          "Trocar mensagens à distância ajuda muito nas viagens, mas nada supera conversar frente a frente.",
+          "Engraçado como um recado rápido encurta qualquer estrada longe da vila.",
+          "Quando a gente mantém contato, o melhor é continuar o papo pessoalmente na volta."
+        ]
+      },
+      "replies": [
+        {
+          "name": "value_staying_connected",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Keeping in touch makes long journeys feel much less solitary.",
+            "pt": "Manter contato deixa qualquer viagem longa bem menos solitária."
+          },
+          "phrases": [
+            "keeping in touch helps during long journeys",
+            "staying connected with village friends matters"
+          ],
+          "phrases_pt": [
+            "manter contato ajuda nas viagens longas",
+            "continuar mantendo contato com amigos da vila"
+          ],
+          "requires_any": [
+            "journeys",
+            "connected",
+            "viagem",
+            "contato"
+          ],
+          "disposition": {
+            "warmth": 1,
+            "familiarity": 1
+          },
+          "reaction": {
+            "id": "agreed_on_contact",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Feels better on our side too — nice knowing travelers still think of town.",
+                "Always welcome to stop by whenever your boots find the gate again."
+              ],
+              "pt": [
+                "Daqui também faz bem — saber que quem viaja lembra da praça alegra o dia.",
+                "Sempre bem-vindo para prosar quando voltar pelo portão."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "habitual",
+            "min_variants": 2
+          },
+          "affection": {
+            "decision": "topic.social_expansion_correspondence.honored",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          }
+        },
+        {
+          "name": "ask_favorite_way_to_hear",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Do you prefer brief check-ins or long letters when folks write?",
+            "pt": "Você prefere recados curtos ou cartas longas quando alguém escreve?"
+          },
+          "phrases": [
+            "prefer brief check-ins or long letters",
+            "what style of message do you like"
+          ],
+          "phrases_pt": [
+            "prefere recados curtos ou cartas longas",
+            "como gosta de receber mensagens"
+          ],
+          "requires_any": [
+            "letters",
+            "message",
+            "cartas",
+            "mensagens",
+            "recados"
+          ],
+          "disposition": {
+            "familiarity": 1
+          },
+          "reaction": {
+            "id": "message_style_reply",
+            "act": "explain",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Honest timing matters more than length — flood anyone with five notes in an hour and nerves fray fast!",
+                "One thoughtful line beats ten rushed whispers every day of the week."
+              ],
+              "pt": [
+                "Respeitar o tempo pesa mais que tamanho — mandar cinco recados seguidos cansa qualquer um!",
+                "Uma linha sincera vale mais que dez mensagens apressadas."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "habitual",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    },
+    "more": {
+      "subject": "social_expansion_correspondence.pace",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "habitual",
+      "shape": "observe",
+      "obligations": [
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Pacing messages thoughtfully.",
+        "pt": "Respeitando o ritmo das conversas."
+      },
+      "replies": [
+        {
+          "name": "agree_unhurried",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Give people space to reply in their own time — fair rule.",
+            "pt": "Dar tempo para o outro responder com calma é uma regra justa."
+          },
+          "phrases": [
+            "give people space to reply calmly",
+            "give people room and space to reply"
+          ],
+          "phrases_pt": [
+            "dar tempo para responder com calma",
+            "respeitar o ritmo das mensagens"
+          ],
+          "requires_any": [
+            "reply",
+            "space",
+            "responder",
+            "ritmo"
+          ],
+          "disposition": {
+            "respect": 1
+          },
+          "reaction": {
+            "id": "paced_gracefully",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Works wonders around busy villages too.",
+                "Every friendship breathes easier without hurry."
+              ],
+              "pt": [
+                "Funciona muito bem por aqui também.",
+                "Amizade respira melhor sem pressa."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "habitual",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "move_along_correspondence",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "qualified",
+          "label": {
+            "en": "Let's swap back to village errands now.",
+            "pt": "Voltemos aos assuntos comuns da vila."
+          },
+          "phrases": [
+            "swap back to village errands",
+            "talk about ordinary village tasks"
+          ],
+          "phrases_pt": [
+            "voltar aos assuntos da vila",
+            "falar das tarefas da praca"
+          ],
+          "requires_any": [
+            "errands",
+            "tasks",
+            "assuntos",
+            "tarefas"
+          ],
+          "reaction": {
+            "id": "back_to_tasks",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Sounds good — back to daytime routines then.",
+                "Plenty of work keeping the square tidy today."
+              ],
+              "pt": [
+                "Certo — voltemos às tarefas do dia.",
+                "Sempre tem movimento bom na praça."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          },
+          "affection": {
+            "decision": "topic.social_expansion_correspondence.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          }
+        }
+      ],
+      "epistemic": "observed"
+    }
+  },
+  "scenes": [
+    {
+      "name": "pickup_completed_exchange",
+      "subject": "social_expansion_correspondence.completed_exchange",
+      "shape": "confide",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "memory",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "social_expansion.is_contact",
+          "is": true,
+          "unknown": "fail"
+        },
+        {
+          "field": "social_expansion.completed_exchange",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "social_expansion"
+      ],
+      "base_priority": 82,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 4,
+      "vars_used": [
+        "social_exp_channel"
+      ],
+      "prompt": {
+        "en": "Continue a finished exchange from %2$s in person, or open your social contact screen.",
+        "pt": "Continuar pessoalmente a conversa concluída via %2$s ou abrir seu dispositivo social."
+      },
+      "lines": {
+        "en": [
+          "Glad you dropped by in person after wrapping up that last exchange through %2$s — easier seeing each other properly!",
+          "Still thinking about our last thread over %2$s; picking it up face to face beats squinting at messages.",
+          "Funny stepping back into the square after our %2$s conversation settled — wanted to add anything in person?"
+        ],
+        "pt": [
+          "Que bom te ver pessoalmente depois daquele nosso papo por %2$s — cara a cara é outra coisa!",
+          "Ainda estava lembrando da última troca via %2$s; retomar pessoalmente é bem melhor.",
+          "Bom encontrar você na vila depois daquela conversa por %2$s — queria continuar o assunto aqui?"
+        ]
+      },
+      "replies": [
+        {
+          "name": "continue_last_exchange",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "About your last message — glad we finished that thread cleanly.",
+            "pt": "Sobre a sua última mensagem — bom fecharmos aquele assunto pessoalmente."
+          },
+          "phrases": [
+            "about your last message glad we finished talking",
+            "picking up our finished exchange in person"
+          ],
+          "phrases_pt": [
+            "sobre a sua ultima mensagem quero continuar pessoalmente",
+            "retomando nossa conversa do dispositivo"
+          ],
+          "requires_any": [
+            "message",
+            "exchange",
+            "mensagem",
+            "conversa"
+          ],
+          "disposition": {
+            "familiarity": 2,
+            "warmth": 2
+          },
+          "social_expansion_action": {
+            "action": "mark_exchange_continued"
+          },
+          "reaction": {
+            "id": "continued_in_person",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Me too! Hearing your tone directly rounds out every word a remote reply leaves half-said.",
+                "Always welcome to carry our threads between road and square — keeps friendship lively!"
+              ],
+              "pt": [
+                "Eu também! Ouvir sua voz de perto completa o que a mensagem à distância só resume.",
+                "Sempre bom ligar os recados com visitas na praça — deixa tudo mais próximo!"
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "open_native_contact_view",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Let me open my contact device while we're talking.",
+            "pt": "Deixa eu abrir meu dispositivo de contato enquanto conversamos."
+          },
+          "phrases": [
+            "open contact device for this villager",
+            "check contact profile on my social device"
+          ],
+          "phrases_pt": [
+            "abrir dispositivo de contato com voce",
+            "ver ficha de contato em meu aparelho"
+          ],
+          "requires_any": [
+            "device",
+            "contact",
+            "dispositivo",
+            "contato"
+          ],
+          "social_expansion_action": {
+            "action": "open_contact_device"
+          },
+          "reaction": {
+            "id": "device_opened_or_checked",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Keep your social device handy in hand whenever you want full contact history or messaging tools.",
+                "There you go — carry the right device whenever you reach out across distance."
+              ],
+              "pt": [
+                "Segure seu dispositivo social na mão sempre que quiser ver o histórico completo ou mandar recados.",
+                "Certo — mantenha o aparelho em mãos para usar os atalhos de contato."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "leave_exchange_as_is",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "qualified",
+          "label": {
+            "en": "Let's leave that message be for now and talk normally.",
+            "pt": "Deixemos aquele recado quieto por enquanto — vamos conversar normal."
+          },
+          "phrases": [
+            "leave that message alone for now",
+            "skip messages and talk normally"
+          ],
+          "phrases_pt": [
+            "deixar aquele recado quieto por hoje",
+            "vamos conversar normalmente agora"
+          ],
+          "requires_any": [
+            "message",
+            "messages",
+            "normally",
+            "quieto",
+            "normalmente"
+          ],
+          "reaction": {
+            "id": "left_thread_clean",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Sounds good — ordinary village daylight suits me just fine.",
+                "Fair enough; say hello however you prefer."
+              ],
+              "pt": [
+                "Combinado — prosa simples na praça já basta.",
+                "Justo; fale como preferir."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    },
+    {
+      "name": "reunion_checkin",
+      "subject": "social_expansion_correspondence.reunion",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "memory",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "social_expansion.is_contact",
+          "is": true,
+          "unknown": "fail"
+        },
+        {
+          "field": "social_expansion.has_reunion",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "social_expansion"
+      ],
+      "base_priority": 74,
+      "cooldown_days": 2,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Warm reunion greeting after time apart between visits.",
+        "pt": "Reencontro acolhedor após tempo longe entre mensagens e visitas."
+      },
+      "lines": {
+        "en": [
+          "Feels good seeing you back in person after so long between visits!",
+          "Been a long stretch since we last spoke close up — welcome back around the village.",
+          "Distant messages helped bridge the gap, yet seeing familiar boots on village stone beats waiting."
+        ],
+        "pt": [
+          "Bom demais reencontrar você pessoalmente depois de tanto tempo entre visitas!",
+          "Faz tempo desde a última conversa cara a cara — bem-vindo de volta à vila.",
+          "As mensagens ajudaram na distância, mas rever um amigo na praça é bem melhor."
+        ]
+      },
+      "replies": [
+        {
+          "name": "celebrate_reunion",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Glad to be back around town catching up properly.",
+            "pt": "Muito bom estar de volta na vila colocando o papo em dia."
+          },
+          "phrases": [
+            "glad to be back catching up in town",
+            "warm reunion back in the village"
+          ],
+          "phrases_pt": [
+            "muito bom estar de volta colocando o papo em dia",
+            "otimo reencontro na vila"
+          ],
+          "requires_any": [
+            "catching",
+            "reunion",
+            "volta",
+            "reencontro"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "familiarity": 1
+          },
+          "reaction": {
+            "id": "warm_reunion_reply",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Never a dull week when old contacts wander home with new stories.",
+                "Stay safe whenever roads call you back out!"
+              ],
+              "pt": [
+                "A semana ganha cor quando um bom contato volta cheio de histórias.",
+                "Cuide-se quando a estrada chamar de novo!"
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "brief_hello_only",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "qualified",
+          "label": {
+            "en": "Just dropping a quick hello before unpacking.",
+            "pt": "Só passei para um oi rápido antes de descarregar tudo."
+          },
+          "phrases": [
+            "dropping a quick hello before unpacking",
+            "short greeting before putting gear away"
+          ],
+          "phrases_pt": [
+            "oi rapido antes de descarregar tudo",
+            "saudacao rapida na chegada"
+          ],
+          "requires_any": [
+            "unpacking",
+            "greeting",
+            "rapido",
+            "saudacao"
+          ],
+          "reaction": {
+            "id": "quick_reunion_nod",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Unpack comfortably first — talk longer once your boots are off!",
+                "Glad you made it back through the gate safely."
+              ],
+              "pt": [
+                "Ajeite suas coisas primeiro — conversamos direito depois!",
+                "Que bom que chegou bem de volta."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    },
+    {
+      "name": "discovered_favorite_taste",
+      "subject": "social_expansion_correspondence.discovered_favorite",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "memory",
+      "temporal": "habitual",
+      "privacy": "discreet",
+      "obligations": [
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "social_expansion.is_contact",
+          "is": true,
+          "unknown": "fail"
+        },
+        {
+          "field": "social_expansion.discovered_favorite",
+          "is": "",
+          "not": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "social_expansion"
+      ],
+      "base_priority": 64,
+      "cooldown_days": 3,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [
+        "social_exp_discovered_favorite"
+      ],
+      "prompt": {
+        "en": "Discussing a gift preference you have already discovered (%2$s).",
+        "pt": "Comentando sobre uma preferência já descoberta (%2$s)."
+      },
+      "lines": {
+        "en": [
+          "You already figured out my soft spot for %2$s — half the town still guesses blindly, while you actually pay attention!",
+          "Always notice how thoughtful it feels when someone remembers small tastes like %2$s without nagging hints.",
+          "Between us, %2$s remains a reliable way to make my afternoon twice as bright."
+        ],
+        "pt": [
+          "Você já descobriu minha queda por %2$s — bom saber que presta atenção aos detalhes!",
+          "Sempre aquece o dia quando alguém lembra do que a gente curte, como %2$s.",
+          "Entre nós dois, %2$s continua sendo acerto certo para alegrar minha tarde."
+        ]
+      },
+      "replies": [
+        {
+          "name": "note_discovered_taste",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Easy to remember good company's tastes — I'll keep an eye out.",
+            "pt": "Fácil lembrar do que bons amigos gostam — vou respeitar suas preferências."
+          },
+          "phrases": [
+            "easy to remember your favorite taste",
+            "keep an eye out for what you enjoy"
+          ],
+          "phrases_pt": [
+            "facil lembrar do que voce gosta",
+            "vou ficar atento as suas preferencias"
+          ],
+          "requires_any": [
+            "taste",
+            "tastes",
+            "enjoy",
+            "gosta",
+            "preferencias"
+          ],
+          "disposition": {
+            "warmth": 1,
+            "familiarity": 1
+          },
+          "reaction": {
+            "id": "warm_taste_reply",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "No pressure at all — half the gift is simply being remembered kindly.",
+                "Just the thought already counts plenty around here."
+              ],
+              "pt": [
+                "Sem cobrança nenhuma — só lembrar já vale muito.",
+                "A intenção sincera já conta mais que tudo."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "habitual",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "open_device_from_taste",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Let me view your contact profile on my device too.",
+            "pt": "Deixa eu abrir seu perfil de contato em meu dispositivo."
+          },
+          "phrases": [
+            "view your contact profile on my device",
+            "open contact screen on social device"
+          ],
+          "phrases_pt": [
+            "abrir perfil de contato em meu dispositivo",
+            "ver contato pelo aparelho social"
+          ],
+          "requires_any": [
+            "profile",
+            "device",
+            "perfil",
+            "dispositivo",
+            "aparelho"
+          ],
+          "social_expansion_action": {
+            "action": "open_contact_device"
+          },
+          "reaction": {
+            "id": "opened_from_taste",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Keep your communication device held in hand if you want the full contact card.",
+                "Handy having contacts tucked right beside field rations!"
+              ],
+              "pt": [
+                "Segure o dispositivo na mão para abrir a ficha completa.",
+                "Prático ter os contatos sempre à mão na viagem!"
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    }
+  ]
+}

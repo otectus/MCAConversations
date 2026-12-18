@@ -45,7 +45,35 @@ public final class IntegrationRegistry {
         register(next, CrimeSocialBridge.probe());
         register(next, TownsteadSocialBridge.probe());
         register(next, HeartsteadSocialBridge.probe());
+        register(next, RomanticExpansionSocialBridge.probe());
+        register(next, SocialExpansionSocialBridge.probe());
         register(next, dev.otectus.mcaconversations.compat.mobcompat.MobCompatSocialBridge.probe());
+        register(next, new Entry(
+                "vampirism",
+                "vampirism",
+                "Vampirism",
+                dev.otectus.mcaconversations.compat.vampirism.VampirismCompat.isLoaded()
+                        ? (dev.otectus.mcaconversations.compat.vampirism.VampirismCompat.isActive()
+                                && !dev.otectus.mcaconversations.compat.vampirism.VampirismCompat.capabilities().isEmpty()
+                                        ? IntegrationStatus.ACTIVE
+                                        : IntegrationStatus.DEGRADED)
+                        : IntegrationStatus.ABSENT,
+                "Vampirism factions, totems, and native NPC dialogue ("
+                        + dev.otectus.mcaconversations.compat.vampirism.VampirismCompat.capabilities().size()
+                        + " capabilities)."));
+        register(next, new Entry(
+                "werewolves",
+                "werewolves",
+                "Werewolves",
+                dev.otectus.mcaconversations.compat.werewolves.WerewolvesCompat.isLoaded()
+                        ? (dev.otectus.mcaconversations.compat.werewolves.WerewolvesCompat.isActive()
+                                && !dev.otectus.mcaconversations.compat.werewolves.WerewolvesCompat.capabilities().isEmpty()
+                                        ? IntegrationStatus.ACTIVE
+                                        : IntegrationStatus.DEGRADED)
+                        : IntegrationStatus.ABSENT,
+                "Werewolves forms, full-moon state, and native NPC dialogue ("
+                        + dev.otectus.mcaconversations.compat.werewolves.WerewolvesCompat.capabilities().size()
+                        + " capabilities)."));
         for (Entry e : RunicEcosystemBridge.probeAll()) {
             register(next, e);
         }

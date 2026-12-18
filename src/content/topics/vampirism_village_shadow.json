@@ -1,0 +1,618 @@
+{
+  "_comment": [
+    "Vampirism: ordinary villagers reacting truthfully to witnessed public totem/raid/night events (zero private leaks)."
+  ],
+  "topic": "vampirism_village_shadow",
+  "repeatable": true,
+  "vampirism": true,
+  "entry": {
+    "question": "conversations.cat.village",
+    "answer": "vampirism_village_shadow"
+  },
+  "return_question": "conversations.cat.village",
+  "leave_lines": {
+    "en": [
+      "Keep a torch ready before dusk falls.",
+      "Hope tomorrow brings a quieter bell.",
+      "Stay near lit doorways once fog rises."
+    ],
+    "pt": [
+      "Guarde uma tocha acesa antes de cair a tarde.",
+      "Tomara que amanhã o sino toque em paz.",
+      "Fique perto das portas iluminadas quando subir a névoa."
+    ]
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "Let's hope the square stays calm.",
+    "pt": "Vamos torcer pra praça seguir calma."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Heard any clearer word from the square tonight?",
+      "pt": "Ouviu alguma notícia mais clara da praça hoje?"
+    },
+    "leave": {
+      "en": "Lock your shutters well tonight.",
+      "pt": "Feche bem as janelas esta noite."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Every time mist creeps across the square, folks start double-checking gate latches before supper.",
+        "Between bells at odd hours and figures near the totem, nobody sleeps heavy anymore.",
+        "Just hoping whoever claims the totem keeps the lanes safe enough for harvest."
+      ],
+      "pt": [
+        "Toda vez que a névoa encosta na praça, o povo confere a tranca duas vezes antes da janta.",
+        "Entre sinos fora de hora e vultos perto do totem, ninguém dorme pesado.",
+        "Só espero que quem manda na vila deixe a rua segura pra colheita."
+      ]
+    },
+    "open": {
+      "subject": "vampirism_village_shadow.mood",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Nervous talk since night creatures appeared.",
+        "pt": "Conversa tensa desde que a noite ficou perigosa."
+      },
+      "lines": {
+        "en": [
+          "Neighbors keep eyeing the square totem before sundown — nobody likes wondering who's coming through the mist.",
+          "Ever since word spread about blood hunters and night raids near outer villages, shutters snap shut earlier.",
+          "I try not to repeat wild rumors, though everyone's walking brisker once shadows stretch past the well."
+        ],
+        "pt": [
+          "Os vizinhos vivem olhando pro totem da praça antes de escurecer — ninguém gosta dessa incerteza.",
+          "Desde que correram notícias de ataques noturnos nas vilas vizinhas, as janelas fecham mais cedo.",
+          "Evito repetir boatos à toa, mas todo mundo aperta o passo quando a sombra cobre o poço."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_square_mood",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What have people been seeing out by the totem?",
+            "pt": "O que o povo anda comentando perto do totem?"
+          },
+          "phrases": [
+            "what have people seen near the totem",
+            "whats happening near the village totem"
+          ],
+          "phrases_pt": [
+            "o que viram perto do totem",
+            "o que anda acontecendo junto ao totem da vila"
+          ],
+          "requires_any": [
+            "totem",
+            "mist",
+            "nervous",
+            "vultos",
+            "tensa"
+          ],
+          "disposition": {
+            "familiarity": 1,
+            "warmth": 1
+          },
+          "reaction": {
+            "id": "mood_explained",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Mostly torches lighting up earlier and folks swapping warnings about keeping silver and garlic in storage.",
+                "Just watchful eyes at the stone totem whenever the bell sounds twice after sunset."
+              ],
+              "pt": [
+                "Mais tochas acesas cedo e vizinhos trocando aviso pra manter alho e portas em ordem.",
+                "Só olhares desconfiados pro totem de pedra sempre que o sino bate fora de hora."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "reassure_neighbors",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Stay calm and stick together — panic only helps whatever hunts out there.",
+            "pt": "Mantenham a calma juntos — pânico só ajuda quem caça na escuridão."
+          },
+          "phrases": [
+            "stay calm panic only helps hunters",
+            "keep steady together through the fog"
+          ],
+          "phrases_pt": [
+            "mantenham a calma juntos esta noite",
+            "sigam em calma contra o panico"
+          ],
+          "requires_any": [
+            "panic",
+            "steady",
+            "firmes",
+            "panico",
+            "calma",
+            "escuridao"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "respect": 1
+          },
+          "reaction": {
+            "id": "village_reassured",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "True words. A steady neighbor in daylight makes midnight half as loud.",
+                "Appreciate that reminder — keeps folks from turning suspicions on each other."
+              ],
+              "pt": [
+                "Verdade pura. Ter vizinho firme de dia deixa a noite bem menos pesada.",
+                "Bom lembrar disso antes que comecem a desconfiar de todo mundo sem prova."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    },
+    "more": {
+      "subject": "vampirism_village_shadow.watchfulness",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": [
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Weighing public gossip against real danger.",
+        "pt": "Separando boato de perigo real."
+      },
+      "replies": [
+        {
+          "name": "urge_facts",
+          "stance": "empathy",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Judge only what happens in open light — rumor destroys good neighbors.",
+            "pt": "Julgue só o que aparece às claras — boato destrói vizinho bom."
+          },
+          "phrases": [
+            "judge only facts rumor destroys neighbors",
+            "wait for open facts before judging"
+          ],
+          "phrases_pt": [
+            "julgue pelos fatos boato destroi vizinho",
+            "espere pelos fatos antes de acusar"
+          ],
+          "requires_any": [
+            "rumor",
+            "facts",
+            "boato",
+            "fatos",
+            "prova"
+          ],
+          "disposition": {
+            "respect": 2,
+            "trust": 2
+          },
+          "affection": {
+            "decision": "topic.vampirism_village_shadow.fair_judged",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "fair_watch",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Right you are. I'll mind the latches, not whisper stories about doorways I never saw opened.",
+                "Sound rule for tense weeks — keep safe, don't invent monsters among friends."
+              ],
+              "pt": [
+                "Falou certo. Vou cuidar da tranca, sem espalhar história sem prova.",
+                "Ótima regra para dias tensos — se proteger sem culpar amigo inocente."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "brush_off_shadow",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "resisted",
+          "label": {
+            "en": "People always spook themselves when the wind rattles a bell.",
+            "pt": "O povo sempre se assusta com qualquer vento no sino."
+          },
+          "phrases": [
+            "people spook themselves at wind in the bell",
+            "just wind rattling the village bell"
+          ],
+          "phrases_pt": [
+            "povo se assusta com vento no sino",
+            "so vento balancando o sino"
+          ],
+          "requires_any": [
+            "spook",
+            "wind",
+            "bell",
+            "vento",
+            "sino"
+          ],
+          "disposition": {
+            "warmth": -1,
+            "tension": 1
+          },
+          "affection": {
+            "decision": "topic.vampirism_village_shadow.brushed_off",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "shadow_dismissed",
+            "act": "qualify",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Wish that's all it were. Keep your own bolt bar shut anyway.",
+                "Maybe so — I'm still keeping spare firewood inside tonight."
+              ],
+              "pt": [
+                "Tomara que fosse só vento mesmo. Tranque a sua porta assim mesmo.",
+                "Talvez seja — mas vou deixar mais lenha e luz por dentro hoje."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    }
+  },
+  "scenes": [
+    {
+      "name": "contested_totem_alarm",
+      "subject": "vampirism_village_shadow.raid",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "negative",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "supernatural.village_contested",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "vampirism"
+      ],
+      "base_priority": 72,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "prompt": {
+        "en": "Reacting while the village totem is actively contested.",
+        "pt": "Reagindo enquanto o totem da vila está sob disputa."
+      },
+      "lines": {
+        "en": [
+          "Hear that ring? Somebody's contesting the village totem right now — keep clear of the square!",
+          "Banner at the totem isn't settled! Everyone's rushing inside till the fighting stops.",
+          "Look at the smoke over the totem post — this village is under a live faction clash!"
+        ],
+        "pt": [
+          "Ouviu esse alarme? Estão disputando o totem da vila agora — saia do aberto da praça!",
+          "O totem ainda está sob ataque! Todo mundo correndo pra dentro até o combate acabar.",
+          "Olhe o sinal no totem central — a vila está no meio de uma disputa de facção!"
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_shelter",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Where are neighbors taking shelter till the raid settles?",
+            "pt": "Onde o pessoal está se abrigando até o confronto passar?"
+          },
+          "phrases": [
+            "where are neighbors taking shelter during raid",
+            "is everyone indoors during the totem clash"
+          ],
+          "phrases_pt": [
+            "onde o povo esta se abrigando agora",
+            "todo mundo se trancou durante o ataque ao totem"
+          ],
+          "requires_any": [
+            "shelter",
+            "raid",
+            "totem",
+            "abrigando",
+            "ataque"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "shelter_told",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Indoors behind bolted oaks — nobody steps onto cobblestones till the totem banner holds firm!",
+                "Closest cellar or stone cottage with lamps blazing till the defenders clear the square."
+              ],
+              "pt": [
+                "Trancados atrás das portas grossas — ninguém põe o pé na rua até o totem firmar!",
+                "Nos cômodos fechados com luz acesa até os defensores limparem a praça."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "encourage_holdout",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Stay indoors — I'll help keep the square steady!",
+            "pt": "Fique abrigado — eu ajudo a segurar a praça!"
+          },
+          "phrases": [
+            "stay indoors i will defend the square",
+            "keep indoors while we defend the square"
+          ],
+          "phrases_pt": [
+            "fique abrigado eu ajudo a proteger a praca",
+            "fique abrigado dentro de casa agora"
+          ],
+          "requires_any": [
+            "indoors",
+            "defend",
+            "abrigado",
+            "proteger"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "respect": 2
+          },
+          "reaction": {
+            "id": "grateful_defense",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Bless you — watch your back out there near the totem steps!",
+                "We won't forget who stood by the fence when banners shook!"
+              ],
+              "pt": [
+                "Muito obrigado — tome cuidado perto dos degraus do totem!",
+                "Ninguém vai esquecer quem ficou firme quando o totem tremeu!"
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    },
+    {
+      "name": "vampire_controlled_village",
+      "subject": "vampirism_village_shadow.vampire_banner",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "negative",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "supernatural.village_faction",
+          "is": "vampire",
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "vampirism"
+      ],
+      "base_priority": 66,
+      "cooldown_days": 2,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Living under a vampire-claimed village totem.",
+        "pt": "Vivendo sob um totem dominado pelos vampiros."
+      },
+      "lines": {
+        "en": [
+          "Ever since that crimson mark settled over the totem, nobody lingers past supper bell.",
+          "Fewer hunters walk these lanes now — villagers keep heads low and lanterns trimmed.",
+          "Still harvesting wheat as usual, though everyone checks the sky earlier every evening."
+        ],
+        "pt": [
+          "Desde que a marca escarlate tomou o totem, ninguém fica passeando depois do jantar.",
+          "Quase não passam caçadores por aqui agora — todo mundo trabalha quieto e fecha cedo.",
+          "Seguimos colhendo e vendendo normal, mas olhando o relógio antes mesmo do pôr do sol."
+        ]
+      },
+      "replies": [
+        {
+          "name": "sympathize_rule",
+          "stance": "empathy",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Must feel heavy living beneath that totem mark every dusk.",
+            "pt": "Deve pesar viver sob essa marca no totem todo anoitecer."
+          },
+          "phrases": [
+            "must feel heavy beneath that vampire totem",
+            "heavy living under crimson totem"
+          ],
+          "phrases_pt": [
+            "deve pesar viver sob essa marca",
+            "pesado viver sob dominio de vampiros"
+          ],
+          "requires_any": [
+            "crimson",
+            "heavy",
+            "pesar",
+            "marca",
+            "dominio"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "trust": 1
+          },
+          "reaction": {
+            "id": "shared_sigh",
+            "act": "report",
+            "polarity": "mixed",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "It gets quiet in the wrong way after twilight. Good company makes a dull evening bearable.",
+                "We keep baking bread and sweeping porches anyway — life pushes forward somehow."
+              ],
+              "pt": [
+                "Fica um silêncio estranho depois do pôr do sol. Boa companhia ajuda a aguentar.",
+                "Seguimos assando pão e varrendo a porta — a vida continua mesmo assim."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "change_subject_village",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "resisted",
+          "label": {
+            "en": "Leave totem banners aside — focus on daily chores.",
+            "pt": "Deixe esse assunto de lado — foque em seu trabalho do dia."
+          },
+          "phrases": [
+            "leave totem politics aside for daily chores",
+            "stick to chores instead of banners"
+          ],
+          "phrases_pt": [
+            "deixe o trabalho guiar o dia hoje",
+            "foque em seu trabalho hoje"
+          ],
+          "requires_any": [
+            "chores",
+            "politics",
+            "banners",
+            "trabalho"
+          ],
+          "disposition": {
+            "warmth": -1
+          },
+          "reaction": {
+            "id": "quiet_nod",
+            "act": "qualify",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Fair point. Keeps mouths shut and doors unbroken.",
+                "Right — grain sacks won't stack themselves either way."
+              ],
+              "pt": [
+                "Faz sentido. Boca fechada evita confusão na porta.",
+                "Certo — o trigo não se guarda sozinho mesmo."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    }
+  ]
+}

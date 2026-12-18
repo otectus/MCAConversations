@@ -95,6 +95,14 @@ class SignatureOverlayLintTest {
             "heartstead_restaurants_food", "heartstead_pets_zoo", "heartstead_settlement_village",
             "heartstead_favors_quests", "heartstead_rpg_military");
 
+    private static final Set<String> SUPERNATURAL_TOPICS = Set.of(
+            "vampirism_night_routine", "vampirism_hunter_watch", "vampirism_village_shadow",
+            "werewolves_after_the_change");
+
+    private static final Set<String> EXPANSION_TOPICS = Set.of(
+            "romantic_engagement_and_vows", "romantic_shared_umbrella",
+            "social_expansion_correspondence", "social_expansion_repair");
+
     private static boolean isOptionalIntegrationPool(String pool) {
         if (pool == null) {
             return false;
@@ -119,6 +127,24 @@ class SignatureOverlayLintTest {
             }
         }
         for (String topic : HEARTSTEAD_TOPICS) {
+            if (pool.equals("chatmode.topic." + topic)
+                    || pool.equals("conversations." + topic)
+                    || pool.startsWith("conversations." + topic + ".")
+                    || pool.startsWith("conversations.topic." + topic + ".")
+                    || pool.startsWith("conversations.scene." + topic + ".")) {
+                return true;
+            }
+        }
+        for (String topic : SUPERNATURAL_TOPICS) {
+            if (pool.equals("chatmode.topic." + topic)
+                    || pool.equals("conversations." + topic)
+                    || pool.startsWith("conversations." + topic + ".")
+                    || pool.startsWith("conversations.topic." + topic + ".")
+                    || pool.startsWith("conversations.scene." + topic + ".")) {
+                return true;
+            }
+        }
+        for (String topic : EXPANSION_TOPICS) {
             if (pool.equals("chatmode.topic." + topic)
                     || pool.equals("conversations." + topic)
                     || pool.startsWith("conversations." + topic + ".")

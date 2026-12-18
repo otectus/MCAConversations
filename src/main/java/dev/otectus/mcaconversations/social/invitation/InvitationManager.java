@@ -5,6 +5,7 @@ import dev.otectus.mcaconversations.api.v1.event.SocialEventVisibility;
 import dev.otectus.mcaconversations.api.v1.model.InvitationView;
 import dev.otectus.mcaconversations.api.v1.spi.InvitationTypeProvider;
 import dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry;
+import dev.otectus.mcaconversations.compat.McaCompat;
 import dev.otectus.mcaconversations.social.correspondence.CorrespondenceManager;
 import dev.otectus.mcaconversations.social.correspondence.LetterKind;
 import dev.otectus.mcaconversations.social.correspondence.LetterRecord;
@@ -254,6 +255,21 @@ public final class InvitationManager {
         }
         InvitationRecord current = currentOpt.get();
         if (decision == InvitationState.ACCEPTED) {
+            if (isRomanticActivityId(current.topicOrActivityId())) {
+                Entity host = player.serverLevel().getEntity(current.issuerVillagerId());
+                if (host != null && !McaCompat.isRomanceEligible(host, player)) {
+                    return false;
+                }
+                if (host == null) {
+                    McaCompat.PlayerPartnerView pv = McaCompat.playerPartner(player);
+                    boolean hasOtherPartner = (pv.marriedToPlayer() || pv.marriedToVillager()
+                            || pv.engagedWithPlayer() || pv.engagedWithVillager())
+                            && pv.partnerUuid().map(id -> !id.equals(current.issuerVillagerId())).orElse(true);
+                    if (hasOtherPartner) {
+                        return false;
+                    }
+                }
+            }
             Optional<InvitationTypeProvider> ext = SocialExtensionRegistry.instance()
                     .invitationType(current.topicOrActivityId());
             if (ext.isPresent() && !ext.get().canAccept(player, current.toApiView())) {
@@ -443,5 +459,46 @@ public final class InvitationManager {
             }
         }
         return List.copyOf(out);
+    }
+
+    /**
+     * Cancels open romantic/wedding/engagement invitations for {@code playerId} without applying
+     * a reliability penalty when a partnership separates or changes externally.
+     */
+    public static int cancelRomanticInvitationsForPlayer(MinecraftServer server, UUID playerId, String reason) {
+        if (server == null || playerId == null) {
+            return 0;
+        }
+        return cancelRomanticInvitationsPure(SocialLifeSavedData.get(server), playerId, reason);
+    }
+
+    public static int cancelRomanticInvitationsPure(SocialLifeSavedData data, UUID playerId, String reason) {
+        if (data == null || playerId == null) {
+            return 0;
+        }
+        int cancelled = 0;
+        for (InvitationRecord rec : new ArrayList<>(data.allInvitations())) {
+            if (!rec.state().isOpen() || !rec.participantIds().contains(playerId)) {
+                continue;
+            }
+            boolean romantic = rec.kind() == InvitationKind.WEDDING
+                    || isRomanticActivityId(rec.topicOrActivityId())
+                    || rec.noteKey().map(k -> k.contains("romantic") || k.contains("wedding") || k.contains("engagement"))
+                            .orElse(false);
+            if (!romantic) {
+                continue;
+            }
+            data.putInvitation(rec.withState(InvitationState.CANCELLED));
+            cancelled++;
+        }
+        return cancelled;
+    }
+
+    private static boolean isRomanticActivityId(ResourceLocation id) {
+        if (id == null) {
+            return false;
+        }
+        String path = id.getPath().toLowerCase(java.util.Locale.ROOT);
+        return path.contains("romantic") || path.endsWith("_date") || path.equals("date");
     }
 }

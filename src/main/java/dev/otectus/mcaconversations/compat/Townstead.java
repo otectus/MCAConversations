@@ -8,6 +8,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 
 import java.util.ArrayDeque;
 import java.util.HashSet;
@@ -121,6 +122,15 @@ public final class Townstead {
 
     public static TownsteadBridge bridge() {
         return TownsteadBridge.Holder.get();
+    }
+
+    public static boolean isLoaded() {
+        try {
+            return net.neoforged.fml.ModList.get() != null
+                    && net.neoforged.fml.ModList.get().isLoaded("townstead");
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     /** Townstead is installed, bound at least partly, and the integration is switched on. */
@@ -798,6 +808,89 @@ public final class Townstead {
                     return village.isPresent() ? governance(level, village.getAsInt()) : TownsteadGovernanceView.EMPTY;
                 });
         return self[0];
+    }
+
+    private static volatile boolean canTalkResolved;
+    private static volatile java.lang.reflect.Method canTalkMethod;
+    private static volatile java.lang.reflect.Method entityStatesResolveMethod;
+    private static volatile java.lang.reflect.Method stateResolvedActiveMethod;
+    private static volatile java.lang.reflect.Method stateResolvedAmountMethod;
+
+    /**
+     * False when Townstead reports this entity's current biological/supernatural form cannot talk
+     * (e.g. a transformed werewolf in Townstead). Checks both {@code StateForms.canTalk} and
+     * {@code EntityStates.resolve(living, townstead_state:beast_form)} so state changes take
+     * effect immediately before the next form-cache tick. Defaults {@code true} when absent.
+     */
+    public static boolean canTalk(Entity entity) {
+        if (entity == null) {
+            return false;
+        }
+        if (!isLoaded()) {
+            return true;
+        }
+        if (!canTalkResolved) {
+            synchronized (Townstead.class) {
+                if (!canTalkResolved) {
+                    ClassLoader loader = Townstead.class.getClassLoader();
+                    try {
+                        Class<?> stateForms = Class.forName(
+                                "com.aetherianartificer.townstead.pheno.state.StateForms",
+                                false, loader);
+                        java.lang.reflect.Method m = stateForms.getDeclaredMethod("canTalk", Entity.class);
+                        m.setAccessible(true);
+                        canTalkMethod = m;
+                    } catch (Throwable ignored) {
+                        canTalkMethod = null;
+                    }
+                    try {
+                        Class<?> entityStates = Class.forName(
+                                "com.aetherianartificer.townstead.pheno.state.EntityStates",
+                                false, loader);
+                        Class<?> resolvedClass = Class.forName(
+                                "com.aetherianartificer.townstead.pheno.state.EntityStates$Resolved",
+                                false, loader);
+                        entityStatesResolveMethod = entityStates.getMethod(
+                                "resolve", LivingEntity.class, ResourceLocation.class);
+                        stateResolvedActiveMethod = resolvedClass.getMethod("active");
+                        stateResolvedAmountMethod = resolvedClass.getMethod("amount");
+                    } catch (Throwable ignored) {
+                        entityStatesResolveMethod = null;
+                        stateResolvedActiveMethod = null;
+                        stateResolvedAmountMethod = null;
+                    }
+                    canTalkResolved = true;
+                }
+            }
+        }
+        java.lang.reflect.Method m = canTalkMethod;
+        if (m != null) {
+            try {
+                Object res = m.invoke(null, entity);
+                if (Boolean.FALSE.equals(res)) {
+                    return false;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        if (entity instanceof LivingEntity living
+                && entityStatesResolveMethod != null
+                && stateResolvedActiveMethod != null
+                && stateResolvedAmountMethod != null) {
+            try {
+                ResourceLocation beastFormId = ResourceLocation.tryBuild("townstead_state", "beast_form");
+                if (beastFormId != null) {
+                    Object resolved = entityStatesResolveMethod.invoke(null, living, beastFormId);
+                    if (resolved != null
+                            && Boolean.TRUE.equals(stateResolvedActiveMethod.invoke(resolved))
+                            && ((Number) stateResolvedAmountMethod.invoke(resolved)).doubleValue() >= 1.0D) {
+                        return false;
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return true;
     }
 
     private static boolean bool(Supplier<Boolean> read, boolean fallback) {

@@ -117,7 +117,11 @@ public enum TemplateVariable {
     HEARTSTEAD_VILLAGE_RANK("mcaconversations.fallback.heartstead_village_rank"),
     HEARTSTEAD_QUEST_TITLE("mcaconversations.fallback.heartstead_quest_title"),
     HEARTSTEAD_RPG_CLASS("mcaconversations.fallback.heartstead_rpg_class"),
-    HEARTSTEAD_RPG_LEVEL("mcaconversations.fallback.heartstead_rpg_level");
+    HEARTSTEAD_RPG_LEVEL("mcaconversations.fallback.heartstead_rpg_level"),
+    ROMANTIC_PARTNER_NAME("mcaconversations.fallback.romantic_partner"),
+    ROMANTIC_GESTURE_KIND("mcaconversations.fallback.romantic_gesture"),
+    SOCIAL_EXP_CHANNEL("mcaconversations.fallback.social_exp_channel"),
+    SOCIAL_EXP_DISCOVERED_FAVORITE("mcaconversations.fallback.social_exp_favorite");
 
     private final String fallbackKey;
 

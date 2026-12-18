@@ -593,6 +593,32 @@ public final class McaConversationsConfig {
         public final ModConfigSpec.DoubleValue heartsteadAutonomousFrequencyScale;
         public final ModConfigSpec.BooleanValue heartsteadDebugLogging;
 
+        // --- MCA: Romantic Expansion ---------------------------------------------------------------
+        public final ModConfigSpec.BooleanValue romanticExpansionEnabled;
+        public final ModConfigSpec.BooleanValue romanticExpansionDialogueTopics;
+        public final ModConfigSpec.BooleanValue romanticExpansionConfidantMemory;
+        public final ModConfigSpec.BooleanValue romanticExpansionQuietDuringPairedActivity;
+        public final ModConfigSpec.BooleanValue romanticExpansionDebugLogging;
+
+        // --- MCA Social Expansion ------------------------------------------------------------------
+        public final ModConfigSpec.BooleanValue socialExpansionEnabled;
+        public final ModConfigSpec.BooleanValue socialExpansionDialogueContinuity;
+        public final ModConfigSpec.BooleanValue socialExpansionConflictIntegration;
+        public final ModConfigSpec.BooleanValue socialExpansionContextualContactRoute;
+        public final ModConfigSpec.IntValue socialExpansionSyncIntervalTicks;
+        public final ModConfigSpec.BooleanValue socialExpansionDebugLogging;
+
+        // --- Vampirism & Werewolves ----------------------------------------------------------------
+        public final ModConfigSpec.BooleanValue vampirismEnabled;
+        public final ModConfigSpec.BooleanValue vampirismTopicsEnabled;
+        public final ModConfigSpec.BooleanValue vampirismNativeNpcDialogueEnabled;
+        public final ModConfigSpec.BooleanValue vampirismDebugLogging;
+
+        public final ModConfigSpec.BooleanValue werewolvesEnabled;
+        public final ModConfigSpec.BooleanValue werewolvesTopicsEnabled;
+        public final ModConfigSpec.BooleanValue werewolvesNativeNpcDialogueEnabled;
+        public final ModConfigSpec.BooleanValue werewolvesDebugLogging;
+
         // --- Living histories (spec §22.5) ---------------------------------------------------------
         public final ModConfigSpec.BooleanValue dynamicEnabled;
         public final ModConfigSpec.BooleanValue identityEnabled;
@@ -1119,6 +1145,90 @@ public final class McaConversationsConfig {
                     "Scaling factor for Heartstead-driven social initiatives and outing suggestions.")
                     .defineInRange("autonomousFrequencyScale", 1.0D, 0.0D, 2.0D);
             heartsteadDebugLogging = b.comment("Verbose diagnostics for Heartstead binding, caching, and event ingestion.")
+                    .define("debugLogging", false);
+            b.pop();
+
+            // --- MCA: Romantic Expansion ----------------------------------------------------------
+            b.push("romantic_expansion");
+            romanticExpansionEnabled = b.comment(
+                    "Master switch for optional MCA: Romantic Expansion (mcaromanticexpansion) integration.",
+                    "When false or when mcaromanticexpansion is absent, romantic player-to-player dialogue,",
+                    "confidant follow-ups, and UI/camera coordination stay cleanly inactive.")
+                    .define("enabled", true);
+            romanticExpansionDialogueTopics = b.comment(
+                    "Enable villager dialogue branches reacting to confirmed player-to-player engagement,",
+                    "weddings, shared umbrella walks, family news, and separation.")
+                    .define("dialogueTopics", true);
+            romanticExpansionConfidantMemory = b.comment(
+                    "Allow trusted villagers to remember disclosures privately (listening vs advice preference,",
+                    "wedding follow-up, and rainy-day shared-umbrella recall) without public gossip leaks.")
+                    .define("confidantMemory", true);
+            romanticExpansionQuietDuringPairedActivity = b.comment(
+                    "Suppress NPC proactive initiatives toward players currently sharing an umbrella or",
+                    "participating in a Romantic Expansion carry interaction.")
+                    .define("quietDuringPairedActivity", true);
+            romanticExpansionDebugLogging = b.comment(
+                    "Verbose diagnostics for Romantic Expansion binding, event verification, and reconciliation.")
+                    .define("debugLogging", false);
+            b.pop();
+
+            // --- MCA Social Expansion -------------------------------------------------------------
+            b.push("social_expansion");
+            socialExpansionEnabled = b.comment(
+                    "Master switch for optional MCA Social Expansion (mcasocial) integration.",
+                    "When false or when mcasocial is absent, remote contact continuity, conflict steps,",
+                    "and contextual contact routing stay inactive and mcasocial runs untouched.")
+                    .define("enabled", true);
+            socialExpansionDialogueContinuity = b.comment(
+                    "Surface completed remote exchanges, reunions, reconciliation check-ins, and discovered",
+                    "preferences inside in-person Conversations topics without bypassing discovery or deletion rules.")
+                    .define("dialogueContinuity", true);
+            socialExpansionConflictIntegration = b.comment(
+                    "Allow in-person Conversations dialogue to acknowledge Social Expansion tension and delegate",
+                    "apology/reconciliation attempts once through mcasocial's own validated handlers.")
+                    .define("conflictIntegration", true);
+            socialExpansionContextualContactRoute = b.comment(
+                    "Allow one validated contextual shortcut to open a live Social Expansion contact screen",
+                    "only when the player holds a required social device and the contact is active.")
+                    .define("contextualContactRoute", true);
+            socialExpansionSyncIntervalTicks = b.comment(
+                    "Server ticks between bounded online-player sweeps checking mcasocial completed exchanges,",
+                    "reconciliation moments, death archival, and deleted/forgotten contacts.")
+                    .defineInRange("syncIntervalTicks", 40, 20, 200);
+            socialExpansionDebugLogging = b.comment(
+                    "Verbose diagnostics for Social Expansion binding, event ingestion, and deletion purges.")
+                    .define("debugLogging", false);
+            b.pop();
+
+            // --- Vampirism --------------------------------------------------------------------------
+            b.push("vampirism");
+            vampirismEnabled = b.comment(
+                    "Master switch for optional Vampirism integration (factions, village control, native NPC dialogue, and topics).",
+                    "When false or when Vampirism is absent, Vampirism-specific dialogue and hooks are disabled cleanly.")
+                    .define("enabled", true);
+            vampirismTopicsEnabled = b.comment(
+                    "Enable Vampirism-gated conversation topics, scenes, and Chat Mode intents on eligible MCA villagers.")
+                    .define("topicsEnabled", true);
+            vampirismNativeNpcDialogueEnabled = b.comment(
+                    "Allow scoped native conversation dialogue with eligible non-MCA Vampirism Hunters and Vampires when no MCA or Townstead flow owns them.")
+                    .define("nativeNpcDialogueEnabled", true);
+            vampirismDebugLogging = b.comment("Verbose diagnostics for Vampirism binding, snapshot resolution, and native NPC dialogue.")
+                    .define("debugLogging", false);
+            b.pop();
+
+            // --- Werewolves -------------------------------------------------------------------------
+            b.push("werewolves");
+            werewolvesEnabled = b.comment(
+                    "Master switch for optional Werewolves integration (forms, full-moon awareness, native NPC dialogue, and topics).",
+                    "When false or when Werewolves is absent, Werewolves-specific dialogue and hooks are disabled cleanly.")
+                    .define("enabled", true);
+            werewolvesTopicsEnabled = b.comment(
+                    "Enable Werewolves-gated conversation topics, scenes, and Chat Mode intents on eligible MCA villagers.")
+                    .define("topicsEnabled", true);
+            werewolvesNativeNpcDialogueEnabled = b.comment(
+                    "Allow scoped native conversation dialogue with eligible non-MCA human-form Werewolves when no MCA or Townstead flow owns them.")
+                    .define("nativeNpcDialogueEnabled", true);
+            werewolvesDebugLogging = b.comment("Verbose diagnostics for Werewolves binding, form checks, and native NPC dialogue.")
                     .define("debugLogging", false);
             b.pop();
 
@@ -1689,6 +1799,11 @@ public final class McaConversationsConfig {
         public final ModConfigSpec.BooleanValue heartsteadShowInNeedsStrip;
         public final ModConfigSpec.BooleanValue heartsteadShowInInfoDrawer;
         public final ModConfigSpec.BooleanValue heartsteadYieldCameraToAerial;
+        // [romantic_expansion] (2.0.3)
+        public final ModConfigSpec.BooleanValue romanticExpansionYieldHudAndCamera;
+        // [social_expansion] (2.0.3)
+        public final ModConfigSpec.BooleanValue socialExpansionShowContextualAction;
+        public final ModConfigSpec.BooleanValue socialExpansionYieldCameraToScreens;
 
         Client(ModConfigSpec.Builder b) {
             b.push("display");
@@ -1748,10 +1863,13 @@ public final class McaConversationsConfig {
                     "to disk or exported. 0 disables the drawer entirely.")
                     .defineInRange("deliveredHistoryEntries", 64, 0, 256);
             overrideTownsteadDialogueGui = b.comment(
-                    "Override Townstead's RPG interaction GUI (RpgDialogueScreen) by default so MCA:",
-                    "Conversations renders its own dialogue interface and camera framing without modifying",
-                    "Townstead's configuration. Set false to keep Townstead's RPG dialogue screen when",
-                    "Townstead has useRpgDialogue enabled. Townstead Costume NPCs keep their own dialogue.")
+                    "Which dialogue menu interface this client uses when Townstead is installed (controls",
+                    "presentation only; saved MCA: Conversations style/motion preferences and Townstead",
+                    "gameplay remain intact without altering Townstead's files).",
+                    "true  = MCA: Conversations dialogue menu and camera framing (default for new installs)",
+                    "false = Townstead RPG dialogue screen (RpgDialogueScreen) when Townstead's own",
+                    "        [dialogue] useRpgDialogue setting is enabled (falls back gracefully if disabled).",
+                    "Townstead Costume NPCs and Personas always preserve their specialized interaction flow.")
                     .define("overrideTownsteadDialogueGui", true);
             b.pop();
 
@@ -1908,6 +2026,23 @@ public final class McaConversationsConfig {
             heartsteadYieldCameraToAerial = b.comment(
                     "Automatically yield Conversations cinematic camera framing when Heartstead's Sims-style Aerial View or gesture camera is active.")
                     .define("yieldCameraToAerial", true);
+            b.pop();
+
+            b.push("romantic_expansion");
+            romanticExpansionYieldHudAndCamera = b.comment(
+                    "Yield Conversations cinematic camera, pose, and focus cleanly while a Romantic Expansion",
+                    "proposal, bouquet, love letter, shared umbrella request, carry request, or marriage screen is active.")
+                    .define("yieldHudAndCamera", true);
+            b.pop();
+
+            b.push("social_expansion");
+            socialExpansionShowContextualAction = b.comment(
+                    "Show one contextual header action in CINEMATIC dialogue to open the villager's native",
+                    "Social Expansion contact interface when holding a valid social device.")
+                    .define("showContextualAction", true);
+            socialExpansionYieldCameraToScreens = b.comment(
+                    "Yield Conversations cinematic camera and focus cleanly whenever a Social Expansion screen is open.")
+                    .define("yieldCameraToScreens", true);
             b.pop();
         }
     }
@@ -2388,5 +2523,97 @@ public final class McaConversationsConfig {
 
     public static boolean heartsteadYieldCameraToAerial() {
         return read(CLIENT.heartsteadYieldCameraToAerial::get, true);
+    }
+
+    public static boolean vampirismEnabled() {
+        return read(COMMON.vampirismEnabled::get, true);
+    }
+
+    public static boolean vampirismTopicsEnabled() {
+        return vampirismEnabled() && read(COMMON.vampirismTopicsEnabled::get, true);
+    }
+
+    public static boolean vampirismNativeNpcDialogueEnabled() {
+        return vampirismEnabled() && read(COMMON.vampirismNativeNpcDialogueEnabled::get, true);
+    }
+
+    public static boolean vampirismDebugLogging() {
+        return read(COMMON.vampirismDebugLogging::get, false);
+    }
+
+    public static boolean werewolvesEnabled() {
+        return read(COMMON.werewolvesEnabled::get, true);
+    }
+
+    public static boolean werewolvesTopicsEnabled() {
+        return werewolvesEnabled() && read(COMMON.werewolvesTopicsEnabled::get, true);
+    }
+
+    public static boolean werewolvesNativeNpcDialogueEnabled() {
+        return werewolvesEnabled() && read(COMMON.werewolvesNativeNpcDialogueEnabled::get, true);
+    }
+
+    public static boolean werewolvesDebugLogging() {
+        return read(COMMON.werewolvesDebugLogging::get, false);
+    }
+
+    // --- MCA: Romantic Expansion (2.0.3) never-throw accessors -----------------------------------
+
+    public static boolean romanticExpansionEnabled() {
+        return read(COMMON.romanticExpansionEnabled::get, true);
+    }
+
+    public static boolean romanticExpansionDialogueTopics() {
+        return romanticExpansionEnabled() && read(COMMON.romanticExpansionDialogueTopics::get, true);
+    }
+
+    public static boolean romanticExpansionConfidantMemory() {
+        return romanticExpansionEnabled() && read(COMMON.romanticExpansionConfidantMemory::get, true);
+    }
+
+    public static boolean romanticExpansionQuietDuringPairedActivity() {
+        return romanticExpansionEnabled() && read(COMMON.romanticExpansionQuietDuringPairedActivity::get, true);
+    }
+
+    public static boolean romanticExpansionDebugLogging() {
+        return read(COMMON.romanticExpansionDebugLogging::get, false);
+    }
+
+    public static boolean romanticExpansionYieldHudAndCamera() {
+        return read(CLIENT.romanticExpansionYieldHudAndCamera::get, true);
+    }
+
+    // --- MCA Social Expansion (2.0.3) never-throw accessors -------------------------------------
+
+    public static boolean socialExpansionEnabled() {
+        return read(COMMON.socialExpansionEnabled::get, true);
+    }
+
+    public static boolean socialExpansionDialogueContinuity() {
+        return socialExpansionEnabled() && read(COMMON.socialExpansionDialogueContinuity::get, true);
+    }
+
+    public static boolean socialExpansionConflictIntegration() {
+        return socialExpansionEnabled() && read(COMMON.socialExpansionConflictIntegration::get, true);
+    }
+
+    public static boolean socialExpansionContextualContactRoute() {
+        return socialExpansionEnabled() && read(COMMON.socialExpansionContextualContactRoute::get, true);
+    }
+
+    public static int socialExpansionSyncIntervalTicks() {
+        return read(COMMON.socialExpansionSyncIntervalTicks::get, 40);
+    }
+
+    public static boolean socialExpansionDebugLogging() {
+        return read(COMMON.socialExpansionDebugLogging::get, false);
+    }
+
+    public static boolean socialExpansionShowContextualAction() {
+        return read(CLIENT.socialExpansionShowContextualAction::get, true);
+    }
+
+    public static boolean socialExpansionYieldCameraToScreens() {
+        return read(CLIENT.socialExpansionYieldCameraToScreens::get, true);
     }
 }

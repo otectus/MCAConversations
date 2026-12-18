@@ -22,7 +22,9 @@ public final class HeartsteadGroupBridge {
 
     public static boolean tryStartEncounter(Entity initiator, Entity partner, String encounterKind) {
         if (initiator == null || partner == null || initiator.getUUID().equals(partner.getUUID())
-                || !Heartstead.active() || !McaConversationsConfig.heartsteadNpcGroupCoordination()) {
+                || !Heartstead.active() || !McaConversationsConfig.heartsteadNpcGroupCoordination()
+                || !dev.otectus.mcaconversations.compat.Townstead.canTalk(initiator)
+                || !dev.otectus.mcaconversations.compat.Townstead.canTalk(partner)) {
             return false;
         }
         HeartsteadScheduleView aSched = Heartstead.schedule(initiator);
@@ -39,7 +41,8 @@ public final class HeartsteadGroupBridge {
             Entity hostVillager,
             @Nullable Entity partnerVillager) {
         if (player == null || hostVillager == null || !Heartstead.active()
-                || !McaConversationsConfig.heartsteadNpcGroupCoordination()) {
+                || !McaConversationsConfig.heartsteadNpcGroupCoordination()
+                || !dev.otectus.mcaconversations.compat.Townstead.canTalk(hostVillager)) {
             return Optional.empty();
         }
         long now = player.serverLevel().getGameTime();
@@ -47,7 +50,8 @@ public final class HeartsteadGroupBridge {
         boolean privateSession = false;
         GroupConversationManager.GroupSession session = GroupConversationManager.create(
                 hostVillager.getUUID(), player.getUUID(), privateSession, now);
-        if (partnerVillager != null && !partnerVillager.getUUID().equals(hostVillager.getUUID())) {
+        if (partnerVillager != null && !partnerVillager.getUUID().equals(hostVillager.getUUID())
+                && dev.otectus.mcaconversations.compat.Townstead.canTalk(partnerVillager)) {
             GroupConversationManager.joinNpc(session.sessionId(), partnerVillager.getUUID());
         }
         GroupConversationManager.recordTurn(

@@ -1,0 +1,71 @@
+{
+  "answers": [
+    {
+      "name": "compare_sector",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "vampirism_hunter_watch.hunter_comrades.open.sector_marked"
+            },
+            "conversations_disposition_apply": {
+              "topic": "vampirism_hunter_watch.comrades",
+              "deltas": {
+                "respect": 2,
+                "trust": 2
+              }
+            },
+            "next": "conversations.scene.vampirism_hunter_watch.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.vampirism_hunter_watch.hunter_comrades.sector_marked"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pledge_watch",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "vampirism_hunter_watch.hunter_comrades.open.comrade_reassured"
+            },
+            "conversations_disposition_apply": {
+              "topic": "vampirism_hunter_watch.comrades",
+              "deltas": {
+                "respect": 2,
+                "trust": 2
+              }
+            },
+            "next": "conversations.scene.vampirism_hunter_watch.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.vampirism_hunter_watch.hunter_comrades.comrade_reassured"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.scene.vampirism_hunter_watch.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

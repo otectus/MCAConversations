@@ -48,6 +48,9 @@ public final class ContextSources {
         register(new SocialLifeContextSource());
         register(new EcosystemContextSource());
         register(new HeartsteadContextSource());
+        register(new SupernaturalContextSource());
+        register(new RomanticExpansionContextSource());
+        register(new SocialExpansionContextSource());
     }
 
     private ContextSources() {

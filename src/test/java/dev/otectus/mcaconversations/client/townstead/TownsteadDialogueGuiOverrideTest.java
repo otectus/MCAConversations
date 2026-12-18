@@ -17,6 +17,15 @@ class TownsteadDialogueGuiOverrideTest {
         assertFalse(TownsteadDialogueGuiOverride.shouldSuppress(true, false, false));
         assertFalse(TownsteadDialogueGuiOverride.shouldSuppress(true, true, true),
                 "Costume NPCs bypass Townstead's RPG dialogue gate and keep their own screen");
+        assertFalse(TownsteadDialogueGuiOverride.shouldSuppress(true, true, false, true, false, false),
+                "Personas keep their own RPG dialogue flow even when Conversations is selected");
+        assertFalse(TownsteadDialogueGuiOverride.shouldSuppress(true, true, false, false, true, false),
+                "Active Townstead stories are never suppressed mid-story");
+        assertFalse(TownsteadDialogueGuiOverride.shouldSuppress(true, true, false, false, false, true),
+                "Conversations-launched special-action handoffs bypass override until closed");
+        assertTrue(TownsteadDialogueGuiOverride.canCancelWithoutReplacement(true, null));
+        assertFalse(TownsteadDialogueGuiOverride.canCancelWithoutReplacement(false, null),
+                "Never cancel ScreenEvent.Opening unless an InteractScreen or replacement screen exists");
     }
 
     @Test

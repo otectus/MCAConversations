@@ -66,6 +66,10 @@ public abstract class VillagerMessageSpeechMixin {
             index = 0, require = 0)
     private Component mcaconversations$beforeChat(Component chat) {
         try {
+            if (dev.otectus.mcaconversations.client.townstead.TownsteadClientV1
+                    .isRpgDialogueScreen(Minecraft.getInstance().screen)) {
+                return chat;
+            }
             ClientDiagnostics.fired(ClientDiagnostics.Hook.VILLAGER_MESSAGE);
             Component fallbackContent = mcaconversations$message(chat);
             SpeechAssociation.beforeChat(fallbackContent);

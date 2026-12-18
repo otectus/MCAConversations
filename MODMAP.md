@@ -33,7 +33,7 @@ dev.otectus.mcaconversations.check                   8 files
 dev.otectus.mcaconversations.client                  6 files
 dev.otectus.mcaconversations.client.attention        5 files
 dev.otectus.mcaconversations.client.camera           4 files
-dev.otectus.mcaconversations.client.dialogue         36 files
+dev.otectus.mcaconversations.client.dialogue         38 files
 dev.otectus.mcaconversations.client.dialogue.cinematic 14 files
 dev.otectus.mcaconversations.client.dialogue.cinematic.crime 1 file
 dev.otectus.mcaconversations.client.dialogue.cinematic.quests 1 file
@@ -43,39 +43,47 @@ dev.otectus.mcaconversations.client.emotecraft       1 file
 dev.otectus.mcaconversations.client.expression       6 files
 dev.otectus.mcaconversations.client.heartstead       4 files
 dev.otectus.mcaconversations.client.journal          3 files
+dev.otectus.mcaconversations.client.romantic         1 file
+dev.otectus.mcaconversations.client.socialexpansion  2 files
 dev.otectus.mcaconversations.client.speech           6 files
-dev.otectus.mcaconversations.client.townstead        6 files
-dev.otectus.mcaconversations.command                 9 files
-dev.otectus.mcaconversations.compat                  88 files
+dev.otectus.mcaconversations.client.townstead        8 files
+dev.otectus.mcaconversations.command                 12 files
+dev.otectus.mcaconversations.compat                  107 files
 dev.otectus.mcaconversations.compat.capitals         3 files
 dev.otectus.mcaconversations.compat.crime            5 files
-dev.otectus.mcaconversations.compat.ecosystem        13 files
+dev.otectus.mcaconversations.compat.ecosystem        15 files
 dev.otectus.mcaconversations.compat.emotecraft       1 file
 dev.otectus.mcaconversations.compat.heartstead       9 files
 dev.otectus.mcaconversations.compat.mca              4 files
 dev.otectus.mcaconversations.compat.mobcompat        16 files
 dev.otectus.mcaconversations.compat.quests           7 files
 dev.otectus.mcaconversations.compat.reputation       2 files
+dev.otectus.mcaconversations.compat.romantic         3 files
 dev.otectus.mcaconversations.compat.seasons          1 file
+dev.otectus.mcaconversations.compat.socialexpansion  2 files
+dev.otectus.mcaconversations.compat.supernatural     1 file
+dev.otectus.mcaconversations.compat.supernatural.native_dialogue 4 files
 dev.otectus.mcaconversations.compat.townstead        3 files
 dev.otectus.mcaconversations.compat.townstead.v1     3 files
-dev.otectus.mcaconversations.context                 33 files
+dev.otectus.mcaconversations.compat.vampirism        5 files
+dev.otectus.mcaconversations.compat.werewolves       5 files
+dev.otectus.mcaconversations.context                 36 files
 dev.otectus.mcaconversations.conversation            87 files
 dev.otectus.mcaconversations.court                   5 files
 dev.otectus.mcaconversations.debug                   4 files
 dev.otectus.mcaconversations.disposition             9 files
 dev.otectus.mcaconversations.event                   2 files
 dev.otectus.mcaconversations.expression              19 files
-dev.otectus.mcaconversations.gift                    5 files
+dev.otectus.mcaconversations.gift                    6 files
 dev.otectus.mcaconversations.gossip                  15 files
 dev.otectus.mcaconversations.history                 36 files
 dev.otectus.mcaconversations.hub                     6 files
 dev.otectus.mcaconversations.identity                10 files
 dev.otectus.mcaconversations.interiority             2 files
 dev.otectus.mcaconversations.locale                  3 files
-dev.otectus.mcaconversations.mixin                   14 files
+dev.otectus.mcaconversations.mixin                   15 files
 dev.otectus.mcaconversations.mixin.client            20 files
-dev.otectus.mcaconversations.network                 31 files
+dev.otectus.mcaconversations.network                 35 files
 dev.otectus.mcaconversations.personality             3 files
 dev.otectus.mcaconversations.profession              4 files
 dev.otectus.mcaconversations.progress                13 files
@@ -108,6 +116,8 @@ dev.otectus.mcaconversations.social.network          3 files
 dev.otectus.mcaconversations.social.personality      2 files
 dev.otectus.mcaconversations.social.progression      4 files
 dev.otectus.mcaconversations.social.relationship     9 files
+dev.otectus.mcaconversations.social.romantic         2 files
+dev.otectus.mcaconversations.social.socialexpansion  2 files
 dev.otectus.mcaconversations.social.standing         2 files
 dev.otectus.mcaconversations.social.tradition        1 file
 dev.otectus.mcaconversations.state                   5 files
@@ -162,9 +172,12 @@ Run `check_mod.py` for a full consistency check (missing models, lang keys, text
 
 
 
+
+
+
 ## Current focus
 
-2.0.2 (NeoForge `1.21.1`, **protocol 7** `CustomPacketPayload`, full parity with Forge `1.20.1` `2.0.2` over `2.0.0` baseline tracked in [`tools/parity/parity-2.0.0-adaptations.json`](tools/parity/parity-2.0.0-adaptations.json)). Built on NeoForge `21.1.268` (`[21.1.234,21.2)`) and MCA Reborn `7.8.2+1.21.1`, verified across the 6-version MCA matrix (`7.7.13`, `7.7.33`, `7.7.36-beta.3`, `7.8.0-beta.1`, `7.8.1`, `7.8.2+1.21.1`), Townstead (`0.7.6+1.21.1`, `0.7.7+1.21.1`, & `0.8.1+1.21.1`), MCA Capitals `1.3.5`, and sibling APIs `mcaquests 2.0.2`, `mcareputation 0.6.6`, `mcacrime 0.9.7`.
+2.0.3 (NeoForge `1.21.1`, **protocol 8** `CustomPacketPayload`, full parity with Forge `1.20.1` `2.0.3` tracked in [`tools/parity/parity-2.0.3-adaptations.json`](tools/parity/parity-2.0.3-adaptations.json)). Built on NeoForge `21.1.268` (`[21.1.234,21.2)`) and MCA Reborn `7.8.2+1.21.1`, verified across the 6-version MCA matrix (`7.7.13`, `7.7.33`, `7.7.36-beta.3`, `7.8.0-beta.1`, `7.8.1`, `7.8.2+1.21.1`), Townstead (`0.7.6+1.21.1`, `0.7.7+1.21.1`, `0.8.1+1.21.1`, & `0.8.2+1.21.1`), Heartstead (`1.27.0` / `1.27.2`), Vampirism & Werewolves, MCA: Romantic Expansion (`1.1.5+1.21.1`), MCA Social Expansion (`1.0.1+1.21.1`), MCA Capitals `1.3.5`, and sibling APIs `mcaquests 1.9.3`, `mcareputation 0.6.6`, `mcacrime 0.9.7`.
 
 ## Roadmap
 

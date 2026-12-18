@@ -166,9 +166,13 @@ public final class AttentionRenderer {
         double range = McaConversationsConfig.bubbleDistance();
         double spokenRange = Math.max(range, MIN_SPOKEN_RANGE);
         Set<String> muted = McaConversationsConfig.mutedSignalCategories();
-        boolean townsteadDialogue = TownsteadClientV1.isDialogueScreen(minecraft.screen);
+        boolean townsteadDialogue = TownsteadClientV1.isRpgDialogueScreen(minecraft.screen);
         boolean dialogueScreen = (minecraft.screen != null && !(minecraft.screen instanceof ChatScreen))
                 || townsteadDialogue;
+        if (townsteadDialogue) {
+            LAST_VISIBLE.clear();
+            return;
+        }
         UUID partner = null;
         if (minecraft.screen != null) {
             partner = ClientChoiceMessages.screenVillagerId();

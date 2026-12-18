@@ -1690,6 +1690,179 @@
       "chat_required": true,
       "heartstead": true,
       "repeatable": true
+    },
+    "vampirism_night_routine": {
+      "entry": {
+        "question": "conversations.cat.personal",
+        "answer": "vampirism_night_routine"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.personal",
+      "ages": [
+        "teen",
+        "adult"
+      ],
+      "required_stance_families": [
+        "curiosity",
+        "empathy",
+        "encouragement",
+        "dismissal",
+        "exit"
+      ],
+      "chat_required": true,
+      "vampirism": true,
+      "repeatable": true
+    },
+    "vampirism_hunter_watch": {
+      "entry": {
+        "question": "conversations.cat.village",
+        "answer": "vampirism_hunter_watch"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.village",
+      "ages": [
+        "teen",
+        "adult"
+      ],
+      "required_stance_families": [
+        "curiosity",
+        "encouragement",
+        "dismissal",
+        "exit"
+      ],
+      "chat_required": true,
+      "vampirism": true,
+      "repeatable": true
+    },
+    "vampirism_village_shadow": {
+      "entry": {
+        "question": "conversations.cat.village",
+        "answer": "vampirism_village_shadow"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.village",
+      "ages": [
+        "teen",
+        "adult"
+      ],
+      "required_stance_families": [
+        "curiosity",
+        "empathy",
+        "encouragement",
+        "dismissal",
+        "exit"
+      ],
+      "chat_required": true,
+      "vampirism": true,
+      "repeatable": true
+    },
+    "werewolves_after_the_change": {
+      "entry": {
+        "question": "conversations.cat.personal",
+        "answer": "werewolves_after_the_change"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.personal",
+      "ages": [
+        "teen",
+        "adult"
+      ],
+      "required_stance_families": [
+        "curiosity",
+        "empathy",
+        "encouragement",
+        "dismissal",
+        "exit"
+      ],
+      "chat_required": true,
+      "werewolves": true,
+      "repeatable": true
+    },
+    "romantic_engagement_and_vows": {
+      "entry": {
+        "question": "conversations.cat.personal",
+        "answer": "romantic_engagement_and_vows"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.personal",
+      "ages": [
+        "adult"
+      ],
+      "required_stance_families": [
+        "curiosity",
+        "empathy",
+        "encouragement",
+        "dismissal",
+        "exit"
+      ],
+      "chat_required": false,
+      "romantic_expansion": true,
+      "repeatable": true
+    },
+    "romantic_shared_umbrella": {
+      "entry": {
+        "question": "conversations.cat.personal",
+        "answer": "romantic_shared_umbrella"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.personal",
+      "ages": [
+        "adult"
+      ],
+      "required_stance_families": [
+        "curiosity",
+        "empathy",
+        "encouragement",
+        "dismissal",
+        "exit"
+      ],
+      "chat_required": false,
+      "romantic_expansion": true,
+      "repeatable": true
+    },
+    "social_expansion_correspondence": {
+      "entry": {
+        "question": "conversations.cat.personal",
+        "answer": "social_expansion_correspondence"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.personal",
+      "ages": [
+        "teen",
+        "adult"
+      ],
+      "required_stance_families": [
+        "curiosity",
+        "empathy",
+        "encouragement",
+        "dismissal",
+        "exit"
+      ],
+      "chat_required": false,
+      "social_expansion": true,
+      "repeatable": true
+    },
+    "social_expansion_repair": {
+      "entry": {
+        "question": "conversations.cat.personal",
+        "answer": "social_expansion_repair"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.personal",
+      "ages": [
+        "teen",
+        "adult"
+      ],
+      "required_stance_families": [
+        "curiosity",
+        "empathy",
+        "encouragement",
+        "dismissal",
+        "exit"
+      ],
+      "chat_required": false,
+      "social_expansion": true,
+      "repeatable": true
     }
   }
 }

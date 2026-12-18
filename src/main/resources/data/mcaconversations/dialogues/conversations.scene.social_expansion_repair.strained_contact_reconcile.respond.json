@@ -1,0 +1,67 @@
+{
+  "answers": [
+    {
+      "name": "commit_reconcile",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "social_expansion_repair.strained_contact_reconcile.open.reconcile_attempted"
+            },
+            "conversations_disposition_apply": {
+              "topic": "social_expansion_repair.reconcile_step",
+              "deltas": {
+                "trust": 2,
+                "warmth": 2
+              }
+            },
+            "conversations_social_expansion_action": {
+              "action": "attempt_reconcile"
+            },
+            "next": "conversations.scene.social_expansion_repair.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_repair.strained_contact_reconcile.reconcile_attempted"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "wait_before_reconciling",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "social_expansion_repair.strained_contact_reconcile.open.waited_calmly"
+            },
+            "next": "conversations.scene.social_expansion_repair.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_repair.strained_contact_reconcile.waited_calmly"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_repair.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

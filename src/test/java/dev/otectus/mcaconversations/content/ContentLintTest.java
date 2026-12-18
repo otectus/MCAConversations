@@ -78,7 +78,9 @@ class ContentLintTest {
                     "conversations_thread", "conversations_commitment", "conversations_claim",
                     "conversations_opinion", "conversations_role", "conversations_culture",
                     "conversations_recent", "conversations_scene", "conversations_exchange",
-                    "conversations_mobcompat").stream(),
+                    "conversations_mobcompat", "conversations_vampirism", "conversations_werewolves",
+                    dev.otectus.mcaconversations.compat.RomanticExpansionConditions.CONDITION_ID,
+                    dev.otectus.mcaconversations.compat.SocialExpansionConditions.CONDITION_ID).stream(),
             java.util.stream.Stream.concat(
                     TownsteadConditions.TYPES.stream(),
                     HeartsteadConditions.TYPES.stream()))
@@ -99,7 +101,9 @@ class ContentLintTest {
                     // shape, so a result can never invent an episode kind or an unregistered promise.
                     "conversations_episode", "conversations_thread", "conversations_commitment",
                     "conversations_claim", "conversations_opinion", "conversations_role",
-                    "conversations_mobcompat_redeem").stream(),
+                    "conversations_mobcompat_redeem",
+                    dev.otectus.mcaconversations.compat.RomanticExpansionActions.ACTION_ID,
+                    dev.otectus.mcaconversations.compat.SocialExpansionActions.ACTION_ID).stream(),
             HeartsteadActions.TYPES.stream())
             .collect(java.util.stream.Collectors.toUnmodifiableSet());
 

@@ -1,4 +1,4 @@
-> **Current status: `2.0.1` + MCA: Mob Compatibility (`0.3.4+` / `0.4.1+`) parity.** See [CHANGELOG.md](CHANGELOG.md) and [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for current NeoForge `1.21.1` parity status.
+> **Current status: `2.0.3` (protocol 8) full parity with Forge `1.20.1` `2.0.3`.** See [CHANGELOG.md](CHANGELOG.md), [`tools/parity/parity-2.0.3-adaptations.json`](tools/parity/parity-2.0.3-adaptations.json), and [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for current NeoForge `1.21.1` parity status.
 > The older 1.6.0 port record below is retained as historical port documentation.
 
 # PORT_STATUS.md — 1.21.1 NeoForge parity port

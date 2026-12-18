@@ -137,6 +137,10 @@ public final class ConversationCameraController {
         if (currentScreen == null || currentScreen instanceof net.minecraft.client.gui.screens.ChatScreen) {
             return false;
         }
+        if (dev.otectus.mcaconversations.client.townstead.TownsteadClientV1
+                .isTownsteadScreen((net.minecraft.client.gui.screens.Screen) currentScreen)) {
+            return false;
+        }
         if (McaConversationsConfig.cinematicYieldToTownstead()
                 && currentScreen.getClass().getName().startsWith("com.aetherianartificer.townstead.")) {
             return false;
@@ -148,6 +152,13 @@ public final class ConversationCameraController {
         if (McaConversationsConfig.heartsteadYieldCameraToAerial()
                 && (dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge.isAerialCameraActive()
                 || dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge.isCinematicGestureActive())) {
+            return false;
+        }
+        if (dev.otectus.mcaconversations.client.romantic.RomanticExpansionClientBridge.shouldYieldCameraOrFocus()) {
+            return false;
+        }
+        if (dev.otectus.mcaconversations.client.socialexpansion.SocialExpansionClientBridge
+                .shouldYieldCameraToScreen()) {
             return false;
         }
         return ClientChoiceMessages.isOwnedDialogueScreen(currentScreen);

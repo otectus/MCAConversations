@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "affirm_reconciliation",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "social_expansion_repair.reconciled_later_checkin.open.checkin_confirmed"
+            },
+            "conversations_disposition_apply": {
+              "topic": "social_expansion_repair.reconciled_checkin",
+              "deltas": {
+                "trust": 2,
+                "warmth": 2
+              }
+            },
+            "conversations_social_expansion_action": {
+              "action": "mark_reconciled_checkin_done"
+            },
+            "next": "conversations.scene.social_expansion_repair.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_repair.reconciled_later_checkin.checkin_confirmed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "close_reconciled_quietly",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "social_expansion_repair.reconciled_later_checkin.open.reconciled_moved_on"
+            },
+            "conversations_social_expansion_action": {
+              "action": "mark_reconciled_checkin_done"
+            },
+            "next": "conversations.scene.social_expansion_repair.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_repair.reconciled_later_checkin.reconciled_moved_on"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_repair.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

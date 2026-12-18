@@ -1,0 +1,154 @@
+{
+  "npc_type": "hunter",
+  "role_badge": "gui.mcaconversations.native_dialogue.badge.hunter",
+  "nodes": {
+    "root": {
+      "allow_back": false,
+      "prompts": [
+        {
+          "conditions": {
+            "viewer_public_faction": ["hunter"]
+          },
+          "prompt": "gui.mcaconversations.native_dialogue.hunter.prompt.fellow"
+        },
+        {
+          "conditions": {
+            "village_contested": true
+          },
+          "prompt": "gui.mcaconversations.native_dialogue.hunter.prompt.contested"
+        },
+        {
+          "prompt": "gui.mcaconversations.native_dialogue.hunter.prompt.neutral"
+        }
+      ],
+      "choices": [
+        {
+          "id": "patrol_report",
+          "label": "gui.mcaconversations.native_dialogue.hunter.choice.patrol",
+          "cooldown_ticks": 1200,
+          "memory": "asked_hunter_patrol",
+          "next_node": "patrol_followup",
+          "replies": [
+            {
+              "conditions": {
+                "village_contested": true
+              },
+              "reply": "gui.mcaconversations.native_dialogue.hunter.reply.patrol_contested"
+            },
+            {
+              "conditions": {
+                "viewer_public_faction": ["hunter"]
+              },
+              "reply": "gui.mcaconversations.native_dialogue.hunter.reply.patrol_fellow"
+            },
+            {
+              "reply": "gui.mcaconversations.native_dialogue.hunter.reply.patrol_neutral"
+            }
+          ]
+        },
+        {
+          "id": "lodge_duties",
+          "label": "gui.mcaconversations.native_dialogue.hunter.choice.lodge",
+          "cooldown_ticks": 1200,
+          "memory": "asked_hunter_lodge",
+          "next_node": "lodge_followup",
+          "replies": [
+            {
+              "conditions": {
+                "viewer_public_faction": ["hunter"],
+                "viewer_min_rank": 3
+              },
+              "reply": "gui.mcaconversations.native_dialogue.hunter.reply.lodge_veteran"
+            },
+            {
+              "conditions": {
+                "viewer_public_faction": ["hunter"]
+              },
+              "reply": "gui.mcaconversations.native_dialogue.hunter.reply.lodge_fellow"
+            },
+            {
+              "reply": "gui.mcaconversations.native_dialogue.hunter.reply.lodge_neutral"
+            }
+          ]
+        },
+        {
+          "id": "close_watch",
+          "label": "gui.mcaconversations.native_dialogue.hunter.choice.farewell",
+          "close_on_select": true,
+          "replies": [
+            {
+              "reply": "gui.mcaconversations.native_dialogue.hunter.reply.farewell"
+            }
+          ]
+        }
+      ]
+    },
+    "patrol_followup": {
+      "allow_back": true,
+      "prompts": [
+        {
+          "prompt": "gui.mcaconversations.native_dialogue.hunter.prompt.patrol_branch"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ask_signs",
+          "label": "gui.mcaconversations.native_dialogue.hunter.choice.signs",
+          "cooldown_ticks": 1200,
+          "memory": "asked_hunter_signs",
+          "close_on_select": false,
+          "next_node": "patrol_followup",
+          "replies": [
+            {
+              "conditions": {
+                "full_moon": true
+              },
+              "reply": "gui.mcaconversations.native_dialogue.hunter.reply.signs_fullmoon"
+            },
+            {
+              "reply": "gui.mcaconversations.native_dialogue.hunter.reply.signs"
+            }
+          ]
+        },
+        {
+          "id": "end_patrol_branch",
+          "label": "gui.mcaconversations.native_dialogue.hunter.choice.farewell",
+          "close_on_select": true,
+          "replies": [
+            {
+              "reply": "gui.mcaconversations.native_dialogue.hunter.reply.farewell"
+            }
+          ]
+        }
+      ]
+    },
+    "lodge_followup": {
+      "allow_back": true,
+      "prompts": [
+        {
+          "prompt": "gui.mcaconversations.native_dialogue.hunter.prompt.lodge_branch"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ask_supplies",
+          "label": "gui.mcaconversations.native_dialogue.hunter.choice.supplies",
+          "cooldown_ticks": 1200,
+          "memory": "asked_hunter_supplies",
+          "next_node": "lodge_followup",
+          "replies": [
+            {
+              "conditions": {
+                "viewer_disguised": true
+              },
+              "reply": "gui.mcaconversations.native_dialogue.hunter.reply.supplies_guarded"
+            },
+            {
+              "reply": "gui.mcaconversations.native_dialogue.hunter.reply.supplies"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

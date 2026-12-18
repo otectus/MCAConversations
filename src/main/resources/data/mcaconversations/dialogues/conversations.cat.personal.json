@@ -4541,6 +4541,1383 @@
       ]
     },
     {
+      "name": "vampirism_night_routine",
+      "constraints": "!toddler,!baby",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.vampirism_night_routine.kin_shared_night"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.vampirism_night_routine.kin_shared_night",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "vampirism_night_routine",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "vampirism_night_routine.kin_shared_night.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.vampirism_night_routine",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.vampirism_night_routine.kin_shared_night.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.vampirism_night_routine.kin_shared_night"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.vampirism_night_routine.hunter_caution"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.vampirism_night_routine.hunter_caution",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "vampirism_night_routine",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "vampirism_night_routine.hunter_caution.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.vampirism_night_routine",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.vampirism_night_routine.hunter_caution.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.vampirism_night_routine.hunter_caution"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.vampirism_night_routine.kin_shared_night"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.vampirism_night_routine.hunter_caution"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "vampirism_night_routine",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "vampirism_night_routine.open"
+            },
+            "next": "conversations.topic.vampirism_night_routine.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.vampirism_night_routine.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.vampirism_night_routine.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "werewolves_after_the_change",
+      "constraints": "!toddler,!baby",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.werewolves_after_the_change.human_form_struggle"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.werewolves_after_the_change.human_form_struggle",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "werewolves_after_the_change",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "werewolves_after_the_change.human_form_struggle.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.werewolves_after_the_change",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.werewolves_after_the_change.human_form_struggle.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.werewolves_after_the_change.human_form_struggle"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.werewolves_after_the_change.human_form_struggle"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "werewolves_after_the_change",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "werewolves_after_the_change.open"
+            },
+            "next": "conversations.topic.werewolves_after_the_change.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.werewolves_after_the_change.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.werewolves_after_the_change.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "romantic_engagement_and_vows",
+      "constraints": "adult",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.confide_engagement"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.confide_engagement",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "romantic_engagement_and_vows",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "romantic_engagement_and_vows.confide_engagement.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.romantic_engagement_and_vows",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.romantic_engagement_and_vows.confide_engagement.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_engagement_and_vows.confide_engagement"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.confidant_engagement_listen"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.confidant_engagement_listen",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "romantic_engagement_and_vows",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "romantic_engagement_and_vows.confidant_engagement_listen.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.romantic_engagement_and_vows",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.romantic_engagement_and_vows.confidant_engagement_listen.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_engagement_and_vows.confidant_engagement_listen",
+              "vars": [
+                "romantic_partner_name"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.confidant_engagement_advice"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.confidant_engagement_advice",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "romantic_engagement_and_vows",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "romantic_engagement_and_vows.confidant_engagement_advice.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.romantic_engagement_and_vows",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.romantic_engagement_and_vows.confidant_engagement_advice.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_engagement_and_vows.confidant_engagement_advice",
+              "vars": [
+                "romantic_partner_name"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.post_wedding_confidant_followup"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.post_wedding_confidant_followup",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "romantic_engagement_and_vows",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "romantic_engagement_and_vows.post_wedding_confidant_followup.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.romantic_engagement_and_vows",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.romantic_engagement_and_vows.post_wedding_confidant_followup.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_engagement_and_vows.post_wedding_confidant_followup",
+              "vars": [
+                "romantic_partner_name"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.post_wedding_open_share"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.post_wedding_open_share",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "romantic_engagement_and_vows",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "romantic_engagement_and_vows.post_wedding_open_share.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.romantic_engagement_and_vows",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.romantic_engagement_and_vows.post_wedding_open_share.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_engagement_and_vows.post_wedding_open_share"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.bouquet_reflection"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.bouquet_reflection",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "romantic_engagement_and_vows",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "romantic_engagement_and_vows.bouquet_reflection.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.romantic_engagement_and_vows",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.romantic_engagement_and_vows.bouquet_reflection.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_engagement_and_vows.bouquet_reflection"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.separation_support"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.separation_support",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "romantic_engagement_and_vows",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "romantic_engagement_and_vows.separation_support.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.romantic_engagement_and_vows",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.romantic_engagement_and_vows.separation_support.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_engagement_and_vows.separation_support"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.confide_engagement"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.confidant_engagement_listen"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.confidant_engagement_advice"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.post_wedding_confidant_followup"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.post_wedding_open_share"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.bouquet_reflection"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_engagement_and_vows.separation_support"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "romantic_engagement_and_vows",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "romantic_engagement_and_vows.open"
+            },
+            "next": "conversations.topic.romantic_engagement_and_vows.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.romantic_engagement_and_vows.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.romantic_engagement_and_vows.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "romantic_shared_umbrella",
+      "constraints": "adult",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.romantic_shared_umbrella.share_umbrella_story"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_shared_umbrella.share_umbrella_story",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "romantic_shared_umbrella",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "romantic_shared_umbrella.share_umbrella_story.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.romantic_shared_umbrella",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.romantic_shared_umbrella.share_umbrella_story.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_shared_umbrella.share_umbrella_story"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.romantic_shared_umbrella.rainy_day_umbrella_fond_recall"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_shared_umbrella.rainy_day_umbrella_fond_recall",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "romantic_shared_umbrella",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "romantic_shared_umbrella.rainy_day_umbrella_fond_recall.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.romantic_shared_umbrella",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.romantic_shared_umbrella.rainy_day_umbrella_fond_recall.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_shared_umbrella.rainy_day_umbrella_fond_recall"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.romantic_shared_umbrella.rainy_day_umbrella_mishap_recall"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_shared_umbrella.rainy_day_umbrella_mishap_recall",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "romantic_shared_umbrella",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "romantic_shared_umbrella.rainy_day_umbrella_mishap_recall.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.romantic_shared_umbrella",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.romantic_shared_umbrella.rainy_day_umbrella_mishap_recall.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_shared_umbrella.rainy_day_umbrella_mishap_recall"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_shared_umbrella.share_umbrella_story"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_shared_umbrella.rainy_day_umbrella_fond_recall"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.romantic_shared_umbrella.rainy_day_umbrella_mishap_recall"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "romantic_shared_umbrella",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "romantic_shared_umbrella.open"
+            },
+            "next": "conversations.topic.romantic_shared_umbrella.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.romantic_shared_umbrella.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.romantic_shared_umbrella.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "social_expansion_correspondence",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.social_expansion_correspondence.pickup_completed_exchange"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.social_expansion_correspondence.pickup_completed_exchange",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "social_expansion_correspondence",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "social_expansion_correspondence.pickup_completed_exchange.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.social_expansion_correspondence",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.social_expansion_correspondence.pickup_completed_exchange.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_correspondence.pickup_completed_exchange",
+              "vars": [
+                "social_exp_channel"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.social_expansion_correspondence.reunion_checkin"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.social_expansion_correspondence.reunion_checkin",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "social_expansion_correspondence",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "social_expansion_correspondence.reunion_checkin.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.social_expansion_correspondence",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.social_expansion_correspondence.reunion_checkin.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_correspondence.reunion_checkin"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.social_expansion_correspondence.discovered_favorite_taste"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.social_expansion_correspondence.discovered_favorite_taste",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "social_expansion_correspondence",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "social_expansion_correspondence.discovered_favorite_taste.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.social_expansion_correspondence",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.social_expansion_correspondence.discovered_favorite_taste.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_correspondence.discovered_favorite_taste",
+              "vars": [
+                "social_exp_discovered_favorite"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.social_expansion_correspondence.pickup_completed_exchange"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.social_expansion_correspondence.reunion_checkin"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.social_expansion_correspondence.discovered_favorite_taste"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "social_expansion_correspondence",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "social_expansion_correspondence.open"
+            },
+            "next": "conversations.topic.social_expansion_correspondence.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.social_expansion_correspondence.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.social_expansion_correspondence.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "social_expansion_repair",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.social_expansion_repair.strained_contact_apology"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.social_expansion_repair.strained_contact_apology",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "social_expansion_repair",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "social_expansion_repair.strained_contact_apology.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.social_expansion_repair",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.social_expansion_repair.strained_contact_apology.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_repair.strained_contact_apology"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.social_expansion_repair.strained_contact_reconcile"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.social_expansion_repair.strained_contact_reconcile",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "social_expansion_repair",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "social_expansion_repair.strained_contact_reconcile.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.social_expansion_repair",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.social_expansion_repair.strained_contact_reconcile.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_repair.strained_contact_reconcile"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.social_expansion_repair.strained_contact_cooldown"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.social_expansion_repair.strained_contact_cooldown",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "social_expansion_repair",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "social_expansion_repair.strained_contact_cooldown.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.social_expansion_repair",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.social_expansion_repair.strained_contact_cooldown.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_repair.strained_contact_cooldown"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.social_expansion_repair.reconciled_later_checkin"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.social_expansion_repair.reconciled_later_checkin",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "social_expansion_repair",
+              "budget": "quick",
+              "branch": "scene",
+              "beat": "social_expansion_repair.reconciled_later_checkin.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.social_expansion_repair",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.social_expansion_repair.reconciled_later_checkin.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_repair.reconciled_later_checkin"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.social_expansion_repair.strained_contact_apology"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.social_expansion_repair.strained_contact_reconcile"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.social_expansion_repair.strained_contact_cooldown"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.social_expansion_repair.reconciled_later_checkin"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "social_expansion_repair",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "social_expansion_repair.open"
+            },
+            "next": "conversations.topic.social_expansion_repair.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.social_expansion_repair.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.social_expansion_repair.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "back",
       "priority": 1000,
       "results": [

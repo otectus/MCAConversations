@@ -152,14 +152,29 @@ public final class HeartsteadActivityAdapters {
             boolean isAdult = dev.otectus.mcaconversations.conversation.AgeGroup.ADULT
                     == McaCompat.ageGroup(host);
 
-            boolean romanceEligible = false;
+            boolean romanceEligible = kind == OutingKind.ROMANTIC_DATE;
             if (kind == OutingKind.ROMANTIC_DATE) {
+                boolean anyPlayer = false;
                 for (UUID pid : participants) {
-                    ServerPlayer player = level.getServer().getPlayerList().getPlayer(pid);
-                    if (player != null && McaCompat.isRomanceEligible(host, player)) {
-                        romanceEligible = true;
-                        break;
+                    ServerPlayer player = level.getServer() == null ? null
+                            : level.getServer().getPlayerList().getPlayer(pid);
+                    if (player != null) {
+                        anyPlayer = true;
+                        if (!McaCompat.isRomanceEligible(host, player)) {
+                            romanceEligible = false;
+                            break;
+                        }
+                    } else if (McaCompat.isFamilyNodePlayer(level, pid)) {
+                        anyPlayer = true;
+                        if (!McaCompat.isAdult(host)
+                                || (McaCompat.isMarried(host) && !McaCompat.isMarriedToPlayer(host, pid))) {
+                            romanceEligible = false;
+                            break;
+                        }
                     }
+                }
+                if (!anyPlayer) {
+                    romanceEligible = false;
                 }
             }
 

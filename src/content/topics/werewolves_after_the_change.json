@@ -1,0 +1,477 @@
+{
+  "_comment": [
+    "Werewolves: a human-form werewolf villager's experience after changing, full-moon dread, and restraint."
+  ],
+  "topic": "werewolves_after_the_change",
+  "repeatable": true,
+  "werewolves": true,
+  "entry": {
+    "question": "conversations.cat.personal",
+    "answer": "werewolves_after_the_change"
+  },
+  "return_question": "conversations.cat.personal",
+  "leave_lines": {
+    "en": [
+      "Keep an eye on the moonrise if you travel late.",
+      "I need quiet air before my temper drifts.",
+      "Walk safe under clear skies tonight."
+    ],
+    "pt": [
+      "Olhe bem a lua se sair tarde da vila.",
+      "Preciso respirar ar calmo antes que a noite aperte.",
+      "Siga com segurança sob o céu aberto."
+    ]
+  },
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_label": {
+    "en": "I'll give you some breathing room.",
+    "pt": "Vou deixar você respirar em paz."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Wanted to ask anything else while my head's still clear?",
+      "pt": "Quer conversar mais enquanto minha mente está firme?"
+    },
+    "leave": {
+      "en": "Stay clear of the woods on full nights.",
+      "pt": "Fique longe da mata em noite de lua cheia."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Before my joints hurt and the moon starts tugging, mornings still feel almost ordinary.",
+        "Hardest promise is keeping a civil tongue when every hound in the county keeps barking.",
+        "You count lunar quarters the way farmers count rainclouds — always bracing for the worst evening."
+      ],
+      "pt": [
+        "Antes de os ossos pesarem com a lua, as manhãs quase parecem normais de novo.",
+        "O mais difícil é manter a calma quando todo cachorro da redondeza não para de latir.",
+        "A gente passa a contar as fases da lua como lavrador conta nuvem de chuva."
+      ]
+    },
+    "open": {
+      "subject": "werewolves_after_the_change.restraint",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "habitual",
+      "shape": "confide",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Living with what follows the change.",
+        "pt": "Lidando com a vida depois da mudança."
+      },
+      "lines": {
+        "en": [
+          "Worst lie people tell is that waking up human afterward feels fresh — mostly your ribs ache and you spend daylight fixing latches you tore open.",
+          "Nobody teaches you how sharp woodsmoke and wool smell once your blood changes, or how hard staying polite feels.",
+          "As long as the moon stays thin, I can sit by the well like anyone else; when it fattens up, I stop trusting my own grip."
+        ],
+        "pt": [
+          "Mentira dizer que voltar à forma humana traz alívio — o corpo inteiro dói e o dia vira consertar o que o medo estragou.",
+          "Ninguém avisa como os cheiros e ruídos ficam altos depois da mudança, nem o esforço pra manter a calma.",
+          "Com a lua fina eu consigo conversar aqui como qualquer um; quando ela enche, nem eu confio em mim."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_first_nights",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What hits hardest right after turning back?",
+            "pt": "O que pesa mais logo depois que a transformação passa?"
+          },
+          "phrases": [
+            "what hits hardest right after turning back",
+            "how does reverting feel afterward"
+          ],
+          "phrases_pt": [
+            "o que pesa mais depois que volta ao normal",
+            "como voce se sente depois da lua cheia"
+          ],
+          "requires_any": [
+            "turning",
+            "reverting",
+            "pesado",
+            "pesa",
+            "transformacao",
+            "volta",
+            "cheia"
+          ],
+          "disposition": {
+            "familiarity": 2,
+            "warmth": 1
+          },
+          "reaction": {
+            "id": "aftermath_told",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "The hunger for sleep and the awful certainty you can't recall every fence you crossed in beast skin.",
+                "Shivering in cold grass holding torn sleeves, trying to look casual before the baker walks past."
+              ],
+              "pt": [
+                "O cansaço nos ossos e a dúvida sobre que cerca você pulou sem lembrar de nada.",
+                "Acordar tremendo na relva fria tentando parecer normal antes que a vila desperte."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "encourage_restraint",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Keeping steady in daylight already proves how hard you fight it.",
+            "pt": "Segurar a calma de dia já mostra o quanto você luta contra isso."
+          },
+          "phrases": [
+            "keeping steady in daylight shows strength",
+            "you fight hard to keep restraint"
+          ],
+          "phrases_pt": [
+            "segurar a calma mostra forca",
+            "voce se esforca muito para manter controle"
+          ],
+          "requires_any": [
+            "restraint",
+            "daylight",
+            "controle",
+            "calma",
+            "forca"
+          ],
+          "disposition": {
+            "respect": 2,
+            "warmth": 2
+          },
+          "reaction": {
+            "id": "restraint_honored",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Means more than you guess hearing someone count the fight instead of just the claws.",
+                "Thank you. Keeping that grip intact is the whole reason I lock my shed early."
+              ],
+              "pt": [
+                "Vale mais do que imagina ouvir alguém reconhecer o esforço e não só as garras.",
+                "Obrigado. É por isso que tranco meu paiol cedo antes que a lua suba."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    },
+    "more": {
+      "subject": "werewolves_after_the_change.moon",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "habitual",
+      "shape": "confide",
+      "obligations": [
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Bracing against the pull of a full moon.",
+        "pt": "Se preparando para o peso da lua cheia."
+      },
+      "replies": [
+        {
+          "name": "stand_beside_precautions",
+          "stance": "empathy",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "When moonrise nears, don't carry the lock-up alone — let allies check the bolts.",
+            "pt": "Quando a lua chegar, não encare a tranca sozinho — deixe aliados ajudarem."
+          },
+          "phrases": [
+            "share the lockup with allies near moonrise",
+            "let allies help check the bolts"
+          ],
+          "phrases_pt": [
+            "conte com aliados antes da lua cheia",
+            "deixe aliados conferirem a tranca"
+          ],
+          "requires_any": [
+            "moonrise",
+            "bolts",
+            "allies",
+            "aliados",
+            "tranca"
+          ],
+          "disposition": {
+            "trust": 2,
+            "warmth": 2
+          },
+          "affection": {
+            "decision": "topic.werewolves_after_the_change.trusted",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "allies_trusted",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Having one clear-headed friend checking the iron bar before twilight beats relying on willpower alone.",
+                "If my lantern goes blue by the shed door next week, leave word and steer folks elsewhere."
+              ],
+              "pt": [
+                "Ter alguém lúcido conferindo a barra antes do anoitecer vale bem mais que só teimosia.",
+                "Se eu fechar o paiol mais cedo semana que vem, ajude a manter o povo longe."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "refuse_risk",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "blunt",
+          "outcome": "resisted",
+          "label": {
+            "en": "Just keep away from livestock fences when the sky goes round.",
+            "pt": "Só fique longe dos cercados quando a lua arredondar."
+          },
+          "phrases": [
+            "stay away from fences when moon fills",
+            "keep away from livestock fences tonight"
+          ],
+          "phrases_pt": [
+            "fique longe dos cercados na lua cheia",
+            "nao chegue perto dos animais na lua"
+          ],
+          "requires_any": [
+            "fences",
+            "livestock",
+            "cercados",
+            "animais"
+          ],
+          "disposition": {
+            "warmth": -2,
+            "tension": 2
+          },
+          "affection": {
+            "decision": "topic.werewolves_after_the_change.distanced",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "wolf_backed_off",
+            "act": "qualify",
+            "polarity": "negative",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Already ahead of you. Oak doors don't open from outside once I throw the bar.",
+                "Fair warning — I walk out past the ridge before clouds clear anyway."
+              ],
+              "pt": [
+                "Já faço isso há meses. Ninguém passa por essa porta depois que travo por dentro.",
+                "Certo — saio para longe da cerca antes mesmo das nuvens abrirem."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    }
+  },
+  "scenes": [
+    {
+      "name": "human_form_struggle",
+      "subject": "werewolves_after_the_change.silver_and_scent",
+      "shape": "confide",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "supernatural.speaker_form",
+          "is": "human",
+          "unknown": "fail"
+        },
+        {
+          "field": "supernatural.speaker_can_talk",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "werewolves"
+      ],
+      "base_priority": 60,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "prompt": {
+        "en": "Catching breath while still holding human shape.",
+        "pt": "Respirando aliviado enquanto mantém a forma humana."
+      },
+      "lines": {
+        "en": [
+          "Sunlight feels sharp when your ears still hear leather boots three pastures away.",
+          "People drop silver coins on market counters without realizing my knuckles prickle just standing across the stall.",
+          "Every clear afternoon I can speak cleanly like this feels borrowed against the next full sky."
+        ],
+        "pt": [
+          "O sol parece mais forte quando o ouvido ainda alcança passos lá no outro pasto.",
+          "O povo joga moeda na banca sem imaginar que o cheiro de metal e fumaça arde perto demais.",
+          "Toda tarde em que consigo conversar assim em paz parece emprestada até a próxima lua cheia."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_trigger_signs",
+          "stance": "curiosity",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What sets your nerves on edge first when night closes in?",
+            "pt": "O que te deixa mais inquieto quando a noite fecha?"
+          },
+          "phrases": [
+            "what sets your nerves on edge when night falls",
+            "what puts your nerves on edge at dusk"
+          ],
+          "phrases_pt": [
+            "o que te deixa inquieto quando anoitece",
+            "como o corpo fica inquieto ao anoitecer"
+          ],
+          "requires_any": [
+            "nerves",
+            "edge",
+            "inquieto",
+            "anoitece"
+          ],
+          "disposition": {
+            "familiarity": 2,
+            "trust": 1
+          },
+          "reaction": {
+            "id": "triggers_shared",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Pulse pounding behind my ribs right before sunset, and every campfire smoke scent turning twice as bright.",
+                "When my jaw clamps tight over cold water, that's my signal to bolt the door immediately."
+              ],
+              "pt": [
+                "O pulso acelerando antes do pôr do sol e o cheiro da fogueira ficando forte demais.",
+                "Quando a mão começa a tremer mesmo na água fria, sei que é hora de ir pra longe."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "acknowledge_clear_mind",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "You're still yourself right here — hold onto that.",
+            "pt": "Você ainda é você mesmo aqui — se agarre nisso."
+          },
+          "phrases": [
+            "you are still yourself hold onto that",
+            "hold onto who you are in daylight"
+          ],
+          "phrases_pt": [
+            "voce ainda e voce mesmo segure isso",
+            "segure quem voce mesmo e de dia"
+          ],
+          "requires_any": [
+            "yourself",
+            "onto",
+            "mesmo",
+            "segure"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "respect": 2
+          },
+          "reaction": {
+            "id": "identity_kept",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "That helps more than silver chains ever did. Remembering my own voice matters.",
+                "Right — you don't lose who you are just because your shadow grew teeth."
+              ],
+              "pt": [
+                "Isso segura mais do que corrente nenhuma. Lembrar da própria voz faz diferença.",
+                "Verdade — ninguém deixa de ser gente só porque a noite cobra um preço."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    }
+  ]
+}

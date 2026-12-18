@@ -158,6 +158,14 @@ public final class CinematicOptionArt {
         put(Icon.VALUES_COMPASS, "values");
         put(Icon.PLAYER_HELM, "player");
         put(Icon.ORIGIN_ROOTS, "origin");
+        put(Icon.CAMPFIRE_NIGHT, "vampirism_night_routine");
+        put(Icon.AGE_OAK, "werewolves_after_the_change");
+        put(Icon.PROF_GUARD, "vampirism_hunter_watch");
+        put(Icon.EVENTS_BELL, "vampirism_village_shadow");
+        put(Icon.WEDDING_RINGS, "romantic_engagement_and_vows");
+        put(Icon.WEATHER_CLOUD, "romantic_shared_umbrella");
+        put(Icon.CHAT_BUBBLES, "social_expansion_correspondence");
+        put(Icon.APOLOGIZE, "social_expansion_repair");
 
         // Relationships & Family
         put(Icon.US_TWIN_HEARTS, "us");

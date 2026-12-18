@@ -138,6 +138,10 @@ public final class TownsteadChatPolicy {
             if (villager == null) {
                 return NONE;
             }
+            if (!Townstead.canTalk(villager)) {
+                // Transformed creature (e.g. Townstead werewolf in beast form): suppress greetings and ambient chat.
+                return new Facts(false, false, false, true, true, false, false, true, false);
+            }
             boolean sleeping = villager instanceof Mob mob && mob.isSleeping();
             boolean panicking = false;
             try {

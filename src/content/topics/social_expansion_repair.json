@@ -1,0 +1,935 @@
+{
+  "_comment": [
+    "MCA Social Expansion conflict awareness, routed apology/reconciliation steps, cooldown respect, and later post-reconciliation check-ins."
+  ],
+  "topic": "social_expansion_repair",
+  "budget": "quick",
+  "repeatable": true,
+  "social_expansion": true,
+  "entry": {
+    "question": "conversations.cat.personal",
+    "answer": "social_expansion_repair"
+  },
+  "return_question": "conversations.cat.personal",
+  "ages": [
+    "teen",
+    "adult"
+  ],
+  "leave_lines": {
+    "en": [
+      "Good fences and honest words heal slowly — see you when nerves settle.",
+      "Take care; respect beats rushed promises every time.",
+      "Let's take a breath and pick things up calmly later."
+    ],
+    "pt": [
+      "Palavras sinceras precisam de calma para curar — conversamos quando a poeira baixar.",
+      "Cuide-se; respeito vale mais que promessa apressada.",
+      "Vamos respirar fundo e retomar com tranquilidade depois."
+    ]
+  },
+  "leave_label": {
+    "en": "Let's pause this conversation for now.",
+    "pt": "Vamos dar uma pausa nessa conversa por agora."
+  },
+  "followup": {
+    "prompt": {
+      "en": "How do you want to leave things between us?",
+      "pt": "Como você quer deixar as coisas entre nós?"
+    },
+    "leave": {
+      "en": "Take things steadily.",
+      "pt": "Siga com calma."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Even good neighbors step on toes once in a while — owning mistakes plainly keeps trust alive.",
+        "Silence stretches small friction out until nobody remembers how an argument started.",
+        "Peace takes patience from both directions, never empty chatter."
+      ],
+      "pt": [
+        "Até bons vizinhos pisam na bola às vezes — assumir o erro com clareza salva a confiança.",
+        "Silêncio estica atrito pequeno até ninguém lembrar mais por que começou.",
+        "Reconciliar pede paciência dos dois lados, nunca conversa vazia."
+      ]
+    },
+    "open": {
+      "subject": "social_expansion_repair.calm_ground",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "habitual",
+      "shape": "observe",
+      "obligations": [
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Reflecting calmly when no external Social Expansion tension is active.",
+        "pt": "Conversa serena quando não há tensão ativa."
+      },
+      "lines": {
+        "en": [
+          "Glad air between us feels clear right now — makes working or chatting around town much lighter.",
+          "Whenever friction pops up in life, fixing the real root beats pretending everything's fine.",
+          "Folks forget how rare easy, unstrained company actually is until a rough week hits."
+        ],
+        "pt": [
+          "Bom quando o clima entre nós está leve assim — tudo na vila anda melhor.",
+          "Quando surge atrito na vida, resolver a causa de verdade vale bem mais que fingir.",
+          "A gente só vê o valor de conversar sem peso depois de passar por dias difíceis."
+        ]
+      },
+      "replies": [
+        {
+          "name": "value_clear_air",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Clear air takes honest effort — glad we're on steady ground.",
+            "pt": "Manter clima limpo exige cuidado honesto — bom estarmos em paz."
+          },
+          "phrases": [
+            "clear air takes honest effort glad we are steady",
+            "honesty keeps friendships on steady ground"
+          ],
+          "phrases_pt": [
+            "clima limpo exige honestidade bom estarmos em paz",
+            "sinceridade sustenta a paz na amizade"
+          ],
+          "requires_any": [
+            "honest",
+            "steady",
+            "honestidade",
+            "paz"
+          ],
+          "disposition": {
+            "trust": 1,
+            "respect": 1
+          },
+          "reaction": {
+            "id": "steady_ground_reply",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Always easier to speak plainly when pride sits aside.",
+                "Here's to smooth conversations ahead."
+              ],
+              "pt": [
+                "Tudo fica simples quando o orgulho não atrapalha.",
+                "Que sigamos com conversas leves assim."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "habitual",
+            "min_variants": 2
+          },
+          "affection": {
+            "decision": "topic.social_expansion_repair.honored",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          }
+        },
+        {
+          "name": "move_to_ordinary_day",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "qualified",
+          "label": {
+            "en": "Let's move along to brighter village matters.",
+            "pt": "Passemos para outros assuntos leves da vila."
+          },
+          "phrases": [
+            "move along to brighter village matters",
+            "shift toward brighter topics now"
+          ],
+          "phrases_pt": [
+            "passar para assuntos leves da vila",
+            "mudar para outros assuntos hoje"
+          ],
+          "requires_any": [
+            "brighter",
+            "matters",
+            "assuntos",
+            "leves"
+          ],
+          "reaction": {
+            "id": "brighter_day_reply",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Gladly — fair skies suit good talk better anyway.",
+                "Sure thing; plenty happening down at the fountain."
+              ],
+              "pt": [
+                "Com certeza — prosa leve combina melhor com o dia.",
+                "Vamos nessa; sempre tem novidade na praça."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed"
+    },
+    "more": {
+      "subject": "social_expansion_repair.patience",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "habitual",
+      "shape": "observe",
+      "obligations": [
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Giving strained moments time.",
+        "pt": "Respeitando o tempo da reconciliação."
+      },
+      "replies": [
+        {
+          "name": "respect_patience",
+          "stance": "empathy",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "Trust recovers calmly at its own pace, one real action at a time.",
+            "pt": "Confiança volta aos poucos, com paciência e atitudes reais."
+          },
+          "phrases": [
+            "trust recovers one real action at a time",
+            "patience heals strained friendships properly"
+          ],
+          "phrases_pt": [
+            "confianca volta com atitudes reais",
+            "paciencia cura relacoes desgastadas"
+          ],
+          "requires_any": [
+            "trust",
+            "patience",
+            "confianca",
+            "paciencia"
+          ],
+          "disposition": {
+            "respect": 1
+          },
+          "reaction": {
+            "id": "patience_acknowledged",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Words open the door; actions actually walk through it.",
+                "True everywhere inside these walls and beyond them."
+              ],
+              "pt": [
+                "Palavras abrem a porta; atitudes atravessam ela.",
+                "Verdade dentro e fora dos muros da vila."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "habitual",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "close_repair_thought",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "qualified",
+          "label": {
+            "en": "Let's wrap up talking about friction right here.",
+            "pt": "Encerremos a conversa sobre atritos por agora."
+          },
+          "phrases": [
+            "wrap up talking about friction right here",
+            "leave friction behind for now"
+          ],
+          "phrases_pt": [
+            "encerrar conversa sobre atritos agora",
+            "deixar assunto de atritos por aqui"
+          ],
+          "requires_any": [
+            "friction",
+            "atritos",
+            "encerrar"
+          ],
+          "reaction": {
+            "id": "wrapped_up_clean",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Said cleanly and done cleanly.",
+                "Until later — walk gently out there."
+              ],
+              "pt": [
+                "Falado e resolvido com leveza.",
+                "Até mais tarde — cuide-se por aí."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          },
+          "affection": {
+            "decision": "topic.social_expansion_repair.dismissed",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          }
+        }
+      ],
+      "epistemic": "observed"
+    }
+  },
+  "scenes": [
+    {
+      "name": "strained_contact_apology",
+      "subject": "social_expansion_repair.apology_step",
+      "shape": "confide",
+      "act": "complain",
+      "polarity": "negative",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "social_expansion.is_contact",
+          "is": true,
+          "unknown": "fail"
+        },
+        {
+          "field": "social_expansion.tension",
+          "min": 1,
+          "unknown": "fail"
+        },
+        {
+          "field": "social_expansion.can_apologize",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "social_expansion"
+      ],
+      "base_priority": 90,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 5,
+      "vars_used": [],
+      "prompt": {
+        "en": "Acknowledge unresolved tension and take the real apology step.",
+        "pt": "Reconhecer a tensão atual e dar o passo real de desculpa."
+      },
+      "lines": {
+        "en": [
+          "There's still real frost between us after last time — sweet small talk alone won't sweep it under the rug.",
+          "Look, I'm still sore over how our last exchange went. If you mean to mend things properly, start plainly.",
+          "Tension hangs thick whenever someone pretends a rough exchange vanished on its own. Speak honestly."
+        ],
+        "pt": [
+          "Ainda existe mágoa real entre nós desde a última conversa — conversa mole sozinha não resolve.",
+          "Olha, ainda estou ressentido com o que aconteceu. Se quer consertar direito, assuma com franqueza.",
+          "Fingir que o clima pesado sumiu sozinho só piora. Fale com sinceridade."
+        ]
+      },
+      "replies": [
+        {
+          "name": "deliver_real_apology",
+          "stance": "empathy",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {
+            "en": "You're right — I spoke badly, and I genuinely apologize.",
+            "pt": "Você tem razão — passei do ponto e peço desculpa de verdade."
+          },
+          "phrases": [
+            "i spoke badly and I genuinely apologize",
+            "acknowledge the tension and apologize directly"
+          ],
+          "phrases_pt": [
+            "passei do ponto e peco desculpa de verdade",
+            "reconheco a tensao e me desculpo"
+          ],
+          "requires_any": [
+            "apologize",
+            "badly",
+            "desculpa",
+            "desculpo"
+          ],
+          "disposition": {
+            "respect": 1
+          },
+          "social_expansion_action": {
+            "action": "attempt_apology"
+          },
+          "reaction": {
+            "id": "apology_routed",
+            "act": "qualify",
+            "polarity": "mixed",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Saying it plainly is at least honest — give both of us a breath before pushing straight to easy smiles again.",
+                "I heard your apology cleanly. Let patience settle whether we rebuild from here."
+              ],
+              "pt": [
+                "Falar com franqueza já mostra respeito — vamos dar um respiro antes de cobrar sorrisos.",
+                "Ouvi seu pedido de desculpa com clareza. Deixa o tempo mostrar se voltamos ao normal."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "step_back_cool_off",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "qualified",
+          "label": {
+            "en": "I understand you need space — I'll step back cleanly.",
+            "pt": "Entendo que precise de espaço — vou dar um passo atrás."
+          },
+          "phrases": [
+            "give you space while nerves settle",
+            "step back calmly so tempers settle"
+          ],
+          "phrases_pt": [
+            "dar espaco enquanto a poeira baixa",
+            "recuar e dar espaco agora"
+          ],
+          "requires_any": [
+            "space",
+            "settle",
+            "espaco",
+            "poeira"
+          ],
+          "reaction": {
+            "id": "gave_space_apology",
+            "act": "accept",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Good. Pushing past a cold shoulder only digs deeper ruts.",
+                "Fair. Take a step back till tempers cool."
+              ],
+              "pt": [
+                "Certo. Insistir quando o clima pesa só estraga mais.",
+                "Justo. Fica no seu tempo até esfriar a cabeça."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    },
+    {
+      "name": "strained_contact_reconcile",
+      "subject": "social_expansion_repair.reconcile_step",
+      "shape": "confide",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "disclosure",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "social_expansion.is_contact",
+          "is": true,
+          "unknown": "fail"
+        },
+        {
+          "field": "social_expansion.tension",
+          "min": 1,
+          "unknown": "fail"
+        },
+        {
+          "field": "social_expansion.can_reconcile",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "social_expansion"
+      ],
+      "base_priority": 92,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 5,
+      "vars_used": [],
+      "prompt": {
+        "en": "After an accepted apology, attempt genuine reconciliation.",
+        "pt": "Após desculpa aceita, tentar reconciliação verdadeira."
+      },
+      "lines": {
+        "en": [
+          "You already owned up earlier and things cooled down a bit — want to genuinely put the friction behind us?",
+          "Your apology helped take the sting out, though the last notch between us still waits on closing cleanly.",
+          "If we're both ready to meet halfway after the tension, let's settle things properly today."
+        ],
+        "pt": [
+          "Você já assumiu o erro antes e a poeira baixou — quer encerrar de vez esse atrito entre nós?",
+          "O pedido de desculpa aliviou bastante, mas falta fechar a última aresta de verdade.",
+          "Se os dois estiverem prontos para virar a página hoje, vamos reconciliar direito."
+        ]
+      },
+      "replies": [
+        {
+          "name": "commit_reconcile",
+          "stance": "encouragement",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Let's reconcile cleanly and treat each other better going forward.",
+            "pt": "Vamos nos reconciliar de verdade e seguir com mais respeito daqui pra frente."
+          },
+          "phrases": [
+            "let us reconcile cleanly and move forward",
+            "mend things sincerely and clear remaining tension"
+          ],
+          "phrases_pt": [
+            "vamos reconciliar de verdade daqui pra frente",
+            "resolver a tensao com sinceridade"
+          ],
+          "requires_any": [
+            "reconcile",
+            "sincerely",
+            "reconciliar",
+            "sinceridade"
+          ],
+          "disposition": {
+            "trust": 2,
+            "warmth": 2
+          },
+          "social_expansion_action": {
+            "action": "attempt_reconcile"
+          },
+          "reaction": {
+            "id": "reconcile_attempted",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Alright — I'm willing to try clearing the slate for real. Catch me again once dust settles.",
+                "Thank you for following through instead of letting old spite linger. Let's earn steady ground."
+              ],
+              "pt": [
+                "Certo — aceito tentar virar essa página pra valer. Conversamos de novo quando tudo assentar.",
+                "Valeu por levar até o fim em vez de deixar mágoa guardada. Vamos reconstruir aos poucos."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "wait_before_reconciling",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "qualified",
+          "label": {
+            "en": "Let's let calm stick a little longer with patience.",
+            "pt": "Melhor deixar a calma firmar mais um tempo."
+          },
+          "phrases": [
+            "let calm stick longer patiently",
+            "take longer so calm holds"
+          ],
+          "phrases_pt": [
+            "deixar a calma firmar com tempo",
+            "levar mais tempo antes de fechar"
+          ],
+          "requires_any": [
+            "calm",
+            "longer",
+            "calma",
+            "tempo"
+          ],
+          "reaction": {
+            "id": "waited_calmly",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Sensible enough — steady pacing sticks longer anyway.",
+                "Whenever you're ready, we'll still be neighbors."
+              ],
+              "pt": [
+                "Sensato — passo calmo segura mais firme mesmo.",
+                "Quando estiver pronto, seguimos vizinhos."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    },
+    {
+      "name": "strained_contact_cooldown",
+      "subject": "social_expansion_repair.cooldown",
+      "shape": "observe",
+      "act": "qualify",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "social_expansion.is_contact",
+          "is": true,
+          "unknown": "fail"
+        },
+        {
+          "field": "social_expansion.tension",
+          "min": 1,
+          "unknown": "fail"
+        },
+        {
+          "field": "social_expansion.can_apologize",
+          "is": false,
+          "unknown": "fail"
+        },
+        {
+          "field": "social_expansion.can_reconcile",
+          "is": false,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "social_expansion"
+      ],
+      "base_priority": 86,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 4,
+      "vars_used": [],
+      "prompt": {
+        "en": "Respect native patience and cooldown timers when strained.",
+        "pt": "Respeitar o tempo de espera nativo durante tensão."
+      },
+      "lines": {
+        "en": [
+          "Still need a little breathing room before hashing things over — repeating apologies every five seconds only wears patience thinner.",
+          "Too soon to pretend tension melted; give tempers quiet hours or bring proper care first.",
+          "Easy words can't shortcut cooling-off time — come back once nerves actually settle."
+        ],
+        "pt": [
+          "Ainda preciso de espaço antes de mexer nisso de novo — insistir rápido só desgasta mais a paciência.",
+          "Cedo demais para fingir que passou; dê um tempo real até acalmar.",
+          "Conversa rápida não pula o tempo de esfriar a cabeça — volte mais tarde."
+        ]
+      },
+      "replies": [
+        {
+          "name": "honor_cooldown",
+          "stance": "empathy",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "qualified",
+          "label": {
+            "en": "Fair — I'll respect the cooldown and give you space.",
+            "pt": "Justo — vou respeitar o seu tempo e dar espaço."
+          },
+          "phrases": [
+            "respect the cooldown and give you room",
+            "wait through the cooldown patiently"
+          ],
+          "phrases_pt": [
+            "respeitar seu tempo e dar espaco",
+            "esperar esse tempo diminuir com calma"
+          ],
+          "requires_any": [
+            "cooldown",
+            "space",
+            "tempo",
+            "espaco"
+          ],
+          "reaction": {
+            "id": "cooldown_respected",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Thank you — giving room actually makes fixing things possible later.",
+                "Appreciated. Catch up again once the air clears."
+              ],
+              "pt": [
+                "Obrigado — respeitar o tempo torna o conserto possível depois.",
+                "Agradeço. Conversamos quando o clima firmar."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "open_device_during_cooldown",
+          "stance": "practical_help",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Let me check our standing carefully on my social device.",
+            "pt": "Vou conferir nossa situação com cuidado pelo dispositivo social."
+          },
+          "phrases": [
+            "check standing on my social device",
+            "inspect contact standing carefully"
+          ],
+          "phrases_pt": [
+            "conferir situacao em meu dispositivo social",
+            "ver contato com cuidado"
+          ],
+          "requires_any": [
+            "standing",
+            "device",
+            "situacao",
+            "cuidado",
+            "dispositivo"
+          ],
+          "social_expansion_action": {
+            "action": "open_contact_device"
+          },
+          "reaction": {
+            "id": "checked_standing",
+            "act": "qualify",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Check patiently — rushing cooldowns locks messages out even longer.",
+                "Patience wins where pushing fails."
+              ],
+              "pt": [
+                "Veja com calma — insistir antes da hora só piora o bloqueio.",
+                "Paciência funciona onde pressão falha."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    },
+    {
+      "name": "reconciled_later_checkin",
+      "subject": "social_expansion_repair.reconciled_checkin",
+      "shape": "confide",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "memory",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "social_expansion.is_contact",
+          "is": true,
+          "unknown": "fail"
+        },
+        {
+          "field": "social_expansion.reconciled_checkin_ready",
+          "is": true,
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "social_expansion"
+      ],
+      "base_priority": 89,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "A genuine check-in after tension actually mended.",
+        "pt": "Reencontro verdadeiro depois que a reconciliação deu certo."
+      },
+      "lines": {
+        "en": [
+          "Wanted to say I meant what we patched up — glad things stayed genuinely calm between us after that rough spot.",
+          "Feels good bumping into you now without tightness in my shoulders; thanks for seeing reconciliation all the way through.",
+          "Hard weeks show who sticks around to make peace properly — good talking easily with you again."
+        ],
+        "pt": [
+          "Queria dizer que nossa paz valeu de verdade — bom sentir o clima realmente leve depois daquele tropeço.",
+          "Que alívio encontrar você na praça sem peso nenhum entre nós; valeu por levar a reconciliação a sério.",
+          "Dias difíceis mostram quem se importa em consertar direito — muito bom conversar à vontade de novo."
+        ]
+      },
+      "replies": [
+        {
+          "name": "affirm_reconciliation",
+          "stance": "encouragement",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Glad we earned our footing back honestly — glad things feel steady.",
+            "pt": "Fico feliz por termos recuperado a confiança com verdade."
+          },
+          "phrases": [
+            "glad we reconciled honestly and steady",
+            "honestly glad we reconciled and feel steady"
+          ],
+          "phrases_pt": [
+            "feliz por recuperarmos a confianca com verdade",
+            "bom conferir nossa verdade em paz"
+          ],
+          "requires_any": [
+            "reconciled",
+            "honestly",
+            "confianca",
+            "verdade"
+          ],
+          "disposition": {
+            "trust": 2,
+            "warmth": 2
+          },
+          "social_expansion_action": {
+            "action": "mark_reconciled_checkin_done"
+          },
+          "reaction": {
+            "id": "checkin_confirmed",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "confide",
+            "lines": {
+              "en": [
+                "Me too. Onward to better days and decent company.",
+                "Always here if the road brings another storm — we handled one already."
+              ],
+              "pt": [
+                "Eu também. Sigamos para dias leves e boa companhia.",
+                "Se vier outra tormenta, já provamos que sabemos atravessar."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "close_reconciled_quietly",
+          "stance": "dismissal",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "qualified",
+          "label": {
+            "en": "Glad things are settled between us — let's carry on normally.",
+            "pt": "Bom que tudo ficou resolvido — sigamos o dia normalmente."
+          },
+          "phrases": [
+            "glad things are settled between us",
+            "carry on normally after reconciling"
+          ],
+          "phrases_pt": [
+            "tudo ficou resolvido sigamos o dia normalmente",
+            "seguir em frente normalmente"
+          ],
+          "requires_any": [
+            "settled",
+            "normally",
+            "resolvido",
+            "normalmente"
+          ],
+          "social_expansion_action": {
+            "action": "mark_reconciled_checkin_done"
+          },
+          "reaction": {
+            "id": "reconciled_moved_on",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Right back to good footing! Enjoy the daylight.",
+                "Steady as stone — see you around the stalls."
+              ],
+              "pt": [
+                "Paz firmada de verdade! Bom proveito do dia.",
+                "Firme e tranquilo — nos vemos na praça."
+              ]
+            },
+            "epistemic": "observed",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "observed",
+      "min_variants": 3
+    }
+  ]
+}

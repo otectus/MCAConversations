@@ -5,7 +5,6 @@ import dev.otectus.mcaconversations.McaConversationsConfig;
 import dev.otectus.mcaconversations.McaConversationsConfig.DialogueMenuStyle;
 import dev.otectus.mcaconversations.McaConversationsConfig.MotionMode;
 import dev.otectus.mcaconversations.McaConversationsConfig.QuestionReveal;
-import net.neoforged.fml.ModList;
 
 /**
  * The pane's binding to the Forge client configuration: {@code set} on the value, then one
@@ -87,12 +86,33 @@ public final class ConfigPresentationStore implements PresentationSettings.Store
 
     @Override
     public boolean townsteadPresent() {
-        try {
-            return ModList.get() != null && ModList.get().isLoaded("townstead")
-                    && !McaConversationsConfig.overrideTownsteadDialogueGui();
-        } catch (Throwable ignored) {
-            return false;
-        }
+        return dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver
+                .resolveCurrent().isTownsteadActive();
+    }
+
+    @Override
+    public boolean townsteadLoaded() {
+        return dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.isTownsteadLoaded();
+    }
+
+    @Override
+    public boolean townsteadSupported() {
+        return dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.isTownsteadSupported();
+    }
+
+    @Override
+    public boolean townsteadRpgEnabled() {
+        return dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.isTownsteadRpgEnabledRaw();
+    }
+
+    @Override
+    public boolean overrideTownsteadDialogueGui() {
+        return McaConversationsConfig.overrideTownsteadDialogueGui();
+    }
+
+    @Override
+    public void overrideTownsteadDialogueGui(boolean value) {
+        write(() -> McaConversationsConfig.CLIENT.overrideTownsteadDialogueGui.set(value));
     }
 
     @Override

@@ -1,0 +1,60 @@
+{
+  "answers": [
+    {
+      "name": "honor_cooldown",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "social_expansion_repair.strained_contact_cooldown.open.cooldown_respected"
+            },
+            "next": "conversations.scene.social_expansion_repair.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_repair.strained_contact_cooldown.cooldown_respected"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "open_device_during_cooldown",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "social_expansion_repair.strained_contact_cooldown.open.checked_standing"
+            },
+            "conversations_social_expansion_action": {
+              "action": "open_contact_device"
+            },
+            "next": "conversations.scene.social_expansion_repair.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_repair.strained_contact_cooldown.checked_standing"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.scene.social_expansion_repair.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -165,6 +165,10 @@ public final class VillagerChatInterceptor {
         if (overlay || message == null) {
             return Result.PASS;
         }
+        if (townsteadScreenOpen()) {
+            PENDING_VILLAGER_MESSAGE.remove();
+            return Result.PASS;
+        }
         boolean bubblesEnabled = McaConversationsConfig.spokenLineBubbles();
 
         // Tier 2: exact correlation from VillagerMessageSpeechMixin
@@ -239,6 +243,9 @@ public final class VillagerChatInterceptor {
     }
 
     private static Result handleUntaggedMessage(Component message) {
+        if (VillagerChatParser.containsClickEvent(message)) {
+            return Result.PASS;
+        }
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
         LocalPlayer player = minecraft.player;
@@ -379,7 +386,8 @@ public final class VillagerChatInterceptor {
         if (minecraft.screen == null || minecraft.screen instanceof ChatScreen) {
             return false;
         }
-        boolean townsteadDialogue = TownsteadClientV1.isDialogueScreen(minecraft.screen);
+        boolean townsteadDialogue = dev.otectus.mcaconversations.client.townstead.TownsteadClientV1
+                .isRpgDialogueScreen(minecraft.screen);
         boolean ownedGui = ClientChoiceMessages.isOwnedDialogueScreen(minecraft.screen);
         if (!townsteadDialogue && !ownedGui) {
             return false;
@@ -396,8 +404,17 @@ public final class VillagerChatInterceptor {
 
     static boolean townsteadScreenOpen() {
         Minecraft minecraft = Minecraft.getInstance();
-        return minecraft.screen != null
-                && minecraft.screen.getClass().getName().endsWith(".RpgDialogueScreen");
+        return dev.otectus.mcaconversations.client.townstead.TownsteadClientV1
+                .isRpgDialogueScreen(minecraft.screen);
+    }
+
+    /** Pure tagged-line decision taking Townstead's RPG screen state into account. */
+    public static Result decideTagged(boolean townsteadRpgOpen, boolean bubblesEnabled,
+                                      UtteranceTag.Located primary, UtteranceTag.Located feedback) {
+        if (townsteadRpgOpen) {
+            return Result.PASS;
+        }
+        return decideTagged(bubblesEnabled, primary, feedback);
     }
 
     private static long clientTick() {

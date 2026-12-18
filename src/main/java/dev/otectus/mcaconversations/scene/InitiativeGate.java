@@ -91,6 +91,10 @@ public final class InitiativeGate {
         if (isMuted(villager, player, now)) {
             return Decision.refuse("this pairing was asked to stop talking");
         }
+        if (McaConversationsConfig.romanticExpansionQuietDuringPairedActivity()
+                && dev.otectus.mcaconversations.compat.RomanticExpansion.isPlayerInPairedActivity(player)) {
+            return Decision.refuse("player is in a paired romantic activity");
+        }
         BusyState busy = BusyState.of(villager, player.getUUID());
         if (busy.isBusy() && busy.suppresses(purpose) && !concernsBusyState) {
             return Decision.refuse("villager is " + busy.key());

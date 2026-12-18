@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "agree_on_muddy_lanes",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "romantic_shared_umbrella.open.ordinary_rain_nod"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.romantic_shared_umbrella.honored",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "romantic_shared_umbrella.ordinary_rain",
+              "deltas": {
+                "familiarity": 1,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.topic.romantic_shared_umbrella.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.romantic_shared_umbrella.open.ordinary_rain_nod"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "remark_on_clearing_skies",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "romantic_shared_umbrella.open.hoped_for_sun"
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.romantic_shared_umbrella.open.hoped_for_sun"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_shared_umbrella.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

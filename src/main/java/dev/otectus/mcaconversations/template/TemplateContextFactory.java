@@ -158,6 +158,10 @@ public final class TemplateContextFactory {
                         HEARTSTEAD_FRIEND, HEARTSTEAD_RIVAL, HEARTSTEAD_VENUE, HEARTSTEAD_PET,
                         HEARTSTEAD_VILLAGE_RANK, HEARTSTEAD_QUEST_TITLE, HEARTSTEAD_RPG_CLASS,
                         HEARTSTEAD_RPG_LEVEL -> heartsteadVariable(context, var, villager, player);
+                case ROMANTIC_PARTNER_NAME, ROMANTIC_GESTURE_KIND ->
+                        romanticVariable(context, var, villager, player);
+                case SOCIAL_EXP_CHANNEL, SOCIAL_EXP_DISCOVERED_FAVORITE ->
+                        socialExpansionVariable(context, var, villager, player);
             }
         }
         return context;
@@ -473,6 +477,59 @@ public final class TemplateContextFactory {
         } catch (Throwable t) {
             dev.otectus.mcaconversations.McaConversations.LOGGER.debug(
                     "Heartstead template variable {} failed; using its fallback", var, t);
+        }
+    }
+
+    private static void romanticVariable(TemplateContext context, TemplateVariable var,
+                                         Entity villager, ServerPlayer player) {
+        if (player == null || !dev.otectus.mcaconversations.compat.RomanticExpansion.active()) {
+            return;
+        }
+        try {
+            if (var == TemplateVariable.ROMANTIC_PARTNER_NAME
+                    && dev.otectus.mcaconversations.social.romantic.RomanticExpansionReconciler
+                    .hasConfirmedPartnerForDisplay(player, villager)) {
+                dev.otectus.mcaconversations.compat.RomanticExpansion.snapshot(player)
+                        .partnerName().ifPresent(name -> literal(context, var, name));
+            } else if (var == TemplateVariable.ROMANTIC_GESTURE_KIND && player.getServer() != null) {
+                dev.otectus.mcaconversations.social.romantic.RomanticExpansionBridgeSavedData.get(player.getServer())
+                        .peekPlayer(player.getUUID())
+                        .map(ps -> ps.lastGestureKind)
+                        .filter(s -> s != null && !s.isBlank())
+                        .ifPresent(kind -> literal(context, var, humanize(kind)));
+            }
+        } catch (Throwable t) {
+            dev.otectus.mcaconversations.McaConversations.LOGGER.debug(
+                    "Romantic Expansion template variable {} failed; using its fallback", var, t);
+        }
+    }
+
+    private static void socialExpansionVariable(TemplateContext context, TemplateVariable var,
+                                                Entity villager, ServerPlayer player) {
+        if (villager == null || player == null || !dev.otectus.mcaconversations.compat.SocialExpansion.active()) {
+            return;
+        }
+        try {
+            var s = dev.otectus.mcaconversations.compat.SocialExpansion.snapshot(player, villager);
+            if (!s.hasContact() || s.deceased()) {
+                return;
+            }
+            if (var == TemplateVariable.SOCIAL_EXP_CHANNEL) {
+                String ch = s.lastCompletedChannel().isBlank() ? s.channelName() : s.lastCompletedChannel();
+                if (!ch.isBlank()) {
+                    context.with(var, Component.translatableWithFallback(
+                            "mcaconversations.social_exp.channel." + ch, humanize(ch)));
+                }
+            } else if (var == TemplateVariable.SOCIAL_EXP_DISCOVERED_FAVORITE
+                    && !s.discoveredFavoriteCategory().isBlank()) {
+                context.with(var, Component.translatableWithFallback(
+                        "mcaconversations.social_exp.gift_category."
+                                + s.discoveredFavoriteCategory().toLowerCase(java.util.Locale.ROOT),
+                        humanize(s.discoveredFavoriteCategory())));
+            }
+        } catch (Throwable t) {
+            dev.otectus.mcaconversations.McaConversations.LOGGER.debug(
+                    "Social Expansion template variable {} failed; using its fallback", var, t);
         }
     }
 

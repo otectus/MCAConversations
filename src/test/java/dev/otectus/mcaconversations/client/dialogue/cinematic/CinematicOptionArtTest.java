@@ -67,7 +67,9 @@ class CinematicOptionArtTest {
                 "day", "food", "weather", "season", "routine", "back"
         ));
         assertAllUnique(CinematicMenuModel.CAT_CONVERSATIONS, "conversations.cat.personal", List.of(
-                "life", "dreams", "fears", "hopes", "feelings", "regrets", "secret", "interests", "values", "origin", "back"
+                "life", "dreams", "fears", "hopes", "feelings", "regrets", "secret", "interests", "values", "origin",
+                "romantic_engagement_and_vows", "romantic_shared_umbrella",
+                "social_expansion_correspondence", "social_expansion_repair", "back"
         ));
         assertAllUnique(CinematicMenuModel.CAT_CONVERSATIONS, "conversations.cat.village", List.of(
                 "people", "standing", "neighbour", "place", "court", "house", "realm", "guild_contact", "realm_court", "back"

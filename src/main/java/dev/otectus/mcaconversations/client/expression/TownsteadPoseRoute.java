@@ -89,7 +89,7 @@ public final class TownsteadPoseRoute {
 
     public static void beforeSources() {
         HumanoidModel<?> model = currentModel;
-        if (model == null || rig) {
+        if (model == null || rig || snapshotTaken) {
             return;
         }
         save(model, SNAPSHOT);
@@ -155,12 +155,13 @@ public final class TownsteadPoseRoute {
             boolean residue = false;
             boolean applyRig = false;
             for (var method : bridge.getDeclaredMethods()) {
-                apply |= method.getName().equals("apply");
-                residue |= method.getName().equals("clearStaleResidue");
-                applyRig |= method.getName().equals("applyRig");
+                String name = method.getName();
+                apply |= name.equals("apply");
+                residue |= name.equals("clearStaleResidue") || name.equals("clearHostResidue");
+                applyRig |= name.equals("applyRig");
             }
             if (!apply || !residue || !applyRig) {
-                throw new NoSuchMethodException("apply/applyRig/clearStaleResidue");
+                throw new NoSuchMethodException("apply/applyRig/clearStaleResidue|clearHostResidue");
             }
             return true;
         } catch (Throwable absent) {

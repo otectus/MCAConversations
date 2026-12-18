@@ -497,6 +497,84 @@ public final class ContextKeys {
     public static final ContextKey<String> HEARTSTEAD_TROOP_ORDER =
             ContextKey.volatileOf("heartstead.troop_order", String.class);
 
+    // --- Vampirism / Werewolves ---------------------------------------------------------------
+    public static final ContextKey<Boolean> SUPERNATURAL_VAMPIRISM_LOADED =
+            ContextKey.of("supernatural.vampirism_loaded", Boolean.class);
+    public static final ContextKey<Boolean> SUPERNATURAL_WEREWOLVES_LOADED =
+            ContextKey.of("supernatural.werewolves_loaded", Boolean.class);
+    public static final ContextKey<String> SUPERNATURAL_SPEAKER_FACTION =
+            ContextKey.volatileOf("supernatural.speaker_faction", String.class);
+    public static final ContextKey<String> SUPERNATURAL_SPEAKER_FORM =
+            ContextKey.volatileOf("supernatural.speaker_form", String.class);
+    public static final ContextKey<Boolean> SUPERNATURAL_SPEAKER_CAN_TALK =
+            ContextKey.volatileOf("supernatural.speaker_can_talk", Boolean.class);
+    public static final ContextKey<String> SUPERNATURAL_VIEWER_PUBLIC_FACTION =
+            ContextKey.volatileOf("supernatural.viewer_public_faction", String.class);
+    public static final ContextKey<Boolean> SUPERNATURAL_VIEWER_DISGUISED =
+            ContextKey.volatileOf("supernatural.viewer_disguised", Boolean.class);
+    public static final ContextKey<String> SUPERNATURAL_VILLAGE_FACTION =
+            ContextKey.volatileOf("supernatural.village_faction", String.class);
+    public static final ContextKey<Boolean> SUPERNATURAL_VILLAGE_CONTESTED =
+            ContextKey.volatileOf("supernatural.village_contested", Boolean.class);
+
+    // --- MCA: Romantic Expansion (per-player & strictly confidant-scoped) ---------------------
+    public static final ContextKey<Boolean> ROMANTIC_PRESENT =
+            ContextKey.of("romantic.present", Boolean.class);
+    public static final ContextKey<Boolean> ROMANTIC_ENGAGED_TO_PLAYER =
+            ContextKey.volatileOf("romantic.engaged_to_player", Boolean.class);
+    public static final ContextKey<Boolean> ROMANTIC_MARRIED_TO_PLAYER =
+            ContextKey.volatileOf("romantic.married_to_player", Boolean.class);
+    public static final ContextKey<Boolean> ROMANTIC_SEPARATED_RECENTLY =
+            ContextKey.volatileOf("romantic.separated_recently", Boolean.class);
+    public static final ContextKey<Boolean> ROMANTIC_PARTNER_IS_PLAYER =
+            ContextKey.volatileOf("romantic.partner_is_player", Boolean.class);
+    public static final ContextKey<Boolean> ROMANTIC_IN_SHARED_UMBRELLA =
+            ContextKey.volatileOf("romantic.in_shared_umbrella", Boolean.class);
+    public static final ContextKey<Boolean> ROMANTIC_CARRYING =
+            ContextKey.volatileOf("romantic.carrying", Boolean.class);
+    public static final ContextKey<Boolean> ROMANTIC_PREGNANT =
+            ContextKey.volatileOf("romantic.pregnant", Boolean.class);
+    public static final ContextKey<Boolean> ROMANTIC_CONFIDANT_KNOWS_ENGAGEMENT =
+            ContextKey.volatileOf("romantic.confidant_knows_engagement", Boolean.class);
+    public static final ContextKey<Boolean> ROMANTIC_CONFIDANT_KNOWS_UMBRELLA =
+            ContextKey.volatileOf("romantic.confidant_knows_umbrella", Boolean.class);
+    public static final ContextKey<Boolean> ROMANTIC_HAD_BOUQUET =
+            ContextKey.volatileOf("romantic.had_bouquet", Boolean.class);
+    public static final ContextKey<Boolean> ROMANTIC_HAD_SHARED_UMBRELLA =
+            ContextKey.volatileOf("romantic.had_shared_umbrella", Boolean.class);
+    public static final ContextKey<Boolean> ROMANTIC_CONFIDANT_PREFERS_LISTEN =
+            ContextKey.volatileOf("romantic.confidant_prefers_listen", Boolean.class);
+    public static final ContextKey<Boolean> ROMANTIC_CONFIDANT_CAN_FOLLOW_UP_WEDDING =
+            ContextKey.volatileOf("romantic.confidant_can_follow_up_wedding", Boolean.class);
+    public static final ContextKey<Boolean> ROMANTIC_CONFIDANT_UMBRELLA_FOND =
+            ContextKey.volatileOf("romantic.confidant_umbrella_fond", Boolean.class);
+    public static final ContextKey<Boolean> ROMANTIC_CONFIDANT_UMBRELLA_MISHAP =
+            ContextKey.volatileOf("romantic.confidant_umbrella_mishap", Boolean.class);
+    public static final ContextKey<Boolean> ROMANTIC_CONFIDANT_CAN_RECALL_RAINY_UMBRELLA =
+            ContextKey.volatileOf("romantic.confidant_can_recall_rainy_umbrella", Boolean.class);
+
+    // --- MCA Social Expansion (strictly read-only per (player, villager) contact) --------------
+    public static final ContextKey<Boolean> SOCIAL_EXP_IS_CONTACT =
+            ContextKey.volatileOf("social_expansion.is_contact", Boolean.class);
+    public static final ContextKey<String> SOCIAL_EXP_CHANNEL =
+            ContextKey.volatileOf("social_expansion.channel", String.class);
+    public static final ContextKey<Boolean> SOCIAL_EXP_COMPLETED_EXCHANGE =
+            ContextKey.volatileOf("social_expansion.completed_exchange", Boolean.class);
+    public static final ContextKey<Integer> SOCIAL_EXP_TENSION =
+            ContextKey.volatileOf("social_expansion.tension", Integer.class);
+    public static final ContextKey<Boolean> SOCIAL_EXP_CAN_APOLOGIZE =
+            ContextKey.volatileOf("social_expansion.can_apologize", Boolean.class);
+    public static final ContextKey<Boolean> SOCIAL_EXP_CAN_RECONCILE =
+            ContextKey.volatileOf("social_expansion.can_reconcile", Boolean.class);
+    public static final ContextKey<Boolean> SOCIAL_EXP_APOLOGY_ACCEPTED =
+            ContextKey.volatileOf("social_expansion.apology_accepted", Boolean.class);
+    public static final ContextKey<Boolean> SOCIAL_EXP_RECONCILED_CHECKIN_READY =
+            ContextKey.volatileOf("social_expansion.reconciled_checkin_ready", Boolean.class);
+    public static final ContextKey<Boolean> SOCIAL_EXP_HAS_REUNION =
+            ContextKey.volatileOf("social_expansion.has_reunion", Boolean.class);
+    public static final ContextKey<String> SOCIAL_EXP_DISCOVERED_FAVORITE =
+            ContextKey.volatileOf("social_expansion.discovered_favorite", String.class);
+
     /**
      * Forces this class to initialise.
      *

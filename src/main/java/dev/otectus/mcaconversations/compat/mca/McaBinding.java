@@ -490,6 +490,11 @@ public final class McaBinding {
     public static final Member REL_IS_PROMISED_TO =
             optionalVirtual(C_RELATIONSHIP, "isPromisedTo", boolean.class, 1);
 
+    public static final Member PLAYER_SAVE_GET_IF_PRESENT =
+            optionalStatik(C_PLAYER_SAVE, "getIfPresent", Object.class, 2);
+    public static final Member NODE_IS_PLAYER = optionalVirtual(C_FAMILY_NODE, "isPlayer", boolean.class, 0);
+    public static final Member NODE_RELATIONSHIP_STATE =
+            optionalVirtual(C_FAMILY_NODE, "getRelationshipState", Object.class, 0);
     public static final Member NODE_IS_RELATIVE = optionalVirtual(C_FAMILY_NODE, "isRelative", boolean.class, 1);
     /** Added in MCA 7.7; falls back cleanly when unbound. */
     public static final Member NODE_IS_BLOOD_RELATIVE =
@@ -555,6 +560,7 @@ public final class McaBinding {
             VILLAGE_GET_POPULATION, VILLAGE_BUILDING_AT, BUILDING_GET_TYPE,
             VILLAGE_GET_BUILDINGS, BUILDING_GET_ID,
             REL_GET_STATE, REL_IS_ENGAGED, REL_IS_ENGAGED_WITH, REL_IS_PROMISED, REL_IS_PROMISED_TO,
+            PLAYER_SAVE_GET_IF_PRESENT, NODE_IS_PLAYER, NODE_RELATIONSHIP_STATE,
             NODE_IS_RELATIVE, NODE_IS_BLOOD_RELATIVE, NODE_IS_GRAND_PARENT, NODE_IS_UNCLE, NODE_GENDER,
             BRAIN_GET_MOOD_VALUE, BRAIN_GET_MOVE_STATE, MEMORIES_GET_FATIGUE, MEMORIES_GET_LAST_SEEN,
             VILLAGER_GET_NICKNAME, VILLAGE_GET_CENTER, VILLAGE_HAS_BUILDING, VILLAGE_GET_MAX_POPULATION,

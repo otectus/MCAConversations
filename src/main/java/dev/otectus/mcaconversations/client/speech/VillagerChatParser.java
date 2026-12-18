@@ -109,7 +109,16 @@ public final class VillagerChatParser {
             "townstead.rebirth.",
             "townstead.command.",
             "townstead.building.",
-            "townstead.recognition."
+            "townstead.recognition.",
+            "chat.mcasocial.",
+            "gui.mcasocial.",
+            "mcasocial.",
+            "message.mcaromanticexpansion.",
+            "mcaromanticexpansion.",
+            "tooltip.mcaromanticexpansion.",
+            "event.mcaromanticexpansion.",
+            "command.mcaromanticexpansion.",
+            "hud.mcaromanticexpansion."
     );
 
     private static final Set<Character> QUOTE_OPENERS = Set.of('"', '\u201C', '\u300C', '\u300E', '\'');

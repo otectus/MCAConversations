@@ -1184,6 +1184,11 @@ public final class DialogueChoiceRenderer {
         if (townstead != null) {
             entries.add(DialogueUtilityView.Entry.of(townstead));
         }
+        for (PresentationSettings.Row row : settings.rows()) {
+            if (row.tooltip() != null) {
+                entries.add(DialogueUtilityView.Entry.of(row.tooltip()));
+            }
+        }
         return entries;
     }
 

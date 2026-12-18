@@ -43,7 +43,53 @@ public record TopicEntry(String id,
                          boolean realmContact,
                          Set<String> mobcompatSpecies,
                          Set<String> mobcompatSurrenderStates,
-                         boolean heartstead) {
+                         boolean heartstead,
+                         boolean vampirism,
+                         boolean werewolves,
+                         boolean romanticExpansion,
+                         boolean socialExpansion) {
+
+    /** A topic preserving 24-argument callers without Social Expansion gating. */
+    public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
+                      Set<AgeGroup> ages, Set<StanceFamily> requiredStanceFamilies, boolean chatRequired,
+                      Optional<Arc> arc, Set<String> milestones, Map<String, Set<String>> exclusiveGroups,
+                      Optional<KingdomGateSpec> kingdomGate, boolean civicContact, boolean townstead,
+                      boolean repeatable, Optional<PlayerRole> playerRole, Optional<FamilyRequirement> family,
+                      boolean realmContact, Set<String> mobcompatSpecies, Set<String> mobcompatSurrenderStates,
+                      boolean heartstead, boolean vampirism, boolean werewolves, boolean romanticExpansion) {
+        this(id, entryQuestion, entryAnswer, depth, returnQuestion, ages, requiredStanceFamilies, chatRequired,
+                arc, milestones, exclusiveGroups, kingdomGate, civicContact, townstead, repeatable, playerRole, family,
+                realmContact, mobcompatSpecies, mobcompatSurrenderStates,
+                heartstead, vampirism, werewolves, romanticExpansion, false);
+    }
+
+    /** A topic preserving older 23-argument callers without Romantic Expansion gating. */
+    public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
+                      Set<AgeGroup> ages, Set<StanceFamily> requiredStanceFamilies, boolean chatRequired,
+                      Optional<Arc> arc, Set<String> milestones, Map<String, Set<String>> exclusiveGroups,
+                      Optional<KingdomGateSpec> kingdomGate, boolean civicContact, boolean townstead,
+                      boolean repeatable, Optional<PlayerRole> playerRole, Optional<FamilyRequirement> family,
+                      boolean realmContact, Set<String> mobcompatSpecies, Set<String> mobcompatSurrenderStates,
+                      boolean heartstead, boolean vampirism, boolean werewolves) {
+        this(id, entryQuestion, entryAnswer, depth, returnQuestion, ages, requiredStanceFamilies, chatRequired,
+                arc, milestones, exclusiveGroups, kingdomGate, civicContact, townstead, repeatable, playerRole, family,
+                realmContact, mobcompatSpecies, mobcompatSurrenderStates,
+                heartstead, vampirism, werewolves, false, false);
+    }
+
+    /** A topic with no Heartstead, Vampirism, or Werewolves requirement, preserving older callers. */
+    public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
+                      Set<AgeGroup> ages, Set<StanceFamily> requiredStanceFamilies, boolean chatRequired,
+                      Optional<Arc> arc, Set<String> milestones, Map<String, Set<String>> exclusiveGroups,
+                      Optional<KingdomGateSpec> kingdomGate, boolean civicContact, boolean townstead,
+                      boolean repeatable, Optional<PlayerRole> playerRole, Optional<FamilyRequirement> family,
+                      boolean realmContact, Set<String> mobcompatSpecies, Set<String> mobcompatSurrenderStates,
+                      boolean heartstead) {
+        this(id, entryQuestion, entryAnswer, depth, returnQuestion, ages, requiredStanceFamilies, chatRequired,
+                arc, milestones, exclusiveGroups, kingdomGate, civicContact, townstead, repeatable, playerRole, family,
+                realmContact, mobcompatSpecies, mobcompatSurrenderStates,
+                heartstead, false, false, false, false);
+    }
 
     /** A topic with no Heartstead requirement, preserving all pre-2.0.3 callers. */
     public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
@@ -54,7 +100,8 @@ public record TopicEntry(String id,
                       boolean realmContact, Set<String> mobcompatSpecies, Set<String> mobcompatSurrenderStates) {
         this(id, entryQuestion, entryAnswer, depth, returnQuestion, ages, requiredStanceFamilies, chatRequired,
                 arc, milestones, exclusiveGroups, kingdomGate, civicContact, townstead, repeatable, playerRole, family,
-                realmContact, mobcompatSpecies, mobcompatSurrenderStates, false);
+                realmContact, mobcompatSpecies, mobcompatSurrenderStates,
+                false, false, false, false, false);
     }
 
     /** A topic with no MobCompat surrender-state restriction. */
@@ -314,12 +361,46 @@ public record TopicEntry(String id,
             }
             heartstead = flag.getAsBoolean();
         }
+        boolean vampirism = false;
+        if (json.has("vampirism")) {
+            JsonElement flag = json.get("vampirism");
+            if (!flag.isJsonPrimitive() || !flag.getAsJsonPrimitive().isBoolean()) {
+                throw new IllegalArgumentException("topic '" + id + "' has a non-boolean \"vampirism\"");
+            }
+            vampirism = flag.getAsBoolean();
+        }
+        boolean werewolves = false;
+        if (json.has("werewolves")) {
+            JsonElement flag = json.get("werewolves");
+            if (!flag.isJsonPrimitive() || !flag.getAsJsonPrimitive().isBoolean()) {
+                throw new IllegalArgumentException("topic '" + id + "' has a non-boolean \"werewolves\"");
+            }
+            werewolves = flag.getAsBoolean();
+        }
+
+        boolean romanticExpansion = false;
+        if (json.has("romantic_expansion")) {
+            JsonElement flag = json.get("romantic_expansion");
+            if (!flag.isJsonPrimitive() || !flag.getAsJsonPrimitive().isBoolean()) {
+                throw new IllegalArgumentException("topic '" + id + "' has a non-boolean \"romantic_expansion\"");
+            }
+            romanticExpansion = flag.getAsBoolean();
+        }
+        boolean socialExpansion = false;
+        if (json.has("social_expansion")) {
+            JsonElement flag = json.get("social_expansion");
+            if (!flag.isJsonPrimitive() || !flag.getAsJsonPrimitive().isBoolean()) {
+                throw new IllegalArgumentException("topic '" + id + "' has a non-boolean \"social_expansion\"");
+            }
+            socialExpansion = flag.getAsBoolean();
+        }
 
         return new TopicEntry(id, entryQuestion, entryAnswer, depth, returnQuestion,
                 Set.copyOf(ages), Set.copyOf(families), chatRequired, arc,
                 Set.copyOf(milestones), Map.copyOf(exclusiveGroups), kingdomGate, civicContact, townstead,
                 repeatable, playerRole, family, realmContact,
-                Set.copyOf(mobcompatSpecies), Set.copyOf(mobcompatSurrenderStates), heartstead);
+                Set.copyOf(mobcompatSpecies), Set.copyOf(mobcompatSurrenderStates),
+                heartstead, vampirism, werewolves, romanticExpansion, socialExpansion);
     }
 
     private static final Set<String> ALLOWED_SURRENDER_STATES = Set.of(

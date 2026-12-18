@@ -1,0 +1,67 @@
+{
+  "answers": [
+    {
+      "name": "share_bouquet_moment",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "romantic_engagement_and_vows.bouquet_reflection.open.bouquet_well_kept"
+            },
+            "conversations_disposition_apply": {
+              "topic": "romantic_engagement_and_vows.bouquet",
+              "deltas": {
+                "warmth": 1,
+                "trust": 1
+              }
+            },
+            "conversations_romantic_record": {
+              "action": "confide_bouquet"
+            },
+            "next": "conversations.scene.romantic_engagement_and_vows.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_engagement_and_vows.bouquet_reflection.bouquet_well_kept"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "keep_bouquet_private",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "romantic_engagement_and_vows.bouquet_reflection.open.bouquet_quietly_left"
+            },
+            "next": "conversations.scene.romantic_engagement_and_vows.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_engagement_and_vows.bouquet_reflection.bouquet_quietly_left"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_engagement_and_vows.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -576,6 +576,22 @@ gates, and standard villagers behave identically.
   - `mobcompat_surrender_state`: array of allowed states (`calmly_surrendered`, `surrendered`, `retaliating`, `redeemed`, `ever_surrendered`, `betrayed`, `triggered_by_player`, `none`) restricting topics such as `surrender_parley` and `redeemed_life`.
 - **Surrender & Redemption gossip & memories (`0.4.1+`):** `MobCompatEventObserver` + `MobCompatSurrenderDirector` seed `outlaw_surrendered`, `outlaw_redeemed`, and `surrender_betrayed` gossip, emit witness barks + `SocialOpinionRecord` evaluations, and record permanent MCA/`SocialMemory` encounters.
 
+## MCA: Romantic Expansion & Social Expansion (optional, `2.0.3+`)
+
+Both integrations register cleanly via unconditional condition/action IDs (`0.0f` / no-op when absent or disabled), keeping datapacks reload-safe even when either third-party mod is uninstalled:
+
+- **Romantic Expansion (`mcaromanticexpansion`)**:
+  - **Catalog flag**: `"romantic_expansion": true` in `topics.json`.
+  - **Condition**: `"conversations_romantic_state": {"state": "<state>", "expected": true}` (`available`, `engaged_to_player`, `married_to_player`, `recently_separated`, `had_bouquet`, `had_shared_umbrella`, `had_romantic_event`, `pregnant`, `confidant_knows_engagement`, `confidant_prefers_listen`, `confidant_prefers_advice`, `confidant_can_follow_up_wedding`, `confidant_knows_umbrella`, `confidant_umbrella_fond`, `confidant_umbrella_mishap`, `confidant_can_recall_rainy_umbrella`, `uninformed_villager`). All `confidant_*` states are strictly scoped per `(player, villager)` and never leak private facts across villagers.
+  - **Action**: `"conversations_romantic_record": {"action": "<action>"}` (`confide_engagement`, `prefer_listen`, `prefer_advice`, `share_wedding_news`, `mark_wedding_followup`, `share_umbrella_fond`, `share_umbrella_mishap`, `mark_umbrella_rain_recall`, `confide_bouquet`, `confide_separation`, `share_family_news`).
+  - **Context keys (`RomanticExpansionContextSource`) & templates**: `romantic.present`, `romantic.engaged_to_player`*, `romantic.married_to_player`*, `romantic.separated_recently`*, `romantic.partner_is_player`*, `romantic.in_shared_umbrella`*, `romantic.carrying`*, `romantic.pregnant`*, and confidant-scoped `romantic.confidant_*`* keys; template vars `romantic_partner_name` (`ROMANTIC_PARTNER_NAME`) and `romantic_gesture_kind` (`ROMANTIC_GESTURE_KIND`).
+- **Social Expansion (`mcasocial`)**:
+  - **Catalog flag**: `"social_expansion": true` in `topics.json`.
+  - **Condition**: `"conversations_social_expansion": {"state": "<state>", "expected": true}` (`available`, `is_contact`, `has_completed_exchange`, `exchange_channel_phone`, `exchange_channel_letter`, `exchange_channel_crystal`, `exchange_channel_mirror`, `exchange_channel_grimoire`, `has_tension`, `can_apologize`, `can_reconcile`, `apology_accepted`, `reconciled_checkin_ready`, `has_discovered_favorite`, `is_favorite_contact`, `has_reunion_moment`, `not_locked_out`).
+  - **Action**: `"conversations_social_expansion_action": {"action": "<action>"}` (`mark_exchange_continued`, `attempt_apology`, `attempt_reconcile`, `mark_reconciled_checkin_done`, `open_contact_device`).
+  - **Context keys (`SocialExpansionContextSource`) & templates**: `social_expansion.is_contact`*, `social_expansion.channel`*, `social_expansion.completed_exchange`*, `social_expansion.tension`*, `social_expansion.can_apologize`*, `social_expansion.can_reconcile`*, `social_expansion.apology_accepted`*, `social_expansion.reconciled_checkin_ready`*, `social_expansion.has_reunion`*, `social_expansion.discovered_favorite`*; template vars `social_exp_channel` (`SOCIAL_EXP_CHANNEL`) and `social_exp_discovered_favorite` (`SOCIAL_EXP_DISCOVERED_FAVORITE`).
+- **Runnable sample pack**: See `docs/samples/expansions_pack/` (with `pack_format: 15` on `1.20.1`, `48` on `1.21.1`) for Social 2.0 `"required_integrations"` and parse-safe dialogue gate examples.
+
 ## Townstead (optional, 1.8.0; API v1 since 1.8.2)
 
 Everything here reads Townstead and never writes it; without Townstead installed every condition is
@@ -2243,6 +2259,8 @@ followed the right one", and that is very hard to report without them.
 | `/conversations chat status` | any | Whether chat mode is on for the server and for you. |
 | `/conversations gossip list` / `clear` | op | The gossip log the news and rumours topics read from. |
 | `/conversations compat townstead status` | op | What the Townstead binding actually resolved. |
+| `/conversations compat romantic status` / `probe` | any / op | Romantic Expansion load/API status, active capabilities, event/dedup counters, and live binding probe. |
+| `/conversations compat socialexpansion status` / `probe` | any / op | Social Expansion load status, active capabilities, ingested exchanges/steps/purges, and live binding probe. |
 | `/conversations mobcompat status` | any | MobCompat load/binding status, `[mobcompat]` config flags, and event observer state. |
 | `/conversations mobcompat inspect` | op | Looked-at MobCompat character classification, standing, surrender/redemption state, tendencies, and voice sample. |
 | `/conversations profile inspect` | op | The stable profile of the nearest villager: their interests, values, comfort, aversion, styles and origin, plus the seed they were generated from. |

@@ -1,0 +1,70 @@
+{
+  "answers": [
+    {
+      "name": "laugh_at_mishap_recall",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "romantic_shared_umbrella.rainy_day_umbrella_mishap_recall.open.mishap_rain_closed"
+            },
+            "conversations_disposition_apply": {
+              "topic": "romantic_shared_umbrella.rainy_recall_mishap",
+              "deltas": {
+                "warmth": 2,
+                "familiarity": 2
+              }
+            },
+            "conversations_romantic_record": {
+              "action": "mark_umbrella_rain_recall"
+            },
+            "next": "conversations.scene.romantic_shared_umbrella.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_shared_umbrella.rainy_day_umbrella_mishap_recall.mishap_rain_closed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "head_dry_mishap",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "romantic_shared_umbrella.rainy_day_umbrella_mishap_recall.open.mishap_recall_moved_on"
+            },
+            "conversations_romantic_record": {
+              "action": "mark_umbrella_rain_recall"
+            },
+            "next": "conversations.scene.romantic_shared_umbrella.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_shared_umbrella.rainy_day_umbrella_mishap_recall.mishap_recall_moved_on"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.scene.romantic_shared_umbrella.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

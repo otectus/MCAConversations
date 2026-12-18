@@ -1,0 +1,83 @@
+{
+  "answers": [
+    {
+      "name": "respect_boundaries",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "vampirism_night_routine.more.peace_kept"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.vampirism_night_routine.welcomed",
+              "delta": 1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "vampirism_night_routine.welcome",
+              "deltas": {
+                "warmth": 2,
+                "trust": 2
+              }
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.vampirism_night_routine.more.peace_kept"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "keep_distance",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "vampirism_night_routine.more.stepped_under_eaves"
+            },
+            "conversations_affection_apply": {
+              "decision": "topic.vampirism_night_routine.distanced",
+              "delta": -1,
+              "budget": "quick",
+              "policy": "once"
+            },
+            "conversations_disposition_apply": {
+              "topic": "vampirism_night_routine.welcome",
+              "deltas": {
+                "warmth": -2,
+                "tension": 2
+              }
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.vampirism_night_routine.more.stepped_under_eaves"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.scene.vampirism_night_routine.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

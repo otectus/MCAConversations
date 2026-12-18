@@ -91,6 +91,19 @@ class IntentMatcherTest {
         t.put("how is our settlement growing", "heartstead.settlement_village");
         t.put("need help with a favor", "heartstead.favors_quests");
         t.put("how is patrol and combat training", "heartstead.rpg_military");
+        // Vampirism & Werewolves (2.0.3): topic intents reachable by typed chat.
+        t.put("how do you keep out of sunlight", "personal.vampirism_night_routine");
+        t.put("tell me about your vampire night routine", "personal.vampirism_night_routine");
+        t.put("can a vampire walk in sunlight", "personal.vampirism_night_routine");
+        t.put("how is it living after the werewolf change", "personal.werewolves_after_the_change");
+        t.put("how do you keep restraint as a werewolf", "personal.werewolves_after_the_change");
+        t.put("tell me about keeping restraint as a werewolf", "personal.werewolves_after_the_change");
+        t.put("how is the hunter patrol lodge watch going", "village.vampirism_hunter_watch");
+        t.put("are the hunters carving stakes at the lodge", "village.vampirism_hunter_watch");
+        t.put("what is the hunter lodge watching tonight", "village.vampirism_hunter_watch");
+        t.put("why are shadows uneasy near the totem", "village.vampirism_village_shadow");
+        t.put("why is the village hanging garlic near the totem", "village.vampirism_village_shadow");
+        t.put("tell me about the garlic near the totem", "village.vampirism_village_shadow");
         // chit-chat: weather
         t.put("what is the weather like", "chitchat.weather");
         t.put("is it going to rain", "chitchat.weather");
@@ -212,6 +225,11 @@ class IntentMatcherTest {
         t.put("let us talk about your surrender and truce", "mobcompat.surrender_parley");
         t.put("how is your redeemed life in town", "mobcompat.redeemed_life");
         t.put("i want to redeem you into the village", "mobcompat.offer_redemption");
+        // expansion personal topics (global starters, runtime-gated by topic/expansion conditions)
+        t.put("i wanted to tell you about our engagement", "personal.romantic_engagement_and_vows");
+        t.put("we shared an umbrella in the rain", "personal.romantic_shared_umbrella");
+        t.put("about your last letter and our correspondence", "personal.social_expansion_correspondence");
+        t.put("can we clear the tension and make things right", "personal.social_expansion_repair");
         return t;
     }
 

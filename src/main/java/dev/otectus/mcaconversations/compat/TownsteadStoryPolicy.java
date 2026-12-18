@@ -49,6 +49,9 @@ public final class TownsteadStoryPolicy {
         if (villager == null || !Townstead.active()) {
             return Decision.GENERIC;
         }
+        if (!Townstead.canTalk(villager)) {
+            return new Decision(Verdict.NATIVE_ONLY, "Townstead state form cannot talk");
+        }
         try {
             TownsteadPersonaView persona = Townstead.persona(villager);
             if (persona.known() && persona.persona()) {

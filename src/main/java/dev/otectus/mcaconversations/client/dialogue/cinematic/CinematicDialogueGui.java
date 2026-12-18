@@ -2101,6 +2101,11 @@ public final class CinematicDialogueGui {
         if (townstead != null) {
             out.add(DrawerEntry.info(townstead, null, CinematicPalette.TEXT_MUTED));
         }
+        for (PresentationSettings.Row r : rows) {
+            if (r.tooltip() != null) {
+                out.add(DrawerEntry.info(r.tooltip(), null, CinematicPalette.TEXT_MUTED));
+            }
+        }
     }
 
     private void buildExtensionEntries(List<DrawerEntry> out) {
@@ -2860,6 +2865,10 @@ public final class CinematicDialogueGui {
             case MCA_BUTTON, OPEN_FAMILY_TREE -> {
                 DialogueUiSounds.focus();
                 if (lastInput.hostScreen() != null && opt.rawMcaButton() != null) {
+                    if ("gui.button.pose".equals(opt.mcaButtonId())) {
+                        dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
+                                .beginChildScreenHandoff(lastInput.villagerId(), lastInput.hostScreen());
+                    }
                     McaClientScreenBridge.pressMcaButton(lastInput.hostScreen(), opt.rawMcaButton());
                     if (!isScreenExitingButton(opt)) {
                         scheduleInteractRefresh(3);

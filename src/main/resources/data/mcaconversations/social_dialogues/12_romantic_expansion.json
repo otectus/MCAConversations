@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "dialogues": {
+    "romantic_engagement_confide": {
+      "domain": "relationship",
+      "schema_version": 1,
+      "weight": 8,
+      "cooldown_days": 3,
+      "entry_node": "start",
+      "conditions": {
+        "min_trust": 0.2,
+        "max_resentment": 0.3,
+        "required_integrations": ["romantic_expansion"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.romantic.vows.start",
+          "responses": [
+            {
+              "id": "listen_quietly",
+              "label": "mcaconversations.social20.romantic.vows.r.listen",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "trust": 0.04, "familiarity": 0.03 },
+              "emotion": "contentment",
+              "memory": "confide_vows"
+            },
+            {
+              "id": "offer_wisdom",
+              "label": "mcaconversations.social20.romantic.vows.r.wisdom",
+              "attitude": "respectful",
+              "end": true,
+              "deltas": { "respect": 0.04, "trust": 0.03 },
+              "emotion": "joy"
+            }
+          ]
+        }
+      }
+    },
+    "romantic_rainy_companionship": {
+      "domain": "relationship",
+      "schema_version": 1,
+      "weight": 7,
+      "cooldown_days": 3,
+      "entry_node": "start",
+      "conditions": {
+        "max_resentment": 0.4,
+        "required_integrations": ["romantic_expansion"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.romantic.rain.start",
+          "responses": [
+            {
+              "id": "share_umbrella_thought",
+              "label": "mcaconversations.social20.romantic.rain.r.share",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "familiarity": 0.04, "trust": 0.02 },
+              "emotion": "contentment"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

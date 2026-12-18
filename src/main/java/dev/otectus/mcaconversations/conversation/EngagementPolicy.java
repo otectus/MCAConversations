@@ -77,7 +77,9 @@ public final class EngagementPolicy {
         if (speaker == null || villager == null) {
             return Verdict.SPEAKER_GONE;
         }
-        return evaluate(!speaker.hasDisconnected(), speaker.isAlive(), villager.isAlive(),
+        return evaluate(!speaker.hasDisconnected(), speaker.isAlive(),
+                villager.isAlive() && !villager.isRemoved()
+                        && dev.otectus.mcaconversations.compat.Townstead.canTalk(villager),
                 speaker.level() == villager.level(), speaker.distanceToSqr(villager), maxDistSqr);
     }
 }

@@ -1,0 +1,71 @@
+{
+  "answers": [
+    {
+      "name": "ask_first_nights",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "werewolves_after_the_change.open.aftermath_told"
+            },
+            "conversations_disposition_apply": {
+              "topic": "werewolves_after_the_change.restraint",
+              "deltas": {
+                "familiarity": 2,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.topic.werewolves_after_the_change.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.werewolves_after_the_change.open.aftermath_told"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "encourage_restraint",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "werewolves_after_the_change.open.restraint_honored"
+            },
+            "conversations_disposition_apply": {
+              "topic": "werewolves_after_the_change.restraint",
+              "deltas": {
+                "respect": 2,
+                "warmth": 2
+              }
+            },
+            "next": "conversations.topic.werewolves_after_the_change.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.werewolves_after_the_change.open.restraint_honored"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.personal",
+            "conversations_say": {
+              "phrase": "conversations.scene.werewolves_after_the_change.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

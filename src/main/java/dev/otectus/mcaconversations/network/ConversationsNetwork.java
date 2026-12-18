@@ -97,6 +97,14 @@ public final class ConversationsNetwork {
                 ConversationsNetwork::handleOpened);
         registrar.playToClient(ConversationClosedS2C.TYPE, ConversationClosedS2C.STREAM_CODEC,
                 ConversationsNetwork::handleClosed);
+        registrar.playToClient(TownsteadSpecialActionsS2C.TYPE, TownsteadSpecialActionsS2C.STREAM_CODEC,
+                ConversationsNetwork::handleTownsteadActions);
+        registrar.playToClient(NativeNpcDialogueOpenS2C.TYPE, NativeNpcDialogueOpenS2C.STREAM_CODEC,
+                ConversationsNetwork::handleNativeDialogueOpen);
+        registrar.playToClient(NativeNpcDialogueCloseS2C.TYPE, NativeNpcDialogueCloseS2C.STREAM_CODEC,
+                ConversationsNetwork::handleNativeDialogueClose);
+        registrar.playToServer(NativeNpcDialogueSelectC2S.TYPE, NativeNpcDialogueSelectC2S.STREAM_CODEC,
+                ConversationsNetwork::handleNativeDialogueSelect);
         registrar.playToServer(ConversationPresenceC2S.TYPE, ConversationPresenceC2S.STREAM_CODEC,
                 ConversationsNetwork::handlePresence);
         registrar.playToServer(ConversationCloseC2S.TYPE, ConversationCloseC2S.STREAM_CODEC,
@@ -255,6 +263,54 @@ public final class ConversationsNetwork {
         context.enqueueWork(() -> sink.closed(payload));
     }
 
+    private static void handleTownsteadActions(TownsteadSpecialActionsS2C payload, IPayloadContext context) {
+        context.enqueueWork(() -> sink.townsteadActions(payload));
+    }
+
+    public static void sendTownsteadSpecialActions(ServerPlayer player, TownsteadSpecialActionsS2C message) {
+        if (player != null && message != null && !player.hasDisconnected()) {
+            PacketDistributor.sendToPlayer(player, message);
+        }
+    }
+
+    private static void handleNativeDialogueOpen(NativeNpcDialogueOpenS2C payload, IPayloadContext context) {
+        context.enqueueWork(() -> sink.nativeDialogueOpen(payload));
+    }
+
+    private static void handleNativeDialogueClose(NativeNpcDialogueCloseS2C payload, IPayloadContext context) {
+        context.enqueueWork(() -> sink.nativeDialogueClose(payload));
+    }
+
+    private static void handleNativeDialogueSelect(NativeNpcDialogueSelectC2S payload, IPayloadContext context) {
+        try {
+            context.enqueueWork(() -> {
+                if (context.player() instanceof ServerPlayer player) {
+                    dev.otectus.mcaconversations.compat.supernatural.native_dialogue.NativeNpcDialogueService
+                            .handleSelect(player, payload.sessionId(), payload.revision(),
+                                    payload.choiceId(), payload.closeOnly());
+                }
+            });
+        } catch (Throwable t) {
+            McaConversations.LOGGER.warn("dropping malformed NativeNpcDialogueSelectC2S", t);
+        }
+    }
+
+    public static void sendNativeDialogueOpen(ServerPlayer player, NativeNpcDialogueOpenS2C message) {
+        if (player != null && message != null && !player.hasDisconnected()) {
+            PacketDistributor.sendToPlayer(player, message);
+        }
+    }
+
+    public static void sendNativeDialogueClose(ServerPlayer player, NativeNpcDialogueCloseS2C message) {
+        if (player != null && message != null && !player.hasDisconnected()) {
+            PacketDistributor.sendToPlayer(player, message);
+        }
+    }
+
+    public static void sendNativeDialogueSelect(NativeNpcDialogueSelectC2S message) {
+        PacketDistributor.sendToServer(message);
+    }
+
     private static void handlePresence(ConversationPresenceC2S payload, IPayloadContext context) {
         try {
             context.enqueueWork(() -> {
@@ -296,6 +352,11 @@ public final class ConversationsNetwork {
             return;
         }
         PacketDistributor.sendToPlayer(player, new ConversationOpenedS2C(handle, frontend));
+        if (frontend == ConversationSession.Frontend.GUI && handle != null && handle.villagerId() != null) {
+            net.minecraft.world.entity.Entity target = player.serverLevel().getEntity(handle.villagerId());
+            dev.otectus.mcaconversations.compat.TownsteadSpecialActions.inspect(player, target)
+                    .ifPresent(pkt -> sendTownsteadSpecialActions(player, pkt));
+        }
     }
 
     /**

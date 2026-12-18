@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "dialogues": {
+    "sample_rainy_lantern_chat": {
+      "domain": "relationship",
+      "schema_version": 1,
+      "weight": 4,
+      "cooldown_days": 5,
+      "entry_node": "start",
+      "conditions": {
+        "max_resentment": 0.3,
+        "required_integrations": ["romantic_expansion"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "expansions_sample.social20.umbrella.start",
+          "responses": [
+            {
+              "id": "nod",
+              "label": "expansions_sample.social20.umbrella.r.nod",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "warmth": 0.03 },
+              "emotion": "contentment"
+            }
+          ]
+        }
+      }
+    },
+    "sample_distant_dispatch": {
+      "domain": "community",
+      "schema_version": 1,
+      "weight": 4,
+      "cooldown_days": 5,
+      "entry_node": "start",
+      "conditions": {
+        "max_resentment": 0.4,
+        "required_integrations": ["social_expansion"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "expansions_sample.social20.contact.start",
+          "responses": [
+            {
+              "id": "ack",
+              "label": "expansions_sample.social20.contact.r.ack",
+              "attitude": "respectful",
+              "end": true,
+              "deltas": { "familiarity": 0.02 },
+              "emotion": "calm"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

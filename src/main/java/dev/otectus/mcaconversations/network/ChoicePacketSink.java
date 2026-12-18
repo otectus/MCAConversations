@@ -31,4 +31,14 @@ public interface ChoicePacketSink {
     /** That discussion has ended. Only the matching UI is retired; a successor's is untouched. */
     default void closed(ConversationClosedS2C message) {
     }
+
+    /** Server-authorized Townstead special actions (Persona, Story offer, Career Tree) for this villager. */
+    default void townsteadActions(TownsteadSpecialActionsS2C message) {
+    }
+
+    default void nativeDialogueOpen(NativeNpcDialogueOpenS2C message) {
+    }
+
+    default void nativeDialogueClose(NativeNpcDialogueCloseS2C message) {
+    }
 }

@@ -86,6 +86,10 @@ public final class ConversationsEvents {
             dev.otectus.mcaconversations.social.initiative.SocialInitiativeEngine.clearPlayer(player.getUUID());
             dev.otectus.mcaconversations.social.group.GroupConversationManager.leaveOrRemove(player.getUUID());
             dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator.onPlayerLogout(player.getUUID());
+            dev.otectus.mcaconversations.compat.supernatural.native_dialogue.NativeNpcDialogueService
+                    .onPlayerLogout(player.getUUID());
+            dev.otectus.mcaconversations.compat.RomanticExpansion.playerLoggedOut(player.getUUID());
+            dev.otectus.mcaconversations.compat.SocialExpansion.playerLoggedOut(player.getUUID());
         }
     }
 
@@ -114,6 +118,8 @@ public final class ConversationsEvents {
         // would otherwise deliver the next world's events to listeners built for this one.
         dev.otectus.mcaconversations.compat.Townstead.serverStopped();
         dev.otectus.mcaconversations.compat.Heartstead.serverStopped();
+        dev.otectus.mcaconversations.compat.RomanticExpansion.serverStopped();
+        dev.otectus.mcaconversations.compat.SocialExpansion.serverStopped();
         dev.otectus.mcaconversations.compat.TownsteadChronicles.reset();
         dev.otectus.mcaconversations.chat.TownsteadChatPolicy.Facts.resetHolds();
         dev.otectus.mcaconversations.gift.GiftNeedObservation.reset();
@@ -211,6 +217,8 @@ public final class ConversationsEvents {
         // Switchboard", "Replace missed transitions with a controlled event stream").
         dev.otectus.mcaconversations.compat.Townstead.serverStarted(event.getServer());
         dev.otectus.mcaconversations.compat.Heartstead.serverStarted(event.getServer());
+        dev.otectus.mcaconversations.compat.RomanticExpansion.serverStarted(event.getServer());
+        dev.otectus.mcaconversations.compat.SocialExpansion.serverStarted(event.getServer());
         // Emotecraft's server emote event, by name, once per JVM: the source of players' own emotes
         // for [expressions] playerEmoteResponses. Accepting only while a server runs.
         dev.otectus.mcaconversations.compat.emotecraft.EmotecraftEmoteObserver.serverStarted(
@@ -253,6 +261,8 @@ public final class ConversationsEvents {
             return;
         }
         McaCompat.syncPlayerFamilyName(player);
+        dev.otectus.mcaconversations.compat.RomanticExpansion.playerLoggedIn(player);
+        dev.otectus.mcaconversations.compat.SocialExpansion.playerLoggedIn(player);
     }
 
     /**
@@ -273,6 +283,10 @@ public final class ConversationsEvents {
 
     @SubscribeEvent
     public static void onEntityLeaveLevel(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent event) {
+        if (!event.getLevel().isClientSide()) {
+            dev.otectus.mcaconversations.compat.supernatural.native_dialogue.NativeNpcDialogueService
+                    .onEntityInvalidated(event.getEntity());
+        }
         if (event.getLevel().isClientSide() || !McaBridge.isAvailable()) {
             return;
         }
@@ -283,6 +297,27 @@ public final class ConversationsEvents {
                     dev.otectus.mcaconversations.expression.ExpressionBackend.StopReason.REMOVED);
             dev.otectus.mcaconversations.attention.AttentionService.villagerGone(event.getEntity().getServer(),
                     event.getEntity().getUUID(), false);
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onObserveVillagerInteract(
+            net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract event) {
+        if (event.getLevel().isClientSide()
+                || event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND
+                || !(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
+        Entity target = event.getTarget();
+        // Let Social Expansion handle right-clicks with its own social devices cleanly once.
+        if (dev.otectus.mcaconversations.gift.PrivateItemGuard.isSocialDeviceItem(player.getMainHandItem())
+                || dev.otectus.mcaconversations.compat.SocialExpansion.bridge().isSocialDevice(player.getMainHandItem())) {
+            return;
+        }
+        if (McaBridge.isAvailable() && McaCompat.isMcaVillager(target)) {
+            dev.otectus.mcaconversations.compat.TownsteadSpecialActions.inspect(player, target)
+                    .ifPresent(pkt -> dev.otectus.mcaconversations.network.ConversationsNetwork
+                            .sendTownsteadSpecialActions(player, pkt));
         }
     }
 
@@ -300,6 +335,10 @@ public final class ConversationsEvents {
 
     @SubscribeEvent
     public static void onLivingDeath(LivingDeathEvent event) {
+        if (!event.getEntity().level().isClientSide()) {
+            dev.otectus.mcaconversations.compat.supernatural.native_dialogue.NativeNpcDialogueService
+                    .onEntityInvalidated(event.getEntity());
+        }
         if (event.getEntity() instanceof ServerPlayer player) {
             ChatModeSession.clear(player.getUUID(), CloseReason.PLAYER_LEFT);
             GreetOnApproach.clear(player.getUUID());
@@ -470,6 +509,8 @@ public final class ConversationsEvents {
         }
         PerfCounters perf = PerfCounters.SERVER;
         net.minecraft.server.MinecraftServer server = event.getServer();
+        dev.otectus.mcaconversations.compat.supernatural.native_dialogue.NativeNpcDialogueService
+                .onServerTick(server);
         try {
             // Deferred chat-mode replies are due-checked every tick (deadline queue, not the modulo cadence).
             long gameTime = server.overworld().getGameTime();
@@ -592,6 +633,11 @@ public final class ConversationsEvents {
             // Staggered Heartstead world-state sweep (loaded villagers near online players only).
             if (Math.floorMod(tick, 40L) == 17L) {
                 dev.otectus.mcaconversations.social.heartstead.HeartsteadEventIngest.sweep(server, gameTime);
+            }
+            // Bounded Social Expansion sweep (online players only; never scans offline or chunks).
+            int seInterval = Math.max(20, McaConversationsConfig.socialExpansionSyncIntervalTicks());
+            if (Math.floorMod(tick, seInterval) == 7L) {
+                dev.otectus.mcaconversations.social.socialexpansion.SocialExpansionEventIngest.sweep(server, gameTime);
             }
             if (MaintenanceSchedule.due(MaintenanceSchedule.Job.GOSSIP, tick, interval)) {
                 started = PerfCounters.start();
@@ -767,6 +813,9 @@ public final class ConversationsEvents {
         }
         if (villager instanceof net.minecraft.world.entity.LivingEntity living && living.isSleeping()) {
             // Alive and here, but gone to bed: nobody is holding the other half of this conversation.
+            return CloseReason.SPEAKER_UNAVAILABLE;
+        }
+        if (!dev.otectus.mcaconversations.compat.Townstead.canTalk(villager)) {
             return CloseReason.SPEAKER_UNAVAILABLE;
         }
         if (ConversationPresence.leaseExpired(handle, gameTime, leaseTicks)) {
@@ -966,7 +1015,11 @@ public final class ConversationsEvents {
      */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onAddReloadListeners(AddReloadListenerEvent event) {
+        dev.otectus.mcaconversations.compat.RomanticExpansion.onReload();
+        dev.otectus.mcaconversations.compat.SocialExpansion.onReload();
         event.addListener(dev.otectus.mcaconversations.conversation.ContentReloadCoordinator.begin());
+        event.addListener(dev.otectus.mcaconversations.compat.supernatural.native_dialogue.NativeNpcDialogueRegistry
+                .reloadListener());
     }
 
     /** Observe completion after MCA's NORMAL-priority listener has had its apply turn. */

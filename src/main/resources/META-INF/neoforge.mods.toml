@@ -135,3 +135,21 @@ description='''${mod_description}'''
     versionRange="[1.0,)"
     ordering="AFTER"
     side="BOTH"
+
+# MCA: Romantic Expansion - OPTIONAL. Reflection-only integration for player engagement,
+# marriage, ceremonies, separation, and shared activities. Absent or disabled cleanly no-ops.
+[[dependencies.${mod_id}]]
+    modId="mcaromanticexpansion"
+    type="optional"
+    versionRange="[1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+# MCA Social Expansion - OPTIONAL. Reflection-only integration for remote exchanges, tension,
+# conflict resolution steps, and native social device contact routing. Absent or disabled cleanly no-ops.
+[[dependencies.${mod_id}]]
+    modId="mcasocial"
+    type="optional"
+    versionRange="[1.0,)"
+    ordering="NONE"
+    side="BOTH"

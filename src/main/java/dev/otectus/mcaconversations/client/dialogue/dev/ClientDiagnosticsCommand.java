@@ -43,9 +43,58 @@ public final class ClientDiagnosticsCommand {
         event.getDispatcher().register(Commands.literal("conversations")
                 .then(Commands.literal("client")
                         .then(Commands.literal("diagnose").executes(ClientDiagnosticsCommand::diagnose))
+                        .then(Commands.literal("settings").executes(ClientDiagnosticsCommand::openSettings))
+                        .then(Commands.literal("menu")
+                                .executes(ClientDiagnosticsCommand::menuStatus)
+                                .then(Commands.literal("conversations")
+                                        .executes(ctx -> setMenu(ctx,
+                                                dev.otectus.mcaconversations.client.townstead
+                                                        .DialogueMenuResolver.Choice.CONVERSATIONS)))
+                                .then(Commands.literal("townstead")
+                                        .executes(ctx -> setMenu(ctx,
+                                                dev.otectus.mcaconversations.client.townstead
+                                                        .DialogueMenuResolver.Choice.TOWNSTEAD_RPG))))
                         .then(Commands.literal("speech-trace")
                                 .then(Commands.literal("on").executes(ctx -> trace(ctx, true)))
                                 .then(Commands.literal("off").executes(ctx -> trace(ctx, false))))));
+    }
+
+    private static int openSettings(CommandContext<CommandSourceStack> ctx) {
+        Minecraft mc = Minecraft.getInstance();
+        mc.tell(() -> mc.setScreen(new dev.otectus.mcaconversations.client.dialogue
+                .ConversationsClientSettingsScreen(null)));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int menuStatus(CommandContext<CommandSourceStack> ctx) {
+        var res = dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.resolveCurrent();
+        sayComponent(dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.activeSummary(res));
+        Component note = dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.statusNote(res);
+        if (note != null) {
+            sayComponent(note);
+        }
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int setMenu(
+            CommandContext<CommandSourceStack> ctx,
+            dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.Choice choice) {
+        dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.setChoice(choice);
+        var res = dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.resolveCurrent();
+        sayComponent(Component.translatable("commands.mcaconversations.client.menu.saved",
+                dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.choiceLabel(choice),
+                dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.choiceLabel(res.active())));
+        if (res.isFallback()) {
+            sayComponent(dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.fallbackNote(res));
+        }
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static void sayComponent(Component message) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null) {
+            mc.player.displayClientMessage(message, false);
+        }
     }
 
     private static int trace(CommandContext<CommandSourceStack> ctx, boolean on) {
@@ -96,6 +145,10 @@ public final class ClientDiagnosticsCommand {
                 + " speechTrace=" + ClientDiagnostics.speechTrace());
         lines.add("  heartsteadPose: "
                 + dev.otectus.mcaconversations.client.heartstead.HeartsteadPoseRoute.describe());
+        lines.add("  romanticExpansion=" + dev.otectus.mcaconversations.client.romantic.RomanticExpansionClientBridge.isLoaded()
+                + " yieldCamera=" + dev.otectus.mcaconversations.client.romantic.RomanticExpansionClientBridge.shouldYieldCameraOrFocus());
+        lines.add("  socialExpansion=" + dev.otectus.mcaconversations.client.socialexpansion.SocialExpansionClientBridge.isLoaded()
+                + " yieldCamera=" + dev.otectus.mcaconversations.client.socialexpansion.SocialExpansionClientBridge.shouldYieldCameraToScreen());
         lines.add("  shoulderSurfing: "
                 + dev.otectus.mcaconversations.client.camera.DialogueShoulderSurfingHandler.statusSummary());
         // 1.8.3: gestures and signals on this client (counts only).
@@ -125,6 +178,7 @@ public final class ClientDiagnosticsCommand {
                     + " key#" + keyHash(entry.display()) + " seen=" + entry.seenBy()
                     + (text ? " text=\"" + entry.speechText() + "\"" : ""));
         }
+        lines.add("  " + dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.diagnoseLine());
         lines.forEach(line -> McaConversations.LOGGER.info("[diagnose] {}", line));
         return lines;
     }

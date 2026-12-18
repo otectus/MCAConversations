@@ -173,6 +173,7 @@ public final class AttentionService {
         ServerLevel level = player.serverLevel();
         List<Entity> nearby = level.getEntities((Entity) null, player.getBoundingBox().inflate(distance),
                 entity -> entity.isAlive() && McaCompat.isMcaVillager(entity)
+                        && dev.otectus.mcaconversations.compat.Townstead.canTalk(entity)
                         // A raider's hidden person (MCA: Mob Compatibility) never signals interest in a player.
                         && !dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons.isNonSocialPerson(entity)
                         && entity.distanceToSqr(player) <= distance * distance);

@@ -1,0 +1,71 @@
+{
+  "answers": [
+    {
+      "name": "ask_lodge_upkeep",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "vampirism_hunter_watch.open.lodge_explained"
+            },
+            "conversations_disposition_apply": {
+              "topic": "vampirism_hunter_watch.patrol",
+              "deltas": {
+                "respect": 1,
+                "familiarity": 2
+              }
+            },
+            "next": "conversations.topic.vampirism_hunter_watch.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.vampirism_hunter_watch.open.lodge_explained"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "thank_watch",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "vampirism_hunter_watch.open.duty_valued"
+            },
+            "conversations_disposition_apply": {
+              "topic": "vampirism_hunter_watch.patrol",
+              "deltas": {
+                "respect": 2,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.topic.vampirism_hunter_watch.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.vampirism_hunter_watch.open.duty_valued"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.scene.vampirism_hunter_watch.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

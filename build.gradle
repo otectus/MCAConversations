@@ -409,6 +409,96 @@ tasks.register('heartsteadProbeTest', Test) {
     }
 }
 
+// Verifies VampirismBinding capabilities against a real Vampirism jar:
+//     ./gradlew vampirismProbeTest -PvampirismJar=/path/Vampirism-1.21-1.10.13.jar
+tasks.register('vampirismProbeTest', Test) {
+    group = 'verification'
+    description = 'Verifies VampirismBinding handles against a supplied Vampirism jar.'
+    dependsOn unitTestPrepareTasks
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform()
+    filter {
+        includeTestsMatching 'dev.otectus.mcaconversations.compat.VampirismProbeTest'
+    }
+    outputs.upToDateWhen { false }
+    testLogging { showStandardStreams = true }
+    doFirst {
+        inheritUnitTestWiring(it)
+        systemProperty 'mcaconversations.vampirism.probe.jar',
+                project.hasProperty('vampirismJar') ? project.property('vampirismJar').toString() : ''
+    }
+}
+
+// Verifies WerewolvesBinding capabilities against a real Werewolves + Vampirism jar pair:
+//     ./gradlew werewolvesProbeTest -PwerewolvesJar=/path/Werewolves.jar -PvampirismJar=/path/Vampirism.jar
+tasks.register('werewolvesProbeTest', Test) {
+    group = 'verification'
+    description = 'Verifies WerewolvesBinding handles against supplied Werewolves and Vampirism jars.'
+    dependsOn unitTestPrepareTasks
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform()
+    filter {
+        includeTestsMatching 'dev.otectus.mcaconversations.compat.WerewolvesProbeTest'
+    }
+    outputs.upToDateWhen { false }
+    testLogging { showStandardStreams = true }
+    doFirst {
+        inheritUnitTestWiring(it)
+        systemProperty 'mcaconversations.werewolves.probe.jar',
+                project.hasProperty('werewolvesJar') ? project.property('werewolvesJar').toString() : ''
+        systemProperty 'mcaconversations.vampirism.probe.jar',
+                project.hasProperty('vampirismJar') ? project.property('vampirismJar').toString() : ''
+    }
+}
+
+// Verifies RomanticExpansionBinding capabilities against a real mcaromanticexpansion jar:
+//     ./gradlew romanticExpansionProbeTest -PromanticExpansionJar=/path/mcaromanticexpansion.jar
+tasks.register('romanticExpansionProbeTest', Test) {
+    group = 'verification'
+    description = 'Verifies RomanticExpansionBinding handles and client screens against a real mcaromanticexpansion jar.'
+    dependsOn unitTestPrepareTasks
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform()
+    filter {
+        includeTestsMatching 'dev.otectus.mcaconversations.compat.RomanticExpansionProbeTest'
+    }
+    outputs.upToDateWhen { false }
+    testLogging { showStandardStreams = true }
+    doFirst {
+        inheritUnitTestWiring(it)
+        systemProperty 'mcaconversations.romantic.probe.jar',
+                project.hasProperty('romanticExpansionJar') ? project.property('romanticExpansionJar').toString() : ''
+        systemProperty 'mcaconversations.probe.jars',
+                configurations.testRuntimeClasspath.files.findAll { it.name.contains('mca-neoforge') }.collect { it.absolutePath }.join(File.pathSeparator)
+    }
+}
+
+// Verifies SocialExpansionBinding capabilities against a real mcasocial jar:
+//     ./gradlew socialExpansionProbeTest -PsocialExpansionJar=/path/mcasocial.jar
+tasks.register('socialExpansionProbeTest', Test) {
+    group = 'verification'
+    description = 'Verifies SocialExpansionBinding handles and client screens against a real mcasocial jar.'
+    dependsOn unitTestPrepareTasks
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform()
+    filter {
+        includeTestsMatching 'dev.otectus.mcaconversations.compat.SocialExpansionProbeTest'
+    }
+    outputs.upToDateWhen { false }
+    testLogging { showStandardStreams = true }
+    doFirst {
+        inheritUnitTestWiring(it)
+        systemProperty 'mcaconversations.social_expansion.probe.jar',
+                project.hasProperty('socialExpansionJar') ? project.property('socialExpansionJar').toString() : ''
+        systemProperty 'mcaconversations.probe.jars',
+                configurations.testRuntimeClasspath.files.findAll { it.name.contains('mca-neoforge') }.collect { it.absolutePath }.join(File.pathSeparator)
+    }
+}
+
 // The vendored API jars are the compile-time contract with the sibling add-ons, so they are checked
 // byte-for-byte before anything compiles against them. A jar that has been rebuilt, re-copied from the
 // wrong loader's build directory or edited in place is a silently wrong build otherwise: it compiles,
@@ -720,7 +810,9 @@ tasks.register('verifyApiJar') {
                 'dev/otectus/mcaquests/',
                 'dev/otectus/mcakingdoms/',
                 'dev/otectus/mcareputation/',
-                'dev/otectus/mcacrime/'
+                'dev/otectus/mcacrime/',
+                'com/xiaoshi2022/mcaromanticexpansion/',
+                'com/joelj/mcasocial/'
         ]
         def problems = []
         new java.util.zip.ZipFile(jarFile).withCloseable { zip ->
@@ -864,7 +956,8 @@ tasks.register('verifyJarContents') {
         // --- nothing shaded ---
         ['net/conczin/mca/', 'forge/net/mca/', 'net/minecraftforge/', 'net/neoforged/',
          'dev/architectury/', 'dev/otectus/mcaquests/', 'dev/otectus/mcareputation/',
-         'dev/otectus/mcacrime/', 'org/spongepowered/'].each { prefix ->
+         'dev/otectus/mcacrime/', 'com/xiaoshi2022/mcaromanticexpansion/',
+         'com/joelj/mcasocial/', 'org/spongepowered/'].each { prefix ->
             def leaked = entries.findAll { it.startsWith(prefix) && it.endsWith('.class') }
             if (!leaked.isEmpty()) {
                 problems << "${leaked.size()} shaded class(es) under ${prefix}, e.g. ${leaked.first()}"

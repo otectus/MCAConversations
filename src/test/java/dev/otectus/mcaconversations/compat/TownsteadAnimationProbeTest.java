@@ -51,8 +51,11 @@ class TownsteadAnimationProbeTest {
             if (Arrays.stream(bridge.getDeclaredMethods()).noneMatch(m -> m.getName().equals("applyRig"))) {
                 problems.add("applyRig is missing");
             }
-            if (Arrays.stream(bridge.getDeclaredMethods()).noneMatch(m -> m.getName().equals("clearStaleResidue"))) {
-                problems.add("clearStaleResidue is missing");
+            boolean hasResidueClear = Arrays.stream(bridge.getDeclaredMethods())
+                    .anyMatch(m -> m.getName().equals("clearStaleResidue")
+                            || m.getName().equals("clearHostResidue"));
+            if (!hasResidueClear) {
+                problems.add("clearStaleResidue/clearHostResidue is missing");
             }
             Method privateApply = Arrays.stream(bridge.getDeclaredMethods())
                     .filter(m -> m.getName().equals("apply") && m.getParameterCount() == 9).findFirst().orElse(null);
@@ -61,7 +64,10 @@ class TownsteadAnimationProbeTest {
             }
             try (InputStream in = loader.getResourceAsStream(BRIDGE.replace('.', '/') + ".class")) {
                 String pool = new String(in.readAllBytes(), StandardCharsets.ISO_8859_1);
-                for (String name : List.of("clearStaleResidue", "syncMcaDependentParts", "applyRig")) {
+                if (!pool.contains("clearStaleResidue") && !pool.contains("clearHostResidue")) {
+                    problems.add("constant pool no longer names clearStaleResidue or clearHostResidue");
+                }
+                for (String name : List.of("syncMcaDependentParts", "applyRig")) {
                     if (!pool.contains(name)) problems.add("constant pool no longer names " + name);
                 }
             }
