@@ -3,8 +3,9 @@
 All notable changes to this project will be documented in this file. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer.
 
-## [2.0.3] - 2026-12-16
+## [2.0.3] - 2026-12-19
 
+- **Comprehensive Dialogue Overhaul (EN / PT-BR / PT-PT):** Rewrote and polished conversational writing across all 37 profession packs, 72 branching topic packs, 6 personality voice families, 21 personality overlays (`mca_dialogue_*`), all 1,002 MCA: Mob Compatibility dialogue/chat-mode entries (12 archetypes, 11 specialized roles, surrender/redemption/betrayal/witness/outlaw-gossip pools), category prompts/labels, Social 2.0 dialogues, letters, journal notes, justice responses, and chronicles to sound natural, conversational, and expressive while preserving distinct character voices, placeholder parity, and emotion-tag sidecars.
 - **Heartstead (`pueblovivo`) Comprehensive Compatibility & Deep Integration:** Villagers' simulated lives in Heartstead now flow directly into Conversations' dialogue, needs/moodlets, personality facets, relationships, Living Histories, outings, restaurants, pets & zoos, settlements, favors, and RPG combat — while preserving 100% optionality when Heartstead is absent.
 - Ask a friend for a local introduction with `/conversations journal introduction`. Repeat the command near the named villager to redeem it once.
 - Villagers remember player-caused harm. Use `/conversations journal apologize` near the affected villager or `/conversations journal traditions` to see local observances.
