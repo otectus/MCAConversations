@@ -3,7 +3,7 @@
 All notable changes to this project will be documented in this file. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer.
 
-## [2.0.3] - December 16th, 2026
+## [2.0.3] - December 19th, 2026
 
 ### Added
 
@@ -27,6 +27,10 @@ All notable changes to this project will be documented in this file. Format foll
 
 ### Changed
 
+- **Comprehensive Dialogue Overhaul (EN / PT-BR / PT-PT)** — Rewrote and polished conversational writing across the entire mod to sound natural, human, expressive, and immediately clear while preserving distinct character, species, age, and profession voices:
+  - Overhauled all 37 profession packs, 72 branching topic packs, 6 personality voice families, and 21 personality overlays (`mca_dialogue_*`), removing overly formal phrasing, repetitive antithesis patterns, and stiff uncontracted dialogue.
+  - Rewrote all 1,002 MCA: Mob Compatibility dialogue and chat-mode entries (12 species/role archetypes, 11 specialized roles, surrender/redemption/betrayal reactions, witnesses, and outlaw gossip/neighbour lines) plus category prompts and topic labels for MobCompat, Heartstead, Vampirism, Romantic Expansion, and Social Expansion.
+  - Polished Social 2.0 dialogues, correspondence letters, journal text, justice/vouching responses, initiatives, and chronicle entries across English, Brazilian Portuguese, and European Portuguese while maintaining exact placeholder parity and emotion-tag sidecar alignment.
 - Redrew all 160 Cinematic icons, 8 status icons, and 15 conversation signals for clearer silhouettes at small GUI scales. Dialogue menus and the Social Journal now use matching selection markers, navigation arrows, and scroll controls.
 - Existing resource packs still work with the same texture paths and icon positions on the sprite sheets.
 - Improved compatibility between Townstead and Heartstead when both are installed, preventing duplicate needs, interactions, and rewards.
