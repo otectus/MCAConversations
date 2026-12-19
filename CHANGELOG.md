@@ -3,12 +3,10 @@
 All notable changes to this project will be documented in this file. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer.
 
-## [2.0.3] - 2026-12-19
+## [2.0.4] - 2026-12-19
 
 - **Comprehensive Dialogue Overhaul (EN / PT-BR / PT-PT):** Rewrote and polished conversational writing across all 37 profession packs, 72 branching topic packs, 6 personality voice families, 21 personality overlays (`mca_dialogue_*`), all 1,002 MCA: Mob Compatibility dialogue/chat-mode entries (12 archetypes, 11 specialized roles, surrender/redemption/betrayal/witness/outlaw-gossip pools), category prompts/labels, Social 2.0 dialogues, letters, journal notes, justice responses, and chronicles to sound natural, conversational, and expressive while preserving distinct character voices, placeholder parity, and emotion-tag sidecars.
-- **Heartstead (`pueblovivo`) Comprehensive Compatibility & Deep Integration:** Villagers' simulated lives in Heartstead now flow directly into Conversations' dialogue, needs/moodlets, personality facets, relationships, Living Histories, outings, restaurants, pets & zoos, settlements, favors, and RPG combat — while preserving 100% optionality when Heartstead is absent.
-- Ask a friend for a local introduction with `/conversations journal introduction`. Repeat the command near the named villager to redeem it once.
-- Villagers remember player-caused harm. Use `/conversations journal apologize` near the affected villager or `/conversations journal traditions` to see local observances.
+- Redrew all 160 Cinematic icons, 8 status icons, and 15 conversation signals for clearer silhouettes at small GUI scales, with matching selection markers, navigation arrows, and scroll controls across dialogue menus and the Social Journal.
 - Townstead's own characters now stay Townstead's. Authored characters (Personas), villagers offering or playing a Townstead story, and costumed villagers keep Townstead's dialogue. Conversations no longer greets them, chats with them, gossips about them, or writes letters and invitations from them, and it adds none of its own effects to gifts they receive. A conversation that is already open ends if one of these takes over the villager. A villager Conversations cannot read yet is left alone until it can.
 - Villager names now follow Townstead's rules about who knows whom, so a character's family name you were never told stays hidden. Lines that would reveal it are no longer overheard by other players.
 - Exhausted, collapsed or desperate villagers are spared small talk even when schedule respect is turned off. Unreadable or switched-off Townstead needs no longer read as healthy.
@@ -22,6 +20,12 @@ All notable changes to this project will be documented in this file. Format foll
 - While Townstead stories are switched on, a letter or invitation from a villager that isn't loaded waits until that villager is loaded again, since only then can Townstead say whether it is offering you a story.
 - Older letters from a hidden sender keep their attachments, but any name in the subject, text or place is no longer sent to your journal.
 - The network protocol is now `9` (new `mcaconversations:interaction_route_query` payload; `townstead_special_actions` reshaped), so clients and servers must both update.
+
+## [2.0.3] - 2026-12-16
+
+- **Heartstead (`pueblovivo`) Comprehensive Compatibility & Deep Integration:** Villagers' simulated lives in Heartstead now flow directly into Conversations' dialogue, needs/moodlets, personality facets, relationships, Living Histories, outings, restaurants, pets & zoos, settlements, favors, and RPG combat — while preserving 100% optionality when Heartstead is absent.
+- Ask a friend for a local introduction with `/conversations journal introduction`. Repeat the command near the named villager to redeem it once.
+- Villagers remember player-caused harm. Use `/conversations journal apologize` near the affected villager or `/conversations journal traditions` to see local observances.
 
 **Townstead dialogue restoration, Vampirism & Werewolves integration, Heartstead deep integration, Cinematic feature parity, sprite fidelity, overhead speech bubbles, quest/activity gating, and chore/location crash fixes** *(bumps `network_protocol = 8` for `TownsteadSpecialActionsS2C` and `NativeNpcDialogue*`)*:
 
