@@ -81,6 +81,9 @@ public abstract class InteractScreenChoiceMixin {
             if (entity instanceof LivingEntity living) {
                 mcaconversations$speaker = living;
             }
+            // Where Townstead is installed, ask once who owns this villager's interaction. Until the
+            // answer arrives the screen behaves natively; no-op without Townstead.
+            dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient.query(entity);
         }
         // Claimed here, before any offer for this villager can arrive, and claiming drops whatever
         // the previous screen left behind. A screen that was replaced rather than closed — MCA's own

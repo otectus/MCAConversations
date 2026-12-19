@@ -124,20 +124,12 @@ public final class TownsteadClientV1 {
     private static final String TOWNSTEAD_PACKAGE = "com.aetherianartificer.townstead.";
     private static final String STATE_FORM_CLIENT =
             "com.aetherianartificer.townstead.client.state.StateFormClient";
-    private static final String STORY_CLIENT =
-            "com.aetherianartificer.townstead.client.story.StoryClient";
-    private static final String STORY_C2S =
-            "com.aetherianartificer.townstead.story.net.StoryC2SPayload";
     private static final String CAREER_C2S =
             "com.aetherianartificer.townstead.profession.career.CareerTreeRequestC2SPayload";
 
     private static volatile boolean extraHandlesResolved;
     private static volatile Method canTalkMethod;
     private static volatile java.lang.reflect.Constructor<?> rpgScreenCtor;
-    private static volatile java.lang.reflect.Field rpgInitializedField;
-    private static volatile Method rpgAwaitStoryMethod;
-    private static volatile java.lang.reflect.Constructor<?> storyPayloadCtor;
-    private static volatile Method storyClientSendMethod;
     private static volatile java.lang.reflect.Constructor<?> careerPayloadCtor;
 
     /**
@@ -193,40 +185,6 @@ public final class TownsteadClientV1 {
         }
     }
 
-    public static void markRpgInitialized(@Nullable Object rpgScreen) {
-        if (rpgScreen == null) {
-            return;
-        }
-        resolveExtraHandles();
-        if (rpgInitializedField != null) {
-            try {
-                rpgInitializedField.setBoolean(rpgScreen, true);
-            } catch (Throwable ignored) {
-            }
-        }
-    }
-
-    public static boolean startStoryTalk(@Nullable Object rpgScreen, int entityId) {
-        if (rpgScreen == null || entityId < 0) {
-            return false;
-        }
-        resolveExtraHandles();
-        if (storyPayloadCtor == null || storyClientSendMethod == null) {
-            return false;
-        }
-        try {
-            if (rpgAwaitStoryMethod != null) {
-                rpgAwaitStoryMethod.invoke(rpgScreen);
-            }
-            Object payload = storyPayloadCtor.newInstance(entityId, (byte) 1, 0);
-            storyClientSendMethod.invoke(null, payload);
-            return true;
-        } catch (Throwable t) {
-            McaConversations.LOGGER.debug("Failed to start Townstead story talk", t);
-            return false;
-        }
-    }
-
     public static boolean sendCareerTreeRequest(int entityId) {
         if (entityId < 0) {
             return false;
@@ -273,26 +231,6 @@ public final class TownsteadClientV1 {
                         break;
                     }
                 }
-                java.lang.reflect.Field initF = screenCls.getDeclaredField("initialized");
-                initF.setAccessible(true);
-                rpgInitializedField = initF;
-                try {
-                    Method awaitM = screenCls.getDeclaredMethod("awaitStory");
-                    awaitM.setAccessible(true);
-                    rpgAwaitStoryMethod = awaitM;
-                } catch (NoSuchMethodException ignored) {
-                }
-            } catch (Throwable ignored) {
-            }
-            try {
-                Class<?> payloadCls = Class.forName(STORY_C2S, false, loader);
-                var ctor = payloadCls.getDeclaredConstructor(int.class, byte.class, int.class);
-                ctor.setAccessible(true);
-                storyPayloadCtor = ctor;
-                Class<?> clientCls = Class.forName(STORY_CLIENT, false, loader);
-                Method sendM = clientCls.getDeclaredMethod("send", payloadCls);
-                sendM.setAccessible(true);
-                storyClientSendMethod = sendM;
             } catch (Throwable ignored) {
             }
             try {

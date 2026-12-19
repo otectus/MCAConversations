@@ -56,12 +56,29 @@ public abstract class InteractionDialogueMessageMixin {
     @Final
     private String answer;
 
+    /** True while this message holds a {@code DialoguePairScope} opened at HEAD. */
+    @org.spongepowered.asm.mixin.Unique
+    private boolean mcaconversations$scoped;
+
+    @Inject(method = "handleServer", at = @At("RETURN"), require = 0)
+    private void mcaconversations$closePairScope(ServerPlayer player, CallbackInfo ci) {
+        if (mcaconversations$scoped) {
+            mcaconversations$scoped = false;
+            dev.otectus.mcaconversations.conversation.DialoguePairScope.closeCurrent();
+        }
+    }
+
     @Inject(method = "handleServer", at = @At("HEAD"), cancellable = true, require = 0)
     private void mcaconversations$validateSubmission(ServerPlayer player, CallbackInfo ci) {
         if (!ConversationGuard.isOurQuestion(question) && !TopicGate.isCatalogStarter(question, answer)) {
             if (NativeGuiIntegration.tryHandleNativeDialogueSubmission(player, villagerUUID, question, answer)) {
                 ci.cancel();
+                return;
             }
+            // MCA's own handleServer runs next and may resolve "chat": name the pair for the redirect.
+            // Closed at RETURN; a throw leaves a scope that goes stale at the next tick.
+            dev.otectus.mcaconversations.conversation.DialoguePairScope.push(player, villagerUUID);
+            mcaconversations$scoped = true;
             return;
         }
         // Owned submissions use the same one-shot executor as numbered choices. Letting MCA's

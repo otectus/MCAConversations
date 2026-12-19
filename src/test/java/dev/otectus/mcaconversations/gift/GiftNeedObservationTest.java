@@ -83,4 +83,93 @@ class GiftNeedObservationTest {
                 "hunger_before", "45", "hunger_after", "45"));
         assertEquals(Set.of(), GiftNeedObservation.refuelRelief(nothing));
     }
+
+    @Test
+    @DisplayName("an absent before or after reading is unknown, never zero")
+    void refuelReliefNeedsBothHalves() {
+        var halfPair = new dev.otectus.mcaconversations.compat.TownsteadSignal(
+                dev.otectus.mcaconversations.compat.TownsteadSignal.Kind.REFUELED, UUID.randomUUID(), null,
+                "minecraft:overworld", -1, -1L, 0L, java.util.Map.of("item", "minecraft:bread",
+                "hunger_after", "45", "thirst_before", "x", "thirst_after", "9"));
+        assertEquals(Set.of(), GiftNeedObservation.refuelRelief(halfPair));
+    }
+
+    @Test
+    @DisplayName("no inspected Townstead build can prove a donor's relief, so none is claimed")
+    void donorReliefIsNotProvable() {
+        org.junit.jupiter.api.Assertions.assertFalse(GiftNeedObservation.donorReliefProvable());
+    }
+
+    // --- attribution regressions (2.0.3 gift audit) ---------------------------------------------
+
+    private static dev.otectus.mcaconversations.compat.TownsteadSignal ate(UUID who, String item) {
+        return new dev.otectus.mcaconversations.compat.TownsteadSignal(
+                dev.otectus.mcaconversations.compat.TownsteadSignal.Kind.REFUELED, who, null,
+                "minecraft:overworld", -1, -1L, 0L, java.util.Map.of("item", item,
+                "hunger_before", "10", "hunger_after", "40"));
+    }
+
+    private static java.util.Map<UUID, java.util.List<GiftNeedObservation.Given>> awaiting(UUID recipient,
+            GiftNeedObservation.Given... gifts) {
+        java.util.Map<UUID, java.util.List<GiftNeedObservation.Given>> map = new java.util.HashMap<>();
+        map.put(recipient, new java.util.ArrayList<>(java.util.List.of(gifts)));
+        return map;
+    }
+
+    @Test
+    @DisplayName("identical gifts from two donors credit neither, and consume one awaiting gift")
+    void twoDonorsIdenticalGifts() {
+        UUID villager = UUID.randomUUID();
+        var waiting = awaiting(villager, new GiftNeedObservation.Given(UUID.randomUUID(), "minecraft:bread", 0L),
+                new GiftNeedObservation.Given(UUID.randomUUID(), "minecraft:bread", 5L));
+        var result = GiftNeedObservation.attribute(waiting, ate(villager, "minecraft:bread"), 10L, true);
+        assertTrue(result.donor().isEmpty());
+        assertTrue(result.relief().isEmpty());
+        assertEquals(1, waiting.get(villager).size());
+    }
+
+    @Test
+    @DisplayName("an unrelated meal claims nothing and leaves the awaiting gift alone")
+    void unrelatedMeal() {
+        UUID villager = UUID.randomUUID();
+        var waiting = awaiting(villager, new GiftNeedObservation.Given(UUID.randomUUID(), "minecraft:bread", 0L));
+        var result = GiftNeedObservation.attribute(waiting, ate(villager, "minecraft:apple"), 10L, true);
+        assertEquals(GiftNeedObservation.Attribution.NONE, result);
+        assertEquals(1, waiting.get(villager).size());
+        // A meal of the same item after the window is not this gift either.
+        var late = GiftNeedObservation.attribute(waiting, ate(villager, "minecraft:bread"),
+                GiftNeedObservation.ATTRIBUTION_TICKS + 1L, true);
+        assertTrue(late.donor().isEmpty());
+    }
+
+    @Test
+    @DisplayName("a child fed the recipient's gift never lets the recipient, or the child, claim relief")
+    void childFeeding() {
+        UUID parent = UUID.randomUUID();
+        UUID child = UUID.randomUUID();
+        UUID donor = UUID.randomUUID();
+        var waiting = awaiting(parent, new GiftNeedObservation.Given(donor, "minecraft:bread", 0L));
+        // Townstead's CareForYoungTask posts the refuel for the child that ate, not the feeder.
+        var result = GiftNeedObservation.attribute(waiting, ate(child, "minecraft:bread"), 5L, true);
+        assertEquals(GiftNeedObservation.Attribution.NONE, result);
+        assertEquals(1, waiting.get(parent).size(), "the parent's awaiting gift is untouched");
+    }
+
+    @Test
+    @DisplayName("an accepted gift keeps its thanks but earns no relief, even for the same item one tick later")
+    void ordinaryThanksWithoutRelief() {
+        UUID villager = UUID.randomUUID();
+        UUID donor = UUID.randomUUID();
+        var waiting = awaiting(villager, new GiftNeedObservation.Given(donor, "minecraft:bread", 0L));
+        var result = GiftNeedObservation.attribute(waiting, ate(villager, "minecraft:bread"), 1L,
+                GiftNeedObservation.donorReliefProvable());
+        assertTrue(result.donor().isEmpty(), "no build can prove a donor's relief");
+        assertTrue(result.relief().isEmpty());
+        assertTrue(result.consumed());
+        // The only way it could ever be credited, were relief provable: one donor, same item, a real rise.
+        var hypothetical = GiftNeedObservation.attribute(
+                awaiting(villager, new GiftNeedObservation.Given(donor, "minecraft:bread", 0L)),
+                ate(villager, "minecraft:bread"), 1L, true);
+        assertEquals(java.util.Optional.of(donor), hypothetical.donor());
+    }
 }

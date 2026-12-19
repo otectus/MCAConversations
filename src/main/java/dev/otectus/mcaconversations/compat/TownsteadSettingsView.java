@@ -39,11 +39,16 @@ public record TownsteadSettingsView(Source source, Set<String> systems, Set<Stri
     }
 
     /**
-     * Whether a system runs here. On whenever the answer cannot be known — no Switchboard, a failed
-     * read, or an id the world did not publish — because that is how Townstead itself reads them and
-     * how Conversations behaved before 1.8.2.
+     * Whether a system runs here. On when the build has no Switchboard, or the world did not publish
+     * this id (that is how Townstead itself reads them). Off after a failed read: an unreadable
+     * Switchboard is unknown, and unknown never asserts that a system runs.
      */
     public boolean systemEnabled(String system) {
+        if (source == Source.FAILED) {
+            // The world has a Switchboard and it could not be read: what it says is unknown, so a
+            // claim depending on it is withheld until a read succeeds (polling retries soon).
+            return false;
+        }
         return !knows(system) || !disabled.contains(system);
     }
 }

@@ -269,7 +269,10 @@ public final class History {
                 // A repaired rupture, after it is stored: one Townstead Chronicle moment per repair.
                 dev.otectus.mcaconversations.compat.TownsteadChronicles.publish(level, villager, player,
                         dev.otectus.mcaconversations.compat.TownsteadChronicles.RECONCILED,
-                        "reconciled:" + villagerId + ":" + playerId + ":" + templateId + ":" + level.getDayTime() / 24000L,
+                        // One occurrence per stored transition: the game tick it was stored at tells two
+                        // same-day repairs apart, where the day alone (the pre-2.0.3 identity) collided.
+                        "reconciled:" + villagerId + ":" + playerId + ":" + templateId + ":"
+                                + level.getDayTime() / 24000L + ":" + level.getGameTime(),
                         1.0f, java.util.Map.of("topic", templateId));
             }
             return Optional.of(updated);
@@ -380,13 +383,42 @@ public final class History {
                 // A kept promise, after it is stored: one Townstead Chronicle moment per promise made.
                 dev.otectus.mcaconversations.compat.TownsteadChronicles.publish(level, villager, player,
                         dev.otectus.mcaconversations.compat.TownsteadChronicles.PROMISE_KEPT,
-                        "promise_kept:" + villagerId + ":" + playerId + ":" + templateId + ":" + current.createdDay(),
+                        "promise_kept:" + villagerId + ":" + playerId + ":" + templateId + ":" + current.createdDay()
+                                + ":" + level.getGameTime(),
                         1.0f, java.util.Map.of("promise", templateId));
             }
             return Optional.of(settled);
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("commitment settle failed for '{}'; ignoring", templateId, t);
             return Optional.empty();
+        }
+    }
+
+    /**
+     * Moves an outstanding promise's due day (a pause for Townstead ownership ended). Settled promises
+     * and promises with no due day are left alone.
+     */
+    public static void reschedule(Entity villager, ServerPlayer player, String templateId, long dueDay) {
+        if (!enabled() || villager == null || player == null || villager.getServer() == null) {
+            return;
+        }
+        try {
+            ConversationHistorySavedData data = ConversationHistorySavedData.get(villager.getServer());
+            UUID playerId = player.getUUID();
+            CommitmentRecord current = data.peek(villager.getUUID())
+                    .flatMap(history -> history.peekPair(playerId))
+                    .flatMap(pairHistory -> pairHistory.commitment(templateId))
+                    .orElse(null);
+            if (current == null || !current.isOutstanding() || current.dueDay().isEmpty()
+                    || current.dueDay().getAsLong() == dueDay) {
+                return;
+            }
+            CommitmentRecord moved = new CommitmentRecord(current.id(), current.resolver(), current.target(),
+                    current.madeBy(), current.state(), current.createdDay(), java.util.OptionalLong.of(dueDay),
+                    current.resolvedDay(), current.episodeId());
+            data.mutate(villager.getUUID(), history -> history.pair(playerId).putCommitment(moved), true);
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("commitment reschedule failed for '{}'; ignoring", templateId, t);
         }
     }
 

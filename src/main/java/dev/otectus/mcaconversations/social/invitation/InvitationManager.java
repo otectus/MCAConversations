@@ -1,11 +1,13 @@
 package dev.otectus.mcaconversations.social.invitation;
 
+
 import dev.otectus.mcaconversations.api.v1.event.SocialEventType;
 import dev.otectus.mcaconversations.api.v1.event.SocialEventVisibility;
 import dev.otectus.mcaconversations.api.v1.model.InvitationView;
 import dev.otectus.mcaconversations.api.v1.spi.InvitationTypeProvider;
 import dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry;
 import dev.otectus.mcaconversations.compat.McaCompat;
+import dev.otectus.mcaconversations.compat.policy.CorrespondencePolicy;
 import dev.otectus.mcaconversations.social.correspondence.CorrespondenceManager;
 import dev.otectus.mcaconversations.social.correspondence.LetterKind;
 import dev.otectus.mcaconversations.social.correspondence.LetterRecord;
@@ -65,7 +67,8 @@ public final class InvitationManager {
         if (level == null || level.getServer() == null || issuerVillager == null || targetPlayer == null) {
             return Optional.empty();
         }
-        return Optional.of(issueById(
+        try {
+            return Optional.of(issueById(
                 level.getServer(),
                 issuerVillager.getUUID(),
                 Set.of(targetPlayer.getUUID()),
@@ -78,6 +81,9 @@ public final class InvitationManager {
                 strictCommitment,
                 noteKey,
                 expiresInDays));
+        } catch (IllegalStateException refused) {
+            return Optional.empty();
+        }
     }
 
     public static InvitationView issueById(
@@ -93,6 +99,17 @@ public final class InvitationManager {
             boolean strictCommitment,
             Optional<String> noteKey,
             long expiresInDays) {
+        // A villager Townstead owns, or one whose standing with a participant cannot be established
+        // yet, issues no generic invitation, whichever route asked for one. Asked per participant.
+        if (participantIds == null || participantIds.isEmpty()) {
+            throw new IllegalStateException("invitation has no participants");
+        }
+        CorrespondencePolicy.Gate gate = CorrespondencePolicy.gate(server);
+        for (UUID participant : participantIds) {
+            if (!gate.check(issuerVillagerId, participant).allowed()) {
+                throw new IllegalStateException("invitation issuer is not available for generic invitations");
+            }
+        }
         long today = WorldClock.gameDay(server);
         long nowTick = WorldClock.gameTime(server);
         SocialLifeSavedData data = SocialLifeSavedData.get(server);
@@ -169,7 +186,33 @@ public final class InvitationManager {
             int maxOpenPerPlayer,
             long today,
             long nowTick) {
-        if (data == null || issuerVillagerId == null || targetPlayerId == null) {
+        return issueIfPermittedPure(data, rel, issuerVillagerId, issuerName, targetPlayerId, kind, activityId,
+                settlementId, villagerLoaded, distanceBlocks, inNightQuietHours, maxOpenPerPlayer, today, nowTick,
+                CorrespondencePolicy.gate(null));
+    }
+
+    /**
+     * As above, asking {@code gate} for the actual target before anything is scored, stored or
+     * counted: anything but an allow issues nothing, writes no letter and spends no exposure.
+     */
+    public static EvaluatedIssueResult issueIfPermittedPure(
+            SocialLifeSavedData data,
+            RelationshipRecord rel,
+            UUID issuerVillagerId,
+            String issuerName,
+            UUID targetPlayerId,
+            InvitationKind kind,
+            ResourceLocation activityId,
+            Optional<String> settlementId,
+            boolean villagerLoaded,
+            double distanceBlocks,
+            boolean inNightQuietHours,
+            int maxOpenPerPlayer,
+            long today,
+            long nowTick,
+            CorrespondencePolicy.Gate gate) {
+        if (data == null || issuerVillagerId == null || targetPlayerId == null || gate == null
+                || !gate.check(issuerVillagerId, targetPlayerId).allowed()) {
             return new EvaluatedIssueResult(
                     Optional.empty(), Optional.empty(),
                     InvitationCandidateScorer.RouteDecision.SUPPRESSED_CAP, 0.0F);
@@ -195,7 +238,7 @@ public final class InvitationManager {
             return new EvaluatedIssueResult(Optional.empty(), Optional.empty(), scored.decision(), scored.score());
         }
         if (scored.decision() == InvitationCandidateScorer.RouteDecision.DISTANT_LETTER) {
-            Optional<LetterRecord> letter = CorrespondenceManager.composePure(
+            Optional<LetterRecord> letter = CorrespondenceManager.composeWithAttachmentsPure(
                     data,
                     issuerVillagerId,
                     issuerName,
@@ -209,7 +252,9 @@ public final class InvitationManager {
                     today,
                     nowTick,
                     CorrespondenceManager.computeRouteDelayTicks(Optional.empty(), Optional.empty(), !villagerLoaded),
-                    Optional.empty());
+                    Optional.empty(),
+                    List.of(),
+                    gate);
             if (letter.isPresent()) {
                 data.recordInvitationSent(issuerVillagerId, today);
             }
@@ -255,6 +300,11 @@ public final class InvitationManager {
         }
         InvitationRecord current = currentOpt.get();
         if (decision == InvitationState.ACCEPTED) {
+            // Acceptance commits the player to the issuer: only for an issuer this player may still
+            // deal with generically. Undecided refuses without consuming anything; ask again later.
+            if (!CorrespondencePolicy.contact(server, current.issuerVillagerId(), player.getUUID()).allowed()) {
+                return false;
+            }
             if (isRomanticActivityId(current.topicOrActivityId())) {
                 Entity host = player.serverLevel().getEntity(current.issuerVillagerId());
                 if (host != null && !McaCompat.isRomanceEligible(host, player)) {
@@ -372,6 +422,9 @@ public final class InvitationManager {
         if (!current.state().isOpen() || !current.participantIds().contains(actorPlayerId)) {
             return false;
         }
+        if (!CorrespondencePolicy.contact(server, current.issuerVillagerId(), actorPlayerId).allowed()) {
+            return false;
+        }
         InvitationRecord completed = current.withState(InvitationState.COMPLETED);
         data.putInvitation(completed);
         RelationshipRecord rel = relData.getOrCreate(current.issuerVillagerId(), actorPlayerId);
@@ -399,7 +452,18 @@ public final class InvitationManager {
         }
         long today = WorldClock.gameDay(server);
         long nowTick = WorldClock.gameTime(server);
-        return tickExpiryPure(SocialLifeSavedData.get(server), RelationshipSavedData.get(server), today, nowTick);
+        return tickExpiryPure(SocialLifeSavedData.get(server), RelationshipSavedData.get(server), today, nowTick,
+                CorrespondencePolicy.gate(server));
+    }
+
+    public static int tickExpiryPure(
+            SocialLifeSavedData data,
+            RelationshipSavedData relData,
+            long today,
+            long nowTick) {
+        return tickExpiryPure(data, relData, today, nowTick, (sender, recipient) ->
+                new CorrespondencePolicy.Decision(CorrespondencePolicy.Verdict.ALLOW,
+                        CorrespondencePolicy.Reason.BASELINE));
     }
 
     /**
@@ -410,7 +474,8 @@ public final class InvitationManager {
             SocialLifeSavedData data,
             RelationshipSavedData relData,
             long today,
-            long nowTick) {
+            long nowTick,
+            CorrespondencePolicy.Gate gate) {
         if (data == null) {
             return 0;
         }
@@ -425,9 +490,18 @@ public final class InvitationManager {
                 continue;
             }
             if (rec.strictCommitment() && rec.state() == InvitationState.ACCEPTED) {
-                data.putInvitation(rec.withState(InvitationState.MISSED_STRICT));
+                // The nudge lands only on a participant the issuer may still deal with generically: a
+                // protected or undecided issuer costs nobody anything, and that alone is a neutral expiry.
+                List<UUID> penalised = new ArrayList<>();
+                for (UUID participant : rec.participantIds()) {
+                    if (gate == null || gate.check(rec.issuerVillagerId(), participant).allowed()) {
+                        penalised.add(participant);
+                    }
+                }
+                data.putInvitation(rec.withState(penalised.isEmpty()
+                        ? InvitationState.EXPIRED : InvitationState.MISSED_STRICT));
                 if (relData != null) {
-                    for (UUID participant : rec.participantIds()) {
+                    for (UUID participant : penalised) {
                         RelationshipRecord rel = relData.getOrCreate(rec.issuerVillagerId(), participant);
                         rel.add(RelationshipDimension.RELIABILITY, -0.04F);
                         relData.markModified();

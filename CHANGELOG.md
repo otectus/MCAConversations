@@ -8,6 +8,19 @@ All notable changes to this project will be documented in this file. Format foll
 - **Heartstead (`pueblovivo`) Comprehensive Compatibility & Deep Integration:** Villagers' simulated lives in Heartstead now flow directly into Conversations' dialogue, needs/moodlets, personality facets, relationships, Living Histories, outings, restaurants, pets & zoos, settlements, favors, and RPG combat — while preserving 100% optionality when Heartstead is absent.
 - Ask a friend for a local introduction with `/conversations journal introduction`. Repeat the command near the named villager to redeem it once.
 - Villagers remember player-caused harm. Use `/conversations journal apologize` near the affected villager or `/conversations journal traditions` to see local observances.
+- Townstead's own characters now stay Townstead's. Authored characters (Personas), villagers offering or playing a Townstead story, and costumed villagers keep Townstead's dialogue. Conversations no longer greets them, chats with them, gossips about them, or writes letters and invitations from them, and it adds none of its own effects to gifts they receive. A conversation that is already open ends if one of these takes over the villager. A villager Conversations cannot read yet is left alone until it can.
+- Villager names now follow Townstead's rules about who knows whom, so a character's family name you were never told stays hidden. Lines that would reveal it are no longer overheard by other players.
+- Exhausted, collapsed or desperate villagers are spared small talk even when schedule respect is turned off. Unreadable or switched-off Townstead needs no longer read as healthy.
+- Villagers no longer thank a specific player for "helping" after a meal that player's gift could not be shown to have provided.
+- A new **Life here** wellbeing check-in for thirsty villagers, offered only while Townstead is actually simulating thirst.
+- `/conversations compat townstead status` now shows what kind of Townstead install was found, which ownership checks are working, and how often conversations were withheld and why.
+- Promises you made to a villager no longer run out while Townstead has taken that villager over. They pick up with the days they had left once you can talk to the villager normally again.
+- Townstead village news is remembered across restarts, so a repeated Townstead event is never told twice.
+- Letters already received from a villager Townstead now owns stay in your journal, but are shown as from "someone".
+- Letters and invitations from villagers that aren't nearby now check Townstead's own list of its characters, so one that became a Townstead character while you were away doesn't write to you, even after a restart. Each letter is checked for you in particular, when it's written, when it arrives, and before you reply or accept, so a villager in a Townstead story with one player can still write to another. A letter that can't be checked yet waits and arrives later instead of being lost, sent twice or counted against the day's limit.
+- While Townstead stories are switched on, a letter or invitation from a villager that isn't loaded waits until that villager is loaded again, since only then can Townstead say whether it is offering you a story.
+- Older letters from a hidden sender keep their attachments, but any name in the subject, text or place is no longer sent to your journal.
+- The network protocol is now `9` (new `mcaconversations:interaction_route_query` payload; `townstead_special_actions` reshaped), so clients and servers must both update.
 
 **Townstead dialogue restoration, Vampirism & Werewolves integration, Heartstead deep integration, Cinematic feature parity, sprite fidelity, overhead speech bubbles, quest/activity gating, and chore/location crash fixes** *(bumps `network_protocol = 8` for `TownsteadSpecialActionsS2C` and `NativeNpcDialogue*`)*:
 
@@ -49,7 +62,13 @@ All notable changes to this project will be documented in this file. Format foll
   - **Tier 3 (Townstead & External MCA Add-Ons)**: Parses `Name: body`, CJK `Name：body`, `<Name> body`, `[Name] body`, `§7Name: §obody` (`StoryCalls`), `mcacrime.dialogue.line`, `mcaquests.hint.says`, and custom `chatModeMessageFormat` lines, matching live tracked `VillagerLike` entities while rejecting player chat, `ClickEvent` lines, indented debug output, and non-speech system translation keys.
 - **Diagnostics & Tests**: Added `intercepted`/`suppressed` counters to `ClientDiagnostics` / `/conversations client diagnose`, updated `PresentationSettingsTest`, `SpokenLinesTest`, and `BundledExpressionContentTest`, added `VillagerChatInterceptionTest`, and added `tools/expressions/signal_icons.py`.
 
+### Changed
+
+- Redrew all 160 Cinematic icons, 8 status icons, and 15 conversation signals for clearer silhouettes at small GUI scales. Dialogue menus and the Social Journal now use matching selection markers, navigation arrows, and scroll controls.
+- Existing resource packs still work with the same texture paths and icon positions on the sprite sheets.
+
 ### Fixed
+- Fixed Heartstead quest notifications showing the entire icon sheet instead of the quest scroll.
 - **Distorted & Compressed Sprites Across Conversation Interfaces (`CinematicDialogueGui`, `CinematicLayout`, `DialogueCardSkin`, `SocialJournalScreen`, `CinematicOptionArt`, `CinematicTextures`, `icons.png`):**
   - Fixed non-uniform sprite scaling, compressed header action buttons (`CinematicLayout` `btnSize = 20`), nine-slice stretching in `DialogueCardSkin`, and icon atlas/UV dimension mismatches (`512x512` / `32x32` `icons.png`) across Cinematic controls, options, indicators, and Social Journal screens so pixel art renders at crisp proportions across GUI scales and aspect ratios.
 - **MCA: Mob Compatibility `"Other"` Button Interaction Closing (`NativeGuiIntegration`, `CinematicDialogueGui`, `NativeGuiIntegrationTest`):**

@@ -39,6 +39,11 @@ import java.util.Map;
  * the field be shadowed without naming MCA's {@code Question} type — the question object only has
  * to be handed straight back to MCA, never inspected.
  *
+ * <p>The redirect is scoped: it happens only inside a
+ * {@link dev.otectus.mcaconversations.conversation.DialoguePairScope} naming the real player and
+ * villager, and only when the interaction policy lets generic dialogue serve that pair. Elsewhere
+ * {@code "chat"} resolves to MCA's own page.
+ *
  * <p>{@code remap = false}: MCA's own method, no vanilla mapping. {@code require = 0} (config
  * default): if MCA ever reshapes this method the injection silently no-ops and Chat behaves
  * vanilla. Any runtime failure likewise falls through to vanilla chat.
@@ -78,6 +83,21 @@ public abstract class DialoguesMixin {
         try {
             if ("chat".equals(name)) {
                 if (!McaConversationsConfig.hubEntryMode().replacesMcaChat()) {
+                    return;
+                }
+                // Redirect only for a known pair that generic dialogue may serve. Without a pair
+                // (a lookup this mod cannot attribute), or for a villager Townstead owns, MCA's own
+                // Chat page is returned: a redirected hub would be filtered empty for that villager,
+                // and the original page cannot be recovered afterwards.
+                net.minecraft.server.level.ServerPlayer player =
+                        dev.otectus.mcaconversations.conversation.DialoguePairScope.player();
+                java.util.UUID villagerId = dev.otectus.mcaconversations.conversation.DialoguePairScope.villager();
+                if (player == null || villagerId == null) {
+                    return;
+                }
+                net.minecraft.world.entity.Entity villager = player.serverLevel().getEntity(villagerId);
+                if (villager == null || !dev.otectus.mcaconversations.compat.TownsteadStoryPolicy
+                        .genericAllowed(villager, player)) {
                     return;
                 }
                 Object hub = ContentReloadCoordinator.governsOwnedLookups()

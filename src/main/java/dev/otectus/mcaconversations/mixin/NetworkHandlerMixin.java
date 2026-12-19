@@ -91,13 +91,39 @@ public abstract class NetworkHandlerMixin {
                 // only place the constraint-filtered answer list exists, and knowing it is what lets
                 // the submission validator reject an answer that was never on screen.
                 boolean chat = ChatModeSession.activeFor(player);
+                // Ownership is settled before anything is claimed: the speaker MCA names is resolved
+                // and the interaction policy consulted BEFORE a discussion is begun, a handle taken
+                // over, a rate limit charged or an offer recorded. A page Townstead owns (a Persona,
+                // a story, a costume, or an actor that cannot yet be told apart) passes through to
+                // its owner untouched, and any generic discussion this player still held with that
+                // villager is ended by its exact handle.
+                net.minecraft.world.entity.Entity responder = chat
+                        ? resolveChatSpeaker(player)
+                        : InteractionBoundary.resolveInteracting(player).orElse(null);
+                if (responder == null
+                        || !dev.otectus.mcaconversations.compat.TownsteadStoryPolicy.genericAllowed(responder, player,
+                                dev.otectus.mcaconversations.compat.policy.InteractionPolicy.Surface.OPEN)) {
+                    if (responder != null) {
+                        InteractionBoundary.withdraw(player, responder.getUUID());
+                    }
+                    // No generic offer exists for this page, so no generic selection can consume it.
+                    // A graphical page continues to MCA's (or the owner's) own screen; a typed-chat
+                    // page has no screen to reach, so it is dropped rather than leaked as a GUI.
+                    if (chat) {
+                        ci.cancel();
+                    }
+                    return;
+                }
                 // A graphical offer's villager is MCA's answer, not a guess and not a null. This is
                 // also where a graphical discussion is accepted: it is the first moment the server
                 // both knows MCA took the interaction and has something to put on the screen.
                 ConversationHandle handle = chat ? null
-                        : InteractionBoundary.beginGui(player).orElse(null);
-                UUID speaker = chat ? ChatModeSession.activeVillagerId(player)
-                        : handle == null ? null : handle.villagerId();
+                        : InteractionBoundary.beginGui(player, responder).orElse(null);
+                if (!chat && handle == null) {
+                    // No handle, no offer: a graphical page is never recorded against a null speaker.
+                    return;
+                }
+                UUID speaker = chat ? ChatModeSession.activeVillagerId(player) : handle.villagerId();
                 ConversationSession.ChoiceOffer offer = ConversationSessions.recordOffer(
                         player.getUUID(), speaker,
                         McaHandles.responseQuestion(message), McaHandles.responseAnswers(message),
@@ -142,5 +168,12 @@ public abstract class NetworkHandlerMixin {
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("chat-mode delivery redirect failed; passing packet through", t);
         }
+    }
+
+    @org.spongepowered.asm.mixin.Unique
+    @javax.annotation.Nullable
+    private static net.minecraft.world.entity.Entity resolveChatSpeaker(ServerPlayer player) {
+        UUID id = ChatModeSession.activeVillagerId(player);
+        return id == null ? null : player.serverLevel().getEntity(id);
     }
 }

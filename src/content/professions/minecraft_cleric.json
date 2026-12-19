@@ -24,8 +24,8 @@
     "unseen_hours"
   ],
   "leave_label": {
-    "en": "I'll let you get back to your rounds.",
-    "pt": "Vou deixar você seguir com as visitas."
+    "en": "Take care on your rounds.",
+    "pt": "Se cuida nas suas visitas."
   },
   "slot_lang": {
     "cle_the_family_by_the_mill": {
@@ -33,36 +33,36 @@
       "pt": "a família perto do moinho"
     },
     "cle_the_house_at_the_end": {
-      "en": "the house at the end of the row",
-      "pt": "a casa no fim da fileira"
+      "en": "the house at the end of the lane",
+      "pt": "a casa no fim da rua"
     },
     "cle_the_two_brothers": {
       "en": "the two brothers",
       "pt": "os dois irmãos"
     },
     "cle_a_closed_door": {
-      "en": "a door that stays closed",
-      "pt": "uma porta que fica fechada"
+      "en": "a shut door",
+      "pt": "uma porta fechada"
     },
     "cle_polite_refusals": {
-      "en": "very polite refusals",
-      "pt": "recusas muito educadas"
+      "en": "polite refusals",
+      "pt": "recusas educadas"
     },
     "cle_an_old_grievance": {
-      "en": "an old grievance with my predecessor",
-      "pt": "uma mágoa antiga com meu antecessor"
+      "en": "an old grudge against the last cleric",
+      "pt": "uma mágoa antiga com o antigo clérigo"
     },
     "cle_a_child_with_fever": {
-      "en": "a child with a fever",
+      "en": "a kid with a fever",
       "pt": "uma criança com febre"
     },
     "cle_an_old_man_failing": {
-      "en": "an old man who is failing",
-      "pt": "um velho que está definhando"
+      "en": "an old man who's fading",
+      "pt": "um idoso bem fraco"
     },
     "cle_a_woman_who_will_not_eat": {
-      "en": "a woman who will not eat",
-      "pt": "uma mulher que não come"
+      "en": "a woman who won't eat",
+      "pt": "uma mulher que não quer comer"
     },
     "cle_the_long_night": {
       "en": "the long night",
@@ -119,14 +119,14 @@
           },
           "lines": {
             "en": [
-              "Walked all the way out to %2$s in the mud, still got %3$s. Starting to wonder if I'm the wrong person for this.",
-              "Same thing from %2$s, just %3$s again. I keep coming back anyway, even if my knees hate me for it.",
-              "Another round of %3$s. Some folks would rather freeze than owe anybody a favor."
+              "Trudged through mud to visit %2$s and still got %3$s. Maybe I'm the wrong person for this.",
+              "Checked on %2$s again and hit %3$s. I keep walking back anyway, even if my knees complain.",
+              "Another morning of %3$s. Some neighbors would freeze before owing anyone a favor."
             ],
             "pt": [
-              "Peguei lama até %2$s e ainda levei %3$s. Já tô achando que não sou a pessoa certa pra ir lá.",
-              "Mesma coisa com %2$s, só %3$s de novo. Continuo indo mesmo assim, nem que o joelho reclame.",
-              "Mais uma vez %3$s. Tem gente que prefere passar aperto do que dever favor pra alguém."
+              "Peguei lama até %2$s e dei de cara com %3$s de novo. Talvez eu não seja a pessoa certa.",
+              "Passei pra ver %2$s e foi só %3$s outra vez. Continuo voltando mesmo com os joelhos reclamando.",
+              "Mais uma manhã levando fora: %3$s. Tem vizinho que prefere passar frio a dever favor."
             ]
           },
           "replies": [
@@ -144,11 +144,10 @@
               },
               "phrases": [
                 "what do they actually need",
-                "what would help that household"
+                "what would help them out"
               ],
               "requires_any": [
                 "need",
-                "household",
                 "help"
               ],
               "disposition": {
@@ -165,14 +164,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Dry firewood and somebody to watch the youngest for an hour. Nothing holy about it, just plain chores.",
-                    "Someone to talk to them like neighbors, not a charity case. People have been hovering over %2$s for a year and it wears thin.",
-                    "Honestly? For me to stay away a month and let them breathe. Can't tell if backing off is smart or just quitting."
+                    "Dry firewood and someone to watch the youngest for an hour. Nothing fancy, just real chores.",
+                    "A normal neighbor, not a charity visit. People have hovered over %2$s all year and it's tiring.",
+                    "Honestly? For me to stay away a month and let them breathe. Can't tell if that's smart or quitting."
                   ],
                   "pt": [
-                    "Lenha seca e alguém pra olhar o caçula por uma hora. Nada de sermão, só serviço comum.",
-                    "Alguém que converse como vizinho, sem cara de pena. Faz um ano que ficam rondando %2$s e isso cansa.",
-                    "Quer saber? Que eu suma por um mês e deixe respirarem. Só não sei se dar espaço é bom senso ou desistência."
+                    "Lenha seca e alguém pra olhar o caçula por uma hora. Nada de sermão, só serviço de casa.",
+                    "Conversa de vizinho, sem cara de pena. Faz um ano que ficam rondando %2$s e isso cansa.",
+                    "Quer saber? Que eu suma um mês e deixe respirarem. Só não sei se dar espaço é certo ou desistir."
                   ]
                 }
               }
@@ -191,7 +190,7 @@
               },
               "phrases": [
                 "ask them what they want instead",
-                "let them say what they want"
+                "let them tell you what they want"
               ],
               "requires_any": [
                 "want",
@@ -214,14 +213,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Eleven years of marching up with solutions before I even ask what's wrong. Guess I needed someone to call me out on it.",
-                    "Fair point. Next time I'll ask from the porch step instead of inviting myself inside to sit down.",
-                    "Makes sense, though it's rough. If I ask and they say nothing, I'll have to swallow my pride and walk away."
+                    "Eleven years marching up with answers before asking what's wrong. Guess I needed to hear that.",
+                    "Good call. Next time I'll ask from the porch step instead of inviting myself inside.",
+                    "Makes sense, even if it stings. If I ask and they say nothing, I have to walk away."
                   ],
                   "pt": [
-                    "Faz onze anos que chego já querendo resolver antes de perguntar. Tava precisando ouvir essa.",
-                    "Tem razão. Da próxima vez pergunto da soleira mesmo, sem já ir entrando e puxando cadeira.",
-                    "Faz sentido, só que dá receio. Se eu perguntar e não responderem nada, vou ter que engolir seco e ir embora."
+                    "Faz onze anos que chego já resolvendo antes de perguntar. Tava precisando ouvir essa.",
+                    "Boa ideia. Da próxima vez pergunto da porta mesmo, sem já ir entrando e puxando cadeira.",
+                    "Faz sentido, só dá frio na barriga. Se eu perguntar e disserem nada, vou ter que ir embora."
                   ]
                 }
               }
@@ -240,12 +239,13 @@
               },
               "phrases": [
                 "turning up counts for something",
-                "just showing up matters"
+                "showing up still counts"
               ],
               "requires_any": [
-                "turning",
                 "showing",
-                "counts"
+                "turning",
+                "counts",
+                "matters"
               ],
               "disposition": {
                 "warmth": 3,
@@ -259,14 +259,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Some days that's all I've got to offer. Good thing the old cleric who trained me wasn't too proud for small errands either.",
-                    "Thanks. I can't fix half of what's wrong in this village, but at least I can keep my boots on the path.",
-                    "Hope you're right. Nobody remembers the quiet visits where nothing happened, and that's nine out of ten of them."
+                    "Some weeks that's all I have. Good thing my mentor wasn't too proud for small errands either.",
+                    "Thanks. I can't fix everything broken in this town, but I can keep walking the path.",
+                    "Hope so. Nobody remembers the ordinary visits where nothing happens, and that's almost all of them."
                   ],
                   "pt": [
-                    "Tem semana que é só isso que eu tenho. Ainda bem que quem me ensinou o ofício também não tinha frescura com coisa pequena.",
-                    "Valeu. Não dou conta de consertar metade dos problemas da vila, mas pelo menos continuo batendo na porta.",
-                    "Tomara. Ninguém lembra das visitas em que não rolou nada, e olha que são quase todas."
+                    "Tem semana que é só isso que eu tenho. Ainda bem que quem me ensinou também não ligava pra coisa pequena.",
+                    "Valeu. Não consigo consertar tudo na vila, mas pelo menos continuo batendo na porta.",
+                    "Tomara. Ninguém lembra das visitas comuns em que nada acontece, e olha que são quase todas."
                   ]
                 }
               }
@@ -289,14 +289,14 @@
           },
           "lines": {
             "en": [
-              "%2$s finally let me in. Didn't need prayers or supplies, just wanted another plate at the table for supper.",
-              "Stopped guessing and actually asked what they needed. Turns out it only took an afternoon and a borrowed wheelbarrow.",
-              "Got a warm welcome from %2$s this week. No stiff talk, just a nod and a mug of cider."
+              "Stopped by %2$s and they finally invited me in. Didn't want prayers, just company for supper.",
+              "Quit guessing and asked straight out. Turns out all it took was an afternoon and a wheelbarrow.",
+              "Got a real welcome visiting %2$s this week. No stiff talk, just a warm mug of cider."
             ],
             "pt": [
-              "%2$s finalmente me chamou pra entrar. Não queriam reza nem mantimento, só mais gente pra dividir a janta.",
-              "Parei de tentar adivinhar e perguntei logo. No fim era só uma tarde de trabalho e uma carroça emprestada.",
-              "Recebi até um aceno na porta vindo de %2$s essa semana. Sem cerimônia, só um chá quente na mão."
+              "Fui até %2$s e enfim me chamaram pra entrar. Não queriam reza, só mais gente na janta.",
+              "Parei de adivinhar e perguntei logo. Era só uma tarde de trabalho e uma carriola emprestada.",
+              "Fui visitar %2$s essa semana e me receberam super bem. Sem cerimônia, só um chá quente."
             ]
           },
           "replies": [
@@ -309,17 +309,17 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "What changed their mind?",
-                "pt": "O que mudou lá?"
+                "en": "What finally won them over?",
+                "pt": "O que acabou convencendo eles?"
               },
               "phrases": [
                 "what made the difference in the end",
                 "which part actually worked"
               ],
               "requires_any": [
+                "won",
                 "difference",
-                "worked",
-                "changed"
+                "worked"
               ],
               "disposition": {
                 "familiarity": 2
@@ -333,14 +333,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Asking from the step. Made it easy to say no, and once they didn't feel cornered, they let me stay.",
-                    "Showing up empty-handed. Eleven years hauling loaves over there, and the one day I bring nothing, they invite me in.",
-                    "Stubbornness, mostly. I'd love some clever trick to brag about, but it took ninety tries for one to stick."
+                    "Asking from the porch. Once it felt easy to say no, they didn't feel cornered anymore.",
+                    "Showing up empty-handed. Eleven years bringing loaves, and the day I bring nothing, I'm invited in.",
+                    "Plain stubbornness. Wish I had a clever trick, but it took ninety tries for one to land."
                   ],
                   "pt": [
-                    "Perguntar ali do batente. Ficou fácil dizer não, e como não se sentiram pressionados, acabaram me chamando.",
-                    "Ir de mãos abanando. Onze anos levando pão pra lá, e justo no dia em que não levei nada me deixaram entrar.",
-                    "Teimosia, basicamente. Queria dizer que foi jeito, mas foram quase cem visitas até uma dar certo."
+                    "Perguntar ali da porta. Quando ficou fácil dizer não, pararam de se sentir pressionados.",
+                    "Ir de mãos abanando. Onze anos levando pão, e justo no dia que não levo nada me chamam.",
+                    "Teimosia pura. Queria ter um segredo esperto, mas foram quase cem visitas até uma vingar."
                   ]
                 }
               }
@@ -398,14 +398,14 @@
           },
           "lines": {
             "en": [
-              "Sat up with %2$s through %3$s. Nothing changed, nothing broke, just watched the candle burn down to wax.",
-              "Around %3$s my back starts aching and my eyes sting. Usually %2$s settles down by then, leaving me wide awake in a cold chair.",
-              "Three nights straight tending %2$s now. The family trades off till midnight and I take %3$s, since I can nap after noon."
+              "Sat up with %2$s through %3$s. Nothing changed, just watched the candle melt down to wax.",
+              "My back aches and my eyes sting by %3$s. Usually %2$s settles down, leaving me freezing in a chair.",
+              "Third night sitting with %2$s. Family takes till midnight, and I cover %3$s so they can sleep."
             ],
             "pt": [
-              "Virei %3$s olhando %2$s. Não teve melhora nem piora, só fiquei lá vendo a vela derreter até o fim.",
-              "Quando bate %3$s minhas costas já tão travadas. Nessa hora %2$s costuma acalmar, e eu fico pescando numa cadeira dura.",
-              "Já são três noites cuidando de %2$s. A família reveza até meia-noite e eu fico com %3$s, já que consigo cochilar de tarde."
+              "Virei %3$s cuidando de %2$s. Nem melhorou nem piorou, só fiquei vendo a vela derreter.",
+              "Quando chega %3$s minhas costas já travam. Aí %2$s costuma acalmar, e eu fico pescando na cadeira.",
+              "Terceira noite acompanhando %2$s. A família fica até meia-noite e eu assumo %3$s pra descansarem."
             ]
           },
           "replies": [
@@ -423,7 +423,7 @@
               },
               "phrases": [
                 "what do you do through those hours",
-                "how do the hours pass for you"
+                "how do the hours pass"
               ],
               "requires_any": [
                 "hours",
@@ -441,14 +441,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Keep coal on the grate and keep quiet. Chattering only calms my nerves, not theirs.",
-                    "Count their breaths and mend a torn sleeve by firelight. Keeps my hands busy so I don't start pacing.",
-                    "Let them talk if they've got the breath for it. If they ask the big questions, I don't make up pretty lies."
+                    "Keep coal on the fire and stay still. Talking nonstop only calms my own nerves, not theirs.",
+                    "Count their breaths and mend torn sleeves by firelight. Keeps my hands from fidgeting.",
+                    "Let them talk if they've got the breath. If they ask tough questions, I don't make up pretty lies."
                   ],
                   "pt": [
-                    "Mantenho a brasa acesa e fico na minha. Falar demais só serve pra acalmar quem tá de guarda, não quem tá doente.",
-                    "Conto a respiração e remendo alguma roupa perto do fogo. Ocupa as mãos pra eu não ficar andando de um lado pro outro.",
-                    "Deixo falarem se tiverem fôlego. E se vêm com pergunta difícil, não invento resposta bonita."
+                    "Mantenho a brasa acesa e fico na minha. Falar sem parar só acalma quem vigia, não quem sofre.",
+                    "Conto a respiração e remendo roupa perto do fogo. Ocupa as mãos pra eu não ficar andando.",
+                    "Deixo falarem se tiverem fôlego. E se vier pergunta difícil, não invento resposta bonita."
                   ]
                 }
               }
@@ -469,7 +469,7 @@
               },
               "phrases": [
                 "i can bring bread for the house",
-                "let me bring the household some bread"
+                "let me bring them some bread"
               ],
               "requires_any": [
                 "bread"
@@ -496,14 +496,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Do that, just leave it on the porch step. Folks running on empty can't handle standing there making polite thank-yous.",
-                    "Good call. Nobody in that kitchen has lit the oven in four days, and they're too stubborn to admit it.",
-                    "Appreciated. I'll tell them it's from you, folks take a neighbor's loaf a lot easier than church charity."
+                    "Leave it right on the porch step. Exhausted people shouldn't have to stand around making small talk.",
+                    "Good idea. Nobody there has lit the oven in four days, and pride won't let them ask.",
+                    "Thanks. I'll say it's from you. Neighbors take a friend's loaf way easier than church handouts."
                   ],
                   "pt": [
-                    "Faz isso, mas deixa na porta mesmo. Quem tá esgotado não tem cabeça pra ficar fazendo agradecimento.",
+                    "Deixa no degrau da porta. Quem está esgotado não tem cabeça pra ficar agradecendo de pé.",
                     "Boa ideia. Faz quatro dias que ninguém acende o fogão lá, e o orgulho não deixa pedirem.",
-                    "Agradeço. Vou dizer que veio de você, o povo aceita melhor um pão de vizinho do que esmola da igreja."
+                    "Valeu. Vou dizer que veio de você. O pessoal aceita pão de vizinho bem melhor que caridade."
                   ]
                 }
               }
@@ -539,14 +539,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Yeah, sometime next week maybe. Funny how I lecture everybody else about rest and never take my own advice.",
-                    "You're right. I've seen two old clerics run themselves straight into the ground doing this, and I'm trying not to be the third.",
-                    "I catch an hour or two after lunch. Feels lousy, sure, though it'll hold me together until this passes."
+                    "Maybe next week. I lecture everyone else about resting and never take my own advice.",
+                    "You're right. Saw two older clerics burn themselves out doing this, and I'm trying not to be third.",
+                    "I grab an hour after lunch. Feels sloppy, sure, but it keeps me upright till this passes."
                   ],
                   "pt": [
-                    "Pois é, quem sabe semana que vem. Engraçado que eu vivo cobrando descanso dos outros e nunca sigo meu próprio conselho.",
-                    "Tem razão. Já vi dois colegas se acabarem assim, tô tentando não ser o próximo.",
-                    "Pego umas horas depois do almoço. É meio torto, mas quebra o galho até essa fase passar."
+                    "Quem sabe semana que vem. Vivo cobrando descanso dos outros e nunca sigo meu próprio conselho.",
+                    "Você tem razão. Já vi dois colegas se acabarem assim e não quero ir pelo mesmo caminho.",
+                    "Cochilo uma horinha depois do almoço. É meio torto, mas me segura de pé até passar."
                   ]
                 }
               }
@@ -568,14 +568,14 @@
           },
           "lines": {
             "en": [
-              "Looks like %2$s pulled through. Staying awake didn't cure a thing, just meant nobody had to face four in the morning alone.",
-              "Things turned out alright, though I won't take credit for it. All I did was keep the stove warm and stay put.",
-              "Everyone in that house finally slept past sunrise. Doesn't sound like much until you've gone a week without it."
+              "Looks like %2$s pulled through. Staying up didn't cure much, just meant nobody sat alone at four AM.",
+              "Turned out fine, though I won't take credit. All I did was keep the fire going and stay put.",
+              "Everyone in that house finally slept past sunrise. Sounds small until you go a week without it."
             ],
             "pt": [
-              "Parece que %2$s escapou dessa. Ficar acordado não curou nada, só evitou que alguém passasse as quatro da manhã sozinho.",
-              "Deu tudo certo no fim, mas não vou pegar crédito por isso. Só mantive o fogo aceso e não saí de perto.",
-              "Finalmente todo mundo naquela casa dormiu até o sol raiar. Parece pouco até você passar uma semana sem pregar o olho."
+              "Parece que %2$s escapou dessa. Ficar de pé não curou nada, só evitou passar a madrugada sem ninguém.",
+              "Deu tudo certo, mas não pego crédito por isso. Só mantive o fogo aceso e não saí de perto.",
+              "Todo mundo naquela casa enfim dormiu até o sol raiar. Parece pouco até você virar uma semana."
             ]
           },
           "replies": [
@@ -588,8 +588,8 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Quiet nights like that still matter.",
-                "pt": "Essas noites sem alarde também valem."
+                "en": "Long nights like that still matter.",
+                "pt": "Essas noites longas também valem."
               },
               "phrases": [
                 "nobody sees those hours but they count",
@@ -613,14 +613,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Matters to the four people under that roof, and that's plenty. Not every job needs half the village clapping.",
-                    "Thanks for saying that. Everybody asks how the morning went, nobody asks about the four hours before it.",
-                    "I don't keep a tally on purpose. Minute I start keeping score, I'll start expecting favors back."
+                    "Matters to the family under that roof, and that's plenty. Not every job needs a crowd clapping.",
+                    "Thanks for saying that. Everyone asks how the morning went, nobody asks about the hours before it.",
+                    "I don't keep score on purpose. The minute I start tallying favors, I'll expect them back."
                   ],
                   "pt": [
-                    "Vale pras quatro pessoas daquela casa, e já tá ótimo. Nem todo trabalho precisa de plateia.",
-                    "Bom ouvir isso. Todo mundo pergunta como foi a manhã, ninguém pergunta das horas antes do sol nascer.",
-                    "Nem fico contando de propósito. Se eu começar a marcar no caderno, daqui a pouco vou querer cobrança."
+                    "Vale pra quem mora naquela casa, e já basta. Nem todo serviço precisa de plateia.",
+                    "Bom ouvir isso. Todo mundo pergunta da manhã, ninguém pergunta das horas antes do sol nascer.",
+                    "Nem fico contando de propósito. Se começar a anotar favor, daqui a pouco vou querer cobrança."
                   ]
                 }
               }
@@ -665,14 +665,14 @@
           },
           "lines": {
             "en": [
-              "Folks looking after %2$s asked me why this happens, and I told them straight I don't know. Didn't go over well.",
-              "People expect me to have some grand answer tucked in my sleeve. All I've got are two good ears and a kettle.",
-              "Could've fed some sweet line to the family of %2$s. Buys you quiet for a week, then leaves them bitter for good."
+              "The family caring for %2$s asked me why this happens. Told them straight I don't know. Didn't land well.",
+              "People expect me to keep some grand answer up my sleeve. All I've got are two ears and a kettle.",
+              "Could've fed some sweet story to the family of %2$s. Calms them down fast, then leaves them bitter."
             ],
             "pt": [
-              "O pessoal que cuida de %2$s me perguntou por que essas coisas acontecem, e mandei a real que não sei. Não pegou bem.",
-              "O povo acha que eu escondo alguma resposta pronta na manga. Tudo o que tenho é ouvido pra escutar e água pro chá.",
-              "Eu podia ter inventado uma conversa bonita pra família de %2$s. Acalma na hora, mas depois deixa mágoa pro resto da vida."
+              "A família cuidando de %2$s me perguntou por que isso acontece. Falei que não sei, e não pegou bem.",
+              "O povo acha que escondo uma resposta pronta na manga. Tudo o que tenho é ouvido e água pro chá.",
+              "Eu podia ter inventado conversa bonita pra família de %2$s. Acalma na hora, mas gera mágoa depois."
             ]
           },
           "replies": [
@@ -709,14 +709,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "I tell them I have no idea, and I'll be back Thursday with soup. That second part does the heavy lifting.",
-                    "Sometimes I just bring up a decent memory about their kin. Doesn't explain anything, just keeps things real.",
-                    "Nothing at all, most days. Sitting quiet next to somebody beats filling the room with stiff sermons."
+                    "I say I have no clue, and I'll be back Thursday with soup. That second part helps most.",
+                    "Sometimes I share a good memory about their family. Doesn't explain anything, just stays honest.",
+                    "Nothing at all, most days. Sitting beside someone beats filling the room with stiff speeches."
                   ],
                   "pt": [
-                    "Digo que não faço ideia, e que quinta-feira passo lá com sopa. É a segunda parte que segura as pontas.",
-                    "Às vezes só lembro de alguma história boa da pessoa deles. Não explica nada, mas pelo menos é verdade.",
-                    "Nada, na maioria das vezes. Ficar quieto do lado vale mais do que encher a sala de sermão engessado."
+                    "Digo que não faço ideia, e que quinta passo lá com sopa. É a segunda parte que ajuda.",
+                    "Às vezes lembro uma história boa da família deles. Não explica nada, mas pelo menos é verdade.",
+                    "Nada, na maioria das vezes. Ficar ali do lado vale mais que encher a sala de discurso pronto."
                   ]
                 }
               }
@@ -735,12 +735,11 @@
               },
               "phrases": [
                 "keep telling them the truth",
-                "stay honest about the limits"
+                "stay honest about what you know"
               ],
               "requires_any": [
-                "truth",
                 "honest",
-                "limits"
+                "truth"
               ],
               "disposition": {
                 "respect": 4,
@@ -760,14 +759,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Plan to. Gets me some cold stares right away, though I've never regretted telling the truth a year later.",
-                    "I've seen older clerics lean on cheap excuses until they start believing their own talk. Not letting that happen to me.",
-                    "Funny thing is, families remember when you didn't lie to them. Usually takes years, once the sharp hurt dulls a bit."
+                    "Plan to. Gets me cold stares right away, but I've never regretted the truth a year later.",
+                    "Seen older clerics lean on easy excuses until they believe their own talk. Not doing that.",
+                    "Families remember when you didn't lie to them. Usually takes a while, once the sharp hurt fades."
                   ],
                   "pt": [
-                    "Vou manter. Na hora o povo fecha a cara, mas um ano depois nunca me arrependi de falar a verdade.",
-                    "Já vi colega antigo se apoiar em desculpa fácil até acreditar na própria mentira. Não quero virar isso.",
-                    "O curioso é que as famílias lembram quando você não enganou elas. Só leva anos, depois que a dor aguda dá uma aliviada."
+                    "Vou manter. Na hora fecham a cara, mas um ano depois nunca me arrependi de falar a verdade.",
+                    "Já vi colega antigo usar desculpa fácil até acreditar na própria mentira. Não quero virar isso.",
+                    "As famílias lembram quando você não enganou elas. Só leva tempo, depois que a dor alivia."
                   ]
                 }
               }
@@ -786,14 +785,14 @@
           },
           "lines": {
             "en": [
-              "They caught up with me by the well last week. Didn't want anything, just thanked me for not feeding them fairy tales.",
-              "Took a whole year. The mother stopped me right in the market square to say she was furious for months, then realized I was right.",
-              "Admitted I had no answers and just kept coming by. Turns out sticking around counts for more than a slick speech."
+              "They caught me by the well last week. Didn't want a thing, just thanked me for skipping the fairy tales.",
+              "Took a full year. The mother stopped me in the square to say she was mad for months, then got it.",
+              "Told them I had no answers and kept showing up anyway. Sticking around beats a slick speech."
             ],
             "pt": [
-              "Me pararam perto do poço semana passada. Não queriam nada, só agradecer por eu não ter contado história pra boi dormir.",
-              "Levou um ano inteiro. A mãe me parou no meio da feira pra dizer que ficou furiosa meses comigo, até cair a ficha.",
-              "Falei que não tinha resposta e continuei aparecendo. No fim, ficar por perto valeu mais que qualquer discurso bonito."
+              "Me pararam no poço semana passada. Não queriam nada, só agradecer por eu não inventar história.",
+              "Levou um ano. A mãe me parou na praça pra dizer que ficou furiosa meses, até entender.",
+              "Falei que não tinha resposta e continuei indo. Ficar por perto valeu mais que discurso bonito."
             ]
           },
           "replies": [
@@ -807,17 +806,17 @@
               "outcome": "appreciated",
               "label": {
                 "en": "Glad you stuck to the truth.",
-                "pt": "Ainda bem que manteve a palavra."
+                "pt": "Ainda bem que manteve a sinceridade."
               },
               "phrases": [
                 "the honesty held up in the end",
                 "being truthful held up"
               ],
               "requires_any": [
+                "stuck",
                 "honesty",
                 "truthful",
-                "held",
-                "stuck"
+                "held"
               ],
               "disposition": {
                 "warmth": 3,
@@ -832,14 +831,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Worked out this time. Mind you, for eight solid months it looked like I'd blown the whole thing.",
-                    "Helps to hear that. I'll hold onto it next time somebody corners me with the same question, probably before Friday.",
-                    "Only worked because I kept showing up. Blunt truth by itself just sounds cold if you vanish right after."
+                    "Worked out this time. For eight straight months, though, it looked like I'd blown it.",
+                    "Helps to hear that. I'll remember it next time someone corners me, probably by Friday.",
+                    "Only worked because I kept coming back. Blunt truth feels cold if you vanish right after."
                   ],
                   "pt": [
-                    "Dessa vez deu certo. Mas olha, por oito meses seguidos achei que tinha estragado tudo.",
-                    "Bom lembrar disso. Vou guardar pra próxima vez que alguém me cercar com a mesma pergunta, capaz de ser ainda essa semana.",
-                    "Só funcionou porque continuei voltando. Verdade seca, se você some logo depois, só parece frieza."
+                    "Dessa vez deu certo. Mas por oito meses seguidos achei que tinha estragado tudo.",
+                    "Bom lembrar disso. Vou guardar pra próxima vez que me cercarem, capaz de ser ainda essa semana.",
+                    "Só funcionou porque continuei voltando. Verdade seca parece frieza se você some logo depois."
                   ]
                 }
               }
@@ -860,18 +859,18 @@
         "pt": "O que mais pesa nesse trabalho?"
       },
       "requires_any": [
+        "wears",
         "hardest",
-        "comfort",
-        "wears"
+        "comfort"
       ],
       "phrases": [
-        "what is the hardest part of being asked for comfort",
+        "what is the hardest part of offering comfort",
         "hardest thing about giving comfort"
       ]
     },
     "leave": {
-      "en": "Go on, I'll let you finish your rounds.",
-      "pt": "Pode ir, vou deixar você terminar as visitas."
+      "en": "Go on, take care out there.",
+      "pt": "Vai lá, se cuida por aí."
     }
   }
 }

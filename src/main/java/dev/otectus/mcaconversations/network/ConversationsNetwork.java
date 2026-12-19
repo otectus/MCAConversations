@@ -105,6 +105,10 @@ public final class ConversationsNetwork {
                 ConversationsNetwork::handleNativeDialogueClose);
         registrar.playToServer(NativeNpcDialogueSelectC2S.TYPE, NativeNpcDialogueSelectC2S.STREAM_CODEC,
                 ConversationsNetwork::handleNativeDialogueSelect);
+        // Protocol 9 (2.0.3): Townstead interaction routes. townstead_special_actions was reshaped into
+        // the scoped route reply; this is the client's per-screen query that the reply answers.
+        registrar.playToServer(InteractionRouteQueryC2S.TYPE, InteractionRouteQueryC2S.STREAM_CODEC,
+                ConversationsNetwork::handleRouteQuery);
         registrar.playToServer(ConversationPresenceC2S.TYPE, ConversationPresenceC2S.STREAM_CODEC,
                 ConversationsNetwork::handlePresence);
         registrar.playToServer(ConversationCloseC2S.TYPE, ConversationCloseC2S.STREAM_CODEC,
@@ -264,7 +268,26 @@ public final class ConversationsNetwork {
     }
 
     private static void handleTownsteadActions(TownsteadSpecialActionsS2C payload, IPayloadContext context) {
-        context.enqueueWork(() -> sink.townsteadActions(payload));
+        if (!payload.malformed()) {
+            context.enqueueWork(() -> sink.townsteadActions(payload));
+        }
+    }
+
+    private static void handleRouteQuery(InteractionRouteQueryC2S payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (context.player() instanceof ServerPlayer sender && payload.dimension() != null
+                    && payload.runtimeId() >= 0 && payload.request() > 0) {
+                dev.otectus.mcaconversations.compat.TownsteadSpecialActions.onQuery(sender, payload.dimension(),
+                        payload.subject(), payload.runtimeId(), payload.request());
+            }
+        });
+    }
+
+    /** Client to server: one route query for the MCA screen that just opened. */
+    public static void sendRouteQuery(InteractionRouteQueryC2S message) {
+        if (message != null) {
+            PacketDistributor.sendToServer(message);
+        }
     }
 
     public static void sendTownsteadSpecialActions(ServerPlayer player, TownsteadSpecialActionsS2C message) {
@@ -354,8 +377,8 @@ public final class ConversationsNetwork {
         PacketDistributor.sendToPlayer(player, new ConversationOpenedS2C(handle, frontend));
         if (frontend == ConversationSession.Frontend.GUI && handle != null && handle.villagerId() != null) {
             net.minecraft.world.entity.Entity target = player.serverLevel().getEntity(handle.villagerId());
-            dev.otectus.mcaconversations.compat.TownsteadSpecialActions.inspect(player, target)
-                    .ifPresent(pkt -> sendTownsteadSpecialActions(player, pkt));
+            // Unsolicited: may only invalidate a grant the client holds, never create one.
+            dev.otectus.mcaconversations.compat.TownsteadSpecialActions.revokeIfOwned(player, target);
         }
     }
 

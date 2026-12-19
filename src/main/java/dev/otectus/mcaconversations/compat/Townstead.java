@@ -60,9 +60,10 @@ public final class Townstead {
     private static final int WORK_TICKS = 100;
     private static final int HANGOUT_TICKS = 20;
     private static final int VILLAGE_TICKS = 600;
-    private static final int PERSONA_TICKS = 200;
     /** Without an event feed the Switchboard is re-read at most this often. */
     private static final int SETTINGS_POLL_TICKS = 200;
+    /** After a failed Switchboard read, retry this soon. */
+    private static final int SETTINGS_RETRY_TICKS = 40;
     /** Most queued Townstead signals; the oldest are dropped, and counted, past this. */
     static final int MAX_PENDING = 1024;
 
@@ -72,7 +73,6 @@ public final class Townstead {
     private static final Map<EntityKey, Cached<TownsteadWorkView>> WORK = new ConcurrentHashMap<>();
     private static final Map<EntityKey, Cached<TownsteadHangoutView>> HANGOUTS = new ConcurrentHashMap<>();
     private static final Map<EntityKey, Cached<TownsteadVillageView>> VILLAGES = new ConcurrentHashMap<>();
-    private static final Map<EntityKey, Cached<TownsteadPersonaView>> PERSONAS = new ConcurrentHashMap<>();
     private static final Map<ViewerKey, Cached<Set<String>>> VIEWER_TAGS = new ConcurrentHashMap<>();
     private static final Map<VillageKey, Cached<TownsteadSpiritView>> SPIRITS = new ConcurrentHashMap<>();
     private static final Map<VillageKey, Cached<TownsteadGovernanceView>> GOVERNANCE = new ConcurrentHashMap<>();
@@ -173,18 +173,29 @@ public final class Townstead {
         settings = now;
         settingsReadTick = server.getTickCount();
         if (!now.disabled().equals(before.disabled()) || now.source() != before.source()
+                || !now.systems().equals(before.systems())
                 || now.npcConversations() != before.npcConversations()) {
             bumpGeneration();
+            if (now.source() == TownsteadSettingsView.Source.KNOWN) {
+                dev.otectus.mcaconversations.compat.state.TownsteadIntegrationLedger.switchboard(
+                        now.disabled(), now.systems(), server.overworld().getGameTime());
+            }
         }
     }
 
-    /** Without an event feed, polls the Switchboard on a slow cadence; with one, does nothing. */
+    /**
+     * Reconciles the Switchboard on a slow cadence, with or without an event feed: an event can be
+     * missed (a failed subscription, a dropped queue entry), and the read is cheap. After a failed
+     * read it retries sooner, so a transient failure does not leave content off for ten seconds.
+     */
     public static void pollSettings(MinecraftServer server) {
-        if (server == null || subscribed || !active() || !bridge().has(TownsteadCapability.READ_SETTINGS)) {
+        if (server == null || !active() || !bridge().has(TownsteadCapability.READ_SETTINGS)) {
             return;
         }
         long tick = server.getTickCount();
-        if (settingsReadTick == Long.MIN_VALUE || tick - settingsReadTick >= SETTINGS_POLL_TICKS) {
+        int interval = settings.source() == TownsteadSettingsView.Source.FAILED
+                ? SETTINGS_RETRY_TICKS : SETTINGS_POLL_TICKS;
+        if (settingsReadTick == Long.MIN_VALUE || tick - settingsReadTick >= interval) {
             refreshSettings(server);
         }
     }
@@ -404,12 +415,21 @@ public final class Townstead {
         return cached(VILLAGES, key(villager), villager, VILLAGE_TICKS, () -> bridge().village(villager), false);
     }
 
-    /** Whether the villager is an authored Persona; {@link TownsteadPersonaView#UNKNOWN} when unbound. */
+    /**
+     * Whether the villager is an authored Persona, read fresh (no cache: an authorization must never
+     * ride a cached negative). Independent of {@code townsteadEnabled}: recognition is a safety read,
+     * not content. {@link TownsteadPersonaView#UNKNOWN} when unbound or unreadable. Policy decisions go
+     * through {@link dev.otectus.mcaconversations.compat.policy.InteractionPolicy}, not this.
+     */
     public static TownsteadPersonaView persona(Entity villager) {
-        if (villager == null || villager.level() == null || !has(TownsteadCapability.STORY_POLICY)) {
+        if (villager == null || villager.level() == null || !bridge().has(TownsteadCapability.STORY_POLICY)) {
             return TownsteadPersonaView.UNKNOWN;
         }
-        return cached(PERSONAS, key(villager), villager, PERSONA_TICKS, () -> bridge().persona(villager), false);
+        try {
+            return bridge().persona(villager);
+        } catch (Throwable t) {
+            return TownsteadPersonaView.UNKNOWN;
+        }
     }
 
     // --- Viewer facts ---------------------------------------------------------------------------
@@ -468,26 +488,17 @@ public final class Townstead {
      * Townstead says the viewer was told it. Identity when Persona masking is not bound.
      */
     public static String nameFor(ServerPlayer viewer, String text) {
-        if (viewer == null || text == null || text.isEmpty() || !has(TownsteadCapability.STORY_POLICY)) {
-            return text;
-        }
-        try {
-            return bridge().nameMask(viewer).apply(text);
-        } catch (Throwable t) {
-            return text;
-        }
+        return dev.otectus.mcaconversations.compat.policy.AudienceNames.forViewer(viewer, text)
+                .orElseGet(() -> dev.otectus.mcaconversations.compat.policy.AudienceNames.neutral().getString());
     }
 
-    /** As {@link #nameFor}, for text that can reach anyone: every told-only family name is hidden. */
+    /**
+     * As {@link #nameFor}, for text that can reach anyone: every told-only family name is hidden, and
+     * a text that cannot be masked comes back as the neutral reference, never raw.
+     */
     public static UnaryOperator<String> publicNameMask(MinecraftServer server) {
-        if (server == null || !has(TownsteadCapability.STORY_POLICY)) {
-            return UnaryOperator.identity();
-        }
-        try {
-            return bridge().publicNameMask(server);
-        } catch (Throwable t) {
-            return UnaryOperator.identity();
-        }
+        return text -> dev.otectus.mcaconversations.compat.policy.AudienceNames.forAnyone(server, text)
+                .orElseGet(() -> dev.otectus.mcaconversations.compat.policy.AudienceNames.neutral().getString());
     }
 
     // --- Village state --------------------------------------------------------------------------
@@ -526,11 +537,11 @@ public final class Townstead {
         if (villager == null) {
             return;
         }
-        for (Map<EntityKey, ?> cache : List.<Map<EntityKey, ?>>of(CACHE, NEEDS, CAREERS, WORK, HANGOUTS, VILLAGES,
-                PERSONAS)) {
+        for (Map<EntityKey, ?> cache : List.<Map<EntityKey, ?>>of(CACHE, NEEDS, CAREERS, WORK, HANGOUTS, VILLAGES)) {
             cache.keySet().removeIf(key -> key.uuid().equals(villager));
         }
         VIEWER_TAGS.keySet().removeIf(key -> key.villager().equals(villager));
+        dev.otectus.mcaconversations.compat.policy.PersonaAccess.invalidate(villager);
     }
 
     /** Forgets one villager's viewer-dependent facts: a relationship just moved. */
@@ -553,10 +564,11 @@ public final class Townstead {
 
     /** Drops every cached read: server stop, config change, or a test. */
     public static void clearCaches() {
-        for (Map<?, ?> cache : List.<Map<?, ?>>of(CACHE, NEEDS, CAREERS, WORK, HANGOUTS, VILLAGES, PERSONAS,
+        for (Map<?, ?> cache : List.<Map<?, ?>>of(CACHE, NEEDS, CAREERS, WORK, HANGOUTS, VILLAGES,
                 VIEWER_TAGS, SPIRITS, GOVERNANCE)) {
             cache.clear();
         }
+        dev.otectus.mcaconversations.compat.policy.PersonaAccess.clear();
         HITS.set(0L);
         MISSES.set(0L);
     }
@@ -583,6 +595,14 @@ public final class Townstead {
         closeSubscription();
         settings = TownsteadSettingsView.NONE;
         settingsReadTick = Long.MIN_VALUE;
+        try {
+            bridge().resetRuntimeHealth();
+        } catch (Throwable ignored) {
+            // A bridge that cannot reset keeps its withdrawals; nothing is widened by that.
+        }
+        // Conversations' own durable state: opened whether or not Townstead is here, never reset by its removal.
+        dev.otectus.mcaconversations.compat.state.TownsteadIntegrationLedger.serverStarted(server);
+        dev.otectus.mcaconversations.compat.state.TownsteadIntegrationLedger.prune(server.overworld().getGameTime());
         if (!active()) {
             return;
         }
@@ -590,7 +610,16 @@ public final class Townstead {
         if (bridge().has(TownsteadCapability.EVENTS)) {
             try {
                 subscription = bridge().subscribeEvents(Townstead::onSignal);
-                subscribed = true;
+                // Only listeners that were actually installed count: a pass that installed nothing
+                // must leave polling on, and gift attribution must not assume an event will come.
+                TownsteadBridge.SubscriptionReport report = bridge().lastSubscription();
+                subscribed = report.live() > 0 || report == TownsteadBridge.SubscriptionReport.NONE
+                        && !"api-v1".equals(bridge().adapter());
+                if (report.failed() > 0) {
+                    McaConversations.LOGGER.warn("Townstead event subscriptions: {} live, {} failed ({}); the "
+                            + "missing kinds are reconciled by polling.", report.live(), report.failed(),
+                            report.failedKinds());
+                }
             } catch (Throwable t) {
                 McaConversations.LOGGER.warn("Could not subscribe to Townstead's events; state is polled instead.", t);
                 subscription = () -> {
@@ -602,6 +631,7 @@ public final class Townstead {
 
     /** A world stopped: release every subscription and forget every queued signal and cached read. */
     public static void serverStopped() {
+        dev.otectus.mcaconversations.compat.state.TownsteadIntegrationLedger.serverStopped();
         closeSubscription();
         synchronized (PENDING) {
             PENDING.clear();

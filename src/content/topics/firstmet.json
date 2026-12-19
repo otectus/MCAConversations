@@ -10,14 +10,14 @@
   "return_question": "conversations.us",
   "leave_lines": {
     "en": [
-      "That's about the whole of it, anyway.",
-      "Funny how fast that turns into old news.",
+      "That's about how it went, anyway.",
+      "Weird how fast new faces stop feeling new.",
       "Either way, here we are."
     ],
     "pt": [
-      "Pelo que lembro, foi bem por aí.",
-      "Engraçado como isso já parece longe.",
-      "De todo jeito, cá estamos."
+      "Foi mais ou menos assim que aconteceu.",
+      "Doido como alguém novo logo vira rosto conhecido.",
+      "De qualquer forma, estamos aí."
     ]
   },
   "ages": [
@@ -70,14 +70,14 @@
       },
       "lines": {
         "en": [
-          "Not much of a story yet. We barely just met.",
+          "Not much of a story yet. We just met.",
           "Give it a minute. I'm still figuring out what you're like.",
-          "Wasn't that long ago, honestly. Hardly feels like old history."
+          "Wasn't even that long ago. Way too early to call it history."
         ],
         "pt": [
-          "Ainda nem tem muita história. A gente acabou de se conhecer.",
-          "Calma lá, ainda estou pegando o seu jeito.",
-          "Faz bem pouco tempo, na real. Nem dá pra chamar de passado."
+          "Nem tem muita história ainda. A gente acabou de se conhecer.",
+          "Calma aí, ainda tô pegando o seu jeito.",
+          "Nem faz tanto tempo assim. Cedo demais pra chamar de história."
         ]
       },
       "replies": [
@@ -114,13 +114,13 @@
             "lines": {
               "en": [
                 "Ask me again next week. One chat isn't enough to go on.",
-                "Hard to tell from five minutes, though you didn't scare me off.",
-                "Still deciding. I prefer seeing what folks do over guessing."
+                "Hard to say after five minutes. At least you didn't scare me off.",
+                "Still deciding. I'll wait and see what you're like in action."
               ],
               "pt": [
-                "Me pergunta semana que vem. Uma conversa só não mostra tudo.",
-                "Difícil saber em cinco minutos, mas pelo menos você não me assustou.",
-                "Ainda estou decidindo. Gosto mais de ver na prática do que ficar chutando."
+                "Me pergunta semana que vem. Uma conversa só não diz tudo.",
+                "Difícil dizer em cinco minutos. Pelo menos você não me assustou.",
+                "Ainda tô decidindo. Prefiro ver como você age na prática."
               ]
             },
             "epistemic": "inferred"
@@ -140,7 +140,7 @@
           },
           "phrases": [
             "i remember it too",
-            "that stuck with me as well"
+            "that day stuck with me"
           ],
           "requires_any": [
             "remember",
@@ -159,12 +159,12 @@
               "en": [
                 "At least we're starting on the same page.",
                 "Glad it wasn't just me. Plenty of time to talk more.",
-                "Fair enough. Next time we cross paths, we'll have more to go on."
+                "Good. Next time we run into each other, we'll have more to go on."
               ],
               "pt": [
                 "Pelo menos a gente já começa na mesma página.",
-                "Que bom que não foi só coisa da minha cabeça. Temos tempo pra conversar mais.",
-                "Justo. Na próxima vez que a gente se esbarrar, já tem mais assunto."
+                "Bom saber que não foi só comigo. Ainda temos muito tempo pra conversar.",
+                "Ótimo. Da próxima vez que a gente se cruzar, já tem mais assunto."
               ]
             },
             "epistemic": "inferred",
@@ -201,18 +201,18 @@
       "max_mentions_per_7_days": 1,
       "prompt": {
         "en": "Back when we met.",
-        "pt": "Aquele nosso primeiro encontro."
+        "pt": "Lá atrás, quando nos conhecemos."
       },
       "lines": {
         "en": [
-          "It's been a long time. Half the details are probably wrong by now, so I won't make things up.",
+          "It's been a while. Most of the details are fuzzy by now, and I'm not making them up.",
           "I remember meeting you, sure. Ask me what day of the week it was and I'm lost.",
-          "We go back far enough that the edges got blurry. Better than pretending I recall every word."
+          "We go way back, so it's a bit blurry. Beats pretending I remember every single word."
         ],
         "pt": [
-          "Já faz um bom tempo. Metade dos detalhes já sumiu, melhor não inventar moda.",
-          "Lembro de conhecer você, claro. Agora, se perguntar até o dia da semana, eu já travo.",
-          "A gente se conhece faz tempo o bastante pra memória falhar. Melhor assumir do que fingir que lembro tudo."
+          "Já faz um tempão. Quase todos os detalhes já embaralharam, e não vou inventar coisa.",
+          "Lembro de conhecer você, claro. Agora, se perguntar o dia da semana, já me perdi.",
+          "A gente se conhece há tanto tempo que já deu uma embaçada. Melhor assumir do que fingir que lembro cada palavra."
         ]
       },
       "replies": [
@@ -225,18 +225,17 @@
           "tone": "playful",
           "outcome": "engaged",
           "label": {
-            "en": "Wait, that's not how I remember it.",
-            "pt": "Espera, não foi bem assim que eu lembro."
+            "en": "Hold on, I remember it differently.",
+            "pt": "Espera, eu lembro diferente."
           },
           "phrases": [
-            "my memory of it differs",
-            "i recall it going another way"
+            "i remember it differently",
+            "my memory of it differs"
           ],
           "requires_any": [
-            "memory",
-            "recall",
+            "differently",
             "differs",
-            "thats"
+            "memory"
           ],
           "disposition": {
             "familiarity": 3,
@@ -250,14 +249,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "Could be you're right. I'm not fighting anyone over my own bad memory.",
-                "Alright, I'll take your word for it. Two people rarely remember the same day alike.",
-                "Fair shot. My brain swaps dates around all the time anyway."
+                "You might be right. I'm not arguing with anyone over my terrible memory.",
+                "I'll take your word for it. Two people never remember the same day the same way.",
+                "Could be. I mix up dates all the time anyway."
               ],
               "pt": [
-                "Capaz de você ter razão. Não vou brigar por causa da minha memória ruim.",
-                "Tá certo, confio na sua versão. Duas pessoas quase nunca lembram igual.",
-                "Pode ser mesmo. Minha cabeça troca as datas direto."
+                "Capaz de você ter razão. Não vou discutir por causa da minha memória péssima.",
+                "Confio na sua versão. Duas pessoas nunca lembram do mesmo dia do mesmo jeito.",
+                "Pode ser mesmo. Eu troco as datas direto."
               ]
             },
             "epistemic": "inferred"
@@ -272,15 +271,16 @@
           "tone": "playful",
           "outcome": "appreciated",
           "label": {
-            "en": "Fine by me, leave the details blurry.",
-            "pt": "Por mim tudo bem, deixa os detalhes vagos."
+            "en": "Fine by me, keep the details blurry.",
+            "pt": "Por mim tudo bem, deixa os detalhes meio vagos."
           },
           "phrases": [
-            "we can leave the details fuzzy"
+            "we can leave the details fuzzy",
+            "keep the details blurry"
           ],
           "requires_any": [
-            "leave",
             "details",
+            "blurry",
             "fuzzy"
           ],
           "disposition": {
@@ -295,14 +295,14 @@
             "shape": "celebrate",
             "lines": {
               "en": [
-                "Works for me. No point dressing up a story that was fine plain.",
-                "Deal. What we say today beats polishing up some old memory.",
-                "Glad you think so. Good company doesn't need a fancy origin story."
+                "Works for me. No need to dress up a story that's fine as it is.",
+                "Deal. Catching up today beats digging up every old detail.",
+                "Good. You don't need a big dramatic story just to be good friends."
               ],
               "pt": [
-                "Fechado. Não tem por que enfeitar uma história que já era boa simples.",
-                "Combinado. A conversa de hoje vale bem mais do que ficar polindo lembrança velha.",
-                "Que bom que concorda. A gente não precisa de um começo de novela."
+                "Fechado. Não tem por que enfeitar uma história que já tá boa assim.",
+                "Combinado. Conversar hoje vale bem mais do que ficar revirando cada detalhe antigo.",
+                "Ótimo. A gente não precisa de uma grande história de cinema pra se dar bem."
               ]
             },
             "epistemic": "inferred"

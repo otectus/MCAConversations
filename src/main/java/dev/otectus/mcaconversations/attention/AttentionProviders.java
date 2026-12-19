@@ -211,6 +211,12 @@ public final class AttentionProviders {
         if (!Set.of("hunger", "thirst", "fatigue", "temperature").contains(primary)) {
             return;
         }
+        // The signalled need must itself be simulated and readable: a disabled or unreadable need
+        // never becomes a care prompt.
+        if (!dev.otectus.mcaconversations.compat.FeatureGate.need(needs,
+                dev.otectus.mcaconversations.compat.FeatureGate.needIdFor(primary)).allowed()) {
+            return;
+        }
         int band = needs.inCrisis() ? 2 : 1;
         String key = villager.getUUID() + "|" + primary + "|" + band;
         Long since = NEED_SINCE.get(key);

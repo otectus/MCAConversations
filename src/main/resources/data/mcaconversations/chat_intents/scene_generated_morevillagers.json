@@ -14,23 +14,19 @@
       "keywords": {
         "easier": 1.8,
         "helps": 1.8,
-        "anything": 1.8,
         "makes": 0.8,
-        "less": 0.8,
-        "awkward": 0.8,
         "make": 0.8,
         "actually": 0.8
       },
       "requiresAny": [
         "easier",
-        "helps",
-        "anything"
+        "helps"
       ],
       "phrases": [
-        "anything that makes it less awkward",
+        "what makes it easier on you",
         "what would make it easier",
         "what actually helps with that",
-        "o que ajudaria nisso ai"
+        "o que facilita isso pra voce"
       ],
       "category": "topics"
     },
@@ -40,25 +36,23 @@
       "context": "conversations.scene.work.enderian.being_looked_at.active.respond",
       "keywords": {
         "discomfort": 1.8,
-        "awkwardness": 1.8,
-        "job": 1.8,
         "nerves": 1.8,
-        "manage": 0.8,
         "their": 0.8,
+        "arent": 0.8,
+        "problem": 0.8,
         "should": 0.8,
+        "burden": 0.8,
         "managing": 0.8,
         "falls": 0.8
       },
       "requiresAny": [
         "discomfort",
-        "awkwardness",
-        "job",
         "nerves"
       ],
       "phrases": [
-        "not your job to manage their nerves",
-        "their discomfort should not be your job",
-        "managing their awkwardness falls on you",
+        "their nerves arent your problem",
+        "their discomfort should not be your burden",
+        "managing their nerves falls on you",
         "voce nao tem que segurar a barra deles"
       ],
       "category": "topics"
@@ -99,19 +93,18 @@
         "hardest": 1.8,
         "far": 1.8,
         "whats": 0.8,
-        "toughest": 0.8,
         "those": 0.8,
-        "places": 0.8
+        "runs": 0.8
       },
       "requiresAny": [
         "hardest",
         "far"
       ],
       "phrases": [
-        "whats toughest about those far places",
+        "whats hardest about those far runs",
         "what is the hardest part of the far places",
         "hardest thing about travelling that far",
-        "o que pesa mais nesses lugares distantes"
+        "o que pesa mais nessas viagens longas"
       ],
       "category": "topics"
     },
@@ -123,8 +116,7 @@
         "fetch": 1.8,
         "journey": 1.8,
         "collect": 1.8,
-        "why": 1.8,
-        "haul": 0.8,
+        "haul": 1.8,
         "yourself": 0.8,
         "make": 0.8
       },
@@ -132,13 +124,13 @@
         "fetch",
         "journey",
         "collect",
-        "why"
+        "haul"
       ],
       "phrases": [
-        "why not go haul it yourself",
+        "you could go haul it yourself",
         "go and fetch it yourself",
         "make the journey and collect it",
-        "por que nao vai buscar voce mesma"
+        "voce podia ir buscar por conta propria"
       ],
       "category": "topics"
     },
@@ -200,9 +192,9 @@
       "keywords": {
         "walk": 1.8,
         "journey": 1.8,
-        "treat": 1.8,
+        "road": 1.8,
         "howd": 0.8,
-        "road": 0.8,
+        "treat": 0.8,
         "like": 0.8,
         "out": 0.8,
         "back": 0.8
@@ -210,7 +202,7 @@
       "requiresAny": [
         "walk",
         "journey",
-        "treat"
+        "road"
       ],
       "phrases": [
         "howd the road treat you",
@@ -228,8 +220,8 @@
         "get": 1.8,
         "give": 1.8,
         "hour": 1.8,
-        "whats": 1.8,
-        "draw": 0.8,
+        "draw": 1.8,
+        "whats": 0.8,
         "out": 0.8,
         "from": 0.8,
         "does": 0.8
@@ -238,7 +230,7 @@
         "get",
         "give",
         "hour",
-        "whats"
+        "draw"
       ],
       "phrases": [
         "whats the draw out there",
@@ -472,18 +464,18 @@
       "answer": "ask_add",
       "context": "conversations.scene.work.engineer.maintenance_round.succeeded.respond",
       "keywords": {
-        "else": 1.8,
+        "checking": 1.8,
         "list": 1.8,
         "add": 1.8,
         "anything": 0.8,
+        "else": 0.8,
         "need": 0.8,
-        "checking": 0.8,
         "next": 0.8,
         "belongs": 0.8,
         "should": 0.8
       },
       "requiresAny": [
-        "else",
+        "checking",
         "list",
         "add"
       ],
@@ -536,7 +528,6 @@
         "simpler": 1.8,
         "simple": 1.8,
         "instead": 1.8,
-        "why": 0.8,
         "build": 0.8,
         "something": 0.8,
         "version": 0.8,
@@ -549,10 +540,10 @@
         "instead"
       ],
       "phrases": [
-        "why not build something simpler instead",
+        "build something simpler instead",
         "make something simpler instead",
         "a simple version that always works",
-        "por que nao faz algo mais simples"
+        "faz algo mais simples entao"
       ],
       "category": "topics"
     },
@@ -589,21 +580,19 @@
       "context": "conversations.scene.work.engineer.prototype_fault.blocked.respond",
       "keywords": {
         "iron": 1.8,
-        "need": 0.8,
-        "haul": 0.8,
+        "bring": 0.8,
         "some": 0.8,
         "let": 0.8,
-        "bring": 0.8,
         "fetch": 0.8
       },
       "requiresAny": [
         "iron"
       ],
       "phrases": [
-        "need me to haul you some iron",
+        "i can bring you some iron",
         "let me bring you iron",
         "i will fetch iron for it",
-        "quer que eu traga ferro pra peca"
+        "posso te trazer um pouco de ferro"
       ],
       "category": "topics"
     },
@@ -615,9 +604,9 @@
         "keep": 1.8,
         "salvage": 1.8,
         "came": 1.8,
-        "anything": 1.8,
+        "saving": 1.8,
+        "anything": 0.8,
         "worth": 0.8,
-        "saving": 0.8,
         "from": 0.8,
         "wreck": 0.8,
         "out": 0.8
@@ -626,7 +615,7 @@
         "keep",
         "salvage",
         "came",
-        "anything"
+        "saving"
       ],
       "phrases": [
         "anything worth saving from the wreck",
@@ -644,9 +633,9 @@
         "walking": 1.8,
         "abandon": 1.8,
         "skill": 1.8,
-        "knowing": 1.8,
+        "quit": 1.8,
+        "knowing": 0.8,
         "when": 0.8,
-        "quit": 0.8,
         "takes": 0.8,
         "nerve": 0.8,
         "too": 0.8,
@@ -659,7 +648,7 @@
         "walking",
         "abandon",
         "skill",
-        "knowing"
+        "quit"
       ],
       "phrases": [
         "knowing when to quit takes nerve too",
@@ -704,8 +693,8 @@
         "stayed": 1.8,
         "kept": 1.8,
         "staying": 1.8,
-        "through": 1.8,
-        "stuck": 0.8,
+        "stuck": 1.8,
+        "through": 0.8,
         "dull": 0.8,
         "part": 0.8,
         "past": 0.8,
@@ -716,7 +705,7 @@
         "stayed",
         "kept",
         "staying",
-        "through"
+        "stuck"
       ],
       "phrases": [
         "you stuck with it through the dull part",
@@ -787,10 +776,8 @@
       "keywords": {
         "meal": 1.8,
         "bone": 1.8,
-        "need": 0.8,
-        "some": 0.8,
-        "ill": 0.8,
         "bring": 0.8,
+        "some": 0.8,
         "let": 0.8,
         "fetch": 0.8
       },
@@ -799,10 +786,10 @@
         "bone"
       ],
       "phrases": [
-        "need some bone meal ill bring it",
+        "i can bring you some bone meal",
         "i can bring you bone meal",
         "let me fetch bone meal for that",
-        "quer farinha de osso eu trago pra voce"
+        "posso te trazer farinha de osso"
       ],
       "category": "topics"
     },
@@ -839,23 +826,23 @@
       "context": "conversations.scene.work.florist.followup",
       "keywords": {
         "hardest": 1.8,
-        "bloom": 1.8,
-        "whats": 1.8,
-        "worst": 0.8,
-        "when": 0.8,
-        "crop": 0.8,
-        "fails": 0.8
+        "orders": 1.8,
+        "blooms": 1.8,
+        "whats": 0.8,
+        "order": 0.8,
+        "put": 0.8,
+        "together": 0.8
       },
       "requiresAny": [
         "hardest",
-        "bloom",
-        "whats"
+        "orders",
+        "blooms"
       ],
       "phrases": [
-        "whats worst when a crop fails",
-        "what is the hardest part of a bloom that fails",
-        "hardest thing about a failed bloom",
-        "o que pesa mais quando a flor morre"
+        "whats the hardest order to put together",
+        "what is the hardest part of flower orders",
+        "hardest thing about arranging blooms",
+        "qual e a encomenda mais dificil de montar"
       ],
       "category": "topics"
     },
@@ -1026,8 +1013,8 @@
         "admitting": 1.8,
         "share": 1.8,
         "owning": 1.8,
-        "takes": 1.8,
-        "guts": 0.8,
+        "guts": 1.8,
+        "takes": 0.8,
         "own": 0.8,
         "part": 0.8,
         "hard": 0.8,
@@ -1038,7 +1025,7 @@
         "admitting",
         "share",
         "owning",
-        "takes"
+        "guts"
       ],
       "phrases": [
         "takes guts to own your part",
@@ -1133,8 +1120,8 @@
         "hardest": 1.8,
         "track": 1.8,
         "tracks": 1.8,
-        "wears": 0.8,
-        "down": 0.8,
+        "whats": 0.8,
+        "part": 0.8,
         "long": 0.8
       },
       "requiresAny": [
@@ -1143,10 +1130,10 @@
         "tracks"
       ],
       "phrases": [
-        "what wears you down on long tracks",
+        "whats the hardest part of a long track",
         "what is the hardest part of a long track",
         "hardest thing about following a track",
-        "o que cansa mais num rastro longo"
+        "qual e a parte mais dura num rastro longo"
       ],
       "category": "topics"
     },
@@ -1365,7 +1352,7 @@
         "open up new ground then",
         "then open new ground",
         "start a fresh working somewhere else",
-        "abre um terreno novo entao"
+        "abre uma frente nova entao"
       ],
       "category": "topics"
     },
@@ -1482,7 +1469,6 @@
       "keywords": {
         "propped": 1.8,
         "clear": 1.8,
-        "timber": 1.8,
         "braced": 1.8,
         "stay": 0.8,
         "out": 0.8,
@@ -1490,18 +1476,18 @@
         "its": 0.8,
         "until": 0.8,
         "keep": 0.8,
-        "face": 0.8
+        "face": 0.8,
+        "safe": 0.8
       },
       "requiresAny": [
         "propped",
         "clear",
-        "timber",
         "braced"
       ],
       "phrases": [
         "stay out till its braced",
         "stay out until it is propped",
-        "keep clear of that face until the timber is in",
+        "keep clear of that face until the roof is safe",
         "nao desce la antes de escorar"
       ],
       "category": "topics"
@@ -1642,7 +1628,6 @@
         "carriers": 1.8,
         "loads": 1.8,
         "people": 1.8,
-        "why": 0.8,
         "haul": 0.8,
         "between": 0.8,
         "two": 0.8,
@@ -1659,10 +1644,10 @@
         "people"
       ],
       "phrases": [
-        "why not split the haul between two people",
+        "could you split the haul between two people",
         "split the load across two carriers",
         "carry it in two loads instead of one",
-        "por que nao dividir a carga em dois"
+        "que tal dividir a carga em dois"
       ],
       "category": "topics"
     },
@@ -1716,7 +1701,7 @@
         "i can bring some quartz to fill the pack",
         "i can bring you quartz",
         "let me fetch quartz for that",
-        "posso trazer um pouco de quartzo para completar"
+        "posso trazer quartzo pra completar a carga"
       ],
       "category": "topics"
     },
@@ -1807,12 +1792,13 @@
         "pages": 1.8,
         "experience": 1.8,
         "learning": 1.8,
-        "eleven": 0.8,
+        "nine": 0.8,
         "years": 0.8,
         "road": 0.8,
         "fits": 0.8,
         "two": 0.8,
         "whole": 0.8,
+        "career": 0.8,
         "written": 0.8,
         "down": 0.8
       },
@@ -1822,10 +1808,10 @@
         "learning"
       ],
       "phrases": [
-        "eleven years on the road fits on two pages",
-        "two pages is eleven years of learning",
+        "nine years on the road fits on two pages",
+        "two pages is a whole career of learning",
         "that is your whole experience written down",
-        "onze anos de estrada couberam em duas folhas"
+        "nove anos de estrada couberam em duas folhas"
       ],
       "category": "topics"
     },
@@ -2019,24 +2005,27 @@
       "keywords": {
         "honest": 1.8,
         "caution": 1.8,
-        "youre": 1.8,
-        "right": 0.8,
-        "guess": 0.8,
+        "sure": 1.8,
+        "smart": 0.8,
+        "hold": 0.8,
+        "off": 0.8,
+        "till": 0.8,
+        "youre": 0.8,
         "holding": 0.8,
         "back": 0.8,
         "until": 0.8,
-        "sure": 0.8
+        "right": 0.8
       },
       "requiresAny": [
         "honest",
         "caution",
-        "youre"
+        "sure"
       ],
       "phrases": [
-        "youre right not to guess",
+        "smart to hold off till youre sure",
         "holding back until you are sure is honest",
         "your caution there is right",
-        "voce faz bem em nao chutar"
+        "faz bem em esperar ter certeza"
       ],
       "category": "topics"
     },
@@ -2150,13 +2139,14 @@
         "boats": 1.8,
         "result": 1.8,
         "right": 1.8,
-        "wrecks": 0.8,
-        "means": 0.8,
-        "jobs": 0.8,
-        "done": 0.8,
+        "every": 0.8,
+        "clear": 0.8,
+        "run": 0.8,
+        "proves": 0.8,
+        "got": 0.8,
         "still": 0.8,
         "work": 0.8,
-        "ground": 0.8
+        "stayed": 0.8
       },
       "requiresAny": [
         "absence",
@@ -2165,10 +2155,10 @@
         "right"
       ],
       "phrases": [
-        "no wrecks means your jobs done right",
+        "every clear run proves you got it right",
         "an absence is still your work",
-        "the boats that did not ground are your result",
-        "nenhum encalhe ja prova seu trabalho"
+        "the boats that stayed clear are your result",
+        "cada travessia limpa prova seu acerto"
       ],
       "category": "topics"
     },

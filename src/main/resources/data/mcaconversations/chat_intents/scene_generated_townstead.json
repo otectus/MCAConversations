@@ -748,7 +748,7 @@
       "phrases": [
         "much left on your plate today",
         "whats left to do today",
-        "ainda falta muita coisa para hoje",
+        "ainda falta muita coisa pra hoje",
         "o que ainda falta fazer hoje"
       ],
       "category": "topics"
@@ -773,7 +773,7 @@
       "phrases": [
         "hang in there almost done",
         "youre nearly there",
-        "aguenta firme falta pouco agora",
+        "aguenta firme ta quase acabando",
         "voce ja esta quase la"
       ],
       "category": "topics"
@@ -838,7 +838,7 @@
         "best": 1.8,
         "melhor": 1.8,
         "which": 1.8,
-        "years": 0.8,
+        "years": 1.8,
         "stand": 0.8,
         "out": 0.8,
         "most": 0.8,
@@ -847,7 +847,8 @@
       "requiresAny": [
         "best",
         "melhor",
-        "which"
+        "which",
+        "years"
       ],
       "phrases": [
         "which years stand out the most",
@@ -865,16 +866,17 @@
         "lived": 1.8,
         "vivida": 1.8,
         "sounds": 1.8,
+        "count": 1.8,
         "like": 0.8,
         "made": 0.8,
-        "count": 0.8,
         "life": 0.8,
         "well": 0.8
       },
       "requiresAny": [
         "lived",
         "vivida",
-        "sounds"
+        "sounds",
+        "count"
       ],
       "phrases": [
         "sounds like you made it count",
@@ -1347,7 +1349,7 @@
       "phrases": [
         "need an extra hand with the work",
         "need a hand with the seasons work",
-        "quer uma mao com o servico da epoca",
+        "quer uma ajuda com o servico",
         "precisa de ajuda com o trabalho da estacao"
       ],
       "category": "topics"
@@ -1357,24 +1359,87 @@
       "answer": "what_this_time_brings",
       "context": "conversations.scene.season.by_the_calendar.respond",
       "keywords": {
+        "happens": 1.8,
         "bring": 1.8,
         "traz": 1.8,
-        "usually": 1.8,
-        "happens": 0.8,
+        "usually": 0.8,
         "time": 0.8,
         "year": 0.8,
-        "does": 0.8
+        "does": 0.8,
+        "month": 0.8
       },
       "requiresAny": [
+        "happens",
         "bring",
-        "traz",
-        "usually"
+        "traz"
       ],
       "phrases": [
         "what usually happens this time of year",
         "what does this time of year bring",
-        "o que costuma ter nessa epoca",
+        "what happens this month",
+        "o que costuma rolar nessa epoca",
         "o que esta epoca do ano traz"
+      ],
+      "category": "topics"
+    },
+    "scene.wellbeing.dry_throat.ask_why_thirsty": {
+      "question": "conversations.scene.wellbeing.dry_throat.respond",
+      "answer": "ask_why_thirsty",
+      "context": "conversations.scene.wellbeing.dry_throat.respond",
+      "keywords": {
+        "kept": 1.8,
+        "drinking": 1.8,
+        "drink": 1.8,
+        "impediu": 1.8,
+        "beber": 1.8,
+        "whats": 0.8,
+        "from": 0.8,
+        "getting": 0.8
+      },
+      "requiresAny": [
+        "kept",
+        "drinking",
+        "drink",
+        "impediu",
+        "beber"
+      ],
+      "phrases": [
+        "whats kept you from getting a drink",
+        "what kept you from drinking",
+        "o que te impediu de beber alguma coisa",
+        "o que te impediu de beber"
+      ],
+      "category": "topics"
+    },
+    "scene.wellbeing.dry_throat.offer_drink": {
+      "question": "conversations.scene.wellbeing.dry_throat.respond",
+      "answer": "offer_drink",
+      "context": "conversations.scene.wellbeing.dry_throat.respond",
+      "keywords": {
+        "drink": 1.8,
+        "water": 1.8,
+        "beber": 1.8,
+        "agua": 1.8,
+        "trazer": 1.8,
+        "wait": 0.8,
+        "here": 0.8,
+        "ill": 0.8,
+        "bring": 0.8,
+        "something": 0.8,
+        "let": 0.8
+      },
+      "requiresAny": [
+        "drink",
+        "water",
+        "beber",
+        "agua",
+        "trazer"
+      ],
+      "phrases": [
+        "wait here ill bring you something to drink",
+        "let me bring you something to drink",
+        "espera aqui vou trazer algo pra voce beber",
+        "deixa eu trazer algo pra voce beber"
       ],
       "category": "topics"
     },

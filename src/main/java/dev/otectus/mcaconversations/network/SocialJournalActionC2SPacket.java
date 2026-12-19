@@ -152,7 +152,8 @@ public record SocialJournalActionC2SPacket(
                 boolean ok = CorrespondenceManager.respondToLateLetterPure(
                         life, rels, sender.getUUID(), id, message.argument(),
                         SocialClockGovernor.businessDay(sender.getServer()),
-                        dev.otectus.mcaconversations.util.WorldClock.gameTime(sender.getServer()));
+                        dev.otectus.mcaconversations.util.WorldClock.gameTime(sender.getServer()),
+                        dev.otectus.mcaconversations.compat.policy.CorrespondencePolicy.gate(sender.getServer()));
                 if (ok) SocialJournalService.sendSyncTo(sender);
                 return ok;
             }).orElse(false);

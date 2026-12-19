@@ -12,14 +12,14 @@
   "return_question": "conversations.cat.personal",
   "leave_lines": {
     "en": [
-      "Keep an eye on the moonrise if you travel late.",
-      "I need quiet air before my temper drifts.",
-      "Walk safe under clear skies tonight."
+      "Keep an eye on the moon if you're out late.",
+      "I need some fresh air before my head starts pounding again.",
+      "Take care of yourself out there tonight."
     ],
     "pt": [
-      "Olhe bem a lua se sair tarde da vila.",
-      "Preciso respirar ar calmo antes que a noite aperte.",
-      "Siga com segurança sob o céu aberto."
+      "Fica de olho na lua se for sair tarde.",
+      "Preciso tomar um ar antes que minha cabeça comece a doer de novo.",
+      "Vai com cuidado se andar tarde pela estrada."
     ]
   },
   "ages": [
@@ -27,30 +27,30 @@
     "adult"
   ],
   "leave_label": {
-    "en": "I'll give you some breathing room.",
-    "pt": "Vou deixar você respirar em paz."
+    "en": "I'll give you some space.",
+    "pt": "Vou te dar um espaço."
   },
   "followup": {
     "prompt": {
-      "en": "Wanted to ask anything else while my head's still clear?",
-      "pt": "Quer conversar mais enquanto minha mente está firme?"
+      "en": "Anything else you wanted to ask while my head's clear?",
+      "pt": "Quer perguntar mais alguma coisa enquanto tô de cabeça limpa?"
     },
     "leave": {
-      "en": "Stay clear of the woods on full nights.",
-      "pt": "Fique longe da mata em noite de lua cheia."
+      "en": "Stay out of the woods on full moons.",
+      "pt": "Fica longe da mata em noite de lua cheia."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Before my joints hurt and the moon starts tugging, mornings still feel almost ordinary.",
-        "Hardest promise is keeping a civil tongue when every hound in the county keeps barking.",
-        "You count lunar quarters the way farmers count rainclouds — always bracing for the worst evening."
+        "Between full moons, mornings almost feel normal again. Until my joints start aching.",
+        "It's hard staying polite when every dog in town won't stop barking at you.",
+        "You start watching the moon phases the way farmers watch storm clouds. Just waiting for the bad night."
       ],
       "pt": [
-        "Antes de os ossos pesarem com a lua, as manhãs quase parecem normais de novo.",
-        "O mais difícil é manter a calma quando todo cachorro da redondeza não para de latir.",
-        "A gente passa a contar as fases da lua como lavrador conta nuvem de chuva."
+        "Entre uma lua cheia e outra, as manhãs quase parecem normais. Até o corpo começar a doer.",
+        "É difícil manter a paciência quando todo cachorro da vila não para de latir pra você.",
+        "Você passa a olhar as fases da lua igual fazendeiro olha nuvem de chuva. Só esperando a noite ruim."
       ]
     },
     "open": {
@@ -65,19 +65,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Living with what follows the change.",
+        "en": "Dealing with life after the change.",
         "pt": "Lidando com a vida depois da mudança."
       },
       "lines": {
         "en": [
-          "Worst lie people tell is that waking up human afterward feels fresh — mostly your ribs ache and you spend daylight fixing latches you tore open.",
-          "Nobody teaches you how sharp woodsmoke and wool smell once your blood changes, or how hard staying polite feels.",
-          "As long as the moon stays thin, I can sit by the well like anyone else; when it fattens up, I stop trusting my own grip."
+          "Waking up human again doesn't feel great. Your whole body aches and you're fixing doors you broke.",
+          "Nobody warns you how sharp your senses get. Smoke, wool, voices, all of it hits way too hard.",
+          "When the moon's thin, I feel like myself. Once it gets close to full, I don't even trust my own hands."
         ],
         "pt": [
-          "Mentira dizer que voltar à forma humana traz alívio — o corpo inteiro dói e o dia vira consertar o que o medo estragou.",
-          "Ninguém avisa como os cheiros e ruídos ficam altos depois da mudança, nem o esforço pra manter a calma.",
-          "Com a lua fina eu consigo conversar aqui como qualquer um; quando ela enche, nem eu confio em mim."
+          "Voltar a ser humano não dá alívio nenhum. O corpo inteiro dói e você passa o dia consertando porta quebrada.",
+          "Ninguém avisa o quanto os sentidos ficam aguçados. Fumaça, lã, conversa, tudo bate forte demais.",
+          "Com a lua fina eu me sinto normal. Quando ela vai enchendo, eu não confio nem nas minhas próprias mãos."
         ]
       },
       "replies": [
@@ -90,23 +90,22 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What hits hardest right after turning back?",
-            "pt": "O que pesa mais logo depois que a transformação passa?"
+            "en": "What hits hardest right after you turn back?",
+            "pt": "O que é mais difícil logo depois que você volta ao normal?"
           },
           "phrases": [
-            "what hits hardest right after turning back",
-            "how does reverting feel afterward"
+            "what hits hardest right after you turn back",
+            "how does changing back feel afterward"
           ],
           "phrases_pt": [
-            "o que pesa mais depois que volta ao normal",
+            "o que e mais dificil depois que volta ao normal",
             "como voce se sente depois da lua cheia"
           ],
           "requires_any": [
-            "turning",
-            "reverting",
-            "pesado",
-            "pesa",
-            "transformacao",
+            "turn",
+            "changing",
+            "hardest",
+            "dificil",
             "volta",
             "cheia"
           ],
@@ -121,12 +120,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "The hunger for sleep and the awful certainty you can't recall every fence you crossed in beast skin.",
-                "Shivering in cold grass holding torn sleeves, trying to look casual before the baker walks past."
+                "Being dead tired, and realizing there are big blanks in what you remember from the night before.",
+                "Waking up freezing in the grass with ripped clothes, trying to act normal before the baker sees you."
               ],
               "pt": [
-                "O cansaço nos ossos e a dúvida sobre que cerca você pulou sem lembrar de nada.",
-                "Acordar tremendo na relva fria tentando parecer normal antes que a vila desperte."
+                "O cansaço absurdo, e perceber que tem um monte de buraco no que você lembra da noite anterior.",
+                "Acordar tremendo na grama de roupa rasgada, tentando parecer normal antes que o padeiro passe."
               ]
             },
             "epistemic": "observed",
@@ -143,22 +142,23 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Keeping steady in daylight already proves how hard you fight it.",
-            "pt": "Segurar a calma de dia já mostra o quanto você luta contra isso."
+            "en": "Staying in control during the day shows how hard you fight it.",
+            "pt": "Manter o controle de dia já mostra o quanto você luta contra isso."
           },
           "phrases": [
-            "keeping steady in daylight shows strength",
-            "you fight hard to keep restraint"
+            "staying in control during the day shows strength",
+            "you fight hard to keep control"
           ],
           "phrases_pt": [
-            "segurar a calma mostra forca",
-            "voce se esforca muito para manter controle"
+            "manter o controle mostra sua forca",
+            "voce luta muito para manter o controle"
           ],
           "requires_any": [
-            "restraint",
-            "daylight",
+            "control",
+            "fight",
+            "strength",
             "controle",
-            "calma",
+            "luta",
             "forca"
           ],
           "disposition": {
@@ -172,12 +172,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Means more than you guess hearing someone count the fight instead of just the claws.",
-                "Thank you. Keeping that grip intact is the whole reason I lock my shed early."
+                "Thanks. Usually people only see the claws, not how hard I'm trying to hold it together.",
+                "I appreciate that. That's the whole reason I lock myself in the shed early."
               ],
               "pt": [
-                "Vale mais do que imagina ouvir alguém reconhecer o esforço e não só as garras.",
-                "Obrigado. É por isso que tranco meu paiol cedo antes que a lua suba."
+                "Valeu. Normalmente o pessoal só olha pras garras, não pro esforço que faço pra me segurar.",
+                "Agradeço de verdade. É exatamente por isso que me tranco no galpão mais cedo."
               ]
             },
             "epistemic": "observed",
@@ -199,8 +199,8 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Bracing against the pull of a full moon.",
-        "pt": "Se preparando para o peso da lua cheia."
+        "en": "Getting ready for the full moon.",
+        "pt": "Se preparando pra lua cheia."
       },
       "replies": [
         {
@@ -212,23 +212,26 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "When moonrise nears, don't carry the lock-up alone — let allies check the bolts.",
-            "pt": "Quando a lua chegar, não encare a tranca sozinho — deixe aliados ajudarem."
+            "en": "Next full moon, let friends help check the locks with you.",
+            "pt": "Na próxima lua cheia, deixa os amigos ajudarem a conferir as trancas."
           },
           "phrases": [
-            "share the lockup with allies near moonrise",
-            "let allies help check the bolts"
+            "let friends help check the locks before full moon",
+            "let allies check the door bolts with you"
           ],
           "phrases_pt": [
-            "conte com aliados antes da lua cheia",
-            "deixe aliados conferirem a tranca"
+            "deixa os amigos ajudarem com as trancas",
+            "conte com aliados para conferir a tranca"
           ],
           "requires_any": [
-            "moonrise",
-            "bolts",
+            "friends",
+            "locks",
             "allies",
-            "aliados",
-            "tranca"
+            "bolts",
+            "amigos",
+            "trancas",
+            "tranca",
+            "aliados"
           ],
           "disposition": {
             "trust": 2,
@@ -247,12 +250,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Having one clear-headed friend checking the iron bar before twilight beats relying on willpower alone.",
-                "If my lantern goes blue by the shed door next week, leave word and steer folks elsewhere."
+                "Having someone check the door bar from the outside beats trusting my own willpower.",
+                "If you see my shed bolted early next week, do me a favor and keep people away from it."
               ],
               "pt": [
-                "Ter alguém lúcido conferindo a barra antes do anoitecer vale bem mais que só teimosia.",
-                "Se eu fechar o paiol mais cedo semana que vem, ajude a manter o povo longe."
+                "Ter alguém conferindo a trava por fora vale muito mais do que confiar só na força de vontade.",
+                "Se você vir meu galpão trancado cedo semana que vem, faz o favor de manter o pessoal longe de lá."
               ]
             },
             "epistemic": "observed",
@@ -269,20 +272,21 @@
           "tone": "blunt",
           "outcome": "resisted",
           "label": {
-            "en": "Just keep away from livestock fences when the sky goes round.",
-            "pt": "Só fique longe dos cercados quando a lua arredondar."
+            "en": "Just stay away from the livestock pens when you change.",
+            "pt": "Só fica longe dos cercados dos animais quando você se transformar."
           },
           "phrases": [
-            "stay away from fences when moon fills",
-            "keep away from livestock fences tonight"
+            "stay away from the livestock pens when you change",
+            "keep away from the pasture fences tonight"
           ],
           "phrases_pt": [
-            "fique longe dos cercados na lua cheia",
-            "nao chegue perto dos animais na lua"
+            "fica longe dos cercados dos animais",
+            "mantenha distancia dos cercados e dos animais"
           ],
           "requires_any": [
-            "fences",
             "livestock",
+            "pens",
+            "fences",
             "cercados",
             "animais"
           ],
@@ -303,12 +307,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Already ahead of you. Oak doors don't open from outside once I throw the bar.",
-                "Fair warning — I walk out past the ridge before clouds clear anyway."
+                "Way ahead of you. I bolt the shed door heavy enough that I can't break out.",
+                "Don't worry. I usually head way out past the ridge before dark anyway."
               ],
               "pt": [
-                "Já faço isso há meses. Ninguém passa por essa porta depois que travo por dentro.",
-                "Certo — saio para longe da cerca antes mesmo das nuvens abrirem."
+                "Já pensei nisso faz tempo. Eu travo o galpão firme o bastante pra eu não conseguir arrombar.",
+                "Fica tranquilo. Eu costumo ir pra bem longe, depois do morro, antes mesmo de escurecer."
               ]
             },
             "epistemic": "observed",
@@ -353,19 +357,19 @@
       "max_mentions_per_7_days": 3,
       "vars_used": [],
       "prompt": {
-        "en": "Catching breath while still holding human shape.",
-        "pt": "Respirando aliviado enquanto mantém a forma humana."
+        "en": "Dealing with wolf senses in human form.",
+        "pt": "Lidando com os sentidos de lobo na forma humana."
       },
       "lines": {
         "en": [
-          "Sunlight feels sharp when your ears still hear leather boots three pastures away.",
-          "People drop silver coins on market counters without realizing my knuckles prickle just standing across the stall.",
-          "Every clear afternoon I can speak cleanly like this feels borrowed against the next full sky."
+          "Daylight gives me a headache when I can still hear boots walking three fields away.",
+          "People toss silver coins on the stall counter without knowing it makes my hands sting from here.",
+          "Every normal afternoon where I can just stand here and chat feels like borrowed time."
         ],
         "pt": [
-          "O sol parece mais forte quando o ouvido ainda alcança passos lá no outro pasto.",
-          "O povo joga moeda na banca sem imaginar que o cheiro de metal e fumaça arde perto demais.",
-          "Toda tarde em que consigo conversar assim em paz parece emprestada até a próxima lua cheia."
+          "A luz do dia dá dor de cabeça quando eu ainda escuto passos lá do outro pasto.",
+          "O pessoal joga moeda de prata no balcão sem saber que minha mão já arde só de ficar perto.",
+          "Cada tarde normal em que eu consigo parar aqui e conversar parece tempo emprestado."
         ]
       },
       "replies": [
@@ -378,22 +382,23 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What sets your nerves on edge first when night closes in?",
-            "pt": "O que te deixa mais inquieto quando a noite fecha?"
+            "en": "What's the first warning sign when dusk hits?",
+            "pt": "Qual é o primeiro sinal de aviso quando começa a escurecer?"
           },
           "phrases": [
-            "what sets your nerves on edge when night falls",
-            "what puts your nerves on edge at dusk"
+            "what is the first warning sign at dusk",
+            "what triggers it first when night falls"
           ],
           "phrases_pt": [
-            "o que te deixa inquieto quando anoitece",
-            "como o corpo fica inquieto ao anoitecer"
+            "qual e o primeiro sinal quando escurece",
+            "o que dispara o aviso ao anoitecer"
           ],
           "requires_any": [
-            "nerves",
-            "edge",
-            "inquieto",
-            "anoitece"
+            "warning",
+            "sign",
+            "triggers",
+            "sinal",
+            "aviso"
           ],
           "disposition": {
             "familiarity": 2,
@@ -406,12 +411,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Pulse pounding behind my ribs right before sunset, and every campfire smoke scent turning twice as bright.",
-                "When my jaw clamps tight over cold water, that's my signal to bolt the door immediately."
+                "My heart starts racing right before sunset, and campfire smoke suddenly smells way too strong.",
+                "When my jaw tightens up and cold water doesn't calm me down, I know it's time to lock the door."
               ],
               "pt": [
-                "O pulso acelerando antes do pôr do sol e o cheiro da fogueira ficando forte demais.",
-                "Quando a mão começa a tremer mesmo na água fria, sei que é hora de ir pra longe."
+                "Meu coração dispara logo antes do pôr do sol, e o cheiro de fumaça fica forte demais do nada.",
+                "Quando o maxilar trava e nem água fria me acalma, eu sei que já passou da hora de trancar a porta."
               ]
             },
             "epistemic": "observed",
@@ -428,22 +433,22 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "You're still yourself right here — hold onto that.",
-            "pt": "Você ainda é você mesmo aqui — se agarre nisso."
+            "en": "You're still yourself right now. That counts for a lot.",
+            "pt": "Você ainda é você mesmo agora. Isso conta muito."
           },
           "phrases": [
-            "you are still yourself hold onto that",
-            "hold onto who you are in daylight"
+            "you are still yourself right now",
+            "remember you are still yourself"
           ],
           "phrases_pt": [
-            "voce ainda e voce mesmo segure isso",
-            "segure quem voce mesmo e de dia"
+            "voce ainda e voce mesmo agora",
+            "lembra que voce ainda e voce mesmo"
           ],
           "requires_any": [
             "yourself",
-            "onto",
+            "counts",
             "mesmo",
-            "segure"
+            "conta"
           ],
           "disposition": {
             "warmth": 2,
@@ -456,12 +461,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "That helps more than silver chains ever did. Remembering my own voice matters.",
-                "Right — you don't lose who you are just because your shadow grew teeth."
+                "Hearing that helps more than any lock or chain. Feels good being talked to like a person.",
+                "Yeah. Bad nights don't erase who I am the rest of the month."
               ],
               "pt": [
-                "Isso segura mais do que corrente nenhuma. Lembrar da própria voz faz diferença.",
-                "Verdade — ninguém deixa de ser gente só porque a noite cobra um preço."
+                "Ouvir isso ajuda mais que qualquer tranca ou corrente. Faz bem ser tratado como gente.",
+                "Pois é. Umas noites ruins não apagam quem eu sou no resto do mês."
               ]
             },
             "epistemic": "observed",

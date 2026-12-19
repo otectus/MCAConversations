@@ -9,42 +9,42 @@
   "return_question": "conversations.cat.mobcompat",
   "leave_lines": {
     "en": [
-      "Don't bump the phials on your way out, sweetie.",
-      "Keep your boots out of my bog moss.",
-      "Off with you before the simmering pot boils over."
+      "Watch the bottles on your way out. I'm not mopping up poison again.",
+      "Keep those muddy boots off my moss.",
+      "Go on, shoo. My pot's about to boil over."
     ],
     "pt": [
-      "Nao esbarre nos frascos ao sair, docinho.",
-      "Tire essas botas do meu musgo do brejo.",
-      "Va andando antes que o caldeirao transborde."
+      "Cuidado com os frascos ao sair. Não quero limpar veneno do chão de novo.",
+      "Tira essas botas sujas do meu musgo.",
+      "Vai andando, vai. Meu caldeirão já vai transbordar."
     ]
   },
   "ages": ["teen", "adult"],
   "leave_label": {
-    "en": "I'll let your potions simmer in peace.",
-    "pt": "Vou deixar suas pocoes ferverem em paz."
+    "en": "I'll get out of your hair before something boils over.",
+    "pt": "Vou sair da frente antes que alguma coisa transborde."
   },
   "followup": {
     "prompt": {
-      "en": "Care to pry into another bottled secret?",
-      "pt": "Quer bisbilhotar mais algum segredo engarrafado?"
+      "en": "Want to poke around the rest of my shelves, or are we done?",
+      "pt": "Quer bisbilhotar o resto das minhas prateleiras ou já acabou?"
     },
     "leave": {
-      "en": "Mind the fumes—I'm off.",
-      "pt": "Cuidado com os vapores, ja vou indo."
+      "en": "Watch the fumes. I'm heading out.",
+      "pt": "Cuidado com a fumaça. Já vou indo."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Sugar, spider eye, and glowing dust—folk call it wicked until winter fever knocks on their shutter.",
-        "Every swamp bubble hides a root or a sting. Know which is poison and which saves your skin.",
-        "Clerics brew in tidy libraries and burn their fingers anyway. Swamp glass lasts longer."
+        "Sugar, spider eye, glowstone dust. Everyone calls it creepy until they catch a winter fever.",
+        "Everything in a swamp either heals you or bites back. The trick is knowing which is which.",
+        "Village clerics brew in spotless rooms and still burn their fingers. My bottles turn out stronger."
       ],
       "pt": [
-        "Acucar, olho de aranha e po brilhante: todo mundo chama de maldade ate a febre chegar.",
-        "Cada bolha do brejo esconde raiz ou veneno. O segredo e saber qual salva a pele.",
-        "Clerigos preparam frascos em bibliotecas limpas e mesmo assim erram a dose."
+        "Açúcar, olho de aranha e pó brilhante. Todo mundo acha sinistro até pegar uma febre no inverno.",
+        "Tudo no pântano ou te cura ou te derruba. O segredo é saber qual é qual.",
+        "Os clérigos da vila preparam tudo em sala limpa e ainda queimam o dedo. Meus frascos saem mais fortes."
       ]
     },
     "open": {
@@ -56,19 +56,19 @@
       "shape": "observe",
       "obligations": ["clarify", "acknowledge"],
       "prompt": {
-        "en": "Sweet fumes and crooked glass.",
-        "pt": "Vapores doces e vidro torto."
+        "en": "Strong fumes and rows of bottles.",
+        "pt": "Cheiro forte e fileiras de frascos."
       },
       "lines": {
         "en": [
-          "Nose first, always—if the steam bites your eyelids, step back and add redstone slowly.",
-          "Town apothecaries charge silver for half a sip of swiftness. Out here, fireflies light the stove for free.",
-          "Funny how villagers hiss at crooked hats until somebody needs an antidote in the middle of a storm."
+          "Trust your nose first. If the steam makes your eyes water, back up and add the redstone slow.",
+          "Town clerics charge a fortune for one weak swiftness potion. Out here, ingredients grow by my door.",
+          "Villagers love side-eyeing a pointed hat, right up until somebody needs an antidote at midnight."
         ],
         "pt": [
-          "O cheiro avisa primeiro: se o vapor arder nos olhos, afaste-se e ponha redstone devagar.",
-          "Boticarios da vila cobram prata por meio gole. Aqui os vagalumes alumiam o fogao de graca.",
-          "Engracado como torcem o nariz para o chapeu torto ate precisarem de antidoto na tempestade."
+          "Confia no nariz primeiro. Se o vapor arder nos olhos, afasta e coloca a redstone devagar.",
+          "O pessoal da vila cobra caro por uma poção fraca de rapidez. Aqui fora, os ingredientes crescem na porta.",
+          "Os aldeões adoram olhar torto pro chapéu pontudo, até alguém precisar de antídoto de madrugada."
         ]
       },
       "replies": [
@@ -79,11 +79,11 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What makes a good swamp brew hold its kick?",
-            "pt": "O que faz uma boa pocao do brejo durar mais?"
+            "en": "What's the secret to making a swamp potion last?",
+            "pt": "Qual é o segredo pra uma poção do brejo ficar forte?"
           },
-          "phrases": ["what makes a swamp potion hold its kick", "how do witches brew so fast"],
-          "phrases_pt": ["o que faz a pocao do brejo ficar forte", "como bruxas fervem pocoes tao rapido"],
+          "phrases": ["what makes a swamp potion strong", "how do witches brew so fast"],
+          "phrases_pt": ["o que faz a poção do brejo ficar forte", "como as bruxas preparam poções tão rápido"],
           "requires_any": ["potion", "brew", "witches", "pocao", "bruxas"],
           "disposition": {"respect": 2, "familiarity": 1},
           "reaction": {
@@ -93,14 +93,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Patience with nether wart, clean spring water beneath the slime, and never stir clockwise twice!",
-                "Fresh lilypad dew before dawn locks the glowstone in without souring the glass.",
-                "Keep peat embers low—boil too fierce and all your healing sweetness floats out the chimney!"
+                "Don't rush the nether wart, scoop clean water under the algae, and quit stirring it to death.",
+                "Fresh dew off lilypads right before sunrise. Locks glowstone in without turning the batch sour.",
+                "Keep the coals low. Boil it too hard and all the good stuff goes straight up the chimney."
               ],
               "pt": [
-                "Paciencia com fungo do nether, agua limpa por baixo do limo e nunca mexer apressado!",
-                "Orvalho fresco de vitoria-regia antes da aurora prende o po sem azedar o vidro.",
-                "Brasa branda sempre—fervura bruta manda o efeito inteiro embora pela chamine!"
+                "Não apressa o fungo do Nether, pega água limpa por baixo do limo e para de mexer sem parar.",
+                "Orvalho fresco de vitória-régia antes do sol nascer. Prende o pó brilhante sem azedar a mistura.",
+                "Mantém a brasa baixa. Se ferver forte demais, o efeito inteiro vai embora pela chaminé."
               ]
             },
             "epistemic": "inferred",
@@ -115,11 +115,11 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "If I pass bog mushrooms and glowstone, I'll save some.",
-            "pt": "Se eu achar cogumelos e po brilhante, guardo para voce."
+            "en": "If I find swamp mushrooms or glowstone, I'll save some for you.",
+            "pt": "Se eu achar cogumelos ou pó brilhante, guardo uns pra você."
           },
           "phrases": ["ill save swamp herbs and glowstone for you", "need any mushrooms or spider eyes"],
-          "phrases_pt": ["posso guardar ervas e cogumelos pra voce", "precisa de ingredientes do brejo"],
+          "phrases_pt": ["posso guardar ervas e cogumelos pra você", "precisa de ingredientes do brejo"],
           "requires_any": ["herbs", "glowstone", "mushrooms", "ingredientes", "cogumelos"],
           "disposition": {"warmth": 2, "trust": 1},
           "affection": {
@@ -135,14 +135,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Ooh, clever hands! Don't squash the brown caps in your pocket like most clumsy travelers.",
-                "Maybe you're not as dull as the wheat-folk after all. Keep that pocket tidy.",
-                "Dry roots pack lightest on long hills—bring good caps and I'll remember fondly!"
+                "Oh, smart offer. Just don't crush the brown caps in your pack like everyone else does.",
+                "Alright, maybe you're not as boring as the farm crowd after all. Keep them dry.",
+                "Dry roots travel light, too. Bring me decent ingredients and I won't forget it."
               ],
               "pt": [
-                "Ora, maos espertas! So nao amasse os cogumelos no bolso como os viajantes desastrados.",
-                "Talvez voce nao seja tao sem graca quanto o povo do trigo. Guarde direito.",
-                "Raizes secas pesam pouco na mochila—trouxe coisa boa, ganhou simpatia!"
+                "Olha, boa ideia. Só não amassa os cogumelos na mochila como todo mundo faz.",
+                "Tá, talvez você não seja tão sem graça quanto o pessoal da lavoura. Traz bem seco.",
+                "Raiz seca também quase não pesa. Traz coisa boa que eu não esqueço o favor."
               ]
             },
             "epistemic": "inferred",
@@ -157,12 +157,12 @@
           "tone": "blunt",
           "outcome": "resisted",
           "label": {
-            "en": "Mud soup and superstition—no wonder villagers lock doors.",
-            "pt": "Sopa de lama e crendice—nao espanta trancarem as portas."
+            "en": "Looks like swamp mud and superstition to me.",
+            "pt": "Pra mim isso parece só lama do brejo e crendice."
           },
-          "phrases": ["mud soup and witch superstition", "looks like pondwater poison"],
-          "phrases_pt": ["sopa de lama e crendice de bruxa", "parece so agua suja e veneno"],
-          "requires_any": ["superstition", "soup", "poison", "crendice", "lama", "veneno"],
+          "phrases": ["swamp mud soup and superstition", "looks like pondwater poison"],
+          "phrases_pt": ["sopa de lama e crendice de bruxa", "parece só água suja e veneno"],
+          "requires_any": ["superstition", "mud", "poison", "crendice", "lama", "veneno"],
           "disposition": {"warmth": -2, "tension": 3},
           "affection": {
             "decision": "topic.witch_craft.mocked",
@@ -177,14 +177,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Say that again when a cave spider chews your ankle three days from milk!",
-                "Keep mocking mud soup, sweetheart—I'll remember when your boots sink in red mud.",
-                "Town doors shut tight for noise-makers too—scoot along down the road!"
+                "Tell me that again when a cave spider bites your ankle and you're miles from a cow.",
+                "Go ahead and laugh. Just don't come knocking on my hut when a bog fever hits you.",
+                "Nobody invited you in here anyway. Go bother somebody else down the road."
               ],
               "pt": [
-                "Repita isso quando uma aranha te picar longe de qualquer leite!",
-                "Continue rindo da lama—quero ver quando a febre bater na sua porta.",
-                "Portas da vila também fecham para linguarudos—va andando pela estrada!"
+                "Repete isso quando uma aranha das cavernas te picar bem longe de qualquer leite.",
+                "Pode rir à vontade. Só não bate na minha porta quando a febre do brejo te derrubar.",
+                "Ninguém te convidou pra entrar mesmo. Vai perturbar outro lá na estrada."
               ]
             },
             "epistemic": "inferred",
@@ -204,19 +204,19 @@
       "shape": "observe",
       "obligations": ["clarify", "acknowledge"],
       "prompt": {
-        "en": "Black cats, thatch huts, and night rain.",
-        "pt": "Gatos pretos, cabanas e chuva noturna."
+        "en": "Swamp huts, black cats, and stormy nights.",
+        "pt": "Cabanas no brejo, gatos pretos e noites de chuva."
       },
       "lines": {
         "en": [
-          "Folks think cats sit on our shelves for omens. Truth is, they keep silverfish out of dried herbs.",
-          "Lightning on swamp spruce smells sweeter than church incense once your nose gets used to ozone.",
-          "Dry thatch huts lean crooked on purpose—rain slides straight off toward bog-buckets below!"
+          "Everyone thinks black cats are some spooky omen. Really, they just keep bugs out of my herbs.",
+          "Swamp air after a lightning strike smells way better than temple incense once you get used to it.",
+          "My roof leans crooked on purpose. Sends all the rainwater straight into my collection barrels."
         ],
         "pt": [
-          "Acham que os gatos negros sao pressagio. Na verdade so espantam tracas das ervas secas.",
-          "Raio em pinheiro do brejo cheira melhor que incenso quando a gente se acostuma.",
-          "Cabana torta joga a enxurrada direito nos barris de coleta la fora!"
+          "Todo mundo acha que gato preto é mau presságio. Na real, eles só espantam bicho das minhas ervas.",
+          "O cheiro do brejo depois de um raio é bem melhor que incenso quando você se acostuma.",
+          "Meu telhado é torto de propósito. Joga a água da chuva direto pros meus barris."
         ]
       },
       "replies": [
@@ -227,11 +227,11 @@
           "tone": "playful",
           "outcome": "engaged",
           "label": {
-            "en": "At least the pointed hat keeps swamp rain off your ears.",
-            "pt": "Pelo menos o chapeu pontudo segura a chuva fora das orelhas."
+            "en": "At least that pointed hat keeps the rain off your face.",
+            "pt": "Pelo menos esse chapéu pontudo segura a chuva fora do rosto."
           },
-          "phrases": ["pointed hat makes a fine umbrella", "witch hat keeps rain off your ears"],
-          "phrases_pt": ["o chapeu pontudo protege bem da chuva", "bom guarda-chuva esse chapeu"],
+          "phrases": ["pointed hat makes a fine umbrella", "witch hat keeps rain off your face"],
+          "phrases_pt": ["o chapéu pontudo protege bem da chuva", "bom guarda-chuva esse chapéu"],
           "requires_any": ["hat", "umbrella", "chapeu", "chuva"],
           "disposition": {"warmth": 2, "familiarity": 1},
           "reaction": {
@@ -240,14 +240,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Ha! Better brim than any soggy hood, and twice the style too!",
-                "Look who finally appreciates practical millinery among the frogs!",
-                "Binds good dried cloves tucked right inside the hatband as well!"
+                "Ha! Beats a soggy cloak hood any day, and it looks way better too.",
+                "Look at that, someone finally appreciates a practical hat.",
+                "Plus you can tuck dried herbs inside the brim. Keeps the mosquitoes away."
               ],
               "pt": [
-                "Rá! Aba larga bate qualquer capuz encharcado, e com muito mais estilo!",
-                "Olha quem enfim deu valor a um chapeu pratico entre os sapos!",
-                "Ainda guarda ramos secos de cravo bem escondidos na fita da aba!"
+                "Haha! Ganha de qualquer capuz encharcado, e ainda tem muito mais estilo.",
+                "Olha só, alguém finalmente deu valor a um chapéu prático.",
+                "E ainda dá pra esconder erva seca na aba. Espanta os mosquitos na hora."
               ]
             },
             "epistemic": "inferred",
@@ -262,11 +262,11 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Black cats make good company on quiet nights.",
-            "pt": "Gatos pretos fazem boa companhia em noites calmas."
+            "en": "Black cats are great company on long nights out here.",
+            "pt": "Gatos pretos fazem ótima companhia nas noites longas aqui fora."
           },
           "phrases": ["black cats make good swamp company"],
-          "phrases_pt": ["gatos pretos sao boa companhia de noite"],
+          "phrases_pt": ["gatos pretos são boa companhia de noite"],
           "requires_any": ["cats", "company", "gatos", "companhia"],
           "disposition": {"warmth": 2, "trust": 1},
           "reaction": {
@@ -275,14 +275,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Best company around—never nag about tithes, and they purr louder than thunder.",
-                "Even better when they curl right beside warm cauldron coals till morning.",
-                "Sharp green eyes spot creepers through swamp fog long before bells wake!"
+                "Best company there is. Never complain, never gossip, and they purr louder than thunder.",
+                "Especially when they curl up next to the warm coals until morning.",
+                "Plus they spot creepers through the fog way before I ever hear a hiss."
               ],
               "pt": [
-                "Melhor companhia que existe: nao cobram imposto e ronronam mais alto que o trovao.",
-                "Principalmente quando se enrolam perto das brasas do caldeirao ate amanhecer.",
-                "Olhos verdes enxergam perigo na nevoa antes de qualquer sineta tocar!"
+                "Melhor companhia que tem. Não reclamam, não fazem fofoca e ronronam mais alto que trovão.",
+                "Ainda mais quando se enrolam perto das brasas quentinhas até amanhecer.",
+                "E eles ainda enxergam creeper na neblina muito antes de eu ouvir qualquer chiado."
               ]
             },
             "epistemic": "inferred",
@@ -310,17 +310,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 30,
-      "prompt": {"en": "Bubble, hiss, and bottled moss.", "pt": "Borbulha, chiado e musgo engarrafado."},
+      "prompt": {"en": "Bubbling pot and crowded shelves.", "pt": "Caldeirão fervendo e prateleiras cheias."},
       "lines": {
         "en": [
-          "Swamp hut floorboards creak when storm water rises, yet the stove fire stays dry under slate.",
-          "Fire-resistance on one shelf, instant harm on the next—never reach half-asleep!",
-          "Slime bounces outside at dusk, so I boil soup with the window latched and shutters tight."
+          "The floorboards creak whenever the swamp floods, though the stove stays nice and dry.",
+          "Fire resistance on the left, instant harm on the right. Never grab a bottle before waking up.",
+          "Slimes bounce around the porch every evening, so I cook with the windows latched tight."
         ],
         "pt": [
-          "As tabuas da cabana rangem na enchente, mas o fogo aguenta seco sob a ardosia.",
-          "Resistencia ao fogo numa prateleira, veneno na outra: nunca pegue sonolento!",
-          "Slimes pulam la fora no escuro, entao fervo meus frascos de janela trancada."
+          "As tábuas rangem toda vez que o brejo enche, mas o fogo continua bem sequinho.",
+          "Resistência ao fogo na esquerda, dano imediato na direita. Melhor não pegar frasco com sono.",
+          "Todo fim de tarde tem slime pulando lá fora, então cozinho de janela bem fechada."
         ]
       },
       "replies": [
@@ -330,9 +330,9 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "How do you keep healing phials separate from hexes?", "pt": "Como separa frascos de cura dos venenos?"},
+          "label": {"en": "How do you keep healing potions separate from the dangerous ones?", "pt": "Como você separa as poções de cura das perigosas?"},
           "phrases": ["how do you keep healing potions separate from poisons"],
-          "phrases_pt": ["como separa pocoes de cura dos venenos"],
+          "phrases_pt": ["como separa poções de cura dos venenos"],
           "requires_any": ["separate", "healing", "separa", "cura"],
           "disposition": {"respect": 2},
           "reaction": {
@@ -341,14 +341,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Notch the corks! Smooth wax means sip in peace; notched wax means throw hard and run.",
-                "Left shelf saves a witch mid-fight; right shelf ruins somebody else's boots.",
-                "Swamp-moss ink labels fade fast unless scratched straight into cork wood!"
+                "I carve notches in the corks. Smooth means drink it, notched means throw it and duck.",
+                "Easy. Left shelf saves my skin in a fight, right shelf ruins somebody else's whole day.",
+                "Ink labels wash right off in this damp air. Scratching the cork never fades."
               ],
               "pt": [
-                "Talho na rolha! Cera lisa e pra beber em paz; talho cruzado e pra arremessar e correr.",
-                "Prateleira esquerda salva a pele; a direita estraga o dia de quem mexer.",
-                "Etiqueta de tinta desbota na umidade—risco fundo na cortica nunca falha!"
+                "Faço marca na rolha. Lisa é pra beber, cortada é pra jogar longe e se abaixar.",
+                "Fácil. A prateleira da esquerda salva minha pele, a da direita estraga o dia de quem mexer.",
+                "Etiqueta de tinta some rápido nessa umidade. Riscar a rolha nunca apaga."
               ]
             }
           }
@@ -359,10 +359,10 @@
           "answers": ["acknowledge"],
           "tone": "playful",
           "outcome": "engaged",
-          "label": {"en": "Good rule—never grope shelves before morning tea.", "pt": "Regra sabia—nada de pegar vidro antes do cha."},
-          "phrases": ["never grab potion shelves before morning tea"],
-          "phrases_pt": ["nunca pegar vidro na prateleira sem cha primeiro"],
-          "requires_any": ["tea", "shelves", "cha", "prateleira"],
+          "label": {"en": "Smart rule. Morning tea first, potion shelves second.", "pt": "Regra esperta. Primeiro o chá da manhã, depois as prateleiras."},
+          "phrases": ["morning tea before grabbing potion shelves"],
+          "phrases_pt": ["chá da manhã antes de mexer na prateleira"],
+          "requires_any": ["tea", "shelves", "cha", "prateleiras", "prateleira"],
           "disposition": {"warmth": 2},
           "reaction": {
             "id": "amused",
@@ -370,14 +370,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Haha! Once drank swiftness instead of chamomile—swept three bog bridges before sunrise!",
-                "Now you sound sharp enough to survive a coven kitchen.",
-                "First rule in misty dawns: sniff corks twice before swallowing!"
+                "Ha! Once I drank swiftness instead of chamomile and scrubbed the whole hut before sunrise.",
+                "Now you're thinking. You might actually survive in a witch's kitchen.",
+                "Rule number one in the morning: sniff the cork twice before you take a sip."
               ],
               "pt": [
-                "Rá! Ja troquei camomila por rapidez e varri tres pontes antes do sol nascer!",
-                "Agora sim voce parece esperto o bastante para uma cozinha de bruxa.",
-                "Primeira regra de madrugada fria: cheirar duas vezes antes do gole!"
+                "Haha! Uma vez bebi rapidez achando que era camomila e limpei a cabana toda antes do sol nascer.",
+                "Agora sim você tá pensando direito. Capaz de sobreviver na cozinha de uma bruxa.",
+                "Regra número um de manhã: cheira a rolha duas vezes antes de dar o gole."
               ]
             }
           }
@@ -399,17 +399,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 34,
-      "prompt": {"en": "Wild-brewed elemental hexes.", "pt": "Pocoes elementais instaveis."},
+      "prompt": {"en": "Volatile elemental potions.", "pt": "Poções elementais instáveis."},
       "lines": {
         "en": [
-          "Ordinary witches stop at slowness and poison. Wild covens distill frost, lightning, and wind-rot!",
-          "Half my sleeves got singed learning volatile flasks before sunrise.",
-          "Spark-phials hiss like angry hornets right until glass pops open on wet ground!"
+          "Regular witches stick to slowness and poison. Out here we bottle frost, lightning, and storms.",
+          "I've singed more sleeves than I can count learning how to bottle these unstable brews.",
+          "My lightning bottles buzz like angry hornets right up until the glass shatters."
         ],
         "pt": [
-          "Bruxas comuns param na lentidao. Nos destilamos geada, faisca e nevoa selvagem!",
-          "Queimei metade das mangas aprendendo a engarrafar misturas instaveis.",
-          "Frascos eletricos zumbem feito vespas zangadas ate estourarem no chao!"
+          "Bruxa comum para na lentidão e no veneno. Por aqui a gente engarrafa geada, raio e tempestade.",
+          "Já queimei mais mangas do que consigo contar aprendendo a engarrafar essas misturas instáveis.",
+          "Meus frascos de raio zumbem feito vespa brava até o vidro estourar no chão."
         ]
       },
       "replies": [
@@ -419,10 +419,10 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "Which volatile concoction is hardest to stabilize?", "pt": "Qual mistura elemental e mais dificil de firmar?"},
+          "label": {"en": "Which elemental brew is the hardest to stabilize?", "pt": "Qual mistura elemental é mais difícil de estabilizar?"},
           "phrases": ["which elemental potion is hardest to stabilize"],
-          "phrases_pt": ["qual mistura instavel da mais trabalho"],
-          "requires_any": ["stabilize", "elemental", "mistura", "instavel"],
+          "phrases_pt": ["qual mistura instável dá mais trabalho"],
+          "requires_any": ["stabilize", "elemental", "estabilizar", "mistura", "instavel"],
           "disposition": {"respect": 2},
           "reaction": {
             "id": "explained",
@@ -430,14 +430,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Anything mixed with blaze-soot: shake one bead too hard and the cork whistles across the river!",
-                "Frost-phials crack glass unless cooled slowly in bog ice.",
-                "Storm-dust hates brass funnels—glass ladles only or sparks jump straight up wooden sleeves!"
+                "Anything with blaze powder. Shake it too hard and the cork shoots straight across the room.",
+                "Frost potions crack the bottle wide open if you don't chill them slow in cold water.",
+                "Storm dust hates metal funnels. Glass only, unless you want sparks jumping up your arm."
               ],
               "pt": [
-                "Qualquer mistura com fuligem de blaze: sacuda demais e a rolha voa pelo rio!",
-                "Frasco gelado racha o vidro se nao esfriar devagar na agua funda.",
-                "Po tempestuoso rejeita funil de metal—so vidro limpo segura a faisca!"
+                "Qualquer coisa com pó de blaze. Sacode forte demais e a rolha voa pro outro lado da sala.",
+                "Poção de geada racha o vidro todinho se você não esfriar devagar na água gelada.",
+                "Pó de tempestade odeia funil de metal. Só uso vidro, senão a faísca sobe direto no braço."
               ]
             }
           }
@@ -448,10 +448,10 @@
           "answers": ["acknowledge"],
           "tone": "plain",
           "outcome": "appreciated",
-          "label": {"en": "Handling live alchemy like that takes steady nerves.", "pt": "Lidar com alquimia viva assim exige nervos firmes."},
-          "phrases": ["live alchemy takes steady nerves"],
-          "phrases_pt": ["alquimia instavel exige mao firme"],
-          "requires_any": ["alchemy", "nerves", "alquimia", "firme"],
+          "label": {"en": "Messing with unstable alchemy like that takes real guts.", "pt": "Mexer com alquimia perigosa assim exige coragem de verdade."},
+          "phrases": ["unstable alchemy takes real guts"],
+          "phrases_pt": ["alquimia perigosa exige coragem"],
+          "requires_any": ["alchemy", "guts", "alquimia", "coragem"],
           "disposition": {"respect": 2, "warmth": 1},
           "reaction": {
             "id": "praised",
@@ -459,14 +459,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Oh, singed eyebrows grow back—unlike timid clerks who drop a spoon at one spark!",
-                "Flattery won't buy a free elixir, sweetie, though it does earn a nicer smile.",
-                "Brave travelers who understand volatile glass always stay interesting company!"
+                "Eh, eyebrows grow back. Better than flinching every time a spark pops.",
+                "Flattery won't get you a free potion, though I do appreciate the compliment.",
+                "It's refreshing talking to someone who isn't terrified of a few sparks."
               ],
               "pt": [
-                "Sobrancelha chamuscada cresce de novo—pior seria tremer diante de uma faisca!",
-                "Elogio nao compra elixir de graca, docinho, mas rende um sorriso sincero.",
-                "Viajantes corajosos que respeitam alquimia bruta dao otima conversa!"
+                "Ah, sobrancelha cresce de novo. Pior é se assustar toda vez que sai uma faísca.",
+                "Elogio não garante poção de graça, mas até que eu gostei de ouvir.",
+                "É bom conversar com alguém que não entra em pânico por causa de umas faíscas."
               ]
             }
           }
@@ -488,17 +488,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 22,
-      "prompt": {"en": "Herbs washed by storm rain.", "pt": "Ervas lavadas na tempestade."},
+      "prompt": {"en": "Fresh herbs in the pouring rain.", "pt": "Ervas frescas debaixo da chuva."},
       "lines": {
         "en": [
-          "Rain wakes night-blooming roots best—listen to that drumming on tin roof tiles.",
-          "Storm nights bring the strangest bog vapors curling across old timber.",
-          "Damp moss glows twice as vivid right before thunder cracks overhead!"
+          "Heavy rain wakes up night-blooming roots better than anything. Love the sound on the roof, too.",
+          "Storm nights pull all the weirdest smells out of the swamp. Great for brewing.",
+          "Wet moss glows twice as bright right before thunder hits overhead."
         ],
         "pt": [
-          "Chuva forte acorda as raizes noturnas como nada mais—ouca esse tamborilar no telhado.",
-          "Noites de temporal levantam os vapores mais curiosos do brejo.",
-          "Musgo molhado brilha duas vezes mais forte antes mesmo do trovao cair!"
+          "Chuva forte acorda as raízes noturnas como nada mais. E eu adoro esse barulho no telhado.",
+          "Noite de temporal levanta uns cheiros bem curiosos do brejo. Ótimo pra fazer poção.",
+          "O musgo molhado brilha o dobro bem antes do trovão estourar lá em cima."
         ]
       },
       "replies": [
@@ -508,10 +508,10 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "Do you actually gather reagents during storms?", "pt": "Voce realmente colhe ervas no meio da chuva?"},
+          "label": {"en": "Do you actually go gather herbs in the middle of a storm?", "pt": "Você vai mesmo colher ervas no meio da tempestade?"},
           "phrases": ["do witches gather herbs in storms"],
           "phrases_pt": ["bruxas colhem ingredientes durante a chuva"],
-          "requires_any": ["storms", "gather", "chuva", "ingredientes", "ervas"],
+          "requires_any": ["storm", "storms", "gather", "tempestade", "chuva", "ervas"],
           "disposition": {"familiarity": 2},
           "reaction": {
             "id": "told",
@@ -519,14 +519,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Best time! Half the monsters shelter under leaves, and moss drinks magic straight from clouds.",
-                "Just tie boots tight and follow blue orchid petals before mud swallows them.",
-                "Storm-water fills phials cleaner than stagnant wells when lightning fades!"
+                "Best time to go. The monsters all hide under trees, and the moss soaks up fresh rainwater.",
+                "Just lace your boots tight and grab the blue orchids before the mud swallows them.",
+                "Rainwater from a storm beats stagnant well water any day. Makes for much cleaner brews."
               ],
               "pt": [
-                "Melhor hora! O musgo bebe energia direto das nuvens enquanto quase tudo se esconde.",
-                "So amarrar bem as botas e seguir as orquideas azuis antes da lama cobrir.",
-                "Agua da chuva enche os vidros muito mais limpa que poco parado!"
+                "Melhor hora pra ir. Os monstros quase todos se escondem sob as árvores e o musgo fica carregado.",
+                "Só amarrar bem as botas e pegar as orquídeas azuis antes que a lama cubra tudo.",
+                "Água de temporal ganha de água de poço parado fácil. Deixa a poção bem mais limpa."
               ]
             }
           }
@@ -537,10 +537,10 @@
           "answers": ["acknowledge"],
           "tone": "gentle",
           "outcome": "engaged",
-          "label": {"en": "Stay dry by your stove tonight.", "pt": "Fique seca perto do caldeirao esta noite."},
+          "label": {"en": "Stay dry by the fire tonight.", "pt": "Fica seca perto do fogo hoje à noite."},
           "phrases": ["stay warm and dry tonight"],
-          "phrases_pt": ["fique seca perto do fogo hoje"],
-          "requires_any": ["stove", "dry", "fogo", "seca"],
+          "phrases_pt": ["fica seca perto do fogo hoje"],
+          "requires_any": ["fire", "dry", "fogo", "seca"],
           "disposition": {"warmth": 2},
           "reaction": {
             "id": "warm",
@@ -548,14 +548,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Aw, mind your own cloak too—wet wool chills bones faster than any frost spell.",
-                "Might brew cider alongside the venom tonight, just for the warmth.",
-                "Don't slip on wet stepping stones heading home through reeds!"
+                "You too. Soaked wool chills you faster than any frost potion I've got.",
+                "Might actually brew some hot cider next to the poison tonight. Just to stay warm.",
+                "Watch your step on the slick stones walking back through the reeds."
               ],
               "pt": [
-                "Cuide da sua capa tambem—la molhada gela os ossos mais rapido que feiticaria.",
-                "Capaz de eu ferver um cha quente hoje so pelo aconchego.",
-                "Nao escorregue nas pedras molhadas ao voltar pela trilha!"
+                "Você também. Roupa encharcada gela os ossos mais rápido que qualquer poção de gelo minha.",
+                "Capaz de eu ferver um chá bem quente do lado do veneno hoje, só pra esquentar.",
+                "Cuidado pra não escorregar nas pedras molhadas voltando pela trilha."
               ]
             }
           }

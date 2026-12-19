@@ -30,8 +30,14 @@ class TownsteadStateTest {
     @Test
     void withoutASwitchboardEverySystemReadsAsOn() {
         assertTrue(TownsteadSettingsView.NONE.systemEnabled(TownsteadSystems.CAREERS));
-        assertTrue(TownsteadSettingsView.failed(5L).systemEnabled(TownsteadSystems.CAREERS));
         assertFalse(TownsteadSettingsView.failed(5L).knows(TownsteadSystems.CAREERS));
+    }
+
+    @Test
+    void aFailedSwitchboardReadNeverAssertsThatASystemRuns() {
+        // A build with a Switchboard that could not be read is unknown, not "everything on": claims
+        // depending on a system are withheld until a read succeeds.
+        assertFalse(TownsteadSettingsView.failed(5L).systemEnabled(TownsteadSystems.CAREERS));
     }
 
     @Test

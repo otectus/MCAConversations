@@ -24,8 +24,8 @@
     "old_repairs"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the lime pits.",
-    "pt": "Vou te deixar voltar pros tanques."
+    "en": "Watch those hides.",
+    "pt": "Bom trabalho com os couros."
   },
   "slot_lang": {
     "lea_an_ox_hide": {
@@ -37,24 +37,24 @@
       "pt": "três peles de carneiro"
     },
     "lea_a_deer_skin": {
-      "en": "a deer skin",
+      "en": "a deerskin",
       "pt": "uma pele de cervo"
     },
     "lea_a_scald_from_the_lime": {
-      "en": "a scald from the lime",
-      "pt": "uma queimadura da cal"
+      "en": "a lime burn",
+      "pt": "uma queimadura de cal"
     },
     "lea_a_patch_that_stays_stiff": {
-      "en": "a patch that stays stiff",
-      "pt": "uma parte que continua dura"
+      "en": "a stiff spot that won't soften",
+      "pt": "um pedaço que não amacia"
     },
     "lea_a_bloom_of_mould": {
-      "en": "a bloom of mould",
+      "en": "a patch of mold",
       "pt": "uma mancha de mofo"
     },
     "lea_the_house_upwind": {
       "en": "the house upwind",
-      "pt": "a casa contra o vento"
+      "pt": "a casa de cima"
     },
     "lea_the_new_family": {
       "en": "the new family",
@@ -62,7 +62,7 @@
     },
     "lea_the_whole_lane": {
       "en": "the whole lane",
-      "pt": "a viela inteira"
+      "pt": "a rua inteira"
     },
     "lea_a_satchel": {
       "en": "a satchel",
@@ -134,8 +134,8 @@
             ],
             "pt": [
               "Tirei %2$s do tanque depois de onze semanas e deu %3$s. Onze semanas jogadas fora.",
-              "Deu %3$s bem em %2$s. Mesma cal, mesmo tempo de sempre, e mesmo assim estragou.",
-              "O cliente já tá esperando a encomenda, e eu aqui olhando pra %2$s com %3$s."
+              "Apareceu %3$s bem em %2$s. Mesma cal, mesmo tempo de sempre, e mesmo assim estragou.",
+              "O cliente já tá esperando a encomenda, e eu aqui olhando %2$s com %3$s."
             ]
           },
           "replies": [
@@ -172,14 +172,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "For proper leather, yeah. Rush it in three and the boots split by winter, then everybody blames the cow.",
+                    "For real leather, yeah. Rush it in three and boots split by winter, then everyone blames the cow.",
                     "My hands are only on it for four days. The rest is just sitting in bark liquor, waiting.",
                     "You can't rush oak bark. When a batch turns bad at week ten, you just eat the loss."
                   ],
                   "pt": [
-                    "Pra sair couro bom, sim. Se apressar em três, a bota racha no inverno e todo mundo bota a culpa na vaca.",
-                    "Na minha mão mesmo são uns quatro dias. O resto é só o couro quieto no tanino.",
-                    "Não dá pra apressar casca de carvalho. Quando desanda na décima semana, você só engole o prejuízo."
+                    "Pra sair couro bom, sim. Apressou em três, a bota racha no inverno e culpam a vaca.",
+                    "Na minha mão mesmo são uns quatro dias. O resto é o couro quieto no tanino.",
+                    "Não dá pra apressar casca de carvalho. Desandou na décima semana, você engole o prejuízo."
                   ]
                 }
               }
@@ -233,9 +233,9 @@
                     "Deal. Give me a couple months and I'll stitch you something sturdy out of the offcuts."
                   ],
                   "pt": [
-                    "Aí a encomenda sai no prazo. Amanhã mesmo eu limpo esse tanque ruim e recomeço.",
-                    "Você tá salvando uma estação inteira de serviço meu. Não pense que é pouca coisa.",
-                    "Fechado. Me dá uns meses que eu costuro alguma coisa firme pra você com as sobras."
+                    "Aí a encomenda sai no prazo. Amanhã limpo o tanque ruim e começo de novo.",
+                    "Você tá salvando uma estação inteira de serviço meu. Não penso nisso como pouca coisa.",
+                    "Fechado. Me dá uns meses que costuro algo firme pra você com as sobras."
                   ]
                 }
               }
@@ -277,14 +277,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Better tell them today before I talk myself into patching a bad hide. Half-assed repairs lose regulars.",
-                    "Fair enough. Better they hear it from me now than show up empty-handed next month.",
-                    "I'll give them a choice: wait for the next batch or take a thinner cut. Usually they'd rather wait."
+                    "Better tell them today before I try patching a bad hide. Sloppy repairs lose regulars fast.",
+                    "Good call. Better they hear it from me now than show up empty-handed next month.",
+                    "I'll give them a choice: wait for the next batch or take thinner leather. Most pick waiting."
                   ],
                   "pt": [
-                    "Melhor avisar hoje antes que eu tente remendar couro ruim. Serviço meia-boca é o jeito mais rápido de perder freguês.",
-                    "Tem razão. Melhor ouvir de mim agora do que bater aqui mês que vem e dar com a cara na porta.",
-                    "Vou dar a escolha: esperar a próxima remessa ou levar um couro mais fino. Quase sempre preferem esperar."
+                    "Melhor avisar hoje antes que eu tente remendar couro ruim. Serviço meia-boca perde freguês.",
+                    "Tem razão. Melhor ouvir de mim agora que bater aqui mês que vem e dar com a cara na porta.",
+                    "Dou a escolha: esperar a próxima remessa ou levar couro mais fino. Quase sempre esperam."
                   ]
                 }
               }
@@ -304,14 +304,14 @@
           },
           "lines": {
             "en": [
-              "Clean hide this time. Shifted the pit out of the afternoon sun, and turns out that's all it took.",
+              "Clean hide this time. Moved the pit out of afternoon sun, and that's all it took.",
               "Came out supple as cloth. Eleven weeks of waiting finally paid off.",
-              "Turned out solid. Even wrote down the mix this time, which feels silly after twenty years of guessing."
+              "Turned out solid. Even wrote down the mix, feels silly after twenty years of eyeballing it."
             ],
             "pt": [
-              "Esse saiu limpo. Só tirei o tanque do sol da tarde, e pelo visto era só isso mesmo.",
-              "Saiu macio que nem pano. Onze semanas de espera finalmente valeram a pena.",
-              "Ficou ótimo. Até anotei a mistura dessa vez, meio bobo depois de vinte anos fazendo tudo de cabeça."
+              "Esse saiu limpo. Tirei o tanque do sol da tarde, e era só isso mesmo.",
+              "Saiu macio que nem pano. Onze semanas de espera valeram a pena.",
+              "Ficou ótimo. Até anotei a mistura dessa vez, meio bobo depois de vinte anos fazendo de cabeça."
             ]
           },
           "replies": [
@@ -347,14 +347,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Eleven weeks is too long to trust my head. Calling bad memory 'experience' wasn't doing me any favors.",
+                    "Eleven weeks is too long to trust my head. Calling bad memory 'experience' wasn't helping.",
                     "Losing that last batch rattled me. Not knowing what went wrong was worse than losing the hide.",
                     "My mother kept every recipe in her head and never missed. Took me twenty years to admit I'm not her."
                   ],
                   "pt": [
-                    "Onze semanas é tempo demais pra confiar na cabeça. Ficar chamando memória ruim de experiência não tava me ajudando.",
-                    "Perder aquela última remessa me deu um susto. Pior que perder o couro foi não saber o que deu errado.",
-                    "Minha mãe guardava tudo na cabeça e não errava uma. Levei vinte anos pra aceitar que eu não tenho a cabeça dela."
+                    "Onze semanas é tempo demais pra confiar na cabeça. Chamar memória ruim de experiência não ajuda.",
+                    "Perder aquela remessa me assustou. Pior que perder o couro foi não saber o erro.",
+                    "Minha mãe guardava tudo na cabeça e nunca errava. Levei vinte anos pra aceitar que não sou ela."
                   ]
                 }
               }
@@ -400,14 +400,14 @@
           },
           "lines": {
             "en": [
-              "Heard it from %2$s again about the lime pits. Can't even blame them, though I've nowhere else to dig.",
+              "Got an earful from %2$s again over the lime pits. Can't blame them, I just have nowhere else to dig.",
               "Yeah, the stink is bad. My nose went dead to it years ago, which doesn't do %2$s any good.",
-              "%2$s wants me hauling hides clear across the river. That's a mile from good water, and I can't tan without the stream."
+              "Now %2$s wants my vats hauled across the river. That's miles from clean water, I need this stream."
             ],
             "pt": [
-              "Ouvi reclamação de %2$s de novo por causa dos tanques. Nem tiro a razão, mas não tenho outro lugar pra cavar.",
-              "É, o cheiro é forte mesmo. Meu nariz acostumou faz anos, o que não alivia em nada pra %2$s.",
-              "%2$s quer que eu vá curtir couro lá do outro lado do rio. Longe da água boa assim não tem como trabalhar."
+              "Falei com %2$s de novo sobre os tanques. Nem tiro a razão, só não tenho outro lugar pra cavar.",
+              "É, o cheiro é forte mesmo. Meu nariz acostumou faz anos, o que não alivia para %2$s.",
+              "Agora %2$s quer que eu leve os tanques pro outro lado do rio. Longe da água boa não dá."
             ]
           },
           "replies": [
@@ -443,14 +443,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Put up a thick hedge and fit proper lids on the vats. Cost me a week's work, so I kept putting it off.",
-                    "Scrape the worst hides when the wind blows toward the river. I know the weather, I've just been lazy about it.",
-                    "Give them a straight heads-up before I open a pit. Half the anger is just not knowing when it ends."
+                    "Plant a thick hedge and fit tight lids on the vats. Takes a week of work, so I kept stalling.",
+                    "Scrape the worst hides when the wind blows riverward. I know the breeze, just got lazy.",
+                    "Give them a clear heads-up before I open a pit. Most of the anger is not knowing when it ends."
                   ],
                   "pt": [
-                    "Plantar uma cerca viva fechada e fazer tampa pros tanques. Vai uma semana de serviço, aí fui empurrando com a barriga.",
-                    "Raspar os couros piores quando o vento sopra pro rio. Eu conheço o vento daqui, só tava com preguiça de esperar.",
-                    "Avisar antes quando vou abrir um tanque. Metade da raiva é não saber até quando vai feder."
+                    "Plantar cerca viva fechada e fazer tampa pros tanques. Leva uma semana, fui empurrando.",
+                    "Raspar os couros piores quando o vento vai pro rio. Conheço o vento daqui, foi preguiça.",
+                    "Avisar antes quando vou abrir um tanque. Quase toda a raiva é não saber até quando fede."
                   ]
                 }
               }
@@ -496,14 +496,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "One week of digging to end two years of dirty looks. Honestly, I've just been stubborn.",
-                    "Alright. I'll go tell %2$s myself before I unseal the next vat, instead of letting the wind tell them.",
-                    "I kept taking it like they hated leatherwork. They just hate breathing lime rot at supper, and I can fix that."
+                    "One week of digging to end two years of dirty looks. Plain stubbornness, that's all it was.",
+                    "Alright. I'll warn %2$s myself before I unseal a vat, instead of letting the wind tell them.",
+                    "Took it like they hated leatherwork. They just hate smelling lime rot at supper, and I can fix that."
                   ],
                   "pt": [
-                    "Uma semana de serviço pra acabar com dois anos de cara feia. Sinceramente, foi só teimosia minha.",
-                    "Tá certo. Vou lá avisar %2$s pessoalmente antes de abrir o próximo tanque, em vez de deixar o vento contar.",
-                    "Eu tava levando pro pessoal, como se odiassem o ofício. Só não querem sentir cheiro de cal podre na janta, e isso dá jeito."
+                    "Uma semana de serviço pra acabar com dois anos de cara feia. Foi pura teimosia minha.",
+                    "Tá certo. Aviso %2$s pessoalmente antes de abrir um tanque, sem deixar o vento contar.",
+                    "Levei pro pessoal, achando que odiavam o ofício. Só não querem cheiro de cal na janta, e isso resolvo."
                   ]
                 }
               }
@@ -526,13 +526,13 @@
           "lines": {
             "en": [
               "Got the hedge planted, and %2$s hasn't grumbled once since. Around here, silence is high praise.",
-              "Started posting my pit days, and folks actually say hello again. Even had a kid watching me scrape hides yesterday.",
+              "Started posting my pit days, and neighbors say hello again. Even had a kid watch me scrape hides.",
               "Cost me one week and a bit of timber. Should've made that trade two years ago."
             ],
             "pt": [
-              "Plantei a cerca viva, e %2$s não deu um pio desde então. Por aqui, silêncio já é elogio.",
-              "Comecei a avisar os dias de serviço e o pessoal voltou a dar bom dia. Teve até criança olhando eu raspar couro ontem.",
-              "Me custou uma semana e um pouco de madeira. Devia ter feito essa troca dois anos atrás."
+              "Plantei a cerca viva, e %2$s não deu um pio desde então. Por aqui, silêncio é elogio.",
+              "Comecei a avisar os dias de tanque e voltaram a dar bom dia. Até criança veio ver eu raspar.",
+              "Custou uma semana e um pouco de madeira. Devia ter feito essa troca dois anos atrás."
             ]
           },
           "replies": [
@@ -570,14 +570,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Cheap and way overdue. Other folks on this street have held grudges for way less.",
+                    "Cheap and way overdue. People on this lane have held grudges for way less.",
                     "Only thing that cost me was swallowing my pride. Doesn't show up on the tally stick anyway.",
-                    "Appreciate the nudge. Next time someone complains about a stink I'm nose-blind to, I'll actually listen."
+                    "Glad you spoke up. Next time someone mentions a stink I'm nose-blind to, I'll actually listen."
                   ],
                   "pt": [
                     "Barato e atrasado. Já vi gente nessa rua guardar rancor por muito menos.",
-                    "O mais caro foi engolir o orgulho. Mas isso nem entra na conta do caixa mesmo.",
-                    "Valeu pelo empurrão. Na próxima vez que reclamarem de cheiro que eu nem sinto mais, vou dar ouvidos."
+                    "O mais caro foi engolir o orgulho. Mas isso nem entra na conta do caixa.",
+                    "Valeu pelo toque. Na próxima vez que falarem de cheiro que nem sinto mais, eu escuto."
                   ]
                 }
               }
@@ -623,14 +623,14 @@
           },
           "lines": {
             "en": [
-              "Someone dropped off %2$s for a patch. Knew my own stitch work before I even checked the stamp, twenty years on.",
-              "Got %2$s sitting on my bench for repair. Outlived the fellow I made it for, and now his boy wears it.",
-              "Look at %2$s here. Twenty winters of rain and grease wore it right into the shape of whoever carried it."
+              "Someone brought in %2$s for a patch. Knew my own stitching before I checked the stamp, twenty years on.",
+              "Got %2$s on my bench for mending. Outlived the owner I made it for, and now his kid uses it.",
+              "Got %2$s sitting right here. Twenty winters of rain and grease shaped it around whoever used it."
             ],
             "pt": [
-              "Trouxeram %2$s pra eu remendar. Reconheci meu ponto antes mesmo de olhar o carimbo, depois de vinte anos.",
-              "Tem %2$s aqui na bancada pra conserto. Durou mais que o dono original, e agora o filho dele que usa.",
-              "Olha só %2$s aqui. Vinte invernos de chuva e sebo moldaram o couro direitinho no dono."
+              "Trouxeram %2$s pra remendar. Reconheci meu ponto antes de olhar o carimbo, vinte anos depois.",
+              "Tem %2$s na bancada pra conserto. Durou mais que o dono original, agora o filho dele usa.",
+              "Chegou %2$s aqui agora. Vinte invernos de chuva e sebo moldaram o couro direitinho no dono."
             ]
           },
           "replies": [
@@ -668,14 +668,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Funny feeling. Found every clumsy seam I rushed back in my twenties, and somehow none of them popped.",
-                    "Like running into an old friend doing alright. Truth is, I stitched it to last five years, not twenty.",
-                    "Turned it over in my hands for an hour before touching an awl. Scuffs show you where the real strain sits."
+                    "Weird feeling. Spotted every rushed seam from my twenties, and somehow not one of them popped.",
+                    "Like bumping into an old friend doing well. I stitched that to last five years, not twenty.",
+                    "Turned it over an hour before touching an awl. Scuffs show you right where the strain sits."
                   ],
                   "pt": [
-                    "Sensação estranha. Achei cada costura apressada que eu fiz lá pelos vinte e poucos, e nenhuma soltou.",
-                    "Tipo reencontrar um conhecido que venceu na vida. Pra falar a verdade, costurei pra durar cinco anos, não vinte.",
-                    "Fiquei uma hora virando a peça na mão antes de pegar a sovela. Os arranhões mostram certinho onde força mais."
+                    "Sensação estranha. Achei cada costura apressada dos meus vinte anos, e nenhuma soltou.",
+                    "Tipo reencontrar um amigo bem de vida. Costurei aquilo pra durar cinco anos, não vinte.",
+                    "Virei a peça na mão uma hora antes de pegar a sovela. Os arranhões mostram onde força mais."
                   ]
                 }
               }
@@ -713,14 +713,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Good hide does half the work. Rest goes to whoever actually remembered to tallow it every winter.",
-                    "Rare to hear about anything that didn't break. Usually folks only stomp back in here when a strap snaps.",
+                    "Good hide does most of it. The rest goes to whoever remembered to oil it every winter.",
+                    "Rare to hear about gear that didn't break. Usually buyers only stomp back when a strap snaps.",
                     "Best compliment you get in this shop, even if it shows up twenty years late."
                   ],
                   "pt": [
-                    "Couro bom já faz metade do serviço. O resto foi mérito de quem lembrou de passar sebo todo inverno.",
-                    "Raro ver alguém voltar com uma peça inteira. Normalmente só batem aqui bufando quando arrebenta uma alça.",
-                    "É o melhor elogio que esse ofício dá, mesmo chegando com vinte anos de atraso."
+                    "Couro bom faz quase tudo. O resto é mérito de quem lembrou de passar sebo todo inverno.",
+                    "Raro ver voltar uma peça inteira. Quase sempre só batem aqui bufando quando arrebenta uma alça.",
+                    "Melhor elogio que esse ofício dá, mesmo chegando vinte anos atrasado."
                   ]
                 }
               }
@@ -732,8 +732,8 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Need anything else?",
-      "pt": "Precisa de mais alguma coisa?"
+      "en": "Need anything else round the vats?",
+      "pt": "Mais alguma coisa aqui pelos tanques?"
     },
     "bridge": {
       "label": {
@@ -751,8 +751,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to your bench.",
-      "pt": "Vou deixar você aí na bancada."
+      "en": "I'll get out of your hair.",
+      "pt": "Vou indo nessa."
     }
   }
 }

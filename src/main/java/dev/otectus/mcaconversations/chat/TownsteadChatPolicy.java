@@ -133,7 +133,10 @@ public final class TownsteadChatPolicy {
                     && newer.villager().needs().collapsed() != held.facts().collapsed();
         }
 
-        /** Reads the live villager. Townstead facts are false unless schedule respect is on. */
+        /**
+         * Reads the live villager. Survival facts (collapse, crisis) are always read; the courtesy
+         * facts are false unless schedule respect is on.
+         */
         public static Facts of(Entity villager, ServerPlayer player) {
             if (villager == null) {
                 return NONE;
@@ -166,11 +169,16 @@ public final class TownsteadChatPolicy {
          * {@code hangouts} systems.
          */
         private static Facts readTownstead(Entity villager, boolean sleeping, boolean panicking, boolean other) {
-            if (!Townstead.attentionRespectEnabled()) {
-                return new Facts(sleeping, panicking, other, false, false, false, false, false, false);
-            }
             int ttl = Townstead.contextCacheTicks();
+            // Survival is never a courtesy: a collapsed or desperate villager is spared small talk
+            // whether or not the world asks villagers' schedules to be respected. Only the courtesy
+            // facts (shift, hangout, tiredness, a playing reaction) follow that switch.
             TownsteadNeedsView needs = Townstead.needs(villager, ttl);
+            boolean collapsed = needs.known() && needs.collapsed();
+            boolean crisis = needs.known() && needs.inCrisis();
+            if (!Townstead.attentionRespectEnabled()) {
+                return new Facts(sleeping, panicking, other, collapsed, crisis, false, false, false, false);
+            }
             boolean working = false;
             if (Townstead.scheduleRespectEnabled()) {
                 TownsteadSnapshot snapshot = Townstead.snapshot(villager, ttl);
@@ -188,7 +196,7 @@ public final class TownsteadChatPolicy {
             } catch (Throwable ignored) {
                 // Unknown is unlocked.
             }
-            return new Facts(sleeping, panicking, other, needs.known() && needs.collapsed(), needs.inCrisis(),
+            return new Facts(sleeping, panicking, other, collapsed, crisis,
                     working, needs.worn(), locked, visiting);
         }
     }

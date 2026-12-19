@@ -27,8 +27,8 @@
     "the_way_back"
   ],
   "leave_label": {
-    "en": "I'll let you get back to your gear.",
-    "pt": "Vou deixar você voltar às suas coisas."
+    "en": "Watch your water out there.",
+    "pt": "Cuida bem da água na estrada."
   },
   "slot_lang": {
     "net_a_load_of_quartz": {
@@ -49,11 +49,11 @@
     },
     "net_a_day_lost_to_weather": {
       "en": "a day lost to weather",
-      "pt": "um dia perdido para o tempo"
+      "pt": "um dia perdido pro tempo"
     },
     "net_a_pack_that_shifted": {
       "en": "a pack that shifted on the climb",
-      "pt": "uma mochila que desandou na subida"
+      "pt": "uma mochila que correu na subida"
     },
     "net_the_left_hand": {
       "en": "the left hand",
@@ -64,8 +64,8 @@
       "pt": "o lado do rosto"
     },
     "net_a_boy_of_nineteen": {
-      "en": "a boy of nineteen",
-      "pt": "um rapaz de dezenove"
+      "en": "a nineteen-year-old kid",
+      "pt": "um rapaz de dezenove anos"
     },
     "net_a_woman_with_debts": {
       "en": "a woman with debts",
@@ -127,14 +127,14 @@
           },
           "lines": {
             "en": [
-              "I hauled %2$s eighteen days round-trip, and %3$s ruined half of it before I even hit the ridge.",
-              "All it took was %3$s. Now %2$s won't fetch a third of what I paid to move it.",
-              "Look at the state of %2$s. I already paid the porter, and I can't even make back my costs."
+              "Hauled %2$s eighteen days round-trip, and %3$s ruined most of it before the ridge.",
+              "All it took was %3$s. Now %2$s won't fetch a third of what I spent moving it.",
+              "Paid the porter to haul %2$s, and I can't even cover my own costs now."
             ],
             "pt": [
-              "Carreguei %2$s por dezoito dias de estrada, e %3$s estragou metade antes mesmo de eu chegar na serra.",
-              "Bastou %3$s. Agora %2$s não paga nem um terço do que eu gastei para trazer.",
-              "Olha o estado de %2$s. Já paguei o carregador e não tiro nem o que gastei."
+              "Carreguei %2$s por dezoito dias, e %3$s estragou quase tudo antes da serra.",
+              "Bastou %3$s. Agora %2$s não paga nem um terço do que gastei pra trazer.",
+              "Paguei carregador pra trazer %2$s, e agora não tiro nem o que gastei."
             ]
           },
           "replies": [
@@ -170,14 +170,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Water, mostly. You haul more weight in skins than goods, and by day six your tongue still feels like ash.",
-                    "Sleep goes first. Try shutting your eyes in that oven, then try keeping your footing on day eight.",
-                    "Folks expect monster stories. Mostly it's just bad air and endless gravel until you stop paying attention."
+                    "Water, mostly. You lug more skins than trade goods, and by day six your mouth still tastes like ash.",
+                    "Sleep goes first. Try shutting your eyes in that oven, then try keeping your feet on day eight.",
+                    "People want monster stories. Truth is, it's just bad air and endless gravel till your focus slips."
                   ],
                   "pt": [
-                    "Água, principalmente. Você carrega mais peso em odre do que em mercadoria, e no sexto dia a boca ainda parece cinza.",
-                    "O sono vai embora primeiro. Tenta pregar o olho naquele forno para ver como você firma o pé no oitavo dia.",
-                    "O pessoal espera história de bicho bravo. Na real é só ar pesado e pedregulho sem fim até você baixar a guarda."
+                    "Água, primeiro. Você carrega mais odre do que mercadoria, e no sexto dia a boca ainda parece cinza.",
+                    "O sono some primeiro. Tenta dormir naquele forno e depois tenta firmar o pé no oitavo dia.",
+                    "O pessoal quer história de monstro. Na real é só ar ruim e cascalho sem fim até você baixar a guarda."
                   ]
                 }
               }
@@ -194,7 +194,7 @@
               "advance": "active",
               "label": {
                 "en": "I can bring some quartz to fill the pack.",
-                "pt": "Posso trazer um pouco de quartzo para completar."
+                "pt": "Posso trazer quartzo pra completar a carga."
               },
               "phrases": [
                 "i can bring you quartz",
@@ -226,14 +226,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Do that, and I won't have to make another run before the frost hits.",
-                    "You're saving me nine days on the trail. Soon as this sells, I'm sleeping straight through noon.",
-                    "Deal. While I'm camped here, you get my stock at cost, no haggling needed."
+                    "Do that, and I won't need another run before frost hits.",
+                    "Saves me nine days on the trail. Soon as this sells, I'm sleeping straight past noon.",
+                    "Deal. While I'm in town, you get my stock at cost, no haggling."
                   ],
                   "pt": [
                     "Se fizer isso, eu não preciso encarar outra viagem antes da geada.",
-                    "Você está me poupando nove dias de estrada. Assim que vender isso aqui, eu só acordo depois do meio-dia.",
-                    "Fechado. Enquanto eu estiver na vila, você leva o que eu tiver a preço de custo, sem precisar pechinchar."
+                    "Você me poupa nove dias de estrada. Assim que vender isso, eu só acordo depois do almoço.",
+                    "Fechado. Enquanto eu estiver na vila, você leva tudo a preço de custo, sem pechinchar."
                   ]
                 }
               }
@@ -247,8 +247,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Why not split the haul between two people?",
-                "pt": "Por que não dividir a carga em dois?"
+                "en": "Could you split the haul between two people?",
+                "pt": "Que tal dividir a carga em dois?"
               },
               "phrases": [
                 "split the load across two carriers",
@@ -276,14 +276,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Half the cut, sure, but a quarter of the mess. Harder to argue with that math when my knees are aching.",
-                    "Eleven years solo because I hated waiting on somebody else's pace. Stubbornness costs more than a partner.",
-                    "Yeah, maybe it's time. There's a woman over the next ridge who's asked to join twice, and I brushed her off both times."
+                    "Smaller cut, sure, but a fraction of the grief. Hard to argue with that math when my knees ache.",
+                    "Nine years solo because I hated matching somebody's pace. Stubbornness costs more than a partner.",
+                    "Maybe it's time. A trader over the next ridge asked to partner twice, and I brushed her off both times."
                   ],
                   "pt": [
-                    "Metade do lucro, é verdade, mas um quarto da dor de cabeça. Fica difícil discutir com essa conta quando o joelho está moído.",
-                    "Onze anos sozinha só porque eu não queria depender do passo de ninguém. Teimosia sai mais caro do que dividir o ganho.",
-                    "É, talvez esteja na hora. Tem uma mulher do outro lado da serra que já pediu para ir junto duas vezes, e eu desconversei nas duas."
+                    "Lucro menor, é verdade, mas bem menos dor de cabeça. Difícil brigar com essa conta com o joelho moído.",
+                    "Nove anos sozinha só pra não depender do passo de ninguém. Teimosia sai mais caro que dividir o ganho.",
+                    "Talvez seja hora. Uma comerciante da outra serra já pediu pra ir junto duas vezes, e eu desconversei."
                   ]
                 }
               }
@@ -309,14 +309,14 @@
           },
           "lines": {
             "en": [
-              "Brought %2$s back without a scratch. Two of us hauling meant nobody went dry on the last stretch.",
-              "Split the profit right down the middle, and I still got six hours of sleep a night. Already booked us for next month.",
-              "Cleared out %2$s before noon. Haven't moved stock that fast since my twenties."
+              "Brought %2$s back without a scratch. Two of us hauling meant nobody ran dry at the end.",
+              "Split the coin down the middle and still slept six hours a night. Already booked next month.",
+              "Sold off %2$s before noon. Haven't cleared stock that fast since my twenties."
             ],
             "pt": [
-              "Trouxe %2$s sem um arranhão. Com duas pessoas carregando, ninguém passou aperto com água na reta final.",
-              "Dividi o lucro no meio e ainda dormi seis horas por noite. Já marquei a próxima para o mês que vem.",
-              "Passei %2$s para frente antes do almoço. Fazia uns vinte anos que eu não vendia tudo numa manhã só."
+              "Trouxe %2$s sem um arranhão. Com duas pessoas carregando, ninguém passou aperto com água no final.",
+              "Dividi o lucro no meio e ainda dormi seis horas por noite. Já marquei a próxima pro mês que vem.",
+              "Vendi %2$s antes do almoço. Fazia uns vinte anos que eu não zerava a carga numa manhã."
             ]
           },
           "replies": [
@@ -352,14 +352,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Lighter packs, way more chatter. She starts talking before sunrise, and I forgot people even had energy at that hour.",
-                    "She caught a pinhole leak in a water skin on day two. Left to myself, I wouldn't have noticed until it was dry.",
-                    "I slept straight through without keeping one eye on the gear. After eleven years, my shoulders didn't know what to do with themselves."
+                    "Lighter packs, way more talk. She starts chatting before dawn, and I forgot people had that energy.",
+                    "She caught a pinhole leak in a water skin on day two. Solo, I wouldn't have seen it till it was dry.",
+                    "Slept straight through without watching the gear. After nine years solo, my shoulders felt weird."
                   ],
                   "pt": [
-                    "Mochila mais leve, bem mais conversa. Ela já começa a falar antes do sol nascer, e eu nem lembrava que alguém tinha fôlego essa hora.",
-                    "Ela achou um furo num odre logo no segundo dia. Se fosse só eu, só ia perceber quando a água já tivesse ido embora.",
-                    "Dormi direto sem ficar com um olho nas coisas. Depois de onze anos, meu corpo até estranhou descansar de verdade."
+                    "Mochila mais leve e muito mais papo. Ela já fala antes do sol nascer, nem sei de onde tira fôlego.",
+                    "Ela achou um furo num odre logo no segundo dia. Sozinha, eu só ia notar quando secasse tudo.",
+                    "Dormi direto sem ficar de olho nas coisas. Depois de nove anos sozinha, meu corpo até estranhou."
                   ]
                 }
               }
@@ -407,14 +407,14 @@
           },
           "lines": {
             "en": [
-              "Caught it on %2$s seven years back. Happened on the easy stretch out, not even the climb back, which still bugs me.",
-              "Got careless and brushed hot basalt with %2$s. Funny how you only slip up right after a smooth day.",
-              "Wrecked %2$s for four months flat. Taught me to march in the dark and hole up at noon, same as the old-timers told me to."
+              "Caught it on %2$s seven years back. Happened on the easy stretch out, which still annoys me.",
+              "Hot basalt caught %2$s when I got sloppy. You always slip up right after an easy day.",
+              "Wrecked %2$s for four months. Finally learned to march at night and hole up at noon."
             ],
             "pt": [
-              "Pegou %2$s faz sete anos. Foi logo na ida, na parte mais fácil, e isso ainda me deixa com raiva.",
-              "Dei bobeira num basalto quente e acertei %2$s. Incrível como a gente só vacila bem no fim de um dia bom.",
-              "Perdi quatro meses com %2$s fora de combate. Aprendi na marra a andar de noite e parar ao meio-dia, coisa que os mais velhos já avisavam."
+              "Pegou %2$s faz sete anos. Foi logo na ida, na parte fácil, e isso ainda me dá raiva.",
+              "Dei bobeira num basalto quente e acertei %2$s. A gente sempre vacila bem no fim de um dia bom.",
+              "Fiquei quatro meses com %2$s fora de combate. Aprendi na marra a andar de noite e parar ao meio-dia."
             ]
           },
           "replies": [
@@ -453,14 +453,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Every morning while the skin was tight. Once I could grip a strap again, I tossed the thought right out.",
-                    "Even wrote down four safer trades to switch to. Couldn't picture myself doing any of them, so back on the trail I went.",
-                    "Tried going back at three months and had to limp home on day two. Waited one more month, and that one stuck."
+                    "Every morning while the skin was tight. Soon as I could grip a strap again, I dropped the idea.",
+                    "Listed four safer trades to try instead. Couldn't picture myself at any of them, so back I went.",
+                    "Tried going back at three months and limped home on day two. Waited one more month, and it held."
                   ],
                   "pt": [
-                    "Todo dia enquanto a pele repuxava. Assim que consegui segurar a alça da mochila de novo, esqueci essa ideia.",
-                    "Até anotei quatro ofícios mais calmos para tentar. Não me vi fazendo nenhum deles, então voltei para o trecho.",
-                    "Tentei voltar com três meses e tive que dar meia-volta no segundo dia. Esperei mais um mês, e aí sim aguentei."
+                    "Todo dia enquanto a pele repuxava. Assim que consegui segurar a alça de novo, esqueci isso.",
+                    "Até anotei quatro ofícios mais calmos. Não me vi fazendo nenhum, então voltei pro trecho.",
+                    "Tentei voltar com três meses e tive que recuar no segundo dia. Esperei mais um mês e deu certo."
                   ]
                 }
               }
@@ -498,14 +498,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Walking nights cuts the water bill in half. Shame it took a blistered hide to make me listen.",
-                    "Yeah, though I wish plain common sense had done the job. Could've saved myself a bad scar.",
-                    "First rule I drill into rookies now. Walk under stars, sleep in the shade, no debating me on it."
+                    "Night marches cut my water bill in half. Shame it took a nasty burn to make me listen.",
+                    "Yeah, wish plain common sense had done it. Could've saved myself a rough scar.",
+                    "First rule I drill into rookies now. Walk under stars, sleep in shade, no arguing."
                   ],
                   "pt": [
-                    "Andar à noite corta a água pela metade. Pena que precisei me queimar para finalmente dar ouvidos.",
-                    "Pois é, mas bem que o bom senso podia ter bastado. Tinha me poupado uma bela cicatriz.",
-                    "Agora é a primeira regra que eu passo para quem está começando. Anda no escuro, dorme na sombra, sem discussão."
+                    "Andar à noite corta a água pela metade. Pena que precisei me queimar pra dar ouvidos.",
+                    "Pois é, bem que o bom senso podia ter bastado. Tinha me poupado uma bela cicatriz.",
+                    "Agora é a primeira regra pros novatos. Anda no escuro, dorme na sombra, sem discussão."
                   ]
                 }
               }
@@ -553,14 +553,14 @@
           },
           "lines": {
             "en": [
-              "There's %2$s pestering me to join the next crossing. Asked three times already, and I'm running out of excuses.",
-              "Look, %2$s has the legs for it. What I don't know is whether they'll still want the job by day seven.",
-              "If I turn %2$s down, they'll just sign on with some sloppy outfit. That's the only reason I haven't shut the door."
+              "There's %2$s pestering me for the next crossing. Asked three times, and I'm out of excuses.",
+              "Sure, %2$s has the legs for it. What I don't know is whether they'll still want in by day seven.",
+              "If I turn %2$s away, they'll sign on with some sloppy crew. Only reason I haven't said no."
             ],
             "pt": [
-              "Tem %2$s me pedindo para ir na próxima travessia. Já veio atrás três vezes, e minhas desculpas acabaram.",
-              "Olha, %2$s até tem fôlego para a caminhada. O que eu não sei é se ainda vai querer saber disso no sétimo dia.",
-              "Se eu recusar, %2$s acaba fechando com qualquer atravessador descuidado. Só por isso ainda não disse não de vez."
+              "Tem %2$s me pedindo pra ir na próxima travessia. Já pediu três vezes, e minhas desculpas acabaram.",
+              "Olha, %2$s tem fôlego pra andar. Só não sei se ainda vai querer saber disso no sétimo dia.",
+              "Se eu recusar, %2$s fecha com qualquer atravessador descuidado. Só por isso ainda não disse não."
             ]
           },
           "replies": [
@@ -599,14 +599,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Having %2$s depending on me by day seven, right when my own feet are giving out and my temper's gone.",
-                    "The boredom hits harder than the heat. People show up all fired up, then lose their nerve after five days of empty rock.",
-                    "Someone hauled me out way too green when I was twenty and left me twisting. I still remember how ugly that felt."
+                    "Having %2$s lean on me by day seven, right when my own feet are raw and my temper's gone.",
+                    "Boredom hits harder than heat. Rookies start fired up, then crack after five days of empty rock.",
+                    "Someone dragged me out too green at twenty and left me stranded. I still remember that panic."
                   ],
                   "pt": [
-                    "Ter %2$s dependendo de mim lá pelo sétimo dia, bem quando meu pé já está em carne viva e a paciência no fim.",
-                    "O tédio pesa mais que o calor. Gente que vem toda animada costuma travar depois de cinco dias vendo só pedra vazia.",
-                    "Já me botaram na estrada verde demais aos vinte anos e me largaram na mão. Eu ainda lembro direitinho do aperto que passei."
+                    "Ter %2$s dependendo de mim no sétimo dia, bem quando meu pé tá em carne viva e a paciência no fim.",
+                    "O tédio pesa mais que o calor. Novato vem todo animado e trava depois de cinco dias só vendo pedra.",
+                    "Já me levaram verde demais aos vinte e me largaram na mão. Ainda lembro bem daquele aperto."
                   ]
                 }
               }
@@ -649,14 +649,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Four days out to the coast and back. Long enough for sore heels, short enough nobody gets stuck out there.",
+                    "Four days to the coast and back. Long enough for sore heels, short enough nobody gets stuck.",
                     "Why didn't I think of that? Been treating it like all or nothing for months.",
-                    "Good call. Better they hate the trail four days from a bed than nine days from water."
+                    "Smart call. Better they hate the trail four days from bed than nine days from water."
                   ],
                   "pt": [
-                    "Quatro dias até a costa e volta. Dá tempo de cansar o pé, mas é perto o bastante se bater arrependimento.",
-                    "Como é que eu não pensei nisso antes? Fiquei meses tratando como tudo ou nada.",
-                    "Boa ideia. Melhor descobrir que odeia a estrada a quatro dias de casa do que no meio do nada."
+                    "Quatro dias até a costa e volta. Dá tempo de cansar o pé, mas é perto se bater arrependimento.",
+                    "Como não pensei nisso antes? Fiquei meses tratando como tudo ou nada.",
+                    "Boa ideia. Melhor odiar a estrada a quatro dias de casa do que no meio do nada."
                   ]
                 }
               }
@@ -681,14 +681,14 @@
           },
           "lines": {
             "en": [
-              "Took %2$s on the coast run, and they asked about the long route before we even got back to the gate.",
-              "Four days sorted it right out. By day three %2$s was grumbling about the dust, same as me, and kept marching anyway.",
-              "Signed %2$s on for the next crossing. Sat up last night writing down every water trick I know, filled two whole pages."
+              "Took %2$s to the coast, and they asked about the big route before we even hit the gate.",
+              "Took %2$s out four days. By day three they were griping about dust same as me, and never slowed down.",
+              "Signed %2$s on for next trip. Stayed up last night writing out every water trick on two sheets."
             ],
             "pt": [
-              "Levei %2$s até a costa, e antes mesmo de chegar ao portão já veio me perguntar da rota grande.",
-              "Quatro dias bastaram para testar. No terceiro dia %2$s reclamou da poeira, igual a mim, mas não parou de andar.",
-              "Fechei com %2$s para a próxima travessia. Passei a noite anotando tudo o que sei sobre água e enchi duas folhas."
+              "Levei %2$s até a costa, e antes de chegar ao portão já veio perguntar da rota grande.",
+              "Testei %2$s por quatro dias. No terceiro já reclamava da poeira igual a mim, mas seguiu andando.",
+              "Fechei com %2$s pra próxima viagem. Passei a noite anotando meus truques de água em duas folhas."
             ]
           },
           "replies": [
@@ -701,11 +701,11 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Eleven years on the road fits on two pages?",
-                "pt": "Onze anos de estrada couberam em duas folhas?"
+                "en": "Nine years on the road fits on two pages?",
+                "pt": "Nove anos de estrada couberam em duas folhas?"
               },
               "phrases": [
-                "two pages is eleven years of learning",
+                "two pages is a whole career of learning",
                 "that is your whole experience written down"
               ],
               "requires_any": [
@@ -726,14 +726,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Half of those notes are just warnings I brushed off back when my knees still worked.",
-                    "Funny thing is I'd never put ink to it before. If a crossing ever got me, all those tricks would've stayed in the dirt.",
-                    "Thought it'd take a whole ledger, honestly. Turns out keeping yourself alive out there comes down to two sides of scrap paper."
+                    "Most of those notes are just warnings I laughed off back when my knees still worked.",
+                    "Never wrote any of it down before. If a crossing ever got me, all those tricks would've vanished.",
+                    "Figured it'd fill a ledger. Turns out staying alive out there fits on both sides of two scraps."
                   ],
                   "pt": [
-                    "Metade daquelas anotações são só avisos que eu mesma ignorei quando ainda tinha joelho novo.",
-                    "Engraçado que eu nunca tinha colocado no papel. Se eu ficasse pelo caminho, esse conhecimento ia embora junto.",
-                    "Achei que ia dar um caderno inteiro, para falar a verdade. No fim, o que te mantém de pé na estrada cabe em frente e verso."
+                    "Boa parte dessas notas são avisos que eu ignorei quando ainda tinha joelho novo.",
+                    "Eu nunca tinha botado no papel. Se eu ficasse pelo caminho, esse saber ia sumir junto.",
+                    "Achei que ia dar um caderno inteiro. No fim, o que te mantém de pé cabe em duas folhinhas."
                   ]
                 }
               }
@@ -745,8 +745,8 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Need anything else?",
-      "pt": "Precisa de mais alguma coisa?"
+      "en": "Anything else before I head out?",
+      "pt": "Mais alguma coisa antes de eu sair?"
     },
     "bridge": {
       "label": {
@@ -763,8 +763,8 @@
       ]
     },
     "leave": {
-      "en": "I'll let you get some shade.",
-      "pt": "Vou deixar você descansar na sombra."
+      "en": "Go grab some shade.",
+      "pt": "Vai descansar na sombra."
     }
   }
 }

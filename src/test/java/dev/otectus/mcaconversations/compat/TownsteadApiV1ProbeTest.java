@@ -64,7 +64,19 @@ class TownsteadApiV1ProbeTest {
                         + "fall back to the legacy facade.");
                 Assumptions.abort("Townstead " + version + " predates API v1; TownsteadBindingProbeTest covers it.");
             }
-            List<String> unresolved = TownsteadV1Binding.verifyStructure(loader);
+            List<String> unresolved = new java.util.ArrayList<>(TownsteadV1Binding.verifyStructure(loader));
+            // The Persona registry must resolve on every 0.8 build: it is what unloaded mail is decided by.
+            assertTrue(unresolved.stream().noneMatch(m -> m.startsWith("persona.PersonaInstances")),
+                    "Townstead " + version + " lacks the exact PersonaInstances.get/isPersona signatures: " + unresolved);
+            // Documented version gates: the capability is simply unbound on these builds.
+            if (version.startsWith("0.8.0")) {
+                List<String> gated = unresolved.stream()
+                        .filter(m -> m.startsWith("story.StoryService#inScene[")).toList();
+                unresolved.removeAll(gated);
+                if (!gated.isEmpty()) {
+                    System.out.println("[probe] Townstead " + version + ": story_scene unbound as documented: " + gated);
+                }
+            }
             assertEquals(List.of(), unresolved, "Townstead " + version + " lacks API v1 member(s) the manifest "
                     + "binds. A missing member silently disables its capability; update the manifest or give the "
                     + "capability a fallback. Jars: " + townstead);
@@ -163,6 +175,20 @@ class TownsteadApiV1ProbeTest {
                     Class.forName("net.minecraft.server.level.ServerPlayer", false, loader)).getReturnType());
             assertEquals(java.util.function.UnaryOperator.class, mask.getMethod("forAnyone",
                     Class.forName("net.minecraft.server.MinecraftServer", false, loader)).getReturnType());
+            // The by-UUID registry: a static accessor returning the registry itself, and a boolean read.
+            Class<?> registry = Class.forName("com.aetherianartificer.townstead.persona.PersonaInstances", false, loader);
+            Method get = registry.getMethod("get", Class.forName("net.minecraft.server.MinecraftServer", false, loader));
+            assertTrue(Modifier.isStatic(get.getModifiers()));
+            assertEquals(registry, get.getReturnType());
+            Method isPersona = registry.getMethod("isPersona", java.util.UUID.class);
+            assertTrue(!Modifier.isStatic(isPersona.getModifiers()));
+            assertEquals(boolean.class, isPersona.getReturnType());
+            // activeGivers: a per-player Set of villager UUIDs, the shape storyGivers relies on.
+            Class<?> stories = Class.forName("com.aetherianartificer.townstead.story.StoryService", false, loader);
+            Method givers = stories.getMethod("activeGivers",
+                    Class.forName("net.minecraft.server.level.ServerPlayer", false, loader));
+            assertTrue(Modifier.isStatic(givers.getModifiers()));
+            assertEquals(java.util.Set.class, givers.getReturnType());
         }
     }
 

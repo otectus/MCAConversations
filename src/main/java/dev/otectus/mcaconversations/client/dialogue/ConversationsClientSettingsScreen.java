@@ -1,5 +1,6 @@
 package dev.otectus.mcaconversations.client.dialogue;
 
+import dev.otectus.mcaconversations.UiSymbols;
 import dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -137,7 +138,7 @@ public final class ConversationsClientSettingsScreen extends Screen {
         if (needsScroll) {
             int scrollX = contentLeft + contentWidth - 18;
             int listAreaHeight = Math.max(44, maxVisibleRows * ROW_HEIGHT - 2);
-            Button upBtn = Button.builder(Component.literal("^"), btn -> {
+            Button upBtn = Button.builder(UiSymbols.glyph("^"), btn -> {
                         rowScroll = Math.max(0, rowScroll - 1);
                         init();
                     })
@@ -146,7 +147,7 @@ public final class ConversationsClientSettingsScreen extends Screen {
             upBtn.active = rowScroll > 0;
             addRenderableWidget(upBtn);
 
-            Button downBtn = Button.builder(Component.literal("v"), btn -> {
+            Button downBtn = Button.builder(UiSymbols.glyph("v"), btn -> {
                         rowScroll = Math.min(maxScroll, rowScroll + 1);
                         init();
                     })

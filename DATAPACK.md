@@ -608,7 +608,11 @@ ones (`read_villager`, `read_needs`, `read_schedule`, `read_calendar`, `read_bui
 `read_personality`, `read_skills`, `read_spirit`, `read_context_tags`, `fire_reaction`,
 `mark_heart_change`, `track_dialogue`, `reaction_lock`), and *(0.8.0+)* `read_dynamic_needs`,
 `read_settings`, `viewer_context_tags`, `read_career`, `read_work`, `read_hangouts`, `read_village`,
-`read_politics`, `read_chronicles`, `publish_chronicle`, `events`, `story_policy`. A bound capability
+`read_politics`, `read_chronicles`, `publish_chronicle`, `events`, `story_policy`, and *(2.0.3+, 0.8.0+)*
+`persona_name_mask`, `persona_public_mask`, `story_candidate`, `story_scene` (Townstead 0.8.1+ only),
+`costume_host`, `career_tree_link`, `persona_registry` (Persona membership by UUID, for villagers that
+are not loaded). `story_policy` now means Persona recognition only; the two name
+masks are separate ids, so a missing mask never hides a working recognition. A bound capability
 says the method contract resolved; whether the matching system runs is the world's Switchboard.
 
 **The world's Switchboard.** *(0.8.0+)* A field or condition that belongs to a Townstead system the
@@ -786,10 +790,10 @@ unavailable cases above play natively only under `NATIVE`.
 
 ### Gifts
 
-A tick after a gift is accepted the villager's needs are read again. Only if Townstead's own hunger,
-thirst or fatigue improved does the villager remember `mcaconversations.gift.relieved_hunger`,
-`.relieved_thirst` or `.helped_recovery` (player-scoped, a quarter of a day) for gratitude lines to
-consult.
+An accepted gift sets the player-scoped `grateful` state as before. The relief memories
+`mcaconversations.gift.relieved_hunger`, `.relieved_thirst` and `.helped_recovery` are not written:
+no inspected Townstead build can say whose gift, if anyone's, improved a need (see `docs/TOWNSTEAD.md`,
+Gift relief). A condition on them never matches.
 
 ### Gossip
 

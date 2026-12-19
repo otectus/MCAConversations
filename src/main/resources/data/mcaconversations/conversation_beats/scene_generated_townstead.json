@@ -3834,6 +3834,150 @@
       },
       "min_variants": 2
     },
+    "wellbeing.dry_throat.open": {
+      "topic": "wellbeing",
+      "say": "conversations.scene.wellbeing.dry_throat",
+      "response_question": "conversations.scene.wellbeing.dry_throat.respond",
+      "npc_act": "complain",
+      "subject": "wellbeing.thirsty",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:wellbeing"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "wellbeing.dry_throat.open.explained": {
+      "topic": "wellbeing",
+      "say": "conversations.scene.wellbeing.dry_throat.explained",
+      "response_question": "conversations.scene.wellbeing.followup",
+      "npc_act": "explain",
+      "subject": "wellbeing.thirsty",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:wellbeing"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
+    "wellbeing.dry_throat.open.grateful": {
+      "topic": "wellbeing",
+      "say": "conversations.scene.wellbeing.dry_throat.grateful",
+      "response_question": "conversations.scene.wellbeing.followup",
+      "npc_act": "accept",
+      "subject": "wellbeing.thirsty",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:wellbeing"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "inferred",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 2
+    },
     "wellbeing.feeling_the_cold.open": {
       "topic": "wellbeing",
       "say": "conversations.scene.wellbeing.feeling_the_cold",
@@ -5303,6 +5447,40 @@
       "tone": "plain",
       "outcomes": [
         "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.wellbeing.dry_throat.respond/ask_why_thirsty": {
+      "stance": "curiosity",
+      "responds_to": [
+        "wellbeing.dry_throat.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.wellbeing.dry_throat.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "wellbeing.dry_throat.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.wellbeing.dry_throat.respond/offer_drink": {
+      "stance": "practical_help",
+      "responds_to": [
+        "wellbeing.dry_throat.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
       ],
       "answers_obligation": [
         "clarify"

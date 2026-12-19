@@ -1,6 +1,7 @@
 package dev.otectus.mcaconversations.client.dialogue;
 
 import dev.otectus.mcaconversations.McaConversationsConfig.DialogueMenuStyle;
+import dev.otectus.mcaconversations.UiSymbols;
 import dev.otectus.mcaconversations.client.ClientUiResourceGeneration;
 import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionClientSettings;
 import dev.otectus.mcaconversations.client.dialogue.emotion.EmotionProfile;
@@ -975,12 +976,13 @@ public final class DialogueChoiceRenderer {
         }
         boolean hovered = enabled && rect.contains(mouseX, mouseY);
         skin.control(graphics, rect, alpha, enabled, hovered);
-        graphics.drawString(font, glyph,
-                rect.x() + Math.max(0, (rect.width() - font.width(glyph)) / 2),
+        Component arrow = UiSymbols.glyph(glyph);
+        graphics.drawString(font, arrow,
+                rect.x() + Math.max(0, (rect.width() - font.width(arrow)) / 2),
                 DialogueChoiceLayout.centeredTextY(rect, font.lineHeight),
                 ConversationPalette.withAlpha(
                         enabled ? ConversationPalette.TEXT : ConversationPalette.TEXT_MUTED, alpha),
-                CARD_TEXT_SHADOW);
+                false);
     }
 
     // --- utilities: delivered history and the presentation pane ---------------------------------

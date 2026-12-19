@@ -45,9 +45,32 @@ public final class TownsteadCompat {
      * adapter: a v1 entry point that then fails to bind, or reports an unsupported generation, is a
      * degraded v1 bridge with a precise reason, never a silent fall-back onto the legacy adapter.
      */
-    private static final String V1_ENTRY = "com.aetherianartificer.townstead.api.v1.TownsteadApiV1";
+    static final String V1_ENTRY = "com.aetherianartificer.townstead.api.v1.TownsteadApiV1";
+
+    /**
+     * A class that exists only in Townstead builds with authored Personas (0.8.0 and later). Its
+     * presence without {@link #V1_ENTRY} is a modern installation whose API could not be found, which
+     * must never be mistaken for the 0.7.x legacy facade.
+     */
+    static final String MODERN_MARKER = "com.aetherianartificer.townstead.persona.PersonaVoice";
+
+    /**
+     * What kind of Townstead is installed, decided from class presence alone (versions are reported,
+     * never consulted). Persona safety keys off this, independently of {@code townsteadEnabled}.
+     */
+    public enum Installation {
+        /** Not installed. */
+        ABSENT,
+        /** The 0.7.x facade: no Personas exist, so ordinary MCA admission applies. */
+        LEGACY,
+        /** API v1 is present: Personas may exist and must be recognised before any generic claim. */
+        MODERN,
+        /** Installed, but neither contract could be identified safely: Conversations yields to it. */
+        BROKEN
+    }
 
     private static boolean initialised;
+    private static volatile Installation installation;
 
     private TownsteadCompat() {
     }
@@ -64,19 +87,32 @@ public final class TownsteadCompat {
 
         if (!ModList.get().isLoaded(MOD_ID)) {
             initialised = true;
+            installation = Installation.ABSENT;
             McaConversations.LOGGER.debug("Townstead is not installed; its conditions score 0, its "
                     + "template variables use their neutral fallbacks, and no Townstead state is read.");
             return;
         }
+        initialised = true;
+        installation = classify(TownsteadCompat.class.getClassLoader());
         if (!townsteadEnabled()) {
+            // Content stays off (Townstead.active() reads the switch), but the read-only Persona and
+            // story recognition still binds: switching optional content off must never let generic
+            // dialogue speak for an authored character.
             McaConversations.LOGGER.info("Townstead is installed but the integration is switched off "
-                    + "(townstead.enabled=false); Conversations behaves as though it were absent.");
+                    + "(townstead.enabled=false); its content is unavailable, and Personas and stories "
+                    + "are still recognised so they keep Townstead's own interaction.");
+        }
+        if (installation == Installation.BROKEN) {
+            McaConversations.LOGGER.warn("Townstead is installed but its API could not be identified (a "
+                    + "Persona-era build without a loadable API v1 entry point). The legacy adapter is NOT "
+                    + "used for it; Conversations leaves every Townstead villager on Townstead's own "
+                    + "interaction. Please report this with your Townstead version.");
             return;
         }
-        initialised = true;
 
         try {
-            Class<?> implementation = Class.forName(selectImplementation());
+            Class<?> implementation = Class.forName(installation == Installation.MODERN
+                    ? V1_IMPLEMENTATION : LEGACY_IMPLEMENTATION);
             TownsteadBridge candidate =
                     (TownsteadBridge) implementation.getDeclaredConstructor().newInstance();
             TownsteadBridge.Holder.set(candidate);
@@ -94,17 +130,52 @@ public final class TownsteadCompat {
      * never consulted.
      */
     static String selectImplementation() {
-        return v1Present(TownsteadCompat.class.getClassLoader()) ? V1_IMPLEMENTATION : LEGACY_IMPLEMENTATION;
+        return classify(TownsteadCompat.class.getClassLoader()) == Installation.MODERN
+                ? V1_IMPLEMENTATION : LEGACY_IMPLEMENTATION;
     }
 
     /** {@code initialize = false}: nothing of Townstead's runs to answer this. */
     static boolean v1Present(ClassLoader loader) {
+        return classify(loader) == Installation.MODERN;
+    }
+
+    /**
+     * Absent, legacy, modern or broken, from class presence only ({@code initialize = false}). Only a
+     * {@link ClassNotFoundException} for the entry point counts as "no API v1", and only together with
+     * the absence of the Persona marker does that mean legacy; any other failure loading the entry
+     * point (a linkage error, a broken class) is {@link Installation#BROKEN}, never a licence to fall
+     * back onto the legacy adapter.
+     */
+    static Installation classify(ClassLoader loader) {
         try {
             Class.forName(V1_ENTRY, false, loader);
-            return true;
+            return Installation.MODERN;
+        } catch (ClassNotFoundException absent) {
+            try {
+                Class.forName(MODERN_MARKER, false, loader);
+                return Installation.BROKEN;
+            } catch (ClassNotFoundException noMarker) {
+                return Installation.LEGACY;
+            } catch (Throwable t) {
+                return Installation.BROKEN;
+            }
         } catch (Throwable t) {
-            return false;
+            return Installation.BROKEN;
         }
+    }
+
+    /**
+     * What is installed. Before {@link #init()} has run (unit tests, very early startup) this is
+     * {@link Installation#ABSENT} unless a test bridge was set.
+     */
+    public static Installation installation() {
+        Installation known = installation;
+        if (known != null) {
+            return known;
+        }
+        return TownsteadBridge.Holder.get().status() == TownsteadStatus.ABSENT
+                ? Installation.ABSENT
+                : "api-v1".equals(TownsteadBridge.Holder.get().adapter()) ? Installation.MODERN : Installation.LEGACY;
     }
 
     /** One line, chosen by outcome. Never more: this runs once, and nobody wants a wall of it. */
@@ -147,11 +218,18 @@ public final class TownsteadCompat {
     public static synchronized void setBridgeForTest(TownsteadBridge replacement) {
         TownsteadBridge.Holder.set(replacement);
         initialised = true;
+        installation = null;
+    }
+
+    /** Test seam: force an installation kind (for example a broken modern install with no bridge). */
+    public static synchronized void setInstallationForTest(Installation forced) {
+        installation = forced;
     }
 
     /** Test seam: restore the absent-mod default. */
     public static synchronized void resetForTest() {
         TownsteadBridge.Holder.set(null);
         initialised = false;
+        installation = null;
     }
 }

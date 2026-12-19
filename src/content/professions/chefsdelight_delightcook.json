@@ -27,33 +27,33 @@
     "a_recipe_not_mine"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the stove.",
-    "pt": "Vou deixar você voltar ao fogão."
+    "en": "Don't burn the soup on my account.",
+    "pt": "Não deixa a sopa queimar por minha causa."
   },
   "slot_lang": {
     "cook_four_late_nights": {
       "en": "four late nights running",
-      "pt": "quatro noites tarde seguidas"
+      "pt": "quatro noites seguidas até tarde"
     },
     "cook_a_kitchen_hand_who_left": {
-      "en": "a kitchen hand who left",
-      "pt": "um ajudante que foi embora"
+      "en": "a kitchen hand who quit",
+      "pt": "um ajudante que saiu"
     },
     "cook_a_broken_oven_door": {
       "en": "a broken oven door",
       "pt": "uma porta de forno quebrada"
     },
     "cook_bruised_vegetables": {
-      "en": "vegetables that arrive bruised",
-      "pt": "legumes que chegam machucados"
+      "en": "bruised vegetables",
+      "pt": "legumes machucados"
     },
     "cook_short_weight": {
-      "en": "sacks that are short weight",
+      "en": "short-weight sacks",
       "pt": "sacos com peso a menos"
     },
     "cook_deliveries_that_come_late": {
-      "en": "deliveries that come after service",
-      "pt": "entregas que chegam depois do serviço"
+      "en": "deliveries after service",
+      "pt": "entregas depois do serviço"
     },
     "cook_a_soup_from_her_mother": {
       "en": "a soup her mother made",
@@ -119,14 +119,14 @@
           },
           "lines": {
             "en": [
-              "Between %2$s and %3$s, my wrists feel like wet rope. I barely catch my breath before the pans start piling up again.",
-              "Working through %2$s has me cooking angry. Sooner or later, that sour mood's going to end up in the stew.",
-              "Back when things were normal, %3$s was when I'd prep properly. Now I'm chopping onions while the pot's already scorching."
+              "Between %2$s and %3$s, my wrists feel like wet rope. The pans pile up faster than I can wash them.",
+              "Dealing with %2$s has me cooking angry. Sooner or later, that sour mood hits the stew.",
+              "Used to prep properly during %3$s. Now I'm chopping onions while the pot's already scorching."
             ],
             "pt": [
-              "Entre %2$s e %3$s, meus pulsos já parecem trapo molhado. Mal respiro e a pilha de panelas já cresceu de novo.",
-              "Com %2$s nas costas, tô cozinhando só na base da raiva. Logo alguém sente esse azedume no molho.",
-              "Antes, %3$s servia pra eu pensar no cardápio. Hoje tô picando cebola com a panela já queimando."
+              "Entre %2$s e %3$s, meus pulsos já viraram trapo. As panelas empilham mais rápido que eu lavo.",
+              "Lidar com %2$s tá me deixando cozinhar de mau humor. Logo esse azedume vai pro molho.",
+              "Antes eu dava conta de tudo durante %3$s. Hoje tô picando cebola com a panela já queimando."
             ]
           },
           "replies": [
@@ -139,8 +139,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "What would actually lighten the load?",
-                "pt": "O que aliviaria isso de verdade?"
+                "en": "What would lighten the load?",
+                "pt": "O que aliviaria essa carga?"
               },
               "phrases": [
                 "what would actually fix it",
@@ -149,7 +149,7 @@
               "requires_any": [
                 "fix",
                 "solution",
-                "actually"
+                "load"
               ],
               "disposition": {
                 "familiarity": 2
@@ -162,14 +162,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Just another pair of hands for two hours a night. Costs less than all the meat I scorch when my eyes start blurring.",
-                    "Shutting the doors one night a week. Folks swear they wouldn't mind till they show up hungry on a Tuesday and kick the doorframe.",
-                    "Cutting down to four dishes instead of seven. I know it's right, I just hate feeling like I couldn't hack it."
+                    "One extra pair of hands for two hours a night. Cheaper than all the meat I burn when I'm dead tired.",
+                    "Closing one night a week. Everyone says they'd understand till they show up hungry on Tuesday.",
+                    "Cutting the menu from seven dishes to four. I know it's smart, I just hate feeling beat."
                   ],
                   "pt": [
-                    "Só mais um par de mãos por duas horas à noite. Sai mais barato que a carne que eu queimo quando a vista embassa.",
-                    "Fechar as portas uma noite por semana. O povo jura que entende até chegar com fome na terça e chutar o batente.",
-                    "Cortar pra quatro pratos em vez de sete. Sei que é o certo, só odeio parecer que não aguentei o tranco."
+                    "Mais um par de mãos por duas horas à noite. Sai mais barato que a carne que eu queimo de cansaço.",
+                    "Fechar uma noite por semana. Todo mundo jura que entende até chegar com fome na terça.",
+                    "Cortar o cardápio de sete pratos pra quatro. Sei que é o certo, só odeio sentir que não aguentei."
                   ]
                 }
               }
@@ -212,14 +212,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Four hot plates beat seven sloppy ones every time. Funny how I'd preach that to an apprentice and ignore it myself.",
-                    "Yeah, you're right. A couple regulars will grumble for two weeks, then lick the bowl clean and forget they ever complained.",
-                    "My stove's only got so many burners. I've been trying to feed the whole county off a hearth built for half the crowd."
+                    "Four hot plates beat seven sloppy ones. I'd tell any apprentice that and still ignore it myself.",
+                    "Yeah, you're right. Two regulars will grumble for a week, then wipe their bowls clean.",
+                    "My stove only has so many burners. I've been trying to feed the whole valley off four flames."
                   ],
                   "pt": [
-                    "Quatro pratos bem servidos valem mais que sete feitos nas coxas. Engraçado como eu falo isso pros outros e não sigo.",
-                    "É, você tem razão. Uns dois fregueses vão chiar por duas semanas, depois raspam o prato e nem lembram.",
-                    "Meu fogão só tem tantas bocas. Faz anos que tento dar conta de uma praça inteira num fogão apertado."
+                    "Quatro pratos bem feitos vencem sete nas coxas. Vivo falando isso pros outros e não sigo.",
+                    "É, você tem razão. Dois fregueses vão chiar uma semana e depois raspar a tigela.",
+                    "Meu fogão só tem quatro bocas. Faz anos que tento alimentar o vale todo num canto apertado."
                   ]
                 }
               }
@@ -243,7 +243,7 @@
               "requires_any": [
                 "worn",
                 "exhausted",
-                "completely"
+                "beat"
               ],
               "disposition": {
                 "warmth": 4,
@@ -257,14 +257,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Feels like it, too. Half the village just cranes past my shoulder to check the pot instead of asking.",
-                    "My boots haven't cooled off since Tuesday. If I knew when this rush would break, I could stand it better.",
-                    "Thanks. I'll manage, though my knees might file a complaint if I say that out loud one more time."
+                    "Feel like it, too. Most nights people just crane past my shoulder to check the pot instead of asking.",
+                    "My boots haven't cooled off since Tuesday. If I knew when this rush ends, I'd manage fine.",
+                    "Thanks. I'll pull through, though my knees might quit on me if I stand here much longer."
                   ],
                   "pt": [
-                    "E tô mesmo. Metade da vila só estica o pescoço por cima do meu ombro pra espiar a panela.",
-                    "Minhas botas não esfriam desde terça. Se eu visse o fim dessa correria, aguentava bem melhor.",
-                    "Obrigada. Eu dou um jeito, mesmo que meus joelhos estejam pedindo arrego toda vez que eu falo isso."
+                    "E tô mesmo. Quase toda noite só esticam o pescoço por cima do meu ombro pra espiar a panela.",
+                    "Minhas botas não esfriam desde terça. Se eu visse o fim dessa correria, aguentava melhor.",
+                    "Obrigada. Eu seguro as pontas, mesmo com os joelhos pedindo arrego de ficar tanto em pé."
                   ]
                 }
               }
@@ -290,14 +290,14 @@
           },
           "lines": {
             "en": [
-              "Down to four dishes now, and %2$s isn't a madhouse anymore. Even got time to taste my own broth before ladling it out.",
-              "Two regulars grumbled the first week, and both of them were back here twice by Friday. Turns out they just hated surprises.",
-              "I'm actually getting six hours of sleep a night. Food's twice as good, and I'm mad I didn't try this years ago."
+              "Down to four dishes, and %2$s isn't a madhouse now. I even have time to taste my own broth.",
+              "Two regulars grumbled all week, then came back twice by Friday. Turns out they just hated surprises.",
+              "I'm getting six hours of sleep again. Food's twice as good, and I'm mad I waited years to do it."
             ],
             "pt": [
-              "Fiquei nos quatro pratos, e %2$s deixou de ser um hospício. Deu até tempo de provar o caldo antes de ir pra mesa.",
-              "Dois fregueses chiaram na primeira semana, e os dois já voltaram aqui duas vezes na sexta. No fim só não gostavam de novidade.",
-              "Tô dormindo direito de novo. A comida dobrou de qualidade, e dá até raiva de ver como era simples resolver."
+              "Fiquei nos quatro pratos e %2$s deixou de ser um hospício. Dá até pra provar meu caldo.",
+              "Dois fregueses chiaram a semana toda e voltaram duas vezes na sexta. Só não gostavam de surpresa.",
+              "Tô dormindo seis horas de novo. A comida dobrou de sabor, e dá raiva de não ter feito isso antes."
             ]
           },
           "replies": [
@@ -310,8 +310,8 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "You actually stopped tasting?",
-                "pt": "Você parou mesmo de provar?"
+                "en": "You stopped tasting your food?",
+                "pt": "Você parou de provar a comida?"
               },
               "phrases": [
                 "you had stopped tasting the food",
@@ -334,14 +334,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Didn't even notice when it happened. One week you skip a spoonful to save a second, and a year later you're serving blind.",
-                    "Takes five seconds to dip a clean spoon. When you're twenty minutes behind on orders, five seconds feels like an hour.",
-                    "Nothing was burnt or spoiled, mind you. I just lost my feel for the salt, and that's when you know you're cooked."
+                    "Didn't notice it happening. Skip one spoonful to save time, and a year later you're serving blind.",
+                    "Takes five seconds to dip a clean spoon. When orders back up, five seconds feels like an hour.",
+                    "Nothing went out burnt, mind you. I just lost my feel for the salt, and that's a bad sign."
                   ],
                   "pt": [
-                    "Nem vi quando começou. Num dia você pula uma colherada pra ganhar tempo, e num piscar de olhos tá servindo no escuro.",
-                    "Leva cinco segundos pra molhar a colher. Quando a fila tá atrasada, cinco segundos parecem uma eternidade.",
-                    "Nada saía queimado nem azedo, veja bem. Só perdi a mão no sal, e aí você vê que quem tá frita é você."
+                    "Nem vi começar. Você pula uma colherada na pressa, e num piscar de olhos tá servindo no escuro.",
+                    "Leva cinco segundos pra molhar a colher. Com a fila atrasada, cinco segundos viram uma eternidade.",
+                    "Nada saía queimado nem azedo. Só perdi a mão no sal, e aí é sinal de que quem tá frita é você."
                   ]
                 }
               }
@@ -397,14 +397,14 @@
           },
           "lines": {
             "en": [
-              "Every week it's %2$s, and I end up tossing a third of the crate into the pig bucket before dinner even starts.",
-              "Sick of dealing with %2$s. Brought it up twice and got blamed on the weather, like rain makes a scale lie.",
-              "I pay good coin for %2$s, eat the waste out of my own pocket, and the grower still whistles all the way down the road."
+              "Every week it's %2$s. By dinner I'm scrambling to fill the pot from half a crate.",
+              "I'm sick of %2$s. Brought it up twice and he blamed the rain, like rain breaks a scale.",
+              "I pay full price for %2$s, eat the loss myself, and the grower whistles down the road."
             ],
             "pt": [
-              "Toda semana é %2$s, e eu acabo jogando um terço da caixa pros porcos antes mesmo de acender o fogo.",
-              "Cansei de pegar %2$s. Reclamei duas vezes e botaram a culpa no tempo, como se chuva entortasse balança.",
-              "Pago preço cheio por %2$s, engulo o prejuízo sozinha e o fornecedor ainda sai assobiando pela estrada."
+              "Toda semana recebo %2$s. Na hora do jantar tô me virando nos trinta pra encher a panela.",
+              "Cansei de receber %2$s. Reclamei duas vezes e ele culpou a chuva, como se chuva entortasse balança.",
+              "Pago preço cheio por %2$s, engulo o prejuízo e o fornecedor ainda sai assobiando."
             ]
           },
           "replies": [
@@ -419,8 +419,8 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I can haul you fresh potatoes this week.",
-                "pt": "Posso te trazer batatas boas essa semana."
+                "en": "I can bring fresh potatoes this week.",
+                "pt": "Posso trazer batatas boas essa semana."
               },
               "phrases": [
                 "i can bring you potatoes this week",
@@ -453,14 +453,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Good, that gives me breathing room. Now I can turn his cart away at the gate instead of begging for scraps.",
-                    "Having backup stock changes everything. Won't have to swallow bad goods just to keep the soup pot full.",
-                    "Deal. You eat on the house till those sacks run dry, and don't try arguing while I've got the cleaver out."
+                    "That gives me breathing room. Now I can turn his cart away without starving my own tables.",
+                    "Backup stock changes everything. No more swallowing rotten goods just to fill the soup pot.",
+                    "Deal. You eat free till those sacks run dry, and don't argue while I'm holding a cleaver."
                   ],
                   "pt": [
-                    "Que alívio. Com isso eu posso barrar a carroça dele na porta sem ficar com a cozinha vazia.",
-                    "Ter estoque reserva muda o jogo inteiro. Não vou mais precisar engolir mercadoria ruim pra encher a panela.",
-                    "Fechado. Você come de graça até acabarem os sacos, e nem tenta discutir comigo de faca na mão."
+                    "Que alívio. Assim posso barrar a carroça dele sem deixar minha cozinha vazia.",
+                    "Estoque reserva muda tudo. Não preciso mais engolir mercadoria ruim pra encher a panela.",
+                    "Fechado. Você come de graça até os sacos acabarem, e nem discute comigo de faca na mão."
                   ]
                 }
               }
@@ -475,7 +475,7 @@
               "outcome": "appreciated",
               "label": {
                 "en": "Turn the next cart away.",
-                "pt": "Barra a próxima entrega."
+                "pt": "Barra a próxima carroça."
               },
               "phrases": [
                 "refuse the next delivery",
@@ -485,7 +485,7 @@
                 "delivery",
                 "grower",
                 "load",
-                "turn"
+                "cart"
               ],
               "disposition": {
                 "respect": 3
@@ -503,14 +503,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Right out front where the whole street can hear the crates rattle back onto his wagon. That's the part I've been dodging.",
-                    "He'll stomp and curse, sure, then bring decent crates next Tuesday. I buy nearly half his wagon.",
-                    "Once I've got enough flour and roots to last a week, slamming the door is easy. Just couldn't starve my own tables first."
+                    "Right out front where the whole street hears the crates go back on his wagon. Been dodging that fight.",
+                    "He'll stomp and curse, then show up with good crates next Tuesday. I buy most of his wagon.",
+                    "Once my shelves have a week of roots and flour, slamming the door is easy. Just couldn't run dry first."
                   ],
                   "pt": [
-                    "Lá na frente, onde a rua inteira veja ele carregar as caixas de volta. É essa briga que eu vinha evitando.",
-                    "Ele vai espernear e xingar, claro, mas terça que vem traz coisa boa. Compro quase metade da carroça dele.",
-                    "Só preciso garantir comida na despensa antes. Com o estoque cheio, bater a porta na cara dele é fácil."
+                    "Lá na frente, pra rua inteira ver ele carregar as caixas de volta. É essa briga que eu evitava.",
+                    "Ele vai espernear e xingar, mas terça traz coisa boa. Eu compro quase toda a carroça dele.",
+                    "Com uma semana de estoque na despensa, bater a porta é fácil. Só não podia ficar sem comida antes."
                   ]
                 }
               }
@@ -532,14 +532,14 @@
           },
           "lines": {
             "en": [
-              "Sent one rotten load packing at the door, and the next crate looked like he'd polished every turnip himself.",
-              "He yelled for a solid minute, went quiet, then muttered he knew he'd pushed his luck. Funny how that works.",
-              "Word got around fast. Two other kitchens down the lane started checking their crates at the step too."
+              "Turned one bad load away at the step. The next crate looked like he'd polished every turnip.",
+              "He yelled for a solid minute, cooled off, and admitted he'd pushed his luck. Worked like magic.",
+              "Word spread fast. Two other kitchens down the lane started checking their crates at the step too."
             ],
             "pt": [
-              "Mandei uma carga ruim de volta na porta, e na semana seguinte veio até nabo lustrado.",
-              "Ele berrou por um minuto inteiro, baixou a bola e soltou que já sabia que tava abusando. Vai entender.",
-              "A notícia correu rápido. Mais duas cozinhas da rua passaram a conferir a caixa na porta antes de pagar."
+              "Mandei uma carga ruim de volta na porta. Na outra semana veio até nabo lustrado.",
+              "Ele berrou um minuto inteiro, baixou a bola e admitiu que tava abusando. Funcionou na hora.",
+              "A notícia correu rápido. Mais duas cozinhas da rua passaram a conferir a caixa antes de pagar."
             ]
           },
           "replies": [
@@ -576,14 +576,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "One of the other cooks had been tossing rotten stock for years too. We just never thought to gripe to each other.",
-                    "Doing it out in the open did the trick. Quiet complaints just end up in the compost heap.",
-                    "We grab tea together on slow afternoons now. Ten years working the same street and we'd never once compared our bills."
+                    "Another cook had been tossing rotten stock for years too. We just never thought to compare notes.",
+                    "Doing it out on the street did the trick. Muttering in the kitchen never fixes a bill.",
+                    "We grab tea together on slow afternoons now. Ten years on the same street and we'd never checked bills."
                   ],
                   "pt": [
-                    "Uma das outras cozinheiras vinha jogando coisa podre fora fazia anos também. A gente só nunca tinha trocado ideia.",
-                    "Bater o pé na porta resolveu. Reclamação baixinha não muda o preço de ninguém.",
-                    "Agora a gente toma café junta nas tardes paradas. Dez anos na mesma rua e nunca tínhamos comparado os preços."
+                    "Outra cozinheira vinha jogando coisa estragada fora fazia anos. A gente só nunca tinha conversado.",
+                    "Bater o pé na porta resolveu. Reclamar baixinho na cozinha não muda preço nenhum.",
+                    "Agora a gente toma café junta nas tardes calmas. Dez anos na mesma rua sem nunca comparar nota."
                   ]
                 }
               }
@@ -627,18 +627,18 @@
           ],
           "prompt": {
             "en": "An old borrowed recipe.",
-            "pt": "Uma receita antiga."
+            "pt": "Uma receita emprestada."
           },
           "lines": {
             "en": [
-              "A neighbor showed me %2$s before she passed, and I still leave it nameless on the chalk slate.",
-              "Can't rightly call %2$s mine. Maybe I season it cleaner than she did, though I'd never breathe a word of that to her kin.",
-              "Customers ask about %2$s and I just rattle off the ingredients. They're really asking whose pot it came from, and I dodge it every time."
+              "A neighbor taught me %2$s before she passed. I still leave it nameless on the chalkboard.",
+              "Can't call %2$s mine. Maybe I season it cleaner now, though I'd never say that to her family.",
+              "Customers ask about %2$s and I rattle off ingredients. They really want to know whose recipe it is."
             ],
             "pt": [
-              "Uma vizinha me ensinou %2$s antes de morrer, e até hoje deixo sem nome nenhum na lousa.",
-              "Não posso chamar %2$s de receita minha. Até acerto melhor o tempero hoje em dia, mas nunca falaria isso pra família dela.",
-              "O pessoal pergunta de %2$s e eu só falo o nome do prato. Na verdade querem saber de quem veio, e eu desconverso."
+              "Uma vizinha me ensinou %2$s antes de partir. Até hoje deixo sem nome na lousa.",
+              "Não posso chamar %2$s de receita minha. Até acerto mais o tempero hoje, mas nunca falaria isso pra família.",
+              "Perguntam de %2$s e eu só falo os ingredientes. Na real querem saber de quem veio, e eu desconverso."
             ]
           },
           "replies": [
@@ -651,8 +651,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "Why not put her name on it?",
-                "pt": "Por que não põe o nome dela?"
+                "en": "What keeps you from putting her name on it?",
+                "pt": "O que te impede de pôr o nome dela?"
               },
               "phrases": [
                 "what holds you back from naming it",
@@ -661,8 +661,7 @@
               "requires_any": [
                 "naming",
                 "name",
-                "board",
-                "why"
+                "board"
               ],
               "disposition": {
                 "familiarity": 3
@@ -675,14 +674,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Her family still walks past my window every morning. Chalking her name on a tavern board feels loud when nobody asked for a shrine.",
-                    "Putting my own name up feels like theft, and leaving the line blank feels sneaky. Can't win either way.",
-                    "Her daughter lives three doors down. Could just walk over and ask, instead of stewing over it for two straight years."
+                    "Her family walks past my window daily. Chalking her name on a menu feels loud when nobody asked.",
+                    "Putting my name up feels like theft. Leaving it blank feels sneaky. Can't win either way.",
+                    "Her daughter lives three doors down. I could just knock and ask instead of stewing for two years."
                   ],
                   "pt": [
-                    "A família dela passa na minha porta todo dia. Botar o nome numa lousa de comida parece exagerado sem ninguém pedir.",
-                    "Pôr o meu nome seria roubo, e deixar em branco parece coisa escondida. Fico errada dos dois jeitos.",
-                    "A filha dela mora logo ali. Eu podia só bater lá e perguntar, em vez de ficar enrolando faz dois anos."
+                    "A família passa aqui na porta todo dia. Botar o nome dela na lousa parece exagerado sem pedir.",
+                    "Pôr meu nome parece roubo. Deixar em branco parece coisa escondida. Fico errada dos dois jeitos.",
+                    "A filha mora três portas abaixo. Eu podia só bater lá e perguntar, em vez de enrolar dois anos."
                   ]
                 }
               }
@@ -730,14 +729,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Two years overdue, yeah. Guess I kept putting it off because I was scared she'd tell me to take it off the stove.",
-                    "Fair enough. I'll bring a warm bowl over tonight, either a peace offering or the cheekiest thing I've ever pulled.",
-                    "You've got me there. Keeping her in the dark just so I don't lose a seller isn't fair to either of us."
+                    "Two years overdue, yeah. Kept putting it off because I worried she'd tell me to pull it off the menu.",
+                    "Alright, I'll bring a warm bowl tonight. Either it starts a good talk or it's way too bold.",
+                    "You've got me there. Keeping her in the dark just to protect a good seller isn't right."
                   ],
                   "pt": [
-                    "Já passei dois anos da hora, né. Acho que fui adiando com medo de ela pedir pra eu parar de fazer.",
-                    "Tá certo. Vou levar uma porção quentinha lá hoje, ou abre a conversa direito ou é cara de pau demais.",
-                    "É verdade. Esconder isso dela só pra não perder um prato bom do cardápio não é justo."
+                    "Tô dois anos atrasada, né. Fui adiando com medo de ela pedir pra eu tirar do cardápio.",
+                    "Tá bom, levo uma porção quentinha lá hoje. Ou abre a conversa direito ou passo vergonha.",
+                    "Você me pegou. Esconder isso só pra não perder um prato bom do cardápio não tá certo."
                   ]
                 }
               }
@@ -762,14 +761,14 @@
           },
           "lines": {
             "en": [
-              "Her daughter teared up, laughed right through it, and fixed a step in %2$s I'd been botching for two years.",
-              "Her mother's name sits at the top of the slate now, and the daughter's right underneath for showing me the trick I missed.",
-              "Finally got %2$s tasting right. Funny how all it took was knocking on a door I'd been walking past for years."
+              "Her daughter cried, laughed right through it, and fixed a step in %2$s I'd missed for two years.",
+              "Her mother's name is top of the board now, and hers sits right below for showing me the trick.",
+              "Finally got %2$s tasting right. All it took was knocking on a door I'd passed for years."
             ],
             "pt": [
-              "A filha chorou, deu risada no meio e ainda me ensinou um truque em %2$s que eu vinha errando há dois anos.",
-              "Agora o nome da mãe tá lá no alto da lousa, e o da filha bem embaixo por ter me salvado no preparo.",
-              "Finalmente acertei a mão em %2$s. E só precisei bater numa porta que eu evitava fazia anos."
+              "A filha chorou, deu risada e ainda corrigiu um passo em %2$s que eu errava há dois anos.",
+              "O nome da mãe tá no topo da lousa agora, e o da filha logo abaixo por me ensinar o truque.",
+              "Enfim acertei o ponto de %2$s. Só precisei bater numa porta que eu evitava fazia anos."
             ]
           },
           "replies": [
@@ -783,7 +782,7 @@
               "outcome": "appreciated",
               "label": {
                 "en": "Sounds like she needed that visit.",
-                "pt": "Parece que ela precisava dessa conversa."
+                "pt": "Parece que ela precisava dessa visita."
               },
               "phrases": [
                 "asking gave her something too",
@@ -792,8 +791,7 @@
               "requires_any": [
                 "asking",
                 "question",
-                "gift",
-                "sounds"
+                "visit"
               ],
               "disposition": {
                 "warmth": 4,
@@ -808,14 +806,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Told me nobody'd brought up her mother's cooking in over a year. Here I thought I was sparing her feelings.",
-                    "Turns out I wasn't protecting her at all. I just didn't have the guts to knock.",
-                    "She drops by every Thursday now to boss me around the stove. Turns out there are four more tricks she's still holding back."
+                    "She said nobody'd mentioned her mother's cooking in over a year. Here I thought I was sparing her.",
+                    "Turns out I wasn't protecting her at all. I just didn't have the nerve to knock.",
+                    "She drops by every Thursday now to boss me around the stove. Says she's got four more tricks saved."
                   ],
                   "pt": [
-                    "Ela disse que ninguém falava da mãe dela fazia um ano. E eu achando que tava poupando ela.",
-                    "No fim eu não tava protegendo ninguém. Só tava mesmo com medo de bater na porta.",
-                    "Agora ela aparece toda quinta pra dar palpite no fogão. Pelo visto ainda tem uns quatro segredos guardados na manga."
+                    "Ela disse que ninguém falava da comida da mãe há mais de um ano. E eu achando que tava poupando.",
+                    "No fim não tava protegendo ninguém. Só tava sem coragem de bater na porta.",
+                    "Agora aparece toda quinta pra mandar no meu fogão. Disse que ainda guarda quatro segredos."
                   ]
                 }
               }
@@ -827,13 +825,13 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Need anything else here?",
-      "pt": "Mais alguma coisa aqui?"
+      "en": "Need anything else while the pans are hot?",
+      "pt": "Precisa de mais alguma coisa por aqui?"
     },
     "bridge": {
       "label": {
         "en": "What wears you down most at night?",
-        "pt": "O que mais pesa na cozinha à noite?"
+        "pt": "O que mais cansa na cozinha à noite?"
       },
       "requires_any": [
         "hardest",
@@ -846,8 +844,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to the stove.",
-      "pt": "Vou deixar você cuidar do fogão."
+      "en": "Take it easy tonight.",
+      "pt": "Bom serviço aí hoje."
     }
   }
 }

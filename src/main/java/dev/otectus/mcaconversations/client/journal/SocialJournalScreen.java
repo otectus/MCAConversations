@@ -1,5 +1,6 @@
 package dev.otectus.mcaconversations.client.journal;
 
+import dev.otectus.mcaconversations.UiSymbols;
 import dev.otectus.mcaconversations.client.ClientSocialSink;
 import dev.otectus.mcaconversations.client.dialogue.DialogueChoiceLayout;
 import dev.otectus.mcaconversations.client.dialogue.DialogueChoiceLayout.Rect;
@@ -613,7 +614,7 @@ public final class SocialJournalScreen extends Screen {
             for (int i = 0; i < sync.letters().size(); i++) {
                 SocialJournalSyncS2CPacket.LetterEntry l = sync.letters().get(i);
                 String subject = Component.translatable(l.subjectKey()).getString();
-                items.add(new MasterItem(i, Icon.LIFE_QUILL, l.senderName(), subject, !l.read()));
+                items.add(new MasterItem(i, Icon.LIFE_QUILL, senderLabel(l), subject, !l.read()));
             }
         } else if (activeTab == TAB_STANDING && rSync != null) {
             for (int i = 0; i < rSync.standingEntries().size(); i++) {
@@ -819,13 +820,13 @@ public final class SocialJournalScreen extends Screen {
         }
         var l = sync.letters().get(Math.min(selectedIndex, sync.letters().size() - 1));
         String header = l.settlementName().isBlank()
-                ? l.senderName()
-                : l.senderName() + " · " + l.settlementName();
+                ? senderLabel(l)
+                : senderLabel(l) + " · " + l.settlementName();
         addParagraph(out, Component.literal(header), width, 0xFF6E4720, 3);
         addParagraph(out, localizeComponent(l.subjectKey()), width, CinematicPalette.PARCHMENT_INK, 6);
         addParagraph(out, localizeComponent(l.bodyKey()), width, CinematicPalette.PARCHMENT_INK, 6);
         if (!l.replyKey().isBlank()) {
-            addParagraph(out, Component.literal("✓ ").append(localizeComponent(l.replyKey())),
+            addParagraph(out, Component.empty().append(UiSymbols.glyph("✓")).append(" ").append(localizeComponent(l.replyKey())),
                     width, 0xFF2D6A3E, 4);
         }
         return out;
@@ -1063,5 +1064,12 @@ public final class SocialJournalScreen extends Screen {
             return text;
         }
         return font.plainSubstrByWidth(text, Math.max(4, maxW - font.width(".."))) + "..";
+    }
+
+    /** The sender as sent, or the neutral reference the server substitutes for a protected sender. */
+    private static String senderLabel(SocialJournalSyncS2CPacket.LetterEntry letter) {
+        String name = letter.senderName();
+        return "mcaconversations.townstead.someone".equals(name)
+                ? Component.translatable(name).getString() : name;
     }
 }

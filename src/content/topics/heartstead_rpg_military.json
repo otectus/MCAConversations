@@ -12,14 +12,14 @@
   "return_question": "conversations.cat.heartstead",
   "leave_lines": {
     "en": [
-      "Keep your blade sharp and your eyes along the treeline.",
-      "Good talking guard-watch with you — stay safe beyond the lanterns.",
-      "See you on the next muster around the square."
+      "Stay sharp out there, and watch the treeline.",
+      "Good talking with you. Stay safe past the lights.",
+      "See you next time we're on patrol."
     ],
     "pt": [
-      "Mantém a arma afiada e o olho na linha das árvores.",
-      "Boa conversa de patrulha — cuidado além das lanternas.",
-      "Até a próxima ronda pela praça."
+      "Olho aberto por aí, principalmente perto das árvores.",
+      "Valeu pela conversa. Cuidado quando sair de perto das tochas.",
+      "A gente se vê na próxima ronda."
     ]
   },
   "ages": [
@@ -27,30 +27,30 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Stay sharp on patrol.",
-    "pt": "Fica firme na vigia."
+    "en": "Stay safe out on patrol.",
+    "pt": "Bom trabalho na ronda."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about defense and training?",
-      "pt": "Mais alguma coisa sobre treino e defesa?"
+      "en": "Want to talk more about training or patrols?",
+      "pt": "Quer falar mais sobre treino ou patrulha?"
     },
     "leave": {
-      "en": "Watch your flank out there.",
-      "pt": "Olho vivo por aí."
+      "en": "Watch your back out there.",
+      "pt": "Se cuida lá fora."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Every wall around this settlement stays standing because villagers trained hard enough to hold the gate.",
-        "Skill trees take bruised knuckles first, steady instincts second, and teamwork every night after.",
-        "Nobody signs up for guard duty expecting ease — you do it so neighbors can sleep soundly."
+        "This place stays safe because people here put in the work to defend it.",
+        "Getting good at fighting takes bruised knuckles, quick reflexes, and people you can count on.",
+        "Nobody takes guard duty because it's easy. You do it so your neighbors can sleep through the night."
       ],
       "pt": [
-        "Cada muro desta vila fica de pé porque tem morador que treinou pesado pra segurar a entrada.",
-        "Treinar habilidades começa no calo da mão, passa pelo reflexo e termina em companheirismo.",
-        "Ninguém assume a defesa achando que vai ser fácil — a gente faz pro povo dormir em paz."
+        "Esta vila só fica segura porque o pessoal daqui treina pesado pra defender o lugar.",
+        "Aprender a lutar exige mão calejada, reflexo rápido e gente em quem confiar.",
+        "Ninguém pega guarda achando que vai ser moleza. A gente faz isso pros vizinhos dormirem em paz."
       ]
     },
     "open": {
@@ -65,19 +65,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Training, readiness, and village defense.",
-        "pt": "Treino, preparo e defesa da vila."
+        "en": "Training and keeping the town safe.",
+        "pt": "Treino e proteção da vila."
       },
       "lines": {
         "en": [
-          "Drills look simple by daylight until arrows fly out of dark grass and footwork saves your skin.",
-          "Everyone thinks fighting is about swinging harder, till one tight formation outlasts three panicked swings.",
-          "Even folks not marching patrol feel safer seeing defenders actually practice instead of leaning on spears."
+          "Practice looks easy in daylight. Then arrows come out of the dark and good footwork saves you.",
+          "People think fighting is all about hitting harder, until a calm guard beats someone swinging wild.",
+          "Neighbors sleep way better when they see the guards actually training instead of slacking off."
         ],
         "pt": [
-          "De dia o treino parece fácil, até aparecer perigo no escuro e o preparo salvar a pele.",
-          "Muita gente acha que combate é força bruta, até ver que disciplina segura qualquer ataque.",
-          "Até quem não faz ronda dorme melhor sabendo que a defesa leva o treino a sério."
+          "De dia o treino parece fácil. Aí vem flecha do escuro e é o preparo que salva a sua pele.",
+          "Muita gente acha que lutar é só bater forte, até ver quem tem calma vencer quem sai batendo no desespero.",
+          "Os vizinhos dormem bem mais tranquilos quando veem os guardas treinando sério em vez de fazer corpo mole."
         ]
       },
       "replies": [
@@ -90,18 +90,18 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Standing watch takes steady nerve. Folks count on it.",
-            "pt": "Segurar a guarda pede coragem. Todo mundo conta com isso."
+            "en": "Taking watch duty takes real guts. People count on you.",
+            "pt": "Segurar a guarda pede coragem de verdade. O pessoal conta com você."
           },
           "phrases": [
-            "standing watch takes steady nerve"
+            "watch duty takes real guts"
           ],
           "phrases_pt": [
             "segurar a guarda pede coragem"
           ],
           "requires_any": [
             "watch",
-            "nerve",
+            "guts",
             "guarda",
             "coragem"
           ],
@@ -129,12 +129,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Appreciate hearing that — makes long night shifts far easier to stomach.",
-                "And knowing you've got our backs in a scrap counts double."
+                "Thanks for saying that. Makes those long night shifts a lot easier.",
+                "Means a lot, and knowing you've got our backs in a fight helps even more."
               ],
               "pt": [
-                "Valeu mesmo — faz até a ronda da madrugada ficar bem mais leve.",
-                "E saber que dá pra contar contigo numa hora difícil vale o dobro."
+                "Valeu por falar isso. Deixa a ronda da madrugada bem mais leve.",
+                "Bom ouvir isso, e saber que dá pra contar com você numa encrenca ajuda ainda mais."
               ]
             },
             "epistemic": "observed",
@@ -151,20 +151,20 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What's been the biggest jump in your training?",
-            "pt": "O que mais evoluiu no seu treinamento?"
+            "en": "What's helped you improve the most in training?",
+            "pt": "O que mais te ajudou a melhorar no treino?"
           },
           "phrases": [
-            "biggest jump in your training"
+            "what helped you improve in training"
           ],
           "phrases_pt": [
-            "o que mais evoluiu no seu treinamento"
+            "o que ajudou a melhorar no treino"
           ],
           "requires_any": [
+            "improve",
             "training",
-            "jump",
-            "treinamento",
-            "evoluiu"
+            "melhorar",
+            "treino"
           ],
           "disposition": {
             "respect": 1,
@@ -177,12 +177,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Timing dodges instead of eating every hit head-on — leaves plenty more fight in the tank.",
-                "Trusting comrades on the flanks instead of trying to guard all four directions alone."
+                "Actually dodging instead of trying to block every hit. Saves a ton of energy.",
+                "Trusting the guards next to me instead of trying to watch every side by myself."
               ],
               "pt": [
-                "Aprender a esquivar na hora certa em vez de tomar todo golpe de frente — poupa fôlego.",
-                "Confiar nos companheiros dos flancos em vez de tentar segurar tudo sozinho."
+                "Aprender a desviar em vez de tentar aguentar todo golpe de frente. Poupa muito fôlego.",
+                "Confiar em quem tá do meu lado em vez de tentar vigiar tudo sem ajuda."
               ]
             },
             "epistemic": "observed",
@@ -199,20 +199,20 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Just make sure bruises and rest don't get ignored.",
-            "pt": "Só não deixa ferimento e cansaço passarem sem cuidado."
+            "en": "Just make sure you actually patch up and get some rest.",
+            "pt": "Só lembra de cuidar dos machucados e descansar direito."
           },
           "phrases": [
-            "make sure bruises and rest arent ignored"
+            "make sure you patch up and rest"
           ],
           "phrases_pt": [
-            "nao deixa ferimento e cansaco sem cuidado"
+            "lembra de cuidar dos machucados e descansar"
           ],
           "requires_any": [
-            "bruises",
-            "ignored",
-            "ferimento",
-            "cuidado"
+            "patch",
+            "rest",
+            "machucados",
+            "descansar"
           ],
           "disposition": {
             "warmth": 2,
@@ -225,12 +225,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Fair reminder — dead heroes don't guard anybody's gate tomorrow.",
-                "I patch up after every patrol, promise."
+                "Good point. I'm no use to anyone tomorrow if I get myself knocked out today.",
+                "Don't worry, I always patch up after a shift."
               ],
               "pt": [
-                "Bem lembrado — ninguém defende o portão amanhã se quebrar hoje.",
-                "Sempre me cuido depois da ronda, pode deixar."
+                "Tem razão. Não adianta nada bancar valentia hoje e cair de cama amanhã.",
+                "Pode deixar, sempre cuido dos arranhões depois da ronda."
               ]
             },
             "epistemic": "observed",
@@ -254,19 +254,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Nerve, fear, and comradeship.",
-        "pt": "Medo, coragem e companheirismo."
+        "en": "Fear, courage, and having each other's backs.",
+        "pt": "Medo, coragem e parceria na hora do aperto."
       },
       "lines": {
         "en": [
-          "Anybody claiming they never felt a cold knot in their ribs before a raid is lying cleanly.",
-          "Bravery isn't forgetting fear; it's planting boots anyway because someone behind you relies on it.",
-          "After a rough skirmish, sitting beside comrades without saying much feels better than any medal."
+          "Anyone who says they don't get nervous before a raid is flat-out lying.",
+          "Being brave isn't about not being scared. You just hold your ground because people need you.",
+          "After a bad fight, just sitting with the others and catching your breath beats any medal."
         ],
         "pt": [
-          "Quem jura que nunca sentiu frio na barriga antes de um combate está mentindo feio.",
-          "Coragem não é perder o medo — é ficar firme mesmo com ele porque tem gente atrás de você.",
-          "Depois de um susto grande, sentar quieto perto dos companheiros vale mais que qualquer medalha."
+          "Quem diz que nunca sentiu frio na barriga antes de um ataque tá mentindo na cara dura.",
+          "Coragem não é deixar de ter medo. É ficar ali firme porque tem gente atrás contando com você.",
+          "Depois de uma briga feia, só sentar com o pessoal pra recuperar o fôlego já vale mais que medalha."
         ]
       },
       "replies": [
@@ -279,19 +279,19 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "That kind of honesty makes a stronger defender, not a weaker one.",
-            "pt": "Assumir isso torna o defensor mais forte, nunca mais fraco."
+            "en": "Admitting you get scared makes you a better guard, honestly.",
+            "pt": "Admitir que sente medo só te faz mais forte na guarda."
           },
           "phrases": [
-            "honesty makes a stronger defender"
+            "admitting youre scared makes a better guard"
           ],
           "phrases_pt": [
-            "assumir isso torna o defensor mais forte"
+            "admitir medo te faz mais forte"
           ],
           "requires_any": [
-            "defender",
-            "stronger",
-            "defensor",
+            "admitting",
+            "guard",
+            "admitir",
             "forte"
           ],
           "disposition": {
@@ -305,12 +305,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Feels rare finding someone who actually gets what watch duty costs inside.",
-                "Thank you. Truly."
+                "Not many people get what night watch actually takes out of you. Thanks.",
+                "Really appreciate that. Seriously."
               ],
               "pt": [
-                "Raro achar alguém que entende o peso de verdade de estar na linha de frente.",
-                "Obrigado. De coração."
+                "Pouca gente entende o quanto ficar de guarda cansa a cabeça. Valeu mesmo.",
+                "Agradeço de verdade. Sério."
               ]
             },
             "epistemic": "observed",
@@ -327,20 +327,20 @@
           "tone": "blunt",
           "outcome": "rebuffed",
           "label": {
-            "en": "Save the philosophy for the tavern, soldier.",
-            "pt": "Guarda esse discurso pra taverna."
+            "en": "Save the lectures for someone else.",
+            "pt": "Guarda esse sermão pra outra pessoa."
           },
           "phrases": [
-            "save the philosophy for the tavern"
+            "save the lectures for someone else"
           ],
           "phrases_pt": [
-            "guarda esse discurso pra taverna"
+            "guarda esse sermao pra outra pessoa"
           ],
           "requires_any": [
-            "philosophy",
-            "soldier",
-            "discurso",
-            "taverna"
+            "save",
+            "lectures",
+            "sermao",
+            "outra"
           ],
           "disposition": {
             "warmth": -2,
@@ -353,12 +353,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "As you say. Back to watching the gate.",
-                "Understood."
+                "Alright, fine. I've got a gate to watch anyway.",
+                "Got it. Won't waste your time."
               ],
               "pt": [
-                "Como quiser. De volta ao portão.",
-                "Entendido."
+                "Tá bom, então. Tenho mais o que vigiar mesmo.",
+                "Entendi. Não vou tomar seu tempo."
               ]
             },
             "epistemic": "observed",
@@ -407,19 +407,19 @@
         "heartstead_rpg_level"
       ],
       "prompt": {
-        "en": "Serving as %2$s (Level %3$s).",
-        "pt": "Atuando como %2$s (Nível %3$s)."
+        "en": "Training as %2$s (Level %3$s).",
+        "pt": "Treinando como %2$s (Nível %3$s)."
       },
       "lines": {
         "en": [
-          "Training as a %2$s — already up to tier %3$s — taught me never to waste motion when trouble spawns.",
-          "Between drills and watches, reaching %3$s in the %2$s discipline keeps half the perimeter safe.",
-          "If things go sideways outside the gate, a %2$s at %3$s stands ready to answer the bell."
+          "Training as %2$s up to level %3$s taught me not to waste a single move when monsters show up.",
+          "I finally hit level %3$s in %2$s training. Keeps the edge of town a whole lot safer.",
+          "If trouble hits the gate, being a level %3$s %2$s means I can handle it."
         ],
         "pt": [
-          "Treinar como %2$s — já no nível %3$s — me ensinou a não desperdiçar um movimento quando o perigo aparece.",
-          "Entre treinos e rondas, chegar ao nível %3$s de %2$s garante paz nas redondezas.",
-          "Se der problema fora dos muros, um %2$s de nível %3$s não recua."
+          "Chegar ao nível %3$s como %2$s me ensinou a não desperdiçar movimento quando aparece perigo.",
+          "Finalmente alcancei o nível %3$s treinando como %2$s. Deixa a entrada da vila bem mais segura.",
+          "Se der problema fora dos muros, meu treino de %2$s nível %3$s não deixa passar nada."
         ]
       },
       "replies": [
@@ -432,17 +432,17 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Impressive dedication — the town sleeps safer for it.",
-            "pt": "Dedicação impressionante — a vila dorme tranquila por sua causa."
+            "en": "That takes real effort. The whole town's safer because of you.",
+            "pt": "Isso é dedicação de verdade. A vila dorme tranquila por sua causa."
           },
           "phrases": [
-            "impressive dedication town sleeps safer"
+            "that takes real effort town is safer"
           ],
           "phrases_pt": [
-            "dedicacao impressionante a vila dorme tranquila"
+            "dedicacao de verdade vila dorme tranquila"
           ],
           "requires_any": [
-            "dedication",
+            "effort",
             "safer",
             "dedicacao",
             "tranquila"
@@ -465,12 +465,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Always sharpening up — next time threats test our perimeter, they'll regret crossing the ridge.",
-                "Honored to earn your trust out on the line."
+                "Still got plenty to learn, though anything sneaking near the fence is in for a surprise.",
+                "Really glad you trust me out here. I won't let the town down."
               ],
               "pt": [
-                "Seguimos treinando — se alguma ameaça testar a cerca, vai se arrepender.",
-                "Honra enorme ganhar sua confiança na linha de frente."
+                "Ainda tenho muito pra aprender, mas qualquer ameaça que chegar perto da cerca vai se arrepender.",
+                "Fico feliz demais com a sua confiança. Não vou deixar a vila na mão."
               ]
             },
             "epistemic": "observed",
@@ -487,20 +487,20 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Which skill branch are you honing next?",
-            "pt": "Qual ramo de habilidade quer melhorar agora?"
+            "en": "What technique are you practicing next?",
+            "pt": "Que técnica você tá praticando agora?"
           },
           "phrases": [
-            "which skill branch are you honing"
+            "what technique are you practicing next"
           ],
           "phrases_pt": [
-            "qual ramo quer melhorar agora"
+            "que tecnica voce ta praticando agora"
           ],
           "requires_any": [
-            "branch",
-            "honing",
-            "ramo",
-            "melhorar"
+            "technique",
+            "practicing",
+            "tecnica",
+            "praticando"
           ],
           "disposition": {
             "familiarity": 2,
@@ -513,12 +513,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Tighter footwork and heavier strikes — plus keeping allies upright when chaos breaks out.",
-                "Every point in Heartstead's skill tree counts once wolves or raiders test the fence."
+                "Faster footwork and cleaner hits. Mostly just keeping everyone standing if things get ugly.",
+                "Every extra hour of practice pays off the second raiders show up at the fence."
               ],
               "pt": [
-                "Esquiva mais rápida e golpes firmes — além de proteger os aliados no aperto.",
-                "Cada ponto nas habilidades faz diferença real quando atacam de noite."
+                "Desviar mais rápido e acertar melhor. E segurar as pontas se o bicho pegar.",
+                "Cada hora a mais de treino faz diferença de verdade na hora que aparece ataque na cerca."
               ]
             },
             "epistemic": "observed",

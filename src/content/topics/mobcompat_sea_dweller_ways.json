@@ -9,42 +9,42 @@
   "return_question": "conversations.cat.mobcompat",
   "leave_lines": {
     "en": [
-      "May fair tides carry every step upon dry shore.",
-      "Walk steadily till sea breeze greets us again.",
-      "Keep calm currents within, surface friend."
+      "Take care out here on dry land.",
+      "See you around. Watch your step by the water.",
+      "Catch you next time I'm up on shore."
     ],
     "pt": [
-      "Que boas mares acompanhem seus passos em terra firme.",
-      "Siga com calma ate a proxima brisa do oceano.",
-      "Mantenha aguas serenas por dentro, amigo da superficie."
+      "Se cuida por aqui em terra firme.",
+      "A gente se vê. Olho vivo perto da água.",
+      "Te vejo na próxima vez que eu subir pra praia."
     ]
   },
   "ages": ["teen", "adult"],
   "leave_label": {
-    "en": "I'll let you return to the surf.",
-    "pt": "Vou deixar voce voltar para as ondas."
+    "en": "See you back at the shore.",
+    "pt": "Te vejo lá na praia."
   },
   "followup": {
     "prompt": {
-      "en": "Does anything else beneath the waves draw your curiosity?",
-      "pt": "Ha mais algo sob as ondas que desperte sua curiosidade?"
+      "en": "Want to ask anything else about life underwater?",
+      "pt": "Quer perguntar mais alguma coisa sobre a vida na água?"
     },
     "leave": {
-      "en": "I'll leave you to the tide.",
-      "pt": "Vou deixar voce com a mare."
+      "en": "I'll head out for now.",
+      "pt": "Vou indo nessa por enquanto."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Dry wind whistles harshly after deep currents—stone towns sound loud until ears adjust.",
-        "Between kelp forests and sunken monuments, ocean folk carry ancient memory along every tide.",
-        "Speak steadily beside the surf; shouted threats drift straight past those who know storms below."
+        "Dry wind sounds way too loud after living underwater. Stone towns take some getting used to.",
+        "Between the kelp forests and sunken ruins, we've got stories older than any surface map.",
+        "No point yelling at the surf. Anyone who's ridden out a deep storm tunes out loud talk fast."
       ],
       "pt": [
-        "Vento seco soa aspero depois das correntes fundas—cidades de pedra parecem ruidosas ate o ouvido acostumar.",
-        "Entre florestas de algas e ruinas submersas, o povo do mar guarda memorias antigas em cada mare.",
-        "Fale com serenidade junto a praia; grito vazio se perde para quem conhece tempestades do fundo."
+        "O vento seco faz barulho demais pra quem vive na água. Cidade de pedra demora pra acostumar.",
+        "Entre florestas de algas e ruínas no fundo, a gente guarda histórias mais velhas que qualquer mapa.",
+        "Não adianta gritar na praia. Quem já encarou tempestade no fundo ignora gritaria na hora."
       ]
     },
     "open": {
@@ -56,19 +56,19 @@
       "shape": "observe",
       "obligations": ["clarify", "acknowledge"],
       "prompt": {
-        "en": "Of deep waters and surface dust.",
-        "pt": "Sobre aguas fundas e poeira da terra."
+        "en": "Life underwater and up on land.",
+        "pt": "A vida na água e em terra firme."
       },
       "lines": {
         "en": [
-          "Surface air sits heavy when no wave cools heels, yet dry-land towns hold marvels of hearth and timber.",
-          "Your kind walk always atop flat earth; Mermorphs swim through three whole horizons at once!",
-          "Keep shell-horns polished and water clean—pollution upstream reaches coral gardens faster than rumors."
+          "Dry air feels heavy away from the waves, though I admit your towns have nice warm fires.",
+          "You land-dwellers stay stuck to flat dirt all day. We get to swim up, down, and sideways!",
+          "Please keep the rivers clean upstream. Whatever gets dumped in town hits our reefs in a day."
         ],
         "pt": [
-          "O ar seco pesa sem a mare nos calcanhares, mas cidades de madeira e lareira guardam seus encantos.",
-          "Seu povo caminha sobre um plano so; nos nadamos por tres horizontes ao mesmo tempo!",
-          "Mantenha rios e praias limpos—tudo que desce da terra chega aos recifes muito depressa."
+          "O ar seco parece pesado longe das ondas, mas admito que as fogueiras das vilas são boas demais.",
+          "Vocês ficam presos no chão o dia inteiro. A gente nada pra cima, pra baixo e pros lados!",
+          "Por favor, mantenham os rios limpos. Tudo que jogam na vila desce pros nossos recifes num piscar."
         ]
       },
       "replies": [
@@ -79,12 +79,12 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What do Sea Dwellers build beneath the sunlit waves?",
-            "pt": "O que o povo do mar constroi abaixo das ondas?"
+            "en": "What do you actually build down under the ocean?",
+            "pt": "O que vocês constroem lá no fundo do oceano?"
           },
           "phrases": ["what do sea dwellers build under the ocean", "tell me about underwater mermorph towns"],
           "phrases_pt": ["o que o povo do mar constroi no oceano", "como sao as cidades submersas"],
-          "requires_any": ["build", "ocean", "underwater", "oceano", "mar", "submersas"],
+          "requires_any": ["build", "ocean", "underwater", "constroem", "oceano", "submersas"],
           "disposition": {"warmth": 1, "respect": 2},
           "reaction": {
             "id": "described",
@@ -93,14 +93,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Prismarine terraces hung with sea pickles, kelp-woven trading docks, and calm pearl arches!",
-                "Quiet halls lit softly blue-green where lanterns never catch wind or flicker dry.",
-                "Every archway guides currents cleanly past nurseries so silt never clouds coral beds."
+                "Prismarine terraces lit with sea pickles, kelp docks for trading, and big pearl archways!",
+                "Cool blue-green halls where the lights never blow out in a draft or burn your sleeves.",
+                "We angle every archway so the current sweeps sand away from the baby coral beds."
               ],
               "pt": [
-                "Terracos de prismarinho acesos por pepinos-do-mar, docas de algas trancadas e arcos de perola!",
-                "Saloes calmos de luz azul-esverdeada onde nenhuma tocha apaga no vento.",
-                "Cada passagem orienta a corrente suavemente para proteger os corais novos."
+                "Terraços de prismarinho acesos com pepinos-do-mar, docas de alga pra troca e arcos de pérola!",
+                "Salões azul-esverdeados bem frescos, onde nenhuma luz apaga com vento nem queima a manga.",
+                "A gente faz cada arco no ângulo certo pra correnteza varrer a areia pra longe dos corais novos."
               ]
             }
           }
@@ -112,12 +112,12 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Anyone tending deep waters deserves fair respect on shore.",
-            "pt": "Quem cuida das aguas fundas merece respeito tambem na terra."
+            "en": "Anyone looking after the deep seas deserves respect on land too.",
+            "pt": "Quem cuida das águas fundas merece respeito aqui em terra também."
           },
           "phrases": ["those who guard deep seas deserve respect ashore"],
           "phrases_pt": ["quem protege os mares merece respeito em terra"],
-          "requires_any": ["waters", "shore", "respect", "aguas", "respeito"],
+          "requires_any": ["deserves", "deserve", "respect", "respeito", "aguas", "mares"],
           "disposition": {"respect": 3, "warmth": 1},
           "affection": {
             "decision": "topic.sea_dweller_ways.respected",
@@ -132,14 +132,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Calm courtesy warms dry air better than hearth coals. Thank you.",
-                "Sea Dwellers remember surface folk who bring neither spears nor oil slicks to reefs.",
-                "Walk in peace beside surf and shore alike."
+                "That's really good to hear up here. Thanks for saying it.",
+                "We remember surface travelers who show up at the reefs without spears or trash.",
+                "You're welcome by the shore anytime. Take it easy out there."
               ],
               "pt": [
-                "Cortesia serena aquece o ar seco mais que brasa de lareira. Agradeco.",
-                "Nosso povo nunca esquece quem chega aos recifes em paz.",
-                "Que suas jornadas pela costa sigam sempre tranquilas."
+                "É muito bom ouvir isso aqui em cima. Valeu mesmo por falar.",
+                "A gente nunca esquece quem aparece nos recifes sem lança na mão e sem jogar lixo.",
+                "Você é sempre bem-vindo na praia. Vai na paz por aí."
               ]
             }
           }
@@ -151,12 +151,12 @@
           "tone": "blunt",
           "outcome": "resisted",
           "label": {
-            "en": "Sea folk belong back in deep water—dry roads aren't for scales.",
-            "pt": "Povo do mar devia ficar na agua—estrada seca nao e para escamas."
+            "en": "Stick to the surf. Dry roads aren't meant for scales.",
+            "pt": "Fica lá nas ondas. Estrada seca não é lugar pra escamas."
           },
-          "phrases": ["sea dwellers belong back in the ocean"],
-          "phrases_pt": ["povo do mar devia ficar so no oceano"],
-          "requires_any": ["scales", "belong", "escamas", "devia"],
+          "phrases": ["you belong back in the surf with your scales"],
+          "phrases_pt": ["seu lugar e nas ondas com essas escamas"],
+          "requires_any": ["stick", "surf", "belong", "scales", "ondas", "escamas"],
           "disposition": {"warmth": -2, "tension": 2},
           "affection": {
             "decision": "topic.sea_dweller_ways.dismissed",
@@ -171,14 +171,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Small horizons breed small courtesy. Remember how wide oceans rise when moons turn.",
-                "I will not waste tide-breath arguing with dry-rock pride.",
-                "Step carefully next time squalls flood your wooden docks."
+                "Small worldview, small manners. Wait till a high tide rolls right up to your front porch.",
+                "I'm not wasting my breath arguing with someone that stubborn.",
+                "Good luck keeping your wooden docks in one piece next time a storm blows in."
               ],
               "pt": [
-                "Horizonte curto cria pouca gentileza. Lembre-se da forca das mares na lua cheia.",
-                "Nao gastarei folego discutindo com orgulho seco.",
-                "Cuidado na proxima ressaca perto do seu cais."
+                "Cabeça pequena, pouca educação. Quero ver quando a maré alta bater na sua porta.",
+                "Não vou gastar meu fôlego discutindo com gente teimosa assim.",
+                "Boa sorte segurando esse cais de madeira na próxima ressaca."
               ]
             }
           }
@@ -194,19 +194,19 @@
       "shape": "observe",
       "obligations": ["clarify", "acknowledge"],
       "prompt": {
-        "en": "How dry land feels to oceanic eyes.",
-        "pt": "Como a terra firme parece a olhos marinhos."
+        "en": "What dry land looks like to you.",
+        "pt": "Como a terra firme parece pra você."
       },
       "lines": {
         "en": [
-          "Firelight fascinates Mermorphs most—flame dances weightlessly like golden kelp in rising currents!",
-          "Strange seeing apples drop straight down instead of floating gently on buoyant brine!",
-          "Even dust smells sweet right after dusk, once sun-glare settles cool."
+          "Campfires still amaze me. Watching flames float straight up looks like golden kelp in a warm current!",
+          "It's wild seeing apples drop straight to the ground instead of just bobbing next to your elbow.",
+          "Even dry dirt smells pretty good right after sunset, once the midday glare finally cools off."
         ],
         "pt": [
-          "O fogo fascina nosso povo—a chama danca leve como alga dourada em correnteza morna!",
-          "Curioso ver macas cairem direto no chao em vez de boiarem devagar na agua!",
-          "Ate o cheiro de terra molhada apos o crepusculo tem sua beleza."
+          "Fogueira ainda me deixa bobo. Ver a chama subir daquele jeito parece alga dourada na correnteza!",
+          "É muito estranho ver maçã cair direto no chão em vez de ficar boiando do lado do braço.",
+          "Até a poeira tem cheiro bom depois do pôr do sol, quando o calorão finalmente dá uma trégua."
         ]
       },
       "replies": [
@@ -217,12 +217,12 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Ocean currents and surface fires must look worlds apart.",
-            "pt": "Correntes do oceano e fogueiras em terra sao mundos bem diferentes."
+            "en": "Ocean currents and campfires really are two totally different worlds.",
+            "pt": "Correntes do mar e fogueiras são mesmo dois mundos diferentes."
           },
           "phrases": ["ocean currents and dry fires look worlds apart"],
-          "phrases_pt": ["oceano e fogueira em terra parecem mundos opostos"],
-          "requires_any": ["currents", "fires", "fogueiras", "opostos"],
+          "phrases_pt": ["oceano e fogueira em terra sao mundos diferentes"],
+          "requires_any": ["currents", "campfires", "fires", "fogueiras", "fogueira", "mundos"],
           "disposition": {"warmth": 2, "familiarity": 1},
           "reaction": {
             "id": "shared",
@@ -230,14 +230,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Yet both warm gathered folk and brighten dark nights! That kinship matters most.",
-                "Hearing how travelers marvel at ocean twilight makes shore-walks worthwhile too.",
-                "Perhaps sea folk and land folk share more kinship than old tales admitted."
+                "Still, both bring people together and light up a dark night. That's what counts.",
+                "Hearing land travelers get excited about ocean twilight makes coming up here worth it.",
+                "Maybe land and sea aren't as far apart as the old stories make them sound."
               ],
               "pt": [
-                "E ambos aquecem quem se reune e iluminam a noite! Essa semelhança aproxima todos.",
-                "Ouvir viajantes falarem com respeito do oceano faz valer a caminhada.",
-                "Talvez o mar e a terra tenham mais em comum do que contam as lendas."
+                "Mesmo assim, os dois juntam a galera e iluminam a noite. No fim é isso que conta.",
+                "Ouvir gente daqui se encantar com o fundo do mar faz a caminhada valer a pena.",
+                "Vai ver o mar e a terra têm bem mais em comum do que as histórias antigas diziam."
               ]
             }
           }
@@ -249,12 +249,12 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What shell or barter token holds deepest honor in Mermorph trade?",
-            "pt": "Qual concha ou moeda guarda mais honra no comercio marinho?"
+            "en": "What do Mermorphs actually use for money when you barter?",
+            "pt": "O que os Mermorphs usam de moeda nas trocas?"
           },
-          "phrases": ["what currency honors mermorph trade"],
-          "phrases_pt": ["qual moeda vale mais entre mermorphs"],
-          "requires_any": ["shell", "token", "currency", "trade", "concha", "comercio", "moeda"],
+          "phrases": ["what shell or currency do mermorphs use to barter"],
+          "phrases_pt": ["qual concha ou moeda vale nas trocas dos mermorphs"],
+          "requires_any": ["money", "barter", "shell", "currency", "moeda", "trocas"],
           "disposition": {"respect": 2},
           "reaction": {
             "id": "told",
@@ -262,14 +262,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Nautilus spirals, bright sea-gems, and clean catch salted well! Emeralds serve poorly underwater.",
-                "Every shell spiral marks years weathered in cold swell—never trade carelessly.",
-                "Offer fair catch or sea-stone and coral stalls open warmly."
+                "Nautilus shells, bright sea gems, and good salted fish! Emeralds sink like rocks down there.",
+                "Every swirl on a nautilus shell takes years to grow, so nobody swaps them lightly.",
+                "Bring a fair catch or smooth prismarine and any reef stall will treat you right."
               ],
               "pt": [
-                "Conchas de nautilo, pedras marinhas e peixe bem cuidado! Esmeraldas pesam demais fundo.",
-                "Cada espiral da concha guarda memoria do oceano—ninguem negocia de ma fe.",
-                "Quem traz oferta justa encontra portas abertas nos recifes."
+                "Concha de náutilo, pedra marinha bonita e peixe bem salgado! Esmeralda afunda igual tijolo lá.",
+                "Cada volta na concha de náutilo leva anos pra formar, então ninguém negocia de qualquer jeito.",
+                "Trazendo peixe bom ou prismarinho bonito, qualquer barraca do recife te atende super bem."
               ]
             }
           }
@@ -293,17 +293,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 30,
-      "prompt": {"en": "Blue abyss and sunken wrecks.", "pt": "Abismo azul e naufragios antigos."},
+      "prompt": {"en": "Deep water and sunken shipwrecks.", "pt": "Águas fundas e navios afundados."},
       "lines": {
         "en": [
-          "Down past fifty fathoms, sunlight turns silver ribbons and guardian beams warn away careless swimmers.",
-          "Collectors trace forgotten hulls quietly—each bronze bell or nautilus spire carries lost voyagers' voices.",
-          "Patrolling deep drop-offs trains patience no dry-land guard ever tests against Elder eyes."
+          "Past fifty fathoms, sunlight turns to thin silver streaks and guardian lasers keep tourists away.",
+          "Our collectors swim through old sunken hulls all day. Every brass bell or broken mast tells a story.",
+          "Patrolling deep drop-offs teaches patience fast. Try dodging an Elder Guardian's glare sometime."
         ],
         "pt": [
-          "Cinquenta bracas abaixo, o sol vira fitas prateadas e monumentos antigos exigem respeito.",
-          "Colecionadores exploram cascos submersos com calma—cada sino guarda historia de viagem.",
-          "Vigiar penhascos fundos exige serenidade que nenhuma torre seca ensina."
+          "Passou de cinquenta braças, o sol vira fio prateado e os guardiões afastam qualquer curioso.",
+          "Nossos colecionadores vasculham cascos afundados o dia todo. Cada sino velho tem uma história.",
+          "Patrulhar abismo fundo ensina paciência na marra. Tenta encarar um Guardião Ancião pra você ver."
         ]
       },
       "replies": [
@@ -313,10 +313,10 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "How do ocean hunters avoid monuments and drowned ambushes?", "pt": "Como cacadores marinhos evitam monumentos e afogados?"},
-          "phrases": ["how do mermorph hunters evade drowned guardians"],
+          "label": {"en": "How do your hunters dodge Ocean Monuments and Drowned?", "pt": "Como seus caçadores fogem de monumentos e afogados?"},
+          "phrases": ["how do mermorph hunters evade drowned and guardians"],
           "phrases_pt": ["como cacadores do mar evitam guardioes e afogados"],
-          "requires_any": ["hunters", "monuments", "cacadores", "afogados"],
+          "requires_any": ["hunters", "monuments", "drowned", "cacadores", "afogados"],
           "disposition": {"respect": 2},
           "reaction": {
             "id": "shared",
@@ -324,14 +324,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Read kelp sway before swimming clear—Drowned drift slow against current, while tridents glint sharp!",
-                "Never cross prismarine beams horizontally; sink straight behind pillars like schooling cod.",
-                "Respect territory lines and most deep creatures hunt elsewhere."
+                "Watch how the kelp bends before swimming out. Drowned drift slow, but their tridents glint bright.",
+                "Never swim sideways across a guardian beam. Drop straight down behind a prismarine pillar instead.",
+                "Stay outside their turf and most deep-sea predators won't even bother chasing you."
               ],
               "pt": [
-                "Leia o balanco das algas antes de avancar—tridentes brilham longe na agua clara!",
-                "Nunca atravesse o feixe do guardiao em campo aberto; use os pilares de pedra.",
-                "Quem respeita os limites do recife evita metade dos confrontos."
+                "Olha o balanço das algas antes de sair. Afogado nada devagar, mas o tridente brilha de longe.",
+                "Nunca cruza o feixe do guardião em aberto. Mergulha direto atrás de um pilar de prismarinho.",
+                "Respeitando o território deles, a maioria dos bichos do fundo nem se dá ao trabalho de perseguir."
               ]
             }
           }
@@ -342,10 +342,10 @@
           "answers": ["acknowledge"],
           "tone": "plain",
           "outcome": "appreciated",
-          "label": {"en": "Braving dark depths takes remarkable calm.", "pt": "Enfrentar essas profundezas pede coragem rara."},
-          "phrases": ["braving deep ocean ruins takes calm"],
-          "phrases_pt": ["encarar aguas fundas pede muita calma"],
-          "requires_any": ["depths", "calm", "profundezas", "calma"],
+          "label": {"en": "Swimming down in pitch-black depths takes serious nerve.", "pt": "Mergulhar nesse breu lá embaixo pede muita coragem."},
+          "phrases": ["diving into dark ocean depths takes nerve"],
+          "phrases_pt": ["encarar aguas escuras no fundo pede coragem"],
+          "requires_any": ["depths", "nerve", "coragem", "breu"],
           "disposition": {"respect": 2, "warmth": 1},
           "reaction": {
             "id": "accepted",
@@ -353,14 +353,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Panic wastes breath fastest below water. Calm saves life!",
-                "Thank you for understanding the silence down below.",
-                "Carry steady breath whenever waves climb high."
+                "Panicking burns through your air faster than anything. Keeping a cool head saves your skin!",
+                "Thanks. Not many surface travelers get what the deep dark is actually like.",
+                "Just remember to breathe slow if you ever dive past the reef drop-off."
               ],
               "pt": [
-                "Panico consome o folego mais rapido que qualquer corrente. Calma salva!",
-                "Bom conversar com quem entende o silencio do fundo do mar.",
-                "Leve essa serenidade para suas viagens."
+                "Pânico acaba com seu ar mais rápido que tudo. Cabeça fria é o que salva a pele lá embaixo!",
+                "Valeu. Pouca gente daqui entende como é o silêncio do fundo.",
+                "Só lembra de respirar devagar se um dia mergulhar depois do recife."
               ]
             }
           }
@@ -382,17 +382,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 32,
-      "prompt": {"en": "Warm reefs and sea masonry.", "pt": "Recifes vivos e forja submarina."},
+      "prompt": {"en": "Warm reefs and underwater forging.", "pt": "Recifes quentes e forja no fundo do mar."},
       "lines": {
         "en": [
-          "Coral reefs blaze gold and flame orange where warm currents nourish kelp gardens all year!",
-          "Forging underwater seems impossible until vents beneath thermal trenches heat sea-metal white!",
-          "Tending sea-pickle beds and prismarine domes feeds whole reefs without uprooting live coral."
+          "Warm currents keep our coral reefs blazing gold and bright orange all year long!",
+          "People think you can't forge underwater until they see a magma vent turn metal white-hot.",
+          "We grow sea pickles and build around the reef instead of tearing up live coral."
         ],
         "pt": [
-          "Recifes brilham em coral dourado e laranja onde a corrente morna alimenta as algas!",
-          "Forjar sob as ondas parece impossivel ate voce usar as fontes termais das fossas!",
-          "Cultivar pepinos-do-mar e cuidar dos domos sustenta o recife inteiro em equilibrio."
+          "As correntes mornas deixam nossos recifes dourados e laranjas o ano inteiro!",
+          "O pessoal acha impossível forjar na água até ver uma fenda de magma deixar o metal em brasa.",
+          "A gente planta pepino-do-mar e constrói junto do recife sem arrancar coral vivo."
         ]
       },
       "replies": [
@@ -402,10 +402,10 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "How do Sea Dwellers forge tools below ocean vents?", "pt": "Como o povo do mar forja nas fontes termais?"},
+          "label": {"en": "How do you actually forge tools down by magma vents?", "pt": "Como vocês forjam ferramentas perto das fendas de magma?"},
           "phrases": ["how do mermorphs forge underwater tools"],
           "phrases_pt": ["como mermorphs forjam debaixo da agua"],
-          "requires_any": ["forge", "vents", "forja", "forjam", "fontes"],
+          "requires_any": ["forge", "vents", "tools", "forjam", "fendas"],
           "disposition": {"respect": 2},
           "reaction": {
             "id": "explained",
@@ -413,14 +413,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Magma-chimney hearths trap rising steam inside basalt hoods—zero oxygen problem, blazing heat!",
-                "Quench sea-bronze in cold deep brine afterward and edge rings pure!",
-                "Every hammer blows slowly against dense water pressure—hurry achieves nothing!"
+                "Basalt hoods over magma vents trap a hot steam pocket. Plenty of heat and zero dry air needed!",
+                "Then you quench the sea-bronze straight in the cold trench current. Comes out tough as nails!",
+                "You swing your hammer slow against water drag. Rushing a strike just wrecks your wrist."
               ],
               "pt": [
-                "Capuzes de basalto sobre chaminés de magma prendem o calor e afastam a agua fria!",
-                "Depois a tempera vai direto na corrente gelada—fica resistente ao sal!",
-                "Cada martelada vence a pressao da agua com paciencia e ritmo."
+                "Capuz de basalto em cima do magma prende uma bolha de vapor pelando. Calor de sobra!",
+                "Depois a gente mergulha o metal direto na corrente gelada. Fica duro e não enferruja no sal!",
+                "Cada martelada vai devagar contra o peso da água. Pressa só machuca o pulso."
               ]
             }
           }
@@ -431,10 +431,10 @@
           "answers": ["acknowledge"],
           "tone": "gentle",
           "outcome": "appreciated",
-          "label": {"en": "Living reef cities sound far lovelier than stone fortresses.", "pt": "Cidades em recifes vivos soam mais belas que fortalezas."},
-          "phrases": ["living coral reef cities sound lovely"],
-          "phrases_pt": ["cidades em recifes vivos parecem lindas"],
-          "requires_any": ["coral", "cities", "recifes", "cidades"],
+          "label": {"en": "A living coral city sounds way prettier than a stone castle.", "pt": "Uma cidade em recife vivo parece bem mais bonita que castelo de pedra."},
+          "phrases": ["living coral reef cities sound prettier than castles"],
+          "phrases_pt": ["cidades de coral vivo parecem mais bonitas que castelos"],
+          "requires_any": ["coral", "castle", "castles", "prettier", "recife", "bonita", "bonitas"],
           "disposition": {"warmth": 2, "respect": 1},
           "reaction": {
             "id": "delighted",
@@ -442,14 +442,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Oh, sunlit noon across golden brain coral turns whole gardens radiant!",
-                "Land builders pile cold brick; reef kin grow living homes slowly with the sea.",
-                "May your eyes catch that shimmer at low tide one day!"
+                "Oh, wait till you see noon sunlight hit golden brain coral. The whole reef glows!",
+                "Land builders stack cold bricks. Down there, our homes actually grow right with the reef.",
+                "I hope you catch a glimpse of it at low tide someday!"
               ],
               "pt": [
-                "Ao meio-dia a luz atravessa os corais e pinta os jardins inteiro de dourado!",
-                "Na terra erguem pedra fria; nos cultivamos casas vivas junto do oceano.",
-                "Tomara que um dia voce veja esse brilho na mare baixa!"
+                "Nossa, você precisa ver o sol do meio-dia batendo nos corais. O recife inteiro brilha!",
+                "Aqui em cima vocês empilham pedra fria. Lá embaixo as casas crescem vivas junto com o mar.",
+                "Tomara que um dia você veja isso na maré baixa!"
               ]
             }
           }
@@ -471,17 +471,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 34,
-      "prompt": {"en": "Blue icebergs and quiet pools.", "pt": "Gelos azuis e cavernas submersas."},
+      "prompt": {"en": "Blue icebergs and flooded caves.", "pt": "Icebergs azuis e cavernas alagadas."},
       "lines": {
         "en": [
-          "Iceberg shelves hum like deep flutes when frozen brine shifts above dark water.",
-          "Submerged dripstone caves hold spring water crystal clear enough to count quartz six blocks deep!",
-          "Cold water slows chatter down—nothing wasted, every syllable deliberate."
+          "Big ice shelves hum like low flutes when the freezing tide shifts underneath them.",
+          "Flooded dripstone caves have water so clear you can count pebbles six blocks down!",
+          "Cold water keeps talks short. Hard to ramble on when your teeth are chattering."
         ],
         "pt": [
-          "Sob os icebergs, o gelo canta fundo enquanto a agua escura corre calma.",
-          "Cavernas alagadas guardam aguas tao claras que se contam cristais la embaixo!",
-          "Aguas frias ensinam calma—nenhuma palavra gasta sem proposito."
+          "Os blocos de gelo zumbem igual flauta grave quando a maré gelada corre por baixo.",
+          "Caverna alagada tem água tão limpa que dá pra contar pedrinha seis blocos abaixo!",
+          "Água fria encurta qualquer papo. Ninguém fica jogando conversa fora batendo queixo."
         ]
       },
       "replies": [
@@ -491,10 +491,10 @@
           "answers": ["clarify"],
           "tone": "gentle",
           "outcome": "engaged",
-          "label": {"en": "How do you endure freezing glacial currents all winter?", "pt": "Como suportam as correntes glaciais o ano inteiro?"},
-          "phrases": ["how do polar sea dwellers endure freezing ice"],
-          "phrases_pt": ["como aguentam aguas geladas nos icebergs"],
-          "requires_any": ["glacial", "freezing", "glaciais", "geladas"],
+          "label": {"en": "How do you stand swimming in freezing glacial water?", "pt": "Como vocês aguentam nadar nessa água congelante?"},
+          "phrases": ["how do polar sea dwellers stand freezing ice"],
+          "phrases_pt": ["como aguentam agua gelada nos icebergs"],
+          "requires_any": ["glacial", "freezing", "congelante", "gelada"],
           "disposition": {"respect": 2},
           "reaction": {
             "id": "answered",
@@ -502,14 +502,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Dense scales keep chill outside while warm kelp broths light bellies cleanly!",
-                "Below surface wind-chill, deep sea stays warmer than snowy air above blue ice.",
-                "Patience lets frost become beauty rather than hardship."
+                "Thick scales block the worst of the chill, and hot kelp broth does the rest!",
+                "Once you duck under the wind, deep water's warmer than snowy air up top.",
+                "After a few winters, blue ice becomes the best view in the world."
               ],
               "pt": [
-                "Escamas densas seguram o frio e caldos de algas aquecem bem por dentro!",
-                "Abaixo da superficie nevada, a corrente profunda protege mais que o vento gelado.",
-                "Serenidade transforma o inverno polar em lar tranquilo."
+                "Escama grossa segura o pior do frio, e um caldo de alga quente resolve o resto!",
+                "Longe do vento lá de cima, a água funda é até menos gelada que a neve.",
+                "Depois de uns invernos, gelo azul vira a vista mais bonita que existe."
               ]
             }
           }
@@ -520,10 +520,10 @@
           "answers": ["acknowledge"],
           "tone": "gentle",
           "outcome": "engaged",
-          "label": {"en": "Crystal caverns and quiet ice sound wonderfully peaceful.", "pt": "Cavernas claras e gelo silencioso parecem cheios de paz."},
-          "phrases": ["crystal caves and ice sound peaceful"],
-          "phrases_pt": ["cavernas claras e gelo parecem tao calmos"],
-          "requires_any": ["peaceful", "crystal", "paz", "cavernas"],
+          "label": {"en": "Clear cave springs and calm ice sound really peaceful.", "pt": "Nascentes claras e gelo calmo parecem cheios de paz."},
+          "phrases": ["crystal caves and calm ice sound peaceful"],
+          "phrases_pt": ["cavernas claras e gelo parecem cheios de paz"],
+          "requires_any": ["peaceful", "springs", "caves", "paz", "cavernas"],
           "disposition": {"warmth": 2},
           "reaction": {
             "id": "serene",
@@ -531,14 +531,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Pure stillness clears noisy minds faster than anything shore towns build.",
-                "Carry a little of that quiet hush back onto busy roads.",
-                "Rare finding surface folk who value stillness over clamor."
+                "A little real stillness clears your head better than anything you can buy in town.",
+                "Take a breather like that next time the roads get too noisy.",
+                "Nice meeting someone from up here who actually likes a calm spot."
               ],
               "pt": [
-                "Silencio verdadeiro limpa o espirito mais depressa que qualquer festa.",
-                "Guarde um pouco dessa quietude ao cruzar estradas agitadas.",
-                "Raro achar alguem da superficie que preze calma assim."
+                "Um pouco de sossego de verdade limpa a cabeça melhor que qualquer coisa da vila.",
+                "Tira um tempinho assim na próxima vez que a estrada ficar barulhenta demais.",
+                "Bom conhecer alguém da superfície que também curte um lugar calmo."
               ]
             }
           }
@@ -560,17 +560,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 34,
-      "prompt": {"en": "Sweet currents and riverbank reeds.", "pt": "Correntes doces e margens tranquilas."},
+      "prompt": {"en": "Freshwater rivers and shady banks.", "pt": "Rios de água doce e margens tranquilas."},
       "lines": {
         "en": [
-          "River Mermorphs know every ferry bend and salmon run linking forest creeks down toward tide bays!",
-          "Lush-pool cousins chirp cheerfully beside glow-berries and play guardian over young axolotls.",
-          "Sweet water keeps us closest of all sea folk to village bridges and riverside farms."
+          "River Mermorphs know every bend and salmon run from the forest creeks clear down to the bay!",
+          "Our lush-cave cousins hang out by the glow-berries and keep an eye on baby axolotls.",
+          "Living in freshwater puts us right next to your village bridges and riverside farms."
         ],
         "pt": [
-          "Mermorphs de rio conhecem cada curva e corredeira que liga os bosques ao mar!",
-          "Os primos das grutas verdes cuidam das nascentes junto aos axolotes e musgos luminosos.",
-          "Aguas doces nos deixam bem perto das pontes e lavouras das vilas."
+          "Quem é de rio conhece cada curva e corredeira da mata até chegar no mar!",
+          "Nossos primos das grutas verdes ficam perto das bagas luminosas cuidando dos axolotes filhotes.",
+          "Morar em água doce deixa a gente colado nas pontes e plantações das vilas."
         ]
       },
       "replies": [
@@ -580,10 +580,10 @@
           "answers": ["clarify"],
           "tone": "gentle",
           "outcome": "engaged",
-          "label": {"en": "Do river clans trade often with nearby lakeside villages?", "pt": "Os clas de rio costumam trocar com as vilas vizinhas?"},
-          "phrases": ["do river mermorphs trade with nearby villages"],
+          "label": {"en": "Do river clans barter much with nearby villages?", "pt": "O pessoal do rio faz muita troca com as vilas vizinhas?"},
+          "phrases": ["do river mermorphs swap goods with nearby villages"],
           "phrases_pt": ["mermorphs de rio negociam com vilas vizinhas"],
-          "requires_any": ["rivers", "villages", "rio", "vilas"],
+          "requires_any": ["river", "villages", "rio", "vilas"],
           "disposition": {"warmth": 2},
           "reaction": {
             "id": "told",
@@ -591,14 +591,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Oftener than ocean kin! Clean clay pots, dried trout, and smooth river pebbles always bridge fences.",
-                "Fishermen wave peacefully when nets tangle less near calm eddies.",
-                "Fresh streams join forest and sea—why shouldn't neighbors greet smoothly too?"
+                "Way more than our ocean cousins! Clay pots, dried trout, and smooth pebbles always go fast.",
+                "Local fishermen get real friendly once we help untangle their nets from sunken logs.",
+                "The river already joins the woods to the sea, so we might as well get along with neighbors."
               ],
               "pt": [
-                "Muito mais! Argila limpa, peixe fresco e seixos polidos criam amizade facil.",
-                "Pescadores agradecem quando ajudamos a soltar redes presas na corrente.",
-                "O rio une a mata ao oceano—bom sinal quando une vizinhos tambem."
+                "Bem mais que os primos do oceano! Pote de argila, truta seca e pedrinha polida saem rapidinho.",
+                "Os pescadores ficam super amigos quando a gente ajuda a soltar rede presa em tronco.",
+                "O rio já liga a mata ao mar, então nada mais justo do que se dar bem com os vizinhos."
               ]
             }
           }
@@ -609,8 +609,8 @@
           "answers": ["acknowledge"],
           "tone": "gentle",
           "outcome": "appreciated",
-          "label": {"en": "Clean streams benefit every creature along the valley.", "pt": "Rios limpos beneficiam o vale inteiro."},
-          "phrases": ["clean rivers help everyone along the valley"],
+          "label": {"en": "Clean streams help everyone living along the valley.", "pt": "Rios limpos ajudam todo mundo que mora no vale."},
+          "phrases": ["clean streams help everyone in the valley"],
           "phrases_pt": ["rios limpos ajudam o vale inteiro"],
           "requires_any": ["streams", "valley", "rios", "vale"],
           "disposition": {"warmth": 2, "respect": 2},
@@ -620,13 +620,13 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Spoken cleanly! Clear banks mean sweet harvest, healthy fish, and easy peace.",
-                "Whenever bridges stand near shallows, count river folk among steady friends.",
-                "Good journey along the valley path."
+                "Couldn't have said it better! Clear water means healthy crops, fat fish, and happy neighbors.",
+                "Long as there's a bridge over clean shallows, you've got friends in the water.",
+                "Have a good walk down the valley."
               ],
               "pt": [
-                "Palavra sabia! Agua limpa garante colheita farta e paz na margem.",
-                "Perto de rios vivos sempre encontrara aliados entre nos.",
+                "Falou tudo! Água limpa garante colheita boa, peixe gordo e vizinhança em paz.",
+                "Enquanto tiver ponte em cima de água limpa, vocês têm amigos aqui no rio.",
                 "Boa caminhada pelo vale."
               ]
             }

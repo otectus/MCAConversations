@@ -54,7 +54,7 @@
         "keep their name i wont pry",
         "the name is yours to keep",
         "keep the name to yourself",
-        "guarde esse nome nao vou bisbilhotar"
+        "guarde o nome nao vou bisbilhotar"
       ],
       "category": "topics"
     },
@@ -63,27 +63,27 @@
       "answer": "note_the_quiet_success",
       "context": "conversations.scene.work.werewolf_expert.a_confidence.succeeded.respond",
       "keywords": {
-        "uneventful": 1.8,
+        "smooth": 1.8,
         "achievement": 1.8,
         "years": 1.8,
         "two": 0.8,
-        "quiet": 0.8,
         "means": 0.8,
         "nailed": 0.8,
+        "calm": 0.8,
         "whole": 0.8,
         "point": 0.8,
         "stretch": 0.8
       },
       "requiresAny": [
-        "uneventful",
+        "smooth",
         "achievement",
         "years"
       ],
       "phrases": [
-        "two quiet years means you nailed it",
-        "two uneventful years is the whole point",
-        "the uneventful stretch is the achievement",
-        "dois anos sem susto ja provam tudo"
+        "two smooth years means you nailed it",
+        "two calm years is the whole point",
+        "the smooth stretch is the achievement",
+        "dois anos sem susto provam tudo"
       ],
       "category": "topics"
     },
@@ -115,28 +115,24 @@
       "context": "conversations.scene.work.werewolf_expert.pressed_for_a_name.blocked.respond",
       "keywords": {
         "pressure": 1.8,
-        "stand": 1.8,
-        "sounds": 1.8,
-        "like": 0.8,
-        "heavy": 0.8,
-        "weight": 0.8,
-        "carry": 0.8,
-        "alone": 0.8,
+        "shoulders": 1.8,
+        "thats": 0.8,
+        "ton": 0.8,
         "lot": 0.8,
+        "take": 0.8,
         "under": 0.8,
         "great": 0.8,
         "deal": 0.8
       },
       "requiresAny": [
         "pressure",
-        "stand",
-        "sounds"
+        "shoulders"
       ],
       "phrases": [
-        "sounds like a heavy weight to carry alone",
-        "that is a lot of pressure to stand under",
+        "thats a ton of pressure on your shoulders",
+        "that is a lot of pressure to take",
         "you are under a great deal of pressure",
-        "e uma pressao pesada demais pra aguentar"
+        "e pressao demais nas suas costas"
       ],
       "category": "topics"
     },
@@ -147,21 +143,22 @@
       "keywords": {
         "name": 1.8,
         "giving": 1.8,
+        "secret": 1.8,
         "why": 0.8,
-        "give": 0.8,
         "wrong": 0.8,
         "answer": 0.8,
         "actually": 0.8
       },
       "requiresAny": [
         "name",
-        "giving"
+        "giving",
+        "secret"
       ],
       "phrases": [
-        "why not just give them a name",
+        "why keep the name secret",
         "why is a name the wrong answer",
         "what would giving a name actually do",
-        "por que nao dar logo um nome"
+        "por que guardar esse nome"
       ],
       "category": "topics"
     },
@@ -173,27 +170,26 @@
         "hold": 1.8,
         "refusing": 1.8,
         "reasonable": 1.8,
-        "get": 1.8,
-        "dont": 0.8,
-        "budge": 0.8,
-        "matter": 0.8,
-        "polite": 0.8,
-        "however": 0.8,
+        "firm": 1.8,
+        "stand": 0.8,
+        "even": 0.8,
+        "when": 0.8,
         "ask": 0.8,
-        "keep": 0.8,
+        "nicely": 0.8,
+        "however": 0.8,
         "sound": 0.8
       },
       "requiresAny": [
         "hold",
         "refusing",
         "reasonable",
-        "get"
+        "firm"
       ],
       "phrases": [
-        "dont budge no matter how polite they get",
+        "stand firm even when they ask nicely",
         "hold to that however they ask",
         "keep refusing however reasonable they sound",
-        "nao cede nao pecam do jeito que for"
+        "fica firme pecam do jeito que for"
       ],
       "category": "topics"
     },
@@ -237,11 +233,11 @@
         "tell": 0.8,
         "its": 0.8,
         "than": 0.8,
-        "harvest": 0.8,
         "feast": 0.8,
         "say": 0.8,
         "costs": 0.8,
         "less": 0.8,
+        "harvest": 0.8,
         "make": 0.8,
         "out": 0.8,
         "loud": 0.8
@@ -253,10 +249,10 @@
         "cheaper"
       ],
       "phrases": [
-        "tell them its cheaper than the harvest feast",
+        "tell them its cheaper than the feast",
         "say it costs less than the harvest supper",
         "make the comparison out loud at the meeting",
-        "fala que sai mais barato que a ceia"
+        "fala que sai mais barato que a festa"
       ],
       "category": "topics"
     },
@@ -303,7 +299,7 @@
         "i can bring you iron bars for it",
         "i can bring you iron bars for the shutters",
         "let me fetch bars for that",
-        "posso te trazer umas barras de ferro"
+        "posso te trazer barras de ferro"
       ],
       "category": "topics"
     },
@@ -314,7 +310,6 @@
       "keywords": {
         "sheet": 1.8,
         "else": 0.8,
-        "keep": 0.8,
         "does": 0.8,
         "rest": 0.8,
         "say": 0.8
@@ -323,10 +318,10 @@
         "sheet"
       ],
       "phrases": [
-        "what else do you keep on that sheet",
+        "what else is on that sheet",
         "what else is on that sheet",
         "what does the rest of the sheet say",
-        "o que mais tem anotado nessa folha"
+        "o que mais tem nessa folha"
       ],
       "category": "topics"
     }

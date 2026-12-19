@@ -12,14 +12,14 @@
   "return_question": "conversations.cat.village",
   "leave_lines": {
     "en": [
-      "Keep a torch ready before dusk falls.",
-      "Hope tomorrow brings a quieter bell.",
-      "Stay near lit doorways once fog rises."
+      "Keep a torch handy once it starts getting dark.",
+      "Hopefully tomorrow's a normal day around here.",
+      "Stick near the lit houses if fog rolls in tonight."
     ],
     "pt": [
-      "Guarde uma tocha acesa antes de cair a tarde.",
-      "Tomara que amanhã o sino toque em paz.",
-      "Fique perto das portas iluminadas quando subir a névoa."
+      "Deixa uma tocha por perto quando começar a escurecer.",
+      "Tomara que amanhã seja um dia normal por aqui.",
+      "Fica perto das casas iluminadas se baixar névoa hoje."
     ]
   },
   "ages": [
@@ -27,30 +27,30 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Let's hope the square stays calm.",
-    "pt": "Vamos torcer pra praça seguir calma."
+    "en": "Hope things stay calm around here.",
+    "pt": "Tomara que as coisas fiquem calmas por aqui."
   },
   "followup": {
     "prompt": {
-      "en": "Heard any clearer word from the square tonight?",
-      "pt": "Ouviu alguma notícia mais clara da praça hoje?"
+      "en": "Heard anything new from the square?",
+      "pt": "Ouviu alguma novidade lá da praça?"
     },
     "leave": {
-      "en": "Lock your shutters well tonight.",
-      "pt": "Feche bem as janelas esta noite."
+      "en": "Make sure your doors are locked tonight.",
+      "pt": "Não esquece de trancar bem a porta hoje."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Every time mist creeps across the square, folks start double-checking gate latches before supper.",
-        "Between bells at odd hours and figures near the totem, nobody sleeps heavy anymore.",
-        "Just hoping whoever claims the totem keeps the lanes safe enough for harvest."
+        "Whenever fog rolls into the square, everyone double-checks their locks before dinner.",
+        "Between the warning bells and people lurking by the totem, nobody's getting much sleep.",
+        "I just hope whoever controls the totem leaves us alone long enough to bring in the harvest."
       ],
       "pt": [
-        "Toda vez que a névoa encosta na praça, o povo confere a tranca duas vezes antes da janta.",
-        "Entre sinos fora de hora e vultos perto do totem, ninguém dorme pesado.",
-        "Só espero que quem manda na vila deixe a rua segura pra colheita."
+        "Sempre que baixa névoa na praça, todo mundo confere a tranca duas vezes antes do jantar.",
+        "Entre o sino tocando fora de hora e gente rondando o totem, ninguém tá dormindo direito.",
+        "Só espero que quem mandar no totem deixe a gente em paz pra fazer a colheita."
       ]
     },
     "open": {
@@ -65,19 +65,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Nervous talk since night creatures appeared.",
-        "pt": "Conversa tensa desde que a noite ficou perigosa."
+        "en": "Nervous talk around the square.",
+        "pt": "Conversa tensa pela praça."
       },
       "lines": {
         "en": [
-          "Neighbors keep eyeing the square totem before sundown — nobody likes wondering who's coming through the mist.",
-          "Ever since word spread about blood hunters and night raids near outer villages, shutters snap shut earlier.",
-          "I try not to repeat wild rumors, though everyone's walking brisker once shadows stretch past the well."
+          "People keep glancing at the totem before sunset. Nobody wants to guess who's coming out of the fog.",
+          "Ever since we heard about night raids on nearby towns, everyone's been shutting up house early.",
+          "I try not to buy into rumors, but people definitely walk faster past the well once it gets dark."
         ],
         "pt": [
-          "Os vizinhos vivem olhando pro totem da praça antes de escurecer — ninguém gosta dessa incerteza.",
-          "Desde que correram notícias de ataques noturnos nas vilas vizinhas, as janelas fecham mais cedo.",
-          "Evito repetir boatos à toa, mas todo mundo aperta o passo quando a sombra cobre o poço."
+          "O pessoal vive olhando pro totem antes do pôr do sol. Ninguém quer adivinhar quem vem na névoa.",
+          "Desde que chegaram notícias de ataques nas vilas vizinhas, todo mundo tá fechando casa mais cedo.",
+          "Eu tento não dar bola pra boato, mas todo mundo aperta o passo perto do poço quando escurece."
         ]
       },
       "replies": [
@@ -91,22 +91,21 @@
           "outcome": "engaged",
           "label": {
             "en": "What have people been seeing out by the totem?",
-            "pt": "O que o povo anda comentando perto do totem?"
+            "pt": "O que o pessoal anda vendo lá perto do totem?"
           },
           "phrases": [
             "what have people seen near the totem",
-            "whats happening near the village totem"
+            "whats going on by the village totem"
           ],
           "phrases_pt": [
-            "o que viram perto do totem",
-            "o que anda acontecendo junto ao totem da vila"
+            "o que o pessoal viu perto do totem",
+            "o que ta acontecendo la no totem"
           ],
           "requires_any": [
             "totem",
-            "mist",
-            "nervous",
+            "fog",
             "vultos",
-            "tensa"
+            "nevoa"
           ],
           "disposition": {
             "familiarity": 1,
@@ -119,12 +118,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Mostly torches lighting up earlier and folks swapping warnings about keeping silver and garlic in storage.",
-                "Just watchful eyes at the stone totem whenever the bell sounds twice after sunset."
+                "Just extra torches going up early, and neighbors reminding each other to stock up on garlic and silver.",
+                "Nothing clear yet. People just stare at the totem every time the bell rings after dark."
               ],
               "pt": [
-                "Mais tochas acesas cedo e vizinhos trocando aviso pra manter alho e portas em ordem.",
-                "Só olhares desconfiados pro totem de pedra sempre que o sino bate fora de hora."
+                "Mais tocha acesa cedo e vizinho lembrando um ao outro de guardar alho e prata em casa.",
+                "Nada concreto ainda. Só o pessoal encarando o totem toda vez que o sino toca depois que escurece."
               ]
             },
             "epistemic": "observed",
@@ -141,24 +140,24 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Stay calm and stick together — panic only helps whatever hunts out there.",
-            "pt": "Mantenham a calma juntos — pânico só ajuda quem caça na escuridão."
+            "en": "Panic just makes things worse. Stay calm and stick together.",
+            "pt": "Pânico só piora tudo. Mantenham a calma e fiquem juntos."
           },
           "phrases": [
-            "stay calm panic only helps hunters",
-            "keep steady together through the fog"
+            "panic only makes things worse stay calm",
+            "stick together and stay calm tonight"
           ],
           "phrases_pt": [
-            "mantenham a calma juntos esta noite",
-            "sigam em calma contra o panico"
+            "panico so piora mantenham a calma",
+            "fiquem juntos e mantenham a calma"
           ],
           "requires_any": [
             "panic",
-            "steady",
-            "firmes",
+            "together",
+            "calm",
             "panico",
             "calma",
-            "escuridao"
+            "juntos"
           ],
           "disposition": {
             "warmth": 2,
@@ -171,12 +170,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "True words. A steady neighbor in daylight makes midnight half as loud.",
-                "Appreciate that reminder — keeps folks from turning suspicions on each other."
+                "You're right. It helps knowing people around here aren't losing their heads.",
+                "Good point. Last thing we need is neighbors blaming each other for every weird noise."
               ],
               "pt": [
-                "Verdade pura. Ter vizinho firme de dia deixa a noite bem menos pesada.",
-                "Bom lembrar disso antes que comecem a desconfiar de todo mundo sem prova."
+                "Você tem razão. Alivia saber que o pessoal por aqui não tá perdendo a cabeça.",
+                "Bem lembrado. A última coisa que a gente precisa é vizinho culpando vizinho por qualquer barulho."
               ]
             },
             "epistemic": "observed",
@@ -198,8 +197,8 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Weighing public gossip against real danger.",
-        "pt": "Separando boato de perigo real."
+        "en": "Sorting rumors from real trouble.",
+        "pt": "Separando boato de perigo de verdade."
       },
       "replies": [
         {
@@ -211,23 +210,23 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Judge only what happens in open light — rumor destroys good neighbors.",
-            "pt": "Julgue só o que aparece às claras — boato destrói vizinho bom."
+            "en": "Stick to the facts. Wild rumors hurt good neighbors.",
+            "pt": "Olhe só os fatos. Boato à toa prejudica vizinho bom."
           },
           "phrases": [
-            "judge only facts rumor destroys neighbors",
-            "wait for open facts before judging"
+            "stick to the facts rumors hurt good neighbors",
+            "wait for real facts before believing rumors"
           ],
           "phrases_pt": [
-            "julgue pelos fatos boato destroi vizinho",
-            "espere pelos fatos antes de acusar"
+            "fique nos fatos boato prejudica vizinho",
+            "espere pelos fatos antes de espalhar boato"
           ],
           "requires_any": [
-            "rumor",
             "facts",
-            "boato",
+            "rumors",
+            "rumor",
             "fatos",
-            "prova"
+            "boato"
           ],
           "disposition": {
             "respect": 2,
@@ -246,12 +245,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Right you are. I'll mind the latches, not whisper stories about doorways I never saw opened.",
-                "Sound rule for tense weeks — keep safe, don't invent monsters among friends."
+                "Yeah, you're right. I'll stick to locking my door instead of spreading gossip.",
+                "Good call. Better to stay careful without turning on people we've known for years."
               ],
               "pt": [
-                "Falou certo. Vou cuidar da tranca, sem espalhar história sem prova.",
-                "Ótima regra para dias tensos — se proteger sem culpar amigo inocente."
+                "É, você tá certo. Vou cuidar da minha tranca em vez de sair espalhando fofoca.",
+                "Bem pensado. Melhor se cuidar sem ficar acusando gente que a gente conhece há anos."
               ]
             },
             "epistemic": "observed",
@@ -268,19 +267,19 @@
           "tone": "blunt",
           "outcome": "resisted",
           "label": {
-            "en": "People always spook themselves when the wind rattles a bell.",
-            "pt": "O povo sempre se assusta com qualquer vento no sino."
+            "en": "People always get spooked every time the wind rattles the bell.",
+            "pt": "O pessoal sempre se assusta toda vez que o vento balança o sino."
           },
           "phrases": [
-            "people spook themselves at wind in the bell",
-            "just wind rattling the village bell"
+            "people get spooked when the wind rattles the bell",
+            "it is just the wind rattling the bell"
           ],
           "phrases_pt": [
-            "povo se assusta com vento no sino",
-            "so vento balancando o sino"
+            "o pessoal se assusta com o vento no sino",
+            "e so o vento balancando o sino"
           ],
           "requires_any": [
-            "spook",
+            "spooked",
             "wind",
             "bell",
             "vento",
@@ -303,12 +302,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Wish that's all it were. Keep your own bolt bar shut anyway.",
-                "Maybe so — I'm still keeping spare firewood inside tonight."
+                "I wish it were just the wind. Lock your door tonight anyway.",
+                "Maybe you're right. Still, I'm bringing extra firewood inside before dark."
               ],
               "pt": [
-                "Tomara que fosse só vento mesmo. Tranque a sua porta assim mesmo.",
-                "Talvez seja — mas vou deixar mais lenha e luz por dentro hoje."
+                "Quem me dera fosse só vento. Mesmo assim, tranca bem a sua porta hoje.",
+                "Talvez você tenha razão. Mesmo assim vou guardar lenha extra dentro de casa antes de escurecer."
               ]
             },
             "epistemic": "observed",
@@ -348,19 +347,19 @@
       "max_mentions_per_7_days": 3,
       "vars_used": [],
       "prompt": {
-        "en": "Reacting while the village totem is actively contested.",
-        "pt": "Reagindo enquanto o totem da vila está sob disputa."
+        "en": "The village totem is under attack.",
+        "pt": "O totem da vila está sendo atacado."
       },
       "lines": {
         "en": [
-          "Hear that ring? Somebody's contesting the village totem right now — keep clear of the square!",
-          "Banner at the totem isn't settled! Everyone's rushing inside till the fighting stops.",
-          "Look at the smoke over the totem post — this village is under a live faction clash!"
+          "Hear that bell? Someone's attacking the totem right now. Get out of the square!",
+          "They're fighting over the totem! Everyone's heading inside until it's over.",
+          "Look at the smoke by the totem. The village is under attack right now!"
         ],
         "pt": [
-          "Ouviu esse alarme? Estão disputando o totem da vila agora — saia do aberto da praça!",
-          "O totem ainda está sob ataque! Todo mundo correndo pra dentro até o combate acabar.",
-          "Olhe o sinal no totem central — a vila está no meio de uma disputa de facção!"
+          "Ouviu o sino? Estão atacando o totem agora! Sai do meio da praça!",
+          "Estão brigando pelo totem! Tá todo mundo correndo pra dentro até acabar.",
+          "Olha a fumaça perto do totem. A vila tá sob ataque agora!"
         ]
       },
       "replies": [
@@ -373,22 +372,23 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Where are neighbors taking shelter till the raid settles?",
-            "pt": "Onde o pessoal está se abrigando até o confronto passar?"
+            "en": "Where's everyone taking shelter until the raid is over?",
+            "pt": "Onde o pessoal tá se abrigando até o ataque acabar?"
           },
           "phrases": [
-            "where are neighbors taking shelter during raid",
-            "is everyone indoors during the totem clash"
+            "where is everyone taking shelter during the raid",
+            "where are people hiding from the raid"
           ],
           "phrases_pt": [
-            "onde o povo esta se abrigando agora",
-            "todo mundo se trancou durante o ataque ao totem"
+            "onde o pessoal ta se abrigando do ataque",
+            "onde o povo se escondeu durante o ataque"
           ],
           "requires_any": [
             "shelter",
             "raid",
-            "totem",
+            "hiding",
             "abrigando",
+            "escondeu",
             "ataque"
           ],
           "disposition": {
@@ -401,12 +401,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Indoors behind bolted oaks — nobody steps onto cobblestones till the totem banner holds firm!",
-                "Closest cellar or stone cottage with lamps blazing till the defenders clear the square."
+                "Locked inside their houses! Nobody's stepping outside until the square is safe.",
+                "Packed into the nearest stone house or cellar until the fighting clears out."
               ],
               "pt": [
-                "Trancados atrás das portas grossas — ninguém põe o pé na rua até o totem firmar!",
-                "Nos cômodos fechados com luz acesa até os defensores limparem a praça."
+                "Trancados dentro de casa! Ninguém põe o pé pra fora até a praça ficar segura.",
+                "No porão ou na casa de pedra mais perto até a briga acabar."
               ]
             },
             "epistemic": "observed",
@@ -423,22 +423,24 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Stay indoors — I'll help keep the square steady!",
-            "pt": "Fique abrigado — eu ajudo a segurar a praça!"
+            "en": "Get inside. I'll help defend the square!",
+            "pt": "Entra logo. Eu ajudo a proteger a praça!"
           },
           "phrases": [
-            "stay indoors i will defend the square",
-            "keep indoors while we defend the square"
+            "get inside i will help defend the square",
+            "stay indoors while i defend the square"
           ],
           "phrases_pt": [
-            "fique abrigado eu ajudo a proteger a praca",
-            "fique abrigado dentro de casa agora"
+            "entra logo eu ajudo a proteger a praca",
+            "fica dentro de casa que eu protejo a praca"
           ],
           "requires_any": [
+            "inside",
             "indoors",
             "defend",
-            "abrigado",
-            "proteger"
+            "entra",
+            "proteger",
+            "protejo"
           ],
           "disposition": {
             "warmth": 2,
@@ -451,12 +453,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Bless you — watch your back out there near the totem steps!",
-                "We won't forget who stood by the fence when banners shook!"
+                "Thanks! Watch your back out there by the totem!",
+                "Be careful! We won't forget you stepped up for us!"
               ],
               "pt": [
-                "Muito obrigado — tome cuidado perto dos degraus do totem!",
-                "Ninguém vai esquecer quem ficou firme quando o totem tremeu!"
+                "Valeu! Toma cuidado lá perto do totem!",
+                "Cuidado aí fora! A gente não vai esquecer que você ajudou!"
               ]
             },
             "epistemic": "observed",
@@ -494,19 +496,19 @@
       "max_mentions_per_7_days": 2,
       "vars_used": [],
       "prompt": {
-        "en": "Living under a vampire-claimed village totem.",
-        "pt": "Vivendo sob um totem dominado pelos vampiros."
+        "en": "Living under vampire control.",
+        "pt": "Vivendo sob o controle dos vampiros."
       },
       "lines": {
         "en": [
-          "Ever since that crimson mark settled over the totem, nobody lingers past supper bell.",
-          "Fewer hunters walk these lanes now — villagers keep heads low and lanterns trimmed.",
-          "Still harvesting wheat as usual, though everyone checks the sky earlier every evening."
+          "Ever since vampires took the totem, nobody hangs around outside after dinner.",
+          "Hardly any hunters come through here now. Everyone keeps their head down and stays inside.",
+          "We're still working the fields like normal, just checking the sun a lot earlier every afternoon."
         ],
         "pt": [
-          "Desde que a marca escarlate tomou o totem, ninguém fica passeando depois do jantar.",
-          "Quase não passam caçadores por aqui agora — todo mundo trabalha quieto e fecha cedo.",
-          "Seguimos colhendo e vendendo normal, mas olhando o relógio antes mesmo do pôr do sol."
+          "Desde que os vampiros tomaram o totem, ninguém fica bobeando fora de casa depois do jantar.",
+          "Quase não passa caçador por aqui agora. Todo mundo abaixa a cabeça e fica dentro de casa.",
+          "A gente segue trabalhando na roça normal, só olhando pro sol bem mais cedo toda tarde."
         ]
       },
       "replies": [
@@ -519,22 +521,24 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Must feel heavy living beneath that totem mark every dusk.",
-            "pt": "Deve pesar viver sob essa marca no totem todo anoitecer."
+            "en": "Must be rough living under vampire control like this.",
+            "pt": "Deve ser difícil viver sob o controle dos vampiros assim."
           },
           "phrases": [
-            "must feel heavy beneath that vampire totem",
-            "heavy living under crimson totem"
+            "must be rough living under vampire control",
+            "tough living under a vampire banner"
           ],
           "phrases_pt": [
-            "deve pesar viver sob essa marca",
-            "pesado viver sob dominio de vampiros"
+            "deve ser dificil viver sob controle dos vampiros",
+            "pesado viver sob dominio dos vampiros"
           ],
           "requires_any": [
-            "crimson",
-            "heavy",
-            "pesar",
-            "marca",
+            "rough",
+            "tough",
+            "control",
+            "banner",
+            "dificil",
+            "controle",
             "dominio"
           ],
           "disposition": {
@@ -548,12 +552,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "It gets quiet in the wrong way after twilight. Good company makes a dull evening bearable.",
-                "We keep baking bread and sweeping porches anyway — life pushes forward somehow."
+                "Nights feel creepy once everyone hides indoors. Honestly, it's just nice having someone to talk to.",
+                "We still bake bread and sweep the porches. Life goes on, even under new management."
               ],
               "pt": [
-                "Fica um silêncio estranho depois do pôr do sol. Boa companhia ajuda a aguentar.",
-                "Seguimos assando pão e varrendo a porta — a vida continua mesmo assim."
+                "As noites ficam esquisitas quando todo mundo se esconde. Na real, faz bem ter alguém pra conversar.",
+                "A gente continua assando pão e varrendo a porta. A vida segue, mesmo com outros mandando."
               ]
             },
             "epistemic": "observed",
@@ -570,22 +574,22 @@
           "tone": "blunt",
           "outcome": "resisted",
           "label": {
-            "en": "Leave totem banners aside — focus on daily chores.",
-            "pt": "Deixe esse assunto de lado — foque em seu trabalho do dia."
+            "en": "Forget the politics and focus on your daily chores.",
+            "pt": "Esquece essa política e foca nas suas tarefas do dia."
           },
           "phrases": [
-            "leave totem politics aside for daily chores",
-            "stick to chores instead of banners"
+            "forget the politics and focus on daily chores",
+            "stick to your chores instead of worrying"
           ],
           "phrases_pt": [
-            "deixe o trabalho guiar o dia hoje",
-            "foque em seu trabalho hoje"
+            "esquece a politica e foca nas tarefas",
+            "foca nas suas tarefas do dia"
           ],
           "requires_any": [
             "chores",
             "politics",
-            "banners",
-            "trabalho"
+            "tarefas",
+            "politica"
           ],
           "disposition": {
             "warmth": -1
@@ -597,12 +601,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Fair point. Keeps mouths shut and doors unbroken.",
-                "Right — grain sacks won't stack themselves either way."
+                "Good point. Keeping our heads down is probably the smartest move anyway.",
+                "True. The wheat sacks aren't going to stack themselves either way."
               ],
               "pt": [
-                "Faz sentido. Boca fechada evita confusão na porta.",
-                "Certo — o trigo não se guarda sozinho mesmo."
+                "Faz sentido. Ficar na nossa provavelmente é o mais inteligente mesmo.",
+                "Verdade. Os sacos de trigo não vão se empilhar sozinhos de qualquer jeito."
               ]
             },
             "epistemic": "observed",

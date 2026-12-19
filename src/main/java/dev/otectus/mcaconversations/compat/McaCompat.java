@@ -583,7 +583,12 @@ public final class McaCompat {
      * only.</b>
      */
     public static boolean selectAnswer(Entity villager, ServerPlayer player, String questionId, String answerName) {
-        return McaHandles.selectAnswer(villager, player, questionId, answerName);
+        // Names the pair for any "chat" lookup MCA performs while running this answer.
+        try (dev.otectus.mcaconversations.conversation.DialoguePairScope ignored =
+                     dev.otectus.mcaconversations.conversation.DialoguePairScope.open(player,
+                             villager == null ? null : villager.getUUID())) {
+            return McaHandles.selectAnswer(villager, player, questionId, answerName);
+        }
     }
 
     /**

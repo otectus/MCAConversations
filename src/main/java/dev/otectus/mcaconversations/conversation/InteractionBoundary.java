@@ -62,9 +62,21 @@ public final class InteractionBoundary {
         if (player == null || player.hasDisconnected()) {
             return Optional.empty();
         }
+        return beginGui(player, resolveInteracting(player).orElse(null));
+    }
+
+    /**
+     * As {@link #beginGui(ServerPlayer)}, for a villager the caller already resolved. The interaction
+     * policy is checked here as well as by the caller, so no path can begin, take over or rate-charge
+     * a generic discussion with a villager Townstead owns.
+     */
+    public static Optional<ConversationHandle> beginGui(ServerPlayer player, Entity villager) {
+        if (player == null || player.hasDisconnected() || villager == null) {
+            return Optional.empty();
+        }
         try {
-            Entity villager = resolveInteracting(player).orElse(null);
-            if (villager == null) {
+            if (!owns(villager, player) || !dev.otectus.mcaconversations.compat.TownsteadStoryPolicy.genericAllowed(
+                    villager, player, dev.otectus.mcaconversations.compat.policy.InteractionPolicy.Surface.OPEN)) {
                 return Optional.empty();
             }
             ConversationHandle before = ConversationPresence.ofPlayer(player.getUUID()).orElse(null);
@@ -84,6 +96,30 @@ public final class InteractionBoundary {
             // for this offer. Never let identity bookkeeping break dialogue delivery.
             McaConversations.LOGGER.debug("could not establish the interaction boundary", t);
             return Optional.empty();
+        }
+    }
+
+    /**
+     * Ends this player's generic discussion with {@code villagerId}, if that is exactly the one they
+     * hold: the interaction moved to its native owner. A discussion with anybody else is untouched,
+     * and so is any Townstead or MCA screen.
+     */
+    public static void withdraw(ServerPlayer player, UUID villagerId) {
+        if (player == null || villagerId == null) {
+            return;
+        }
+        // The player tried to meet this villager and Townstead has it: their promises pause.
+        net.minecraft.world.entity.Entity villager = player.serverLevel().getEntity(villagerId);
+        if (villager != null) {
+            dev.otectus.mcaconversations.history.CommitmentSuspensions.pause(player, villager);
+        }
+        try {
+            ConversationPresence.ofPlayer(player.getUUID())
+                    .filter(handle -> villagerId.equals(handle.villagerId()))
+                    .ifPresent(handle -> ConversationLifecycle.terminateIfCurrent(handle.playerId(),
+                            handle.sessionId(), handle.villagerId(), CloseReason.SPEAKER_UNAVAILABLE));
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("could not withdraw a generic discussion", t);
         }
     }
 

@@ -78,6 +78,7 @@ public final class ConversationsEvents {
             // per-player state that is not the session's to drop.
             ChatModeSession.clear(player.getUUID(), CloseReason.DISCONNECTED);
             GreetOnApproach.clear(player.getUUID());
+            dev.otectus.mcaconversations.compat.TownsteadSpecialActions.forget(player.getUUID());
             dev.otectus.mcaconversations.hub.DynamicHub.clear(player.getUUID());
             dev.otectus.mcaconversations.expression.ExpressionDirector.playerLeft(player.getUUID());
             dev.otectus.mcaconversations.attention.AttentionService.playerLeft(player.getUUID());
@@ -276,14 +277,26 @@ public final class ConversationsEvents {
             return;
         }
         Entity entity = event.getEntity();
+        // Whatever was read about this UUID belongs to an earlier incarnation; it is pending until it
+        // has ticked, because Townstead registers a new Persona only after inserting its entity.
+        dev.otectus.mcaconversations.compat.policy.PersonaAccess.onJoin(entity);
+        if (McaCompat.isMcaVillager(entity)) {
+            // Seen again under its own UUID: a hold placed when it was discarded (costume revert) lifts.
+            dev.otectus.mcaconversations.compat.state.TownsteadIntegrationLedger.villagerPresent(entity.getUUID());
+        }
         if (entity.isAlive() && McaCompat.isMcaVillager(entity) && !MobCompatPersons.isHostilePerson(entity)) {
-            GossipDetectors.onVillagerAlive(event.getLevel().getServer(), entity);
+            net.minecraft.server.MinecraftServer server = event.getLevel().getServer();
+            // Observed one tick later, after the readiness barrier. This only retracts stale death news
+            // and pending prunes, never creates any, so it runs for protected subjects too.
+            dev.otectus.mcaconversations.compat.policy.PersonaAccess.whenReady(entity,
+                    () -> GossipDetectors.onVillagerAlive(server, entity));
         }
     }
 
     @SubscribeEvent
     public static void onEntityLeaveLevel(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent event) {
         if (!event.getLevel().isClientSide()) {
+            dev.otectus.mcaconversations.compat.policy.PersonaAccess.onLeave(event.getEntity());
             dev.otectus.mcaconversations.compat.supernatural.native_dialogue.NativeNpcDialogueService
                     .onEntityInvalidated(event.getEntity());
         }
@@ -291,6 +304,13 @@ public final class ConversationsEvents {
             return;
         }
         if (McaCompat.isMcaVillager(event.getEntity())) {
+            if (event.getEntity().getRemovalReason() == Entity.RemovalReason.DISCARDED
+                    && dev.otectus.mcaconversations.compat.policy.PersonaAccess.modern()) {
+                // Townstead's costume revert discards a villager and dresses a new mob as it; the old
+                // UUID may come back. Its letters and invitations wait until it is seen again.
+                dev.otectus.mcaconversations.compat.state.TownsteadIntegrationLedger.villagerDiscarded(
+                        event.getEntity().getUUID(), event.getLevel().getGameTime());
+            }
             dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.villagerGone(event.getEntity().getUUID());
             // 1.8.3: unloaded or removed — its gesture stops and its signals go; its novelty stays.
             dev.otectus.mcaconversations.expression.ExpressionDirector.interrupt(event.getEntity().getUUID(),
@@ -315,9 +335,10 @@ public final class ConversationsEvents {
             return;
         }
         if (McaBridge.isAvailable() && McaCompat.isMcaVillager(target)) {
-            dev.otectus.mcaconversations.compat.TownsteadSpecialActions.inspect(player, target)
-                    .ifPresent(pkt -> dev.otectus.mcaconversations.network.ConversationsNetwork
-                            .sendTownsteadSpecialActions(player, pkt));
+            // Observation only: this handler does not decide who wins the click. It may withdraw a
+            // grant the client still holds for a villager that now belongs to Townstead; a grant
+            // itself only ever comes as the reply to the client's own screen query.
+            dev.otectus.mcaconversations.compat.TownsteadSpecialActions.revokeIfOwned(player, target);
         }
     }
 
@@ -511,6 +532,11 @@ public final class ConversationsEvents {
         net.minecraft.server.MinecraftServer server = event.getServer();
         dev.otectus.mcaconversations.compat.supernatural.native_dialogue.NativeNpcDialogueService
                 .onServerTick(server);
+        try {
+            dev.otectus.mcaconversations.compat.policy.PersonaAccess.tick();
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("Persona readiness drain failed", t);
+        }
         try {
             // Deferred chat-mode replies are due-checked every tick (deadline queue, not the modulo cadence).
             long gameTime = server.overworld().getGameTime();
@@ -816,6 +842,16 @@ public final class ConversationsEvents {
             return CloseReason.SPEAKER_UNAVAILABLE;
         }
         if (!dev.otectus.mcaconversations.compat.Townstead.canTalk(villager)) {
+            return CloseReason.SPEAKER_UNAVAILABLE;
+        }
+        // Ownership can change mid-discussion (a Persona registers, a story is offered, a costume goes
+        // on). Anything but a generic route ends this one, so neither the dialogue nor the stationary
+        // hold below outlives it; only the one-tick readiness wait is let through.
+        dev.otectus.mcaconversations.compat.policy.InteractionPolicy.Decision owner =
+                dev.otectus.mcaconversations.compat.policy.InteractionPolicy.evaluate(player, villager,
+                        dev.otectus.mcaconversations.compat.policy.InteractionPolicy.Surface.HOLD);
+        if (owner.route() != dev.otectus.mcaconversations.compat.policy.InteractionPolicy.Route.GENERIC
+                && owner.reason() != dev.otectus.mcaconversations.compat.policy.InteractionPolicy.Reason.LOADING) {
             return CloseReason.SPEAKER_UNAVAILABLE;
         }
         if (ConversationPresence.leaseExpired(handle, gameTime, leaseTicks)) {

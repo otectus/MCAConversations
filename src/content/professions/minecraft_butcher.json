@@ -24,8 +24,8 @@
     "squeamish_customers"
   ],
   "leave_label": {
-    "en": "Better let you get back to the block.",
-    "pt": "Melhor te deixar voltar ao cepo."
+    "en": "Keep the knives sharp.",
+    "pt": "Mantenha as facas afiadas."
   },
   "slot_lang": {
     "but_the_old_sow": {
@@ -37,20 +37,20 @@
       "pt": "o boi manco"
     },
     "but_the_ewe_that_will_not_thrive": {
-      "en": "the ewe that will not thrive",
-      "pt": "a ovelha que não vinga"
+      "en": "the sickly ewe",
+      "pt": "a ovelha que não melhora"
     },
     "but_no_salt": {
       "en": "no salt in the barrel",
-      "pt": "nada de sal no barril"
+      "pt": "nenhum sal no barril"
     },
     "but_a_warm_week": {
-      "en": "a week too warm for hanging",
-      "pt": "uma semana quente demais para pendurar"
+      "en": "a warm spell",
+      "pt": "uma onda de calor"
     },
     "but_a_leaking_cellar": {
-      "en": "a cellar that has started to leak",
-      "pt": "um porão que começou a vazar"
+      "en": "a leaky cellar",
+      "pt": "um porão vazando"
     },
     "but_a_side_of_pork": {
       "en": "a side of pork",
@@ -66,11 +66,11 @@
     },
     "but_the_market_row": {
       "en": "the market row",
-      "pt": "a fileira do mercado"
+      "pt": "a fila do mercado"
     },
     "but_the_doorway": {
-      "en": "the doorway",
-      "pt": "o vão da porta"
+      "en": "the shop doorway",
+      "pt": "a porta do açougue"
     }
   },
   "episodes": [
@@ -113,14 +113,14 @@
           },
           "lines": {
             "en": [
-              "I've put off %2$s twice this week. Dragging it out doesn't help her or me.",
+              "Put off dealing with %2$s twice this week. Dragging it out helps neither the animal nor me.",
               "Nine years I've fed %2$s. Still has to be done, even if my boots feel like lead today.",
               "I know %2$s is hurting, and here I am sweeping a clean floor. Just stalling."
             ],
             "pt": [
-              "Já adiei o que fazer com %2$s duas vezes essa semana. Ficar enrolando não ajuda nem a ela, nem a mim.",
-              "Faz nove anos que cuido de %2$s. Mesmo assim precisa ser feito, por mais que o pé trave hoje.",
-              "Sei que %2$s está sofrendo, e fico aqui varrendo chão limpo. Só arrumando desculpa."
+              "Adiei o serviço com %2$s duas vezes essa semana. Enrolar não ajuda o bicho nem a mim.",
+              "Faz nove anos que alimento %2$s. Precisa ser feito, mesmo com os pés travando hoje.",
+              "Sei que %2$s tá sofrendo, e eu aqui varrendo chão limpo. Só enrolando."
             ]
           },
           "replies": [
@@ -134,7 +134,7 @@
               "outcome": "engaged",
               "label": {
                 "en": "How do you bring yourself to do it?",
-                "pt": "Como você faz para encarar isso?"
+                "pt": "Como você encara essa parte?"
               },
               "phrases": [
                 "how do you get yourself to do it",
@@ -161,12 +161,12 @@
                   "en": [
                     "Early, before anyone's around. Waiting only spares my nerves, not the beast.",
                     "Keep the edge sharp and don't hesitate. Doing it clean is the only part I actually control.",
-                    "I still call %2$s by name first. Once you treat them like plain meat on legs, your hand gets sloppy."
+                    "I still call %2$s by name first. Treat them like plain meat on legs and your hand gets sloppy."
                   ],
                   "pt": [
-                    "Bem cedo, antes de alguém aparecer. Ficar esperando só poupa os meus nervos, não o bicho.",
-                    "Fio bem afiado e mão firme. Fazer sem sofrimento é a única coisa que está na minha mão.",
-                    "Ainda chamo %2$s pelo nome antes. Se você começa a tratar como carne andando, a mão perde o respeito e erra."
+                    "Bem cedo, sem ninguém por perto. Esperar só poupa meus nervos, não o bicho.",
+                    "Lâmina bem afiada e mão firme. Fazer sem sofrimento é a única parte na minha mão.",
+                    "Ainda chamo %2$s pelo nome antes. Se trata como carne andando, a mão perde respeito e erra."
                   ]
                 }
               }
@@ -180,17 +180,17 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "That's a rough weight to carry.",
-                "pt": "É um peso grande para carregar."
+                "en": "That's a heavy thing to deal with.",
+                "pt": "Isso pesa demais de encarar."
               },
               "phrases": [
-                "that is a heavy thing to carry",
+                "that is a heavy thing to deal with",
                 "it must weigh on you"
               ],
               "requires_any": [
                 "heavy",
                 "weigh",
-                "carry"
+                "deal"
               ],
               "disposition": {
                 "warmth": 4,
@@ -215,9 +215,9 @@
                     "Some weeks it's just another chore. Weeks like this, it sticks in my throat."
                   ],
                   "pt": [
-                    "Ninguém gosta de falar disso em voz alta. Senão perdem a fome na hora do ensopado.",
-                    "Valeu. Prefiro esse peso nas minhas costas do que ver alguém sem jeito fazendo besteira.",
-                    "Tem semana que é só mais um serviço. Numa semana dessas, a coisa trava na garganta."
+                    "Ninguém diz isso em voz alta. Senão pensam demais na hora do ensopado.",
+                    "Valeu. Melhor nas minhas costas que na mão de alguém sem jeito fazendo besteira.",
+                    "Tem semana que é só mais um serviço. Numa semana dessas, trava na garganta."
                   ]
                 }
               }
@@ -231,18 +231,17 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Making her wait only hurts her more.",
-                "pt": "Ficar esperando só faz ela sofrer mais."
+                "en": "Waiting only makes it worse.",
+                "pt": "Ficar esperando só piora tudo."
               },
               "phrases": [
-                "waiting is worse for her",
+                "waiting is worse for the animal",
                 "the delay only prolongs it"
               ],
               "requires_any": [
                 "waiting",
                 "delay",
-                "worse",
-                "making"
+                "worse"
               ],
               "disposition": {
                 "respect": 3
@@ -261,13 +260,13 @@
                 "lines": {
                   "en": [
                     "Tomorrow at dawn, then. Saying it to somebody else means I can't talk myself out of it.",
-                    "Funny, I've told farmers that exact thing a dozen times. Harder to swallow when it's your own pen.",
-                    "Fair enough, needed to hear it straight. Leaving an animal hurting just to spare myself isn't mercy."
+                    "Told farmers that exact same line a dozen times. Harder to swallow when it's your own pen.",
+                    "You're right, needed to hear it straight. Leaving an animal hurting to spare myself isn't mercy."
                   ],
                   "pt": [
-                    "Amanhã cedinho, então. Falando em voz alta para você, eu não volto atrás.",
-                    "Engraçado, já falei isso mesmo para muito fazendeiro. Difícil é engolir quando o bicho é do seu quintal.",
-                    "Tem razão, precisava ouvir sem rodeio. Deixar o bicho sofrendo só para me poupar não é dó."
+                    "Amanhã cedinho, então. Falando alto pra você, não volto atrás.",
+                    "Já falei isso mesmo pra muito fazendeiro. Difícil é engolir quando o bicho é do seu quintal.",
+                    "Tem razão, precisava ouvir sem rodeio. Deixar o bicho sofrendo pra me poupar não é dó."
                   ]
                 }
               }
@@ -284,8 +283,8 @@
             "beast"
           ],
           "prompt": {
-            "en": "Quiet yard this morning.",
-            "pt": "Curral quieto hoje cedo."
+            "en": "Clear yard this morning.",
+            "pt": "Curral vazio hoje cedo."
           },
           "lines": {
             "en": [
@@ -294,9 +293,9 @@
               "Done clean at dawn. Still turns my stomach a bit, and the day it doesn't, I'll hang up the apron."
             ],
             "pt": [
-              "Pronto. Dei fim ao sofrimento de %2$s logo ao clarear, rápido e sem dor, e fiquei um tempo ali na cerca.",
-              "Fiz tudo direito com %2$s, e nada se perdeu. É o melhor fim que esse trabalho permite.",
-              "Feito limpo de madrugada. Ainda embrulha um pouco o estômago, e no dia em que não embrulhar, eu tiro o avental."
+              "Acabou. Resolvi %2$s logo ao clarear, rápido e sem dor, depois sentei um pouco na cerca.",
+              "Fiz tudo certo com %2$s, e nada se perdeu. É o melhor fim que esse serviço permite.",
+              "Feito limpo de madrugada. Ainda embrulha o estômago, e no dia que não embrulhar, tiro o avental."
             ]
           },
           "replies": [
@@ -309,17 +308,16 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "You gave her a clean end.",
-                "pt": "Você deu um fim digno para ela."
+                "en": "You gave it a clean end.",
+                "pt": "Você deu um fim digno pro bicho."
               },
               "phrases": [
-                "you did right by her",
-                "you treated her properly"
+                "you did right by the animal",
+                "you handled it properly"
               ],
               "requires_any": [
                 "right",
                 "properly",
-                "treated",
                 "clean"
               ],
               "disposition": {
@@ -336,13 +334,13 @@
                 "lines": {
                   "en": [
                     "Hope so. Can't give them another ten years, so a quick morning is all I've got to offer.",
-                    "Appreciate that. Folks think it makes you cold, when really you just can't afford a shaky hand.",
-                    "Funny thing to get thanked for, though around here it means plenty."
+                    "Thanks for that. People think it makes you cold, when really you just can't afford a shaky hand.",
+                    "Strange thing to get thanked for, though out here it means a lot."
                   ],
                   "pt": [
-                    "Tomara. Não dá para dar mais dez anos de vida, então uma manhã sem dor é o que posso oferecer.",
-                    "Agradeço. O pessoal acha que isso deixa a gente frio, mas é só que não dá para ter mão bamba.",
-                    "Engraçado receber agradecimento por isso, mas por aqui vale muito."
+                    "Tomara. Não dá pra dar mais dez anos de vida, então uma manhã sem dor é o que posso oferecer.",
+                    "Valeu por isso. Acham que deixa a gente frio, mas é só que não dá pra ter mão bamba.",
+                    "Coisa estranha de ouvir elogio, mas por aqui vale muito."
                   ]
                 }
               }
@@ -401,14 +399,14 @@
           },
           "lines": {
             "en": [
-              "I've got %3$s on the hook and %2$s. Might as well watch good meat turn to rot right in front of me.",
-              "With %2$s, I give %3$s four days tops. After that it's fit for the hounds and an entire beast wasted.",
-              "Already catching a sour whiff on %3$s. Give it till Friday with %2$s and the whole batch is ruined."
+              "Got %3$s on the hook and %2$s. Good meat spoiling right in front of me.",
+              "With %2$s, %3$s lasts four days tops. After that it's hound scraps and a beast wasted.",
+              "Catching a sour whiff off %3$s already. Till Friday with %2$s and it's ruined."
             ],
             "pt": [
-              "Estou com %3$s no gancho e %2$s. Só falta assistir carne boa estragar na minha cara.",
-              "Com %2$s, dou no máximo quatro dias para %3$s. Depois disso só serve para os cachorros, um bicho inteiro perdido.",
-              "Já estou sentindo um cheiro azedo perto de %3$s. Com %2$s, se passar de sexta já era tudo."
+              "Tô com %3$s no gancho e %2$s. Carne boa estragando na minha cara.",
+              "Com %2$s, %3$s dura no máximo quatro dias. Depois é lixo e um bicho perdido.",
+              "Já sinto cheiro azedo rondando %3$s. Até sexta com %2$s, vai tudo pro lixo."
             ]
           },
           "replies": [
@@ -422,7 +420,7 @@
               "outcome": "engaged",
               "label": {
                 "en": "How bad is the loss?",
-                "pt": "Qual é o tamanho do prejuízo?"
+                "pt": "Qual o tamanho do prejuízo?"
               },
               "phrases": [
                 "how much would be lost",
@@ -445,13 +443,13 @@
                 "lines": {
                   "en": [
                     "Six weeks of winter suppers. Forget the coins, that's a family eating thin till spring.",
-                    "A year of grain and a good beast, plus my word to the farmer. Breaking my word stings worst.",
-                    "Enough to sting my pocket all month. Still, I'd eat the cost before selling bad meat to neighbors."
+                    "A year of feed and a good beast, plus my word to the farmer. Breaking my word hurts worst.",
+                    "Hurts my coin pouch all month. Still, I'd eat the cost before selling bad meat to neighbors."
                   ],
                   "pt": [
-                    "Seis semanas de janta no inverno. Nem é pelo dinheiro, é uma família passando aperto até a primavera.",
-                    "Um ano de trato perdido e a minha palavra com o fazendeiro. Falhar na palavra é o que mais dói.",
-                    "Dói no bolso o mês todo. Mesmo assim, tomo o prejuízo antes de empurrar carne passada para os vizinhos."
+                    "Seis semanas de janta no inverno. Esquece moeda, é uma família passando aperto até a primavera.",
+                    "Um ano de trato perdido e minha palavra com o fazendeiro. Falhar na palavra dói mais.",
+                    "Pesa no bolso o mês todo. Mesmo assim, tomo o prejuízo antes de vender carne passada."
                   ]
                 }
               }
@@ -468,7 +466,7 @@
               "advance": "active",
               "label": {
                 "en": "I can fetch salt to cure it.",
-                "pt": "Posso trazer sal para curar isso."
+                "pt": "Posso trazer sal pra curar isso."
               },
               "phrases": [
                 "i can bring you curing supplies",
@@ -509,9 +507,9 @@
                     "Bring it over. And once it's cured, you're taking a cut home, no arguing in my doorway."
                   ],
                   "pt": [
-                    "Se fizer isso, %2$s aguenta até a primavera. Quatro casas garantem a mistura, e eu não vou esquecer da força.",
-                    "Deixa na porta do porão que eu viro a noite salgando. Melhor do que ficar olhando gancho estragar.",
-                    "Pode trazer. E quando curar, você leva uma peça para casa, sem discussão na minha porta."
+                    "Se fizer isso, %2$s aguenta até a primavera. Quatro casas garantem janta, não esqueço da força.",
+                    "Deixa na porta do porão que viro a noite salgando. Melhor que olhar gancho estragar.",
+                    "Pode trazer. E quando curar, você leva um corte pra casa, sem discutir na minha porta."
                   ]
                 }
               }
@@ -551,12 +549,12 @@
                   "en": [
                     "Sure, and train the whole village to haggle me down till winter. They'd never pay full coin again.",
                     "Do that once and everyone holds out for the bargain bin. Kills a shop faster than bad weather.",
-                    "Maybe a cut or two for folks who'll cook it tonight. The rest I'd sooner brine rough than dump in a panic."
+                    "Maybe a cut for neighbors cooking tonight. The rest I'd sooner brine rough than dump in a panic."
                   ],
                   "pt": [
-                    "Aham, e ensinar a vila inteira a pechinchar até o inverno. Nunca mais pagam o preço cheio.",
-                    "Faz isso uma vez e todo mundo fica esperando a sobra barata. Quebra o açougue mais rápido que calor.",
-                    "Talvez uns pedaços para quem vai fazer na panela hoje. O resto eu prefiro salgar às pressas do que sair queimando preço."
+                    "Aham, e ensinar a vila toda a pechinchar até o inverno. Nunca mais pagam preço cheio.",
+                    "Faz isso uma vez e todo mundo espera a sobra barata. Quebra o açougue mais rápido que calor.",
+                    "Talvez uns cortes pra quem cozinha hoje. O resto prefiro salgar às pressas que queimar preço."
                   ]
                 }
               }
@@ -579,14 +577,14 @@
           },
           "lines": {
             "en": [
-              "Lost %2$s. Dug a pit out back before anybody got ideas about salvaging it, and I still owe the farmer a straight answer.",
+              "Lost %2$s. Buried it out back so nobody tries salvaging it, and I still owe the farmer the truth.",
               "Couldn't save %2$s. Threw every trick I knew at it yesterday, all of it two days too late.",
-              "Went bad overnight. Easy to blame the weather, harder to admit I was too stubborn to ask for help Monday."
+              "Went sour overnight. Easy to blame the heat, harder to admit I waited too long to ask for help."
             ],
             "pt": [
-              "Perdi %2$s. Enterrei lá atrás para ninguém ter ideia errada de aproveitar, e ainda preciso dar satisfação ao fazendeiro.",
-              "Não deu para salvar %2$s. Tentei tudo o que sabia ontem, só que tudo chegou dois dias atrasado.",
-              "Estragou de vez. Fácil botar a culpa no tempo, difícil é admitir que eu teimei em não pedir ajuda na segunda."
+              "Perdi %2$s. Enterrei nos fundos pra ninguém inventar moda, e ainda devo satisfação ao fazendeiro.",
+              "Não salvei %2$s. Tentei todo truque que sabia ontem, só que dois dias atrasado.",
+              "Estragou de vez. Fácil culpar o calor, difícil é admitir que enrolei pra pedir ajuda."
             ]
           },
           "replies": [
@@ -623,13 +621,13 @@
                 "lines": {
                   "en": [
                     "Coin in his hand first, then the truth. Do it backwards and nobody hears the apology.",
-                    "He'll be decent about it, which somehow stings worse. I'd rather get yelled at than let off easy.",
+                    "He'll be decent about it, which hurts worse. I'd sooner get yelled at than let off easy.",
                     "I'll dress his next two beasts free of charge. Costs me more than the loss, and that's the point."
                   ],
                   "pt": [
-                    "Primeiro o dinheiro na mão dele, depois a verdade. Se fizer ao contrário, ninguém escuta a explicação.",
-                    "Ele vai levar na boa, o que pesa ainda mais. Preferia tomar uma bronca do que ver ele relevar fácil assim.",
-                    "Vou preparar os próximos dois bichos dele sem cobrar nada. Sai mais caro que o prejuízo, e é para sair mesmo."
+                    "Primeiro a moeda na mão dele, depois a verdade. Ao contrário ninguém escuta desculpa.",
+                    "Ele vai levar na boa, o que pesa ainda mais. Preferia bronca do que ver ele relevar fácil.",
+                    "Preparo os próximos dois bichos dele de graça. Custa mais que o prejuízo, e é pra custar."
                   ]
                 }
               }
@@ -666,14 +664,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Weather's half of it. The other half is mine, and that's the part I can fix before next summer.",
-                    "Appreciate it. Give me till next week and I might believe you, right now I'm still kicking myself over Monday.",
+                    "Weather did part of it. The rest is on me, and that's the part I can fix before summer.",
+                    "Thanks. Give me a week and I might believe you. Right now I'm still kicking myself over Monday.",
                     "Can't blame the sky for me sitting on my hands till Thursday. That blunder belongs to me."
                   ],
                   "pt": [
-                    "O tempo foi metade. A outra metade é conta minha, e é essa que dá para consertar antes do próximo verão.",
-                    "Valeu. Daqui a uma semana eu até concordo, hoje ainda estou me xingando pela segunda-feira.",
-                    "Não dá para culpar o céu por eu ter ficado de braços cruzados até quinta. Esse erro foi todo meu."
+                    "O tempo fez parte. O resto é conta minha, e é isso que dá pra consertar antes do verão.",
+                    "Valeu. Daqui a uma semana eu até concordo, hoje ainda tô me xingando pela segunda.",
+                    "Não dá pra culpar o céu por eu cruzar os braços até quinta. Esse erro foi todo meu."
                   ]
                 }
               }
@@ -718,14 +716,14 @@
           },
           "lines": {
             "en": [
-              "Folks line up at %2$s, stare straight at my knuckles, then ask for double paper so they don't have to look at the roast.",
-              "Standing at %2$s, you'd think I invented dying. Everyone wants supper, nobody wants to see who dressed it.",
-              "I scrub to the elbows twice a day. Still get sideways looks at %2$s, because it's not mud they're squinting at."
+              "Buyers line up at %2$s, stare at my knuckles, then ask for double paper to hide the roast.",
+              "Out by %2$s, you'd think I invented death. Everyone wants roast, nobody wants to look at me.",
+              "I scrub to the elbows twice a day. Still catch sideways glares at %2$s, and it isn't mud they see."
             ],
             "pt": [
-              "O pessoal faz fila em %2$s, fica encarando meus dedos, e depois pede papel dobrado para nem olhar para a carne.",
-              "Ali em %2$s, parece até que o bicho morre por capricho meu. Todo mundo quer a janta, ninguém quer olhar para quem limpou.",
-              "Esfrego o braço até o cotovelo duas vezes por dia. Mesmo assim olham torto em %2$s, porque não é barro que incomoda."
+              "A freguesia para ali, olhando %2$s e meus dedos, e pede papel dobrado pra nem ver a carne.",
+              "Quando chegam até %2$s, parece que eu inventei a morte. Querem a janta, mas não olham pra mim.",
+              "Esfrego até o cotovelo duas vezes por dia. Ainda olham torto cruzando %2$s, e não é barro."
             ]
           },
           "replies": [
@@ -761,14 +759,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Used to sting more. Now it's the whispered 'thank you' that bugs me, like I slipped them contraband.",
-                    "Honest folks who admit they're squeamish, I get along with fine. It's the ones putting on a brave face that wear me out.",
-                    "Sometimes at %2$s I want to hand over the cleaver and tell them to have a go. Never do, though I've come close."
+                    "Used to bother me more. Now it's the whispered 'thank you' that bugs me, like I deal contraband.",
+                    "Squeamish buyers who admit it, I get along with fine. It's the ones pretending that wear me out.",
+                    "Some days at %2$s I want to hand them the cleaver and let them try. Never do, came close though."
                   ],
                   "pt": [
-                    "Antes doía mais. Hoje o que irrita é o obrigado baixinho, como se eu estivesse passando coisa proibida.",
-                    "Com quem assume que tem nojo eu lido numa boa. O que cansa é quem faz pose de que não liga.",
-                    "Tem hora em %2$s que dá vontade de estender o cutelo e mandar fazer no meu lugar. Nunca fiz, mas já passei perto."
+                    "Antes doía mais. Hoje irrita o obrigado baixinho, como se eu passasse coisa proibida.",
+                    "Com quem assume ter nojo eu lido bem. O que cansa é quem faz pose de que não liga.",
+                    "Tem hora olhando %2$s que dá vontade de passar o cutelo e mandar fazer. Já passei perto."
                   ]
                 },
                 "slots_used": [
@@ -809,14 +807,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Doing it right is the whole trick. A sloppy butcher and a good one look the same across a counter till you bite in.",
+                    "Doing it right is everything. Sloppy and skilled look identical over a counter till you bite in.",
                     "Wish someone would paint that on my signboard. Said loud enough for the back of the line to hear.",
-                    "Damn right it's honest. Never had to smooth-talk anybody into buying spoiled goods, unlike half the stalls out here."
+                    "Damn right it's honest. Never had to sweet-talk anyone into spoiled meat, unlike other stalls."
                   ],
                   "pt": [
-                    "Fazer direito é o que separa. Açougueiro relaxado e açougueiro bom parecem iguais atrás do balcão até a primeira garfada.",
-                    "Queria ver isso pintado na minha placa. E falado alto para quem está lá no fim da fila ouvir.",
-                    "Honesto mesmo. Nunca precisei enganar ninguém com conversa mole para passar coisa ruim, diferente de metade da feira."
+                    "Fazer direito é o que separa. Relaxo e capricho parecem iguais até a primeira garfada.",
+                    "Queria ver isso pintado na minha placa. Falado alto pro fim da fila ouvir.",
+                    "Honesto mesmo. Nunca precisei enrolar ninguém pra passar coisa ruim, diferente de muita banca."
                   ]
                 }
               }
@@ -835,14 +833,14 @@
           },
           "lines": {
             "en": [
-              "Little girl asked me how a roast gets cut yesterday, straight out, no flinching. Best part, her ma actually let me answer.",
-              "Had two regulars ask for chuck and flank by name today instead of jabbing a finger at the tray. Feels like a small win.",
-              "Things cooled off once I quit acting sorry about blood on my apron. Funny how fast folks take their cue from you."
+              "Little girl asked me how a roast gets cut, no flinching. Best part, her mom let me answer.",
+              "Two regulars asked for chuck and flank by name today instead of pointing at the tray. Feels good.",
+              "Things eased up once I quit acting sorry over a stained apron. People take their cue from you."
             ],
             "pt": [
-              "Uma menina me perguntou ontem como se corta o assado, sem fazer careta. E o melhor: a mãe deixou eu responder.",
-              "Hoje dois fregueses pediram os cortes pelo nome em vez de ficar apontando o dedo. Já é um avanço.",
-              "A coisa sossegou depois que parei de pedir desculpa pelo avental sujo. Impressionante como o povo vai na sua onda."
+              "Uma menina perguntou como se corta o assado, sem careta. E o melhor: a mãe deixou eu responder.",
+              "Hoje dois fregueses pediram os cortes pelo nome em vez de só apontar o dedo. Já é vitória.",
+              "A coisa sossegou quando parei de pedir desculpa pelo avental sujo. O povo vai na sua onda."
             ]
           },
           "replies": [
@@ -881,14 +879,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Took a full year of standing there without ducking my head. Slowest way to win an argument, only one that sticks.",
-                    "Credit goes to that kid. One plain question in front of the crowd, and four grownups had to stop acting squeamish.",
-                    "Wish I'd planned it. Honestly, I just got too tired to keep apologizing, and folks mistook stubbornness for pride."
+                    "Took a full year of standing tall without ducking. Slowest way to win a point, only one that sticks.",
+                    "Credit goes to that kid. One plain question in front of the line, and four adults dropped the act.",
+                    "Wish I'd planned it. Truth is I got tired of apologizing, and everyone mistook stubbornness for pride."
                   ],
                   "pt": [
-                    "Levou um ano inteiro firme ali sem baixar a cabeça. Jeito mais devagar de convencer, mas é o único que fica.",
-                    "Mérito daquela menina. Uma pergunta simples na frente de todo mundo e quatro adultos tiveram que perder a frescura.",
-                    "Quem dera fosse plano. Só cansei de ficar dando desculpa, e o pessoal confundiu teimosia com firmeza."
+                    "Levou um ano firme ali sem baixar a cabeça. Jeito mais devagar de convencer, único que fica.",
+                    "Mérito daquela menina. Uma pergunta simples na frente da fila e quatro adultos largaram a frescura.",
+                    "Quem dera fosse plano. Só cansei de pedir desculpa, e confundiram teimosia com firmeza."
                   ]
                 }
               }
@@ -900,13 +898,13 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Need something else?",
-      "pt": "Precisava de mais alguma coisa?"
+      "en": "Need anything else from the shop?",
+      "pt": "Precisa de mais algo no açougue?"
     },
     "bridge": {
       "label": {
         "en": "What part of the slaughter hits hardest?",
-        "pt": "Qual é a parte mais pesada do abate?"
+        "pt": "Qual a parte mais pesada do abate?"
       },
       "requires_any": [
         "hardest",
@@ -918,8 +916,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to your knives.",
-      "pt": "Vou te deixar com as facas."
+      "en": "I'll swing by the stall later.",
+      "pt": "Passo na banca outra hora."
     }
   }
 }

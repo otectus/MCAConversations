@@ -9,42 +9,42 @@
   "return_question": "conversations.cat.mobcompat",
   "leave_lines": {
     "en": [
-      "Keep fingers out of my pocket and we stay pals, hehe!",
-      "Catch ya when coin clinks louder!",
-      "Off ya trot—save a shiny for later!"
+      "Keep your hands out of my pockets and we'll stay friends, hehe!",
+      "See you next time you've got coins to spend!",
+      "Alright, off you go. Save something shiny for next time!"
     ],
     "pt": [
-      "Mao longe do meu bolso e seguimos amigos, hehe!",
-      "Ate a proxima quando a moeda tilintar!",
-      "Vai la—guarde algo brilhante para a volta!"
+      "Mão longe do meu bolso e a gente continua amigo, hehe!",
+      "Até a próxima vez que tiver moeda sobrando!",
+      "Vai lá, então. Guarda alguma coisa brilhante pra volta!"
     ]
   },
   "ages": ["teen", "adult"],
   "leave_label": {
-    "en": "I'll leave you to your schemes.",
-    "pt": "Vou deixar voce com suas negociatas."
+    "en": "Good luck with your next bargain.",
+    "pt": "Boa sorte nos seus negócios."
   },
   "followup": {
     "prompt": {
-      "en": "Got more questions, or just admiring my pockets?",
-      "pt": "Mais perguntas ou esta so de olho na minha mochila?"
+      "en": "Got more questions, or are you just eyeing my pack?",
+      "pt": "Tem mais perguntas ou tá só de olho na minha mochila?"
     },
     "leave": {
-      "en": "Deal's done for now.",
-      "pt": "Negocio fechado por agora."
+      "en": "We'll call it a deal for now.",
+      "pt": "Fechado por hoje, então."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Rule one of Goblin barter: if it rattles, shines, or smokes, somebody'll buy it twice!",
-        "Dwarves hammer stone for seven years. Goblins bolt three gears together in ten minutes—works good enough!",
-        "Best tales happen beside spilled ale mugs where nobody checks coin weight too close!"
+        "Rule one of Goblin trading: if it shines, rattles, or smokes, somebody'll buy it.",
+        "Dwarves hammer one rock for seven years. We bolt three gears together in ten minutes and call it done.",
+        "The best stories always happen at a messy table where nobody's weighing coins too closely."
       ],
       "pt": [
-        "Regra um do comercio Goblin: se faz barulho ou brilha, alguem compra duas vezes!",
-        "Anoes levam sete anos numa pedra; Goblins prendem tres engrenagens em dez minutos e ja gira!",
-        "Melhores historias saem perto dos canecos entornados onde ninguem pesa a moeda demais!"
+        "Regra um do negócio Goblin: se brilha, faz barulho ou solta fumaça, alguém compra.",
+        "Anões martelam uma pedra por sete anos. A gente prende três engrenagens em dez minutos e já gira.",
+        "As melhores histórias saem numa mesa bagunçada onde ninguém fica pesando moeda demais."
       ]
     },
     "open": {
@@ -56,19 +56,19 @@
       "shape": "observe",
       "obligations": ["clarify", "acknowledge"],
       "prompt": {
-        "en": "Quick bargains and crooked grins.",
-        "pt": "Pechinchas rapidas e risos tortos."
+        "en": "Fast bargains and crooked grins.",
+        "pt": "Pechinchas rápidas e sorrisos tortos."
       },
       "lines": {
         "en": [
-          "Watch closely! Tall folks call it junk until winter dark hits and nobody else packed a spare flint!",
-          "Every coin tells a story—mostly who dropped it fast enough for nimble fingers to rescue!",
-          "Dwarves grumble about neatness; we get twice the tinkering done before breakfast!"
+          "Tall people call it junk right up until dark hits and nobody else packed a spare flint.",
+          "Every coin's got a story. Mostly about who dropped it close enough for me to grab!",
+          "Dwarves complain about neatness, while we get twice the tinkering done before breakfast."
         ],
         "pt": [
-          "Repare bem! Gente alta chama de sucata ate precisar de pedra de fogo no meio da noite!",
-          "Toda moeda conta uma historia—geralmente de quem deixou cair perto demais!",
-          "Anoes reclamam de organizacao enquanto nos ja consertamos o dobro antes do almoco!"
+          "Gente alta chama tudo de sucata até escurecer e só eu ter uma pederneira sobrando.",
+          "Toda moeda tem uma história. Quase sempre de quem deixou cair perto demais de mim!",
+          "Os Anões reclamam de bagunça, mas a gente já consertou o dobro antes do café."
         ]
       },
       "replies": [
@@ -79,10 +79,10 @@
           "tone": "playful",
           "outcome": "engaged",
           "label": {
-            "en": "What really sets Goblins and Dwarves at each other's throats?",
-            "pt": "O que faz Goblins e Anoes implicarem tanto?"
+            "en": "Why are Goblins and Dwarves always at each other's throats?",
+            "pt": "Por que Goblins e Anões vivem implicando uns com os outros?"
           },
-          "phrases": ["why do goblins tease dwarfs so much", "whats the feud with dwarfs"],
+          "phrases": ["why do goblins tease dwarfs so much", "whats the feud with dwarves"],
           "phrases_pt": ["por que goblins implicam tanto com anoes", "qual a briga com os anoes"],
           "requires_any": ["dwarfs", "dwarves", "feud", "anoes", "implicam"],
           "disposition": {"familiarity": 2},
@@ -93,14 +93,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Easy! Beardy-boots take life SO stiff! Mention one lopsided anvil and they turn redder than magma!",
-                "They hoard every vein like it's grandma's silver spoon, then blame US when rats eat the cheese!",
-                "Takes zero effort getting a Dwarf yelling—just juggle two iron rivets and wink!"
+                "Easy! Those bearded stiffs take life way too seriously. Laugh at one crooked nail and they blow up!",
+                "They sit on every ore vein like it's royal silver, then blame us when rats get into their cheese.",
+                "It takes zero effort to set a Dwarf off. Just juggle two iron rivets and wink!"
               ],
               "pt": [
-                "Moleza! Os barbudos levam tudo tao a serio! Basta rir de um prego torto e ficam vermelhos!",
-                "Ficam sentados em cima de cada veio de ferro e ainda culpam a gente por tudo!",
-                "Nao custa nada tirar Anao do serio—basta assoviar perto da balanca dele!"
+                "Moleza! Os barbudos levam tudo a sério demais. É só rir de um prego torto que eles explodem!",
+                "Ficam sentados em cima de cada veio de ferro e depois culpam a gente até pelos ratos.",
+                "Não custa nada tirar um Anão do sério. É só fazer malabarismo com dois rebites e piscar!"
               ]
             },
             "epistemic": "inferred",
@@ -115,12 +115,12 @@
           "tone": "playful",
           "outcome": "appreciated",
           "label": {
-            "en": "Resourceful trades save travelers when neat shops close.",
-            "pt": "Negocio esperto salva viajante quando as lojas fecham."
+            "en": "Scrappy merchants save travelers when big shops shut.",
+            "pt": "Comerciante esperto salva viajante quando as lojas fecham."
           },
-          "phrases": ["goblin ingenuity helps travelers out of binds"],
-          "phrases_pt": ["esperteza goblin salva muito viajante"],
-          "requires_any": ["resourceful", "travelers", "esperto", "viajante"],
+          "phrases": ["goblin ingenuity helps travelers out of binds", "scrappy goblin shops save travelers"],
+          "phrases_pt": ["esperteza goblin salva muito viajante", "comerciante esperto ajuda na estrada"],
+          "requires_any": ["scrappy", "travelers", "ingenuity", "esperto", "viajante", "esperteza"],
           "disposition": {"warmth": 2, "trust": 1},
           "affection": {
             "decision": "topic.goblin_ways.praised",
@@ -135,14 +135,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Heh-heh! Now here's somebody with sharp eyes between their ears! Might give you second-best price!",
-                "Clean roads need tidy knights; messy roads belong to clever Goblins!",
-                "Wait till daylight breaks and big-shop shutters groan shut—we stay hustling round the lantern!"
+                "Heh, finally somebody with a working brain! Keep talking like that and I'll cut you a discount.",
+                "Nice roads are for tidy knights. Rough roads belong to clever Goblins!",
+                "Once the fancy town stalls lock up for the night, my lantern's still burning."
               ],
               "pt": [
-                "Hehe! Eis alguem com juizo entre as orelhas! Capaz de ganhar ate desconto amigo!",
-                "Estrada limpa gosta de cavaleiro; atalho dificil chama por Goblin esperto!",
-                "Quando a praca grande fecha cedo, e na nossa barraca que voce acha salvação!"
+                "Hehe, enfim alguém que usa a cabeça! Continua assim que eu até te faço um desconto.",
+                "Estrada bonitinha é pra cavaleiro. Caminho difícil é com Goblin esperto!",
+                "Quando as lojas metidas fecham cedo, a minha lanterna continua acesa."
               ]
             },
             "epistemic": "inferred",
@@ -157,12 +157,12 @@
           "tone": "blunt",
           "outcome": "resisted",
           "label": {
-            "en": "Everything you sell looks two clicks from falling apart.",
-            "pt": "Tudo que voce vende parece prestes a desmontar."
+            "en": "Everything you sell looks ready to fall apart.",
+            "pt": "Tudo que você vende parece que vai desmontar."
           },
-          "phrases": ["goblin merchandise looks ready to fall apart"],
-          "phrases_pt": ["tudo que voce vende parece que vai quebrar"],
-          "requires_any": ["apart", "sell", "desmontar", "vende"],
+          "phrases": ["goblin gear looks ready to fall apart", "your merchandise falls apart fast"],
+          "phrases_pt": ["tudo que voce vende parece que vai quebrar", "suas coisas vao desmontar rapido"],
+          "requires_any": ["apart", "sell", "desmontar", "vende", "quebrar"],
           "disposition": {"warmth": -2, "tension": 2},
           "affection": {
             "decision": "topic.goblin_ways.dismissed",
@@ -177,14 +177,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Hey! Patched leather bends better than stiff iron, pal—no refunds for insulting the stall!",
-                "Then go pay triple to some snooty emerald-clerk down Main Street!",
-                "Squeaks build character, and loose stitching lets wind cool your elbows!"
+                "Hey! Patched leather bends better than stiff iron. And no refunds after you insult my stall!",
+                "Then go pay triple to some stuck-up merchant on the main square!",
+                "A little squeak gives it character, and loose stitching keeps your elbows cool!"
               ],
               "pt": [
-                "Ei! Couro remendado dura mais que orgulho duro—e preco dobrou por falar mal!",
-                "Va pagar o triplo para os metidos da praca central, entao!",
-                "Range na dobra? Isso mostra que a peca tem historia para contar!"
+                "Ei! Couro remendado cede melhor que ferro duro. E agora não tem desconto por falar mal!",
+                "Então vai pagar o triplo pros metidos lá da praça central!",
+                "Rangendo um pouquinho dá personalidade, e costura folgada deixa o braço ventilar!"
               ]
             },
             "epistemic": "inferred",
@@ -209,14 +209,14 @@
       },
       "lines": {
         "en": [
-          "Quiet towns don't realize how hard Goblins work just keeping campfires hilarious!",
-          "Give us three shiny buttons and half a sausage, and we'll throw a feast nobody forgets.",
-          "Pocket lint, crooked dice, and bold stories keep morale standing taller than oak walls."
+          "Sleepy towns have no idea how hard Goblins work just to keep a campfire fun.",
+          "Give us three shiny buttons and a bit of sausage, and we'll throw a party nobody forgets.",
+          "Loaded dice, pocket trinkets, and loud stories keep spirits higher than any stone wall."
         ],
         "pt": [
-          "Vilas quietas nem imaginam como Goblins se esforcam para animar a fogueira!",
-          "Com tres botoes brilhantes e meia linguiça, a gente arma festa a noite toda.",
-          "Moeda amassada, dado viciado e boa conversa seguram qualquer acampamento animado."
+          "Vila parada nem imagina o quanto Goblin trabalha só pra animar uma fogueira.",
+          "Dá três botões brilhantes e um pedaço de linguiça que a gente faz uma festa inesquecível.",
+          "Dado viciado, bugiganga no bolso e história boa seguram o ânimo melhor que qualquer muralha."
         ]
       },
       "replies": [
@@ -227,12 +227,12 @@
           "tone": "playful",
           "outcome": "engaged",
           "label": {
-            "en": "Least a Goblin tavern is never short on laughs.",
-            "pt": "Pelo menos em taverna Goblin nunca falta risada."
+            "en": "A Goblin tavern always delivers good laughs.",
+            "pt": "Taverna Goblin sempre garante boas risadas."
           },
-          "phrases": ["goblin taverns are never dull"],
-          "phrases_pt": ["taverna de goblin nunca fica sem graca"],
-          "requires_any": ["laughs", "tavern", "taverns", "risada", "taverna"],
+          "phrases": ["goblin taverns always bring laughs", "goblin tavern nights are hilarious"],
+          "phrases_pt": ["taverna de goblin sempre garante risada", "noite em taverna goblin e muito engracada"],
+          "requires_any": ["laughs", "tavern", "taverns", "risadas", "risada", "taverna"],
           "disposition": {"warmth": 2},
           "reaction": {
             "id": "chuckle",
@@ -240,14 +240,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "True! Rather spill cider laughing than chew dry crusts staring at stone portraits!",
-                "Pull up a barrel next time—you're alright for someone tall!",
-                "Even grumpy mercenaries crack one grin after twenty minutes near Goblin stools!"
+                "Right? Better to spill your cider laughing than chew dry bread staring at a wall.",
+                "Pull up a barrel next time. You're alright for a tall one!",
+                "Even sour mercenaries crack a smile after ten minutes on our stools."
               ],
               "pt": [
-                "Verdade! Melhor rir ate engasgar que mastigar pao seco olhando parede!",
-                "Puxe um barril na proxima—voce ate que e gente boa!",
-                "Ate guarda sisudo solta riso depois de dois dedos de prosa aqui!"
+                "Né? Melhor derrubar a bebida rindo do que mastigar pão seco olhando pra parede.",
+                "Puxa um barril na próxima. Você até que é gente boa pra alguém tão alto!",
+                "Até mercenário carrancudo abre um sorriso depois de dez minutos aqui."
               ]
             },
             "epistemic": "inferred",
@@ -262,11 +262,11 @@
           "tone": "playful",
           "outcome": "engaged",
           "label": {
-            "en": "Fair price means counting ALL fingers on the scales.",
-            "pt": "Preco justo exige balanca sem dedo escondido."
+            "en": "Fair prices mean keeping your thumbs off the scales.",
+            "pt": "Preço justo quer dizer balança sem dedo escondido."
           },
-          "phrases": ["fair price means keeping thumbs off scales"],
-          "phrases_pt": ["preco justo sem truque na balanca"],
+          "phrases": ["fair price means keeping thumbs off scales", "weigh it fair without thumbs on the scales"],
+          "phrases_pt": ["preco justo sem truque na balanca", "pesa direito na balanca"],
           "requires_any": ["scales", "fair", "balanca", "justo"],
           "disposition": {"respect": 2},
           "reaction": {
@@ -275,14 +275,14 @@
             "polarity": "mixed",
             "lines": {
               "en": [
-                "Whoa-ho! Sharp buyer! Alright, alright—no thumb tax on YOUR turnips today!",
-                "Sharp eyes earn honest coins—keep counting like that around traders!",
-                "Relax, friend—a Goblin only nudges weight on folks bragging too loud about gold!"
+                "Whoa, sharp customer! Alright, alright, no thumb tax on your turnips today.",
+                "Sharp eyes save you good coins. Keep watching traders like that!",
+                "Relax, pal. We only tilt the scale on people who brag too loud about their gold."
               ],
               "pt": [
-                "Opa! Comprador esperto! Combinado, zero truque na sua compra hoje!",
-                "Olho vivo ganha moeda limpa—continue conferindo assim na feira!",
-                "Pode confiar, chefe—a gente so cobra imposto de quem se gaba demais!"
+                "Opa, cliente esperto! Tá bom, tá bom, hoje não tem taxa de polegar nas suas compras.",
+                "Olho vivo economiza moeda. Continua conferindo os comerciantes assim!",
+                "Relaxa, parceiro. A gente só dá um empurrãozinho na balança de quem se gaba demais."
               ]
             },
             "epistemic": "inferred",
@@ -310,17 +310,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 32,
-      "prompt": {"en": "Pack rattling with oddities.", "pt": "Mochila tinindo de curiosidades."},
+      "prompt": {"en": "A pack rattling with odd trinkets.", "pt": "Mochila tinindo de bugigangas."},
       "lines": {
         "en": [
-          "Got shiny stones, bent spoons, lucky bells—name your fancy before pack straps burst!",
-          "Half these trinkets fell off a merchant cart three valleys back, honest! Needs a good home!",
-          "Look long enough inside my pouch and you'll spot two things missing since last autumn!"
+          "Got shiny stones, bent spoons, lucky bells. Pick what you want before my pack bursts!",
+          "Most of this fell off a merchant cart three valleys back, honest! Just needs a good home.",
+          "Dig through my pouch long enough and you'll probably spot something you lost last fall."
         ],
         "pt": [
-          "Tenho pedras brilhantes, sinos da sorte e miudezas—escolha antes que a sacola arrebente!",
-          "Metade veio de achados honestos na estrada, juro! So precisa de dono!",
-          "Olhe direito para esse saco que voce acha ate peca rara esquecida!"
+          "Tenho pedras brilhantes, colheres tortas e sinos da sorte. Escolhe logo antes que a mochila estoure!",
+          "Quase tudo aqui caiu de uma carroça três vales atrás, juro! Só precisa de um dono novo.",
+          "Se você fuçar direito na minha sacola, capaz de achar até algo que perdeu no ano passado."
         ]
       },
       "replies": [
@@ -330,10 +330,10 @@
           "answers": ["clarify"],
           "tone": "playful",
           "outcome": "engaged",
-          "label": {"en": "What's the weirdest thing you ever swapped for?", "pt": "Qual a coisa mais estranha que voce ja trocou?"},
-          "phrases": ["what is the strangest thing you traded"],
-          "phrases_pt": ["qual a troca mais maluca que ja fez"],
-          "requires_any": ["weirdest", "swapped", "strangest", "traded", "estranha", "trocou", "maluca"],
+          "label": {"en": "What's the weirdest thing you've ever swapped for?", "pt": "Qual foi a coisa mais estranha que você já trocou?"},
+          "phrases": ["what is the strangest thing you swapped", "weirdest item you ever bartered"],
+          "phrases_pt": ["qual a troca mais maluca que ja fez", "coisa mais estranha que ja trocou"],
+          "requires_any": ["weirdest", "swapped", "strangest", "bartered", "estranha", "trocou", "maluca"],
           "disposition": {"familiarity": 2},
           "reaction": {
             "id": "bragged",
@@ -341,14 +341,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Swapped two pickled beets for a compass spinning backwards—turned out it pointed toward gold!",
-                "Traded one rusty helmet for three loaves and a goat horn that scares sheep crooked!",
-                "Once unloaded half a cracked hourglass to an astrologer who swore it slowed Mondays!"
+                "Swapped two pickled beets for a backward compass. Turns out it pointed straight at gold!",
+                "Got three loaves of bread and a loud goat horn for one rusted helmet.",
+                "Once unloaded a cracked hourglass on a scholar who swore it slowed down Mondays."
               ],
               "pt": [
-                "Troquei duas beterrabas por uma bussola gira-gira que sempre achava bau!",
-                "Ja levei tres paes e uma buzina num elmo furado!",
-                "Uma vez vendi ampulheta rachada dizendo que atrasava segunda-feira!"
+                "Troquei duas beterrabas por uma bússola ao contrário. No fim ela apontava direto pra ouro!",
+                "Já levei três pães e uma buzina num elmo todo enferrujado.",
+                "Uma vez passei uma ampulheta rachada pra um estudioso jurando que atrasava a segunda-feira."
               ]
             }
           }
@@ -359,10 +359,10 @@
           "answers": ["acknowledge"],
           "tone": "playful",
           "outcome": "appreciated",
-          "label": {"en": "You could sell snow to a stray.", "pt": "Voce venderia neve no inverno."},
-          "phrases": ["you could sell snow in winter"],
-          "phrases_pt": ["voce vende areia no deserto"],
-          "requires_any": ["sell", "snow", "venderia", "vende", "neve"],
+          "label": {"en": "You could sell snow in the middle of winter.", "pt": "Você conseguiria vender neve no meio do inverno."},
+          "phrases": ["you could sell snow in winter", "you could sell anything to anyone"],
+          "phrases_pt": ["voce vende neve no inverno", "voce venderia areia no deserto"],
+          "requires_any": ["sell", "snow", "vender", "vende", "venderia", "neve"],
           "disposition": {"warmth": 2},
           "reaction": {
             "id": "pleased",
@@ -370,14 +370,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Only if packed tidy in clean snowballs! Best compliment a Goblin trader ever hears!",
-                "Keep sharp coin handy—we'll strike real deals soon!",
-                "Come rain or frost, good hustle always turns mud into emerald dust!"
+                "Only if I packed it into tidy snowballs! Best compliment a Goblin trader can get.",
+                "Keep your coin pouch ready. We'll make some real deals soon!",
+                "Rain or frost, good hustle turns plain mud into emeralds."
               ],
               "pt": [
-                "So se fosse neve embalada direitinho! Melhor elogio que ja recebi!",
-                "Segure essas moedas firmes que ainda faremos negocio!",
-                "Com jeito e labia, ate pedra de rio rende boa troca!"
+                "Só se fosse em bolinhas bem embaladas! Melhor elogio que um comerciante Goblin pode ouvir.",
+                "Deixa as moedas no jeito. A gente ainda vai fechar bons negócios!",
+                "Faça chuva ou frio, boa lábia transforma até lama em esmeralda."
               ]
             }
           }
@@ -399,17 +399,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 32,
-      "prompt": {"en": "Mug rings and crooked stools.", "pt": "Canecos e bancos bambos."},
+      "prompt": {"en": "Sticky tables and wobbly stools.", "pt": "Mesas meladas e bancos bambos."},
       "lines": {
         "en": [
-          "Secret behind Goblin cider: add mystery berries, stir twice with a ladle, duck if sparkles fly!",
-          "Chair legs wobble? Stick two cobblestones underneath and stop complaining—drink tastes fine!",
-          "Foam stops glowing once stirred counter-clockwise twice—probably safe by then!"
+          "Secret to Goblin cider: toss in mystery berries, stir twice, and duck if it sparks!",
+          "Stool wobbling? Jam two pebbles under the leg and stop fussing. The drink's still good!",
+          "The foam stops glowing if you stir it backwards twice. Pretty sure it's safe after that."
         ],
         "pt": [
-          "Segredo do cidra Goblin: junte frutas misteriosas, mexa com concha e abaixe se faiscar!",
-          "Banco bambo? Calca com duas pedrinhas e brinda sem reclamar!",
-          "A espuma para de soltar faisca se mexer ao contrario duas vezes—confia!"
+          "Segredo da cidra Goblin: joga umas frutas misteriosas, mexe duas vezes e abaixa se soltar faísca!",
+          "Banco bambo? Enfia duas pedrinhas embaixo do pé e para de reclamar. A bebida tá ótima!",
+          "A espuma para de brilhar se mexer ao contrário duas vezes. Acho que depois disso dá pra beber."
         ]
       },
       "replies": [
@@ -419,10 +419,10 @@
           "answers": ["clarify"],
           "tone": "playful",
           "outcome": "engaged",
-          "label": {"en": "Is that brew actually safe for non-Goblins?", "pt": "Essa mistura ai nao derruba quem nao e Goblin?"},
-          "phrases": ["is goblin cider safe to drink"],
-          "phrases_pt": ["essa bebida goblin da pra tomar sem perigo"],
-          "requires_any": ["safe", "brew", "mistura", "derruba", "bebida"],
+          "label": {"en": "Is that cider actually safe for non-Goblins?", "pt": "Essa bebida aí é segura mesmo pra quem não é Goblin?"},
+          "phrases": ["is goblin cider safe to drink", "can non goblins drink that brew"],
+          "phrases_pt": ["essa bebida goblin da pra tomar sem perigo", "essa cidra e segura"],
+          "requires_any": ["safe", "cider", "brew", "segura", "bebida", "cidra"],
           "disposition": {"warmth": 1, "familiarity": 2},
           "reaction": {
             "id": "explained",
@@ -430,14 +430,14 @@
             "polarity": "mixed",
             "lines": {
               "en": [
-                "Mostly! Makes ears tickle and boots dance sideways, nothing permanently green!",
-                "Start with half a thimble—tall stomachs rattle louder than ours!",
-                "Wakes tired bones straight through snowy passes—just keep away from open sparks!"
+                "Mostly! Makes your ears tingle and your boots walk sideways, nothing permanently green.",
+                "Start with a tiny sip. Tall stomachs don't handle our spices as well.",
+                "Keeps you warm all through a snowstorm. Just don't breathe near an open flame!"
               ],
               "pt": [
-                "Quase sempre! Deixa a orelha formigando, nada grave!",
-                "Comece com meio dedal que gente alta estranha tempero forte!",
-                "Esquenta os ossos no inverno inteiro—so nao chegue perto demais da lareira!"
+                "Quase sempre! Deixa a orelha formigando e o passo torto, mas nada fica verde pra sempre.",
+                "Começa num golinho pequeno. Estômago de gente alta estranha nosso tempero.",
+                "Esquenta você até no meio da nevasca. Só não assopra perto da lareira!"
               ]
             }
           }
@@ -448,10 +448,10 @@
           "answers": ["acknowledge"],
           "tone": "playful",
           "outcome": "engaged",
-          "label": {"en": "Ducking before drinking sounds like sage tavern counsel.", "pt": "Abaixar antes do brinde parece otimo conselho."},
-          "phrases": ["ducking before a toast sounds smart"],
-          "phrases_pt": ["abaixar antes do gole parece conselho sabio"],
-          "requires_any": ["ducking", "counsel", "abaixar", "conselho"],
+          "label": {"en": "Ducking before a toast sounds like smart advice.", "pt": "Abaixar antes do brinde parece um ótimo conselho."},
+          "phrases": ["ducking before drinking sounds smart", "smart advice to duck before a toast"],
+          "phrases_pt": ["abaixar antes do gole parece conselho sabio", "otimo conselho abaixar antes do brinde"],
+          "requires_any": ["ducking", "advice", "duck", "abaixar", "conselho"],
           "disposition": {"warmth": 2},
           "reaction": {
             "id": "cheered",
@@ -459,14 +459,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Heh-heh! Keeps ceiling soot off your hat! Smartest traveler in the room!",
-                "Next mug gets the quiet batch, promise!",
-                "Always welcome at table two—just watch out for flying corks!"
+                "Heh, keeps ceiling soot off your hat! Smartest customer in here.",
+                "Next mug comes from the calm barrel, I promise!",
+                "You're always welcome at table two. Just watch out for flying corks."
               ],
               "pt": [
-                "Hehe! Poupa o cabelo de fuligem! Viajante inteligente!",
-                "Proximo caneco vai sem polvora, prometo!",
-                "Mesa dois e sempre sua—so cuidado com rolha voando!"
+                "Hehe, salva seu chapéu da fuligem do teto! Cliente mais esperto do salão.",
+                "O próximo caneco vai do barril calmo, prometo!",
+                "A mesa dois tá sempre aberta pra você. Só cuidado com rolha voando."
               ]
             }
           }
@@ -488,17 +488,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 34,
-      "prompt": {"en": "Scrap iron and clever rivets.", "pt": "Sucata e rebites ligeiros."},
+      "prompt": {"en": "Scrap iron and quick rivets.", "pt": "Sucata de ferro e rebites rápidos."},
       "lines": {
         "en": [
-          "Dwarves wait for pristine ingots. Goblins hammer three broken shovel heads into one roaring cleaver!",
-          "So what if sparks fly crooked? Edge cuts sharp and saves five coal lumps!",
-          "Every discarded hinge, bucket hoop, and snapped spade holds one last fight inside!"
+          "Dwarves wait around for pure ingots. We hammer three broken shovels into one mean cleaver!",
+          "So what if the sparks fly crooked? The edge cuts fine and uses way less coal.",
+          "Every busted hinge, old bucket hoop, and snapped spade still has one more fight in it."
         ],
         "pt": [
-          "Anoes esperam lingote puro. Goblins batem tres pas quebradas num cutelo bravo!",
-          "E dai se voa faisca torta? O gume corta firme e gasta metade do carvao!",
-          "Toda dobradica velha e cabo partido ainda guardam boa serventia na bigorna!"
+          "Anões ficam esperando lingote puro. A gente bate três pás quebradas e faz um cutelo bravo!",
+          "E daí que a faísca voa torta? O gume corta bem e gasta bem menos carvão.",
+          "Toda dobradiça velha, aro de balde e pá quebrada ainda rende mais um serviço."
         ]
       },
       "replies": [
@@ -508,10 +508,10 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "How do you keep patched scrap iron from cracking?", "pt": "Como evita que o ferro remendado rache no uso?"},
-          "phrases": ["how do you keep goblin scrap iron tough"],
-          "phrases_pt": ["como evita que ferro reciclado rache"],
-          "requires_any": ["scrap", "cracking", "remendado", "rache"],
+          "label": {"en": "How do you keep patched scrap iron from cracking?", "pt": "Como você evita que ferro remendado rache no uso?"},
+          "phrases": ["how do you keep goblin scrap iron tough", "how do you stop scrap metal from cracking"],
+          "phrases_pt": ["como evita que ferro reciclado rache", "como deixa ferro remendado firme"],
+          "requires_any": ["scrap", "cracking", "remendado", "rache", "reciclado"],
           "disposition": {"respect": 2},
           "reaction": {
             "id": "shared",
@@ -519,14 +519,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Double rivets along the belly and grease while still warm—bends instead of snapping clean!",
-                "Don't tell Dwarf smiths, yet pig-iron springs back faster if quenched quick!",
-                "Wrap handles with knotted hide and shock barely reaches tired wrists."
+                "Double rivets down the middle and grease while it's hot. Bends instead of snapping!",
+                "Don't tell the Dwarf smiths, but cheap iron holds up better with a fast quench.",
+                "Wrap the handle tight in leather and your wrist barely feels the hit."
               ],
               "pt": [
-                "Rebite duplo no meio e gordura quente para ceder em vez de quebrar seco!",
-                "Nao espalhe para os Anoes, mas tempera rapida segura o tranco!",
-                "Cabo bem enrolado em couro amortece qualquer pancada feia!"
+                "Rebite duplo no meio e gordura quente. Aí o metal cede em vez de quebrar seco!",
+                "Não conta pros ferreiros Anões, mas ferro simples aguenta mais com têmpera rápida.",
+                "Enrola bem o cabo no couro que a mão quase nem sente o tranco."
               ]
             }
           }
@@ -537,10 +537,10 @@
           "answers": ["acknowledge"],
           "tone": "plain",
           "outcome": "appreciated",
-          "label": {"en": "Wasting zero iron makes plenty of sense to me.", "pt": "Nao desperdicar nada faz todo sentido."},
-          "phrases": ["wasting zero scrap iron makes sense"],
-          "phrases_pt": ["reaproveitar ferro assim faz muito sentido"],
-          "requires_any": ["wasting", "sense", "desperdicar", "sentido"],
+          "label": {"en": "Reusing every bit of metal makes plenty of sense.", "pt": "Reaproveitar cada pedaço de metal faz todo sentido."},
+          "phrases": ["reusing scrap metal makes sense", "using every bit of iron makes sense"],
+          "phrases_pt": ["reaproveitar ferro assim faz muito sentido", "aproveitar todo metal faz sentido"],
+          "requires_any": ["reusing", "sense", "reaproveitar", "sentido", "aproveitar"],
           "disposition": {"warmth": 2, "respect": 2},
           "reaction": {
             "id": "pleased",
@@ -548,14 +548,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "See?! Somebody appreciates honest recycling! Drop busted gear by my anvil anytime!",
-                "Goblins waste zero sparks and zero metal!",
-                "Drag in rusted pots next visit and watch half a shield walk out gleaming!"
+                "See? Somebody finally gets honest recycling! Drop your busted gear by my anvil anytime.",
+                "Goblins don't waste a single spark or bent nail.",
+                "Bring me a rusted pot next time and watch it walk out looking like a shield!"
               ],
               "pt": [
-                "Viu so?! Alguem que entende reaproveitamento! Traga aco gasto quando quiser!",
-                "Goblin nao joga nem prego torto fora!",
-                "Traga panela furada na proxima e veja sair quase um escudo inteiro!"
+                "Viu só? Alguém finalmente entende de reaproveitamento! Traz seu equipamento quebrado quando quiser.",
+                "Goblin não joga fora nem faísca, nem prego torto.",
+                "Traz uma panela enferrujada na próxima e vê se não sai quase um escudo daqui!"
               ]
             }
           }
@@ -577,17 +577,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 34,
-      "prompt": {"en": "Lopsided lute and fast chorus.", "pt": "Alaude animado e refrao ligeiro."},
+      "prompt": {"en": "Crooked lute and fast songs.", "pt": "Alaúde torto e música ligeira."},
       "lines": {
         "en": [
-          "Four strings tuned good enough beat seven strings tuned solemn! Want a ballad about stolen boots?",
-          "Nothing clears camp gloom faster than a brisk hornpipe played three beats too quick!",
-          "Watch nimble fingers fly—misses only sound intentional if you grin widest on the wrong chord!"
+          "Four lively strings beat seven sad ones! Want to hear a song about stolen boots?",
+          "Nothing wakes up a gloomy camp faster than a jig played twice as fast as it should be.",
+          "Missed notes sound completely on purpose if you grin wide enough when you hit them!"
         ],
         "pt": [
-          "Quatro cordas alegres batem sete cordas tristes! Quer moda sobre botas furtadas?",
-          "Nada espanta desanimo de viagem melhor que musica tocada depressa!",
-          "Se escapar uma nota fora do tom, basta piscar e fingir que e estilo novo!"
+          "Quatro cordas animadas batem sete cordas tristes! Quer ouvir uma música sobre botas roubadas?",
+          "Nada espanta o desânimo do acampamento mais rápido que um som tocado no dobro da pressa.",
+          "Nota fora do tom parece de propósito se você der um sorrisão na hora que errar!"
         ]
       },
       "replies": [
@@ -597,10 +597,10 @@
           "answers": ["acknowledge"],
           "tone": "playful",
           "outcome": "appreciated",
-          "label": {"en": "Definitely play the ballad about the stolen boots!", "pt": "Toque com certeza a moda das botas furtadas!"},
-          "phrases": ["play the goblin song about stolen boots"],
-          "phrases_pt": ["toque a musica goblin das botas furtadas"],
-          "requires_any": ["boots", "ballad", "botas", "moda"],
+          "label": {"en": "Definitely play the song about the stolen boots!", "pt": "Com certeza, toca a música das botas roubadas!"},
+          "phrases": ["play the goblin song about stolen boots", "sing the ballad about stolen boots"],
+          "phrases_pt": ["toque a musica goblin das botas roubadas", "canta a musica das botas"],
+          "requires_any": ["boots", "stolen", "botas", "roubadas"],
           "disposition": {"warmth": 3},
           "reaction": {
             "id": "played",
@@ -608,14 +608,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Two left boots on a sleepy knight, one stray goat and a moonlit flight—clap along, hey!",
-                "Ha! Crowd favorite—even solemn guards tap one heel when nobody watches!",
-                "Verse three gets everyone whistling unless the captain spots his own spurs missing!"
+                "Two left boots on a sleepy guard, one stray goat and a midnight run! Clap along!",
+                "Crowd favorite, every time. Even stern guards tap a foot when nobody's looking.",
+                "Everyone whistles by verse three, unless the captain notices his own spurs are missing!"
               ],
               "pt": [
-                "Duas botas esquerdas num guarda dorminhoco e fuga pela lua—bate palma ai!",
-                "Sucesso absoluto! Ate vigia serio bate o pe escondido!",
-                "Na terceira estrofe todo mundo acompanha—menos o dono das botas!"
+                "Duas botas esquerdas num guarda dorminhoco e uma fuga no meio da noite! Bate palma aí!",
+                "Sucesso garantido. Até guarda sério bate o pé escondido quando ninguém tá olhando.",
+                "Na terceira estrofe todo mundo assovia, menos o capitão quando nota que sumiram as esporas!"
               ]
             }
           }
@@ -626,10 +626,10 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "Where do Goblin bards pick up their tunes?", "pt": "Onde os bardos Goblins aprendem tantas modas?"},
-          "phrases": ["where do goblin bards learn tunes"],
-          "phrases_pt": ["onde bardos goblins aprendem suas musicas"],
-          "requires_any": ["bards", "tunes", "bardos", "modas"],
+          "label": {"en": "Where do Goblin bards pick up their tunes?", "pt": "Onde os bardos Goblins aprendem essas modas?"},
+          "phrases": ["where do goblin bards learn tunes", "where do goblin bards get their melodies"],
+          "phrases_pt": ["onde bardos goblins aprendem suas musicas", "de onde vem as modas dos bardos goblins"],
+          "requires_any": ["bards", "tunes", "melodies", "bardos", "modas", "musicas"],
           "disposition": {"familiarity": 2},
           "reaction": {
             "id": "answered",
@@ -637,14 +637,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Steal half a tune from road minstrels, speed it double, and swap sorrow words for mischief!",
-                "Campfire rumors rhyme easiest when everybody bangs spoons along!",
-                "Every village gate drops a new gossip stanza if you hang out long enough behind hay carts!"
+                "Borrow a tune from road minstrels, double the speed, and swap the sad parts for mischief.",
+                "Campfire gossip rhymes itself once everyone starts banging spoons on their mugs.",
+                "Hang around behind the hay carts at any town gate and you'll have three new verses by dusk."
               ],
               "pt": [
-                "Pegamos metade na estrada, dobramos o ritmo e trocamos lamento por travessura!",
-                "Rima boa nasce facil quando todo mundo bate caneca junto!",
-                "Cada estalagem rende mais dois versos se a gente prestar ouvido no balcao!"
+                "A gente pega uma melodia na estrada, dobra o ritmo e troca a tristeza por bagunça.",
+                "Fofoca de fogueira rima sozinha quando todo mundo começa a bater colher no caneco.",
+                "É só encostar atrás das carroças no portão da vila que até o pôr do sol já tem verso novo."
               ]
             }
           }

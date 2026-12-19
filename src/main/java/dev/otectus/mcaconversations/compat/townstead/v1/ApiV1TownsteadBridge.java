@@ -15,6 +15,8 @@ import dev.otectus.mcaconversations.compat.TownsteadNeedsView;
 import dev.otectus.mcaconversations.compat.TownsteadPage;
 import dev.otectus.mcaconversations.compat.TownsteadPersonaView;
 import dev.otectus.mcaconversations.compat.TownsteadPersonalityView;
+import dev.otectus.mcaconversations.compat.TownsteadProbe;
+import dev.otectus.mcaconversations.compat.McaCompat;
 import dev.otectus.mcaconversations.compat.TownsteadProfessionView;
 import dev.otectus.mcaconversations.compat.TownsteadRootView;
 import dev.otectus.mcaconversations.compat.TownsteadScheduleView;
@@ -88,6 +90,16 @@ public final class ApiV1TownsteadBridge implements TownsteadBridge {
     @Nullable private final Object politics;
     @Nullable private final Object settings;
     private final Map<String, String> failures = new ConcurrentHashMap<>();
+    /** Per-site failure bookkeeping for {@link #bindingHealth}: cause class, count, first tick. */
+    private final Map<String, SiteFailure> siteHealth = new ConcurrentHashMap<>();
+    /**
+     * Capabilities withdrawn at runtime because a call failed in a way that cannot heal (a linkage
+     * error, a wrong method type, a class cast): checked by {@link #bound}, so a hot path never retries
+     * a broken site. Cleared only at a world start, never by a settings refresh.
+     */
+    private final Set<TownsteadCapability> broken = ConcurrentHashMap.newKeySet();
+    /** What the most recent {@link #subscribeEvents} actually installed. */
+    private volatile SubscriptionReport lastSubscription = SubscriptionReport.NONE;
 
     public ApiV1TownsteadBridge() {
         this(TownsteadV1Binding.resolveAgainst(ApiV1TownsteadBridge.class.getClassLoader()), installedVersion());
@@ -139,19 +151,53 @@ public final class ApiV1TownsteadBridge implements TownsteadBridge {
     }
 
     private boolean bound(TownsteadCapability capability) {
-        return r.has(capability);
+        return r.has(capability) && !broken.contains(capability);
     }
 
     // --- identity and diagnostics ----------------------------------------------------------------
 
     @Override
     public TownsteadStatus status() {
-        return r.status();
+        TownsteadStatus status = r.status();
+        if (status == TownsteadStatus.FULL && !broken.isEmpty()) {
+            return capabilities().isEmpty() ? TownsteadStatus.INCOMPATIBLE : TownsteadStatus.PARTIAL;
+        }
+        return status;
     }
 
     @Override
     public Set<TownsteadCapability> capabilities() {
-        return r.capabilities();
+        if (broken.isEmpty()) {
+            return r.capabilities();
+        }
+        java.util.EnumSet<TownsteadCapability> live = r.capabilities().isEmpty()
+                ? java.util.EnumSet.noneOf(TownsteadCapability.class) : java.util.EnumSet.copyOf(r.capabilities());
+        live.removeAll(broken);
+        return java.util.Collections.unmodifiableSet(live);
+    }
+
+    @Override
+    public Set<TownsteadCapability> withdrawnCapabilities() {
+        return Set.copyOf(broken);
+    }
+
+    @Override
+    public void resetRuntimeHealth() {
+        broken.clear();
+        siteHealth.clear();
+    }
+
+    @Override
+    public BindingHealth bindingHealth(long generation) {
+        java.util.List<SiteFailure> sites = new java.util.ArrayList<>(siteHealth.values());
+        sites.sort(java.util.Comparator.comparing(SiteFailure::site));
+        return new BindingHealth(declaredCapabilities(), r.capabilities(), capabilities(), withdrawnCapabilities(),
+                lastSubscription, sites, generation);
+    }
+
+    @Override
+    public SubscriptionReport lastSubscription() {
+        return lastSubscription;
     }
 
     @Override
@@ -285,6 +331,12 @@ public final class ApiV1TownsteadBridge implements TownsteadBridge {
             int fatigue = TownsteadNeedsView.fatigueFromEnergy((int) h(TownsteadV1Binding.N_ENERGY).invoke(needs));
             Map<String, TownsteadNeedLevel> levels = bound(TownsteadCapability.READ_DYNAMIC_NEEDS)
                     ? levels(h(TownsteadV1Binding.N_LEVELS).invoke(needs)) : Map.of();
+            if (bound(TownsteadCapability.READ_DYNAMIC_NEEDS) && levels.isEmpty()) {
+                // A build that publishes per-need levels and returned none (missing or malformed map)
+                // is an unknown reading, not a classic one: the classic fallback would read a disabled
+                // or unreported need as comfort.
+                return TownsteadNeedsView.EMPTY;
+            }
             return new TownsteadNeedsView(
                     (int) h(TownsteadV1Binding.N_HUNGER).invoke(needs),
                     (float) h(TownsteadV1Binding.N_SATURATION).invoke(needs),
@@ -987,7 +1039,7 @@ public final class ApiV1TownsteadBridge implements TownsteadBridge {
         }
     }
 
-    // --- Persona and story policy fallback --------------------------------------------------------
+    // --- Persona, story and costume ownership fallbacks -----------------------------------------
 
     @Override
     public TownsteadPersonaView persona(Entity villager) {
@@ -998,30 +1050,39 @@ public final class ApiV1TownsteadBridge implements TownsteadBridge {
             Object id = h(TownsteadV1Binding.PERSONA_OF).invoke(villager);
             return id == null ? TownsteadPersonaView.ORDINARY : new TownsteadPersonaView(true, true, id.toString());
         } catch (Throwable t) {
-            report("persona", t);
+            report("persona", TownsteadCapability.STORY_POLICY, t);
             return TownsteadPersonaView.UNKNOWN;
         }
     }
 
     @Override
+    @Nullable
     public UnaryOperator<String> nameMask(ServerPlayer viewer) {
-        return mask(TownsteadV1Binding.NAME_MASK_FOR_PLAYER, viewer, "nameMask");
+        return mask(TownsteadV1Binding.NAME_MASK_FOR_PLAYER, TownsteadCapability.PERSONA_NAME_MASK, viewer, "nameMask");
     }
 
     @Override
+    @Nullable
     public UnaryOperator<String> publicNameMask(MinecraftServer server) {
-        return mask(TownsteadV1Binding.NAME_MASK_FOR_ANYONE, server, "publicNameMask");
+        return mask(TownsteadV1Binding.NAME_MASK_FOR_ANYONE, TownsteadCapability.PERSONA_PUBLIC_MASK, server,
+                "publicNameMask");
     }
 
+    /**
+     * {@code null} when the mask cannot be obtained, and an operator that answers {@code null} for a
+     * text it failed to mask: this adapter has Personas, so the raw text is never a safe fallback.
+     */
+    @Nullable
     @SuppressWarnings("unchecked")
-    private UnaryOperator<String> mask(Member member, @Nullable Object argument, String site) {
-        if (argument == null || !bound(TownsteadCapability.STORY_POLICY)) {
-            return UnaryOperator.identity();
+    private UnaryOperator<String> mask(Member member, TownsteadCapability capability, @Nullable Object argument,
+                                       String site) {
+        if (argument == null || !bound(capability)) {
+            return null;
         }
         try {
             Object raw = h(member).invoke(argument);
             if (!(raw instanceof Function<?, ?> function)) {
-                return UnaryOperator.identity();
+                return null;
             }
             Function<String, String> typed = (Function<String, String>) function;
             return text -> {
@@ -1029,16 +1090,124 @@ public final class ApiV1TownsteadBridge implements TownsteadBridge {
                     return text;
                 }
                 try {
-                    String masked = typed.apply(text);
-                    return masked == null ? text : masked;
+                    return typed.apply(text);
                 } catch (Throwable t) {
-                    report(site, t);
-                    return text;
+                    report(site, capability, t);
+                    return null;
                 }
             };
         } catch (Throwable t) {
-            report(site, t);
-            return UnaryOperator.identity();
+            report(site, capability, t);
+            return null;
+        }
+    }
+
+    @Override
+    public TownsteadProbe storyOwns(ServerPlayer viewer, Entity villager) {
+        if (viewer == null || villager == null || !bound(TownsteadCapability.STORY_CANDIDATE)) {
+            return TownsteadProbe.UNKNOWN;
+        }
+        try {
+            Object givers = h(TownsteadV1Binding.STORY_ACTIVE_GIVERS).invoke(viewer);
+            if (givers instanceof java.util.Collection<?> set && set.contains(villager.getUUID())) {
+                return TownsteadProbe.YES;
+            }
+            if (!McaCompat.isMcaVillager(villager)) {
+                // storyOf takes MCA's villager type: anything else cannot carry a story offer.
+                return TownsteadProbe.NO;
+            }
+            return TownsteadProbe.of(h(TownsteadV1Binding.STORY_OF).invoke(viewer, villager) != null);
+        } catch (Throwable t) {
+            report("storyOwns", TownsteadCapability.STORY_CANDIDATE, t);
+            return TownsteadProbe.UNKNOWN;
+        }
+    }
+
+    @Override
+    public TownsteadProbe personaById(MinecraftServer server, UUID villager) {
+        if (server == null || villager == null || !bound(TownsteadCapability.PERSONA_REGISTRY)
+                || !server.isSameThread()) {
+            return TownsteadProbe.UNKNOWN;
+        }
+        try {
+            Object registry = h(TownsteadV1Binding.PERSONA_REGISTRY_GET).invoke(server);
+            if (registry == null) {
+                return TownsteadProbe.UNKNOWN;
+            }
+            return TownsteadProbe.of((boolean) h(TownsteadV1Binding.PERSONA_REGISTRY_IS).invoke(registry, villager));
+        } catch (Throwable t) {
+            report("personaById", TownsteadCapability.PERSONA_REGISTRY, t);
+            return TownsteadProbe.UNKNOWN;
+        }
+    }
+
+    @Override
+    public Optional<Set<UUID>> storyGivers(ServerPlayer player) {
+        if (player == null || !bound(TownsteadCapability.STORY_CANDIDATE)
+                || player.getServer() == null || !player.getServer().isSameThread()) {
+            return Optional.empty();
+        }
+        try {
+            Object givers = h(TownsteadV1Binding.STORY_ACTIVE_GIVERS).invoke(player);
+            if (!(givers instanceof java.util.Collection<?> collection)) {
+                return Optional.empty();
+            }
+            Set<UUID> out = new LinkedHashSet<>();
+            for (Object id : collection) {
+                if (id instanceof UUID uuid) {
+                    out.add(uuid);
+                }
+            }
+            return Optional.of(Set.copyOf(out));
+        } catch (Throwable t) {
+            report("storyGivers", TownsteadCapability.STORY_CANDIDATE, t);
+            return Optional.empty();
+        }
+    }
+
+    @Override
+    public TownsteadProbe inScene(Entity villager) {
+        if (villager == null || !bound(TownsteadCapability.STORY_SCENE)) {
+            return TownsteadProbe.UNKNOWN;
+        }
+        if (!McaCompat.isMcaVillager(villager)) {
+            return TownsteadProbe.NO;
+        }
+        try {
+            return TownsteadProbe.of((boolean) h(TownsteadV1Binding.STORY_IN_SCENE).invoke(villager));
+        } catch (Throwable t) {
+            report("inScene", TownsteadCapability.STORY_SCENE, t);
+            return TownsteadProbe.UNKNOWN;
+        }
+    }
+
+    @Override
+    public TownsteadProbe careerTreeLink(Entity villager) {
+        if (villager == null || !bound(TownsteadCapability.CAREER_TREE_LINK)) {
+            return TownsteadProbe.UNKNOWN;
+        }
+        if (!McaCompat.isMcaVillager(villager)) {
+            return TownsteadProbe.NO;
+        }
+        try {
+            return TownsteadProbe.of((boolean) h(TownsteadV1Binding.CAREER_IS_SCRIBE).invoke(villager)
+                    && (boolean) h(TownsteadV1Binding.CAREER_ON_DUTY).invoke(villager));
+        } catch (Throwable t) {
+            report("careerTreeLink", TownsteadCapability.CAREER_TREE_LINK, t);
+            return TownsteadProbe.UNKNOWN;
+        }
+    }
+
+    @Override
+    public TownsteadProbe costumeHost(Entity entity) {
+        if (entity == null || !bound(TownsteadCapability.COSTUME_HOST)) {
+            return TownsteadProbe.UNKNOWN;
+        }
+        try {
+            return TownsteadProbe.of((boolean) h(TownsteadV1Binding.COSTUME_HAS).invoke(entity));
+        } catch (Throwable t) {
+            report("costumeHost", TownsteadCapability.COSTUME_HOST, t);
+            return TownsteadProbe.UNKNOWN;
         }
     }
 
@@ -1047,10 +1216,12 @@ public final class ApiV1TownsteadBridge implements TownsteadBridge {
     @Override
     public AutoCloseable subscribeEvents(Consumer<TownsteadSignal> sink) {
         if (sink == null || events == null || !bound(TownsteadCapability.EVENTS)) {
+            lastSubscription = SubscriptionReport.NONE;
             return () -> {
             };
         }
         List<Object> subscriptions = new ArrayList<>();
+        List<String> failedKinds = new ArrayList<>();
         V1EventTranslator translator = new V1EventTranslator(r, this::report);
         for (Map.Entry<Member, Function<Object, TownsteadSignal>> entry : translator.translators().entrySet()) {
             Object type = r.constant(entry.getKey());
@@ -1074,11 +1245,15 @@ public final class ApiV1TownsteadBridge implements TownsteadBridge {
                 Object subscription = h(TownsteadV1Binding.EVENTS_SUBSCRIBE).invoke(events, type, listener);
                 if (subscription != null) {
                     subscriptions.add(subscription);
+                } else {
+                    failedKinds.add(((Class<?>) type).getSimpleName());
                 }
             } catch (Throwable t) {
+                failedKinds.add(((Class<?>) type).getSimpleName());
                 report("subscribe " + entry.getKey(), t);
             }
         }
+        lastSubscription = new SubscriptionReport(subscriptions.size(), failedKinds.size(), List.copyOf(failedKinds));
         return () -> {
             for (Object subscription : subscriptions) {
                 try {
@@ -1204,10 +1379,40 @@ public final class ApiV1TownsteadBridge implements TownsteadBridge {
         return Map.copyOf(out);
     }
 
+    /**
+     * As {@link #report(String, Throwable)}, and a failure that cannot heal withdraws {@code capability}
+     * for the rest of this world (see {@link #broken}). Fatal VM errors are rethrown, never swallowed.
+     */
+    void report(String site, TownsteadCapability capability, Throwable t) {
+        Throwable cause = t instanceof java.lang.reflect.InvocationTargetException ite && ite.getCause() != null
+                ? ite.getCause() : t;
+        if (cause instanceof VirtualMachineError fatal) {
+            throw fatal;
+        }
+        if (permanent(cause) && broken.add(capability)) {
+            McaConversations.LOGGER.warn("Townstead capability '{}' is withdrawn for this world after '{}' failed with "
+                    + "{}; anything depending on it now yields to Townstead.", capability.key(), site,
+                    cause.getClass().getSimpleName());
+            dev.otectus.mcaconversations.compat.Townstead.bumpGeneration();
+        }
+        report(site, t);
+    }
+
+    /** A failure the same call would repeat: the binding itself is wrong for this build. */
+    static boolean permanent(Throwable cause) {
+        return cause instanceof LinkageError
+                || cause instanceof java.lang.invoke.WrongMethodTypeException
+                || cause instanceof ClassCastException;
+    }
+
     /** One WARN per failing site per session; the status command lists them all. */
     void report(String site, Throwable t) {
         Throwable cause = t instanceof java.lang.reflect.InvocationTargetException ite && ite.getCause() != null
                 ? ite.getCause() : t;
+        String causeClass = cause.getClass().getSimpleName();
+        long tick = dev.otectus.mcaconversations.compat.policy.PersonaAccess.serverTick();
+        siteHealth.compute(site, (key, prior) -> prior == null ? new SiteFailure(key, causeClass, 1, tick)
+                : new SiteFailure(key, prior.causeClass(), prior.count() + 1, prior.firstTick()));
         if (failures.putIfAbsent(site, cause.getClass().getSimpleName()
                 + (cause.getMessage() == null ? "" : " " + cause.getMessage())) == null) {
             McaConversations.LOGGER.warn("Townstead API v1 read '{}' failed; falling back to the neutral value for "

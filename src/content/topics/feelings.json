@@ -11,11 +11,11 @@
   "leave_lines": {
     "en": [
       "Anyway, that's about where I'm at.",
-      "That's enough mood talk for one afternoon.",
+      "That's enough mood talk for one day.",
       "Things usually settle on their own after a bit."
     ],
     "pt": [
-      "Enfim, é mais ou menos assim que estou.",
+      "Enfim, é mais ou menos assim que tô.",
       "Já falei de humor demais por hoje.",
       "Daqui a pouco as coisas se ajeitam."
     ]
@@ -25,13 +25,13 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Thanks for telling me.",
-    "pt": "Valeu por me contar."
+    "en": "Glad you told me.",
+    "pt": "Bom você ter me contado."
   },
   "followup": {
     "prompt": {
-      "en": "Still want to talk?",
-      "pt": "Quer falar de mais algo?"
+      "en": "Want to keep talking?",
+      "pt": "Quer continuar conversando?"
     },
     "leave": {
       "en": "Let's leave it at that.",
@@ -96,19 +96,19 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "How you're holding up.",
-        "pt": "Como você anda hoje."
+        "en": "How you're holding up",
+        "pt": "Como você anda hoje"
       },
       "lines": {
         "en": [
           "Running a little flat today, so let's keep things easy.",
           "Not really feeling up to much right now. Nothing big, just tired of my own thoughts.",
-          "I'm a bit worn thin. Keep the talk light if you don't mind."
+          "I'm pretty drained today. Keep the talk light if you don't mind."
         ],
         "pt": [
-          "Estou meio sem energia hoje, então vamos com calma.",
-          "Não estou num dia muito bom. Nada grave, só a cabeça pesada.",
-          "Ando meio esgotado. Se puder, prefiro uma conversa bem leve."
+          "Tô meio sem energia hoje, então vamos com calma.",
+          "Não tô num dia muito bom. Nada grave, só cansado dos meus próprios pensamentos.",
+          "Tô bem esgotado hoje. Se não se importar, prefiro uma conversa bem leve."
         ]
       },
       "replies": [
@@ -122,15 +122,16 @@
           "outcome": "appreciated",
           "label": {
             "en": "Sounds like a heavy kind of day.",
-            "pt": "Parece que o dia está pesado mesmo."
+            "pt": "Parece que o dia tá pesado mesmo."
           },
           "phrases": [
-            "that sounds wearing",
-            "eleven days of that is wearing"
+            "sounds like a rough stretch",
+            "that sounds exhausting"
           ],
           "requires_any": [
-            "wearing",
-            "days",
+            "heavy",
+            "rough",
+            "exhausting",
             "sounds"
           ],
           "disposition": {
@@ -153,12 +154,12 @@
               "en": [
                 "Pretty much. Still, having someone around helps a bit.",
                 "Yeah, it wears on you. Nice to just stand and talk without fixing anything.",
-                "Can't argue with that. Good company takes the edge off, at least."
+                "No kidding. Good company makes it a lot easier to get through."
               ],
               "pt": [
                 "Bem isso. Mesmo assim, ter alguém por perto já ajuda.",
                 "Pois é, cansa. Bom poder só conversar sem ter que resolver nada.",
-                "É verdade. Uma boa companhia alivia um pouco o peso."
+                "Nem me fale. Uma boa companhia faz o dia passar bem melhor."
               ]
             },
             "epistemic": "inferred",
@@ -183,7 +184,8 @@
           ],
           "requires_any": [
             "helps",
-            "easier"
+            "easier",
+            "usually"
           ],
           "disposition": {
             "familiarity": 3,
@@ -267,12 +269,12 @@
         "en": [
           "Doing alright today. Got a few minutes to spare if you want to talk.",
           "Can't complain much. Always good to catch a neighbor for a minute.",
-          "Steady enough. Nothing exciting going on, which suits me fine."
+          "Pretty decent, honestly. Nothing wild going on, and I'm fine with that."
         ],
         "pt": [
           "Tudo certo por aqui. Tenho uns minutos livres se quiser conversar.",
           "Sem muito do que reclamar. Bom cruzar com alguém pra bater papo.",
-          "Levando o dia na boa. Nada de mais acontecendo, e pra mim está ótimo."
+          "Bem tranquilo, na real. Nada de mais acontecendo, e pra mim tá ótimo."
         ]
       },
       "replies": [
@@ -289,13 +291,13 @@
             "pt": "O que faz um dia comum valer a pena?"
           },
           "phrases": [
-            "what makes an ordinary day pleasant"
+            "what makes an ordinary day good",
+            "what counts as a good day for you"
           ],
           "requires_any": [
-            "makes",
+            "normal",
             "ordinary",
-            "day",
-            "pleasant"
+            "counts"
           ],
           "disposition": {
             "familiarity": 2,

@@ -12,14 +12,14 @@
   "return_question": "conversations.cat.heartstead",
   "leave_lines": {
     "en": [
-      "Here's to seeing even sturdier roofs go up next season.",
-      "Always good talking about where the settlement is headed. Take care!",
-      "Catch you at the next building raising."
+      "Hope we get even more roofs up before long.",
+      "Nice catching up on how the town's growing. See you!",
+      "See you next time we put up a new place."
     ],
     "pt": [
-      "Que venham telhados ainda mais firmes na próxima estação.",
-      "Bom demais conversar sobre o futuro da nossa vila. Até mais!",
-      "A gente se vê na próxima construção!"
+      "Tomara que subam ainda mais telhados por aqui logo.",
+      "Bom demais conversar sobre o crescimento da vila. Até mais!",
+      "A gente se vê na próxima obra por aqui."
     ]
   },
   "ages": [
@@ -27,30 +27,30 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Let's check the town again another time.",
-    "pt": "Depois a gente olha como a vila cresceu."
+    "en": "Let's talk more about the town some other time.",
+    "pt": "Depois a gente conversa mais sobre a vila."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about the village buildings?",
-      "pt": "Mais alguma coisa sobre a vila?"
+      "en": "Anything else about how the town's doing?",
+      "pt": "Quer saber mais alguma coisa sobre a vila?"
     },
     "leave": {
-      "en": "Keep building smart out there.",
+      "en": "Good luck with the building.",
       "pt": "Boas construções por aí."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Fresh timber, busy kitchens, and sturdy homes make every villager walk a little taller.",
-        "Every new blueprint raised around the square changes how safe and proud this community feels.",
-        "You can tell how a settlement is doing just by listening to morning hammers and evening laughter."
+        "New houses and busy kitchens really change the whole mood around here.",
+        "Every new building that goes up makes this place feel more like a real home.",
+        "Hearing hammers in the morning and people laughing at night tells you a town's doing alright."
       ],
       "pt": [
-        "Madeira nova, cozinhas funcionando e casas firmes deixam todo morador mais orgulhoso.",
-        "Cada construção nova na praça muda o ânimo e a segurança de toda a comunidade.",
-        "Dá pra medir a saúde da vila só ouvindo os martelos de manhã e as risadas à noite."
+        "Casas novas e cozinhas funcionando mudam completamente o astral daqui.",
+        "Cada construção nova que sobe faz o lugar parecer um lar de verdade.",
+        "Ouvir martelo de manhã e risada à noite já mostra que a vila vai bem."
       ]
     },
     "open": {
@@ -69,18 +69,18 @@
       ],
       "prompt": {
         "en": "How the village is growing.",
-        "pt": "O crescimento e o astral da vila."
+        "pt": "Como a vila tá crescendo."
       },
       "lines": {
         "en": [
-          "Standing here looking over a proper %2$s makes all the stone-hauling feel worth every blister.",
-          "People walk different once a village hits %2$s — prouder roofs, cleaner lanes, busier porches.",
-          "Not bad at all watching us turn bare grass into a real %2$s together."
+          "Looking out at a real %2$s makes hauling all that stone totally worth it.",
+          "The whole mood shifts once you reach %2$s. Better houses, cleaner paths, busier porches.",
+          "Not bad at all, turning empty grass into a %2$s like this."
         ],
         "pt": [
-          "Olhar ao redor e ver uma verdadeira %2$s faz todo o esforço carregando pedra valer a pena.",
-          "O povo anda com outra postura quando a gente chega em %2$s — casas firmes e praça viva.",
-          "Bom demais ver o que antes era mato virando uma %2$s de respeito."
+          "Olhar ao redor e ver uma %2$s assim faz todo o esforço carregando pedra valer a pena.",
+          "O clima muda todo quando a gente chega em %2$s. Casas melhores, ruas limpas e mais movimento.",
+          "Nada mal transformar um terreno vazio numa %2$s desse jeito."
         ]
       },
       "replies": [
@@ -93,17 +93,17 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What does the settlement need most right now?",
+            "en": "What does the town need most right now?",
             "pt": "Do que a vila mais precisa agora?"
           },
           "phrases": [
-            "what does the settlement need most"
+            "what does the town need most"
           ],
           "phrases_pt": [
             "do que a vila mais precisa agora"
           ],
           "requires_any": [
-            "settlement",
+            "town",
             "need",
             "vila",
             "precisa"
@@ -119,12 +119,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Warm gathering places, solid workshops, and homes folks don't mind coming back to after rain.",
-                "Every kitchen, cozy hearth, and garden bench stretches how long neighbors stay happy here."
+                "Good places to hang out, solid workshops, and dry houses to come home to when it rains.",
+                "More kitchens, benches, and cozy spots. Little things like that keep everyone happy."
               ],
               "pt": [
-                "Lugares de encontro quentes, oficinas firmes e casas boas pra voltar depois da chuva.",
-                "Cada cozinha, banco de praça e casa melhorada levanta o moral de todo mundo."
+                "Bons lugares pra reunir o pessoal, oficinas firmes e casas sequinhas pra voltar na chuva.",
+                "Mais cozinhas, bancos na praça e cantinhos aconchegantes. São esses detalhes que animam todo mundo."
               ]
             },
             "epistemic": "observed",
@@ -141,20 +141,20 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "You've all built something genuinely worth being proud of.",
-            "pt": "Vocês construíram um lugar de se orgulhar."
+            "en": "You all built something you can really be proud of.",
+            "pt": "Vocês construíram um lugar de dar orgulho."
           },
           "phrases": [
-            "built something worth being proud of"
+            "you built something to be proud of"
           ],
           "phrases_pt": [
-            "construiram um lugar de se orgulhar"
+            "construiram um lugar de dar orgulho"
           ],
           "requires_any": [
-            "proud",
             "built",
-            "orgulhar",
-            "construiram"
+            "proud",
+            "construiram",
+            "orgulho"
           ],
           "disposition": {
             "warmth": 2,
@@ -187,12 +187,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Couldn't have pulled half of it off without your hand in the blueprints either!",
-                "Feels damn good hearing an outsider call it proper home."
+                "We couldn't have pulled it off without your help either!",
+                "Feels great hearing you say that about our home."
               ],
               "pt": [
-                "Metade disso só saiu do papel com a sua ajuda também!",
-                "Dá um orgulho danado ouvir alguém elogiar nossa vila assim."
+                "A gente não teria conseguido sem a sua ajuda também!",
+                "Dá um orgulho danado ouvir você falar assim do nosso canto."
               ]
             },
             "epistemic": "observed",
@@ -209,20 +209,20 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "How are your own roof and hearth holding up?",
-            "pt": "E a sua própria casa, como está?"
+            "en": "How's your own house treating you?",
+            "pt": "E a sua própria casa, tá boa?"
           },
           "phrases": [
-            "how is your own roof holding up"
+            "hows your own house treating you"
           ],
           "phrases_pt": [
-            "como esta a sua propria casa"
+            "a sua propria casa ta boa"
           ],
           "requires_any": [
-            "roof",
-            "hearth",
-            "casa",
-            "propria"
+            "house",
+            "treating",
+            "propria",
+            "casa"
           ],
           "disposition": {
             "warmth": 2,
@@ -235,12 +235,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Dry planks overhead, good neighbors next door, and enough room to breathe — no complaints.",
-                "Every upgrade makes evenings indoors feel twice as restful."
+                "No leaks, nice neighbors next door, and enough room to stretch out. Can't complain.",
+                "Every little fix we do makes coming home at night feel so much nicer."
               ],
               "pt": [
-                "Telhado seco, vizinho bom por perto e espaço pra respirar — zero reclamações.",
-                "Cada melhoria deixa a volta pra casa no fim do dia muito mais gostosa."
+                "Sem goteira, vizinho bom do lado e espaço pra esticar as pernas. Não tenho do que reclamar.",
+                "Cada melhoria que a gente faz deixa a volta pra casa à noite muito mais gostosa."
               ]
             },
             "epistemic": "observed",
@@ -263,19 +263,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "What the next stage looks like.",
+        "en": "Where the town's headed next.",
         "pt": "O que vem pela frente na vila."
       },
       "lines": {
         "en": [
-          "Once word spreads about prosperous towns, travelers stop passing through and start asking where the inns are.",
-          "My dream is a settlement so sturdy nobody goes cold, hungry, or forgotten during bad storms.",
-          "Every banner raised at the hall means more responsibility — and more folks cheering together."
+          "Once word gets out that a town's doing well, travelers stop passing through and start staying.",
+          "I just want this place solid enough that nobody's left cold or hungry when a big storm hits.",
+          "Growing bigger means more work to keep up with, sure, but also way more people celebrating together."
         ],
         "pt": [
-          "Quando a fama de uma vila próspera se espalha, viajante nenhum passa reto sem parar.",
-          "Meu sonho é ver o lugar tão firme que ninguém passe frio, fome ou solidão nas tempestades.",
-          "Cada marco conquistado traz mais trabalho — e mais festa junto na praça."
+          "Quando espalha a notícia de que a vila vai bem, os viajantes param de só passar e começam a ficar.",
+          "Eu só quero ver este lugar firme o bastante pra ninguém passar frio ou fome numa tempestade.",
+          "Crescer dá mais trabalho, claro, mas também traz muito mais gente comemorando junto."
         ]
       },
       "replies": [
@@ -288,19 +288,19 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Let's keep improving the neighborhood together.",
-            "pt": "Vamos continuar melhorando a vila juntos."
+            "en": "Let's keep fixing this place up together.",
+            "pt": "Vamos continuar arrumando a vila juntos."
           },
           "phrases": [
-            "keep improving the neighborhood together"
+            "keep fixing this place up together"
           ],
           "phrases_pt": [
-            "continuar melhorando a vila juntos"
+            "continuar arrumando a vila juntos"
           ],
           "requires_any": [
-            "improving",
-            "neighborhood",
-            "melhorando",
+            "fixing",
+            "together",
+            "arrumando",
             "juntos"
           ],
           "disposition": {
@@ -314,12 +314,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Say the word when the next foundation's staked — my sleeves are already rolled.",
-                "Best partner a growing town could ask for."
+                "Just tell me where we're building next. I'm ready to pitch in.",
+                "Couldn't ask for a better partner to build this place up with."
               ],
               "pt": [
-                "É só marcar o próximo canteiro de obras — já estou pronto pra ajudar.",
-                "Melhor parceria que uma vila em crescimento podia ter."
+                "Só me avisa onde vai ser a próxima obra. Já tô dentro pra ajudar.",
+                "Não dava pra pedir companhia melhor pra fazer este lugar crescer."
               ]
             },
             "epistemic": "observed",
@@ -336,18 +336,18 @@
           "tone": "blunt",
           "outcome": "rebuffed",
           "label": {
-            "en": "Bigger settlements only mean bigger headaches.",
+            "en": "Bigger towns just mean bigger headaches.",
             "pt": "Vila grande só traz dor de cabeça maior."
           },
           "phrases": [
-            "bigger settlements only mean headaches"
+            "bigger towns just mean headaches"
           ],
           "phrases_pt": [
             "vila grande so traz dor de cabeca"
           ],
           "requires_any": [
-            "headaches",
             "bigger",
+            "headaches",
             "grande",
             "cabeca"
           ],
@@ -361,12 +361,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "True enough if nobody keeps order — that's why building thoughtfully matters.",
-                "Fair warning. Still beats shivering under leaky canvas."
+                "Only if we rush it. Taking our time is how you avoid the mess.",
+                "Maybe. Still beats shivering under a leaky roof, though."
               ],
               "pt": [
-                "Se perder a mão, é verdade — por isso construímos com calma.",
-                "Faz sentido o alerta. Mesmo assim, prefiro muro firme a barraca furada."
+                "Só se a gente fizer correndo. Indo com calma dá pra evitar bagunça.",
+                "Talvez. Mesmo assim, ainda prefiro isso a passar frio debaixo de goteira."
               ]
             },
             "epistemic": "observed",
@@ -414,19 +414,19 @@
         "heartstead_village_rank"
       ],
       "prompt": {
-        "en": "Celebrating our flourishing %2$s.",
-        "pt": "Orgulho da nossa próspera %2$s."
+        "en": "How well our %2$s is doing.",
+        "pt": "Como nossa %2$s tá indo bem."
       },
       "lines": {
         "en": [
-          "Look at us — a thriving %2$s with full lanterns and neighbors actually smiling at sunrise.",
-          "Somebody passed through yesterday and asked how our %2$s grew this lively so fast!",
-          "Between kitchens, gardens, and sturdy halls, reaching %2$s put real spring in everyone's step."
+          "Look at this place. A real %2$s, bright at night and full of people actually smiling.",
+          "A traveler came through yesterday and couldn't believe how fast our %2$s grew!",
+          "With the new kitchens and gardens, reaching %2$s has everyone in such a good mood."
         ],
         "pt": [
-          "Olha só pra gente — uma %2$s viva, iluminada e cheia de gente animada logo cedo!",
-          "Um viajante passou ontem e não acreditou como nossa %2$s cresceu tão forte!",
-          "Com cozinhas, casas boas e movimento, chegar em %2$s deu outro astral pro povo."
+          "Olha só este lugar. Uma %2$s de verdade, toda iluminada e cheia de gente sorrindo.",
+          "Um viajante passou ontem e nem acreditou no quanto nossa %2$s cresceu rápido!",
+          "Com as cozinhas e jardins novos, chegar em %2$s deixou todo mundo animado."
         ]
       },
       "replies": [
@@ -439,20 +439,20 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Every hand in town earned this milestone.",
-            "pt": "Todo morador daqui mereceu essa conquista."
+            "en": "Everybody here really earned this moment.",
+            "pt": "Todo mundo aqui mereceu muito essa conquista."
           },
           "phrases": [
-            "every hand in town earned this milestone"
+            "everybody here earned this moment"
           ],
           "phrases_pt": [
-            "todo morador mereceu essa conquista"
+            "todo mundo mereceu essa conquista"
           ],
           "requires_any": [
-            "milestone",
             "earned",
-            "conquista",
-            "mereceu"
+            "moment",
+            "mereceu",
+            "conquista"
           ],
           "disposition": {
             "warmth": 2,
@@ -472,12 +472,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Hear, hear! Next celebration round belongs in the square.",
-                "And you're right at the front of that honor roll."
+                "No doubt! We owe the whole square a proper party soon.",
+                "And you deserve a huge chunk of the credit."
               ],
               "pt": [
-                "Apoiado! A próxima comemoração merece ser na praça toda.",
-                "E você merece estar bem na frente dessa comemoração."
+                "Com certeza! A gente tá devendo uma festa boa na praça logo.",
+                "E uma parte enorme desse mérito é sua também."
               ]
             },
             "epistemic": "observed",
@@ -494,20 +494,20 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What's missing before the next rank?",
-            "pt": "O que falta pro próximo nível da vila?"
+            "en": "What's still missing to grow the town?",
+            "pt": "O que ainda falta pra vila crescer mais?"
           },
           "phrases": [
-            "whats missing before the next rank"
+            "whats still missing to grow the town"
           ],
           "phrases_pt": [
-            "o que falta pro proximo nivel"
+            "o que falta pra vila crescer mais"
           ],
           "requires_any": [
             "missing",
-            "rank",
+            "grow",
             "falta",
-            "nivel"
+            "crescer"
           ],
           "disposition": {
             "familiarity": 1,
@@ -520,12 +520,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "More well-kept homes, busy shops, and villagers thriving day-to-day — steady work does the rest.",
-                "Keep housing bright and trades running, and the banner goes up before we blink."
+                "More nice houses, busy shops, and happy neighbors. Keep that up and we'll get there soon.",
+                "As long as the workshops stay busy and everyone has a decent place to live, we'll get bigger fast."
               ],
               "pt": [
-                "Mais casas arrumadas, comércios ativos e o povo feliz no dia a dia — o resto vem natural.",
-                "Mantendo as moradias boas e as bancas rodando, o próximo marco logo aparece."
+                "Mais casas arrumadas, lojinhas movimentadas e vizinhos contentes. O resto vem no embalo.",
+                "Enquanto as oficinas estiverem rodando e todo mundo tiver um bom lugar pra morar, a vila cresce rápido."
               ]
             },
             "epistemic": "observed",

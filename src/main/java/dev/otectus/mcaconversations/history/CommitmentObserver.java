@@ -78,7 +78,8 @@ public final class CommitmentObserver {
      */
     public static List<CommitmentRecord> onGiftAccepted(Entity villager, ServerPlayer player,
                                                         ItemStack stack, long today) {
-        if (villager == null || player == null || stack == null || stack.isEmpty()) {
+        if (villager == null || player == null || stack == null || stack.isEmpty()
+                || dev.otectus.mcaconversations.compat.policy.EffectGuard.withheld(player, villager)) {
             return List.of();
         }
         try {
@@ -118,6 +119,13 @@ public final class CommitmentObserver {
         if (villager == null || player == null) {
             return List.of();
         }
+        if (dev.otectus.mcaconversations.compat.policy.EffectGuard.withheld(player, villager)) {
+            // Met, but not generically: the promise clocks stop instead of running down.
+            CommitmentSuspensions.pause(player, villager);
+            return List.of();
+        }
+        // Back to generic: paused promises resume with their remaining days before anything is judged.
+        CommitmentSuspensions.resume(player, villager);
         try {
             List<CommitmentRecord> changed = new ArrayList<>();
             for (CommitmentRecord commitment : outstanding(villager, player)) {
@@ -292,7 +300,7 @@ public final class CommitmentObserver {
     /** Observes the exact quest named by a player's promise, at the quest lifecycle event. */
     public static void onQuestOutcome(Entity villager, ServerPlayer player, ResourceLocation questId,
                                       boolean completed, long today) {
-        if (villager == null || player == null || questId == null) {
+        if (villager == null || player == null || questId == null || dev.otectus.mcaconversations.compat.policy.EffectGuard.withheld(player, villager)) {
             return;
         }
         for (CommitmentRecord commitment : outstanding(villager, player)) {

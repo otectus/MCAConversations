@@ -24,8 +24,8 @@
     "coastline"
   ],
   "leave_label": {
-    "en": "I'll let you get back to your maps.",
-    "pt": "Vou deixar você voltar pros mapas."
+    "en": "Good luck with the maps.",
+    "pt": "Boa sorte com os mapas."
   },
   "slot_lang": {
     "car_the_east_marsh": {
@@ -37,44 +37,44 @@
       "pt": "o vale alto"
     },
     "car_the_broken_coast": {
-      "en": "the broken coast",
+      "en": "the jagged coast",
       "pt": "a costa recortada"
     },
     "car_no_paper": {
-      "en": "no paper fit to draw on",
-      "pt": "nenhum papel bom para desenhar"
+      "en": "no decent paper left",
+      "pt": "nenhum papel bom sobrando"
     },
     "car_ink_that_runs": {
-      "en": "ink that runs in this damp",
-      "pt": "tinta que borra nesta umidade"
+      "en": "ink that smears in the damp",
+      "pt": "tinta que borra na umidade"
     },
     "car_a_broken_rule": {
-      "en": "a broken measuring rule",
-      "pt": "uma régua de medir quebrada"
+      "en": "a snapped measuring rule",
+      "pt": "uma régua quebrada"
     },
     "car_a_ford_that_moved": {
-      "en": "a ford that has moved",
-      "pt": "um vau que mudou de lugar"
+      "en": "a river ford that shifted",
+      "pt": "uma travessia de rio que mudou"
     },
     "car_a_bridge_that_fell": {
-      "en": "a bridge that fell two winters back",
-      "pt": "uma ponte que caiu há dois invernos"
+      "en": "a bridge that washed out",
+      "pt": "uma ponte que caiu"
     },
     "car_a_path_grown_over": {
-      "en": "a path grown over",
+      "en": "a trail overgrown with brush",
       "pt": "uma trilha tomada pelo mato"
     },
     "car_a_carter": {
-      "en": "a carter",
+      "en": "a wagon driver",
       "pt": "um carroceiro"
     },
     "car_a_pilgrim": {
-      "en": "a pilgrim",
-      "pt": "um peregrino"
+      "en": "a passing pilgrim",
+      "pt": "um peregrino de passagem"
     },
     "car_a_boy_who_ran_away": {
-      "en": "a boy who ran away and came back",
-      "pt": "um menino que fugiu e voltou"
+      "en": "a runaway kid who came back",
+      "pt": "um garoto que fugiu e voltou"
     }
   },
   "episodes": [
@@ -128,14 +128,14 @@
           },
           "lines": {
             "en": [
-              "My boots are still caked from pacing %2$s, and now I'm stuck with %3$s. Might as well have stayed home.",
-              "%3$s. Four weeks of field notes on %2$s are sitting in my pocket getting smudged by sweat.",
-              "I paced all of %2$s for nothing if I'm stuck with %3$s. Give it a week and half my notes turn to guesswork."
+              "My boots are still caked from walking %2$s, and now I'm stuck with %3$s. What a waste.",
+              "Four weeks of field notes on %2$s are sweating in my pocket, all because of %3$s.",
+              "I paced all of %2$s for nothing with %3$s holding me up. Wait a week and my notes turn to guesses."
             ],
             "pt": [
-              "Minhas costas doem de tanto medir %2$s, e na hora de passar a limpo esbarro nisso: %3$s. Toda a caminhada fica só na cabeça.",
-              "%3$s. Quatro semanas de rascunho sobre %2$s estão no meu bolso, borrando com o suor.",
-              "Medir %2$s quase acabou com as minhas pernas, e agora travou tudo: %3$s. Mais uns dias e tudo vira chute."
+              "Minhas botas ainda têm barro de medir %2$s, e bem agora esbarro nisso: %3$s. Que raiva.",
+              "Quatro semanas de rascunho sobre %2$s suando no bolso, tudo por causa disso: %3$s.",
+              "Andei por todo lado medindo %2$s pra travar agora: %3$s. Mais uns dias e vira puro chute."
             ]
           },
           "replies": [
@@ -153,12 +153,11 @@
               },
               "phrases": [
                 "why does waiting make it worse",
-                "what does the delay do to the measurements"
+                "what does the delay do to your notes"
               ],
               "requires_any": [
                 "waiting",
                 "delay",
-                "measurements",
                 "notes",
                 "wait"
               ],
@@ -177,14 +176,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Paper holds ink, not what my eyes saw. Wait ten days and I'll be squinting at my own squiggles wondering which fork went left.",
-                    "My scratchbook says ninety paces, not that I tripped in mud halfway or took a shortcut around brambles. Winter comes, that context is gone.",
-                    "Land doesn't sit still for lazy drafters. Streams cut new banks, and %2$s won't look the same next month."
+                    "Paper holds scratches, not what I saw. In ten days I won't know which fork went left.",
+                    "My notebook says ninety paces, not that I slipped in mud halfway. By winter, that memory's gone.",
+                    "Land doesn't sit still while I stall. Streams shift, and %2$s won't look the same next month."
                   ],
                   "pt": [
-                    "O caderno guarda risco, não o que eu vi na hora. Daqui a dez dias vou ficar olhando pro meu próprio rabisco sem saber qual bifurcação ia pra esquerda.",
-                    "Meu caderninho diz noventa passos, mas não diz que escorreguei na lama ou cortei caminho por causa de espinho. Quando esfriar, já esqueci.",
-                    "A terra não espera quem tem preguiça de desenhar. Água muda de curso, e %2$s já não vai estar igual mês que vem."
+                    "O caderno guarda risco, não o que eu vi. Em dez dias já nem sei qual curva ia pra esquerda.",
+                    "O caderno diz noventa passos, não que escorreguei na lama no meio. Até o inverno, esqueci.",
+                    "A terra não espera ninguém. A água muda o curso, e %2$s já não vai estar igual mês que vem."
                   ]
                 }
               }
@@ -205,7 +204,7 @@
               },
               "phrases": [
                 "i can bring you paper",
-                "let me fetch paper for that"
+                "let me grab paper for that"
               ],
               "requires_any": [
                 "paper"
@@ -236,14 +235,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Dry sheets? Then %2$s finally gets out of my head and onto a table where folks can actually use it.",
-                    "Drop it by the bench and don't take it personal if I barely look up for two days. Straight lines hate interruptions.",
-                    "Bring a decent stack and I'll owe you one. Might even tuck your name in the border if there's room left."
+                    "Dry sheets? Great. Then %2$s finally gets out of my head and onto a map people can use.",
+                    "Drop it on the bench and don't mind if I ignore you for two days. Straight lines hate chatter.",
+                    "Bring a solid stack and I owe you one. Might even tuck your name in the border."
                   ],
                   "pt": [
-                    "Folha seca mesmo? Então %2$s finalmente sai da minha cabeça e vai pra mesa, onde serve pra alguma coisa.",
-                    "Deixa na bancada e não liga se eu mal olhar na tua cara por dois dias. Traço reto odeia conversa fiada.",
-                    "Traz um maço firme que fico te devendo essa. Capaz até de eu pôr teu nome na borda, se sobrar espaço."
+                    "Folha seca? Ótimo. Assim %2$s enfim sai da minha cabeça e vira mapa de verdade.",
+                    "Deixa na bancada e não liga se eu mal olhar pra você por dois dias. Traço reto odeia conversa.",
+                    "Traz um maço firme que fico te devendo essa. Capaz até de eu pôr teu nome na borda."
                   ]
                 }
               }
@@ -261,8 +260,8 @@
                 "pt": "Risca numa tábua qualquer por enquanto."
               },
               "phrases": [
-                "sketch it rough on anything to hand",
-                "make a rough draft on scrap"
+                "sketch it rough on scrap",
+                "make a rough draft on wood"
               ],
               "requires_any": [
                 "sketch",
@@ -285,14 +284,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Charcoal on a plank? Ugly as sin, won't sell for a copper, and keeps the numbers alive till morning. Fair point.",
-                    "Yeah, I've been stubborn about it. Better an ugly rough draft tonight than neat guesses next week.",
-                    "Held off all week because I hated seeing sloppy work on my own desk. Foolish pride, nothing more."
+                    "Charcoal on a plank? Ugly as sin, won't sell for an emerald, and saves the numbers. Smart.",
+                    "Yeah, I've been stubborn. Better an ugly rough draft tonight than neat guesses next week.",
+                    "Stalled all week because I hated seeing sloppy lines on my desk. Just dumb pride."
                   ],
                   "pt": [
-                    "Carvão numa tábua? Fica feio que dói, não vale um cobre, mas segura as medidas vivas até amanhã. Você tem razão.",
-                    "É, andei teimando à toa. Melhor um rascunho porco hoje à noite do que um mapa bonitinho e chutado semana que vem.",
-                    "Segurei a semana inteira só porque não queria ver trabalho mal-acabado na minha mesa. Puro orgulho besta."
+                    "Carvão numa tábua? Fica feio que dói, não vende, mas salva as medidas até amanhã. Boa ideia.",
+                    "É, andei teimando à toa. Melhor um rascunho feio hoje do que mapa bonito e chutado depois.",
+                    "Enrolei a semana toda só pra não ver rabisco torto na mesa. Puro orgulho besta."
                   ]
                 }
               }
@@ -315,14 +314,14 @@
           },
           "lines": {
             "en": [
-              "My fingers are stained black to the knuckles, but %2$s is finally on paper. Came out truer to the dirt than I hoped.",
-              "Finished the whole sheet last night. Every shaky stretch got a faint line, because guessing in bold ink gets people lost.",
-              "Hung %2$s up to dry this morning. A wagon driver already squinted at it and picked a fight over one bend, which tells me it's useful."
+              "My knuckles are stained black, but %2$s is finally inked. Turned out truer to the dirt than I hoped.",
+              "Finished the sheet last night. Every shaky stretch got a faint line, since bold guesses get people lost.",
+              "Hung %2$s to dry at dawn. A wagon driver already argued with one bend, which means it's useful."
             ],
             "pt": [
-              "Tô com os dedos pretos de tinta até a junta, mas %2$s enfim foi pro papel. Ficou mais fiel ao chão do que eu esperava.",
-              "Fechei a folha ontem à noite. Todo trecho duvidoso ficou num traço bem clarinho, porque chutar com tinta forte faz gente se perder.",
-              "Pendurei %2$s pra secar hoje cedo. Um carroceiro já passou, franziu a testa e brigou comigo por causa de uma curva. Sinal de que presta."
+              "Fiquei com os dedos pretos de tinta, mas enfim desenhei %2$s. Ficou mais fiel do que eu esperava.",
+              "Fechei a folha ontem. Todo trecho incerto ficou num traço leve, porque chutar forte perde viajante.",
+              "Pendurei o mapa cedo, mostrando %2$s. Um carroceiro já brigou com uma curva, sinal de que presta."
             ]
           },
           "replies": [
@@ -336,17 +335,17 @@
               "outcome": "engaged",
               "label": {
                 "en": "Why keep the uncertain lines pale?",
-                "pt": "Por que deixar os trechos incertos clarinhos?"
+                "pt": "Por que deixar as linhas incertas clarinhas?"
               },
               "phrases": [
-                "why draw the doubtful parts faintly",
+                "why draw doubtful parts faintly",
                 "what does the faint line mean"
               ],
               "requires_any": [
                 "faintly",
                 "faint",
-                "doubtful",
-                "uncertain"
+                "uncertain",
+                "pale"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -361,14 +360,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "So the poor soul reading it in the rain knows where to trust me and where to keep their eyes peeled. Thick ink everywhere is just a polite lie.",
-                    "If somebody steps knee-deep into bog because I drew a bold line, that's on my head. Faint ink tells them how thin my footing was.",
-                    "Costs me zero extra ink and already saved two travellers a miserable night. Rather look unsure on parchment than dead wrong in the dark."
+                    "So someone reading it in the rain knows where to watch out. Bold ink everywhere is a polite lie.",
+                    "If a traveler sinks into a bog over my bold line, that's on me. Faint ink shows where I'm guessing.",
+                    "Costs zero extra ink and already saved two travelers a wet night. Better unsure than dead wrong."
                   ],
                   "pt": [
-                    "Pra quem abrir isso na chuva saber onde confiar em mim e onde redobrar o cuidado. Traço grosso em tudo é mentira educada.",
-                    "Se alguém atolar até o joelho por causa de uma linha firme minha, a culpa é minha. O risco fraco avisa até onde eu pisei firme.",
-                    "Não gasta nada de tinta a mais e já poupou dois viajantes de passar noite ruim. Prefiro parecer sem certeza no papel do que errar feio."
+                    "Pra quem ler na chuva saber onde tomar cuidado. Traço forte em tudo é mentira educada.",
+                    "Se alguém atolar por causa de uma linha firme minha, a culpa é minha. O risco leve avisa.",
+                    "Não custa tinta extra e já salvou dois viajantes na chuva. Melhor parecer sem certeza do que errar."
                   ]
                 }
               }
@@ -414,14 +413,14 @@
           },
           "lines": {
             "en": [
-              "Sold four copies of my local sheet before finding out about %2$s. First buyer marched back in soaked and furious.",
-              "%2$s. My ink shows clear passage right there, signed with my own mark, and four people are walking around with those sheets.",
-              "Overlooking %2$s isn't a harmless slip. That leaves a buyer stranded out past dark."
+              "Sold four copies before I heard about %2$s. First buyer marched back in soaked and furious.",
+              "Never noticed %2$s. My map shows clear road right there, signed by me, and four people bought it.",
+              "Missing %2$s isn't some harmless typo. That leaves a buyer stranded out after dark."
             ],
             "pt": [
-              "Vendi quatro cópias do mapa daqui antes de saber de %2$s. O primeiro comprador voltou ensopado e bufando.",
-              "%2$s. Minha folha mostra passagem livre bem ali, com a minha marca no canto, e tem quatro dessas rodando por aí.",
-              "Já cometi errinho bobo antes e arrumei quieto. Ignorar %2$s já é outra história, deixa gente perdida longe de casa."
+              "Vendi quatro cópias antes de me avisarem sobre %2$s. O primeiro comprador voltou ensopado e furioso.",
+              "Deixei passar %2$s. Meu mapa mostra passagem livre bem ali, assinado, e tem quatro rodando por aí.",
+              "Ignorar %2$s não é errinho bobo. Isso deixa quem comprou preso na estrada de noite."
             ]
           },
           "replies": [
@@ -439,13 +438,12 @@
               },
               "phrases": [
                 "go and correct all four sheets",
-                "find the buyers and amend the sheets"
+                "find the buyers and fix the maps"
               ],
               "requires_any": [
+                "track",
                 "correct",
-                "sheets",
-                "amend",
-                "track"
+                "fix"
               ],
               "disposition": {
                 "respect": 4,
@@ -470,14 +468,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Every last one. Three are in the parish, and the fourth went downriver with a peddler, so I owe somebody an ugly letter tonight.",
-                    "Yeah, and before I touch my master copy. My bench sheet can wait; the folks actually walking those trails can't.",
-                    "Means four separate doorsteps where I swallow my pride and admit I botched it. Not looking forward to the second house at all."
+                    "Every last one. Three are in town, and one went downriver with a peddler. Time to write an ugly letter.",
+                    "Yeah, before I even touch my main map. My desk copy can wait, people out on the road can't.",
+                    "Four doorsteps where I swallow my pride and admit I blew it. Really dreading house number two."
                   ],
                   "pt": [
-                    "Todas elas. Três estão aqui pela vila, e a quarta desceu o rio com um mascate, então hoje à noite tem carta difícil pra escrever.",
-                    "Vou sim, e antes mesmo de mexer na matriz. Minha folha da mesa pode esperar, quem está botando o pé na estrada não pode.",
-                    "São quatro portas onde vou ter que engolir o orgulho e dizer que errei feio. A segunda casa já tá me dando dor de estômago."
+                    "Todas elas. Três estão aqui na vila, e a quarta desceu o rio com um mascate. Hoje tem carta difícil.",
+                    "Vou sim, antes mesmo de mexer na matriz. Minha mesa pode esperar, quem está na estrada não.",
+                    "Quatro portas pra engolir o orgulho e assumir que errei feio. A segunda casa já me dá arrepio."
                   ]
                 }
               }
@@ -495,13 +493,13 @@
                 "pt": "Como você deixou isso passar?"
               },
               "phrases": [
-                "how did the error get in",
+                "how did the error slip in",
                 "where did the mistake come from"
               ],
               "requires_any": [
+                "miss",
                 "error",
-                "mistake",
-                "first"
+                "mistake"
               ],
               "disposition": {
                 "familiarity": 2
@@ -514,14 +512,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Took a woodcutter's word for it. He sounded sure, drizzle was soaking my collar, and I skipped the extra two-mile walk.",
-                    "Copied it straight off an old yellowed sheet without checking the ground. Half the bad maps in history start with laziness like that.",
-                    "Used to be right when I first sketched it. Thin excuse, though, seeing as I haven't set foot out there in three years."
+                    "Took a woodcutter's word for it. Rain was soaking my collar, so I skipped the extra walk.",
+                    "Copied it off an old yellowed sheet without walking the dirt. Most bad maps start from laziness.",
+                    "It was true when I first drew it. Weak excuse, though, since I haven't been out there in three years."
                   ],
                   "pt": [
-                    "Fui na conversa de um lenhador. Ele falou cheio de certeza, a garoa tava me molhando inteiro, e eu cortei caminho em vez de andar mais.",
-                    "Copiei direto de uma folha velha sem conferir no chão. Metade dos mapas errados do mundo começa exatamente nessa preguiça.",
-                    "Era verdade na época em que risquei. Desculpa esfarrapada, já que faz três anos que nem passo perto de lá."
+                    "Fui na conversa de um lenhador. A chuva estava gelada e eu cortei caminho em vez de conferir.",
+                    "Copiei de uma folha velha sem checar no chão. Quase todo mapa errado nasce dessa preguiça.",
+                    "Era verdade quando risquei a primeira vez. Desculpa fraca, faz três anos que nem passo lá."
                   ]
                 }
               }
@@ -540,14 +538,14 @@
           },
           "lines": {
             "en": [
-              "Fixed all four. That fourth one took six weeks of letters and came back with a reply far kinder than I earned.",
-              "Sorted at last. Two buyers thanked me, and one had already gotten mud to the knees and still shook my hand.",
-              "Every sheet's amended, and now I stamp the month and year on every margin. People deserve to know how stale my ink is."
+              "Fixed all four. The last took six weeks of letters and earned a kinder reply than I deserved.",
+              "All sorted. Two buyers thanked me, and the guy who got knee-deep in mud still shook my hand.",
+              "Every map's updated, and now I stamp the month on every margin. Buyers deserve to know how old it is."
             ],
             "pt": [
-              "Corrigi as quatro. A última levou seis semanas de ida e volta por carta, com uma resposta bem mais educada do que eu merecia.",
-              "Tudo resolvido. Dois compradores agradeceram, e um que já tinha atolado até o joelho ainda apertou minha mão sem rancor.",
-              "Folhas acertadas, e agora coloco mês e ano na margem de tudo. Quem compra merece saber quão velha está a minha tinta."
+              "Acertei as quatro. A última levou seis semanas de carta e voltou mais educada do que eu merecia.",
+              "Tudo resolvido. Dois agradeceram, e o cara que atolou até o joelho ainda apertou minha mão.",
+              "Tudo corrigido, e agora carimbo mês e ano na margem. Quem compra merece saber a idade da tinta."
             ]
           },
           "replies": [
@@ -564,12 +562,13 @@
                 "pt": "Botar a data faz todo sentido."
               },
               "phrases": [
-                "dating them is a good habit",
+                "dating them is a smart habit",
                 "putting the date on is wise"
               ],
               "requires_any": [
                 "dating",
                 "date",
+                "dates",
                 "stamping"
               ],
               "disposition": {
@@ -585,14 +584,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Took one humiliating autumn to figure out, and it'll save me headaches every year after. Cheap lesson, all things considered.",
-                    "Appreciate that. Nobody in the guild taught me, though I bet every mapmaker invents it right after their first big blunder.",
-                    "Makes buyers nervous when they see a map grows old like bread, but they need the truth more than comfort."
+                    "Took one humiliating autumn to learn, and it'll save me headaches every year after. Worth it.",
+                    "Thanks. Nobody taught me that, though every mapmaker probably starts right after their first blunder.",
+                    "Buyers frown seeing a map goes stale like bread, but they need the truth more than comfort."
                   ],
                   "pt": [
-                    "Custou um outono passando vergonha pra aprender, mas vai me poupar dor de cabeça todo ano daqui pra frente. Saiu barato.",
-                    "Valeu. Ninguém me ensinou isso, mas aposto que todo cartógrafo inventa sozinho logo depois da primeira mancada.",
-                    "Deixa alguns clientes meio desconfiados ver que mapa envelhece feito pão, só que precisam da verdade mais do que de conforto."
+                    "Custou um outono de vergonha pra aprender, mas poupa dor de cabeça todo ano. Saiu barato.",
+                    "Valeu. Ninguém me ensinou isso, mas todo cartógrafo aprende logo depois da primeira mancada.",
+                    "Cliente estranha ver que mapa envelhece feito pão, mas precisa da verdade mais que de conforto."
                   ]
                 }
               }
@@ -638,14 +637,14 @@
           },
           "lines": {
             "en": [
-              "Had %2$s come in swearing there's a whole lake three days east. Can't walk out to check, and a lake isn't some puddle you ink on a whim.",
-              "Listening to %2$s describe country I've never set eyes on makes my head hurt. Half of travellers' tales are solid gold and half are pure wind.",
-              "Got distances from %2$s that came out way too clean. Three days, five days. Real walking never adds up that neat."
+              "Had %2$s come in swearing there's a huge lake three days east. Can't ink a lake on a whim.",
+              "Hearing %2$s describe roads I've never walked gives me a headache. Some tales are gold, most are wind.",
+              "Got travel times from %2$s that sounded way too tidy. Three days, five days. Real walking's messy."
             ],
             "pt": [
-              "Apareceu %2$s jurando que tem um lago inteiro a três dias daqui pra leste. Não dá pra ir lá conferir, e lago não é poça pra riscar no chute.",
-              "Ouvir %2$s falar de uma região onde nunca pisei dá nó na cabeça. Metade do que contam na estrada presta, e a outra metade é vento.",
-              "Ouvi umas distâncias de %2$s que vieram redondas demais. Três dias, cinco dias. Pé cansado nunca conta viagem assim tão certinha."
+              "Apareceu %2$s jurando que tem um lago enorme a três dias daqui. Não dá pra riscar no chute.",
+              "Ouvir %2$s descrever lugar onde nunca pisei dá nó na cabeça. Tem relato ótimo e tem só conversa.",
+              "Ouvi distâncias de %2$s redondas demais. Três dias, cinco dias. Caminhada real nunca bate certinho."
             ]
           },
           "replies": [
@@ -662,14 +661,14 @@
                 "pt": "Como você separa verdade de história inventada?"
               },
               "phrases": [
-                "how do you judge an account",
-                "what makes a traveller believable"
+                "how do you judge a story",
+                "what makes a traveler believable"
               ],
               "requires_any": [
+                "truth",
                 "judge",
                 "believable",
-                "account",
-                "truth"
+                "tales"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -683,14 +682,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Ask about the dull bits. Where'd you sleep, and what'd you eat. Liars bring big scenery and forget supper.",
-                    "Wait a week and ask again. An honest trail stays the same shape; a made-up one grows steeper and prettier every telling.",
-                    "Best proof is hearing someone admit they didn't look. One traveller who owns a blind spot beats four who claim they saw every ditch."
+                    "Ask about the boring bits. Where'd you sleep, what'd you eat. Liars paint scenery and forget supper.",
+                    "Wait a week and ask again. Real trails stay the same, while made-up stories get wilder every time.",
+                    "Wait for someone to admit a blind spot. One honest shrug beats four people claiming they saw it all."
                   ],
                   "pt": [
-                    "Pergunto das coisas sem graça. Onde dormiu e o que comeu. Mentiroso capricha na paisagem e esquece a janta.",
-                    "Espero uma semana e pergunto de novo. Estrada de verdade continua igual, já a inventada fica maior e mais bonita a cada vez.",
-                    "O melhor sinal é alguém falar que não viu direito. Um viajante que assume uma falha vale por quatro que juram ter visto cada vala."
+                    "Pergunto das partes chatas. Onde dormiu, o que comeu. Mentiroso inventa paisagem e esquece a janta.",
+                    "Espero uma semana e pergunto de novo. Estrada de verdade continua igual, história inventada sempre aumenta.",
+                    "O melhor sinal é assumir que não viu tudo. Um viajante sincero vale por quatro que juram saber tudo."
                   ]
                 }
               }
@@ -708,14 +707,14 @@
                 "pt": "Risca leve e anota que foi de ouvido."
               },
               "phrases": [
-                "draw it but mark it as hearsay",
-                "record it as reported rather than surveyed"
+                "draw it lightly as hearsay",
+                "mark it as reported not walked"
               ],
               "requires_any": [
+                "secondhand",
                 "hearsay",
                 "reported",
-                "record",
-                "secondhand"
+                "lightly"
               ],
               "disposition": {
                 "respect": 3
@@ -733,14 +732,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Dotted line, plus the teller's name tucked in the margin. Makes it a lead instead of a promise, till somebody actually walks it.",
-                    "Suppose leaving empty parchment lies too, in its own way. Blank space says there's nothing out there when somebody swears there is.",
-                    "That's what I'll do, even if that corner of the sheet gives me an itch every time I unroll it."
+                    "Dotted line, with the teller's name in the margin. Makes it a lead, not a promise.",
+                    "Leaving blank parchment lies too, I guess. Empty space claims nothing's out there.",
+                    "Alright, I'll do that. Even if that corner of the map's gonna bug me every time I unroll it."
                   ],
                   "pt": [
-                    "Linha pontilhada e o nome de quem contou na margem. Assim fica como pista, não promessa, até alguém botar o pé lá.",
-                    "É, deixar o papel branco também engana do seu jeito. Espaço vazio diz que não tem nada lá quando alguém jura que tem.",
-                    "Vou fazer isso mesmo, embora aquele canto da folha vá me dar coceira toda vez que eu desenrolar."
+                    "Linha pontilhada e o nome de quem contou na margem. Fica como pista, não como promessa.",
+                    "Deixar em branco também engana, né? Espaço vazio diz que não tem nada lá fora.",
+                    "Vou fazer isso, mesmo sabendo que aquele canto vai me dar coceira toda vez que eu abrir o mapa."
                   ]
                 }
               }
@@ -762,14 +761,14 @@
           },
           "lines": {
             "en": [
-              "Another stranger rolled into town talking about that exact lake from the far bank, never having met %2$s.",
-              "Two separate stories lining up with zero contact between them. Went over the dotted mark in solid black this morning and kept both names.",
-              "Turns out %2$s wasn't spinning yarn after all. Glad I waited to be sure before pressing down with the pen."
+              "Another traveler came through describing that exact lake from the far side, never having met %2$s.",
+              "Two unrelated stories matching down to the bend. Inked over the dots in solid black this morning.",
+              "Turns out %2$s wasn't making it up after all. Glad I held off until I knew for sure."
             ],
             "pt": [
-              "Outro viajante apareceu contando do mesmo lago pelo outro lado da margem, sem nunca ter cruzado com %2$s.",
-              "Duas histórias batendo certinho de gente que nunca se viu. Passei tinta firme por cima do pontilhado hoje cedo e deixei os dois nomes lá.",
-              "No fim, %2$s não estava inventando moda. Ainda bem que segurei a mão antes de firmar a pena."
+              "Outro viajante apareceu falando do mesmo lago pelo outro lado, sem nunca ter cruzado com %2$s.",
+              "Duas histórias batendo certinho de gente que nunca se viu. Passei tinta forte hoje cedo.",
+              "No fim, %2$s não estava inventando nada. Ainda bem que esperei ter certeza antes de firmar a pena."
             ]
           },
           "replies": [
@@ -786,13 +785,14 @@
                 "pt": "Esperar uma segunda palavra valeu a pena."
               },
               "phrases": [
-                "two independent accounts is proper work",
-                "waiting for a second account was right"
+                "two independent stories is good proof",
+                "waiting for a second account worked"
               ],
               "requires_any": [
-                "independent",
                 "second",
-                "accounts"
+                "witness",
+                "independent",
+                "account"
               ],
               "disposition": {
                 "respect": 3,
@@ -807,14 +807,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Only way I know how to work. Can't walk every ridge myself, so I've got to be stingy with my trust.",
-                    "Thanks. Left that corner blank for eleven whole months, and had folks nagging me about it four different times.",
-                    "Had the second story clashed with the first, I'd have scrapped the mark altogether. Drives buyers crazy, but ink stays honest."
+                    "Only way I know how. Can't walk every ridge myself, so I'm stingy with my ink.",
+                    "Thanks. Left that corner blank for eleven months and got nagged about it four times.",
+                    "If the second story clashed, I'd have wiped the mark. Drives buyers nuts, keeps the map honest."
                   ],
                   "pt": [
-                    "É o único jeito que sei trabalhar. Não dá pra bater perna em cada morro por conta própria, então economizo confiança.",
-                    "Valeu. Aquele canto ficou vazio onze meses inteiros, e ainda tive que aguentar gente me cobrando quatro vezes.",
-                    "Se o segundo relato tivesse batido de frente com o primeiro, eu não riscava nada. Irrita quem compra, mas a tinta segue honesta."
+                    "É o único jeito que sei fazer. Não dá pra andar em cada morro, então economizo tinta.",
+                    "Valeu. Deixei aquele canto vazio onze meses e ainda levei quatro cobranças por isso.",
+                    "Se o segundo relato batesse de frente, eu apagava tudo. Irrita cliente, mas o mapa fica honesto."
                   ]
                 }
               }
@@ -831,22 +831,23 @@
     },
     "bridge": {
       "label": {
-        "en": "What gives you trouble drawing coastlines?",
-        "pt": "O que mais dá trabalho desenhando litoral?"
+        "en": "What's the toughest part of making maps?",
+        "pt": "Qual a parte mais difícil de fazer mapas?"
       },
       "requires_any": [
+        "toughest",
         "hardest",
-        "coast",
-        "coastlines"
+        "maps",
+        "drawing"
       ],
       "phrases": [
-        "what is the hardest part of drawing a coast",
-        "hardest thing about drawing a coast"
+        "what is the hardest part of drawing maps",
+        "toughest thing about making maps"
       ]
     },
     "leave": {
-      "en": "Carry on with your ink then.",
-      "pt": "Pode seguir aí com a tinta."
+      "en": "Carry on with your drafting.",
+      "pt": "Pode seguir aí com os desenhos."
     }
   }
 }

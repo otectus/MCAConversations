@@ -25,7 +25,9 @@ public record AffectionOutcome(int authored, int scaled, int granted, Reason rea
         /** The per-villager, per-player daily budget was exhausted. */
         DAILY_BUDGET,
         /** The authored delta was zero, or the multiplier scaled it to zero. */
-        ZERO
+        ZERO,
+        /** The villager belongs to Townstead (a Persona, a story actor, or not yet known). */
+        NOT_GENERIC
     }
 
     public static AffectionOutcome none(int authored, Reason reason) {

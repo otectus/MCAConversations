@@ -36,8 +36,9 @@ public final class TownsteadGossip {
         boolean careers = Townstead.system(TownsteadSystems.CAREERS);
         boolean dirty = false;
         for (Entity resident : residents) {
-            if (!McaCompat.isMcaVillager(resident)) {
-                continue;
+            if (!McaCompat.isMcaVillager(resident)
+                    || !dev.otectus.mcaconversations.compat.policy.AudienceNames.recordable(resident)) {
+                continue; // a protected resident's transitions are not village news
             }
             TownsteadSnapshot snapshot = Townstead.snapshot(resident);
             TownsteadVillagerView view = snapshot.villager();

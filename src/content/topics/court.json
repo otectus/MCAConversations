@@ -12,13 +12,13 @@
   "leave_lines": {
     "en": [
       "Let's leave it there for today.",
-      "You've given me plenty to chew on.",
-      "Better get back to it before the hall fills up."
+      "You've given me a lot to think about.",
+      "I should get back before the hall fills up."
     ],
     "pt": [
       "Vamos parar por aqui hoje.",
-      "Você me deixou com bastante coisa na cabeça.",
-      "Melhor voltar ao serviço antes que o salão encha."
+      "Você me deu bastante coisa pra pensar.",
+      "Melhor eu voltar antes que o salão lote."
     ]
   },
   "ages": [
@@ -32,11 +32,11 @@
   "followup": {
     "prompt": {
       "en": "Still thinking about the court?",
-      "pt": "Mais alguma dúvida da corte?"
+      "pt": "Ainda quer falar da corte?"
     },
     "leave": {
-      "en": "I've heard enough for now.",
-      "pt": "Por enquanto já deu."
+      "en": "That's all on the court for now.",
+      "pt": "Por hoje já deu sobre a corte."
     }
   },
   "scenes": [
@@ -81,12 +81,12 @@
       },
       "lines": {
         "en": [
-          "Half my job at court is just making sure someone's question doesn't die in a hallway between offices.",
-          "People see the court title and expect speeches. Honestly, the real work is less glamorous and a lot busier."
+          "Most of my job is making sure a real question doesn't get lost between two offices.",
+          "People hear a court title and picture big speeches. Really, it's just busy everyday work."
         ],
         "pt": [
-          "Metade do meu trabalho na corte é não deixar a pergunta de alguém morrer num corredor entre duas salas.",
-          "O pessoal vê o título da corte e já espera discurso. Na prática, o serviço tem bem menos brilho e bem mais correria."
+          "Boa parte do meu serviço é não deixar um pedido importante se perder entre duas salas.",
+          "O pessoal ouve o cargo e já imagina discurso bonito. Na real, é só correria do dia a dia."
         ]
       },
       "replies": [
@@ -103,8 +103,8 @@
             "pt": "O que faz alguém mandar bem nisso?"
           },
           "phrases": [
-            "what makes someone good at that work",
-            "o que faz alguem ser bom nesse trabalho"
+            "what makes someone good at that post",
+            "o que faz alguem mandar bem nisso"
           ],
           "disposition": {
             "familiarity": 1
@@ -116,10 +116,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Paying close attention when people talk, and having the sense to pass a problem along when it isn't yours to fix."
+                "Actually listening when people talk, and knowing when to hand a problem to someone else."
               ],
               "pt": [
-                "Prestar atenção de verdade quando falam com você, e ter noção para passar o problema adiante quando não é sua área."
+                "Ouvir de verdade quem chega pra falar, e saber passar o problema pra quem pode resolver."
               ]
             },
             "predicate": "opinion",
@@ -130,8 +130,9 @@
             "makes",
             "someone",
             "good",
+            "post",
             "alguem",
-            "nesse"
+            "mandar"
           ]
         },
         {
@@ -143,12 +144,12 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Sounds like thankless, careful work.",
-            "pt": "Parece um trabalho cuidadoso e pouco reconhecido."
+            "en": "Sounds like careful, thankless work.",
+            "pt": "Parece um trabalho cuidadoso e pouco visto."
           },
           "phrases": [
-            "that work deserves care",
-            "esse trabalho merece cuidado"
+            "that sounds like careful thankless work",
+            "parece um trabalho cuidadoso e pouco visto"
           ],
           "disposition": {
             "familiarity": 1
@@ -160,10 +161,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Someone has to check the small details before they turn into loud arguments later."
+                "Someone's got to catch the small mistakes before they turn into big arguments."
               ],
               "pt": [
-                "Alguém precisa conferir os detalhes pequenos antes que virem briga grande lá na frente."
+                "Alguém precisa pegar os erros pequenos antes que virem briga grande."
               ]
             },
             "predicate": "opinion",
@@ -171,12 +172,10 @@
             "min_variants": 1
           },
           "requires_any": [
-            "deserves",
-            "care",
-            "esse",
-            "merece",
-            "cuidado",
-            "thankless"
+            "careful",
+            "thankless",
+            "cuidadoso",
+            "visto"
           ]
         }
       ],
@@ -217,16 +216,16 @@
       "vars_used": [],
       "prompt": {
         "en": "Serving as the Hand",
-        "pt": "O peso da Mão"
+        "pt": "Servindo como a Mão"
       },
       "lines": {
         "en": [
-          "Folks treat the Hand of the Crown like royalty, when most of the day is just sorting out other people's messes.",
-          "When you're the Hand, people hang on every syllable. Makes me want to speak less, not more."
+          "Everyone treats the Hand like royalty, when my whole day is just sorting out everyone's messes.",
+          "As the Hand, people pick apart every word I say. Makes me want to talk less, not more."
         ],
         "pt": [
-          "O pessoal trata a Mão da Coroa como realeza, mas metade do dia é só limpando a bagunça dos outros.",
-          "Quando você é a Mão, todo mundo mede cada sílaba que sai da sua boca. Dá vontade de falar menos, não mais."
+          "Todo mundo trata a Mão como realeza, mas meu dia inteiro é só resolvendo bagunça dos outros.",
+          "Como Mão, o pessoal analisa cada palavra que eu falo. Dá vontade de falar menos, não mais."
         ]
       },
       "replies": [
@@ -239,12 +238,12 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What is the hardest part?",
-            "pt": "Qual é a parte mais pesada?"
+            "en": "What's the hardest part?",
+            "pt": "Qual é a parte mais difícil?"
           },
           "phrases": [
-            "what worries you about that responsibility",
-            "o que preocupa voce nessa responsabilidade"
+            "what is the hardest part of the role",
+            "qual e a parte mais dificil do cargo"
           ],
           "disposition": {
             "familiarity": 1
@@ -257,10 +256,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "People thinking I speak for the whole council. I can tell you where I stand, not how the rest will vote."
+                "People assuming I speak for the whole council. I know my own mind, not how everyone else votes."
               ],
               "pt": [
-                "Acharem que eu falo pelo conselho inteiro. Posso dizer a minha posição, não garantir o voto dos outros."
+                "Acharem que eu falo pelo conselho todo. Sei a minha posição, não como os outros vão votar."
               ]
             },
             "predicate": "opinion",
@@ -268,11 +267,10 @@
             "min_variants": 1
           },
           "requires_any": [
-            "worries",
-            "preocupa",
-            "voce",
-            "nessa",
-            "hardest"
+            "hardest",
+            "part",
+            "dificil",
+            "parte"
           ]
         },
         {
@@ -284,12 +282,12 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "That sounds like heavy pressure.",
-            "pt": "Parece pressão demais pra mim."
+            "en": "That sounds like intense pressure.",
+            "pt": "Parece uma pressão enorme."
           },
           "phrases": [
-            "i would find that responsibility difficult",
-            "eu acharia essa responsabilidade dificil"
+            "that role sounds like intense pressure",
+            "esse cargo parece uma pressao enorme"
           ],
           "disposition": {
             "familiarity": 1
@@ -301,10 +299,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Smart instinct. Anyone who acts like the seat feels light is either lying or not doing the work."
+                "Good call. Anyone who claims this job is easy is either lying or skipping the real work."
               ],
               "pt": [
-                "Instinto esperto. Quem finge que esse lugar é leve está mentindo ou não está trabalhando."
+                "Você tem razão. Quem diz que esse cargo é fácil tá mentindo ou não tá fazendo o serviço."
               ]
             },
             "predicate": "opinion",
@@ -312,12 +310,10 @@
             "min_variants": 1
           },
           "requires_any": [
-            "find",
-            "difficult",
-            "acharia",
-            "essa",
-            "dificil",
-            "pressure"
+            "intense",
+            "pressure",
+            "pressao",
+            "enorme"
           ]
         }
       ],
@@ -361,11 +357,11 @@
       "lines": {
         "en": [
           "A boring shift in the royal guard is the best kind. Means nobody got hurt and nothing caught fire.",
-          "Wearing the guard's colors shouldn't make neighbors cross the street. I'd rather they breathe easier when I walk by."
+          "Seeing my uniform shouldn't make neighbors cross the street. I want them glad I'm walking by."
         ],
         "pt": [
-          "Um turno sem novidade na guarda real é o melhor que existe. Quer dizer que ninguém se machucou e nada pegou fogo.",
-          "Usar as cores da guarda não devia fazer os vizinhos mudarem de calçada. Prefiro que respirem aliviados quando passo."
+          "Um turno parado na guarda real é o melhor que tem. Quer dizer que ninguém se machucou e nada pegou fogo.",
+          "Ver meu uniforme não devia fazer ninguém mudar de calçada. Quero que se sintam mais seguros."
         ]
       },
       "replies": [
@@ -379,11 +375,11 @@
           "outcome": "engaged",
           "label": {
             "en": "What keeps you on edge?",
-            "pt": "O que deixa você mais atento?"
+            "pt": "O que te deixa mais alerta?"
           },
           "phrases": [
-            "what do you watch for",
-            "no que voce presta atencao"
+            "what do you watch out for",
+            "no que voce fica de olho"
           ],
           "disposition": {
             "familiarity": 1
@@ -396,10 +392,10 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "Real trouble, not shadows. A guard who flinches at every stray cat just makes everyone else jumpy."
+                "Real trouble, not shadows. A guard who jumps at every stray cat just scares the whole street."
               ],
               "pt": [
-                "Problema de verdade, não qualquer sombra. Guarda que se assusta com gato na rua só deixa o resto todo nervoso."
+                "Problema de verdade, não qualquer sombra. Guarda que se assusta com gato na rua só deixa todo mundo tenso."
               ]
             },
             "predicate": "opinion",
@@ -407,11 +403,10 @@
             "min_variants": 1
           },
           "requires_any": [
+            "edge",
             "watch",
-            "voce",
-            "presta",
-            "atencao",
-            "keeps"
+            "alerta",
+            "olho"
           ]
         },
         {
@@ -427,8 +422,8 @@
             "pt": "Que bom que você cuida do pessoal."
           },
           "phrases": [
-            "i appreciate the care you put into it",
-            "aprecio esse cuidado com o trabalho"
+            "thanks for looking out for everyone",
+            "obrigado por cuidar do pessoal"
           ],
           "disposition": {
             "familiarity": 1
@@ -440,10 +435,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Just trying to earn the cloak. Good to hear it's noticed, though."
+                "Just trying to do the job right. Nice to hear someone notices, though."
               ],
               "pt": [
-                "Só tentando fazer jus ao manto. Mas é bom saber que reparam."
+                "Só tentando fazer o serviço direito. Mas é bom saber que alguém repara."
               ]
             },
             "predicate": "opinion",
@@ -451,14 +446,13 @@
             "min_variants": 1
           },
           "requires_any": [
-            "appreciate",
-            "care",
-            "into",
-            "aprecio",
-            "esse",
-            "cuidado",
-            "trabalho",
-            "people"
+            "glad",
+            "people",
+            "thanks",
+            "everyone",
+            "cuida",
+            "cuidar",
+            "pessoal"
           ]
         }
       ],
@@ -505,11 +499,11 @@
       "lines": {
         "en": [
           "As Lord Commander, I learned early that barking orders just makes tired guards miss things.",
-          "If a guard under my command fouls up because my order was vague, that blame comes back on me too."
+          "If one of my guards messes up because I gave a sloppy order, that's on me too."
         ],
         "pt": [
           "Como Comandante da Guarda, aprendi cedo que gritar ordem só faz guarda cansado deixar passar detalhe.",
-          "Se alguém sob meu comando erra porque eu expliquei mal, a culpa cai nas minhas costas também."
+          "Se um guarda meu erra porque eu passei uma ordem confusa, a culpa cai em mim também."
         ]
       },
       "replies": [
@@ -526,8 +520,8 @@
             "pt": "Como você escolhe seus guardas?"
           },
           "phrases": [
-            "what makes a good guard",
-            "o que faz uma boa pessoa da guarda"
+            "what do you look for in a guard",
+            "o que voce procura num guarda"
           ],
           "disposition": {
             "familiarity": 1
@@ -539,10 +533,10 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "Steady nerves over big talk. Hotheads are great until someone actually needs to hold the line and wait."
+                "Cool heads over big talk. Hotheads seem brave until the job is just waiting without panic."
               ],
               "pt": [
-                "Prefiro cabeça fria a conversa grande. Gente afobada parece ótima até a hora que precisa segurar a posição e esperar."
+                "Cabeça fria em vez de conversa grande. Gente esquentada parece valente até a hora que precisa ter calma."
               ]
             },
             "predicate": "opinion",
@@ -550,11 +544,12 @@
             "min_variants": 1
           },
           "requires_any": [
-            "makes",
-            "good",
+            "pick",
+            "guards",
             "guard",
-            "pessoa",
-            "guards"
+            "escolhe",
+            "procura",
+            "guarda"
           ]
         },
         {
@@ -566,12 +561,12 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "Steady beats eager every time.",
+            "en": "Calm beats reckless every time.",
             "pt": "Calma vale mais que pressa."
           },
           "phrases": [
-            "i would rather have careful guards than eager ones",
-            "prefiro uma guarda cuidadosa a uma apressada"
+            "calm heads beat reckless ones",
+            "cabeca fria vale mais que afobacao"
           ],
           "disposition": {
             "familiarity": 1
@@ -594,16 +589,10 @@
             "min_variants": 1
           },
           "requires_any": [
-            "rather",
-            "have",
-            "careful",
-            "guards",
-            "than",
-            "eager",
-            "ones",
-            "prefiro",
-            "cuidadosa",
-            "apressada"
+            "calm",
+            "reckless",
+            "calma",
+            "afobacao"
           ]
         }
       ],
@@ -647,12 +636,12 @@
       },
       "lines": {
         "en": [
-          "If folks walk away from my proclamation asking their neighbor what it meant, I did a lousy job as herald.",
+          "If people leave my announcement asking what I just meant, I did a terrible job as court herald.",
           "I hate court notices packed with fancy filler. Give people the point straight so they can get home."
         ],
         "pt": [
-          "Se o povo sai de um anúncio meu perguntando ao vizinho o que eu disse, fiz um péssimo trabalho de arauto.",
-          "Detesto comunicado da corte cheio de enrolação bonita. Melhor ir direto ao ponto para todo mundo voltar logo para casa."
+          "Se o pessoal sai do meu anúncio perguntando ao vizinho o que eu quis dizer, fiz um péssimo trabalho.",
+          "Detesto comunicado da corte cheio de enrolação bonita. Melhor ir direto ao ponto pra todo mundo ir pra casa."
         ]
       },
       "replies": [
@@ -669,8 +658,8 @@
             "pt": "O que mais atrapalha na leitura?"
           },
           "phrases": [
-            "what makes an announcement difficult",
-            "o que torna um anuncio dificil"
+            "what makes reading aloud hard",
+            "o que atrapalha na hora de ler"
           ],
           "disposition": {
             "familiarity": 1
@@ -684,10 +673,10 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "Wind in the square and odd family names. I'd rather yell a line twice than let half the street guess wrong."
+                "Wind in the square and tricky family names. I'll shout a line twice before I let you guess."
               ],
               "pt": [
-                "Vento na praça e nome de família complicado. Prefiro berrar a frase duas vezes a deixar metade da rua no chute."
+                "Vento na praça e sobrenome complicado. Prefiro berrar a frase duas vezes a deixar alguém no chute."
               ]
             },
             "predicate": "opinion",
@@ -695,13 +684,12 @@
             "min_variants": 1
           },
           "requires_any": [
-            "makes",
-            "announcement",
-            "difficult",
-            "torna",
-            "anuncio",
-            "dificil",
-            "reading"
+            "trips",
+            "reading",
+            "aloud",
+            "atrapalha",
+            "leitura",
+            "ler"
           ]
         },
         {
@@ -717,8 +705,8 @@
             "pt": "Falar claro ajuda todo mundo."
           },
           "phrases": [
-            "the way you read it matters",
-            "o jeito de ler faz diferenca"
+            "plain speech helps everyone understand",
+            "falar claro ajuda todo mundo a entender"
           ],
           "disposition": {
             "familiarity": 1
@@ -731,10 +719,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Nobody out in the rain wants to untangle a riddle just to learn a tax date."
+                "Nobody standing in the rain wants a riddle just to hear when a new rule starts."
               ],
               "pt": [
-                "Ninguém na chuva quer decifrar charada só para saber o dia de pagar imposto."
+                "Ninguém na chuva quer decifrar charada só pra saber quando uma regra nova começa."
               ]
             },
             "predicate": "opinion",
@@ -742,11 +730,11 @@
             "min_variants": 1
           },
           "requires_any": [
-            "read",
-            "matters",
-            "jeito",
-            "diferenca",
-            "speaking"
+            "plainly",
+            "plain",
+            "speech",
+            "claro",
+            "entender"
           ]
         }
       ],
@@ -794,12 +782,12 @@
       },
       "lines": {
         "en": [
-          "As a maester, I spend half my week separating dry ledger facts from the taller tales people attach to them.",
-          "Old chronicles love dressing things up. Give me a plain ink entry that sticks to what someone actually saw."
+          "As a maester, most of my week goes to sorting real ledger facts from the rumors tacked onto them.",
+          "Old chronicles love dressing things up. Give me a plain note about what someone actually saw."
         ],
         "pt": [
-          "Como meistre, passo metade da semana separando os fatos secos do livro de tanta história aumentada que penduram neles.",
-          "Crônica antiga adora enfeitar as coisas. Prefiro um registro simples, só com o que alguém viu de fato."
+          "Como meistre, passo a semana separando o que está no registro dos boatos que inventam em cima.",
+          "Crônica antiga adora enfeitar demais. Prefiro uma anotação simples do que alguém viu de fato."
         ]
       },
       "replies": [
@@ -817,7 +805,7 @@
           },
           "phrases": [
             "can you give me an example",
-            "pode dar um exemplo"
+            "pode dar um exemplo disso"
           ],
           "disposition": {
             "familiarity": 1
@@ -830,10 +818,10 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "A ledger saying someone was named heir doesn't tell you a baby was born. People confuse paperwork with family news all the time."
+                "A note naming an heir doesn't mean a baby was born. People confuse paperwork with family news."
               ],
               "pt": [
-                "Um livro dizer que alguém virou herdeiro não prova que nasceu criança. O povo mistura papelada com notícia de família o tempo todo."
+                "Anotar que alguém virou herdeiro não prova que nasceu bebê. Misturam papelada com notícia de família."
               ]
             },
             "predicate": "opinion",
@@ -841,9 +829,7 @@
             "min_variants": 1
           },
           "requires_any": [
-            "give",
             "example",
-            "pode",
             "exemplo"
           ]
         },
@@ -860,8 +846,8 @@
             "pt": "Ainda bem que alguém confere isso."
           },
           "phrases": [
-            "keeping that distinction seems worthwhile",
-            "parece valer a pena manter essa diferenca"
+            "glad someone keeps the records straight",
+            "que bom que alguem mantem os registros certos"
           ],
           "disposition": {
             "familiarity": 1
@@ -873,10 +859,10 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Saves us from repeating a polished lie fifty years down the road."
+                "Stops a smooth rumor from turning into history fifty years from now."
               ],
               "pt": [
-                "Evita que a gente repita uma mentira bem-feita daqui a cinquenta anos."
+                "Evita que um boato bem contado vire história oficial daqui a cinquenta anos."
               ]
             },
             "predicate": "opinion",
@@ -884,17 +870,11 @@
             "min_variants": 1
           },
           "requires_any": [
-            "keeping",
-            "that",
-            "distinction",
-            "worthwhile",
-            "parece",
-            "valer",
-            "pena",
-            "manter",
-            "essa",
-            "diferenca",
-            "straight"
+            "keeps",
+            "straight",
+            "records",
+            "confere",
+            "registros"
           ]
         }
       ],
@@ -954,12 +934,12 @@
       },
       "lines": {
         "en": [
-          "Yes, the rolls list me as a disgraced royal guard. You can decide if you want to talk to me or just to that ink.",
-          "They stripped my cloak and wrote it down. Doesn't mean every tavern rumor about why is worth repeating."
+          "Yeah, I'm on the books as a disgraced royal guard. Up to you if you judge me by me or by the ink.",
+          "They took my cloak and logged it. Doesn't mean every tavern story about why is worth hearing."
         ],
         "pt": [
-          "Sim, meu nome está lá como guarda real em desgraça. Você escolhe se conversa comigo ou só com aquela tinta no papel.",
-          "Tiraram meu manto e botaram no registro. Não quer dizer que todo boato de taverna sobre o motivo seja verdade."
+          "É, meu nome tá lá como guarda real em desgraça. Você escolhe se me julga por quem sou ou pelo papel.",
+          "Tiraram meu manto e anotaram no livro. Não quer dizer que todo boato de taverna sobre isso seja verdade."
         ]
       },
       "replies": [
@@ -972,12 +952,12 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Do you want to talk about it?",
-            "pt": "Quer falar sobre o que houve?"
+            "en": "Do you want to tell me what happened?",
+            "pt": "Quer me contar o que aconteceu?"
           },
           "phrases": [
-            "do you want to talk about the judgment",
-            "voce quer falar sobre o julgamento"
+            "do you want to share what happened",
+            "voce quer contar o que aconteceu"
           ],
           "disposition": {
             "familiarity": 1
@@ -990,10 +970,10 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Not the trial, no. Just tired of folks looking at me and seeing nothing else."
+                "Not the hearing, no. I'm just tired of people looking at me and seeing nothing else."
               ],
               "pt": [
-                "Sobre o julgamento, não. Só cansa ver as pessoas olhando para mim sem enxergar mais nada."
+                "Sobre o julgamento, não. Só cansa ver todo mundo olhando pra mim sem enxergar mais nada."
               ]
             },
             "predicate": "opinion",
@@ -1001,13 +981,10 @@
             "min_variants": 1
           },
           "requires_any": [
-            "want",
-            "judgment",
-            "voce",
-            "quer",
-            "falar",
-            "sobre",
-            "julgamento"
+            "happened",
+            "share",
+            "aconteceu",
+            "contar"
           ]
         },
         {
@@ -1019,12 +996,12 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Let's leave that subject alone.",
+            "en": "Let's drop the subject.",
             "pt": "Vamos deixar esse assunto pra lá."
           },
           "phrases": [
-            "we can leave the details alone",
-            "podemos deixar os detalhes de lado"
+            "we can drop that subject",
+            "podemos deixar esse assunto de lado"
           ],
           "disposition": {
             "familiarity": 1
@@ -1040,7 +1017,7 @@
                 "Thank you. Nice to have a normal conversation for once."
               ],
               "pt": [
-                "Obrigado. É bom ter uma conversa normal de vez em quando."
+                "Valeu. É bom ter uma conversa normal de vez em quando."
               ]
             },
             "predicate": "opinion",
@@ -1048,13 +1025,10 @@
             "min_variants": 1
           },
           "requires_any": [
-            "leave",
-            "details",
-            "podemos",
-            "deixar",
-            "detalhes",
-            "lado",
-            "subject"
+            "drop",
+            "subject",
+            "assunto",
+            "deixar"
           ]
         }
       ],
@@ -1102,12 +1076,12 @@
       },
       "lines": {
         "en": [
-          "I don't hold a seat in that hall, and I still expect someone inside it to answer a fair question.",
-          "High walls and banners look grand enough. They don't mean much if the folks beyond the gate get ignored."
+          "I don't sit on any council, and I still expect someone in there to answer a straight question.",
+          "Tall walls and banners look impressive. Means nothing if the people outside the gate get ignored."
         ],
         "pt": [
-          "Não tenho cadeira naquele salão, mas ainda espero que alguém lá dentro responda a uma pergunta justa.",
-          "Muralha alta e estandarte bonito impressionam bastante. Só não valem muito se ignoram quem vive fora do portão."
+          "Não tenho cadeira naquele salão, mas ainda espero que alguém lá dentro responda direito.",
+          "Muralha alta e bandeira bonita impressionam. Só não valem nada se ignoram quem vive fora do portão."
         ]
       },
       "replies": [
@@ -1124,8 +1098,8 @@
             "pt": "Você iria querer um cargo lá?"
           },
           "phrases": [
-            "would you want a place at court",
-            "voce gostaria de um lugar na corte"
+            "would you want a court post",
+            "voce gostaria de um cargo na corte"
           ],
           "disposition": {
             "familiarity": 1
@@ -1148,12 +1122,9 @@
             "min_variants": 1
           },
           "requires_any": [
-            "want",
-            "place",
+            "post",
             "court",
-            "voce",
-            "gostaria",
-            "lugar",
+            "cargo",
             "corte"
           ]
         },
@@ -1170,8 +1141,8 @@
             "pt": "Ficar longe da política tem vantagens."
           },
           "phrases": [
-            "a quiet life has its advantages",
-            "uma vida tranquila tem suas vantagens"
+            "staying out of politics has real perks",
+            "ficar fora da politica tem suas vantagens"
           ],
           "disposition": {
             "familiarity": 1
@@ -1194,13 +1165,10 @@
             "min_variants": 1
           },
           "requires_any": [
-            "life",
-            "advantages",
-            "vida",
-            "tranquila",
-            "suas",
-            "vantagens",
-            "politics"
+            "politics",
+            "perks",
+            "politica",
+            "vantagens"
           ]
         }
       ],
@@ -1243,12 +1211,12 @@
       },
       "lines": {
         "en": [
-          "If you're going to petition the ruler, be honest with yourself first. Asking for a fancy title isn't the same as asking for real work.",
-          "Nothing wrong with aiming high in a petition, just don't act like the Crown owes you a yes. Skip the flattery and state your case."
+          "If you send a petition, be honest about why. Wanting a shiny title isn't the same as wanting work.",
+          "Aim high if you want, just don't act like the Crown owes you a yes. Skip the flattery and be clear."
         ],
         "pt": [
-          "Se vai mandar petição para quem governa, seja sincero consigo antes. Pedir título bonito não é a mesma coisa que pedir trabalho.",
-          "Não tem problema mirar alto numa petição, só não aja como se a Coroa devesse um sim. Corte a bajulação e diga o que quer."
+          "Se for mandar petição, seja sincero no motivo. Querer título bonito não é o mesmo que querer trabalho.",
+          "Pode mirar alto, só não ache que a Coroa te deve um sim. Corte a bajulação e vá direto ao ponto."
         ]
       },
       "replies": [
@@ -1265,8 +1233,8 @@
             "pt": "Como devo montar esse pedido?"
           },
           "phrases": [
-            "how would you put the request",
-            "como voce faria o pedido"
+            "how should i word my request",
+            "como devo escrever meu pedido"
           ],
           "disposition": {
             "familiarity": 1
@@ -1280,10 +1248,10 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "Spell out what you want and why it helps. I'll help you sharpen the draft, though I can't hand it in or call how the ruler will take it."
+                "Say what you want and why it helps. I can look over your draft, though I can't guess their answer."
               ],
               "pt": [
-                "Explique o que você quer e por que ajuda. Posso ajudar a acertar o texto, mas não entrego o papel nem sei como vão reagir lá dentro."
+                "Diga o que quer e por que ajuda. Posso revisar o texto, mas não sei dizer o que vão responder lá."
               ]
             },
             "obligations": [
@@ -1300,12 +1268,12 @@
                 "tone": "plain",
                 "outcome": "engaged",
                 "label": {
-                  "en": "Should I list my village work?",
-                  "pt": "Devo citar o que fiz na vila?"
+                  "en": "Should I mention what I've done here?",
+                  "pt": "Devo citar o que já fiz por aqui?"
                 },
                 "phrases": [
-                  "should i mention what i have done for the village",
-                  "devo mencionar o que fiz pela vila"
+                  "should i mention what i did for the village",
+                  "devo citar o que fiz pela vila"
                 ],
                 "disposition": {
                   "familiarity": 1
@@ -1319,22 +1287,18 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Only the parts that fit the request. Concrete chores you've handled carry way more weight than boasting."
+                      "Only what fits the ask. Real problems you've solved mean way more than bragging."
                     ],
                     "pt": [
-                      "Só o que tiver relação com o pedido. Serviço concreto que você resolveu pesa muito mais que se gabar."
+                      "Só o que tiver a ver com o pedido. Problema real que você resolveu vale muito mais que se gabar."
                     ]
                   },
                   "min_variants": 1
                 },
                 "requires_any": [
                   "mention",
-                  "have",
-                  "done",
                   "village",
-                  "devo",
-                  "mencionar",
-                  "pela",
+                  "citar",
                   "vila"
                 ]
               },
@@ -1351,7 +1315,7 @@
                   "pt": "Prefiro pedir trabalho que título."
                 },
                 "phrases": [
-                  "i would rather ask for work before a title",
+                  "i want real work over a title",
                   "prefiro pedir trabalho antes de um titulo"
                 ],
                 "disposition": {
@@ -1375,14 +1339,10 @@
                   "min_variants": 1
                 },
                 "requires_any": [
-                  "rather",
                   "work",
-                  "before",
+                  "titles",
                   "title",
-                  "prefiro",
-                  "pedir",
                   "trabalho",
-                  "antes",
                   "titulo"
                 ]
               }
@@ -1394,12 +1354,12 @@
             }
           },
           "requires_any": [
+            "word",
+            "ask",
             "request",
-            "como",
-            "voce",
-            "faria",
-            "pedido",
-            "should"
+            "montar",
+            "escrever",
+            "pedido"
           ]
         },
         {
@@ -1411,12 +1371,12 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Ambition alone can be enough.",
-            "pt": "Às vezes a ambição já basta."
+            "en": "Ambition is a fair reason too.",
+            "pt": "Ambição também é um motivo justo."
           },
           "phrases": [
-            "sometimes ambition is reason enough",
-            "as vezes a ambicao ja e motivo suficiente"
+            "ambition can be a fair reason",
+            "ambicao tambem pode ser um bom motivo"
           ],
           "disposition": {
             "familiarity": 1
@@ -1430,22 +1390,19 @@
             "epistemic": "inferred",
             "lines": {
               "en": [
-                "Sure, that explains why you want the chair. Still leaves the question of what you'd do once you sit down."
+                "Sure, that explains why you want the seat. Doesn't answer what you'd actually do in it."
               ],
               "pt": [
-                "Certo, isso explica por que você quer a cadeira. Só falta saber o que faria depois de sentar."
+                "Certo, isso explica por que você quer o cargo. Só falta saber o que faria depois de assumir."
               ]
             },
             "min_variants": 1
           },
           "requires_any": [
-            "sometimes",
             "ambition",
             "reason",
-            "vezes",
             "ambicao",
-            "motivo",
-            "suficiente"
+            "motivo"
           ]
         }
       ],

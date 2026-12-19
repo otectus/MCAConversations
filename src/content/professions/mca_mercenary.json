@@ -24,8 +24,8 @@
     "between_jobs"
   ],
   "leave_label": {
-    "en": "I'll let you get back to your gear.",
-    "pt": "Vou deixar você voltar pro equipamento."
+    "en": "Go check your gear.",
+    "pt": "Vai lá conferir seu equipamento."
   },
   "slot_lang": {
     "mer_a_caravan_escort": {
@@ -33,8 +33,8 @@
       "pt": "uma escolta de caravana"
     },
     "mer_a_fortnight_on_a_gate": {
-      "en": "a fortnight standing on a gate",
-      "pt": "duas semanas parada num portão"
+      "en": "two weeks watching a gate",
+      "pt": "duas semanas de vigia num portão"
     },
     "mer_a_search_in_the_hills": {
       "en": "a search up in the hills",
@@ -46,11 +46,11 @@
     },
     "mer_a_family_with_a_grudge": {
       "en": "a family with a grudge",
-      "pt": "uma família com uma rixa"
+      "pt": "uma família com rixa antiga"
     },
     "mer_a_man_who_would_not_name_the_job": {
-      "en": "a man who would not name the job",
-      "pt": "um homem que não quis nomear o serviço"
+      "en": "somebody who wouldn't name the job",
+      "pt": "alguém que não quis explicar o serviço"
     },
     "mer_a_debt_collection": {
       "en": "a debt collection",
@@ -62,7 +62,7 @@
     },
     "mer_a_night_visit": {
       "en": "a visit after dark",
-      "pt": "uma visita depois do escuro"
+      "pt": "uma visita de madrugada"
     },
     "mer_the_tavern": {
       "en": "the tavern",
@@ -73,8 +73,8 @@
       "pt": "o mercado"
     },
     "mer_the_common_green": {
-      "en": "the common green",
-      "pt": "o gramado comum"
+      "en": "the village square",
+      "pt": "a praça da vila"
     }
   },
   "episodes": [
@@ -128,14 +128,14 @@
           },
           "lines": {
             "en": [
-              "Three weeks of polite excuses from %3$s, and still no coin for %2$s. Funny how the bill always goes missing.",
-              "%3$s still owes me for %2$s. Did the job clean and on time, and now I'm begging for my own coin.",
-              "I took %2$s on a handshake like an idiot. Turns out %3$s has a real short memory once the work's done."
+              "Three weeks of excuses from %3$s, still no coin for %2$s. The bill always vanishes.",
+              "Did %2$s clean and on time, and %3$s still owes me. Now I'm begging for my own coin.",
+              "Took %2$s on a handshake like an idiot. Turns out %3$s has a real short memory."
             ],
             "pt": [
-              "Três semanas de desculpa educada de %3$s, e nem sinal de moeda por %2$s. Engraçado como a conta sempre some.",
-              "%3$s ainda me deve por %2$s. Fiz o serviço limpo e no prazo, e agora tenho que implorar pelo meu.",
-              "Fechei %2$s no aperto de mão, feito idiota. Pelo jeito %3$s tem memória curta depois que o serviço acaba."
+              "Três semanas de desculpa vindo de %3$s, e nada de pagamento por %2$s. A conta sempre some.",
+              "Cumpri %2$s direito e no prazo, e %3$s ainda me deve. Agora tenho que implorar pelo meu.",
+              "Fechei %2$s no aperto de mão feito idiota. Pelo jeito %3$s tem memória curta."
             ]
           },
           "replies": [
@@ -158,7 +158,6 @@
               "requires_any": [
                 "recourse",
                 "actually",
-                "about",
                 "paid"
               ],
               "disposition": {
@@ -175,14 +174,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Ask nice once more, then ask louder. After that, well, I'd rather not find out how ugly I'm willing to get.",
-                    "Not much. Folks pay me because I look dangerous, and the second I break a door for my own coin, I'm just a bandit.",
-                    "Could drag it in front of the village headman. %2$s knows that too, which is why I get silence instead of a straight no."
+                    "Ask nice once more, then louder. Past that, I don't want to see how ugly I get.",
+                    "Not much. They pay me to look scary, yet kick one door in for my coin and I'm a bandit.",
+                    "Could drag it to the headman. That's why %2$s gives me silence instead of a straight no."
                   ],
                   "pt": [
-                    "Cobro bonito mais uma vez, depois cobro mais grosso. Passou disso, prefiro nem descobrir até onde eu vou.",
-                    "Pouca coisa. Me pagam porque eu meto medo, mas no segundo em que eu arrombar uma porta pra cobrar o meu, viro bandida.",
-                    "Posso levar pro chefe da vila. %2$s sabe disso também, por isso só me dá silêncio em vez de um não na cara."
+                    "Cobro bonito mais uma vez, depois mais grosso. Passou disso, prefiro nem ver até onde vou.",
+                    "Quase nada. Pagam pra eu meter medo, mas se eu arrombar uma porta pra cobrar, viro fora da lei.",
+                    "Posso levar pro chefe da vila. Por isso %2$s só me dá silêncio em vez de um não na cara."
                   ]
                 }
               }
@@ -233,14 +232,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "I'll take it, and I'm still hounding him for mine. Minute he pays up, it goes straight back in your pocket.",
-                    "Shouldn't be coming out of your pouch, yet here I am holding my hand out. Pride doesn't keep my armor oiled.",
-                    "Alright. That puts me on your tab instead, and I don't forget who kept my stomach full."
+                    "I'll take it, and I'm still hounding them. Minute they pay up, it goes right back to you.",
+                    "Shouldn't come from your purse, yet my hand's out. Pride doesn't keep armor oiled.",
+                    "Alright. Puts me on your tab instead, and I don't forget who kept my belly full."
                   ],
                   "pt": [
-                    "Eu aceito, mas não vou dar sossego pra ele. Na hora que ele pagar, o dinheiro volta direto pro seu bolso.",
-                    "Essa conta nem é sua, e olha eu aqui estendendo a mão. Orgulho não paga o óleo da minha armadura.",
-                    "Fechado. Agora quem fica te devendo sou eu, e eu não esqueço de quem me segurou as pontas."
+                    "Aceito, mas não vou dar sossego. Na hora que pagarem, o dinheiro volta direto pro seu bolso.",
+                    "Essa conta nem é sua, e olha minha mão estendida. Orgulho não paga o óleo da armadura.",
+                    "Fechado. Agora quem fica te devendo sou eu, e não esqueço quem me segurou as pontas."
                   ]
                 }
               }
@@ -281,14 +280,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Hate that you're right. Makes me look weak in front of the whole square, but I'll go see him Thursday.",
-                    "Smart call. A slow ruling beats a fast name for breaking kneecaps, and I've seen where that road ends.",
-                    "Didn't want the whole village chewing on my business. Funny thing is, they're probably gossiping about it already."
+                    "Hate that you're right. Makes me look weak in the square, still going Thursday.",
+                    "Smart call. A slow ruling beats a fast name for breaking kneecaps. Seen how that ends.",
+                    "Didn't want the whole village in my business. Truth is, they're gossiping already."
                   ],
                   "pt": [
-                    "Que ódio que você tem razão. Fico com cara de quem não se vira na praça, mas quinta-feira eu vou lá.",
-                    "Bem pensado. Melhor esperar uma decisão lenta do que ganhar fama de quebradora de joelho, já vi onde isso termina.",
-                    "Evitei porque não queria a vila inteira fofocando da minha vida. O pior é que já devem estar falando mesmo."
+                    "Que ódio que você tem razão. Fico mal na praça, mas quinta-feira eu vou lá.",
+                    "Bem pensado. Melhor decisão lenta do que fama de quebrar joelho. Já vi onde isso acaba.",
+                    "Evitei pra não virar assunto da vila. No fundo, já devem estar fofocando mesmo."
                   ]
                 }
               }
@@ -311,13 +310,13 @@
           "lines": {
             "en": [
               "Got paid. No apology, just coin on the table and %2$s crossed off my ledger.",
-              "Finally squared up. Half of it was salt pork and bad turnips, so I'm calling it dinner and a laugh.",
-              "Done and dusted. Bought myself a cheap notebook after %2$s, because I'm never working on a handshake again."
+              "Squared up at last. Part of it was salt pork and limp turnips, so I'm calling it dinner.",
+              "Done and dusted. Bought a cheap notebook after %2$s. Never working on handshakes again."
             ],
             "pt": [
-              "Recebi. Sem pedido de desculpa, só moeda na mesa e %2$s riscado do caderno.",
-              "Acertou tudo no fim. Metade veio em carne salgada e nabo murcho, então virou janta e piada.",
-              "Resolvido. Comprei um caderninho barato depois de %2$s, porque no aperto de mão eu não trabalho nunca mais."
+              "Recebi. Sem desculpa, só moeda na mesa para encerrar %2$s de vez.",
+              "Acertou tudo no fim. Parte veio em carne salgada e nabo murcho, então virou janta.",
+              "Resolvido. Comprei um caderno depois de fazer %2$s. No aperto de mão eu não trabalho mais."
             ]
           },
           "replies": [
@@ -356,14 +355,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Ink and two witnesses. Three weeks of chasing pay taught me to love boring paperwork.",
-                    "Every single time. Anyone who gets offended when I pull out a quill is telling me to walk right back out.",
-                    "Used to think contracts meant calling folks liars. Turns out paper just keeps everybody honest so I don't have to guess."
+                    "Ink and two witnesses. Three weeks chasing coin taught me to love boring paperwork.",
+                    "Every time. Anyone who bristles when I pull out a quill is telling me to walk.",
+                    "Used to think contracts called people liars. Turns out paper just saves everyone guessing."
                   ],
                   "pt": [
-                    "Tinta e duas testemunhas. Três semanas correndo atrás de pagamento me ensinaram a gostar de papelada chata.",
-                    "Sempre. Quem faz cara feia na hora que eu puxo a pena já tá me avisando pra dar meia-volta.",
-                    "Antes eu achava que contrato era chamar os outros de mentiroso. No fim, o papel só deixa tudo claro pra eu não precisar desconfiar."
+                    "Tinta e duas testemunhas. Três semanas cobrando me ensinaram a amar papelada chata.",
+                    "Sempre. Quem faz cara feia quando puxo a pena já tá me avisando pra ir embora.",
+                    "Antes eu achava que contrato era chamar os outros de mentiroso. O papel só evita dor de cabeça."
                   ]
                 }
               }
@@ -408,14 +407,14 @@
           },
           "lines": {
             "en": [
-              "Turned down %2$s last month. Doesn't stop my empty purse from reminding me what it paid every morning.",
-              "Got asked to handle %2$s. Quick coin, easy work, just meant selling my stomach for an hour.",
-              "Somebody wanted %2$s done and figured my scars made me cheap. I passed, and they hired another sword by Saturday."
+              "Turned down %2$s last month. My empty purse still reminds me what it paid every morning.",
+              "Got offered %2$s. Quick coin, short job, just meant selling my stomach for an hour.",
+              "Someone wanted %2$s and figured my scars meant I'd take anything. I passed, so they hired somebody else."
             ],
             "pt": [
-              "Recusei %2$s mês passado. Só que minha bolsa vazia faz questão de me lembrar do pagamento todo santo dia.",
-              "Me chamaram pra fazer %2$s. Dinheiro rápido, serviço curto, mas eu ia ter que engolir meu próprio estômago por uma hora.",
-              "Queriam %2$s e olharam pra minha cara achando que eu topava qualquer coisa. Disse não, e no sábado já tinham achado outra espada."
+              "Recusei %2$s mês passado. Minha bolsa vazia me lembra desse dinheiro todo santo dia.",
+              "Me chamaram pra fazer %2$s. Dinheiro rápido, mas ia ter que engolir meu estômago por uma hora.",
+              "Queriam %2$s e olharam minhas cicatrizes achando que eu topava tudo. Neguei, acharam outro."
             ]
           },
           "replies": [
@@ -452,14 +451,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Easy. If the other side can't say no or swing back, I'm not swinging either.",
-                    "I look at who's shaking when I walk up. If they didn't earn it, find somebody else's boot.",
-                    "Depends on the year, honestly. Couple winters back I'd have taken worse, and I'm glad I grew out of it."
+                    "Simple. If the other side can't say no or swing back, I'm not swinging either.",
+                    "I check who's shaking when I walk up. If they didn't earn it, find another boot.",
+                    "Shifts with the years. A few winters ago I'd have taken worse. Glad I grew past that."
                   ],
                   "pt": [
                     "Simples. Se o outro lado não pode dizer não nem revidar, eu também não bato.",
-                    "Eu olho quem tá tremendo quando eu chego. Se não fez por onde, que procurem a bota de outra pessoa.",
-                    "Muda com o tempo, pra ser sincera. Uns anos atrás eu já aceitei coisa pior, e ainda bem que criei vergonha."
+                    "Olho quem tá tremendo quando eu chego. Se não fez por onde, procurem outra bota.",
+                    "Muda com o tempo. Uns anos atrás eu teria aceitado coisa pior. Ainda bem que mudei."
                   ]
                 }
               }
@@ -504,14 +503,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Cost me firewood till spring. Easy to have principles when your belly's full, harder when you're counting logs.",
-                    "Yeah, well. Folk think you're either bragging or crazy, when really you're just staring at an empty stewpot.",
-                    "Worst part is they still got it done. At least it wasn't my boots on their porch, and I can sleep on that."
+                    "Cost me firewood till spring. Principles are easy on a full stomach, tough counting logs.",
+                    "Yeah, well. People think it's pride or stubbornness, when really it's an empty stewpot.",
+                    "Worst part is they got it done anyway. Least it wasn't my boots on their porch."
                   ],
                   "pt": [
-                    "Custou minha lenha até a primavera. Ter princípio de barriga cheia é mole, difícil é contando tora.",
-                    "Pois é. O pessoal acha que é pose ou teimosia, quando na verdade é só conta ruim e panela vazia.",
-                    "O pior é saber que fizeram mesmo assim. Pelo menos não foi a minha bota na porta deles, e nisso eu deito tranquila."
+                    "Custou minha lenha até a primavera. Ter princípio de barriga cheia é fácil, duro é contando tora.",
+                    "Pois é. O pessoal acha que é pose ou teimosia, quando na real é só conta ruim e panela vazia.",
+                    "O pior é que fizeram mesmo assim. Pelo menos não foi minha bota na porta deles, e nisso eu durmo em paz."
                   ]
                 }
               }
@@ -552,19 +551,19 @@
             "duty"
           ],
           "prompt": {
-            "en": "How folks treat you here.",
+            "en": "How people treat you here.",
             "pt": "Como te olham por aqui."
           },
           "lines": {
             "en": [
-              "Half the chatter at %2$s dries up the second my scabbard scrapes a bench. Kept count one night just to depress myself.",
-              "Folks at %2$s made up their minds about me before I ordered my first mug. Smiling hasn't budged them an inch.",
-              "Everybody wants me around when wolves show up, just not at %2$s when they're eating. Useful and unwelcome, same breath."
+              "Chatter at %2$s dies the second my scabbard scrapes a bench. Counted once just to feel awful.",
+              "People at %2$s judged me before my first mug landed. Smiling hasn't budged them an inch.",
+              "Everyone loves me when wolves show up, just not at %2$s during supper. Useful and unwelcome."
             ],
             "pt": [
-              "Metade da conversa em %2$s morre na hora que minha bainha raspa no banco. Fiquei contando uma noite só pra passar raiva.",
-              "O povo em %2$s já decidiu quem eu sou antes de eu abrir a boca. Tentar ser simpática não adiantou nada.",
-              "Todo mundo me quer por perto quando aparece lobo, só não em %2$s na hora da comida. Útil e malvista ao mesmo tempo."
+              "A conversa morre lá para %2$s assim que minha bainha raspa no banco. Já até contei de raiva.",
+              "Quem frequenta %2$s já decidiu quem eu sou antes de eu falar. Sorrir não adiantou nada.",
+              "Todo mundo me quer perto quando aparece lobo, só não visitando %2$s na hora da comida."
             ]
           },
           "replies": [
@@ -587,7 +586,7 @@
               "requires_any": [
                 "bother",
                 "sting",
-                "under"
+                "skin"
               ],
               "disposition": {
                 "familiarity": 2
@@ -600,14 +599,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Only up close. A crowd staring I can ignore, it's the one neighbor turning their shoulder that stings.",
-                    "Depends on the week. Some days I shrug it off, other days I'm eleven again, standing in a doorway nobody asked me into.",
-                    "Sure it does. Anyone in my boots claiming they don't care is lying through their teeth."
+                    "Only up close. A crowd staring doesn't bother me, it's when a neighbor looks away that stings.",
+                    "Depends on the week. Some days I just shrug it off, other days I feel like a kid who wasn't invited.",
+                    "Course it does. Anyone in my boots claiming they don't care is lying straight to your face."
                   ],
                   "pt": [
-                    "Só de perto. Olhar torto de multidão eu ignoro, o que dói é quando um conhecido vira a cara.",
-                    "Depende da semana. Tem dia que eu nem ligo, tem dia que me sinto com onze anos de novo, parada na porta sem convite.",
-                    "Claro que mexe. Quem faz o que eu faço e jura que não tá nem aí tá mentindo feio."
+                    "Só de perto. Olhar torto de multidão eu ignoro, o que dói é um conhecido virar a cara.",
+                    "Depende da semana. Tem dia que nem ligo, tem dia que me sinto com onze anos sem convite.",
+                    "Claro que mexe. Quem vive do que eu faço e jura que não liga tá mentindo feio."
                   ]
                 }
               }
@@ -626,12 +625,12 @@
               },
               "phrases": [
                 "keep sitting down there anyway",
-                "carry on showing up there"
+                "keep showing up there"
               ],
               "requires_any": [
                 "sitting",
                 "showing",
-                "carry"
+                "anyway"
               ],
               "disposition": {
                 "respect": 3,
@@ -650,14 +649,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Plan to. Takes about four years to wear a village down, and I've already burned through one.",
-                    "I'll keep my stool warm. Costs less breath than arguing, and my feet hurt too much to stand anyway.",
-                    "Fair enough. I'll keep buying my round and let them get used to my ugly mug."
+                    "Plan to. Takes four years to wear a village down, and I've burned through one.",
+                    "I'll keep my stool warm. Costs less breath than arguing, and my feet ache anyway.",
+                    "Alright. I'll keep buying my round and let them get used to my ugly mug."
                   ],
                   "pt": [
-                    "É o plano. Leva uns quatro anos pra cansar uma vila inteira, e eu já queimei um.",
-                    "Vou continuar esquentando o banco. Gasta menos fôlego que brigar, e meu pé já tá doendo demais pra ficar em pé.",
-                    "Justo. Continuo pagando minha rodada e deixo eles se acostumarem com a minha cara."
+                    "É o plano. Leva uns quatro anos pra cansar uma vila, e eu já queimei um.",
+                    "Vou continuar esquentando o banco. Gasta menos fôlego que brigar, e meu pé tá doendo.",
+                    "Fechado. Continuo pagando minha rodada até se acostumarem com a minha cara."
                   ]
                 }
               }
@@ -679,14 +678,14 @@
           },
           "lines": {
             "en": [
-              "Somebody held a chair for me at %2$s last night. Just an empty stool, and I've been grinning like a fool all morning.",
-              "Nobody hushes up when I walk into %2$s anymore. Couldn't tell you when it stopped, I just noticed my ale didn't taste tense.",
-              "Took near four years, but %2$s finally treats me like an old bench by the wall. Best compliment I've had in ages."
+              "Someone saved me a seat at %2$s last night. Just an empty stool, and I grinned all morning.",
+              "Nobody hushes up when I walk into %2$s now. Didn't notice when it stopped, just felt lighter.",
+              "Took four years, and now %2$s treats me like an old bench by the wall. Best compliment ever."
             ],
             "pt": [
-              "Guardaram uma cadeira pra mim em %2$s ontem à noite. Um simples banquinho vazio, e eu tô sorrindo feito boba desde cedo.",
-              "Ninguém mais fecha a cara quando eu entro em %2$s. Nem sei quando parou, só reparei que a conversa continuou normal.",
-              "Levou quase quatro anos, mas %2$s finalmente me trata feito um banco velho encostado na parede. Melhor elogio que já recebi."
+              "Guardaram lugar pra mim indo até %2$s ontem à noite. Só um banco vazio, e passei o dia rindo.",
+              "Ninguém mais fecha a cara quando cruzo %2$s. Nem vi quando parou, a conversa só seguiu.",
+              "Levou quase quatro anos, mas vendo %2$s hoje, já me tratam como mobília da casa. Melhor elogio."
             ]
           },
           "replies": [
@@ -723,14 +722,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Guess so. Nothing glorious about sitting on a splintered bench for four winters, yet here we are.",
-                    "Yeah. Won't lie, I had my pack strapped by the door twice, ready to walk out before dawn.",
-                    "Half my job is just being too stubborn to leave before the trouble gets bored and goes home."
+                    "Guess so. Nothing flashy about sitting on a splintered bench four winters, yet it worked.",
+                    "Yeah. Won't lie, my pack was by the door twice, ready to walk out before dawn.",
+                    "Most of this job is just being too stubborn to leave before trouble gets bored."
                   ],
                   "pt": [
-                    "Acho que sim. Não tem nada de bonito em esquentar banco lascado por quatro invernos, mas funcionou.",
-                    "Pois é. Não vou mentir, já deixei a mochila pronta perto da porta duas vezes, quase indo embora antes do sol nascer.",
-                    "Metade do meu ofício é só ser teimosa demais pra sair antes de a encrenca cansar e ir pra casa."
+                    "Acho que sim. Nada de bonito em esquentar banco lascado quatro invernos, mas funcionou.",
+                    "Pois é. Não minto, deixei a mochila na porta duas vezes, quase sumindo de madrugada.",
+                    "Boa parte do serviço é só teimosia pura até a encrenca cansar e ir embora."
                   ]
                 }
               }
@@ -742,8 +741,8 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Need something else?",
-      "pt": "Precisa de mais alguma coisa?"
+      "en": "Got another question?",
+      "pt": "Tem outra pergunta?"
     },
     "bridge": {
       "label": {
@@ -752,7 +751,8 @@
       },
       "requires_any": [
         "hardest",
-        "hired"
+        "hired",
+        "contracts"
       ],
       "phrases": [
         "what is the hardest part of being hired",
@@ -760,8 +760,8 @@
       ]
     },
     "leave": {
-      "en": "Better let you check your kit.",
-      "pt": "Melhor te deixar com seu equipamento."
+      "en": "Go oil your straps.",
+      "pt": "Vai lá cuidar do seu equipamento."
     }
   }
 }

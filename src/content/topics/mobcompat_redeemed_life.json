@@ -9,42 +9,42 @@
   "return_question": "conversations.cat.mobcompat",
   "leave_lines": {
     "en": [
-      "Still learning what quiet mornings feel like without a watchtower horn.",
-      "Every day inside real walls beats a dozen cold outpost nights.",
-      "Thank you for letting an old mistake become a real beginning."
+      "Still getting used to waking up without a watchtower horn going off.",
+      "One good day inside real walls beats a dozen freezing nights at an outpost.",
+      "Thanks for giving me a real shot at starting over."
     ],
     "pt": [
-      "Ainda aprendendo como sao manhas tranquilas sem berrante de vigia.",
-      "Cada dia entre muros de verdade vale dez noites frias em posto de saque.",
-      "Obrigado por transformar um erro velho em comeco honesto."
+      "Ainda tô me acostumando a acordar sem trombeta de vigia tocando.",
+      "Um dia bom dentro desses muros vale por dez noites geladas no posto.",
+      "Valeu por me dar uma chance de verdade pra recomeçar."
     ]
   },
   "ages": ["teen", "adult"],
   "leave_label": {
-    "en": "I'm glad you made a home here.",
-    "pt": "Fico feliz que tenha feito casa aqui."
+    "en": "Glad you've made a home here.",
+    "pt": "Que bom que você fez um lar aqui."
   },
   "followup": {
     "prompt": {
-      "en": "Settling into town life brings plenty to reflect on.",
-      "pt": "Viver na vila traz muita coisa para refletir."
+      "en": "Life in town takes some getting used to. Anything else on your mind?",
+      "pt": "A vida na vila ainda me surpreende. Mais alguma coisa?"
     },
     "leave": {
-      "en": "Back to honest chores, then.",
-      "pt": "De volta ao trabalho honesto, entao."
+      "en": "Alright, back to chores for me.",
+      "pt": "Bom, vou voltar pras minhas tarefas."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Tradesfolk still glance twice when I pass the square, yet nobody bolts their shutters like before.",
-        "Leaving old raids behind feels heavier—and better—than I ever pictured.",
-        "An honest day's work inside these walls warms colder memories away faster than any bonfire."
+        "Shopkeepers still look twice when I pass the square, but nobody slams their shutters anymore.",
+        "Walking away from the raids was harder than I thought. Still the best call I ever made.",
+        "Doing an honest day's work here clears my head better than I expected."
       ],
       "pt": [
-        "O povo ainda olha duas vezes quando passo na praca, mas ninguem tranca a janela como antes.",
-        "Deixar os velhos saques para tras pesa mais—e vale mais—do que imaginei.",
-        "Um dia honesto de trabalho dentro destes muros espanta memorias antigas mais depressa que fogueira."
+        "O pessoal das bancas ainda olha duas vezes quando passo na praça, mas ninguém bate a janela mais.",
+        "Largar os saques foi mais difícil do que eu pensava. Mesmo assim, foi a melhor escolha que fiz.",
+        "Um dia de trabalho honesto aqui clareia minha cabeça mais do que eu imaginava."
       ]
     },
     "open": {
@@ -56,19 +56,19 @@
       "shape": "observe",
       "obligations": ["clarify", "acknowledge"],
       "prompt": {
-        "en": "A former outlaw learning how a town lives.",
-        "pt": "Um antigo exilado aprendendo a viver na vila."
+        "en": "Getting used to life inside the village.",
+        "pt": "Se acostumando à vida dentro da vila."
       },
       "lines": {
         "en": [
-          "Still strange trading boots of an outland raider for quiet cobblestones inside peaceful walls.",
-          "Some mornings I catch myself bracing for crossbow fire before realizing the noise is just market carts.",
-          "Neighbors give cautious nods now—earning half a town's patience takes steadier work than battle."
+          "Still feels weird trading muddy raid trails for paved streets and an actual roof.",
+          "Some mornings I still flinch at a loud bang before realizing it's just a market cart.",
+          "Neighbors actually nod at me now. Earning a town's trust takes way more patience than fighting."
         ],
         "pt": [
-          "Ainda estranho trocar botas de saqueador pelas pedras calmas de uma vila em paz.",
-          "Certas manhas ainda me preparo para emboscada antes de notar que o barulho e carroca da feira.",
-          "Os vizinhos ja acenam com calma—conquistar paciencia da vila exige mais firmeza que combate."
+          "Ainda parece estranho trocar trilha de saque por rua calçada e teto de verdade.",
+          "Tem manhã que ainda me assusto com barulho alto antes de ver que é só carroça da feira.",
+          "Os vizinhos já até acenam pra mim. Ganhar a confiança de uma vila pede mais paciência que lutar."
         ]
       },
       "replies": [
@@ -79,12 +79,12 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "How are the villagers treating you since your redemption?",
-            "pt": "Como os aldeoes tem tratado voce desde a redencao?"
+            "en": "How are the neighbors treating you since you settled in?",
+            "pt": "Como os vizinhos tão te tratando desde que você se mudou pra cá?"
           },
-          "phrases": ["how are villagers treating you since redemption", "fitting in with neighbors"],
-          "phrases_pt": ["como os aldeoes tratam voce desde a redencao", "como esta a convivencia com vizinhos"],
-          "requires_any": ["redemption", "neighbors", "redencao", "vizinhos", "aldeoes"],
+          "phrases": ["how are villagers treating you since redemption", "how are neighbors treating you here"],
+          "phrases_pt": ["como os vizinhos estão te tratando", "como os aldeões te tratam desde a redenção"],
+          "requires_any": ["neighbors", "redemption", "vizinhos", "redencao", "aldeoes"],
           "disposition": {"warmth": 2, "trust": 2},
           "reaction": {
             "id": "neighbors_described",
@@ -93,14 +93,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Half keep watchful eyes on my belt, the other half quietly slide extra bread beside my door. Better than arrows.",
-                "Children ask blunt questions about my scars; elders nod once they see me hauling planks instead of banners.",
-                "Rumors travel faster than bells, yet honest work slows the worst tongues down."
+                "Some still eye my belt when I pass, while others leave spare bread by my door. Beats arrows.",
+                "Kids ask blunt questions about my scars. Elders relax once they see me hauling wood instead of weapons.",
+                "Gossip moves fast in a small town, though showing up and doing the work shuts most of it down."
               ],
               "pt": [
-                "Metade ainda vigia minhas maos, outra metade deixa pao quente perto da porta. Muito melhor que flechas.",
-                "Criancas perguntam das cicatrizes sem filtro; mais velhos aprovam vendo madeira carregada em vez de armas.",
-                "Boatos correm depressa, mas trabalho constante acalma ate as linguas mais desconfiadas."
+                "Uns ainda ficam de olho no meu cinto, enquanto outros deixam pão na minha porta. Bem melhor que flecha.",
+                "As crianças perguntam direto das cicatrizes. Os mais velhos relaxam quando me veem carregando madeira.",
+                "Fofoca corre rápido em vila pequena, mas trabalhar direito cala quase todo mundo."
               ]
             },
             "epistemic": "inferred",
@@ -115,11 +115,11 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "You earned this second life—keep building something true.",
-            "pt": "Voce conquistou essa segunda chance—continue construindo algo verdadeiro."
+            "en": "You earned this second chance. Keep building a life here.",
+            "pt": "Você conquistou essa segunda chance. Continua construindo sua vida aqui."
           },
           "phrases": ["you earned this second chance", "keep building your new life"],
-          "phrases_pt": ["voce conquistou essa segunda chance", "continue sua nova vida"],
+          "phrases_pt": ["você mereceu essa segunda chance", "continua construindo sua nova vida"],
           "requires_any": ["chance", "building", "vida"],
           "disposition": {"trust": 3, "warmth": 3, "respect": 2},
           "affection": {
@@ -135,14 +135,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Having someone stand behind the risk means everything—I will not waste the grace shown here.",
-                "Each sunrise inside peace feels borrowed at first, until sweat turns it into home.",
-                "Thank you. Few travelers believe an outlaw can learn better steps."
+                "Means a lot having someone in my corner. I'm not going to blow this chance.",
+                "At first every morning here felt borrowed. Putting in real work finally makes it feel like home.",
+                "Thanks. Not many travelers believe someone like me can actually change."
               ],
               "pt": [
-                "Ter alguem confiando nessa virada vale tudo—nao vou desperdiçar a graca recebida.",
-                "Todo amanhecer em paz parece emprestado no comeco, ate o suor transformar em lar.",
-                "Obrigado. Poucos viajantes acreditam que um proscrito aprende novo caminho."
+                "Faz muita diferença ter alguém do meu lado. Não vou desperdiçar essa chance.",
+                "No começo parecia tudo emprestado. Mas trabalhar todo dia finalmente faz parecer meu lar.",
+                "Obrigado. Pouca gente acredita que alguém como eu consegue mudar de verdade."
               ]
             },
             "epistemic": "inferred",
@@ -157,12 +157,12 @@
           "tone": "blunt",
           "outcome": "resisted",
           "label": {
-            "en": "Old raiders rarely drop their habits cleanly.",
-            "pt": "Saqueadores antigos raramente largam velhos costumes direito."
+            "en": "Old raiders don't usually drop their habits that easily.",
+            "pt": "Saqueadores antigos não costumam largar os velhos hábitos tão fácil."
           },
           "phrases": ["old raiders rarely drop old habits", "outlaws rarely change their habits"],
-          "phrases_pt": ["saqueadores raramente largam costumes", "exilados mudam pouco de habito"],
-          "requires_any": ["habits", "raiders", "outlaws", "costumes", "habito"],
+          "phrases_pt": ["saqueadores dificilmente largam os hábitos", "bandidos quase nunca mudam de costume"],
+          "requires_any": ["raiders", "outlaws", "habitos", "costume"],
           "disposition": {"warmth": -2, "tension": 3},
           "affection": {
             "decision": "topic.redeemed_life.doubted",
@@ -177,14 +177,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Believe it or doubt it—these calloused palms work honest soil now either way.",
-                "Think what you please, traveler. Yesterday's dirt does not choose tomorrow's crop.",
-                "Sharp words stay cheap when you aren't the one swallowing pride to stay peaceful."
+                "Believe me or don't. Either way, I'm out here working honest ground.",
+                "Think whatever you want. What I did back then doesn't decide who I am now.",
+                "Easy to talk tough when you're not the one swallowing your pride every day."
               ],
               "pt": [
-                "Acredite ou duvide—essas maos calejadas trabalham em terra honesta de qualquer jeito.",
-                "Pense o que quiser. A lama de ontem nao escolhe a colheita de amanha.",
-                "Criticar custa pouco quando nao e voce quem engole o orgulho pela paz."
+                "Acredita se quiser. De qualquer jeito, tô aqui trabalhando direito.",
+                "Pensa o que quiser. O que eu fiz lá atrás não decide quem eu sou agora.",
+                "É fácil falar duro quando não é você quem engole o orgulho todo dia."
               ]
             },
             "epistemic": "inferred",
@@ -204,19 +204,19 @@
       "shape": "reminisce",
       "obligations": ["clarify", "acknowledge"],
       "prompt": {
-        "en": "Everyday peace inside quiet walls.",
-        "pt": "A paz cotidiana entre muros calmos."
+        "en": "Everyday life inside the village.",
+        "pt": "O dia a dia dentro da vila."
       },
       "lines": {
         "en": [
-          "Learning neighbors' names instead of target counts inside this village feels like waking from a decade-long fog.",
-          "Even the iron golem merely tilts his head when I carry timber past the fountain now.",
-          "Small mornings—warm soup, dry boots, quiet bells—hold weight no hoard ever had."
+          "Knowing my neighbors' names instead of scouting their roofs feels like living a whole different life.",
+          "Even the iron golem just tilts its head now when I haul lumber past the fountain.",
+          "Warm soup, dry boots, and a normal morning beat any pile of loot I ever saw."
         ],
         "pt": [
-          "Aprender o nome dos vizinhos em vez de alvos nesta vila parece acordar de uma nevoa de dez anos.",
-          "Ate o golem de ferro so inclina a cabeca quando carrego tabuas perto da fonte.",
-          "Manhas simples—caldo quente, botas secas, sinos calmos—valem mais que qualquer tesouro."
+          "Saber o nome dos vizinhos em vez de vigiar os telhados parece outra vida.",
+          "Até o golem de ferro só inclina a cabeça agora quando eu passo com madeira perto da fonte.",
+          "Caldo quente, bota seca e uma manhã normal ganham de qualquer saque que já vi."
         ]
       },
       "replies": [
@@ -227,12 +227,12 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What small town habit feels strangest to get used to?",
-            "pt": "Qual costume simples da vila ainda parece mais novo para voce?"
+            "en": "What part of town routine still feels weird to you?",
+            "pt": "O que na rotina da vila ainda parece estranho pra você?"
           },
-          "phrases": ["what town habit feels newest", "what daily custom surprises you"],
-          "phrases_pt": ["qual costume da vila parece mais novo", "o que surpreende na rotina calma"],
-          "requires_any": ["habit", "custom", "costume", "rotina"],
+          "phrases": ["what town routine feels weird", "what daily habit still surprises you"],
+          "phrases_pt": ["o que na rotina da vila parece estranho", "qual costume da vila ainda te surpreende"],
+          "requires_any": ["routine", "habit", "rotina", "costume"],
           "disposition": {"warmth": 2},
           "reaction": {
             "id": "custom_described",
@@ -241,14 +241,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Saying goodnight to neighbors without checking shutters or setting camp sentries first.",
-                "Watching merchants haggle over pumpkins loud enough to hear twice down the square—peace sounds noisy and warm.",
-                "Leaving doors unbarred until dusk while children chase chickens past the garden."
+                "Just saying goodnight to a neighbor instead of posting a lookout first.",
+                "Hearing merchants argue over pumpkin prices across the square. Peace is louder than I figured.",
+                "Leaving my door unlocked till sundown while kids chase chickens past the fence."
               ],
               "pt": [
-                "Dar boa noite aos vizinhos sem conferir janelas nem escalar sentinela antes.",
-                "Ouvir mercadores discutindo preco de abobora bem alto—a paz tem som vivo e quente.",
-                "Deixar a porta destrancada ao entardecer enquanto criancas correm pelo quintal."
+                "Só dar boa noite pro vizinho sem ter que escalar sentinela antes.",
+                "Ouvir os mercadores brigando por preço de abóbora na praça. A paz é mais barulhenta do que achei.",
+                "Deixar a porta destrancada até escurecer enquanto as crianças correm atrás das galinhas."
               ]
             },
             "epistemic": "inferred",
@@ -263,12 +263,12 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Quiet roots belong to you cleanly now—rest easier.",
-            "pt": "Raizes tranquilas pertencem a voce agora—descanse melhor."
+            "en": "You belong here now. You can finally take it easy.",
+            "pt": "Seu lugar é aqui agora. Pode descansar tranquilo."
           },
-          "phrases": ["quiet roots belong to you now", "rest easy in your new home"],
-          "phrases_pt": ["raizes tranquilas agora sao suas", "descanse tranquilo em seu lar"],
-          "requires_any": ["roots", "home", "raizes", "lar"],
+          "phrases": ["you belong here in your new home", "rest easy in your new home"],
+          "phrases_pt": ["seu lugar é aqui no seu novo lar", "descanse tranquilo no seu lar"],
+          "requires_any": ["belong", "home", "lugar", "lar"],
           "disposition": {"trust": 2, "warmth": 3},
           "reaction": {
             "id": "home_affirmed",
@@ -277,14 +277,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Rest comes easier every single week thanks to folks like you.",
-                "May these roofs keep faith as kindly with you as you kept faith with me.",
-                "Roots settle deeper than any tent stake ever did."
+                "It gets a little easier to unwind every week, mostly because of people like you.",
+                "Hope this town is always as good to you as you've been to me.",
+                "Having an actual house beats living out of a tent any day of the week."
               ],
               "pt": [
-                "O descanso vem mais leve cada semana gracas a gente como voce.",
-                "Que estes tetos sejam tao generosos com voce quanto voce foi comigo.",
-                "Raizes firmam mais fundo que qualquer estaca de acampamento."
+                "Fica mais fácil relaxar a cada semana, muito por causa de gente como você.",
+                "Tomara que esta vila seja sempre tão boa com você quanto você foi comigo.",
+                "Ter uma casa de verdade ganha de morar em barraca qualquer dia."
               ]
             },
             "epistemic": "inferred",
@@ -312,17 +312,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 36,
-      "prompt": {"en": "Looking back at the hour arms fell.", "pt": "Relembrando a hora em que baixou as armas."},
+      "prompt": {"en": "Looking back on the day they surrendered.", "pt": "Lembrando o dia em que largou as armas."},
       "lines": {
         "en": [
-          "Funny how one moment changes an entire road—laying down an outlaw banner and holding a promise of peace instead.",
-          "Whenever frost hits dawn air, I still see you choosing mercy over finishing a beaten enemy.",
-          "Do you know how rare it is for an outcast to keep all their memories and still want to belong?"
+          "Wild how one split-second choice changes everything. I put my weapon down, and here I am.",
+          "On cold mornings I still think back to when you spared me instead of finishing the fight.",
+          "I still remember every messy bit of my old life. Weird thing is, I actually want to stay here now."
         ],
         "pt": [
-          "Curioso como um instante muda tudo—deixar o estandarte antigo para segurar uma promessa de paz.",
-          "Quando o frio bate de manha, ainda lembro voce escolhendo poupar quem ja havia caido.",
-          "Sabe quao raro e um proscrito guardar cada lembranca antiga e mesmo assim escolher ficar?"
+          "Louco como uma escolha de um segundo muda tudo. Eu larguei a arma, e olha onde eu tô.",
+          "Nas manhãs frias eu ainda lembro de quando você me poupou em vez de terminar a luta.",
+          "Eu ainda lembro de toda a bagunça da minha vida antiga. O estranho é que agora eu quero ficar."
         ]
       },
       "replies": [
@@ -333,12 +333,12 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Choosing peace when everything pushed toward ruin takes real spine.",
-            "pt": "Escolher a paz quando tudo empurrava para ruina exige coragem rara."
+            "en": "Walking away from all that takes real courage.",
+            "pt": "Largar tudo aquilo e escolher a paz pede coragem de verdade."
           },
-          "phrases": ["choosing peace took real courage", "choose peace instead of ruin"],
-          "phrases_pt": ["escolher a paz pediu coragem", "mudar de rumo exige firmeza"],
-          "requires_any": ["peace", "courage", "paz", "coragem", "firmeza"],
+          "phrases": ["choosing peace took real courage", "walking away took real courage"],
+          "phrases_pt": ["escolher a paz pediu coragem", "mudar de vida exige coragem"],
+          "requires_any": ["courage", "peace", "coragem", "paz"],
           "disposition": {"trust": 3, "respect": 3},
           "reaction": {
             "id": "deeply_moved",
@@ -346,14 +346,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "It took both of us—one to hold back the final blow, one to swallow decades of bitter pride.",
-                "May we never trade quiet lanterns back for siege smoke again.",
-                "Hearing that steadies the whole week ahead."
+                "Took both of us. You had to hold back, and I had to swallow years of stubborn pride.",
+                "Let's make sure we never go back to fighting like that again.",
+                "Appreciate you saying that. Makes the whole week feel a little lighter."
               ],
               "pt": [
-                "Precisou dos dois—um segurar o golpe final, outro engolir anos de orgulho amargo.",
-                "Que nunca troquemos lanternas calmas por fumaca de cerco outra vez.",
-                "Ouvir isso firma meu animo pela semana inteira."
+                "Precisou dos dois. Você teve que segurar a mão, e eu tive que engolir anos de orgulho.",
+                "Tomara que a gente nunca mais tenha que voltar praquela vida de briga.",
+                "Valeu por falar isso. Deixa a semana inteira até mais leve."
               ]
             }
           }
@@ -365,8 +365,8 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Do you miss anything from the old outpost or swamp days?",
-            "pt": "Sente falta de alguma coisa dos tempos de posto ou pantano?"
+            "en": "Do you miss anything from your old camp or swamp days?",
+            "pt": "Você sente falta de alguma coisa dos tempos de acampamento ou pântano?"
           },
           "phrases": ["do you miss anything from the old days", "miss your former camps"],
           "phrases_pt": ["sente falta dos velhos tempos", "lembra dos antigos acampamentos"],
@@ -378,14 +378,14 @@
             "polarity": "mixed",
             "lines": {
               "en": [
-                "Mostly the stars over high pines—not the hunger, not the sirens, never the endless watches.",
-                "Only old workshop tricks and strong black tea by rainlight. None of the raids.",
-                "Truthfully, peace feels softer than I ever expected—and warm hearths spoil a soldier fast."
+                "Maybe the stars above the tall pines. Definitely not the hunger or pulling night watch.",
+                "Just a few workshop tricks and strong black tea when it rained. None of the raids.",
+                "Honestly? A warm fire and a real bed spoil you fast. I'm not giving that up."
               ],
               "pt": [
-                "So as estrelas acima dos pinheiros—nunca a fome, nem os alarmes, nem as vigias sem fim.",
-                "Apenas truques antigos de oficina e cha forte na chuva. Saque nenhum.",
-                "Na verdade, paz conforta mais do que esperei—e lareira quente desacostuma qualquer vigia."
+                "Talvez as estrelas em cima dos pinheiros. Com certeza não a fome nem ficar de vigia.",
+                "Só uns truques de oficina e chá preto forte em dia de chuva. Os saques, nunca.",
+                "Sendo sincero? Fogo quentinho e cama de verdade acostumam rápido. Não abro mão disso."
               ]
             }
           }
@@ -407,17 +407,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 50,
-      "prompt": {"en": "A past broken truce still lingers beneath the fresh start.", "pt": "Uma tregua quebrada ainda ecoa sob a nova vida."},
+      "prompt": {"en": "Old tension from a broken truce still lingers.", "pt": "A tensão de uma trégua quebrada ainda pesa um pouco."},
       "lines": {
         "en": [
-          "Even in honest town clothes, my ribs still flinch whenever someone steps up too quickly behind me.",
-          "Being cut down after surrendering left a knot I am still untying, even now that I live here beside you.",
-          "Redemption washes the banner off my shoulders, yet it does not erase every bruised memory overnight."
+          "Even in normal town clothes, I still tense up when someone walks up too fast behind me.",
+          "Getting hit after I surrendered stuck with me. Even as neighbors, it's hard to shake.",
+          "Starting over here helped a lot, sure, but bad memories don't just vanish overnight."
         ],
         "pt": [
-          "Mesmo com roupa honesta da vila, ainda reteso os ombros se alguem corre atras de mim.",
-          "Ter sido atingido depois da rendicao deixou um no que ainda desato, mesmo vivendo aqui perto.",
-          "A redencao tira o estandarte antigo das costas, mas nao apaga ferida velha de uma noite para outra."
+          "Mesmo com roupa comum da vila, ainda fico tenso quando alguém chega rápido atrás de mim.",
+          "Levar aquele golpe depois de me render ficou na cabeça. Mesmo morando aqui, custa a passar.",
+          "Recomeçar aqui ajudou muito, claro, mas lembrança ruim não some da noite pro dia."
         ]
       },
       "replies": [
@@ -428,12 +428,12 @@
           "tone": "gentle",
           "outcome": "accepted",
           "label": {
-            "en": "What happened during that truce was wrong—let me earn back what I broke.",
-            "pt": "O que aconteceu naquela tregua foi errado—deixe-me reconquistar sua confianca."
+            "en": "Breaking that truce was on me. Let me earn your trust back.",
+            "pt": "Quebrar aquela trégua foi erro meu. Deixa eu reconquistar sua confiança."
           },
-          "phrases": ["earn back the trust i broke", "what happened in truce was wrong"],
-          "phrases_pt": ["reconquistar a confianca quebrada", "o que fiz na tregua foi errado"],
-          "requires_any": ["trust", "truce", "wrong", "confianca", "tregua", "errado"],
+          "phrases": ["let me earn back your trust", "breaking that truce was on me"],
+          "phrases_pt": ["deixa eu reconquistar sua confiança", "quebrar aquela trégua foi erro meu"],
+          "requires_any": ["trust", "truce", "confianca", "tregua"],
           "disposition": {"trust": 3, "warmth": 2, "tension": -3},
           "affection": {
             "decision": "topic.redeemed_life.mended",
@@ -447,14 +447,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "No ghost from that skirmish vanishes in one speech, yet owning it openly clears half the fog.",
-                "Thank you. Steady days build trust brick by brick—let us lay down a few more.",
-                "Then walk straight alongside me now, and we leave those bruises back on the ridge."
+                "One talk won't erase what happened, sure, but owning up to it helps a lot.",
+                "Thanks. Good days add up one at a time, so let's just keep going.",
+                "Alright. Treat me straight from here on, and we'll leave the old mess behind."
               ],
               "pt": [
-                "Nenhum susto daquela luta some num discurso, mas reconhecer aberto dissipa metade da nevoa.",
-                "Obrigado. Dias firmes erguem confianca tijolo por tijolo—vamos assentar mais alguns.",
-                "Entao caminhe direito por aqui agora, e deixemos essas marcas no passado."
+                "Uma conversa não apaga o que houve, claro, mas você assumir isso já ajuda demais.",
+                "Obrigado. Dias bons vão se somando aos poucos, então vamos seguindo.",
+                "Tá certo. Age direito comigo daqui pra frente e a gente deixa aquela bagunça pra trás."
               ]
             }
           }
@@ -466,12 +466,12 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "It makes complete sense that your guard takes time to drop.",
-            "pt": "Faz todo sentido sua cautela levar tempo para baixar."
+            "en": "Makes total sense you'd take your time letting your guard down.",
+            "pt": "Faz todo sentido você levar tempo pra baixar a guarda."
           },
-          "phrases": ["it makes sense caution takes time", "understandable guard drops slowly"],
-          "phrases_pt": ["faz sentido cautela levar tempo", "normal desconfiar devagar"],
-          "requires_any": ["caution", "time", "guard", "cautela", "tempo"],
+          "phrases": ["makes sense your guard takes time", "understandable you stay cautious for now"],
+          "phrases_pt": ["faz sentido levar tempo pra baixar a guarda", "normal continuar cauteloso por enquanto"],
+          "requires_any": ["guard", "cautious", "time", "guarda", "tempo", "cauteloso"],
           "disposition": {"respect": 2, "trust": 1},
           "reaction": {
             "id": "caution_validated",
@@ -479,14 +479,14 @@
             "polarity": "mixed",
             "lines": {
               "en": [
-                "Respecting boundaries teaches faster than urging folk to forget. Appreciate the room to breathe.",
-                "Aye. Patience costs neither side a dime and keeps old tempers buried.",
-                "Glad you understand instead of expecting fireworks over a bruised peace."
+                "Thanks for not telling me to just get over it. Giving me some space actually helps.",
+                "Yeah. A little patience doesn't cost either of us anything, and it keeps things civil.",
+                "Glad you get it instead of expecting us to be best friends overnight."
               ],
               "pt": [
-                "Respeitar limites ensina mais que exigir esquecimento. Agradeco o espaco para respirar.",
-                "Pois e. Paciencia nao custa moeda e mantem rancores enterrados.",
-                "Bom saber que compreende sem cobrar sorriso forcado."
+                "Valeu por não mandar eu simplesmente esquecer. Me dar espaço ajuda de verdade.",
+                "Pois é. Um pouco de paciência não custa nada pra nenhum dos dois e evita atrito.",
+                "Bom saber que você entende, em vez de esperar que a gente vire melhor amigo de um dia pro outro."
               ]
             }
           }

@@ -12,14 +12,14 @@
   "return_question": "conversations.cat.heartstead",
   "leave_lines": {
     "en": [
-      "Save a seat for me if you hit the tables later!",
-      "All this talk of food made my mouth water. See you around dinner.",
-      "Enjoy your next warm plate out there."
+      "Save me a seat if you grab a bite later!",
+      "Now I'm starving after all that food talk. See you around dinner.",
+      "Hope you get a good meal later!"
     ],
     "pt": [
-      "Guarda um lugar pra mim se passar nas mesas mais tarde!",
-      "Só de falar em comida já deu água na boca. Até a janta.",
-      "Bom apetite por aí!"
+      "Guarda um lugar pra mim se for comer mais tarde!",
+      "Agora fiquei com fome depois dessa conversa toda. Até a janta.",
+      "Bom apetite quando for comer por aí!"
     ]
   },
   "ages": [
@@ -27,30 +27,30 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Let's wrap up this food talk.",
-    "pt": "Chega de passar vontade por hoje."
+    "en": "Let's talk about something else before I get hungry.",
+    "pt": "Melhor mudar de assunto antes que me dê fome."
   },
   "followup": {
     "prompt": {
-      "en": "Hungry for another recommendation?",
-      "pt": "Quer mais alguma dica da cozinha?"
+      "en": "Anything else you want to know about the food here?",
+      "pt": "Quer saber mais alguma coisa sobre a comida daqui?"
     },
     "leave": {
-      "en": "Catch you around suppertime.",
-      "pt": "A gente se vê na hora do jantar."
+      "en": "Catch you around dinner.",
+      "pt": "A gente se vê na hora da janta."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Nothing ties a village together faster than a warm stove, fresh loaves, and a table big enough for friends.",
-        "Good kitchens turn tired workers back into smiling neighbors before the plates are cleared.",
-        "Everybody around here has one dish they'll cross half the settlement to taste."
+        "Nothing brings people together faster than fresh bread and a big table.",
+        "A good hot meal can turn anyone's bad day around pretty quick.",
+        "Everyone in town has at least one dish they'll drop everything for."
       ],
       "pt": [
-        "Nada une uma vila mais depressa que fogão quente, pão fresco e mesa cheia de amigos.",
-        "Uma cozinha boa transforma qualquer trabalhador cansado em vizinho sorridente.",
-        "Todo mundo aqui tem um prato favorito pelo qual atravessa a vila inteira."
+        "Nada junta o pessoal mais rápido do que pão quentinho e mesa cheia.",
+        "Uma comida boa e quente muda o humor de qualquer um rapidinho.",
+        "Todo mundo aqui tem pelo menos um prato pelo qual larga tudo."
       ]
     },
     "open": {
@@ -69,19 +69,19 @@
         "heartstead_venue"
       ],
       "prompt": {
-        "en": "Favorite dishes and local dining spots.",
-        "pt": "Pratos favoritos e lugares pra comer."
+        "en": "Favorite foods and places to eat.",
+        "pt": "Comidas favoritas e lugares pra comer."
       },
       "lines": {
         "en": [
-          "If anybody sets %2$s on a plate over at %3$s, you'll find me seated there before it cools.",
-          "Hard to beat %2$s on an evening off — especially anywhere cozy like %3$s.",
-          "Been craving %2$s lately. You caught the scent drifting near %3$s earlier?"
+          "If they're serving %2$s over at %3$s, I'll be the first one in a chair.",
+          "You really can't beat %2$s after a long day, especially at %3$s.",
+          "I've been craving %2$s all day. Did you smell what's cooking near %3$s?"
         ],
         "pt": [
-          "Se servirem %2$s lá no %3$s, já pode contar comigo na primeira mesa.",
-          "Nada bate %2$s num fim de tarde — ainda mais num canto bom como %3$s.",
-          "Ando com uma vontade danada de %2$s. Já sentiu o cheiro perto de %3$s?"
+          "Se servirem %2$s em %3$s, eu sou a primeira pessoa a puxar uma cadeira.",
+          "Nada bate %2$s depois de um dia puxado, ainda mais em %3$s.",
+          "Tô com vontade de %2$s o dia inteiro. Você sentiu o cheiro perto de %3$s?"
         ]
       },
       "replies": [
@@ -94,20 +94,20 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Want to meet up and share a meal together?",
-            "pt": "Quer ir comer junto comigo?"
+            "en": "Want to go grab a bite together?",
+            "pt": "Quer ir comer alguma coisa comigo?"
           },
           "phrases": [
-            "want to meet up and share a meal"
+            "want to grab a bite together"
           ],
           "phrases_pt": [
-            "quer ir comer junto comigo"
+            "quer ir comer alguma coisa comigo"
           ],
           "requires_any": [
-            "share",
-            "meal",
+            "grab",
+            "bite",
             "comer",
-            "junto"
+            "comigo"
           ],
           "disposition": {
             "warmth": 3,
@@ -136,12 +136,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "You never have to ask me twice for dinner! Let's head for a table.",
-                "Count me right in — warm food tastes twice as good with company."
+                "You don't have to ask me twice! Let's go grab a table.",
+                "Count me in! Good food always tastes better with company."
               ],
               "pt": [
-                "Pra jantar você nem precisa chamar duas vezes! Bora pra mesa.",
-                "Tô dentro — comida quente fica duas vezes melhor acompanhada."
+                "Nem precisa chamar duas vezes! Bora pegar uma mesa.",
+                "Tô dentro! Comida boa fica bem melhor acompanhada."
               ]
             },
             "epistemic": "observed",
@@ -158,20 +158,20 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How's the kitchen quality holding up lately?",
-            "pt": "Como anda a qualidade da cozinha ultimamente?"
+            "en": "How's the kitchen been these days?",
+            "pt": "A cozinha anda boa esses dias?"
           },
           "phrases": [
-            "hows the kitchen quality holding up"
+            "is the kitchen still good these days"
           ],
           "phrases_pt": [
-            "como anda a qualidade da cozinha"
+            "a cozinha anda boa esses dias"
           ],
           "requires_any": [
             "kitchen",
-            "quality",
-            "qualidade",
-            "cozinha"
+            "days",
+            "cozinha",
+            "boa"
           ],
           "disposition": {
             "familiarity": 2
@@ -183,12 +183,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Crisp crusts, hot broth, and honest portions — folks actually linger at the tables now.",
-                "Better every week. Cooks put real pride into keeping shelves stocked."
+                "Really good, actually. Fresh bread, hot soup, and big servings. People stay and chat after eating now.",
+                "Getting better every week. The cooks really care about what they serve."
               ],
               "pt": [
-                "Massa crocante, caldo quente e porção honesta — o pessoal até fica proseando depois.",
-                "Cada semana melhor. Quem cozinha coloca capricho de verdade."
+                "Muito boa, viu. Pão fresco, sopa quente e prato bem servido. O pessoal até fica batendo papo depois.",
+                "Cada semana melhor. Quem cozinha aqui realmente capricha."
               ]
             },
             "epistemic": "observed",
@@ -205,20 +205,20 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Hot meals keep the whole settlement upright.",
-            "pt": "Comida quente mantém a vila inteira de pé."
+            "en": "Hot meals really keep this town going.",
+            "pt": "Uma comida quentinha segura o ânimo da vila inteira."
           },
           "phrases": [
-            "hot meals keep the settlement upright"
+            "hot meals keep this town going"
           ],
           "phrases_pt": [
-            "comida quente mantem a vila de pe"
+            "comida quentinha segura o animo da vila"
           ],
           "requires_any": [
             "meals",
-            "upright",
-            "quente",
-            "vila"
+            "town",
+            "quentinha",
+            "animo"
           ],
           "disposition": {
             "warmth": 2,
@@ -231,12 +231,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "True words. A well-fed village doesn't pick half as many pointless fights.",
-                "Could not agree more. Every good establishment pays for itself twice over in morale."
+                "No kidding. People argue way less when they're not walking around hungry.",
+                "Right? A good place to eat puts the whole neighborhood in a better mood."
               ],
               "pt": [
-                "Verdade pura. Gente bem alimentada nem arranja metade das brigas.",
-                "Assino embaixo. Um bom lugar de comer levanta o ânimo de todo mundo."
+                "Nem me fala. O pessoal briga bem menos quando não tá andando com fome.",
+                "Né? Um lugar bom pra comer melhora o humor da vizinhança inteira."
               ]
             },
             "epistemic": "observed",
@@ -259,19 +259,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Why shared meals matter here.",
-        "pt": "O que faz um restaurante especial."
+        "en": "Why eating together matters.",
+        "pt": "Por que comer junto faz diferença."
       },
       "lines": {
         "en": [
-          "Eating alone over an anvil keeps you alive, sure, but sitting across from friends actually feels like living.",
-          "Half the best rumors and quiet reconciliations happen over stew bowls and mugs.",
-          "Whenever a new kitchen opens, the whole neighborhood tests it out together within two sunsets."
+          "Eating on the run keeps you fed, sure, but sitting down with friends is the best part of the day.",
+          "You hear all the best gossip over a bowl of stew. People even make up after fights there.",
+          "Whenever a new place opens, the whole neighborhood shows up to try it within a couple days."
         ],
         "pt": [
-          "Comer em pé no serviço mata a fome, mas sentar com amigos faz você sentir que está vivendo.",
-          "Metade das boas notícias e das pazes acontecem dividindo pão e bebida.",
-          "Sempre que abre um novo comércio de comida, a vizinhança inteira aparece pra prestigiar."
+          "Comer correndo no trabalho mata a fome, mas sentar à mesa com amigos é a melhor parte do dia.",
+          "As melhores fofocas rolam numa tigela de ensopado. Até briga o pessoal resolve ali.",
+          "Sempre que abre um lugar novo pra comer, a vizinhança toda aparece pra testar em dois dias."
         ]
       },
       "replies": [
@@ -284,20 +284,20 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "We should make dinners together a habit.",
-            "pt": "A gente devia transformar esses jantares em costume."
+            "en": "We should make dinner together a regular thing.",
+            "pt": "A gente devia jantar junto mais vezes."
           },
           "phrases": [
-            "make dinners together a habit"
+            "make dinner together a regular thing"
           ],
           "phrases_pt": [
-            "transformar esses jantares em costume"
+            "jantar junto mais vezes"
           ],
           "requires_any": [
-            "dinners",
-            "habit",
-            "jantares",
-            "costume"
+            "dinner",
+            "regular",
+            "jantar",
+            "vezes"
           ],
           "disposition": {
             "warmth": 2,
@@ -317,12 +317,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Now that's a village tradition I'll gladly protect!",
-                "Hold me to that — next free evening, pick the spot!"
+                "Now that's a plan I can get behind!",
+                "Deal. Next time we're both free, you pick the spot."
               ],
               "pt": [
-                "Aí sim uma tradição da vila que faço questão de manter!",
-                "Combinado — na próxima noite tranquila, você escolhe o lugar!"
+                "Aí sim, um plano que eu topo na hora!",
+                "Fechado! Na próxima noite livre, você escolhe o lugar."
               ]
             },
             "epistemic": "observed",
@@ -339,17 +339,17 @@
           "tone": "blunt",
           "outcome": "rebuffed",
           "label": {
-            "en": "Bread in a satchel works just as well.",
-            "pt": "Um pão na mochila já resolve do mesmo jeito."
+            "en": "Just packing some bread works fine for me.",
+            "pt": "Um pão na mochila já resolve pra mim."
           },
           "phrases": [
-            "bread in a satchel works just as well"
+            "packing some bread works fine"
           ],
           "phrases_pt": [
             "pao na mochila ja resolve"
           ],
           "requires_any": [
-            "satchel",
+            "packing",
             "bread",
             "mochila",
             "pao"
@@ -364,12 +364,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Keeps you walking, sure — just misses half the warmth of town life.",
-                "Practical, I'll grant you. Maybe try sitting down next week anyway."
+                "Gets the job done, I guess. You're missing out on the best part, though.",
+                "Okay, sure, that's quick. Still, try sitting down for a real meal sometime."
               ],
               "pt": [
-                "Mata a pressa, claro — só perde metade do aconchego da vila.",
-                "Prático até é. Mas tenta sentar com calma qualquer dia desses."
+                "Quebra o galho, eu sei. Mas você tá perdendo a melhor parte.",
+                "Prático até é. Mesmo assim, tenta sentar pra comer com calma um dia desses."
               ]
             },
             "epistemic": "observed",
@@ -417,19 +417,19 @@
         "heartstead_venue"
       ],
       "prompt": {
-        "en": "Running the stoves at %2$s.",
-        "pt": "Cuidando da cozinha em %2$s."
+        "en": "Cooking at %2$s.",
+        "pt": "Cozinhando em %2$s."
       },
       "lines": {
         "en": [
-          "Running %2$s means flour in my hair and burns on my thumbs, yet seeing folks finish every crumb pays for it.",
-          "If you ever swing by %2$s hungry, tell the front desk — my proudest recipes come out right before dusk.",
-          "Keeping %2$s stocked takes half the morning, and listening to diners trade stories takes the best part of evening."
+          "Running %2$s means flour in my hair and burned fingers, but empty plates make it worth it.",
+          "Stop by %2$s if you get hungry. My best stuff comes out right before sunset.",
+          "Stocking %2$s takes all morning, but hearing everyone laugh over dinner makes my night."
         ],
         "pt": [
-          "Tocar %2$s deixa farinha até na roupa, mas ver o povo raspar o prato recompensa tudo.",
-          "Se passar por %2$s com fome, avisa — minhas melhores receitas saem pertinho do entardecer.",
-          "Abastecer %2$s dá trabalho cedo, mas ouvir as conversas nas mesas faz o dia valer."
+          "Tocar %2$s deixa farinha até no cabelo, mas ver os pratos voltarem limpos compensa tudo.",
+          "Passa em %2$s quando bater a fome. Minhas melhores receitas saem pertinho do pôr do sol.",
+          "Abastecer %2$s dá trabalho a manhã toda, mas ouvir as risadas no jantar faz a noite valer."
         ]
       },
       "replies": [
@@ -442,20 +442,20 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I'd love to taste whatever you're cooking today.",
-            "pt": "Quero experimentar o que você preparar hoje."
+            "en": "I'd love to try whatever you're making today.",
+            "pt": "Quero provar o que você fizer hoje."
           },
           "phrases": [
-            "id love to taste what youre cooking"
+            "id love to try whatever youre making"
           ],
           "phrases_pt": [
-            "quero experimentar o que voce preparar"
+            "quero provar o que voce fizer hoje"
           ],
           "requires_any": [
-            "taste",
-            "cooking",
-            "experimentar",
-            "preparar"
+            "try",
+            "making",
+            "provar",
+            "fizer"
           ],
           "disposition": {
             "warmth": 3,
@@ -480,12 +480,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Seat yourself down! Going to serve you something worth talking about all week.",
-                "Now you made my whole shift. Watch how fast a fresh plate hits that table!"
+                "Have a seat! I'm going to make you something you'll be thinking about all week.",
+                "You just made my whole shift. Sit tight, I'll bring a hot plate right out!"
               ],
               "pt": [
-                "Pode escolher a mesa! Vou preparar algo que vai dar o que falar a semana toda.",
-                "Agora sim ganhou meu dia! Já vai sair um prato caprichado."
+                "Senta aí! Vou fazer uma coisa que você vai ficar lembrando a semana inteira.",
+                "Ganhou meu dia! Fica à vontade que já sai um prato quentinho pra você."
               ]
             },
             "epistemic": "observed",
@@ -502,20 +502,20 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What dish are guests ordering fastest?",
-            "pt": "Qual prato o pessoal mais pede?"
+            "en": "What's been selling out the fastest?",
+            "pt": "Qual prato tá saindo mais rápido?"
           },
           "phrases": [
-            "what dish are guests ordering fastest"
+            "whats selling out the fastest"
           ],
           "phrases_pt": [
-            "qual prato o pessoal mais pede"
+            "qual prato ta saindo mais rapido"
           ],
           "requires_any": [
-            "dish",
-            "guests",
+            "selling",
+            "fastest",
             "prato",
-            "pede"
+            "saindo"
           ],
           "disposition": {
             "familiarity": 2
@@ -530,12 +530,12 @@
             ],
             "lines": {
               "en": [
-                "Hands down %2$s whenever ingredients cooperate — folks practically line up by the door.",
-                "Fresh %2$s vanishes faster than I can plate the second batch!"
+                "Definitely %2$s. When I have the ingredients, people practically line up at the door.",
+                "Fresh %2$s sells out faster than I can make the next batch!"
               ],
               "pt": [
-                "Sem dúvida %2$s quando os ingredientes chegam frescos — quase faz fila!",
-                "%2$s sai tão rápido que mal dá tempo de tirar a segunda remessa!"
+                "Com certeza %2$s. Quando chegam ingredientes frescos, quase faz fila na porta.",
+                "%2$s acaba tão rápido que mal dá tempo de fazer a segunda remessa!"
               ]
             },
             "epistemic": "observed",

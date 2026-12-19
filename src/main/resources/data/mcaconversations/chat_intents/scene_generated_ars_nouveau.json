@@ -12,22 +12,25 @@
       "answer": "ask_more",
       "context": "conversations.scene.work.shady_wizard.followup",
       "keywords": {
+        "worst": 1.8,
         "hardest": 1.8,
         "misfires": 1.8,
+        "misfire": 1.8,
         "whats": 0.8,
-        "worst": 0.8,
         "when": 0.8,
         "spell": 0.8
       },
       "requiresAny": [
+        "worst",
         "hardest",
-        "misfires"
+        "misfires",
+        "misfire"
       ],
       "phrases": [
         "whats worst when a spell misfires",
-        "what is the hardest part of a working that misfires",
+        "what is the hardest part when a spell misfires",
         "hardest thing about a misfire",
-        "o que pega mais quando um trabalho falha"
+        "o que pega mais quando um feitico falha"
       ],
       "category": "topics"
     },
@@ -37,19 +40,21 @@
       "context": "conversations.scene.work.shady_wizard.inherited_page.active.respond",
       "keywords": {
         "says": 1.8,
-        "reading": 1.8,
+        "guess": 1.8,
+        "theory": 1.8,
         "any": 0.8,
-        "guess": 0.8,
-        "think": 0.8
+        "think": 0.8,
+        "got": 0.8
       },
       "requiresAny": [
         "says",
-        "reading"
+        "guess",
+        "theory"
       ],
       "phrases": [
         "any guess what it says",
         "what do you think it says",
-        "what is your reading of it",
+        "got any theory on it",
         "tem palpite do que diz"
       ],
       "category": "topics"
@@ -59,29 +64,28 @@
       "answer": "suggest_asking_someone",
       "context": "conversations.scene.work.shady_wizard.inherited_page.active.respond",
       "keywords": {
-        "hand": 1.8,
-        "scribe": 1.8,
         "someone": 1.8,
-        "get": 0.8,
+        "decode": 1.8,
+        "scribe": 1.8,
+        "writing": 1.8,
+        "ask": 0.8,
         "else": 0.8,
-        "read": 0.8,
         "find": 0.8,
         "somebody": 0.8,
-        "who": 0.8,
-        "reads": 0.8,
-        "ask": 0.8,
+        "check": 0.8,
         "look": 0.8
       },
       "requiresAny": [
-        "hand",
+        "someone",
+        "decode",
         "scribe",
-        "someone"
+        "writing"
       ],
       "phrases": [
-        "get someone else to read it",
-        "find somebody who reads that hand",
+        "ask someone else to decode it",
+        "find somebody to check the writing",
         "ask a scribe to look at it",
-        "pede pra alguem ler essa letra"
+        "pede pra alguem decifrar isso"
       ],
       "category": "topics"
     },
@@ -90,26 +94,26 @@
       "answer": "note_the_restraint",
       "context": "conversations.scene.work.shady_wizard.inherited_page.succeeded.respond",
       "keywords": {
+        "least": 1.8,
         "restraint": 1.8,
         "held": 1.8,
         "years": 1.8,
-        "least": 1.8,
         "didnt": 0.8,
         "risk": 0.8,
+        "whole": 0.8,
         "point": 0.8,
         "off": 0.8,
-        "two": 0.8,
-        "whole": 0.8
+        "two": 0.8
       },
       "requiresAny": [
+        "least",
         "restraint",
         "held",
-        "years",
-        "least"
+        "years"
       ],
       "phrases": [
         "at least you didnt risk it",
-        "the restraint was the point",
+        "the restraint was the whole point",
         "you held off for two whole years",
         "pelo menos voce nao arriscou"
       ],
@@ -120,26 +124,26 @@
       "answer": "ask_why_stop",
       "context": "conversations.scene.work.shady_wizard.misfire.blocked.respond",
       "keywords": {
-        "halt": 1.8,
         "pause": 1.8,
+        "halt": 1.8,
         "again": 1.8,
         "why": 0.8,
-        "stop": 0.8,
         "instead": 0.8,
         "running": 0.8,
         "trying": 0.8,
-        "makes": 0.8
+        "makes": 0.8,
+        "spell": 0.8
       },
       "requiresAny": [
-        "halt",
         "pause",
+        "halt",
         "again"
       ],
       "phrases": [
-        "why stop instead of running it again",
+        "why pause instead of running it again",
         "why halt instead of trying again",
-        "what makes you pause the work",
-        "por que nao tenta de novo logo"
+        "what makes you pause the spell",
+        "por que parar em vez de tentar de novo"
       ],
       "category": "topics"
     },
@@ -148,26 +152,25 @@
       "answer": "back_the_caution",
       "context": "conversations.scene.work.shady_wizard.misfire.blocked.respond",
       "keywords": {
-        "halting": 1.8,
-        "pausing": 1.8,
-        "correct": 1.8,
         "shutting": 1.8,
+        "closing": 1.8,
+        "smart": 1.8,
         "good": 0.8,
         "call": 0.8,
         "down": 0.8,
-        "right": 0.8
+        "right": 0.8,
+        "test": 0.8
       },
       "requiresAny": [
-        "halting",
-        "pausing",
-        "correct",
-        "shutting"
+        "shutting",
+        "closing",
+        "smart"
       ],
       "phrases": [
         "good call shutting it down there",
-        "halting there was the right call",
-        "pausing the work was correct",
-        "fez bem em parar por ali"
+        "shutting it down was the right call",
+        "closing the test down was smart",
+        "fez bem em encerrar ali"
       ],
       "category": "topics"
     },
@@ -205,7 +208,7 @@
         "those": 0.8,
         "goes": 0.8,
         "down": 0.8,
-        "working": 0.8
+        "spell": 0.8
       },
       "requiresAny": [
         "notes",
@@ -214,7 +217,7 @@
       "phrases": [
         "what do you put in those notes",
         "what goes in your notes",
-        "what do you write down about a working",
+        "what do you write down for a spell",
         "o que voce anota nesse caderno"
       ],
       "category": "topics"
@@ -252,9 +255,10 @@
       "answer": "ask_why_the_word",
       "context": "conversations.scene.work.shady_wizard.the_name_they_use.active.respond",
       "keywords": {
+        "nickname": 1.8,
         "word": 1.8,
         "calling": 1.8,
-        "nickname": 1.8,
+        "shady": 1.8,
         "howd": 0.8,
         "start": 0.8,
         "where": 0.8,
@@ -264,14 +268,15 @@
         "started": 0.8
       },
       "requiresAny": [
+        "nickname",
         "word",
         "calling",
-        "nickname"
+        "shady"
       ],
       "phrases": [
         "howd that nickname start",
         "where did the word come from",
-        "who started calling you that",
+        "who started calling you shady",
         "de onde saiu essa fama"
       ],
       "category": "topics"
@@ -288,7 +293,7 @@
         "anyway": 0.8,
         "right": 0.8,
         "word": 0.8,
-        "accurately": 0.8
+        "well": 0.8
       },
       "requiresAny": [
         "careful",
@@ -297,8 +302,8 @@
       "phrases": [
         "careful fits you better anyway",
         "careful is the right word for you",
-        "careful describes you accurately",
-        "cuidadosa combina bem mais com voce"
+        "careful describes you well",
+        "ter cuidado combina mais com voce"
       ],
       "category": "topics"
     }

@@ -16,41 +16,41 @@
   ],
   "leave_lines": {
     "en": [
-      "Whenever you feel like talking things over quietly, my door is open.",
-      "Take good care of your heart first — vows work best when you catch your breath.",
-      "I will keep what you shared right where it belongs."
+      "Anytime you want to talk, you know where to find me.",
+      "Take care of yourself first. Big decisions can wait a minute.",
+      "Don't worry, what you told me stays right here."
     ],
     "pt": [
-      "Quando quiser conversar com calma sobre essas coisas, sabe onde me encontrar.",
-      "Cuide primeiro do seu coração — promessas duram mais sem pressa.",
-      "O que você confiou a mim fica guardado onde deve ficar."
+      "Quando quiser conversar, sabe onde me encontrar.",
+      "Cuida de você primeiro. Decisão grande não precisa de pressa.",
+      "Pode ficar tranquilo, o que você me contou morre aqui."
     ]
   },
   "leave_label": {
-    "en": "Let's change the subject for now.",
-    "pt": "Vamos mudar de assunto por agora."
+    "en": "Let's talk about something else for now.",
+    "pt": "Vamos falar de outra coisa por enquanto."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about promises or life ahead on your mind?",
-      "pt": "Quer falar de mais alguma coisa sobre promessas ou o futuro?"
+      "en": "Anything else about your plans or your relationship on your mind?",
+      "pt": "Tem mais alguma coisa sobre seus planos ou relacionamento?"
     },
     "leave": {
-      "en": "Wishing you steadiness ahead.",
-      "pt": "Desejo serenidade no caminho."
+      "en": "Hope things go well for you.",
+      "pt": "Torço pra dar tudo certo pra você."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Folks swap plenty of advice about rings and promises, though every pair writes their own pace.",
-        "Vows look tidy from the church steps, even when two people spend weeks finding their rhythm.",
-        "Matters of the heart belong to the people living them — good company mostly just listens."
+        "Everyone has advice about rings and weddings, even when no two couples are alike.",
+        "Weddings look easy from the outside, but it takes time to figure out life with someone.",
+        "Relationships are up to the two people in them. Good friends mostly just listen."
       ],
       "pt": [
-        "O povo adora opinar sobre alianças e promessas, mas cada casal encontra o próprio compasso.",
-        "Votos parecem simples do lado de fora, mesmo quando leva tempo acertar o passo a dois.",
-        "Assunto do coração pertence a quem vive — boa companhia na vila sabe apenas escutar."
+        "Todo mundo adora dar palpite sobre casamento, mas cada casal tem o seu jeito.",
+        "De fora parece simples, mas leva tempo pra pegar o ritmo da vida a dois.",
+        "Relacionamento é assunto de quem vive. Bom amigo sabe a hora de só ouvir."
       ]
     },
     "open": {
@@ -65,19 +65,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Talking generally about courtships, vows, and pacing.",
-        "pt": "Conversando em termos gerais sobre compromissos e votos."
+        "en": "Chatting about relationships, promises, and taking things at your own pace.",
+        "pt": "Conversando sobre relacionamentos, promessas e ir sem pressa."
       },
       "lines": {
         "en": [
-          "People always ask how you know someone is ready for lifelong vows, as if certainty rings like a town bell.",
-          "Most folk imagine promises are all lanterns and ribbons, forgetting quiet Tuesday evenings matter just as much.",
-          "If something personal is on your mind, speak as much or as little as feels comfortable."
+          "People always ask how you know you're ready to get married, like there's some big sign.",
+          "A wedding lasts one day, you know? Getting along on boring afternoons matters way more.",
+          "If you've got something personal on your mind, share as much or as little as you want."
         ],
         "pt": [
-          "Sempre perguntam como saber a hora certa de fazer votos, como se certeza tocasse feito sino na praça.",
-          "Muita gente pensa só em festa e aliança, esquecendo que o dia comum juntos pesa bem mais.",
-          "Se houver algo pessoal rondando seus pensamentos, fale só o que se sentir à vontade para contar."
+          "Sempre perguntam como saber a hora certa de casar, como se viesse um sinal do céu.",
+          "A festa dura só um dia, né? Se dar bem numa tarde comum conta muito mais.",
+          "Se tiver algo pessoal na cabeça, conta só o que você ficar à vontade pra falar."
         ]
       },
       "replies": [
@@ -90,16 +90,16 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What makes a promise hold up once the excitement settles?",
-            "pt": "O que faz uma promessa se sustentar depois que a empolgação passa?"
+            "en": "What actually makes a promise last once the excitement fades?",
+            "pt": "O que faz uma promessa durar depois que a empolgação passa?"
           },
           "phrases": [
-            "what makes a promise hold up after excitement settles",
-            "honest advice about lifelong vows"
+            "what makes a promise last after excitement fades",
+            "honest advice about making vows last"
           ],
           "phrases_pt": [
-            "o que sustenta uma promessa depois da empolgacao",
-            "conselho sincero sobre votos duradouros"
+            "o que faz uma promessa durar depois da empolgacao",
+            "conselho sincero sobre votos que duram"
           ],
           "requires_any": [
             "promise",
@@ -120,12 +120,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Patience on ordinary afternoons, mostly — listening before assuming the worst when either side gets tired.",
-                "Keeping pride small enough that you can both laugh at small blunders before supper."
+                "Patience on ordinary days, mostly. Hearing each other out before getting defensive.",
+                "Not letting your pride get so big that you can't laugh off a dumb mistake by dinner."
               ],
               "pt": [
-                "Paciência nas tardes comuns, principalmente — escutar antes de tirar conclusões quando o cansaço bate.",
-                "Manter o orgulho pequeno para rir dos tropeços antes mesmo do jantar."
+                "Paciência nos dias comuns, principalmente. Ouvir o outro antes de ficar na defensiva.",
+                "Não deixar o orgulho crescer tanto que você nem consiga rir de uma bobeira no jantar."
               ]
             },
             "epistemic": "inferred",
@@ -148,22 +148,22 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "Let's keep private matters quiet and talk about everyday things.",
-            "pt": "Prefiro deixar assuntos íntimos quietos e falar do cotidiano."
+            "en": "Let's keep personal stuff private and stick to everyday news.",
+            "pt": "Prefiro deixar minha vida pessoal em segredo e falar do dia a dia."
           },
           "phrases": [
-            "keep private matters quiet for now",
-            "rather talk about everyday village things"
+            "keep personal stuff private for now",
+            "stick to everyday village news instead"
           ],
           "phrases_pt": [
-            "deixar assuntos intimos quietos por hoje",
-            "prefiro falar do cotidiano da vila"
+            "deixar minha vida pessoal em segredo",
+            "falar do dia a dia em vez de vida pessoal"
           ],
           "requires_any": [
             "private",
             "everyday",
-            "intimos",
-            "cotidiano"
+            "pessoal",
+            "segredo"
           ],
           "disposition": {
             "respect": 1
@@ -175,12 +175,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Fair enough — privacy keeps a village neighborly.",
-                "Understood. My curiosity stops right at your doorstep."
+                "That's totally fine. Everyone deserves their own privacy.",
+                "Sure thing. I won't poke around in your business."
               ],
               "pt": [
-                "Justo — discrição mantém a boa vizinhança.",
-                "Combinado. Minha curiosidade para na porta da sua casa."
+                "Sem problema nenhum. Todo mundo merece privacidade.",
+                "Beleza. Não vou me meter na sua vida."
               ]
             },
             "epistemic": "observed",
@@ -202,8 +202,8 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Stepping lightly around personal business.",
-        "pt": "Conversa leve sem invadir sua vida pessoal."
+        "en": "Keeping things light without getting too personal.",
+        "pt": "Conversando de leve, sem invadir sua privacidade."
       },
       "replies": [
         {
@@ -215,22 +215,22 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I appreciate someone nearby who stays discreet and doesn't pry.",
-            "pt": "Agradeço por ter alguém por perto que sabe guardar discrição."
+            "en": "I really appreciate having someone discreet around here.",
+            "pt": "Gosto muito de ter alguém discreto por perto."
           },
           "phrases": [
-            "appreciate someone nearby who stays discreet",
-            "grateful you listen calmly and stay discreet"
+            "appreciate having someone discreet around here",
+            "glad you stay discreet and respectful"
           ],
           "phrases_pt": [
-            "agradeco quem sabe guardar discricao",
-            "bom conversar com tanta discricao"
+            "gosto de ter alguem discreto por perto",
+            "bom conversar com alguem tao discreto"
           ],
           "requires_any": [
             "discreet",
-            "prying",
-            "discricao",
-            "curiosidade"
+            "respectful",
+            "discreto",
+            "discricao"
           ],
           "disposition": {
             "warmth": 1,
@@ -243,12 +243,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "A quiet bench beats half the gossip in town.",
-                "Whenever you want plain company, you know where I stand."
+                "Beats listening to the usual village gossip, that's for sure.",
+                "Whenever you just want easy company, you know where I'll be."
               ],
               "pt": [
-                "Um banco tranquilo vale mais que metade da fofoca da praça.",
-                "Quando quiser só companhia tranquila, já sabe."
+                "Muito melhor que ficar ouvindo a fofoca da praça, com certeza.",
+                "Quando quiser só bater um papo leve, sabe onde me achar."
               ]
             },
             "epistemic": "observed",
@@ -265,22 +265,22 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "Let's swap to everyday news around the square.",
-            "pt": "Vamos falar das novidades comuns da praça."
+            "en": "Let's switch to normal news around the square.",
+            "pt": "Vamos falar das novidades da praça."
           },
           "phrases": [
-            "swap to everyday news around the square",
-            "talk about ordinary village errands"
+            "switch to normal news around the square",
+            "chat about ordinary village errands"
           ],
           "phrases_pt": [
-            "falar das novidades comuns da praca",
-            "conversar sobre afazeres comuns"
+            "falar das novidades da praca",
+            "conversar sobre os afazeres da vila"
           ],
           "requires_any": [
             "square",
             "errands",
             "praca",
-            "comuns"
+            "afazeres"
           ],
           "reaction": {
             "id": "swapped_to_village",
@@ -289,12 +289,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Always plenty happening around the market stalls anyway.",
-                "Sure thing — square talk suits afternoon light nicely."
+                "Always plenty going on around the stalls anyway.",
+                "Way easier than heavy topics, that's for sure."
               ],
               "pt": [
                 "Sempre tem movimento perto das barracas mesmo.",
-                "Combinado — conversa leve cai bem nesta hora do dia."
+                "Bem mais leve que assunto sério, né?"
               ]
             },
             "epistemic": "observed",
@@ -346,19 +346,19 @@
       "max_mentions_per_7_days": 4,
       "vars_used": [],
       "prompt": {
-        "en": "Sharing news of a confirmed engagement, or keeping it to yourself.",
-        "pt": "Contar sobre o noivado confirmado ou guardar segredo."
+        "en": "Tell a friend you're engaged, or keep it to yourself for now.",
+        "pt": "Contar pra um amigo sobre o noivado ou guardar segredo por enquanto."
       },
       "lines": {
         "en": [
-          "You seem calmer and brighter than usual today — if there is news you want between two friends, I can keep a quiet corner.",
-          "Whenever someone carries a big step close to their chest, talking it out with one trusted soul can steady the nerves.",
-          "If something joyful has just taken shape in your life, tell me only if you want me to remember it with you."
+          "You look lighter than usual today. Got good news you want to keep between us?",
+          "Keeping big news bottled up is tough. Sometimes it helps just telling one person you trust.",
+          "Looks like something good happened lately. Only tell me if you actually want to share it."
         ],
         "pt": [
-          "Você parece mais leve hoje — se tiver alguma novidade boa que queira dividir em segredo, pode confiar.",
-          "Quando a gente carrega um passo grande no peito, desabafar com alguém de confiança ajuda a assentar a cabeça.",
-          "Se algo bonito acabou de se firmar na sua vida, conte só se quiser que eu guarde essa história com você."
+          "Você tá com uma cara bem mais leve hoje. Tem novidade boa pra contar em segredo?",
+          "Guardar novidade grande só pra si cansa. Às vezes faz bem contar pra alguém de confiança.",
+          "Parece que rolou algo muito bom por aí. Só conta se você quiser mesmo dividir."
         ]
       },
       "replies": [
@@ -371,21 +371,21 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "We got engaged recently — keep it between us while we prepare.",
-            "pt": "Ficamos noivos há pouco tempo — guarda isso entre nós enquanto preparamos tudo."
+            "en": "We just got engaged! Keep it between us while we plan things.",
+            "pt": "A gente ficou noivo! Guarda segredo enquanto a gente planeja tudo."
           },
           "phrases": [
-            "we got engaged recently keep this between us",
+            "we just got engaged keep this between us",
             "wanted to tell you about my engagement privately"
           ],
           "phrases_pt": [
-            "ficamos noivos ha pouco tempo guarda entre nos",
+            "a gente ficou noivo guarda segredo",
             "queria contar sobre nosso noivado em segredo"
           ],
           "requires_any": [
             "engaged",
             "engagement",
-            "noivos",
+            "noivo",
             "noivado"
           ],
           "disposition": {
@@ -402,20 +402,20 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Not a word leaves this conversation. Would you like advice, or would you like me to listen?",
-                "Your confidence stops with me — truly. Would you rather talk through practical advice, or have me simply listen?"
+                "Oh, congratulations! My lips are sealed. Do you want advice, or do you just want me to listen?",
+                "I won't breathe a word, I promise. Want to talk through wedding advice, or should I just listen?"
               ],
               "pt": [
-                "Nenhuma palavra sai desta conversa. Prefere conselhos práticos ou prefere que eu apenas escute?",
-                "Sua confiança fica guardada comigo. Quer trocar conselhos ou prefere que eu só ouça?"
+                "Nossa, parabéns! Não conto pra ninguém. Você quer conselho ou prefere que eu só escute?",
+                "Não abro a boca pra ninguém, prometo. Quer trocar umas ideias ou prefere só desabafar?"
               ]
             },
             "epistemic": "observed",
             "temporal": "current",
             "min_variants": 2,
             "prompt": {
-              "en": "Choose how you want your friend to support you.",
-              "pt": "Escolha como prefere conversar sobre o noivado."
+              "en": "Decide if you want advice or just a good listener.",
+              "pt": "Escolha se quer conselho ou só alguém pra ouvir."
             },
             "obligations": [
               "clarify",
@@ -431,21 +431,23 @@
                 "tone": "gentle",
                 "outcome": "appreciated",
                 "label": {
-                  "en": "Just listen for now — I mostly want a calm ear.",
-                  "pt": "Só me escuta por enquanto — preciso mesmo de calma."
+                  "en": "Just listen for now. I mostly need a friend to vent to.",
+                  "pt": "Só me escuta por enquanto. Só preciso mesmo desabafar."
                 },
                 "phrases": [
-                  "just listen for now i need a calm ear",
-                  "rather have you listen than give advice"
+                  "just listen for now i need a friend to vent to",
+                  "please just listen while i talk this out"
                 ],
                 "phrases_pt": [
-                  "so me escuta por enquanto preciso de calma",
-                  "prefiro que voce apenas ouca agora"
+                  "so me escuta por enquanto preciso desabafar",
+                  "prefiro que voce so me escute agora"
                 ],
                 "requires_any": [
                   "listen",
+                  "vent",
                   "escuta",
-                  "ouca"
+                  "escute",
+                  "desabafar"
                 ],
                 "disposition": {
                   "trust": 2,
@@ -461,12 +463,12 @@
                   "shape": "confide",
                   "lines": {
                     "en": [
-                      "Then say no more than you wish — I will listen without crowding you with speeches.",
-                      "Understood. No unsolicited lectures from me; I'll remember that whenever you come back."
+                      "Say whatever you need to. I'll just listen, no lectures from me.",
+                      "Deal. No unsolicited speeches, I'll remember that next time you stop by."
                     ],
                     "pt": [
-                      "Combinado — vou escutar sem encher seus ouvidos de sermão.",
-                      "Entendido. Nada de conselho não pedido; vou lembrar disso quando você voltar."
+                      "Fala o que precisar. Eu só vou ouvir, sem dar palpite.",
+                      "Fechado. Nada de sermão fora de hora, vou lembrar disso quando você voltar."
                     ]
                   },
                   "epistemic": "observed",
@@ -483,22 +485,24 @@
                 "tone": "gentle",
                 "outcome": "engaged",
                 "label": {
-                  "en": "Give me honest advice — ceremonies make my head spin.",
-                  "pt": "Me dê um conselho sincero — preparativos deixam minha cabeça girando."
+                  "en": "Give me honest advice. Wedding plans make my head spin.",
+                  "pt": "Me dá um conselho sincero. Planejar casamento deixa minha cabeça girando."
                 },
                 "phrases": [
                   "give me honest advice about the ceremony",
-                  "what advice would help before the wedding"
+                  "what advice helps before a wedding"
                 ],
                 "phrases_pt": [
-                  "me de um conselho sincero sobre a cerimonia",
+                  "me da um conselho sincero sobre a cerimonia",
                   "que conselho ajuda antes do casamento"
                 ],
                 "requires_any": [
                   "advice",
                   "ceremony",
+                  "wedding",
                   "conselho",
-                  "cerimonia"
+                  "cerimonia",
+                  "casamento"
                 ],
                 "disposition": {
                   "respect": 1,
@@ -514,12 +518,12 @@
                   "shape": "confide",
                   "lines": {
                     "en": [
-                      "Keep both rings checked ahead of time, eat before the toast, and speak from nerves honestly rather than memorizing speeches.",
-                      "Step back when folks fuss over flowers — the pledge belongs to you two, nobody else."
+                      "Check both rings early, eat before the party, and say what you feel instead of memorizing a speech.",
+                      "Don't let everyone else stress you out over decorations. The day is about you two, nobody else."
                     ],
                     "pt": [
-                      "Confiram as duas alianças com antecedência, comam antes dos brindes e falem com verdade sem decorar discurso.",
-                      "Não deixem ninguém transformar o dia em obrigação — o voto pertence a vocês dois."
+                      "Confere as alianças antes, come alguma coisa antes da festa e fala de coração sem decorar discurso.",
+                      "Não deixa ninguém encher sua cabeça por causa de decoração. O dia é de vocês dois, mais ninguém."
                     ]
                   },
                   "epistemic": "inferred",
@@ -539,15 +543,15 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "Best kept to myself right now — let's talk about town business instead.",
-            "pt": "Melhor guardar só comigo agora — vamos falar da vila mesmo."
+            "en": "I'll keep it to myself for now. Let's talk about town business.",
+            "pt": "Vou guardar comigo por enquanto. Vamos falar dos assuntos da vila."
           },
           "phrases": [
-            "keep it to myself right now",
+            "keep it to myself for now",
             "lets talk about town business instead"
           ],
           "phrases_pt": [
-            "melhor guardar comigo agora",
+            "vou guardar comigo por enquanto",
             "vamos falar dos assuntos da vila"
           ],
           "requires_any": [
@@ -566,12 +570,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Respecting boundaries is easy when someone asks plainly. Whenever you want quiet talk, ask away.",
-                "All right — I won't guess or pry."
+                "Totally fine. You don't have to tell me anything you're not ready to share.",
+                "Okay, I won't guess or push."
               ],
               "pt": [
-                "Respeitar limites fica fácil quando alguém fala direto. Quando quiser conversar, estarei aqui.",
-                "Certo — não vou perguntar além da conta."
+                "Tranquilo. Você não precisa contar nada antes da hora.",
+                "Tudo certo, não vou ficar perguntando."
               ]
             },
             "epistemic": "observed",
@@ -622,19 +626,19 @@
         "romantic_partner_name"
       ],
       "prompt": {
-        "en": "Your confidant remembers you asked them simply to listen.",
-        "pt": "Seu confidente lembra que você pediu apenas uma escuta tranquila."
+        "en": "Your friend remembers you just want them to listen.",
+        "pt": "Seu amigo lembra que você só quer que ele escute."
       },
       "lines": {
         "en": [
-          "You told me earlier you'd rather have someone listen than hand out advice — so pull up a bench, how are things with %2$s now?",
-          "Still keeping your secret with %2$s safe, and still holding off the lectures just like you asked.",
-          "Whenever planning feels loud around %2$s and you want a quiet ear, say what weighs on you."
+          "You asked me to skip the advice last time, so sit down. How are things with %2$s?",
+          "Still keeping you and %2$s under wraps, and no lectures either, just like I promised.",
+          "If wedding stuff with %2$s gets overwhelming and you need to vent, I'm all ears."
         ],
         "pt": [
-          "Você me disse antes que preferia só alguém que escutasse — como anda o coração com %2$s hoje?",
-          "Sigo guardando em sigilo o seu noivado com %2$s, sem dar sermão como você pediu.",
-          "Se a correria com %2$s apertar e quiser apenas desabafar, estou aqui."
+          "Você pediu pra eu segurar os conselhos da última vez, então senta aí. Como vão as coisas com %2$s?",
+          "Continuo guardando o segredo sobre você e %2$s, e sem dar pitaco, como eu prometi.",
+          "Se os preparativos com %2$s apertarem e você quiser desabafar, tô aqui pra ouvir."
         ]
       },
       "replies": [
@@ -647,21 +651,22 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Honestly, having a friend simply listen keeps me grounded.",
-            "pt": "Sinceramente, ter alguém que só escuta me deixa bem mais tranquilo."
+            "en": "Honestly, having a friend who just listens helps a lot.",
+            "pt": "Sinceramente, ter um amigo que só escuta ajuda demais."
           },
           "phrases": [
-            "having a friend simply listen keeps me grounded",
-            "glad you remembered i wanted a calm listener"
+            "having a friend who listens helps a lot",
+            "glad you remembered i wanted a listener"
           ],
           "phrases_pt": [
-            "ter alguem que so escuta me deixa tranquilo",
-            "bom que lembrou de apenas ouvir"
+            "ter um amigo que so escuta ajuda demais",
+            "bom que voce lembrou de so ouvir"
           ],
           "requires_any": [
-            "grounded",
+            "listens",
             "listener",
-            "tranquilo",
+            "helps",
+            "escuta",
             "lembrou"
           ],
           "disposition": {
@@ -675,12 +680,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Always. Take your time reaching the aisle at your own speed.",
-                "Anytime — peace of mind goes a long way before wedding bells."
+                "Always. Don't rush the wedding, go at whatever pace feels right.",
+                "Happy to help. You'll enjoy the big day way more if you're not stressed out."
               ],
               "pt": [
-                "Sempre. Sigam no tempo certo para vocês dois.",
-                "Quando quiser — cabeça leve faz diferença até o dia dos votos."
+                "Sempre. Não precisa correr, vai no ritmo que fizer sentido pra vocês.",
+                "Imagina. Você vai curtir muito mais o grande dia se estiver com a cabeça leve."
               ]
             },
             "epistemic": "observed",
@@ -697,19 +702,20 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Actually, I could use your advice about one detail today.",
+            "en": "Actually, I could really use your advice on something today.",
             "pt": "Pensando bem, hoje eu aceito um conselho seu sim."
           },
           "phrases": [
             "actually i could use your advice now",
-            "ready to ask for wedding advice now"
+            "ready to ask your opinion about the wedding"
           ],
           "phrases_pt": [
             "hoje eu aceito um conselho seu",
-            "quero ouvir sua opiniao sobre os preparativos"
+            "quero sua opiniao sobre os preparativos"
           ],
           "requires_any": [
             "advice",
+            "opinion",
             "conselho",
             "opiniao"
           ],
@@ -727,12 +733,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Whenever nerves climb, pick one person each to lean on and verify both rings before stepping into daylight.",
-                "Don't compare your timeline against anyone else's kitchen-table gossip — trust what works for you two."
+                "If nerves kick in, pick one friend each to lean on and double-check both rings before you start.",
+                "Ignore how everyone else did their wedding. Just do what feels right for the two of you."
               ],
               "pt": [
-                "Quando bater ansiedade, confiem nos passos simples e revisem as alianças com calma.",
-                "Não meçam a pressa pela régua dos outros — confiem no que funciona para o casal."
+                "Se bater o nervosismo, escolham alguém de confiança pra ajudar e confiram as alianças antes.",
+                "Esquece como os outros fizeram o casamento deles. Faz o que funciona pra vocês dois."
               ]
             },
             "epistemic": "inferred",
@@ -789,14 +795,14 @@
       },
       "lines": {
         "en": [
-          "How are preparations with %2$s settling since you told me about the engagement?",
-          "Still keeping your promise with %2$s quietly between us — did any nerves ease up?",
-          "Looking ahead with %2$s, do you want more thoughts or would you rather I just listen today?"
+          "How are the wedding plans with %2$s coming along since you told me?",
+          "I'm still keeping your engagement to %2$s secret. Are the nerves easing up at all?",
+          "How are you feeling about things with %2$s? Want to bounce ideas around, or should I just listen?"
         ],
         "pt": [
-          "Como andam os planos com %2$s desde que você me contou sobre o noivado?",
-          "Sigo guardando segredo sobre você e %2$s — a ansiedade deu uma acalmada?",
-          "Pensando no dia com %2$s, prefere trocar ideias ou que eu só escute hoje?"
+          "Como andam os planos com %2$s desde que você me contou do noivado?",
+          "Continuo de boca fechada sobre você e %2$s. A ansiedade já deu uma acalmada?",
+          "Como você tá se sentindo com %2$s? Quer trocar umas ideias ou prefere que eu só escute hoje?"
         ]
       },
       "replies": [
@@ -810,20 +816,20 @@
           "outcome": "appreciated",
           "label": {
             "en": "Today I'd honestly just like you to listen.",
-            "pt": "Hoje eu preferia só que você escutasse mesmo."
+            "pt": "Hoje eu preferia que você só me escutasse mesmo."
           },
           "phrases": [
-            "for now i would rather just have you listen",
-            "please just listen calmly today"
+            "for now i just want you to listen",
+            "please just listen today"
           ],
           "phrases_pt": [
-            "hoje preferia que voce so escutasse",
-            "quero apenas desabafar e que voce escutasse"
+            "hoje preferia que voce so me escutasse",
+            "quero so desabafar e que voce escute"
           ],
           "requires_any": [
             "listen",
             "escutasse",
-            "escutar"
+            "escute"
           ],
           "disposition": {
             "trust": 2,
@@ -839,12 +845,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Say no more — I'll listen quietly whenever you drop by.",
-                "All ears, no advice. Take all the room you need."
+                "You got it. I'll just sit and listen whenever you drop by.",
+                "All ears, no advice. Take as much time as you want."
               ],
               "pt": [
-                "Certo — fico aqui ouvindo em silêncio sempre que passar.",
-                "Sem sermão então; fale no seu ritmo."
+                "Pode deixar. Fico aqui só ouvindo sempre que você passar.",
+                "Sem palpite nenhum, pode falar no seu tempo."
               ]
             },
             "epistemic": "observed",
@@ -861,19 +867,19 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Anything easy to overlook before the ceremony?",
+            "en": "Anything easy to forget before the ceremony?",
             "pt": "Tem algum detalhe fácil de esquecer antes da cerimônia?"
           },
           "phrases": [
-            "what is easy to overlook before the ceremony",
-            "anything to check for the ceremony and vows"
+            "what is easy to forget before the ceremony",
+            "anything to check before the ceremony and vows"
           ],
           "phrases_pt": [
             "detalhe facil de esquecer antes da cerimonia",
             "o que conferir antes dos votos"
           ],
           "requires_any": [
-            "overlook",
+            "forget",
             "ceremony",
             "cerimonia",
             "votos"
@@ -889,12 +895,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Make sure neither of you drops or misplaces your ring before standing face to face — folks laugh afterward, though it catches everyone off guard!",
-                "Keep rain shelter nearby if you pick an outdoor spot — even wet hems turn into favorite memories if nobody rushes."
+                "Double-check your pockets for the rings! Everyone laughs later, but forgetting one is pure panic.",
+                "Have a roof nearby if you're doing it outside. Even rain's fine if nobody panics about it."
               ],
               "pt": [
-                "Confiram as duas alianças na mão antes de ir para o altar — todo mundo esquece no nervosismo!",
-                "Tenham um abrigo perto se escolherem lugar aberto — chuva leve vira boa lembrança se houver calma."
+                "Confere se as alianças estão no bolso! Depois todo mundo ri, mas na hora dá um desespero.",
+                "Pensa num lugar coberto se for fazer ao ar livre. Até chuva fica legal se ninguém entrar em pânico."
               ]
             },
             "epistemic": "inferred",
@@ -941,19 +947,19 @@
         "romantic_partner_name"
       ],
       "prompt": {
-        "en": "A confidant who heard your earlier engagement worry checks in after the wedding.",
-        "pt": "Um confidente que ouviu suas dúvidas de noivado pergunta como foi o casamento."
+        "en": "Your friend checks in to hear how the wedding went.",
+        "pt": "Seu amigo pergunta como foi o casamento."
       },
       "lines": {
         "en": [
-          "Now that you and %2$s actually stood together and said the vows — did the day feel any easier once you were together?",
-          "Look at you after the wedding! Earlier when you confided in me about %2$s, nerves were fluttering — how did the day feel?",
-          "From those quiet pre-wedding worries to tying the knot with %2$s... did your heart settle once you held hands?"
+          "You and %2$s actually did it! Did the nerves go away once you two were up there together?",
+          "Look at you, all married! You were so nervous talking about %2$s before. How did the day go?",
+          "From all that stressing before the wedding to actually marrying %2$s... how does it feel?"
         ],
         "pt": [
-          "Agora que você e %2$s celebraram tudo de verdade — o dia ficou mais leve depois que vocês ficaram juntos?",
-          "Lembrando daquela conversa de noivado sobre %2$s... como você se sentiu quando finalmente trocaram os votos?",
-          "Da ansiedade de antes até o casamento com %2$s — o coração sossegou na hora da cerimônia?"
+          "Você e %2$s casaram mesmo! O nervosismo passou quando vocês ficaram lado a lado?",
+          "Olha só, recém-casado! Você tava tão nervoso falando de %2$s antes. Como foi o grande dia?",
+          "De toda aquela correria antes da festa até casar com %2$s... qual é a sensação agora?"
         ]
       },
       "replies": [
@@ -966,22 +972,22 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Much easier — thank you for listening back then before the ceremony.",
-            "pt": "Bem mais leve — obrigado por me escutar lá atrás antes da cerimônia."
+            "en": "Way easier than I expected. Thanks for listening back then.",
+            "pt": "Bem mais leve do que eu achei. Obrigado por me ouvir lá atrás."
           },
           "phrases": [
-            "much easier once we were together thanks for listening",
-            "the wedding felt peaceful once we were together"
+            "way easier once we were together thanks for listening",
+            "the ceremony felt easier thanks to you listening"
           ],
           "phrases_pt": [
-            "ficou muito mais leve obrigado por me escutar",
-            "o casamento foi leve depois da nossa conversa"
+            "ficou bem mais leve obrigado por me ouvir",
+            "foi bem mais leve depois da nossa conversa"
           ],
           "requires_any": [
             "easier",
-            "together",
+            "listening",
             "leve",
-            "escutar"
+            "ouvir"
           ],
           "disposition": {
             "warmth": 3,
@@ -997,12 +1003,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "That makes me genuinely glad — may ordinary mornings stay just as kind for both of you.",
-                "Always lovely seeing quiet nerves turn into sturdy joy. Wishing your household peace."
+                "That makes me really happy to hear. Hope normal mornings treat you two just as well.",
+                "Love seeing all those pre-wedding jitters turn out so great. Wishing you two the best."
               ],
               "pt": [
-                "Fico feliz de verdade por você — que as manhãs comuns tragam a mesma paz aos dois.",
-                "Bom ver o aperto virar alegria firme. Muita serenidade nessa casa."
+                "Fico muito feliz de ouvir isso. Espero que os dias normais sejam tão bons quanto a festa.",
+                "Bom demais ver aquele nervosismo todo virar alegria assim. Tudo de bom pra vocês dois."
               ]
             },
             "epistemic": "observed",
@@ -1019,20 +1025,20 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "We're still learning married rhythm step by step, and it feels good.",
-            "pt": "Ainda estamos pegando o ritmo da vida a dois, mas está sendo ótimo."
+            "en": "We're still figuring out our married routine, and it feels great.",
+            "pt": "Ainda estamos pegando o ritmo de casados, e tá sendo muito bom."
           },
           "phrases": [
-            "learning married rhythm step by step",
-            "married life feels steady after the wedding"
+            "figuring out our married routine step by step",
+            "married life feels good after the wedding"
           ],
           "phrases_pt": [
-            "pegando o ritmo da vida a dois",
-            "vida de casados segue tranquila"
+            "pegando o ritmo da vida de casados",
+            "vida de casados ta sendo muito boa"
           ],
           "requires_any": [
             "married",
-            "rhythm",
+            "routine",
             "casados",
             "ritmo"
           ],
@@ -1050,12 +1056,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Good news ages well when you give it room to breathe. Take care of one another.",
-                "Step by step is the best pace in this whole valley."
+                "No need to figure it all out in a week. Just take good care of each other.",
+                "One day at a time is the only way anyone figures it out."
               ],
               "pt": [
-                "Boa notícia amadurece bonito quando anda sem pressa. Cuidem bem um do outro.",
-                "Passo a passo é o melhor compasso nesta vila."
+                "Não precisa resolver tudo numa semana. Só continuem cuidando bem um do outro.",
+                "Um dia de cada vez é o único jeito de aprender mesmo."
               ]
             },
             "epistemic": "observed",
@@ -1100,19 +1106,19 @@
       "max_mentions_per_7_days": 2,
       "vars_used": [],
       "prompt": {
-        "en": "Sharing wedding or family updates with a neighbor who didn't hear earlier engagement details.",
-        "pt": "Contar novidades do casamento ou da família a um vizinho."
+        "en": "Share wedding or home updates with a neighbor who wasn't in on the secret.",
+        "pt": "Contar novidades do casamento ou de casa pra um vizinho."
       },
       "lines": {
         "en": [
-          "Life looks busy at home lately — feel free to share any happy household news, or keep your evenings to yourself.",
-          "Neighbors mention bells and homebuilding around the square; tell me how your household is faring if you'd like.",
-          "Always glad to catch up with married folk when life stops spinning long enough for tea."
+          "Things look lively at your place lately. Feel free to share any good news, or keep it to yourself.",
+          "I heard rumors about a wedding around here. How's everything going at home?",
+          "Good catching up with you! Always nice hearing how newlyweds are settling in."
         ],
         "pt": [
-          "A casa parece movimentada ultimamente — se quiser contar novidades boas do lar, estou ouvindo.",
-          "Sempre bom saber como vão os recém-casados quando sobra um minuto de sossego.",
-          "Se quiser dividir alguma boa nova da família ou dos votos, fica à vontade."
+          "Sua casa anda bem movimentada ultimamente. Se quiser contar alguma novidade boa, tô ouvindo.",
+          "Ouvi uns comentários de casamento por aí. Como andam as coisas em casa?",
+          "Que bom te encontrar! Sempre legal saber como os recém-casados estão se ajeitando."
         ]
       },
       "replies": [
@@ -1125,21 +1131,21 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "We tied the knot recently — settling into married life well.",
-            "pt": "Nos casamos há pouco tempo — estamos nos ajeitando bem na vida a dois."
+            "en": "We just got married recently, and we're settling in nicely.",
+            "pt": "A gente casou faz pouco tempo e tá se ajeitando bem."
           },
           "phrases": [
-            "we got married recently settling into married life",
+            "we got married recently and are settling in",
             "wanted to share our wedding news with you"
           ],
           "phrases_pt": [
-            "nos casamos ha pouco tempo e estamos bem",
-            "queria dividir a noticia do casamento"
+            "a gente casou faz pouco tempo e ta tudo bem",
+            "queria contar a novidade do nosso casamento"
           ],
           "requires_any": [
             "married",
             "wedding",
-            "casamos",
+            "casou",
             "casamento"
           ],
           "disposition": {
@@ -1156,12 +1162,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Warm congratulations to both of you! May your hearth stay cheerful all season.",
-                "Lovely news! Always welcome at my table whenever either of you drops by."
+                "Hey, congrats to you both! Hope your place stays warm and happy.",
+                "That's awesome news! You two are welcome to drop by anytime."
               ],
               "pt": [
-                "Parabéns sinceros aos dois! Que nunca falte alegria dentro de casa.",
-                "Que ótima notícia! As portas ficam sempre abertas para vocês."
+                "Opa, parabéns aos dois! Espero que a casa de vocês seja sempre cheia de alegria.",
+                "Que notícia boa! Vocês dois podem aparecer aqui quando quiserem."
               ]
             },
             "epistemic": "observed",
@@ -1178,16 +1184,16 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Focusing on building a steady family home together.",
-            "pt": "Focando em construir um lar tranquilo e firme juntos."
+            "en": "We're focused on building a real family home together.",
+            "pt": "Estamos focados em montar um lar de verdade em família."
           },
           "phrases": [
-            "building a steady family home together",
-            "sharing family hopes for our household"
+            "building a real family home together",
+            "sharing family plans for our household"
           ],
           "phrases_pt": [
-            "construir um lar tranquilo juntos",
-            "planos de familia em casa"
+            "montar um lar de verdade em familia",
+            "planos de familia pra nossa casa"
           ],
           "requires_any": [
             "family",
@@ -1209,12 +1215,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "A steady roof beats grand speeches every time. Glad you're looking after each other.",
-                "Whenever a house grows, good neighbors lend a hand without intruding."
+                "A good home beats a big fancy party any day. Glad you're looking out for each other.",
+                "If you ever need an extra hand around the place, just ask."
               ],
               "pt": [
-                "Casa firme vale mais que discurso bonito. Que sigam cuidando bem um do outro.",
-                "Quando a família cresce, bons vizinhos ajudam sem invadir."
+                "Uma casa boa vale mais que qualquer festança. Bom ver vocês cuidando um do outro.",
+                "Se precisarem de uma força por lá um dia desses, é só chamar."
               ]
             },
             "epistemic": "observed",
@@ -1263,19 +1269,19 @@
       "max_mentions_per_7_days": 2,
       "vars_used": [],
       "prompt": {
-        "en": "Reflecting privately on an exchanged bouquet without jumping to commitments.",
-        "pt": "Lembrando discretamente de um buquê trocado sem apressar promessas."
+        "en": "Chatting casually about giving or getting a bouquet without rushing things.",
+        "pt": "Conversando de leve sobre um buquê trocado, sem apressar nada."
       },
       "lines": {
         "en": [
-          "Still smell garden stems from somewhere nearby — small tokens say affection nicely without locking anyone into vows yet.",
-          "Funny how one quiet bouquet can brighten a week while leaving tomorrow completely free to decide.",
-          "Nice gestures earn their warmth by not rushing ahead of themselves."
+          "Smells like fresh flowers around here. A bouquet's a sweet gesture without rushing into anything huge.",
+          "It's nice how a simple bouquet can make someone's whole week without any pressure attached.",
+          "Small gestures are the best when nobody tries to force what comes next."
         ],
         "pt": [
-          "Flores trocadas sem pressa dizem carinho bonito sem prender ninguém a promessa nenhuma.",
-          "Engraçado como um buquê sincero anima a semana deixando o amanhã leve e aberto.",
-          "Bons gestos valem pelo momento, não por cobrança adiantada."
+          "Cheirinho bom de flor por aqui. Um buquê é um gesto legal sem precisar apressar nada.",
+          "Legal como um simples buquê já alegra a semana de alguém sem criar pressão nenhuma.",
+          "Pequenos gestos são os melhores quando ninguém fica cobrando o passo seguinte."
         ]
       },
       "replies": [
@@ -1288,16 +1294,16 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "It was just a warm bouquet gesture — nice to enjoy it calmly.",
-            "pt": "Foi só um buquê carinhoso — bom aproveitar o gesto com calma."
+            "en": "It was just a sweet bouquet gesture. Nice taking things slow.",
+            "pt": "Foi só um buquê carinhoso. Bom levar as coisas sem pressa."
           },
           "phrases": [
-            "it was a warm bouquet gesture nothing committed",
-            "appreciating that warm bouquet gesture"
+            "it was a sweet bouquet gesture taking things slow",
+            "appreciating that sweet bouquet gesture"
           ],
           "phrases_pt": [
-            "foi apenas um buque carinhoso e leve",
-            "bom aproveitar o gesto com calma"
+            "foi so um buque carinhoso e leve",
+            "bom curtir esse gesto do buque sem pressa"
           ],
           "requires_any": [
             "bouquet",
@@ -1319,12 +1325,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "That's the best way — let flowers be flowers and take every future step only when it's real.",
-                "Wise mindset. Kindness never needs a ring attached to count."
+                "Best way to do it. Enjoy the flowers now and only take bigger steps if they feel right.",
+                "Smart way to look at it. A nice gesture doesn't need a ring attached to matter."
               ],
               "pt": [
-                "É o jeito mais saudável — flor é carinho, e cada passo maior vem só se fizer sentido.",
-                "Cabeça no lugar. Gentil não precisa virar obrigação."
+                "Melhor jeito de levar. Curte o momento agora e só dá passos maiores se fizer sentido.",
+                "Cabeça boa. Um gesto de carinho não precisa virar obrigação pra valer a pena."
               ]
             },
             "epistemic": "observed",
@@ -1341,16 +1347,16 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "Just flowers from a pleasant moment — best left unmentioned.",
-            "pt": "Só flores de um momento leve — melhor deixar quieto."
+            "en": "Just some nice flowers from a good moment. Nothing big.",
+            "pt": "Só umas flores bonitas de um momento legal. Nada demais."
           },
           "phrases": [
-            "just flowers from a pleasant moment",
-            "leave those flowers unmentioned"
+            "just some nice flowers from a good moment",
+            "keep those flowers private"
           ],
           "phrases_pt": [
-            "flores de um momento leve",
-            "deixar esse presente de flores quieto"
+            "so flores bonitas de um momento legal",
+            "melhor deixar essas flores pra la"
           ],
           "requires_any": [
             "flowers",
@@ -1365,12 +1371,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Said and forgotten — enjoy your day out in the sun.",
-                "Fair enough; flowers fade gently on their own."
+                "Message received, I won't bring it up again. Enjoy the rest of your day.",
+                "Nothing wrong with keeping a nice moment to yourself."
               ],
               "pt": [
-                "Dito e guardado — aproveite bem o dia.",
-                "Justo; flores merecem leveza mesmo."
+                "Recado dado, não toco mais no assunto. Aproveita o resto do dia.",
+                "Não tem problema nenhum em guardar momentos bons só pra você."
               ]
             },
             "epistemic": "observed",
@@ -1414,19 +1420,19 @@
       "max_mentions_per_7_days": 3,
       "vars_used": [],
       "prompt": {
-        "en": "Offering steady, non-judgmental support after a separation.",
-        "pt": "Oferecendo apoio calmo e sem julgamentos após uma separação."
+        "en": "A friend checks in kindly after a breakup or separation.",
+        "pt": "Um amigo oferece apoio sem julgamento depois de uma separação."
       },
       "lines": {
         "en": [
-          "Things shifted recently for you, haven't they? No speeches needed — I'm just glad you're looking after yourself.",
-          "Separating takes guts on a rough week. Nobody owes the square an explanation.",
-          "When chapters close quietly, a calm bench and zero questions are worth more than advice."
+          "Rough few days lately, huh? No big speeches from me. Just hope you're taking care of yourself.",
+          "Breaking things off is never easy. You don't owe anyone in town an explanation, either.",
+          "When things end, sometimes you just need a friend who sits with you and doesn't ask twenty questions."
         ],
         "pt": [
-          "Muita coisa mudou por aí nos últimos dias, não é? Sem interrogatório — só espero que esteja se cuidando.",
-          "Encerrar um ciclo pede coragem. Ninguém deve explicação para a vila inteira.",
-          "Quando uma fase fecha em paz ou em dor, companhia sem cobrança vale ouro."
+          "Dias difíceis por aí ultimamente, né? Sem discurso longo. Só espero que você esteja se cuidando.",
+          "Terminar nunca é fácil. E você não deve explicação pra ninguém da vila, viu?",
+          "Quando um relacionamento acaba, às vezes tudo o que a gente precisa é de companhia sem interrogatório."
         ]
       },
       "replies": [
@@ -1439,16 +1445,16 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Thank you for respecting our separation quietly — I'm taking things step by step.",
-            "pt": "Obrigado por respeitar nossa separação em silêncio — sigo um dia de cada vez."
+            "en": "Thanks for respecting our separation. I'm taking it one day at a time.",
+            "pt": "Obrigado por respeitar nossa separação. Tô levando um dia de cada vez."
           },
           "phrases": [
-            "thanks for respecting our separation quietly",
-            "taking things step by step after separating"
+            "thanks for respecting our separation",
+            "taking things one day at a time after separating"
           ],
           "phrases_pt": [
-            "obrigado por respeitar nossa separacao em silencio",
-            "seguindo um dia de cada vez depois do termino"
+            "obrigado por respeitar nossa separacao",
+            "levando um dia de cada vez depois do termino"
           ],
           "requires_any": [
             "separation",
@@ -1470,12 +1476,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Always. Old promises stay closed cleanly; whenever you're ready for ordinary days again, life stays open.",
-                "One quiet day at a time is plenty. Look after yourself first."
+                "Of course. What's done is done, and whenever you're ready to move on, good days are still ahead.",
+                "One day at a time is more than enough right now. Look after yourself first."
               ],
               "pt": [
-                "Sempre. Capítulo fechado fica no devido lugar; quando vier um novo dia, o caminho segue livre.",
-                "Um dia calmo de cada vez já basta. Cuide bem de você."
+                "Claro. O que passou, passou, e quando você estiver pronto pra seguir, dias melhores vêm aí.",
+                "Um dia de cada vez já é mais que suficiente agora. Cuida de você primeiro."
               ]
             },
             "epistemic": "observed",
@@ -1492,23 +1498,22 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "I mostly need ordinary company and fresh air right now.",
-            "pt": "Agora eu só preciso de companhia normal e ar fresco."
+            "en": "Right now I just want normal company and some fresh air.",
+            "pt": "Agora eu só quero uma companhia normal e pegar um ar fresco."
           },
           "phrases": [
-            "need ordinary company and fresh air",
-            "give me company right now"
+            "want normal company and fresh air",
+            "just want ordinary company right now"
           ],
           "phrases_pt": [
-            "preciso de companhia normal e ar fresco",
-            "quero apenas companhia tranquila hoje"
+            "quero companhia normal e ar fresco",
+            "so quero uma companhia leve hoje"
           ],
           "requires_any": [
             "company",
             "fresh",
             "companhia",
-            "fresco",
-            "tranquila"
+            "fresco"
           ],
           "disposition": {
             "warmth": 1
@@ -1520,12 +1525,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "You've got it — fresh morning breeze beats dwelling indoors any day.",
-                "Walking down toward the bridge helps clear any crowded head."
+                "Count me in. Getting outside beats sitting indoors thinking in circles.",
+                "A walk down by the bridge always clears my head, too."
               ],
               "pt": [
-                "Combinado — brisa fresca ajuda muito a clarear a mente.",
-                "Dar uma volta pela ponte sempre faz bem."
+                "Bora nessa. Pegar um vento lá fora é bem melhor que ficar dentro de casa remoendo tudo.",
+                "Dar uma volta perto da ponte sempre ajuda a clarear a cabeça."
               ]
             },
             "epistemic": "observed",

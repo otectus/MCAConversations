@@ -193,6 +193,15 @@ public final class DialogueCardSkin implements DialogueSkin {
     // Primitives
     // ---------------------------------------------------------------------------------------------
 
+    /** Shared by the minimal gutter and the cinematic category rail. */
+    public static void selectionArrow(GuiGraphics graphics, DialogueChoiceLayout.Rect row, int color) {
+        int top = row.y() + (row.height() - 6) / 2;
+        for (int dy = 0; dy < 6; dy++) {
+            int x = row.x() + Math.min(dy, 5 - dy);
+            graphics.fill(x, top + dy, x + 2, top + dy + 1, color);
+        }
+    }
+
     public static void fill(GuiGraphics graphics, DialogueChoiceLayout.Rect rect, int color) {
         graphics.fill(rect.x(), rect.y(), rect.x() + rect.width(), rect.y() + rect.height(), color);
     }

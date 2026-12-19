@@ -1,6 +1,10 @@
 package dev.otectus.mcaconversations.command;
 
 import dev.otectus.mcaconversations.compat.TownsteadStoryPolicy;
+import dev.otectus.mcaconversations.compat.TownsteadCompat;
+import dev.otectus.mcaconversations.compat.policy.AudienceNames;
+import dev.otectus.mcaconversations.compat.policy.InteractionPolicy;
+import dev.otectus.mcaconversations.compat.policy.PolicyStats;
 
 import dev.otectus.mcaconversations.compat.TownsteadSettingsView;
 
@@ -126,7 +130,7 @@ public final class TownsteadCommand {
         TownsteadStatus status = displayedStatus(bridge);
         say(source, "Townstead: " + status.name().toLowerCase()
                 + (bridge.status() != TownsteadStatus.ABSENT ? " (" + bridge.detectedVersion() + ", " + generation(bridge)
-                + ")" : ""));
+                + ")" : "") + ", installation " + TownsteadCompat.installation().name().toLowerCase());
         bridge.degradedReason().ifPresent(reason -> say(source, "  degraded: " + reason));
         if (!bridge.isAvailable()) {
             say(source, "  Townstead conditions score 0, Townstead template values use their fallbacks, "
@@ -144,7 +148,7 @@ public final class TownsteadCommand {
         TownsteadSettingsView settings = Townstead.settings();
         say(source, "  switchboard " + switch (settings.source()) {
             case NONE -> "not published by this Townstead (every system reads as on)";
-            case FAILED -> "unreadable (every system reads as on)";
+            case FAILED -> "unreadable (system-dependent content withheld; retrying)";
             case KNOWN -> settings.disabled().isEmpty() ? "all " + settings.systems().size() + " systems on"
                     : "off: " + new TreeSet<>(settings.disabled());
         } + (settings.source() == TownsteadSettingsView.Source.KNOWN
@@ -157,7 +161,12 @@ public final class TownsteadCommand {
                     + ", publications " + onOff(Townstead.chroniclePublicationsEnabled()));
             say(source, "  personas " + (TownsteadStoryPolicy.recognitionAvailable()
                     ? "recognised (exact-signature fallback; Personas stay on Townstead's own screen)"
-                    : "cannot be recognised on this build: Persona protection is unavailable"));
+                    : "cannot be recognised on this build: every villager stays on Townstead's own interaction"));
+            say(source, "  ownership probes: name mask " + bound(bridge, TownsteadCapability.PERSONA_NAME_MASK)
+                    + ", public mask " + bound(bridge, TownsteadCapability.PERSONA_PUBLIC_MASK)
+                    + ", story " + bound(bridge, TownsteadCapability.STORY_CANDIDATE)
+                    + ", scene " + bound(bridge, TownsteadCapability.STORY_SCENE)
+                    + ", costume " + bound(bridge, TownsteadCapability.COSTUME_HOST));
             say(source, "  client: Townstead draws choice numbers at Conversations' preference when the client "
                     + "has its client API (see /conversations client diagnose)");
         }
@@ -179,9 +188,26 @@ public final class TownsteadCommand {
         say(source, "  snapshot cache " + cache.hits() + " hit(s), " + cache.misses() + " miss(es), "
                 + cache.size() + " held; viewer " + cache.viewerEntries() + ", village " + cache.villageEntries()
                 + ", generation " + cache.generation());
+        TownsteadBridge.SubscriptionReport subscription = bridge.lastSubscription();
         say(source, "  events " + (cache.subscribed() ? "subscribed" : "not subscribed (polling)")
+                + " (" + subscription.live() + " live, " + subscription.failed() + " failed"
+                + (subscription.failedKinds().isEmpty() ? "" : " " + subscription.failedKinds()) + ")"
                 + ", " + cache.signals() + " received, " + cache.pendingSignals() + " queued, "
-                + cache.droppedSignals() + " dropped");
+                + cache.droppedSignals() + " dropped; Switchboard reconciled every 200 ticks");
+        Set<TownsteadCapability> withdrawn = bridge.withdrawnCapabilities();
+        if (!withdrawn.isEmpty()) {
+            say(source, "  withdrawn at runtime " + keys(withdrawn));
+        }
+        TownsteadBridge.BindingHealth health = bridge.bindingHealth(cache.generation());
+        say(source, "  binding health: " + health.effective().size() + "/" + health.declared().size()
+                + " usable, " + health.unresolved().size() + " unresolved, " + health.withdrawn().size() + " withdrawn"
+                + (health.failures().isEmpty() ? "" : "; failing sites " + health.failures().stream()
+                        .map(f -> f.site() + " (" + f.causeClass() + " x" + f.count() + ", first tick " + f.firstTick() + ")")
+                        .collect(java.util.stream.Collectors.joining(", "))));
+        say(source, "  integration state " + dev.otectus.mcaconversations.compat.state.TownsteadIntegrationLedger.summary());
+        Map<InteractionPolicy.Reason, Long> refusals = PolicyStats.refusalsByReason();
+        say(source, "  generic refusals " + (refusals.isEmpty() ? "none" : refusals.entrySet().stream()
+                .map(e -> e.getKey().key() + " " + e.getValue()).collect(java.util.stream.Collectors.joining(", "))));
         int[] dialogue = dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.counts();
         say(source, "  dialogue ownership " + dialogue[0] + " chat-owned, " + dialogue[1]
                 + " in Townstead's own screen");
@@ -193,8 +219,45 @@ public final class TownsteadCommand {
                 + chronicles.suppressedDuplicates());
         List<String> failures = bridge.failedReads();
         say(source, "  failed reads " + (failures.isEmpty() ? "none"
-                : failures.size() + "; first " + failures.get(0)));
+                : failures.size() + "; first " + sanitized(failures.get(0))));
         return Command.SINGLE_SUCCESS;
+    }
+
+    /**
+     * True (and one broad line said) when the target is not open to generic dialogue: a Persona, a
+     * story actor, a costume, a form that cannot talk, an actor still loading, or one that cannot be
+     * told apart. Nothing about the target, not even its name, is resolved before this.
+     */
+    private static boolean withheld(CommandSourceStack source, Entity villager, ServerPlayer player) {
+        InteractionPolicy.Decision decision = InteractionPolicy.evaluate(player, villager,
+                InteractionPolicy.Surface.INSPECT);
+        if (decision.generic()) {
+            return false;
+        }
+        say(source, "Target uses native interaction (or is not yet known). Generic topics and follow-ups withheld.");
+        return true;
+    }
+
+    /** The target's name as this operator may read it, or a neutral label. */
+    private static String label(ServerPlayer player, Entity villager) {
+        return McaCompat.getVillagerName(villager)
+                .flatMap(name -> AudienceNames.forViewer(player, name))
+                .orElse("villager");
+    }
+
+    private static String bound(TownsteadBridge bridge, TownsteadCapability capability) {
+        return bridge.has(capability) ? "bound" : "missing";
+    }
+
+    /** {@code site: ExceptionClass message} reduced to {@code site: ExceptionClass}. */
+    static String sanitized(String failure) {
+        int colon = failure.indexOf(": ");
+        if (colon < 0) {
+            return failure;
+        }
+        String rest = failure.substring(colon + 2);
+        int space = rest.indexOf(' ');
+        return failure.substring(0, colon + 2) + (space < 0 ? rest : rest.substring(0, space));
     }
 
     private static String generation(TownsteadBridge bridge) {
@@ -217,11 +280,14 @@ public final class TownsteadCommand {
         if (player == null || villager == null) {
             return fail(source, "Stand near an MCA villager.");
         }
-        say(source, "--- Life here for " + McaCompat.getVillagerName(villager).orElse("villager") + " ---");
-        TownsteadStoryPolicy.Decision policy = TownsteadStoryPolicy.decide(villager, player);
-        if (!policy.allowsGeneric()) {
-            say(source, "  every topic withheld: " + policy.reason() + " keeps its native interaction");
+        // The policy runs before any name or fact is resolved: a protected, unknown or loading target
+        // gets one deliberately broad line, so this diagnostic can never confirm a secret Persona.
+        if (withheld(source, villager, player)) {
+            return Command.SINGLE_SUCCESS;
         }
+        say(source, "--- Life here for " + label(player, villager) + " (nearest villager) ---");
+        TownsteadStoryPolicy.Decision policy = TownsteadStoryPolicy.decide(villager, player,
+                InteractionPolicy.Surface.INSPECT);
         try (ContentOperation ignored = ContentOperation.open()) {
             for (var entry : dev.otectus.mcaconversations.conversation.ConversationCatalogLoader.active().topics()) {
                 if (!entry.townstead()) {
@@ -230,6 +296,8 @@ public final class TownsteadCommand {
                 String why;
                 if (!Townstead.contentEnabled()) {
                     why = "Townstead content is off or Townstead is inactive";
+                } else if (Townstead.settings().source() == dev.otectus.mcaconversations.compat.TownsteadSettingsView.Source.FAILED) {
+                    why = "the Switchboard could not be read, so system-dependent topics are withheld";
                 } else if (!dev.otectus.mcaconversations.conversation.TownsteadTopics.systemsOn(entry.id())) {
                     why = "a Townstead system it depends on is switched off in this world";
                 } else if (!policy.allowsGeneric()) {
@@ -254,10 +322,13 @@ public final class TownsteadCommand {
         return Command.SINGLE_SUCCESS;
     }
 
-    /** DISABLED is not a bridge state: a switched-off integration never installs a bridge at all. */
+    /**
+     * DISABLED is not a bridge state: a switched-off integration still binds (Persona recognition is a
+     * safety read and stays on), but every content feature reads as off, which is what this reports.
+     */
     private static TownsteadStatus displayedStatus(TownsteadBridge bridge) {
         if (bridge.status() != TownsteadStatus.ABSENT) {
-            return bridge.status();
+            return Townstead.active() || !bridge.isAvailable() ? bridge.status() : TownsteadStatus.DISABLED;
         }
         boolean installed;
         try {
@@ -295,7 +366,7 @@ public final class TownsteadCommand {
         }
         say(source, "  reaction backends " + bridge.reactionBackendCount());
         for (String failure : bridge.failedReads()) {
-            say(source, "  failed read " + failure);
+            say(source, "  failed read " + sanitized(failure));
         }
         return Command.SINGLE_SUCCESS;
     }
@@ -310,9 +381,12 @@ public final class TownsteadCommand {
         if (!Townstead.active()) {
             return fail(source, "Townstead is not active; there is nothing to read.");
         }
+        if (withheld(source, villager, player(source))) {
+            return Command.SINGLE_SUCCESS;
+        }
         TownsteadSnapshot snapshot = Townstead.snapshot(villager);
         TownsteadVillagerView v = snapshot.villager();
-        say(source, "--- " + McaCompat.getVillagerName(villager).orElse("villager") + " (Townstead) ---");
+        say(source, "--- " + label(player(source), villager) + " (Townstead, nearest villager) ---");
         var needs = v.needs();
         say(source, "  needs    hunger " + needs.hunger() + "/100 " + needs.hungerBucket()
                 + ", thirst " + (needs.thirstActive() ? needs.thirst() + "/20 " + needs.thirstBucket() : "not simulated")
@@ -333,7 +407,7 @@ public final class TownsteadCommand {
                 + " xp " + profession.xp() + ", " + profession.skills().size() + " skill(s)"
                 + (profession.skills().isEmpty() ? "" : " " + limit(new TreeSet<>(profession.skills()), 8)));
         var personality = v.personality();
-        say(source, "  persona  " + orNone(personality.id()) + (personality.custom()
+        say(source, "  personality " + orNone(personality.id()) + (personality.custom()
                 ? " (custom, based on " + orNone(personality.baseId()) + ")" : ""));
         var building = snapshot.building();
         say(source, "  building " + (building.present() ? building.type() + " (level " + building.level() + ")" : "none"));
@@ -374,10 +448,13 @@ public final class TownsteadCommand {
         if (indexed == null) {
             return fail(source, "No dialogue question '" + question + "' is loaded.");
         }
+        if (withheld(source, villager, player)) {
+            return Command.SINGLE_SUCCESS;
+        }
         TownsteadSnapshot snapshot = Townstead.snapshot(villager);
         List<String> tags = new ArrayList<>(new TreeSet<>(snapshot.tags()));
         say(source, "--- explain " + question + " / " + answer + " for "
-                + McaCompat.getVillagerName(villager).orElse("villager") + " ---");
+                + label(player, villager) + " (nearest villager) ---");
         say(source, "  Townstead " + (Townstead.active() ? "active" : "inactive")
                 + ", conditions " + onOff(Townstead.conditionsEnabled())
                 + ", " + tags.size() + " context tag(s)" + (tags.isEmpty() ? "" : " " + limit(tags, TAG_LIST_LIMIT)));
