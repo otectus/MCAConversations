@@ -24,8 +24,8 @@
     "the_one_that_got_away"
   ],
   "leave_label": {
-    "en": "I'll let you get packed.",
-    "pt": "Vou deixar você arrumar a mochila."
+    "en": "Go finish packing up.",
+    "pt": "Vai lá terminar a mochila."
   },
   "slot_lang": {
     "adv_flooded_stair": {
@@ -41,24 +41,24 @@
       "pt": "um patamar desabado"
     },
     "adv_dark_gallery": {
-      "en": "a gallery with no torches left in it",
-      "pt": "uma galeria sem nenhuma tocha restante"
+      "en": "a pitch-black tunnel",
+      "pt": "uma galeria toda escura"
     },
     "adv_no_light_left": {
-      "en": "nothing left to burn",
-      "pt": "nada mais para queimar"
+      "en": "a dying torch",
+      "pt": "uma última tocha no fim"
     },
     "adv_water_to_the_knee": {
-      "en": "water to the knee and rising",
-      "pt": "água na altura do joelho e subindo"
+      "en": "knee-deep rising water",
+      "pt": "água no joelho e subindo"
     },
     "adv_a_hinge_that_will_not_move": {
-      "en": "a hinge that has not moved in a century",
-      "pt": "uma dobradiça parada há um século"
+      "en": "a rusted-shut hinge",
+      "pt": "uma dobradiça travada"
     },
     "adv_a_sound_below": {
-      "en": "a sound from further down",
-      "pt": "um som vindo lá de baixo"
+      "en": "a noise from deeper down",
+      "pt": "um barulho lá de baixo"
     },
     "adv_the_ridge_road": {
       "en": "the ridge road",
@@ -70,23 +70,23 @@
     },
     "adv_the_old_cart_track": {
       "en": "the old cart track",
-      "pt": "a velha trilha de carroça"
+      "pt": "a trilha velha de carroça"
     },
     "adv_a_stone_hand": {
       "en": "a carved stone hand",
       "pt": "uma mão de pedra entalhada"
     },
     "adv_a_key_for_nothing": {
-      "en": "a key that opens nothing here",
-      "pt": "uma chave que não abre nada por aqui"
+      "en": "a key that fits nothing here",
+      "pt": "uma chave que não abre nada aqui"
     },
     "adv_a_painted_bowl": {
       "en": "a painted bowl",
       "pt": "uma tigela pintada"
     },
     "adv_a_folded_letter": {
-      "en": "a folded letter in no alphabet I know",
-      "pt": "uma carta dobrada em nenhum alfabeto que eu conheça"
+      "en": "a letter in strange script",
+      "pt": "uma carta numa escrita estranha"
     }
   },
   "episodes": [
@@ -143,14 +143,14 @@
           },
           "lines": {
             "en": [
-              "I reached %2$s, found %3$s, and turned tail. Laugh all you want, I'm still in one piece.",
-              "Everything past %2$s is dead weight when there's %3$s in the way. Took me an hour of staring at it to admit defeat.",
-              "Four days I've been kicking myself over %2$s. Between the dark and %3$s, pushing further was just asking for it."
+              "Hit %2$s, faced %3$s, and turned back. Laugh all you want, I'm still in one piece.",
+              "No pushing past %2$s when you're facing %3$s. Took an hour of staring to admit it.",
+              "Been kicking myself over %2$s for four days. Still, %3$s was a clear sign to bail."
             ],
             "pt": [
-              "Cheguei até %2$s, tinha %3$s ali e dei meia-volta. Pode rir, mas voltei sem nenhum osso quebrado.",
-              "Não dá para avançar por %2$s quando tem %3$s no caminho. Fiquei uma hora encarando aquilo antes de aceitar a derrota.",
-              "Faz quatro dias que me xingo por causa de %2$s. Com %3$s ali na frente, insistir seria pedir para dar errado."
+              "Cheguei até %2$s, encarei %3$s e voltei. Pode rir, mas tô sem nenhum osso quebrado.",
+              "Sem chance de avançar depois de ver %2$s junto com %3$s. Levei uma hora pra aceitar.",
+              "Faz quatro dias que me xingo sobre %2$s. Mesmo assim, com %3$s ali, insistir era loucura."
             ]
           },
           "replies": [
@@ -167,7 +167,7 @@
                 "pt": "Faz ideia do que tem lá dentro?"
               },
               "phrases": [
-                "what do you reckon is further in",
+                "what do you think is further in",
                 "any guess what is beyond that"
               ],
               "requires_any": [
@@ -191,14 +191,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Dust and empty rooms, probably. Folk around here hear %2$s and picture gold, not three damp cellars.",
-                    "I have a guess, and I'm keeping it to myself. Rumors at the well grow teeth faster than I can walk.",
-                    "There's a cold draft coming through, so the place goes deeper. Beyond that, I don't trade in tall tales."
+                    "Dust and empty rooms, likely. People hear %2$s and picture gold, not three damp cellars.",
+                    "I've got a guess, and I'm keeping my mouth shut. Village gossip moves faster than my boots.",
+                    "Cold draft's blowing through, so it goes deeper. Beyond that, I don't sell tall tales."
                   ],
                   "pt": [
-                    "Poeira e sala vazia, provavelmente. O pessoal ouve falar de %2$s e já imagina ouro, nunca três porões úmidos.",
-                    "Tenho um palpite, mas guardo para mim. Boatos no poço ganham perna mais rápido do que eu ando.",
-                    "Passa um vento frio por ali, então o lugar continua. Fora isso, não vendo história inventada."
+                    "Poeira e sala vazia, aposto. O pessoal ouve %2$s e já sonha com ouro, nunca porão úmido.",
+                    "Tenho um palpite, mas fico de bico fechado. Boato na vila corre mais rápido do que eu.",
+                    "Passa um vento frio ali, então o lugar continua. Fora isso, não invento história."
                   ]
                 }
               }
@@ -251,14 +251,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Deal. Without light, %2$s is a dead end. With a bundle of pitch, I'm back in business.",
-                    "You've got yourself a deal. You pay for the light, you get the honest report before the tavern hears a word.",
-                    "Best offer I've had all week, and the only sensible one. Drop them in my hands and I'll pack my bag."
+                    "Deal. Without light, %2$s is a dead end. With a bundle of pitch, I'm back on.",
+                    "You've got a deal. You cover the light, you hear the real story before the tavern does.",
+                    "Best offer all week, and the only smart one. Hand them over and I'll pack my bag."
                   ],
                   "pt": [
-                    "Fechado. Sem luz, %2$s é só um paredão. Com um feixe de tochas, volto para a briga.",
-                    "Negócio fechado. Você banca a luz, e eu te conto o que achei antes de a taverna saber de qualquer coisa.",
-                    "Melhor oferta da semana, e a única que faz sentido. Quando estiver com elas na mão, eu parto."
+                    "Fechado. Sem luz, %2$s vira paredão. Com um feixe de tochas, volto pro jogo.",
+                    "Negócio fechado. Você garante a luz, e eu te conto tudo antes da taverna ficar sabendo.",
+                    "Melhor oferta da semana, e a única que faz sentido. Me entrega que eu já arrumo a mala."
                   ]
                 }
               }
@@ -296,14 +296,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Tell that to my sore knees. Good to hear it from someone else instead of muttering it to my ceiling at midnight.",
-                    "Appreciate that. Folks around here expect tall tales, not someone standing in the mud counting stubs of wax.",
-                    "I know it was, still ticks me off. Funny how being smart feels identical to chickening out."
+                    "Tell my sore knees that. Beats muttering it to my own ceiling at midnight.",
+                    "Thanks. People expect hero stories, not someone standing in mud counting candle stubs.",
+                    "I know it was, still bugs me. Being smart feels an awful lot like chickening out."
                   ],
                   "pt": [
-                    "Fala isso para os meus joelhos. Bom ouvir de outra boca em vez de ficar repetindo isso pro teto de madrugada.",
-                    "Valeu por dizer. Aqui o povo espera façanha de livro, não alguém parado na lama contando toco de vela.",
-                    "Eu sei que foi, mas ainda me dá raiva. Engraçado como ter juízo parece igualzinho a amarelar."
+                    "Fala isso pros meus joelhos. Bem melhor ouvir de fora do que repetir pro teto de madrugada.",
+                    "Valeu. Aqui esperam façanha de livro, não alguém na lama contando toco de vela.",
+                    "Eu sei que foi, mas ainda dá raiva. Ter juízo parece igualzinho a amarelar."
                   ]
                 }
               }
@@ -328,14 +328,14 @@
           },
           "lines": {
             "en": [
-              "Going back to %2$s soon. Not this morning, my pack straps are still frayed, but the dithering is over.",
-              "My head's clear on %2$s now. Once it's on the schedule instead of eating at me, the job gets a lot lighter.",
-              "Got the torches packed for %2$s. Just waiting on a slow morning when nobody needs me hauling water or chasing stray sheep."
+              "Heading back to %2$s soon. My pack straps need mending first, but the stalling's over.",
+              "My head's clear on %2$s now. Putting it on the calendar takes the dread right out.",
+              "Torches are packed for %2$s. Just waiting on one slow morning with no chores piling up."
             ],
             "pt": [
-              "Vou voltar a %2$s em breve. Não hoje, que as alças da mochila ainda estão desfiando, mas a dúvida acabou.",
-              "Agora %2$s virou tarefa marcada, não remorso. Só de tirar da cabeça já fica bem mais leve.",
-              "Já separei as tochas para %2$s. Só esperando uma manhã calma em que ninguém precise de mim carregando água ou atrás de ovelha fujona."
+              "Volto até %2$s em breve. Preciso costurar a mochila antes, mas a enrolação acabou.",
+              "Agora %2$s virou plano marcado, não remorso. Só tirar da cabeça já alivia bastante.",
+              "Já separei as tochas para %2$s. Só esperando uma manhã calma sem tarefa acumulada."
             ]
           },
           "replies": [
@@ -373,14 +373,14 @@
                 "shape": "plan",
                 "lines": {
                   "en": [
-                    "First dry morning after harvest settles down. Slip out while everyone's busy and nobody makes a fuss.",
-                    "Soon, and I'm not naming a date. Give folks a departure day and they throw a farewell, which makes coming back empty-handed miserable.",
-                    "After two solid nights of sleep. Not stalling, just honest. Half the folks who break ankles down there went in half-asleep."
+                    "First dry morning after harvest calms down. Slip out while everyone's busy, no fuss.",
+                    "Soon, no fixed date. Name a day and they throw a send-off, which makes coming back empty rough.",
+                    "After two solid nights of sleep. Too many busted ankles happen because someone went in tired."
                   ],
                   "pt": [
-                    "Na primeira manhã seca depois da correria da colheita. Saio quando todo mundo está ocupado, assim ninguém faz alarde.",
-                    "Logo, mas sem marcar data. Se o povo sabe o dia, inventa despedida, e aí voltar de mão abanando fica péssimo.",
-                    "Depois de duas noites bem dormidas. Não é corpo mole, é regra. Metade de quem torce o pé lá embaixo entrou morrendo de sono."
+                    "Na primeira manhã seca depois da colheita. Saio com todo mundo ocupado, sem alarde.",
+                    "Logo, sem marcar dia. Se souberem a data, fazem despedida, e voltar sem nada fica péssimo.",
+                    "Depois de duas noites bem dormidas. Muita gente torce o pé lá embaixo por entrar com sono."
                   ]
                 }
               }
@@ -417,14 +417,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "All ten and both boots, that's the goal. Beats chasing glory with half a hand missing.",
-                    "I'll do my best. Knowing someone cares whether I make it up the road makes the dark a lot easier to stomach.",
-                    "Best wish anyone's given me all month. Everyone else wants big stories; I just want supper waiting."
+                    "All ten and both boots, that's the goal. Glory isn't worth losing a finger.",
+                    "I'll try. Knowing someone wants me back on the road makes dark tunnels easier.",
+                    "Best send-off I've had all month. Everyone else wants wild stories, I just want a hot dinner."
                   ],
                   "pt": [
-                    "Os dez e as duas botas, essa é a meta. Bem melhor do que buscar glória faltando pedaço.",
-                    "Vou caprichar. Saber que tem gente querendo me ver voltar já alivia o peso da caminhada.",
-                    "Melhor desejo que ouvi no mês inteiro. O resto só pede história bonita; eu só quero voltar para a janta."
+                    "Os dez e as duas botas, essa é a meta. Glória nenhuma vale perder um dedo.",
+                    "Vou caprichar. Saber que alguém quer me ver voltar deixa o caminho bem mais leve.",
+                    "Melhor despedida do mês. Todo mundo pede história bonita, eu só quero janta quente."
                   ]
                 }
               }
@@ -447,14 +447,14 @@
           },
           "lines": {
             "en": [
-              "Cleared %2$s. Burned through eleven torches and forty minutes of sweating just to find a plain stone hallway.",
-              "Done with %2$s for good. Turned out the big scary noise I dreaded all spring was just wind whistling through cracks.",
-              "Behind %2$s I found three side rooms. One had an old camp swept neat as a pin, left there decades before I was born."
+              "Cleared %2$s. Eleven torches and forty minutes of sweating, all for an empty stone hall.",
+              "Done with %2$s for good. That creepy noise I dreaded all spring was wind in a crack.",
+              "Past %2$s were three side rooms. One held an old camp swept spotless, decades ago."
             ],
             "pt": [
-              "Passei de %2$s. Gastei onze tochas e quarenta minutos de suor para dar num corredor vazio de pedra.",
-              "Resolvi %2$s de vez. No fim, o barulho que me deu frio na espinha era só vento passando por uma fresta.",
-              "Depois de %2$s achei três salinhas. Numa delas alguém dormiu faz décadas e deixou tudo varrido antes de ir embora."
+              "Venci %2$s. Onze tochas e quarenta minutos de suor pra dar num corredor vazio de pedra.",
+              "Resolvi %2$s de vez. O barulho que me deu arrepio a estação inteira era só vento na fresta.",
+              "Depois de passar %2$s achei três salinhas. Numa delas, alguém deixou um acampamento varrido há décadas."
             ]
           },
           "replies": [
@@ -491,14 +491,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "In coin? Barely. In sleep? Worth every copper. I can finally walk past that hill without wondering.",
-                    "Covered the cost of my torches and half a pair of worn soles. Slim profit, still counts as a win.",
-                    "Seeing someone's old camp left tidy hit me harder than I expected. Like shaking hands across fifty years."
+                    "In coin? Barely. In sleep? Every copper. I can walk past that hill without wondering.",
+                    "Paid for my torches and worn boot soles. Thin profit, still goes in the win column.",
+                    "That tidy old camp got to me more than I expected. Felt like nodding across fifty years."
                   ],
                   "pt": [
-                    "Em moeda? Quase nada. Em sossego? Pagou cada centavo. Agora passo por aquela ladeira sem ficar matutando.",
-                    "Pagou as tochas e meia sola gasta. Lucro magro, mas ainda é lucro.",
-                    "Ver aquele acampamento antigo todo arrumado mexeu comigo. Deu um aperto bom, coisa de gente cuidadosa."
+                    "Em moeda? Quase nada. Em sossego? Pagou tudo. Agora passo na ladeira sem ficar matutando.",
+                    "Pagou as tochas e a sola gasta da bota. Lucro magro, mas ainda é lucro.",
+                    "Aquele acampamento antigo todo arrumado mexeu comigo. Deu um aperto bom, de gente cuidadosa."
                   ]
                 }
               }
@@ -538,14 +538,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Thanks. Half the jobs I start fizzle out halfway, so putting one in the win column feels pretty good.",
-                    "Glad someone noticed. Nobody cheers when you just sweep up an old loose end, but it sure clears the air.",
-                    "Even wrote it in my ledger when I got home. If you don't mark it done, by winter your brain swears you chickened out."
+                    "Thanks. Plenty of jobs fizzle out midway, so actually closing one feels great.",
+                    "Glad you noticed. Nobody cheers for tying up a loose end, still clears your head.",
+                    "Marked it in my ledger too. Skip that and by winter you'll swear you chickened out."
                   ],
                   "pt": [
-                    "Valeu. Metade do que eu começo morre na praia, então fechar uma dessas dá gosto.",
-                    "Bom que reparou. Ninguém bate palma para ponta solta fechada, mas tira um peso enorme das costas.",
-                    "Até anotei no caderno quando cheguei. Se não registrar, até o inverno a cabeça esquece que você deu conta."
+                    "Valeu. Muita coisa que começo morre na praia, então fechar uma dessas dá gosto.",
+                    "Bom que reparou. Ninguém bate palma pra ponta solta fechada, mas limpa a cabeça.",
+                    "Anotei no caderno quando cheguei. Sem registro, até o inverno você duvida que deu conta."
                   ]
                 }
               }
@@ -591,14 +591,14 @@
           },
           "lines": {
             "en": [
-              "Some fool swore %2$s takes three days. Took me five, blistered heels and all, and I bet he's never stepped past the gate.",
-              "Every time I take %2$s I lose two extra days to mud and detours. Still keep going back, stubborn as a mule.",
-              "Everyone in the tavern talks about %2$s like it's flat as a kitchen table. Out in the rain, it's ankle-deep ruts."
+              "Some guy swore %2$s takes three days. Took me five with blisters. Bet he never walked it.",
+              "Every trip down %2$s costs two extra days in mud and detours. Still keep taking it, stubborn me.",
+              "The tavern talks up %2$s like a flat garden path. In the rain, it's ankle-deep ruts."
             ],
             "pt": [
-              "Um sabichão jurou que %2$s levava três dias. Levei cinco, com o pé cheio de bolha, e aposto que ele nunca pisou lá fora.",
-              "Toda vez que pego %2$s perco dois dias extras na lama e nos desvios. E mesmo assim continuo teimando.",
-              "Na taverna falam de %2$s como se fosse reta e lisa. Na prática, debaixo de chuva, é só buraco até a canela."
+              "Um sabichão jurou que %2$s levava três dias. Levei cinco, cheio de bolha no pé.",
+              "Toda vez que pego %2$s perco dois dias na lama e nos desvios. E continuo teimando.",
+              "Na taverna vendem %2$s como se fosse chão liso. Na chuva, é buraco até a canela."
             ]
           },
           "replies": [
@@ -637,14 +637,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Yeah, though nobody believes me. Looks longer on parchment, takes half the effort on your legs.",
-                    "Follow the creek when it's low. %2$s only exists because one guy hauled a heavy wagon through there two centuries ago.",
-                    "Trying to sketch a better trail myself. Turns out walking ten leagues is easy; drawing straight lines with frozen fingers is awful."
+                    "Yeah, though nobody buys it. Looks longer on paper, takes way less out of your legs.",
+                    "Follow the creek when it's low. One stubborn wagon carved %2$s ages ago and it stuck.",
+                    "Sketching a better trail myself. Walking for miles is easy, trying to draw a map with freezing hands isn't."
                   ],
                   "pt": [
-                    "Tem, mas ninguém acredita. Parece mais comprido no papel e cansa metade nas pernas.",
-                    "Siga o riacho na seca. %2$s só existe porque um teimoso passou de carroça por ali faz duzentos anos.",
-                    "Estou rabiscando um trajeto melhor. Andar léguas é fácil; desenhar mapa com a mão dura de frio é um desastre."
+                    "Tem, mas ninguém acredita. Parece mais comprido no papel e cansa bem menos as pernas.",
+                    "Segue o riacho na seca. Só usam %2$s porque um teimoso abriu passagem ali há séculos.",
+                    "Tô rabiscando um caminho melhor. Andar longe é fácil, desenhar mapa com a mão congelando é horrível."
                   ]
                 }
               }
@@ -658,7 +658,7 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Just tell folks it's five days.",
+                "en": "Just tell everyone it's five days.",
                 "pt": "Fala logo que são cinco dias."
               },
               "phrases": [
@@ -681,14 +681,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Easier said than done. Bruising some loudmouth's pride over his favorite shortcut starts a bigger fight than a two-day delay.",
-                    "Alright, five days it is. And when the tavern experts argue, I'll just repeat five until they get tired.",
-                    "Worst part? I used to brag about making it in three myself just to fit in. Now I look like a liar either way."
+                    "Easier said than done. Bruising a loudmouth's pride starts a bigger fight than a delay.",
+                    "Alright, five days it is. When tavern experts argue, I'll just repeat five till they quit.",
+                    "Worst part? I bragged about doing it in three myself once. Now I look dumb either way."
                   ],
                   "pt": [
-                    "Falar é fácil. Cutucar o orgulho de quem se acha dono do atalho dá mais dor de cabeça do que dois dias de atraso.",
-                    "Está certo, cinco dias então. E quando os sabichões discutirem, só repito cinco até eles cansarem.",
-                    "O pior é que eu já repeti essa lorota dos três dias para pagar de experiente. Agora tenho que engolir o orgulho."
+                    "Falar é fácil. Cutucar o orgulho do dono do atalho dá mais briga do que dois dias de atraso.",
+                    "Tá certo, cinco dias então. Quando os sabichões discutirem, só repito cinco até cansarem.",
+                    "O pior? Já repeti essa lorota dos três dias pra parecer experiente. Agora engulo o orgulho."
                   ]
                 }
               }
@@ -710,14 +710,14 @@
           },
           "lines": {
             "en": [
-              "Finally told the square %2$s takes five days. Twice. Second guy actually bought me a cider for saving his knees.",
-              "Word's out that %2$s is a five-day slog, not three. Turns out nobody died of shame when I said it.",
-              "Finished my crooked little sketch of %2$s. Looks like a chicken scratched it, yet two carters already copied every line."
+              "Told the square %2$s takes five days. Twice. Second guy bought me cider for saving his knees.",
+              "Word's out that %2$s is a five-day slog, not three. Turns out nobody died of shame.",
+              "Finished my crooked map of %2$s. Looks like chicken scratch, yet two carters copied it."
             ],
             "pt": [
-              "Falei em voz alta que %2$s leva cinco dias. Duas vezes. Na segunda, ganhei até uma sidra por poupar as pernas de alguém.",
-              "Agora todo mundo sabe que %2$s leva cinco dias, não três. E olha só, ninguém morreu de vergonha por eu falar a verdade.",
-              "Terminei meu rascunho torto de %2$s. Parece rabisco de criança, mas dois carroceiros já copiaram tudo igualzinho."
+              "Avisei na praça que %2$s leva cinco dias. Na segunda vez ganhei sidra por poupar os pés de alguém.",
+              "Agora todo mundo sabe que %2$s leva cinco dias, não três. E olha, ninguém morreu de vergonha.",
+              "Terminei meu rascunho torto sobre %2$s. Parece rabisco, mas dois carroceiros já copiaram."
             ]
           },
           "replies": [
@@ -755,14 +755,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "That was the whole point. Two days of someone else's sweat spared for the price of one awkward chat.",
-                    "Funny I needed you to push me into saying it. Gonna try speaking up sooner next time.",
-                    "They'll still cuss the mud every step of the way. At least they'll have enough jerky packed for day four."
+                    "That's the whole point. Two days of sweat spared for the price of one awkward chat.",
+                    "Wild that I needed a push to say the obvious. Next time I'll speak up sooner.",
+                    "They'll still cuss the mud every step. Least they'll pack enough jerky for day four."
                   ],
                   "pt": [
-                    "Era essa a ideia. Dois dias de suor alheio economizados com uma conversa chata.",
-                    "Engraçado eu precisar de empurrão para falar o óbvio. Da próxima vez abro a boca mais cedo.",
-                    "Vão continuar xingando a lama a viagem inteira. Pelo menos não vão ficar sem pão no quarto dia."
+                    "Era essa a ideia. Dois dias de suor poupados por uma conversa meio sem jeito.",
+                    "Loucura precisar de empurrão pra falar o óbvio. Na próxima abro a boca mais cedo.",
+                    "Vão continuar xingando a lama. Pelo menos não ficam sem comida no quarto dia."
                   ]
                 }
               }
@@ -809,14 +809,14 @@
           },
           "lines": {
             "en": [
-              "Hauled %2$s eleven days through mud and rain, and I still haven't got a clue what it's for.",
-              "Came home with %2$s and zero answers. Worst kind of souvenir, just sits there staring back at me.",
-              "Pulled %2$s out of a sealed cellar older than our well. Gave up guessing what it means and just dust it off once a month."
+              "Hauled %2$s eleven days through rain and mud, and still have zero clue what it's for.",
+              "Came home with %2$s and no answers. Worst souvenir ever, just sits there staring back.",
+              "Pulled %2$s from a cellar older than our well. Quit guessing and just dust it monthly."
             ],
             "pt": [
-              "Carreguei %2$s por onze dias na lama e na chuva, e até hoje não faço ideia de para que serve.",
-              "Voltei com %2$s e nenhuma resposta. Pior tipo de lembrança, fica aí me encarando da prateleira.",
-              "Tirei %2$s de um porão lacrado mais velho que a nossa vila. Parei de tentar decifrar e só tiro o pó de vez em quando."
+              "Carreguei %2$s onze dias na lama e na chuva, e ainda não faço ideia de pra que serve.",
+              "Voltei com %2$s e nenhuma resposta. Pior lembrança possível, fica me encarando na estante.",
+              "Tirei %2$s de um porão mais velho que a vila. Parei de decifrar e só tiro o pó de vez em quando."
             ]
           },
           "replies": [
@@ -857,14 +857,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "My bet? Someone made %2$s for somebody they cared about. You don't spend that much time on clean edges for a stranger.",
-                    "Probably nothing fancy at all. To whoever owned %2$s, it was likely as everyday as a chipped soup spoon.",
-                    "Got four different stories for it depending on my mood. Which just means I'm making it all up as I go."
+                    "My bet? Someone made %2$s for someone they loved. You don't finish edges that clean for strangers.",
+                    "Nothing fancy, likely. To whoever owned %2$s, it was probably just an everyday soup spoon.",
+                    "Got four different stories depending on my mood. Basically means I'm making it all up."
                   ],
                   "pt": [
-                    "Meu chute? Alguém fez %2$s para uma pessoa querida. Ninguém capricha tanto no acabamento para um estranho.",
-                    "Chuto que era coisa bem comum. Para quem tinha %2$s, devia valer o mesmo que uma colher lascada vale para mim.",
-                    "Invento uma história diferente conforme o humor do dia. Sinal claro de que estou só chutando no escuro."
+                    "Meu chute? Alguém fez %2$s pra alguém querido. Ninguém capricha tanto assim pra um estranho.",
+                    "Chuto que era bem comum. Pra quem guardava %2$s, devia valer tanto quanto uma colher velha.",
+                    "Invento uma história diferente conforme o humor. Sinal claro de que tô só chutando."
                   ]
                 }
               }
@@ -903,14 +903,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Right? There's a thumbprint baked into the bottom. Caught myself pressing my own thumb into it when nobody's looking.",
-                    "That's what gets me too. Forget how old it is; somebody actually sat down, took their time, and got it right.",
-                    "Better craft than anything I'll ever turn out. Doesn't even make me jealous, just nice knowing someone cared that much."
+                    "Right? There's a thumbprint baked underneath. I press my own thumb in when nobody looks.",
+                    "Gets me too. Forget the age. Somebody sat down, took their time, and got it right.",
+                    "Better craft than anything I'll ever make. Not jealous, just nice seeing someone cared."
                   ],
                   "pt": [
-                    "Pois é. Tem uma marca de dedo embaixo. Já me peguei encostando o polegar ali quando ninguém está olhando.",
-                    "É o que mais me pega também. Nem ligo para a idade; alguém sentou com calma e fez direito.",
-                    "Mais bem feito do que qualquer coisa que eu vá produzir na vida. E nem dá inveja, só respeito."
+                    "Pois é. Tem uma marca de dedo embaixo. Já encostei o polegar ali quando ninguém olhava.",
+                    "É o que mais me pega. Nem ligo pra idade. Alguém sentou com calma e fez direito.",
+                    "Mais bem feito do que qualquer coisa que eu vá fazer. Nem dá inveja, só respeito."
                   ]
                 }
               }
@@ -922,8 +922,8 @@
   ],
   "followup": {
     "prompt": {
-      "en": "Need anything else?",
-      "pt": "Queria mais alguma coisa?"
+      "en": "Before I start packing?",
+      "pt": "Antes de eu arrumar as coisas?"
     },
     "bridge": {
       "label": {
@@ -941,8 +941,8 @@
       ]
     },
     "leave": {
-      "en": "I'll let you get back to your gear.",
-      "pt": "Vou deixar você mexer nas suas coisas."
+      "en": "Catch you before your next trip.",
+      "pt": "Te vejo antes da próxima viagem."
     }
   }
 }

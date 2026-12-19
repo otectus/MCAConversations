@@ -115,11 +115,21 @@ public final class GossipConditionLogic {
         data.log().query(villageId.getAsInt(), villager.level().dimension().location().toString(),
                         query.types(), now, maxAge, villager.getUUID(),
                         e -> McaCompat.hasMemory(villager,
-                                MemoryIds.playerScoped(MemoryIds.gossipTold(e.id()), player.getUUID())))
+                                MemoryIds.playerScoped(MemoryIds.gossipTold(e.id()), player.getUUID()))
+                                // A story about a villager Townstead owns (a Persona, a story actor)
+                                // is not generic material; it is skipped, not marked told.
+                                || !protectedSubjectsClear(player, e))
                 .map(NormalizedGossip::ofNative)
                 .ifPresent(candidates::add);
         candidates.addAll(untoldExternal(villager, player, query.types(), maxAge));
         return NormalizedGossip.newest(candidates);
+    }
+
+    private static boolean protectedSubjectsClear(ServerPlayer player, GossipEvent event) {
+        net.minecraft.server.level.ServerLevel level = player.serverLevel();
+        return dev.otectus.mcaconversations.compat.policy.AudienceNames.referenceable(player, level, event.aUuid())
+                && event.bUuid().map(b -> dev.otectus.mcaconversations.compat.policy.AudienceNames
+                        .referenceable(player, level, b)).orElse(true);
     }
 
     /**

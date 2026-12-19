@@ -54,6 +54,9 @@ public final class GossipDetectors {
         if (server == null || !(villager.level() instanceof ServerLevel level)) {
             return;
         }
+        if (!dev.otectus.mcaconversations.compat.policy.AudienceNames.recordable(villager)) {
+            return; // a Persona's death is Townstead's to tell, never village gossip
+        }
         GossipSavedData data = GossipSavedData.get(server);
 
         OptionalInt villageId = McaCompat.getHomeVillageId(villager);
@@ -220,6 +223,15 @@ public final class GossipDetectors {
         // --- Townstead: needs, trades, life and the village's buildings and spirit (1.8.0) ---
         TownsteadGossip.scan(data, level, villageId, now, residents, d -> {
             if (recentlyDead.contains(d.aUuid())) {
+                return;
+            }
+            // One telling per real edge: the partition is the subject and kind, the baseline the
+            // derived attributes; a duplicate sweep of the same transition is claimed only once.
+            if (!dev.otectus.mcaconversations.compat.state.TownsteadIntegrationLedger.claim(
+                    dev.otectus.mcaconversations.compat.state.TownsteadIntegrationState.eventKey(
+                            level.dimension().location().toString(), d.type().jsonName(),
+                            String.valueOf(d.aUuid()), new java.util.TreeMap<>(d.attributes()).toString(),
+                            Long.toString(now / 24000L)), now)) {
                 return;
             }
             GossipEvent event = new GossipEvent(UUID.randomUUID(), d.type(), villageId, now,

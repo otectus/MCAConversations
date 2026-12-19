@@ -17,41 +17,41 @@
   ],
   "leave_lines": {
     "en": [
-      "Good talking face to face — drop another note whenever you're out on the road.",
-      "Letters keep folks connected, yet real company beats parchment every time.",
-      "Until your next note or visit, stay well out there."
+      "Good talking face to face. Send me a note next time you're out on the road.",
+      "Messages are great for keeping in touch, but talking in person still wins.",
+      "Take care out there until your next message or visit."
     ],
     "pt": [
-      "Bom conversar pessoalmente — manda notícias quando pegar a estrada.",
-      "Recados mantêm o vínculo vivo, mas conversar de perto sempre vale mais.",
-      "Até o próximo bilhete ou visita, cuide-se bem."
+      "Bom demais conversar pessoalmente. Manda notícias quando pegar a estrada.",
+      "Mandar mensagem ajuda muito, mas conversar de perto sempre ganha.",
+      "Se cuida por aí até o próximo recado ou visita."
     ]
   },
   "leave_label": {
-    "en": "Let's wrap up talking about correspondence.",
-    "pt": "Vamos deixar o assunto dos recados por aqui."
+    "en": "Let's wrap up talking about messages.",
+    "pt": "Vamos deixar esse papo de recados pra lá."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else from our correspondence or visits to catch up on?",
-      "pt": "Mais alguma coisa dos nossos recados ou visitas para comentar?"
+      "en": "Anything else from our messages or visits you want to bring up?",
+      "pt": "Tem mais alguma coisa dos nossos recados ou visitas que queira comentar?"
     },
     "leave": {
-      "en": "Write whenever you have a spare minute.",
-      "pt": "Escreve quando tiver um tempinho."
+      "en": "Drop me a line whenever you've got a spare minute.",
+      "pt": "Manda um oi quando tiver um tempinho."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Between errands across biomes, keeping track of friends takes a bit of thought.",
-        "Always glad when folks remember one another even between long trips away from town.",
-        "Half the warmth of friendship is picking right up where the last greeting left off."
+        "When you're traveling all over, staying in touch with friends takes a little effort.",
+        "It's always nice when friends still check in on each other during long trips away.",
+        "The best part of close friends is picking up right where your last chat left off."
       ],
       "pt": [
-        "Com tanta correria pelos arredores, manter amizade viva pede cuidado e atenção.",
-        "Sempre bom quando as pessoas lembram umas das outras mesmo nas viagens longas.",
-        "Metade da boa amizade está em retomar a prosa exatamente de onde parou."
+        "Quando a gente viaja bastante, manter contato com os amigos dá um trabalhinho.",
+        "Sempre legal quando os amigos lembram de dar sinal de vida nas viagens longas.",
+        "O melhor das boas amizades é retomar a conversa exatamente de onde parou."
       ]
     },
     "open": {
@@ -66,19 +66,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Ordinary conversation about staying in touch.",
-        "pt": "Conversa comum sobre manter contato."
+        "en": "Chatting about keeping in touch.",
+        "pt": "Conversando sobre manter contato."
       },
       "lines": {
         "en": [
-          "Trading notes across distance helps on long trips, though nothing beats greeting someone on solid cobbles.",
-          "Funny how one short message makes an unfamiliar road feel twice as close to home.",
-          "If we're exchanging words regularly, half the fun is picking threads back up when you visit."
+          "Sending notes on long trips helps a lot, even if nothing beats catching up in person.",
+          "Even one short message can make a faraway road feel way closer to home.",
+          "When we stay in touch regularly, it's way easier picking up the conversation next time you visit."
         ],
         "pt": [
-          "Trocar mensagens à distância ajuda muito nas viagens, mas nada supera conversar frente a frente.",
-          "Engraçado como um recado rápido encurta qualquer estrada longe da vila.",
-          "Quando a gente mantém contato, o melhor é continuar o papo pessoalmente na volta."
+          "Trocar recados nas viagens ajuda muito, mas nada ganha de colocar o papo em dia pessoalmente.",
+          "Um recadinho curto já faz uma estrada longe parecer bem mais perto de casa.",
+          "Quando a gente mantém contato, fica bem mais fácil continuar a conversa quando você volta."
         ]
       },
       "replies": [
@@ -91,12 +91,12 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Keeping in touch makes long journeys feel much less solitary.",
+            "en": "Staying in touch makes long journeys feel way less lonely.",
             "pt": "Manter contato deixa qualquer viagem longa bem menos solitária."
           },
           "phrases": [
-            "keeping in touch helps during long journeys",
-            "staying connected with village friends matters"
+            "staying in touch helps during long journeys",
+            "keeping connected with village friends matters"
           ],
           "phrases_pt": [
             "manter contato ajuda nas viagens longas",
@@ -119,12 +119,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Feels better on our side too — nice knowing travelers still think of town.",
-                "Always welcome to stop by whenever your boots find the gate again."
+                "Feels good on our end too. Nice knowing travelers still think about home.",
+                "You're always welcome to swing by whenever you're back in town."
               ],
               "pt": [
-                "Daqui também faz bem — saber que quem viaja lembra da praça alegra o dia.",
-                "Sempre bem-vindo para prosar quando voltar pelo portão."
+                "Do lado de cá também faz bem. Bom saber que quem tá na estrada ainda lembra daqui.",
+                "Pode aparecer sempre que estiver de volta na vila."
               ]
             },
             "epistemic": "observed",
@@ -147,22 +147,22 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Do you prefer brief check-ins or long letters when folks write?",
-            "pt": "Você prefere recados curtos ou cartas longas quando alguém escreve?"
+            "en": "Do you like short check-ins or long letters better?",
+            "pt": "Você prefere recados curtos ou cartas longas?"
           },
           "phrases": [
-            "prefer brief check-ins or long letters",
-            "what style of message do you like"
+            "prefer short checkins or long letters",
+            "what kind of message do you like getting"
           ],
           "phrases_pt": [
             "prefere recados curtos ou cartas longas",
-            "como gosta de receber mensagens"
+            "que tipo de mensagem voce gosta de receber"
           ],
           "requires_any": [
             "letters",
             "message",
             "cartas",
-            "mensagens",
+            "mensagem",
             "recados"
           ],
           "disposition": {
@@ -175,12 +175,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Honest timing matters more than length — flood anyone with five notes in an hour and nerves fray fast!",
-                "One thoughtful line beats ten rushed whispers every day of the week."
+                "Good timing matters way more than length. Five messages in an hour will fry anyone's nerves!",
+                "One real note beats ten rushed messages any day."
               ],
               "pt": [
-                "Respeitar o tempo pesa mais que tamanho — mandar cinco recados seguidos cansa qualquer um!",
-                "Uma linha sincera vale mais que dez mensagens apressadas."
+                "Respeitar o tempo vale mais que o tamanho. Cinco mensagens numa hora cansam qualquer um!",
+                "Um recado sincero vale mais que dez mensagens apressadas."
               ]
             },
             "epistemic": "inferred",
@@ -202,7 +202,7 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Pacing messages thoughtfully.",
+        "en": "Giving messages a bit of breathing room.",
         "pt": "Respeitando o ritmo das conversas."
       },
       "replies": [
@@ -215,21 +215,22 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Give people space to reply in their own time — fair rule.",
-            "pt": "Dar tempo para o outro responder com calma é uma regra justa."
+            "en": "Giving people space to reply in their own time is a good rule.",
+            "pt": "Dar espaço pro outro responder no tempo dele é uma ótima regra."
           },
           "phrases": [
-            "give people space to reply calmly",
+            "give people space to reply in their own time",
             "give people room and space to reply"
           ],
           "phrases_pt": [
-            "dar tempo para responder com calma",
+            "dar espaco pro outro responder com calma",
             "respeitar o ritmo das mensagens"
           ],
           "requires_any": [
             "reply",
             "space",
             "responder",
+            "espaco",
             "ritmo"
           ],
           "disposition": {
@@ -242,12 +243,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Works wonders around busy villages too.",
-                "Every friendship breathes easier without hurry."
+                "Works great around a busy village, too.",
+                "Friendships are way better when nobody's rushing you."
               ],
               "pt": [
-                "Funciona muito bem por aqui também.",
-                "Amizade respira melhor sem pressa."
+                "Funciona super bem numa vila agitada também.",
+                "Amizade fica bem mais leve quando ninguém fica apressando."
               ]
             },
             "epistemic": "observed",
@@ -264,21 +265,21 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "Let's swap back to village errands now.",
-            "pt": "Voltemos aos assuntos comuns da vila."
+            "en": "Let's switch back to village errands for now.",
+            "pt": "Vamos voltar pras coisas do dia a dia na vila."
           },
           "phrases": [
-            "swap back to village errands",
-            "talk about ordinary village tasks"
+            "switch back to village errands",
+            "chat about ordinary village tasks"
           ],
           "phrases_pt": [
-            "voltar aos assuntos da vila",
+            "voltar pras coisas do dia a dia na vila",
             "falar das tarefas da praca"
           ],
           "requires_any": [
             "errands",
             "tasks",
-            "assuntos",
+            "coisas",
             "tarefas"
           ],
           "reaction": {
@@ -288,12 +289,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Sounds good — back to daytime routines then.",
-                "Plenty of work keeping the square tidy today."
+                "Sounds great. Back to regular village life, then.",
+                "Plenty going on around the square today anyway."
               ],
               "pt": [
-                "Certo — voltemos às tarefas do dia.",
-                "Sempre tem movimento bom na praça."
+                "Combinado. Vamos voltar pra rotina do dia então.",
+                "Sempre tem bastante coisa rolando na praça mesmo."
               ]
             },
             "epistemic": "observed",
@@ -347,19 +348,19 @@
         "social_exp_channel"
       ],
       "prompt": {
-        "en": "Continue a finished exchange from %2$s in person, or open your social contact screen.",
-        "pt": "Continuar pessoalmente a conversa concluída via %2$s ou abrir seu dispositivo social."
+        "en": "Continue your last %2$s chat in person, or open your social device.",
+        "pt": "Continuar pessoalmente a conversa via %2$s ou abrir seu dispositivo social."
       },
       "lines": {
         "en": [
-          "Glad you dropped by in person after wrapping up that last exchange through %2$s — easier seeing each other properly!",
-          "Still thinking about our last thread over %2$s; picking it up face to face beats squinting at messages.",
-          "Funny stepping back into the square after our %2$s conversation settled — wanted to add anything in person?"
+          "Glad you stopped by after we wrapped up over %2$s! Way nicer seeing you in person.",
+          "I was just thinking about our last chat over %2$s. Talking face to face beats squinting at messages.",
+          "Nice running into you here after our %2$s exchange! Anything else you wanted to add in person?"
         ],
         "pt": [
-          "Que bom te ver pessoalmente depois daquele nosso papo por %2$s — cara a cara é outra coisa!",
-          "Ainda estava lembrando da última troca via %2$s; retomar pessoalmente é bem melhor.",
-          "Bom encontrar você na vila depois daquela conversa por %2$s — queria continuar o assunto aqui?"
+          "Que bom que você passou aqui depois daquele papo por %2$s! Muito melhor te ver pessoalmente.",
+          "Eu tava lembrando da nossa última conversa por %2$s. Cara a cara é bem melhor que ficar lendo recado.",
+          "Legal te encontrar por aqui depois daquela conversa por %2$s! Queria acrescentar mais alguma coisa?"
         ]
       },
       "replies": [
@@ -372,12 +373,12 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "About your last message — glad we finished that thread cleanly.",
-            "pt": "Sobre a sua última mensagem — bom fecharmos aquele assunto pessoalmente."
+            "en": "About your last message, I'm glad we wrapped it up.",
+            "pt": "Sobre a sua última mensagem, bom que fechamos aquele assunto."
           },
           "phrases": [
-            "about your last message glad we finished talking",
-            "picking up our finished exchange in person"
+            "about your last message glad we wrapped it up",
+            "picking up our last exchange in person"
           ],
           "phrases_pt": [
             "sobre a sua ultima mensagem quero continuar pessoalmente",
@@ -387,6 +388,7 @@
             "message",
             "exchange",
             "mensagem",
+            "assunto",
             "conversa"
           ],
           "disposition": {
@@ -403,12 +405,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Me too! Hearing your tone directly rounds out every word a remote reply leaves half-said.",
-                "Always welcome to carry our threads between road and square — keeps friendship lively!"
+                "Same here! It's way easier reading someone's tone face to face than over a quick reply.",
+                "Love when our chats jump from messages right back into real visits. Keeps things lively!"
               ],
               "pt": [
-                "Eu também! Ouvir sua voz de perto completa o que a mensagem à distância só resume.",
-                "Sempre bom ligar os recados com visitas na praça — deixa tudo mais próximo!"
+                "Eu também! Ouvir o tom de voz pessoalmente completa o que uma mensagem curta não passa.",
+                "Gosto muito quando os recados continuam nas visitas por aqui. Deixa a amizade bem viva!"
               ]
             },
             "epistemic": "observed",
@@ -425,16 +427,16 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Let me open my contact device while we're talking.",
-            "pt": "Deixa eu abrir meu dispositivo de contato enquanto conversamos."
+            "en": "Let me pull up my contact device while we're here.",
+            "pt": "Deixa eu abrir meu dispositivo de contato rapidinho."
           },
           "phrases": [
-            "open contact device for this villager",
+            "pull up my contact device for this villager",
             "check contact profile on my social device"
           ],
           "phrases_pt": [
-            "abrir dispositivo de contato com voce",
-            "ver ficha de contato em meu aparelho"
+            "abrir meu dispositivo de contato com voce",
+            "ver ficha de contato no meu aparelho"
           ],
           "requires_any": [
             "device",
@@ -452,12 +454,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Keep your social device handy in hand whenever you want full contact history or messaging tools.",
-                "There you go — carry the right device whenever you reach out across distance."
+                "Keep your social device in your hand if you want your full contact list or messaging screen.",
+                "There you go. Handy keeping the right device ready whenever you're out on the road."
               ],
               "pt": [
-                "Segure seu dispositivo social na mão sempre que quiser ver o histórico completo ou mandar recados.",
-                "Certo — mantenha o aparelho em mãos para usar os atalhos de contato."
+                "Segura o dispositivo social na mão quando quiser ver o histórico completo ou mandar recado.",
+                "Prontinho. Bom deixar o aparelho à mão quando você sair viajando."
               ]
             },
             "epistemic": "observed",
@@ -474,22 +476,22 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "Let's leave that message be for now and talk normally.",
-            "pt": "Deixemos aquele recado quieto por enquanto — vamos conversar normal."
+            "en": "Let's skip the old thread and just chat normally.",
+            "pt": "Vamos deixar aquilo pra lá e bater um papo normal."
           },
           "phrases": [
-            "leave that message alone for now",
-            "skip messages and talk normally"
+            "skip the old thread and chat normally",
+            "skip remote threads and catch up normally"
           ],
           "phrases_pt": [
-            "deixar aquele recado quieto por hoje",
+            "deixar aquilo pra la e bater um papo normal",
             "vamos conversar normalmente agora"
           ],
           "requires_any": [
-            "message",
-            "messages",
+            "thread",
+            "threads",
             "normally",
-            "quieto",
+            "normal",
             "normalmente"
           ],
           "reaction": {
@@ -499,12 +501,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Sounds good — ordinary village daylight suits me just fine.",
-                "Fair enough; say hello however you prefer."
+                "Fine by me. Plain old village chat is great.",
+                "Sure, we can talk about whatever you want."
               ],
               "pt": [
-                "Combinado — prosa simples na praça já basta.",
-                "Justo; fale como preferir."
+                "Por mim ótimo. Um papo normal aqui na praça já tá ótimo.",
+                "Beleza, a gente fala do que você quiser."
               ]
             },
             "epistemic": "observed",
@@ -548,19 +550,19 @@
       "max_mentions_per_7_days": 2,
       "vars_used": [],
       "prompt": {
-        "en": "Warm reunion greeting after time apart between visits.",
-        "pt": "Reencontro acolhedor após tempo longe entre mensagens e visitas."
+        "en": "Catching up warmly after being away for a while.",
+        "pt": "Reencontro caloroso depois de um tempo longe."
       },
       "lines": {
         "en": [
-          "Feels good seeing you back in person after so long between visits!",
-          "Been a long stretch since we last spoke close up — welcome back around the village.",
-          "Distant messages helped bridge the gap, yet seeing familiar boots on village stone beats waiting."
+          "Hey, look who's back! It's really good seeing you in person again.",
+          "Feels like forever since we actually hung out face to face. Welcome back!",
+          "Messages kept us in touch, sure, but actually seeing you walk back into town beats waiting."
         ],
         "pt": [
-          "Bom demais reencontrar você pessoalmente depois de tanto tempo entre visitas!",
-          "Faz tempo desde a última conversa cara a cara — bem-vindo de volta à vila.",
-          "As mensagens ajudaram na distância, mas rever um amigo na praça é bem melhor."
+          "Olha só quem apareceu! Bom demais te ver pessoalmente de novo.",
+          "Parece que faz uma eternidade desde a última vez que a gente se viu de perto. Bem-vindo de volta!",
+          "As mensagens quebraram o galho, mas te ver andando pela vila de novo é mil vezes melhor."
         ]
       },
       "replies": [
@@ -573,16 +575,16 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Glad to be back around town catching up properly.",
-            "pt": "Muito bom estar de volta na vila colocando o papo em dia."
+            "en": "Feels great being back in town and catching up properly.",
+            "pt": "Bom demais estar de volta na vila pra colocar o papo em dia."
           },
           "phrases": [
             "glad to be back catching up in town",
-            "warm reunion back in the village"
+            "great reunion back in the village"
           ],
           "phrases_pt": [
-            "muito bom estar de volta colocando o papo em dia",
-            "otimo reencontro na vila"
+            "bom demais estar de volta colocando o papo em dia",
+            "otimo reencontro aqui na vila"
           ],
           "requires_any": [
             "catching",
@@ -601,12 +603,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Never a dull week when old contacts wander home with new stories.",
-                "Stay safe whenever roads call you back out!"
+                "Never a boring week when old friends roll back in with fresh stories.",
+                "Watch out for yourself next time the road calls you back out!"
               ],
               "pt": [
-                "A semana ganha cor quando um bom contato volta cheio de histórias.",
-                "Cuide-se quando a estrada chamar de novo!"
+                "A semana fica bem mais animada quando um amigo volta cheio de história.",
+                "Se cuida bem quando a estrada chamar de novo!"
               ]
             },
             "epistemic": "observed",
@@ -623,19 +625,19 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "Just dropping a quick hello before unpacking.",
-            "pt": "Só passei para um oi rápido antes de descarregar tudo."
+            "en": "Just saying a quick hi before I unpack my gear.",
+            "pt": "Só passei pra dar um oi rápido antes de descarregar minhas coisas."
           },
           "phrases": [
-            "dropping a quick hello before unpacking",
+            "saying a quick hi before i unpack",
             "short greeting before putting gear away"
           ],
           "phrases_pt": [
-            "oi rapido antes de descarregar tudo",
+            "oi rapido antes de descarregar minhas coisas",
             "saudacao rapida na chegada"
           ],
           "requires_any": [
-            "unpacking",
+            "unpack",
             "greeting",
             "rapido",
             "saudacao"
@@ -647,12 +649,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Unpack comfortably first — talk longer once your boots are off!",
-                "Glad you made it back through the gate safely."
+                "Go unpack first! We can catch up properly once you've kicked your boots off.",
+                "Just glad you made it back through the gate in one piece."
               ],
               "pt": [
-                "Ajeite suas coisas primeiro — conversamos direito depois!",
-                "Que bom que chegou bem de volta."
+                "Vai ajeitar suas coisas primeiro! A gente conversa direito depois que você descansar.",
+                "Só de saber que você voltou inteiro já fico feliz."
               ]
             },
             "epistemic": "observed",
@@ -699,19 +701,19 @@
         "social_exp_discovered_favorite"
       ],
       "prompt": {
-        "en": "Discussing a gift preference you have already discovered (%2$s).",
-        "pt": "Comentando sobre uma preferência já descoberta (%2$s)."
+        "en": "Chatting about a favorite gift you already figured out (%2$s).",
+        "pt": "Comentando sobre um presente favorito que você já descobriu (%2$s)."
       },
       "lines": {
         "en": [
-          "You already figured out my soft spot for %2$s — half the town still guesses blindly, while you actually pay attention!",
-          "Always notice how thoughtful it feels when someone remembers small tastes like %2$s without nagging hints.",
-          "Between us, %2$s remains a reliable way to make my afternoon twice as bright."
+          "You already caught on to my soft spot for %2$s! Nice having a friend who actually pays attention.",
+          "It really makes my day when someone remembers I like %2$s without me having to drop hints.",
+          "Between us, %2$s is still the fastest way to put me in a great mood."
         ],
         "pt": [
-          "Você já descobriu minha queda por %2$s — bom saber que presta atenção aos detalhes!",
-          "Sempre aquece o dia quando alguém lembra do que a gente curte, como %2$s.",
-          "Entre nós dois, %2$s continua sendo acerto certo para alegrar minha tarde."
+          "Você já sacou minha queda por %2$s! Legal ter um amigo que presta atenção nos detalhes.",
+          "Alegra demais o meu dia quando alguém lembra que eu gosto de %2$s sem eu precisar dar indireta.",
+          "Aqui entre nós, %2$s continua sendo o jeito mais fácil de melhorar meu humor."
         ]
       },
       "replies": [
@@ -724,8 +726,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Easy to remember good company's tastes — I'll keep an eye out.",
-            "pt": "Fácil lembrar do que bons amigos gostam — vou respeitar suas preferências."
+            "en": "Easy to remember what friends enjoy. I'll keep an eye out.",
+            "pt": "Fácil lembrar do que os amigos gostam. Vou ficar de olho."
           },
           "phrases": [
             "easy to remember your favorite taste",
@@ -737,8 +739,8 @@
           ],
           "requires_any": [
             "taste",
-            "tastes",
             "enjoy",
+            "gostam",
             "gosta",
             "preferencias"
           ],
@@ -753,12 +755,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "No pressure at all — half the gift is simply being remembered kindly.",
-                "Just the thought already counts plenty around here."
+                "No pressure at all! Just knowing you remembered means a lot already.",
+                "Honestly, it's the thought that counts around here anyway."
               ],
               "pt": [
-                "Sem cobrança nenhuma — só lembrar já vale muito.",
-                "A intenção sincera já conta mais que tudo."
+                "Sem cobrança nenhuma! Só de você lembrar já vale muito.",
+                "A intenção já conta mais que tudo por aqui."
               ]
             },
             "epistemic": "observed",
@@ -775,16 +777,16 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Let me view your contact profile on my device too.",
-            "pt": "Deixa eu abrir seu perfil de contato em meu dispositivo."
+            "en": "Let me check your contact profile on my device.",
+            "pt": "Deixa eu abrir seu perfil de contato no meu dispositivo."
           },
           "phrases": [
-            "view your contact profile on my device",
-            "open contact screen on social device"
+            "check your contact profile on my device",
+            "open contact screen on my social device"
           ],
           "phrases_pt": [
-            "abrir perfil de contato em meu dispositivo",
-            "ver contato pelo aparelho social"
+            "abrir seu perfil de contato no meu dispositivo",
+            "ver contato pelo meu aparelho social"
           ],
           "requires_any": [
             "profile",
@@ -803,12 +805,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Keep your communication device held in hand if you want the full contact card.",
-                "Handy having contacts tucked right beside field rations!"
+                "Hold your social device in your hand if you want to open the full contact card.",
+                "Pretty handy keeping your whole contact list tucked right next to your snacks!"
               ],
               "pt": [
-                "Segure o dispositivo na mão para abrir a ficha completa.",
-                "Prático ter os contatos sempre à mão na viagem!"
+                "Segura o dispositivo na mão se quiser abrir a ficha completa.",
+                "Prático demais carregar seus contatos do lado do lanche na mochila!"
               ]
             },
             "epistemic": "observed",

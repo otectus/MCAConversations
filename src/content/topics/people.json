@@ -10,7 +10,7 @@
   "return_question": "conversations.cat.village",
   "leave_lines": {
     "en": [
-      "Anyway, that's the folks around here.",
+      "Anyway, that's the crowd around here.",
       "Stick around a week and you'll see for yourself.",
       "You'll figure out who's who soon enough."
     ],
@@ -25,17 +25,17 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Makes sense enough.",
-    "pt": "Faz bastante sentido."
+    "en": "Good to know, thanks.",
+    "pt": "Bom saber, valeu."
   },
   "followup": {
     "prompt": {
-      "en": "Anyone else in mind?",
+      "en": "Anyone else on your mind?",
       "pt": "Mais alguém em mente?"
     },
     "leave": {
-      "en": "We can leave it there.",
-      "pt": "Podemos parar por aqui."
+      "en": "No, that's everyone for now.",
+      "pt": "Não, por hoje já deu."
     }
   },
   "scenes": [
@@ -66,19 +66,19 @@
       "cooldown_days": 4,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Someone you got wrong.",
+        "en": "Someone you misjudged.",
         "pt": "Alguém que você julgou errado."
       },
       "lines": {
         "en": [
-          "I used to write folks off fast, and I've eaten my words more than once.",
-          "Sometimes you think you've got someone pegged, then a rough week shows a different side.",
-          "Half the people I trust now are ones I couldn't stand at first."
+          "I used to write people off way too fast, and I've eaten my words plenty of times.",
+          "Sometimes you think you've got someone figured out, then a rough week shows another side.",
+          "A lot of the people I trust most now are ones I couldn't stand at first."
         ],
         "pt": [
-          "Eu costumava julgar as pessoas rápido demais, e já quebrei a cara por isso.",
-          "Às vezes você acha que conhece alguém, aí acontece um aperto e a pessoa mostra outro lado.",
-          "Metade do pessoal em quem confio hoje eu não suportava no começo."
+          "Eu costumava julgar as pessoas rápido demais, e já quebrei a cara várias vezes.",
+          "Às vezes você acha que conhece alguém, aí vem um aperto e a pessoa mostra outro lado.",
+          "Muita gente em quem confio hoje eu nem suportava no começo."
         ]
       },
       "replies": [
@@ -91,15 +91,17 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What usually makes you rethink someone?",
-            "pt": "O que costuma fazer você repensar?"
+            "en": "What makes you rethink someone?",
+            "pt": "O que faz você repensar alguém?"
           },
           "phrases": [
-            "what would change your mind"
+            "what changes your mind about someone",
+            "how does someone win you over"
           ],
           "requires_any": [
-            "change",
-            "usually"
+            "rethink",
+            "changes",
+            "win"
           ],
           "disposition": {
             "familiarity": 2,
@@ -114,14 +116,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "Watching what they actually do when nothing's on the line. Talk is cheap.",
+                "Watching what they do when nothing's on the line. Talk is cheap.",
                 "Hearing their side directly instead of catching it secondhand down the road.",
-                "Catching them doing a quiet favor or owning up to a mess without excuses."
+                "Seeing them do a favor without bragging, or owning a mess without excuses."
               ],
               "pt": [
-                "Ver o que a pessoa faz de verdade quando não ganha nada com isso. Falar é fácil.",
+                "Ver o que a pessoa faz quando não ganha nada com isso. Falar é fácil.",
                 "Ouvir direto dela, em vez de pegar história atravessada na rua.",
-                "Pegar alguém fazendo um favor quieto ou assumindo uma besteira sem inventar desculpa."
+                "Ver alguém fazendo um favor sem se gabar, ou assumindo um erro sem dar desculpa."
               ]
             },
             "epistemic": "inferred"
@@ -136,18 +138,19 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Not everyone owns up to being wrong.",
-            "pt": "Nem todo mundo assume quando erra."
+            "en": "Takes guts to admit you were wrong.",
+            "pt": "Tem que ter coragem pra admitir que errou."
           },
           "phrases": [
-            "changing your mind takes something",
-            "that took some doing"
+            "admitting you were wrong takes guts",
+            "owning a mistake takes nerve"
           ],
           "requires_any": [
-            "changing",
-            "doing",
-            "takes",
-            "being"
+            "guts",
+            "admit",
+            "admitting",
+            "wrong",
+            "nerve"
           ],
           "disposition": {
             "respect": 3,
@@ -160,14 +163,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Feels awkward in the moment, sure, though it beats holding a grudge over nothing.",
-                "Easier to stay stubborn, I guess, just not worth the trouble.",
-                "Well, nobody likes looking foolish, but digging your heels in only makes it worse."
+                "Feels awkward in the moment, sure, but it beats holding a grudge for nothing.",
+                "Staying stubborn is easier, I guess. Just never worth the headache.",
+                "Nobody likes looking foolish, but digging your heels in only makes it worse."
               ],
               "pt": [
-                "Na hora dá uma vergonha, claro, mas é melhor que guardar mágoa à toa.",
-                "Teimar é mais fácil, eu sei, só que não vale a dor de cabeça.",
-                "Ninguém gosta de pagar de bobo, mas bater o pé só piora as coisas."
+                "Na hora dá vergonha, claro, mas é melhor do que guardar mágoa à toa.",
+                "Teimar é mais fácil, eu sei. Só não vale a dor de cabeça.",
+                "Ninguém gosta de pagar de bobo, mas bater o pé só piora tudo."
               ]
             },
             "epistemic": "inferred",
@@ -208,14 +211,14 @@
       },
       "lines": {
         "en": [
-          "When someone new moves in, half the village wants their whole life story before they've even unpacked.",
-          "New folks need breathing room first. Nobody settles in fast with ten neighbors peering over the fence.",
-          "I hate seeing a newcomer cornered with questions on day one. Let them catch their breath."
+          "When someone new moves in, everyone wants their life story before they've even unpacked.",
+          "Newcomers need room to breathe first. Nobody settles in with ten neighbors peering over the fence.",
+          "I hate seeing a new arrival cornered with questions on day one. Let them catch their breath."
         ],
         "pt": [
-          "Quando chega gente nova, metade da vila já quer saber da vida toda antes mesmo da pessoa desarrumar as malas.",
-          "Quem chega agora precisa de sossego primeiro. Ninguém se ajeita com dez vizinhos espiando por cima da cerca.",
-          "Não gosto de ver morador novo cercado de pergunta logo no primeiro dia. Deixa a pessoa respirar."
+          "Quando chega gente nova, todo mundo já quer a história de vida antes mesmo de desarrumar as malas.",
+          "Quem chega agora precisa de sossego primeiro. Ninguém se ajeita com dez vizinhos espiando na cerca.",
+          "Não gosto de ver morador novo cercado de pergunta no primeiro dia. Deixa a pessoa respirar."
         ]
       },
       "replies": [
@@ -228,17 +231,18 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "Could always ask them over for dinner.",
-            "pt": "Dá para chamar a pessoa para jantar."
+            "en": "You could invite them over for dinner.",
+            "pt": "Você podia chamar a pessoa pra jantar."
           },
           "phrases": [
+            "invite them to dinner",
             "an invitation to supper could help"
           ],
           "requires_any": [
+            "invite",
+            "dinner",
             "invitation",
-            "supper",
-            "help",
-            "always"
+            "supper"
           ],
           "disposition": {
             "respect": 3,
@@ -258,14 +262,14 @@
             "shape": "plan",
             "lines": {
               "en": [
-                "Fair point, as long as they don't feel stuck making small talk all night.",
-                "Good idea. Just a casual plate of food, with an easy out if they're tired.",
-                "Yeah, a simple meal beats a big noisy welcome committee any day."
+                "Not a bad idea, long as they don't feel trapped making small talk all night.",
+                "I like that. Just a casual plate of food, and an easy out if they're beat.",
+                "Yeah, a simple meal beats a noisy welcome committee any day."
               ],
               "pt": [
-                "Faz sentido, desde que a pessoa não se sinta obrigada a ficar fazendo sala.",
-                "Boa ideia. Um prato simples de comida, e sem peso se quiserem recusar por cansaço.",
-                "Sim, uma janta tranquila vale bem mais que uma festa cheia de curioso."
+                "Boa ideia, desde que a pessoa não se sinta presa fazendo sala a noite toda.",
+                "Gostei. Um prato simples de comida, e sem peso se quiser recusar por cansaço.",
+                "Sim, uma janta tranquila vale bem mais do que uma festa cheia de curioso."
               ]
             },
             "epistemic": "inferred"
@@ -281,15 +285,16 @@
           "outcome": "engaged",
           "label": {
             "en": "How would you break the ice?",
-            "pt": "Como você puxaria assunto com ela?"
+            "pt": "Como você puxaria assunto?"
           },
           "phrases": [
-            "how would you get to know them"
+            "how would you break the ice",
+            "how do you warm up to someone new"
           ],
           "requires_any": [
-            "get",
-            "know",
-            "break"
+            "break",
+            "ice",
+            "warm"
           ],
           "disposition": {
             "familiarity": 2
@@ -301,14 +306,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Offer a hand carrying crates or point out where the water's good. The rest comes later.",
-                "Chat about the weather or the road in, nothing heavy. People open up at their own pace.",
-                "Lend a tool or drop off some bread, then let them steer the talk."
+                "Offer to help haul crates or show them the good well. The rest comes later.",
+                "Chat about the weather or the road in, nothing heavy. People open up on their own.",
+                "Lend a tool or drop off some bread, then let them steer the chat."
               ],
               "pt": [
-                "Ajudaria a carregar umas caixas ou mostraria onde fica a água boa. O resto vem depois.",
-                "Conversaria sobre o tempo ou a estrada, nada pesado. Cada um se solta no seu ritmo.",
-                "Emprestaria uma ferramenta ou levaria um pão, e deixaria a pessoa puxar o assunto."
+                "Ofereceria ajuda com as caixas ou mostraria onde tem água boa. O resto vem depois.",
+                "Puxaria papo sobre o tempo ou a estrada, nada pesado. Cada um se solta no seu ritmo.",
+                "Emprestaria uma ferramenta ou levaria um pão, e deixaria a pessoa conduzir a conversa."
               ]
             },
             "epistemic": "inferred",

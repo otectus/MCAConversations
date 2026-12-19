@@ -25,10 +25,12 @@ import java.util.UUID;
 /**
  * Coordinates Townstead's RPG interaction GUI ({@code RpgDialogueScreen}) with MCA: Conversations.
  *
- * <p>Resolves the active dialogue menu exclusively through {@link DialogueMenuResolver}, yields to
- * Costume NPCs, Personas, and Conversations-launched special-action handoffs (Story offers, Career
- * Trees, Poses), never cancels an opening screen without a valid replacement, and restores the
- * parent Conversations screen after a child handoff finishes without rerolling offers.
+ * <p>Resolves the active dialogue menu exclusively through {@link DialogueMenuResolver}. Every
+ * decision is scoped to one screen and one villager and needs a live generic route grant from the
+ * server ({@link TownsteadSpecialActionsClient}); without one (pending, unknown, a Persona, a story,
+ * a costume) Townstead's own route is untouched. Never cancels an opening screen without a verified
+ * replacement, never re-sends a dialogue init, and restores the parent Conversations screen after a
+ * child handoff (Career Tree, Poses) finishes without rerolling offers.
  */
 @Mod.EventBusSubscriber(modid = McaConversations.MOD_ID, value = Dist.CLIENT)
 public final class TownsteadDialogueGuiOverride {
@@ -51,8 +53,6 @@ public final class TownsteadDialogueGuiOverride {
     @Nullable
     private static Handoff activeHandoff;
     @Nullable
-    private static UUID pendingStoryHandoffVillager;
-    @Nullable
     private static Screen suspendReleaseParent;
 
     private TownsteadDialogueGuiOverride() {
@@ -62,8 +62,24 @@ public final class TownsteadDialogueGuiOverride {
         return McaConversationsConfig.overrideTownsteadDialogueGui();
     }
 
+    /**
+     * Whether Townstead's RPG-dialogue switch should read "off" right now. Scoped to one click: only
+     * while an MCA interaction screen is current, for its own villager, holding a live generic route
+     * grant from the server. Everywhere else (no screen, another screen, a pending or refused route, a
+     * Persona, a story, a costume) Townstead's own preference is returned unchanged, so its native
+     * route opens exactly as it would without this mod. The preference itself is never written.
+     */
     public static boolean shouldOverrideConfigGate() {
-        return isOverrideActive() && activeHandoff == null && pendingStoryHandoffVillager == null;
+        if (!isOverrideActive() || activeHandoff != null) {
+            return false;
+        }
+        Screen current = Minecraft.getInstance().screen;
+        if (!McaClientScreenBridge.isMcaInteractScreen(current)) {
+            return false;
+        }
+        Object villager = readField(current, "villager");
+        return villager instanceof Entity entity
+                && TownsteadSpecialActionsClient.genericGranted(entity.getUUID());
     }
 
     public static boolean isCostumeScreen(@Nullable Object screen) {
@@ -80,11 +96,13 @@ public final class TownsteadDialogueGuiOverride {
         boolean isPersona = readBooleanField(screen, "persona", false);
         boolean storyActive = readBooleanField(screen, "storyActive", false);
         Object idObj = readField(screen, "villagerUUID");
-        if (idObj instanceof UUID uuid) {
-            isPersona |= TownsteadSpecialActionsClient.isPersona(uuid);
-            if (isHandoffActive(uuid)) {
-                return false;
-            }
+        if (!(idObj instanceof UUID uuid) || isHandoffActive(uuid)) {
+            return false;
+        }
+        // Pending or unknown always passes through: only a live generic grant for this villager may
+        // keep Townstead's screen from opening, and only before it is live.
+        if (!TownsteadSpecialActionsClient.genericGranted(uuid)) {
+            return false;
         }
         return shouldSuppress(true, true, isCostume, isPersona, storyActive, activeHandoff != null);
     }
@@ -112,61 +130,17 @@ public final class TownsteadDialogueGuiOverride {
         return activeHandoff != null && villagerUuid != null && villagerUuid.equals(activeHandoff.villagerUuid());
     }
 
-    public static boolean consumePendingStoryHandoff(@Nullable UUID villagerUuid) {
-        if (villagerUuid == null || !villagerUuid.equals(pendingStoryHandoffVillager)) {
-            return false;
-        }
-        pendingStoryHandoffVillager = null;
-        return true;
-    }
-
     public static boolean isSuspendingParentRelease(@Nullable Object screen) {
         return screen != null && screen == suspendReleaseParent;
-    }
-
-    public static boolean launchStoryFromCurrentScreen(@Nullable UUID villagerUuid, int entityId) {
-        Minecraft mc = Minecraft.getInstance();
-        Screen current = mc.screen;
-        if (!McaClientScreenBridge.isMcaInteractScreen(current) || villagerUuid == null || mc.level == null) {
-            return false;
-        }
-        int resolvedId = resolveEntityId(mc, villagerUuid, entityId);
-        if (resolvedId >= 0 && !TownsteadClientV1.canTalk(resolvedId)) {
-            return false;
-        }
-        Object villagerLike = readField(current, "villager");
-        if (villagerLike == null && resolvedId >= 0) {
-            villagerLike = mc.level.getEntity(resolvedId);
-        }
-        if (villagerLike == null) {
-            return false;
-        }
-        activeHandoff = new Handoff(villagerUuid, resolvedId, current, true);
-        pendingStoryHandoffVillager = villagerUuid;
-        Screen rpg = TownsteadClientV1.createRpgDialogueScreen(villagerLike);
-        if (rpg == null) {
-            pendingStoryHandoffVillager = null;
-            activeHandoff = null;
-            return false;
-        }
-        TownsteadClientV1.markRpgInitialized(rpg);
-        suspendReleaseParent = current;
-        ClientChoiceMessages.registerChildScreen(rpg, villagerUuid);
-        mc.setScreen(rpg);
-        if (!TownsteadClientV1.startStoryTalk(rpg, resolvedId)) {
-            ClientChoiceMessages.unregisterChildScreen(rpg);
-            suspendReleaseParent = null;
-            activeHandoff = null;
-            mc.setScreen(current);
-            return false;
-        }
-        return true;
     }
 
     public static boolean launchCareerTreeFromCurrentScreen(@Nullable UUID villagerUuid, int entityId) {
         Minecraft mc = Minecraft.getInstance();
         Screen current = mc.screen;
         if (!McaClientScreenBridge.isMcaInteractScreen(current) || villagerUuid == null) {
+            return false;
+        }
+        if (!TownsteadSpecialActionsClient.careerLinkGranted(villagerUuid)) {
             return false;
         }
         int resolvedId = resolveEntityId(mc, villagerUuid, entityId);
@@ -220,7 +194,6 @@ public final class TownsteadDialogueGuiOverride {
 
     public static void clearSessionState() {
         activeHandoff = null;
-        pendingStoryHandoffVillager = null;
         suspendReleaseParent = null;
     }
 
@@ -281,13 +254,10 @@ public final class TownsteadDialogueGuiOverride {
             return;
         }
         Object villager = readField(opening, "villager");
-        Object villagerIdObj = readField(opening, "villagerUUID");
         if (McaClientScreenBridge.isMcaInteractScreen(current)) {
-            event.setCanceled(true);
-            setBooleanField(current, "townstead$transitioning", false);
-            if (villagerIdObj instanceof UUID villagerId) {
-                McaClientScreenBridge.sendMcaDialogueInit(current, villagerId);
-            }
+            // Townstead's screen is opening over MCA's even though the click was scoped to generic
+            // dialogue. No second dialogue init is sent to "rescue" it and nothing is cancelled
+            // without a verified replacement: the native screen opens.
             return;
         }
         if (villager != null) {
@@ -337,9 +307,9 @@ public final class TownsteadDialogueGuiOverride {
         if (candidate >= 0) {
             return candidate;
         }
-        TownsteadSpecialActionsClient.Entry cached = TownsteadSpecialActionsClient.forVillager(villagerUuid);
-        if (cached.entityId() >= 0) {
-            return cached.entityId();
+        int confirmed = TownsteadSpecialActionsClient.confirmedEntityId(villagerUuid);
+        if (confirmed >= 0) {
+            return confirmed;
         }
         if (mc.level != null) {
             for (Entity entity : mc.level.entitiesForRendering()) {
@@ -372,36 +342,18 @@ public final class TownsteadDialogueGuiOverride {
         if (screen == null || font == null || villagerId == null || readBooleanField(screen, "inGiftMode", false)) {
             return List.of();
         }
-        TownsteadSpecialActionsClient.Entry special = TownsteadSpecialActionsClient.forVillager(villagerId);
-        if (!special.hasStory() && !special.canOpenCareerTree()) {
+        // Stories are Townstead's: a villager with one is never on a generic route, so Conversations
+        // offers no story entry of its own. The only link left is an ordinary on-duty Scribe's Career
+        // Tree, and only while the server's grant says so.
+        if (!TownsteadSpecialActionsClient.careerLinkGranted(villagerId)) {
             return List.of();
         }
-        List<NonCinematicPill> pills = new ArrayList<>(2);
-        int x = 8;
+        int entityId = TownsteadSpecialActionsClient.confirmedEntityId(villagerId);
+        Component label = Component.translatable("gui.mcaconversations.townstead.career_tree");
+        int w = Math.min(180, font.width(label) + 14);
         int y = Math.max(8, screen.height - 26);
-        if (special.hasStory()) {
-            String raw = special.storyLabel();
-            Component label = raw.isBlank()
-                    ? Component.translatable("gui.mcaconversations.townstead.story_fallback")
-                    : (raw.contains(".") && !raw.contains(" ")
-                            ? Component.translatable(raw)
-                            : Component.literal(raw));
-            int w = Math.min(180, font.width(label) + 14);
-            pills.add(new NonCinematicPill(x, y, w, 18, label,
-                    () -> launchStoryFromCurrentScreen(villagerId, special.entityId())));
-            x += w + 6;
-        }
-        if (special.canOpenCareerTree()) {
-            Component label = Component.translatable("gui.mcaconversations.townstead.career_tree");
-            int w = Math.min(180, font.width(label) + 14);
-            if (x + w > screen.width - 8) {
-                x = 8;
-                y = Math.max(8, y - 22);
-            }
-            pills.add(new NonCinematicPill(x, y, w, 18, label,
-                    () -> launchCareerTreeFromCurrentScreen(villagerId, special.entityId())));
-        }
-        return pills;
+        return List.of(new NonCinematicPill(8, y, w, 18, label,
+                () -> launchCareerTreeFromCurrentScreen(villagerId, entityId)));
     }
 
     public static void renderNonCinematicActionPills(
@@ -450,16 +402,6 @@ public final class TownsteadDialogueGuiOverride {
             return f == null ? fallback : f.getBoolean(target);
         } catch (Throwable ignored) {
             return fallback;
-        }
-    }
-
-    private static void setBooleanField(Object target, String name, boolean value) {
-        try {
-            Field f = findField(target.getClass(), name);
-            if (f != null) {
-                f.setBoolean(target, value);
-            }
-        } catch (Throwable ignored) {
         }
     }
 

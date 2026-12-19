@@ -13,14 +13,13 @@
       "context": "conversations.scene.social_expansion_correspondence.discovered_favorite_taste.respond",
       "keywords": {
         "taste": 1.8,
-        "tastes": 1.8,
         "enjoy": 1.8,
+        "gostam": 1.8,
         "gosta": 1.8,
         "preferencias": 1.8,
         "easy": 0.8,
         "remember": 0.8,
-        "good": 0.8,
-        "companys": 0.8,
+        "friends": 0.8,
         "ill": 0.8,
         "keep": 0.8,
         "eye": 0.8,
@@ -29,16 +28,16 @@
       },
       "requiresAny": [
         "taste",
-        "tastes",
         "enjoy",
+        "gostam",
         "gosta",
         "preferencias"
       ],
       "phrases": [
-        "easy to remember good companys tastes ill keep an eye out",
+        "easy to remember what friends enjoy ill keep an eye out",
         "easy to remember your favorite taste",
         "keep an eye out for what you enjoy",
-        "facil lembrar do que bons amigos gostam vou respeitar suas preferencias",
+        "facil lembrar do que os amigos gostam vou ficar de olho",
         "facil lembrar do que voce gosta",
         "vou ficar atento as suas preferencias"
       ],
@@ -55,9 +54,8 @@
         "dispositivo": 1.8,
         "aparelho": 1.8,
         "let": 0.8,
-        "view": 0.8,
+        "check": 0.8,
         "contact": 0.8,
-        "too": 0.8,
         "open": 0.8,
         "screen": 0.8,
         "social": 0.8
@@ -70,12 +68,12 @@
         "aparelho"
       ],
       "phrases": [
-        "let me view your contact profile on my device too",
-        "view your contact profile on my device",
-        "open contact screen on social device",
-        "deixa eu abrir seu perfil de contato em meu dispositivo",
-        "abrir perfil de contato em meu dispositivo",
-        "ver contato pelo aparelho social"
+        "let me check your contact profile on my device",
+        "check your contact profile on my device",
+        "open contact screen on my social device",
+        "deixa eu abrir seu perfil de contato no meu dispositivo",
+        "abrir seu perfil de contato no meu dispositivo",
+        "ver contato pelo meu aparelho social"
       ],
       "category": "topics"
     },
@@ -87,29 +85,31 @@
         "reply": 1.8,
         "space": 1.8,
         "responder": 1.8,
+        "espaco": 1.8,
         "ritmo": 1.8,
-        "give": 0.8,
+        "giving": 0.8,
         "people": 0.8,
         "their": 0.8,
         "own": 0.8,
         "time": 0.8,
-        "fair": 0.8,
+        "good": 0.8,
         "rule": 0.8,
-        "calmly": 0.8,
+        "give": 0.8,
         "room": 0.8
       },
       "requiresAny": [
         "reply",
         "space",
         "responder",
+        "espaco",
         "ritmo"
       ],
       "phrases": [
-        "give people space to reply in their own time fair rule",
-        "give people space to reply calmly",
+        "giving people space to reply in their own time is a good rule",
+        "give people space to reply in their own time",
         "give people room and space to reply",
-        "dar tempo para o outro responder com calma e uma regra justa",
-        "dar tempo para responder com calma",
+        "dar espaco pro outro responder no tempo dele e uma otima regra",
+        "dar espaco pro outro responder com calma",
         "respeitar o ritmo das mensagens"
       ],
       "category": "topics"
@@ -121,28 +121,28 @@
       "keywords": {
         "errands": 1.8,
         "tasks": 1.8,
-        "assuntos": 1.8,
+        "coisas": 1.8,
         "tarefas": 1.8,
         "lets": 0.8,
-        "swap": 0.8,
+        "switch": 0.8,
         "back": 0.8,
         "village": 0.8,
         "now": 0.8,
-        "talk": 0.8,
+        "chat": 0.8,
         "ordinary": 0.8
       },
       "requiresAny": [
         "errands",
         "tasks",
-        "assuntos",
+        "coisas",
         "tarefas"
       ],
       "phrases": [
-        "lets swap back to village errands now",
-        "swap back to village errands",
-        "talk about ordinary village tasks",
-        "voltemos aos assuntos comuns da vila",
-        "voltar aos assuntos da vila",
+        "lets switch back to village errands for now",
+        "switch back to village errands",
+        "chat about ordinary village tasks",
+        "vamos voltar pras coisas do dia a dia na vila",
+        "voltar pras coisas do dia a dia na vila",
         "falar das tarefas da praca"
       ],
       "category": "topics"
@@ -155,31 +155,30 @@
         "letters": 1.8,
         "message": 1.8,
         "cartas": 1.8,
-        "mensagens": 1.8,
+        "mensagem": 1.8,
         "recados": 1.8,
-        "prefer": 0.8,
-        "brief": 0.8,
+        "like": 0.8,
+        "short": 0.8,
         "checkins": 0.8,
-        "when": 0.8,
-        "folks": 0.8,
-        "write": 0.8,
-        "style": 0.8,
-        "like": 0.8
+        "better": 0.8,
+        "prefer": 0.8,
+        "kind": 0.8,
+        "getting": 0.8
       },
       "requiresAny": [
         "letters",
         "message",
         "cartas",
-        "mensagens",
+        "mensagem",
         "recados"
       ],
       "phrases": [
-        "do you prefer brief checkins or long letters when folks write",
-        "prefer brief checkins or long letters",
-        "what style of message do you like",
-        "voce prefere recados curtos ou cartas longas quando alguem escreve",
+        "do you like short checkins or long letters better",
+        "prefer short checkins or long letters",
+        "what kind of message do you like getting",
+        "voce prefere recados curtos ou cartas longas",
         "prefere recados curtos ou cartas longas",
-        "como gosta de receber mensagens"
+        "que tipo de mensagem voce gosta de receber"
       ],
       "category": "topics"
     },
@@ -192,16 +191,16 @@
         "connected": 1.8,
         "viagem": 1.8,
         "contato": 1.8,
-        "keeping": 0.8,
+        "staying": 0.8,
         "touch": 0.8,
         "makes": 0.8,
         "feel": 0.8,
-        "much": 0.8,
+        "way": 0.8,
         "less": 0.8,
-        "solitary": 0.8,
+        "lonely": 0.8,
         "helps": 0.8,
         "during": 0.8,
-        "staying": 0.8,
+        "keeping": 0.8,
         "village": 0.8,
         "friends": 0.8,
         "matters": 0.8
@@ -213,9 +212,9 @@
         "contato"
       ],
       "phrases": [
-        "keeping in touch makes long journeys feel much less solitary",
-        "keeping in touch helps during long journeys",
-        "staying connected with village friends matters",
+        "staying in touch makes long journeys feel way less lonely",
+        "staying in touch helps during long journeys",
+        "keeping connected with village friends matters",
         "manter contato deixa qualquer viagem longa bem menos solitaria",
         "manter contato ajuda nas viagens longas",
         "continuar mantendo contato com amigos da vila"
@@ -230,12 +229,11 @@
         "message": 1.8,
         "exchange": 1.8,
         "mensagem": 1.8,
+        "assunto": 1.8,
         "conversa": 1.8,
         "last": 0.8,
         "glad": 0.8,
-        "finished": 0.8,
-        "thread": 0.8,
-        "cleanly": 0.8,
+        "wrapped": 0.8,
         "picking": 0.8,
         "our": 0.8,
         "person": 0.8
@@ -244,13 +242,14 @@
         "message",
         "exchange",
         "mensagem",
+        "assunto",
         "conversa"
       ],
       "phrases": [
-        "about your last message glad we finished that thread cleanly",
-        "about your last message glad we finished talking",
-        "picking up our finished exchange in person",
-        "sobre a sua ultima mensagem bom fecharmos aquele assunto pessoalmente",
+        "about your last message im glad we wrapped it up",
+        "about your last message glad we wrapped it up",
+        "picking up our last exchange in person",
+        "sobre a sua ultima mensagem bom que fechamos aquele assunto",
         "sobre a sua ultima mensagem quero continuar pessoalmente",
         "retomando nossa conversa do dispositivo"
       ],
@@ -261,31 +260,31 @@
       "answer": "leave_exchange_as_is",
       "context": "conversations.scene.social_expansion_correspondence.pickup_completed_exchange.respond",
       "keywords": {
-        "message": 1.8,
-        "messages": 1.8,
+        "thread": 1.8,
+        "threads": 1.8,
         "normally": 1.8,
-        "quieto": 1.8,
+        "normal": 1.8,
         "normalmente": 1.8,
         "lets": 0.8,
-        "leave": 0.8,
-        "now": 0.8,
-        "talk": 0.8,
-        "alone": 0.8,
-        "skip": 0.8
+        "skip": 0.8,
+        "old": 0.8,
+        "chat": 0.8,
+        "remote": 0.8,
+        "catch": 0.8
       },
       "requiresAny": [
-        "message",
-        "messages",
+        "thread",
+        "threads",
         "normally",
-        "quieto",
+        "normal",
         "normalmente"
       ],
       "phrases": [
-        "lets leave that message be for now and talk normally",
-        "leave that message alone for now",
-        "skip messages and talk normally",
-        "deixemos aquele recado quieto por enquanto vamos conversar normal",
-        "deixar aquele recado quieto por hoje",
+        "lets skip the old thread and just chat normally",
+        "skip the old thread and chat normally",
+        "skip remote threads and catch up normally",
+        "vamos deixar aquilo pra la e bater um papo normal",
+        "deixar aquilo pra la e bater um papo normal",
         "vamos conversar normalmente agora"
       ],
       "category": "topics"
@@ -300,9 +299,10 @@
         "dispositivo": 1.8,
         "contato": 1.8,
         "let": 0.8,
-        "open": 0.8,
+        "pull": 0.8,
         "while": 0.8,
         "were": 0.8,
+        "here": 0.8,
         "villager": 0.8,
         "check": 0.8,
         "profile": 0.8,
@@ -315,12 +315,12 @@
         "contato"
       ],
       "phrases": [
-        "let me open my contact device while were talking",
-        "open contact device for this villager",
+        "let me pull up my contact device while were here",
+        "pull up my contact device for this villager",
         "check contact profile on my social device",
-        "deixa eu abrir meu dispositivo de contato enquanto conversamos",
-        "abrir dispositivo de contato com voce",
-        "ver ficha de contato em meu aparelho"
+        "deixa eu abrir meu dispositivo de contato rapidinho",
+        "abrir meu dispositivo de contato com voce",
+        "ver ficha de contato no meu aparelho"
       ],
       "category": "topics"
     },
@@ -329,31 +329,30 @@
       "answer": "brief_hello_only",
       "context": "conversations.scene.social_expansion_correspondence.reunion_checkin.respond",
       "keywords": {
-        "unpacking": 1.8,
+        "unpack": 1.8,
         "greeting": 1.8,
         "rapido": 1.8,
         "saudacao": 1.8,
-        "dropping": 0.8,
+        "saying": 0.8,
         "quick": 0.8,
-        "hello": 0.8,
         "before": 0.8,
+        "gear": 0.8,
         "short": 0.8,
         "putting": 0.8,
-        "gear": 0.8,
         "away": 0.8
       },
       "requiresAny": [
-        "unpacking",
+        "unpack",
         "greeting",
         "rapido",
         "saudacao"
       ],
       "phrases": [
-        "just dropping a quick hello before unpacking",
-        "dropping a quick hello before unpacking",
+        "just saying a quick hi before i unpack my gear",
+        "saying a quick hi before i unpack",
         "short greeting before putting gear away",
-        "so passei para um oi rapido antes de descarregar tudo",
-        "oi rapido antes de descarregar tudo",
+        "so passei pra dar um oi rapido antes de descarregar minhas coisas",
+        "oi rapido antes de descarregar minhas coisas",
         "saudacao rapida na chegada"
       ],
       "category": "topics"
@@ -367,12 +366,13 @@
         "reunion": 1.8,
         "volta": 1.8,
         "reencontro": 1.8,
-        "glad": 0.8,
+        "feels": 0.8,
+        "great": 0.8,
+        "being": 0.8,
         "back": 0.8,
-        "around": 0.8,
         "town": 0.8,
         "properly": 0.8,
-        "warm": 0.8,
+        "glad": 0.8,
         "village": 0.8
       },
       "requiresAny": [
@@ -382,12 +382,12 @@
         "reencontro"
       ],
       "phrases": [
-        "glad to be back around town catching up properly",
+        "feels great being back in town and catching up properly",
         "glad to be back catching up in town",
-        "warm reunion back in the village",
-        "muito bom estar de volta na vila colocando o papo em dia",
-        "muito bom estar de volta colocando o papo em dia",
-        "otimo reencontro na vila"
+        "great reunion back in the village",
+        "bom demais estar de volta na vila pra colocar o papo em dia",
+        "bom demais estar de volta colocando o papo em dia",
+        "otimo reencontro aqui na vila"
       ],
       "category": "topics"
     },
@@ -396,30 +396,33 @@
       "answer": "close_repair_thought",
       "context": "conversations.topic.social_expansion_repair.more.respond",
       "keywords": {
+        "arguments": 1.8,
         "friction": 1.8,
+        "briga": 1.8,
         "atritos": 1.8,
         "encerrar": 1.8,
         "lets": 0.8,
         "wrap": 0.8,
         "talking": 0.8,
-        "right": 0.8,
-        "here": 0.8,
+        "today": 0.8,
         "leave": 0.8,
         "behind": 0.8,
         "now": 0.8
       },
       "requiresAny": [
+        "arguments",
         "friction",
+        "briga",
         "atritos",
         "encerrar"
       ],
       "phrases": [
-        "lets wrap up talking about friction right here",
-        "wrap up talking about friction right here",
+        "lets wrap up talking about arguments for today",
+        "wrap up talking about arguments for today",
         "leave friction behind for now",
-        "encerremos a conversa sobre atritos por agora",
-        "encerrar conversa sobre atritos agora",
-        "deixar assunto de atritos por aqui"
+        "vamos encerrar esse assunto de briga por hoje",
+        "encerrar esse assunto de briga por hoje",
+        "deixar assunto de atritos pra la"
       ],
       "category": "topics"
     },
@@ -432,19 +435,18 @@
         "patience": 1.8,
         "confianca": 1.8,
         "paciencia": 1.8,
-        "recovers": 0.8,
-        "calmly": 0.8,
-        "its": 0.8,
-        "own": 0.8,
-        "pace": 0.8,
-        "one": 0.8,
+        "takes": 0.8,
         "real": 0.8,
-        "action": 0.8,
+        "actions": 0.8,
+        "rebuild": 0.8,
+        "over": 0.8,
         "time": 0.8,
+        "rebuilds": 0.8,
         "heals": 0.8,
-        "strained": 0.8,
-        "friendships": 0.8,
-        "properly": 0.8
+        "rough": 0.8,
+        "spots": 0.8,
+        "between": 0.8,
+        "friends": 0.8
       },
       "requiresAny": [
         "trust",
@@ -453,12 +455,12 @@
         "paciencia"
       ],
       "phrases": [
-        "trust recovers calmly at its own pace one real action at a time",
-        "trust recovers one real action at a time",
-        "patience heals strained friendships properly",
-        "confianca volta aos poucos com paciencia e atitudes reais",
-        "confianca volta com atitudes reais",
-        "paciencia cura relacoes desgastadas"
+        "trust takes patience and real actions rebuild it over time",
+        "trust rebuilds with real actions over time",
+        "patience heals rough spots between friends",
+        "confianca pede paciencia e so volta com atitudes de verdade",
+        "confianca volta com atitudes de verdade",
+        "paciencia ajuda a recuperar a amizade"
       ],
       "category": "topics"
     },
@@ -467,32 +469,31 @@
       "answer": "move_to_ordinary_day",
       "context": "conversations.topic.social_expansion_repair.open.respond",
       "keywords": {
-        "brighter": 1.8,
-        "matters": 1.8,
+        "lighter": 1.8,
+        "news": 1.8,
+        "topics": 1.8,
         "assuntos": 1.8,
         "leves": 1.8,
         "lets": 0.8,
         "move": 0.8,
-        "along": 0.8,
         "village": 0.8,
-        "shift": 0.8,
-        "toward": 0.8,
-        "topics": 0.8,
+        "switch": 0.8,
         "now": 0.8
       },
       "requiresAny": [
-        "brighter",
-        "matters",
+        "lighter",
+        "news",
+        "topics",
         "assuntos",
         "leves"
       ],
       "phrases": [
-        "lets move along to brighter village matters",
-        "move along to brighter village matters",
-        "shift toward brighter topics now",
-        "passemos para outros assuntos leves da vila",
-        "passar para assuntos leves da vila",
-        "mudar para outros assuntos hoje"
+        "lets move on to lighter village news",
+        "move on to lighter village news",
+        "switch to lighter topics for now",
+        "vamos mudar pra uns assuntos mais leves da vila",
+        "mudar pra assuntos mais leves da vila",
+        "falar de outros assuntos hoje"
       ],
       "category": "topics"
     },
@@ -502,33 +503,35 @@
       "context": "conversations.topic.social_expansion_repair.open.respond",
       "keywords": {
         "honest": 1.8,
-        "steady": 1.8,
+        "terms": 1.8,
         "honestidade": 1.8,
+        "claras": 1.8,
         "paz": 1.8,
-        "clear": 0.8,
-        "air": 0.8,
+        "keeping": 0.8,
+        "things": 0.8,
         "takes": 0.8,
         "effort": 0.8,
         "glad": 0.8,
         "were": 0.8,
-        "ground": 0.8,
+        "good": 0.8,
         "honesty": 0.8,
         "keeps": 0.8,
         "friendships": 0.8
       },
       "requiresAny": [
         "honest",
-        "steady",
+        "terms",
         "honestidade",
+        "claras",
         "paz"
       ],
       "phrases": [
-        "clear air takes honest effort glad were on steady ground",
-        "clear air takes honest effort glad we are steady",
-        "honesty keeps friendships on steady ground",
-        "manter clima limpo exige cuidado honesto bom estarmos em paz",
-        "clima limpo exige honestidade bom estarmos em paz",
-        "sinceridade sustenta a paz na amizade"
+        "keeping things honest takes effort glad were on good terms",
+        "keeping things honest takes effort glad we are on good terms",
+        "honesty keeps friendships on good terms",
+        "manter tudo as claras da trabalho bom estarmos de bem",
+        "manter tudo as claras exige honestidade bom estarmos de bem",
+        "sinceridade mantem a amizade em paz"
       ],
       "category": "topics"
     },
@@ -540,27 +543,27 @@
         "reconciled": 1.8,
         "honestly": 1.8,
         "confianca": 1.8,
+        "sinceridade": 1.8,
         "verdade": 1.8,
-        "earned": 0.8,
-        "our": 0.8,
-        "footing": 0.8,
-        "back": 0.8,
-        "feel": 0.8,
-        "steady": 0.8
+        "too": 0.8,
+        "worked": 0.8,
+        "through": 0.8,
+        "patched": 0.8
       },
       "requiresAny": [
         "reconciled",
         "honestly",
         "confianca",
+        "sinceridade",
         "verdade"
       ],
       "phrases": [
-        "glad we earned our footing back honestly glad things feel steady",
-        "glad we reconciled honestly and steady",
-        "honestly glad we reconciled and feel steady",
-        "fico feliz por termos recuperado a confianca com verdade",
-        "feliz por recuperarmos a confianca com verdade",
-        "bom conferir nossa verdade em paz"
+        "me too im glad we worked through it honestly",
+        "glad we worked through it honestly",
+        "glad we reconciled honestly and patched things up",
+        "eu tambem fico feliz por termos recuperado a confianca de verdade",
+        "feliz por termos recuperado a confianca de verdade",
+        "bom que a gente se acertou com sinceridade"
       ],
       "category": "topics"
     },
@@ -573,11 +576,12 @@
         "normally": 1.8,
         "resolvido": 1.8,
         "normalmente": 1.8,
-        "between": 0.8,
+        "thats": 0.8,
+        "all": 0.8,
         "lets": 0.8,
-        "carry": 0.8,
-        "after": 0.8,
-        "reconciling": 0.8
+        "move": 0.8,
+        "between": 0.8,
+        "now": 0.8
       },
       "requiresAny": [
         "settled",
@@ -586,12 +590,12 @@
         "normalmente"
       ],
       "phrases": [
-        "glad things are settled between us lets carry on normally",
-        "glad things are settled between us",
-        "carry on normally after reconciling",
-        "bom que tudo ficou resolvido sigamos o dia normalmente",
-        "tudo ficou resolvido sigamos o dia normalmente",
-        "seguir em frente normalmente"
+        "glad thats all settled lets just move on normally",
+        "glad that is all settled between us",
+        "move on normally now that things are settled",
+        "ainda bem que ficou tudo resolvido vamos seguir normalmente",
+        "ficou tudo resolvido vamos seguir normalmente",
+        "seguir em frente normalmente agora"
       ],
       "category": "topics"
     },
@@ -601,30 +605,30 @@
       "context": "conversations.scene.social_expansion_repair.strained_contact_apology.respond",
       "keywords": {
         "apologize": 1.8,
-        "badly": 1.8,
+        "apology": 1.8,
         "desculpa": 1.8,
-        "desculpo": 1.8,
+        "desculpas": 1.8,
         "youre": 0.8,
         "right": 0.8,
-        "spoke": 0.8,
-        "genuinely": 0.8,
-        "acknowledge": 0.8,
-        "tension": 0.8,
-        "directly": 0.8
+        "crossed": 0.8,
+        "line": 0.8,
+        "want": 0.8,
+        "messed": 0.8,
+        "owe": 0.8
       },
       "requiresAny": [
         "apologize",
-        "badly",
+        "apology",
         "desculpa",
-        "desculpo"
+        "desculpas"
       ],
       "phrases": [
-        "youre right i spoke badly and i genuinely apologize",
-        "i spoke badly and i genuinely apologize",
-        "acknowledge the tension and apologize directly",
-        "voce tem razao passei do ponto e peco desculpa de verdade",
-        "passei do ponto e peco desculpa de verdade",
-        "reconheco a tensao e me desculpo"
+        "youre right i crossed the line and i want to apologize",
+        "i crossed the line and want to apologize",
+        "i messed up and owe you an apology",
+        "voce tem razao eu passei do ponto e quero pedir desculpa",
+        "passei do ponto e quero pedir desculpa",
+        "errei feio e te peco desculpas"
       ],
       "category": "topics"
     },
@@ -637,16 +641,16 @@
         "settle": 1.8,
         "espaco": 1.8,
         "poeira": 1.8,
-        "understand": 0.8,
+        "get": 0.8,
         "need": 0.8,
         "ill": 0.8,
-        "step": 0.8,
         "back": 0.8,
-        "cleanly": 0.8,
+        "off": 0.8,
+        "now": 0.8,
         "give": 0.8,
         "while": 0.8,
-        "nerves": 0.8,
-        "calmly": 0.8,
+        "things": 0.8,
+        "cool": 0.8,
         "tempers": 0.8
       },
       "requiresAny": [
@@ -656,12 +660,12 @@
         "poeira"
       ],
       "phrases": [
-        "i understand you need space ill step back cleanly",
-        "give you space while nerves settle",
-        "step back calmly so tempers settle",
-        "entendo que precise de espaco vou dar um passo atras",
-        "dar espaco enquanto a poeira baixa",
-        "recuar e dar espaco agora"
+        "i get that you need space ill back off for now",
+        "give you space while things cool off",
+        "back off so tempers can settle",
+        "entendo que voce precisa de espaco vou dar um tempo",
+        "dar espaco ate a poeira baixar",
+        "recuar e dar um espaco agora"
       ],
       "category": "topics"
     },
@@ -670,32 +674,35 @@
       "answer": "honor_cooldown",
       "context": "conversations.scene.social_expansion_repair.strained_contact_cooldown.respond",
       "keywords": {
-        "cooldown": 1.8,
         "space": 1.8,
+        "cooldown": 1.8,
         "tempo": 1.8,
         "espaco": 1.8,
-        "fair": 0.8,
+        "makes": 0.8,
+        "sense": 0.8,
         "ill": 0.8,
         "respect": 0.8,
-        "give": 0.8,
-        "room": 0.8,
         "wait": 0.8,
-        "through": 0.8,
-        "patiently": 0.8
+        "till": 0.8,
+        "youre": 0.8,
+        "ready": 0.8,
+        "patiently": 0.8,
+        "give": 0.8,
+        "during": 0.8
       },
       "requiresAny": [
-        "cooldown",
         "space",
+        "cooldown",
         "tempo",
         "espaco"
       ],
       "phrases": [
-        "fair ill respect the cooldown and give you space",
-        "respect the cooldown and give you room",
-        "wait through the cooldown patiently",
-        "justo vou respeitar o seu tempo e dar espaco",
-        "respeitar seu tempo e dar espaco",
-        "esperar esse tempo diminuir com calma"
+        "makes sense ill respect your space and wait till youre ready",
+        "respect your space and wait patiently",
+        "give you space during the cooldown",
+        "entendi vou respeitar seu espaco e esperar o seu tempo",
+        "respeitar seu espaco e esperar o seu tempo",
+        "dar espaco e esperar com calma"
       ],
       "category": "topics"
     },
@@ -704,33 +711,34 @@
       "answer": "open_device_during_cooldown",
       "context": "conversations.scene.social_expansion_repair.strained_contact_cooldown.respond",
       "keywords": {
+        "stand": 1.8,
         "standing": 1.8,
         "device": 1.8,
         "situacao": 1.8,
-        "cuidado": 1.8,
         "dispositivo": 1.8,
+        "aparelho": 1.8,
         "let": 0.8,
         "check": 0.8,
-        "our": 0.8,
-        "carefully": 0.8,
         "social": 0.8,
         "inspect": 0.8,
+        "our": 0.8,
         "contact": 0.8
       },
       "requiresAny": [
+        "stand",
         "standing",
         "device",
         "situacao",
-        "cuidado",
-        "dispositivo"
+        "dispositivo",
+        "aparelho"
       ],
       "phrases": [
-        "let me check our standing carefully on my social device",
-        "check standing on my social device",
-        "inspect contact standing carefully",
-        "vou conferir nossa situacao com cuidado pelo dispositivo social",
-        "conferir situacao em meu dispositivo social",
-        "ver contato com cuidado"
+        "let me check how we stand on my social device",
+        "check how we stand on my social device",
+        "inspect our contact standing on my device",
+        "vou conferir nossa situacao no meu dispositivo social",
+        "conferir nossa situacao no meu dispositivo social",
+        "ver o contato no meu aparelho"
       ],
       "category": "topics"
     },
@@ -743,18 +751,17 @@
         "sincerely": 1.8,
         "reconciliar": 1.8,
         "sinceridade": 1.8,
-        "cleanly": 0.8,
+        "real": 0.8,
         "treat": 0.8,
         "each": 0.8,
         "other": 0.8,
         "better": 0.8,
-        "going": 0.8,
-        "forward": 0.8,
+        "from": 0.8,
+        "here": 0.8,
         "move": 0.8,
+        "forward": 0.8,
         "mend": 0.8,
-        "things": 0.8,
         "clear": 0.8,
-        "remaining": 0.8,
         "tension": 0.8
       },
       "requiresAny": [
@@ -764,11 +771,11 @@
         "sinceridade"
       ],
       "phrases": [
-        "lets reconcile cleanly and treat each other better going forward",
-        "let us reconcile cleanly and move forward",
-        "mend things sincerely and clear remaining tension",
-        "vamos nos reconciliar de verdade e seguir com mais respeito daqui pra frente",
-        "vamos reconciliar de verdade daqui pra frente",
+        "lets reconcile for real and treat each other better from here on",
+        "lets reconcile for real and move forward",
+        "mend things sincerely and clear the tension",
+        "vamos nos reconciliar de verdade e nos tratar melhor daqui pra frente",
+        "vamos nos reconciliar de verdade daqui pra frente",
         "resolver a tensao com sinceridade"
       ],
       "category": "topics"
@@ -778,29 +785,31 @@
       "answer": "wait_before_reconciling",
       "context": "conversations.scene.social_expansion_repair.strained_contact_reconcile.respond",
       "keywords": {
-        "calm": 1.8,
         "longer": 1.8,
-        "calma": 1.8,
+        "calm": 1.8,
         "tempo": 1.8,
-        "stick": 0.8,
+        "calma": 1.8,
+        "give": 0.8,
         "little": 0.8,
+        "before": 0.8,
+        "rushing": 0.8,
         "patience": 0.8,
-        "patiently": 0.8,
         "take": 0.8,
+        "actually": 0.8,
         "holds": 0.8
       },
       "requiresAny": [
-        "calm",
         "longer",
-        "calma",
-        "tempo"
+        "calm",
+        "tempo",
+        "calma"
       ],
       "phrases": [
-        "lets let calm stick a little longer with patience",
-        "let calm stick longer patiently",
-        "take longer so calm holds",
-        "melhor deixar a calma firmar mais um tempo",
-        "deixar a calma firmar com tempo",
+        "lets give it a little longer before rushing things",
+        "give it a little longer with patience",
+        "take longer so calm actually holds",
+        "melhor dar mais um tempo antes de apressar as coisas",
+        "dar mais um tempo com calma",
         "levar mais tempo antes de fechar"
       ],
       "category": "topics"

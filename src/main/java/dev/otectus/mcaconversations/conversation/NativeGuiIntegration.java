@@ -215,6 +215,7 @@ public final class NativeGuiIntegration {
         }
         try (ContentOperation ignored = ContentOperation.open();
              OfferDispatch.Turn turn = OfferDispatch.openTurn();
+             DialoguePairScope pair = DialoguePairScope.open(player, villagerId);
              GuiStayScope stay = openStayScope(player, villagerId, true)) {
             long revBefore = currentOfferRevision(player);
             boolean ran = McaCompat.selectAnswer(villager, player, question, answer);
@@ -251,6 +252,7 @@ public final class NativeGuiIntegration {
         }
         try (ContentOperation ignored = ContentOperation.open();
              OfferDispatch.Turn turn = OfferDispatch.openTurn();
+             DialoguePairScope pair = DialoguePairScope.open(player, villagerId);
              GuiStayScope stay = openStayScope(player, villagerId, false)) {
             return McaHandles.initRootDialogue(villager, player);
         } catch (Throwable t) {

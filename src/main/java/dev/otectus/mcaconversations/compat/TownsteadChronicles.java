@@ -183,6 +183,12 @@ public final class TownsteadChronicles {
                 || !Townstead.has(TownsteadCapability.PUBLISH_CHRONICLE)) {
             return false;
         }
+        // A Persona, a story actor or an actor that cannot be told apart never becomes public record
+        // through this mod; checked before the claim, so a refusal leaves nothing to dedupe against.
+        if (!dev.otectus.mcaconversations.compat.policy.InteractionPolicy.generic(player, villager,
+                dev.otectus.mcaconversations.compat.policy.InteractionPolicy.Surface.PUBLISH)) {
+            return false;
+        }
         Ledger ledger = Ledger.get(level.getServer());
         if (!ledger.claim(identity, level.getGameTime())) {
             SUPPRESSED.incrementAndGet();

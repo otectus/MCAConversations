@@ -17,19 +17,19 @@
   ],
   "leave_lines": {
     "en": [
-      "Good fences and honest words heal slowly — see you when nerves settle.",
-      "Take care; respect beats rushed promises every time.",
-      "Let's take a breath and pick things up calmly later."
+      "Honest talks take a little time to sink in. Catch you once things cool off.",
+      "Take care. Showing real respect matters way more than rushed promises.",
+      "Let's both take a breather and talk again later."
     ],
     "pt": [
-      "Palavras sinceras precisam de calma para curar — conversamos quando a poeira baixar.",
-      "Cuide-se; respeito vale mais que promessa apressada.",
-      "Vamos respirar fundo e retomar com tranquilidade depois."
+      "Conversa sincera leva um tempinho pra assentar. A gente se fala quando a poeira baixar.",
+      "Se cuida. Mostrar respeito de verdade vale muito mais que promessa apressada.",
+      "Vamos respirar fundo e conversar de novo mais tarde."
     ]
   },
   "leave_label": {
-    "en": "Let's pause this conversation for now.",
-    "pt": "Vamos dar uma pausa nessa conversa por agora."
+    "en": "Let's pause this talk for now.",
+    "pt": "Vamos dar uma pausa nessa conversa agora."
   },
   "followup": {
     "prompt": {
@@ -37,21 +37,21 @@
       "pt": "Como você quer deixar as coisas entre nós?"
     },
     "leave": {
-      "en": "Take things steadily.",
-      "pt": "Siga com calma."
+      "en": "Take it easy out there.",
+      "pt": "Vai com calma por aí."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Even good neighbors step on toes once in a while — owning mistakes plainly keeps trust alive.",
-        "Silence stretches small friction out until nobody remembers how an argument started.",
-        "Peace takes patience from both directions, never empty chatter."
+        "Even good neighbors step on each other's toes sometimes. Owning up to it keeps trust alive.",
+        "Ignoring a small argument just drags it out until nobody even remembers how it started.",
+        "Making peace takes patience on both sides, not just empty excuses."
       ],
       "pt": [
-        "Até bons vizinhos pisam na bola às vezes — assumir o erro com clareza salva a confiança.",
-        "Silêncio estica atrito pequeno até ninguém lembrar mais por que começou.",
-        "Reconciliar pede paciência dos dois lados, nunca conversa vazia."
+        "Até bons vizinhos pisam na bola de vez em quando. Assumir o erro salva a amizade.",
+        "Fingir que nada aconteceu só estica uma briga boba até ninguém lembrar mais por que começou.",
+        "Fazer as pazes pede paciência dos dois lados, não só desculpa da boca pra fora."
       ]
     },
     "open": {
@@ -65,19 +65,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Reflecting calmly when no external Social Expansion tension is active.",
-        "pt": "Conversa serena quando não há tensão ativa."
+        "en": "Talking normally when there's no tension between you.",
+        "pt": "Conversando de boa quando não há nenhum clima pesado."
       },
       "lines": {
         "en": [
-          "Glad air between us feels clear right now — makes working or chatting around town much lighter.",
-          "Whenever friction pops up in life, fixing the real root beats pretending everything's fine.",
-          "Folks forget how rare easy, unstrained company actually is until a rough week hits."
+          "Glad things feel easy between us right now. Makes hanging out around town way nicer.",
+          "Whenever things get tense, talking out the real problem beats pretending everything's fine.",
+          "You don't realize how nice easy company is until you've had a really rough week."
         ],
         "pt": [
-          "Bom quando o clima entre nós está leve assim — tudo na vila anda melhor.",
-          "Quando surge atrito na vida, resolver a causa de verdade vale bem mais que fingir.",
-          "A gente só vê o valor de conversar sem peso depois de passar por dias difíceis."
+          "Bom demais quando o clima entre nós tá leve assim. Fica muito mais gostoso conversar na vila.",
+          "Quando pinta algum atrito, resolver o problema de verdade é bem melhor que fingir que tá tudo bem.",
+          "A gente só dá valor pra uma companhia leve depois que passa por uma semana daquelas."
         ]
       },
       "replies": [
@@ -90,21 +90,22 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Clear air takes honest effort — glad we're on steady ground.",
-            "pt": "Manter clima limpo exige cuidado honesto — bom estarmos em paz."
+            "en": "Keeping things honest takes effort. Glad we're on good terms.",
+            "pt": "Manter tudo às claras dá trabalho. Bom estarmos de bem."
           },
           "phrases": [
-            "clear air takes honest effort glad we are steady",
-            "honesty keeps friendships on steady ground"
+            "keeping things honest takes effort glad we are on good terms",
+            "honesty keeps friendships on good terms"
           ],
           "phrases_pt": [
-            "clima limpo exige honestidade bom estarmos em paz",
-            "sinceridade sustenta a paz na amizade"
+            "manter tudo as claras exige honestidade bom estarmos de bem",
+            "sinceridade mantem a amizade em paz"
           ],
           "requires_any": [
             "honest",
-            "steady",
+            "terms",
             "honestidade",
+            "claras",
             "paz"
           ],
           "disposition": {
@@ -118,12 +119,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Always easier to speak plainly when pride sits aside.",
-                "Here's to smooth conversations ahead."
+                "Way easier talking straight when nobody's being stubborn.",
+                "Here's to plenty more easy chats ahead."
               ],
               "pt": [
-                "Tudo fica simples quando o orgulho não atrapalha.",
-                "Que sigamos com conversas leves assim."
+                "Tudo fica bem mais simples quando ninguém fica teimando por orgulho.",
+                "Que a gente continue tendo conversas leves assim."
               ]
             },
             "epistemic": "observed",
@@ -146,20 +147,21 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "Let's move along to brighter village matters.",
-            "pt": "Passemos para outros assuntos leves da vila."
+            "en": "Let's move on to lighter village news.",
+            "pt": "Vamos mudar pra uns assuntos mais leves da vila."
           },
           "phrases": [
-            "move along to brighter village matters",
-            "shift toward brighter topics now"
+            "move on to lighter village news",
+            "switch to lighter topics for now"
           ],
           "phrases_pt": [
-            "passar para assuntos leves da vila",
-            "mudar para outros assuntos hoje"
+            "mudar pra assuntos mais leves da vila",
+            "falar de outros assuntos hoje"
           ],
           "requires_any": [
-            "brighter",
-            "matters",
+            "lighter",
+            "news",
+            "topics",
             "assuntos",
             "leves"
           ],
@@ -170,12 +172,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Gladly — fair skies suit good talk better anyway.",
-                "Sure thing; plenty happening down at the fountain."
+                "Happily. Lighter talk fits the day better anyway.",
+                "Sure thing! Always something going on down by the fountain."
               ],
               "pt": [
-                "Com certeza — prosa leve combina melhor com o dia.",
-                "Vamos nessa; sempre tem novidade na praça."
+                "Por mim ótimo. Papo leve combina muito mais com o dia de hoje.",
+                "Bora! Sempre tem alguma novidade rolando lá na praça."
               ]
             },
             "epistemic": "observed",
@@ -197,8 +199,8 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Giving strained moments time.",
-        "pt": "Respeitando o tempo da reconciliação."
+        "en": "Giving tense moments time to cool down.",
+        "pt": "Dando um tempo pros momentos tensos esfriarem."
       },
       "replies": [
         {
@@ -210,16 +212,16 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Trust recovers calmly at its own pace, one real action at a time.",
-            "pt": "Confiança volta aos poucos, com paciência e atitudes reais."
+            "en": "Trust takes patience, and real actions rebuild it over time.",
+            "pt": "Confiança pede paciência, e só volta com atitudes de verdade."
           },
           "phrases": [
-            "trust recovers one real action at a time",
-            "patience heals strained friendships properly"
+            "trust rebuilds with real actions over time",
+            "patience heals rough spots between friends"
           ],
           "phrases_pt": [
-            "confianca volta com atitudes reais",
-            "paciencia cura relacoes desgastadas"
+            "confianca volta com atitudes de verdade",
+            "paciencia ajuda a recuperar a amizade"
           ],
           "requires_any": [
             "trust",
@@ -237,12 +239,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Words open the door; actions actually walk through it.",
-                "True everywhere inside these walls and beyond them."
+                "Yep. Saying sorry gets you started, but following through is what counts.",
+                "That's true anywhere, inside these walls or out on the road."
               ],
               "pt": [
-                "Palavras abrem a porta; atitudes atravessam ela.",
-                "Verdade dentro e fora dos muros da vila."
+                "Pois é. Pedir desculpa é só o começo, cumprir depois é o que vale.",
+                "Isso vale em qualquer lugar, aqui na vila ou lá fora."
               ]
             },
             "epistemic": "observed",
@@ -259,19 +261,21 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "Let's wrap up talking about friction right here.",
-            "pt": "Encerremos a conversa sobre atritos por agora."
+            "en": "Let's wrap up talking about arguments for today.",
+            "pt": "Vamos encerrar esse assunto de briga por hoje."
           },
           "phrases": [
-            "wrap up talking about friction right here",
+            "wrap up talking about arguments for today",
             "leave friction behind for now"
           ],
           "phrases_pt": [
-            "encerrar conversa sobre atritos agora",
-            "deixar assunto de atritos por aqui"
+            "encerrar esse assunto de briga por hoje",
+            "deixar assunto de atritos pra la"
           ],
           "requires_any": [
+            "arguments",
             "friction",
+            "briga",
             "atritos",
             "encerrar"
           ],
@@ -282,12 +286,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Said cleanly and done cleanly.",
-                "Until later — walk gently out there."
+                "Works for me. No need to keep dragging it out.",
+                "Alright, catch you later. Take care out there."
               ],
               "pt": [
-                "Falado e resolvido com leveza.",
-                "Até mais tarde — cuide-se por aí."
+                "Por mim tudo certo. Não precisa ficar esticando isso.",
+                "Beleza, a gente se vê mais tarde. Se cuida."
               ]
             },
             "epistemic": "observed",
@@ -344,19 +348,19 @@
       "max_mentions_per_7_days": 5,
       "vars_used": [],
       "prompt": {
-        "en": "Acknowledge unresolved tension and take the real apology step.",
-        "pt": "Reconhecer a tensão atual e dar o passo real de desculpa."
+        "en": "Address the tension between you and offer a real apology.",
+        "pt": "Reconhecer o clima pesado e pedir desculpa de verdade."
       },
       "lines": {
         "en": [
-          "There's still real frost between us after last time — sweet small talk alone won't sweep it under the rug.",
-          "Look, I'm still sore over how our last exchange went. If you mean to mend things properly, start plainly.",
-          "Tension hangs thick whenever someone pretends a rough exchange vanished on its own. Speak honestly."
+          "Things are still pretty icy after last time. Small talk isn't going to make that disappear.",
+          "Look, I'm still upset about how our last chat went. If you want to fix it, start by being honest.",
+          "It's really awkward pretending nothing happened after a bad exchange. Just talk straight with me."
         ],
         "pt": [
-          "Ainda existe mágoa real entre nós desde a última conversa — conversa mole sozinha não resolve.",
-          "Olha, ainda estou ressentido com o que aconteceu. Se quer consertar direito, assuma com franqueza.",
-          "Fingir que o clima pesado sumiu sozinho só piora. Fale com sinceridade."
+          "O clima ainda tá bem pesado desde a última vez. Não é conversa fiada que vai apagar isso.",
+          "Olha, eu ainda tô chateado com o jeito que a gente se falou. Se quer consertar, começa sendo sincero.",
+          "Fica muito chato fingir que nada aconteceu depois daquilo. Fala direito comigo."
         ]
       },
       "replies": [
@@ -369,22 +373,22 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "You're right — I spoke badly, and I genuinely apologize.",
-            "pt": "Você tem razão — passei do ponto e peço desculpa de verdade."
+            "en": "You're right. I crossed the line, and I want to apologize.",
+            "pt": "Você tem razão. Eu passei do ponto e quero pedir desculpa."
           },
           "phrases": [
-            "i spoke badly and I genuinely apologize",
-            "acknowledge the tension and apologize directly"
+            "i crossed the line and want to apologize",
+            "i messed up and owe you an apology"
           ],
           "phrases_pt": [
-            "passei do ponto e peco desculpa de verdade",
-            "reconheco a tensao e me desculpo"
+            "passei do ponto e quero pedir desculpa",
+            "errei feio e te peco desculpas"
           ],
           "requires_any": [
             "apologize",
-            "badly",
+            "apology",
             "desculpa",
-            "desculpo"
+            "desculpas"
           ],
           "disposition": {
             "respect": 1
@@ -399,12 +403,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Saying it plainly is at least honest — give both of us a breath before pushing straight to easy smiles again.",
-                "I heard your apology cleanly. Let patience settle whether we rebuild from here."
+                "At least you're owning up to it. Give us a breather before expecting smiles right away.",
+                "Okay, I hear you. Let's give it a little time and see if we can patch things up."
               ],
               "pt": [
-                "Falar com franqueza já mostra respeito — vamos dar um respiro antes de cobrar sorrisos.",
-                "Ouvi seu pedido de desculpa com clareza. Deixa o tempo mostrar se voltamos ao normal."
+                "Pelo menos você assumiu o erro. Só dá um tempinho antes de achar que já voltamos às mil maravilhas.",
+                "Tá bom, eu ouvi seu pedido de desculpa. Vamos dar um tempo e ver se a gente se acerta."
               ]
             },
             "epistemic": "observed",
@@ -421,16 +425,16 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "I understand you need space — I'll step back cleanly.",
-            "pt": "Entendo que precise de espaço — vou dar um passo atrás."
+            "en": "I get that you need space. I'll back off for now.",
+            "pt": "Entendo que você precisa de espaço. Vou dar um tempo."
           },
           "phrases": [
-            "give you space while nerves settle",
-            "step back calmly so tempers settle"
+            "give you space while things cool off",
+            "back off so tempers can settle"
           ],
           "phrases_pt": [
-            "dar espaco enquanto a poeira baixa",
-            "recuar e dar espaco agora"
+            "dar espaco ate a poeira baixar",
+            "recuar e dar um espaco agora"
           ],
           "requires_any": [
             "space",
@@ -445,12 +449,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Good. Pushing past a cold shoulder only digs deeper ruts.",
-                "Fair. Take a step back till tempers cool."
+                "Good. Pushing someone who's already ticked off only makes it worse.",
+                "Yeah, give it a little time until we both cool down."
               ],
               "pt": [
-                "Certo. Insistir quando o clima pesa só estraga mais.",
-                "Justo. Fica no seu tempo até esfriar a cabeça."
+                "Melhor assim. Ficar insistindo quando o outro tá irritado só piora.",
+                "Certo. Dá um tempo até a cabeça esfriar."
               ]
             },
             "epistemic": "observed",
@@ -500,19 +504,19 @@
       "max_mentions_per_7_days": 5,
       "vars_used": [],
       "prompt": {
-        "en": "After an accepted apology, attempt genuine reconciliation.",
-        "pt": "Após desculpa aceita, tentar reconciliação verdadeira."
+        "en": "Now that you've apologized, try to make peace for real.",
+        "pt": "Depois da desculpa aceita, tentar fazer as pazes de verdade."
       },
       "lines": {
         "en": [
-          "You already owned up earlier and things cooled down a bit — want to genuinely put the friction behind us?",
-          "Your apology helped take the sting out, though the last notch between us still waits on closing cleanly.",
-          "If we're both ready to meet halfway after the tension, let's settle things properly today."
+          "You owned up earlier and things cooled down some. Want to actually put this behind us?",
+          "Your apology definitely helped, even if things still feel a bit tense between us.",
+          "If we're both ready to meet halfway, maybe we can finally put that argument to rest today."
         ],
         "pt": [
-          "Você já assumiu o erro antes e a poeira baixou — quer encerrar de vez esse atrito entre nós?",
-          "O pedido de desculpa aliviou bastante, mas falta fechar a última aresta de verdade.",
-          "Se os dois estiverem prontos para virar a página hoje, vamos reconciliar direito."
+          "Você assumiu o erro antes e o clima deu uma aliviada. Quer deixar isso pra trás de vez?",
+          "Seu pedido de desculpa ajudou bastante, mas ainda falta a gente se acertar de verdade.",
+          "Se nós dois estivermos prontos pra ceder um pouco, dá pra virar essa página hoje."
         ]
       },
       "replies": [
@@ -525,15 +529,15 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Let's reconcile cleanly and treat each other better going forward.",
-            "pt": "Vamos nos reconciliar de verdade e seguir com mais respeito daqui pra frente."
+            "en": "Let's reconcile for real and treat each other better from here on.",
+            "pt": "Vamos nos reconciliar de verdade e nos tratar melhor daqui pra frente."
           },
           "phrases": [
-            "let us reconcile cleanly and move forward",
-            "mend things sincerely and clear remaining tension"
+            "lets reconcile for real and move forward",
+            "mend things sincerely and clear the tension"
           ],
           "phrases_pt": [
-            "vamos reconciliar de verdade daqui pra frente",
+            "vamos nos reconciliar de verdade daqui pra frente",
             "resolver a tensao com sinceridade"
           ],
           "requires_any": [
@@ -556,12 +560,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Alright — I'm willing to try clearing the slate for real. Catch me again once dust settles.",
-                "Thank you for following through instead of letting old spite linger. Let's earn steady ground."
+                "Okay, I'm willing to wipe the slate clean. Come find me once things feel normal again.",
+                "Thanks for actually following through instead of letting a grudge sit there. We'll get back on track."
               ],
               "pt": [
-                "Certo — aceito tentar virar essa página pra valer. Conversamos de novo quando tudo assentar.",
-                "Valeu por levar até o fim em vez de deixar mágoa guardada. Vamos reconstruir aos poucos."
+                "Beleza, topo começar do zero pra valer. Fala comigo de novo quando tudo acalmar.",
+                "Valeu por vir resolver direito em vez de deixar a mágoa crescer. A gente se acerta aos poucos."
               ]
             },
             "epistemic": "observed",
@@ -578,22 +582,22 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "Let's let calm stick a little longer with patience.",
-            "pt": "Melhor deixar a calma firmar mais um tempo."
+            "en": "Let's give it a little longer before rushing things.",
+            "pt": "Melhor dar mais um tempo antes de apressar as coisas."
           },
           "phrases": [
-            "let calm stick longer patiently",
-            "take longer so calm holds"
+            "give it a little longer with patience",
+            "take longer so calm actually holds"
           ],
           "phrases_pt": [
-            "deixar a calma firmar com tempo",
+            "dar mais um tempo com calma",
             "levar mais tempo antes de fechar"
           ],
           "requires_any": [
-            "calm",
             "longer",
-            "calma",
-            "tempo"
+            "calm",
+            "tempo",
+            "calma"
           ],
           "reaction": {
             "id": "waited_calmly",
@@ -602,12 +606,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Sensible enough — steady pacing sticks longer anyway.",
-                "Whenever you're ready, we'll still be neighbors."
+                "Makes sense. Taking it slow usually sticks better anyway.",
+                "Whenever you're ready, I'm not going anywhere."
               ],
               "pt": [
-                "Sensato — passo calmo segura mais firme mesmo.",
-                "Quando estiver pronto, seguimos vizinhos."
+                "Faz sentido. Ir sem pressa costuma funcionar bem melhor mesmo.",
+                "Quando você estiver pronto, continuo por aqui."
               ]
             },
             "epistemic": "observed",
@@ -661,19 +665,19 @@
       "max_mentions_per_7_days": 4,
       "vars_used": [],
       "prompt": {
-        "en": "Respect native patience and cooldown timers when strained.",
-        "pt": "Respeitar o tempo de espera nativo durante tensão."
+        "en": "Give them breathing room until they're ready to talk it out.",
+        "pt": "Respeitar o tempo de espera até o clima esfriar."
       },
       "lines": {
         "en": [
-          "Still need a little breathing room before hashing things over — repeating apologies every five seconds only wears patience thinner.",
-          "Too soon to pretend tension melted; give tempers quiet hours or bring proper care first.",
-          "Easy words can't shortcut cooling-off time — come back once nerves actually settle."
+          "I still need some breathing room first. Saying sorry every five seconds just wears me out.",
+          "It's too soon to act like nothing happened. Give me a few hours to cool off first.",
+          "Talking fast won't rush this. Come back once we've both actually cooled down."
         ],
         "pt": [
-          "Ainda preciso de espaço antes de mexer nisso de novo — insistir rápido só desgasta mais a paciência.",
-          "Cedo demais para fingir que passou; dê um tempo real até acalmar.",
-          "Conversa rápida não pula o tempo de esfriar a cabeça — volte mais tarde."
+          "Ainda preciso de um respiro antes de mexer nisso. Pedir desculpa a cada cinco minutos só cansa.",
+          "Tá cedo demais pra fingir que passou. Me dá um tempo real pra esfriar a cabeça.",
+          "Não adianta tentar pular etapa na conversa. Volta depois que a cabeça esfriar."
         ]
       },
       "replies": [
@@ -686,20 +690,20 @@
           "tone": "gentle",
           "outcome": "qualified",
           "label": {
-            "en": "Fair — I'll respect the cooldown and give you space.",
-            "pt": "Justo — vou respeitar o seu tempo e dar espaço."
+            "en": "Makes sense. I'll respect your space and wait till you're ready.",
+            "pt": "Entendi. Vou respeitar seu espaço e esperar o seu tempo."
           },
           "phrases": [
-            "respect the cooldown and give you room",
-            "wait through the cooldown patiently"
+            "respect your space and wait patiently",
+            "give you space during the cooldown"
           ],
           "phrases_pt": [
-            "respeitar seu tempo e dar espaco",
-            "esperar esse tempo diminuir com calma"
+            "respeitar seu espaco e esperar o seu tempo",
+            "dar espaco e esperar com calma"
           ],
           "requires_any": [
-            "cooldown",
             "space",
+            "cooldown",
             "tempo",
             "espaco"
           ],
@@ -710,12 +714,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Thank you — giving room actually makes fixing things possible later.",
-                "Appreciated. Catch up again once the air clears."
+                "Thanks. Giving me some room actually makes it possible to fix things later.",
+                "Appreciate it. Let's talk again once the air clears."
               ],
               "pt": [
-                "Obrigado — respeitar o tempo torna o conserto possível depois.",
-                "Agradeço. Conversamos quando o clima firmar."
+                "Valeu. Me dar esse espaço é o que torna possível a gente se acertar depois.",
+                "Agradeço. A gente conversa de novo quando o clima aliviar."
               ]
             },
             "epistemic": "observed",
@@ -732,23 +736,24 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Let me check our standing carefully on my social device.",
-            "pt": "Vou conferir nossa situação com cuidado pelo dispositivo social."
+            "en": "Let me check how we stand on my social device.",
+            "pt": "Vou conferir nossa situação no meu dispositivo social."
           },
           "phrases": [
-            "check standing on my social device",
-            "inspect contact standing carefully"
+            "check how we stand on my social device",
+            "inspect our contact standing on my device"
           ],
           "phrases_pt": [
-            "conferir situacao em meu dispositivo social",
-            "ver contato com cuidado"
+            "conferir nossa situacao no meu dispositivo social",
+            "ver o contato no meu aparelho"
           ],
           "requires_any": [
+            "stand",
             "standing",
             "device",
             "situacao",
-            "cuidado",
-            "dispositivo"
+            "dispositivo",
+            "aparelho"
           ],
           "social_expansion_action": {
             "action": "open_contact_device"
@@ -760,12 +765,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Check patiently — rushing cooldowns locks messages out even longer.",
-                "Patience wins where pushing fails."
+                "Just take it easy with that. Pushing too early just makes people shut down longer.",
+                "Patience gets you further than pushing ever will."
               ],
               "pt": [
-                "Veja com calma — insistir antes da hora só piora o bloqueio.",
-                "Paciência funciona onde pressão falha."
+                "Vai com calma nisso aí. Insistir antes da hora só faz a pessoa se fechar mais.",
+                "Paciência resolve onde insistência só atrapalha."
               ]
             },
             "epistemic": "observed",
@@ -809,19 +814,19 @@
       "max_mentions_per_7_days": 2,
       "vars_used": [],
       "prompt": {
-        "en": "A genuine check-in after tension actually mended.",
-        "pt": "Reencontro verdadeiro depois que a reconciliação deu certo."
+        "en": "A warm check-in after you've actually patched things up.",
+        "pt": "Um reencontro leve depois que vocês realmente fizeram as pazes."
       },
       "lines": {
         "en": [
-          "Wanted to say I meant what we patched up — glad things stayed genuinely calm between us after that rough spot.",
-          "Feels good bumping into you now without tightness in my shoulders; thanks for seeing reconciliation all the way through.",
-          "Hard weeks show who sticks around to make peace properly — good talking easily with you again."
+          "Hey, just wanted to say I'm really glad we patched things up. Feels good having things back to normal.",
+          "Such a relief running into you without feeling awkward anymore. Thanks for sticking with it.",
+          "Rough weeks show who actually cares enough to make things right. Good talking easily with you again."
         ],
         "pt": [
-          "Queria dizer que nossa paz valeu de verdade — bom sentir o clima realmente leve depois daquele tropeço.",
-          "Que alívio encontrar você na praça sem peso nenhum entre nós; valeu por levar a reconciliação a sério.",
-          "Dias difíceis mostram quem se importa em consertar direito — muito bom conversar à vontade de novo."
+          "Ei, queria dizer que fico muito feliz por termos feito as pazes. Bom demais o clima voltar ao normal.",
+          "Que alívio te encontrar na praça sem aquele clima esquisito. Valeu por ter levado a sério.",
+          "Momento difícil mostra quem se importa em consertar de verdade. Muito bom conversar à vontade de novo."
         ]
       },
       "replies": [
@@ -834,21 +839,22 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Glad we earned our footing back honestly — glad things feel steady.",
-            "pt": "Fico feliz por termos recuperado a confiança com verdade."
+            "en": "Me too. I'm glad we worked through it honestly.",
+            "pt": "Eu também. Fico feliz por termos recuperado a confiança de verdade."
           },
           "phrases": [
-            "glad we reconciled honestly and steady",
-            "honestly glad we reconciled and feel steady"
+            "glad we worked through it honestly",
+            "glad we reconciled honestly and patched things up"
           ],
           "phrases_pt": [
-            "feliz por recuperarmos a confianca com verdade",
-            "bom conferir nossa verdade em paz"
+            "feliz por termos recuperado a confianca de verdade",
+            "bom que a gente se acertou com sinceridade"
           ],
           "requires_any": [
             "reconciled",
             "honestly",
             "confianca",
+            "sinceridade",
             "verdade"
           ],
           "disposition": {
@@ -865,12 +871,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Me too. Onward to better days and decent company.",
-                "Always here if the road brings another storm — we handled one already."
+                "Same here. On to better days and good company.",
+                "If we ever hit another rough patch, at least we know we can get through it."
               ],
               "pt": [
-                "Eu também. Sigamos para dias leves e boa companhia.",
-                "Se vier outra tormenta, já provamos que sabemos atravessar."
+                "Eu também. Bora seguir pra dias melhores e boa companhia.",
+                "Se pintar outro perrengue um dia, pelo menos a gente já sabe que consegue superar."
               ]
             },
             "epistemic": "observed",
@@ -887,16 +893,16 @@
           "tone": "plain",
           "outcome": "qualified",
           "label": {
-            "en": "Glad things are settled between us — let's carry on normally.",
-            "pt": "Bom que tudo ficou resolvido — sigamos o dia normalmente."
+            "en": "Glad that's all settled. Let's just move on normally.",
+            "pt": "Ainda bem que ficou tudo resolvido. Vamos seguir normalmente."
           },
           "phrases": [
-            "glad things are settled between us",
-            "carry on normally after reconciling"
+            "glad that is all settled between us",
+            "move on normally now that things are settled"
           ],
           "phrases_pt": [
-            "tudo ficou resolvido sigamos o dia normalmente",
-            "seguir em frente normalmente"
+            "ficou tudo resolvido vamos seguir normalmente",
+            "seguir em frente normalmente agora"
           ],
           "requires_any": [
             "settled",
@@ -914,12 +920,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Right back to good footing! Enjoy the daylight.",
-                "Steady as stone — see you around the stalls."
+                "Back to normal! Go enjoy the rest of your day.",
+                "See you around the market stalls, then."
               ],
               "pt": [
-                "Paz firmada de verdade! Bom proveito do dia.",
-                "Firme e tranquilo — nos vemos na praça."
+                "Tudo nos trilhos de novo! Aproveita bem o resto do dia.",
+                "Fechado. A gente se vê lá perto das barracas."
               ]
             },
             "epistemic": "observed",

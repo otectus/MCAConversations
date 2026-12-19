@@ -159,6 +159,11 @@ public final class ConversationsNetwork {
         CHANNEL.registerMessage(25, NativeNpcDialogueSelectC2S.class,
                 NativeNpcDialogueSelectC2S::encode, NativeNpcDialogueSelectC2S::decode, NativeNpcDialogueSelectC2S::handle,
                 java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        // Protocol 9 (2.0.3): Townstead interaction routes. ID 22 above was reshaped into the scoped
+        // route reply; this is the client's per-screen query that the reply answers.
+        CHANNEL.registerMessage(26, InteractionRouteQueryC2S.class,
+                InteractionRouteQueryC2S::encode, InteractionRouteQueryC2S::decode, InteractionRouteQueryC2S::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
     public static void sendOpenJournal(ServerPlayer player, OpenSocialJournalS2CPacket message) {
@@ -254,8 +259,15 @@ public final class ConversationsNetwork {
         if (frontend == dev.otectus.mcaconversations.conversation.ConversationSession.Frontend.GUI
                 && handle != null && handle.villagerId() != null) {
             net.minecraft.world.entity.Entity target = player.serverLevel().getEntity(handle.villagerId());
-            dev.otectus.mcaconversations.compat.TownsteadSpecialActions.inspect(player, target)
-                    .ifPresent(pkt -> sendTownsteadSpecialActions(player, pkt));
+            // Unsolicited: may only invalidate a grant the client holds, never create one.
+            dev.otectus.mcaconversations.compat.TownsteadSpecialActions.revokeIfOwned(player, target);
+        }
+    }
+
+    /** Client to server: one route query for the MCA screen that just opened. */
+    public static void sendRouteQuery(InteractionRouteQueryC2S message) {
+        if (message != null) {
+            CHANNEL.sendToServer(message);
         }
     }
 

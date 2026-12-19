@@ -10,22 +10,22 @@
   "return_question": "conversations.cat.personal",
   "leave_lines": {
     "en": [
-      "No sense picking at old scabs. Let's leave it there.",
+      "No sense picking at old bruises. Let's move on.",
       "What's done is done. I've got chores waiting anyway.",
       "Enough looking backwards for one day."
     ],
     "pt": [
-      "Não adianta ficar cutucando ferida velha. Vamos parar por aqui.",
+      "Não adianta ficar cutucando ferida velha. Bola pra frente.",
       "O que passou, passou. Tenho mais o que fazer agora.",
-      "Chega de olhar para trás por hoje."
+      "Chega de olhar pra trás por hoje."
     ]
   },
   "ages": [
     "adult"
   ],
   "leave_label": {
-    "en": "Fair enough, let's leave it.",
-    "pt": "Tudo bem, vamos deixar quieto."
+    "en": "Alright, we can leave it there.",
+    "pt": "Tudo bem, vamos deixar pra lá."
   },
   "followup": {
     "prompt": {
@@ -85,19 +85,19 @@
       "cooldown_days": 7,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "A weight you still carry.",
-        "pt": "Um peso que ainda fica."
+        "en": "Something that still bothers you",
+        "pt": "Algo que ainda incomoda"
       },
       "lines": {
         "en": [
-          "Biting my tongue when someone actually needed the truth. That sits heavier than any clumsy argument.",
-          "You tell yourself staying quiet keeps the peace, until years pass and the chance to speak up is gone.",
-          "Funny how the words you hold back to avoid trouble end up bothering you longest."
+          "Biting my tongue when someone needed the truth. That bothers me way more than any fight I picked.",
+          "I told myself staying out of it kept the peace. Then years went by and I missed my chance to speak up.",
+          "The stuff I held back just to avoid trouble is what still sticks in my head years later."
         ],
         "pt": [
-          "Engolir a verdade quando alguém precisava ouvir. Isso pesa bem mais do que qualquer discussão boba.",
-          "Você acha que ficar quieto evita confusão, até os anos passarem e não dar mais para falar.",
-          "Curioso como o que a gente guarda para evitar atrito acaba incomodando por mais tempo."
+          "Engolir a verdade quando alguém precisava ouvir. Isso me incomoda bem mais do que qualquer briga.",
+          "Eu achei que ficar na minha evitava confusão. Os anos passaram e eu perdi a chance de falar.",
+          "O que eu deixei de dizer só pra evitar atrito é o que ainda fica na minha cabeça anos depois."
         ]
       },
       "replies": [
@@ -110,16 +110,18 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Keeping quiet takes its own toll.",
-            "pt": "Ficar calado também cobra seu preço."
+            "en": "Holding back hurts in its own way.",
+            "pt": "Guardar tudo também pesa bastante."
           },
           "phrases": [
-            "silence can cost a lot"
+            "staying silent can cost a lot",
+            "holding back can sting later"
           ],
           "requires_any": [
+            "holding",
+            "hurts",
             "cost",
-            "lot",
-            "keeping"
+            "silent"
           ],
           "disposition": {
             "trust": 4,
@@ -140,13 +142,13 @@
             "lines": {
               "en": [
                 "Does, yeah. Still, running your mouth without thinking causes plenty of damage too.",
-                "Right enough. Trouble is figuring out the difference between tact and cowardice in the moment.",
-                "I suppose so. Even then, some things take a day or two before you know how to say them right."
+                "Yeah. Hard part is knowing in the moment if you're being careful or just chickening out.",
+                "Maybe. Even then, some things take a day or two before you figure out how to say them."
               ],
               "pt": [
-                "Cobra mesmo. Mas sair falando tudo sem pensar também faz um estrago danado.",
-                "Tem razão. O difícil é saber, na hora, se você está tendo tato ou só medo.",
-                "Pois é. Mesmo assim, tem coisa que precisa assentar um dia ou dois para sair do jeito certo."
+                "Pesa mesmo. Mas sair falando tudo sem pensar também faz um estrago danado.",
+                "Pois é. O difícil é saber, na hora, se você tá sendo cuidadoso ou só amarelando.",
+                "Talvez. Mesmo assim, tem coisa que leva um ou dois dias pra você achar o jeito certo de falar."
               ]
             },
             "epistemic": "inferred",
@@ -166,12 +168,12 @@
             "pt": "O que você faria diferente hoje?"
           },
           "phrases": [
-            "what would you try to do differently"
+            "what would you do differently"
           ],
           "requires_any": [
-            "try",
+            "change",
             "differently",
-            "change"
+            "next"
           ],
           "disposition": {
             "familiarity": 3
@@ -242,14 +244,14 @@
       },
       "lines": {
         "en": [
-          "Being right feels great for five minutes, until you realize you ran off someone good over nothing.",
-          "I used to chase the last word in every squabble. Costs you more friends than it's worth.",
-          "Half the rows I got worked up over weren't worth losing a neighbor's company for."
+          "Winning an argument feels great for five minutes, until you realize you pushed away a good friend.",
+          "I used to chase the last word in every petty fight. Costs you way more friends than it's worth.",
+          "Most arguments I got worked up over weren't worth losing a good neighbor for."
         ],
         "pt": [
-          "Ter razão é ótimo por cinco minutos, até você perceber que afastou gente boa por bobagem.",
-          "Antes eu fazia questão da última palavra em qualquer briga. Sai caro demais para uma amizade.",
-          "Metade das discussões em que me meti não valia perder a companhia de um amigo."
+          "Ganhar uma discussão é ótimo por cinco minutos, até você ver que afastou um bom amigo.",
+          "Antes eu fazia questão da última palavra em qualquer briga boba. Sai caro demais pra uma amizade.",
+          "Quase nenhuma discussão que eu comprei valia perder a companhia de um vizinho."
         ]
       },
       "replies": [
@@ -263,17 +265,15 @@
           "outcome": "appreciated",
           "label": {
             "en": "You can still patch things up.",
-            "pt": "Ainda dá para consertar isso."
+            "pt": "Ainda dá pra consertar isso."
           },
           "phrases": [
-            "theres room to put things right"
+            "there is still time to patch things up",
+            "you can still fix it"
           ],
           "requires_any": [
-            "theres",
-            "room",
-            "put",
-            "things",
-            "right"
+            "patch",
+            "fix"
           ],
           "disposition": {
             "warmth": 2,
@@ -289,12 +289,12 @@
               "en": [
                 "Usually, yeah. Owning up beats walking past each other like strangers.",
                 "I think so. At least knocking on the door beats sitting home assuming they hate you.",
-                "Fair point. A straight apology usually opens more doors than stubbornness ever did."
+                "Good point. A real apology opens way more doors than being stubborn ever did."
               ],
               "pt": [
                 "Na maioria das vezes, sim. Pedir desculpa é bem melhor que passar reto na rua feito estranho.",
                 "Acho que sim. Bater na porta já vale mais do que ficar em casa achando que acabou.",
-                "Verdade. Um pedido sincero costuma abrir mais portas do que a teimosia."
+                "Bem falado. Um pedido sincero abre bem mais portas do que a teimosia."
               ]
             },
             "epistemic": "inferred"
@@ -342,8 +342,8 @@
               ]
             },
             "prompt": {
-              "en": "Clearing the air.",
-              "pt": "Passando as coisas a limpo."
+              "en": "Clearing the air",
+              "pt": "Passando as coisas a limpo"
             },
             "obligations": [
               "clarify",
@@ -368,12 +368,12 @@
                     "en": [
                       "Back off and let them breathe. Saying sorry doesn't buy you instant forgiveness.",
                       "Take it on the chin and fix my habits anyway, whether they want to hear it or not.",
-                      "Leave the door open and walk away. Pushing an apology only makes you a nuisance twice."
+                      "Leave the door open and step back. Forcing an apology just makes things awkward twice."
                     ],
                     "pt": [
                       "Dar espaço e parar de insistir. Pedir desculpa não obriga ninguém a te perdoar na hora.",
                       "Engolir a resposta e mudar de atitude do mesmo jeito, querendo a pessoa ouvir ou não.",
-                      "Deixar a porta aberta e seguir em frente. Forçar desculpa só piora o incômodo."
+                      "Deixar a porta aberta e dar espaço. Forçar desculpa só deixa tudo desconfortável duas vezes."
                     ]
                   },
                   "temporal": "current"
@@ -388,7 +388,8 @@
                 "requires_any": [
                   "handle",
                   "refusing",
-                  "apology"
+                  "apology",
+                  "turn"
                 ]
               },
               {
@@ -407,28 +408,27 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Fair enough. Saying sorry without changing anything is just asking for another pass.",
-                      "True. Anybody can talk cheap when they're trying to smooth things over.",
+                      "True enough. Saying sorry without changing anything is just asking for a free pass.",
+                      "No argument there. Anybody can talk nice when they're trying to smooth things over.",
                       "Can't argue with that. If I don't act differently next time, the talk meant nothing."
                     ],
                     "pt": [
-                      "Tem razão. Pedir desculpa sem mudar nada é só querer carta branca para errar de novo.",
-                      "Verdade. Falar bonito na hora de apagar incêndio qualquer um fala.",
-                      "Não dá para discordar. Se eu repetir a mesma história depois, a conversa não valeu de nada."
+                      "Verdade. Pedir desculpa sem mudar nada é só querer carta branca pra errar de novo.",
+                      "Sem dúvida. Falar bonito na hora de apagar incêndio qualquer um fala.",
+                      "Não dá pra discordar. Se eu repetir o mesmo erro depois, a conversa não valeu de nada."
                     ]
                   },
                   "temporal": "current"
                 },
                 "label": {
-                  "en": "Sorry doesn't count if nothing changes.",
-                  "pt": "Desculpa sem mudança não vale muito."
+                  "en": "Saying sorry only counts if things change.",
+                  "pt": "Pedir desculpa só vale se algo mudar."
                 },
                 "phrases": [
-                  "an apology ought to include a change"
+                  "saying sorry needs real change"
                 ],
                 "requires_any": [
-                  "ought",
-                  "include",
+                  "counts",
                   "change",
                   "sorry"
                 ]

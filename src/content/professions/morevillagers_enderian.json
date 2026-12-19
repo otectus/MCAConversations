@@ -27,12 +27,12 @@
     "the_silence"
   ],
   "leave_label": {
-    "en": "Back to your stock, I won't keep you.",
-    "pt": "Pode voltar pro seu estoque, não te atrapalho."
+    "en": "I won't keep you from your stock.",
+    "pt": "Não vou te atrapalhar no estoque."
   },
   "slot_lang": {
     "end_a_consignment_of_pearls": {
-      "en": "a consignment of pearls",
+      "en": "a shipment of pearls",
       "pt": "uma remessa de pérolas"
     },
     "end_a_crate_of_dark_glass": {
@@ -40,20 +40,20 @@
       "pt": "um caixote de vidro escuro"
     },
     "end_a_box_of_stone_i_cannot_name": {
-      "en": "a box of stone I cannot name",
-      "pt": "uma caixa de pedra que eu não sei nomear"
+      "en": "a box of stone I can't name",
+      "pt": "uma caixa de pedra que não sei nomear"
     },
     "end_a_carrier_who_turned_back": {
-      "en": "a carrier who turned back",
-      "pt": "um transportador que voltou atrás"
+      "en": "a hauler who turned back",
+      "pt": "um carregador que voltou atrás"
     },
     "end_a_road_closed_by_water": {
-      "en": "a road closed by water",
-      "pt": "uma estrada fechada pela água"
+      "en": "a flooded road",
+      "pt": "uma estrada alagada"
     },
     "end_a_buyer_who_changed_their_mind": {
-      "en": "a buyer who changed their mind",
-      "pt": "um comprador que mudou de ideia"
+      "en": "a buyer who backed out",
+      "pt": "um comprador que desistiu"
     },
     "end_the_market": {
       "en": "the market",
@@ -61,11 +61,11 @@
     },
     "end_the_lane_after_dark": {
       "en": "the lane after dark",
-      "pt": "a viela depois do escuro"
+      "pt": "a viela à noite"
     },
     "end_the_doorway_of_the_inn": {
-      "en": "the doorway of the inn",
-      "pt": "o vão da porta da estalagem"
+      "en": "the inn doorway",
+      "pt": "a porta da estalagem"
     },
     "end_the_old_quarry": {
       "en": "the old quarry",
@@ -131,14 +131,14 @@
           },
           "lines": {
             "en": [
-              "Got three buyers waiting on empty shelves, and %2$s still stuck two weeks out because of %3$s.",
-              "Word came back about %3$s. So %2$s is rotting in some yard four days out, and neither of us has the coin to haul it.",
-              "Funny thing about %2$s. Doesn't matter if it never shows up, my coin's already gone."
+              "Three buyers are waiting on %2$s, and it's stuck two weeks out because of %3$s.",
+              "Got word about %3$s. Now %2$s is sitting in a yard four days out, and I'm short on coin.",
+              "Worst part about %2$s? Even if it never shows up, my coin's already out the door."
             ],
             "pt": [
-              "Tô com três compradores esperando na frente de prateleira vazia, e %2$s sem dar as caras faz duas semanas por causa de %3$s.",
-              "Chegou notícia de %3$s. Agora %2$s tá lá num pátio a quatro dias daqui, e nenhum de nós tem dinheiro pra buscar.",
-              "Engraçado como funciona com %2$s. Pode nem aparecer por aqui, mas o meu dinheiro já foi faz tempo."
+              "Três compradores esperando %2$s, e a carga parou a duas semanas daqui por causa de %3$s.",
+              "Chegou aviso de %3$s. Agora %2$s tá num pátio a quatro dias daqui, e eu sem moeda pra ir.",
+              "O pior com %2$s? Mesmo que não apareça nunca, o meu dinheiro já saiu faz tempo."
             ]
           },
           "replies": [
@@ -176,14 +176,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Three folks within a day's ride. They all want %2$s for jobs they'd rather not put in ink.",
-                    "Collectors, mostly. Plus one fellow I'm pretty sure buries the lot, though his coin spends fine so I don't ask.",
-                    "Fewer buyers than you'd guess. Lose one cart out here and you don't lose a day, you lose the whole season."
+                    "Three buyers a day's ride away. They want %2$s for jobs they won't put in writing.",
+                    "Collectors, mostly. One guy probably buries his stock, but his coin's good so I don't ask.",
+                    "Fewer buyers than you'd think. Lose one cart out here and your whole season's gone."
                   ],
                   "pt": [
-                    "Três pessoas a um dia de cavalo. Todas querem %2$s pra uns negócios que preferem não botar no papel.",
-                    "Colecionadores, na maioria. E um sujeito que tenho quase certeza que enterra tudo, mas o dinheiro dele vale igual, então nem pergunto.",
-                    "Menos gente do que parece. Perder uma carroça aqui não estraga um dia, estraga a estação inteira."
+                    "Três clientes a um dia de viagem. Querem %2$s pra negócios que não botam no papel.",
+                    "Colecionadores, na maioria. Um cara acho que enterra tudo, mas paga em dia, então nem pergunto.",
+                    "Menos gente do que parece. Perder uma carroça aqui estraga a estação inteira."
                   ]
                 }
               }
@@ -233,14 +233,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "That saves my whole season and keeps my buyers off my neck. You'll get the going rate, no haggling needed.",
-                    "You're the first soul around here to offer help before grilling me about where I came from.",
-                    "Bring them by the stall, not my door. At the stall I'm a trader, at home I'm just dead on my feet."
+                    "That saves my season and gets buyers off my back. I'll pay full rate, no haggling.",
+                    "First person here to offer a hand before grilling me about where I'm from.",
+                    "Drop them off at the stall, not my house. At the stall I'm on the clock, at home I'm wiped out."
                   ],
                   "pt": [
-                    "Isso salva a estação e tira os compradores do meu pé. Pago o preço justo na hora, sem precisar pechinchar.",
-                    "Você é a primeira pessoa por aqui que oferece ajuda antes de me interrogar sobre de onde eu vim.",
-                    "Traz na loja, não lá em casa. Na loja eu sou comerciante, em casa eu só tô moída de cansaço."
+                    "Isso salva a estação e tira os clientes do meu pé. Pago o preço cheio, sem pechincha.",
+                    "Primeira pessoa aqui que oferece ajuda antes de me interrogar sobre de onde eu vim.",
+                    "Traz na barraca, não lá em casa. Na barraca eu tô trabalhando, em casa eu só quero descansar."
                   ]
                 }
               }
@@ -254,8 +254,8 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Why not go haul it yourself?",
-                "pt": "Por que não vai buscar você mesma?"
+                "en": "You could go haul it yourself.",
+                "pt": "Você podia ir buscar por conta própria."
               },
               "phrases": [
                 "go and fetch it yourself",
@@ -265,7 +265,7 @@
                 "fetch",
                 "journey",
                 "collect",
-                "why"
+                "haul"
               ],
               "disposition": {
                 "respect": 3
@@ -283,14 +283,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Eight days on the road with the shutters up. Painful math, and I've been dodging it all week because you're right.",
-                    "Better eight days in mud than writing one more polite letter. Guess I just needed someone else to say it.",
-                    "I'll walk the low road, then. Takes longer, sure, but fewer villages staring while I pass through."
+                    "Eight days with the stall shut. Ugly math, and I've dodged it all week because you're right.",
+                    "Better eight days in the mud than one more polite letter. Guess I needed the push.",
+                    "I'll take the low road, then. Longer walk, sure, but fewer towns staring as I pass."
                   ],
                   "pt": [
-                    "Oito dias na estrada com a porta fechada. Conta doída, e eu tô fugindo dela a semana toda porque você tem razão.",
-                    "Melhor oito dias na lama do que escrever mais uma carta cheia de dedos. Acho que eu só precisava ouvir isso de alguém.",
-                    "Vou pela estrada de baixo, então. Demora mais, mas passo por menos vilas tendo que me explicar."
+                    "Oito dias de barraca fechada. Conta doída, e eu fugi dela a semana toda porque você tem razão.",
+                    "Melhor oito dias na lama do que mais uma carta educada. Acho que faltava esse empurrão.",
+                    "Vou pela estrada de baixo, então. Demora mais, mas passo por menos vilas me encarando."
                   ]
                 }
               }
@@ -316,14 +316,14 @@
           },
           "lines": {
             "en": [
-              "Got %2$s sitting behind the counter now. Sixteen days out and back, and my feet still ache, though it beat sitting around.",
-              "Made it back with the lot. All three buyers actually held on, and one even had the grace to apologize for doubting me.",
-              "With %2$s unpacked, the ledger looks decent again. Finally put a backup hauler on retainer, five years too late."
+              "Got %2$s behind the counter now. Sixteen days on the road, sore feet and all, but worth it.",
+              "Made it back with the whole load. All three buyers waited, and one even apologized.",
+              "With %2$s unpacked, my books look decent again. Finally hired a backup hauler, five years late."
             ],
             "pt": [
-              "Já botei %2$s atrás do balcão. Dezesseis dias entre ida e volta, o pé ainda tá doendo, mas foi a melhor caminhada em anos.",
-              "Chegou tudo inteiro. Os três compradores esperaram mesmo, e um ainda teve a decência de pedir desculpa por duvidar.",
-              "Com %2$s aqui dentro, a estação entrou nos eixos. Já deixei um segundo carregador de sobreaviso, coisa que devia ter feito anos atrás."
+              "Já botei %2$s atrás do balcão. Dezesseis dias de estrada, pé doendo e tudo, mas valeu.",
+              "Voltei com a carga inteira. Os três clientes esperaram, e um até pediu desculpa.",
+              "Com %2$s na prateleira, as contas voltaram pro eixo. Enfim contratei um carregador reserva."
             ]
           },
           "replies": [
@@ -346,7 +346,7 @@
               "requires_any": [
                 "walk",
                 "journey",
-                "treat"
+                "road"
               ],
               "disposition": {
                 "familiarity": 3
@@ -360,14 +360,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Dead quiet for miles on end. Slept sounder under a hedge out there than I have in my own bed here in two years.",
-                    "Went eight straight days without a single pair of eyes on me. Didn't know how heavy that was till my shoulders dropped.",
-                    "Caught rain on day three, found a decent stew on day five, and swapped goat stories with an old woman on day six."
+                    "Empty road for miles. Slept better under a hedge out there than in my own bed all year.",
+                    "Eight days without anyone watching me. Didn't know how tense I was till my shoulders dropped.",
+                    "Got rained on day three, had great stew day five, and talked goats with an old woman day six."
                   ],
                   "pt": [
-                    "Estrada vazia e um silêncio abençoado. Dormi melhor no relento lá fora do que na minha cama aqui nos últimos dois anos.",
-                    "Passei oito dias seguidos sem ninguém me secando com o olhar. Nem sabia o peso que eu carregava até soltar os ombros.",
-                    "Nada demais. Peguei chuva no terceiro dia, uma estalagem boa no quinto, e fiquei uma hora ouvindo uma senhora falar das cabras dela no sexto."
+                    "Estrada vazia por quilômetros. Dormi melhor no relento lá fora do que na minha cama o ano todo.",
+                    "Oito dias sem ninguém me secando. Só notei a tensão quando meus ombros finalmente baixaram.",
+                    "Chuva no terceiro dia, ensopado bom no quinto, e uma hora de papo sobre cabras no sexto."
                   ]
                 }
               }
@@ -416,14 +416,14 @@
           },
           "lines": {
             "en": [
-              "Down at %2$s, folks gawk and snap their heads away like clockwork. Happens nine times an hour if I bother counting.",
-              "I keep my eyes glued to the crates at %2$s now. Makes everybody calmer, and I hate that I have to do it.",
-              "Most of %2$s goes fine till someone catches themselves staring. Then they get awkward, and somehow I'm the one smoothing it over."
+              "Passing %2$s, people gawk and snap their heads away. Nine times an hour if I count.",
+              "I keep my eyes on the ground past %2$s now. Calms everyone down, and I hate that it works.",
+              "Walking by %2$s goes fine till someone catches themselves staring. Then I'm stuck smoothing it over."
             ],
             "pt": [
-              "Lá em %2$s o povo encara e desvia a cara na mesma hora, umas nove vezes por hora se eu ficar contando.",
-              "Aprendi a não tirar o olho das caixas em %2$s. Fica mais fácil pra todo mundo, e me dá raiva que funcione.",
-              "Em %2$s vai tudo bem até alguém se dar conta de que tá encarando. Aí a pessoa fica sem graça e ainda sobra pra mim contornar."
+              "Quando cruzo %2$s, o povo encara e vira a cara na hora. Umas nove vezes se eu contar.",
+              "Mantenho o olho no chão ao cruzar %2$s. Deixa todo mundo calmo, e me dá raiva que funcione.",
+              "Chegar até %2$s vai bem até alguém se pegar encarando. Aí fica sem graça e sobra pra mim."
             ]
           },
           "replies": [
@@ -436,8 +436,8 @@
               "tone": "gentle",
               "outcome": "engaged",
               "label": {
-                "en": "Anything that makes it less awkward?",
-                "pt": "O que ajudaria nisso aí?"
+                "en": "What makes it easier on you?",
+                "pt": "O que facilita isso pra você?"
               },
               "phrases": [
                 "what would make it easier",
@@ -445,8 +445,7 @@
               ],
               "requires_any": [
                 "easier",
-                "helps",
-                "anything"
+                "helps"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -460,14 +459,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Just talk to me about ordinary junk. Weather, turnip prices, anything. Once somebody's asking about turnips, they stop gawking.",
-                    "Nothing big. If you catch yourself staring and just nod good morning instead of bolting, the weirdness dies in two seconds.",
-                    "People who see me daily stopped caring years ago. It's the market-day crowd passing through that never gets used to me."
+                    "Talk about normal stuff. Weather, turnip prices, anything. Ask about turnips and the staring stops.",
+                    "Not much. Catch yourself staring, just nod hello instead of bolting. Kills the weirdness fast.",
+                    "Locals who see me daily stopped caring years ago. It's the market-day crowd that still gawks."
                   ],
                   "pt": [
-                    "Só puxar assunto de qualquer bobagem. Tempo, preço do nabo, qualquer coisa. Quem pergunta de nabo já parou de encarar.",
-                    "Pouca coisa. Se você se pega encarando e dá bom dia em vez de sair correndo, o climão acaba em dois segundos.",
-                    "Quem me vê todo dia parou faz anos. O problema é o pessoal de fora que aparece na feira quatro vezes por estação."
+                    "Puxar assunto normal. Tempo, preço do nabo, qualquer coisa. Quem pergunta de nabo para de encarar.",
+                    "Pouca coisa. Se perceber que tá encarando, só dê oi em vez de fugir. O climão morre na hora.",
+                    "Quem me vê todo dia desencanou faz anos. O problema é o pessoal de fora que aparece na feira."
                   ]
                 }
               }
@@ -481,17 +480,15 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Not your job to manage their nerves.",
+                "en": "Their nerves aren't your problem.",
                 "pt": "Você não tem que segurar a barra deles."
               },
               "phrases": [
-                "their discomfort should not be your job",
-                "managing their awkwardness falls on you"
+                "their discomfort should not be your burden",
+                "managing their nerves falls on you"
               ],
               "requires_any": [
                 "discomfort",
-                "awkwardness",
-                "job",
                 "nerves"
               ],
               "disposition": {
@@ -512,14 +509,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Sure isn't, yet I do it anyway. Otherwise I'm the weird merchant who caused a fuss in the square.",
-                    "Thanks for that. Thought the exact same thing for eleven years, though hearing someone else say it hits different.",
-                    "Only my job because I'm the one paying the bill if it turns sour. Doesn't make it fair, and I know the difference."
+                    "Sure isn't, yet I do it anyway. Otherwise I'm the strange trader causing a scene.",
+                    "Thanks. Thought the same thing for eleven years, though hearing it out loud hits different.",
+                    "Only falls on me because I pay the price if things go sour. Doesn't make it fair, I know."
                   ],
                   "pt": [
-                    "Não tenho mesmo, mas faço assim mesmo. Senão eu viro a comerciante esquisita que armou confusão na praça.",
-                    "Obrigada por dizer isso. Pensei a mesma coisa por onze anos, mas ouvir da boca de outra pessoa bate diferente.",
-                    "Só vira problema meu porque sou eu quem paga a conta se azedar. Não quer dizer que seja justo, e eu sei bem a diferença."
+                    "Não mesmo, mas faço assim mesmo. Senão sobra fama de comerciante que arruma confusão.",
+                    "Valeu. Pensei a mesma coisa por onze anos, mas ouvir isso de outra pessoa bate diferente.",
+                    "Só cai no meu colo porque eu pago a conta se azedar. Não é justo, e eu sei bem a diferença."
                   ]
                 }
               }
@@ -544,14 +541,14 @@
           },
           "lines": {
             "en": [
-              "Couple of regulars at %2$s save me a spot by the wall now. One even yells at me over prices, which feels better than politeness.",
-              "Things cooled off. I've been around long enough that only out-of-towners still stare, and out-of-towners clear out by sundown.",
-              "Standing around %2$s feels plain ordinary now. No trick to it, I just kept showing up for eleven straight years."
+              "Regulars near %2$s save me room now. One even argues prices with me, which beats stiff politeness.",
+              "Things settled down. Only travelers still stare now, and travelers clear out by sundown.",
+              "Passing %2$s feels plain ordinary now. No trick to it, just eleven years of showing up."
             ],
             "pt": [
-              "Dois feirantes fixos de %2$s já guardam lugar pra mim agora. Um até briga comigo por causa de preço, e isso sim é sinal bom.",
-              "As coisas sossegaram. Já tô aqui há tempo bastante pra só quem vem de fora ficar olhando, e gente de fora vai embora logo.",
-              "Ficar em %2$s virou coisa comum hoje em dia. Não fiz mágica nenhuma, só continuei dando as caras por onze anos seguidos."
+              "Quem frequenta %2$s já guarda lugar pra mim. Um até briga por preço, e isso sim é sinal bom.",
+              "As coisas acalmaram. Só quem tá de passagem ainda encara, e essa turma vai embora cedo.",
+              "Cruzar %2$s virou coisa comum agora. Sem mágica, só onze anos dando as caras por aqui."
             ]
           },
           "replies": [
@@ -589,14 +586,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Best sign there is. Nobody haggles with someone they're scared of, they just slap down the coin and bolt.",
-                    "Appreciate that. First time the man barked at me over a mark, I walked home grinning like a fool.",
-                    "Eleven years just to get a grocer to be grumpy about glass prices. Never thought I'd be grateful for a bad temper."
+                    "Best sign there is. Nobody haggles if they're scared of you, they just drop the coin and run.",
+                    "First time a guy snapped at me over change, I walked home grinning like a fool.",
+                    "Eleven years just to make a grocer grumpy over glass prices. Never thought I'd enjoy rudeness."
                   ],
                   "pt": [
-                    "Melhor sinal que existe. Ninguém pechincha com quem tem medo, só joga as moedas no balcão e sai andando.",
-                    "Pois é. Na primeira vez que ele gritou comigo por causa de troco, voltei pra casa rindo à toa.",
-                    "Onze anos pra um homem ser ranzinza comigo por causa do preço do vidro. Nunca achei que ia gostar tanto de grosseria."
+                    "Melhor sinal que tem. Ninguém pechincha com quem teme, só joga a moeda no balcão e some.",
+                    "Na primeira vez que um cara gritou comigo por causa de troco, voltei rindo à toa.",
+                    "Onze anos pra um feirante fechar a cara pelo preço do vidro. Nunca achei que ia curtir grosseria."
                   ]
                 }
               }
@@ -644,14 +641,14 @@
           },
           "lines": {
             "en": [
-              "Once a week I head out to %2$s. Folks around here act like it's spooky, and I got tired of explaining.",
-              "I go out to %2$s because nothing's there. Hard to explain to busybodies that empty space is the whole appeal.",
-              "Some nosy soul trailed me to %2$s last autumn. Looked real let down when all I did was sit on a rock for an hour."
+              "Once a week I head out to %2$s. Neighbors act like it's haunted, and I stopped explaining.",
+              "I head to %2$s because nothing's out there. Busybodies never get that empty is the point.",
+              "Someone trailed me to %2$s last autumn. Looked real let down watching me sit on a rock an hour."
             ],
             "pt": [
-              "Uma vez por semana eu dou um pulo até %2$s. O pessoal acha esquisito e eu já parei de dar satisfação.",
-              "Eu vou pra %2$s justamente porque não tem nada lá. Só que é a parte que não entra na cabeça de ninguém.",
-              "Teve um curioso que me seguiu até %2$s no ano passado pra ver o que eu aprontava. Ficou com cara de tacho quando eu só sentei uma hora quieta."
+              "Uma vez por semana vou até %2$s. O pessoal acha esquisito e eu já parei de me explicar.",
+              "Vou para %2$s justamente porque não tem nada lá. Curioso nenhum entende que essa é a graça.",
+              "Um curioso me seguiu até %2$s ano passado. Ficou com cara de tacho me vendo sentar numa pedra."
             ]
           },
           "replies": [
@@ -675,7 +672,7 @@
                 "get",
                 "give",
                 "hour",
-                "whats"
+                "draw"
               ],
               "disposition": {
                 "familiarity": 3,
@@ -690,14 +687,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "One hour where nobody's sizing me up or making up their mind about me. Gets me through the other six days.",
-                    "A different kind of quiet. Even a still house smells like neighbors and chores, and that never lets my head rest.",
-                    "Tried putting it into words before and gave up. Same as trying to explain why one kind of dusk feels better than another."
+                    "An hour where nobody's sizing me up or judging me. Gets me through the other six days.",
+                    "A cleaner kind of stillness. Even an empty house reminds me of chores and neighbors nearby.",
+                    "Tried explaining it once and gave up. Like explaining why one kind of sunset feels better."
                   ],
                   "pt": [
-                    "Uma hora inteira sem ninguém tirando conclusão sobre mim. Só isso já segura a onda dos outros seis dias.",
-                    "Outro tipo de silêncio. Casa parada ainda tem gente por perto, e isso não descansa a cabeça do mesmo jeito.",
-                    "Já tentei botar em palavras e desisti. É igual tentar explicar por que você gosta mais de uma luz do que de outra."
+                    "Uma hora sem ninguém me medindo nem tirando conclusão. Segura a onda dos outros seis dias.",
+                    "Outro tipo de silêncio. Até casa vazia lembra vizinho e tarefa, e a cabeça não descansa.",
+                    "Já tentei botar em palavras e desisti. É igual explicar por que um fim de tarde cai melhor."
                   ]
                 }
               }
@@ -735,14 +732,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Took me years to quit blurting out excuses before anyone even asked. Old habits die slow.",
-                    "Appreciate that. Folks usually get there eventually, just nice to hear it before getting grilled first.",
-                    "Since you didn't pry, I'll tell you one bit. Ain't a secret, it's just mine, and folks mix those two up."
+                    "Took years to stop making excuses before anyone even asked. Old habits die hard.",
+                    "Appreciate that. People usually get there eventually, just nice to skip the grilling first.",
+                    "Since you didn't pry, here's the short of it. Not a secret, just mine, and people mix those up."
                   ],
                   "pt": [
-                    "Eu sei, e levei anos pra parar de me justificar antes mesmo de alguém perguntar. Hábito velho custa a sair.",
-                    "Obrigada. Quase todo mundo entende isso uma hora, só é raro alguém dizer antes de fazer o interrogatório.",
-                    "Já que você não fuçou, vou te dizer uma coisa. Não é segredo, é só coisa minha, e o povo confunde os dois."
+                    "Levei anos pra parar de me justificar antes de perguntarem. Hábito velho custa a sair.",
+                    "Valeu. Quase todo mundo entende uma hora, só é raro ouvir isso antes do interrogatório.",
+                    "Já que não fuçou, vou te falar uma coisa. Não é segredo, é só meu, e o povo confunde os dois."
                   ]
                 }
               }
@@ -759,8 +756,8 @@
     },
     "bridge": {
       "label": {
-        "en": "What's toughest about those far places?",
-        "pt": "O que pesa mais nesses lugares distantes?"
+        "en": "What's hardest about those far runs?",
+        "pt": "O que pesa mais nessas viagens longas?"
       },
       "requires_any": [
         "hardest",
@@ -772,8 +769,8 @@
       ]
     },
     "leave": {
-      "en": "I'll leave you to mind your stock.",
-      "pt": "Vou te deixar cuidando do estoque."
+      "en": "Catch you at the stall later.",
+      "pt": "A gente se vê na barraca."
     }
   }
 }

@@ -40,6 +40,9 @@ public final class Affection {
         if (villager == null || player == null || directive == null) {
             return AffectionOutcome.none(0, AffectionOutcome.Reason.ZERO);
         }
+        if (dev.otectus.mcaconversations.compat.policy.EffectGuard.withheld(player, villager)) {
+            return AffectionOutcome.none(directive.delta(), AffectionOutcome.Reason.NOT_GENERIC);
+        }
         try {
             MinecraftServer server = player.getServer();
             if (server == null) {

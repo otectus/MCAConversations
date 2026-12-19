@@ -25,13 +25,13 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Fair enough, maybe later.",
-    "pt": "Certo, depois a gente conversa."
+    "en": "Sounds good, maybe later.",
+    "pt": "Beleza, depois a gente conversa."
   },
   "followup": {
     "prompt": {
       "en": "More on what you enjoy?",
-      "pt": "Mais sobre o assunto?"
+      "pt": "Mais sobre o que você curte?"
     },
     "leave": {
       "en": "Maybe another time, then.",
@@ -41,14 +41,14 @@
   "funnel": {
     "legacy_lines": {
       "en": [
-        "It feels nice doing something purely because I want to, not because it pays.",
-        "I don't see why every pastime has to turn into extra work.",
+        "It's nice doing something just because I want to, not because it pays.",
+        "I don't see why every hobby has to turn into extra work.",
         "Having something small I do just for fun keeps my head clear."
       ],
       "pt": [
-        "É bom fazer alguma coisa só porque eu quero, sem precisar ganhar nada com isso.",
-        "Não vejo motivo pra todo passatempo virar trabalho extra.",
-        "Ter algo simples que eu faço só por diversão ajuda a clarear a cabeça."
+        "É bom fazer algo só porque eu quero, sem precisar render nada.",
+        "Não vejo por que todo passatempo tem que virar trabalho extra.",
+        "Ter algo simples que eu faço só por diversão ajuda a limpar a cabeça."
       ]
     },
     "open": {
@@ -88,16 +88,17 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What kind of hobby sounds good?",
-            "pt": "Que tipo de passatempo te atrai?"
+            "en": "What are you thinking of trying?",
+            "pt": "O que você tá pensando em tentar?"
           },
           "phrases": [
-            "what would you try for fun"
+            "what would you try for fun",
+            "what do you want to try"
           ],
           "requires_any": [
+            "trying",
             "try",
-            "fun",
-            "sounds"
+            "fun"
           ],
           "disposition": {
             "familiarity": 2
@@ -136,12 +137,13 @@
             "pt": "Todo mundo precisa de algo só seu."
           },
           "phrases": [
-            "its good to have something of your own"
+            "its good to have something of your own",
+            "everyone needs something for themselves"
           ],
           "requires_any": [
-            "good",
-            "something",
-            "own"
+            "themselves",
+            "own",
+            "everyone"
           ],
           "disposition": {
             "warmth": 2
@@ -155,12 +157,12 @@
               "en": [
                 "Glad you get it. Chores pile up fast enough on their own.",
                 "Right? Even an hour of messing around makes the rest of the week lighter.",
-                "Yeah, it takes the edge off when your hands aren't always working for someone else."
+                "Yeah, it's a relief doing something with your hands that isn't a chore."
               ],
               "pt": [
-                "Que bom que você entende. Obrigação já aparece demais por conta própria.",
+                "Que bom que você entende. Obrigação já empilha rápido demais sozinha.",
                 "Pois é. Nem que seja uma hora mexendo à toa, já deixa a semana mais leve.",
-                "Sim, dá um alívio quando você faz algo sem ser só obrigação."
+                "Sim, dá um alívio fazer algo com as mãos que não seja obrigação."
               ]
             },
             "epistemic": "inferred",
@@ -180,10 +182,10 @@
             "pt": "Parece perda de tempo."
           },
           "phrases": [
-            "hobbies are a waste of time"
+            "that is a waste of time",
+            "total waste of time"
           ],
           "requires_any": [
-            "hobbies",
             "waste",
             "time"
           ],
@@ -258,16 +260,16 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How do you even start something new?",
-            "pt": "Como você começa algo novo assim?"
+            "en": "How do you even get started?",
+            "pt": "Como você começa algo assim?"
           },
           "phrases": [
-            "how would you get started"
+            "how would you get started",
+            "how do you start something new"
           ],
           "requires_any": [
-            "get",
             "started",
-            "something"
+            "start"
           ],
           "disposition": {
             "familiarity": 3,
@@ -288,13 +290,13 @@
             "lines": {
               "en": [
                 "Grab whatever's lying around and fumble through it. No sense buying gear right away.",
-                "Give yourself permission to be terrible at it for a few weeks first.",
+                "Just accept you'll be awful at it for the first few weeks.",
                 "Do ten minutes of it, then see if you want to come back tomorrow."
               ],
               "pt": [
-                "Pega o que tiver pela frente e vai errando mesmo. Não faz sentido gastar antes da hora.",
-                "Se dá o direito de errar feio nas primeiras semanas antes de cobrar resultado.",
-                "Faz uns dez minutos e vê se dá vontade de voltar no outro dia."
+                "Pega o que tiver pela frente e vai tentando. Não faz sentido gastar antes da hora.",
+                "Só aceita que você vai ser horrível nas primeiras semanas.",
+                "Faz uns dez minutos e vê se dá vontade de voltar amanhã."
               ]
             },
             "epistemic": "inferred"
@@ -313,9 +315,11 @@
             "pt": "Se divertir já basta."
           },
           "phrases": [
-            "enjoyment is reason enough"
+            "enjoyment is reason enough",
+            "having fun is a good reason"
           ],
           "requires_any": [
+            "fun",
             "enjoyment",
             "reason"
           ],
@@ -329,14 +333,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "That's what I keep telling myself when the pile comes out crooked.",
+                "That's what I tell myself when whatever I'm making turns out crooked.",
                 "Exactly. Not everything has to turn into coin to matter.",
-                "Nice to hear someone else say it. People around here get odd about idle hands."
+                "Good to hear someone say that. Neighbors get judgmental if you're not working."
               ],
               "pt": [
                 "É o que eu repito pra mim quando o negócio sai todo torto.",
                 "Exatamente. Nem tudo precisa virar moeda pra valer a pena.",
-                "Bom ouvir alguém falar isso. Por aqui o pessoal implica fácil com quem tá à toa."
+                "Bom ouvir alguém falar isso. Os vizinhos já olham torto se você não tá trabalhando."
               ]
             },
             "epistemic": "inferred",
@@ -356,13 +360,13 @@
             "pt": "Que jeito inútil de gastar horas."
           },
           "phrases": [
-            "this is a pointless way to spend time"
+            "this is a pointless way to spend time",
+            "what a pointless thing to do"
           ],
           "requires_any": [
             "pointless",
-            "way",
-            "spend",
-            "time"
+            "hours",
+            "spend"
           ],
           "disposition": {
             "warmth": -2,
@@ -437,12 +441,12 @@
       },
       "lines": {
         "en": [
-          "Give me one quiet hour with zero chores, and I know right where I'm sitting.",
+          "Give me one free hour with zero chores, and I know right where I'm sitting.",
           "An hour without somebody calling my name sounds pretty great right now.",
           "If I manage to steal an hour later, I'm not spending it sweeping floors."
         ],
         "pt": [
-          "Me dá uma hora sossegada sem nenhuma tarefa que eu já sei certinho onde vou sentar.",
+          "Me dá uma hora livre sem nenhuma tarefa que já sei certinho onde vou sentar.",
           "Uma hora sem ninguém chamar meu nome ia cair bem demais agora.",
           "Se eu conseguir roubar uma hora livre mais tarde, não vou gastar varrendo chão."
         ]
@@ -461,7 +465,8 @@
             "pt": "O que você faria nessa hora?"
           },
           "phrases": [
-            "how would you spend that hour"
+            "how would you spend that hour",
+            "what would you do with a free hour"
           ],
           "requires_any": [
             "spend",
@@ -478,14 +483,14 @@
             "shape": "plan",
             "lines": {
               "en": [
-                "Probably sit outside and mess around with a tune, even if I miss half the notes.",
-                "Walk down by the water with nowhere I actually need to reach.",
+                "Probably sit outside and practice a tune, even if I butcher a few notes.",
+                "Walk down by the water with nowhere I need to be.",
                 "Tinker with something small on my porch and let the afternoon drift."
               ],
               "pt": [
-                "Acho que ia sentar lá fora e tentar tirar um som, mesmo errando metade das notas.",
-                "Dar uma volta perto da água sem nenhum lugar onde eu precise chegar.",
-                "Mexer com alguma besteira na varanda e deixar a tarde passar sem pressa."
+                "Acho que ia sentar lá fora e treinar uma música, mesmo errando várias notas.",
+                "Dar uma volta perto da água sem nenhum lugar onde eu precise estar.",
+                "Mexer com alguma coisinha na varanda e deixar a tarde passar sem pressa."
               ]
             },
             "epistemic": "inferred"
@@ -500,16 +505,17 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "You've earned an hour to yourself.",
-            "pt": "Você merece uma hora só sua."
+            "en": "You've earned a break to yourself.",
+            "pt": "Você merece uma folga só sua."
           },
           "phrases": [
-            "an hour for yourself seems fair"
+            "you deserve a break to yourself",
+            "you have earned a break"
           ],
           "requires_any": [
-            "yourself",
-            "seems",
-            "fair"
+            "earned",
+            "break",
+            "deserve"
           ],
           "disposition": {
             "warmth": 2
@@ -522,11 +528,11 @@
             "lines": {
               "en": [
                 "Thanks. Feels like you shouldn't have to apologize just for sitting still.",
-                "Hope I actually get it. Even busy folks need to sit back once in a while.",
+                "Hope I actually get it. Even busy people need to put their feet up now and then.",
                 "Appreciate that. Taking a breather shouldn't feel like sneaking out."
               ],
               "pt": [
-                "Valeu. Parece que a gente não devia pedir desculpa só por ficar quieto um pouco.",
+                "Valeu. A gente não devia pedir desculpa só por ficar parado um pouco.",
                 "Tomara que dê certo. Até quem vive ocupado precisa descansar de vez em quando.",
                 "Agradeço. Tirar um respiro não devia parecer que tô fugindo do serviço."
               ]
@@ -569,12 +575,12 @@
       },
       "lines": {
         "en": [
-          "With this many folks around, somebody else has to be into the same stuff I am.",
+          "With this many people around, someone else has to be into the same stuff I am.",
           "You can't really tell who shares your weird hobbies just from passing them on the road.",
-          "I keep wondering if anyone else nearby geeks out over the same things."
+          "I keep wondering if anyone else around here gets hooked on the same stuff."
         ],
         "pt": [
-          "Com tanta gente por aqui, alguém mais deve gostar das mesmas coisas que eu.",
+          "Com tanta gente por aqui, alguém mais tem que gostar das mesmas coisas que eu.",
           "Não dá pra saber quem curte os mesmos passatempos estranhos só cruzando na estrada.",
           "Fico pensando se mais alguém aqui perto se empolga com esse tipo de coisa."
         ]
@@ -593,11 +599,11 @@
             "pt": "Como você puxaria esse assunto?"
           },
           "phrases": [
-            "how would you find out"
+            "how would you find out",
+            "how do you bring it up"
           ],
           "requires_any": [
             "find",
-            "out",
             "bring"
           ],
           "disposition": {
@@ -613,12 +619,12 @@
               "en": [
                 "Drop it casually into a chat and see whose ears perk up.",
                 "Just ask flat out, I guess. Might get an odd look, might find a friend.",
-                "Leave a bit of what I'm working on out in the open and wait for comments."
+                "Leave what I'm working on out in the open and see who asks."
               ],
               "pt": [
                 "Jogar no meio de uma conversa e ver quem abre um sorriso na hora.",
-                "Perguntar na lata mesmo, acho. Posso levar um olhar torto, mas vai que acho companhia.",
-                "Deixar o que tô fazendo à vista e esperar pra ver quem comenta."
+                "Perguntar na lata mesmo. Posso levar um olhar torto, mas vai que acho companhia.",
+                "Deixar o que tô fazendo à vista e esperar pra ver quem pergunta."
               ]
             },
             "epistemic": "inferred"
@@ -637,14 +643,13 @@
             "pt": "Gostos parecidos rendem boa companhia."
           },
           "phrases": [
-            "shared interests can make good company"
+            "shared interests make good company",
+            "hobbies are better with company"
           ],
           "requires_any": [
             "shared",
-            "interests",
-            "make",
-            "good",
-            "company"
+            "company",
+            "hobbies"
           ],
           "disposition": {
             "warmth": 3
@@ -711,13 +716,13 @@
       },
       "lines": {
         "en": [
-          "I spent all winter whistling a tune completely wrong, and nobody had the nerve to tell me till spring.",
-          "My first try ended with the neighbor's cat covered in half of it. Still makes me snort when I remember.",
+          "I spent all winter whistling a tune dead wrong, and nobody told me till spring.",
+          "My first try ended with the neighbor's cat soaked in paint. Still cracks me up.",
           "Back when I started, I acted like a real expert. I've still got a box of disasters from that month."
         ],
         "pt": [
-          "Passei o inverno todo assobiando uma música errada, e ninguém teve coragem de avisar até a primavera.",
-          "Minha primeira tentativa acabou com o gato do vizinho todo sujo disso. Ainda começo a rir do nada quando lembro.",
+          "Passei o inverno todo assobiando uma música toda errada, e ninguém me avisou até a primavera.",
+          "Minha primeira tentativa acabou com o gato do vizinho todo sujo de tinta. Ainda rio quando lembro.",
           "Quando comecei, eu me achava especialista. Ainda guardo uma caixa cheia de desastres daquele mês."
         ]
       },
@@ -821,10 +826,10 @@
           "outcome": "appreciated",
           "label": {
             "en": "Hang onto that memory.",
-            "pt": "Guarde essa lembrança com carinho."
+            "pt": "Guarda essa lembrança com carinho."
           },
           "phrases": [
-            "keep that one",
+            "keep that memory",
             "that is worth keeping"
           ],
           "requires_any": [
@@ -844,14 +849,14 @@
             "shape": "reminisce",
             "lines": {
               "en": [
-                "You bet. Costs less than a good coat and lasts twice as long.",
+                "Oh, I will. A dumb laugh like that comes in handy on bad days.",
                 "I will. Wasn't much else from that year worth remembering anyway.",
-                "For sure. Doesn't cost a copper to keep a dumb story around."
+                "Definitely. Free laugh whenever I need one."
               ],
               "pt": [
-                "Pode apostar. Custa menos que um casaco bom e dura o dobro.",
+                "Pode deixar. Uma risada boba dessas salva nos dias ruins.",
                 "Vou guardar. Nem sobrou muita coisa daquele ano que valha lembrar mesmo.",
-                "Pode deixar. Não custa um centavo guardar uma história boba dessas."
+                "Com certeza. É risada garantida sempre que eu precisar."
               ]
             }
           }

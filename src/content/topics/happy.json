@@ -31,11 +31,11 @@
   "followup": {
     "prompt": {
       "en": "What else is going right?",
-      "pt": "O que mais vai bem?"
+      "pt": "O que mais tá indo bem?"
     },
     "leave": {
-      "en": "I'll let you enjoy the day.",
-      "pt": "Vou deixar você aproveitar o dia."
+      "en": "Enjoy the rest of your day.",
+      "pt": "Aproveita bem o resto do dia."
     }
   },
   "scenes": [
@@ -79,8 +79,8 @@
       "cooldown_days": 2,
       "max_mentions_per_7_days": 3,
       "prompt": {
-        "en": "In a noticeably good mood.",
-        "pt": "De bom humor hoje."
+        "en": "In a great mood today.",
+        "pt": "De ótimo humor hoje."
       },
       "lines": {
         "en": [
@@ -90,8 +90,8 @@
         ],
         "pt": [
           "Acordei leve hoje, e nem vou ficar caçando motivo.",
-          "Não aconteceu nada demais, só estou num dia bom mesmo.",
-          "Sem dor nas costas e sem pressa. Por aqui isso já é um dia ótimo."
+          "Não aconteceu nada demais, só tô num dia bom mesmo. Bom demais.",
+          "Cabeça leve e os pés sem doer. Por aqui isso já é um baita dia."
         ]
       },
       "replies": [
@@ -108,11 +108,11 @@
             "pt": "Só aproveita o bom humor."
           },
           "phrases": [
-            "enjoy the good mood"
+            "enjoy the good mood",
+            "hold onto that mood"
           ],
           "requires_any": [
             "enjoy",
-            "good",
             "mood"
           ],
           "disposition": {
@@ -126,12 +126,12 @@
             "lines": {
               "en": [
                 "Count on it. Might even take the long way home later.",
-                "No complaints from me. Fair warning though, I might start humming.",
+                "Oh, I plan to. Watch out though, I might start humming.",
                 "You can have whatever's left over if your day turns sour."
               ],
               "pt": [
-                "Pode deixar comigo. Capaz até de eu dar uma volta maior antes de ir para casa.",
-                "Sem reclamação nenhuma. Só não garanto que eu não comece a cantarolar.",
+                "Pode deixar. Capaz até de eu dar uma volta maior pra casa depois.",
+                "Pode apostar que vou. Só cuidado, capaz de eu começar a cantarolar.",
                 "Se o seu dia azedar, te passo um pouco desse humor."
               ]
             },
@@ -149,16 +149,17 @@
           "outcome": "engaged",
           "label": {
             "en": "Did something specific happen today?",
-            "pt": "Aconteceu alguma coisa específica hoje?"
+            "pt": "Aconteceu alguma coisa especial hoje?"
           },
           "phrases": [
-            "does it need a reason"
+            "did something special happen",
+            "what brought on the smile"
           ],
           "requires_any": [
-            "does",
-            "need",
-            "reason",
-            "something"
+            "happen",
+            "specific",
+            "special",
+            "smile"
           ],
           "disposition": {
             "familiarity": 2
@@ -171,13 +172,13 @@
             "lines": {
               "en": [
                 "Just slept well and didn't burn breakfast, honestly.",
-                "Nothing dramatic. Sometimes a quiet morning is all it takes.",
+                "Nothing big. Sometimes a slow, easy morning is all it takes.",
                 "Couldn't point to one thing. Everything just lined up for a change."
               ],
               "pt": [
-                "Só dormi direito e não queimei o café.",
-                "Nenhuma novidade grande. Às vezes uma manhã tranquila já resolve.",
-                "Nem sei apontar uma coisa só. Hoje tudo resolveu encaixar."
+                "Só dormi bem e não queimei o café.",
+                "Nada demais. Às vezes uma manhã calma e sem pressa já basta.",
+                "Nem sei apontar uma coisa só. Hoje tudo resolveu dar certo."
               ]
             },
             "epistemic": "inferred",
@@ -223,19 +224,19 @@
       "cooldown_days": 8,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "A quiet word with you.",
-        "pt": "Uma palavrinha com você."
+        "en": "Glad you're around.",
+        "pt": "Bom ter você por perto."
       },
       "lines": {
         "en": [
           "Don't make a big thing of it, I just like when you stop by.",
-          "This place gets loud fast. Talking with you takes the edge off.",
-          "I realize I never really say it, so here. You're good company."
+          "This place gets loud fast. Hanging out with you helps me unwind.",
+          "I never really say this out loud, so here it is. You're great company."
         ],
         "pt": [
-          "Não precisa fazer cerimônia, só gosto mesmo quando você aparece para conversar.",
-          "Aqui tudo vira barulho rápido. Conversar com você dá uma acalmada.",
-          "Fui perceber agora que nunca digo isso, então pronto. É muito bom ter você por perto."
+          "Não faz cerimônia, eu só gosto mesmo quando você aparece.",
+          "Aqui vira barulho muito rápido. Conversar com você me ajuda a relaxar.",
+          "Nunca falo isso em voz alta, então pronto. Você é uma ótima companhia."
         ]
       },
       "replies": [
@@ -252,12 +253,12 @@
             "pt": "Eu sinto a mesma coisa, de verdade."
           },
           "phrases": [
-            "the same is true from here",
-            "i feel the same about you"
+            "i feel the same about you",
+            "same goes for me"
           ],
           "requires_any": [
             "same",
-            "true"
+            "feel"
           ],
           "disposition": {
             "warmth": 4,
@@ -282,9 +283,9 @@
                 "Stop by whenever you feel like talking. Door's open."
               ],
               "pt": [
-                "Ainda bem. Já estava achando que ia ficar um clima estranho.",
-                "Ótimo. Agora a gente não precisa repetir isso tão cedo.",
-                "Aparece sempre que quiser bater papo. Sem formalidade."
+                "Ainda bem. Já tava achando que ia ficar um clima estranho.",
+                "Bom saber. Agora nenhum dos dois precisa repetir isso tão cedo.",
+                "Aparece sempre que quiser bater papo. A porta tá aberta."
               ]
             },
             "epistemic": "inferred",
@@ -305,7 +306,7 @@
           },
           "phrases": [
             "what brought that on",
-            "what prompted saying it now"
+            "what prompted that"
           ],
           "requires_any": [
             "brought",
@@ -324,14 +325,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Nowhere specific. Just occurred to me while we were standing here.",
+                "Nowhere special. Just crossed my mind while we were standing here.",
                 "Nothing happened, if that's what you're wondering. Just felt like saying it.",
-                "You hear plenty of complaints all day. Figured you deserved a decent word for once."
+                "People complain at you all day. Figured you should hear something nice for once."
               ],
               "pt": [
-                "De lugar nenhum. Só me deu na telha agora, conversando aqui.",
-                "Não aconteceu nada, se é isso que você está pensando. Só deu vontade de falar.",
-                "Você já ouve reclamação o dia inteiro. Achei justo ouvir algo bom de vez em quando."
+                "De lugar nenhum. Só passou pela minha cabeça enquanto a gente conversava.",
+                "Não aconteceu nada, se é isso que você tá pensando. Só deu vontade de falar.",
+                "Você já ouve reclamação o dia inteiro. Achei justo ouvir algo bom pra variar."
               ]
             },
             "epistemic": "inferred",

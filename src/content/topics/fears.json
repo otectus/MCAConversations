@@ -10,13 +10,13 @@
   "return_question": "conversations.cat.personal",
   "leave_lines": {
     "en": [
-      "I think I've talked about that enough for tonight.",
-      "Weirdly, saying it out loud takes some of the sting out. Let's leave it there.",
+      "I think I've talked about that enough for today.",
+      "Weirdly, saying it out loud makes it feel a little smaller. Let's stop there.",
       "Anyway. No sense dwelling on it any longer."
     ],
     "pt": [
       "Acho que já falei disso o bastante por hoje.",
-      "Estranho, mas botar pra fora até alivia um pouco. Vamos parar por aqui.",
+      "Estranho, mas falar alto faz parecer um pouco menor. Vamos parar por aqui.",
       "Enfim. Não adianta ficar remoendo isso."
     ]
   },
@@ -98,13 +98,13 @@
       },
       "lines": {
         "en": [
-          "Everything goes quiet after midnight, and my head starts running through everyone I could lose.",
-          "I don't usually dwell on it during the day. Once the lanterns go out, though, ending up alone here scares me.",
+          "Everything slows down after midnight, and my head starts running through everyone I could lose.",
+          "I barely think about it during the day. Once the lanterns go out, ending up alone scares me.",
           "Losing the people I care about. Easy enough to push aside in daylight, harder at night."
         ],
         "pt": [
-          "Depois da meia-noite tudo fica quieto demais, e eu começo a pensar em quem eu posso perder.",
-          "De dia eu até disfarço, mas quando as luzes se apagam, o medo de ficar sem ninguém bate forte.",
+          "Depois da meia-noite tudo para, e eu começo a pensar em quem eu posso perder.",
+          "De dia eu quase nem penso nisso. Mas quando as luzes apagam, o medo de ficar sozinho bate forte.",
           "Perder quem eu amo. Com o sol alto dá pra empurrar essa ideia pro lado, mas de noite ela volta."
         ]
       },
@@ -128,7 +128,7 @@
           "requires_any": [
             "afraid",
             "fear",
-            "real",
+            "hits",
             "makes"
           ],
           "disposition": {
@@ -155,7 +155,7 @@
               ],
               "pt": [
                 "Valeu por não fazer pouco caso. Só de ter alguém ouvindo já ajuda.",
-                "Pois é. Pelo menos hoje não estou guardando isso só pra mim.",
+                "Pois é. Pelo menos hoje não tô guardando isso só pra mim.",
                 "Sei que ninguém pode prometer nada. Mesmo assim, ajuda conversar sobre isso."
               ]
             },
@@ -173,16 +173,16 @@
           "outcome": "engaged",
           "label": {
             "en": "Want to talk about something lighter?",
-            "pt": "Quer falar de outra coisa agora?"
+            "pt": "Quer falar de algo mais leve agora?"
           },
           "phrases": [
-            "would you rather change the subject"
+            "lets switch to a lighter topic",
+            "pick something lighter to chat about"
           ],
           "requires_any": [
-            "rather",
-            "change",
-            "subject",
-            "something"
+            "lighter",
+            "switch",
+            "topic"
           ],
           "disposition": {
             "familiarity": 3,
@@ -254,14 +254,14 @@
       },
       "lines": {
         "en": [
-          "Deep water. You don't see what's under the surface, and once your boots fill up, pride won't keep you afloat.",
+          "Deep water. You can't see the bottom, and once your boots fill up, being brave won't keep you afloat.",
           "I stay back from deep rivers. Seen too many people think they can swim until the current grabs them.",
           "Dark, deep water gives me the creeps. Call it caution, I just like knowing where the bottom is."
         ],
         "pt": [
-          "Água funda. A gente não vê o que tem embaixo, e se a corrente puxar, coragem não segura ninguém.",
-          "Eu mantenho distância de rio fundo. Já vi gente demais achar que sabe nadar até perder o pé.",
-          "Água escura e funda me dá arrepio. Pode chamar de medo, eu prefiro saber onde o pé encosta."
+          "Água funda. Não dá pra ver o fundo, e quando a bota enche d'água, coragem não segura ninguém.",
+          "Fico longe de rio fundo. Já vi gente demais achar que sabe nadar até a correnteza puxar.",
+          "Água escura e funda me dá arrepio. Chama do que quiser, eu gosto de saber onde o pé encosta."
         ]
       },
       "replies": [
@@ -278,13 +278,13 @@
             "pt": "Aprendeu isso do jeito difícil?"
           },
           "phrases": [
-            "is there a story behind that advice"
+            "is there a story behind that",
+            "bad experience in the water"
           ],
           "requires_any": [
             "story",
-            "behind",
-            "advice",
-            "learn"
+            "learn",
+            "experience"
           ],
           "disposition": {
             "familiarity": 2
@@ -298,12 +298,12 @@
             "lines": {
               "en": [
                 "Not really. You don't have to nearly drown to figure out water can kill you.",
-                "Wish it were a better story, honestly. Mostly I just watched other people do dumb things near the bank.",
+                "Wish it were a better story. Mostly I just watched people do dumb things near the river.",
                 "Nope, just common sense. Some lessons are better learned dry."
               ],
               "pt": [
                 "Nem tem história. Não precisa quase se afogar pra entender que água mata.",
-                "Queria até ter um caso bom pra contar, mas foi só vendo os outros fazerem besteira na beira do rio.",
+                "Queria até ter um caso bom pra contar, mas foi só vendo o pessoal fazer besteira na beira do rio.",
                 "Nada disso, é só bom senso. Tem lição que é melhor aprender enxuto."
               ]
             },
@@ -323,13 +323,14 @@
             "pt": "Melhor ficar no seco que pagar de valente."
           },
           "phrases": [
-            "careful beats brave and sinking"
+            "careful beats brave and sinking",
+            "dry boots beat looking brave"
           ],
           "requires_any": [
             "careful",
             "beats",
             "brave",
-            "sinking"
+            "dry"
           ],
           "disposition": {
             "warmth": 3,

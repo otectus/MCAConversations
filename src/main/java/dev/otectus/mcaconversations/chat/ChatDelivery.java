@@ -2,6 +2,7 @@ package dev.otectus.mcaconversations.chat;
 
 import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.McaConversationsConfig;
+import dev.otectus.mcaconversations.UiSymbols;
 import dev.otectus.mcaconversations.compat.McaCompat;
 import dev.otectus.mcaconversations.conversation.EngagementPolicy;
 import dev.otectus.mcaconversations.locale.LineVoice;
@@ -93,7 +94,11 @@ public final class ChatDelivery {
                              ChatModeSession.Scope feedback, UtteranceAudience audience,
                              dev.otectus.mcaconversations.conversation.DeliveryIntent intent) {
         McaConversationsConfig.Common cfg = McaConversationsConfig.COMMON;
-        String name = McaCompat.getVillagerName(villager).filter(n -> !n.isBlank()).orElse("Villager");
+        // The speaker label goes through the same audience mask as every other name, and is never the
+        // raw display name when masking cannot be done safely.
+        String name = McaCompat.getVillagerName(villager).filter(n -> !n.isBlank())
+                .flatMap(n -> dev.otectus.mcaconversations.compat.policy.AudienceNames.forViewer(player, n))
+                .orElse("Villager");
         MutableComponent speakerName = nameComponent(name);
         // Choose the pooled variant here, once, rather than letting every recipient's client roll
         // its own — see VariantPools. Also yields the sentence length the delay is scaled from.
@@ -175,6 +180,14 @@ public final class ChatDelivery {
             McaConversations.LOGGER.debug("chat-mode reply dropped before delivery: {}", verdict);
             return false;
         }
+        // Re-read at delivery: a villager that became Townstead's (a Persona registered, a story was
+        // offered, a form changed) since this line was scheduled is not spoken for. Nothing is
+        // delivered, so no receipt, novelty or follow-up is paid either.
+        if (!dev.otectus.mcaconversations.compat.policy.InteractionPolicy.generic(speaker, villager,
+                dev.otectus.mcaconversations.compat.policy.InteractionPolicy.Surface.AMBIENT)) {
+            McaConversations.LOGGER.debug("chat-mode reply dropped before delivery: interaction now native");
+            return false;
+        }
         boolean lastLine = feedback != null && lineIndex == feedback.linesScheduled;
         String suffix = lastLine ? heartsSuffix(feedback.heartsDelta) : "";
         boolean hasOptions = lastLine && feedback.options != null
@@ -189,7 +202,9 @@ public final class ChatDelivery {
             MutableComponent block = Component.empty();
             if (!suffix.isEmpty()) {
                 feedback.heartsDelta = 0; // consume: an exchange shows its feedback exactly once
-                block.append(Component.literal(suffix)
+                int heart = suffix.indexOf('♥');
+                block.append(Component.empty().append(suffix.substring(0, heart))
+                        .append(UiSymbols.glyph("♥")).append(suffix.substring(heart + 1))
                         .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
             }
             if (hasOptions) {
@@ -210,12 +225,14 @@ public final class ChatDelivery {
             // ChatModeSession#deferUntilDelivered). Once per turn, on the first line that lands.
             feedback.fireDelivered();
         }
-        if (publicReplies && villager.level() instanceof ServerLevel level) {
+        if (publicReplies && villager.level() instanceof ServerLevel level && overhearable(level, rendered)) {
             double r2 = radius * radius;
             for (ServerPlayer other : level.players()) {
                 // Same policy the speaker was gated by, so an overhearing player is refused for the
                 // same stated reason rather than by a second, differently-worded distance test.
-                if (other != speaker && EngagementPolicy.evaluate(other, villager, r2).ok()) {
+                if (other != speaker && EngagementPolicy.evaluate(other, villager, r2).ok()
+                        && dev.otectus.mcaconversations.compat.policy.InteractionPolicy.generic(other, villager,
+                                dev.otectus.mcaconversations.compat.policy.InteractionPolicy.Surface.AMBIENT)) {
                     other.sendSystemMessage(rendered); // relationship feedback is personal — speaker only
                     overheard.add(other.getUUID());
                 }
@@ -229,6 +246,22 @@ public final class ChatDelivery {
         dev.otectus.mcaconversations.conversation.DeliveryReceipts.chatDelivered(villager, speaker, overheard,
                 spoken, context, villager == null ? 0L : villager.level().getGameTime());
         return true;
+    }
+
+    /**
+     * Whether a line rendered for its speaker may also be sent, byte for byte, to bystanders. Names in
+     * it were masked for the speaker, who may have been told a Persona family name a bystander was
+     * not. Where Personas can exist, the line is overheard only when masking it for anyone changes
+     * nothing (it names no told-only family) and that mask is available; otherwise it stays with the
+     * speaker. Elsewhere every line is overhearable, as before.
+     */
+    static boolean overhearable(ServerLevel level, Component rendered) {
+        if (!dev.otectus.mcaconversations.compat.policy.PersonaAccess.modern()) {
+            return true;
+        }
+        String text = rendered.getString();
+        return dev.otectus.mcaconversations.compat.policy.AudienceNames.forAnyone(level.getServer(), text)
+                .filter(text::equals).isPresent();
     }
 
     /** The audience {@link #classify} gives a line nobody classified; the graphical receipt uses it. */

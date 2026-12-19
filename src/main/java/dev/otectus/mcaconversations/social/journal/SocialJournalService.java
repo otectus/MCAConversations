@@ -243,10 +243,39 @@ public final class SocialJournalService {
         if (level == null || level.getServer() == null || playerId == null) {
             return new SocialJournalSyncS2CPacket(0, 0, 0, 0, 0, 0, 0L, List.of(), List.of(), List.of());
         }
-        return buildSyncPacketPure(SocialLifeSavedData.get(level.getServer()), playerId);
+        net.minecraft.server.MinecraftServer server = level.getServer();
+        net.minecraft.server.level.ServerPlayer reader = server.getPlayerList().getPlayer(playerId);
+        // Rechecked at every send: names and free text are masked for this reader, and an invitation
+        // whose issuer may no longer contact this player is not shown (it stays stored).
+        dev.otectus.mcaconversations.compat.policy.CorrespondencePolicy.GiverCache givers =
+                new dev.otectus.mcaconversations.compat.policy.CorrespondencePolicy.GiverCache();
+        return buildSyncPacketPure(SocialLifeSavedData.get(server), playerId,
+                letter -> dev.otectus.mcaconversations.social.correspondence.LetterSenders.present(
+                        server, reader, letter),
+                invitation -> dev.otectus.mcaconversations.compat.policy.CorrespondencePolicy.contact(
+                        server, invitation.issuerVillagerId(), playerId, givers).blocked()
+                        ? java.util.Optional.empty()
+                        // Free text: masked for this reader, blank when that cannot be done safely.
+                        : java.util.Optional.of(dev.otectus.mcaconversations.compat.policy.AudienceNames
+                                .forViewer(reader, invitation.settlementName().orElse("")).orElse("")));
     }
 
     public static SocialJournalSyncS2CPacket buildSyncPacketPure(SocialLifeSavedData data, UUID playerId) {
+        return buildSyncPacketPure(data, playerId,
+                letter -> new dev.otectus.mcaconversations.social.correspondence.LetterSenders.Presentation(true,
+                        letter.senderName(), letter.subjectKey(), letter.bodyKey(),
+                        letter.settlementName().orElse("")),
+                invitation -> java.util.Optional.of(invitation.settlementName().orElse("")));
+    }
+
+    /**
+     * As above, with each letter presented by {@code present} (masked for its reader) and each
+     * invitation's settlement chosen by {@code invitationSettlement}: empty leaves the invitation out.
+     */
+    public static SocialJournalSyncS2CPacket buildSyncPacketPure(SocialLifeSavedData data, UUID playerId,
+            java.util.function.Function<LetterRecord,
+                    dev.otectus.mcaconversations.social.correspondence.LetterSenders.Presentation> present,
+            java.util.function.Function<InvitationRecord, java.util.Optional<String>> invitationSettlement) {
         SocialJournalSummaryView summary = summarizePure(data, playerId);
         List<SocialJournalSyncS2CPacket.NoteEntry> noteEntries = new ArrayList<>();
         for (DisclosedNpcNote n : data.journalForPlayer(playerId).values()) {
@@ -273,6 +302,10 @@ public final class SocialJournalService {
             if (!inv.participantIds().contains(playerId)) {
                 continue;
             }
+            java.util.Optional<String> settlement = invitationSettlement.apply(inv);
+            if (settlement.isEmpty()) {
+                continue;
+            }
             if (inviteEntries.size() >= SocialJournalSyncS2CPacket.MAX_INVITES) {
                 break;
             }
@@ -281,7 +314,7 @@ public final class SocialJournalService {
                     inv.issuerVillagerId(),
                     inv.kind().key(),
                     inv.state().name().toLowerCase(java.util.Locale.ROOT),
-                    inv.settlementName().orElse(""),
+                    settlement.get(),
                     inv.issuedGameDay(),
                     inv.expiryDay(),
                     inv.strictCommitment(),
@@ -295,14 +328,15 @@ public final class SocialJournalService {
             if (letterEntries.size() >= SocialJournalSyncS2CPacket.MAX_LETTERS) {
                 break;
             }
+            dev.otectus.mcaconversations.social.correspondence.LetterSenders.Presentation shown = present.apply(letter);
             letterEntries.add(new SocialJournalSyncS2CPacket.LetterEntry(
                     letter.letterId(),
                     letter.senderVillagerId(),
-                    letter.senderName(),
+                    shown.sender(),
                     letter.kind().key(),
-                    letter.subjectKey(),
-                    letter.bodyKey(),
-                    letter.settlementName().orElse(""),
+                    shown.subject(),
+                    shown.body(),
+                    shown.settlement(),
                     letter.sentGameDay(),
                     letter.read(),
                     letter.playerReplyKey().orElse("")));
@@ -341,9 +375,24 @@ public final class SocialJournalService {
         }
 
         List<SocialRunecraftSyncS2CPacket.ReturnCardEntry> cards = new ArrayList<>();
-        for (var card : ReturnSummaryService.buildSummaryCards(
+        net.minecraft.server.MinecraftServer cardServer = player.getServer();
+        for (var card : ReturnSummaryService.buildLetterCards(
                 life, memories, sites, player.getUUID(),
-                PerspectiveVoiceRenderer.Voice.SETTLEMENT_CHRONICLER, businessDay)) {
+                PerspectiveVoiceRenderer.Voice.SETTLEMENT_CHRONICLER, businessDay,
+                letter -> {
+                    if (!letter.delivered() && dev.otectus.mcaconversations.compat.policy.PersonaAccess.modern()) {
+                        // Not yet through its delivery check, so not yet something to tell.
+                        return java.util.Optional.empty();
+                    }
+                    var shown = dev.otectus.mcaconversations.social.correspondence.LetterSenders.present(
+                            cardServer, player, letter);
+                    // Server-rendered prose cannot carry the neutral key: leave such a card out.
+                    return shown.senderVisible() && !dev.otectus.mcaconversations.social.correspondence
+                            .LetterSenders.NEUTRAL_KEY.equals(shown.sender())
+                            ? java.util.Optional.of(new ReturnSummaryService.LetterCardText(
+                                    shown.sender(), shown.settlement(), shown.subject()))
+                            : java.util.Optional.empty();
+                })) {
             cards.add(new SocialRunecraftSyncS2CPacket.ReturnCardEntry(
                     card.cardId(), card.proseLine(), card.recordedDay()));
         }

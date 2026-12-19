@@ -9,42 +9,42 @@
   "return_question": "conversations.cat.mobcompat",
   "leave_lines": {
     "en": [
-      "Duty waits for nobody—back to post!",
-      "Keep safe inside perimeter lines!",
-      "Steady hands till evening bells!"
+      "Work won't do itself. Back to my post!",
+      "Stay safe inside the fence line!",
+      "Catch you after the evening bell."
     ],
     "pt": [
-      "O servico nao espera—de volta ao posto!",
-      "Mantenha-se seguro dentro das cercas!",
-      "Maos firmes ate o toque da noite!"
+      "O serviço não se faz sozinho. De volta pro posto!",
+      "Fica seguro aqui dentro da cerca!",
+      "A gente se vê depois do sino da noite."
     ]
   },
   "ages": ["teen", "adult"],
   "leave_label": {
-    "en": "I'll let you get back to duty.",
-    "pt": "Vou deixar voce voltar ao seu oficio."
+    "en": "Good luck with the rest of your shift.",
+    "pt": "Bom resto de turno por aí."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else on the garrison or workshop shift?",
-      "pt": "Algo mais sobre a ronda ou a oficina?"
+      "en": "Anything else about the watch or workshop?",
+      "pt": "Mais alguma coisa sobre a ronda ou a oficina?"
     },
     "leave": {
-      "en": "Back to work, then.",
-      "pt": "De volta ao trabalho, entao."
+      "en": "Back to it, then.",
+      "pt": "De volta pro serviço, então."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Sharp patrols, straight furrows, and warm kitchen pots keep frontier villages standing proud.",
-        "Every watch bell and ledger counts when folks sleep behind fences through winter storms.",
-        "Fair pay and honest trust keep guards, recruits, and hands standing upright."
+        "Alert patrols, straight crop rows, and a hot kitchen pot keep a frontier town standing.",
+        "Every night watch and supply list matters when everyone's trying to sleep through winter storms.",
+        "Fair pay and real trust keep guards, soldiers, and camp hands showing up every morning."
       ],
       "pt": [
-        "Rondas atentas, canteiros firmes e cozinha aquecida sustentam qualquer vila de pe.",
-        "Cada sino vigiado e tarefa cumprida protege o sono de todo mundo.",
-        "Pagamento justo e confianca mantem guardas, recrutas e trabalhadores firmes."
+        "Ronda atenta, roça bem cuidada e panela quente no fogo é o que mantém uma vila de pé.",
+        "Cada vigia e cada tarefa conta quando todo mundo tenta dormir numa tempestade de inverno.",
+        "Pagamento justo e confiança de verdade mantêm guardas, soldados e trabalhadores firmes todo dia."
       ]
     },
     "open": {
@@ -57,18 +57,18 @@
       "obligations": ["clarify", "acknowledge"],
       "prompt": {
         "en": "Boots, banners, and honest sweat.",
-        "pt": "Botas, estandartes e suor honesto."
+        "pt": "Botas, estandartes e trabalho duro."
       },
       "lines": {
         "en": [
-          "Quiet shifts look plain until raiders or creepers test the weakest gatepost after midnight.",
-          "Takes whole crews—watches, camp recruits, and steady workers—to turn scattered huts into a home.",
-          "Hot bread smells twice sweeter after guarding wet timber lanes four hours straight."
+          "A calm night shift looks boring right up until creepers or raiders test the back gate at midnight.",
+          "It takes the whole crew, guards, recruits, and camp hands, to turn scattered huts into a home.",
+          "Warm bread smells twice as good after four hours walking a rainy patrol."
         ],
         "pt": [
-          "Turnos calmos parecem simples ate algum perigo testar o portao apos a meia-noite.",
-          "E preciso gente junta—vigias, soldados e trabalhadores—para transformar cabanas em lar.",
-          "Pao quente cheira duas vezes melhor depois de quatro horas na ronda umida."
+          "Turno calmo parece monótono até um creeper ou saqueador testar o portão dos fundos à meia-noite.",
+          "Precisa da equipe inteira, guardas, soldados e trabalhadores, pra transformar cabanas num lar.",
+          "Pão quentinho cheira duas vezes melhor depois de quatro horas fazendo ronda na chuva."
         ]
       },
       "replies": [
@@ -79,12 +79,12 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What keeps morale steady through long shifts?",
-            "pt": "O que mantem o animo firme nos turnos mais longos?"
+            "en": "What keeps everyone's spirits up on long shifts?",
+            "pt": "O que mantém o ânimo do pessoal nos turnos longos?"
           },
-          "phrases": ["what keeps morale steady on long shifts", "how do guards and workers keep morale up"],
+          "phrases": ["what keeps morale up on long shifts", "how does the crew keep spirits up on duty"],
           "phrases_pt": ["o que mantem o moral alto durante o turno", "como aguentam turnos pesados"],
-          "requires_any": ["morale", "shifts", "animo", "turnos", "turno"],
+          "requires_any": ["spirits", "morale", "shifts", "animo", "turnos", "turno"],
           "disposition": {"warmth": 1, "familiarity": 2},
           "reaction": {
             "id": "explained",
@@ -92,14 +92,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Clean dry boots, hot supper at dusk, and knowing nobody forgets your name once trouble passes.",
-                "Partners who take turns without grumbling keep spirits steady all week.",
-                "Watching kids run safe through daytime squares earns back every cold dawn watch."
+                "Dry boots, hot supper at dusk, and knowing people remember your name once trouble blows over.",
+                "Crewmates who take their turn without whining get you through any rough week.",
+                "Seeing kids run around the square safe in the morning makes every cold night watch worth it."
               ],
               "pt": [
-                "Botas secas, janta quente e saber que ninguem esquece o seu esforco depois da tempestade.",
-                "Colegas que dividem o peso sem reclamacao seguram qualquer semana.",
-                "Ver a praca viva e segura de manha compensa cada madrugada fria."
+                "Bota seca, janta quente e saber que o pessoal ainda lembra do seu nome depois que o susto passa.",
+                "Colega que divide o peso sem ficar resmungando segura qualquer semana pesada.",
+                "Ver a criançada correndo segura na praça de manhã faz toda madrugada gelada valer a pena."
               ]
             }
           }
@@ -111,12 +111,12 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Villages owe everything to steady workers and sentries like you.",
-            "pt": "A vila deve tudo a trabalhadores e guardas firmes assim."
+            "en": "Villages owe a lot to dependable workers and sentries like you.",
+            "pt": "A vila deve muito a trabalhadores e guardas firmes assim."
           },
-          "phrases": ["villages owe everything to workers and guards"],
+          "phrases": ["villages owe a lot to dependable sentries"],
           "phrases_pt": ["vilas devem muito aos guardas e trabalhadores"],
-          "requires_any": ["workers", "sentries", "trabalhadores", "guardas"],
+          "requires_any": ["dependable", "sentries", "trabalhadores", "guardas"],
           "disposition": {"warmth": 2, "respect": 2},
           "affection": {
             "decision": "topic.service_ways.thanked",
@@ -130,14 +130,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Appreciate hearing it! Plain thanks lightens stiff shoulders nicely.",
-                "Glad someone notices gate-duty before torches catch fire!",
-                "We keep standing proud while roofs here shine safe."
+                "Hey, appreciate that! A simple thank-you takes a lot of ache out of sore shoulders.",
+                "Good to hear someone notices gate duty before the alarm bell actually rings!",
+                "Happy to keep standing watch while these roofs stay safe."
               ],
               "pt": [
-                "Bom demais ouvir isso! Reconhecimento sincero alivia o cansaco nos ombros.",
-                "Otimo ver alguem reparar no servico antes mesmo do alarme tocar!",
-                "Seguimos de cabeca erguida enquanto o vilarejo estiver em paz."
+                "Poxa, valeu mesmo! Um obrigado sincero alivia bastante o peso nos ombros.",
+                "Bom ver alguém reparar no serviço do portão antes mesmo do alarme tocar!",
+                "A gente segue na vigia feliz enquanto as casas estiverem seguras."
               ]
             }
           }
@@ -149,12 +149,12 @@
           "tone": "blunt",
           "outcome": "resisted",
           "label": {
-            "en": "Plain hired hands just follow orders for coin.",
-            "pt": "Maos alugadas so cumprem ordens por moedas."
+            "en": "Hired hands just follow orders for coin.",
+            "pt": "Gente contratada só cumpre ordens por moedas."
           },
           "phrases": ["hired hands just follow orders for coin"],
           "phrases_pt": ["contratados so trabalham por esmeraldas"],
-          "requires_any": ["hired", "orders", "alugadas", "ordens", "contratados"],
+          "requires_any": ["hired", "orders", "contratada", "ordens", "contratados"],
           "disposition": {"warmth": -2, "tension": 2},
           "affection": {
             "decision": "topic.service_ways.dismissed",
@@ -168,14 +168,14 @@
             "polarity": "negative",
             "lines": {
               "en": [
-                "Coin buys boots, never loyalty across firelines—remember that difference.",
-                "Think you can run watches and harvests solo? Give it one long winter.",
-                "Talk cheap outside the wall when somebody else takes arrows."
+                "Coin buys a pair of boots, not somebody willing to stand in the fireline. Big difference.",
+                "Think you can run the watch and bring in the harvest solo? Try it for one winter.",
+                "Easy to talk cheap outside the wall when someone else is catching the arrows."
               ],
               "pt": [
-                "Moeda compra bota, mas nao compra coragem na hora do cerco.",
-                "Tente segurar portao e lavoura sozinho num inverno inteiro antes de falar.",
-                "Conversa facil de quem nao fica na linha de frente."
+                "Moeda compra bota, mas não compra quem aguenta a linha de frente. Grande diferença.",
+                "Acha que dá conta da ronda e da colheita sozinho? Tenta segurar um inverno inteiro.",
+                "Fácil falar de fora do muro quando é outro que leva as flechas."
               ]
             }
           }
@@ -191,19 +191,19 @@
       "shape": "observe",
       "obligations": ["clarify", "acknowledge"],
       "prompt": {
-        "en": "Camp suppers and shared trust.",
-        "pt": "Ceia de campo e confianca mutua."
+        "en": "Camp suppers and having each other's backs.",
+        "pt": "Janta no acampamento e confiança mútua."
       },
       "lines": {
         "en": [
-          "After bells calm down, guards trade patrol tales alongside tired woodcutters beside hearth benches.",
-          "Shared bread crust tastes grander when whole shifts sit together trading jokes.",
-          "Nobody thrives solo past fence lines—trust holds village walls tighter than oak logs."
+          "Once the evening bell rings, guards swap patrol stories with tired woodcutters over by the fire.",
+          "Even plain bread tastes great when the whole shift sits down together cracking jokes.",
+          "Nobody lasts long solo past the fence line. Trust holds a town together better than oak logs."
         ],
         "pt": [
-          "Depois do toque da noite, vigias e lenhadores trocam causos no banco da lareira.",
-          "Pao dividido rende risada e descanso mesmo apos dia puxado.",
-          "Ninguem aguenta sozinho fora dos muros—confianca segura mais que estaca de carvalho."
+          "Depois do sino da noite, guardas e lenhadores trocam causos no banco perto do fogo.",
+          "Até pão seco fica bom quando o turno inteiro senta junto dando risada.",
+          "Ninguém aguenta sozinho fora da cerca. Confiança segura uma vila melhor que tronco de carvalho."
         ]
       },
       "replies": [
@@ -214,11 +214,11 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Call out if perimeter fences or tools ever run short.",
-            "pt": "Avise se faltarem reparos na cerca ou ferramentas."
+            "en": "Give me a shout if your fences or tools ever run short.",
+            "pt": "Me chama se faltar material pra cerca ou ferramentas."
           },
           "phrases": ["let me know if fences or tools run short"],
-          "phrases_pt": ["avise se precisar de reparo ou ferramenta"],
+          "phrases_pt": ["avise se precisar de cerca ou ferramenta"],
           "requires_any": ["fences", "tools", "cerca", "ferramentas", "ferramenta"],
           "disposition": {"trust": 2, "warmth": 2},
           "reaction": {
@@ -227,14 +227,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Mighty decent of you—extra timber spikes and spare bows never gather dust!",
-                "Count on clear eyes and clean lanes along every square!",
-                "Good neighbors save whole harvests on rough nights!"
+                "Really decent of you! Extra timber and spare bows never sit around gathering dust here.",
+                "We'll keep our eyes sharp and the village square clean for you.",
+                "Good neighbors save whole harvests when rough nights roll in!"
               ],
               "pt": [
-                "Atitude nobre—madeira extra e ferramenta limpa nunca ficam paradas!",
-                "Pode contar conosco para manter a praca sempre em ordem!",
-                "Bons vizinhos salvam qualquer noite dificil!"
+                "Muito gente boa da sua parte! Madeira extra e arco reserva nunca ficam parados aqui.",
+                "Pode deixar com a gente pra manter o olho vivo e a praça em ordem.",
+                "Vizinho bom salva a colheita inteira quando a noite aperta!"
               ]
             }
           }
@@ -246,12 +246,12 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Which small victory makes a tough shift feel worth it?",
-            "pt": "Qual pequena vitoria faz um turno duro valer a pena?"
+            "en": "What small win makes a tough shift feel worth it?",
+            "pt": "Qual pequena vitória faz um turno pesado valer a pena?"
           },
           "phrases": ["what small victory makes a hard shift worth it"],
           "phrases_pt": ["o que faz um turno dificil valer a pena"],
-          "requires_any": ["victory", "worth", "vitoria", "valer"],
+          "requires_any": ["win", "victory", "worth", "vitoria", "valer"],
           "disposition": {"warmth": 2, "familiarity": 1},
           "reaction": {
             "id": "answered",
@@ -259,14 +259,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Spotting dawn fog lift smoothly with zero broken lanterns and full pantry bins!",
-                "Settling scared travelers comfortably inside gatehouses till storm rain quits.",
-                "Knowing tomorrow runs brighter because today's hands held steady!"
+                "Watching morning fog clear with zero broken lanterns and a full pantry!",
+                "Getting a soaked traveler inside the gatehouse before a storm really breaks.",
+                "Knowing tomorrow goes smoother because our crew held the line today!"
               ],
               "pt": [
-                "Ver o sol nascer sem nenhuma lanterna quebrada e despensa cheia!",
-                "Acolher viajante cansado ate a tempestade baixar la fora.",
-                "Saber que o amanha segue firme por causa do trabalho de hoje!"
+                "Ver a neblina da manhã sumir sem nenhuma lanterna quebrada e com a despensa cheia!",
+                "Colocar viajante encharcado pra dentro do portão antes da tempestade estourar.",
+                "Saber que amanhã vai ser tranquilo porque a equipe segurou as pontas hoje!"
               ]
             }
           }
@@ -290,17 +290,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 32,
-      "prompt": {"en": "Perimeter patrol and iron golem flank.", "pt": "Patrulha e guarda da cerca."},
+      "prompt": {"en": "Fence patrols and backing up the golem.", "pt": "Patrulha na cerca e apoio ao golem."},
       "lines": {
         "en": [
-          "Iron golems hit hard, yet a guard spots fence gaps and tree-line scouts ten minutes sooner!",
-          "Shields stay oiled when creeping grass rattles outside lantern glow.",
-          "Patrol cadence never rushes—cover blind orchard corners first every twilight."
+          "Iron golems hit hard, sure, but a guard spots broken fences and scouts ten minutes sooner!",
+          "I keep my shield oiled and ready whenever tall grass starts rustling past the torchlight.",
+          "Good patrols don't rush. Check the dark orchard corners first right as dusk settles."
         ],
         "pt": [
-          "Golens batem forte, mas um guarda atento acha frestas e batedores bem antes!",
-          "Escudo lubrificado nao falha quando ha movimento na borda das tochas.",
-          "Ronda firme cobre primeiro os cantos escuros do pomar ao entardecer."
+          "Golem de ferro bate pesado, claro, mas um guarda atento vê cerca quebrada e batedor bem antes!",
+          "Deixo meu escudo sempre pronto quando o mato começa a mexer fora da luz das tochas.",
+          "Ronda boa não corre. Primeiro a gente olha os cantos escuros do pomar logo que escurece."
         ]
       },
       "replies": [
@@ -310,10 +310,10 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "Which edge of town draws raiders most nights?", "pt": "Que lado da vila costuma dar mais alerta?"},
-          "phrases": ["which side of the village draws raiders"],
+          "label": {"en": "Which edge of town sees the most raiders at night?", "pt": "Qual lado da vila costuma dar mais alerta de noite?"},
+          "phrases": ["which side of town draws raiders most nights"],
           "phrases_pt": ["qual lado da vila exige mais vigia"],
-          "requires_any": ["edge", "draws", "lado", "alerta"],
+          "requires_any": ["edge", "raiders", "lado", "alerta"],
           "disposition": {"respect": 2},
           "reaction": {
             "id": "briefed",
@@ -321,14 +321,14 @@
             "polarity": "mixed",
             "lines": {
               "en": [
-                "Dark tree overhangs near rear pastures—always keep spare torches burning there!",
-                "Unlit creek beds draw skeletons straight past garden hedges unless fences stay double-high.",
-                "Bridges bottleneck cleanly so bows hold twice as long!"
+                "Low tree branches behind the pastures. We always keep extra torches burning back there!",
+                "Dark creek beds bring skeletons straight up to the gardens if the fences aren't tall enough.",
+                "Narrow bridges funnel them cleanly, so two archers can hold that side twice as long!"
               ],
               "pt": [
-                "Copas fechadas atras dos pastos—sempre deixamos tochas extras ali!",
-                "Margens escuras trazem esqueletos se as cercas estiverem baixas.",
-                "Pontes estreitas facilitam segurar qualquer avanco!"
+                "Árvores baixas atrás dos pastos. A gente sempre deixa tocha extra acesa por lá!",
+                "Margem escura de riacho traz esqueleto direto pros quintais se a cerca tiver baixa.",
+                "Ponte estreita afunila tudo, aí dois arqueiros seguram aquele lado o dobro do tempo!"
               ]
             }
           }
@@ -339,10 +339,10 @@
           "answers": ["acknowledge"],
           "tone": "plain",
           "outcome": "appreciated",
-          "label": {"en": "Villages walk free thanks to vigilant sentries.", "pt": "A praca fica tranquila gracas a guardas vigilantes."},
+          "label": {"en": "People sleep easier knowing sharp guards are watching the gate.", "pt": "Todo mundo dorme melhor sabendo que tem guardas atentos no portão."},
           "phrases": ["villages stay safe thanks to vigilant guards"],
           "phrases_pt": ["vila segura gracas a guardas atentos"],
-          "requires_any": ["vigilant", "sentries", "tranquila", "vigilantes", "guardas"],
+          "requires_any": ["guards", "vigilant", "guardas", "atentos"],
           "disposition": {"respect": 3},
           "reaction": {
             "id": "proud",
@@ -350,14 +350,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Proud duty! Keep gates lit cleanly and trouble stays past hills.",
-                "Walk safely between fences, friend.",
-                "Respect keeps guards prouder than shiny capes!"
+                "Happy to do it! Keep the gates lit and trouble stays out past the hills.",
+                "Walk safe around town, friend.",
+                "Hearing that beats a shiny cape any day!"
               ],
               "pt": [
-                "Dever cumprido com honra! Portoes acesos mantem perigo distante.",
-                "Siga em seguranca pela vila, amigo.",
-                "Respeito vale mais que capa cara!"
+                "Dever cumprido com gosto! Portão iluminado deixa o perigo bem longe.",
+                "Vai em paz pela vila, amigo.",
+                "Ouvir isso vale mais que capa bonita!"
               ]
             }
           }
@@ -379,17 +379,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 32,
-      "prompt": {"en": "Marching kit and garrison drill.", "pt": "Marcha e disciplina de quartel."},
+      "prompt": {"en": "Marching gear and drill yard work.", "pt": "Marcha e treino no quartel."},
       "lines": {
         "en": [
-          "Rations dry, bowstrings waxed, and shields banded tight—a regiment moves on readiness before orders arrive!",
-          "Long forced marches test boots faster than skirmishes; smart captains rest horses beside cool streams.",
-          "Drill yard bruises sting less than real ambush blunders."
+          "Dry rations, waxed bowstrings, tight shield straps. A good unit is ready before orders drop!",
+          "Forced marches wreck boots way faster than skirmishes. Smart captains rest horses by a stream.",
+          "A bruise in the drill yard hurts a lot less than a sloppy mistake in a real ambush."
         ],
         "pt": [
-          "Racoes secas, cordas preparadas e escudos alinhados—regimento bom ja esta pronto antes da ordem!",
-          "Marchas longas gastam mais bota que escaramuça; bom comando cuida do ritmo da tropa.",
-          "Hematoma de treino doi menos que erro real no campo."
+          "Ração seca, corda encerada e escudo firme. Tropa boa já tá pronta antes da ordem chegar!",
+          "Marcha longa gasta bota bem mais rápido que briga. Capitão esperto descansa os cavalos no riacho.",
+          "Roxo de treino dói bem menos que erro bobo numa emboscada de verdade."
         ]
       },
       "replies": [
@@ -399,10 +399,10 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "What makes a company hold together under hard fire?", "pt": "O que segura uma companhia unida sob pressao?"},
+          "label": {"en": "What holds a company together when the arrows start flying?", "pt": "O que mantém a companhia unida quando o bicho pega?"},
           "phrases": ["what holds a recruit company together under pressure"],
           "phrases_pt": ["o que mantem a tropa firme sob pressao"],
-          "requires_any": ["company", "fire", "companhia", "pressao"],
+          "requires_any": ["company", "arrows", "pressure", "companhia", "tropa", "pressao"],
           "disposition": {"respect": 2},
           "reaction": {
             "id": "answered",
@@ -410,14 +410,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Trusting your shield-partner beside you and never running ragged after scattered loot!",
-                "Clear trumpet calls cutting smoothly past battle noise keep columns turning intact.",
-                "Fair leadership earns twice the march speed of shouted threats."
+                "Trusting the partner on your shield side and not breaking ranks to chase loose loot!",
+                "Clear horn calls that cut through the noise so the whole column turns together.",
+                "A fair captain gets twice the march out of a unit compared to one who just yells."
               ],
               "pt": [
-                "Confiar no parceiro ao lado e nao quebrar formacao sem ordem!",
-                "Toques claros de comando mantem o pelotao inteiro alinhado.",
-                "Lideranca justa faz soldados marcharem duas vezes mais longe."
+                "Confiar no parceiro do lado e não quebrar formação pra sair catando espólio!",
+                "Toque claro de corneta que corta a gritaria e faz o pelotão inteiro virar junto.",
+                "Capitão justo tira o dobro de marcha da tropa sem precisar ficar berrando."
               ]
             }
           }
@@ -428,10 +428,10 @@
           "answers": ["acknowledge"],
           "tone": "plain",
           "outcome": "appreciated",
-          "label": {"en": "Sharp readiness shows before a single blade draws.", "pt": "Disciplina ja se nota antes mesmo de sacar a lamina."},
+          "label": {"en": "You can tell a sharp outfit before anyone even draws a sword.", "pt": "Dá pra ver tropa bem treinada antes mesmo de sacar a espada."},
           "phrases": ["sharp readiness shows before blades draw"],
           "phrases_pt": ["disciplina aparece antes mesmo do combate"],
-          "requires_any": ["readiness", "draws", "disciplina", "lamina"],
+          "requires_any": ["sword", "readiness", "draws", "draw", "treinada", "disciplina", "espada"],
           "disposition": {"respect": 3},
           "reaction": {
             "id": "saluted",
@@ -439,14 +439,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Discipline wins marches cleanly! Ready whenever horn calls!",
-                "Appreciated! Troops stand sharper under noticing eyes.",
-                "Stand steady out on your own travels!"
+                "Good prep wins the fight before contact! We're ready whenever the horn blows.",
+                "Thanks! Troops always stand a bit taller when someone notices the effort.",
+                "Keep your guard up out on the roads too!"
               ],
               "pt": [
-                "Disciplina vence antes da batalha! Prontos ao primeiro toque!",
-                "Agradecido! A tropa responde com vigor redobrado.",
-                "Forca firme nas suas jornadas!"
+                "Preparo vence a luta antes mesmo do choque! Prontos assim que a corneta tocar.",
+                "Valeu! A tropa sempre estufa o peito quando alguém repara no esforço.",
+                "Mantém a guarda alta nas estradas também!"
               ]
             }
           }
@@ -468,17 +468,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 36,
-      "prompt": {"en": "Stewardship, charters, and tall crests.", "pt": "Comandos, cartas e responsabilidade."},
+      "prompt": {"en": "Banners, charters, and real command.", "pt": "Brasões, cartas e comando de verdade."},
       "lines": {
         "en": [
-          "High crests weigh heavier than broadswords when grain stocks shrink and road bridges collapse!",
-          "Honest stewardship serves banner-bearers and farmhands alike without hiding behind velvet.",
-          "Letters of command count zero unless soldiers trust fair quartermasters behind them."
+          "A fancy crest feels heavy fast when the grain bins run low and a main bridge washes out!",
+          "Real leadership means looking out for soldiers and farmhands alike, not hiding behind velvet.",
+          "Signed orders mean nothing if the troops don't trust the person paying their wages."
         ],
         "pt": [
-          "Brasoes altos pesam mais que espadas quando falta grao ou ponte cai!",
-          "Bom comando serve soldados e camponeses sem se esconder em veludo.",
-          "Ordem escrita vale pouco se a tropa nao confia em quem assina."
+          "Brasão bonito pesa rápido quando o celeiro esvazia e a ponte principal cai!",
+          "Comando de verdade cuida de soldado e lavrador igual, sem se esconder atrás de veludo.",
+          "Ordem assinada não vale nada se a tropa não confia em quem paga o soldo."
         ]
       },
       "replies": [
@@ -488,7 +488,7 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "How do nobles earn true loyalty rather than polite bows?", "pt": "Como nobres conquistam lealdade real alem de mesuras?"},
+          "label": {"en": "How do nobles earn real loyalty instead of polite bows?", "pt": "Como os nobres ganham lealdade de verdade além de reverência?"},
           "phrases": ["how do nobles earn real soldier loyalty"],
           "phrases_pt": ["como nobres ganham lealdade de verdade"],
           "requires_any": ["nobles", "loyalty", "nobres", "lealdade"],
@@ -499,14 +499,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Inspect rain leaks with them, count wages before banquets, and share cold camp watches fairly!",
-                "Keep promises signed in daylight cleanly through harsh winters.",
-                "Never send patrols down trails you refuse walking personally!"
+                "Check the roof leaks with them, pay wages before throwing banquets, and share a cold watch!",
+                "Keep the promises you made in summer when winter hits hard.",
+                "Never send a patrol down a trail you wouldn't walk yourself!"
               ],
               "pt": [
-                "Pagando soldo em dia, dividindo acampamento frio e ouvindo o quartel!",
-                "Cumprindo no inverno o que foi prometido no verao.",
-                "Nunca mandar soldado por trilha que voce mesmo nao enfrentaria!"
+                "Olha as goteiras com eles, paga o soldo antes do banquete e divide a vigia no frio!",
+                "Cumpre no inverno pesado o que você prometeu no verão.",
+                "Nunca manda patrulha pra uma trilha que você mesmo não encararia!"
               ]
             }
           }
@@ -517,10 +517,10 @@
           "answers": ["acknowledge"],
           "tone": "plain",
           "outcome": "appreciated",
-          "label": {"en": "A realm flourishes under fair stewardship.", "pt": "Terras prosperam sob comando justo."},
-          "phrases": ["realms flourish under fair stewardship"],
+          "label": {"en": "Whole counties do better with fair leadership at the top.", "pt": "A região inteira vai melhor com uma liderança justa no comando."},
+          "phrases": ["counties thrive under fair leadership"],
           "phrases_pt": ["terras crescem sob lideranca justa"],
-          "requires_any": ["stewardship", "flourish", "justo", "justa", "prosperam"],
+          "requires_any": ["leadership", "counties", "lideranca", "justa"],
           "disposition": {"respect": 3, "warmth": 1},
           "reaction": {
             "id": "honored",
@@ -528,14 +528,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Well spoken! Honor rests squarely on quiet care between campaigns.",
-                "Fair judgment travels swiftly across counties.",
-                "Always welcome inside honest counsel halls!"
+                "Well put! Honor is all about the everyday care between campaigns.",
+                "Word travels fast across counties when someone actually rules fair.",
+                "You're always welcome in my hall if you've got honest advice to share."
               ],
               "pt": [
-                "Palavra honrada! Grandeza mora no cuidado diario entre batalhas.",
-                "Justica verdadeira ganha respeito por toda fronteira.",
-                "Conselhos sensatos tem sempre boa recepcao!"
+                "Bem colocado! Honra tá no cuidado do dia a dia entre uma campanha e outra.",
+                "A fama corre rápido pela fronteira quando alguém governa de forma justa.",
+                "As portas do salão tão sempre abertas pra conselho honesto."
               ]
             }
           }
@@ -557,17 +557,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 32,
-      "prompt": {"en": "Calloused palms and simmering pans.", "pt": "Maos calejadas e panela quente."},
+      "prompt": {"en": "Calloused hands and simmering pots.", "pt": "Mãos calejadas e panela no fogo."},
       "lines": {
         "en": [
-          "Armies march on full kettles and dry barns—steady workers build everything captains brag over!",
-          "Keep pan bottoms clean and axe handles wedged snug so morning chores spin without snags.",
-          "Hot roast and honest timber make even lonely outposts feel neighborly."
+          "Armies only move because someone cooked the stew and built dry barns. We do the real heavy lifting!",
+          "Clean pans and a tight axe handle keep morning chores moving without any headaches.",
+          "A hot roast and dry firewood make even a lonely outpost feel like a real neighborhood."
         ],
         "pt": [
-          "Exercito algum avanca sem comida quente e celeiro seco—trabalhadores seguram tudo!",
-          "Panela limpa e cabo bem preso garantem dia produtivo sem atraso.",
-          "Cozinha acesa e madeira seca transformam acampamento em lar!"
+          "Exército só marcha porque alguém fez a comida e ergueu celeiro seco. A gente segura o pesado!",
+          "Panela limpa e cabo de machado firme garantem a manhã inteira sem dor de cabeça.",
+          "Carne assada e lenha seca fazem até posto isolado parecer vizinhança de verdade."
         ]
       },
       "replies": [
@@ -577,10 +577,10 @@
           "answers": ["clarify"],
           "tone": "gentle",
           "outcome": "engaged",
-          "label": {"en": "What work brings deepest satisfaction before sunset bells?", "pt": "Que tarefa da mais orgulho no fim do expediente?"},
-          "phrases": ["what task brings deepest pride by sunset"],
+          "label": {"en": "What part of the job feels best at the end of the day?", "pt": "Qual parte do trabalho dá mais orgulho no fim do dia?"},
+          "phrases": ["what task brings the most pride by sunset"],
           "phrases_pt": ["qual tarefa traz satisfacao ao fim do dia"],
-          "requires_any": ["satisfaction", "sunset", "orgulho", "expediente", "satisfacao"],
+          "requires_any": ["feels", "pride", "sunset", "orgulho", "satisfacao"],
           "disposition": {"warmth": 2},
           "reaction": {
             "id": "shared",
@@ -588,14 +588,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Fresh loaves cooling on sills and neatly stacked timber ready before storm winds break!",
-                "Watching whole garrisons finish bowls clean without wasting a spoonful!",
-                "Tools wiped, floor swept, and peaceful stars winking overhead."
+                "Fresh loaves cooling on the sill and a neat stack of dry wood right before a storm hits!",
+                "Watching the whole crew scrape their bowls clean without leaving a spoonful behind!",
+                "Tools wiped down, floor swept, and clear stars coming out overhead."
               ],
               "pt": [
-                "Pao dourado esfriando e lenha seca empilhada antes da chuva cair!",
-                "Ver o grupo inteiro bem alimentado depois de marcha longa!",
-                "Ferramentas limpas no lugar e ceu calmo no fim da tarde."
+                "Pão fresquinho esfriando na janela e pilha de lenha seca pronta antes da chuva desabar!",
+                "Ver o pessoal inteiro raspar o prato sem sobrar nem uma colherada!",
+                "Ferramenta limpa no lugar, chão varrido e o céu abrindo estrelado lá fora."
               ]
             }
           }
@@ -606,10 +606,10 @@
           "answers": ["acknowledge"],
           "tone": "gentle",
           "outcome": "appreciated",
-          "label": {"en": "Folks forget workers are the real backbone here.", "pt": "As vezes esquecem que voces sao a base de tudo aqui."},
+          "label": {"en": "People forget you workers are the real backbone here.", "pt": "O pessoal esquece que vocês são a verdadeira base de tudo aqui."},
           "phrases": ["workers are the true backbone of the camp"],
           "phrases_pt": ["trabalhadores sao a verdadeira base da vila"],
-          "requires_any": ["backbone", "forget", "base", "esquecem"],
+          "requires_any": ["backbone", "forget", "base", "esquece"],
           "disposition": {"warmth": 3, "trust": 1},
           "reaction": {
             "id": "warm",
@@ -617,14 +617,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Means worlds hearing someone say that! Steady hands keep roofs upright.",
-                "Stop by hot pots anytime cold drizzle drags long!",
-                "Blessed kind words brighten hard weekdays!"
+                "Means a lot hearing someone say that! Good hands are what keep every roof standing.",
+                "Swing by the kitchen anytime cold rain drags on too long!",
+                "Kind words like that make a long week go down way easier."
               ],
               "pt": [
-                "Faz bem demais ouvir isso! Trabalho firme sustenta todos.",
-                "Passe perto da cozinha quando o frio apertar!",
-                "Gentileza assim alivia qualquer semana pesada!"
+                "Faz bem demais ouvir isso! Mão firme é o que mantém cada telhado de pé.",
+                "Passa perto da cozinha sempre que a chuva fria judiar!",
+                "Gentileza assim deixa qualquer semana pesada bem mais leve."
               ]
             }
           }

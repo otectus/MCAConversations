@@ -84,4 +84,4 @@ the verified companion tuple per release is kept once, in `MCAReputation/docs/FA
   Kingdoms' mod id is `mcakingdoms` since its 0.1.1 rename; companions declare it and, for one release,
   the old `ultima_kingdoms` id too (`compat/KingdomsIdentity` here).
 - **MCA: Reputation's capability strings are drift-checked** by every consumer at startup, and the
-  `1.21.1 Ports/` NeoForge trees mirror every change made here.
+  nested `neoforge-1.21.1/` trees mirror every change made here.

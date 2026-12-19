@@ -12,14 +12,14 @@
   "return_question": "conversations.cat.heartstead",
   "leave_lines": {
     "en": [
-      "Good luck with your errands around town — appreciate the help!",
-      "Thanks for listening either way. Flag me down when your pack's light.",
-      "See you once the dust settles from today's favors."
+      "Good luck with everything around town. Thanks for the help!",
+      "Thanks for hearing me out anyway. Come find me when you're free.",
+      "Catch you once today's errands are out of the way."
     ],
     "pt": [
-      "Boa sorte nas entregas pela vila — valeu mesmo pela força!",
-      "Obrigado por ouvir de qualquer forma. Me chama quando tiver livre.",
-      "A gente se vê assim que resolver os favores de hoje."
+      "Boa sorte com as suas coisas pela vila. Valeu pela força!",
+      "Valeu por me ouvir de qualquer jeito. Me chama quando tiver livre.",
+      "A gente se vê depois que a correria de hoje passar."
     ]
   },
   "ages": [
@@ -27,30 +27,30 @@
     "adult"
   ],
   "leave_label": {
-    "en": "We'll sort out favors later.",
+    "en": "We can figure out favors later.",
     "pt": "Depois a gente vê esses favores."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about village favors?",
-      "pt": "Mais alguma coisa sobre os favores?"
+      "en": "Anything else about favors around town?",
+      "pt": "Mais alguma coisa sobre os favores da vila?"
     },
     "leave": {
-      "en": "Happy to help when time allows.",
-      "pt": "Sempre às ordens quando der tempo."
+      "en": "Happy to help whenever I can.",
+      "pt": "Ajudo sempre que der."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Between harvests, deliveries, and lost tools, neighbors always appreciate an extra pair of hands.",
-        "Most village favors aren't grand quests — just honest chores someone needed done before dark.",
-        "Whenever you help someone out here, folks remember you came through."
+        "Between harvests, deliveries, and lost tools, everyone here could use an extra hand.",
+        "Favors around here aren't big adventures. Usually somebody just needs a quick chore done before dark.",
+        "When you help a neighbor out around here, people don't forget it."
       ],
       "pt": [
-        "Entre colheitas, recados e ferramentas perdidas, uma mão amiga sempre salva o dia.",
-        "Quase todo favor por aqui é coisa simples — só alguém precisando de ajuda antes de escurecer.",
-        "Quando você ajuda um vizinho, o pessoal não esquece tão cedo."
+        "Entre colheitas, entregas e ferramentas sumidas, todo mundo precisa de uma mãozinha.",
+        "Favor por aqui não é aventura. Quase sempre é só alguém precisando de ajuda antes da noite.",
+        "Quando você dá uma força pra um vizinho aqui, o pessoal não esquece."
       ]
     },
     "open": {
@@ -65,19 +65,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Small favors and neighborly help.",
-        "pt": "Favores e ajuda entre vizinhos."
+        "en": "Favors and helping out around town.",
+        "pt": "Favores e ajuda pela vila."
       },
       "lines": {
         "en": [
-          "Sometimes a missing bundle of goods holds up somebody's entire afternoon until a traveler steps in.",
-          "Neighbors trade small favors all week — fetch this, deliver that, keep the whole town turning.",
-          "Whenever I've got an errand lined up, I try to explain why it matters rather than barking orders."
+          "Sometimes one missing delivery holds up somebody's whole afternoon until someone helps out.",
+          "Neighbors trade small favors all week. Grab this, drop off that, and somehow the town keeps running.",
+          "When I ask for a favor, I like telling you why I need it instead of just bossing you around."
         ],
         "pt": [
-          "Às vezes falta uma entrega boba que trava a tarde inteira até alguém dar uma força.",
-          "O pessoal troca favores a semana toda — busca ali, entrega acolá, e a vila não para.",
-          "Quando peço algum favor, prefiro explicar o motivo direito em vez de sair mandando."
+          "Às vezes uma entrega atrasada trava a tarde inteira de alguém até aparecer ajuda.",
+          "Os vizinhos trocam favores a semana toda. Busca aqui, leva ali, e assim a vila funciona.",
+          "Quando peço um favor, prefiro explicar por que preciso em vez de sair dando ordem."
         ]
       },
       "replies": [
@@ -90,18 +90,18 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Any time you're short on hands, just ask plainly.",
-            "pt": "Sempre que precisar de ajuda, pode pedir numa boa."
+            "en": "Any time you need a hand, just ask.",
+            "pt": "Sempre que precisar de uma mão, pode pedir."
           },
           "phrases": [
-            "any time youre short on hands just ask"
+            "any time you need a hand just ask"
           ],
           "phrases_pt": [
-            "sempre que precisar de ajuda pode pedir"
+            "sempre que precisar de uma mao pode pedir"
           ],
           "requires_any": [
-            "short",
-            "hands",
+            "hand",
+            "ask",
             "precisar",
             "pedir"
           ],
@@ -129,12 +129,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "You never dodge hard work — folks notice that faster than you think.",
-                "Appreciated! Half the relief is knowing who actually keeps their word."
+                "You never shy away from hard work. People notice that faster than you'd think.",
+                "Thanks! It really helps knowing I can actually count on you."
               ],
               "pt": [
-                "Você nunca foge de ajudar — o povo repara nisso bem rápido.",
-                "Valeu! Só de saber quem cumpre a palavra já dá um alívio danado."
+                "Você nunca foge de ajudar. O pessoal repara nisso bem rápido.",
+                "Valeu! Dá um alívio danado saber que posso contar com você."
               ]
             },
             "epistemic": "observed",
@@ -151,11 +151,11 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What kinds of errands usually pop up around here?",
+            "en": "What kinds of errands usually come up around here?",
             "pt": "Que tipo de favor costuma aparecer por aqui?"
           },
           "phrases": [
-            "what kinds of errands usually pop up"
+            "what kinds of errands usually come up"
           ],
           "phrases_pt": [
             "que tipo de favor costuma aparecer"
@@ -176,12 +176,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Pantry supplies running dry, timber shortages, messages for another block — honest everyday bottlenecks.",
-                "Things anyone on foot with room in their satchel can usually patch in one trip!"
+                "Running low on food, needing extra wood, dropping off messages. Just everyday stuff.",
+                "Mostly little stuff you can knock out in one quick trip if you've got pocket space."
               ],
               "pt": [
-                "Despensa vazia, falta de material, recado pro outro lado da rua — coisas do dia a dia.",
-                "Coisas que quem anda por fora resolve rápido e ainda fortalece a amizade."
+                "Comida acabando, falta de madeira, recado pro outro lado da vila. Coisa do dia a dia.",
+                "Quase sempre são coisas rápidas que você resolve numa viagem só."
               ]
             },
             "epistemic": "observed",
@@ -198,19 +198,19 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "A village that backs each other up stands through anything.",
-            "pt": "Vila unida assim aguenta qualquer aperto."
+            "en": "Neighbors who have each other's backs can handle anything.",
+            "pt": "Vizinhos que se apoiam dão conta de qualquer aperto."
           },
           "phrases": [
-            "village that backs each other stands through"
+            "neighbors who have each others backs can handle anything"
           ],
           "phrases_pt": [
-            "vila unida aguenta qualquer aperto"
+            "vizinhos que se apoiam dao conta de qualquer aperto"
           ],
           "requires_any": [
             "backs",
-            "stands",
-            "unida",
+            "handle",
+            "apoiam",
             "aperto"
           ],
           "disposition": {
@@ -224,12 +224,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Truth. Nobody builds a thriving town alone.",
-                "Couldn't have phrased it clearer myself."
+                "You're right. Nobody keeps a town going all by themselves.",
+                "Couldn't have said it better myself."
               ],
               "pt": [
-                "Pura verdade. Ninguém levanta uma vila forte sozinho.",
-                "Falou tudo."
+                "Verdade pura. Ninguém toca uma vila inteira sozinho.",
+                "Falou tudo, concordo em gênero e grau."
               ]
             },
             "epistemic": "observed",
@@ -252,19 +252,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Why coming through on favors sticks in memory.",
-        "pt": "Por que cumprir um favor marca tanto."
+        "en": "Why keeping your word matters.",
+        "pt": "Por que cumprir a palavra faz diferença."
       },
       "lines": {
         "en": [
-          "Anybody can pocket coin; I remember the person who remembered why I needed the help.",
-          "Failing an errand hurts far less when somebody's honest about hitting a wall instead of vanishing.",
-          "Keep an eye on Heartstead's mission board whenever you feel like pitching in cleanly."
+          "Anyone can take a reward. I remember the people who actually cared why I asked.",
+          "I don't even mind if an errand falls through, as long as you tell me instead of disappearing.",
+          "Check out the village mission board anytime you feel like pitching in."
         ],
         "pt": [
-          "Moeda qualquer um gasta; eu guardo é quem lembrou do motivo pelo qual pedi ajuda.",
-          "Quando alguém não consegue cumprir e avisa direito, já respeitamos mil vezes mais.",
-          "Sempre vale conferir as missões da vila quando quiser dar uma mão."
+          "Recompensa qualquer um aceita. Eu lembro é de quem se importou de verdade.",
+          "Eu nem ligo se um favor não der certo, desde que a pessoa avise em vez de sumir.",
+          "Dá uma olhada no mural de missões da vila sempre que quiser ajudar."
         ]
       },
       "replies": [
@@ -277,20 +277,20 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Honesty matters whether a job succeeds or stalls.",
-            "pt": "Sinceridade vale tanto quando dá certo quanto quando atrasa."
+            "en": "Being honest matters, even when things go wrong.",
+            "pt": "Ser sincero vale muito, mesmo quando algo dá errado."
           },
           "phrases": [
-            "honesty matters whether a job succeeds"
+            "being honest matters even when things go wrong"
           ],
           "phrases_pt": [
-            "sinceridade vale quando da certo ou atrasa"
+            "ser sincero vale muito mesmo quando da errado"
           ],
           "requires_any": [
-            "honesty",
-            "succeeds",
-            "sinceridade",
-            "atrasa"
+            "honest",
+            "matters",
+            "sincero",
+            "errado"
           ],
           "disposition": {
             "trust": 2,
@@ -303,12 +303,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Always. Word travels fast when someone shoots straight around here.",
-                "Exactly right — trust is the hardest currency to mint."
+                "For sure. Word gets around fast when people know you shoot straight.",
+                "Exactly. Once you break someone's trust, it's tough to earn back."
               ],
               "pt": [
-                "Sempre. Gente direita ganha respeito rápido aqui.",
-                "Exato — confiança é a moeda mais valiosa de todas."
+                "Com certeza. Gente direita ganha respeito rápido por aqui.",
+                "Exato. Confiança é fácil de perder e difícil de recuperar."
               ]
             },
             "epistemic": "observed",
@@ -325,20 +325,20 @@
           "tone": "blunt",
           "outcome": "rebuffed",
           "label": {
-            "en": "I've got enough problems of my own right now.",
-            "pt": "Já tenho problema meu que chegue agora."
+            "en": "I've got plenty of my own problems to deal with.",
+            "pt": "Já tenho problema meu demais pra resolver agora."
           },
           "phrases": [
-            "got enough problems of my own"
+            "ive got plenty of my own problems"
           ],
           "phrases_pt": [
-            "ja tenho problema meu que chegue"
+            "ja tenho problema meu demais"
           ],
           "requires_any": [
             "problems",
-            "own",
+            "plenty",
             "problema",
-            "chegue"
+            "demais"
           ],
           "disposition": {
             "warmth": -1
@@ -350,12 +350,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Fair enough. Nobody expects you to carry the whole settlement alone.",
-                "Suit yourself. Catch me if things ever quiet down."
+                "That's fine. Nobody expects you to fix everything around town.",
+                "Suit yourself. Find me later if your schedule clears up."
               ],
               "pt": [
-                "Justo. Ninguém espera que você carregue a vila nas costas sozinho.",
-                "Sem estresse. Quando desafogar, a gente conversa."
+                "Tudo bem. Ninguém tá esperando que você resolva tudo na vila.",
+                "Você que sabe. Me chama depois se der uma folga aí."
               ]
             },
             "epistemic": "observed",
@@ -408,14 +408,14 @@
       },
       "lines": {
         "en": [
-          "Still thinking about \"%2$s\" — having you around makes sorting it out way less stressful.",
-          "Whenever you're ready on \"%2$s\", we can settle it right through Heartstead's quest panel.",
-          "Appreciated your interest in \"%2$s\" — means a lot not having to scramble alone."
+          "I've still got \"%2$s\" on my mind. Having you around makes it way less stressful.",
+          "Whenever you're done with \"%2$s\", we can wrap it up right on the quest panel.",
+          "Thanks for stepping up on \"%2$s\". It's a huge relief not handling it alone."
         ],
         "pt": [
-          "Ainda pensando em \"%2$s\" — ter você por perto já tira metade do peso.",
-          "Quando estiver tudo pronto para \"%2$s\", dá pra concluir certinho pelo painel de missões.",
-          "Valeu por olhar com carinho para \"%2$s\" — faz diferença não resolver tudo sozinho."
+          "Ainda tô pensando em \"%2$s\". Ter você por perto deixa tudo bem menos estressante.",
+          "Quando terminar \"%2$s\", a gente fecha direitinho pelo painel de missões.",
+          "Valeu por abraçar \"%2$s\". Faz muita diferença não ter que resolver isso sozinho."
         ]
       },
       "replies": [
@@ -428,20 +428,20 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I'm keeping an eye on it for you.",
-            "pt": "Pode deixar que estou cuidando disso."
+            "en": "I'm taking care of it for you.",
+            "pt": "Pode deixar que já tô cuidando disso."
           },
           "phrases": [
-            "im keeping an eye on it for you"
+            "im taking care of it for you"
           ],
           "phrases_pt": [
-            "pode deixar que estou cuidando disso"
+            "pode deixar que ja to cuidando disso"
           ],
           "requires_any": [
-            "keeping",
+            "taking",
+            "care",
             "cuidando",
-            "deixar",
-            "eye"
+            "deixar"
           ],
           "disposition": {
             "trust": 2,
@@ -461,12 +461,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "You never leave folks hanging — shout when you're ready!",
-                "Takes a load off my shoulders hearing that."
+                "You never leave anyone hanging. Just holler when you're ready!",
+                "Man, that's a huge relief to hear."
               ],
               "pt": [
-                "Você não deixa ninguém na mão — só chamar quando terminar!",
-                "Já me dá um baita alívio ouvir isso."
+                "Você nunca deixa ninguém na mão. Só me chamar quando terminar!",
+                "Nossa, que alívio ouvir isso."
               ]
             },
             "epistemic": "observed",
@@ -483,20 +483,20 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Remind me why this favor came up?",
-            "pt": "Por que mesmo você precisou disso?"
+            "en": "Remind me why you needed this favor again?",
+            "pt": "Me lembra por que você precisou desse favor?"
           },
           "phrases": [
-            "remind me why this favor came up"
+            "remind me why you needed this favor"
           ],
           "phrases_pt": [
-            "por que voce precisou disso"
+            "me lembra por que voce precisou desse favor"
           ],
           "requires_any": [
             "remind",
             "favor",
-            "precisou",
-            "disso"
+            "lembra",
+            "precisou"
           ],
           "disposition": {
             "familiarity": 1
@@ -511,12 +511,12 @@
             ],
             "lines": {
               "en": [
-                "Stock slipped behind while everyone focused on daily work — finishing \"%2$s\" gets things rolling again.",
-                "Just one of those bottlenecks around \"%2$s\" I couldn't untangle solo in time."
+                "We fell behind while everyone was swamped with chores. Finishing \"%2$s\" gets us back on track.",
+                "It's just a snag with \"%2$s\" that I couldn't sort out by myself in time."
               ],
               "pt": [
-                "O estoque atrasou enquanto todo mundo estava ocupado — fechar \"%2$s\" destrava tudo.",
-                "É um daqueles nós envolvendo \"%2$s\" que eu não ia dar conta sozinho a tempo."
+                "A gente atrasou enquanto tava todo mundo atolado. Terminar \"%2$s\" coloca tudo nos eixos.",
+                "Foi um imprevisto com \"%2$s\" que eu não ia dar conta de resolver sozinho a tempo."
               ]
             },
             "epistemic": "observed",

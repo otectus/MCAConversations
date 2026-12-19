@@ -1,57 +1,121 @@
 package dev.otectus.mcaconversations.network;
 
+import dev.otectus.mcaconversations.compat.policy.InteractionPolicy;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.network.NetworkEvent;
 
+import javax.annotation.Nullable;
+import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 import java.util.function.Supplier;
 
 /**
- * Server-validated Townstead special actions (Persona identity, active Townstead story offer,
- * on-duty Scribe career tree eligibility) available for the current MCA villager interaction.
+ * The server's interaction route for one villager incarnation, as one viewer meets it (protocol 9).
+ *
+ * <p>A full replacement, never a delta: it may grant (only as the reply to an
+ * {@link InteractionRouteQueryC2S} with the same {@link #request()}), or invalidate (any route other
+ * than generic, including the unsolicited {@code request == 0} the server sends when an interaction
+ * moves to its owner). It carries no Persona flag, story id, story label or reason: the client learns
+ * only what it may do, never why.
+ *
+ * <p>Wire, in order: {@code epoch:i64, dimension:ResourceLocation (≤256 bytes), subject:UUID,
+ * runtimeId:VarInt, request:i64, revision:i64, generation:i64, ttl:VarInt (0..40), route:u8, flags:u8,
+ * hasSession:bool, [session:UUID]}. Route codes are {@link InteractionPolicy.Route#wire()}, never
+ * ordinals. Flag bits: {@link #FLAG_GENERIC_PROFILE}, {@link #FLAG_CAREER_LINK},
+ * {@link #FLAG_NUMERIC_OVERLAY}; every bit is zero outside a generic route. A payload that breaks any
+ * of these bounds decodes as {@link #malformed()} and is dropped: it can never grant.
  */
 public record TownsteadSpecialActionsS2C(
-        UUID villagerId,
-        int entityId,
-        boolean persona,
-        String storyId,
-        String storyLabel,
-        boolean canOpenCareerTree) {
+        long epoch,
+        ResourceLocation dimension,
+        UUID subject,
+        int runtimeId,
+        long request,
+        long revision,
+        long generation,
+        int ttl,
+        @Nullable InteractionPolicy.Route route,
+        int flags,
+        @Nullable UUID session) {
 
-    public TownsteadSpecialActionsS2C {
-        storyId = storyId == null ? "" : storyId;
-        storyLabel = storyLabel == null ? "" : storyLabel;
-    }
+    public static final int FLAG_GENERIC_PROFILE = 1;
+    public static final int FLAG_CAREER_LINK = 1 << 1;
+    public static final int FLAG_NUMERIC_OVERLAY = 1 << 2;
+    public static final int KNOWN_FLAGS = FLAG_GENERIC_PROFILE | FLAG_CAREER_LINK | FLAG_NUMERIC_OVERLAY;
+    public static final int MAX_TTL = 40;
+    public static final int MAX_DIMENSION_BYTES = 256;
 
     static void encode(TownsteadSpecialActionsS2C message, FriendlyByteBuf buffer) {
-        buffer.writeUUID(message.villagerId);
-        buffer.writeVarInt(message.entityId);
-        buffer.writeBoolean(message.persona);
-        buffer.writeUtf(message.storyId, 128);
-        buffer.writeUtf(message.storyLabel, 256);
-        buffer.writeBoolean(message.canOpenCareerTree);
+        buffer.writeLong(message.epoch);
+        buffer.writeUtf(message.dimension.toString(), MAX_DIMENSION_BYTES);
+        buffer.writeUUID(message.subject);
+        buffer.writeVarInt(message.runtimeId);
+        buffer.writeLong(message.request);
+        buffer.writeLong(message.revision);
+        buffer.writeLong(message.generation);
+        buffer.writeVarInt(message.ttl);
+        buffer.writeByte(message.route == null ? 0 : message.route.wire());
+        buffer.writeByte(message.route == InteractionPolicy.Route.GENERIC ? message.flags & KNOWN_FLAGS : 0);
+        buffer.writeBoolean(message.session != null);
+        if (message.session != null) {
+            buffer.writeUUID(message.session);
+        }
     }
 
     static TownsteadSpecialActionsS2C decode(FriendlyByteBuf buffer) {
-        UUID villagerId = buffer.readUUID();
-        int entityId = buffer.readVarInt();
-        boolean persona = buffer.readBoolean();
-        String storyId = buffer.readUtf(128);
-        String storyLabel = buffer.readUtf(256);
-        boolean career = buffer.readBoolean();
-        return new TownsteadSpecialActionsS2C(villagerId, entityId, persona, storyId, storyLabel, career);
+        long epoch = buffer.readLong();
+        String rawDimension = buffer.readUtf(MAX_DIMENSION_BYTES);
+        UUID subject = buffer.readUUID();
+        int runtimeId = buffer.readVarInt();
+        long request = buffer.readLong();
+        long revision = buffer.readLong();
+        long generation = buffer.readLong();
+        int ttl = buffer.readVarInt();
+        int routeCode = buffer.readUnsignedByte();
+        int flags = buffer.readUnsignedByte();
+        UUID session = buffer.readBoolean() ? buffer.readUUID() : null;
+        ResourceLocation dimension = ResourceLocation.tryParse(rawDimension);
+        InteractionPolicy.Route route = InteractionPolicy.Route.fromWire(routeCode);
+        boolean bad = dimension == null
+                || rawDimension.getBytes(StandardCharsets.UTF_8).length > MAX_DIMENSION_BYTES
+                || runtimeId < 0 || ttl < 0 || ttl > MAX_TTL || route == null
+                || (flags & ~KNOWN_FLAGS) != 0
+                || (route != InteractionPolicy.Route.GENERIC && flags != 0)
+                || request < 0 || revision < 0;
+        if (bad) {
+            return malformedValue();
+        }
+        return new TownsteadSpecialActionsS2C(epoch, dimension, subject, runtimeId, request, revision, generation,
+                ttl, route, flags, session);
     }
 
     static void handle(TownsteadSpecialActionsS2C message, Supplier<NetworkEvent.Context> supplier) {
         NetworkEvent.Context context = supplier.get();
-        context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-                () -> () -> ConversationsNetwork.sink().townsteadActions(message)));
+        if (!message.malformed()) {
+            context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                    () -> () -> ConversationsNetwork.sink().townsteadActions(message)));
+        }
         context.setPacketHandled(true);
     }
 
-    public boolean hasStory() {
-        return !storyId.isBlank() || !storyLabel.isBlank();
+    private static TownsteadSpecialActionsS2C malformedValue() {
+        return new TownsteadSpecialActionsS2C(0L, new ResourceLocation("minecraft", "overworld"), new UUID(0L, 0L),
+                0, 0L, 0L, 0L, 0, null, 0, null);
+    }
+
+    /** A payload that broke a wire bound: dropped on arrival, never acted on. */
+    public boolean malformed() {
+        return route == null;
+    }
+
+    public boolean generic() {
+        return route == InteractionPolicy.Route.GENERIC;
+    }
+
+    public boolean has(int flag) {
+        return generic() && (flags & flag) == flag;
     }
 }

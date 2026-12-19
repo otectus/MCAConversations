@@ -12,14 +12,14 @@
   "return_question": "conversations.cat.personal",
   "leave_lines": {
     "en": [
-      "Step carefully out under the eaves.",
-      "We can pick this thread back up after sundown.",
-      "Best stay clear of open timber when noon strikes."
+      "I'll be around in the shade if you need me.",
+      "Catch me again after sunset if you want to keep talking.",
+      "I've got things to finish before dawn shows up."
     ],
     "pt": [
-      "Caminhe com cautela sob os beirais.",
-      "A gente retoma esse assunto depois do pôr do sol.",
-      "Melhor ficar longe do sol aberto perto do meio-dia."
+      "Vou estar pela sombra se precisar de mim.",
+      "Me procura depois do pôr do sol se quiser continuar o papo.",
+      "Tenho umas coisas pra terminar antes de amanhecer."
     ]
   },
   "ages": [
@@ -27,30 +27,30 @@
     "adult"
   ],
   "leave_label": {
-    "en": "I won't keep you out near the threshold.",
-    "pt": "Não vou segurar você perto da porta."
+    "en": "Good luck with the night shift.",
+    "pt": "Boa sorte no turno da noite."
   },
   "followup": {
     "prompt": {
-      "en": "Did you want to ask more about keeping these hours?",
-      "pt": "Quer perguntar mais sobre viver nesse horário?"
+      "en": "Anything else you wanted to ask about living at night?",
+      "pt": "Quer perguntar mais alguma coisa sobre viver à noite?"
     },
     "leave": {
-      "en": "Walk safe before dawn breaks.",
-      "pt": "Vá com cuidado antes que amanheça."
+      "en": "Stay safe out there tonight.",
+      "pt": "Se cuida aí fora hoje à noite."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Every chore shifts once daylight stops being kind — you learn every shadow between doorsteps.",
-        "Folks adjust slower than the sun does; some cross the lane faster, some leave curtains drawn.",
-        "Still have duties to keep after dusk, even when the square goes dead still."
+        "Everything changes once sunlight starts burning. You memorize every bit of shade in town.",
+        "Neighbors take a while to get used to it. Some cross the street faster, others pull their curtains.",
+        "I still have chores to finish after dark, even if the whole square is empty."
       ],
       "pt": [
-        "Cada tarefa muda quando a luz do dia castiga — a gente decora cada sombra entre as portas.",
-        "O povo demora mais que o sol para se acostumar; alguns mudam de calçada, outros só observam.",
-        "Ainda tenho obrigações quando a noite cai e a praça esvazia."
+        "Tudo muda quando a luz do sol passa a queimar. Você decora cada pedaço de sombra da vila.",
+        "Os vizinhos demoram pra se acostumar. Uns atravessam a rua mais rápido, outros fecham a cortina.",
+        "Ainda tenho minhas coisas pra fazer depois que escurece, mesmo com a praça vazia."
       ]
     },
     "open": {
@@ -65,19 +65,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Shifting my hours out of the sun.",
-        "pt": "Trocando os horários longe do sol."
+        "en": "Living out of the sun.",
+        "pt": "Vivendo longe do sol."
       },
       "lines": {
         "en": [
-          "Once daylight bites back, your whole calendar flips inside out — shutters down at sunrise, real work after dusk.",
-          "People think the thirst is the whole story, though half the adjustment is simply learning which roofs throw clean shade.",
-          "Hardest part is measuring how much room neighbors want between their lanterns and my footsteps."
+          "Once daylight starts burning, your whole schedule flips. Shutters closed at dawn, errands after dark.",
+          "Everyone asks about the thirst. Honestly, the real hassle is figuring out which roofs give good shade.",
+          "The awkward part is guessing how much space the neighbors want when we pass each other at night."
         ],
         "pt": [
-          "Quando a luz do dia passa a queimar, todo o relógio vira pelo avesso — janelas fechadas ao amanhecer, serviço só ao anoitecer.",
-          "Acham que a sede resume tudo, mas metade da mudança é decorar quais telhados dão sombra firme.",
-          "O mais difícil é medir quanta distância os vizinhos preferem entre as lanternas e os meus passos."
+          "Quando o sol começa a queimar, sua rotina vira do avesso. Janela fechada de manhã, tarefa só à noite.",
+          "Todo mundo pergunta da sede. Na real, o chato mesmo é descobrir quais telhados fazem sombra boa.",
+          "O mais sem graça é tentar adivinhar quanto espaço os vizinhos querem quando a gente se cruza à noite."
         ]
       },
       "replies": [
@@ -90,22 +90,22 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How do you manage chores while everyone else sleeps?",
-            "pt": "Como você dá conta do serviço enquanto a vila dorme?"
+            "en": "How do you get chores done while everyone else is asleep?",
+            "pt": "Como você dá conta das tarefas enquanto todo mundo dorme?"
           },
           "phrases": [
-            "how do you manage chores while everyone sleeps",
+            "how do you get chores done while everyone sleeps",
             "how does your night schedule work"
           ],
           "phrases_pt": [
-            "como voce da conta do servico de noite",
+            "como voce faz as tarefas de noite",
             "como funciona sua rotina noturna"
           ],
           "requires_any": [
             "chores",
             "night",
             "schedule",
-            "servico",
+            "tarefas",
             "rotina",
             "noturna"
           ],
@@ -120,12 +120,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "You mend indoors by afternoon candlelight, then haul water and tend benches once the moon climbs high.",
-                "Quiet hours aren't bad once you stop missing noon noise — just lonelier when you only see shutters."
+                "I handle indoor repairs during the day, then haul water and tidy up outside once it's dark.",
+                "Late hours aren't bad once you get used to them. It just gets lonely staring at closed windows."
               ],
               "pt": [
-                "A gente conserta as coisas dentro de casa à tarde e sai para ajeitar a vila quando a lua sobe.",
-                "A madrugada até rende bem depois que o silêncio vira hábito — só pesa ver tudo fechado."
+                "Eu resolvo os consertos dentro de casa de dia, e depois que escurece pego água e arrumo lá fora.",
+                "A madrugada até que não é ruim depois que acostuma. Só bate uma solidão vendo tudo fechado."
               ]
             },
             "epistemic": "observed",
@@ -142,23 +142,24 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "You still pull your weight around here — neighbors should remember that.",
-            "pt": "Você ainda ajuda esta vila — os vizinhos deviam lembrar disso."
+            "en": "You still help out around town, and neighbors ought to appreciate it.",
+            "pt": "Você ainda ajuda muito por aqui, e os vizinhos deviam valorizar isso."
           },
           "phrases": [
-            "you still pull your weight in the village",
-            "neighbors should remember how much you help"
+            "you still help out around town",
+            "neighbors ought to appreciate how much you help"
           ],
           "phrases_pt": [
-            "voce ainda ajuda bastante a vila",
-            "os vizinhos deviam reconhecer seu esforco"
+            "voce ainda ajuda muito na vila",
+            "os vizinhos deviam valorizar sua ajuda"
           ],
           "requires_any": [
-            "weight",
+            "help",
+            "appreciate",
             "neighbors",
             "ajuda",
             "vizinhos",
-            "esforco"
+            "valorizar"
           ],
           "disposition": {
             "warmth": 2,
@@ -171,12 +172,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Hearing somebody say that out loud takes some frost off the doorstep. Thank you.",
-                "A few steady words in daylight go a long way after everyone locks their bolts."
+                "Thanks. It's nice hearing someone actually say that out loud for once.",
+                "That really means a lot, especially after watching people bolt their doors at dusk."
               ],
               "pt": [
-                "Ouvir isso em voz alta já tira metade do frio da soleira. Obrigado.",
-                "Poucas palavras firmes valem muito quando todo mundo passa a tranca."
+                "Valeu. Faz bem ouvir alguém falar isso em voz alta de vez em quando.",
+                "Isso significa muito, ainda mais vendo todo mundo trancar a porta assim que escurece."
               ]
             },
             "epistemic": "observed",
@@ -198,8 +199,8 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Trying to stay welcome in a nervous village.",
-        "pt": "Tentando manter a paz numa vila desconfiada."
+        "en": "Getting along in a nervous town.",
+        "pt": "Convivendo numa vila desconfiada."
       },
       "replies": [
         {
@@ -211,23 +212,23 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Keep your peace clearly and people eventually breathe easier.",
-            "pt": "Mantendo o respeito às claras, o medo acaba cedendo."
+            "en": "Keep things peaceful and people will relax before long.",
+            "pt": "Mantenha as coisas em paz que logo o pessoal relaxa."
           },
           "phrases": [
-            "keep your peace and people breathe easier",
-            "keeping peace calms the neighbors down"
+            "keep things peaceful and people will relax",
+            "stay peaceful and neighbors will relax soon"
           ],
           "phrases_pt": [
-            "mantendo o respeito o medo diminui",
-            "com respeito a vila sossega"
+            "mantenha a paz que o pessoal relaxa",
+            "com paz a vila sossega logo"
           ],
           "requires_any": [
-            "peace",
-            "breathe",
-            "respeito",
-            "sossega",
-            "medo"
+            "peaceful",
+            "relax",
+            "paz",
+            "relaxa",
+            "sossega"
           ],
           "disposition": {
             "warmth": 2,
@@ -246,12 +247,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "That's the bargain I hold myself to every evening — predictable steps, no crossed thresholds uninvited.",
-                "Trust takes ten calm nights for every rumor, and I'm willing to count them out."
+                "That's the plan. I stick to the main paths and never walk into a yard uninvited.",
+                "One rumor undoes weeks of good behavior, so I'm taking it one night at a time."
               ],
               "pt": [
-                "É o trato que sigo toda noite — passos claros e nenhuma porta cruzada sem convite.",
-                "Confiança exige dez noites tranquilas para cada boato, e eu não tenho pressa."
+                "Esse é o plano. Eu sigo pelos caminhos principais e nunca entro no quintal de ninguém sem convite.",
+                "Um boato estraga semanas de boa convivência, então vou levando uma noite de cada vez."
               ]
             },
             "epistemic": "observed",
@@ -268,22 +269,23 @@
           "tone": "blunt",
           "outcome": "resisted",
           "label": {
-            "en": "Keep to the shadows then — folk have enough to watch for.",
-            "pt": "Fique então nas sombras — o povo já anda ocupado demais."
+            "en": "Better stick to the shadows for now. Everyone's already on edge.",
+            "pt": "Melhor ficar nas sombras por enquanto. Tá todo mundo tenso demais."
           },
           "phrases": [
-            "keep to the shadows then folk are busy",
-            "stay in the shadows for now"
+            "better stick to the shadows for now",
+            "stay in the shadows while everyone is on edge"
           ],
           "phrases_pt": [
-            "fique nas sombras por enquanto",
-            "melhor se manter na sombra agora"
+            "melhor ficar nas sombras por enquanto",
+            "fica na sombra enquanto ta todo mundo tenso"
           ],
           "requires_any": [
             "shadows",
-            "busy",
+            "edge",
+            "sombras",
             "sombra",
-            "sombras"
+            "tenso"
           ],
           "disposition": {
             "warmth": -2,
@@ -302,12 +304,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Fair enough. I know better than to linger where lanterns turn stiff.",
-                "Understood. You won't see me crossing past this beam tonight."
+                "Got it. I know when I'm not wanted around.",
+                "Message received. I'll stay out of your way tonight."
               ],
               "pt": [
-                "Certo. Sei bem a hora de recuar quando o olhar fica pesado.",
-                "Entendido. Não passo desta porta hoje à noite."
+                "Entendi. Sei bem quando não sou bem-vindo.",
+                "Recado dado. Vou ficar fora do seu caminho hoje."
               ]
             },
             "epistemic": "observed",
@@ -352,19 +354,19 @@
       "max_mentions_per_7_days": 3,
       "vars_used": [],
       "prompt": {
-        "en": "Comparing notes with someone who also knows the dark.",
-        "pt": "Trocando ideia com quem também conhece a noite."
+        "en": "Talking with someone else who lives at night.",
+        "pt": "Conversando com alguém que também vive à noite."
       },
       "lines": {
         "en": [
-          "At least with you I don't have to pretend sunrise doesn't smell like scorched oak.",
-          "Relief talking to someone who understands why cool cellar stone beats a noon tavern.",
-          "How are your own nights holding up when hunters sweep the outer fences?"
+          "Nice talking to someone who knows how awful sunrise actually feels.",
+          "What a relief. I don't have to explain why a cool cellar beats a sunny square.",
+          "How've your nights been lately? The hunters have been patrolling the outer fences a lot."
         ],
         "pt": [
-          "Ao menos com você não preciso fingir que o amanhecer não queima como brasa.",
-          "Dá alívio falar com quem entende por que pedra fria vale mais que sol do meio-dia.",
-          "Como andam as suas noites quando os caçadores rondam a cerca?"
+          "Que bom falar com alguém que sabe o quanto o nascer do sol é horrível.",
+          "Dá um alívio não precisar explicar por que prefiro um porão fresco a uma praça no sol.",
+          "Como andam as suas noites? Os caçadores têm rondado bastante a cerca de fora."
         ]
       },
       "replies": [
@@ -377,16 +379,16 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Where have the patrols been pressing closest lately?",
-            "pt": "Onde as patrulhas têm apertado mais por aqui?"
+            "en": "Where have the hunter patrols been hanging around lately?",
+            "pt": "Onde as patrulhas dos caçadores têm passado mais perto?"
           },
           "phrases": [
-            "where have patrols been pressing closest",
-            "are hunter sweeps passing nearby"
+            "where have the hunter patrols been hanging around",
+            "where are hunter sweeps showing up nearby"
           ],
           "phrases_pt": [
-            "onde as patrulhas estao apertando mais",
-            "os cacadores estao rondando perto"
+            "onde as patrulhas estao passando mais perto",
+            "os cacadores estao rondando por aqui"
           ],
           "requires_any": [
             "patrols",
@@ -405,12 +407,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "They hug the main crossroad lamps mostly — stick to covered paths and you stay clear of trouble.",
-                "Around the wellhouse before midnight. Keep your cape dry and your manners calmer than theirs."
+                "Mostly along the main crossroads. Stick to the covered paths and you won't run into them.",
+                "Right around the well before midnight. Stay out of sight and don't give them an excuse to start a fight."
               ],
               "pt": [
-                "Eles ficam pelas lanternas da estrada principal — pelos caminhos cobertos você evita problema.",
-                "Perto do poço antes da meia-noite. Mantenha a calma e evite confronto à toa."
+                "Mais pelo cruzamento principal. Fica nos caminhos cobertos que você evita esbarrar neles.",
+                "Perto do poço antes da meia-noite. Fica fora de vista e não dá desculpa pra começarem briga."
               ]
             },
             "epistemic": "observed",
@@ -427,16 +429,16 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Watch the rooftops — we both know how to outlast an uneasy week.",
-            "pt": "Vigie os telhados — nós dois sabemos atravessar uma semana tensa."
+            "en": "Stick to the rooftops. We'll both get through a rough week.",
+            "pt": "Fica de olho nos telhados. A gente aguenta uma semana difícil."
           },
           "phrases": [
-            "we know how to outlast an uneasy week",
-            "watch the rooftops and outlast the week"
+            "stick to the rooftops through a rough week",
+            "we can outlast a rough week from the rooftops"
           ],
           "phrases_pt": [
-            "sabemos atravessar uma semana tensa",
-            "vigie os telhados essa semana"
+            "fica de olho nos telhados essa semana",
+            "a gente aguenta uma semana dificil"
           ],
           "requires_any": [
             "rooftops",
@@ -455,12 +457,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Good to know I'm not keeping the night shift completely solo.",
-                "Always easier when another pair of sharp ears shares the lane."
+                "Good to know I'm not the only one stuck on the night shift.",
+                "Makes the long nights a lot easier having someone else out here who gets it."
               ],
               "pt": [
-                "Bom saber que não estou segurando o turno da noite sozinho.",
-                "Fica bem mais fácil quando alguém de ouvido atento divide a rua."
+                "Bom saber que não sou o único preso no turno da noite.",
+                "Fica bem mais leve passar a noite sabendo que tem mais alguém aqui que entende."
               ]
             },
             "epistemic": "observed",
@@ -503,19 +505,19 @@
       "max_mentions_per_7_days": 2,
       "vars_used": [],
       "prompt": {
-        "en": "Speaking carefully beside hunter iron and stakes.",
-        "pt": "Falando com cuidado diante de ferro de caçador."
+        "en": "Talking carefully around a hunter.",
+        "pt": "Falando com cuidado perto de um caçador."
       },
       "lines": {
         "en": [
-          "I smell the garlic oil on your sleeves before you even reach the gate — keep your hands steady and so will I.",
-          "If you're wearing a hunter coat, you already know I keep inside town truce lines.",
-          "No sudden reaches near the crossbow strap, and we can speak like civilized folk."
+          "I could smell the garlic on you from the gate. Keep your hands off your gear and we're fine.",
+          "You're wearing hunter gear, so let's be clear. I follow the town truce and don't cause trouble.",
+          "Leave the crossbow alone and we can talk like normal people."
         ],
         "pt": [
-          "Sinto o cheiro de alho nas suas mangas antes mesmo de chegar ao portão — mantenha a calma e eu também.",
-          "Se você veste casaco de caçador, sabe bem que respeito a trégua da vila.",
-          "Sem movimentos bruscos perto da besta, e conversamos como gente sensata."
+          "Senti esse cheiro de alho lá do portão. Deixa as mãos longe das armas que tá tudo certo.",
+          "Você anda com equipamento de caçador, então vamos combinar. Eu sigo a trégua da vila e não arrumo encrenca.",
+          "Deixa a besta quieta que a gente conversa como gente normal."
         ]
       },
       "replies": [
@@ -528,19 +530,19 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "You haven't broken town peace; my bolt stays down.",
-            "pt": "Você não quebrou a paz da vila; minha besta fica abaixada."
+            "en": "My crossbow stays down as long as we keep the truce.",
+            "pt": "Minha besta fica baixa enquanto você respeitar a trégua."
           },
           "phrases": [
-            "you kept town peace my bolt stays down",
-            "holding hunter truce for now"
+            "my crossbow stays down while we keep the truce",
+            "holding the truce with my crossbow lowered"
           ],
           "phrases_pt": [
-            "voce manteve a paz minha besta fica baixa",
-            "respeito a tregua enquanto mantiver a paz"
+            "minha besta fica baixa enquanto mantiver a tregua",
+            "respeito a tregua e deixo a besta baixa"
           ],
           "requires_any": [
-            "bolt",
+            "crossbow",
             "truce",
             "besta",
             "tregua"
@@ -556,12 +558,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Respect returns respect. Tell your lodge I still pay my roof tax cleanly.",
-                "Good. Better two wary guards than another shouting match under the bell."
+                "Works for me. Tell the lodge I still live here peacefully and pay my taxes.",
+                "Good. Better to talk things out than start another scene in the middle of town."
               ],
               "pt": [
-                "Respeito paga respeito. Pode dizer no posto que continuo em paz aqui.",
-                "Ótimo. Melhor duas pessoas cautelosas do que gritaria na praça."
+                "Por mim ótimo. Pode avisar no posto que sigo vivendo em paz e pagando minhas contas.",
+                "Bom assim. Bem melhor conversar numa boa do que armar barraco no meio da vila."
               ]
             },
             "epistemic": "observed",
@@ -578,22 +580,22 @@
           "tone": "blunt",
           "outcome": "resisted",
           "label": {
-            "en": "I'm watching the lanes either way — don't give me a reason.",
-            "pt": "Continuo vigiando as ruas — não me dê motivo."
+            "en": "I'm still watching these streets. Step out of line and we'll have a problem.",
+            "pt": "Continuo de olho nessas ruas. Qualquer passo em falso vai dar problema."
           },
           "phrases": [
-            "watching the lanes carefully tonight",
-            "keeping watch over these village lanes"
+            "i am still watching these streets closely",
+            "watching these streets in case there is a problem"
           ],
           "phrases_pt": [
-            "estou vigiando as ruas hoje",
-            "fique atento nas ruas da vila"
+            "continuo de olho nessas ruas hoje",
+            "estou vigiando as ruas caso de problema"
           ],
           "requires_any": [
-            "lanes",
-            "reason",
+            "streets",
+            "problem",
             "ruas",
-            "motivo"
+            "problema"
           ],
           "disposition": {
             "tension": 2,
@@ -606,12 +608,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I live quietly here. Watch the roads outside the fence if you want actual trouble.",
-                "Noted. Stay on your side of the lantern light then."
+                "I mind my own business. Go watch the road outside town if you want real trouble.",
+                "Got it. Just stay out of my yard and we won't have any issues."
               ],
               "pt": [
-                "Eu vivo quieto aqui dentro. Vigie a estrada fora da cerca se procura problema real.",
-                "Anotado. Fique então do seu lado da luz."
+                "Eu fico na minha. Vai vigiar a estrada fora da vila se tá procurando encrenca de verdade.",
+                "Anotado. Só fica fora do meu quintal que a gente não vai ter problema."
               ]
             },
             "epistemic": "observed",

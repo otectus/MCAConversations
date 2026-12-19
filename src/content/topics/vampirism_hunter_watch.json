@@ -12,14 +12,14 @@
   "return_question": "conversations.cat.village",
   "leave_lines": {
     "en": [
-      "Keep your cloak buckled if you head past the treeline.",
-      "Back to checking bowstrings before dusk.",
-      "Keep clear of dark alleys till morning light."
+      "Stay out of the woods if you're heading out late.",
+      "I've got crossbows to check before dark. Catch you later.",
+      "Stick to the lit roads until sunrise, alright?"
     ],
     "pt": [
-      "Feche o manto se passar da cerca da vila.",
-      "Hora de conferir a corda da besta antes de escurecer.",
-      "Evite os becos escuros até o sol raiar."
+      "Evita entrar na mata se for sair tarde.",
+      "Preciso conferir as bestas antes de escurecer. Até mais.",
+      "Fica pelas ruas iluminadas até o sol nascer, beleza?"
     ]
   },
   "ages": [
@@ -27,30 +27,30 @@
     "adult"
   ],
   "leave_label": {
-    "en": "I'll let you get back to the watch.",
-    "pt": "Vou deixar você seguir com a ronda."
+    "en": "Good luck on patrol tonight.",
+    "pt": "Boa ronda hoje à noite."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about the patrols or the lodge?",
-      "pt": "Mais alguma pergunta sobre a ronda ou o posto?"
+      "en": "Want to know anything else about the patrols or the lodge?",
+      "pt": "Quer saber mais alguma coisa sobre a ronda ou o posto?"
     },
     "leave": {
-      "en": "Stay sharp along the road.",
-      "pt": "Fique atento na estrada."
+      "en": "Watch yourself out on the road.",
+      "pt": "Toma cuidado aí pela estrada."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Every dusk starts with dry tinder, sharp bolts, and checking whose fences broke during daytime.",
-        "Half of hunter work is boring ledger entries — tracking tracks, drying garlic racks, keeping gates shut.",
-        "You keep watch so ordinary villagers can actually sleep when fog rolls off the ridge."
+        "Every evening starts the same. Dry torches, sharp bolts, and fixing whatever fence broke that day.",
+        "Most hunter work isn't glamorous. It's drying garlic, checking tracks, and locking gates.",
+        "We walk the edge of town so everyone else can sleep without worrying about noises outside."
       ],
       "pt": [
-        "Todo fim de tarde começa com tocha acesa, virote afiado e conferência nas cercas.",
-        "Metade do trabalho de caçador é rotina simples — checar pegadas, secar alho e trancar portões.",
-        "A gente faz ronda para o resto da vila dormir em paz quando a névoa baixa."
+        "Todo fim de tarde começa igual. Tocha seca, virote afiado e consertar cerca quebrada.",
+        "A maior parte do trabalho não tem nada de épico. É secar alho, olhar pegada e trancar portão.",
+        "A gente vigia a borda da vila pro resto do pessoal dormir sem se assustar com qualquer barulho."
       ]
     },
     "open": {
@@ -65,19 +65,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Patrols, stakes, and lodge duties.",
-        "pt": "Rondas, estacas e deveres do posto."
+        "en": "Night patrols and lodge work.",
+        "pt": "Rondas noturnas e trabalho no posto."
       },
       "lines": {
         "en": [
-          "Lodge rack stays busy before twilight — fresh garlic bundles, dry stakes, and checking which trail tracks turned back toward town.",
-          "People think patrolling means swinging stakes every midnight; mostly it's watching lantern corners so nobody panics at shadows.",
-          "You walk the boundary twice at dusk, once before dawn, and hope the hardest fight tonight is wet mud on your boots."
+          "Right before sunset is the busiest hour. Fresh garlic, dry stakes, and checking tracks along the fence.",
+          "People picture us fighting monsters every night. Mostly we just patrol dark corners so nobody panics.",
+          "Two laps at dusk, one before sunrise. On a good night, the worst thing I fight is mud on my boots."
         ],
         "pt": [
-          "O posto não para antes do anoitecer — feixes de alho seco, estacas prontas e olho nas trilhas que descem para a vila.",
-          "Acham que vigiar é briga toda noite; na prática é iluminar os cantos e evitar pânico à toa.",
-          "A gente percorre a cerca duas vezes ao cair da tarde e espera que o maior trabalho seja lama na bota."
+          "Logo antes do pôr do sol é a hora mais corrida. Alho fresco, estaca seca e rastro perto da cerca.",
+          "O pessoal acha que a gente sai lutando toda noite. Na real é mais vigiar os cantos escuros e evitar pânico.",
+          "Duas voltas ao escurecer, uma antes do sol nascer. Numa noite boa, o pior inimigo é lama na bota."
         ]
       },
       "replies": [
@@ -90,22 +90,22 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What takes the most work back at the hunter lodge?",
-            "pt": "O que dá mais trabalho pelo posto dos caçadores?"
+            "en": "What keeps you busiest back at the lodge?",
+            "pt": "O que dá mais trabalho lá no posto?"
           },
           "phrases": [
-            "what takes the most work at the lodge",
-            "whats lodge upkeep like"
+            "what keeps you busiest at the lodge",
+            "what takes the most upkeep at the lodge"
           ],
           "phrases_pt": [
-            "o que da mais trabalho pelo posto",
-            "como funciona a rotina do posto de cacadores"
+            "o que da mais trabalho no posto",
+            "como e a rotina la no posto"
           ],
           "requires_any": [
             "lodge",
             "upkeep",
+            "busiest",
             "posto",
-            "cacadores",
             "trabalho"
           ],
           "disposition": {
@@ -119,12 +119,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Keeping dry salt, curing garlic braids before rot sets in, and keeping crossbows oiled without rattling neighbors' nerves.",
-                "Sorting fresh lantern oil and recording strange sightings accurately instead of panicking over owls."
+                "Drying garlic before it rots, keeping bolts sharp, and oiling crossbows without scaring the neighbors.",
+                "Refilling lanterns and sorting real sightings from false alarms. Usually it turns out to be an owl."
               ],
               "pt": [
-                "Secar alho direito antes de mofar e manter as bestas lubrificadas sem assustar o povo sem motivo.",
-                "Conferir óleo de lanterna e anotar rastros de verdade sem confundir coruja com ataque."
+                "Secar o alho antes que estrague, afiar virote e lubrificar as bestas sem assustar a vizinhança.",
+                "Completar o óleo das lanternas e separar pista real de alarme falso. Quase sempre é só uma coruja."
               ]
             },
             "epistemic": "observed",
@@ -141,22 +141,23 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Glad someone checks the treeline before midnight.",
-            "pt": "Ainda bem que tem quem vigie a mata antes da meia-noite."
+            "en": "I'm glad someone checks the treeline before midnight.",
+            "pt": "Ainda bem que alguém vigia a mata antes da meia-noite."
           },
           "phrases": [
             "glad someone checks the treeline",
-            "thanks for keeping perimeter watch"
+            "thanks for watching the perimeter"
           ],
           "phrases_pt": [
             "ainda bem que vigiam a mata",
-            "obrigado por manter a vigia da cerca"
+            "obrigado por vigiar a cerca"
           ],
           "requires_any": [
             "treeline",
             "perimeter",
             "mata",
-            "vigia"
+            "vigia",
+            "vigiar"
           ],
           "disposition": {
             "respect": 2,
@@ -169,12 +170,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Appreciate that. Steady walls start with folks paying attention at dusk.",
-                "Hearing thanks beats another broken door frame any night of the week."
+                "Thanks. A safe town starts with paying attention before it gets dark.",
+                "Good to hear. A thank-you beats fixing another broken door any night."
               ],
               "pt": [
-                "Agradeço. Portão firme começa com atenção antes que escureça.",
-                "Ouvir um reconhecimento desses vale bem mais que consertar porta arrombada."
+                "Valeu. Vila segura começa quando a gente fica de olho antes de escurecer.",
+                "Bom ouvir isso. Bem melhor receber um obrigado do que consertar outra porta arrombada."
               ]
             },
             "epistemic": "observed",
@@ -196,8 +197,8 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "Keeping calm discipline on the perimeter.",
-        "pt": "Mantendo disciplina firme na ronda."
+        "en": "Staying cool on night watch.",
+        "pt": "Mantendo a calma na vigia noturna."
       },
       "replies": [
         {
@@ -209,23 +210,24 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "A calm watch keeps the whole square steady.",
-            "pt": "Ronda calma segura o ânimo da praça inteira."
+            "en": "Staying calm out here keeps the whole square from panicking.",
+            "pt": "Manter a calma na ronda deixa a praça inteira tranquila."
           },
           "phrases": [
-            "a calm watch keeps the square steady",
-            "discipline keeps the village calmer"
+            "staying calm keeps the whole square from panicking",
+            "your discipline keeps the village calm"
           ],
           "phrases_pt": [
-            "ronda calma segura a praca",
-            "disciplina acalma a vila inteira"
+            "manter a calma deixa a praca tranquila",
+            "sua disciplina acalma a vila toda"
           ],
           "requires_any": [
-            "discipline",
+            "calm",
             "square",
-            "calmer",
-            "disciplina",
-            "praca"
+            "discipline",
+            "calma",
+            "praca",
+            "disciplina"
           ],
           "disposition": {
             "respect": 2,
@@ -244,12 +246,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "That's the rule — sharp eyes, cool heads, no wild bolts fired at shadows.",
-                "Panic kills faster than fangs do when people scatter into woods."
+                "That's the whole trick. Stay alert, keep your head, and don't shoot at every shadow.",
+                "Panic causes way more trouble than the dark does. People run straight into danger."
               ],
               "pt": [
-                "Essa é a regra — olho vivo, cabeça fria e nenhum disparo no susto.",
-                "Pânico derruba mais rápido que qualquer emboscada quando o povo corre à toa."
+                "Esse é o segredo. Olho aberto, cabeça fria e nada de atirar em qualquer sombra.",
+                "O pânico atrapalha muito mais que o escuro. Na correria, o pessoal acaba indo pro perigo."
               ]
             },
             "epistemic": "observed",
@@ -266,21 +268,22 @@
           "tone": "blunt",
           "outcome": "resisted",
           "label": {
-            "en": "Save the drills — nothing is out by the well anyway.",
-            "pt": "Poupe o discurso — não há nada perto do poço."
+            "en": "Skip the drills. The area around the well is completely empty.",
+            "pt": "Larga esse exagero. A área perto do poço tá completamente vazia."
           },
           "phrases": [
-            "save the drills for calmer evenings",
-            "all quiet around the village well"
+            "skip the drills the well is empty",
+            "you are making a fuss over an empty well"
           ],
           "phrases_pt": [
-            "poupe o discurso para outra hora",
-            "tudo calmo perto do poco hoje"
+            "larga esse exagero perto do poco",
+            "ta tudo vazio perto do poco hoje"
           ],
           "requires_any": [
             "drills",
             "well",
-            "discurso",
+            "fuss",
+            "exagero",
             "poco"
           ],
           "disposition": {
@@ -300,12 +303,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Hope you're right, though I'm keeping my lantern lit regardless.",
-                "Suit yourself — someone still walks the fence while folks sleep."
+                "I hope you're right. Still keeping my lantern lit just in case.",
+                "Think what you want. Someone still has to check the fence while everyone sleeps."
               ],
               "pt": [
-                "Tomara que tenha razão, mas minha lanterna continua acesa mesmo assim.",
-                "Como quiser — alguém ainda precisa olhar a cerca enquanto o povo dorme."
+                "Tomara que você tenha razão. Mesmo assim vou deixar minha lanterna acesa.",
+                "Pensa o que quiser. Alguém ainda precisa vigiar a cerca enquanto todo mundo dorme."
               ]
             },
             "epistemic": "observed",
@@ -350,19 +353,19 @@
       "max_mentions_per_7_days": 3,
       "vars_used": [],
       "prompt": {
-        "en": "Checking in with another hunter on the route.",
-        "pt": "Trocando relatório com outro caçador na ronda."
+        "en": "Checking in with a fellow hunter on patrol.",
+        "pt": "Trocando ideia com outro caçador na ronda."
       },
       "lines": {
         "en": [
-          "Good seeing another coat carrying proper bolts on this stretch of the road.",
-          "If your pouch is running thin on garlic salt, the lodge barrel still has spare.",
-          "Keep your eastern corner lit tonight — bats have been circling the old orchard."
+          "Good to see another hunter out here. This stretch of road gets way too dark.",
+          "Running low on garlic? There's still plenty left in the barrel back at the lodge.",
+          "Keep a torch by the east corner tonight. Bats have been hanging around the orchard."
         ],
         "pt": [
-          "Bom ver outro caçador bem equipado cobrindo este trecho da estrada.",
-          "Se seu alforje estiver curto de alho, o barril do posto ainda tem reserva.",
-          "Mantenha a quina leste iluminada hoje — rondaram o pomar velho ontem."
+          "Bom ver outro caçador por aqui. Esse pedaço da estrada fica escuro demais.",
+          "Tá ficando sem alho? Ainda tem bastante guardado no barril lá do posto.",
+          "Deixa uma tocha no canto leste hoje. Tem morcego rondando o pomar velho."
         ]
       },
       "replies": [
@@ -375,22 +378,23 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Which edge of the village looks thinnest tonight?",
-            "pt": "Qual lado da vila está mais desguarnecido hoje?"
+            "en": "Which side of the village needs more eyes tonight?",
+            "pt": "Qual lado da vila tá precisando de mais atenção hoje?"
           },
           "phrases": [
-            "which edge of the village looks thinnest",
-            "which village edge needs closer patrol"
+            "which side of the village needs more eyes",
+            "which edge needs closer patrol tonight"
           ],
           "phrases_pt": [
-            "qual lado da vila esta mais desguarnecido",
-            "qual lado precisa de patrulha firme"
+            "qual lado da vila precisa de mais atencao",
+            "qual lado precisa de mais ronda hoje"
           ],
           "requires_any": [
-            "thinnest",
+            "side",
             "edge",
-            "desguarnecido",
-            "lado"
+            "eyes",
+            "lado",
+            "atencao"
           ],
           "disposition": {
             "respect": 2,
@@ -403,12 +407,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Down by the smithy culvert — shadow collects deep where the roof overhangs.",
-                "North pasture gate. Keep one extra torch near that bend."
+                "Down by the smithy. That overhanging roof leaves a huge blind spot right by the path.",
+                "The north pasture gate. Stick an extra torch near that bend if you pass by."
               ],
               "pt": [
-                "Perto da ponte da ferraria — a sombra fecha fundo ali debaixo.",
-                "Portão norte do pasto. Vale deixar uma tocha extra na curva."
+                "Ali perto da ferraria. Aquele telhado baixo deixa um ponto cego enorme no caminho.",
+                "O portão norte do pasto. Coloca uma tocha extra naquela curva se passar por lá."
               ]
             },
             "epistemic": "observed",
@@ -425,16 +429,16 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Count my boots on the east gate till sunrise.",
-            "pt": "Pode contar comigo vigiando o portão leste até raiar o dia."
+            "en": "I've got the east gate covered until sunrise.",
+            "pt": "Pode deixar que eu cubro o portão leste até amanhecer."
           },
           "phrases": [
-            "count me on the east gate",
-            "ill cover the gate till sunrise"
+            "i have got the east gate covered",
+            "ill watch the east gate until sunrise"
           ],
           "phrases_pt": [
-            "pode contar comigo pelo portao leste",
-            "eu cubro o portao leste ate amanhecer"
+            "eu cubro o portao leste ate amanhecer",
+            "pode contar comigo no portao leste"
           ],
           "requires_any": [
             "east",
@@ -453,12 +457,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Glad for the backup. Dawn comes easier when two lamps watch the lane.",
-                "Steady partner makes all the difference before third bell."
+                "Glad for the backup. The night goes by a lot faster with two of us watching.",
+                "Appreciate it. Having someone reliable out here makes all the difference."
               ],
               "pt": [
-                "Ótimo reforço. A madrugada passa melhor com duas lanternas na rua.",
-                "Parceiro firme faz toda diferença antes da alvorada."
+                "Ótimo reforço. A noite passa bem mais rápido com dois vigiando.",
+                "Valeu mesmo. Ter alguém de confiança por aqui faz toda a diferença."
               ]
             },
             "epistemic": "observed",

@@ -42,9 +42,6 @@ public final class MinimalDialogueSkin implements DialogueSkin {
     private static final int LOCK_FILL = 0x50FFFFFF;
     private static final int LOCK_OUTLINE = 0xFFFFFFFF;
 
-    /** Width of the gutter marker. Two pixels reads as a deliberate mark rather than an artefact. */
-    private static final int MARKER_WIDTH = 2;
-
     /** A flat scrollbar. Overflow support is not a decoration, so it stays. */
     private static final int SCROLL_TRACK = 0x40000000;
     private static final int SCROLL_THUMB = 0xFFA0A0A0;
@@ -95,8 +92,7 @@ public final class MinimalDialogueSkin implements DialogueSkin {
         DialogueCardSkin.fill(graphics, rect,
                 ConversationPalette.withAlpha(locked ? LOCK_FILL : FOCUS_FILL, alpha));
         int marker = ConversationPalette.withAlpha(locked ? LOCK_OUTLINE : FOCUS_MARKER, alpha);
-        graphics.fill(rect.x(), rect.y(), rect.x() + Math.min(MARKER_WIDTH, rect.width()),
-                rect.y() + rect.height(), marker);
+        DialogueCardSkin.selectionArrow(graphics, rect, marker);
         if (locked) {
             DialogueCardSkin.outline(graphics, rect,
                     ConversationPalette.withAlpha(LOCK_OUTLINE, alpha), 1);

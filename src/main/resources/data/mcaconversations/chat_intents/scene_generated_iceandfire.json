@@ -22,7 +22,7 @@
         "three": 0.8,
         "real": 0.8,
         "those": 0.8,
-        "hard": 0.8
+        "tough": 0.8
       },
       "requiresAny": [
         "hours",
@@ -32,7 +32,7 @@
       "phrases": [
         "losing six hours a day hurts",
         "nine hours to three is a real loss",
-        "losing those hours is hard",
+        "losing those hours is tough",
         "perder seis horas por dia pesa"
       ],
       "category": "topics"
@@ -56,7 +56,7 @@
         "how are you handling it",
         "what is your plan for that",
         "how are you planning around it",
-        "e como voce pretende lidar"
+        "e como voce vai lidar com isso"
       ],
       "category": "topics"
     },
@@ -83,7 +83,7 @@
         "start training somebody now",
         "take an apprentice now",
         "start teaching somebody this year",
-        "pegue alguem pra ensinar agora"
+        "comeca a ensinar alguem agora"
       ],
       "category": "topics"
     },
@@ -92,26 +92,25 @@
       "answer": "note_the_order",
       "context": "conversations.scene.work.scribe.failing_eyes.succeeded.respond",
       "keywords": {
+        "starting": 1.8,
+        "notes": 1.8,
         "note": 1.8,
         "clever": 1.8,
-        "wise": 1.8,
-        "starting": 1.8,
         "smart": 0.8,
-        "notes": 0.8,
         "teaching": 0.8,
         "first": 0.8,
-        "marginal": 0.8
+        "margin": 0.8
       },
       "requiresAny": [
+        "starting",
+        "notes",
         "note",
-        "clever",
-        "wise",
-        "starting"
+        "clever"
       ],
       "phrases": [
         "smart starting with the notes",
         "teaching the note first was clever",
-        "starting with the marginal note was wise",
+        "starting with margin notes was smart",
         "foi esperto comecar pelas notas"
       ],
       "category": "topics"
@@ -123,19 +122,20 @@
       "keywords": {
         "hardest": 1.8,
         "copying": 1.8,
+        "pages": 1.8,
         "whats": 0.8,
-        "part": 0.8,
-        "work": 0.8
+        "part": 0.8
       },
       "requiresAny": [
         "hardest",
-        "copying"
+        "copying",
+        "pages"
       ],
       "phrases": [
-        "whats the hardest part of the work",
+        "whats the hardest part of copying pages",
         "what is the hardest part of copying a page",
         "hardest thing about copying",
-        "o que pesa mais nesse trabalho"
+        "qual a parte mais dificil de copiar paginas"
       ],
       "category": "topics"
     },
@@ -144,20 +144,20 @@
       "answer": "ask_what_she_should_do",
       "context": "conversations.scene.work.scribe.inherited_error.blocked.respond",
       "keywords": {
-        "options": 1.8,
-        "copyist": 1.8,
         "actually": 1.8,
+        "options": 1.8,
+        "scribe": 1.8,
         "here": 0.8
       },
       "requiresAny": [
+        "actually",
         "options",
-        "copyist",
-        "actually"
+        "scribe"
       ],
       "phrases": [
         "so what can you actually do",
         "what are your options here",
-        "what can a copyist do about that",
+        "what can a scribe do about it",
         "e o que da pra fazer"
       ],
       "category": "topics"
@@ -167,27 +167,27 @@
       "answer": "back_the_margin",
       "context": "conversations.scene.work.scribe.inherited_error.blocked.respond",
       "keywords": {
+        "word": 1.8,
         "stands": 1.8,
         "mark": 1.8,
-        "doubt": 1.8,
-        "verbatim": 1.8,
+        "note": 1.8,
         "copy": 0.8,
         "add": 0.8,
-        "note": 0.8,
         "leave": 0.8,
-        "text": 0.8
+        "text": 0.8,
+        "margin": 0.8
       },
       "requiresAny": [
+        "word",
         "stands",
         "mark",
-        "doubt",
-        "verbatim"
+        "note"
       ],
       "phrases": [
-        "copy it verbatim and add a note",
+        "copy it word for word and add a note",
         "copy it as it stands and mark it",
-        "leave the text and note the doubt",
-        "copie igual e anote na margem"
+        "leave the text and add a margin note",
+        "copia palavra por palavra e anota na margem"
       ],
       "category": "topics"
     },
@@ -261,7 +261,7 @@
       "phrases": [
         "where do you put your doubts",
         "where does your doubt go",
-        "what happens to your own view of it",
+        "what happens to your own view",
         "e onde vai a sua duvida"
       ],
       "category": "topics"
@@ -271,25 +271,24 @@
       "answer": "back_the_faithful_copy",
       "context": "conversations.scene.work.scribe.text_she_doubts.active.respond",
       "keywords": {
+        "keep": 1.8,
         "faithfully": 1.8,
         "faithful": 1.8,
-        "keep": 1.8,
         "copy": 0.8,
         "word": 0.8,
         "anyway": 0.8,
-        "his": 0.8,
-        "words": 0.8
+        "text": 0.8
       },
       "requiresAny": [
+        "keep",
         "faithfully",
-        "faithful",
-        "keep"
+        "faithful"
       ],
       "phrases": [
         "keep the copy word for word",
         "copy it faithfully anyway",
-        "keep the copy faithful to his words",
-        "copie palavra por palavra mesmo"
+        "keep the copy faithful to the text",
+        "copia palavra por palavra mesmo"
       ],
       "category": "topics"
     },
@@ -298,26 +297,26 @@
       "answer": "note_the_discipline",
       "context": "conversations.scene.work.scribe.text_she_doubts.succeeded.respond",
       "keywords": {
+        "fair": 1.8,
         "disagreement": 1.8,
         "disagreeing": 1.8,
-        "fair": 1.8,
         "pushback": 0.8,
         "doesnt": 0.8,
         "happen": 0.8,
         "often": 0.8,
         "rare": 0.8,
-        "thing": 0.8,
-        "fairly": 0.8
+        "fairly": 0.8,
+        "uncommon": 0.8
       },
       "requiresAny": [
+        "fair",
         "disagreement",
-        "disagreeing",
-        "fair"
+        "disagreeing"
       ],
       "phrases": [
         "fair pushback doesnt happen often",
-        "a fair disagreement is a rare thing",
-        "disagreeing fairly is rare",
+        "a fair disagreement is rare",
+        "disagreeing fairly is uncommon",
         "discordar com justica e raro"
       ],
       "category": "topics"

@@ -578,6 +578,154 @@
       "min_variants": 3
     },
     {
+      "name": "dry_throat",
+      "subject": "wellbeing.thirsty",
+      "shape": "observe",
+      "act": "complain",
+      "polarity": "negative",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "conditions": [
+        {
+          "field": "townstead.thirst",
+          "any_of": [
+            "dehydrated",
+            "parched",
+            "thirsty"
+          ],
+          "unknown": "fail"
+        }
+      ],
+      "integrations": [
+        "townstead"
+      ],
+      "base_priority": 42,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 2,
+      "vars_used": [],
+      "prompt": {
+        "en": "Parched.",
+        "pt": "Com a garganta seca."
+      },
+      "lines": {
+        "en": [
+          "My throat's drier than a hayloft. I keep meaning to stop at the well.",
+          "Been out in the open since sunup without a drop. I can feel it behind my eyes.",
+          "Whatever I drank this morning is long gone. Talking's hard work when your mouth is dust."
+        ],
+        "pt": [
+          "Minha garganta está mais seca que palheiro. Vivo querendo passar no poço.",
+          "Estou no sol desde cedo sem um gole. Já sinto até atrás dos olhos.",
+          "O que bebi de manhã já foi embora faz tempo. Conversar cansa com a boca seca assim."
+        ]
+      },
+      "replies": [
+        {
+          "name": "offer_drink",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Wait here, I'll bring you something to drink.",
+            "pt": "Espera aqui, vou trazer algo pra você beber."
+          },
+          "phrases": [
+            "let me bring you something to drink"
+          ],
+          "phrases_pt": [
+            "deixa eu trazer algo pra voce beber"
+          ],
+          "requires_any": [
+            "drink",
+            "water",
+            "beber",
+            "agua",
+            "trazer"
+          ],
+          "disposition": {
+            "warmth": 2,
+            "trust": 1
+          },
+          "reaction": {
+            "id": "grateful",
+            "act": "accept",
+            "polarity": "positive",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Would you? Even a cup of water would do wonders.",
+                "I won't argue. Anything wet, honestly."
+              ],
+              "pt": [
+                "Você faria isso? Um copo d'água já faria milagre.",
+                "Não vou discutir. Qualquer coisa que molhe a garganta."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        },
+        {
+          "name": "ask_why_thirsty",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What's kept you from getting a drink?",
+            "pt": "O que te impediu de beber alguma coisa?"
+          },
+          "phrases": [
+            "what kept you from drinking"
+          ],
+          "phrases_pt": [
+            "o que te impediu de beber"
+          ],
+          "requires_any": [
+            "kept",
+            "drinking",
+            "drink",
+            "impediu",
+            "beber"
+          ],
+          "disposition": {
+            "familiarity": 2
+          },
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "mixed",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "The well's a long walk from where I was working, and I kept putting it off.",
+                "Forgot my flask at home. Didn't notice until I was too far out to go back."
+              ],
+              "pt": [
+                "O poço fica longe de onde eu estava trabalhando, e fui deixando pra depois.",
+                "Esqueci o cantil em casa. Só percebi quando já estava longe demais pra voltar."
+              ]
+            },
+            "epistemic": "inferred",
+            "temporal": "current",
+            "min_variants": 2
+          }
+        }
+      ],
+      "epistemic": "inferred",
+      "min_variants": 3
+    },
+    {
       "name": "worn_out",
       "subject": "wellbeing.worn_out",
       "shape": "observe",

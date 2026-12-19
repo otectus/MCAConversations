@@ -632,28 +632,29 @@
       "answer": "ask_a_petition_worth_hearing",
       "context": "conversations.scene.court.a_petition_worth_hearing.respond",
       "keywords": {
+        "word": 1.8,
+        "ask": 1.8,
         "request": 1.8,
-        "como": 1.8,
-        "voce": 1.8,
-        "faria": 1.8,
+        "montar": 1.8,
+        "escrever": 1.8,
         "pedido": 1.8,
-        "should": 1.8,
-        "word": 0.8,
-        "ask": 0.8,
-        "put": 0.8
+        "should": 0.8,
+        "como": 0.8,
+        "devo": 0.8,
+        "meu": 0.8
       },
       "requiresAny": [
+        "word",
+        "ask",
         "request",
-        "como",
-        "voce",
-        "faria",
-        "pedido",
-        "should"
+        "montar",
+        "escrever",
+        "pedido"
       ],
       "phrases": [
         "how should i word the ask",
-        "how would you put the request",
-        "como voce faria o pedido",
+        "how should i word my request",
+        "como devo escrever meu pedido",
         "como devo montar esse pedido"
       ],
       "category": "topics"
@@ -663,30 +664,28 @@
       "answer": "consider_a_petition_worth_hearing",
       "context": "conversations.scene.court.a_petition_worth_hearing.respond",
       "keywords": {
-        "sometimes": 1.8,
         "ambition": 1.8,
         "reason": 1.8,
-        "vezes": 1.8,
         "ambicao": 1.8,
         "motivo": 1.8,
-        "suficiente": 1.8,
-        "alone": 0.8,
-        "enough": 0.8
+        "fair": 0.8,
+        "too": 0.8,
+        "tambem": 0.8,
+        "pode": 0.8,
+        "ser": 0.8,
+        "bom": 0.8
       },
       "requiresAny": [
-        "sometimes",
         "ambition",
         "reason",
-        "vezes",
         "ambicao",
-        "motivo",
-        "suficiente"
+        "motivo"
       ],
       "phrases": [
-        "ambition alone can be enough",
-        "sometimes ambition is reason enough",
-        "as vezes a ambicao ja e motivo suficiente",
-        "as vezes a ambicao ja basta"
+        "ambition is a fair reason too",
+        "ambition can be a fair reason",
+        "ambicao tambem pode ser um bom motivo",
+        "ambicao tambem e um motivo justo"
       ],
       "category": "topics"
     },
@@ -696,33 +695,29 @@
       "context": "conversations.scene.court.a_petition_worth_hearing.ask_a_petition_worth_hearing_answer.respond",
       "keywords": {
         "mention": 1.8,
-        "have": 1.8,
-        "done": 1.8,
         "village": 1.8,
-        "devo": 1.8,
-        "mencionar": 1.8,
-        "pela": 1.8,
+        "citar": 1.8,
         "vila": 1.8,
         "should": 0.8,
-        "list": 0.8,
+        "ive": 0.8,
+        "done": 0.8,
+        "here": 0.8,
+        "devo": 0.8,
         "que": 0.8,
-        "fiz": 0.8
+        "fiz": 0.8,
+        "pela": 0.8
       },
       "requiresAny": [
         "mention",
-        "have",
-        "done",
         "village",
-        "devo",
-        "mencionar",
-        "pela",
+        "citar",
         "vila"
       ],
       "phrases": [
-        "should i list my village work",
-        "should i mention what i have done for the village",
-        "devo mencionar o que fiz pela vila",
-        "devo citar o que fiz na vila"
+        "should i mention what ive done here",
+        "should i mention what i did for the village",
+        "devo citar o que fiz pela vila",
+        "devo citar o que ja fiz por aqui"
       ],
       "category": "topics"
     },
@@ -731,33 +726,29 @@
       "answer": "weigh_a_petition_worth_hearing",
       "context": "conversations.scene.court.a_petition_worth_hearing.ask_a_petition_worth_hearing_answer.respond",
       "keywords": {
-        "rather": 1.8,
         "work": 1.8,
-        "before": 1.8,
+        "titles": 1.8,
         "title": 1.8,
-        "prefiro": 1.8,
-        "pedir": 1.8,
         "trabalho": 1.8,
-        "antes": 1.8,
         "titulo": 1.8,
         "ask": 0.8,
         "over": 0.8,
-        "titles": 0.8
+        "want": 0.8,
+        "real": 0.8,
+        "prefiro": 0.8,
+        "pedir": 0.8,
+        "antes": 0.8
       },
       "requiresAny": [
-        "rather",
         "work",
-        "before",
+        "titles",
         "title",
-        "prefiro",
-        "pedir",
         "trabalho",
-        "antes",
         "titulo"
       ],
       "phrases": [
         "id ask for work over titles",
-        "i would rather ask for work before a title",
+        "i want real work over a title",
         "prefiro pedir trabalho antes de um titulo",
         "prefiro pedir trabalho que titulo"
       ],
@@ -906,29 +897,25 @@
       "answer": "ask_if_it_bothers_them",
       "context": "conversations.scene.court.from_the_bottom_of_the_hall.respond",
       "keywords": {
-        "want": 1.8,
-        "place": 1.8,
+        "post": 1.8,
         "court": 1.8,
-        "voce": 1.8,
-        "gostaria": 1.8,
-        "lugar": 1.8,
+        "cargo": 1.8,
         "corte": 1.8,
         "ever": 0.8,
-        "post": 0.8
+        "want": 0.8,
+        "voce": 0.8,
+        "gostaria": 0.8
       },
       "requiresAny": [
-        "want",
-        "place",
+        "post",
         "court",
-        "voce",
-        "gostaria",
-        "lugar",
+        "cargo",
         "corte"
       ],
       "phrases": [
         "would you ever want a post",
-        "would you want a place at court",
-        "voce gostaria de um lugar na corte",
+        "would you want a court post",
+        "voce gostaria de um cargo na corte",
         "voce iria querer um cargo la"
       ],
       "category": "topics"
@@ -938,34 +925,29 @@
       "answer": "say_the_outside_has_its_own",
       "context": "conversations.scene.court.from_the_bottom_of_the_hall.respond",
       "keywords": {
-        "life": 1.8,
-        "advantages": 1.8,
-        "vida": 1.8,
-        "tranquila": 1.8,
-        "suas": 1.8,
-        "vantagens": 1.8,
         "politics": 1.8,
+        "perks": 1.8,
+        "politica": 1.8,
+        "vantagens": 1.8,
         "being": 0.8,
         "out": 0.8,
-        "perks": 0.8,
-        "quiet": 0.8,
-        "its": 0.8,
-        "uma": 0.8,
-        "tem": 0.8
+        "staying": 0.8,
+        "real": 0.8,
+        "ficar": 0.8,
+        "fora": 0.8,
+        "tem": 0.8,
+        "suas": 0.8
       },
       "requiresAny": [
-        "life",
-        "advantages",
-        "vida",
-        "tranquila",
-        "suas",
-        "vantagens",
-        "politics"
+        "politics",
+        "perks",
+        "politica",
+        "vantagens"
       ],
       "phrases": [
         "being out of politics has perks",
-        "a quiet life has its advantages",
-        "uma vida tranquila tem suas vantagens",
+        "staying out of politics has real perks",
+        "ficar fora da politica tem suas vantagens",
         "ficar longe da politica tem vantagens"
       ],
       "category": "topics"
@@ -1117,29 +1099,27 @@
       "answer": "ask_whether_it_was_just",
       "context": "conversations.scene.court.the_cloak_they_took.respond",
       "keywords": {
-        "want": 1.8,
-        "judgment": 1.8,
-        "voce": 1.8,
-        "quer": 1.8,
-        "falar": 1.8,
-        "sobre": 1.8,
-        "julgamento": 1.8,
-        "talk": 0.8
+        "happened": 1.8,
+        "share": 1.8,
+        "aconteceu": 1.8,
+        "contar": 1.8,
+        "want": 0.8,
+        "tell": 0.8,
+        "voce": 0.8,
+        "quer": 0.8,
+        "que": 0.8
       },
       "requiresAny": [
-        "want",
-        "judgment",
-        "voce",
-        "quer",
-        "falar",
-        "sobre",
-        "julgamento"
+        "happened",
+        "share",
+        "aconteceu",
+        "contar"
       ],
       "phrases": [
-        "do you want to talk about it",
-        "do you want to talk about the judgment",
-        "voce quer falar sobre o julgamento",
-        "quer falar sobre o que houve"
+        "do you want to tell me what happened",
+        "do you want to share what happened",
+        "voce quer contar o que aconteceu",
+        "quer me contar o que aconteceu"
       ],
       "category": "topics"
     },
@@ -1148,29 +1128,25 @@
       "answer": "say_they_are_more_than_it",
       "context": "conversations.scene.court.the_cloak_they_took.respond",
       "keywords": {
-        "leave": 1.8,
-        "details": 1.8,
-        "podemos": 1.8,
-        "deixar": 1.8,
-        "detalhes": 1.8,
-        "lado": 1.8,
+        "drop": 1.8,
         "subject": 1.8,
+        "assunto": 1.8,
+        "deixar": 1.8,
         "lets": 0.8,
-        "alone": 0.8
+        "podemos": 0.8,
+        "esse": 0.8,
+        "lado": 0.8
       },
       "requiresAny": [
-        "leave",
-        "details",
-        "podemos",
-        "deixar",
-        "detalhes",
-        "lado",
-        "subject"
+        "drop",
+        "subject",
+        "assunto",
+        "deixar"
       ],
       "phrases": [
-        "lets leave that subject alone",
-        "we can leave the details alone",
-        "podemos deixar os detalhes de lado",
+        "lets drop the subject",
+        "we can drop that subject",
+        "podemos deixar esse assunto de lado",
         "vamos deixar esse assunto pra la"
       ],
       "category": "topics"
@@ -1180,26 +1156,25 @@
       "answer": "ask_the_worst_of_it",
       "context": "conversations.scene.court.the_hand_that_signs.respond",
       "keywords": {
-        "worries": 1.8,
-        "preocupa": 1.8,
-        "voce": 1.8,
-        "nessa": 1.8,
         "hardest": 1.8,
-        "part": 0.8,
-        "que": 0.8
+        "part": 1.8,
+        "dificil": 1.8,
+        "parte": 1.8,
+        "whats": 0.8,
+        "qual": 0.8,
+        "mais": 0.8
       },
       "requiresAny": [
-        "worries",
-        "preocupa",
-        "voce",
-        "nessa",
-        "hardest"
+        "hardest",
+        "part",
+        "dificil",
+        "parte"
       ],
       "phrases": [
-        "what is the hardest part",
-        "what worries you about that responsibility",
-        "o que preocupa voce nessa responsabilidade",
-        "qual e a parte mais pesada"
+        "whats the hardest part",
+        "what is the hardest part of the role",
+        "qual e a parte mais dificil do cargo",
+        "qual e a parte mais dificil"
       ],
       "category": "topics"
     },
@@ -1208,29 +1183,27 @@
       "answer": "say_the_seat_would_frighten_them",
       "context": "conversations.scene.court.the_hand_that_signs.respond",
       "keywords": {
-        "find": 1.8,
-        "difficult": 1.8,
-        "acharia": 1.8,
-        "essa": 1.8,
-        "dificil": 1.8,
+        "intense": 1.8,
         "pressure": 1.8,
+        "pressao": 1.8,
+        "enorme": 1.8,
         "sounds": 0.8,
         "like": 0.8,
-        "heavy": 0.8
+        "esse": 0.8,
+        "parece": 0.8,
+        "uma": 0.8
       },
       "requiresAny": [
-        "find",
-        "difficult",
-        "acharia",
-        "essa",
-        "dificil",
-        "pressure"
+        "intense",
+        "pressure",
+        "pressao",
+        "enorme"
       ],
       "phrases": [
-        "that sounds like heavy pressure",
-        "i would find that responsibility difficult",
-        "eu acharia essa responsabilidade dificil",
-        "parece pressao demais pra mim"
+        "that sounds like intense pressure",
+        "that role sounds like intense pressure",
+        "esse cargo parece uma pressao enorme",
+        "parece uma pressao enorme"
       ],
       "category": "topics"
     },
@@ -1239,27 +1212,28 @@
       "answer": "ask_how_they_choose",
       "context": "conversations.scene.court.the_ones_i_command.respond",
       "keywords": {
-        "makes": 1.8,
-        "good": 1.8,
-        "guard": 1.8,
-        "pessoa": 1.8,
+        "pick": 1.8,
         "guards": 1.8,
-        "pick": 0.8,
-        "que": 0.8,
-        "faz": 0.8,
-        "boa": 0.8
+        "guard": 1.8,
+        "escolhe": 1.8,
+        "procura": 1.8,
+        "guarda": 1.8,
+        "look": 0.8,
+        "voce": 0.8,
+        "num": 0.8
       },
       "requiresAny": [
-        "makes",
-        "good",
+        "pick",
+        "guards",
         "guard",
-        "pessoa",
-        "guards"
+        "escolhe",
+        "procura",
+        "guarda"
       ],
       "phrases": [
         "how do you pick your guards",
-        "what makes a good guard",
-        "o que faz uma boa pessoa da guarda",
+        "what do you look for in a guard",
+        "o que voce procura num guarda",
         "como voce escolhe seus guardas"
       ],
       "category": "topics"
@@ -1269,37 +1243,31 @@
       "answer": "say_that_is_good_command",
       "context": "conversations.scene.court.the_ones_i_command.respond",
       "keywords": {
-        "rather": 1.8,
-        "have": 1.8,
-        "careful": 1.8,
-        "guards": 1.8,
-        "than": 1.8,
-        "eager": 1.8,
-        "ones": 1.8,
-        "prefiro": 1.8,
-        "cuidadosa": 1.8,
-        "apressada": 1.8,
-        "steady": 0.8,
+        "calm": 1.8,
+        "reckless": 1.8,
+        "calma": 1.8,
+        "afobacao": 1.8,
         "beats": 0.8,
         "every": 0.8,
-        "time": 0.8
+        "time": 0.8,
+        "heads": 0.8,
+        "beat": 0.8,
+        "ones": 0.8,
+        "cabeca": 0.8,
+        "fria": 0.8,
+        "vale": 0.8,
+        "mais": 0.8
       },
       "requiresAny": [
-        "rather",
-        "have",
-        "careful",
-        "guards",
-        "than",
-        "eager",
-        "ones",
-        "prefiro",
-        "cuidadosa",
-        "apressada"
+        "calm",
+        "reckless",
+        "calma",
+        "afobacao"
       ],
       "phrases": [
-        "steady beats eager every time",
-        "i would rather have careful guards than eager ones",
-        "prefiro uma guarda cuidadosa a uma apressada",
+        "calm beats reckless every time",
+        "calm heads beat reckless ones",
+        "cabeca fria vale mais que afobacao",
         "calma vale mais que pressa"
       ],
       "category": "topics"
@@ -1312,24 +1280,25 @@
         "makes": 1.8,
         "someone": 1.8,
         "good": 1.8,
+        "post": 1.8,
         "alguem": 1.8,
-        "nesse": 1.8,
+        "mandar": 1.8,
         "que": 0.8,
         "faz": 0.8,
-        "ser": 0.8,
-        "bom": 0.8
+        "bem": 0.8,
+        "nisso": 0.8
       },
       "requiresAny": [
         "makes",
         "someone",
         "good",
+        "post",
         "alguem",
-        "nesse"
+        "mandar"
       ],
       "phrases": [
         "what makes someone good at it",
-        "what makes someone good at that work",
-        "o que faz alguem ser bom nesse trabalho",
+        "what makes someone good at that post",
         "o que faz alguem mandar bem nisso"
       ],
       "category": "topics"
@@ -1339,29 +1308,27 @@
       "answer": "say_it_is_worth_doing",
       "context": "conversations.scene.court.the_post_i_hold.respond",
       "keywords": {
-        "deserves": 1.8,
-        "care": 1.8,
-        "esse": 1.8,
-        "merece": 1.8,
-        "cuidado": 1.8,
+        "careful": 1.8,
         "thankless": 1.8,
+        "cuidadoso": 1.8,
+        "visto": 1.8,
         "sounds": 0.8,
         "like": 0.8,
-        "careful": 0.8
+        "work": 0.8,
+        "parece": 0.8,
+        "trabalho": 0.8,
+        "pouco": 0.8
       },
       "requiresAny": [
-        "deserves",
-        "care",
-        "esse",
-        "merece",
-        "cuidado",
-        "thankless"
+        "careful",
+        "thankless",
+        "cuidadoso",
+        "visto"
       ],
       "phrases": [
-        "sounds like thankless careful work",
-        "that work deserves care",
-        "esse trabalho merece cuidado",
-        "parece um trabalho cuidadoso e pouco reconhecido"
+        "sounds like careful thankless work",
+        "that sounds like careful thankless work",
+        "parece um trabalho cuidadoso e pouco visto"
       ],
       "category": "topics"
     },
@@ -1370,26 +1337,26 @@
       "answer": "ask_about_the_worst_night",
       "context": "conversations.scene.court.the_watch_i_keep.respond",
       "keywords": {
+        "edge": 1.8,
         "watch": 1.8,
-        "voce": 1.8,
-        "presta": 1.8,
-        "atencao": 1.8,
-        "keeps": 1.8,
-        "edge": 0.8,
-        "que": 0.8
+        "alerta": 1.8,
+        "olho": 1.8,
+        "keeps": 0.8,
+        "que": 0.8,
+        "voce": 0.8,
+        "fica": 0.8
       },
       "requiresAny": [
+        "edge",
         "watch",
-        "voce",
-        "presta",
-        "atencao",
-        "keeps"
+        "alerta",
+        "olho"
       ],
       "phrases": [
         "what keeps you on edge",
-        "what do you watch for",
-        "no que voce presta atencao",
-        "o que deixa voce mais atento"
+        "what do you watch out for",
+        "no que voce fica de olho",
+        "o que te deixa mais alerta"
       ],
       "category": "topics"
     },
@@ -1398,34 +1365,31 @@
       "answer": "thank_them_for_standing",
       "context": "conversations.scene.court.the_watch_i_keep.respond",
       "keywords": {
-        "appreciate": 1.8,
-        "care": 1.8,
-        "into": 1.8,
-        "aprecio": 1.8,
-        "esse": 1.8,
-        "cuidado": 1.8,
-        "trabalho": 1.8,
+        "glad": 1.8,
         "people": 1.8,
-        "glad": 0.8,
+        "thanks": 1.8,
+        "everyone": 1.8,
+        "cuida": 1.8,
+        "cuidar": 1.8,
+        "pessoal": 1.8,
         "look": 0.8,
-        "out": 0.8,
-        "put": 0.8,
-        "com": 0.8
+        "looking": 0.8,
+        "obrigado": 0.8,
+        "por": 0.8
       },
       "requiresAny": [
-        "appreciate",
-        "care",
-        "into",
-        "aprecio",
-        "esse",
-        "cuidado",
-        "trabalho",
-        "people"
+        "glad",
+        "people",
+        "thanks",
+        "everyone",
+        "cuida",
+        "cuidar",
+        "pessoal"
       ],
       "phrases": [
         "glad you look out for people",
-        "i appreciate the care you put into it",
-        "aprecio esse cuidado com o trabalho",
+        "thanks for looking out for everyone",
+        "obrigado por cuidar do pessoal",
         "que bom que voce cuida do pessoal"
       ],
       "category": "topics"
@@ -1435,30 +1399,30 @@
       "answer": "ask_about_a_hard_reading",
       "context": "conversations.scene.court.what_i_read_aloud.respond",
       "keywords": {
-        "makes": 1.8,
-        "announcement": 1.8,
-        "difficult": 1.8,
-        "torna": 1.8,
-        "anuncio": 1.8,
-        "dificil": 1.8,
+        "trips": 1.8,
         "reading": 1.8,
-        "trips": 0.8,
+        "aloud": 1.8,
+        "atrapalha": 1.8,
+        "leitura": 1.8,
+        "ler": 1.8,
         "when": 0.8,
-        "que": 0.8
+        "makes": 0.8,
+        "hard": 0.8,
+        "que": 0.8,
+        "hora": 0.8
       },
       "requiresAny": [
-        "makes",
-        "announcement",
-        "difficult",
-        "torna",
-        "anuncio",
-        "dificil",
-        "reading"
+        "trips",
+        "reading",
+        "aloud",
+        "atrapalha",
+        "leitura",
+        "ler"
       ],
       "phrases": [
         "what trips you up when reading",
-        "what makes an announcement difficult",
-        "o que torna um anuncio dificil",
+        "what makes reading aloud hard",
+        "o que atrapalha na hora de ler",
         "o que mais atrapalha na leitura"
       ],
       "category": "topics"
@@ -1468,30 +1432,32 @@
       "answer": "say_the_voice_matters",
       "context": "conversations.scene.court.what_i_read_aloud.respond",
       "keywords": {
-        "read": 1.8,
-        "matters": 1.8,
-        "jeito": 1.8,
-        "diferenca": 1.8,
-        "speaking": 1.8,
-        "plainly": 0.8,
+        "plainly": 1.8,
+        "plain": 1.8,
+        "speech": 1.8,
+        "claro": 1.8,
+        "entender": 1.8,
+        "speaking": 0.8,
         "helps": 0.8,
         "everyone": 0.8,
         "out": 0.8,
-        "way": 0.8,
-        "ler": 0.8,
-        "faz": 0.8
+        "understand": 0.8,
+        "falar": 0.8,
+        "ajuda": 0.8,
+        "todo": 0.8,
+        "mundo": 0.8
       },
       "requiresAny": [
-        "read",
-        "matters",
-        "jeito",
-        "diferenca",
-        "speaking"
+        "plainly",
+        "plain",
+        "speech",
+        "claro",
+        "entender"
       ],
       "phrases": [
         "speaking plainly helps everyone out",
-        "the way you read it matters",
-        "o jeito de ler faz diferenca",
+        "plain speech helps everyone understand",
+        "falar claro ajuda todo mundo a entender",
         "falar claro ajuda todo mundo"
       ],
       "category": "topics"
@@ -1501,23 +1467,22 @@
       "answer": "ask_for_an_old_entry",
       "context": "conversations.scene.court.what_the_books_say.respond",
       "keywords": {
-        "give": 1.8,
         "example": 1.8,
-        "pode": 1.8,
         "exemplo": 1.8,
         "got": 0.8,
-        "dar": 0.8
+        "give": 0.8,
+        "pode": 0.8,
+        "dar": 0.8,
+        "disso": 0.8
       },
       "requiresAny": [
-        "give",
         "example",
-        "pode",
         "exemplo"
       ],
       "phrases": [
         "got an example of that",
         "can you give me an example",
-        "pode dar um exemplo",
+        "pode dar um exemplo disso",
         "tem algum exemplo disso"
       ],
       "category": "topics"
@@ -1527,40 +1492,32 @@
       "answer": "say_the_keeping_matters",
       "context": "conversations.scene.court.what_the_books_say.respond",
       "keywords": {
-        "keeping": 1.8,
-        "that": 1.8,
-        "distinction": 1.8,
-        "worthwhile": 1.8,
-        "parece": 1.8,
-        "valer": 1.8,
-        "pena": 1.8,
-        "manter": 1.8,
-        "essa": 1.8,
-        "diferenca": 1.8,
+        "keeps": 1.8,
         "straight": 1.8,
+        "records": 1.8,
+        "confere": 1.8,
+        "registros": 1.8,
         "good": 0.8,
         "thing": 0.8,
         "someone": 0.8,
-        "keeps": 0.8,
-        "seems": 0.8
+        "glad": 0.8,
+        "que": 0.8,
+        "bom": 0.8,
+        "alguem": 0.8,
+        "mantem": 0.8,
+        "certos": 0.8
       },
       "requiresAny": [
-        "keeping",
-        "that",
-        "distinction",
-        "worthwhile",
-        "parece",
-        "valer",
-        "pena",
-        "manter",
-        "essa",
-        "diferenca",
-        "straight"
+        "keeps",
+        "straight",
+        "records",
+        "confere",
+        "registros"
       ],
       "phrases": [
         "good thing someone keeps it straight",
-        "keeping that distinction seems worthwhile",
-        "parece valer a pena manter essa diferenca",
+        "glad someone keeps the records straight",
+        "que bom que alguem mantem os registros certos",
         "ainda bem que alguem confere isso"
       ],
       "category": "topics"
@@ -2841,20 +2798,26 @@
       "answer": "ask_the_first_hour",
       "context": "conversations.scene.day.before_the_light.respond",
       "keywords": {
+        "spending": 1.8,
         "spend": 1.8,
         "morning": 1.8,
-        "does": 0.8,
-        "look": 0.8,
-        "like": 0.8
+        "mornings": 1.8,
+        "like": 0.8,
+        "free": 0.8,
+        "makes": 0.8,
+        "good": 0.8
       },
       "requiresAny": [
+        "spending",
         "spend",
-        "morning"
+        "morning",
+        "mornings"
       ],
       "phrases": [
-        "what does a good quiet morning look like",
-        "how would you spend a quiet morning",
-        "como seria uma manha tranquila para voce"
+        "how do you like spending your mornings",
+        "how would you spend a free morning",
+        "what makes a good morning for you",
+        "como voce gosta de passar a manha"
       ],
       "category": "topics"
     },
@@ -2863,25 +2826,24 @@
       "answer": "wish_them_well",
       "context": "conversations.scene.day.before_the_light.respond",
       "keywords": {
-        "good": 1.8,
         "hope": 1.8,
-        "day": 1.8,
-        "get": 0.8,
-        "make": 0.8,
-        "one": 0.8,
-        "treats": 0.8,
+        "easy": 1.8,
+        "treats": 1.8,
+        "day": 0.8,
+        "starts": 0.8,
+        "off": 0.8,
         "well": 0.8
       },
       "requiresAny": [
-        "good",
         "hope",
-        "day"
+        "easy",
+        "treats"
       ],
       "phrases": [
-        "hope you get your quiet morning",
-        "make it a good one",
+        "hope the day starts off easy for you",
         "hope the day treats you well",
-        "tomara que tenha uma manha tranquila"
+        "hope it starts off easy",
+        "tomara que o dia comece tranquilo pra voce"
       ],
       "category": "topics"
     },
@@ -2890,27 +2852,25 @@
       "answer": "ask_the_best_part",
       "context": "conversations.scene.day.end_of_it.respond",
       "keywords": {
-        "whats": 1.8,
-        "good": 1.8,
-        "way": 1.8,
+        "unwind": 1.8,
         "end": 1.8,
-        "day": 1.8,
-        "usually": 1.8,
-        "unwind": 0.8,
-        "night": 0.8
+        "night": 1.8,
+        "after": 0.8,
+        "work": 0.8,
+        "whats": 0.8,
+        "good": 0.8,
+        "way": 0.8
       },
       "requiresAny": [
-        "whats",
-        "good",
-        "way",
+        "unwind",
         "end",
-        "day",
-        "usually"
+        "night"
       ],
       "phrases": [
-        "how do you usually unwind at night",
-        "whats a good way to end a day",
-        "como voce costuma descansar no fim do dia"
+        "how do you unwind at night",
+        "how do you unwind after work",
+        "whats a good way to end the night",
+        "como voce costuma relaxar a noite"
       ],
       "category": "topics"
     },
@@ -2935,7 +2895,7 @@
         "go get some real rest",
         "get some rest",
         "you should sleep soon",
-        "va descansar um pouco agora"
+        "vai descansar um pouco agora"
       ],
       "category": "topics"
     },
@@ -2944,21 +2904,21 @@
       "answer": "ask_the_next_step",
       "context": "conversations.scene.dreams.the_named_one.respond",
       "keywords": {
-        "step": 1.8,
+        "begin": 1.8,
         "next": 1.8,
-        "where": 1.8,
-        "even": 0.8,
-        "comes": 0.8
+        "step": 1.8,
+        "where": 0.8,
+        "even": 0.8
       },
       "requiresAny": [
-        "step",
+        "begin",
         "next",
-        "where"
+        "step"
       ],
       "phrases": [
-        "where would you even start",
-        "what is the next step",
-        "what comes next for that",
+        "where would you even begin",
+        "what is your next step",
+        "where do you begin",
         "por onde voce comecaria"
       ],
       "category": "topics"
@@ -2968,22 +2928,21 @@
       "answer": "back_them",
       "context": "conversations.scene.dreams.the_named_one.respond",
       "keywords": {
-        "start": 1.8,
-        "something": 1.8,
         "small": 1.8,
-        "starting": 0.8,
-        "makes": 0.8,
-        "sense": 0.8
+        "build": 1.8,
+        "start": 1.8,
+        "from": 0.8,
+        "something": 0.8
       },
       "requiresAny": [
-        "start",
-        "something",
-        "small"
+        "small",
+        "build",
+        "start"
       ],
       "phrases": [
-        "starting small makes sense to me",
-        "start with something small then",
-        "comecar pequeno faz todo sentido"
+        "just start small and build from there",
+        "start with something small",
+        "comeca pequeno e vai crescendo dai"
       ],
       "category": "topics"
     },
@@ -2992,25 +2951,23 @@
       "answer": "follow_1",
       "context": "conversations.scene.dreams.the_named_one.explained.respond",
       "keywords": {
-        "know": 1.8,
-        "youre": 1.8,
         "getting": 1.8,
         "better": 1.8,
-        "working": 1.8,
+        "progress": 1.8,
+        "track": 1.8,
         "tell": 0.8,
-        "its": 0.8
+        "youre": 0.8
       },
       "requiresAny": [
-        "know",
-        "youre",
         "getting",
         "better",
-        "working"
+        "progress",
+        "track"
       ],
       "phrases": [
-        "how will you tell its working",
-        "how would you know youre getting better",
-        "como vai saber que esta melhorando"
+        "how will you tell youre getting better",
+        "how do you track your progress",
+        "como vai saber que ta melhorando"
       ],
       "category": "topics"
     },
@@ -3019,26 +2976,22 @@
       "answer": "follow_2",
       "context": "conversations.scene.dreams.the_named_one.explained.respond",
       "keywords": {
-        "still": 1.8,
-        "try": 1.8,
-        "something": 1.8,
+        "aim": 1.8,
+        "higher": 1.8,
         "ambitious": 1.8,
-        "why": 1.8,
-        "aim": 0.8,
         "bit": 0.8,
-        "higher": 0.8
+        "try": 0.8,
+        "something": 0.8
       },
       "requiresAny": [
-        "still",
-        "try",
-        "something",
-        "ambitious",
-        "why"
+        "aim",
+        "higher",
+        "ambitious"
       ],
       "phrases": [
-        "why not aim a bit higher",
-        "you could still try something ambitious",
-        "por que nao mirar mais alto"
+        "you could aim a bit higher",
+        "you could try something ambitious",
+        "voce podia mirar um pouco mais alto"
       ],
       "category": "topics"
     },
@@ -3050,8 +3003,8 @@
         "loud": 1.8,
         "aloud": 1.8,
         "glad": 1.8,
-        "good": 1.8,
-        "hear": 0.8,
+        "hear": 1.8,
+        "good": 0.8,
         "say": 0.8,
         "said": 0.8,
         "out": 0.8,
@@ -3062,11 +3015,11 @@
         "loud",
         "aloud",
         "glad",
-        "good"
+        "hear"
       ],
       "phrases": [
         "good to hear you say it",
-        "i am glad you said it out loud",
+        "glad you said it out loud",
         "saying it aloud matters",
         "bom ouvir voce falar disso"
       ],
@@ -3078,18 +3031,19 @@
       "context": "conversations.scene.dreams.the_small_version.respond",
       "keywords": {
         "two": 1.8,
-        "fix": 1.8,
-        "which": 0.8,
-        "things": 0.8
+        "which": 1.8,
+        "those": 0.8,
+        "things": 0.8,
+        "wishes": 0.8
       },
       "requiresAny": [
         "two",
-        "fix"
+        "which"
       ],
       "phrases": [
         "which two are those",
         "which two things",
-        "what are the two you would fix",
+        "what are the two wishes",
         "quais sao essas duas coisas"
       ],
       "category": "topics"
@@ -3102,8 +3056,8 @@
         "hope": 1.8,
         "both": 1.8,
         "get": 0.8,
-        "come": 0.8,
-        "off": 0.8
+        "work": 0.8,
+        "out": 0.8
       },
       "requiresAny": [
         "hope",
@@ -3112,7 +3066,7 @@
       "phrases": [
         "hope you get both of them",
         "i hope you get both",
-        "hope both of those come off",
+        "hope both work out",
         "tomara que consiga as duas"
       ],
       "category": "topics"
@@ -3123,21 +3077,23 @@
       "context": "conversations.scene.fears.the_doorway_one.respond",
       "keywords": {
         "story": 1.8,
-        "behind": 1.8,
-        "advice": 1.8,
         "learn": 1.8,
+        "experience": 1.8,
         "hard": 0.8,
-        "way": 0.8
+        "way": 0.8,
+        "behind": 0.8,
+        "bad": 0.8,
+        "water": 0.8
       },
       "requiresAny": [
         "story",
-        "behind",
-        "advice",
-        "learn"
+        "learn",
+        "experience"
       ],
       "phrases": [
         "did you learn that the hard way",
-        "is there a story behind that advice",
+        "is there a story behind that",
+        "bad experience in the water",
         "aprendeu isso do jeito dificil"
       ],
       "category": "topics"
@@ -3150,22 +3106,25 @@
         "careful": 1.8,
         "beats": 1.8,
         "brave": 1.8,
-        "sinking": 1.8,
+        "dry": 1.8,
         "staying": 0.8,
-        "dry": 0.8,
         "looking": 0.8,
         "any": 0.8,
-        "day": 0.8
+        "day": 0.8,
+        "sinking": 0.8,
+        "boots": 0.8,
+        "beat": 0.8
       },
       "requiresAny": [
         "careful",
         "beats",
         "brave",
-        "sinking"
+        "dry"
       ],
       "phrases": [
         "staying dry beats looking brave any day",
         "careful beats brave and sinking",
+        "dry boots beat looking brave",
         "melhor ficar no seco que pagar de valente"
       ],
       "category": "topics"
@@ -3175,24 +3134,26 @@
       "answer": "ask_how_long",
       "context": "conversations.scene.fears.the_night_one.respond",
       "keywords": {
-        "rather": 1.8,
-        "change": 1.8,
-        "subject": 1.8,
-        "something": 1.8,
+        "lighter": 1.8,
+        "switch": 1.8,
+        "topic": 1.8,
         "want": 0.8,
         "talk": 0.8,
-        "lighter": 0.8
+        "something": 0.8,
+        "lets": 0.8,
+        "pick": 0.8,
+        "chat": 0.8
       },
       "requiresAny": [
-        "rather",
-        "change",
-        "subject",
-        "something"
+        "lighter",
+        "switch",
+        "topic"
       ],
       "phrases": [
         "want to talk about something lighter",
-        "would you rather change the subject",
-        "quer falar de outra coisa agora"
+        "lets switch to a lighter topic",
+        "pick something lighter to chat about",
+        "quer falar de algo mais leve agora"
       ],
       "category": "topics"
     },
@@ -3203,18 +3164,18 @@
       "keywords": {
         "afraid": 1.8,
         "fear": 1.8,
-        "real": 1.8,
+        "hits": 1.8,
         "makes": 1.8,
         "sense": 0.8,
-        "hits": 0.8,
         "hard": 0.8,
         "night": 0.8,
+        "real": 0.8,
         "thing": 0.8
       },
       "requiresAny": [
         "afraid",
         "fear",
-        "real",
+        "hits",
         "makes"
       ],
       "phrases": [
@@ -3232,13 +3193,15 @@
       "keywords": {
         "helps": 1.8,
         "easier": 1.8,
-        "usually": 0.8,
+        "usually": 1.8,
+        "days": 0.8,
         "when": 0.8,
         "makes": 0.8
       },
       "requiresAny": [
         "helps",
-        "easier"
+        "easier",
+        "usually"
       ],
       "phrases": [
         "what usually helps on days like this",
@@ -3253,24 +3216,25 @@
       "answer": "just_hear_it",
       "context": "conversations.scene.feelings.a_flat_stretch.respond",
       "keywords": {
-        "wearing": 1.8,
-        "days": 1.8,
+        "heavy": 1.8,
+        "rough": 1.8,
+        "exhausting": 1.8,
         "sounds": 1.8,
-        "heavy": 0.8,
         "kind": 0.8,
         "day": 0.8,
-        "eleven": 0.8
+        "stretch": 0.8
       },
       "requiresAny": [
-        "wearing",
-        "days",
+        "heavy",
+        "rough",
+        "exhausting",
         "sounds"
       ],
       "phrases": [
         "sounds like a heavy kind of day",
-        "that sounds wearing",
-        "eleven days of that is wearing",
-        "parece que o dia esta pesado mesmo"
+        "sounds like a rough stretch",
+        "that sounds exhausting",
+        "parece que o dia ta pesado mesmo"
       ],
       "category": "topics"
     },
@@ -3279,21 +3243,21 @@
       "answer": "ask_a_real_question",
       "context": "conversations.scene.feelings.ordinary_answer.respond",
       "keywords": {
-        "makes": 1.8,
+        "normal": 1.8,
         "ordinary": 1.8,
-        "day": 1.8,
-        "pleasant": 1.8,
-        "normal": 0.8
+        "counts": 1.8,
+        "makes": 0.8,
+        "day": 0.8
       },
       "requiresAny": [
-        "makes",
+        "normal",
         "ordinary",
-        "day",
-        "pleasant"
+        "counts"
       ],
       "phrases": [
         "what makes a normal day good for you",
-        "what makes an ordinary day pleasant",
+        "what makes an ordinary day good",
+        "what counts as a good day for you",
         "o que faz um dia comum valer a pena"
       ],
       "category": "topics"
@@ -3326,21 +3290,23 @@
       "answer": "ask_for_the_good_line",
       "context": "conversations.scene.firstmet.long_enough_to_be_a_story.respond",
       "keywords": {
-        "leave": 1.8,
         "details": 1.8,
+        "blurry": 1.8,
         "fuzzy": 1.8,
         "fine": 0.8,
-        "blurry": 0.8
+        "keep": 0.8,
+        "leave": 0.8
       },
       "requiresAny": [
-        "leave",
         "details",
+        "blurry",
         "fuzzy"
       ],
       "phrases": [
-        "fine by me leave the details blurry",
+        "fine by me keep the details blurry",
         "we can leave the details fuzzy",
-        "por mim tudo bem deixa os detalhes vagos"
+        "keep the details blurry",
+        "por mim tudo bem deixa os detalhes meio vagos"
       ],
       "category": "topics"
     },
@@ -3349,27 +3315,22 @@
       "answer": "correct_the_record",
       "context": "conversations.scene.firstmet.long_enough_to_be_a_story.respond",
       "keywords": {
-        "memory": 1.8,
-        "recall": 1.8,
+        "differently": 1.8,
         "differs": 1.8,
-        "thats": 1.8,
-        "wait": 0.8,
-        "remember": 0.8,
-        "going": 0.8,
-        "another": 0.8,
-        "way": 0.8
+        "memory": 1.8,
+        "hold": 0.8,
+        "remember": 0.8
       },
       "requiresAny": [
-        "memory",
-        "recall",
+        "differently",
         "differs",
-        "thats"
+        "memory"
       ],
       "phrases": [
-        "wait thats not how i remember it",
+        "hold on i remember it differently",
+        "i remember it differently",
         "my memory of it differs",
-        "i recall it going another way",
-        "espera nao foi bem assim que eu lembro"
+        "espera eu lembro diferente"
       ],
       "category": "topics"
     },
@@ -3403,8 +3364,7 @@
         "stuck": 1.8,
         "yeah": 0.8,
         "day": 0.8,
-        "too": 0.8,
-        "well": 0.8
+        "too": 0.8
       },
       "requiresAny": [
         "remember",
@@ -3413,7 +3373,7 @@
       "phrases": [
         "yeah i remember that day",
         "i remember it too",
-        "that stuck with me as well",
+        "that day stuck with me",
         "eu tambem lembro daquele dia"
       ],
       "category": "topics"
@@ -3424,20 +3384,18 @@
       "context": "conversations.scene.food.the_fourteenth_time.respond",
       "keywords": {
         "interesting": 1.8,
-        "vary": 1.8,
         "switch": 1.8,
         "things": 0.8,
         "keep": 0.8
       },
       "requiresAny": [
         "interesting",
-        "vary",
         "switch"
       ],
       "phrases": [
         "how do you switch things up",
         "how do you keep it interesting",
-        "what do you do to vary it",
+        "how do you switch it up",
         "como voce faz pra dar uma variada"
       ],
       "category": "topics"
@@ -3448,27 +3406,25 @@
       "context": "conversations.scene.food.the_fourteenth_time.respond",
       "keywords": {
         "company": 1.8,
-        "helps": 1.8,
         "plain": 1.8,
         "meal": 1.8,
-        "too": 1.8,
         "good": 0.8,
         "makes": 0.8,
         "food": 0.8,
         "taste": 0.8,
-        "better": 0.8
+        "better": 0.8,
+        "helps": 0.8,
+        "too": 0.8
       },
       "requiresAny": [
         "company",
-        "helps",
         "plain",
-        "meal",
-        "too"
+        "meal"
       ],
       "phrases": [
         "good company makes plain food taste better",
         "company helps a plain meal too",
-        "com companhia boa ate comida simples melhora"
+        "com boa companhia ate comida simples melhora"
       ],
       "category": "topics"
     },
@@ -3479,15 +3435,19 @@
       "keywords": {
         "make": 1.8,
         "soup": 1.8,
-        "usually": 0.8
+        "recipe": 1.8,
+        "usually": 0.8,
+        "whats": 0.8
       },
       "requiresAny": [
         "make",
-        "soup"
+        "soup",
+        "recipe"
       ],
       "phrases": [
         "how do you usually make your soup",
         "how would you make the soup",
+        "whats your soup recipe",
         "como voce costuma fazer sua sopa"
       ],
       "category": "topics"
@@ -3497,24 +3457,24 @@
       "answer": "follow_1",
       "context": "conversations.scene.food.whats_on_today.explained.respond",
       "keywords": {
-        "soup": 1.8,
-        "tastes": 1.8,
-        "too": 1.8,
+        "bland": 1.8,
         "plain": 1.8,
-        "turns": 0.8,
+        "tastes": 1.8,
+        "comes": 0.8,
         "out": 0.8,
-        "bland": 0.8
+        "too": 0.8,
+        "soup": 0.8
       },
       "requiresAny": [
-        "soup",
-        "tastes",
-        "too",
-        "plain"
+        "bland",
+        "plain",
+        "tastes"
       ],
       "phrases": [
-        "what if it turns out too bland",
+        "what if it comes out too bland",
         "what if the soup tastes too plain",
-        "e se o caldo ficar meio sem gosto"
+        "what if it tastes bland",
+        "e se o caldo ficar sem gosto"
       ],
       "category": "topics"
     },
@@ -3523,28 +3483,26 @@
       "answer": "follow_2",
       "context": "conversations.scene.food.whats_on_today.explained.respond",
       "keywords": {
-        "like": 1.8,
-        "food": 1.8,
-        "bit": 1.8,
-        "more": 1.8,
+        "kick": 1.8,
         "bite": 1.8,
-        "something": 1.8,
+        "spice": 1.8,
         "prefer": 0.8,
-        "sharper": 0.8,
-        "kick": 0.8
+        "food": 0.8,
+        "real": 0.8,
+        "like": 0.8,
+        "more": 0.8,
+        "want": 0.8
       },
       "requiresAny": [
-        "like",
-        "food",
-        "bit",
-        "more",
+        "kick",
         "bite",
-        "something"
+        "spice"
       ],
       "phrases": [
-        "i prefer something with a sharper kick",
-        "i like food with a bit more bite",
-        "eu ja prefiro comida bem mais temperada"
+        "i prefer food with a real kick",
+        "i like food with more bite",
+        "i want more spice in my food",
+        "eu prefiro comida bem mais temperada"
       ],
       "category": "topics"
     },
@@ -3578,23 +3536,22 @@
       "answer": "ask_the_one_thing",
       "context": "conversations.scene.future.next_year.respond",
       "keywords": {
-        "which": 1.8,
-        "part": 1.8,
-        "leave": 1.8,
-        "open": 1.8,
         "undecided": 1.8,
+        "open": 1.8,
+        "part": 1.8,
+        "leaving": 0.8,
+        "which": 0.8,
         "keeping": 0.8
       },
       "requiresAny": [
-        "which",
-        "part",
-        "leave",
+        "undecided",
         "open",
-        "undecided"
+        "part"
       ],
       "phrases": [
+        "what are you leaving undecided",
+        "which part are you leaving open",
         "what are you keeping undecided",
-        "which part would you leave open",
         "o que voce deixou em aberto"
       ],
       "category": "topics"
@@ -3619,7 +3576,7 @@
         "i hope im still around to see it",
         "i hope to still be around for it",
         "i expect to still be here",
-        "espero estar por aqui para ver isso"
+        "espero estar por aqui pra ver isso"
       ],
       "category": "topics"
     },
@@ -3628,22 +3585,22 @@
       "answer": "ask_where_they_lean",
       "context": "conversations.scene.future.the_decision_between_us.respond",
       "keywords": {
-        "want": 1.8,
         "different": 1.8,
+        "ways": 1.8,
         "things": 1.8,
-        "happens": 0.8,
-        "pull": 0.8,
-        "ways": 0.8
+        "want": 0.8,
+        "pull": 0.8
       },
       "requiresAny": [
-        "want",
         "different",
+        "ways",
         "things"
       ],
       "phrases": [
-        "what happens if we pull different ways",
         "what if we want different things",
-        "e se a gente quiser rumos diferentes"
+        "what if we pull different ways",
+        "what if we want different things",
+        "e se a gente quiser coisas diferentes"
       ],
       "category": "topics"
     },
@@ -3652,22 +3609,24 @@
       "answer": "decide_it_together",
       "context": "conversations.scene.future.the_decision_between_us.respond",
       "keywords": {
-        "should": 1.8,
         "through": 1.8,
         "first": 1.8,
+        "together": 1.8,
+        "well": 0.8,
         "talk": 0.8,
-        "out": 0.8,
-        "always": 0.8
+        "should": 0.8,
+        "decide": 0.8
       },
       "requiresAny": [
-        "should",
         "through",
-        "first"
+        "first",
+        "together"
       ],
       "phrases": [
-        "we talk it out first always",
+        "well talk it through together first",
         "we should talk it through first",
-        "a gente conversa bem antes de decidir"
+        "we decide things together",
+        "a gente sempre conversa junto antes"
       ],
       "category": "topics"
     },
@@ -3678,22 +3637,22 @@
       "keywords": {
         "fair": 1.8,
         "compromise": 1.8,
-        "look": 1.8,
-        "like": 1.8,
         "difference": 1.8,
-        "split": 0.8,
-        "fairly": 0.8
+        "find": 0.8,
+        "does": 0.8,
+        "look": 0.8,
+        "like": 0.8,
+        "split": 0.8
       },
       "requiresAny": [
         "fair",
         "compromise",
-        "look",
-        "like",
         "difference"
       ],
       "phrases": [
-        "how do you split the difference fairly",
-        "what would a fair compromise look like",
+        "how do we find a fair compromise",
+        "what does a fair compromise look like",
+        "how do you split the difference",
         "como achar um meiotermo justo"
       ],
       "category": "topics"
@@ -3703,26 +3662,23 @@
       "answer": "follow_2",
       "context": "conversations.scene.future.the_decision_between_us.answered.respond",
       "keywords": {
-        "some": 1.8,
-        "things": 1.8,
-        "arent": 1.8,
-        "worth": 1.8,
-        "compromising": 1.8,
-        "lines": 0.8,
-        "wont": 0.8,
-        "bend": 0.8
+        "lines": 1.8,
+        "firm": 1.8,
+        "stick": 1.8,
+        "some": 0.8,
+        "stand": 0.8,
+        "things": 0.8
       },
       "requiresAny": [
-        "some",
-        "things",
-        "arent",
-        "worth",
-        "compromising"
+        "lines",
+        "firm",
+        "stick"
       ],
       "phrases": [
-        "some lines i just wont bend on",
-        "some things arent worth compromising on",
-        "tem coisa que eu nao cedo"
+        "there are some lines i just stand firm on",
+        "some lines i have to stand firm on",
+        "some things i stick to",
+        "tem limites que eu nao abro mao"
       ],
       "category": "topics"
     },
@@ -3837,24 +3793,25 @@
       "answer": "ask_what_did_it",
       "context": "conversations.scene.happy.a_good_stretch.respond",
       "keywords": {
-        "does": 1.8,
-        "need": 1.8,
-        "reason": 1.8,
-        "something": 1.8,
-        "specific": 0.8,
-        "happen": 0.8,
-        "today": 0.8
+        "happen": 1.8,
+        "specific": 1.8,
+        "special": 1.8,
+        "smile": 1.8,
+        "something": 0.8,
+        "today": 0.8,
+        "brought": 0.8
       },
       "requiresAny": [
-        "does",
-        "need",
-        "reason",
-        "something"
+        "happen",
+        "specific",
+        "special",
+        "smile"
       ],
       "phrases": [
         "did something specific happen today",
-        "does it need a reason",
-        "aconteceu alguma coisa especifica hoje"
+        "did something special happen",
+        "what brought on the smile",
+        "aconteceu alguma coisa especial hoje"
       ],
       "category": "topics"
     },
@@ -3864,17 +3821,19 @@
       "context": "conversations.scene.happy.a_good_stretch.respond",
       "keywords": {
         "enjoy": 1.8,
-        "good": 1.8,
-        "mood": 1.8
+        "mood": 1.8,
+        "good": 0.8,
+        "hold": 0.8,
+        "onto": 0.8
       },
       "requiresAny": [
         "enjoy",
-        "good",
         "mood"
       ],
       "phrases": [
         "just enjoy the good mood",
         "enjoy the good mood",
+        "hold onto that mood",
         "so aproveita o bom humor"
       ],
       "category": "topics"
@@ -3888,8 +3847,7 @@
         "prompted": 1.8,
         "where": 1.8,
         "come": 0.8,
-        "saying": 0.8,
-        "now": 0.8
+        "from": 0.8
       },
       "requiresAny": [
         "brought",
@@ -3899,7 +3857,7 @@
       "phrases": [
         "where did that come from",
         "what brought that on",
-        "what prompted saying it now",
+        "what prompted that",
         "de onde veio isso agora"
       ],
       "category": "topics"
@@ -3910,20 +3868,19 @@
       "context": "conversations.scene.happy.glad_of_you.respond",
       "keywords": {
         "same": 1.8,
-        "true": 1.8,
-        "feel": 0.8,
+        "feel": 1.8,
         "way": 0.8,
         "honestly": 0.8,
-        "here": 0.8
+        "goes": 0.8
       },
       "requiresAny": [
         "same",
-        "true"
+        "feel"
       ],
       "phrases": [
         "i feel the same way honestly",
-        "the same is true from here",
         "i feel the same about you",
+        "same goes for me",
         "eu sinto a mesma coisa de verdade"
       ],
       "category": "topics"
@@ -4102,21 +4059,24 @@
       "answer": "ask_the_large_one",
       "context": "conversations.scene.hopes.spring_list.respond",
       "keywords": {
-        "make": 1.8,
         "sticking": 1.8,
-        "dropping": 1.8,
+        "quitting": 1.8,
+        "worth": 1.8,
+        "keep": 0.8,
+        "make": 0.8,
         "keeps": 0.8,
         "from": 0.8,
         "early": 0.8
       },
       "requiresAny": [
-        "make",
         "sticking",
-        "dropping"
+        "quitting",
+        "worth"
       ],
       "phrases": [
-        "what keeps you from dropping it early",
+        "what would keep you sticking with it",
         "what would make it worth sticking with",
+        "what keeps you from quitting early",
         "o que faria voce nao largar no meio"
       ],
       "category": "topics"
@@ -4128,15 +4088,15 @@
       "keywords": {
         "hope": 1.8,
         "find": 1.8,
-        "something": 1.8,
+        "clicks": 1.8,
         "learning": 1.8,
-        "really": 0.8,
-        "clicks": 0.8
+        "something": 0.8,
+        "really": 0.8
       },
       "requiresAny": [
         "hope",
         "find",
-        "something",
+        "clicks",
         "learning"
       ],
       "phrases": [
@@ -4151,22 +4111,21 @@
       "answer": "ask_what_would_help",
       "context": "conversations.scene.hopes.the_long_one.respond",
       "keywords": {
-        "move": 1.8,
-        "likelier": 1.8,
         "actually": 1.8,
+        "easier": 1.8,
+        "room": 1.8,
         "help": 0.8,
-        "along": 0.8,
         "make": 0.8
       },
       "requiresAny": [
-        "move",
-        "likelier",
-        "actually"
+        "actually",
+        "easier",
+        "room"
       ],
       "phrases": [
         "what would actually help with that",
-        "what would move it along",
-        "what would make it likelier",
+        "what would make that easier",
+        "what would help make room for it",
         "o que ajudaria de verdade nisso"
       ],
       "category": "topics"
@@ -4656,22 +4615,22 @@
       "answer": "ask_to_be_shown",
       "context": "conversations.topic.interests.more.respond",
       "keywords": {
-        "get": 1.8,
         "started": 1.8,
-        "something": 1.8,
+        "start": 1.8,
         "even": 0.8,
-        "start": 0.8,
+        "get": 0.8,
+        "something": 0.8,
         "new": 0.8
       },
       "requiresAny": [
-        "get",
         "started",
-        "something"
+        "start"
       ],
       "phrases": [
-        "how do you even start something new",
+        "how do you even get started",
         "how would you get started",
-        "como voce comeca algo novo assim"
+        "how do you start something new",
+        "como voce comeca algo assim"
       ],
       "category": "topics"
     },
@@ -4681,20 +4640,21 @@
       "context": "conversations.topic.interests.more.respond",
       "keywords": {
         "pointless": 1.8,
-        "way": 1.8,
+        "hours": 1.8,
         "spend": 1.8,
-        "time": 1.8,
-        "hours": 0.8
+        "way": 0.8,
+        "time": 0.8,
+        "thing": 0.8
       },
       "requiresAny": [
         "pointless",
-        "way",
-        "spend",
-        "time"
+        "hours",
+        "spend"
       ],
       "phrases": [
         "what a pointless way to spend hours",
         "this is a pointless way to spend time",
+        "what a pointless thing to do",
         "que jeito inutil de gastar horas"
       ],
       "category": "topics"
@@ -4704,19 +4664,22 @@
       "answer": "say_it_suits_them",
       "context": "conversations.topic.interests.more.respond",
       "keywords": {
+        "fun": 1.8,
         "enjoyment": 1.8,
         "reason": 1.8,
         "having": 0.8,
-        "fun": 0.8,
-        "enough": 0.8
+        "enough": 0.8,
+        "good": 0.8
       },
       "requiresAny": [
+        "fun",
         "enjoyment",
         "reason"
       ],
       "phrases": [
         "having fun is reason enough",
         "enjoyment is reason enough",
+        "having fun is a good reason",
         "se divertir ja basta"
       ],
       "category": "topics"
@@ -4726,21 +4689,22 @@
       "answer": "ask_what_it_is",
       "context": "conversations.topic.interests.open.respond",
       "keywords": {
+        "trying": 1.8,
         "try": 1.8,
         "fun": 1.8,
-        "sounds": 1.8,
-        "kind": 0.8,
-        "hobby": 0.8
+        "thinking": 0.8,
+        "want": 0.8
       },
       "requiresAny": [
+        "trying",
         "try",
-        "fun",
-        "sounds"
+        "fun"
       ],
       "phrases": [
-        "what kind of hobby sounds good",
+        "what are you thinking of trying",
         "what would you try for fun",
-        "que tipo de passatempo te atrai"
+        "what do you want to try",
+        "o que voce ta pensando em tentar"
       ],
       "category": "topics"
     },
@@ -4749,19 +4713,20 @@
       "answer": "brush_it_aside",
       "context": "conversations.topic.interests.open.respond",
       "keywords": {
-        "hobbies": 1.8,
         "waste": 1.8,
         "time": 1.8,
-        "like": 0.8
+        "sounds": 0.8,
+        "like": 0.8,
+        "total": 0.8
       },
       "requiresAny": [
-        "hobbies",
         "waste",
         "time"
       ],
       "phrases": [
         "sounds like a waste of time",
-        "hobbies are a waste of time",
+        "that is a waste of time",
+        "total waste of time",
         "parece perda de tempo"
       ],
       "category": "topics"
@@ -4771,22 +4736,23 @@
       "answer": "say_it_sounds_good",
       "context": "conversations.topic.interests.open.respond",
       "keywords": {
-        "good": 1.8,
-        "something": 1.8,
+        "themselves": 1.8,
         "own": 1.8,
-        "everyone": 0.8,
+        "everyone": 1.8,
         "needs": 0.8,
-        "themselves": 0.8,
-        "its": 0.8
+        "something": 0.8,
+        "its": 0.8,
+        "good": 0.8
       },
       "requiresAny": [
-        "good",
-        "something",
-        "own"
+        "themselves",
+        "own",
+        "everyone"
       ],
       "phrases": [
         "everyone needs something just for themselves",
         "its good to have something of your own",
+        "everyone needs something for themselves",
         "todo mundo precisa de algo so seu"
       ],
       "category": "topics"
@@ -4797,7 +4763,8 @@
       "context": "conversations.scene.interests.the_hour_for_it.respond",
       "keywords": {
         "spend": 1.8,
-        "hour": 1.8
+        "hour": 1.8,
+        "free": 0.8
       },
       "requiresAny": [
         "spend",
@@ -4806,6 +4773,7 @@
       "phrases": [
         "what would you do with that hour",
         "how would you spend that hour",
+        "what would you do with a free hour",
         "o que voce faria nessa hora"
       ],
       "category": "topics"
@@ -4815,21 +4783,22 @@
       "answer": "wish_them_the_hour",
       "context": "conversations.scene.interests.the_hour_for_it.respond",
       "keywords": {
-        "yourself": 1.8,
-        "seems": 1.8,
-        "fair": 1.8,
+        "earned": 1.8,
+        "break": 1.8,
+        "deserve": 1.8,
         "youve": 0.8,
-        "earned": 0.8
+        "yourself": 0.8
       },
       "requiresAny": [
-        "yourself",
-        "seems",
-        "fair"
+        "earned",
+        "break",
+        "deserve"
       ],
       "phrases": [
-        "youve earned an hour to yourself",
-        "an hour for yourself seems fair",
-        "voce merece uma hora so sua"
+        "youve earned a break to yourself",
+        "you deserve a break to yourself",
+        "you have earned a break",
+        "voce merece uma folga so sua"
       ],
       "category": "topics"
     },
@@ -4839,17 +4808,17 @@
       "context": "conversations.scene.interests.the_one_who_shares_it.respond",
       "keywords": {
         "find": 1.8,
-        "out": 1.8,
-        "bring": 1.8
+        "bring": 1.8,
+        "out": 0.8
       },
       "requiresAny": [
         "find",
-        "out",
         "bring"
       ],
       "phrases": [
         "how would you bring it up",
         "how would you find out",
+        "how do you bring it up",
         "como voce puxaria esse assunto"
       ],
       "category": "topics"
@@ -4860,23 +4829,23 @@
       "context": "conversations.scene.interests.the_one_who_shares_it.respond",
       "keywords": {
         "shared": 1.8,
-        "interests": 1.8,
-        "make": 1.8,
-        "good": 1.8,
         "company": 1.8,
-        "hobbies": 0.8,
-        "great": 0.8
+        "hobbies": 1.8,
+        "make": 0.8,
+        "great": 0.8,
+        "interests": 0.8,
+        "good": 0.8,
+        "better": 0.8
       },
       "requiresAny": [
         "shared",
-        "interests",
-        "make",
-        "good",
-        "company"
+        "company",
+        "hobbies"
       ],
       "phrases": [
         "shared hobbies make great company",
-        "shared interests can make good company",
+        "shared interests make good company",
+        "hobbies are better with company",
         "gostos parecidos rendem boa companhia"
       ],
       "category": "topics"
@@ -4888,7 +4857,8 @@
       "keywords": {
         "end": 1.8,
         "turn": 1.8,
-        "out": 0.8
+        "out": 0.8,
+        "one": 0.8
       },
       "requiresAny": [
         "end",
@@ -4921,9 +4891,9 @@
       ],
       "phrases": [
         "hang onto that memory",
-        "keep that one",
+        "keep that memory",
         "that is worth keeping",
-        "guarde essa lembranca com carinho"
+        "guarda essa lembranca com carinho"
       ],
       "category": "topics"
     },
@@ -4957,27 +4927,26 @@
       "answer": "ask_about_before",
       "context": "conversations.scene.life.how_i_came_here.respond",
       "keywords": {
-        "makes": 1.8,
-        "feel": 1.8,
-        "like": 1.8,
+        "finally": 1.8,
         "yours": 1.8,
+        "town": 1.8,
         "when": 0.8,
         "does": 0.8,
-        "village": 0.8,
         "start": 0.8,
         "feeling": 0.8,
-        "home": 0.8
+        "like": 0.8,
+        "new": 0.8,
+        "feel": 0.8
       },
       "requiresAny": [
-        "makes",
-        "feel",
-        "like",
-        "yours"
+        "finally",
+        "yours",
+        "town"
       ],
       "phrases": [
-        "when does a village start feeling like home",
-        "what makes a place feel like yours",
-        "quando um vilarejo comeca a parecer casa"
+        "when does a town finally start feeling like yours",
+        "when does a new town feel like yours",
+        "quando um lugar finalmente comeca a parecer seu"
       ],
       "category": "topics"
     },
@@ -4986,23 +4955,21 @@
       "answer": "say_glad_they_stayed",
       "context": "conversations.scene.life.how_i_came_here.respond",
       "keywords": {
-        "everyone": 1.8,
-        "deserves": 1.8,
-        "belong": 1.8,
+        "glad": 1.8,
         "found": 1.8,
-        "glad": 0.8,
-        "spot": 0.8,
+        "spot": 1.8,
+        "belong": 1.8,
         "here": 0.8
       },
       "requiresAny": [
-        "everyone",
-        "deserves",
-        "belong",
-        "found"
+        "glad",
+        "found",
+        "spot",
+        "belong"
       ],
       "phrases": [
         "glad you found your spot here",
-        "everyone deserves a place to belong",
+        "glad you found a spot to belong",
         "que bom que achou seu canto aqui"
       ],
       "category": "topics"
@@ -5012,23 +4979,22 @@
       "answer": "ask_what_changed",
       "context": "conversations.scene.life.the_chapter_im_in.respond",
       "keywords": {
-        "makes": 1.8,
-        "worthwhile": 1.8,
-        "feeling": 1.8,
+        "dull": 1.8,
+        "interesting": 1.8,
+        "slow": 1.8,
         "keeps": 0.8,
-        "quiet": 0.8,
         "days": 0.8,
         "from": 0.8,
-        "dull": 0.8
+        "getting": 0.8
       },
       "requiresAny": [
-        "makes",
-        "worthwhile",
-        "feeling"
+        "dull",
+        "interesting",
+        "slow"
       ],
       "phrases": [
-        "what keeps quiet days from feeling dull",
-        "what makes steady worthwhile",
+        "what keeps slow days from getting dull",
+        "what keeps slow days interesting",
         "o que impede os dias calmos de enjoarem"
       ],
       "category": "topics"
@@ -5038,28 +5004,28 @@
       "answer": "say_that_sounds_good",
       "context": "conversations.scene.life.the_chapter_im_in.respond",
       "keywords": {
-        "steadiness": 1.8,
+        "effort": 1.8,
         "achievement": 1.8,
-        "holding": 1.8,
-        "things": 0.8,
+        "routine": 1.8,
+        "keeping": 0.8,
+        "going": 0.8,
         "takes": 0.8,
         "real": 0.8,
-        "work": 0.8,
-        "sounds": 0.8,
-        "like": 0.8,
-        "worth": 0.8,
-        "something": 0.8
+        "things": 0.8,
+        "running": 0.8,
+        "kind": 0.8,
+        "upkeep": 0.8
       },
       "requiresAny": [
-        "steadiness",
+        "effort",
         "achievement",
-        "holding"
+        "routine"
       ],
       "phrases": [
-        "holding things steady takes real work",
-        "steady sounds like an achievement",
-        "that steadiness is worth something",
-        "manter tudo em ordem da trabalho"
+        "keeping a routine going takes real effort",
+        "keeping things running is an achievement",
+        "that kind of upkeep takes effort",
+        "manter tudo em ordem da bastante trabalho"
       ],
       "category": "topics"
     },
@@ -5341,22 +5307,21 @@
       "answer": "ask_what_they_settled_on",
       "context": "conversations.scene.neighbour.the_gathering_next_door.respond",
       "keywords": {
-        "settle": 1.8,
-        "dish": 1.8,
         "bringing": 1.8,
-        "which": 0.8,
-        "won": 0.8,
-        "end": 0.8
+        "dish": 1.8,
+        "cooking": 1.8,
+        "pick": 1.8
       },
       "requiresAny": [
-        "settle",
+        "bringing",
         "dish",
-        "bringing"
+        "cooking",
+        "pick"
       ],
       "phrases": [
         "so what are you bringing",
-        "what did you settle on",
-        "which dish won in the end",
+        "what dish did you pick",
+        "what are you cooking for it",
         "e o que voce decidiu levar"
       ],
       "category": "topics"
@@ -5368,19 +5333,24 @@
       "keywords": {
         "carry": 1.8,
         "carrying": 1.8,
+        "hauling": 1.8,
         "need": 0.8,
         "hand": 0.8,
         "anything": 0.8,
-        "something": 0.8
+        "something": 0.8,
+        "want": 0.8,
+        "help": 0.8,
+        "food": 0.8
       },
       "requiresAny": [
         "carry",
-        "carrying"
+        "carrying",
+        "hauling"
       ],
       "phrases": [
         "need a hand carrying anything over",
         "i can carry something over for you",
-        "i will carry a dish over",
+        "want help hauling the food",
         "quer uma mao pra levar as coisas"
       ],
       "category": "topics"
@@ -5391,22 +5361,25 @@
       "context": "conversations.scene.neighbour.the_gathering_next_door.respond",
       "keywords": {
         "hope": 1.8,
-        "easily": 1.8,
+        "night": 1.8,
+        "evening": 1.8,
+        "fun": 1.8,
         "its": 0.8,
         "good": 0.8,
-        "night": 0.8,
         "goes": 0.8,
-        "evening": 0.8,
-        "well": 0.8
+        "well": 0.8,
+        "dinner": 0.8
       },
       "requiresAny": [
         "hope",
-        "easily"
+        "night",
+        "evening",
+        "fun"
       ],
       "phrases": [
         "hope its a good night over there",
-        "i hope it goes easily",
         "hope the evening goes well",
+        "have a fun dinner over there",
         "espero que a noite la seja boa"
       ],
       "category": "topics"
@@ -5417,21 +5390,23 @@
       "context": "conversations.scene.neighbour.the_unthanked_kindness.respond",
       "keywords": {
         "offer": 1.8,
-        "without": 1.8,
-        "making": 1.8,
-        "fuss": 1.8,
-        "awkward": 0.8
+        "pitch": 1.8,
+        "smoothly": 1.8,
+        "without": 0.8,
+        "making": 0.8,
+        "awkward": 0.8,
+        "fuss": 0.8
       },
       "requiresAny": [
         "offer",
-        "without",
-        "making",
-        "fuss"
+        "pitch",
+        "smoothly"
       ],
       "phrases": [
         "how do you offer without making it awkward",
-        "how would you offer without making a fuss",
-        "como oferecer ajuda sem deixar a pessoa sem graca"
+        "how do you offer without a fuss",
+        "how do you pitch in smoothly",
+        "como oferecer ajuda sem deixar ninguem sem graca"
       ],
       "category": "topics"
     },
@@ -5441,27 +5416,26 @@
       "context": "conversations.scene.neighbour.the_unthanked_kindness.respond",
       "keywords": {
         "village": 1.8,
-        "close": 1.8,
-        "point": 1.8,
+        "neighbors": 1.8,
         "looking": 1.8,
         "out": 0.8,
         "each": 0.8,
         "other": 0.8,
         "keeps": 0.8,
-        "place": 0.8,
         "going": 0.8,
-        "living": 0.8
+        "why": 0.8,
+        "stick": 0.8,
+        "together": 0.8
       },
       "requiresAny": [
         "village",
-        "close",
-        "point",
+        "neighbors",
         "looking"
       ],
       "phrases": [
-        "looking out for each other keeps the place going",
+        "looking out for each other keeps a village going",
         "that is what a village is for",
-        "that is the point of living close",
+        "that is why neighbors stick together",
         "a vila so funciona quando um olha pelo outro"
       ],
       "category": "topics"
@@ -5471,27 +5445,26 @@
       "answer": "advise_staying_out",
       "context": "conversations.scene.neighbour.two_doors_down.respond",
       "keywords": {
-        "refusing": 1.8,
-        "side": 1.8,
+        "stay": 1.8,
+        "cool": 1.8,
         "argument": 1.8,
-        "things": 1.8,
-        "stay": 0.8,
+        "clear": 1.8,
         "until": 0.8,
-        "cool": 0.8,
+        "things": 0.8,
         "down": 0.8,
         "keep": 0.8,
-        "take": 0.8
+        "off": 0.8
       },
       "requiresAny": [
-        "refusing",
-        "side",
+        "stay",
+        "cool",
         "argument",
-        "things"
+        "clear"
       ],
       "phrases": [
         "stay out of it until things cool down",
-        "keep refusing to take a side",
         "stay out of the argument",
+        "keep clear until they cool off",
         "fica fora disso ate a poeira baixar"
       ],
       "category": "topics"
@@ -5501,23 +5474,24 @@
       "answer": "ask_what_it_is_really_about",
       "context": "conversations.scene.neighbour.two_doors_down.respond",
       "keywords": {
+        "started": 1.8,
         "find": 1.8,
-        "out": 1.8,
-        "whats": 1.8,
-        "behind": 1.8,
-        "even": 0.8,
-        "started": 0.8
+        "learn": 1.8,
+        "story": 1.8,
+        "get": 0.8,
+        "real": 0.8
       },
       "requiresAny": [
+        "started",
         "find",
-        "out",
-        "whats",
-        "behind"
+        "learn",
+        "story"
       ],
       "phrases": [
-        "how would you even find out what started it",
-        "how would you find out whats behind it",
-        "como voce ia descobrir o que comecou isso"
+        "how would you find out what started it",
+        "how do you learn what started it",
+        "how would you get the real story",
+        "como voce descobriria o que comecou isso"
       ],
       "category": "topics"
     },
@@ -5526,23 +5500,26 @@
       "answer": "follow_1",
       "context": "conversations.scene.neighbour.two_doors_down.declined_to_say.respond",
       "keywords": {
-        "both": 1.8,
-        "sides": 1.8,
-        "ask": 1.8,
+        "demand": 1.8,
+        "back": 1.8,
+        "push": 1.8,
         "agree": 1.8,
-        "demand": 0.8,
-        "back": 0.8
+        "both": 0.8,
+        "sides": 0.8,
+        "pick": 0.8,
+        "side": 0.8
       },
       "requiresAny": [
-        "both",
-        "sides",
-        "ask",
+        "demand",
+        "back",
+        "push",
         "agree"
       ],
       "phrases": [
-        "what if both of them demand you back them",
-        "what if both sides ask you to agree",
-        "e se os dois exigirem que voce de razao"
+        "what if they both demand you back them",
+        "what if both sides push you to agree",
+        "what if they demand you pick a side",
+        "e se os dois exigirem apoio"
       ],
       "category": "topics"
     },
@@ -5551,30 +5528,27 @@
       "answer": "follow_2",
       "context": "conversations.scene.neighbour.two_doors_down.declined_to_say.respond",
       "keywords": {
-        "sometimes": 1.8,
+        "obvious": 1.8,
+        "wrong": 1.8,
         "facts": 1.8,
-        "already": 1.8,
-        "favour": 1.8,
-        "one": 1.8,
-        "side": 1.8,
+        "clearly": 1.8,
+        "sometimes": 0.8,
         "its": 0.8,
-        "pretty": 0.8,
-        "obvious": 0.8,
         "whos": 0.8,
-        "wrong": 0.8
+        "one": 0.8,
+        "person": 0.8
       },
       "requiresAny": [
-        "sometimes",
+        "obvious",
+        "wrong",
         "facts",
-        "already",
-        "favour",
-        "one",
-        "side"
+        "clearly"
       ],
       "phrases": [
-        "sometimes its pretty obvious whos in the wrong",
-        "sometimes the facts already favour one side",
-        "as vezes ta na cara quem passou do ponto"
+        "sometimes its obvious whos in the wrong",
+        "sometimes the facts are obvious",
+        "sometimes one person is clearly wrong",
+        "as vezes ta na cara quem ta errado"
       ],
       "category": "topics"
     },
@@ -5890,22 +5864,22 @@
       "answer": "ask_what_it_means",
       "context": "conversations.scene.noticed.something_about_the_room.respond",
       "keywords": {
+        "read": 1.8,
         "make": 1.8,
-        "reckon": 1.8,
         "means": 1.8,
-        "whats": 1.8,
-        "read": 0.8
+        "think": 1.8,
+        "whats": 0.8
       },
       "requiresAny": [
+        "read",
         "make",
-        "reckon",
         "means",
-        "whats"
+        "think"
       ],
       "phrases": [
         "whats your read on it",
         "what do you make of it",
-        "what do you reckon that means",
+        "what do you think that means",
         "e qual e o seu palpite"
       ],
       "category": "topics"
@@ -5915,27 +5889,27 @@
       "answer": "say_you_hadnt_noticed",
       "context": "conversations.scene.noticed.something_about_the_room.respond",
       "keywords": {
+        "sharp": 1.8,
+        "eye": 1.8,
         "attention": 1.8,
         "notice": 1.8,
-        "youve": 1.8,
+        "youve": 0.8,
         "got": 0.8,
-        "sharp": 0.8,
-        "eye": 0.8,
         "pay": 0.8,
         "close": 0.8,
-        "great": 0.8,
-        "deal": 0.8
+        "lot": 0.8
       },
       "requiresAny": [
+        "sharp",
+        "eye",
         "attention",
-        "notice",
-        "youve"
+        "notice"
       ],
       "phrases": [
         "youve got a sharp eye",
         "you pay close attention",
-        "you notice a great deal",
-        "voce tem olho bom para essas coisas"
+        "you notice a lot",
+        "voce tem olho bom pra essas coisas"
       ],
       "category": "topics"
     },
@@ -5944,21 +5918,24 @@
       "answer": "admit_it",
       "context": "conversations.scene.noticed.you_look_tired.respond",
       "keywords": {
-        "use": 1.8,
-        "moment": 1.8,
+        "breather": 1.8,
+        "rest": 1.8,
+        "minute": 1.8,
         "yeah": 0.8,
-        "breather": 0.8,
-        "yes": 0.8,
-        "quiet": 0.8
+        "use": 0.8,
+        "quick": 0.8,
+        "help": 0.8
       },
       "requiresAny": [
-        "use",
-        "moment"
+        "breather",
+        "rest",
+        "minute"
       ],
       "phrases": [
         "yeah i could use a breather",
-        "yes i could use a quiet moment",
-        "e um minuto de sossego ajuda"
+        "i could use a breather",
+        "a quick rest would help",
+        "e um minuto de descanso ajuda"
       ],
       "category": "topics"
     },
@@ -5967,26 +5944,26 @@
       "answer": "deflect_it",
       "context": "conversations.scene.noticed.you_look_tired.respond",
       "keywords": {
-        "rather": 1.8,
-        "something": 1.8,
+        "skip": 1.8,
+        "subject": 1.8,
         "else": 1.8,
-        "get": 0.8,
-        "into": 0.8,
-        "leave": 0.8,
-        "where": 0.8,
-        "let": 0.8,
-        "talk": 0.8
+        "change": 1.8,
+        "lets": 0.8,
+        "talk": 0.8,
+        "something": 0.8,
+        "let": 0.8
       },
       "requiresAny": [
-        "rather",
-        "something",
-        "else"
+        "skip",
+        "subject",
+        "else",
+        "change"
       ],
       "phrases": [
-        "id rather not get into it",
-        "i would rather leave that where it is",
-        "let us talk about something else",
-        "prefiro nao entrar nesse assunto"
+        "lets skip it and talk about something else",
+        "let us change the subject",
+        "talk about something else",
+        "vamos pular isso e mudar de assunto"
       ],
       "category": "topics"
     },
@@ -6266,20 +6243,25 @@
       "answer": "ask_what_changed_it",
       "context": "conversations.scene.people.changed_my_mind.respond",
       "keywords": {
-        "change": 1.8,
-        "usually": 1.8,
+        "rethink": 1.8,
+        "changes": 1.8,
+        "win": 1.8,
         "makes": 0.8,
-        "rethink": 0.8,
-        "someone": 0.8
+        "someone": 0.8,
+        "mind": 0.8,
+        "does": 0.8,
+        "over": 0.8
       },
       "requiresAny": [
-        "change",
-        "usually"
+        "rethink",
+        "changes",
+        "win"
       ],
       "phrases": [
-        "what usually makes you rethink someone",
-        "what would change your mind",
-        "o que costuma fazer voce repensar"
+        "what makes you rethink someone",
+        "what changes your mind about someone",
+        "how does someone win you over",
+        "o que faz voce repensar alguem"
       ],
       "category": "topics"
     },
@@ -6288,28 +6270,28 @@
       "answer": "say_that_takes_something",
       "context": "conversations.scene.people.changed_my_mind.respond",
       "keywords": {
-        "changing": 1.8,
-        "doing": 1.8,
-        "takes": 1.8,
-        "being": 1.8,
-        "everyone": 0.8,
-        "owns": 0.8,
-        "wrong": 0.8,
-        "something": 0.8,
-        "took": 0.8,
-        "some": 0.8
+        "guts": 1.8,
+        "admit": 1.8,
+        "admitting": 1.8,
+        "wrong": 1.8,
+        "nerve": 1.8,
+        "takes": 0.8,
+        "were": 0.8,
+        "owning": 0.8,
+        "mistake": 0.8
       },
       "requiresAny": [
-        "changing",
-        "doing",
-        "takes",
-        "being"
+        "guts",
+        "admit",
+        "admitting",
+        "wrong",
+        "nerve"
       ],
       "phrases": [
-        "not everyone owns up to being wrong",
-        "changing your mind takes something",
-        "that took some doing",
-        "nem todo mundo assume quando erra"
+        "takes guts to admit you were wrong",
+        "admitting you were wrong takes guts",
+        "owning a mistake takes nerve",
+        "tem que ter coragem pra admitir que errou"
       ],
       "category": "topics"
     },
@@ -6318,20 +6300,22 @@
       "answer": "ask_what_they_are_like",
       "context": "conversations.scene.people.the_newcomer.respond",
       "keywords": {
-        "get": 1.8,
-        "know": 1.8,
         "break": 1.8,
-        "ice": 0.8
+        "ice": 1.8,
+        "warm": 1.8,
+        "someone": 0.8,
+        "new": 0.8
       },
       "requiresAny": [
-        "get",
-        "know",
-        "break"
+        "break",
+        "ice",
+        "warm"
       ],
       "phrases": [
         "how would you break the ice",
-        "how would you get to know them",
-        "como voce puxaria assunto com ela"
+        "how would you break the ice",
+        "how do you warm up to someone new",
+        "como voce puxaria assunto"
       ],
       "category": "topics"
     },
@@ -6340,24 +6324,24 @@
       "answer": "urge_the_invitation",
       "context": "conversations.scene.people.the_newcomer.respond",
       "keywords": {
+        "invite": 1.8,
+        "dinner": 1.8,
         "invitation": 1.8,
         "supper": 1.8,
-        "help": 1.8,
-        "always": 1.8,
-        "ask": 0.8,
         "over": 0.8,
-        "dinner": 0.8
+        "help": 0.8
       },
       "requiresAny": [
+        "invite",
+        "dinner",
         "invitation",
-        "supper",
-        "help",
-        "always"
+        "supper"
       ],
       "phrases": [
-        "could always ask them over for dinner",
+        "you could invite them over for dinner",
+        "invite them to dinner",
         "an invitation to supper could help",
-        "da para chamar a pessoa para jantar"
+        "voce podia chamar a pessoa pra jantar"
       ],
       "category": "topics"
     },
@@ -8263,20 +8247,19 @@
       "answer": "ask_what_they_would_do",
       "context": "conversations.scene.regrets.the_old_one.respond",
       "keywords": {
-        "try": 1.8,
-        "differently": 1.8,
         "change": 1.8,
-        "next": 0.8,
+        "differently": 1.8,
+        "next": 1.8,
         "time": 0.8
       },
       "requiresAny": [
-        "try",
+        "change",
         "differently",
-        "change"
+        "next"
       ],
       "phrases": [
         "what would you change next time",
-        "what would you try to do differently",
+        "what would you do differently",
         "o que voce faria diferente hoje"
       ],
       "category": "topics"
@@ -8286,25 +8269,30 @@
       "answer": "sit_with_it",
       "context": "conversations.scene.regrets.the_old_one.respond",
       "keywords": {
+        "holding": 1.8,
+        "hurts": 1.8,
         "cost": 1.8,
-        "lot": 1.8,
-        "keeping": 1.8,
-        "quiet": 0.8,
-        "takes": 0.8,
+        "silent": 1.8,
+        "back": 0.8,
         "its": 0.8,
         "own": 0.8,
-        "toll": 0.8,
-        "silence": 0.8
+        "way": 0.8,
+        "staying": 0.8,
+        "lot": 0.8,
+        "sting": 0.8,
+        "later": 0.8
       },
       "requiresAny": [
+        "holding",
+        "hurts",
         "cost",
-        "lot",
-        "keeping"
+        "silent"
       ],
       "phrases": [
-        "keeping quiet takes its own toll",
-        "silence can cost a lot",
-        "ficar calado tambem cobra seu preco"
+        "holding back hurts in its own way",
+        "staying silent can cost a lot",
+        "holding back can sting later",
+        "guardar tudo tambem pesa bastante"
       ],
       "category": "topics"
     },
@@ -8338,14 +8326,15 @@
         "handle": 1.8,
         "refusing": 1.8,
         "apology": 1.8,
-        "turn": 0.8,
+        "turn": 1.8,
         "down": 0.8,
         "someone": 0.8
       },
       "requiresAny": [
         "handle",
         "refusing",
-        "apology"
+        "apology",
+        "turn"
       ],
       "phrases": [
         "what if they turn your apology down",
@@ -8359,25 +8348,24 @@
       "answer": "follow_2",
       "context": "conversations.scene.regrets.the_small_one.explained.respond",
       "keywords": {
-        "ought": 1.8,
-        "include": 1.8,
+        "counts": 1.8,
         "change": 1.8,
         "sorry": 1.8,
-        "doesnt": 0.8,
-        "count": 0.8,
-        "nothing": 0.8,
-        "changes": 0.8
+        "saying": 0.8,
+        "only": 0.8,
+        "things": 0.8,
+        "needs": 0.8,
+        "real": 0.8
       },
       "requiresAny": [
-        "ought",
-        "include",
+        "counts",
         "change",
         "sorry"
       ],
       "phrases": [
-        "sorry doesnt count if nothing changes",
-        "an apology ought to include a change",
-        "desculpa sem mudanca nao vale muito"
+        "saying sorry only counts if things change",
+        "saying sorry needs real change",
+        "pedir desculpa so vale se algo mudar"
       ],
       "category": "topics"
     },
@@ -8386,25 +8374,21 @@
       "answer": "say_it_is_fixable",
       "context": "conversations.scene.regrets.the_small_one.respond",
       "keywords": {
-        "theres": 1.8,
-        "room": 1.8,
-        "put": 1.8,
-        "things": 1.8,
-        "right": 1.8,
+        "patch": 1.8,
+        "fix": 1.8,
         "still": 0.8,
-        "patch": 0.8
+        "things": 0.8,
+        "time": 0.8
       },
       "requiresAny": [
-        "theres",
-        "room",
-        "put",
-        "things",
-        "right"
+        "patch",
+        "fix"
       ],
       "phrases": [
         "you can still patch things up",
-        "theres room to put things right",
-        "ainda da para consertar isso"
+        "there is still time to patch things up",
+        "you can still fix it",
+        "ainda da pra consertar isso"
       ],
       "category": "topics"
     },
@@ -8575,22 +8559,24 @@
       "answer": "ask_the_verdict",
       "context": "conversations.scene.routine.after_the_work.respond",
       "keywords": {
-        "reasonably": 1.8,
-        "wait": 1.8,
+        "pushed": 1.8,
         "tomorrow": 1.8,
+        "wait": 1.8,
         "usually": 0.8,
         "gets": 0.8,
-        "pushed": 0.8
+        "until": 0.8,
+        "off": 0.8
       },
       "requiresAny": [
-        "reasonably",
-        "wait",
-        "tomorrow"
+        "pushed",
+        "tomorrow",
+        "wait"
       ],
       "phrases": [
         "what usually gets pushed to tomorrow",
-        "what could reasonably wait",
-        "o que costuma ficar para amanha"
+        "what can wait until tomorrow",
+        "what gets pushed off",
+        "o que costuma ficar pra amanha"
       ],
       "category": "topics"
     },
@@ -8599,14 +8585,15 @@
       "answer": "tell_them_to_leave_the_tidying",
       "context": "conversations.scene.routine.after_the_work.respond",
       "keywords": {
+        "cleanup": 1.8,
         "tidying": 1.8,
         "morning": 1.8,
         "leave": 0.8,
-        "cleanup": 0.8,
         "keep": 0.8,
         "rest": 0.8
       },
       "requiresAny": [
+        "cleanup",
         "tidying",
         "morning"
       ],
@@ -8614,7 +8601,7 @@
         "leave the cleanup for morning",
         "the tidying will keep",
         "leave the rest for the morning",
-        "deixa a arrumacao para amanha"
+        "deixa a arrumacao pra amanha"
       ],
       "category": "topics"
     },
@@ -8623,21 +8610,24 @@
       "answer": "ask_which_quarter",
       "context": "conversations.topic.routine.more.respond",
       "keywords": {
+        "interrupting": 1.8,
+        "interrupted": 1.8,
         "protect": 1.8,
-        "little": 1.8,
-        "people": 1.8,
         "keep": 0.8,
-        "back": 0.8
+        "everyone": 0.8,
+        "from": 0.8,
+        "getting": 0.8
       },
       "requiresAny": [
-        "protect",
-        "little",
-        "people"
+        "interrupting",
+        "interrupted",
+        "protect"
       ],
       "phrases": [
-        "how do you keep people off your back",
-        "how would you protect a little free time",
-        "como voce faz para ninguem atrapalhar"
+        "how do you keep everyone from interrupting",
+        "how do you protect your free time",
+        "how do you keep from getting interrupted",
+        "como voce faz pra ninguem interromper"
       ],
       "category": "topics"
     },
@@ -8646,25 +8636,25 @@
       "answer": "cut_it_off",
       "context": "conversations.topic.routine.more.respond",
       "keywords": {
-        "luxury": 1.8,
-        "people": 1.8,
-        "havent": 1.8,
-        "earned": 1.8,
         "breaks": 1.8,
+        "slack": 1.8,
+        "slacking": 1.8,
+        "luxury": 1.8,
         "excuse": 0.8,
-        "slack": 0.8
+        "off": 0.8,
+        "taking": 0.8
       },
       "requiresAny": [
-        "luxury",
-        "people",
-        "havent",
-        "earned",
-        "breaks"
+        "breaks",
+        "slack",
+        "slacking",
+        "luxury"
       ],
       "phrases": [
         "breaks are just an excuse to slack off",
-        "free time is a luxury people havent earned",
-        "pausa e so desculpa para fazer corpo mole"
+        "taking breaks is just slacking off",
+        "free time is a luxury",
+        "pausa e so desculpa pra fazer corpo mole"
       ],
       "category": "topics"
     },
@@ -8673,24 +8663,24 @@
       "answer": "say_keep_it",
       "context": "conversations.topic.routine.more.respond",
       "keywords": {
-        "hold": 1.8,
+        "guard": 1.8,
         "breathing": 1.8,
         "room": 1.8,
-        "closely": 1.8,
         "good": 0.8,
-        "guard": 0.8,
-        "break": 0.8
+        "call": 0.8,
+        "hold": 0.8,
+        "yourself": 0.8
       },
       "requiresAny": [
-        "hold",
+        "guard",
         "breathing",
-        "room",
-        "closely"
+        "room"
       ],
       "phrases": [
-        "good guard that break closely",
+        "good call guard that breathing room",
         "hold on to that breathing room",
-        "faz bem nao abra mao disso"
+        "guard that time for yourself",
+        "fez bem nao abre mao dessa folga"
       ],
       "category": "topics"
     },
@@ -8699,26 +8689,23 @@
       "answer": "ask_the_hardest_part",
       "context": "conversations.topic.routine.open.respond",
       "keywords": {
-        "which": 1.8,
-        "part": 1.8,
-        "needs": 1.8,
-        "most": 1.8,
-        "care": 1.8,
+        "throws": 1.8,
         "fastest": 1.8,
-        "throws": 0.8,
+        "messes": 1.8,
+        "schedule": 1.8,
+        "day": 0.8,
         "off": 0.8
       },
       "requiresAny": [
-        "which",
-        "part",
-        "needs",
-        "most",
-        "care",
-        "fastest"
+        "throws",
+        "fastest",
+        "messes",
+        "schedule"
       ],
       "phrases": [
         "what throws your day off fastest",
-        "which part needs the most care",
+        "what throws off your day",
+        "what messes up your schedule",
         "o que mais bagunca o seu dia"
       ],
       "category": "topics"
@@ -8728,25 +8715,25 @@
       "answer": "say_it_sounds_steady",
       "context": "conversations.topic.routine.open.respond",
       "keywords": {
-        "steady": 1.8,
-        "day": 1.8,
-        "worth": 1.8,
-        "having": 1.8,
-        "pace": 0.8,
+        "pacing": 1.8,
+        "pace": 1.8,
+        "burning": 1.8,
+        "yourself": 0.8,
         "beats": 0.8,
-        "burning": 0.8,
-        "out": 0.8
+        "out": 0.8,
+        "good": 0.8,
+        "smart": 0.8
       },
       "requiresAny": [
-        "steady",
-        "day",
-        "worth",
-        "having"
+        "pacing",
+        "pace",
+        "burning"
       ],
       "phrases": [
-        "a steady pace beats burning out",
-        "a steady day is worth having",
-        "um ritmo firme vale mais que correria"
+        "pacing yourself beats burning out",
+        "a good pace beats burning out",
+        "pacing yourself is smart",
+        "ir no seu ritmo vale mais que se acabar correndo"
       ],
       "category": "topics"
     },
@@ -8755,25 +8742,27 @@
       "answer": "wave_it_away",
       "context": "conversations.topic.routine.open.respond",
       "keywords": {
-        "routine": 1.8,
+        "boring": 1.8,
         "dull": 1.8,
         "pointless": 1.8,
         "planning": 1.8,
         "sounds": 0.8,
-        "boring": 0.8,
         "why": 0.8,
-        "bother": 0.8
+        "bother": 0.8,
+        "plan": 0.8,
+        "everything": 0.8
       },
       "requiresAny": [
-        "routine",
+        "boring",
         "dull",
         "pointless",
         "planning"
       ],
       "phrases": [
         "sounds boring why bother planning",
-        "routine is dull and pointless",
-        "que coisa sem graca para que"
+        "dull and pointless to plan everything",
+        "sounds boring to plan everything",
+        "que coisa sem graca pra que"
       ],
       "category": "topics"
     },
@@ -8782,21 +8771,25 @@
       "answer": "ask_what_is_planned",
       "context": "conversations.scene.routine.the_first_hour.respond",
       "keywords": {
+        "sort": 1.8,
+        "packed": 1.8,
         "plan": 1.8,
         "busy": 1.8,
-        "day": 1.8,
-        "sort": 0.8,
         "out": 0.8,
-        "packed": 0.8
+        "day": 0.8,
+        "schedule": 0.8,
+        "tasks": 0.8
       },
       "requiresAny": [
+        "sort",
+        "packed",
         "plan",
-        "busy",
-        "day"
+        "busy"
       ],
       "phrases": [
         "how do you sort out a packed day",
-        "how would you plan a busy day",
+        "how do you plan a busy schedule",
+        "how do you sort your tasks",
         "como voce organiza um dia apertado"
       ],
       "category": "topics"
@@ -8806,22 +8799,22 @@
       "answer": "wish_them_a_good_one",
       "context": "conversations.scene.routine.the_first_hour.respond",
       "keywords": {
+        "smoothly": 1.8,
         "easily": 1.8,
         "hope": 1.8,
         "morning": 0.8,
         "goes": 0.8,
-        "smoothly": 0.8,
-        "may": 0.8,
         "well": 0.8
       },
       "requiresAny": [
+        "smoothly",
         "easily",
         "hope"
       ],
       "phrases": [
         "hope your morning goes smoothly",
-        "may it go easily",
-        "hope the day goes well for you",
+        "hope it goes easily",
+        "hope the morning goes well for you",
         "tomara que a manha renda bem"
       ],
       "category": "topics"
@@ -9206,18 +9199,22 @@
       "answer": "ask_about_the_stores",
       "context": "conversations.scene.season.deep_winter.respond",
       "keywords": {
+        "track": 1.8,
         "check": 1.8,
         "supplies": 1.8,
         "keep": 0.8,
-        "track": 0.8
+        "pantry": 0.8,
+        "stores": 0.8
       },
       "requiresAny": [
+        "track",
         "check",
         "supplies"
       ],
       "phrases": [
         "how do you keep track of supplies",
-        "how would you check the supplies",
+        "how do you check the supplies",
+        "how do you track pantry stores",
         "como voce confere os mantimentos"
       ],
       "category": "topics"
@@ -9227,25 +9224,31 @@
       "answer": "offer_to_help",
       "context": "conversations.scene.season.deep_winter.respond",
       "keywords": {
-        "rather": 1.8,
-        "ask": 1.8,
-        "before": 1.8,
-        "offering": 1.8,
         "help": 1.8,
-        "better": 0.8,
-        "stepping": 0.8
+        "helping": 1.8,
+        "chores": 1.8,
+        "hand": 1.8,
+        "need": 0.8,
+        "any": 0.8,
+        "winter": 0.8,
+        "thought": 0.8,
+        "ask": 0.8,
+        "first": 0.8,
+        "want": 0.8,
+        "before": 0.8,
+        "out": 0.8
       },
       "requiresAny": [
-        "rather",
-        "ask",
-        "before",
-        "offering",
-        "help"
+        "help",
+        "helping",
+        "chores",
+        "hand"
       ],
       "phrases": [
-        "better to ask before stepping in",
-        "id rather ask before offering help",
-        "melhor perguntar antes de sair ajudando"
+        "need any help with winter chores thought id ask first",
+        "want a hand with winter chores",
+        "thought id ask before helping out",
+        "precisa de ajuda com alguma coisa no frio melhor perguntar antes"
       ],
       "category": "topics"
     },
@@ -9254,19 +9257,22 @@
       "answer": "ask_about_last_year",
       "context": "conversations.scene.season.the_turn.respond",
       "keywords": {
-        "get": 1.8,
+        "tackle": 1.8,
         "ready": 1.8,
         "first": 1.8,
-        "tackle": 0.8
+        "get": 0.8,
+        "before": 0.8,
+        "frost": 0.8
       },
       "requiresAny": [
-        "get",
+        "tackle",
         "ready",
         "first"
       ],
       "phrases": [
         "what do you tackle first",
-        "what would you get ready first",
+        "what do you get ready first",
+        "what do you tackle before frost",
         "o que voce resolve primeiro"
       ],
       "category": "topics"
@@ -9276,27 +9282,25 @@
       "answer": "note_the_light",
       "context": "conversations.scene.season.the_turn.respond",
       "keywords": {
-        "theres": 1.8,
-        "still": 1.8,
-        "room": 1.8,
+        "plenty": 1.8,
         "enjoy": 1.8,
         "autumn": 1.8,
-        "plenty": 0.8,
+        "still": 0.8,
         "good": 0.8,
         "days": 0.8,
-        "left": 0.8
+        "left": 0.8,
+        "time": 0.8
       },
       "requiresAny": [
-        "theres",
-        "still",
-        "room",
+        "plenty",
         "enjoy",
         "autumn"
       ],
       "phrases": [
         "still plenty of good autumn days left",
-        "theres still room to enjoy autumn",
-        "ainda tem muito outono bom para aproveitar"
+        "there is still time to enjoy autumn",
+        "plenty of good autumn left",
+        "ainda tem muito outono bom pra aproveitar"
       ],
       "category": "topics"
     },
@@ -9305,23 +9309,26 @@
       "answer": "ask_what_it_costs",
       "context": "conversations.scene.secret.deciding_whether_to_say.respond",
       "keywords": {
-        "where": 1.8,
         "draw": 1.8,
         "line": 1.8,
         "offlimits": 1.8,
+        "limits": 1.8,
         "kind": 0.8,
         "thing": 0.8,
-        "stays": 0.8
+        "stays": 0.8,
+        "where": 0.8,
+        "off": 0.8
       },
       "requiresAny": [
-        "where",
         "draw",
         "line",
-        "offlimits"
+        "offlimits",
+        "limits"
       ],
       "phrases": [
         "what kind of thing stays offlimits",
-        "where would you draw the line",
+        "where do you draw the line",
+        "what stays off limits",
         "que tipo de coisa fica de fora"
       ],
       "category": "topics"
@@ -9343,7 +9350,7 @@
       "phrases": [
         "keep whatever you want to yourself",
         "you can keep it to yourself",
-        "pode guardar o que quiser para voce"
+        "pode guardar o que quiser pra voce"
       ],
       "category": "topics"
     },
@@ -9352,25 +9359,25 @@
       "answer": "ask_if_it_weighs",
       "context": "conversations.scene.secret.holding_somebody_elses.respond",
       "keywords": {
-        "keeping": 1.8,
-        "puts": 1.8,
-        "someone": 1.8,
+        "hiding": 1.8,
+        "hurt": 1.8,
         "risk": 1.8,
-        "staying": 0.8,
-        "quiet": 0.8,
+        "silent": 1.8,
         "gets": 0.8,
-        "hurt": 0.8
+        "someone": 0.8,
+        "staying": 0.8,
+        "puts": 0.8
       },
       "requiresAny": [
-        "keeping",
-        "puts",
-        "someone",
-        "risk"
+        "hiding",
+        "hurt",
+        "risk",
+        "silent"
       ],
       "phrases": [
-        "what if staying quiet gets someone hurt",
-        "what if keeping quiet puts someone at risk",
-        "e se ficar calado acabar machucando alguem"
+        "what if hiding it gets someone hurt",
+        "what if staying silent puts someone at risk",
+        "e se esconder isso acabar machucando alguem"
       ],
       "category": "topics"
     },
@@ -9392,7 +9399,7 @@
       "phrases": [
         "who do you actually go to",
         "who actually needs to hear it",
-        "para quem voce contaria entao"
+        "pra quem voce contaria entao"
       ],
       "category": "topics"
     },
@@ -9402,20 +9409,19 @@
       "context": "conversations.scene.secret.holding_somebody_elses.answered.respond",
       "keywords": {
         "want": 1.8,
-        "someone": 1.8,
         "ask": 1.8,
-        "first": 1.8
+        "first": 1.8,
+        "someone": 0.8
       },
       "requiresAny": [
         "want",
-        "someone",
         "ask",
         "first"
       ],
       "phrases": [
         "id want you to ask me first",
-        "id want someone to ask me first",
-        "eu ia querer que falassem comigo antes"
+        "i would want someone to ask me first",
+        "eu ia querer que falasse comigo antes"
       ],
       "category": "topics"
     },
@@ -9425,14 +9431,14 @@
       "context": "conversations.scene.secret.holding_somebody_elses.respond",
       "keywords": {
         "keep": 1.8,
+        "locked": 1.8,
         "holding": 1.8,
-        "yours": 1.8,
-        "locked": 0.8
+        "yours": 0.8
       },
       "requiresAny": [
         "keep",
-        "holding",
-        "yours"
+        "locked",
+        "holding"
       ],
       "phrases": [
         "keep it locked up then",
@@ -11680,7 +11686,7 @@
         "true": 1.8,
         "days": 1.8,
         "tell": 0.8,
-        "folks": 0.8,
+        "everyone": 0.8,
         "its": 0.8,
         "five": 0.8,
         "people": 0.8,
@@ -11694,7 +11700,7 @@
         "days"
       ],
       "phrases": [
-        "just tell folks its five days",
+        "just tell everyone its five days",
         "tell people the true number of days",
         "correct them out loud",
         "fala logo que sao cinco dias"
@@ -11908,7 +11914,7 @@
         "idea": 0.8,
         "whats": 0.8,
         "past": 0.8,
-        "reckon": 0.8
+        "think": 0.8
       },
       "requiresAny": [
         "further",
@@ -11918,7 +11924,7 @@
       ],
       "phrases": [
         "any idea whats actually past it",
-        "what do you reckon is further in",
+        "what do you think is further in",
         "any guess what is beyond that",
         "faz ideia do que tem la dentro"
       ],
@@ -12097,7 +12103,7 @@
         "restock": 0.8,
         "shoot": 0.8,
         "until": 0.8,
-        "practise": 0.8,
+        "practice": 0.8,
         "range": 0.8,
         "now": 0.8
       },
@@ -12109,7 +12115,7 @@
       "phrases": [
         "stick to short targets till you restock",
         "shoot closer until you are resupplied",
-        "practise at short range for now",
+        "practice at short range for now",
         "treina mais de perto por enquanto"
       ],
       "category": "topics"
@@ -12268,8 +12274,8 @@
         "discipline": 1.8,
         "took": 1.8,
         "straight": 1.8,
+        "grit": 1.8,
         "takes": 0.8,
-        "grit": 0.8,
         "walk": 0.8,
         "back": 0.8,
         "out": 0.8,
@@ -12279,7 +12285,8 @@
       "requiresAny": [
         "discipline",
         "took",
-        "straight"
+        "straight",
+        "grit"
       ],
       "phrases": [
         "takes grit to walk straight back out",
@@ -12513,11 +12520,10 @@
         "warn": 1.8,
         "deadline": 1.8,
         "before": 1.8,
-        "tell": 0.8,
         "buyer": 0.8,
         "market": 0.8,
         "day": 0.8,
-        "hits": 0.8,
+        "tell": 0.8,
         "ahead": 0.8
       },
       "requiresAny": [
@@ -12527,7 +12533,7 @@
         "before"
       ],
       "phrases": [
-        "tell the buyer before market day hits",
+        "warn the buyer before market day",
         "tell the customer before market day",
         "warn them ahead of the deadline",
         "avisa o cliente antes da feira"
@@ -12577,7 +12583,7 @@
         "i can bring you some iron",
         "i can bring you iron",
         "let me fetch iron for that",
-        "deixa comigo eu te trago ferro"
+        "deixa comigo eu trago ferro"
       ],
       "category": "topics"
     },
@@ -12626,7 +12632,7 @@
         "what part of the slaughter hits hardest",
         "what is the hardest part of the killing",
         "hardest thing about the killing",
-        "qual e a parte mais pesada do abate"
+        "qual a parte mais pesada do abate"
       ],
       "category": "topics"
     },
@@ -12637,23 +12643,21 @@
       "keywords": {
         "heavy": 1.8,
         "weigh": 1.8,
-        "carry": 1.8,
+        "deal": 1.8,
         "thats": 0.8,
-        "rough": 0.8,
-        "weight": 0.8,
         "thing": 0.8,
         "must": 0.8
       },
       "requiresAny": [
         "heavy",
         "weigh",
-        "carry"
+        "deal"
       ],
       "phrases": [
-        "thats a rough weight to carry",
-        "that is a heavy thing to carry",
+        "thats a heavy thing to deal with",
+        "that is a heavy thing to deal with",
         "it must weigh on you",
-        "e um peso grande para carregar"
+        "isso pesa demais de encarar"
       ],
       "category": "topics"
     },
@@ -12676,7 +12680,7 @@
         "how do you bring yourself to do it",
         "how do you get yourself to do it",
         "how do you manage that part",
-        "como voce faz para encarar isso"
+        "como voce encara essa parte"
       ],
       "category": "topics"
     },
@@ -12688,25 +12692,21 @@
         "waiting": 1.8,
         "delay": 1.8,
         "worse": 1.8,
-        "making": 1.8,
-        "her": 0.8,
-        "wait": 0.8,
         "only": 0.8,
-        "hurts": 0.8,
-        "more": 0.8,
+        "makes": 0.8,
+        "animal": 0.8,
         "prolongs": 0.8
       },
       "requiresAny": [
         "waiting",
         "delay",
-        "worse",
-        "making"
+        "worse"
       ],
       "phrases": [
-        "making her wait only hurts her more",
-        "waiting is worse for her",
+        "waiting only makes it worse",
+        "waiting is worse for the animal",
         "the delay only prolongs it",
-        "ficar esperando so faz ela sofrer mais"
+        "ficar esperando so piora tudo"
       ],
       "category": "topics"
     },
@@ -12717,23 +12717,22 @@
       "keywords": {
         "right": 1.8,
         "properly": 1.8,
-        "treated": 1.8,
         "clean": 1.8,
         "gave": 0.8,
-        "her": 0.8,
-        "end": 0.8
+        "end": 0.8,
+        "animal": 0.8,
+        "handled": 0.8
       },
       "requiresAny": [
         "right",
         "properly",
-        "treated",
         "clean"
       ],
       "phrases": [
-        "you gave her a clean end",
-        "you did right by her",
-        "you treated her properly",
-        "voce deu um fim digno para ela"
+        "you gave it a clean end",
+        "you did right by the animal",
+        "you handled it properly",
+        "voce deu um fim digno pro bicho"
       ],
       "category": "topics"
     },
@@ -12757,7 +12756,7 @@
         "how bad is the loss",
         "how much would be lost",
         "what is the loss if it spoils",
-        "qual e o tamanho do prejuizo"
+        "qual o tamanho do prejuizo"
       ],
       "category": "topics"
     },
@@ -12783,7 +12782,7 @@
         "i can fetch salt to cure it",
         "i can bring you curing supplies",
         "let me fetch what you need to cure it",
-        "posso trazer sal para curar isso"
+        "posso trazer sal pra curar isso"
       ],
       "category": "topics"
     },
@@ -12956,23 +12955,25 @@
       "answer": "ask_more",
       "context": "conversations.scene.work.cartographer.followup",
       "keywords": {
+        "toughest": 1.8,
         "hardest": 1.8,
-        "coast": 1.8,
-        "coastlines": 1.8,
-        "gives": 0.8,
-        "trouble": 0.8,
-        "drawing": 0.8
+        "maps": 1.8,
+        "drawing": 1.8,
+        "whats": 0.8,
+        "part": 0.8,
+        "making": 0.8
       },
       "requiresAny": [
+        "toughest",
         "hardest",
-        "coast",
-        "coastlines"
+        "maps",
+        "drawing"
       ],
       "phrases": [
-        "what gives you trouble drawing coastlines",
-        "what is the hardest part of drawing a coast",
-        "hardest thing about drawing a coast",
-        "o que mais da trabalho desenhando litoral"
+        "whats the toughest part of making maps",
+        "what is the hardest part of drawing maps",
+        "toughest thing about making maps",
+        "qual a parte mais dificil de fazer mapas"
       ],
       "category": "topics"
     },
@@ -12988,8 +12989,6 @@
         "onto": 0.8,
         "wood": 0.8,
         "now": 0.8,
-        "anything": 0.8,
-        "hand": 0.8,
         "draft": 0.8
       },
       "requiresAny": [
@@ -12999,8 +12998,8 @@
       ],
       "phrases": [
         "scratch it onto scrap wood for now",
-        "sketch it rough on anything to hand",
-        "make a rough draft on scrap",
+        "sketch it rough on scrap",
+        "make a rough draft on wood",
         "risca numa tabua qualquer por enquanto"
       ],
       "category": "topics"
@@ -13012,7 +13011,6 @@
       "keywords": {
         "waiting": 1.8,
         "delay": 1.8,
-        "measurements": 1.8,
         "notes": 1.8,
         "wait": 1.8,
         "bit": 0.8,
@@ -13024,14 +13022,13 @@
       "requiresAny": [
         "waiting",
         "delay",
-        "measurements",
         "notes",
         "wait"
       ],
       "phrases": [
         "the notes can wait a bit right",
         "why does waiting make it worse",
-        "what does the delay do to the measurements",
+        "what does the delay do to your notes",
         "as notas podem esperar um pouco ne"
       ],
       "category": "topics"
@@ -13045,7 +13042,8 @@
         "fetch": 0.8,
         "good": 0.8,
         "bring": 0.8,
-        "let": 0.8
+        "let": 0.8,
+        "grab": 0.8
       },
       "requiresAny": [
         "paper"
@@ -13053,7 +13051,7 @@
       "phrases": [
         "i can fetch you good paper",
         "i can bring you paper",
-        "let me fetch paper for that",
+        "let me grab paper for that",
         "posso te arrumar papel bom"
       ],
       "category": "topics"
@@ -13065,13 +13063,13 @@
       "keywords": {
         "faintly": 1.8,
         "faint": 1.8,
-        "doubtful": 1.8,
         "uncertain": 1.8,
+        "pale": 1.8,
         "why": 0.8,
         "keep": 0.8,
         "lines": 0.8,
-        "pale": 0.8,
         "draw": 0.8,
+        "doubtful": 0.8,
         "parts": 0.8,
         "does": 0.8,
         "line": 0.8,
@@ -13080,14 +13078,14 @@
       "requiresAny": [
         "faintly",
         "faint",
-        "doubtful",
-        "uncertain"
+        "uncertain",
+        "pale"
       ],
       "phrases": [
         "why keep the uncertain lines pale",
-        "why draw the doubtful parts faintly",
+        "why draw doubtful parts faintly",
         "what does the faint line mean",
-        "por que deixar os trechos incertos clarinhos"
+        "por que deixar as linhas incertas clarinhas"
       ],
       "category": "topics"
     },
@@ -13096,31 +13094,27 @@
       "answer": "advise_marking_it",
       "context": "conversations.scene.work.cartographer.unverified_account.active.respond",
       "keywords": {
+        "secondhand": 1.8,
         "hearsay": 1.8,
         "reported": 1.8,
-        "record": 1.8,
-        "secondhand": 1.8,
+        "lightly": 1.8,
         "ink": 0.8,
-        "lightly": 0.8,
         "note": 0.8,
         "its": 0.8,
         "draw": 0.8,
-        "but": 0.8,
         "mark": 0.8,
-        "rather": 0.8,
-        "than": 0.8,
-        "surveyed": 0.8
+        "walked": 0.8
       },
       "requiresAny": [
+        "secondhand",
         "hearsay",
         "reported",
-        "record",
-        "secondhand"
+        "lightly"
       ],
       "phrases": [
         "ink it lightly and note its secondhand",
-        "draw it but mark it as hearsay",
-        "record it as reported rather than surveyed",
+        "draw it lightly as hearsay",
+        "mark it as reported not walked",
         "risca leve e anota que foi de ouvido"
       ],
       "category": "topics"
@@ -13130,27 +13124,27 @@
       "answer": "ask_how_to_judge",
       "context": "conversations.scene.work.cartographer.unverified_account.active.respond",
       "keywords": {
+        "truth": 1.8,
         "judge": 1.8,
         "believable": 1.8,
-        "account": 1.8,
-        "truth": 1.8,
+        "tales": 1.8,
         "tell": 0.8,
         "from": 0.8,
         "tall": 0.8,
-        "tales": 0.8,
+        "story": 0.8,
         "makes": 0.8,
-        "traveller": 0.8
+        "traveler": 0.8
       },
       "requiresAny": [
+        "truth",
         "judge",
         "believable",
-        "account",
-        "truth"
+        "tales"
       ],
       "phrases": [
         "how do you tell truth from tall tales",
-        "how do you judge an account",
-        "what makes a traveller believable",
+        "how do you judge a story",
+        "what makes a traveler believable",
         "como voce separa verdade de historia inventada"
       ],
       "category": "topics"
@@ -13160,28 +13154,29 @@
       "answer": "note_the_method",
       "context": "conversations.scene.work.cartographer.unverified_account.succeeded.respond",
       "keywords": {
-        "independent": 1.8,
         "second": 1.8,
-        "accounts": 1.8,
+        "witness": 1.8,
+        "independent": 1.8,
+        "account": 1.8,
         "waiting": 0.8,
-        "witness": 0.8,
         "paid": 0.8,
         "off": 0.8,
         "two": 0.8,
-        "proper": 0.8,
-        "work": 0.8,
-        "account": 0.8,
-        "right": 0.8
+        "stories": 0.8,
+        "good": 0.8,
+        "proof": 0.8,
+        "worked": 0.8
       },
       "requiresAny": [
-        "independent",
         "second",
-        "accounts"
+        "witness",
+        "independent",
+        "account"
       ],
       "phrases": [
         "waiting for a second witness paid off",
-        "two independent accounts is proper work",
-        "waiting for a second account was right",
+        "two independent stories is good proof",
+        "waiting for a second account worked",
         "esperar uma segunda palavra valeu a pena"
       ],
       "category": "topics"
@@ -13191,27 +13186,26 @@
       "answer": "advise_recall",
       "context": "conversations.scene.work.cartographer.wrong_map.blocked.respond",
       "keywords": {
-        "correct": 1.8,
-        "sheets": 1.8,
-        "amend": 1.8,
         "track": 1.8,
+        "correct": 1.8,
+        "fix": 1.8,
         "down": 0.8,
         "all": 0.8,
         "four": 0.8,
-        "fix": 0.8,
+        "sheets": 0.8,
         "find": 0.8,
-        "buyers": 0.8
+        "buyers": 0.8,
+        "maps": 0.8
       },
       "requiresAny": [
+        "track",
         "correct",
-        "sheets",
-        "amend",
-        "track"
+        "fix"
       ],
       "phrases": [
         "track down all four and fix them",
         "go and correct all four sheets",
-        "find the buyers and amend the sheets",
+        "find the buyers and fix the maps",
         "vai atras das quatro e corrige"
       ],
       "category": "topics"
@@ -13221,25 +13215,25 @@
       "answer": "ask_how_it_happened",
       "context": "conversations.scene.work.cartographer.wrong_map.blocked.respond",
       "keywords": {
+        "miss": 1.8,
         "error": 1.8,
         "mistake": 1.8,
-        "first": 1.8,
         "howd": 0.8,
-        "miss": 0.8,
+        "first": 0.8,
         "place": 0.8,
-        "get": 0.8,
+        "slip": 0.8,
         "where": 0.8,
         "come": 0.8,
         "from": 0.8
       },
       "requiresAny": [
+        "miss",
         "error",
-        "mistake",
-        "first"
+        "mistake"
       ],
       "phrases": [
         "howd you miss that in the first place",
-        "how did the error get in",
+        "how did the error slip in",
         "where did the mistake come from",
         "como voce deixou isso passar"
       ],
@@ -13252,11 +13246,11 @@
       "keywords": {
         "dating": 1.8,
         "date": 1.8,
+        "dates": 1.8,
         "stamping": 1.8,
-        "dates": 0.8,
         "makes": 0.8,
         "sense": 0.8,
-        "good": 0.8,
+        "smart": 0.8,
         "habit": 0.8,
         "putting": 0.8,
         "wise": 0.8
@@ -13264,11 +13258,12 @@
       "requiresAny": [
         "dating",
         "date",
+        "dates",
         "stamping"
       ],
       "phrases": [
         "stamping dates on them makes sense",
-        "dating them is a good habit",
+        "dating them is a smart habit",
         "putting the date on is wise",
         "botar a data faz todo sentido"
       ],
@@ -13283,7 +13278,7 @@
         "ask": 1.8,
         "instead": 0.8,
         "let": 0.8,
-        "say": 0.8
+        "tell": 0.8
       },
       "requiresAny": [
         "want",
@@ -13292,7 +13287,7 @@
       "phrases": [
         "just ask what they want",
         "ask them what they want instead",
-        "let them say what they want",
+        "let them tell you what they want",
         "pergunta logo o que eles querem"
       ],
       "category": "topics"
@@ -13303,20 +13298,19 @@
       "context": "conversations.scene.work.cleric.closed_door.blocked.respond",
       "keywords": {
         "need": 1.8,
-        "household": 1.8,
         "help": 1.8,
         "really": 0.8,
-        "actually": 0.8
+        "actually": 0.8,
+        "out": 0.8
       },
       "requiresAny": [
         "need",
-        "household",
         "help"
       ],
       "phrases": [
         "what do they really need",
         "what do they actually need",
-        "what would help that household",
+        "what would help them out",
         "do que eles precisam de verdade"
       ],
       "category": "topics"
@@ -13326,22 +13320,23 @@
       "answer": "say_showing_up_counts",
       "context": "conversations.scene.work.cleric.closed_door.blocked.respond",
       "keywords": {
-        "turning": 1.8,
         "showing": 1.8,
+        "turning": 1.8,
         "counts": 1.8,
+        "matters": 1.8,
         "still": 0.8,
-        "matters": 0.8,
         "something": 0.8
       },
       "requiresAny": [
-        "turning",
         "showing",
-        "counts"
+        "turning",
+        "counts",
+        "matters"
       ],
       "phrases": [
         "just showing up still matters",
         "turning up counts for something",
-        "just showing up matters",
+        "showing up still counts",
         "so de aparecer ja faz diferenca"
       ],
       "category": "topics"
@@ -13351,11 +13346,11 @@
       "answer": "ask_what_worked",
       "context": "conversations.scene.work.cleric.closed_door.succeeded.respond",
       "keywords": {
+        "won": 1.8,
         "difference": 1.8,
         "worked": 1.8,
-        "changed": 1.8,
-        "their": 0.8,
-        "mind": 0.8,
+        "finally": 0.8,
+        "over": 0.8,
         "made": 0.8,
         "end": 0.8,
         "which": 0.8,
@@ -13363,15 +13358,15 @@
         "actually": 0.8
       },
       "requiresAny": [
+        "won",
         "difference",
-        "worked",
-        "changed"
+        "worked"
       ],
       "phrases": [
-        "what changed their mind",
+        "what finally won them over",
         "what made the difference in the end",
         "which part actually worked",
-        "o que mudou la"
+        "o que acabou convencendo eles"
       ],
       "category": "topics"
     },
@@ -13380,20 +13375,20 @@
       "answer": "ask_more",
       "context": "conversations.scene.work.cleric.followup",
       "keywords": {
+        "wears": 1.8,
         "hardest": 1.8,
         "comfort": 1.8,
-        "wears": 1.8,
         "most": 0.8,
         "work": 0.8
       },
       "requiresAny": [
+        "wears",
         "hardest",
-        "comfort",
-        "wears"
+        "comfort"
       ],
       "phrases": [
         "what wears on you most in this work",
-        "what is the hardest part of being asked for comfort",
+        "what is the hardest part of offering comfort",
         "hardest thing about giving comfort",
         "o que mais pesa nesse trabalho"
       ],
@@ -13428,23 +13423,22 @@
       "answer": "back_the_honesty",
       "context": "conversations.scene.work.cleric.no_answer.active.respond",
       "keywords": {
-        "truth": 1.8,
         "honest": 1.8,
-        "limits": 1.8,
+        "truth": 1.8,
         "better": 0.8,
         "stay": 0.8,
         "keep": 0.8,
-        "telling": 0.8
+        "telling": 0.8,
+        "know": 0.8
       },
       "requiresAny": [
-        "truth",
         "honest",
-        "limits"
+        "truth"
       ],
       "phrases": [
         "better to stay honest with them",
         "keep telling them the truth",
-        "stay honest about the limits",
+        "stay honest about what you know",
         "melhor manter a sinceridade"
       ],
       "category": "topics"
@@ -13454,26 +13448,26 @@
       "answer": "note_it_held",
       "context": "conversations.scene.work.cleric.no_answer.succeeded.respond",
       "keywords": {
+        "stuck": 1.8,
         "honesty": 1.8,
         "truthful": 1.8,
         "held": 1.8,
-        "stuck": 1.8,
         "glad": 0.8,
         "truth": 0.8,
         "end": 0.8,
         "being": 0.8
       },
       "requiresAny": [
+        "stuck",
         "honesty",
         "truthful",
-        "held",
-        "stuck"
+        "held"
       ],
       "phrases": [
         "glad you stuck to the truth",
         "the honesty held up in the end",
         "being truthful held up",
-        "ainda bem que manteve a palavra"
+        "ainda bem que manteve a sinceridade"
       ],
       "category": "topics"
     },
@@ -13494,7 +13488,7 @@
       "phrases": [
         "how do you pass those hours",
         "what do you do through those hours",
-        "how do the hours pass for you",
+        "how do the hours pass",
         "o que voce faz esse tempo todo"
       ],
       "category": "topics"
@@ -13510,8 +13504,7 @@
         "off": 0.8,
         "bring": 0.8,
         "house": 0.8,
-        "let": 0.8,
-        "household": 0.8
+        "let": 0.8
       },
       "requiresAny": [
         "bread"
@@ -13519,7 +13512,7 @@
       "phrases": [
         "ill drop off bread for them",
         "i can bring bread for the house",
-        "let me bring the household some bread",
+        "let me bring them some bread",
         "vou deixar uns paes la"
       ],
       "category": "topics"
@@ -13556,7 +13549,7 @@
         "hours": 1.8,
         "count": 1.8,
         "nights": 1.8,
-        "quiet": 0.8,
+        "long": 0.8,
         "like": 0.8,
         "still": 0.8,
         "matter": 0.8,
@@ -13572,10 +13565,10 @@
         "nights"
       ],
       "phrases": [
-        "quiet nights like that still matter",
+        "long nights like that still matter",
         "nobody sees those hours but they count",
         "those unseen hours count",
-        "essas noites sem alarde tambem valem"
+        "essas noites longas tambem valem"
       ],
       "category": "topics"
     },
@@ -13638,7 +13631,7 @@
         "misjudging": 1.8,
         "whats": 0.8,
         "worst": 0.8,
-        "folks": 0.8
+        "people": 0.8
       },
       "requiresAny": [
         "hardest",
@@ -13646,7 +13639,7 @@
         "misjudging"
       ],
       "phrases": [
-        "whats worst about folks misjudging you",
+        "whats worst about people misjudging you",
         "what is the hardest part of being misread",
         "hardest thing about people misreading you",
         "o que mais cansa quando julgam voce errado"
@@ -13683,23 +13676,20 @@
       "context": "conversations.scene.work.cultist.unanswered_question.active.respond",
       "keywords": {
         "asking": 1.8,
-        "question": 1.8,
-        "again": 1.8,
+        "pressing": 1.8,
         "keep": 0.8,
         "anyway": 0.8,
-        "ask": 0.8,
         "next": 0.8,
         "time": 0.8
       },
       "requiresAny": [
         "asking",
-        "question",
-        "again"
+        "pressing"
       ],
       "phrases": [
         "keep asking about it",
         "keep asking it anyway",
-        "ask the question again next time",
+        "keep pressing them next time",
         "continua perguntando sobre isso"
       ],
       "category": "topics"
@@ -13763,22 +13753,21 @@
         "unfair": 1.8,
         "deserve": 1.8,
         "treatment": 1.8,
-        "thats": 1.8,
-        "fair": 0.8,
+        "thats": 0.8,
+        "completely": 0.8,
         "better": 0.8,
         "than": 0.8
       },
       "requiresAny": [
         "unfair",
         "deserve",
-        "treatment",
-        "thats"
+        "treatment"
       ],
       "phrases": [
-        "thats not fair to you",
+        "thats completely unfair to you",
         "that is unfair to you",
         "you deserve better than that treatment",
-        "isso nao e justo com voce"
+        "isso e bem injusto com voce"
       ],
       "category": "topics"
     },
@@ -13791,7 +13780,6 @@
         "openly": 1.8,
         "study": 1.8,
         "plainly": 1.8,
-        "why": 0.8,
         "tell": 0.8,
         "village": 0.8,
         "actually": 0.8
@@ -13803,10 +13791,10 @@
         "plainly"
       ],
       "phrases": [
-        "why not just tell them plainly",
+        "could you just tell them plainly",
         "explain it to them openly",
         "tell the village what you actually study",
-        "por que nao explica tudo logo"
+        "e se voce explicasse tudo logo"
       ],
       "category": "topics"
     },
@@ -13816,21 +13804,19 @@
       "context": "conversations.scene.work.cultist.village_suspicion.succeeded.respond",
       "keywords": {
         "changed": 1.8,
-        "eased": 1.8,
-        "why": 1.8,
+        "ease": 1.8,
         "around": 1.8,
         "made": 0.8,
         "come": 0.8,
         "their": 0.8,
         "minds": 0.8,
+        "why": 0.8,
         "people": 0.8,
-        "ease": 0.8,
         "off": 0.8
       },
       "requiresAny": [
         "changed",
-        "eased",
-        "why",
+        "ease",
         "around"
       ],
       "phrases": [
@@ -14726,7 +14712,7 @@
         "can you salvage any of them",
         "are they usable at all",
         "can any of them be salvaged",
-        "nao da para aproveitar nada"
+        "nao da pra aproveitar nada"
       ],
       "category": "topics"
     },
@@ -14750,7 +14736,7 @@
         "i can fetch fresh sticks for shafts",
         "i can bring you sticks for shafts",
         "let me fetch sticks for that",
-        "eu trago gravetos novos para as hastes"
+        "eu trago gravetos novos pras hastes"
       ],
       "category": "topics"
     },
@@ -14777,7 +14763,7 @@
         "why spin them on the bench",
         "what does spinning one tell you",
         "why spin each arrow on the bench",
-        "para que girar na bancada"
+        "pra que girar na bancada"
       ],
       "category": "topics"
     },
@@ -14825,7 +14811,7 @@
         "do you usually ask buyers what for",
         "do you ask what they are for",
         "do you ask about the purpose",
-        "voce costuma perguntar para que querem"
+        "voce costuma perguntar pra que querem"
       ],
       "category": "topics"
     },
@@ -14912,7 +14898,7 @@
         "why hold off on asking for a spare",
         "what is stopping you asking for another",
         "what holds you back from asking",
-        "por que voce ainda nao pediu troca"
+        "por que ainda nao pediu troca"
       ],
       "category": "topics"
     },
@@ -14921,20 +14907,22 @@
       "answer": "urge_replace",
       "context": "conversations.scene.work.guard.failing_kit.active.respond",
       "keywords": {
+        "replacement": 1.8,
         "replace": 1.8,
         "new": 1.8,
         "get": 0.8,
-        "one": 0.8,
         "before": 0.8,
         "breaks": 0.8,
+        "one": 0.8,
         "now": 0.8
       },
       "requiresAny": [
+        "replacement",
         "replace",
         "new"
       ],
       "phrases": [
-        "get a new one before it breaks",
+        "get a replacement before it breaks",
         "get a new one now",
         "replace it before it breaks",
         "troca logo antes que quebre de vez"
@@ -14991,7 +14979,7 @@
         "all that dread for four sentences",
         "six weeks for four sentences",
         "all that for one short conversation",
-        "seis semanas pra resolver em quatro frases"
+        "esse sufoco todo por quatro frases"
       ],
       "category": "topics"
     },
@@ -15014,7 +15002,7 @@
         "what wears you down most on watch",
         "what is the worst part of standing watch",
         "hardest thing about the job",
-        "o que mais pesa na ronda"
+        "o que mais cansa na ronda"
       ],
       "category": "topics"
     },
@@ -15075,10 +15063,9 @@
       "answer": "ask_rumour",
       "context": "conversations.scene.work.guard.night_sighting.succeeded.respond",
       "keywords": {
-        "story": 1.8,
-        "rumour": 1.8,
-        "saying": 1.8,
         "gossip": 1.8,
+        "rumor": 1.8,
+        "saying": 1.8,
         "spin": 0.8,
         "out": 0.8,
         "hand": 0.8,
@@ -15086,14 +15073,13 @@
         "people": 0.8
       },
       "requiresAny": [
-        "story",
-        "rumour",
-        "saying",
-        "gossip"
+        "gossip",
+        "rumor",
+        "saying"
       ],
       "phrases": [
         "did the gossip spin out of hand",
-        "did the rumour spread",
+        "did the rumor spread",
         "what were people saying",
         "a fofoca saiu do controle"
       ],
@@ -15104,23 +15090,25 @@
       "answer": "praise_care",
       "context": "conversations.scene.work.guard.night_sighting.succeeded.respond",
       "keywords": {
+        "smart": 1.8,
         "careful": 1.8,
         "measured": 1.8,
-        "good": 1.8,
-        "jumping": 0.8,
-        "gun": 0.8,
+        "call": 0.8,
+        "holding": 0.8,
+        "off": 0.8,
+        "alarm": 0.8,
         "stayed": 0.8
       },
       "requiresAny": [
+        "smart",
         "careful",
-        "measured",
-        "good"
+        "measured"
       ],
       "phrases": [
-        "good on you for not jumping the gun",
+        "smart call holding off on the alarm",
         "you were careful with that",
         "you stayed measured about it",
-        "mandou bem em nao sair gritando alarme"
+        "decisao certa nao sair tocando o alarme"
       ],
       "category": "topics"
     },
@@ -15129,28 +15117,27 @@
       "answer": "advise_escalate",
       "context": "conversations.scene.work.guard.weak_point.blocked.respond",
       "keywords": {
+        "hazard": 1.8,
         "danger": 1.8,
-        "hear": 1.8,
         "listen": 1.8,
-        "asking": 1.8,
-        "stop": 0.8,
+        "quit": 0.8,
+        "asking": 0.8,
         "nicely": 0.8,
         "call": 0.8,
-        "hazard": 0.8,
         "make": 0.8,
+        "hear": 0.8,
         "say": 0.8
       },
       "requiresAny": [
+        "hazard",
         "danger",
-        "hear",
-        "listen",
-        "asking"
+        "listen"
       ],
       "phrases": [
-        "stop asking nicely call it a hazard",
+        "quit asking nicely call it a hazard",
         "call it a danger and make them hear it",
         "say danger and make them listen",
-        "pare de pedir com jeito trate como risco serio"
+        "para de pedir com jeito chama de perigo"
       ],
       "category": "topics"
     },
@@ -15159,27 +15146,25 @@
       "answer": "ask_consequence",
       "context": "conversations.scene.work.guard.weak_point.blocked.respond",
       "keywords": {
-        "happens": 1.8,
+        "risk": 1.8,
         "worst": 1.8,
         "through": 1.8,
-        "whats": 1.8,
-        "risk": 0.8,
+        "whats": 0.8,
         "stays": 0.8,
         "like": 0.8,
         "case": 0.8,
         "get": 0.8
       },
       "requiresAny": [
-        "happens",
+        "risk",
         "worst",
-        "through",
-        "whats"
+        "through"
       ],
       "phrases": [
         "whats the risk if it stays like that",
         "what is the worst case there",
         "what could get through",
-        "o que pode dar errado se ficar assim"
+        "qual e o risco se ficar assim"
       ],
       "category": "topics"
     },
@@ -15206,7 +15191,7 @@
         "grab the timber ill help you patch it",
         "i can bring planks for that",
         "let me fetch timber",
-        "separa a madeira que eu te ajudo a arrumar"
+        "separa a madeira que eu te ajudo"
       ],
       "category": "topics"
     },
@@ -15215,24 +15200,22 @@
       "answer": "ask_workaround",
       "context": "conversations.scene.work.guard.weak_point.failed.respond",
       "keywords": {
-        "covering": 1.8,
+        "handling": 1.8,
         "cover": 1.8,
         "instead": 1.8,
-        "handling": 1.8,
         "now": 0.8,
         "doing": 0.8
       },
       "requiresAny": [
-        "covering",
+        "handling",
         "cover",
-        "instead",
-        "handling"
+        "instead"
       ],
       "phrases": [
         "how are you handling it for now",
         "how do you cover it now",
         "what are you doing instead",
-        "como voce esta se virando por enquanto"
+        "como voce ta se virando por enquanto"
       ],
       "category": "topics"
     },
@@ -15241,23 +15224,22 @@
       "answer": "sit_with_it",
       "context": "conversations.scene.work.guard.weak_point.failed.respond",
       "keywords": {
-        "part": 1.8,
-        "them": 1.8,
-        "could": 1.8,
         "flagged": 1.8,
+        "could": 1.8,
+        "ignored": 1.8,
         "dropped": 0.8,
-        "ball": 0.8
+        "ball": 0.8,
+        "warning": 0.8
       },
       "requiresAny": [
-        "part",
-        "them",
+        "flagged",
         "could",
-        "flagged"
+        "ignored"
       ],
       "phrases": [
         "you flagged it they dropped the ball",
         "you did what you could",
-        "that is on them not you",
+        "they ignored your warning",
         "voce avisou a culpa e de quem ignorou"
       ],
       "category": "topics"
@@ -15269,9 +15251,8 @@
       "keywords": {
         "next": 1.8,
         "else": 1.8,
-        "weak": 1.8,
+        "repair": 1.8,
         "whats": 0.8,
-        "repair": 0.8,
         "list": 0.8,
         "problem": 0.8,
         "where": 0.8,
@@ -15280,7 +15261,7 @@
       "requiresAny": [
         "next",
         "else",
-        "weak"
+        "repair"
       ],
       "phrases": [
         "whats next on the repair list",
@@ -15295,7 +15276,6 @@
       "answer": "credit_her",
       "context": "conversations.scene.work.guard.weak_point.succeeded.respond",
       "keywords": {
-        "asking": 1.8,
         "reason": 1.8,
         "kept": 1.8,
         "nagging": 1.8,
@@ -15305,7 +15285,6 @@
         "yours": 0.8
       },
       "requiresAny": [
-        "asking",
         "reason",
         "kept",
         "nagging"
@@ -15585,23 +15564,26 @@
       "answer": "ask_why_it_matters",
       "context": "conversations.scene.work.librarian.acquisition.blocked.respond",
       "keywords": {
-        "matter": 1.8,
         "worth": 1.8,
+        "matter": 1.8,
+        "fuss": 1.8,
         "makes": 0.8,
         "one": 0.8,
-        "fuss": 0.8,
         "why": 0.8,
         "does": 0.8,
-        "book": 0.8
+        "much": 0.8,
+        "book": 0.8,
+        "buying": 0.8
       },
       "requiresAny": [
+        "worth",
         "matter",
-        "worth"
+        "fuss"
       ],
       "phrases": [
         "what makes this one worth the fuss",
-        "why does it matter to you",
-        "what makes that book worth it",
+        "why does it matter so much",
+        "what makes that book worth buying",
         "por que tanto aperto por esse livro"
       ],
       "category": "topics"
@@ -15642,7 +15624,6 @@
       "keywords": {
         "see": 1.8,
         "look": 1.8,
-        "mind": 0.8,
         "take": 0.8,
         "may": 0.8,
         "let": 0.8
@@ -15652,7 +15633,7 @@
         "look"
       ],
       "phrases": [
-        "mind if i take a look",
+        "can i take a look at it",
         "may i look at it",
         "let me see it",
         "posso dar uma olhada"
@@ -15665,22 +15646,23 @@
       "context": "conversations.scene.work.librarian.acquisition.succeeded.respond",
       "keywords": {
         "asked": 1.8,
-        "gave": 1.8,
         "asking": 1.8,
-        "chipped": 0.8,
+        "chipped": 1.8,
         "because": 0.8,
         "right": 0.8,
-        "well": 0.8
+        "gave": 0.8,
+        "good": 0.8,
+        "job": 0.8
       },
       "requiresAny": [
         "asked",
-        "gave",
-        "asking"
+        "asking",
+        "chipped"
       ],
       "phrases": [
         "they chipped in because you asked right",
         "they gave because of how you asked",
-        "that was you asking well",
+        "you did a good job asking",
         "eles ajudaram porque voce soube pedir"
       ],
       "category": "topics"
@@ -15690,23 +15672,25 @@
       "answer": "ask_progress",
       "context": "conversations.scene.work.librarian.damaged_volume.active.respond",
       "keywords": {
+        "salvageable": 1.8,
         "much": 1.8,
-        "recovered": 1.8,
+        "save": 1.8,
         "along": 1.8,
         "looks": 0.8,
-        "salvageable": 0.8,
-        "far": 0.8
+        "far": 0.8,
+        "now": 0.8
       },
       "requiresAny": [
+        "salvageable",
         "much",
-        "recovered",
+        "save",
         "along"
       ],
       "phrases": [
         "how much of it looks salvageable",
-        "how much has recovered",
-        "how far along is it",
-        "quanto ainda da para salvar"
+        "how much can you save",
+        "how far along is it now",
+        "quanto ainda da pra salvar"
       ],
       "category": "topics"
     },
@@ -15715,25 +15699,24 @@
       "answer": "glad",
       "context": "conversations.scene.work.librarian.damaged_volume.active.respond",
       "keywords": {
+        "caught": 1.8,
         "glad": 1.8,
-        "thing": 1.8,
+        "time": 1.8,
         "good": 0.8,
-        "got": 0.8,
-        "dry": 0.8,
-        "time": 0.8,
-        "its": 0.8,
-        "drying": 0.8,
-        "least": 0.8
+        "thing": 0.8,
+        "early": 0.8,
+        "got": 0.8
       },
       "requiresAny": [
+        "caught",
         "glad",
-        "thing"
+        "time"
       ],
       "phrases": [
-        "good thing you got it dry in time",
-        "glad its drying at least",
-        "im glad you got to it",
-        "ainda bem que tirou da agua a tempo"
+        "good thing you caught it in time",
+        "glad you caught it early",
+        "good thing you got there in time",
+        "ainda bem que pegou a tempo"
       ],
       "category": "topics"
     },
@@ -15743,27 +15726,25 @@
       "context": "conversations.scene.work.librarian.damaged_volume.blocked.respond",
       "keywords": {
         "ink": 1.8,
-        "book": 1.8,
+        "writing": 1.8,
         "save": 0.8,
         "unreadable": 0.8,
         "pages": 0.8,
-        "scrap": 0.8,
+        "useless": 0.8,
         "matters": 0.8,
         "more": 0.8,
         "than": 0.8,
-        "nobody": 0.8,
-        "read": 0.8,
-        "paper": 0.8
+        "first": 0.8
       },
       "requiresAny": [
         "ink",
-        "book"
+        "writing"
       ],
       "phrases": [
-        "save the ink unreadable pages are just scrap",
+        "save the ink unreadable pages are useless",
         "the ink matters more than the pages",
-        "a book nobody can read is only paper",
-        "salve a tinta pagina ilegivel e so lixo"
+        "save the writing first",
+        "salva a tinta pagina ilegivel nao serve"
       ],
       "category": "topics"
     },
@@ -15772,27 +15753,25 @@
       "answer": "ask_which",
       "context": "conversations.scene.work.librarian.damaged_volume.blocked.respond",
       "keywords": {
-        "lose": 1.8,
         "press": 1.8,
-        "flat": 1.8,
         "pressing": 1.8,
-        "flatten": 1.8,
+        "flat": 1.8,
+        "lost": 1.8,
         "gets": 0.8,
-        "lost": 0.8,
-        "cost": 0.8,
+        "does": 0.8,
+        "ruin": 0.8,
         "happens": 0.8
       },
       "requiresAny": [
-        "lose",
         "press",
-        "flat",
         "pressing",
-        "flatten"
+        "flat",
+        "lost"
       ],
       "phrases": [
         "what gets lost if you press it",
-        "what would pressing it cost",
-        "what happens if you flatten it",
+        "what does pressing it ruin",
+        "what happens if you press it flat",
         "o que se perde se voce prensar"
       ],
       "category": "topics"
@@ -15802,24 +15781,24 @@
       "answer": "defer_to_her",
       "context": "conversations.scene.work.librarian.damaged_volume.blocked.clarified.respond",
       "keywords": {
+        "books": 1.8,
         "book": 1.8,
         "hands": 1.8,
-        "craft": 0.8,
-        "youll": 0.8,
-        "figure": 0.8,
-        "out": 0.8,
-        "call": 0.8,
-        "judgement": 0.8
+        "call": 1.8,
+        "know": 0.8,
+        "best": 0.8
       },
       "requiresAny": [
+        "books",
         "book",
-        "hands"
+        "hands",
+        "call"
       ],
       "phrases": [
-        "your craft your hands youll figure it out",
-        "your book your call",
-        "your hands your judgement",
-        "seu oficio suas maos voce vai saber fazer"
+        "your books your call you know best",
+        "your book your hands",
+        "your hands your call",
+        "o livro e seu voce sabe o que faz"
       ],
       "category": "topics"
     },
@@ -15831,23 +15810,21 @@
         "wool": 1.8,
         "hold": 0.8,
         "ill": 0.8,
-        "fetch": 0.8,
+        "bring": 0.8,
         "some": 0.8,
         "let": 0.8,
-        "bring": 0.8,
+        "grab": 0.8,
         "first": 0.8,
-        "wait": 0.8,
-        "before": 0.8,
-        "begin": 0.8
+        "wait": 0.8
       },
       "requiresAny": [
         "wool"
       ],
       "phrases": [
-        "hold on ill fetch you some wool",
-        "let me bring wool first",
-        "wait bring wool before you begin",
-        "espera ai vou buscar um pouco de la"
+        "hold on ill bring you some wool",
+        "let me grab wool first",
+        "wait i can bring you wool",
+        "espera vou te trazer um pouco de la"
       ],
       "category": "topics"
     },
@@ -15856,20 +15833,22 @@
       "answer": "no_advice",
       "context": "conversations.scene.work.librarian.damaged_volume.blocked.respond",
       "keywords": {
-        "beyond": 1.8,
         "guessing": 1.8,
-        "clue": 0.8,
-        "answer": 0.8
+        "beats": 1.8,
+        "beyond": 1.8,
+        "only": 0.8,
+        "here": 0.8
       },
       "requiresAny": [
-        "beyond",
-        "guessing"
+        "guessing",
+        "beats",
+        "beyond"
       ],
       "phrases": [
-        "no clue id only be guessing",
-        "that is beyond me id only be guessing",
-        "im guessing if i answer that",
-        "nao faco ideia eu so estaria chutando"
+        "beats me id only be guessing",
+        "im only guessing here",
+        "that is beyond me id be guessing",
+        "nao faco ideia eu so ia chutar"
       ],
       "category": "topics"
     },
@@ -15878,25 +15857,27 @@
       "answer": "concede",
       "context": "conversations.scene.work.librarian.damaged_volume.blocked.resisted.respond",
       "keywords": {
-        "fair": 1.8,
+        "point": 1.8,
+        "fixing": 1.8,
         "call": 1.8,
         "better": 1.8,
-        "enough": 0.8,
+        "good": 0.8,
         "youre": 0.8,
         "one": 0.8,
-        "doing": 0.8,
+        "its": 0.8,
         "know": 0.8
       },
       "requiresAny": [
-        "fair",
+        "point",
+        "fixing",
         "call",
         "better"
       ],
       "phrases": [
-        "fair enough youre the one doing it",
-        "fair enough your call",
-        "you know it better than i do",
-        "justo quem esta fazendo e voce"
+        "good point youre the one fixing it",
+        "good point its your call",
+        "you know fixing it better than me",
+        "faz sentido quem esta consertando e voce"
       ],
       "category": "topics"
     },
@@ -15906,22 +15887,24 @@
       "context": "conversations.scene.work.librarian.damaged_volume.blocked.resisted.respond",
       "keywords": {
         "words": 1.8,
-        "shape": 1.8,
+        "cover": 1.8,
+        "binding": 1.8,
         "still": 0.8,
         "matter": 0.8,
         "more": 0.8,
-        "binding": 0.8,
-        "stand": 0.8,
+        "come": 0.8,
+        "first": 0.8,
         "over": 0.8
       },
       "requiresAny": [
         "words",
-        "shape"
+        "cover",
+        "binding"
       ],
       "phrases": [
-        "still words matter more than the binding",
-        "the words matter more than the shape",
-        "i stand by that words over shape",
+        "still the words matter more than the cover",
+        "the words matter more than the binding",
+        "words come first over the cover",
         "mesmo assim o texto vale mais que a capa"
       ],
       "category": "topics"
@@ -15931,26 +15914,24 @@
       "answer": "ask_what_survived",
       "context": "conversations.scene.work.librarian.damaged_volume.failed.respond",
       "keywords": {
-        "survive": 1.8,
-        "survived": 1.8,
-        "left": 1.8,
+        "save": 1.8,
         "anything": 1.8,
+        "survive": 1.8,
         "manage": 0.8,
-        "save": 0.8,
-        "come": 0.8,
-        "through": 0.8
+        "left": 0.8,
+        "any": 0.8,
+        "part": 0.8
       },
       "requiresAny": [
-        "survive",
-        "survived",
-        "left",
-        "anything"
+        "save",
+        "anything",
+        "survive"
       ],
       "phrases": [
         "did you manage to save anything",
         "was anything left of it",
-        "did anything come through",
-        "conseguiu salvar alguma parte"
+        "did any part survive",
+        "conseguiu salvar alguma coisa"
       ],
       "category": "topics"
     },
@@ -15962,18 +15943,20 @@
         "loss": 1.8,
         "sorry": 1.8,
         "rough": 0.8,
+        "really": 0.8,
         "thats": 0.8,
-        "genuine": 0.8
+        "real": 0.8,
+        "tough": 0.8
       },
       "requiresAny": [
         "loss",
         "sorry"
       ],
       "phrases": [
-        "rough loss im sorry about that",
-        "im sorry thats a genuine loss",
-        "thats a loss and im sorry for it",
-        "que perda ruim sinto muito mesmo"
+        "rough loss im really sorry",
+        "im sorry thats a real loss",
+        "thats a tough loss",
+        "que perda chata sinto muito"
       ],
       "category": "topics"
     },
@@ -15982,26 +15965,27 @@
       "answer": "ask_readable",
       "context": "conversations.scene.work.librarian.damaged_volume.succeeded.respond",
       "keywords": {
-        "read": 1.8,
+        "page": 1.8,
         "readable": 1.8,
-        "still": 1.8,
+        "read": 1.8,
+        "still": 0.8,
         "make": 0.8,
         "out": 0.8,
         "every": 0.8,
-        "page": 0.8,
         "all": 0.8,
+        "now": 0.8,
         "again": 0.8
       },
       "requiresAny": [
-        "read",
+        "page",
         "readable",
-        "still"
+        "read"
       ],
       "phrases": [
         "can you still make out every page",
-        "is all of it readable",
-        "can you read it all again",
-        "ainda da para ler todas as paginas"
+        "is all of it readable now",
+        "can you read every page again",
+        "ainda da pra ler todas as paginas"
       ],
       "category": "topics"
     },
@@ -16010,23 +15994,25 @@
       "answer": "credit_her",
       "context": "conversations.scene.work.librarian.damaged_volume.succeeded.respond",
       "keywords": {
+        "work": 1.8,
         "saved": 1.8,
         "carried": 1.8,
-        "work": 1.8,
         "real": 0.8,
-        "hauled": 0.8,
-        "mine": 0.8
+        "wool": 0.8,
+        "mine": 0.8,
+        "whole": 0.8,
+        "thing": 0.8
       },
       "requiresAny": [
+        "work",
         "saved",
-        "carried",
-        "work"
+        "carried"
       ],
       "phrases": [
-        "you did the real work i just hauled",
+        "you did the real work i just carried wool",
         "that was your work not mine",
-        "you saved it",
-        "quem salvou foi voce eu so carreguei peso"
+        "you saved the whole thing",
+        "quem salvou foi voce eu so trouxe a la"
       ],
       "category": "topics"
     },
@@ -16035,27 +16021,24 @@
       "answer": "ask_more",
       "context": "conversations.scene.work.librarian.followup",
       "keywords": {
+        "headache": 1.8,
         "hardest": 1.8,
-        "mend": 1.8,
-        "thing": 1.8,
-        "whats": 1.8,
-        "worst": 0.8,
-        "wreck": 0.8,
-        "youve": 0.8,
-        "ever": 0.8,
-        "fixed": 0.8
+        "trouble": 1.8,
+        "books": 1.8,
+        "gives": 0.8,
+        "biggest": 0.8
       },
       "requiresAny": [
+        "headache",
         "hardest",
-        "mend",
-        "thing",
-        "whats"
+        "trouble",
+        "books"
       ],
       "phrases": [
-        "whats the worst wreck youve ever fixed",
-        "what was the hardest repair youve done",
-        "whats the worst thing youve had to fix",
-        "qual foi o pior estrago que voce consertou"
+        "what gives you the biggest headache with books",
+        "what is the hardest part of keeping books",
+        "what gives you the most trouble with books",
+        "o que mais da dor de cabeca com os livros"
       ],
       "category": "topics"
     },
@@ -16064,7 +16047,6 @@
       "answer": "ask_method",
       "context": "conversations.scene.work.librarian.reader_need.active.respond",
       "keywords": {
-        "teaching": 1.8,
         "method": 1.8,
         "teach": 1.8,
         "going": 1.8,
@@ -16072,7 +16054,6 @@
         "reading": 0.8
       },
       "requiresAny": [
-        "teaching",
         "method",
         "teach",
         "going"
@@ -16081,7 +16062,7 @@
         "how are you going about it",
         "what method are you using",
         "how do you teach reading",
-        "como voce faz para ensinar"
+        "como voce esta ensinando"
       ],
       "category": "topics"
     },
@@ -16090,26 +16071,24 @@
       "answer": "urge_patience",
       "context": "conversations.scene.work.librarian.reader_need.active.respond",
       "keywords": {
-        "keep": 1.8,
-        "early": 1.8,
         "weeks": 1.8,
-        "stick": 0.8,
+        "stick": 1.8,
+        "early": 1.8,
         "three": 0.8,
         "nothing": 0.8,
-        "days": 0.8,
+        "keep": 0.8,
         "give": 0.8,
-        "more": 0.8,
-        "yet": 0.8
+        "more": 0.8
       },
       "requiresAny": [
-        "keep",
-        "early",
-        "weeks"
+        "weeks",
+        "stick",
+        "early"
       ],
       "phrases": [
         "stick with it three weeks is nothing",
-        "keep going three weeks is early days",
-        "give it more weeks it is early yet",
+        "keep going three weeks is early",
+        "give it more weeks",
         "segue firme tres semanas nao e nada"
       ],
       "category": "topics"
@@ -16133,7 +16112,7 @@
         "what are they grabbing next",
         "what comes next for them",
         "what will they read now",
-        "o que vao pegar agora"
+        "o que vao ler agora"
       ],
       "category": "topics"
     },
@@ -16312,8 +16291,8 @@
         "patience": 1.8,
         "teach": 1.8,
         "someone": 1.8,
-        "even": 0.8,
         "slow": 0.8,
+        "even": 0.8,
         "taught": 0.8
       },
       "requiresAny": [
@@ -16322,7 +16301,7 @@
         "someone"
       ],
       "phrases": [
-        "how do you even slow someone down",
+        "how do you slow someone down",
         "how do you teach patience",
         "can patience even be taught",
         "e como faz pra segurar a pressa"
@@ -16369,8 +16348,6 @@
         "whered": 1.8,
         "both": 0.8,
         "pick": 0.8,
-        "those": 0.8,
-        "habits": 0.8,
         "who": 0.8,
         "each": 0.8,
         "where": 0.8,
@@ -16383,7 +16360,7 @@
         "whered"
       ],
       "phrases": [
-        "whered you both pick up those habits",
+        "whered you both pick up that habit",
         "who taught each of you that",
         "where did each habit come from",
         "onde cada um aprendeu desse jeito"
@@ -16480,8 +16457,7 @@
         "years": 1.8,
         "fail": 1.8,
         "actually": 1.8,
-        "gives": 0.8,
-        "out": 0.8,
+        "fails": 0.8,
         "rush": 0.8,
         "happens": 0.8,
         "four": 0.8,
@@ -16494,7 +16470,7 @@
         "actually"
       ],
       "phrases": [
-        "what actually gives out if you rush it",
+        "what actually fails if you rush it",
         "what happens in four years",
         "how does it fail later on",
         "o que cede primeiro se fizer correndo"
@@ -16510,7 +16486,6 @@
         "hold": 1.8,
         "footing": 1.8,
         "wait": 1.8,
-        "dont": 0.8,
         "build": 0.8,
         "let": 0.8,
         "line": 0.8
@@ -16522,10 +16497,10 @@
         "wait"
       ],
       "phrases": [
-        "then dont build it let them wait",
+        "refuse to build it let them wait",
         "refuse to build it that way",
         "hold the line on the footing",
-        "nao construa assim deixe eles esperarem"
+        "recuse construir assim que esperem"
       ],
       "category": "topics"
     },
@@ -16566,11 +16541,9 @@
         "finished": 1.8,
         "feel": 1.8,
         "laying": 1.8,
-        "ever": 0.8,
-        "mind": 0.8,
-        "only": 0.8,
-        "start": 0.8,
         "does": 0.8,
+        "only": 0.8,
+        "base": 0.8,
         "see": 0.8,
         "work": 0.8,
         "never": 0.8
@@ -16582,10 +16555,10 @@
         "laying"
       ],
       "phrases": [
-        "ever mind only laying the start of it",
+        "does it bother you only laying the base",
         "does it bother you not to see them finished",
         "how do you feel about work you never see finished",
-        "nao incomoda fazer so a parte de baixo"
+        "te incomoda fazer so a base da obra"
       ],
       "category": "topics"
     },
@@ -16596,14 +16569,15 @@
       "keywords": {
         "hardest": 1.8,
         "hired": 1.8,
+        "contracts": 1.8,
         "whats": 0.8,
         "part": 0.8,
-        "taking": 0.8,
-        "contracts": 0.8
+        "taking": 0.8
       },
       "requiresAny": [
         "hardest",
-        "hired"
+        "hired",
+        "contracts"
       ],
       "phrases": [
         "whats the hardest part of taking contracts",
@@ -16674,16 +16648,16 @@
       "keywords": {
         "bother": 1.8,
         "sting": 1.8,
-        "under": 1.8,
+        "skin": 1.8,
         "does": 0.8,
         "get": 0.8,
-        "skin": 0.8,
+        "under": 0.8,
         "much": 0.8
       },
       "requiresAny": [
         "bother",
         "sting",
-        "under"
+        "skin"
       ],
       "phrases": [
         "does that get under your skin",
@@ -16700,20 +16674,19 @@
       "keywords": {
         "sitting": 1.8,
         "showing": 1.8,
-        "carry": 1.8,
+        "anyway": 1.8,
         "keep": 0.8,
-        "anyway": 0.8,
         "down": 0.8
       },
       "requiresAny": [
         "sitting",
         "showing",
-        "carry"
+        "anyway"
       ],
       "phrases": [
         "keep showing up there anyway",
         "keep sitting down there anyway",
-        "carry on showing up there",
+        "keep showing up there",
         "continua aparecendo la mesmo assim"
       ],
       "category": "topics"
@@ -16771,7 +16744,6 @@
       "keywords": {
         "recourse": 1.8,
         "actually": 1.8,
-        "about": 1.8,
         "paid": 1.8,
         "get": 0.8,
         "any": 0.8
@@ -16779,7 +16751,6 @@
       "requiresAny": [
         "recourse",
         "actually",
-        "about",
         "paid"
       ],
       "phrases": [
@@ -16853,7 +16824,7 @@
       "keywords": {
         "hardest": 1.8,
         "written": 1.8,
-        "stings": 1.8,
+        "hurts": 1.8,
         "worst": 0.8,
         "when": 0.8,
         "brush": 0.8,
@@ -16862,10 +16833,10 @@
       "requiresAny": [
         "hardest",
         "written",
-        "stings"
+        "hurts"
       ],
       "phrases": [
-        "what stings worst when they brush you off",
+        "what hurts worst when they brush you off",
         "what is the hardest part of being written off",
         "hardest thing about people writing you off",
         "o que mais pesa quando te deixam de lado"
@@ -17165,24 +17136,22 @@
       "context": "conversations.scene.work.none.old_admiration.blocked.respond",
       "keywords": {
         "happened": 1.8,
-        "idea": 1.8,
         "plan": 1.8,
+        "drop": 1.8,
         "made": 1.8,
-        "drop": 0.8,
-        "why": 0.8,
-        "stop": 0.8
+        "why": 0.8
       },
       "requiresAny": [
         "happened",
-        "idea",
         "plan",
+        "drop",
         "made"
       ],
       "phrases": [
         "what made you drop it",
         "what happened to that plan",
-        "why did that idea stop",
-        "por que deixou para la"
+        "why did you drop that plan",
+        "por que deixou pra la"
       ],
       "category": "topics"
     },
@@ -17194,16 +17163,16 @@
         "childs": 1.8,
         "idea": 1.8,
         "young": 1.8,
-        "doesnt": 0.8,
-        "mean": 0.8,
-        "its": 0.8,
-        "bad": 0.8,
-        "now": 0.8,
         "still": 0.8,
+        "sounds": 0.8,
+        "like": 0.8,
+        "good": 0.8,
+        "now": 0.8,
         "right": 0.8,
         "being": 0.8,
         "when": 0.8,
         "wanted": 0.8,
+        "doesnt": 0.8,
         "make": 0.8,
         "wrong": 0.8
       },
@@ -17213,10 +17182,10 @@
         "young"
       ],
       "phrases": [
-        "doesnt mean its a bad idea now",
+        "still sounds like a good idea now",
         "a childs idea can still be right",
         "being young when you wanted it doesnt make it wrong",
-        "nao quer dizer que seja ma ideia hoje"
+        "ainda parece uma boa ideia hoje"
       ],
       "category": "topics"
     },
@@ -17281,8 +17250,7 @@
         "start": 1.8,
         "doing": 1.8,
         "who": 1.8,
-        "put": 0.8,
-        "job": 0.8
+        "put": 0.8
       },
       "requiresAny": [
         "asked",
@@ -17291,7 +17259,7 @@
         "who"
       ],
       "phrases": [
-        "who put you on that job",
+        "who put you on that",
         "who asked you to do that",
         "how did you start doing it",
         "quem te botou nessa"
@@ -17424,7 +17392,7 @@
         "go ask this week ill check back",
         "ill come back and ask how it went",
         "go this week and tell me after",
-        "vai la essa semana depois eu passo para saber"
+        "vai la essa semana depois eu cobro"
       ],
       "category": "topics"
     },
@@ -17453,7 +17421,7 @@
         "sounds like youre just scared to try",
         "that sounds like fear in a coat",
         "i think that reason is fear",
-        "parece que voce so esta com medo"
+        "parece que voce so ta com medo"
       ],
       "category": "topics"
     },
@@ -17495,7 +17463,7 @@
         "still": 0.8,
         "tried": 0.8,
         "even": 0.8,
-        "stings": 0.8,
+        "hurts": 0.8,
         "took": 0.8,
         "painful": 0.8,
         "same": 0.8,
@@ -17508,7 +17476,7 @@
         "counts"
       ],
       "phrases": [
-        "still counts that you tried even if it stings",
+        "still counts that you tried even if it hurts",
         "it took courage and it still hurt",
         "brave and painful at the same time",
         "valeu ter tentado mesmo doendo assim"
@@ -17643,21 +17611,21 @@
       "keywords": {
         "cost": 1.8,
         "price": 1.8,
-        "wasnt": 1.8,
-        "easy": 0.8,
+        "hard": 1.8,
+        "had": 0.8,
         "something": 0.8,
         "real": 0.8
       },
       "requiresAny": [
         "cost",
         "price",
-        "wasnt"
+        "hard"
       ],
       "phrases": [
-        "that wasnt easy to do",
+        "that had to be hard to do",
         "that cost you something real",
         "there was a price in that for you",
-        "nao foi facil fazer isso"
+        "isso deve ter sido duro de fazer"
       ],
       "category": "topics"
     },
@@ -17740,23 +17708,22 @@
       "answer": "ask_what_they_said",
       "context": "conversations.scene.work.outlaw.old_debt.succeeded.respond",
       "keywords": {
+        "note": 1.8,
         "send": 1.8,
         "reply": 1.8,
         "words": 1.8,
-        "whatd": 1.8,
-        "note": 0.8,
         "say": 0.8,
         "back": 0.8,
         "were": 0.8
       },
       "requiresAny": [
+        "note",
         "send",
         "reply",
-        "words",
-        "whatd"
+        "words"
       ],
       "phrases": [
-        "whatd the note say",
+        "what did the note say",
         "what did they send back",
         "what were the words in the reply",
         "o que dizia o bilhete"
@@ -17823,7 +17790,6 @@
         "judge": 1.8,
         "now": 1.8,
         "counts": 1.8,
-        "folks": 0.8,
         "people": 0.8
       },
       "requiresAny": [
@@ -17832,7 +17798,7 @@
         "counts"
       ],
       "phrases": [
-        "i judge folks by what they do now",
+        "i judge people by what they do now",
         "i judge people by what they do now",
         "what you do now is what counts",
         "eu julgo pelo que voce faz hoje"
@@ -17848,7 +17814,6 @@
         "ordinary": 1.8,
         "years": 1.8,
         "four": 0.8,
-        "quiet": 0.8,
         "paid": 0.8,
         "off": 0.8,
         "earned": 0.8
@@ -17859,7 +17824,7 @@
         "years"
       ],
       "phrases": [
-        "four quiet years paid off",
+        "four boring years paid off",
         "four years of boring did that",
         "the ordinary years earned that",
         "quatro anos na linha deram resultado"
@@ -18279,7 +18244,6 @@
         "yours": 1.8,
         "own": 1.8,
         "share": 1.8,
-        "half": 0.8,
         "nothing": 0.8,
         "more": 0.8,
         "tell": 0.8,
@@ -18291,7 +18255,7 @@
         "share"
       ],
       "phrases": [
-        "own your half of it nothing more",
+        "own your share of it nothing more",
         "tell them the part that was yours",
         "own the share of it that is yours",
         "assuma so a sua parte do erro"
@@ -18351,7 +18315,7 @@
         "i can drop off iron to remake it",
         "i can bring iron to remake it",
         "let me fetch iron for the replacement",
-        "posso trazer ferro para refazer"
+        "posso trazer ferro pra refazer"
       ],
       "category": "topics"
     },
@@ -18442,20 +18406,19 @@
       "keywords": {
         "asking": 1.8,
         "request": 1.8,
-        "really": 1.8,
-        "after": 0.8,
+        "actually": 0.8,
+        "really": 0.8,
         "real": 0.8
       },
       "requiresAny": [
         "asking",
-        "request",
-        "really"
+        "request"
       ],
       "phrases": [
-        "what are they really after",
+        "what are they actually asking for",
         "what are they really asking for",
         "what is the real request there",
-        "o que querem de verdade"
+        "o que estao pedindo de verdade"
       ],
       "category": "topics"
     },
@@ -18493,14 +18456,14 @@
         "hardest": 1.8,
         "arming": 1.8,
         "part": 0.8,
-        "folks": 0.8
+        "people": 0.8
       },
       "requiresAny": [
         "hardest",
         "arming"
       ],
       "phrases": [
-        "hardest part of arming folks",
+        "hardest part of arming people",
         "what is the hardest part of arming someone",
         "hardest thing about arming people",
         "o que pega mais na hora de armar alguem"
@@ -18566,8 +18529,8 @@
         "kindness": 1.8,
         "question": 1.8,
         "favor": 1.8,
-        "keeping": 0.8,
-        "quiet": 0.8,
+        "holding": 0.8,
+        "tongue": 0.8,
         "real": 0.8,
         "leaving": 0.8,
         "alone": 0.8,
@@ -18581,10 +18544,10 @@
         "favor"
       ],
       "phrases": [
-        "keeping quiet was the real favor",
+        "holding your tongue was the real favor",
         "leaving the question alone was the kindness",
         "your discretion was the kind part",
-        "ficar quieto foi o maior favor"
+        "segurar a curiosidade foi o maior favor"
       ],
       "category": "topics"
     },
@@ -18787,21 +18750,19 @@
       "answer": "ask_if_saying_would_help",
       "context": "conversations.scene.worries.the_late_one.respond",
       "keywords": {
-        "fresh": 1.8,
-        "look": 1.8,
-        "daylight": 1.8,
-        "help": 1.8,
         "sleeping": 1.8,
+        "fresh": 1.8,
+        "daylight": 1.8,
         "think": 0.8,
         "change": 0.8,
-        "looks": 0.8
+        "looks": 0.8,
+        "look": 0.8,
+        "help": 0.8
       },
       "requiresAny": [
+        "sleeping",
         "fresh",
-        "look",
-        "daylight",
-        "help",
-        "sleeping"
+        "daylight"
       ],
       "phrases": [
         "think sleeping on it will change how it looks",
@@ -18815,20 +18776,21 @@
       "answer": "hold_it_with_them",
       "context": "conversations.scene.worries.the_late_one.respond",
       "keywords": {
-        "keep": 1.8,
-        "conversation": 1.8,
+        "sit": 1.8,
+        "stay": 1.8,
         "while": 1.8,
-        "sit": 0.8,
-        "quiet": 0.8
+        "bit": 0.8,
+        "let": 0.8
       },
       "requiresAny": [
-        "keep",
-        "conversation",
+        "sit",
+        "stay",
         "while"
       ],
       "phrases": [
         "i can sit with you a while",
-        "we can keep the conversation quiet",
+        "i can stay with you a bit",
+        "let me sit with you for a while",
         "posso ficar aqui com voce um pouco"
       ],
       "category": "topics"
@@ -18862,23 +18824,25 @@
       "answer": "offer_something_useful",
       "context": "conversations.scene.worries.the_practical_one.respond",
       "keywords": {
-        "make": 1.8,
-        "workload": 1.8,
-        "manageable": 1.8,
+        "catch": 1.8,
         "actually": 1.8,
+        "clear": 1.8,
+        "list": 1.8,
         "help": 0.8,
-        "catch": 0.8
+        "everything": 0.8,
+        "helps": 0.8
       },
       "requiresAny": [
-        "make",
-        "workload",
-        "manageable",
-        "actually"
+        "catch",
+        "actually",
+        "clear",
+        "list"
       ],
       "phrases": [
         "what would actually help you catch up",
-        "what would make the workload manageable",
-        "o que ajudaria a dar conta disso"
+        "how can you catch up on everything",
+        "what helps you clear your list",
+        "o que ajudaria voce a por tudo em dia"
       ],
       "category": "topics"
     }

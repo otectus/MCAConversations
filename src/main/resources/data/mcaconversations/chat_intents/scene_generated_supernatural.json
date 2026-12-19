@@ -12,31 +12,33 @@
       "answer": "compare_sector",
       "context": "conversations.scene.vampirism_hunter_watch.hunter_comrades.respond",
       "keywords": {
-        "thinnest": 1.8,
+        "side": 1.8,
         "edge": 1.8,
-        "desguarnecido": 1.8,
+        "eyes": 1.8,
         "lado": 1.8,
+        "atencao": 1.8,
         "which": 0.8,
         "village": 0.8,
-        "looks": 0.8,
-        "tonight": 0.8,
         "needs": 0.8,
+        "more": 0.8,
+        "tonight": 0.8,
         "closer": 0.8,
         "patrol": 0.8
       },
       "requiresAny": [
-        "thinnest",
+        "side",
         "edge",
-        "desguarnecido",
-        "lado"
+        "eyes",
+        "lado",
+        "atencao"
       ],
       "phrases": [
-        "which edge of the village looks thinnest tonight",
-        "which edge of the village looks thinnest",
-        "which village edge needs closer patrol",
-        "qual lado da vila esta mais desguarnecido hoje",
-        "qual lado da vila esta mais desguarnecido",
-        "qual lado precisa de patrulha firme"
+        "which side of the village needs more eyes tonight",
+        "which side of the village needs more eyes",
+        "which edge needs closer patrol tonight",
+        "qual lado da vila ta precisando de mais atencao hoje",
+        "qual lado da vila precisa de mais atencao",
+        "qual lado precisa de mais ronda hoje"
       ],
       "category": "topics"
     },
@@ -49,12 +51,13 @@
         "gate": 1.8,
         "leste": 1.8,
         "portao": 1.8,
-        "count": 0.8,
-        "boots": 0.8,
-        "till": 0.8,
+        "ive": 0.8,
+        "got": 0.8,
+        "covered": 0.8,
+        "until": 0.8,
         "sunrise": 0.8,
         "ill": 0.8,
-        "cover": 0.8
+        "watch": 0.8
       },
       "requiresAny": [
         "east",
@@ -63,12 +66,12 @@
         "portao"
       ],
       "phrases": [
-        "count my boots on the east gate till sunrise",
-        "count me on the east gate",
-        "ill cover the gate till sunrise",
-        "pode contar comigo vigiando o portao leste ate raiar o dia",
-        "pode contar comigo pelo portao leste",
-        "eu cubro o portao leste ate amanhecer"
+        "ive got the east gate covered until sunrise",
+        "i have got the east gate covered",
+        "ill watch the east gate until sunrise",
+        "pode deixar que eu cubro o portao leste ate amanhecer",
+        "eu cubro o portao leste ate amanhecer",
+        "pode contar comigo no portao leste"
       ],
       "category": "topics"
     },
@@ -79,30 +82,31 @@
       "keywords": {
         "drills": 1.8,
         "well": 1.8,
-        "discurso": 1.8,
+        "fuss": 1.8,
+        "exagero": 1.8,
         "poco": 1.8,
-        "save": 0.8,
-        "nothing": 0.8,
-        "out": 0.8,
-        "anyway": 0.8,
-        "evenings": 0.8,
-        "all": 0.8,
-        "quiet": 0.8,
-        "around": 0.8
+        "skip": 0.8,
+        "area": 0.8,
+        "around": 0.8,
+        "completely": 0.8,
+        "empty": 0.8,
+        "making": 0.8,
+        "over": 0.8
       },
       "requiresAny": [
         "drills",
         "well",
-        "discurso",
+        "fuss",
+        "exagero",
         "poco"
       ],
       "phrases": [
-        "save the drills nothing is out by the well anyway",
-        "save the drills for calmer evenings",
-        "all quiet around the village well",
-        "poupe o discurso nao ha nada perto do poco",
-        "poupe o discurso para outra hora",
-        "tudo calmo perto do poco hoje"
+        "skip the drills the area around the well is completely empty",
+        "skip the drills the well is empty",
+        "you are making a fuss over an empty well",
+        "larga esse exagero a area perto do poco ta completamente vazia",
+        "larga esse exagero perto do poco",
+        "ta tudo vazio perto do poco hoje"
       ],
       "category": "topics"
     },
@@ -111,31 +115,36 @@
       "answer": "praise_discipline",
       "context": "conversations.topic.vampirism_hunter_watch.more.respond",
       "keywords": {
-        "discipline": 1.8,
+        "calm": 1.8,
         "square": 1.8,
-        "calmer": 1.8,
-        "disciplina": 1.8,
+        "discipline": 1.8,
+        "calma": 1.8,
         "praca": 1.8,
-        "calm": 0.8,
-        "watch": 0.8,
+        "disciplina": 1.8,
+        "staying": 0.8,
+        "out": 0.8,
+        "here": 0.8,
         "keeps": 0.8,
         "whole": 0.8,
-        "steady": 0.8
+        "from": 0.8,
+        "panicking": 0.8,
+        "village": 0.8
       },
       "requiresAny": [
-        "discipline",
+        "calm",
         "square",
-        "calmer",
-        "disciplina",
-        "praca"
+        "discipline",
+        "calma",
+        "praca",
+        "disciplina"
       ],
       "phrases": [
-        "a calm watch keeps the whole square steady",
-        "a calm watch keeps the square steady",
-        "discipline keeps the village calmer",
-        "ronda calma segura o animo da praca inteira",
-        "ronda calma segura a praca",
-        "disciplina acalma a vila inteira"
+        "staying calm out here keeps the whole square from panicking",
+        "staying calm keeps the whole square from panicking",
+        "your discipline keeps the village calm",
+        "manter a calma na ronda deixa a praca inteira tranquila",
+        "manter a calma deixa a praca tranquila",
+        "sua disciplina acalma a vila toda"
       ],
       "category": "topics"
     },
@@ -146,31 +155,28 @@
       "keywords": {
         "lodge": 1.8,
         "upkeep": 1.8,
+        "busiest": 1.8,
         "posto": 1.8,
-        "cacadores": 1.8,
         "trabalho": 1.8,
-        "takes": 0.8,
-        "most": 0.8,
-        "work": 0.8,
+        "keeps": 0.8,
         "back": 0.8,
-        "hunter": 0.8,
-        "whats": 0.8,
-        "like": 0.8
+        "takes": 0.8,
+        "most": 0.8
       },
       "requiresAny": [
         "lodge",
         "upkeep",
+        "busiest",
         "posto",
-        "cacadores",
         "trabalho"
       ],
       "phrases": [
-        "what takes the most work back at the hunter lodge",
-        "what takes the most work at the lodge",
-        "whats lodge upkeep like",
-        "o que da mais trabalho pelo posto dos cacadores",
-        "o que da mais trabalho pelo posto",
-        "como funciona a rotina do posto de cacadores"
+        "what keeps you busiest back at the lodge",
+        "what keeps you busiest at the lodge",
+        "what takes the most upkeep at the lodge",
+        "o que da mais trabalho la no posto",
+        "o que da mais trabalho no posto",
+        "como e a rotina la no posto"
       ],
       "category": "topics"
     },
@@ -183,28 +189,29 @@
         "perimeter": 1.8,
         "mata": 1.8,
         "vigia": 1.8,
+        "vigiar": 1.8,
         "glad": 0.8,
         "someone": 0.8,
         "checks": 0.8,
         "before": 0.8,
         "midnight": 0.8,
         "thanks": 0.8,
-        "keeping": 0.8,
-        "watch": 0.8
+        "watching": 0.8
       },
       "requiresAny": [
         "treeline",
         "perimeter",
         "mata",
-        "vigia"
+        "vigia",
+        "vigiar"
       ],
       "phrases": [
-        "glad someone checks the treeline before midnight",
+        "im glad someone checks the treeline before midnight",
         "glad someone checks the treeline",
-        "thanks for keeping perimeter watch",
-        "ainda bem que tem quem vigie a mata antes da meianoite",
+        "thanks for watching the perimeter",
+        "ainda bem que alguem vigia a mata antes da meianoite",
         "ainda bem que vigiam a mata",
-        "obrigado por manter a vigia da cerca"
+        "obrigado por vigiar a cerca"
       ],
       "category": "topics"
     },
@@ -213,34 +220,31 @@
       "answer": "keep_truce",
       "context": "conversations.scene.vampirism_night_routine.hunter_caution.respond",
       "keywords": {
-        "bolt": 1.8,
+        "crossbow": 1.8,
         "truce": 1.8,
         "besta": 1.8,
         "tregua": 1.8,
-        "havent": 0.8,
-        "broken": 0.8,
-        "town": 0.8,
-        "peace": 0.8,
         "stays": 0.8,
         "down": 0.8,
-        "kept": 0.8,
+        "long": 0.8,
+        "keep": 0.8,
+        "while": 0.8,
         "holding": 0.8,
-        "hunter": 0.8,
-        "now": 0.8
+        "lowered": 0.8
       },
       "requiresAny": [
-        "bolt",
+        "crossbow",
         "truce",
         "besta",
         "tregua"
       ],
       "phrases": [
-        "you havent broken town peace my bolt stays down",
-        "you kept town peace my bolt stays down",
-        "holding hunter truce for now",
-        "voce nao quebrou a paz da vila minha besta fica abaixada",
-        "voce manteve a paz minha besta fica baixa",
-        "respeito a tregua enquanto mantiver a paz"
+        "my crossbow stays down as long as we keep the truce",
+        "my crossbow stays down while we keep the truce",
+        "holding the truce with my crossbow lowered",
+        "minha besta fica baixa enquanto voce respeitar a tregua",
+        "minha besta fica baixa enquanto mantiver a tregua",
+        "respeito a tregua e deixo a besta baixa"
       ],
       "category": "topics"
     },
@@ -249,36 +253,33 @@
       "answer": "warn_strictly",
       "context": "conversations.scene.vampirism_night_routine.hunter_caution.respond",
       "keywords": {
-        "lanes": 1.8,
-        "reason": 1.8,
+        "streets": 1.8,
+        "problem": 1.8,
         "ruas": 1.8,
-        "motivo": 1.8,
+        "problema": 1.8,
+        "still": 0.8,
         "watching": 0.8,
-        "either": 0.8,
-        "way": 0.8,
-        "dont": 0.8,
-        "give": 0.8,
-        "carefully": 0.8,
-        "tonight": 0.8,
-        "keeping": 0.8,
-        "watch": 0.8,
-        "over": 0.8,
         "these": 0.8,
-        "village": 0.8
+        "step": 0.8,
+        "out": 0.8,
+        "line": 0.8,
+        "well": 0.8,
+        "closely": 0.8,
+        "case": 0.8
       },
       "requiresAny": [
-        "lanes",
-        "reason",
+        "streets",
+        "problem",
         "ruas",
-        "motivo"
+        "problema"
       ],
       "phrases": [
-        "im watching the lanes either way dont give me a reason",
-        "watching the lanes carefully tonight",
-        "keeping watch over these village lanes",
-        "continuo vigiando as ruas nao me de motivo",
-        "estou vigiando as ruas hoje",
-        "fique atento nas ruas da vila"
+        "im still watching these streets step out of line and well have a problem",
+        "i am still watching these streets closely",
+        "watching these streets in case there is a problem",
+        "continuo de olho nessas ruas qualquer passo em falso vai dar problema",
+        "continuo de olho nessas ruas hoje",
+        "estou vigiando as ruas caso de problema"
       ],
       "category": "topics"
     },
@@ -292,12 +293,12 @@
         "patrulhas": 1.8,
         "cacadores": 1.8,
         "where": 0.8,
-        "been": 0.8,
-        "pressing": 0.8,
-        "closest": 0.8,
-        "lately": 0.8,
         "hunter": 0.8,
-        "passing": 0.8,
+        "been": 0.8,
+        "hanging": 0.8,
+        "around": 0.8,
+        "lately": 0.8,
+        "showing": 0.8,
         "nearby": 0.8
       },
       "requiresAny": [
@@ -307,12 +308,12 @@
         "cacadores"
       ],
       "phrases": [
-        "where have the patrols been pressing closest lately",
-        "where have patrols been pressing closest",
-        "are hunter sweeps passing nearby",
-        "onde as patrulhas tem apertado mais por aqui",
-        "onde as patrulhas estao apertando mais",
-        "os cacadores estao rondando perto"
+        "where have the hunter patrols been hanging around lately",
+        "where have the hunter patrols been hanging around",
+        "where are hunter sweeps showing up nearby",
+        "onde as patrulhas dos cacadores tem passado mais perto",
+        "onde as patrulhas estao passando mais perto",
+        "os cacadores estao rondando por aqui"
       ],
       "category": "topics"
     },
@@ -325,11 +326,14 @@
         "outlast": 1.8,
         "telhados": 1.8,
         "semana": 1.8,
-        "watch": 0.8,
+        "stick": 0.8,
+        "well": 0.8,
         "both": 0.8,
-        "know": 0.8,
-        "uneasy": 0.8,
-        "week": 0.8
+        "get": 0.8,
+        "through": 0.8,
+        "rough": 0.8,
+        "week": 0.8,
+        "from": 0.8
       },
       "requiresAny": [
         "rooftops",
@@ -338,12 +342,12 @@
         "semana"
       ],
       "phrases": [
-        "watch the rooftops we both know how to outlast an uneasy week",
-        "we know how to outlast an uneasy week",
-        "watch the rooftops and outlast the week",
-        "vigie os telhados nos dois sabemos atravessar uma semana tensa",
-        "sabemos atravessar uma semana tensa",
-        "vigie os telhados essa semana"
+        "stick to the rooftops well both get through a rough week",
+        "stick to the rooftops through a rough week",
+        "we can outlast a rough week from the rooftops",
+        "fica de olho nos telhados a gente aguenta uma semana dificil",
+        "fica de olho nos telhados essa semana",
+        "a gente aguenta uma semana dificil"
       ],
       "category": "topics"
     },
@@ -353,28 +357,32 @@
       "context": "conversations.topic.vampirism_night_routine.more.respond",
       "keywords": {
         "shadows": 1.8,
-        "busy": 1.8,
-        "sombra": 1.8,
+        "edge": 1.8,
         "sombras": 1.8,
-        "folk": 0.8,
-        "enough": 0.8,
-        "watch": 0.8,
-        "stay": 0.8,
-        "now": 0.8
+        "sombra": 1.8,
+        "tenso": 1.8,
+        "better": 0.8,
+        "stick": 0.8,
+        "now": 0.8,
+        "everyones": 0.8,
+        "already": 0.8,
+        "while": 0.8,
+        "everyone": 0.8
       },
       "requiresAny": [
         "shadows",
-        "busy",
+        "edge",
+        "sombras",
         "sombra",
-        "sombras"
+        "tenso"
       ],
       "phrases": [
-        "keep to the shadows then folk have enough to watch for",
-        "keep to the shadows then folk are busy",
-        "stay in the shadows for now",
-        "fique entao nas sombras o povo ja anda ocupado demais",
-        "fique nas sombras por enquanto",
-        "melhor se manter na sombra agora"
+        "better stick to the shadows for now everyones already on edge",
+        "better stick to the shadows for now",
+        "stay in the shadows while everyone is on edge",
+        "melhor ficar nas sombras por enquanto ta todo mundo tenso demais",
+        "melhor ficar nas sombras por enquanto",
+        "fica na sombra enquanto ta todo mundo tenso"
       ],
       "category": "topics"
     },
@@ -383,34 +391,33 @@
       "answer": "respect_boundaries",
       "context": "conversations.topic.vampirism_night_routine.more.respond",
       "keywords": {
-        "peace": 1.8,
-        "breathe": 1.8,
-        "respeito": 1.8,
+        "peaceful": 1.8,
+        "relax": 1.8,
+        "paz": 1.8,
+        "relaxa": 1.8,
         "sossega": 1.8,
-        "medo": 1.8,
-        "clearly": 0.8,
+        "keep": 0.8,
+        "things": 0.8,
         "people": 0.8,
-        "eventually": 0.8,
-        "easier": 0.8,
-        "keeping": 0.8,
-        "calms": 0.8,
+        "before": 0.8,
+        "long": 0.8,
         "neighbors": 0.8,
-        "down": 0.8
+        "soon": 0.8
       },
       "requiresAny": [
-        "peace",
-        "breathe",
-        "respeito",
-        "sossega",
-        "medo"
+        "peaceful",
+        "relax",
+        "paz",
+        "relaxa",
+        "sossega"
       ],
       "phrases": [
-        "keep your peace clearly and people eventually breathe easier",
-        "keep your peace and people breathe easier",
-        "keeping peace calms the neighbors down",
-        "mantendo o respeito as claras o medo acaba cedendo",
-        "mantendo o respeito o medo diminui",
-        "com respeito a vila sossega"
+        "keep things peaceful and people will relax before long",
+        "keep things peaceful and people will relax",
+        "stay peaceful and neighbors will relax soon",
+        "mantenha as coisas em paz que logo o pessoal relaxa",
+        "mantenha a paz que o pessoal relaxa",
+        "com paz a vila sossega logo"
       ],
       "category": "topics"
     },
@@ -422,13 +429,15 @@
         "chores": 1.8,
         "night": 1.8,
         "schedule": 1.8,
-        "servico": 1.8,
+        "tarefas": 1.8,
         "rotina": 1.8,
         "noturna": 1.8,
-        "manage": 0.8,
+        "get": 0.8,
+        "done": 0.8,
         "while": 0.8,
         "everyone": 0.8,
         "else": 0.8,
+        "asleep": 0.8,
         "sleeps": 0.8,
         "does": 0.8,
         "work": 0.8
@@ -437,16 +446,16 @@
         "chores",
         "night",
         "schedule",
-        "servico",
+        "tarefas",
         "rotina",
         "noturna"
       ],
       "phrases": [
-        "how do you manage chores while everyone else sleeps",
-        "how do you manage chores while everyone sleeps",
+        "how do you get chores done while everyone else is asleep",
+        "how do you get chores done while everyone sleeps",
         "how does your night schedule work",
-        "como voce da conta do servico enquanto a vila dorme",
-        "como voce da conta do servico de noite",
+        "como voce da conta das tarefas enquanto todo mundo dorme",
+        "como voce faz as tarefas de noite",
         "como funciona sua rotina noturna"
       ],
       "category": "topics"
@@ -456,35 +465,34 @@
       "answer": "offer_steady_welcome",
       "context": "conversations.topic.vampirism_night_routine.open.respond",
       "keywords": {
-        "weight": 1.8,
+        "help": 1.8,
+        "appreciate": 1.8,
         "neighbors": 1.8,
         "ajuda": 1.8,
         "vizinhos": 1.8,
-        "esforco": 1.8,
+        "valorizar": 1.8,
         "still": 0.8,
-        "pull": 0.8,
+        "out": 0.8,
         "around": 0.8,
-        "here": 0.8,
-        "should": 0.8,
-        "remember": 0.8,
-        "village": 0.8,
-        "much": 0.8,
-        "help": 0.8
+        "town": 0.8,
+        "ought": 0.8,
+        "much": 0.8
       },
       "requiresAny": [
-        "weight",
+        "help",
+        "appreciate",
         "neighbors",
         "ajuda",
         "vizinhos",
-        "esforco"
+        "valorizar"
       ],
       "phrases": [
-        "you still pull your weight around here neighbors should remember that",
-        "you still pull your weight in the village",
-        "neighbors should remember how much you help",
-        "voce ainda ajuda esta vila os vizinhos deviam lembrar disso",
-        "voce ainda ajuda bastante a vila",
-        "os vizinhos deviam reconhecer seu esforco"
+        "you still help out around town and neighbors ought to appreciate it",
+        "you still help out around town",
+        "neighbors ought to appreciate how much you help",
+        "voce ainda ajuda muito por aqui e os vizinhos deviam valorizar isso",
+        "voce ainda ajuda muito na vila",
+        "os vizinhos deviam valorizar sua ajuda"
       ],
       "category": "topics"
     },
@@ -495,32 +503,35 @@
       "keywords": {
         "shelter": 1.8,
         "raid": 1.8,
-        "totem": 1.8,
+        "hiding": 1.8,
         "abrigando": 1.8,
+        "escondeu": 1.8,
         "ataque": 1.8,
-        "where": 0.8,
-        "neighbors": 0.8,
-        "taking": 0.8,
-        "till": 0.8,
-        "settles": 0.8,
-        "during": 0.8,
+        "wheres": 0.8,
         "everyone": 0.8,
-        "clash": 0.8
+        "taking": 0.8,
+        "until": 0.8,
+        "over": 0.8,
+        "where": 0.8,
+        "during": 0.8,
+        "people": 0.8,
+        "from": 0.8
       },
       "requiresAny": [
         "shelter",
         "raid",
-        "totem",
+        "hiding",
         "abrigando",
+        "escondeu",
         "ataque"
       ],
       "phrases": [
-        "where are neighbors taking shelter till the raid settles",
-        "where are neighbors taking shelter during raid",
-        "is everyone indoors during the totem clash",
-        "onde o pessoal esta se abrigando ate o confronto passar",
-        "onde o povo esta se abrigando agora",
-        "todo mundo se trancou durante o ataque ao totem"
+        "wheres everyone taking shelter until the raid is over",
+        "where is everyone taking shelter during the raid",
+        "where are people hiding from the raid",
+        "onde o pessoal ta se abrigando ate o ataque acabar",
+        "onde o pessoal ta se abrigando do ataque",
+        "onde o povo se escondeu durante o ataque"
       ],
       "category": "topics"
     },
@@ -529,31 +540,33 @@
       "answer": "encourage_holdout",
       "context": "conversations.scene.vampirism_village_shadow.contested_totem_alarm.respond",
       "keywords": {
+        "inside": 1.8,
         "indoors": 1.8,
         "defend": 1.8,
-        "abrigado": 1.8,
+        "entra": 1.8,
         "proteger": 1.8,
-        "stay": 0.8,
+        "protejo": 1.8,
+        "get": 0.8,
         "ill": 0.8,
         "help": 0.8,
-        "keep": 0.8,
         "square": 0.8,
-        "steady": 0.8,
+        "stay": 0.8,
         "while": 0.8
       },
       "requiresAny": [
+        "inside",
         "indoors",
         "defend",
-        "abrigado",
-        "proteger"
+        "entra",
+        "proteger",
+        "protejo"
       ],
       "phrases": [
-        "stay indoors ill help keep the square steady",
-        "stay indoors i will defend the square",
-        "keep indoors while we defend the square",
-        "fique abrigado eu ajudo a segurar a praca",
-        "fique abrigado eu ajudo a proteger a praca",
-        "fique abrigado dentro de casa agora"
+        "get inside ill help defend the square",
+        "get inside i will help defend the square",
+        "stay indoors while i defend the square",
+        "entra logo eu ajudo a proteger a praca",
+        "fica dentro de casa que eu protejo a praca"
       ],
       "category": "topics"
     },
@@ -562,33 +575,34 @@
       "answer": "brush_off_shadow",
       "context": "conversations.topic.vampirism_village_shadow.more.respond",
       "keywords": {
-        "spook": 1.8,
+        "spooked": 1.8,
         "wind": 1.8,
         "bell": 1.8,
         "vento": 1.8,
         "sino": 1.8,
         "people": 0.8,
         "always": 0.8,
-        "themselves": 0.8,
-        "when": 0.8,
+        "get": 0.8,
+        "every": 0.8,
+        "time": 0.8,
         "rattles": 0.8,
-        "rattling": 0.8,
-        "village": 0.8
+        "when": 0.8,
+        "rattling": 0.8
       },
       "requiresAny": [
-        "spook",
+        "spooked",
         "wind",
         "bell",
         "vento",
         "sino"
       ],
       "phrases": [
-        "people always spook themselves when the wind rattles a bell",
-        "people spook themselves at wind in the bell",
-        "just wind rattling the village bell",
-        "o povo sempre se assusta com qualquer vento no sino",
-        "povo se assusta com vento no sino",
-        "so vento balancando o sino"
+        "people always get spooked every time the wind rattles the bell",
+        "people get spooked when the wind rattles the bell",
+        "it is just the wind rattling the bell",
+        "o pessoal sempre se assusta toda vez que o vento balanca o sino",
+        "o pessoal se assusta com o vento no sino",
+        "e so o vento balancando o sino"
       ],
       "category": "topics"
     },
@@ -597,37 +611,35 @@
       "answer": "urge_facts",
       "context": "conversations.topic.vampirism_village_shadow.more.respond",
       "keywords": {
-        "rumor": 1.8,
         "facts": 1.8,
-        "boato": 1.8,
+        "rumors": 1.8,
+        "rumor": 1.8,
         "fatos": 1.8,
-        "prova": 1.8,
-        "judge": 0.8,
-        "only": 0.8,
-        "happens": 0.8,
-        "open": 0.8,
-        "light": 0.8,
-        "destroys": 0.8,
+        "boato": 1.8,
+        "stick": 0.8,
+        "wild": 0.8,
+        "hurt": 0.8,
         "good": 0.8,
         "neighbors": 0.8,
         "wait": 0.8,
+        "real": 0.8,
         "before": 0.8,
-        "judging": 0.8
+        "believing": 0.8
       },
       "requiresAny": [
-        "rumor",
         "facts",
-        "boato",
+        "rumors",
+        "rumor",
         "fatos",
-        "prova"
+        "boato"
       ],
       "phrases": [
-        "judge only what happens in open light rumor destroys good neighbors",
-        "judge only facts rumor destroys neighbors",
-        "wait for open facts before judging",
-        "julgue so o que aparece as claras boato destroi vizinho bom",
-        "julgue pelos fatos boato destroi vizinho",
-        "espere pelos fatos antes de acusar"
+        "stick to the facts wild rumors hurt good neighbors",
+        "stick to the facts rumors hurt good neighbors",
+        "wait for real facts before believing rumors",
+        "olhe so os fatos boato a toa prejudica vizinho bom",
+        "fique nos fatos boato prejudica vizinho",
+        "espere pelos fatos antes de espalhar boato"
       ],
       "category": "topics"
     },
@@ -637,33 +649,32 @@
       "context": "conversations.topic.vampirism_village_shadow.open.respond",
       "keywords": {
         "totem": 1.8,
-        "mist": 1.8,
-        "nervous": 1.8,
+        "fog": 1.8,
         "vultos": 1.8,
-        "tensa": 1.8,
+        "nevoa": 1.8,
         "people": 0.8,
         "been": 0.8,
         "seeing": 0.8,
+        "out": 0.8,
         "seen": 0.8,
         "near": 0.8,
         "whats": 0.8,
-        "happening": 0.8,
+        "going": 0.8,
         "village": 0.8
       },
       "requiresAny": [
         "totem",
-        "mist",
-        "nervous",
+        "fog",
         "vultos",
-        "tensa"
+        "nevoa"
       ],
       "phrases": [
         "what have people been seeing out by the totem",
         "what have people seen near the totem",
-        "whats happening near the village totem",
-        "o que o povo anda comentando perto do totem",
-        "o que viram perto do totem",
-        "o que anda acontecendo junto ao totem da vila"
+        "whats going on by the village totem",
+        "o que o pessoal anda vendo la perto do totem",
+        "o que o pessoal viu perto do totem",
+        "o que ta acontecendo la no totem"
       ],
       "category": "topics"
     },
@@ -673,39 +684,34 @@
       "context": "conversations.topic.vampirism_village_shadow.open.respond",
       "keywords": {
         "panic": 1.8,
-        "steady": 1.8,
-        "firmes": 1.8,
+        "together": 1.8,
+        "calm": 1.8,
         "panico": 1.8,
         "calma": 1.8,
-        "escuridao": 1.8,
+        "juntos": 1.8,
+        "makes": 0.8,
+        "things": 0.8,
+        "worse": 0.8,
         "stay": 0.8,
-        "calm": 0.8,
         "stick": 0.8,
-        "together": 0.8,
         "only": 0.8,
-        "helps": 0.8,
-        "whatever": 0.8,
-        "hunts": 0.8,
-        "hunters": 0.8,
-        "keep": 0.8,
-        "through": 0.8,
-        "fog": 0.8
+        "tonight": 0.8
       },
       "requiresAny": [
         "panic",
-        "steady",
-        "firmes",
+        "together",
+        "calm",
         "panico",
         "calma",
-        "escuridao"
+        "juntos"
       ],
       "phrases": [
-        "stay calm and stick together panic only helps whatever hunts out there",
-        "stay calm panic only helps hunters",
-        "keep steady together through the fog",
-        "mantenham a calma juntos panico so ajuda quem caca na escuridao",
-        "mantenham a calma juntos esta noite",
-        "sigam em calma contra o panico"
+        "panic just makes things worse stay calm and stick together",
+        "panic only makes things worse stay calm",
+        "stick together and stay calm tonight",
+        "panico so piora tudo mantenham a calma e fiquem juntos",
+        "panico so piora mantenham a calma",
+        "fiquem juntos e mantenham a calma"
       ],
       "category": "topics"
     },
@@ -716,28 +722,28 @@
       "keywords": {
         "chores": 1.8,
         "politics": 1.8,
-        "banners": 1.8,
-        "trabalho": 1.8,
-        "leave": 0.8,
-        "aside": 0.8,
+        "tarefas": 1.8,
+        "politica": 1.8,
+        "forget": 0.8,
         "focus": 0.8,
         "daily": 0.8,
         "stick": 0.8,
-        "instead": 0.8
+        "instead": 0.8,
+        "worrying": 0.8
       },
       "requiresAny": [
         "chores",
         "politics",
-        "banners",
-        "trabalho"
+        "tarefas",
+        "politica"
       ],
       "phrases": [
-        "leave totem banners aside focus on daily chores",
-        "leave totem politics aside for daily chores",
-        "stick to chores instead of banners",
-        "deixe esse assunto de lado foque em seu trabalho do dia",
-        "deixe o trabalho guiar o dia hoje",
-        "foque em seu trabalho hoje"
+        "forget the politics and focus on your daily chores",
+        "forget the politics and focus on daily chores",
+        "stick to your chores instead of worrying",
+        "esquece essa politica e foca nas suas tarefas do dia",
+        "esquece a politica e foca nas tarefas",
+        "foca nas suas tarefas do dia"
       ],
       "category": "topics"
     },
@@ -746,35 +752,35 @@
       "answer": "sympathize_rule",
       "context": "conversations.scene.vampirism_village_shadow.vampire_controlled_village.respond",
       "keywords": {
-        "crimson": 1.8,
-        "heavy": 1.8,
-        "pesar": 1.8,
-        "marca": 1.8,
+        "rough": 1.8,
+        "tough": 1.8,
+        "control": 1.8,
+        "banner": 1.8,
+        "dificil": 1.8,
+        "controle": 1.8,
         "dominio": 1.8,
         "must": 0.8,
-        "feel": 0.8,
         "living": 0.8,
-        "beneath": 0.8,
-        "mark": 0.8,
-        "every": 0.8,
-        "dusk": 0.8,
+        "under": 0.8,
         "vampire": 0.8,
-        "under": 0.8
+        "like": 0.8
       },
       "requiresAny": [
-        "crimson",
-        "heavy",
-        "pesar",
-        "marca",
+        "rough",
+        "tough",
+        "control",
+        "banner",
+        "dificil",
+        "controle",
         "dominio"
       ],
       "phrases": [
-        "must feel heavy living beneath that totem mark every dusk",
-        "must feel heavy beneath that vampire totem",
-        "heavy living under crimson totem",
-        "deve pesar viver sob essa marca no totem todo anoitecer",
-        "deve pesar viver sob essa marca",
-        "pesado viver sob dominio de vampiros"
+        "must be rough living under vampire control like this",
+        "must be rough living under vampire control",
+        "tough living under a vampire banner",
+        "deve ser dificil viver sob o controle dos vampiros assim",
+        "deve ser dificil viver sob controle dos vampiros",
+        "pesado viver sob dominio dos vampiros"
       ],
       "category": "topics"
     },
@@ -784,30 +790,29 @@
       "context": "conversations.scene.werewolves_after_the_change.human_form_struggle.respond",
       "keywords": {
         "yourself": 1.8,
-        "onto": 1.8,
+        "counts": 1.8,
         "mesmo": 1.8,
-        "segure": 1.8,
+        "conta": 1.8,
         "youre": 0.8,
         "still": 0.8,
         "right": 0.8,
-        "here": 0.8,
-        "hold": 0.8,
-        "who": 0.8,
-        "daylight": 0.8
+        "now": 0.8,
+        "lot": 0.8,
+        "remember": 0.8
       },
       "requiresAny": [
         "yourself",
-        "onto",
+        "counts",
         "mesmo",
-        "segure"
+        "conta"
       ],
       "phrases": [
-        "youre still yourself right here hold onto that",
-        "you are still yourself hold onto that",
-        "hold onto who you are in daylight",
-        "voce ainda e voce mesmo aqui se agarre nisso",
-        "voce ainda e voce mesmo segure isso",
-        "segure quem voce mesmo e de dia"
+        "youre still yourself right now that counts for a lot",
+        "you are still yourself right now",
+        "remember you are still yourself",
+        "voce ainda e voce mesmo agora isso conta muito",
+        "voce ainda e voce mesmo agora",
+        "lembra que voce ainda e voce mesmo"
       ],
       "category": "topics"
     },
@@ -816,32 +821,33 @@
       "answer": "ask_trigger_signs",
       "context": "conversations.scene.werewolves_after_the_change.human_form_struggle.respond",
       "keywords": {
-        "nerves": 1.8,
-        "edge": 1.8,
-        "inquieto": 1.8,
-        "anoitece": 1.8,
-        "sets": 0.8,
+        "warning": 1.8,
+        "sign": 1.8,
+        "triggers": 1.8,
+        "sinal": 1.8,
+        "aviso": 1.8,
+        "whats": 0.8,
         "first": 0.8,
         "when": 0.8,
+        "dusk": 0.8,
+        "hits": 0.8,
         "night": 0.8,
-        "closes": 0.8,
-        "falls": 0.8,
-        "puts": 0.8,
-        "dusk": 0.8
+        "falls": 0.8
       },
       "requiresAny": [
-        "nerves",
-        "edge",
-        "inquieto",
-        "anoitece"
+        "warning",
+        "sign",
+        "triggers",
+        "sinal",
+        "aviso"
       ],
       "phrases": [
-        "what sets your nerves on edge first when night closes in",
-        "what sets your nerves on edge when night falls",
-        "what puts your nerves on edge at dusk",
-        "o que te deixa mais inquieto quando a noite fecha",
-        "o que te deixa inquieto quando anoitece",
-        "como o corpo fica inquieto ao anoitecer"
+        "whats the first warning sign when dusk hits",
+        "what is the first warning sign at dusk",
+        "what triggers it first when night falls",
+        "qual e o primeiro sinal de aviso quando comeca a escurecer",
+        "qual e o primeiro sinal quando escurece",
+        "o que dispara o aviso ao anoitecer"
       ],
       "category": "topics"
     },
@@ -850,34 +856,34 @@
       "answer": "refuse_risk",
       "context": "conversations.topic.werewolves_after_the_change.more.respond",
       "keywords": {
-        "fences": 1.8,
         "livestock": 1.8,
+        "pens": 1.8,
+        "fences": 1.8,
         "cercados": 1.8,
         "animais": 1.8,
-        "keep": 0.8,
+        "stay": 0.8,
         "away": 0.8,
         "from": 0.8,
-        "sky": 0.8,
-        "goes": 0.8,
-        "round": 0.8,
-        "stay": 0.8,
-        "moon": 0.8,
-        "fills": 0.8,
+        "when": 0.8,
+        "change": 0.8,
+        "keep": 0.8,
+        "pasture": 0.8,
         "tonight": 0.8
       },
       "requiresAny": [
-        "fences",
         "livestock",
+        "pens",
+        "fences",
         "cercados",
         "animais"
       ],
       "phrases": [
-        "just keep away from livestock fences when the sky goes round",
-        "stay away from fences when moon fills",
-        "keep away from livestock fences tonight",
-        "so fique longe dos cercados quando a lua arredondar",
-        "fique longe dos cercados na lua cheia",
-        "nao chegue perto dos animais na lua"
+        "just stay away from the livestock pens when you change",
+        "stay away from the livestock pens when you change",
+        "keep away from the pasture fences tonight",
+        "so fica longe dos cercados dos animais quando voce se transformar",
+        "fica longe dos cercados dos animais",
+        "mantenha distancia dos cercados e dos animais"
       ],
       "category": "topics"
     },
@@ -886,36 +892,40 @@
       "answer": "stand_beside_precautions",
       "context": "conversations.topic.werewolves_after_the_change.more.respond",
       "keywords": {
-        "moonrise": 1.8,
-        "bolts": 1.8,
+        "friends": 1.8,
+        "locks": 1.8,
         "allies": 1.8,
-        "aliados": 1.8,
+        "bolts": 1.8,
+        "amigos": 1.8,
+        "trancas": 1.8,
         "tranca": 1.8,
-        "nears": 0.8,
-        "dont": 0.8,
-        "carry": 0.8,
-        "lockup": 0.8,
-        "alone": 0.8,
+        "aliados": 1.8,
+        "next": 0.8,
+        "full": 0.8,
+        "moon": 0.8,
         "let": 0.8,
+        "help": 0.8,
         "check": 0.8,
-        "share": 0.8,
-        "near": 0.8,
-        "help": 0.8
+        "before": 0.8,
+        "door": 0.8
       },
       "requiresAny": [
-        "moonrise",
-        "bolts",
+        "friends",
+        "locks",
         "allies",
-        "aliados",
-        "tranca"
+        "bolts",
+        "amigos",
+        "trancas",
+        "tranca",
+        "aliados"
       ],
       "phrases": [
-        "when moonrise nears dont carry the lockup alone let allies check the bolts",
-        "share the lockup with allies near moonrise",
-        "let allies help check the bolts",
-        "quando a lua chegar nao encare a tranca sozinho deixe aliados ajudarem",
-        "conte com aliados antes da lua cheia",
-        "deixe aliados conferirem a tranca"
+        "next full moon let friends help check the locks with you",
+        "let friends help check the locks before full moon",
+        "let allies check the door bolts with you",
+        "na proxima lua cheia deixa os amigos ajudarem a conferir as trancas",
+        "deixa os amigos ajudarem com as trancas",
+        "conte com aliados para conferir a tranca"
       ],
       "category": "topics"
     },
@@ -924,15 +934,13 @@
       "answer": "ask_first_nights",
       "context": "conversations.topic.werewolves_after_the_change.open.respond",
       "keywords": {
-        "turning": 1.8,
-        "reverting": 1.8,
-        "pesado": 1.8,
-        "pesa": 1.8,
-        "transformacao": 1.8,
+        "turn": 1.8,
+        "changing": 1.8,
+        "hardest": 1.8,
+        "dificil": 1.8,
         "volta": 1.8,
         "cheia": 1.8,
         "hits": 0.8,
-        "hardest": 0.8,
         "right": 0.8,
         "after": 0.8,
         "back": 0.8,
@@ -941,20 +949,19 @@
         "afterward": 0.8
       },
       "requiresAny": [
-        "turning",
-        "reverting",
-        "pesado",
-        "pesa",
-        "transformacao",
+        "turn",
+        "changing",
+        "hardest",
+        "dificil",
         "volta",
         "cheia"
       ],
       "phrases": [
-        "what hits hardest right after turning back",
-        "what hits hardest right after turning back",
-        "how does reverting feel afterward",
-        "o que pesa mais logo depois que a transformacao passa",
-        "o que pesa mais depois que volta ao normal",
+        "what hits hardest right after you turn back",
+        "what hits hardest right after you turn back",
+        "how does changing back feel afterward",
+        "o que e mais dificil logo depois que voce volta ao normal",
+        "o que e mais dificil depois que volta ao normal",
         "como voce se sente depois da lua cheia"
       ],
       "category": "topics"
@@ -964,35 +971,34 @@
       "answer": "encourage_restraint",
       "context": "conversations.topic.werewolves_after_the_change.open.respond",
       "keywords": {
-        "restraint": 1.8,
-        "daylight": 1.8,
+        "control": 1.8,
+        "fight": 1.8,
+        "strength": 1.8,
         "controle": 1.8,
-        "calma": 1.8,
+        "luta": 1.8,
         "forca": 1.8,
-        "keeping": 0.8,
-        "steady": 0.8,
-        "already": 0.8,
-        "proves": 0.8,
-        "hard": 0.8,
-        "fight": 0.8,
+        "staying": 0.8,
+        "during": 0.8,
+        "day": 0.8,
         "shows": 0.8,
-        "strength": 0.8,
+        "hard": 0.8,
         "keep": 0.8
       },
       "requiresAny": [
-        "restraint",
-        "daylight",
+        "control",
+        "fight",
+        "strength",
         "controle",
-        "calma",
+        "luta",
         "forca"
       ],
       "phrases": [
-        "keeping steady in daylight already proves how hard you fight it",
-        "keeping steady in daylight shows strength",
-        "you fight hard to keep restraint",
-        "segurar a calma de dia ja mostra o quanto voce luta contra isso",
-        "segurar a calma mostra forca",
-        "voce se esforca muito para manter controle"
+        "staying in control during the day shows how hard you fight it",
+        "staying in control during the day shows strength",
+        "you fight hard to keep control",
+        "manter o controle de dia ja mostra o quanto voce luta contra isso",
+        "manter o controle mostra sua forca",
+        "voce luta muito para manter o controle"
       ],
       "category": "topics"
     }

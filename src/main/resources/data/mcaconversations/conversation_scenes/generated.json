@@ -8485,6 +8485,41 @@
         "opening_beat": "weather.working_in_the_wet.open"
       }
     },
+    "topic.wellbeing.dry_throat": {
+      "purpose": "topic:wellbeing",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "townstead.thirst",
+            "any_of": [
+              "dehydrated",
+              "parched",
+              "thirsty"
+            ],
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "townstead"
+        ]
+      },
+      "selection": {
+        "base_priority": 42,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.wellbeing.dry_throat.respond",
+        "opening_beat": "wellbeing.dry_throat.open"
+      }
+    },
     "topic.wellbeing.feeling_the_cold": {
       "purpose": "topic:wellbeing",
       "shape": "observe",

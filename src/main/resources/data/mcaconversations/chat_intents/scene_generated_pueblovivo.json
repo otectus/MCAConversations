@@ -12,22 +12,24 @@
       "answer": "ask_best_catch",
       "context": "conversations.scene.heartstead_daily_life.active_fishing_routine.respond",
       "keywords": {
+        "fish": 1.8,
         "biting": 1.8,
-        "stretch": 1.8,
-        "pegando": 1.8,
-        "trecho": 1.8,
-        "anything": 0.8
+        "peixes": 1.8,
+        "mordendo": 1.8,
+        "out": 0.8,
+        "here": 0.8,
+        "today": 0.8
       },
       "requiresAny": [
+        "fish",
         "biting",
-        "stretch",
-        "pegando",
-        "trecho"
+        "peixes",
+        "mordendo"
       ],
       "phrases": [
-        "anything biting in this stretch",
-        "anything biting in this stretch",
-        "esta pegando alguma coisa nesse trecho"
+        "are the fish biting out here today",
+        "are the fish biting out here today",
+        "os peixes tao mordendo por aqui"
       ],
       "category": "topics"
     },
@@ -40,8 +42,7 @@
         "line": 1.8,
         "jogar": 1.8,
         "linha": 1.8,
-        "mind": 0.8,
-        "alongside": 0.8
+        "next": 0.8
       },
       "requiresAny": [
         "cast",
@@ -50,8 +51,8 @@
         "linha"
       ],
       "phrases": [
-        "mind if i cast a line alongside you",
-        "mind if i cast a line alongside you",
+        "can i cast a line next to you",
+        "can i cast a line next to you",
         "posso jogar uma linha ai do seu lado"
       ],
       "category": "topics"
@@ -62,25 +63,25 @@
       "context": "conversations.topic.heartstead_daily_life.more.respond",
       "keywords": {
         "hobbies": 1.8,
-        "first": 1.8,
+        "chores": 1.8,
         "passatempo": 1.8,
-        "primeiro": 1.8,
+        "tarefas": 1.8,
         "fine": 0.8,
-        "keep": 0.8,
-        "work": 0.8,
+        "long": 0.8,
+        "get": 0.8,
         "done": 0.8,
-        "comes": 0.8
+        "first": 0.8
       },
       "requiresAny": [
         "hobbies",
-        "first",
+        "chores",
         "passatempo",
-        "primeiro"
+        "tarefas"
       ],
       "phrases": [
-        "hobbies are fine just keep the work done first",
-        "hobbies are fine work comes first",
-        "passatempo e bom mas o servico vem primeiro"
+        "hobbies are fine as long as your chores get done first",
+        "hobbies are fine as long as chores get done first",
+        "passatempo e legal mas as tarefas vem primeiro"
       ],
       "category": "topics"
     },
@@ -92,8 +93,7 @@
         "enjoy": 1.8,
         "most": 1.8,
         "curte": 1.8,
-        "conta": 1.8,
-        "tell": 0.8
+        "conta": 1.8
       },
       "requiresAny": [
         "enjoy",
@@ -102,8 +102,8 @@
         "conta"
       ],
       "phrases": [
-        "tell me what you enjoy most about it",
-        "tell me what you enjoy most about it",
+        "what do you enjoy most about it",
+        "what do you enjoy most about it",
         "me conta o que voce mais curte nisso"
       ],
       "category": "topics"
@@ -113,24 +113,23 @@
       "answer": "ask_daily_progress",
       "context": "conversations.topic.heartstead_daily_life.open.respond",
       "keywords": {
-        "smoothly": 1.8,
         "routine": 1.8,
-        "certo": 1.8,
+        "part": 1.8,
         "rotina": 1.8,
-        "whats": 0.8,
-        "been": 0.8,
-        "going": 0.8
+        "funcionando": 1.8,
+        "working": 0.8,
+        "best": 0.8
       },
       "requiresAny": [
-        "smoothly",
         "routine",
-        "certo",
-        "rotina"
+        "part",
+        "rotina",
+        "funcionando"
       ],
       "phrases": [
-        "whats been going smoothly in your routine",
-        "whats been going smoothly in your routine",
-        "o que tem dado certo na sua rotina"
+        "what part of your routine is working best",
+        "what part of your routine is working best",
+        "que parte da sua rotina ta funcionando melhor"
       ],
       "category": "topics"
     },
@@ -141,23 +140,25 @@
       "keywords": {
         "walk": 1.8,
         "company": 1.8,
-        "caminhada": 1.8,
+        "caminhar": 1.8,
         "companhia": 1.8,
         "want": 0.8,
+        "some": 0.8,
         "once": 0.8,
-        "wraps": 0.8
+        "youre": 0.8,
+        "done": 0.8
       },
       "requiresAny": [
         "walk",
         "company",
-        "caminhada",
+        "caminhar",
         "companhia"
       ],
       "phrases": [
-        "want company for a walk once this wraps up",
-        "want company for a walk",
-        "quer companhia pra uma caminhada quando terminar",
-        "quer companhia pra uma caminhada"
+        "want some company for a walk once youre done",
+        "want some company for a walk",
+        "quer companhia pra caminhar quando acabar",
+        "quer companhia pra caminhar"
       ],
       "category": "topics"
     },
@@ -166,27 +167,23 @@
       "answer": "praise_dedication",
       "context": "conversations.topic.heartstead_daily_life.open.respond",
       "keywords": {
-        "steady": 1.8,
-        "rhythm": 1.8,
-        "ritmo": 1.8,
-        "firme": 1.8,
-        "keep": 0.8,
-        "steadier": 0.8,
-        "than": 0.8,
-        "half": 0.8,
-        "town": 0.8
+        "schedule": 1.8,
+        "stay": 1.8,
+        "organiza": 1.8,
+        "horario": 1.8,
+        "really": 0.8,
+        "top": 0.8
       },
       "requiresAny": [
-        "steady",
-        "rhythm",
-        "ritmo",
-        "firme"
+        "schedule",
+        "stay",
+        "organiza",
+        "horario"
       ],
       "phrases": [
-        "you keep a steadier rhythm than half the town",
-        "you keep a steady rhythm",
-        "voce mantem um ritmo mais firme que metade da vila",
-        "voce mantem um ritmo firme"
+        "you really stay on top of your schedule",
+        "you really stay on top of your schedule",
+        "voce organiza seu horario direitinho"
       ],
       "category": "topics"
     },
@@ -200,8 +197,7 @@
         "resolver": 1.8,
         "depois": 1.8,
         "well": 0.8,
-        "catch": 0.8,
-        "right": 0.8
+        "catch": 0.8
       },
       "requiresAny": [
         "handle",
@@ -210,7 +206,7 @@
         "depois"
       ],
       "phrases": [
-        "go handle it well catch up right afterward",
+        "go handle it well catch up afterward",
         "go handle it well catch up afterward",
         "vai la resolver a gente conversa depois"
       ],
@@ -223,22 +219,22 @@
       "keywords": {
         "remind": 1.8,
         "favor": 1.8,
+        "lembra": 1.8,
         "precisou": 1.8,
-        "disso": 1.8,
         "why": 0.8,
-        "came": 0.8
+        "needed": 0.8,
+        "again": 0.8
       },
       "requiresAny": [
         "remind",
         "favor",
-        "precisou",
-        "disso"
+        "lembra",
+        "precisou"
       ],
       "phrases": [
-        "remind me why this favor came up",
-        "remind me why this favor came up",
-        "por que mesmo voce precisou disso",
-        "por que voce precisou disso"
+        "remind me why you needed this favor again",
+        "remind me why you needed this favor",
+        "me lembra por que voce precisou desse favor"
       ],
       "category": "topics"
     },
@@ -247,21 +243,21 @@
       "answer": "confirm_on_it",
       "context": "conversations.scene.heartstead_favors_quests.active_favor_checkin.respond",
       "keywords": {
-        "keeping": 1.8,
+        "taking": 1.8,
+        "care": 1.8,
         "cuidando": 1.8,
-        "deixar": 1.8,
-        "eye": 1.8
+        "deixar": 1.8
       },
       "requiresAny": [
-        "keeping",
+        "taking",
+        "care",
         "cuidando",
-        "deixar",
-        "eye"
+        "deixar"
       ],
       "phrases": [
-        "im keeping an eye on it for you",
-        "im keeping an eye on it for you",
-        "pode deixar que estou cuidando disso"
+        "im taking care of it for you",
+        "im taking care of it for you",
+        "pode deixar que ja to cuidando disso"
       ],
       "category": "topics"
     },
@@ -271,26 +267,25 @@
       "context": "conversations.topic.heartstead_favors_quests.more.respond",
       "keywords": {
         "problems": 1.8,
-        "own": 1.8,
+        "plenty": 1.8,
         "problema": 1.8,
-        "chegue": 1.8,
+        "demais": 1.8,
         "ive": 0.8,
         "got": 0.8,
-        "enough": 0.8,
-        "right": 0.8,
-        "now": 0.8
+        "own": 0.8,
+        "deal": 0.8
       },
       "requiresAny": [
         "problems",
-        "own",
+        "plenty",
         "problema",
-        "chegue"
+        "demais"
       ],
       "phrases": [
-        "ive got enough problems of my own right now",
-        "got enough problems of my own",
-        "ja tenho problema meu que chegue agora",
-        "ja tenho problema meu que chegue"
+        "ive got plenty of my own problems to deal with",
+        "ive got plenty of my own problems",
+        "ja tenho problema meu demais pra resolver agora",
+        "ja tenho problema meu demais"
       ],
       "category": "topics"
     },
@@ -299,26 +294,27 @@
       "answer": "value_honest_word",
       "context": "conversations.topic.heartstead_favors_quests.more.respond",
       "keywords": {
-        "honesty": 1.8,
-        "succeeds": 1.8,
-        "sinceridade": 1.8,
-        "atrasa": 1.8,
-        "matters": 0.8,
-        "whether": 0.8,
-        "job": 0.8,
-        "stalls": 0.8
+        "honest": 1.8,
+        "matters": 1.8,
+        "sincero": 1.8,
+        "errado": 1.8,
+        "being": 0.8,
+        "even": 0.8,
+        "when": 0.8,
+        "things": 0.8,
+        "wrong": 0.8
       },
       "requiresAny": [
-        "honesty",
-        "succeeds",
-        "sinceridade",
-        "atrasa"
+        "honest",
+        "matters",
+        "sincero",
+        "errado"
       ],
       "phrases": [
-        "honesty matters whether a job succeeds or stalls",
-        "honesty matters whether a job succeeds",
-        "sinceridade vale tanto quando da certo quanto quando atrasa",
-        "sinceridade vale quando da certo ou atrasa"
+        "being honest matters even when things go wrong",
+        "being honest matters even when things go wrong",
+        "ser sincero vale muito mesmo quando algo da errado",
+        "ser sincero vale muito mesmo quando da errado"
       ],
       "category": "topics"
     },
@@ -332,7 +328,7 @@
         "favor": 1.8,
         "aparecer": 1.8,
         "usually": 0.8,
-        "pop": 0.8,
+        "come": 0.8,
         "around": 0.8,
         "here": 0.8
       },
@@ -343,8 +339,8 @@
         "aparecer"
       ],
       "phrases": [
-        "what kinds of errands usually pop up around here",
-        "what kinds of errands usually pop up",
+        "what kinds of errands usually come up around here",
+        "what kinds of errands usually come up",
         "que tipo de favor costuma aparecer por aqui",
         "que tipo de favor costuma aparecer"
       ],
@@ -356,26 +352,25 @@
       "context": "conversations.topic.heartstead_favors_quests.open.respond",
       "keywords": {
         "backs": 1.8,
-        "stands": 1.8,
-        "unida": 1.8,
+        "handle": 1.8,
+        "apoiam": 1.8,
         "aperto": 1.8,
-        "village": 0.8,
+        "neighbors": 0.8,
+        "who": 0.8,
         "each": 0.8,
-        "other": 0.8,
-        "through": 0.8,
+        "others": 0.8,
         "anything": 0.8
       },
       "requiresAny": [
         "backs",
-        "stands",
-        "unida",
+        "handle",
+        "apoiam",
         "aperto"
       ],
       "phrases": [
-        "a village that backs each other up stands through anything",
-        "village that backs each other stands through",
-        "vila unida assim aguenta qualquer aperto",
-        "vila unida aguenta qualquer aperto"
+        "neighbors who have each others backs can handle anything",
+        "neighbors who have each others backs can handle anything",
+        "vizinhos que se apoiam dao conta de qualquer aperto"
       ],
       "category": "topics"
     },
@@ -384,27 +379,24 @@
       "answer": "offer_favor_help",
       "context": "conversations.topic.heartstead_favors_quests.open.respond",
       "keywords": {
-        "short": 1.8,
-        "hands": 1.8,
+        "hand": 1.8,
+        "ask": 1.8,
         "precisar": 1.8,
         "pedir": 1.8,
         "any": 0.8,
         "time": 0.8,
-        "youre": 0.8,
-        "ask": 0.8,
-        "plainly": 0.8
+        "need": 0.8
       },
       "requiresAny": [
-        "short",
-        "hands",
+        "hand",
+        "ask",
         "precisar",
         "pedir"
       ],
       "phrases": [
-        "any time youre short on hands just ask plainly",
-        "any time youre short on hands just ask",
-        "sempre que precisar de ajuda pode pedir numa boa",
-        "sempre que precisar de ajuda pode pedir"
+        "any time you need a hand just ask",
+        "any time you need a hand just ask",
+        "sempre que precisar de uma mao pode pedir"
       ],
       "category": "topics"
     },
@@ -413,21 +405,22 @@
       "answer": "invite_fishing_outing",
       "context": "conversations.scene.heartstead_needs_moods.bored_or_uncomfortable.respond",
       "keywords": {
+        "fishing": 1.8,
         "water": 1.8,
-        "fish": 1.8,
         "pescar": 1.8,
         "agua": 1.8,
-        "heading": 0.8
+        "want": 0.8,
+        "down": 0.8
       },
       "requiresAny": [
+        "fishing",
         "water",
-        "fish",
         "pescar",
         "agua"
       ],
       "phrases": [
-        "how about heading to the water to fish",
-        "how about heading to the water to fish",
+        "want to go fishing down by the water",
+        "want to go fishing down by the water",
         "que tal ir pescar la na beira da agua",
         "que tal ir pescar na beira da agua"
       ],
@@ -438,7 +431,7 @@
       "answer": "tell_joke_now",
       "context": "conversations.scene.heartstead_needs_moods.bored_or_uncomfortable.respond",
       "keywords": {
-        "story": 1.8,
+        "joke": 1.8,
         "wake": 1.8,
         "piada": 1.8,
         "animar": 1.8,
@@ -448,14 +441,14 @@
         "right": 0.8
       },
       "requiresAny": [
-        "story",
+        "joke",
         "wake",
         "piada",
         "animar"
       ],
       "phrases": [
-        "ive got a story thatll wake you right up",
-        "ive got a story thatll wake you up",
+        "ive got a joke thatll wake you right up",
+        "ive got a joke thatll wake you right up",
         "tenho uma piada que vai te animar na hora",
         "tenho uma piada que vai te animar"
       ],
@@ -467,22 +460,23 @@
       "context": "conversations.scene.heartstead_needs_moods.hungry_for_real_food.respond",
       "keywords": {
         "kept": 1.8,
-        "table": 1.8,
+        "meal": 1.8,
         "segurou": 1.8,
-        "mesa": 1.8,
-        "away": 0.8,
-        "from": 0.8
+        "comida": 1.8,
+        "from": 0.8,
+        "grabbing": 0.8,
+        "earlier": 0.8
       },
       "requiresAny": [
         "kept",
-        "table",
+        "meal",
         "segurou",
-        "mesa"
+        "comida"
       ],
       "phrases": [
-        "what kept you away from the table",
-        "what kept you away from the table",
-        "o que te segurou longe da mesa"
+        "what kept you from grabbing a meal earlier",
+        "what kept you from grabbing a meal earlier",
+        "o que te segurou longe da comida hoje"
       ],
       "category": "topics"
     },
@@ -496,9 +490,8 @@
         "comer": 1.8,
         "juntos": 1.8,
         "lets": 0.8,
-        "head": 0.8,
-        "local": 0.8,
-        "spot": 0.8
+        "grab": 0.8,
+        "something": 0.8
       },
       "requiresAny": [
         "eat",
@@ -507,9 +500,9 @@
         "juntos"
       ],
       "phrases": [
-        "lets head to a local spot and eat together",
-        "lets head to a local spot and eat together",
-        "vamos comer juntos em algum lugar da vila"
+        "lets go grab something to eat together",
+        "lets go grab something to eat together",
+        "vamos la comer alguma coisa juntos"
       ],
       "category": "topics"
     },
@@ -518,25 +511,25 @@
       "answer": "invite_social_walk",
       "context": "conversations.scene.heartstead_needs_moods.lonely_craving_company.respond",
       "keywords": {
-        "stroll": 1.8,
+        "walk": 1.8,
         "square": 1.8,
         "volta": 1.8,
-        "vila": 1.8,
+        "praca": 1.8,
         "lets": 0.8,
         "take": 0.8,
-        "past": 0.8,
+        "around": 0.8,
         "together": 0.8
       },
       "requiresAny": [
-        "stroll",
+        "walk",
         "square",
         "volta",
-        "vila"
+        "praca"
       ],
       "phrases": [
-        "lets take a stroll past the square together",
-        "lets take a stroll past the square",
-        "vamos dar uma volta juntos pela vila"
+        "lets take a walk around the square together",
+        "lets take a walk around the square",
+        "vamos dar uma volta juntos pela praca"
       ],
       "category": "topics"
     },
@@ -548,22 +541,22 @@
         "here": 1.8,
         "tell": 1.8,
         "conta": 1.8,
-        "cabeca": 1.8,
-        "right": 0.8,
+        "acontecendo": 1.8,
         "now": 0.8,
         "whats": 0.8,
-        "mind": 0.8
+        "been": 0.8,
+        "going": 0.8
       },
       "requiresAny": [
         "here",
         "tell",
         "conta",
-        "cabeca"
+        "acontecendo"
       ],
       "phrases": [
-        "im right here now tell me whats on your mind",
-        "im right here now tell me whats on your mind",
-        "agora estou aqui me conta o que passa na sua cabeca"
+        "im here now tell me whats been going on",
+        "im here now tell me whats been going on",
+        "agora to aqui me conta o que ta acontecendo"
       ],
       "category": "topics"
     },
@@ -599,7 +592,7 @@
       "keywords": {
         "chores": 1.8,
         "tough": 1.8,
-        "esforco": 1.8,
+        "tarefas": 1.8,
         "aguenta": 1.8,
         "everyone": 0.8,
         "here": 0.8,
@@ -609,14 +602,14 @@
       "requiresAny": [
         "chores",
         "tough",
-        "esforco",
+        "tarefas",
         "aguenta"
       ],
       "phrases": [
         "everyone here has the same chores tough it out",
         "everyone here has the same chores tough it out",
-        "todo mundo aqui faz o mesmo esforco aguenta firme",
-        "todo mundo faz o mesmo esforco aguenta firme"
+        "todo mundo aqui tem as mesmas tarefas aguenta firme",
+        "todo mundo tem as mesmas tarefas aguenta firme"
       ],
       "category": "topics"
     },
@@ -625,28 +618,26 @@
       "answer": "cheer_with_joke",
       "context": "conversations.topic.heartstead_needs_moods.more.respond",
       "keywords": {
-        "tomorrow": 1.8,
-        "mud": 1.8,
-        "amanha": 1.8,
-        "limpo": 1.8,
-        "lama": 1.8,
-        "least": 0.8,
-        "isnt": 0.8,
-        "carrying": 0.8,
-        "todays": 0.8
+        "stuck": 1.8,
+        "saved": 1.8,
+        "preso": 1.8,
+        "salvo": 1.8,
+        "well": 0.8,
+        "youre": 0.8,
+        "now": 0.8,
+        "days": 0.8
       },
       "requiresAny": [
-        "tomorrow",
-        "mud",
-        "amanha",
-        "limpo",
-        "lama"
+        "stuck",
+        "saved",
+        "preso",
+        "salvo"
       ],
       "phrases": [
-        "at least tomorrow isnt carrying todays mud",
-        "tomorrow isnt carrying todays mud",
-        "pelo menos amanha comeca limpo sem a lama de hoje",
-        "amanha comeca limpo sem a lama de hoje"
+        "well youre stuck with me now so your days saved",
+        "youre stuck with me now so your days saved",
+        "bom agora voce ta preso comigo entao o dia ta salvo",
+        "agora voce ta preso comigo entao o dia ta salvo"
       ],
       "category": "topics"
     },
@@ -655,27 +646,24 @@
       "answer": "ask_whats_draining",
       "context": "conversations.topic.heartstead_needs_moods.open.respond",
       "keywords": {
-        "weighing": 1.8,
-        "spirits": 1.8,
-        "pesado": 1.8,
-        "animo": 1.8,
-        "ultimamente": 1.8,
+        "draining": 1.8,
+        "energy": 1.8,
+        "sugado": 1.8,
+        "energia": 1.8,
         "whats": 0.8,
         "been": 0.8,
         "lately": 0.8
       },
       "requiresAny": [
-        "weighing",
-        "spirits",
-        "pesado",
-        "animo",
-        "ultimamente"
+        "draining",
+        "energy",
+        "sugado",
+        "energia"
       ],
       "phrases": [
-        "whats been weighing on your spirits lately",
-        "whats been weighing on your spirits",
-        "o que tem pesado no seu animo ultimamente",
-        "o que tem pesado no seu animo"
+        "whats been draining your energy lately",
+        "whats been draining your energy lately",
+        "o que tem sugado sua energia ultimamente"
       ],
       "category": "topics"
     },
@@ -684,28 +672,26 @@
       "answer": "comfort_mood",
       "context": "conversations.topic.heartstead_needs_moods.open.respond",
       "keywords": {
-        "deserve": 1.8,
+        "break": 1.8,
         "company": 1.8,
-        "merece": 1.8,
         "pausa": 1.8,
         "companhia": 1.8,
+        "sounds": 0.8,
+        "like": 0.8,
+        "need": 0.8,
         "real": 0.8,
-        "break": 0.8,
-        "decent": 0.8,
-        "good": 0.8
+        "some": 0.8
       },
       "requiresAny": [
-        "deserve",
+        "break",
         "company",
-        "merece",
         "pausa",
         "companhia"
       ],
       "phrases": [
-        "you deserve a real break and decent company",
-        "you deserve a break and good company",
-        "voce merece uma pausa de verdade e boa companhia",
-        "voce merece uma pausa e boa companhia"
+        "sounds like you need a real break and some company",
+        "sounds like you need a real break and some company",
+        "parece que voce precisa de uma pausa e boa companhia"
       ],
       "category": "topics"
     },
@@ -716,9 +702,9 @@
       "keywords": {
         "grab": 1.8,
         "stretch": 1.8,
-        "comer": 1.8,
-        "caminhar": 1.8,
         "bite": 1.8,
+        "comer": 1.8,
+        "esticar": 1.8,
         "lets": 0.8,
         "our": 0.8,
         "legs": 0.8
@@ -726,15 +712,14 @@
       "requiresAny": [
         "grab",
         "stretch",
+        "bite",
         "comer",
-        "caminhar",
-        "bite"
+        "esticar"
       ],
       "phrases": [
         "lets go grab a bite or stretch our legs",
-        "lets go grab a bite or stretch",
-        "vamos comer algo ou caminhar um pouco",
-        "vamos comer algo ou caminhar"
+        "lets go grab a bite or stretch our legs",
+        "vamos comer alguma coisa ou esticar as pernas"
       ],
       "category": "topics"
     },
@@ -744,23 +729,23 @@
       "context": "conversations.topic.heartstead_pets_zoo.more.respond",
       "keywords": {
         "enclosures": 1.8,
-        "thriving": 1.8,
+        "great": 1.8,
         "cercados": 1.8,
-        "cuidados": 1.8,
+        "otimos": 1.8,
         "hope": 0.8,
-        "keep": 0.8
+        "keep": 0.8,
+        "doing": 0.8
       },
       "requiresAny": [
         "enclosures",
-        "thriving",
+        "great",
         "cercados",
-        "cuidados"
+        "otimos"
       ],
       "phrases": [
-        "hope the enclosures keep thriving",
-        "hope the enclosures keep thriving",
-        "tomara que os cercados continuem sempre bem cuidados",
-        "tomara que os cercados continuem bem"
+        "hope the enclosures keep doing great",
+        "hope the enclosures keep doing great",
+        "tomara que os cercados continuem sempre otimos"
       ],
       "category": "topics"
     },
@@ -773,9 +758,8 @@
         "feed": 1.8,
         "bocas": 1.8,
         "alimentar": 1.8,
-        "extra": 0.8,
-        "nothing": 0.8,
-        "more": 0.8
+        "theyre": 0.8,
+        "extra": 0.8
       },
       "requiresAny": [
         "mouths",
@@ -784,10 +768,9 @@
         "alimentar"
       ],
       "phrases": [
-        "extra mouths to feed nothing more",
-        "extra mouths to feed nothing more",
-        "so mais bocas pra alimentar e nada mais",
-        "so mais bocas pra alimentar"
+        "theyre just extra mouths to feed",
+        "theyre just extra mouths to feed",
+        "sao so mais bocas pra alimentar"
       ],
       "category": "topics"
     },
@@ -796,24 +779,23 @@
       "answer": "ask_animal_stories",
       "context": "conversations.topic.heartstead_pets_zoo.open.respond",
       "keywords": {
-        "habits": 1.8,
         "funny": 1.8,
+        "animals": 1.8,
         "bichos": 1.8,
         "engracada": 1.8,
-        "any": 0.8,
-        "animal": 0.8,
-        "around": 0.8,
+        "done": 0.8,
+        "anything": 0.8,
         "lately": 0.8
       },
       "requiresAny": [
-        "habits",
         "funny",
+        "animals",
         "bichos",
         "engracada"
       ],
       "phrases": [
-        "any funny animal habits around here lately",
-        "any funny animal habits lately",
+        "have the animals done anything funny lately",
+        "have the animals done anything funny lately",
         "alguma historia engracada dos bichos por aqui",
         "alguma historia engracada dos bichos"
       ],
@@ -824,27 +806,27 @@
       "answer": "praise_animal_care",
       "context": "conversations.topic.heartstead_pets_zoo.open.respond",
       "keywords": {
-        "calm": 1.8,
         "care": 1.8,
-        "cuidados": 1.8,
-        "carinho": 1.8,
-        "clean": 0.8,
-        "pens": 0.8,
-        "say": 0.8,
-        "lot": 0.8,
-        "folks": 0.8
+        "pens": 1.8,
+        "cuida": 1.8,
+        "cercados": 1.8,
+        "tell": 0.8,
+        "everyone": 0.8,
+        "takes": 0.8,
+        "great": 0.8,
+        "here": 0.8
       },
       "requiresAny": [
-        "calm",
         "care",
-        "cuidados",
-        "carinho"
+        "pens",
+        "cuida",
+        "cercados"
       ],
       "phrases": [
-        "clean pens and calm animals say a lot about folks here",
-        "calm animals say a lot about folks",
-        "animais bem cuidados mostram muito carinho dessa vila",
-        "animais bem cuidados mostram carinho"
+        "you can tell everyone takes great care of the pens here",
+        "everyone takes great care of the pens here",
+        "da pra ver que todo mundo cuida super bem dos cercados",
+        "todo mundo cuida bem dos cercados"
       ],
       "category": "topics"
     },
@@ -854,25 +836,23 @@
       "context": "conversations.topic.heartstead_pets_zoo.open.respond",
       "keywords": {
         "zoo": 1.8,
-        "animals": 1.8,
+        "walk": 1.8,
         "zoologico": 1.8,
-        "animais": 1.8,
-        "fancy": 0.8,
-        "walking": 0.8,
+        "pulo": 1.8,
+        "want": 0.8,
         "over": 0.8,
-        "look": 0.8
+        "see": 0.8
       },
       "requiresAny": [
         "zoo",
-        "animals",
+        "walk",
         "zoologico",
-        "animais"
+        "pulo"
       ],
       "phrases": [
-        "fancy walking over to look at the zoo animals",
-        "fancy walking over to the zoo",
-        "topa dar um pulo la pra ver os animais do zoologico",
-        "topa ir ver os animais do zoologico"
+        "want to walk over and see the zoo",
+        "want to walk over and see the zoo",
+        "topa dar um pulo la no zoologico"
       ],
       "category": "topics"
     },
@@ -897,7 +877,6 @@
       "phrases": [
         "have you taught them any tricks yet",
         "have you taught them any tricks",
-        "ja ensinou algum truque pra ele",
         "ja ensinou algum truque"
       ],
       "category": "topics"
@@ -910,22 +889,19 @@
         "pet": 1.8,
         "play": 1.8,
         "brincar": 1.8,
-        "atencao": 1.8,
         "lets": 0.8,
-        "check": 0.8,
+        "see": 0.8,
         "bit": 0.8
       },
       "requiresAny": [
         "pet",
         "play",
-        "brincar",
-        "atencao"
+        "brincar"
       ],
       "phrases": [
-        "lets go check on your pet and play a bit",
-        "lets go check on your pet",
-        "vamos la dar atencao e brincar um pouco com seu pet",
-        "vamos dar atencao ao seu pet"
+        "lets go see your pet and play a bit",
+        "lets go see your pet and play a bit",
+        "vamos la ver seu pet e brincar um pouco"
       ],
       "category": "topics"
     },
@@ -935,24 +911,24 @@
       "context": "conversations.topic.heartstead_relationships_romance.more.respond",
       "keywords": {
         "dramatic": 1.8,
-        "village": 1.8,
-        "drama": 1.8,
-        "vila": 1.8,
-        "sounds": 0.8,
-        "overly": 0.8,
-        "small": 0.8
+        "town": 1.8,
+        "dramatico": 1.8,
+        "pequena": 1.8,
+        "bit": 0.8,
+        "small": 0.8,
+        "isnt": 0.8
       },
       "requiresAny": [
         "dramatic",
-        "village",
-        "drama",
-        "vila"
+        "town",
+        "dramatico",
+        "pequena"
       ],
       "phrases": [
-        "sounds overly dramatic for a small village",
-        "sounds overly dramatic for a small village",
-        "parece drama demais pra uma vila tao pequena",
-        "parece drama demais pra uma vila pequena"
+        "bit dramatic for a small town isnt it",
+        "bit dramatic for a small town",
+        "meio dramatico pra uma vila tao pequena ne",
+        "meio dramatico pra uma vila pequena"
       ],
       "category": "topics"
     },
@@ -961,24 +937,24 @@
       "answer": "express_sincere_care",
       "context": "conversations.topic.heartstead_relationships_romance.more.respond",
       "keywords": {
-        "caring": 1.8,
-        "matters": 1.8,
+        "looking": 1.8,
+        "means": 1.8,
         "cuidar": 1.8,
-        "importa": 1.8,
-        "remembering": 0.8,
-        "too": 0.8
+        "significa": 1.8,
+        "out": 0.8,
+        "really": 0.8,
+        "lot": 0.8
       },
       "requiresAny": [
-        "caring",
-        "matters",
+        "looking",
+        "means",
         "cuidar",
-        "importa"
+        "significa"
       ],
       "phrases": [
-        "remembering you matters to me too",
-        "caring for you matters to me too",
-        "cuidar de voce tambem importa muito pra mim",
-        "cuidar de voce importa muito pra mim"
+        "looking out for you really means a lot to me",
+        "looking out for you means a lot",
+        "cuidar de voce significa muito pra mim"
       ],
       "category": "topics"
     },
@@ -987,23 +963,21 @@
       "answer": "ask_friendship_story",
       "context": "conversations.topic.heartstead_relationships_romance.open.respond",
       "keywords": {
-        "closer": 1.8,
-        "together": 1.8,
-        "aproximou": 1.8,
-        "voces": 1.8,
-        "brought": 0.8,
-        "two": 0.8
+        "close": 1.8,
+        "become": 1.8,
+        "proximos": 1.8,
+        "ficaram": 1.8
       },
       "requiresAny": [
-        "closer",
-        "together",
-        "aproximou",
-        "voces"
+        "close",
+        "become",
+        "proximos",
+        "ficaram"
       ],
       "phrases": [
-        "what brought the two of you closer",
-        "what brought you closer together",
-        "o que aproximou voces dois"
+        "how did you get so close",
+        "how did you become so close",
+        "como voces ficaram tao proximos"
       ],
       "category": "topics"
     },
@@ -1012,26 +986,26 @@
       "answer": "compliment_heart",
       "context": "conversations.topic.heartstead_relationships_romance.open.respond",
       "keywords": {
-        "warm": 1.8,
         "easy": 1.8,
+        "like": 1.8,
         "gostar": 1.8,
         "conhece": 1.8,
-        "youre": 0.8,
+        "really": 0.8,
         "once": 0.8,
-        "folks": 0.8,
+        "people": 0.8,
         "know": 0.8
       },
       "requiresAny": [
-        "warm",
         "easy",
+        "like",
         "gostar",
         "conhece"
       ],
       "phrases": [
-        "youre easy to warm up to once folks know you",
-        "youre easy to warm up to",
-        "fica facil gostar de voce quando a gente te conhece",
-        "fica facil gostar de voce"
+        "youre really easy to like once people get to know you",
+        "youre easy to like once people know you",
+        "e muito facil gostar de voce quando a gente te conhece",
+        "e facil gostar de voce quando te conhece"
       ],
       "category": "topics"
     },
@@ -1040,26 +1014,27 @@
       "answer": "offer_mediation",
       "context": "conversations.topic.heartstead_relationships_romance.open.respond",
       "keywords": {
-        "tension": 1.8,
         "smooth": 1.8,
-        "atrito": 1.8,
+        "clashing": 1.8,
+        "estranhar": 1.8,
         "resolver": 1.8,
-        "theres": 0.8,
-        "anyone": 0.8,
-        "lets": 0.8,
-        "out": 0.8
+        "ever": 0.8,
+        "someone": 0.8,
+        "help": 0.8,
+        "things": 0.8,
+        "over": 0.8
       },
       "requiresAny": [
-        "tension",
         "smooth",
-        "atrito",
+        "clashing",
+        "estranhar",
         "resolver"
       ],
       "phrases": [
-        "if theres tension with anyone lets smooth it out",
-        "if theres tension lets smooth it out",
-        "se tiver algum atrito com alguem posso ajudar a resolver",
-        "se tiver atrito posso ajudar a resolver"
+        "if youre ever clashing with someone i can help smooth things over",
+        "i can help smooth things over",
+        "se algum dia voce se estranhar com alguem posso ajudar a resolver",
+        "posso ajudar a resolver se estranhar"
       ],
       "category": "topics"
     },
@@ -1068,24 +1043,23 @@
       "answer": "ask_how_to_rebuild",
       "context": "conversations.scene.heartstead_relationships_romance.player_conflict_reconciliation.respond",
       "keywords": {
-        "rebuild": 1.8,
+        "earn": 1.8,
         "trust": 1.8,
-        "reconstruir": 1.8,
+        "reconquistar": 1.8,
         "confianca": 1.8,
-        "help": 0.8,
-        "between": 0.8
+        "back": 0.8
       },
       "requiresAny": [
-        "rebuild",
+        "earn",
         "trust",
-        "reconstruir",
+        "reconquistar",
         "confianca"
       ],
       "phrases": [
-        "what would help rebuild trust between us",
-        "what would help rebuild trust",
-        "o que ajudaria a reconstruir nossa confianca",
-        "o que ajudaria a reconstruir confianca"
+        "what can i do to earn your trust back",
+        "what can i do to earn your trust back",
+        "o que eu posso fazer pra reconquistar sua confianca",
+        "o que faco pra reconquistar sua confianca"
       ],
       "category": "topics"
     },
@@ -1098,11 +1072,10 @@
         "right": 1.8,
         "desculpa": 1.8,
         "consertar": 1.8,
-        "truly": 0.8,
+        "really": 0.8,
         "want": 0.8,
         "make": 0.8,
-        "over": 0.8,
-        "time": 0.8
+        "things": 0.8
       },
       "requiresAny": [
         "sorry",
@@ -1111,9 +1084,9 @@
         "consertar"
       ],
       "phrases": [
-        "im truly sorry i want to make this right over time",
-        "im sorry i want to make this right",
-        "me desculpa de verdade quero consertar isso aos poucos",
+        "im really sorry i want to make things right",
+        "im sorry i want to make things right",
+        "me desculpa mesmo eu quero consertar isso",
         "me desculpa quero consertar isso"
       ],
       "category": "topics"
@@ -1123,22 +1096,21 @@
       "answer": "ask_what_happened",
       "context": "conversations.scene.heartstead_relationships_romance.rival_friction_gossip.respond",
       "keywords": {
-        "kicked": 1.8,
+        "started": 1.8,
         "argument": 1.8,
         "comecou": 1.8,
-        "discussao": 1.8,
-        "off": 0.8
+        "briga": 1.8
       },
       "requiresAny": [
-        "kicked",
+        "started",
         "argument",
         "comecou",
-        "discussao"
+        "briga"
       ],
       "phrases": [
-        "what kicked the argument off",
-        "what kicked the argument off",
-        "o que comecou essa discussao"
+        "what started the argument",
+        "what started the argument",
+        "o que comecou essa briga"
       ],
       "category": "topics"
     },
@@ -1147,28 +1119,26 @@
       "answer": "counsel_reconciliation",
       "context": "conversations.scene.heartstead_relationships_romance.rival_friction_gossip.respond",
       "keywords": {
-        "grudges": 1.8,
-        "apples": 1.8,
+        "grudge": 1.8,
+        "breather": 1.8,
         "magoa": 1.8,
-        "estraga": 1.8,
-        "take": 0.8,
-        "breath": 0.8,
-        "first": 0.8,
-        "rot": 0.8,
-        "faster": 0.8,
-        "than": 0.8
+        "guardar": 1.8,
+        "give": 0.8,
+        "holding": 0.8,
+        "wears": 0.8,
+        "out": 0.8
       },
       "requiresAny": [
-        "grudges",
-        "apples",
+        "grudge",
+        "breather",
         "magoa",
-        "estraga"
+        "guardar"
       ],
       "phrases": [
-        "take a breath first grudges rot faster than apples",
-        "grudges rot faster than apples",
-        "respira fundo antes magoa estraga o dia de quem carrega",
-        "magoa estraga o dia de quem carrega"
+        "give it a breather holding a grudge just wears you out",
+        "holding a grudge just wears you out",
+        "da um tempo nisso guardar magoa so acaba cansando voce",
+        "guardar magoa so cansa voce"
       ],
       "category": "topics"
     },
@@ -1177,23 +1147,24 @@
       "answer": "ask_signature_dish",
       "context": "conversations.scene.heartstead_restaurants_food.chef_talking_kitchen.respond",
       "keywords": {
-        "dish": 1.8,
-        "guests": 1.8,
+        "selling": 1.8,
+        "fastest": 1.8,
         "prato": 1.8,
-        "pede": 1.8,
-        "ordering": 0.8,
-        "fastest": 0.8
+        "saindo": 1.8,
+        "whats": 0.8,
+        "been": 0.8,
+        "out": 0.8
       },
       "requiresAny": [
-        "dish",
-        "guests",
+        "selling",
+        "fastest",
         "prato",
-        "pede"
+        "saindo"
       ],
       "phrases": [
-        "what dish are guests ordering fastest",
-        "what dish are guests ordering fastest",
-        "qual prato o pessoal mais pede"
+        "whats been selling out the fastest",
+        "whats selling out the fastest",
+        "qual prato ta saindo mais rapido"
       ],
       "category": "topics"
     },
@@ -1202,26 +1173,25 @@
       "answer": "order_with_chef",
       "context": "conversations.scene.heartstead_restaurants_food.chef_talking_kitchen.respond",
       "keywords": {
-        "taste": 1.8,
-        "cooking": 1.8,
-        "experimentar": 1.8,
-        "preparar": 1.8,
+        "try": 1.8,
+        "making": 1.8,
+        "provar": 1.8,
+        "fizer": 1.8,
         "love": 0.8,
         "whatever": 0.8,
         "youre": 0.8,
         "today": 0.8
       },
       "requiresAny": [
-        "taste",
-        "cooking",
-        "experimentar",
-        "preparar"
+        "try",
+        "making",
+        "provar",
+        "fizer"
       ],
       "phrases": [
-        "id love to taste whatever youre cooking today",
-        "id love to taste what youre cooking",
-        "quero experimentar o que voce preparar hoje",
-        "quero experimentar o que voce preparar"
+        "id love to try whatever youre making today",
+        "id love to try whatever youre making",
+        "quero provar o que voce fizer hoje"
       ],
       "category": "topics"
     },
@@ -1230,23 +1200,24 @@
       "answer": "dismiss_dining",
       "context": "conversations.topic.heartstead_restaurants_food.more.respond",
       "keywords": {
-        "satchel": 1.8,
+        "packing": 1.8,
         "bread": 1.8,
         "mochila": 1.8,
         "pao": 1.8,
+        "some": 0.8,
         "works": 0.8,
-        "well": 0.8
+        "fine": 0.8
       },
       "requiresAny": [
-        "satchel",
+        "packing",
         "bread",
         "mochila",
         "pao"
       ],
       "phrases": [
-        "bread in a satchel works just as well",
-        "bread in a satchel works just as well",
-        "um pao na mochila ja resolve do mesmo jeito",
+        "just packing some bread works fine for me",
+        "packing some bread works fine",
+        "um pao na mochila ja resolve pra mim",
         "pao na mochila ja resolve"
       ],
       "category": "topics"
@@ -1256,25 +1227,26 @@
       "answer": "encourage_gathering",
       "context": "conversations.topic.heartstead_restaurants_food.more.respond",
       "keywords": {
-        "dinners": 1.8,
-        "habit": 1.8,
-        "jantares": 1.8,
-        "costume": 1.8,
+        "dinner": 1.8,
+        "regular": 1.8,
+        "jantar": 1.8,
+        "vezes": 1.8,
         "should": 0.8,
         "make": 0.8,
-        "together": 0.8
+        "together": 0.8,
+        "thing": 0.8
       },
       "requiresAny": [
-        "dinners",
-        "habit",
-        "jantares",
-        "costume"
+        "dinner",
+        "regular",
+        "jantar",
+        "vezes"
       ],
       "phrases": [
-        "we should make dinners together a habit",
-        "make dinners together a habit",
-        "a gente devia transformar esses jantares em costume",
-        "transformar esses jantares em costume"
+        "we should make dinner together a regular thing",
+        "make dinner together a regular thing",
+        "a gente devia jantar junto mais vezes",
+        "jantar junto mais vezes"
       ],
       "category": "topics"
     },
@@ -1284,24 +1256,25 @@
       "context": "conversations.topic.heartstead_restaurants_food.open.respond",
       "keywords": {
         "kitchen": 1.8,
-        "quality": 1.8,
-        "qualidade": 1.8,
+        "days": 1.8,
         "cozinha": 1.8,
+        "boa": 1.8,
         "hows": 0.8,
-        "holding": 0.8,
-        "lately": 0.8
+        "been": 0.8,
+        "these": 0.8,
+        "still": 0.8,
+        "good": 0.8
       },
       "requiresAny": [
         "kitchen",
-        "quality",
-        "qualidade",
-        "cozinha"
+        "days",
+        "cozinha",
+        "boa"
       ],
       "phrases": [
-        "hows the kitchen quality holding up lately",
-        "hows the kitchen quality holding up",
-        "como anda a qualidade da cozinha ultimamente",
-        "como anda a qualidade da cozinha"
+        "hows the kitchen been these days",
+        "is the kitchen still good these days",
+        "a cozinha anda boa esses dias"
       ],
       "category": "topics"
     },
@@ -1310,24 +1283,23 @@
       "answer": "invite_for_meal",
       "context": "conversations.topic.heartstead_restaurants_food.open.respond",
       "keywords": {
-        "share": 1.8,
-        "meal": 1.8,
+        "grab": 1.8,
+        "bite": 1.8,
         "comer": 1.8,
-        "junto": 1.8,
+        "comigo": 1.8,
         "want": 0.8,
-        "meet": 0.8,
         "together": 0.8
       },
       "requiresAny": [
-        "share",
-        "meal",
+        "grab",
+        "bite",
         "comer",
-        "junto"
+        "comigo"
       ],
       "phrases": [
-        "want to meet up and share a meal together",
-        "want to meet up and share a meal",
-        "quer ir comer junto comigo"
+        "want to go grab a bite together",
+        "want to grab a bite together",
+        "quer ir comer alguma coisa comigo"
       ],
       "category": "topics"
     },
@@ -1337,25 +1309,25 @@
       "context": "conversations.topic.heartstead_restaurants_food.open.respond",
       "keywords": {
         "meals": 1.8,
-        "upright": 1.8,
-        "quente": 1.8,
-        "vila": 1.8,
+        "town": 1.8,
+        "quentinha": 1.8,
+        "animo": 1.8,
         "hot": 0.8,
+        "really": 0.8,
         "keep": 0.8,
-        "whole": 0.8,
-        "settlement": 0.8
+        "going": 0.8
       },
       "requiresAny": [
         "meals",
-        "upright",
-        "quente",
-        "vila"
+        "town",
+        "quentinha",
+        "animo"
       ],
       "phrases": [
-        "hot meals keep the whole settlement upright",
-        "hot meals keep the settlement upright",
-        "comida quente mantem a vila inteira de pe",
-        "comida quente mantem a vila de pe"
+        "hot meals really keep this town going",
+        "hot meals keep this town going",
+        "uma comida quentinha segura o animo da vila inteira",
+        "comida quentinha segura o animo da vila"
       ],
       "category": "topics"
     },
@@ -1364,25 +1336,22 @@
       "answer": "ask_skill_aspirations",
       "context": "conversations.scene.heartstead_rpg_military.combatant_class_identity.respond",
       "keywords": {
-        "branch": 1.8,
-        "honing": 1.8,
-        "ramo": 1.8,
-        "melhorar": 1.8,
-        "which": 0.8,
-        "skill": 0.8,
+        "technique": 1.8,
+        "practicing": 1.8,
+        "tecnica": 1.8,
+        "praticando": 1.8,
         "next": 0.8
       },
       "requiresAny": [
-        "branch",
-        "honing",
-        "ramo",
-        "melhorar"
+        "technique",
+        "practicing",
+        "tecnica",
+        "praticando"
       ],
       "phrases": [
-        "which skill branch are you honing next",
-        "which skill branch are you honing",
-        "qual ramo de habilidade quer melhorar agora",
-        "qual ramo quer melhorar agora"
+        "what technique are you practicing next",
+        "what technique are you practicing next",
+        "que tecnica voce ta praticando agora"
       ],
       "category": "topics"
     },
@@ -1391,25 +1360,28 @@
       "answer": "commend_discipline",
       "context": "conversations.scene.heartstead_rpg_military.combatant_class_identity.respond",
       "keywords": {
-        "dedication": 1.8,
+        "effort": 1.8,
         "safer": 1.8,
         "dedicacao": 1.8,
         "tranquila": 1.8,
-        "impressive": 0.8,
-        "town": 0.8,
-        "sleeps": 0.8
+        "takes": 0.8,
+        "real": 0.8,
+        "whole": 0.8,
+        "towns": 0.8,
+        "because": 0.8,
+        "town": 0.8
       },
       "requiresAny": [
-        "dedication",
+        "effort",
         "safer",
         "dedicacao",
         "tranquila"
       ],
       "phrases": [
-        "impressive dedication the town sleeps safer for it",
-        "impressive dedication town sleeps safer",
-        "dedicacao impressionante a vila dorme tranquila por sua causa",
-        "dedicacao impressionante a vila dorme tranquila"
+        "that takes real effort the whole towns safer because of you",
+        "that takes real effort town is safer",
+        "isso e dedicacao de verdade a vila dorme tranquila por sua causa",
+        "dedicacao de verdade vila dorme tranquila"
       ],
       "category": "topics"
     },
@@ -1418,23 +1390,23 @@
       "answer": "dismiss_watch",
       "context": "conversations.topic.heartstead_rpg_military.more.respond",
       "keywords": {
-        "philosophy": 1.8,
-        "soldier": 1.8,
-        "discurso": 1.8,
-        "taverna": 1.8,
-        "save": 0.8,
-        "tavern": 0.8
+        "save": 1.8,
+        "lectures": 1.8,
+        "sermao": 1.8,
+        "outra": 1.8,
+        "someone": 0.8,
+        "else": 0.8
       },
       "requiresAny": [
-        "philosophy",
-        "soldier",
-        "discurso",
-        "taverna"
+        "save",
+        "lectures",
+        "sermao",
+        "outra"
       ],
       "phrases": [
-        "save the philosophy for the tavern soldier",
-        "save the philosophy for the tavern",
-        "guarda esse discurso pra taverna"
+        "save the lectures for someone else",
+        "save the lectures for someone else",
+        "guarda esse sermao pra outra pessoa"
       ],
       "category": "topics"
     },
@@ -1443,27 +1415,28 @@
       "answer": "honor_service",
       "context": "conversations.topic.heartstead_rpg_military.more.respond",
       "keywords": {
-        "defender": 1.8,
-        "stronger": 1.8,
-        "defensor": 1.8,
+        "admitting": 1.8,
+        "guard": 1.8,
+        "admitir": 1.8,
         "forte": 1.8,
-        "kind": 0.8,
-        "honesty": 0.8,
+        "get": 0.8,
+        "scared": 0.8,
         "makes": 0.8,
-        "weaker": 0.8,
-        "one": 0.8
+        "better": 0.8,
+        "honestly": 0.8,
+        "youre": 0.8
       },
       "requiresAny": [
-        "defender",
-        "stronger",
-        "defensor",
+        "admitting",
+        "guard",
+        "admitir",
         "forte"
       ],
       "phrases": [
-        "that kind of honesty makes a stronger defender not a weaker one",
-        "honesty makes a stronger defender",
-        "assumir isso torna o defensor mais forte nunca mais fraco",
-        "assumir isso torna o defensor mais forte"
+        "admitting you get scared makes you a better guard honestly",
+        "admitting youre scared makes a better guard",
+        "admitir que sente medo so te faz mais forte na guarda",
+        "admitir medo te faz mais forte"
       ],
       "category": "topics"
     },
@@ -1472,24 +1445,25 @@
       "answer": "ask_training_tips",
       "context": "conversations.topic.heartstead_rpg_military.open.respond",
       "keywords": {
+        "improve": 1.8,
         "training": 1.8,
-        "jump": 1.8,
-        "treinamento": 1.8,
-        "evoluiu": 1.8,
+        "melhorar": 1.8,
+        "treino": 1.8,
         "whats": 0.8,
-        "been": 0.8,
-        "biggest": 0.8
+        "helped": 0.8,
+        "most": 0.8
       },
       "requiresAny": [
+        "improve",
         "training",
-        "jump",
-        "treinamento",
-        "evoluiu"
+        "melhorar",
+        "treino"
       ],
       "phrases": [
-        "whats been the biggest jump in your training",
-        "biggest jump in your training",
-        "o que mais evoluiu no seu treinamento"
+        "whats helped you improve the most in training",
+        "what helped you improve in training",
+        "o que mais te ajudou a melhorar no treino",
+        "o que ajudou a melhorar no treino"
       ],
       "category": "topics"
     },
@@ -1498,28 +1472,27 @@
       "answer": "check_gear_morale",
       "context": "conversations.topic.heartstead_rpg_military.open.respond",
       "keywords": {
-        "bruises": 1.8,
-        "ignored": 1.8,
-        "ferimento": 1.8,
-        "cuidado": 1.8,
+        "patch": 1.8,
+        "rest": 1.8,
+        "machucados": 1.8,
+        "descansar": 1.8,
         "make": 0.8,
         "sure": 0.8,
-        "rest": 0.8,
-        "dont": 0.8,
+        "actually": 0.8,
         "get": 0.8,
-        "arent": 0.8
+        "some": 0.8
       },
       "requiresAny": [
-        "bruises",
-        "ignored",
-        "ferimento",
-        "cuidado"
+        "patch",
+        "rest",
+        "machucados",
+        "descansar"
       ],
       "phrases": [
-        "just make sure bruises and rest dont get ignored",
-        "make sure bruises and rest arent ignored",
-        "so nao deixa ferimento e cansaco passarem sem cuidado",
-        "nao deixa ferimento e cansaco sem cuidado"
+        "just make sure you actually patch up and get some rest",
+        "make sure you patch up and rest",
+        "so lembra de cuidar dos machucados e descansar direito",
+        "lembra de cuidar dos machucados e descansar"
       ],
       "category": "topics"
     },
@@ -1529,25 +1502,26 @@
       "context": "conversations.topic.heartstead_rpg_military.open.respond",
       "keywords": {
         "watch": 1.8,
-        "nerve": 1.8,
+        "guts": 1.8,
         "guarda": 1.8,
         "coragem": 1.8,
-        "standing": 0.8,
+        "taking": 0.8,
+        "duty": 0.8,
         "takes": 0.8,
-        "steady": 0.8,
-        "folks": 0.8,
+        "real": 0.8,
+        "people": 0.8,
         "count": 0.8
       },
       "requiresAny": [
         "watch",
-        "nerve",
+        "guts",
         "guarda",
         "coragem"
       ],
       "phrases": [
-        "standing watch takes steady nerve folks count on it",
-        "standing watch takes steady nerve",
-        "segurar a guarda pede coragem todo mundo conta com isso",
+        "taking watch duty takes real guts people count on you",
+        "watch duty takes real guts",
+        "segurar a guarda pede coragem de verdade o pessoal conta com voce",
         "segurar a guarda pede coragem"
       ],
       "category": "topics"
@@ -1557,25 +1531,25 @@
       "answer": "commit_help_grow",
       "context": "conversations.topic.heartstead_settlement_village.more.respond",
       "keywords": {
-        "improving": 1.8,
-        "neighborhood": 1.8,
-        "melhorando": 1.8,
+        "fixing": 1.8,
+        "together": 1.8,
+        "arrumando": 1.8,
         "juntos": 1.8,
         "lets": 0.8,
         "keep": 0.8,
-        "together": 0.8
+        "place": 0.8
       },
       "requiresAny": [
-        "improving",
-        "neighborhood",
-        "melhorando",
+        "fixing",
+        "together",
+        "arrumando",
         "juntos"
       ],
       "phrases": [
-        "lets keep improving the neighborhood together",
-        "keep improving the neighborhood together",
-        "vamos continuar melhorando a vila juntos",
-        "continuar melhorando a vila juntos"
+        "lets keep fixing this place up together",
+        "keep fixing this place up together",
+        "vamos continuar arrumando a vila juntos",
+        "continuar arrumando a vila juntos"
       ],
       "category": "topics"
     },
@@ -1584,23 +1558,22 @@
       "answer": "dismiss_expansion",
       "context": "conversations.topic.heartstead_settlement_village.more.respond",
       "keywords": {
-        "headaches": 1.8,
         "bigger": 1.8,
+        "headaches": 1.8,
         "grande": 1.8,
         "cabeca": 1.8,
-        "settlements": 0.8,
-        "only": 0.8,
+        "towns": 0.8,
         "mean": 0.8
       },
       "requiresAny": [
-        "headaches",
         "bigger",
+        "headaches",
         "grande",
         "cabeca"
       ],
       "phrases": [
-        "bigger settlements only mean bigger headaches",
-        "bigger settlements only mean headaches",
+        "bigger towns just mean bigger headaches",
+        "bigger towns just mean headaches",
         "vila grande so traz dor de cabeca maior",
         "vila grande so traz dor de cabeca"
       ],
@@ -1611,24 +1584,24 @@
       "answer": "ask_home_comfort",
       "context": "conversations.topic.heartstead_settlement_village.open.respond",
       "keywords": {
-        "roof": 1.8,
-        "hearth": 1.8,
-        "casa": 1.8,
+        "house": 1.8,
+        "treating": 1.8,
         "propria": 1.8,
-        "own": 0.8,
-        "holding": 0.8
+        "casa": 1.8,
+        "hows": 0.8,
+        "own": 0.8
       },
       "requiresAny": [
-        "roof",
-        "hearth",
-        "casa",
-        "propria"
+        "house",
+        "treating",
+        "propria",
+        "casa"
       ],
       "phrases": [
-        "how are your own roof and hearth holding up",
-        "how is your own roof holding up",
-        "e a sua propria casa como esta",
-        "como esta a sua propria casa"
+        "hows your own house treating you",
+        "hows your own house treating you",
+        "e a sua propria casa ta boa",
+        "a sua propria casa ta boa"
       ],
       "category": "topics"
     },
@@ -1637,7 +1610,7 @@
       "answer": "ask_needed_buildings",
       "context": "conversations.topic.heartstead_settlement_village.open.respond",
       "keywords": {
-        "settlement": 1.8,
+        "town": 1.8,
         "need": 1.8,
         "vila": 1.8,
         "precisa": 1.8,
@@ -1647,14 +1620,14 @@
         "now": 0.8
       },
       "requiresAny": [
-        "settlement",
+        "town",
         "need",
         "vila",
         "precisa"
       ],
       "phrases": [
-        "what does the settlement need most right now",
-        "what does the settlement need most",
+        "what does the town need most right now",
+        "what does the town need most",
         "do que a vila mais precisa agora"
       ],
       "category": "topics"
@@ -1664,28 +1637,25 @@
       "answer": "celebrate_growth",
       "context": "conversations.topic.heartstead_settlement_village.open.respond",
       "keywords": {
-        "proud": 1.8,
         "built": 1.8,
-        "orgulhar": 1.8,
+        "proud": 1.8,
         "construiram": 1.8,
-        "youve": 0.8,
+        "orgulho": 1.8,
         "all": 0.8,
         "something": 0.8,
-        "genuinely": 0.8,
-        "worth": 0.8,
-        "being": 0.8
+        "really": 0.8
       },
       "requiresAny": [
-        "proud",
         "built",
-        "orgulhar",
-        "construiram"
+        "proud",
+        "construiram",
+        "orgulho"
       ],
       "phrases": [
-        "youve all built something genuinely worth being proud of",
-        "built something worth being proud of",
-        "voces construiram um lugar de se orgulhar",
-        "construiram um lugar de se orgulhar"
+        "you all built something you can really be proud of",
+        "you built something to be proud of",
+        "voces construiram um lugar de dar orgulho",
+        "construiram um lugar de dar orgulho"
       ],
       "category": "topics"
     },
@@ -1695,24 +1665,24 @@
       "context": "conversations.scene.heartstead_settlement_village.prosperous_settlement_pride.respond",
       "keywords": {
         "missing": 1.8,
-        "rank": 1.8,
+        "grow": 1.8,
         "falta": 1.8,
-        "nivel": 1.8,
+        "crescer": 1.8,
         "whats": 0.8,
-        "before": 0.8,
-        "next": 0.8
+        "still": 0.8,
+        "town": 0.8
       },
       "requiresAny": [
         "missing",
-        "rank",
+        "grow",
         "falta",
-        "nivel"
+        "crescer"
       ],
       "phrases": [
-        "whats missing before the next rank",
-        "whats missing before the next rank",
-        "o que falta pro proximo nivel da vila",
-        "o que falta pro proximo nivel"
+        "whats still missing to grow the town",
+        "whats still missing to grow the town",
+        "o que ainda falta pra vila crescer mais",
+        "o que falta pra vila crescer mais"
       ],
       "category": "topics"
     },
@@ -1721,25 +1691,25 @@
       "answer": "toast_village",
       "context": "conversations.scene.heartstead_settlement_village.prosperous_settlement_pride.respond",
       "keywords": {
-        "milestone": 1.8,
         "earned": 1.8,
-        "conquista": 1.8,
+        "moment": 1.8,
         "mereceu": 1.8,
-        "every": 0.8,
-        "hand": 0.8,
-        "town": 0.8
+        "conquista": 1.8,
+        "everybody": 0.8,
+        "here": 0.8,
+        "really": 0.8
       },
       "requiresAny": [
-        "milestone",
         "earned",
-        "conquista",
-        "mereceu"
+        "moment",
+        "mereceu",
+        "conquista"
       ],
       "phrases": [
-        "every hand in town earned this milestone",
-        "every hand in town earned this milestone",
-        "todo morador daqui mereceu essa conquista",
-        "todo morador mereceu essa conquista"
+        "everybody here really earned this moment",
+        "everybody here earned this moment",
+        "todo mundo aqui mereceu muito essa conquista",
+        "todo mundo mereceu essa conquista"
       ],
       "category": "topics"
     }

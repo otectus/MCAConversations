@@ -58,6 +58,54 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "topic.wellbeing.dry_throat"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.wellbeing.dry_throat",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "wellbeing",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "wellbeing.dry_throat.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.wellbeing",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.wellbeing.dry_throat.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.wellbeing.dry_throat"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "topic.wellbeing.worn_out"
               }
             },
@@ -211,6 +259,12 @@
               "chance": -5000,
               "conversations_scene": {
                 "is": "topic.wellbeing.running_on_empty"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.wellbeing.dry_throat"
               }
             },
             {

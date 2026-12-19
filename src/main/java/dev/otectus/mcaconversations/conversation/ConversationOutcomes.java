@@ -241,6 +241,11 @@ public final class ConversationOutcomes {
         if (s.session != null && !s.session.claimSideEffect(SIDE_EFFECTS, "settle")) {
             return;
         }
+        // Ownership may have moved while the reply ran (or the reply was queued): nothing of
+        // Conversations' own is settled for a villager that is no longer generic.
+        if (dev.otectus.mcaconversations.compat.policy.EffectGuard.withheld(s.player, s.villager)) {
+            return;
+        }
         // The heart notification first, and exactly once, so a reaction keyed on Townstead's heart
         // tags sees it. Unchanged by 1.8.3: presentation never moves the measured change.
         markHeartChangeNow(s.villager, s.measuredHearts);

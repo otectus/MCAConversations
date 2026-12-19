@@ -25,9 +25,9 @@ import subprocess
 import sys
 import time
 
-FORGE_ROOT = pathlib.Path('/home/otectus/Projects/MCAKingdoms/build/forge-server')
+FORGE_ROOT = pathlib.Path('/home/otectus/Projects/Mods/MCAKingdoms/build/forge-server')
 FORGE_ARGS = '@libraries/net/minecraftforge/forge/1.20.1-47.4.23/unix_args.txt'
-EULA_SOURCES = [pathlib.Path('/home/otectus/Projects/MCACrime/run/eula.txt')]
+EULA_SOURCES = [pathlib.Path('/home/otectus/Projects/Mods/MCACrime/run/eula.txt')]
 FLAT = ('{"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},'
         '{"block":"minecraft:grass_block","height":1}],"biome":"minecraft:plains"}')
 

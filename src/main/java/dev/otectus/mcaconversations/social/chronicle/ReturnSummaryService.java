@@ -40,6 +40,42 @@ public final class ReturnSummaryService {
             UUID playerId,
             PerspectiveVoiceRenderer.Voice voice,
             long currentBusinessDay) {
+        return buildSummaryCards(life, memories, sites, playerId, voice, currentBusinessDay, letter -> Optional.of(letter.senderName()));
+    }
+
+    /**
+     * As above, with each unread letter's sender chosen by {@code sender}: empty leaves the letter out
+     * of the summary (its sender is not someone Conversations may name), present is the label to use.
+     */
+    public static List<ReturnSummaryCard> buildSummaryCards(
+            SocialLifeSavedData life,
+            SocialMemorySavedData memories,
+            SiteInstitutionSavedData sites,
+            UUID playerId,
+            PerspectiveVoiceRenderer.Voice voice,
+            long currentBusinessDay,
+            java.util.function.Function<LetterRecord, Optional<String>> sender) {
+        return buildLetterCards(life, memories, sites, playerId, voice, currentBusinessDay,
+                letter -> sender.apply(letter).map(label -> new LetterCardText(label,
+                        letter.settlementName().orElse(""), letter.subjectKey())));
+    }
+
+    /** What one letter's card may say: sender label, settlement (blank for none) and subject. */
+    public record LetterCardText(String sender, String settlement, String subject) {
+    }
+
+    /**
+     * As above, with each unread letter's whole card text chosen by {@code text}: empty leaves the
+     * letter out of the summary.
+     */
+    public static List<ReturnSummaryCard> buildLetterCards(
+            SocialLifeSavedData life,
+            SocialMemorySavedData memories,
+            SiteInstitutionSavedData sites,
+            UUID playerId,
+            PerspectiveVoiceRenderer.Voice voice,
+            long currentBusinessDay,
+            java.util.function.Function<LetterRecord, Optional<LetterCardText>> text) {
         if (life == null || playerId == null) {
             return List.of();
         }
@@ -49,14 +85,15 @@ public final class ReturnSummaryService {
             if (cards.size() >= MAX_CARDS_PER_SUMMARY) {
                 break;
             }
-            if (!letter.read()) {
+            Optional<LetterCardText> card = letter.read() ? Optional.empty() : text.apply(letter);
+            if (card.isPresent()) {
                 String cardId = "letter:" + letter.letterId();
                 if (!life.isReturnCardDismissed(playerId, cardId)) {
                     String line = PerspectiveVoiceRenderer.renderLine(
                             voice,
-                            letter.senderName(),
-                            letter.settlementName().orElse("outlying road"),
-                            letter.latePivotKey().orElse(letter.subjectKey()),
+                            card.get().sender(),
+                            card.get().settlement().isBlank() ? "the road outside town" : card.get().settlement(),
+                            letter.latePivotKey().orElse(card.get().subject()),
                             false);
                     cards.add(new ReturnSummaryCard(cardId, line, "correspondence", letter.sentGameDay(), true));
                 }
@@ -73,9 +110,9 @@ public final class ReturnSummaryService {
                     if (!life.isReturnCardDismissed(playerId, cardId)) {
                         String line = PerspectiveVoiceRenderer.renderLine(
                                 voice,
-                                "Stewardship at " + site.siteId(),
-                                site.settlementId().orElse("local hearth"),
-                                "stewardship changed hands; house specialty is " + site.signatureMenuVariant(),
+                                "New owner at " + site.siteId(),
+                                site.settlementId().orElse("town"),
+                                "changed hands; their house specialty is " + site.signatureMenuVariant(),
                                 false);
                         cards.add(new ReturnSummaryCard(cardId, line, "institution", currentBusinessDay, true));
                     }
@@ -99,7 +136,7 @@ public final class ReturnSummaryService {
                     if (!life.isReturnCardDismissed(playerId, cardId)) {
                         String line = PerspectiveVoiceRenderer.renderLine(
                                 voice,
-                                "An acquaintance",
+                                "Someone in town",
                                 "town",
                                 rec.topicOrTag(),
                                 false);

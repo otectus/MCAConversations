@@ -84,7 +84,7 @@ public final class GiftNeedObservation {
      */
     public static void onAccepted(Entity villager, ServerPlayer player, String item) {
         if (villager == null || player == null || !Townstead.giftNeedObservationEnabled()
-                || !Townstead.has(TownsteadCapability.READ_NEEDS)) {
+                || !Townstead.has(TownsteadCapability.READ_NEEDS) || !donorReliefProvable()) {
             return;
         }
         MinecraftServer server = player.getServer();
@@ -127,6 +127,9 @@ public final class GiftNeedObservation {
                 || player.hasDisconnected()) {
             return;
         }
+        if (!donorReliefProvable()) {
+            return; // a later improvement, even one tick later, does not say who helped
+        }
         try {
             Set<Relief> relieved = compare(before, Townstead.bridge().needs(villager));
             for (Relief relief : relieved) {
@@ -152,18 +155,26 @@ public final class GiftNeedObservation {
         if (before == null || after == null || !before.known() || !after.known()) {
             return relieved;
         }
-        if (after.needEnabled(dev.otectus.mcaconversations.compat.TownsteadNeedLevel.HUNGER)
-                && after.hunger() > before.hunger()) {
+        // Each need is compared only between two usable readings from the same source and scale: a
+        // disabled, unreadable or re-sourced need never reads as relief.
+        if (rose(before, after, dev.otectus.mcaconversations.compat.TownsteadNeedLevel.HUNGER)) {
             relieved.add(Relief.HUNGER);
         }
-        if (after.thirstActive() && before.thirstActive() && after.thirst() > before.thirst()) {
+        if (rose(before, after, dev.otectus.mcaconversations.compat.TownsteadNeedLevel.THIRST)) {
             relieved.add(Relief.THIRST);
         }
-        if (after.needEnabled(dev.otectus.mcaconversations.compat.TownsteadNeedLevel.ENERGY)
-                && (before.collapsed() && !after.collapsed() || after.fatigue() < before.fatigue())) {
+        String energy = dev.otectus.mcaconversations.compat.TownsteadNeedLevel.ENERGY;
+        if (after.needEnabled(energy) && before.needEnabled(energy)
+                && (before.collapsed() && !after.collapsed() || rose(before, after, energy))) {
             relieved.add(Relief.RECOVERY);
         }
         return relieved;
+    }
+
+    private static boolean rose(TownsteadNeedsView before, TownsteadNeedsView after, String needId) {
+        dev.otectus.mcaconversations.compat.NeedSample a = dev.otectus.mcaconversations.compat.NeedSample.of(before, needId, 0L, 0L);
+        dev.otectus.mcaconversations.compat.NeedSample b = dev.otectus.mcaconversations.compat.NeedSample.of(after, needId, 0L, 0L);
+        return b.comparableTo(a) && b.value() > a.value();
     }
 
     /**
@@ -178,32 +189,13 @@ public final class GiftNeedObservation {
                 || !Townstead.giftNeedObservationEnabled()) {
             return;
         }
-        java.util.List<Given> waiting = AWAITING.get(signal.subject());
-        if (waiting == null || waiting.isEmpty()) {
-            return;
-        }
         long now = server.overworld().getGameTime();
-        String item = signal.get("item");
-        java.util.List<Given> matching = waiting.stream()
-                .filter(given -> now - given.at() <= ATTRIBUTION_TICKS && given.item().equals(item))
-                .toList();
-        if (matching.isEmpty()) {
+        Attribution attribution = attribute(AWAITING, signal, now, donorReliefProvable());
+        if (attribution.donor().isEmpty()) {
             return;
         }
-        // One gift consumed: forget the oldest matching one either way, so it is never credited twice.
-        AWAITING.computeIfPresent(signal.subject(), (id, list) -> {
-            java.util.List<Given> next = new java.util.ArrayList<>(list);
-            next.remove(matching.get(0));
-            return next.isEmpty() ? null : next;
-        });
-        if (matching.stream().map(Given::player).distinct().count() != 1) {
-            return; // two players gave the same thing: nobody may be thanked for it specifically
-        }
-        Set<Relief> relieved = refuelRelief(signal);
-        if (relieved.isEmpty()) {
-            return;
-        }
-        ServerPlayer player = server.getPlayerList().getPlayer(matching.get(0).player());
+        Set<Relief> relieved = attribution.relief();
+        ServerPlayer player = server.getPlayerList().getPlayer(attribution.donor().get());
         Entity villager = null;
         for (net.minecraft.server.level.ServerLevel level : server.getAllLevels()) {
             villager = level.getEntity(signal.subject());
@@ -220,19 +212,86 @@ public final class GiftNeedObservation {
         dev.otectus.mcaconversations.expression.ExpressionDirector.stateTransition(villager, player, ReactionSemantic.GRATEFUL);
     }
 
+    /**
+     * Who, if anyone, a refuel may be credited to. {@code donor} is present only when relief is
+     * provable on this build at all, exactly one player's gift of that very item is awaiting on the
+     * villager that ate (never another one, such as a child fed from the recipient's inventory), inside
+     * the window, and the readings show a real rise. The oldest matching gift is consumed whatever the
+     * outcome, so one gift is never weighed twice. Pure apart from {@code awaiting}.
+     */
+    record Attribution(java.util.Optional<UUID> donor, Set<Relief> relief, boolean consumed) {
+        static final Attribution NONE = new Attribution(java.util.Optional.empty(), Set.of(), false);
+    }
+
+    static Attribution attribute(Map<UUID, java.util.List<Given>> awaiting,
+                                 dev.otectus.mcaconversations.compat.TownsteadSignal signal, long now,
+                                 boolean provable) {
+        if (awaiting == null || signal == null || signal.subject() == null) {
+            return Attribution.NONE;
+        }
+        java.util.List<Given> waiting = awaiting.get(signal.subject());
+        if (waiting == null || waiting.isEmpty()) {
+            return Attribution.NONE;
+        }
+        String item = signal.get("item");
+        java.util.List<Given> matching = waiting.stream()
+                .filter(given -> now - given.at() <= ATTRIBUTION_TICKS && given.item().equals(item))
+                .toList();
+        if (matching.isEmpty()) {
+            return Attribution.NONE;
+        }
+        awaiting.computeIfPresent(signal.subject(), (id, list) -> {
+            java.util.List<Given> next = new java.util.ArrayList<>(list);
+            next.remove(matching.get(0));
+            return next.isEmpty() ? null : next;
+        });
+        if (!provable || matching.stream().map(Given::player).distinct().count() != 1) {
+            return new Attribution(java.util.Optional.empty(), Set.of(), true);
+        }
+        Set<Relief> relieved = refuelRelief(signal);
+        return relieved.isEmpty() ? new Attribution(java.util.Optional.empty(), Set.of(), true)
+                : new Attribution(java.util.Optional.of(matching.get(0).player()), relieved, true);
+    }
+
     /** What a refuel relieved, by its own before and after readings. Pure. */
     static Set<Relief> refuelRelief(dev.otectus.mcaconversations.compat.TownsteadSignal signal) {
         Set<Relief> relieved = EnumSet.noneOf(Relief.class);
-        if (signal.getInt("hunger_after", 0) > signal.getInt("hunger_before", 0)) {
+        // A pair that is not both present is unknown, never zero.
+        if (rose(signal, "hunger")) {
             relieved.add(Relief.HUNGER);
         }
-        if (signal.getInt("thirst_after", 0) > signal.getInt("thirst_before", 0)) {
+        if (rose(signal, "thirst")) {
             relieved.add(Relief.THIRST);
         }
-        if (signal.getInt("energy_after", 0) > signal.getInt("energy_before", 0)) {
+        if (rose(signal, "energy")) {
             relieved.add(Relief.RECOVERY);
         }
         return relieved;
+    }
+
+    private static boolean rose(dev.otectus.mcaconversations.compat.TownsteadSignal signal, String need) {
+        String before = signal.get(need + "_before");
+        String after = signal.get(need + "_after");
+        if (before == null || after == null || before.isBlank() || after.isBlank()) {
+            return false;
+        }
+        try {
+            return Integer.parseInt(after.trim()) > Integer.parseInt(before.trim());
+        } catch (NumberFormatException malformed) {
+            return false;
+        }
+    }
+
+    /**
+     * Whether any bound Townstead build can prove that a need changed because of <em>this</em> player's
+     * accepted stack. None of the inspected builds can: the refuel event names the villager and the
+     * item but no donor and no acceptance transaction, so a scheduled meal of the same item, a second
+     * identical gift or passive recovery is indistinguishable from the gift itself, and a one-tick
+     * reread establishes no cause either. Until an authoritative relief proof exists, no donor-specific
+     * relief memory or grateful reaction is claimed; MCA's own thanks for the gift are unaffected.
+     */
+    static boolean donorReliefProvable() {
+        return false;
     }
 
     /** Server stop. */

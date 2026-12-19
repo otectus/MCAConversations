@@ -1,6 +1,7 @@
 package dev.otectus.mcaconversations.client.dialogue.cinematic;
 
 import dev.otectus.mcaconversations.McaConversationsConfig;
+import dev.otectus.mcaconversations.UiSymbols;
 import dev.otectus.mcaconversations.api.v1.model.CinematicExtensionContext;
 import dev.otectus.mcaconversations.api.v1.model.CinematicNotificationSpec;
 import dev.otectus.mcaconversations.api.v1.spi.CinematicGuiExtensionSpi;
@@ -15,6 +16,7 @@ import dev.otectus.mcaconversations.client.dialogue.ConfigPresentationStore;
 import dev.otectus.mcaconversations.client.dialogue.ConfirmationArming;
 import dev.otectus.mcaconversations.client.dialogue.ConversationMotionSpec;
 import dev.otectus.mcaconversations.client.dialogue.DeliveredLine;
+import dev.otectus.mcaconversations.client.dialogue.DialogueCardSkin;
 import dev.otectus.mcaconversations.client.dialogue.DialogueChoiceInput;
 import dev.otectus.mcaconversations.client.dialogue.DialogueChoiceLayout;
 import dev.otectus.mcaconversations.client.dialogue.DialogueChoiceLayout.Rect;
@@ -1049,8 +1051,15 @@ public final class CinematicDialogueGui {
                 b.x(), b.y(), b.width(), b.height(), openAlpha);
         int textX = b.x() + 10;
         if (n.iconTexture() != null) {
-            CinematicNineSlice.blitSprite(g, n.iconTexture(), b.x() + 8, b.y() + (b.height() - 16) / 2,
-                    16, 16, 0, 0, 16, 16, 16, 16, openAlpha);
+            int iconX = b.x() + 8;
+            int iconY = b.y() + (b.height() - 16) / 2;
+            // Heartstead's quest notice supplies our atlas. The notification SPI has no UV fields.
+            if (CinematicTextures.ICONS.equals(n.iconTexture())) {
+                CinematicOptionArt.Sprite.icon(CinematicTextures.Icon.QUESTS).draw(g, iconX, iconY, openAlpha);
+            } else {
+                CinematicNineSlice.blitSprite(g, n.iconTexture(), iconX, iconY,
+                        16, 16, 0, 0, 16, 16, 16, 16, openAlpha);
+            }
             textX += 20;
         }
         int color = n.accentColor() != 0 ? n.accentColor() : CinematicPalette.CYAN_TEXT;
@@ -1119,10 +1128,8 @@ public final class CinematicDialogueGui {
                             r.x(), r.y(), r.width(), r.height(), alpha * 0.75F);
                 }
                 if (active) {
-                    int mid = r.y() + r.height() / 2;
                     int notch = CinematicPalette.withAlpha(CinematicPalette.CATEGORY_NOTCH, alpha);
-                    g.fill(r.x(), mid - 3, r.x() + 2, mid + 4, notch);
-                    g.fill(r.x() + 2, mid - 1, r.x() + 4, mid + 2, notch);
+                    DialogueCardSkin.selectionArrow(g, r, notch);
                 }
 
                 int iconX = layout.compactCategories() ? r.x() + (r.width() - 16) / 2 : r.x() + 7;
@@ -1210,7 +1217,11 @@ public final class CinematicDialogueGui {
             int crumbW = Math.max(20, hdr.x() + hdr.width() - crumbX);
             String crumb = font.plainSubstrByWidth(
                     CinematicLabelResolver.resolveComponentOrHumanize(snapshot.breadcrumb()).getString(), crumbW);
-            g.drawString(font, crumb, crumbX, DialogueChoiceLayout.centeredTextY(hdr, font.lineHeight),
+            int separator = crumb.indexOf('›');
+            Component trail = separator < 0 ? Component.literal(crumb)
+                    : Component.empty().append(crumb.substring(0, separator))
+                            .append(UiSymbols.glyph("›")).append(crumb.substring(separator + 1));
+            g.drawString(font, trail, crumbX, DialogueChoiceLayout.centeredTextY(hdr, font.lineHeight),
                     CinematicPalette.withAlpha(CinematicPalette.GOLD_ACCENT, alpha), true);
         }
 
@@ -1337,8 +1348,15 @@ public final class CinematicDialogueGui {
                     int by = r.y() + (r.height() - bh) / 2;
                     g.fill(bx, by, bx + bw, by + bh, CinematicPalette.withAlpha(badgeColors[0], alpha));
                     g.renderOutline(bx, by, bw, bh, CinematicPalette.withAlpha(badgeColors[1], alpha));
-                    g.drawString(font, opt.badgeText(), bx + 4, by + 2,
-                            CinematicPalette.withAlpha(badgeColors[2], alpha), false);
+                    boolean symbol = CinematicTextures.ICONS.equals(opt.customIconTexture())
+                            && ("!".equals(opt.badgeText()) || "?".equals(opt.badgeText()));
+                    int tint = CinematicPalette.withAlpha(badgeColors[2], alpha);
+                    if (symbol) {
+                        Component badge = UiSymbols.glyph(opt.badgeText());
+                        g.drawString(font, badge, bx + (bw - font.width(badge)) / 2, by + 2, tint, false);
+                    } else {
+                        g.drawString(font, opt.badgeText(), bx + 4, by + 2, tint, false);
+                    }
                 } else if (disabled && !opt.informational()) {
                     CinematicNineSlice.blitSprite(g, CinematicTextures.ICONS,
                             r.x() + r.width() - 21, r.y() + (r.height() - 16) / 2, 16, 16,

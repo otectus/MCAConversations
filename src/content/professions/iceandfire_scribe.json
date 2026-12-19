@@ -27,21 +27,21 @@
     "a_text_i_doubt"
   ],
   "leave_label": {
-    "en": "I'll let you get back to your desk.",
-    "pt": "Vou deixar você voltar à mesa."
+    "en": "Better not keep you from the desk.",
+    "pt": "Melhor não te atrapalhar na mesa."
   },
   "slot_lang": {
     "scr_a_date_that_moved": {
-      "en": "a date that has moved",
-      "pt": "uma data que se deslocou"
+      "en": "a date that shifted",
+      "pt": "uma data fora do lugar"
     },
     "scr_a_name_spelled_two_ways": {
       "en": "a name spelled two ways",
-      "pt": "um nome grafado de duas formas"
+      "pt": "um nome escrito de dois jeitos"
     },
     "scr_a_missing_line": {
-      "en": "a line that fell out of a copy",
-      "pt": "uma linha que caiu de uma cópia"
+      "en": "a line skipped in copying",
+      "pt": "uma linha pulada na cópia"
     },
     "scr_four_generations_of_copies": {
       "en": "four generations of copies",
@@ -56,16 +56,16 @@
       "pt": "a crônica antiga"
     },
     "scr_ink_that_fades": {
-      "en": "ink that fades within a decade",
-      "pt": "tinta que desbota em uma década"
+      "en": "ink that fades too fast",
+      "pt": "tinta que desbota rápido"
     },
     "scr_a_shaking_hand": {
       "en": "a hand that shakes after an hour",
       "pt": "uma mão que treme depois de uma hora"
     },
     "scr_small_letters": {
-      "en": "letters I can no longer see clearly",
-      "pt": "letras que eu já não vejo com nitidez"
+      "en": "small print I can't read clearly",
+      "pt": "letras pequenas que não enxergo direito"
     },
     "scr_an_account_of_a_beast": {
       "en": "an account of a beast",
@@ -73,7 +73,7 @@
     },
     "scr_a_claim_about_a_flood": {
       "en": "a claim about a flood",
-      "pt": "uma alegação sobre uma enchente"
+      "pt": "uma história sobre uma enchente"
     }
   },
   "episodes": [
@@ -130,14 +130,14 @@
           },
           "lines": {
             "en": [
-              "I just spotted %2$s sitting right inside %3$s. Every scribe before me copied it straight down, and I did too, twice.",
-              "Hold two pages up to the candle and there it is, %2$s. Nobody bothered comparing them for ninety years.",
-              "This village only has %3$s to go by. Fix %2$s and I'm tampering with history, leave it and I'm repeating a bad mistake."
+              "Found %2$s buried inside %3$s. Every scribe before me copied it straight, and I did too, twice.",
+              "Held two pages up to the candle and spotted %2$s. Nobody bothered checking them for ninety years.",
+              "All this town has is %3$s. If I fix %2$s I'm messing with history, and if I leave it I'm repeating a mistake."
             ],
             "pt": [
-              "Achei %2$s lendo %3$s. Todo mundo antes de mim copiou igualzinho, inclusive eu, duas vezes.",
-              "Botei duas páginas contra a vela e lá estava %2$s. Fazia uns noventa anos que ninguém comparava as duas.",
-              "A vila só tem %3$s pra se guiar. Se eu mexo em %2$s, adultero a história; se deixo quieto, repasso um erro."
+              "Achei %2$s lendo %3$s. Todo mundo antes de mim copiou igual, inclusive eu, duas vezes.",
+              "Botei duas páginas contra a vela e achei %2$s. Fazia noventa anos que ninguém comparava.",
+              "A vila só tem %3$s pra consultar. Se eu corrigir %2$s, mexo na história, e se deixar lá, repito o erro."
             ]
           },
           "replies": [
@@ -155,12 +155,12 @@
               },
               "phrases": [
                 "what are your options here",
-                "what can a copyist do about that"
+                "what can a scribe do about it"
               ],
               "requires_any": [
+                "actually",
                 "options",
-                "copyist",
-                "actually"
+                "scribe"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -177,14 +177,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Leave the page alone and flag %2$s in the margin. Messy, maybe, but at least the next reader gets to judge.",
-                    "Just fix it quietly with a fresh quill. That's the helpful instinct, and four generations later nobody knows what the page actually said.",
-                    "Write a separate note and stitch it into the binding. Doubles my ink bill, ruins the neatness, and saves the whole book later."
+                    "Leave the line alone and flag %2$s in the margin. Messy, sure, but the next reader can decide.",
+                    "Fix it silently with fresh ink. Feels helpful, until nobody remembers what the original said.",
+                    "Write a separate note and stitch it into the spine. Doubles my ink cost and saves the book later."
                   ],
                   "pt": [
-                    "Copiar do jeito que está e anotar %2$s na margem. Dá trabalho, mas deixa o próximo leitor tirar a própria conclusão.",
-                    "Corrigir em silêncio e pronto. Parece ajuda, só que em quatro gerações ninguém sabe mais o que estava escrito de verdade.",
-                    "Escrever uma nota à parte e costurar na encadernação. Dobra o gasto de tinta, deixa o caderno feio, mas é a página que vai prestar daqui a duzentos anos."
+                    "Copiar igual e marcar %2$s na margem. Dá trabalho, mas deixa o próximo leitor decidir.",
+                    "Arrumar em silêncio e pronto. Parece ajuda, mas depois ninguém sabe o que estava escrito.",
+                    "Escrever uma nota à parte e costurar no livro. Gasta mais tinta, mas salva tudo pro futuro."
                   ]
                 }
               }
@@ -236,14 +236,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Good. Then %2$s gets a proper note sewn in behind it, signed with my name so the next scribe knows who to argue with.",
-                    "Sewn in, mind you, never loose. Loose sheets walk off before the ink dries, and a lost note is worse than none.",
-                    "I'll write it twice and bind it into both volumes. One copy of a correction is just waiting for a leaky roof."
+                    "Good. I'll sew a signed note behind %2$s so the next scribe knows who to argue with.",
+                    "Sewn in, never loose. Loose sheets walk off before the ink dries, and that's worse than nothing.",
+                    "I'll copy it twice and bind both volumes. One single correction is just begging for a roof leak."
                   ],
                   "pt": [
-                    "Ótimo. Aí %2$s ganha uma nota costurada atrás, com o meu nome embaixo pra quem vier depois saber de quem discordar.",
-                    "Costurada, nunca solta. Folha solta some antes da tinta secar, e nota perdida só confunde mais.",
-                    "Vou copiar a nota duas vezes e prender nos dois volumes. Correção em um lugar só está só esperando uma goteira."
+                    "Ótimo. Vou costurar uma nota assinada junto com %2$s pra quem vier depois saber com quem discutir.",
+                    "Costurada, nunca solta. Folha solta some antes da tinta secar, e isso só confunde mais.",
+                    "Vou copiar duas vezes e prender nos dois volumes. Uma cópia só está pedindo goteira."
                   ]
                 }
               }
@@ -257,18 +257,18 @@
               "tone": "plain",
               "outcome": "appreciated",
               "label": {
-                "en": "Copy it verbatim and add a note.",
-                "pt": "Copie igual e anote na margem."
+                "en": "Copy it word for word and add a note.",
+                "pt": "Copia palavra por palavra e anota na margem."
               },
               "phrases": [
                 "copy it as it stands and mark it",
-                "leave the text and note the doubt"
+                "leave the text and add a margin note"
               ],
               "requires_any": [
+                "word",
                 "stands",
                 "mark",
-                "doubt",
-                "verbatim"
+                "note"
               ],
               "disposition": {
                 "respect": 4,
@@ -287,14 +287,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "That's the rule, even when my wrist itches to tidy the line up. Playing hero with someone else's words feels good for five minutes.",
-                    "Once a scribe starts polishing the text, she's writing her own book. Everybody after her thinks they're reading the source when they're just reading her.",
-                    "Needed to hear that from outside the desk. Say it to another scribe and they look at you like you're just making excuses for crooked ink."
+                    "That's the rule, even when my hand itches to tidy it up. Fixing someone else's words never ends well.",
+                    "Start polishing the text and you're writing your own book. Next reader thinks it's the real source.",
+                    "Needed to hear that from outside. Tell another scribe and they think you're making excuses."
                   ],
                   "pt": [
-                    "É a regra, mesmo quando a mão coça pra ajeitar a frase. Bancar a salvadora no texto dos outros dá um alívio que dura cinco minutos.",
-                    "Quando a copista começa a melhorar o texto, já virou livro dela. Quem lê depois acha que está vendo a fonte, mas só está lendo a copista.",
-                    "Eu precisava ouvir isso de alguém de fora. Se digo isso pra outro escrivão, acham que é preguiça de passar a limpo."
+                    "É a regra, mesmo quando a mão coça pra ajeitar a frase. Mexer no texto dos outros nunca acaba bem.",
+                    "Se começar a polir o texto, vira livro seu. Quem lê depois acha que está vendo a fonte original.",
+                    "Precisava ouvir isso de fora. Outro escrivão ia achar que é só preguiça de passar a limpo."
                   ]
                 }
               }
@@ -320,14 +320,14 @@
           },
           "lines": {
             "en": [
-              "That stitched note sits in both volumes of %2$s now. The text above it is still just as crooked as the day I found it.",
-              "Done at last. Four days of squinting by tallow light just to get one stubborn paragraph right.",
-              "Somebody read the margin note last month and marched straight up here to argue. Best afternoon this dusty shelf has seen in a hundred years."
+              "Bound that signed note alongside %2$s. The original line above is still just as crooked as I found it.",
+              "Done at last. Four days squinting by candlelight just to get one stubborn paragraph right.",
+              "Someone read my margin note and marched right up to argue. Best afternoon this shelf's seen in years."
             ],
             "pt": [
-              "A nota costurada já está nos dois volumes de %2$s. E o texto lá em cima continua torto igual ao dia em que achei.",
-              "Pronto, enfim. Quatro dias forçando a vista à luz de vela pra acertar um único parágrafo teimoso.",
-              "Mês passado alguém leu a nota e veio direto tirar satisfação comigo. Foi a melhor tarde que essa estante poeirenta teve em cem anos."
+              "Prendi a nota costurada junto com %2$s. E o texto lá em cima segue torto igual achei.",
+              "Enfim terminei. Quatro dias forçando a vista à luz de vela por um parágrafo teimoso.",
+              "Alguém leu a nota e veio direto discutir comigo. Melhor tarde que essa estante viu em anos."
             ]
           },
           "replies": [
@@ -364,14 +364,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Swore the older spelling was the right one, and he might even have me beat. Now there are two notes side by side for the next reader.",
-                    "Started off red in the face, then leaned over the desk for an hour. Once the books are open in front of you, anger turns into curiosity fast.",
-                    "His grandmother's folks actually used that other spelling. That's the kind of detail a dusty ledger misses and a neighbor walks in carrying."
+                    "Swore the older spelling was right, and maybe it is. Now there are two notes side by side.",
+                    "Walked in red-faced, then leaned over my desk for an hour. Open books turn anger into curiosity fast.",
+                    "His grandma's family actually used that other spelling. You only catch that from a real neighbor."
                   ],
                   "pt": [
-                    "Jurou que a grafia antiga estava certa, e capaz de estar mesmo. Agora tem duas notas lado a lado pro próximo leitor decidir.",
-                    "Chegou bufando de raiva e acabou debruçado na mesa por uma hora. Com os livros abertos na frente, a briga vira curiosidade rapidinho.",
-                    "A família da avó dele usava mesmo a outra grafia. É esse tipo de detalhe que um livro velho deixa escapar e só quem mora aqui lembra."
+                    "Jurou que a escrita antiga estava certa, e talvez esteja. Agora tem duas notas lado a lado.",
+                    "Chegou bufando e acabou debruçado na mesa por uma hora. Livro aberto transforma briga em curiosidade.",
+                    "A família da avó dele usava mesmo a outra escrita. Só um vizinho de verdade traz esse detalhe."
                   ]
                 }
               }
@@ -421,14 +421,14 @@
           },
           "lines": {
             "en": [
-              "Been dealing with %2$s and cutting my days short without telling a soul. Stupid little secret, won't last a month.",
-              "Three decent hours a day is my limit now, with %2$s slowing me down. Used to run nine, though the three I still have are just as clean.",
-              "With %2$s getting worse, I'll have to set the pen down before long. Rather pick my own stopping point than wait to be forced out."
+              "Been dealing with %2$s and cutting days short without telling a soul. Won't last a month.",
+              "Three good hours a day is my cap now with %2$s. Used to do nine, though those three stay clean.",
+              "With %2$s getting worse, I'll have to put the pen down soon. I want to pick my own stopping point."
             ],
             "pt": [
-              "Estou lidando com %2$s e encurtando os dias sem contar pra ninguém. Segredo bobo, não dura nem um mês.",
-              "Hoje só consigo três horas boas por causa de %2$s. Antes ia até nove, mas pelo menos essas três ainda saem caprichadas.",
-              "Com %2$s só piorando, logo vou ter que largar a pena. Prefiro escolher a hora de parar do que esperar ser empurrada pra fora."
+              "Estou lidando com %2$s e encurtando os dias sem contar nada. Segredo bobo, não dura um mês.",
+              "Hoje só aguento três horas boas por causa de %2$s. Antes fazia nove, mas essas três saem limpas.",
+              "Com %2$s piorando, logo vou largar a pena. Prefiro escolher a hora de parar por conta própria."
             ]
           },
           "replies": [
@@ -442,7 +442,7 @@
               "outcome": "engaged",
               "label": {
                 "en": "How are you handling it?",
-                "pt": "E como você pretende lidar?"
+                "pt": "E como você vai lidar com isso?"
               },
               "phrases": [
                 "what is your plan for that",
@@ -464,14 +464,14 @@
                 "shape": "problem_solve",
                 "lines": {
                   "en": [
-                    "Finish the crucial books during my good hours and let the village register sit. It's waited ninety years, another winter won't hurt it.",
-                    "Find someone to train. That's the obvious answer, and I've been dodging it for two years out of plain stubbornness.",
-                    "Write bigger letters and shorter lines. Looks clunky as a child's primer, sure, but folks will still be able to read it in a hundred years."
+                    "Finish the important books while my eyes are fresh. The village register waited ninety years, it can wait a bit longer.",
+                    "Train someone. Obvious answer, and I've been dodging it for two years out of plain stubbornness.",
+                    "Write bigger letters and shorter lines. Looks clunky as a schoolbook, sure, but it'll stay readable."
                   ],
                   "pt": [
-                    "Passar os livros importantes nas horas boas e deixar o registro da vila esperando. Já esperou noventa anos, mais um inverno não mata.",
-                    "Treinar alguém. É o plano óbvio, e faz dois anos que fico fugindo dele por pura teimosia.",
-                    "Fazer letras maiores e linhas mais curtas. Fica parecendo cartilha de criança, mas daqui a cem anos ainda dá pra ler."
+                    "Terminar os livros mais importantes nas horas boas. O registro esperou noventa anos, aguenta mais.",
+                    "Treinar alguém. É o plano óbvio, e faz dois anos que fujo disso por pura teimosia.",
+                    "Escrever letras maiores em linhas curtas. Parece caderno de escola, mas vai continuar legível."
                   ]
                 }
               }
@@ -486,7 +486,7 @@
               "outcome": "appreciated",
               "label": {
                 "en": "Start training somebody now.",
-                "pt": "Pegue alguém pra ensinar agora."
+                "pt": "Começa a ensinar alguém agora."
               },
               "phrases": [
                 "take an apprentice now",
@@ -520,14 +520,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Before my grip or my sight gives out completely, you mean. Fair point, and the clock's ticking louder every week.",
-                    "Writing the letters is the easy week. Teaching them to mark mistakes and keep their hands off the author's wording takes years.",
-                    "There's a kid in town who reads anything she gets her hands on and has no trade yet. Been pretending I didn't notice for a whole year."
+                    "Before my hands or eyes quit completely, you mean. Good point. Clock's ticking louder every week.",
+                    "Neat lettering takes a week. Teaching them not to rewrite the author's words takes years.",
+                    "There's a kid in town who reads everything and has no trade yet. Been pretending not to notice all year."
                   ],
                   "pt": [
-                    "Enquanto ainda consigo corrigir o que erram, né. Faz sentido, e o tempo está correndo cada semana mais depressa.",
-                    "Desenhar as letras se aprende rápido. O duro é ensinar a marcar o erro e segurar a mão pra não reescrever o texto dos outros.",
-                    "Tem uma menina na vila que lê tudo que cai na mão e ainda não tem ofício. Faz um ano que finjo que não vejo."
+                    "Enquanto ainda consigo corrigir o que erram, né? Faz sentido, o tempo está correndo rápido.",
+                    "Desenhar letra bonita se aprende rápido. Segurar a mão pra não mudar o texto dos outros leva anos.",
+                    "Tem uma jovem na vila que lê tudo e ainda não tem ofício. Faz um ano que finjo não ver."
                   ]
                 }
               }
@@ -546,7 +546,7 @@
               },
               "phrases": [
                 "nine hours to three is a real loss",
-                "losing those hours is hard"
+                "losing those hours is tough"
               ],
               "requires_any": [
                 "hours",
@@ -565,14 +565,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Hurts plenty, yeah. I act calm about it in daylight and stare at the ceiling at four in the morning.",
-                    "Glad someone gets it. Folks keep saying at least I can still read, as if watching from the bench feels anything like holding the pen.",
-                    "Funny part is those three hours are sharper than my old nine. Whatever's slowing me down left the craft itself untouched."
+                    "Hurts plenty, yeah. I act calm in daylight, then stare at the ceiling at four in the morning.",
+                    "Glad you get it. Neighbors say at least I can still read, like watching feels anything like writing.",
+                    "Weird part is those three hours are sharper than my old nine. The skill itself hasn't budged."
                   ],
                   "pt": [
-                    "Pesa mesmo. De dia eu pago de tranquila, mas às quatro da manhã fico encarando o teto.",
-                    "Bom ouvir isso. O pessoal diz que pelo menos eu ainda leio, como se ficar só olhando fosse igual a segurar a pena.",
-                    "O curioso é que essas três horas saem melhores que as nove de antes. O que quer que esteja me travando não mexeu na qualidade."
+                    "Pesa mesmo. De dia eu finjo calma, mas às quatro da manhã fico encarando o teto.",
+                    "Bom ouvir isso. O pessoal diz que pelo menos eu ainda leio, como se olhar fosse igual a escrever.",
+                    "O curioso é que essas três horas saem melhores que as nove de antes. A técnica segue firme."
                   ]
                 }
               }
@@ -594,14 +594,14 @@
           },
           "lines": {
             "en": [
-              "Forty pages copied, eleven slips of the pen, and she flagged every single one herself. That's the whole job right there.",
-              "Three hours from me, eight from her. Shelf's filling faster than it has in twenty years, and my wrists finally get a break.",
-              "Had her writing margin notes before she even practiced neat lettering. Thought I was crazy the first week, now she gets it."
+              "Forty pages copied, eleven slips, and she caught every one herself. That's the whole job.",
+              "Three hours from me, eight from her. Shelves fill faster than ever, and my wrists get a break.",
+              "Had her writing margin notes before neat letters. She thought I was nuts the first week, now she gets it."
             ],
             "pt": [
-              "Quarenta páginas copiadas, onze escorregões de pena, e ela mesma marcou todos os onze. O ofício inteiro é isso aí.",
-              "Três horas minhas e oito dela. A estante está andando mais rápido que em vinte anos, e meus pulsos finalmente descansam.",
-              "Ensinei a fazer nota de margem antes mesmo de treinar caligrafia. Na primeira semana ela achou esquisito, agora já entendeu."
+              "Quarenta páginas, onze deslizes, e ela mesma marcou os onze. O ofício inteiro é isso aí.",
+              "Três horas minhas, oito dela. A estante anda como nunca, e meus pulsos enfim descansam.",
+              "Ensinei nota de margem antes de caligrafia. Na primeira semana ela achou estranho, agora entendeu."
             ]
           },
           "replies": [
@@ -619,13 +619,13 @@
               },
               "phrases": [
                 "teaching the note first was clever",
-                "starting with the marginal note was wise"
+                "starting with margin notes was smart"
               ],
               "requires_any": [
+                "starting",
+                "notes",
                 "note",
-                "clever",
-                "wise",
-                "starting"
+                "clever"
               ],
               "disposition": {
                 "respect": 3,
@@ -640,14 +640,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Anyone with steady fingers can draw neat letters. Learning to call out your own mistakes in ink where anyone can check, that takes years.",
-                    "Wish my old master had done that. Learned the hard way at thirty-one, right after ruining a perfectly good ledger.",
-                    "She's going to outwork me before long. Made sure to tell her that to her face, because nobody ever gave me that kind of credit."
+                    "Anyone can draw neat letters. Calling out your own mistakes in ink where everyone sees takes years.",
+                    "Wish my old teacher had done that. Learned the hard way at thirty-one after wrecking a good book.",
+                    "She's going to pass me soon. Made sure to tell her to her face, since nobody ever told me."
                   ],
                   "pt": [
-                    "Qualquer um com mão firme desenha letra bonita. O que leva anos é acostumar a apontar o próprio erro no papel pra todo mundo ver.",
-                    "Quem dera meu mestre tivesse feito assim. Só fui aprender aos trinta e um, depois de já ter estragado um livro bom.",
-                    "Ela ainda vai ser melhor que eu. Fiz questão de dizer isso na cara dela, porque nunca ninguém me disse isso e fez falta."
+                    "Qualquer um faz letra bonita. Apontar o próprio erro em tinta pra todo mundo ver leva anos.",
+                    "Quem dera meu mestre tivesse feito assim. Aprendi aos trinta e um, depois de estragar um livro.",
+                    "Ela ainda vai me passar. Fiz questão de dizer na cara dela, porque nunca ninguém me disse."
                   ]
                 }
               }
@@ -695,14 +695,14 @@
           },
           "lines": {
             "en": [
-              "Stuck copying %2$s I don't buy for a second. Doesn't matter what I think, every word still goes down straight.",
-              "Got %2$s sitting on my stand right now. Whoever wrote it was there and I wasn't, and that's the only thing I know for sure.",
-              "Nothing easier than tweaking %2$s by one little word so it sounds softer. Nobody talks about how tempting it is to sand down the nonsense."
+              "Stuck copying %2$s and I don't buy a word of it. Doesn't matter what I think though, every line goes down.",
+              "Got %2$s on my stand today. Whoever wrote it was there and I wasn't, and that's all I know.",
+              "So tempting to tweak %2$s by one tiny word to sound less wild. Nobody talks about that itch."
             ],
             "pt": [
-              "Estou aqui copiando %2$s sem acreditar numa vírgula. Não importa o que eu ache, tenho que passar cada palavra igual.",
-              "Caiu %2$s aqui na minha mesa. Quem escreveu estava lá e eu não, e é só disso que eu tenho certeza.",
-              "Não tem nada mais fácil do que mexer numa palavrinha em %2$s pra soar menos absurdo. Ninguém conta como dá vontade de dar uma polida na bobagem."
+              "Tô copiando %2$s sem acreditar numa vírgula. Não importa o que eu ache, cada palavra entra.",
+              "Caiu %2$s aqui na mesa hoje. Quem escreveu estava lá e eu não, e só sei disso.",
+              "Dá uma vontade danada de mudar uma palavra em %2$s pra soar menos maluco. Ninguém fala disso."
             ]
           },
           "replies": [
@@ -720,7 +720,7 @@
               },
               "phrases": [
                 "where does your doubt go",
-                "what happens to your own view of it"
+                "what happens to your own view"
               ],
               "requires_any": [
                 "doubt",
@@ -739,14 +739,14 @@
                 "shape": "debate",
                 "lines": {
                   "en": [
-                    "Right in the margin, signed with today's date. Keeps my opinion fenced off from his words where it belongs.",
-                    "Nowhere inside the main lines. Folks two centuries from now deserve his story straight, not my side-eye mixed into it.",
-                    "I jot down what kind of proof would actually sway me. Way harder than just scribbling 'nonsense,' and ten times more useful."
+                    "Right in the margin, signed and dated. Keeps my opinion fenced off from the author's words.",
+                    "Nowhere in the main lines. Readers two centuries out deserve his story straight, not my side-eye.",
+                    "I write down what proof would actually change my mind. Way harder than scribbling 'nonsense.'"
                   ],
                   "pt": [
-                    "Na margem, com assinatura e data. Assim fica claro o que é opinião minha e o que é o texto dele.",
-                    "Em lugar nenhum do texto. Quem ler daqui a duzentos anos tem direito ao relato dele, não ao meu filtro por cima.",
-                    "Anoto que tipo de prova me faria mudar de ideia, em vez de só chamar o sujeito de mentiroso. Dá muito mais trabalho, mas presta."
+                    "Na margem, com assinatura e data. Separa bem o que é opinião minha do texto original.",
+                    "Em lugar nenhum do texto. Quem ler daqui a duzentos anos merece o relato dele, não meu filtro.",
+                    "Anoto que prova me faria mudar de ideia, em vez de só escrever 'bobagem'. Dá trabalho, mas vale."
                   ]
                 }
               }
@@ -761,16 +761,16 @@
               "outcome": "appreciated",
               "label": {
                 "en": "Keep the copy word for word.",
-                "pt": "Copie palavra por palavra mesmo."
+                "pt": "Copia palavra por palavra mesmo."
               },
               "phrases": [
                 "copy it faithfully anyway",
-                "keep the copy faithful to his words"
+                "keep the copy faithful to the text"
               ],
               "requires_any": [
+                "keep",
                 "faithfully",
-                "faithful",
-                "keep"
+                "faithful"
               ],
               "disposition": {
                 "respect": 4,
@@ -784,14 +784,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Word for word, then my signature at the bottom. Anyone who gets mad at the page can come yell at me by name.",
-                    "If he's full of hot air, time will sort him out without my help. And if he's somehow right, at least I didn't burn the only proof.",
-                    "That's the whole job, really. A scribe who skips what she disagrees with isn't keeping records, she's writing a diary."
+                    "Word for word, signed at the bottom. Anyone mad at the page can come yell at me by name.",
+                    "If it's hot air, time will expose it. If it's somehow true, at least I didn't erase the proof.",
+                    "That's the whole job. A scribe who skips what she dislikes isn't keeping records, just a diary."
                   ],
                   "pt": [
-                    "Palavra por palavra, e meu nome no rodapé. Se alguém quiser chiar por causa da cópia, já sabe quem procurar.",
-                    "Se ele estiver inventando moda, o tempo desmente sem a minha ajuda. E se tiver razão, ao menos não joguei fora a única prova.",
-                    "É a base do serviço. Copista que só transcreve o que concorda não faz arquivo, faz diário pessoal."
+                    "Palavra por palavra, e meu nome embaixo. Quem quiser chiar já sabe quem procurar.",
+                    "Se for conversa fiada, o tempo desmente. E se for verdade, ao menos não apaguei a prova.",
+                    "É a base do serviço. Quem só copia o que gosta não faz arquivo, faz diário pessoal."
                   ]
                 }
               }
@@ -816,14 +816,14 @@
           },
           "lines": {
             "en": [
-              "Copied %2$s down to the last comma, with four cramped lines of mine in the margin explaining what proof I'd need.",
-              "Finished it yesterday. Still don't buy a word of the story, yet I didn't nudge a single letter.",
-              "Somebody read my margin note and called it the fairest pushback they'd ever seen on paper. Stuck with me longer than I expected."
+              "Copied %2$s down to the last comma, plus four cramped margin lines explaining what proof I'd need.",
+              "Finished yesterday. Still don't buy a word of the story, and didn't nudge a single letter.",
+              "Someone read my margin note and called it the fairest pushback on paper. That stuck with me."
             ],
             "pt": [
-              "Passei %2$s a limpo até a última vírgula, com quatro linhas minhas na margem explicando o que me convenceria.",
-              "Fechei ontem. Continuo sem engolir a história, mas não mudei uma única letra.",
-              "Alguém leu minha nota de margem e disse que foi a crítica mais honesta que já viu no papel. Fiquei pensando nisso mais do que devia."
+              "Passei %2$s até a última vírgula, com quatro linhas na margem explicando o que me convenceria.",
+              "Terminei ontem. Continuo sem engolir a história, mas não mudei uma única letra.",
+              "Alguém leu minha nota e chamou de crítica mais honesta que já viu no papel. Isso me marcou."
             ]
           },
           "replies": [
@@ -840,13 +840,13 @@
                 "pt": "Discordar com justiça é raro."
               },
               "phrases": [
-                "a fair disagreement is a rare thing",
-                "disagreeing fairly is rare"
+                "a fair disagreement is rare",
+                "disagreeing fairly is uncommon"
               ],
               "requires_any": [
+                "fair",
                 "disagreement",
-                "disagreeing",
-                "fair"
+                "disagreeing"
               ],
               "disposition": {
                 "respect": 4,
@@ -861,14 +861,14 @@
                 "shape": "reminisce",
                 "lines": {
                   "en": [
-                    "Mostly because people argue out loud, where cheap shots cost nothing. Give me four quiet days and a margin and it's easier to stay honest.",
-                    "Took three of those four days just figuring out what would change my mind. Funny enough, it talked me out of two other stubborn guesses along the way.",
-                    "Only works if you mean what you write. Listing impossible proof is just mocking somebody in neat handwriting."
+                    "People usually argue out loud where cheap shots are free. Four days and a margin keep you honest.",
+                    "Spent three days figuring out what would sway me. Talked myself out of two other stubborn guesses too.",
+                    "Only works if you mean it. Demanding impossible proof is just mocking someone in neat ink."
                   ],
                   "pt": [
-                    "Só é raro porque o pessoal briga no grito, onde falar besteira sai de graça. Com quatro dias em silêncio e uma margem, fica mais fácil ser justa.",
-                    "Levei três dos quatro dias só pensando no que me faria mudar de ideia. E no meio do caminho acabei revendo outras duas certezas minhas.",
-                    "Só funciona se for sincero. Pedir prova impossível é só tirar sarro do outro com letra caprichada."
+                    "O pessoal costuma brigar no grito, onde falar besteira sai grátis. Uma margem ajuda a ter calma.",
+                    "Passei três dias pensando no que me convenceria, e acabei revendo outras duas certezas minhas.",
+                    "Só funciona se for sincero. Pedir prova impossível é só debochar com letra bonita."
                   ]
                 }
               }
@@ -885,12 +885,13 @@
     },
     "bridge": {
       "label": {
-        "en": "What's the hardest part of the work?",
-        "pt": "O que pesa mais nesse trabalho?"
+        "en": "What's the hardest part of copying pages?",
+        "pt": "Qual a parte mais difícil de copiar páginas?"
       },
       "requires_any": [
         "hardest",
-        "copying"
+        "copying",
+        "pages"
       ],
       "phrases": [
         "what is the hardest part of copying a page",
@@ -898,8 +899,8 @@
       ]
     },
     "leave": {
-      "en": "I'll let you get back to your ink.",
-      "pt": "Vou te deixar com a tinta aí."
+      "en": "Don't let the ink dry on my account.",
+      "pt": "Não deixa a tinta secar por minha causa."
     }
   }
 }

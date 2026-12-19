@@ -76,18 +76,18 @@
       "max_mentions_per_7_days": 1,
       "prompt": {
         "en": "Looking at next year.",
-        "pt": "Planos para o próximo ano."
+        "pt": "Planos pro ano que vem."
       },
       "lines": {
         "en": [
-          "I want next year to stay pretty steady, except for one piece I haven't settled yet.",
-          "Next year, I'm aiming for quiet days and keeping at least one thing up in the air.",
-          "Got most of next year mapped out in my head, though I'm leaving one corner of it blank on purpose."
+          "I want next year to stay simple, except for one thing I haven't decided yet.",
+          "Next year, I want easy days, with at least one part left open.",
+          "I've got most of next year planned out, except one spot I left blank on purpose."
         ],
         "pt": [
-          "Para o ano que vem, quero uma rotina firme, menos numa coisa que ainda não decidi.",
-          "Quero um ano tranquilo pela frente, mas deixando pelo menos uma parte sem fechar.",
-          "Já tenho quase tudo pensado para o próximo ano, só deixei um espaço em aberto de propósito."
+          "Pro ano que vem, quero uma rotina simples, menos numa coisa que ainda não decidi.",
+          "Ano que vem quero dias tranquilos, deixando pelo menos uma parte em aberto.",
+          "Já pensei em quase tudo pro ano que vem, só deixei um espaço em aberto de propósito."
         ]
       },
       "replies": [
@@ -100,18 +100,17 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What are you keeping undecided?",
+            "en": "What are you leaving undecided?",
             "pt": "O que você deixou em aberto?"
           },
           "phrases": [
-            "which part would you leave open"
+            "which part are you leaving open",
+            "what are you keeping undecided"
           ],
           "requires_any": [
-            "which",
-            "part",
-            "leave",
+            "undecided",
             "open",
-            "undecided"
+            "part"
           ],
           "disposition": {
             "familiarity": 2
@@ -124,14 +123,14 @@
             "shape": "plan",
             "lines": {
               "en": [
-                "My evenings, mostly. If a new craft or project turns up, I don't want every hour spoken for.",
-                "What work I take on once the spring rush clears. Decide too early and you miss the odd good turn.",
-                "Who knows yet. Might pick up a trade, might just sit on the porch more if the joints complain."
+                "My evenings, mostly. If a fun project comes up, I want the free time for it.",
+                "What work I pick up after spring slows down. Plan too early and you miss good chances.",
+                "No idea yet. Might learn a new skill, or just sit on the porch more if my knees act up."
               ],
               "pt": [
-                "Minhas noites, principalmente. Se aparecer um ofício novo, não quero estar com toda hora tomada.",
-                "O que vou pegar para fazer depois da correria da primavera. Fechar tudo cedo demais faz a gente perder boas chances.",
-                "Ainda não sei bem. Talvez aprenda algo novo, talvez só descanse mais se o corpo pedir."
+                "Minhas noites, principalmente. Se aparecer um projeto legal, quero ter tempo livre pra isso.",
+                "O trabalho que vou pegar depois que a correria da primavera passar. Fechar cedo demais faz perder boas chances.",
+                "Ainda não sei bem. Talvez aprenda algo novo, ou só descanse mais na varanda se o joelho reclamar."
               ]
             },
             "epistemic": "inferred"
@@ -147,7 +146,7 @@
           "outcome": "appreciated",
           "label": {
             "en": "I hope I'm still around to see it.",
-            "pt": "Espero estar por aqui para ver isso."
+            "pt": "Espero estar por aqui pra ver isso."
           },
           "phrases": [
             "i hope to still be around for it",
@@ -170,13 +169,13 @@
             "lines": {
               "en": [
                 "Good. Don't go making promises you can't keep, just stick around.",
-                "Me too. Be nice to swap stories about it once the year actually rolls over.",
-                "I'd count on that, if life lets us. Always better having familiar faces nearby."
+                "Me too. Be nice to swap stories about it once the year rolls over.",
+                "Hope so. Everything's better with familiar faces nearby."
               ],
               "pt": [
                 "Que bom. Não precisa prometer nada, só vai ficando por aqui.",
-                "Eu também. Vai ser bom ter história para contar quando esse ano chegar de verdade.",
-                "Tomara que dê certo. É sempre melhor ter gente conhecida por perto."
+                "Eu também. Vai ser bom trocar ideia sobre isso quando o ano virar.",
+                "Tomara. Tudo fica melhor com gente conhecida por perto."
               ]
             },
             "epistemic": "inferred"
@@ -231,19 +230,19 @@
       "cooldown_days": 6,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "An unsettled choice between us.",
-        "pt": "Uma escolha pendente entre nós."
+        "en": "Big choices between us.",
+        "pt": "Decisões grandes entre nós."
       },
       "lines": {
         "en": [
-          "If you and I ever have something big to settle, neither of us gets to just steamroll the other.",
-          "Closer we get, more it matters that we actually hash big choices out instead of one person calling the shots.",
-          "Whenever a real decision comes up between us, I want us both in the room before anything's locked in."
+          "If we ever face a big decision, neither of us gets to just steamroll the other.",
+          "The closer we get, the more we need to talk big choices out together. Nobody calls the shots alone.",
+          "Whenever something big comes up between us, we both get a say before anything's final."
         ],
         "pt": [
-          "Se um dia a gente tiver algo grande para resolver junto, nenhum dos dois pode sair passando por cima do outro.",
-          "Quanto mais próximos ficamos, mais importa decidir as coisas grandes juntos, sem ninguém mandando sozinho.",
-          "Quando surgir uma escolha de peso entre nós, quero que os dois opinem antes de bater o martelo."
+          "Se a gente enfrentar uma decisão grande, nenhum dos dois pode sair passando por cima do outro.",
+          "Quanto mais próximos ficamos, mais a gente precisa resolver as coisas grandes juntos, sem ninguém mandar sozinho.",
+          "Quando surgir algo grande entre nós, quero que os dois opinem antes de fechar qualquer coisa."
         ]
       },
       "replies": [
@@ -256,16 +255,17 @@
           "tone": "plain",
           "outcome": "accepted",
           "label": {
-            "en": "We talk it out first, always.",
-            "pt": "A gente conversa bem antes de decidir."
+            "en": "We'll talk it through together first.",
+            "pt": "A gente sempre conversa junto antes."
           },
           "phrases": [
-            "we should talk it through first"
+            "we should talk it through first",
+            "we decide things together"
           ],
           "requires_any": [
-            "should",
             "through",
-            "first"
+            "first",
+            "together"
           ],
           "disposition": {
             "trust": 4,
@@ -287,12 +287,12 @@
             "lines": {
               "en": [
                 "Deal. Saves us both from trying to read minds.",
-                "Right. Say what we actually mean, even if it takes an extra evening.",
-                "That works for me. Better to hash it out slowly than regret rushing it."
+                "Good. We say what we mean, even if it takes all evening.",
+                "Works for me. Better to take our time than rush it and regret it."
               ],
               "pt": [
-                "Combinado. Assim ninguém precisa ficar tentando adivinhar o que o outro pensa.",
-                "Isso. Falar claro logo de cara, mesmo que leve uma noite inteira.",
+                "Combinado. Assim ninguém precisa tentar adivinhar o que o outro pensa.",
+                "Ótimo. A gente fala o que pensa de verdade, mesmo que leve a noite toda.",
                 "Por mim tudo certo. Melhor conversar com calma do que correr e se arrepender."
               ]
             },
@@ -308,15 +308,16 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "What happens if we pull different ways?",
-            "pt": "E se a gente quiser rumos diferentes?"
+            "en": "What if we want different things?",
+            "pt": "E se a gente quiser coisas diferentes?"
           },
           "phrases": [
+            "what if we pull different ways",
             "what if we want different things"
           ],
           "requires_any": [
-            "want",
             "different",
+            "ways",
             "things"
           ],
           "disposition": {
@@ -331,14 +332,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Then we put it on the table. Disagreeing doesn't mean we're turning on each other.",
-                "We see where we can meet halfway, and own up fast if there's no halfway to find.",
-                "Better to say 'no, that doesn't work for me' out loud than nod along and stew about it later."
+                "Then we say it out loud. Disagreeing doesn't mean we're turning on each other.",
+                "We see if we can meet halfway, and admit it fast if we can't.",
+                "I'd want you to say 'no, that won't work' instead of nodding along and staying mad later."
               ],
               "pt": [
-                "Aí a gente bota as cartas na mesa. Discordar não quer dizer virar as costas um para o outro.",
-                "A gente procura um meio-termo, e admite logo se não houver onde ceder.",
-                "Melhor falar na cara que não dá do que concordar da boca para fora e guardar mágoa."
+                "Aí a gente fala na cara. Discordar não quer dizer virar as costas um pro outro.",
+                "A gente tenta achar um meio-termo, e assume logo se não der.",
+                "Prefiro que você diga logo que não dá, em vez de concordar da boca pra fora e guardar mágoa."
               ]
             },
             "prompt": {
@@ -366,30 +367,29 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Nobody walks away feeling cheated. If you're giving something up, you get to say it stings.",
-                      "Something we can both actually live with, not one of us biting our tongue all winter.",
-                      "Clear eyes on what each person trades off, and no shame in revisiting it if things shift."
+                      "Nobody walks away feeling cheated. If giving something up stings, you get to say so.",
+                      "We pick something we can both live with, instead of one of us staying bitter all winter.",
+                      "We're both honest about what we give up, and we can rethink it if things change."
                     ],
                     "pt": [
-                      "Ninguém sai achando que levou a pior. Se alguém abriu mão de algo, pode falar sem culpa.",
-                      "Algo com que os dois consigam conviver bem, sem ninguém engolir sapo o ano todo.",
-                      "Os dois sabendo exatamente o que cederam, e podendo rever tudo se a maré mudar."
+                      "Ninguém sai sentindo que levou a pior. Se abrir mão de algo doer, pode falar.",
+                      "A gente escolhe algo com que os dois consigam viver bem, sem ninguém engolir sapo o inverno todo.",
+                      "Os dois ficam claros sobre o que cederam, e a gente pode rever se as coisas mudarem."
                     ]
                   },
                   "temporal": "current"
                 },
                 "label": {
-                  "en": "How do you split the difference fairly?",
+                  "en": "How do we find a fair compromise?",
                   "pt": "Como achar um meio-termo justo?"
                 },
                 "phrases": [
-                  "what would a fair compromise look like"
+                  "what does a fair compromise look like",
+                  "how do you split the difference"
                 ],
                 "requires_any": [
                   "fair",
                   "compromise",
-                  "look",
-                  "like",
                   "difference"
                 ]
               },
@@ -409,31 +409,30 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Fair. Everybody has hard stops, and caring about someone doesn't erase them.",
-                      "True enough. Better to point those lines out early than step on them by accident.",
-                      "Then say so straight out. Last thing I want is a half-hearted yes that turns sour."
+                      "Of course. Everyone has limits, and caring about someone doesn't erase them.",
+                      "I get that. Better to say where those lines are early than cross them by mistake.",
+                      "Then tell me straight up. I'd hate getting a forced yes that makes you resent me."
                     ],
                     "pt": [
-                      "Justo. Todo mundo tem seus limites, e gostar de alguém não apaga isso.",
-                      "Verdade. Melhor avisar onde não dá para mexer antes de alguém pisar na bola.",
-                      "Então fala direto. A última coisa que quero é um sim sem vontade que azeda depois."
+                      "Claro. Todo mundo tem seus limites, e gostar de alguém não apaga isso.",
+                      "Eu entendo. Melhor avisar onde tá o limite cedo do que cruzar sem querer.",
+                      "Então fala direto. Não quero um sim forçado que depois vire ressentimento."
                     ]
                   },
                   "temporal": "current"
                 },
                 "label": {
-                  "en": "Some lines I just won't bend on.",
-                  "pt": "Tem coisa que eu não cedo."
+                  "en": "There are some lines I just stand firm on.",
+                  "pt": "Tem limites que eu não abro mão."
                 },
                 "phrases": [
-                  "some things arent worth compromising on"
+                  "some lines i have to stand firm on",
+                  "some things i stick to"
                 ],
                 "requires_any": [
-                  "some",
-                  "things",
-                  "arent",
-                  "worth",
-                  "compromising"
+                  "lines",
+                  "firm",
+                  "stick"
                 ]
               }
             ],

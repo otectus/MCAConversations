@@ -35,6 +35,12 @@ public final class GiftTracker {
         if (PrivateItemGuard.shouldSkipGiftTracking(stack)) {
             return;
         }
+        // MCA still handles the gift itself. What Conversations layers on top (recognition, gratitude,
+        // need relief, a settled promise) is generic material, withheld for a villager Townstead owns.
+        if (!dev.otectus.mcaconversations.compat.policy.InteractionPolicy.generic(player, villager,
+                dev.otectus.mcaconversations.compat.policy.InteractionPolicy.Surface.SOCIAL)) {
+            return;
+        }
         // An accepted gift is a real meeting whatever the gift-memory settings below say, so it
         // counts toward recognition on its own (Stability spec §8.5). It pays no familiarity.
         dev.otectus.mcaconversations.conversation.Relationships.creditContact(villager, player);

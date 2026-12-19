@@ -54,16 +54,21 @@ public abstract class TownsteadRpgDialogueScreenMixin implements DialogueHostScr
     @Unique private boolean mcaconversations$released;
     @Unique private boolean mcaconversations$closedByServer;
     @Unique private boolean mcaconversations$skipSessionLifecycle;
-    @Unique private boolean mcaconversations$storyHandoff;
 
+    /**
+     * Claims Townstead's screen as this mod's graphical frontend only for a villager the server granted
+     * a generic route on this screen. A Persona, a story, a costume, or a villager whose route is still
+     * pending or unknown keeps a purely native screen: no lifecycle claim, no digit capture, no local
+     * clearing and no close packet from this mod.
+     */
     @Inject(method = "<init>", at = @At("RETURN"), require = 0, remap = false)
     private void mcaconversations$claimDialogueScreen(@Coerce Object villager, CallbackInfo ci) {
         mcaconversations$closedByServer = false;
-        mcaconversations$storyHandoff = dev.otectus.mcaconversations.client.townstead
-                .TownsteadDialogueGuiOverride.consumePendingStoryHandoff(villagerUUID);
         boolean isCostume = dev.otectus.mcaconversations.client.townstead
                 .TownsteadDialogueGuiOverride.isCostumeScreen(this);
-        mcaconversations$skipSessionLifecycle = isCostume || mcaconversations$storyHandoff;
+        boolean granted = dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient
+                .genericGranted(villagerUUID);
+        mcaconversations$skipSessionLifecycle = isCostume || !granted;
         if (mcaconversations$skipSessionLifecycle
                 || dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
                         .shouldSuppressScreen(this)) {
@@ -96,16 +101,6 @@ public abstract class TownsteadRpgDialogueScreenMixin implements DialogueHostScr
         closeByUser();
     }
 
-    @Inject(method = "afterStory", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
-    private void mcaconversations$afterStoryHandoff(CallbackInfo ci) {
-        if (!mcaconversations$storyHandoff) {
-            return;
-        }
-        mcaconversations$storyHandoff = false;
-        closeByUser();
-        ci.cancel();
-    }
-
     @Unique
     private void mcaconversations$releaseScreen() {
         dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
@@ -126,7 +121,11 @@ public abstract class TownsteadRpgDialogueScreenMixin implements DialogueHostScr
             cancellable = true, require = 0, remap = false)
     private void mcaconversations$numberedChoice(int keyCode, int scanCode, int modifiers,
                                                 CallbackInfoReturnable<Boolean> cir) {
-        if (dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride.isCostumeScreen(this)) {
+        if (mcaconversations$skipSessionLifecycle || mcaconversations$released
+                || dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride.isCostumeScreen(this)
+                || !dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient
+                        .numericOverlayGranted(villagerUUID)) {
+            // Not ours: every key, digits included, goes to Townstead's own handling.
             return;
         }
         if (TownsteadClientV1.available()) {

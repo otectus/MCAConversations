@@ -155,7 +155,8 @@ public final class ExpressionDirector {
      * relieved a need. Public: the gift itself was given in plain view.
      */
     public static void stateTransition(Entity villager, ServerPlayer player, ReactionSemantic semantic) {
-        if (villager == null || player == null || semantic == null || !outcomesAllowed()) {
+        if (villager == null || player == null || semantic == null || !outcomesAllowed()
+                || dev.otectus.mcaconversations.compat.policy.EffectGuard.withheld(player, villager)) {
             return;
         }
         if (backend() == ExpressionPolicy.Backend.TOWNSTEAD_LEGACY) {
@@ -179,7 +180,8 @@ public final class ExpressionDirector {
      * is inherited; Townstead's own gates decide, and {@code backend = NONE} turns it off.
      */
     public static void legacyImmediate(Entity villager, ServerPlayer player, ConversationOutcomes.ReactionRequest request) {
-        if (villager == null || player == null || request == null || backend() == ExpressionPolicy.Backend.NONE) {
+        if (villager == null || player == null || request == null || backend() == ExpressionPolicy.Backend.NONE
+                || dev.otectus.mcaconversations.compat.policy.EffectGuard.withheld(player, villager)) {
             return;
         }
         Set<String> tags = Set.of(ReactionSemantic.NAMESPACE + ":semantic/" + ReactionSemantic.sanitize(request.semantic()));
@@ -195,7 +197,8 @@ public final class ExpressionDirector {
      */
     public static boolean invite(Entity villager, ServerPlayer viewer, String profile) {
         if (villager == null || viewer == null || profile == null || backend() != ExpressionPolicy.Backend.NATIVE
-                || !ambientAllowed() || !McaConversationsConfig.expressionsEnabled()) {
+                || !ambientAllowed() || !McaConversationsConfig.expressionsEnabled()
+                || dev.otectus.mcaconversations.compat.policy.EffectGuard.withheld(viewer, villager)) {
             return false;
         }
         ExpressionContext context = new ExpressionContext(ExpressionTrigger.ATTENTION_INVITATION, Optional.empty(),

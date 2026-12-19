@@ -12,14 +12,14 @@
   "return_question": "conversations.cat.heartstead",
   "leave_lines": {
     "en": [
-      "Take a breather when you need one. I'll look after myself too.",
-      "Glad you stopped by. Feels lighter already.",
-      "See you soon — try not to run yourself ragged out there."
+      "Take a break when you need one. I'll look after myself too.",
+      "Glad you stopped by. I already feel a bit better.",
+      "See you around. Try not to wear yourself out."
     ],
     "pt": [
-      "Respira um pouco quando precisar. Eu também vou me cuidar.",
-      "Bom demais você ter parado pra conversar. Já até aliviou.",
-      "Até logo — vê se não se esgota por aí."
+      "Dá uma pausa quando precisar. Eu também vou me cuidar.",
+      "Que bom que passou por aqui. Já tô me sentindo melhor.",
+      "Até mais. Vê se não se acaba de cansaço por aí."
     ]
   },
   "ages": [
@@ -27,30 +27,30 @@
     "adult"
   ],
   "leave_label": {
-    "en": "I'll let you catch your breath.",
-    "pt": "Vou deixar você recuperar o fôlego."
+    "en": "Go get some rest for a bit.",
+    "pt": "Vai descansar um pouco."
   },
   "followup": {
     "prompt": {
-      "en": "How are you holding up now?",
-      "pt": "Como você está se sentindo agora?"
+      "en": "How are you feeling now?",
+      "pt": "Como você tá se sentindo agora?"
     },
     "leave": {
-      "en": "Alright, take good care of yourself.",
-      "pt": "Certo, cuida bem de você."
+      "en": "Alright, take care of yourself.",
+      "pt": "Beleza, se cuida direitinho."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Some hours feel heavy, some feel bright, and having a neighbor check in always tips the scale.",
-        "Managing appetite, rest, and company around here takes effort, though today's treating me alright.",
-        "You get good days and rough days in equal measure, so you take the calm moments when they come."
+        "Some days drag on, some go great, and having a friend check in always helps.",
+        "Staying fed, rested, and social takes work, but today's been alright.",
+        "You get good days and rough days, so I enjoy the easy ones while they last."
       ],
       "pt": [
-        "Tem hora que o dia pesa, tem hora que clareia, e alguém parar pra saber sempre melhora.",
-        "Dar conta de comida, descanso e companhia dá trabalho, mas hoje até que estou indo bem.",
-        "Dias bons e dias difíceis vêm na mesma medida, então a gente aproveita a calmaria."
+        "Tem dia que arrasta, tem dia que rende, e um amigo parar pra conversar sempre ajuda.",
+        "Dar conta de comer direito, dormir e ver gente dá trabalho, mas hoje tá indo bem.",
+        "Tem dia bom e dia puxado, então eu aproveito os tranquilos enquanto duram."
       ]
     },
     "open": {
@@ -69,19 +69,19 @@
         "heartstead_lowest_need"
       ],
       "prompt": {
-        "en": "Checking in on your mood and energy.",
-        "pt": "Como anda seu humor e disposição."
+        "en": "Checking in on how you're feeling.",
+        "pt": "Vendo como anda seu humor."
       },
       "lines": {
         "en": [
-          "Honestly? Feeling %2$s today, and %3$s is what's nagging at me most.",
-          "Could be worse, though my mood's leaning %2$s while %3$s waits for attention.",
-          "I keep pushing through chores, even with %3$s wearing at me and my spirits looking %2$s."
+          "Honestly, I'm feeling %2$s today, and %3$s is what's bugging me most.",
+          "Could be worse. I'm a little %2$s right now, mostly because of %3$s.",
+          "I'm trying to get through my chores, even though %3$s has me feeling %2$s."
         ],
         "pt": [
-          "Pra falar a verdade, hoje estou meio %2$s, e %3$s é o que mais anda pesando.",
-          "Podia ser pior, mas o humor ficou %2$s enquanto %3$s pede atenção.",
-          "Vou seguindo com as tarefas, mesmo sentindo falta de %3$s e um clima %2$s."
+          "Pra ser sincero, hoje tô meio %2$s, e %3$s é o que mais tá me incomodando.",
+          "Podia ser pior. Tô meio %2$s agora, mais por causa de %3$s.",
+          "Tô tentando dar conta das tarefas, mas %3$s tá me deixando %2$s."
         ]
       },
       "replies": [
@@ -94,19 +94,18 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "You deserve a real break and decent company.",
-            "pt": "Você merece uma pausa de verdade e boa companhia."
+            "en": "Sounds like you need a real break and some company.",
+            "pt": "Parece que você precisa de uma pausa e boa companhia."
           },
           "phrases": [
-            "you deserve a break and good company"
+            "sounds like you need a real break and some company"
           ],
           "phrases_pt": [
-            "voce merece uma pausa e boa companhia"
+            "parece que voce precisa de uma pausa e boa companhia"
           ],
           "requires_any": [
-            "deserve",
+            "break",
             "company",
-            "merece",
             "pausa",
             "companhia"
           ],
@@ -141,12 +140,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Saying that out loud makes it easier to actually slow down for once.",
-                "Thank you. Just someone noticing before I collapse means a lot."
+                "Yeah, maybe I should actually sit down for a minute instead of rushing.",
+                "Thanks. It's nice when somebody actually notices."
               ],
               "pt": [
-                "Ouvir isso me ajuda a realmente diminuir o ritmo uma vez na vida.",
-                "Valeu mesmo. Só de você reparar já alivia bastante."
+                "É, acho que eu devia mesmo sentar um pouco em vez de ficar nessa correria.",
+                "Valeu mesmo. É bom demais quando alguém repara."
               ]
             },
             "epistemic": "observed",
@@ -163,21 +162,20 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What's been weighing on your spirits lately?",
-            "pt": "O que tem pesado no seu ânimo ultimamente?"
+            "en": "What's been draining your energy lately?",
+            "pt": "O que tem sugado sua energia ultimamente?"
           },
           "phrases": [
-            "whats been weighing on your spirits"
+            "whats been draining your energy lately"
           ],
           "phrases_pt": [
-            "o que tem pesado no seu animo"
+            "o que tem sugado sua energia ultimamente"
           ],
           "requires_any": [
-            "weighing",
-            "spirits",
-            "pesado",
-            "animo",
-            "ultimamente"
+            "draining",
+            "energy",
+            "sugado",
+            "energia"
           ],
           "disposition": {
             "familiarity": 2
@@ -192,12 +190,12 @@
             ],
             "lines": {
               "en": [
-                "Mostly %2$s sitting in the back of my mind all afternoon.",
-                "Little things stack up faster than you think — especially %2$s."
+                "Mostly %2$s stuck in the back of my head all afternoon.",
+                "Little stuff piles up fast, especially with %2$s going on."
               ],
               "pt": [
-                "Mais essa sensação de %2$s que não larga a cabeça desde cedo.",
-                "As pequenas coisas vão acumulando rápido — ainda mais %2$s."
+                "Mais %2$s, que não sai da minha cabeça desde cedo.",
+                "As coisinhas vão acumulando rápido, ainda mais com %2$s."
               ]
             },
             "epistemic": "observed",
@@ -215,20 +213,20 @@
           "outcome": "appreciated",
           "label": {
             "en": "Let's go grab a bite or stretch our legs.",
-            "pt": "Vamos comer algo ou caminhar um pouco."
+            "pt": "Vamos comer alguma coisa ou esticar as pernas."
           },
           "phrases": [
-            "lets go grab a bite or stretch"
+            "lets go grab a bite or stretch our legs"
           ],
           "phrases_pt": [
-            "vamos comer algo ou caminhar"
+            "vamos comer alguma coisa ou esticar as pernas"
           ],
           "requires_any": [
             "grab",
             "stretch",
+            "bite",
             "comer",
-            "caminhar",
-            "bite"
+            "esticar"
           ],
           "disposition": {
             "warmth": 2,
@@ -251,12 +249,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Fresh air sounds way better than staring at another chore list.",
-                "Lead the way when you're ready — a real outing would fix half my day."
+                "Fresh air sounds way better than staring at more chores.",
+                "Lead the way! Getting out for a bit will fix my whole afternoon."
               ],
               "pt": [
-                "Ar fresco parece mil vezes melhor do que outra tarefa acumulada.",
-                "Quando quiser a gente vai — sair um pouco já resolve metade do meu dia."
+                "Pegar um ar parece mil vezes melhor do que encarar mais tarefa.",
+                "Bora, pode ir na frente! Sair um pouco já salva a minha tarde."
               ]
             },
             "epistemic": "observed",
@@ -280,19 +278,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "What puts you back on your feet.",
+        "en": "What helps turn a rough day around.",
         "pt": "O que te devolve o bom humor."
       },
       "lines": {
         "en": [
-          "Sometimes a single warm meal or ten minutes of real laughter shifts an entire week.",
-          "People around here think stamina is endless, till one evening your shoulders just quit.",
-          "I notice right away when the square feels quiet — folks need company as much as bread."
+          "Sometimes a hot meal or one good laugh can turn a whole week around.",
+          "Everyone acts like they can work nonstop, right up until they're too tired to move.",
+          "I can tell right away when the square gets too empty. People need company just as much as food."
         ],
         "pt": [
-          "Às vezes uma refeição quente ou dez minutos de risada mudam a semana inteira.",
-          "Muita gente acha que o fôlego dura pra sempre, até o corpo pedir arrego de vez.",
-          "Eu reparo logo quando a praça fica quieta — a gente precisa de companhia tanto quanto de pão."
+          "Às vezes uma comida quente ou uma boa risada já mudam a semana toda.",
+          "Todo mundo acha que aguenta trabalhar sem parar, até o corpo pedir arrego de vez.",
+          "Eu noto na hora quando a praça fica vazia. A gente precisa de companhia tanto quanto de comida."
         ]
       },
       "replies": [
@@ -305,21 +303,20 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "At least tomorrow isn't carrying today's mud.",
-            "pt": "Pelo menos amanhã começa limpo, sem a lama de hoje."
+            "en": "Well, you're stuck with me now, so your day's saved.",
+            "pt": "Bom, agora você tá preso comigo, então o dia tá salvo."
           },
           "phrases": [
-            "tomorrow isnt carrying todays mud"
+            "youre stuck with me now so your days saved"
           ],
           "phrases_pt": [
-            "amanha comeca limpo sem a lama de hoje"
+            "agora voce ta preso comigo entao o dia ta salvo"
           ],
           "requires_any": [
-            "tomorrow",
-            "mud",
-            "amanha",
-            "limpo",
-            "lama"
+            "stuck",
+            "saved",
+            "preso",
+            "salvo"
           ],
           "disposition": {
             "warmth": 2,
@@ -345,12 +342,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Fair point. Fresh sunrise wipes the slate whether my boots are clean or not.",
-                "Alright, you win — got a chuckle out of me after all."
+                "Hah, big talk. Somehow it actually is helping, though.",
+                "Alright, alright, you got a laugh out of me."
               ],
               "pt": [
-                "Faz sentido. O sol nasce de novo querendo ou não.",
-                "Tá bom, você venceu — conseguiu arrancar um sorriso meu."
+                "Haha, olha a moral. Mas pior que tá ajudando mesmo.",
+                "Tá bom, você venceu. Conseguiu me fazer rir."
               ]
             },
             "epistemic": "observed",
@@ -395,12 +392,12 @@
             ],
             "lines": {
               "en": [
-                "Honestly? %2$s, hands down, with nobody shouting from down the lane.",
-                "Give me an evening for %2$s and I wake up a different person."
+                "Honestly? %2$s, hands down, with nobody yelling for me.",
+                "Give me one evening for %2$s and I wake up feeling brand new."
               ],
               "pt": [
-                "Sinceramente? %2$s, sem ninguém me chamando lá da esquina.",
-                "Me dá uma tarde livre pra %2$s que acordo outra pessoa."
+                "Sinceramente? %2$s, sem ninguém me chamando lá de fora.",
+                "Me dá uma noite livre pra %2$s que eu acordo novinho em folha."
               ]
             },
             "epistemic": "observed",
@@ -418,18 +415,18 @@
           "outcome": "rebuffed",
           "label": {
             "en": "Everyone here has the same chores. Tough it out.",
-            "pt": "Todo mundo aqui faz o mesmo esforço. Aguenta firme."
+            "pt": "Todo mundo aqui tem as mesmas tarefas. Aguenta firme."
           },
           "phrases": [
             "everyone here has the same chores tough it out"
           ],
           "phrases_pt": [
-            "todo mundo faz o mesmo esforco aguenta firme"
+            "todo mundo tem as mesmas tarefas aguenta firme"
           ],
           "requires_any": [
             "chores",
             "tough",
-            "esforco",
+            "tarefas",
             "aguenta"
           ],
           "disposition": {
@@ -443,12 +440,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Message received. I'll keep my own pace to myself.",
-                "Right. Back to work then."
+                "Got it. I'll keep it to myself next time.",
+                "Sure. Back to work then."
               ],
               "pt": [
-                "Entendido. Guardo o meu cansaço só pra mim então.",
-                "Certo. De volta ao serviço."
+                "Entendido. Da próxima vez eu guardo pra mim.",
+                "Beleza. De volta pro trabalho então."
               ]
             },
             "epistemic": "observed",
@@ -498,19 +495,19 @@
       "max_mentions_per_7_days": 2,
       "vars_used": [],
       "prompt": {
-        "en": "The quiet has been sitting heavily on you.",
-        "pt": "O silêncio andou pesando por aqui."
+        "en": "Feeling pretty lonely lately.",
+        "pt": "Andando meio sozinho ultimamente."
       },
       "lines": {
         "en": [
-          "Feels like I've spent all day hearing footsteps pass without a single real word shared.",
-          "Funny how crowded a village can look when nobody actually stops to talk.",
-          "Truth is, I'm glad it was you walking past. Been pretty lonely on my own today."
+          "I've been hearing people walk past all day, and nobody's even stopped to say hi.",
+          "Crazy how busy this place looks, yet you can still go all afternoon without talking to anyone.",
+          "I'm really glad you walked by. It's been kind of lonely out here today."
         ],
         "pt": [
-          "Parece que passei o dia inteiro só ouvindo passos sem trocar duas palavras de verdade.",
-          "Engraçado como a vila pode estar cheia e mesmo assim dar um vazio danado.",
-          "Ainda bem que foi você passando por aqui. Hoje a solidão pesou."
+          "Passei o dia inteiro ouvindo gente passar e ninguém parou nem pra dar um oi.",
+          "Incrível como a vila tá cheia, mas às vezes você passa a tarde sem conversar com ninguém.",
+          "Ainda bem que você passou por aqui. Hoje bateu uma solidão chata."
         ]
       },
       "replies": [
@@ -523,20 +520,20 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I'm right here now. Tell me what's on your mind.",
-            "pt": "Agora estou aqui. Me conta o que passa na sua cabeça."
+            "en": "I'm here now. Tell me what's been going on.",
+            "pt": "Agora tô aqui. Me conta o que tá acontecendo."
           },
           "phrases": [
-            "im right here now tell me whats on your mind"
+            "im here now tell me whats been going on"
           ],
           "phrases_pt": [
-            "agora estou aqui me conta o que passa na sua cabeca"
+            "agora to aqui me conta o que ta acontecendo"
           ],
           "requires_any": [
             "here",
             "tell",
             "conta",
-            "cabeca"
+            "acontecendo"
           ],
           "disposition": {
             "warmth": 3,
@@ -570,12 +567,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "You make the whole square feel warmer just by pulling up a minute.",
-                "Needed that more than I admitted. Stay a spell whenever you can."
+                "You make the whole place feel better just by stopping to chat.",
+                "I needed that more than I thought. Come hang out whenever you're free."
               ],
               "pt": [
-                "Você muda o clima da praça inteira só de parar um pouco.",
-                "Eu precisava disso mais do que queria admitir. Aparece sempre que puder."
+                "Só de você parar pra conversar já melhora o clima da praça toda.",
+                "Eu tava precisando disso mais do que imaginava. Aparece sempre que der."
               ]
             },
             "epistemic": "observed",
@@ -592,20 +589,20 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Let's take a stroll past the square together.",
-            "pt": "Vamos dar uma volta juntos pela vila."
+            "en": "Let's take a walk around the square together.",
+            "pt": "Vamos dar uma volta juntos pela praça."
           },
           "phrases": [
-            "lets take a stroll past the square"
+            "lets take a walk around the square"
           ],
           "phrases_pt": [
-            "vamos dar uma volta juntos pela vila"
+            "vamos dar uma volta juntos pela praca"
           ],
           "requires_any": [
-            "stroll",
+            "walk",
             "square",
             "volta",
-            "vila"
+            "praca"
           ],
           "disposition": {
             "warmth": 2,
@@ -623,12 +620,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Yes, please! Ten paces out the door will clear my head right up.",
-                "With pleasure. Let's catch a breeze and trade proper stories."
+                "Yes, please! Just walking around for a bit will clear my head.",
+                "I'd love that. Let's get some air and catch up."
               ],
               "pt": [
-                "Com certeza! Só de andar um pouco já espairece tudo.",
-                "Bora! Vamos pegar um vento e conversar direito."
+                "Com certeza! Só de andar um pouco já espairece a cabeça.",
+                "Bora! Vamos pegar um vento e botar o papo em dia."
               ]
             },
             "epistemic": "observed",
@@ -677,14 +674,14 @@
       },
       "lines": {
         "en": [
-          "My stomach's practically growling louder than the anvil. All I can picture is %2$s.",
-          "Skipped lunch for errands and now %2$s is the only thought left in my head.",
-          "Somebody mentioned %2$s earlier and it's ruined my concentration for the hour."
+          "My stomach's growling louder than the anvil. All I can think about is %2$s.",
+          "I skipped lunch to run errands, and now I can't get %2$s out of my head.",
+          "Somebody mentioned %2$s earlier, and I haven't been able to focus since."
         ],
         "pt": [
-          "Minha barriga está roncando mais alto que bigorna. Só consigo pensar em %2$s.",
-          "Pulei o almoço pras entregas e agora só me vem %2$s na cabeça.",
-          "Falaram de %2$s mais cedo e pronto — acabou minha concentração."
+          "Minha barriga tá roncando mais alto que bigorna. Só penso em %2$s.",
+          "Pulei o almoço pra resolver umas coisas e agora não tiro %2$s da cabeça.",
+          "Alguém falou de %2$s mais cedo e acabou com a minha concentração."
         ]
       },
       "replies": [
@@ -697,14 +694,14 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Let's head to a local spot and eat together.",
-            "pt": "Vamos comer juntos em algum lugar da vila."
+            "en": "Let's go grab something to eat together.",
+            "pt": "Vamos lá comer alguma coisa juntos."
           },
           "phrases": [
-            "lets head to a local spot and eat together"
+            "lets go grab something to eat together"
           ],
           "phrases_pt": [
-            "vamos comer juntos em algum lugar da vila"
+            "vamos la comer alguma coisa juntos"
           ],
           "requires_any": [
             "eat",
@@ -734,11 +731,11 @@
             "lines": {
               "en": [
                 "Now you're talking! Best idea anyone's had all day.",
-                "Don't tease me — I'll gladly sit down for a warm plate with you."
+                "Don't tease me. I'd love to sit down for some real food with you."
               ],
               "pt": [
                 "Agora sim! Melhor ideia que alguém teve o dia inteiro.",
-                "Fala sério! Vou adorar sentar pra comer algo quente com você."
+                "Nem brinca! Vou adorar sentar pra comer uma comida de verdade com você."
               ]
             },
             "epistemic": "observed",
@@ -755,20 +752,20 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What kept you away from the table?",
-            "pt": "O que te segurou longe da mesa?"
+            "en": "What kept you from grabbing a meal earlier?",
+            "pt": "O que te segurou longe da comida hoje?"
           },
           "phrases": [
-            "what kept you away from the table"
+            "what kept you from grabbing a meal earlier"
           ],
           "phrases_pt": [
-            "o que te segurou longe da mesa"
+            "o que te segurou longe da comida hoje"
           ],
           "requires_any": [
             "kept",
-            "table",
+            "meal",
             "segurou",
-            "mesa"
+            "comida"
           ],
           "disposition": {
             "familiarity": 2
@@ -780,12 +777,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "One errand turned into three and suddenly supper was halfway here.",
-                "Lost track of the sun completely until my knees reminded me."
+                "One quick errand turned into three, and suddenly it was almost dinnertime.",
+                "I totally lost track of time until my stomach started yelling at me."
               ],
               "pt": [
-                "Uma entrega virou três e quando vi já estava quase de noite.",
-                "Perdi totalmente a noção da hora até a fraqueza bater."
+                "Uma coisinha rápida virou três, e quando vi já tava quase na hora da janta.",
+                "Perdi totalmente a noção da hora até a barriga começar a reclamar."
               ]
             },
             "epistemic": "observed",
@@ -827,19 +824,19 @@
       "max_mentions_per_7_days": 2,
       "vars_used": [],
       "prompt": {
-        "en": "Restless and looking for a spark.",
-        "pt": "Com tédio procurando alguma distração."
+        "en": "Bored and looking for something to do.",
+        "pt": "Entediado procurando o que fazer."
       },
       "lines": {
         "en": [
-          "Same fence posts, same sky, same routine — my head's itching for something lively to break the day.",
-          "If I watch paint dry any longer, I'll start naming the brushstrokes.",
-          "Tell me there's a game, a trip to the zoo, or any excuse to shake off this rut."
+          "Same roads, same chores, same routine. I need something fun to shake up the day.",
+          "If today stays this boring, I'm going to start counting cobblestones.",
+          "Tell me there's a game, a zoo trip, or any excuse to get out of this rut."
         ],
         "pt": [
-          "Mesma cerca, mesmo caminho, mesma rotina — estou precisando de alguma coisa animada hoje.",
-          "Se eu ficar mais uma hora sem fazer nada diferente, vou enlouquecer de tédio.",
-          "Me diz que tem algum passeio, um jogo ou desculpa pra sair desse marasmo."
+          "Mesma rua, mesma tarefa, mesma rotina. Tô precisando de algo animado pra mudar o dia.",
+          "Se continuar nesse tédio, daqui a pouco vou começar a contar as pedras do chão.",
+          "Me diz que tem um jogo, um passeio no zoológico ou qualquer coisa pra sair desse tédio."
         ]
       },
       "replies": [
@@ -852,17 +849,17 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I've got a story that'll wake you right up.",
+            "en": "I've got a joke that'll wake you right up.",
             "pt": "Tenho uma piada que vai te animar na hora."
           },
           "phrases": [
-            "ive got a story thatll wake you up"
+            "ive got a joke thatll wake you right up"
           ],
           "phrases_pt": [
             "tenho uma piada que vai te animar"
           ],
           "requires_any": [
-            "story",
+            "joke",
             "wake",
             "piada",
             "animar"
@@ -888,12 +885,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Hah! Alright, that genuinely broke the fog. Always good timing from you.",
-                "Just what I needed — nothing wakes a sleepy village like a sharp joke."
+                "Hah! Okay, that actually got me. You've always got good timing.",
+                "Man, I needed a good laugh. Thanks for that."
               ],
               "pt": [
-                "Haha! Pronto, espantou o tédio na hora. Você sempre acerta o momento.",
-                "Era exatamente disso que eu precisava!"
+                "Haha! Tá bom, essa foi boa. Você sempre acerta na hora.",
+                "Nossa, eu tava precisando dar risada. Valeu mesmo!"
               ]
             },
             "epistemic": "observed",
@@ -910,18 +907,18 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How about heading to the water to fish?",
+            "en": "Want to go fishing down by the water?",
             "pt": "Que tal ir pescar lá na beira da água?"
           },
           "phrases": [
-            "how about heading to the water to fish"
+            "want to go fishing down by the water"
           ],
           "phrases_pt": [
             "que tal ir pescar na beira da agua"
           ],
           "requires_any": [
+            "fishing",
             "water",
-            "fish",
             "pescar",
             "agua"
           ],
@@ -941,12 +938,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Grabbing a rod beats pacing the flagstones any afternoon. Count me in.",
-                "Quiet water and a shot at a catch? Best offer I've heard all week."
+                "Grabbing a fishing rod beats hanging around here bored. Count me in!",
+                "Sitting by the river and maybe catching dinner? Best offer I've had all week."
               ],
               "pt": [
-                "Pegar uma vara de pesca ganha de longe de ficar parado aqui. Tô dentro!",
-                "Água calma e chance de pegar um peixe? Melhor convite da semana."
+                "Pegar a vara de pesca ganha fácil de ficar parado aqui. Tô dentro!",
+                "Ficar na beira do rio e ainda tentar pegar a janta? Melhor convite da semana."
               ]
             },
             "epistemic": "observed",

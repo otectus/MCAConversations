@@ -12,14 +12,14 @@
   "return_question": "conversations.cat.heartstead",
   "leave_lines": {
     "en": [
-      "Neighbors keep life interesting, even on prickly days.",
-      "Glad I could talk that through without turning it into square-wide drama.",
-      "Take care — tell folks I said hello if you cross paths."
+      "Neighbors keep things interesting around here, even on rough days.",
+      "Glad I could vent without the whole town hearing about it.",
+      "See you around. Tell everyone I said hi if you run into them."
     ],
     "pt": [
-      "Os vizinhos deixam a vida animada, até nos dias mais complicados.",
-      "Bom poder conversar sobre isso sem virar fofoca na praça toda.",
-      "Se cuida — manda um abraço pro pessoal se cruzar com eles."
+      "Os vizinhos deixam tudo animado por aqui, até nos dias mais chatos.",
+      "Que bom poder desabafar sem a vila inteira ficar sabendo.",
+      "A gente se vê. Manda um oi pro pessoal se cruzar com eles."
     ]
   },
   "ages": [
@@ -27,30 +27,30 @@
     "adult"
   ],
   "leave_label": {
-    "en": "Let's leave folks to their own business for now.",
-    "pt": "Deixa o pessoal com as histórias deles por hoje."
+    "en": "We can talk about everyone else later.",
+    "pt": "Depois a gente conversa mais sobre o pessoal."
   },
   "followup": {
     "prompt": {
-      "en": "Anyone else around town on your mind?",
-      "pt": "Mais alguém da vila que você queria comentar?"
+      "en": "Anyone else around town you want to talk about?",
+      "pt": "Tem mais alguém da vila que você queria comentar?"
     },
     "leave": {
-      "en": "Keep the peace out there.",
-      "pt": "Fica em paz por aí."
+      "en": "Take it easy out there.",
+      "pt": "Vai na paz por aí."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Living elbow-to-elbow means friendships spark quickly, rivalries flare up, and hearts keep everybody guessing.",
-        "Between old friends, stubborn rivals, and quiet affection, nobody around here is ever truly a stranger for long.",
-        "Half the stories in town start over shared bread and end with somebody holding a grudge or catching feelings."
+        "When everybody lives right next door, friendships, rivalries, and crushes happen fast.",
+        "You can't stay a stranger here for long. Everyone knows who's getting along and who isn't.",
+        "A normal evening at the table can end with a silly argument or two people falling for each other."
       ],
       "pt": [
-        "Viver lado a lado faz amizades crescerem rápido, rixas aparecerem e corações mudarem de rumo.",
-        "Entre grandes amigos, rivais teimosos e afetos discretos, ninguém fica desconhecido por muito tempo.",
-        "Metade das histórias daqui começa numa mesa dividida e termina em reconciliação ou romance."
+        "Morando todo mundo tão perto, amizades, birras e paixões acontecem rápido.",
+        "Aqui ninguém fica desconhecido por muito tempo. Todo mundo sabe quem tá se dando bem e quem não tá.",
+        "Um jantar comum pode acabar numa briguinha boba ou com dois vizinhos se apaixonando."
       ]
     },
     "open": {
@@ -68,19 +68,19 @@
         "heartstead_friend"
       ],
       "prompt": {
-        "en": "The people closest to you around the village.",
-        "pt": "As pessoas mais próximas de você na vila."
+        "en": "Your close friends around town.",
+        "pt": "Seus amigos mais próximos na vila."
       },
       "lines": {
         "en": [
-          "Lately I've been counting on %2$s whenever the week gets noisy. Good friends are worth gold.",
-          "Funny how one steady ally like %2$s makes every setback in this village bearable.",
-          "If I'm ever looking for real company around sunset, odds are %2$s is where I head first."
+          "I've been leaning on %2$s a lot lately. Having good people in your corner makes all the difference.",
+          "Whenever a rough week hits, spending time with %2$s gets me back on my feet.",
+          "If I just want good company after work, I usually go look for %2$s first."
         ],
         "pt": [
-          "Ultimamente tenho contado muito com %2$s quando a semana aperta. Amizade assim vale ouro.",
-          "Engraçado como ter alguém firme como %2$s deixa qualquer perrengue mais leve.",
-          "Quando procuro companhia sincera no fim da tarde, quase sempre é com %2$s que converso."
+          "Tenho contado muito com %2$s ultimamente. Ter gente boa por perto faz toda a diferença.",
+          "Quando a semana aperta, passar um tempo com %2$s já me dá outro ânimo.",
+          "Se eu só quero boa companhia depois do trabalho, quase sempre procuro %2$s primeiro."
         ]
       },
       "replies": [
@@ -93,20 +93,20 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What brought the two of you closer?",
-            "pt": "O que aproximou vocês dois?"
+            "en": "How did you get so close?",
+            "pt": "Como vocês ficaram tão próximos?"
           },
           "phrases": [
-            "what brought you closer together"
+            "how did you become so close"
           ],
           "phrases_pt": [
-            "o que aproximou voces dois"
+            "como voces ficaram tao proximos"
           ],
           "requires_any": [
-            "closer",
-            "together",
-            "aproximou",
-            "voces"
+            "close",
+            "become",
+            "proximos",
+            "ficaram"
           ],
           "disposition": {
             "familiarity": 2,
@@ -119,12 +119,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Just trading jokes between shifts until one day we realized we'd trust each other with anything.",
-                "Honestly? Showing up on a rainy evening when nobody else bothered."
+                "We just kept trading jokes between shifts until I realized I'd trust them with anything.",
+                "Showing up for me on a pouring rain night when nobody else bothered. You don't forget that."
               ],
               "pt": [
-                "Só trocando conversa entre os turnos até perceber que confiava de olhos fechados.",
-                "Aparecendo num dia chuvoso em que mais ninguém lembrou."
+                "A gente foi trocando risada nos intervalos até eu ver que podia confiar de olhos fechados.",
+                "Aparecer numa noite de chuva pesada quando mais ninguém lembrou. Isso a gente não esquece."
               ]
             },
             "epistemic": "observed",
@@ -141,18 +141,18 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "You're easy to warm up to once folks know you.",
-            "pt": "Fica fácil gostar de você quando a gente te conhece."
+            "en": "You're really easy to like once people get to know you.",
+            "pt": "É muito fácil gostar de você quando a gente te conhece."
           },
           "phrases": [
-            "youre easy to warm up to"
+            "youre easy to like once people know you"
           ],
           "phrases_pt": [
-            "fica facil gostar de voce"
+            "e facil gostar de voce quando te conhece"
           ],
           "requires_any": [
-            "warm",
             "easy",
+            "like",
             "gostar",
             "conhece"
           ],
@@ -180,12 +180,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Careful, you're going to make me blush right here in the street.",
-                "Takes one kind soul to recognize another. Appreciate hearing that from you."
+                "Careful, keep talking like that and I'll blush right here in the street.",
+                "Aw, stop it. Coming from you, that actually means a lot."
               ],
               "pt": [
-                "Cuidado que assim você me deixa sem jeito aqui na rua.",
-                "Um coração bom reconhece o outro. Adorei ouvir isso de você."
+                "Cuidado, se continuar assim eu fico sem graça bem aqui no meio da rua.",
+                "Para com isso, vai. Ouvir isso de você faz meu dia melhor."
               ]
             },
             "epistemic": "observed",
@@ -202,19 +202,19 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "If there's tension with anyone, let's smooth it out.",
-            "pt": "Se tiver algum atrito com alguém, posso ajudar a resolver."
+            "en": "If you're ever clashing with someone, I can help smooth things over.",
+            "pt": "Se algum dia você se estranhar com alguém, posso ajudar a resolver."
           },
           "phrases": [
-            "if theres tension lets smooth it out"
+            "i can help smooth things over"
           ],
           "phrases_pt": [
-            "se tiver atrito posso ajudar a resolver"
+            "posso ajudar a resolver se estranhar"
           ],
           "requires_any": [
-            "tension",
             "smooth",
-            "atrito",
+            "clashing",
+            "estranhar",
             "resolver"
           ],
           "disposition": {
@@ -228,12 +228,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Good to know somebody around here cares about keeping the village steady.",
-                "I'll remember that — most arguments shrink fast once both sides slow down."
+                "Good to know you'd actually step in instead of just watching the drama.",
+                "I'll keep that in mind. Most fights blow over fast once both sides actually listen."
               ],
               "pt": [
-                "Bom saber que alguém se importa em manter a paz da vila.",
-                "Vou lembrar disso — quase toda briga diminui quando os dois param pra ouvir."
+                "Bom saber que você ajudaria de verdade em vez de só ficar assistindo a briga.",
+                "Vou lembrar disso. Quase toda briga passa rápido quando os dois param pra se ouvir."
               ]
             },
             "epistemic": "observed",
@@ -257,19 +257,19 @@
         "acknowledge"
       ],
       "prompt": {
-        "en": "What makes a bond last around here.",
-        "pt": "O que faz um laço durar de verdade."
+        "en": "What actually makes relationships last.",
+        "pt": "O que faz um relacionamento durar de verdade."
       },
       "lines": {
         "en": [
-          "Anyone can laugh when tables are full; you learn who really cares when tempers fray.",
-          "Flirting is easy in sunny weather, though real loyalty takes honest apologies when words slip.",
-          "I remember small gestures way longer than grand speeches."
+          "Anyone can smile when things are going great. You find out who really cares when things get messy.",
+          "Flirting's easy when everyone's in a good mood. Real loyalty is owning up when you mess up.",
+          "Little everyday favors stick with me way longer than big romantic speeches."
         ],
         "pt": [
-          "Qualquer um sorri com a mesa farta; você conhece as pessoas de verdade quando o clima fecha.",
-          "Galanteio em dia bonito é fácil, mas lealdade pede pedido de desculpas sincero quando erramos.",
-          "Eu guardo gestos pequenos na memória por muito mais tempo que grandes discursos."
+          "Quando tá tudo bem, qualquer um sorri. Você descobre quem se importa de verdade na hora do aperto.",
+          "Flertar quando tá tudo tranquilo é fácil. Lealdade mesmo é assumir quando a gente pisa na bola.",
+          "Pequenos cuidados no dia a dia me marcam muito mais do que grandes discursos."
         ]
       },
       "replies": [
@@ -282,20 +282,20 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Remembering you matters to me too.",
-            "pt": "Cuidar de você também importa muito pra mim."
+            "en": "Looking out for you really means a lot to me.",
+            "pt": "Cuidar de você significa muito pra mim."
           },
           "phrases": [
-            "caring for you matters to me too"
+            "looking out for you means a lot"
           ],
           "phrases_pt": [
-            "cuidar de voce importa muito pra mim"
+            "cuidar de voce significa muito pra mim"
           ],
           "requires_any": [
-            "caring",
-            "matters",
+            "looking",
+            "means",
             "cuidar",
-            "importa"
+            "significa"
           ],
           "disposition": {
             "trust": 2,
@@ -323,12 +323,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Saying it plainly like that means more than flowers ever could.",
-                "Hold onto that — folks like us don't cross paths every season."
+                "Hearing you just say it out loud like that beats flowers any day.",
+                "Don't go changing on me, alright? People like you are hard to find."
               ],
               "pt": [
-                "Falar com essa sinceridade vale mais que qualquer presente.",
-                "Guarda isso — gente que se entende assim é rara."
+                "Ouvir você falar isso na lata vale muito mais do que flores.",
+                "Não muda esse jeito não, tá? Gente como você é difícil de achar."
               ]
             },
             "epistemic": "observed",
@@ -345,20 +345,20 @@
           "tone": "blunt",
           "outcome": "rebuffed",
           "label": {
-            "en": "Sounds overly dramatic for a small village.",
-            "pt": "Parece drama demais pra uma vila tão pequena."
+            "en": "Bit dramatic for a small town, isn't it?",
+            "pt": "Meio dramático pra uma vila tão pequena, né?"
           },
           "phrases": [
-            "sounds overly dramatic for a small village"
+            "bit dramatic for a small town"
           ],
           "phrases_pt": [
-            "parece drama demais pra uma vila pequena"
+            "meio dramatico pra uma vila pequena"
           ],
           "requires_any": [
             "dramatic",
-            "village",
-            "drama",
-            "vila"
+            "town",
+            "dramatico",
+            "pequena"
           ],
           "disposition": {
             "warmth": -2,
@@ -371,12 +371,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Fair enough. Small villages still have real people inside them, though.",
-                "I'll keep my thoughts to myself then."
+                "Yeah, well, small towns still have real people with real feelings.",
+                "Alright, message received. I'll keep it to myself next time."
               ],
               "pt": [
-                "Tudo bem. Mesmo numa vila pequena as pessoas têm coração.",
-                "Então vou guardar isso comigo."
+                "Pois é, mas vila pequena ainda tem gente de verdade com sentimento.",
+                "Entendi o recado. Da próxima vez eu guardo pra mim."
               ]
             },
             "epistemic": "observed",
@@ -425,19 +425,19 @@
         "heartstead_rival"
       ],
       "prompt": {
-        "en": "Friction with %2$s.",
-        "pt": "Clima pesado com %2$s."
+        "en": "Not getting along with %2$s.",
+        "pt": "Clima chato com %2$s."
       },
       "lines": {
         "en": [
-          "Don't repeat this all over the tavern, but every time %2$s walks past, my jaw clenches.",
-          "Had words with %2$s recently and neither of us backed down half an inch.",
-          "I try to keep things civil, yet %2$s knows every single button to push."
+          "Keep this between us, okay? Every time %2$s walks by, I lose my patience.",
+          "Got into it with %2$s the other day, and neither of us was willing to back down.",
+          "I really try to stay polite, but %2$s knows every single button to push."
         ],
         "pt": [
-          "Não espalha na taverna, mas toda vez que %2$s passa por perto já fecha o tempo.",
-          "Bati boca com %2$s faz pouco tempo e nenhum dos dois cedeu um centímetro.",
-          "Eu tento manter a educação, mas %2$s parece escolher o jeito certo de me tirar do sério."
+          "Fica entre a gente, tá? Toda vez que %2$s passa por perto, minha paciência vai embora.",
+          "Bati boca com %2$s esses dias, e nenhum de nós dois quis dar o braço a torcer.",
+          "Eu tento manter a calma, mas %2$s sabe direitinho como me tirar do sério."
         ]
       },
       "replies": [
@@ -450,20 +450,20 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Take a breath first — grudges rot faster than apples.",
-            "pt": "Respira fundo antes — mágoa estraga o dia de quem carrega."
+            "en": "Give it a breather. Holding a grudge just wears you out.",
+            "pt": "Dá um tempo nisso. Guardar mágoa só acaba cansando você."
           },
           "phrases": [
-            "grudges rot faster than apples"
+            "holding a grudge just wears you out"
           ],
           "phrases_pt": [
-            "magoa estraga o dia de quem carrega"
+            "guardar magoa so cansa voce"
           ],
           "requires_any": [
-            "grudges",
-            "apples",
+            "grudge",
+            "breather",
             "magoa",
-            "estraga"
+            "guardar"
           ],
           "disposition": {
             "respect": 2,
@@ -483,12 +483,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Ugh... hate when you make sense. Give me a day and I'll try talking civilly.",
-                "Maybe I flared up quicker than needed. Appreciate the steady voice."
+                "Ugh, I hate it when you're right. Give me a day and I'll try talking it out.",
+                "Yeah, maybe I snapped too fast. Thanks for talking me down."
               ],
               "pt": [
-                "Afe... pior que você tem razão. Me dá um tempo e tento conversar numa boa.",
-                "Talvez eu tenha esquentado rápido demais. Valeu pelo conselho sensato."
+                "Aff, odeio quando você tem razão. Me dá um dia e eu tento conversar numa boa.",
+                "É, talvez eu tenha perdido a cabeça rápido demais. Valeu por me dar um toque."
               ]
             },
             "epistemic": "observed",
@@ -505,20 +505,20 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What kicked the argument off?",
-            "pt": "O que começou essa discussão?"
+            "en": "What started the argument?",
+            "pt": "O que começou essa briga?"
           },
           "phrases": [
-            "what kicked the argument off"
+            "what started the argument"
           ],
           "phrases_pt": [
-            "o que comecou essa discussao"
+            "o que comecou essa briga"
           ],
           "requires_any": [
-            "kicked",
+            "started",
             "argument",
             "comecou",
-            "discussao"
+            "briga"
           ],
           "disposition": {
             "familiarity": 2
@@ -530,12 +530,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Pride, mostly — one sharp remark in front of neighbors and neither of us swallowed it.",
-                "Started over something small, and now both of us forgot half the reason why."
+                "Mostly stubbornness. One snide comment in front of the neighbors, and we both dug in.",
+                "Something dumb, honestly. At this point I'm not even sure what we're still mad about."
               ],
               "pt": [
-                "Orgulho, na maior parte — uma resposta atravessada na frente de todo mundo.",
-                "Começou por bobagem, e agora virou teimosia dos dois lados."
+                "Orgulho, basicamente. Uma patada na frente dos vizinhos e ninguém quis deixar barato.",
+                "Uma besteira, pra falar a verdade. Agora nem sei mais direito por que a gente ainda tá brigando."
               ]
             },
             "epistemic": "observed",
@@ -575,19 +575,19 @@
       "max_mentions_per_7_days": 3,
       "vars_used": [],
       "prompt": {
-        "en": "Things have been tense between the two of us.",
-        "pt": "O clima ficou estranho entre nós dois."
+        "en": "Things have been tense between us.",
+        "pt": "O clima tá meio pesado entre a gente."
       },
       "lines": {
         "en": [
-          "We've got unfinished tension between us, and pretending everything's fine won't mend it.",
-          "Look, I still remember how sharp things got last time we fell out.",
-          "If we want to patch things up properly, it takes patience — not one rushed line."
+          "Look, we haven't really worked things out yet, and pretending nothing happened won't fix it.",
+          "I'm not just going to forget how heated things got last time we argued.",
+          "Patching things up takes a little time. One quick chat isn't going to erase everything."
         ],
         "pt": [
-          "Tem coisa mal resolvida entre nós dois, e fingir que nada aconteceu não conserta.",
-          "Olha, eu ainda lembro bem da última vez que a gente se desentendeu.",
-          "Se você quer fazer as pazes de verdade, leva tempo e sinceridade."
+          "Olha, a gente ainda não se resolveu direito, e fingir que nada aconteceu não vai consertar.",
+          "Não dá pra simplesmente esquecer o jeito que a gente discutiu da última vez.",
+          "Fazer as pazes leva um tempinho. Uma conversa rápida não apaga tudo de uma vez."
         ]
       },
       "replies": [
@@ -600,11 +600,11 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "I'm truly sorry. I want to make this right over time.",
-            "pt": "Me desculpa de verdade. Quero consertar isso aos poucos."
+            "en": "I'm really sorry. I want to make things right.",
+            "pt": "Me desculpa mesmo. Eu quero consertar isso."
           },
           "phrases": [
-            "im sorry i want to make this right"
+            "im sorry i want to make things right"
           ],
           "phrases_pt": [
             "me desculpa quero consertar isso"
@@ -638,12 +638,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "It'll take more than one evening to forget completely, though hearing you own it is a real start.",
-                "Alright. Let's take it step by step and earn back what slipped."
+                "I'm not going to forget it overnight, but hearing you admit it actually helps.",
+                "Okay. Let's take it slow and see how things go from here."
               ],
               "pt": [
-                "Não apaga tudo numa hora, mas ouvir você assumir já é um recomeço honesto.",
-                "Tá bom. Vamos aos poucos, um passo de cada vez."
+                "Não vou esquecer da noite pro dia, mas ouvir você assumir já ajuda bastante.",
+                "Tá bom. Vamos devagar e a gente vê como as coisas andam daqui pra frente."
               ]
             },
             "epistemic": "observed",
@@ -660,19 +660,19 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What would help rebuild trust between us?",
-            "pt": "O que ajudaria a reconstruir nossa confiança?"
+            "en": "What can I do to earn your trust back?",
+            "pt": "O que eu posso fazer pra reconquistar sua confiança?"
           },
           "phrases": [
-            "what would help rebuild trust"
+            "what can i do to earn your trust back"
           ],
           "phrases_pt": [
-            "o que ajudaria a reconstruir confianca"
+            "o que faco pra reconquistar sua confianca"
           ],
           "requires_any": [
-            "rebuild",
+            "earn",
             "trust",
-            "reconstruir",
+            "reconquistar",
             "confianca"
           ],
           "disposition": {
@@ -686,12 +686,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Consistency. Show up decently tomorrow and the day after, without empty promises.",
-                "Mean what you say, listen when I speak, and let time prove the rest."
+                "Just treat me right tomorrow, and the day after that. Actions beat promises.",
+                "Say what you mean, actually listen to me, and give it some time."
               ],
               "pt": [
-                "Constância. Trata direito amanhã e depois, sem promessa vazia.",
-                "Fala sério, escuta quando eu responder, e deixa o tempo provar."
+                "Me trata bem amanhã e depois de amanhã também. Atitude vale mais que promessa.",
+                "Fala a verdade, me escuta de verdade, e deixa o tempo fazer a parte dele."
               ]
             },
             "epistemic": "observed",

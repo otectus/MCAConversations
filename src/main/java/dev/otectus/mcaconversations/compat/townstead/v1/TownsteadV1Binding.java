@@ -29,9 +29,12 @@ import java.util.Set;
  * <p>Only {@code com.aetherianartificer.townstead.api.v1} interfaces and their record accessors, plus
  * the one documented constant {@code Cursor.START}. Nothing under {@code api.impl.v1}, no private
  * state and no Townstead internal — with exactly one isolated exception, {@link #FALLBACK_OWNERS}:
- * the 0.8.0 v1 facade has no Persona or story policy, so {@link TownsteadCapability#STORY_POLICY}
- * binds three accessible static methods by exact signature, as the plan allows for a temporary
- * fallback. A record's canonical constructor is not part of Townstead's contract, so the one
+ * the v1 facade (0.8.0 to 0.8.2) has no Persona, story, costume or by-UUID Persona lookup, so the
+ * ownership capabilities ({@link TownsteadCapability#STORY_POLICY} through
+ * {@link TownsteadCapability#PERSONA_REGISTRY}) bind public read methods of those classes by exact
+ * signature, as the plan allows for a temporary fallback: static methods, plus the one instance read
+ * {@code PersonaInstances.isPersona(UUID)} on the instance {@code PersonaInstances.get(MinecraftServer)}
+ * returns. A record's canonical constructor is not part of Townstead's contract, so the one
  * constructor bound ({@code ReactionCause}, which has no tag-carrying factory in revision 2) is
  * isolated to {@link #REACTION_CAUSE_CTOR}, probed by exact parameter list, and replaced by the
  * {@code ReactionCause.context} factory when it is missing.
@@ -68,7 +71,9 @@ public final class TownsteadV1Binding {
     public static final int VERIFIED_REVISION = 2;
 
     /** Internal Townstead classes the {@link TownsteadCapability#STORY_POLICY} fallback binds. */
-    public static final List<String> FALLBACK_OWNERS = List.of("persona.PersonaVoice", "persona.PersonaNameMask");
+    public static final List<String> FALLBACK_OWNERS = List.of("persona.PersonaVoice", "persona.PersonaNameMask",
+            "story.StoryService", "replace.WildCostume", "profession.career.CareerTreeOpener",
+            "persona.PersonaInstances");
 
     enum Kind { FACADE, ACCESSOR, STATIC, CTOR, FIELD, TYPE }
 
@@ -84,9 +89,17 @@ public final class TownsteadV1Binding {
         @Nullable
         final TownsteadCapability capability;
         final boolean fallback;
+        /** For a fallback whose result is itself a Townstead type: that exact class, relative to {@link #TOWNSTEAD}. */
+        @Nullable
+        final String returnOwner;
 
         private Member(Kind kind, String owner, String name, Class<?> returnType, List<String> parameters,
                        @Nullable TownsteadCapability capability, boolean fallback) {
+            this(kind, owner, name, returnType, parameters, capability, fallback, null);
+        }
+
+        private Member(Kind kind, String owner, String name, Class<?> returnType, List<String> parameters,
+                       @Nullable TownsteadCapability capability, boolean fallback, @Nullable String returnOwner) {
             this.kind = kind;
             this.owner = owner;
             this.name = name;
@@ -94,6 +107,7 @@ public final class TownsteadV1Binding {
             this.parameters = List.copyOf(parameters);
             this.capability = capability;
             this.fallback = fallback;
+            this.returnOwner = returnOwner;
         }
 
         @Nullable
@@ -149,6 +163,23 @@ public final class TownsteadV1Binding {
         return add(new Member(Kind.STATIC, owner, name, Object.class, List.of(params), cap, true));
     }
 
+    /** A fallback with a primitive return, so a wrong return shape fails to bind instead of mis-reading. */
+    private static Member fallbackBoolean(String owner, String name, TownsteadCapability cap, String... params) {
+        return add(new Member(Kind.STATIC, owner, name, boolean.class, List.of(params), cap, true));
+    }
+
+    /** An exact-signature internal static whose result must be exactly {@code returnOwner}. */
+    private static Member fallbackReturning(String owner, String name, String returnOwner, TownsteadCapability cap,
+                                            String... params) {
+        return add(new Member(Kind.STATIC, owner, name, Object.class, List.of(params), cap, true, returnOwner));
+    }
+
+    /** An exact-signature internal instance method returning {@code boolean}. */
+    private static Member fallbackInstanceBoolean(String owner, String name, TownsteadCapability cap,
+                                                  String... params) {
+        return add(new Member(Kind.FACADE, owner, name, boolean.class, List.of(params), cap, true));
+    }
+
     private static Member type(String owner, TownsteadCapability cap) {
         return add(new Member(Kind.TYPE, owner, "", Object.class, List.of(), cap, false));
     }
@@ -164,6 +195,12 @@ public final class TownsteadV1Binding {
     private static final String STRING = "java.lang.String";
     private static final String UUID_T = "java.util.UUID";
     private static final String V_VILLAGE_ID = "v1:model.VillageId";
+    /**
+     * MCA's villager class, whose package root differs by build ({@code forge.net.conczin.mca.entity}
+     * on Forge, {@code net.conczin.mca.entity} on NeoForge, older roots on older builds). Matched by
+     * its {@code .entity.VillagerEntityMCA} suffix; a caller must pass only an entity MCA recognises.
+     */
+    static final String MCA_VILLAGER = "mca:villager";
 
     private static final TownsteadCapability VILLAGER = TownsteadCapability.READ_VILLAGER;
     private static final TownsteadCapability NEEDS = TownsteadCapability.READ_NEEDS;
@@ -625,10 +662,33 @@ public final class TownsteadV1Binding {
     public static final Member WS_DIMENSION = get("model.WorksiteSnapshot", "dimension", Object.class, EVENTS);
     public static final Member WS_VILLAGE = get("model.WorksiteSnapshot", "village", Object.class, EVENTS);
 
-    // --- STORY_POLICY: the isolated, exact-signature fallback (see FALLBACK_OWNERS)
+    // --- Persona, story and costume ownership: the isolated, exact-signature fallbacks (see FALLBACK_OWNERS).
+    // Each is its own capability, so a missing mask never withdraws recognition and a missing story
+    // probe never withdraws either. Every one is a read: no mutator (play, knows, tellFamilyName...) is bound.
     public static final Member PERSONA_OF = fallback("persona.PersonaVoice", "of", STORY, ENTITY);
-    public static final Member NAME_MASK_FOR_PLAYER = fallback("persona.PersonaNameMask", "forPlayer", STORY, PLAYER);
-    public static final Member NAME_MASK_FOR_ANYONE = fallback("persona.PersonaNameMask", "forAnyone", STORY, SERVER);
+    public static final Member NAME_MASK_FOR_PLAYER = fallback("persona.PersonaNameMask", "forPlayer",
+            TownsteadCapability.PERSONA_NAME_MASK, PLAYER);
+    public static final Member NAME_MASK_FOR_ANYONE = fallback("persona.PersonaNameMask", "forAnyone",
+            TownsteadCapability.PERSONA_PUBLIC_MASK, SERVER);
+    public static final Member STORY_OF = fallback("story.StoryService", "storyOf",
+            TownsteadCapability.STORY_CANDIDATE, PLAYER, MCA_VILLAGER);
+    public static final Member STORY_ACTIVE_GIVERS = fallback("story.StoryService", "activeGivers",
+            TownsteadCapability.STORY_CANDIDATE, PLAYER);
+    public static final Member STORY_IN_SCENE = fallbackBoolean("story.StoryService", "inScene",
+            TownsteadCapability.STORY_SCENE, MCA_VILLAGER);
+    public static final Member COSTUME_HAS = fallbackBoolean("replace.WildCostume", "has",
+            TownsteadCapability.COSTUME_HOST, ENTITY);
+    public static final Member CAREER_IS_SCRIBE = fallbackBoolean("profession.career.CareerTreeOpener", "isScribe",
+            TownsteadCapability.CAREER_TREE_LINK, MCA_VILLAGER);
+    public static final Member CAREER_ON_DUTY = fallbackBoolean("profession.career.CareerTreeOpener", "isOnDuty",
+            TownsteadCapability.CAREER_TREE_LINK, MCA_VILLAGER);
+    // The Persona registry, for villagers known only by UUID. Both are reads on the server thread:
+    // get(server) is Townstead's own SavedData accessor (computeIfAbsent; the constructor marks
+    // nothing dirty), isPersona is a map lookup. remove/dismiss/add and the rest are never bound.
+    public static final Member PERSONA_REGISTRY_GET = fallbackReturning("persona.PersonaInstances", "get",
+            "persona.PersonaInstances", TownsteadCapability.PERSONA_REGISTRY, SERVER);
+    public static final Member PERSONA_REGISTRY_IS = fallbackInstanceBoolean("persona.PersonaInstances",
+            "isPersona", TownsteadCapability.PERSONA_REGISTRY, UUID_T);
 
     /** Every member, in declaration order: the single source of truth for what this adapter touches. */
     public static final List<Member> MANIFEST = List.copyOf(ALL);
@@ -952,6 +1012,10 @@ public final class TownsteadV1Binding {
             if (member.returnType.isPrimitive() && candidate.getReturnType() != member.returnType) {
                 continue;
             }
+            if (member.returnOwner != null
+                    && !candidate.getReturnType().getName().equals(TOWNSTEAD + member.returnOwner)) {
+                continue;
+            }
             return candidate;
         }
         throw new NoSuchMethodException(member.name + member.parameters);
@@ -963,6 +1027,12 @@ public final class TownsteadV1Binding {
         }
         for (int i = 0; i < actual.length; i++) {
             String want = expected.get(i);
+            if (MCA_VILLAGER.equals(want)) {
+                if (!actual[i].getName().endsWith(".entity.VillagerEntityMCA")) {
+                    return false;
+                }
+                continue;
+            }
             String name = want.startsWith("v1:") ? ROOT + want.substring(3) : want;
             if (!actual[i].getName().equals(name)) {
                 return false;

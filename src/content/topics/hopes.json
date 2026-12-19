@@ -12,12 +12,12 @@
     "en": [
       "Check back with me in a few months.",
       "Here's hoping it actually sticks.",
-      "That's the idea, anyway. We'll see what the year thinks of it."
+      "That's the plan, anyway. We'll see how the year goes."
     ],
     "pt": [
       "Me cobra isso daqui a uns meses.",
       "Tomara que saia mesmo do papel.",
-      "A ideia é essa. Agora é ver no que dá."
+      "A ideia é essa. Vamos ver como o ano corre."
     ]
   },
   "ages": [
@@ -35,7 +35,7 @@
     },
     "leave": {
       "en": "That's plenty for one year.",
-      "pt": "Já dá para um ano inteiro."
+      "pt": "Já dá pra um ano inteiro."
     }
   },
   "scenes": [
@@ -73,19 +73,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "Something for this spring.",
-        "pt": "Algo para esta primavera."
+        "en": "Something for this spring",
+        "pt": "Algo pra esta primavera"
       },
       "lines": {
         "en": [
           "This spring, I want to pick up a craft and actually stick with it past the first week.",
           "Ideally? I find one thing I'm terrible at right now and get decent at it before winter hits.",
-          "I'm tired of starting things in April and dropping them by June. This year I want something that stays."
+          "I'm tired of starting projects every spring and dropping them by summer. I want one that lasts."
         ],
         "pt": [
-          "Nesta primavera, quero pegar algo para aprender e não largar na primeira semana.",
-          "Se desse tudo certo, eu escolheria uma coisa que faço mal hoje e ficaria bom nela antes do inverno.",
-          "Cansei de começar alguma coisa quando o tempo abre e largar antes do inverno. Quero achar algo que dure."
+          "Nesta primavera, quero pegar um ofício pra aprender e não largar na primeira semana.",
+          "Se der certo, escolho uma coisa que faço mal hoje e fico decente nela antes do inverno.",
+          "Cansei de começar projetos toda primavera e largar no verão. Quero um que dure."
         ]
       },
       "replies": [
@@ -98,16 +98,17 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What keeps you from dropping it early?",
+            "en": "What would keep you sticking with it?",
             "pt": "O que faria você não largar no meio?"
           },
           "phrases": [
-            "what would make it worth sticking with"
+            "what would make it worth sticking with",
+            "what keeps you from quitting early"
           ],
           "requires_any": [
-            "make",
             "sticking",
-            "dropping"
+            "quitting",
+            "worth"
           ],
           "disposition": {
             "familiarity": 2
@@ -121,12 +122,12 @@
             "lines": {
               "en": [
                 "Actually liking the messy part. If I only care about the finished thing, I quit fast.",
-                "Seeing my hands get steadier over time. Slow is fine, as long as I'm not stuck in place.",
+                "Seeing myself get a little smoother each week. Slow is fine, as long as I'm not stuck.",
                 "Messing up the first try and still wanting another go the next morning."
               ],
               "pt": [
-                "Gostar até da parte bagunçada. Se eu só ligar para o resultado pronto, desanimo rápido.",
-                "Ver que minhas mãos estão pegando o jeito. Pode ser devagar, só não quero ficar empacado.",
+                "Gostar até da parte bagunçada. Se eu só ligar pro resultado pronto, desanimo rápido.",
+                "Ver que tô pegando o jeito a cada semana. Pode ser devagar, só não quero ficar empacado.",
                 "Errar feio na primeira tentativa e ainda acordar com vontade de tentar de novo."
               ]
             },
@@ -151,7 +152,7 @@
           "requires_any": [
             "hope",
             "find",
-            "something",
+            "clicks",
             "learning"
           ],
           "disposition": {
@@ -166,12 +167,12 @@
               "en": [
                 "Thanks. That's a nicer way to start the season than just making a list of chores.",
                 "Same here. Mostly I just need to give myself a fair shot before deciding I'm terrible at it.",
-                "Appreciate that. Half the battle is just picking something and starting."
+                "Appreciate that. Usually the hardest part is just picking one thing and starting."
               ],
               "pt": [
-                "Valeu. É um jeito bem melhor de começar a estação do que só somar tarefa.",
-                "Também espero. Só preciso insistir um pouco antes de achar que não sirvo para isso.",
-                "Agradeço. Já é meio caminho andado ter vontade de tentar."
+                "Valeu. É um jeito bem melhor de começar a estação do que só juntar tarefa.",
+                "Também espero. Só preciso insistir um pouco antes de achar que não sirvo pra isso.",
+                "Agradeço. O mais difícil quase sempre é escolher uma coisa e começar."
               ]
             },
             "epistemic": "inferred",
@@ -228,19 +229,19 @@
       "cooldown_days": 6,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "Something you rarely say aloud.",
-        "pt": "Algo que quase não conta."
+        "en": "Something you rarely say out loud",
+        "pt": "Algo que você quase não conta"
       },
       "lines": {
         "en": [
-          "Between you and me, I want to pull my weight here without turning into nothing but chores.",
-          "Doing good work matters to me, sure. Still, I'd like a few hours a week that nobody else gets to claim.",
-          "Everyone around here prides themselves on staying busy, so it feels odd to say, but I want a life outside my chores."
+          "Between you and me, I want to do my share here without my whole life turning into chores.",
+          "Doing good work matters to me. Still, I'd like a few hours a week nobody else gets to claim.",
+          "Everyone here brags about staying busy, so it feels weird to say, but I want time outside chores."
         ],
         "pt": [
-          "Falando sério, eu quero ajudar por aqui sem virar só um monte de tarefa andando.",
+          "Aqui entre nós, quero fazer minha parte sem a minha vida virar só um monte de tarefa.",
           "Fazer um trabalho bem feito importa. Mesmo assim, queria umas horas na semana que fossem só minhas.",
-          "Todo mundo aqui se orgulha de viver ocupado, então até parece estranho dizer, mas quero ter vida além do serviço."
+          "Todo mundo aqui se gaba de viver ocupado, então parece estranho dizer, mas quero tempo além do serviço."
         ]
       },
       "replies": [
@@ -257,13 +258,13 @@
             "pt": "O que ajudaria de verdade nisso?"
           },
           "phrases": [
-            "what would move it along",
-            "what would make it likelier"
+            "what would make that easier",
+            "what would help make room for it"
           ],
           "requires_any": [
-            "move",
-            "likelier",
-            "actually"
+            "actually",
+            "easier",
+            "room"
           ],
           "disposition": {
             "trust": 3,
@@ -280,12 +281,12 @@
               "en": [
                 "Learning when to stop for the day. There's always one more loose end begging for attention.",
                 "Not saying yes to every favor just because I happen to be standing nearby.",
-                "Actually protecting an evening now and then. If I don't claim the time, something else will."
+                "Setting aside an evening now and then. If I don't block it off, something else eats it."
               ],
               "pt": [
-                "Aprender a hora de parar no fim do dia. Sempre aparece mais uma coisinha para resolver.",
-                "Parar de aceitar todo favor só porque eu estava por perto na hora.",
-                "Guardar uma noite livre de verdade de vez em quando. Se eu não defender esse tempo, outra coisa engole."
+                "Aprender a hora de parar no fim do dia. Sempre aparece mais uma coisinha pra resolver.",
+                "Parar de aceitar todo favor só porque eu tava por perto na hora.",
+                "Guardar uma noite livre de vez em quando. Se eu não reservar esse tempo, outra coisa engole."
               ]
             },
             "epistemic": "inferred"
@@ -330,14 +331,14 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Good. Half the village doesn't need to weigh in on how I spend my evenings.",
+                "Good. The whole village doesn't need an opinion on how I spend my evenings.",
                 "Thanks for that. Saying it out loud to one person is plenty.",
-                "I appreciate it. It's easier to be honest when it stays quiet."
+                "Appreciate it. Way easier to be honest when it won't make the rounds by morning."
               ],
               "pt": [
-                "Que bom. Não preciso da vila inteira dando palpite no que eu faço da minha noite.",
-                "Valeu mesmo. Falar para uma pessoa só já basta.",
-                "Agradeço. Fica bem mais fácil falar o que penso quando não vira conversa pela vila."
+                "Que bom. A vila inteira não precisa dar palpite no que eu faço da minha noite.",
+                "Valeu mesmo. Contar pra uma pessoa só já basta.",
+                "Agradeço. Bem mais fácil falar a verdade sabendo que não vai virar fofoca."
               ]
             },
             "epistemic": "inferred",

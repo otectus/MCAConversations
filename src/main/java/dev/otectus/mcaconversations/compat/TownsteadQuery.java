@@ -80,10 +80,16 @@ public record TownsteadQuery(Source source, Field field, Op op, List<JsonPrimiti
     static {
         // --- villager ---------------------------------------------------------------------------
         // Needs: an unreadable need is missing, never healthy; a switched-off one reads "disabled".
-        field(Source.VILLAGER, "needs.hunger", Type.INT, s -> known(s) ? s.villager().needs().hunger() : null);
-        field(Source.VILLAGER, "needs.thirst", Type.INT, s -> known(s) ? s.villager().needs().thirst() : null);
-        field(Source.VILLAGER, "needs.fatigue", Type.INT, s -> known(s) ? s.villager().needs().fatigue() : null);
-        field(Source.VILLAGER, "needs.energy", Type.INT, s -> known(s) ? s.villager().needs().energy() : null);
+        // A raw number answers only while its own need is simulated: a disabled need's stored value is
+        // a sentinel, and reading it as a level would turn "not simulated" into "fine".
+        field(Source.VILLAGER, "needs.hunger", Type.INT,
+                s -> enabled(s, TownsteadNeedLevel.HUNGER) ? s.villager().needs().hunger() : null);
+        field(Source.VILLAGER, "needs.thirst", Type.INT,
+                s -> enabled(s, TownsteadNeedLevel.THIRST) ? s.villager().needs().thirst() : null);
+        field(Source.VILLAGER, "needs.fatigue", Type.INT,
+                s -> enabled(s, TownsteadNeedLevel.ENERGY) ? s.villager().needs().fatigue() : null);
+        field(Source.VILLAGER, "needs.energy", Type.INT,
+                s -> enabled(s, TownsteadNeedLevel.ENERGY) ? s.villager().needs().energy() : null);
         field(Source.VILLAGER, "needs.collapsed", Type.BOOL, s -> known(s) ? s.villager().needs().collapsed() : null);
         field(Source.VILLAGER, "needs.in_crisis", Type.BOOL, s -> known(s) ? s.villager().needs().inCrisis() : null);
         field(Source.VILLAGER, "needs.thirst_active", Type.BOOL, s -> known(s) ? s.villager().needs().thirstActive() : null);
@@ -215,6 +221,10 @@ public record TownsteadQuery(Source source, Field field, Op op, List<JsonPrimiti
 
     private static boolean known(TownsteadSnapshot snapshot) {
         return snapshot.villager().needs().known();
+    }
+
+    private static boolean enabled(TownsteadSnapshot snapshot, String needId) {
+        return snapshot.villager().needs().needEnabled(needId);
     }
 
     private static boolean dynamic(TownsteadSnapshot snapshot) {

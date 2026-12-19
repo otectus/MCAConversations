@@ -16,13 +16,14 @@
         "moment": 1.8,
         "flores": 1.8,
         "momento": 1.8,
+        "some": 0.8,
         "from": 0.8,
-        "pleasant": 0.8,
-        "best": 0.8,
-        "left": 0.8,
-        "unmentioned": 0.8,
-        "leave": 0.8,
-        "those": 0.8
+        "good": 0.8,
+        "nothing": 0.8,
+        "big": 0.8,
+        "keep": 0.8,
+        "those": 0.8,
+        "private": 0.8
       },
       "requiresAny": [
         "flowers",
@@ -31,12 +32,12 @@
         "momento"
       ],
       "phrases": [
-        "just flowers from a pleasant moment best left unmentioned",
-        "just flowers from a pleasant moment",
-        "leave those flowers unmentioned",
-        "so flores de um momento leve melhor deixar quieto",
-        "flores de um momento leve",
-        "deixar esse presente de flores quieto"
+        "just some nice flowers from a good moment nothing big",
+        "just some nice flowers from a good moment",
+        "keep those flowers private",
+        "so umas flores bonitas de um momento legal nada demais",
+        "so flores bonitas de um momento legal",
+        "melhor deixar essas flores pra la"
       ],
       "category": "topics"
     },
@@ -49,12 +50,10 @@
         "gesture": 1.8,
         "buque": 1.8,
         "gesto": 1.8,
-        "warm": 0.8,
-        "nice": 0.8,
-        "enjoy": 0.8,
-        "calmly": 0.8,
-        "nothing": 0.8,
-        "committed": 0.8,
+        "sweet": 0.8,
+        "taking": 0.8,
+        "things": 0.8,
+        "slow": 0.8,
         "appreciating": 0.8
       },
       "requiresAny": [
@@ -64,12 +63,12 @@
         "gesto"
       ],
       "phrases": [
-        "it was just a warm bouquet gesture nice to enjoy it calmly",
-        "it was a warm bouquet gesture nothing committed",
-        "appreciating that warm bouquet gesture",
-        "foi so um buque carinhoso bom aproveitar o gesto com calma",
-        "foi apenas um buque carinhoso e leve",
-        "bom aproveitar o gesto com calma"
+        "it was just a sweet bouquet gesture nice taking things slow",
+        "it was a sweet bouquet gesture taking things slow",
+        "appreciating that sweet bouquet gesture",
+        "foi so um buque carinhoso bom levar as coisas sem pressa",
+        "foi so um buque carinhoso e leve",
+        "bom curtir esse gesto do buque sem pressa"
       ],
       "category": "topics"
     },
@@ -78,7 +77,7 @@
       "answer": "ask_ceremony_check",
       "context": "conversations.scene.romantic_engagement_and_vows.confidant_engagement_advice.respond",
       "keywords": {
-        "overlook": 1.8,
+        "forget": 1.8,
         "ceremony": 1.8,
         "cerimonia": 1.8,
         "votos": 1.8,
@@ -89,15 +88,15 @@
         "vows": 0.8
       },
       "requiresAny": [
-        "overlook",
+        "forget",
         "ceremony",
         "cerimonia",
         "votos"
       ],
       "phrases": [
-        "anything easy to overlook before the ceremony",
-        "what is easy to overlook before the ceremony",
-        "anything to check for the ceremony and vows",
+        "anything easy to forget before the ceremony",
+        "what is easy to forget before the ceremony",
+        "anything to check before the ceremony and vows",
         "tem algum detalhe facil de esquecer antes da cerimonia",
         "detalhe facil de esquecer antes da cerimonia",
         "o que conferir antes dos votos"
@@ -111,27 +110,26 @@
       "keywords": {
         "listen": 1.8,
         "escutasse": 1.8,
-        "escutar": 1.8,
+        "escute": 1.8,
         "today": 0.8,
         "honestly": 0.8,
         "like": 0.8,
         "now": 0.8,
-        "rather": 0.8,
-        "please": 0.8,
-        "calmly": 0.8
+        "want": 0.8,
+        "please": 0.8
       },
       "requiresAny": [
         "listen",
         "escutasse",
-        "escutar"
+        "escute"
       ],
       "phrases": [
         "today id honestly just like you to listen",
-        "for now i would rather just have you listen",
-        "please just listen calmly today",
-        "hoje eu preferia so que voce escutasse mesmo",
-        "hoje preferia que voce so escutasse",
-        "quero apenas desabafar e que voce escutasse"
+        "for now i just want you to listen",
+        "please just listen today",
+        "hoje eu preferia que voce so me escutasse mesmo",
+        "hoje preferia que voce so me escutasse",
+        "quero so desabafar e que voce escute"
       ],
       "category": "topics"
     },
@@ -140,34 +138,34 @@
       "answer": "share_quiet_relief",
       "context": "conversations.scene.romantic_engagement_and_vows.confidant_engagement_listen.respond",
       "keywords": {
-        "grounded": 1.8,
+        "listens": 1.8,
         "listener": 1.8,
-        "tranquilo": 1.8,
+        "helps": 1.8,
+        "escuta": 1.8,
         "lembrou": 1.8,
         "honestly": 0.8,
         "having": 0.8,
         "friend": 0.8,
-        "simply": 0.8,
-        "listen": 0.8,
-        "keeps": 0.8,
+        "who": 0.8,
+        "lot": 0.8,
         "glad": 0.8,
         "remembered": 0.8,
-        "wanted": 0.8,
-        "calm": 0.8
+        "wanted": 0.8
       },
       "requiresAny": [
-        "grounded",
+        "listens",
         "listener",
-        "tranquilo",
+        "helps",
+        "escuta",
         "lembrou"
       ],
       "phrases": [
-        "honestly having a friend simply listen keeps me grounded",
-        "having a friend simply listen keeps me grounded",
-        "glad you remembered i wanted a calm listener",
-        "sinceramente ter alguem que so escuta me deixa bem mais tranquilo",
-        "ter alguem que so escuta me deixa tranquilo",
-        "bom que lembrou de apenas ouvir"
+        "honestly having a friend who just listens helps a lot",
+        "having a friend who listens helps a lot",
+        "glad you remembered i wanted a listener",
+        "sinceramente ter um amigo que so escuta ajuda demais",
+        "ter um amigo que so escuta ajuda demais",
+        "bom que voce lembrou de so ouvir"
       ],
       "category": "topics"
     },
@@ -177,12 +175,13 @@
       "context": "conversations.scene.romantic_engagement_and_vows.confidant_engagement_listen.respond",
       "keywords": {
         "advice": 1.8,
+        "opinion": 1.8,
         "conselho": 1.8,
         "opiniao": 1.8,
         "actually": 0.8,
+        "really": 0.8,
         "use": 0.8,
-        "one": 0.8,
-        "detail": 0.8,
+        "something": 0.8,
         "today": 0.8,
         "now": 0.8,
         "ready": 0.8,
@@ -191,16 +190,17 @@
       },
       "requiresAny": [
         "advice",
+        "opinion",
         "conselho",
         "opiniao"
       ],
       "phrases": [
-        "actually i could use your advice about one detail today",
+        "actually i could really use your advice on something today",
         "actually i could use your advice now",
-        "ready to ask for wedding advice now",
+        "ready to ask your opinion about the wedding",
         "pensando bem hoje eu aceito um conselho seu sim",
         "hoje eu aceito um conselho seu",
-        "quero ouvir sua opiniao sobre os preparativos"
+        "quero sua opiniao sobre os preparativos"
       ],
       "category": "topics"
     },
@@ -211,29 +211,33 @@
       "keywords": {
         "advice": 1.8,
         "ceremony": 1.8,
+        "wedding": 1.8,
         "conselho": 1.8,
         "cerimonia": 1.8,
+        "casamento": 1.8,
+        "give": 0.8,
         "honest": 0.8,
-        "ceremonies": 0.8,
+        "plans": 0.8,
         "make": 0.8,
         "head": 0.8,
         "spin": 0.8,
-        "help": 0.8,
-        "before": 0.8,
-        "wedding": 0.8
+        "helps": 0.8,
+        "before": 0.8
       },
       "requiresAny": [
         "advice",
         "ceremony",
+        "wedding",
         "conselho",
-        "cerimonia"
+        "cerimonia",
+        "casamento"
       ],
       "phrases": [
-        "give me honest advice ceremonies make my head spin",
+        "give me honest advice wedding plans make my head spin",
         "give me honest advice about the ceremony",
-        "what advice would help before the wedding",
-        "me de um conselho sincero preparativos deixam minha cabeca girando",
-        "me de um conselho sincero sobre a cerimonia",
+        "what advice helps before a wedding",
+        "me da um conselho sincero planejar casamento deixa minha cabeca girando",
+        "me da um conselho sincero sobre a cerimonia",
         "que conselho ajuda antes do casamento"
       ],
       "category": "topics"
@@ -244,29 +248,33 @@
       "context": "conversations.scene.romantic_engagement_and_vows.confide_engagement.asked_listen_or_advice.respond",
       "keywords": {
         "listen": 1.8,
+        "vent": 1.8,
         "escuta": 1.8,
-        "ouca": 1.8,
+        "escute": 1.8,
+        "desabafar": 1.8,
         "now": 0.8,
         "mostly": 0.8,
-        "want": 0.8,
-        "calm": 0.8,
-        "ear": 0.8,
         "need": 0.8,
-        "rather": 0.8,
-        "than": 0.8
+        "friend": 0.8,
+        "please": 0.8,
+        "while": 0.8,
+        "talk": 0.8,
+        "out": 0.8
       },
       "requiresAny": [
         "listen",
+        "vent",
         "escuta",
-        "ouca"
+        "escute",
+        "desabafar"
       ],
       "phrases": [
-        "just listen for now i mostly want a calm ear",
-        "just listen for now i need a calm ear",
-        "rather have you listen than give advice",
-        "so me escuta por enquanto preciso mesmo de calma",
-        "so me escuta por enquanto preciso de calma",
-        "prefiro que voce apenas ouca agora"
+        "just listen for now i mostly need a friend to vent to",
+        "just listen for now i need a friend to vent to",
+        "please just listen while i talk this out",
+        "so me escuta por enquanto so preciso mesmo desabafar",
+        "so me escuta por enquanto preciso desabafar",
+        "prefiro que voce so me escute agora"
       ],
       "category": "topics"
     },
@@ -279,9 +287,7 @@
         "business": 1.8,
         "comigo": 1.8,
         "assuntos": 1.8,
-        "best": 0.8,
-        "kept": 0.8,
-        "right": 0.8,
+        "ill": 0.8,
         "now": 0.8,
         "lets": 0.8,
         "talk": 0.8,
@@ -295,11 +301,11 @@
         "assuntos"
       ],
       "phrases": [
-        "best kept to myself right now lets talk about town business instead",
-        "keep it to myself right now",
+        "ill keep it to myself for now lets talk about town business",
+        "keep it to myself for now",
         "lets talk about town business instead",
-        "melhor guardar so comigo agora vamos falar da vila mesmo",
-        "melhor guardar comigo agora",
+        "vou guardar comigo por enquanto vamos falar dos assuntos da vila",
+        "vou guardar comigo por enquanto",
         "vamos falar dos assuntos da vila"
       ],
       "category": "topics"
@@ -311,13 +317,13 @@
       "keywords": {
         "engaged": 1.8,
         "engagement": 1.8,
-        "noivos": 1.8,
+        "noivo": 1.8,
         "noivado": 1.8,
         "got": 0.8,
-        "recently": 0.8,
         "between": 0.8,
         "while": 0.8,
-        "prepare": 0.8,
+        "plan": 0.8,
+        "things": 0.8,
         "wanted": 0.8,
         "tell": 0.8,
         "privately": 0.8
@@ -325,15 +331,15 @@
       "requiresAny": [
         "engaged",
         "engagement",
-        "noivos",
+        "noivo",
         "noivado"
       ],
       "phrases": [
-        "we got engaged recently keep it between us while we prepare",
-        "we got engaged recently keep this between us",
+        "we just got engaged keep it between us while we plan things",
+        "we just got engaged keep this between us",
         "wanted to tell you about my engagement privately",
-        "ficamos noivos ha pouco tempo guarda isso entre nos enquanto preparamos tudo",
-        "ficamos noivos ha pouco tempo guarda entre nos",
+        "a gente ficou noivo guarda segredo enquanto a gente planeja tudo",
+        "a gente ficou noivo guarda segredo",
         "queria contar sobre nosso noivado em segredo"
       ],
       "category": "topics"
@@ -346,13 +352,12 @@
         "square": 1.8,
         "errands": 1.8,
         "praca": 1.8,
-        "comuns": 1.8,
+        "afazeres": 1.8,
         "lets": 0.8,
-        "swap": 0.8,
-        "everyday": 0.8,
+        "switch": 0.8,
+        "normal": 0.8,
         "news": 0.8,
-        "around": 0.8,
-        "talk": 0.8,
+        "chat": 0.8,
         "ordinary": 0.8,
         "village": 0.8
       },
@@ -360,15 +365,15 @@
         "square",
         "errands",
         "praca",
-        "comuns"
+        "afazeres"
       ],
       "phrases": [
-        "lets swap to everyday news around the square",
-        "swap to everyday news around the square",
-        "talk about ordinary village errands",
-        "vamos falar das novidades comuns da praca",
-        "falar das novidades comuns da praca",
-        "conversar sobre afazeres comuns"
+        "lets switch to normal news around the square",
+        "switch to normal news around the square",
+        "chat about ordinary village errands",
+        "vamos falar das novidades da praca",
+        "falar das novidades da praca",
+        "conversar sobre os afazeres da vila"
       ],
       "category": "topics"
     },
@@ -378,34 +383,30 @@
       "context": "conversations.topic.romantic_engagement_and_vows.more.respond",
       "keywords": {
         "discreet": 1.8,
-        "prying": 1.8,
+        "respectful": 1.8,
+        "discreto": 1.8,
         "discricao": 1.8,
-        "curiosidade": 1.8,
+        "really": 0.8,
         "appreciate": 0.8,
+        "having": 0.8,
         "someone": 0.8,
-        "nearby": 0.8,
-        "who": 0.8,
-        "stays": 0.8,
-        "doesnt": 0.8,
-        "pry": 0.8,
-        "grateful": 0.8,
-        "listen": 0.8,
-        "calmly": 0.8,
+        "here": 0.8,
+        "glad": 0.8,
         "stay": 0.8
       },
       "requiresAny": [
         "discreet",
-        "prying",
-        "discricao",
-        "curiosidade"
+        "respectful",
+        "discreto",
+        "discricao"
       ],
       "phrases": [
-        "i appreciate someone nearby who stays discreet and doesnt pry",
-        "appreciate someone nearby who stays discreet",
-        "grateful you listen calmly and stay discreet",
-        "agradeco por ter alguem por perto que sabe guardar discricao",
-        "agradeco quem sabe guardar discricao",
-        "bom conversar com tanta discricao"
+        "i really appreciate having someone discreet around here",
+        "appreciate having someone discreet around here",
+        "glad you stay discreet and respectful",
+        "gosto muito de ter alguem discreto por perto",
+        "gosto de ter alguem discreto por perto",
+        "bom conversar com alguem tao discreto"
       ],
       "category": "topics"
     },
@@ -420,14 +421,15 @@
         "promessa": 1.8,
         "empolgacao": 1.8,
         "votos": 1.8,
+        "actually": 0.8,
         "makes": 0.8,
-        "hold": 0.8,
+        "last": 0.8,
         "once": 0.8,
-        "settles": 0.8,
+        "fades": 0.8,
         "after": 0.8,
         "honest": 0.8,
         "advice": 0.8,
-        "lifelong": 0.8
+        "making": 0.8
       },
       "requiresAny": [
         "promise",
@@ -438,12 +440,12 @@
         "votos"
       ],
       "phrases": [
-        "what makes a promise hold up once the excitement settles",
-        "what makes a promise hold up after excitement settles",
-        "honest advice about lifelong vows",
-        "o que faz uma promessa se sustentar depois que a empolgacao passa",
-        "o que sustenta uma promessa depois da empolgacao",
-        "conselho sincero sobre votos duradouros"
+        "what actually makes a promise last once the excitement fades",
+        "what makes a promise last after excitement fades",
+        "honest advice about making vows last",
+        "o que faz uma promessa durar depois que a empolgacao passa",
+        "o que faz uma promessa durar depois da empolgacao",
+        "conselho sincero sobre votos que duram"
       ],
       "category": "topics"
     },
@@ -454,31 +456,31 @@
       "keywords": {
         "private": 1.8,
         "everyday": 1.8,
-        "intimos": 1.8,
-        "cotidiano": 1.8,
+        "pessoal": 1.8,
+        "segredo": 1.8,
         "lets": 0.8,
         "keep": 0.8,
-        "matters": 0.8,
-        "quiet": 0.8,
-        "talk": 0.8,
-        "things": 0.8,
+        "personal": 0.8,
+        "stuff": 0.8,
+        "stick": 0.8,
+        "news": 0.8,
         "now": 0.8,
-        "rather": 0.8,
-        "village": 0.8
+        "village": 0.8,
+        "instead": 0.8
       },
       "requiresAny": [
         "private",
         "everyday",
-        "intimos",
-        "cotidiano"
+        "pessoal",
+        "segredo"
       ],
       "phrases": [
-        "lets keep private matters quiet and talk about everyday things",
-        "keep private matters quiet for now",
-        "rather talk about everyday village things",
-        "prefiro deixar assuntos intimos quietos e falar do cotidiano",
-        "deixar assuntos intimos quietos por hoje",
-        "prefiro falar do cotidiano da vila"
+        "lets keep personal stuff private and stick to everyday news",
+        "keep personal stuff private for now",
+        "stick to everyday village news instead",
+        "prefiro deixar minha vida pessoal em segredo e falar do dia a dia",
+        "deixar minha vida pessoal em segredo",
+        "falar do dia a dia em vez de vida pessoal"
       ],
       "category": "topics"
     },
@@ -488,31 +490,34 @@
       "context": "conversations.scene.romantic_engagement_and_vows.post_wedding_confidant_followup.respond",
       "keywords": {
         "married": 1.8,
-        "rhythm": 1.8,
+        "routine": 1.8,
         "casados": 1.8,
         "ritmo": 1.8,
         "still": 0.8,
-        "learning": 0.8,
-        "step": 0.8,
+        "figuring": 0.8,
+        "out": 0.8,
+        "our": 0.8,
         "feels": 0.8,
-        "good": 0.8,
+        "great": 0.8,
+        "step": 0.8,
         "life": 0.8,
-        "steady": 0.8,
-        "after": 0.8
+        "good": 0.8,
+        "after": 0.8,
+        "wedding": 0.8
       },
       "requiresAny": [
         "married",
-        "rhythm",
+        "routine",
         "casados",
         "ritmo"
       ],
       "phrases": [
-        "were still learning married rhythm step by step and it feels good",
-        "learning married rhythm step by step",
-        "married life feels steady after the wedding",
-        "ainda estamos pegando o ritmo da vida a dois mas esta sendo otimo",
-        "pegando o ritmo da vida a dois",
-        "vida de casados segue tranquila"
+        "were still figuring out our married routine and it feels great",
+        "figuring out our married routine step by step",
+        "married life feels good after the wedding",
+        "ainda estamos pegando o ritmo de casados e ta sendo muito bom",
+        "pegando o ritmo da vida de casados",
+        "vida de casados ta sendo muito boa"
       ],
       "category": "topics"
     },
@@ -522,33 +527,32 @@
       "context": "conversations.scene.romantic_engagement_and_vows.post_wedding_confidant_followup.respond",
       "keywords": {
         "easier": 1.8,
-        "together": 1.8,
+        "listening": 1.8,
         "leve": 1.8,
-        "escutar": 1.8,
-        "much": 0.8,
-        "thank": 0.8,
-        "listening": 0.8,
-        "back": 0.8,
-        "before": 0.8,
-        "ceremony": 0.8,
-        "once": 0.8,
+        "ouvir": 1.8,
+        "way": 0.8,
+        "than": 0.8,
+        "expected": 0.8,
         "thanks": 0.8,
-        "felt": 0.8,
-        "peaceful": 0.8
+        "back": 0.8,
+        "once": 0.8,
+        "together": 0.8,
+        "ceremony": 0.8,
+        "felt": 0.8
       },
       "requiresAny": [
         "easier",
-        "together",
+        "listening",
         "leve",
-        "escutar"
+        "ouvir"
       ],
       "phrases": [
-        "much easier thank you for listening back then before the ceremony",
-        "much easier once we were together thanks for listening",
-        "the wedding felt peaceful once we were together",
-        "bem mais leve obrigado por me escutar la atras antes da cerimonia",
-        "ficou muito mais leve obrigado por me escutar",
-        "o casamento foi leve depois da nossa conversa"
+        "way easier than i expected thanks for listening back then",
+        "way easier once we were together thanks for listening",
+        "the ceremony felt easier thanks to you listening",
+        "bem mais leve do que eu achei obrigado por me ouvir la atras",
+        "ficou bem mais leve obrigado por me ouvir",
+        "foi bem mais leve depois da nossa conversa"
       ],
       "category": "topics"
     },
@@ -561,13 +565,13 @@
         "household": 1.8,
         "familia": 1.8,
         "lar": 1.8,
-        "focusing": 0.8,
+        "focused": 0.8,
         "building": 0.8,
-        "steady": 0.8,
+        "real": 0.8,
         "home": 0.8,
         "together": 0.8,
         "sharing": 0.8,
-        "hopes": 0.8
+        "plans": 0.8
       },
       "requiresAny": [
         "family",
@@ -576,12 +580,12 @@
         "lar"
       ],
       "phrases": [
-        "focusing on building a steady family home together",
-        "building a steady family home together",
-        "sharing family hopes for our household",
-        "focando em construir um lar tranquilo e firme juntos",
-        "construir um lar tranquilo juntos",
-        "planos de familia em casa"
+        "were focused on building a real family home together",
+        "building a real family home together",
+        "sharing family plans for our household",
+        "estamos focados em montar um lar de verdade em familia",
+        "montar um lar de verdade em familia",
+        "planos de familia pra nossa casa"
       ],
       "category": "topics"
     },
@@ -592,16 +596,12 @@
       "keywords": {
         "married": 1.8,
         "wedding": 1.8,
-        "casamos": 1.8,
+        "casou": 1.8,
         "casamento": 1.8,
-        "tied": 0.8,
-        "knot": 0.8,
+        "got": 0.8,
         "recently": 0.8,
         "settling": 0.8,
-        "into": 0.8,
-        "life": 0.8,
-        "well": 0.8,
-        "got": 0.8,
+        "nicely": 0.8,
         "wanted": 0.8,
         "share": 0.8,
         "news": 0.8
@@ -609,16 +609,16 @@
       "requiresAny": [
         "married",
         "wedding",
-        "casamos",
+        "casou",
         "casamento"
       ],
       "phrases": [
-        "we tied the knot recently settling into married life well",
-        "we got married recently settling into married life",
+        "we just got married recently and were settling in nicely",
+        "we got married recently and are settling in",
         "wanted to share our wedding news with you",
-        "nos casamos ha pouco tempo estamos nos ajeitando bem na vida a dois",
-        "nos casamos ha pouco tempo e estamos bem",
-        "queria dividir a noticia do casamento"
+        "a gente casou faz pouco tempo e ta se ajeitando bem",
+        "a gente casou faz pouco tempo e ta tudo bem",
+        "queria contar a novidade do nosso casamento"
       ],
       "category": "topics"
     },
@@ -631,14 +631,14 @@
         "separating": 1.8,
         "separacao": 1.8,
         "termino": 1.8,
-        "thank": 0.8,
+        "thanks": 0.8,
         "respecting": 0.8,
         "our": 0.8,
-        "quietly": 0.8,
         "taking": 0.8,
+        "one": 0.8,
+        "day": 0.8,
+        "time": 0.8,
         "things": 0.8,
-        "step": 0.8,
-        "thanks": 0.8,
         "after": 0.8
       },
       "requiresAny": [
@@ -648,12 +648,12 @@
         "termino"
       ],
       "phrases": [
-        "thank you for respecting our separation quietly im taking things step by step",
-        "thanks for respecting our separation quietly",
-        "taking things step by step after separating",
-        "obrigado por respeitar nossa separacao em silencio sigo um dia de cada vez",
-        "obrigado por respeitar nossa separacao em silencio",
-        "seguindo um dia de cada vez depois do termino"
+        "thanks for respecting our separation im taking it one day at a time",
+        "thanks for respecting our separation",
+        "taking things one day at a time after separating",
+        "obrigado por respeitar nossa separacao to levando um dia de cada vez",
+        "obrigado por respeitar nossa separacao",
+        "levando um dia de cada vez depois do termino"
       ],
       "category": "topics"
     },
@@ -666,29 +666,27 @@
         "fresh": 1.8,
         "companhia": 1.8,
         "fresco": 1.8,
-        "tranquila": 1.8,
-        "mostly": 0.8,
-        "need": 0.8,
-        "ordinary": 0.8,
-        "air": 0.8,
         "right": 0.8,
         "now": 0.8,
-        "give": 0.8
+        "want": 0.8,
+        "normal": 0.8,
+        "some": 0.8,
+        "air": 0.8,
+        "ordinary": 0.8
       },
       "requiresAny": [
         "company",
         "fresh",
         "companhia",
-        "fresco",
-        "tranquila"
+        "fresco"
       ],
       "phrases": [
-        "i mostly need ordinary company and fresh air right now",
-        "need ordinary company and fresh air",
-        "give me company right now",
-        "agora eu so preciso de companhia normal e ar fresco",
-        "preciso de companhia normal e ar fresco",
-        "quero apenas companhia tranquila hoje"
+        "right now i just want normal company and some fresh air",
+        "want normal company and fresh air",
+        "just want ordinary company right now",
+        "agora eu so quero uma companhia normal e pegar um ar fresco",
+        "quero companhia normal e ar fresco",
+        "so quero uma companhia leve hoje"
       ],
       "category": "topics"
     },
@@ -701,32 +699,30 @@
         "cobbles": 1.8,
         "botas": 1.8,
         "pedras": 1.8,
-        "garoa": 1.8,
-        "sturdy": 0.8,
+        "good": 0.8,
         "handle": 0.8,
         "wet": 0.8,
         "well": 0.8,
         "enough": 0.8,
-        "good": 0.8,
-        "keep": 0.8,
-        "paths": 0.8,
-        "tolerable": 0.8,
-        "mist": 0.8
+        "fine": 0.8,
+        "sturdy": 0.8,
+        "make": 0.8,
+        "roads": 0.8,
+        "doable": 0.8
       },
       "requiresAny": [
         "boots",
         "cobbles",
         "botas",
-        "pedras",
-        "garoa"
+        "pedras"
       ],
       "phrases": [
-        "sturdy boots handle wet cobbles well enough",
-        "sturdy boots handle wet cobbles well",
-        "good boots keep paths tolerable in mist",
-        "botas firmes aguentam bem as pedras molhadas",
+        "good boots handle wet cobbles well enough",
+        "good boots handle wet cobbles fine",
+        "sturdy boots make wet roads doable",
+        "com botas firmes da pra encarar essas pedras molhadas",
         "botas firmes aguentam pedras molhadas",
-        "botas boas ajudam na garoa"
+        "com botas boas da pra andar na chuva"
       ],
       "category": "topics"
     },
@@ -739,7 +735,9 @@
         "indoors": 1.8,
         "garoa": 1.8,
         "dentro": 1.8,
-        "rather": 0.8,
+        "staying": 0.8,
+        "until": 0.8,
+        "lets": 0.8,
         "wait": 0.8,
         "out": 0.8,
         "today": 0.8,
@@ -753,12 +751,12 @@
         "dentro"
       ],
       "phrases": [
-        "id rather wait out the drizzle indoors today",
-        "wait out the drizzle indoors",
-        "rather wait indoors away from the drizzle",
-        "hoje prefiro esperar a garoa passar aqui dentro mesmo",
+        "im staying indoors until this drizzle lets up",
+        "wait out the drizzle indoors today",
+        "staying indoors away from the drizzle",
+        "hoje eu fico aqui dentro ate essa garoa passar",
         "esperar a garoa passar aqui dentro",
-        "melhor ficar dentro de casa nessa garoa"
+        "melhor ficar aqui dentro nessa garoa"
       ],
       "category": "topics"
     },
@@ -771,11 +769,10 @@
         "patience": 1.8,
         "umbrella": 1.8,
         "estrada": 1.8,
+        "lama": 1.8,
         "paciencia": 1.8,
-        "guarda-chuva": 1.8,
-        "lanes": 0.8,
-        "crooked": 0.8,
-        "umbrellas": 0.8,
+        "roads": 0.8,
+        "busted": 0.8,
         "test": 0.8,
         "anyones": 0.8,
         "anyone": 0.8,
@@ -784,7 +781,7 @@
         "rain": 0.8,
         "wind": 0.8,
         "always": 0.8,
-        "ruins": 0.8,
+        "wrecks": 0.8,
         "walk": 0.8
       },
       "requiresAny": [
@@ -792,16 +789,16 @@
         "patience",
         "umbrella",
         "estrada",
-        "paciencia",
-        "guarda-chuva"
+        "lama",
+        "paciencia"
       ],
       "phrases": [
-        "muddy lanes and crooked umbrellas test anyones patience",
-        "muddy lanes test anyone during heavy rain",
-        "wind always ruins a crooked umbrella walk",
-        "estrada enlameada e guardachuva torto testam qualquer paciencia",
-        "estrada com lama testa qualquer paciencia na chuva",
-        "vento sempre atrapalha o guardachuva"
+        "muddy roads and a busted umbrella will test anyones patience",
+        "muddy roads test anyone during heavy rain",
+        "wind always wrecks an umbrella walk",
+        "estrada cheia de lama e guardachuva torto testam a paciencia de qualquer um",
+        "estrada com lama testa a paciencia na chuva",
+        "a lama na estrada acaba com a paciencia"
       ],
       "category": "topics"
     },
@@ -813,31 +810,31 @@
         "clouds": 1.8,
         "skies": 1.8,
         "chores": 1.8,
-        "abrir": 1.8,
+        "nuvens": 1.8,
         "limpar": 1.8,
-        "lets": 0.8,
-        "hope": 0.8,
-        "grey": 0.8,
-        "break": 0.8,
+        "hopefully": 0.8,
+        "clear": 0.8,
+        "out": 0.8,
         "before": 0.8,
-        "farm": 0.8,
+        "start": 0.8,
+        "hope": 0.8,
         "waiting": 0.8,
-        "bright": 0.8
+        "farm": 0.8
       },
       "requiresAny": [
         "clouds",
         "skies",
         "chores",
-        "abrir",
+        "nuvens",
         "limpar"
       ],
       "phrases": [
-        "lets hope the grey clouds break before farm chores",
-        "hope clouds break before farm chores",
-        "waiting for bright skies before farm chores",
-        "torco para o ceu abrir antes dos servicos da tarde",
-        "torco para o ceu abrir antes da tarde",
-        "esperando o ceu limpar hoje"
+        "hopefully the clouds clear out before chores start",
+        "hope the clouds clear out before chores",
+        "waiting for clear skies before farm chores",
+        "torco pras nuvens irem embora e o ceu limpar antes da tarde",
+        "torco pras nuvens irem embora e o ceu limpar",
+        "esperando o ceu limpar antes da tarde"
       ],
       "category": "topics"
     },
@@ -846,36 +843,35 @@
       "answer": "change_subject_quietly_fond",
       "context": "conversations.scene.romantic_shared_umbrella.rainy_day_umbrella_fond_recall.respond",
       "keywords": {
-        "cloaks": 1.8,
+        "cloak": 1.8,
         "indoors": 1.8,
-        "capas": 1.8,
+        "capa": 1.8,
         "entrar": 1.8,
-        "better": 0.8,
-        "get": 0.8,
-        "out": 0.8,
-        "these": 0.8,
+        "should": 0.8,
+        "dry": 0.8,
+        "off": 0.8,
         "damp": 0.8,
         "before": 0.8,
-        "work": 0.8,
-        "starts": 0.8,
-        "dry": 0.8,
+        "heading": 0.8,
+        "out": 0.8,
+        "again": 0.8,
         "step": 0.8,
         "wet": 0.8,
         "weather": 0.8
       },
       "requiresAny": [
-        "cloaks",
+        "cloak",
         "indoors",
-        "capas",
+        "capa",
         "entrar"
       ],
       "phrases": [
-        "better get out of these damp cloaks before work starts",
-        "dry damp cloaks before work starts",
-        "step indoors out of wet weather",
-        "melhor secar logo essas capas antes do servico comecar",
-        "secar capas antes do servico comecar",
-        "entrar para fugir do tempo umido"
+        "i should dry off my damp cloak before heading out again",
+        "dry off my damp cloak before heading out",
+        "step indoors out of the wet weather",
+        "melhor eu secar logo essa capa molhada antes de sair de novo",
+        "secar minha capa molhada antes de sair",
+        "entrar pra fugir desse tempo molhado"
       ],
       "category": "topics"
     },
@@ -889,16 +885,13 @@
         "chuva": 1.8,
         "caminhada": 1.8,
         "lembranca": 1.8,
-        "funny": 0.8,
+        "yeah": 0.8,
         "brings": 0.8,
         "right": 0.8,
         "back": 0.8,
         "glad": 0.8,
         "told": 0.8,
-        "always": 0.8,
-        "peaceful": 0.8,
-        "shared": 0.8,
-        "under": 0.8
+        "always": 0.8
       },
       "requiresAny": [
         "rain",
@@ -908,12 +901,12 @@
         "lembranca"
       ],
       "phrases": [
-        "funny how rain brings that walk right back glad i told you",
-        "rain always brings that peaceful walk back",
-        "glad i shared that walk under the rain",
-        "verdade chuva agora sempre me faz lembrar daquela calma",
-        "chuva sempre lembra aquela caminhada calma",
-        "bom que contei aquela lembranca para voce"
+        "yeah rain brings that walk right back glad i told you about it",
+        "rain always brings that walk right back",
+        "glad i told you about that walk in the rain",
+        "pois e a chuva sempre traz aquela caminhada de volta bom que eu te contei",
+        "chuva sempre traz aquela caminhada de volta",
+        "bom que eu te contei aquela lembranca"
       ],
       "category": "topics"
     },
@@ -927,7 +920,7 @@
         "toldos": 1.8,
         "vento": 1.8,
         "ventania": 1.8,
-        "lets": 0.8,
+        "should": 0.8,
         "check": 0.8,
         "roof": 0.8,
         "before": 0.8,
@@ -946,12 +939,12 @@
         "ventania"
       ],
       "phrases": [
-        "lets check on the roof awnings before wind picks up again",
+        "i should check the roof awnings before the wind picks up again",
         "check roof awnings before wind picks up",
         "tie down loose awnings against wind",
-        "melhor conferir os toldos antes que o vento aperte outra vez",
-        "conferir toldos antes que o vento aperte",
-        "amarrar toldos contra a ventania"
+        "melhor eu conferir os toldos antes que o vento aperte de novo",
+        "conferir os toldos antes que o vento aperte",
+        "amarrar os toldos contra a ventania"
       ],
       "category": "topics"
     },
@@ -962,35 +955,35 @@
       "keywords": {
         "boots": 1.8,
         "umbrella": 1.8,
-        "bota": 1.8,
+        "botas": 1.8,
         "aventura": 1.8,
-        "guarda-chuva": 1.8,
+        "rindo": 1.8,
         "barely": 0.8,
-        "dried": 0.8,
+        "finished": 0.8,
+        "drying": 0.8,
         "from": 0.8,
         "our": 0.8,
         "last": 0.8,
-        "walk": 0.8,
-        "mishap": 0.8,
+        "disaster": 0.8,
+        "dried": 0.8,
         "laughing": 0.8,
-        "keeping": 0.8,
-        "straight": 0.8,
-        "rain": 0.8
+        "holding": 0.8,
+        "straight": 0.8
       },
       "requiresAny": [
         "boots",
         "umbrella",
-        "bota",
+        "botas",
         "aventura",
-        "guarda-chuva"
+        "rindo"
       ],
       "phrases": [
-        "my boots barely dried from our last umbrella walk",
-        "boots barely dried from that umbrella mishap",
-        "laughing about keeping the umbrella straight in rain",
-        "minha bota mal secou da ultima aventura com o guardachuva",
-        "bota mal secou daquela aventura na chuva",
-        "rindo para segurar o guardachuva firme"
+        "my boots barely finished drying from our last umbrella disaster",
+        "boots barely dried from that umbrella disaster",
+        "laughing about holding the umbrella straight",
+        "minhas botas mal secaram da ultima aventura com o guardachuva",
+        "botas mal secaram daquela aventura na chuva",
+        "rindo tentando segurar o guardachuva firme"
       ],
       "category": "topics"
     },
@@ -1004,13 +997,13 @@
         "garoa": 1.8,
         "passeio": 1.8,
         "caught": 0.8,
-        "bit": 0.8,
+        "little": 0.8,
         "nothing": 0.8,
         "special": 0.8,
         "tell": 0.8,
-        "light": 0.8,
         "road": 0.8,
         "keeping": 0.8,
+        "walk": 0.8,
         "now": 0.8
       },
       "requiresAny": [
@@ -1020,12 +1013,12 @@
         "passeio"
       ],
       "phrases": [
-        "just caught a bit of mist nothing special to tell",
-        "just caught light mist on the road",
+        "just caught a little mist out there nothing special to tell",
+        "just caught a little mist on the road",
         "keeping that walk private for now",
-        "so garoa leve prefiro guardar esse passeio comigo",
-        "so garoa leve pelo caminho",
-        "prefiro guardar esse passeio comigo"
+        "foi so uma garoa leve prefiro deixar esse passeio em segredo",
+        "so uma garoa leve no caminho",
+        "prefiro deixar esse passeio em segredo"
       ],
       "category": "topics"
     },
@@ -1034,40 +1027,40 @@
       "answer": "tell_fond_umbrella_memory",
       "context": "conversations.scene.romantic_shared_umbrella.share_umbrella_story.respond",
       "keywords": {
-        "fond": 1.8,
-        "peaceful": 1.8,
+        "sweet": 1.8,
+        "cozy": 1.8,
         "umbrella": 1.8,
         "lembranca": 1.8,
         "gostosa": 1.8,
-        "guarda-chuva": 1.8,
+        "gostoso": 1.8,
         "honestly": 0.8,
-        "felt": 0.8,
-        "quiet": 0.8,
-        "close": 0.8,
-        "enough": 0.8,
-        "shut": 0.8,
-        "out": 0.8,
+        "really": 0.8,
+        "barely": 0.8,
+        "noticed": 0.8,
         "storm": 0.8,
+        "sharing": 0.8,
+        "felt": 0.8,
+        "memory": 0.8,
         "walking": 0.8,
         "under": 0.8,
         "one": 0.8,
         "together": 0.8
       },
       "requiresAny": [
-        "fond",
-        "peaceful",
+        "sweet",
+        "cozy",
         "umbrella",
         "lembranca",
         "gostosa",
-        "guarda-chuva"
+        "gostoso"
       ],
       "phrases": [
-        "honestly it felt fond and quiet close enough to shut out the storm",
-        "walking under one umbrella felt fond and peaceful",
-        "quiet fond walk sharing an umbrella together",
-        "foi uma lembranca gostosa e calma o temporal ate sumiu perto de nos",
-        "lembranca gostosa dividindo o guardachuva na calma",
-        "caminhada gostosa de lembrar na chuva"
+        "honestly it was really sweet we barely noticed the storm",
+        "sharing the umbrella felt really sweet and cozy",
+        "sweet memory walking under one umbrella together",
+        "sinceramente foi uma lembranca bem gostosa a gente nem sentiu o temporal",
+        "lembranca gostosa dividindo o guardachuva",
+        "foi um momento bem gostoso na chuva"
       ],
       "category": "topics"
     },
@@ -1081,17 +1074,16 @@
         "wind": 1.8,
         "trapalhada": 1.8,
         "vento": 1.8,
+        "riu": 1.8,
         "rimos": 1.8,
         "total": 0.8,
         "flipped": 0.8,
-        "half": 0.8,
-        "ribs": 0.8,
+        "inside": 0.8,
         "whole": 0.8,
         "way": 0.8,
         "back": 0.8,
         "funny": 0.8,
-        "soaked": 0.8,
-        "both": 0.8
+        "soaking": 0.8
       },
       "requiresAny": [
         "mishap",
@@ -1099,15 +1091,16 @@
         "wind",
         "trapalhada",
         "vento",
+        "riu",
         "rimos"
       ],
       "phrases": [
-        "total mishap wind flipped half the ribs and we laughed the whole way back",
-        "funny mishap sharing the umbrella in wind",
-        "total mishap wind soaked us both and we laughed",
-        "trapalhada completa o vento virou a aba e rimos ate chegar",
-        "trapalhada engracada dividindo o guardachuva",
-        "mishap com vento e poca e rimos muito"
+        "total mishap the wind flipped it inside out and we laughed the whole way back",
+        "funny mishap with the wind soaking us",
+        "total mishap and we laughed the whole way back",
+        "trapalhada total o vento virou ele do avesso e a gente riu o caminho inteiro",
+        "trapalhada engracada com o vento na chuva",
+        "o vento molhou a gente e rimos muito"
       ],
       "category": "topics"
     }

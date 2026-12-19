@@ -84,12 +84,38 @@ public enum TownsteadCapability {
     /** Townstead's event feed, for immediate invalidation and milestone ingestion. */
     EVENTS,
     /**
-     * Recognising a Persona and masking a told-only family name. Townstead 0.8.0 publishes no story
-     * policy, so this binds an isolated, exact-signature fallback to accessible Townstead methods.
+     * Recognising a Persona ({@code PersonaVoice.of}). Townstead publishes no story policy in API v1,
+     * so this binds an isolated, exact-signature fallback to an accessible Townstead method.
+     *
+     * <p>Until 2.0.3 this one capability also covered both name masks; it is now recognition only, and
+     * the masks are {@link #PERSONA_NAME_MASK} and {@link #PERSONA_PUBLIC_MASK}, so a missing mask can
+     * never hide a successful recognition. The id {@code story_policy} is kept as the pack-facing
+     * alias for "Persona recognition works".
      */
     STORY_POLICY,
     /** Townstead's public dialogue-screen choice API (rows, native selection, numbering). Client only. */
-    CLIENT_CHOICE_API;
+    CLIENT_CHOICE_API,
+    /** {@code PersonaNameMask.forPlayer}: a told-only family name hidden from one viewer. */
+    PERSONA_NAME_MASK,
+    /** {@code PersonaNameMask.forAnyone}: every told-only family name hidden, for text anyone can read. */
+    PERSONA_PUBLIC_MASK,
+    /**
+     * {@code StoryService.storyOf} and {@code activeGivers}: whether a story is offered by, or running
+     * with, this villager for one player. Presence only; no story id or label is ever read.
+     */
+    STORY_CANDIDATE,
+    /** {@code StoryService.inScene}: whether a villager is in a running story scene (0.8.1 and later). */
+    STORY_SCENE,
+    /** {@code WildCostume.has}: whether an entity is a costume host Townstead dresses as a person. */
+    COSTUME_HOST,
+    /** {@code CareerTreeOpener.isScribe/isOnDuty}: whether an ordinary villager can open the Career Tree. */
+    CAREER_TREE_LINK,
+    /**
+     * {@code PersonaInstances.get(server).isPersona(uuid)}: whether a villager known only by UUID (one
+     * that is not loaded) is one of Townstead's Personas. Global membership only: it says nothing about
+     * a story with any player, a costume, or what a player has been told.
+     */
+    PERSONA_REGISTRY;
 
     private static final Map<String, TownsteadCapability> BY_NAME = Arrays.stream(values())
             .collect(Collectors.toUnmodifiableMap(TownsteadCapability::key, Function.identity()));

@@ -9,42 +9,42 @@
   "return_question": "conversations.cat.mobcompat",
   "leave_lines": {
     "en": [
-      "Keep focus sharp and ink dry, traveler.",
-      "May steady mana attend your next venture.",
-      "Back to spellbook and brazier, then."
+      "Keep your head clear and your scroll ink dry.",
+      "Watch yourself out there. Don't singe your sleeves.",
+      "Back to the spellbook and desk for me, then."
     ],
     "pt": [
-      "Mantenha a concentracao firme e o grimorio seco.",
-      "Que a mana estavel acompanhe seus passos.",
-      "De volta aos estudos e pergaminhos, entao."
+      "Mantém a cabeça fria e a tinta dos pergaminhos seca.",
+      "Se cuida por aí. E cuidado pra não chamuscar as mangas.",
+      "De volta pro grimório e pra mesa, então."
     ]
   },
   "ages": ["teen", "adult"],
   "leave_label": {
-    "en": "I'll leave you to your studies.",
-    "pt": "Vou deixar voce voltar aos seus estudos."
+    "en": "Back to your books, then.",
+    "pt": "De volta pros seus livros, então."
   },
   "followup": {
     "prompt": {
-      "en": "Another question upon the weave of magic?",
-      "pt": "Mais alguma duvida sobre os estudos arcanos?"
+      "en": "Got another question about spellwork?",
+      "pt": "Tem mais alguma dúvida sobre feitiçaria?"
     },
     "leave": {
-      "en": "I won't interrupt your concentration further.",
-      "pt": "Nao interrompo mais sua concentracao."
+      "en": "I won't break your focus any longer.",
+      "pt": "Não vou mais quebrar sua concentração."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Every rune begins with breath control and inks mixed cleanly—sloppy strokes turn fireballs backward.",
-        "Hedge-witches wing wild spells by impulse; disciplined circles measure cost before speaking a syllable.",
-        "Between ancient priest wards and elemental focus, the weave answers patience faster than pride."
+        "Good magic starts with clean ink and controlled breathing. Sloppy runes blow up in your face.",
+        "Hedge-witches wing spells on instinct. Proper mages check the cost before saying a word.",
+        "Whether you cast holy wards or raw fire, patience gets you way further than showing off."
       ],
       "pt": [
-        "Toda runa comeca na respiracao calma e tinta bem feita—traco apressado vira acidente.",
-        "Disciplina separa o estudioso do aprendiz que incendeia a propria torre.",
-        "Entre preces antigas e foco elemental, o arcano responde melhor a paciencia que a vaidade."
+        "Magia boa começa na tinta limpa e na respiração calma. Runa malfeita explode na própria cara.",
+        "Bruxa vai no improviso. Mago sério calcula o custo antes de abrir a boca.",
+        "Seja com proteção sagrada ou fogo bruto, paciência leva bem mais longe que exibicionismo."
       ]
     },
     "open": {
@@ -56,19 +56,19 @@
       "shape": "observe",
       "obligations": ["clarify", "acknowledge"],
       "prompt": {
-        "en": "Arcane focus and inked parchment.",
-        "pt": "Foco arcano e pergaminhos."
+        "en": "Spellcraft and ink-stained notes.",
+        "pt": "Feitiçaria e anotações manchadas de tinta."
       },
       "lines": {
         "en": [
-          "True spellcraft trades spectacle for precision—channel three runes smoothly rather than drowning in sparks.",
-          "Tower libraries smell permanently of ozone, beeswax, and scorched wool sleeves.",
-          "Curious townsfolk expect floating crystals, though ninety percent of mastery is ledger-keeping and steady breath."
+          "Real spellcraft isn't about flashy sparks. Three clean runes beat a wild fireball every time.",
+          "Every tower library smells permanently like ozone, beeswax, and slightly burnt wool sleeves.",
+          "Visitors always expect floating crystals, when ninety percent of the craft is notes and focus."
         ],
         "pt": [
-          "Feiticaria seria troca pirotecnia por precisao—canalizar tres runas firmes vale mais que explosao solta.",
-          "Bibliotecas arcanas cheiram sempre a ozonio, cera e pergaminho seco.",
-          "Curiosos esperam show de luzes, mas quase todo dominio nasce de anotacao paciente."
+          "Feitiçaria de verdade não é show de faísca. Três runas bem feitas vencem bola de fogo solta fácil.",
+          "Toda biblioteca de torre tem cheiro fixo de ozônio, cera de abelha e manga meio chamuscada.",
+          "Quem visita sempre espera cristal flutuando, mas quase tudo aqui é caderno anotado e foco."
         ]
       },
       "replies": [
@@ -79,12 +79,12 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What goes into proper arcane scroll ink?",
-            "pt": "O que entra numa tinta arcana de qualidade?"
+            "en": "What actually goes into good scroll ink?",
+            "pt": "O que entra mesmo numa tinta boa pra pergaminho?"
           },
-          "phrases": ["what goes into crafting arcane scroll ink", "how do wizards transcribe spellbooks"],
+          "phrases": ["what goes into making arcane scroll ink", "how do wizards transcribe spellbooks"],
           "phrases_pt": ["do que e feita a tinta arcana", "como magos escrevem seus pergaminhos"],
-          "requires_any": ["ink", "scroll", "spellbooks", "tinta", "pergaminhos"],
+          "requires_any": ["ink", "scroll", "spellbooks", "tinta", "pergaminho", "pergaminhos"],
           "disposition": {"respect": 2},
           "reaction": {
             "id": "explained",
@@ -92,14 +92,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Finely ground squid pigment tempered with glow-sac dust or arcane essence—cheap soot flakes apart mid-cast!",
-                "Each rarity tier binds hotter resonance; legendary pages hum softly under quill-tip.",
-                "Never dilute ink in muddy water unless you enjoy reading blank scorch marks!"
+                "Fine squid ink mixed with glow-sac dust or arcane essence. Cheap soot flakes off mid-cast!",
+                "Higher-tier ink holds way more charge. You can feel a rare page humming under your quill.",
+                "Never thin your ink with muddy water unless you enjoy staring at blank scorched parchment."
               ],
               "pt": [
-                "Tinta escura bem moída ligada com essencia arcana pura—tinta comum falha na conjuracao!",
-                "Paginas mais raras vibram levemente sob a pena quando o traco fecha o circulo.",
-                "Um erro na mistura apaga dias inteiros de transcricao!"
+                "Tinta de lula bem moída com pó brilhante ou essência arcana. Fuligem barata descasca na hora H!",
+                "Tinta de nível alto segura muito mais carga. Dá até pra sentir a página rara vibrar na pena.",
+                "Nunca dilui tinta em água suja, a menos que você curta ler folha chamuscada em branco."
               ]
             }
           }
@@ -111,12 +111,12 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "Patient mastery keeps dangerous arts protecting folk instead of harming.",
-            "pt": "Dominio paciente mantem a magia protegendo em vez de destruir."
+            "en": "Careful training keeps magic helping people instead of hurting them.",
+            "pt": "Treino sério faz a magia ajudar as pessoas em vez de machucar."
           },
-          "phrases": ["patient mastery keeps magic safe for everyone"],
-          "phrases_pt": ["estudo paciente mantem a magia segura"],
-          "requires_any": ["mastery", "protecting", "dominio", "protegendo", "segura"],
+          "phrases": ["careful training keeps magic safe for everyone"],
+          "phrases_pt": ["treino paciente mantem a magia segura"],
+          "requires_any": ["training", "helping", "safe", "treino", "segura"],
           "disposition": {"respect": 3, "warmth": 1},
           "affection": {
             "decision": "topic.arcane_ways.respected",
@@ -130,14 +130,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Well reasoned! Restraint weighs heavier inside an archmage's robe than raw flame.",
-                "Refreshing hearing sensible judgment rather than superstitious fear.",
-                "Study safely if you open spellbooks along your own road."
+                "Exactly. Self-control matters way more in this line of work than throwing big flames.",
+                "Nice hearing some common sense instead of the usual village superstition.",
+                "Be smart if you ever pick up a spellbook on your travels."
               ],
               "pt": [
-                "Muito bem pensado! Contencao pesa mais que fogo bruto num manto arcano.",
-                "Bom ouvir raciocinio claro em vez de medo sem sentido.",
-                "Estude sempre com prudencia pelos caminhos."
+                "Exatamente. Controle vale muito mais nesse ofício do que sair jogando chama por aí.",
+                "Bom ouvir bom senso em vez daquelas superstições de sempre.",
+                "Vai com cabeça se algum dia pegar um grimório nas suas viagens."
               ]
             }
           }
@@ -149,12 +149,12 @@
           "tone": "blunt",
           "outcome": "resisted",
           "label": {
-            "en": "Mages lock themselves in towers and talk down to honest builders.",
-            "pt": "Magos se trancam em torres falando dificil longe do povo."
+            "en": "Mages lock themselves in towers and talk down to regular builders.",
+            "pt": "Magos se trancam em torres e falam de cima com quem trabalha duro."
           },
-          "phrases": ["mages stay locked in towers ignoring real work"],
-          "phrases_pt": ["magos ficam trancados em torres sem ajudar"],
-          "requires_any": ["towers", "lock", "torres", "trancados"],
+          "phrases": ["mages stay locked in towers ignoring regular people"],
+          "phrases_pt": ["magos ficam trancados em torres sem ajudar ninguem"],
+          "requires_any": ["towers", "lock", "locked", "torres", "trancam", "trancados"],
           "disposition": {"respect": -1, "tension": 2},
           "affection": {
             "decision": "topic.arcane_ways.dismissed",
@@ -168,14 +168,14 @@
             "polarity": "negative",
             "lines": {
               "en": [
-                "Until a blight or necromancer arrives—then everyone knocks quickly up the tower stairs.",
-                "Leave scholarly robes out of village gossip, please.",
-                "Do try channeling frost through freezing gloves before judging easy work."
+                "Right up until a blight or necromancer shows up. Then everyone suddenly runs up our stairs.",
+                "Save your village gossip for someone who cares, please.",
+                "Try casting frost with numb fingers during an ambush before calling this easy work."
               ],
               "pt": [
-                "Ate surgir uma praga ou necromante—ai todos correm subir a escada da torre.",
-                "Poupe o meu tempo se veio apenas repetir preconceitos.",
-                "Experimente manter o foco arcano no meio de um ataque antes de julgar."
+                "Até aparecer uma praga ou um necromante. Aí todo mundo corre pra subir a escada da torre.",
+                "Guarda essa fofoca de praça pra quem tem tempo livre, por favor.",
+                "Tenta conjurar gelo com os dedos dormentes num ataque antes de chamar isso de moleza."
               ]
             }
           }
@@ -191,19 +191,19 @@
       "shape": "observe",
       "obligations": ["clarify", "acknowledge"],
       "prompt": {
-        "en": "Quiet vigils and wandering scholars.",
-        "pt": "Vigilias silenciosas e estudos."
+        "en": "Neutral towers and rogue casters.",
+        "pt": "Torres neutras e magos rebeldes."
       },
       "lines": {
         "en": [
-          "Neutral schools keep truce across borders so knowledge survives wars between ironlords.",
-          "Always respect red-clad evokers who went dark—same foundation, crooked ambition.",
-          "Mana wells recharge slowest inside cramped valleys yet hum brightly beneath starlight."
+          "Neutral towers stay out of border wars so old libraries don't end up as piles of ash.",
+          "Watch yourself around red-robed Archevokers. Same basic spells, zero conscience.",
+          "Mana pools recharge slowly in cramped valleys, though they hum right back up under open stars."
         ],
         "pt": [
-          "Escolas neutras guardam saber alem de guerras para que livros nao sumam em cinzas.",
-          "Cuidado redobrado com arcanos caidos como os Archevokers—mesma arte, ambicao torcida.",
-          "Fontes de mana recuperam mais limpas sob ceu aberto e silencioso."
+          "Torres neutras ficam fora de guerras de fronteira pros livros antigos não virarem cinza.",
+          "Todo cuidado com aqueles Archevokers de manto vermelho. Mesma base, zero consciência.",
+          "Fonte de mana enche devagar em vale fechado, mas volta com tudo sob o céu estrelado."
         ]
       },
       "replies": [
@@ -214,12 +214,12 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Why don't tower mages march together to stop Archevokers?",
-            "pt": "Por que os magos das torres nao se unem contra os Archevokers?"
+            "en": "Could the tower mages team up against the Archevokers?",
+            "pt": "Os magos das torres podiam se juntar contra os Archevokers, né?"
           },
-          "phrases": ["why dont wizards unite against archevokers"],
-          "phrases_pt": ["por que os magos nao param os archevokers juntos"],
-          "requires_any": ["archevokers", "unite", "unem", "juntos"],
+          "phrases": ["could wizards unite against archevokers"],
+          "phrases_pt": ["os magos podiam enfrentar os archevokers juntos"],
+          "requires_any": ["archevokers", "unite", "juntar", "juntos"],
           "disposition": {"respect": 2},
           "reaction": {
             "id": "considered",
@@ -227,14 +227,14 @@
             "polarity": "mixed",
             "lines": {
               "en": [
-                "Fair question. Magehunters prove how ugly open wizard wars burn towns between two sides.",
-                "Guard towers stay neutral precisely to prevent arcane crusades from torching whole shires.",
-                "Each scholar stands accountable at their own door—and against cultists we rarely hold back."
+                "Good question. Magehunters showed how badly open wizard wars wreck every town in the middle.",
+                "Staying neutral keeps arcane crusades from burning whole valleys, though we still push cultists back.",
+                "Every tower guards its own door, and we don't hold back when cultists get close."
               ],
               "pt": [
-                "Pergunta justa. Guerras abertas entre feiticeiros deixam vilas inteiras em brasas.",
-                "Neutralidade evita cruzadas arcanas fora de controle, embora enfrentemos cultistas de perto.",
-                "Cada torre responde por sua vigia—e nunca fechamos os olhos perto de inocentes."
+                "Boa pergunta. Os caçadores de magos já mostraram como guerra arcana destrói quem tá no meio.",
+                "Ficar neutro evita cruzada arcana queimando o vale inteiro, mas a gente não dá mole pra cultista.",
+                "Cada torre segura a própria porta, e a gente não pega leve quando cultista chega perto."
               ]
             }
           }
@@ -246,12 +246,12 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "If I gather spare ink or scrolls in ruins, I'll bring them.",
-            "pt": "Se eu achar pergaminhos ou tintas em ruinas, trago aqui."
+            "en": "If I find spare ink or scrolls in old ruins, I'll bring them by.",
+            "pt": "Se eu achar tinta ou pergaminho em ruínas, trago pra cá."
           },
-          "phrases": ["ill bring arcane scrolls and ink back here"],
+          "phrases": ["ill bring arcane scrolls and ink from ruins"],
           "phrases_pt": ["posso trazer pergaminhos de ruinas para ca"],
-          "requires_any": ["bring", "ruins", "ruinas", "trago"],
+          "requires_any": ["bring", "ruins", "ruinas", "trago", "trazer"],
           "disposition": {"trust": 2, "respect": 2},
           "reaction": {
             "id": "grateful",
@@ -259,14 +259,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Generous offer! Forgotten crypts hide priceless fragments before damp consumes paper.",
-                "Keep clean satchels—we barter fair value whenever scholars find clean texts!",
-                "True wisdom spreads faster between honest travelers."
+                "I'd gladly take them! Old crypts hide great fragments before damp rots the paper away.",
+                "Keep them dry in your pack and I'll always pay fair for clean texts.",
+                "Good knowledge stays alive a lot longer when travelers look out for it."
               ],
               "pt": [
-                "Oferta excelente! Criptas antigas escondem fragmentos raros antes da umidade destruir.",
-                "Traga em seguranca que sabemos recompensar bem quem preserva conhecimento!",
-                "Saber preservado ajuda toda a fronteira."
+                "Aceito demais! Cripta antiga esconde textos raros antes da umidade acabar com o papel.",
+                "Traz sequinho na mochila que eu sempre pago justo por texto inteiro.",
+                "Conhecimento bom dura muito mais quando tem viajante de olho nele."
               ]
             }
           }
@@ -290,17 +290,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 34,
-      "prompt": {"en": "Flame or frost held on edge.", "pt": "Chama ou geada sob controle."},
+      "prompt": {"en": "Keeping fire and frost under control.", "pt": "Mantendo fogo e gelo sob controle."},
       "lines": {
         "en": [
-          "Fire and frost mirror each other cleanly: zero mastery without respecting temperature's sharp edge.",
-          "Embers demand respect lest robes ash instantly; rimefrost steals finger-feeling before noon.",
-          "Apprentices crave thunderbolts, yet clean flame-arcs or steady icicles decide true duels."
+          "Fire and frost work the same way: lose respect for the edge, and your own spell bites right back.",
+          "One slip with fire turns your robe to ash, and bad frostbite numbs your fingers before noon.",
+          "Novices always want giant lightning bolts, while a clean flame arc or sharp icicle wins the fight."
         ],
         "pt": [
-          "Fogo e gelo refletem um ao outro: sem respeito ao limite extremo, o feitico volta contra quem lanca.",
-          "Brasas exigem pulso frio; geada rouba o tato dos dedos se falhar a cadencia.",
-          "Aprendizes sonham com raios, mas controle preciso vence o duelo real."
+          "Fogo e gelo funcionam do mesmo jeito: perdeu o respeito pelo limite, o feitiço volta em você.",
+          "Um descuido com fogo vira cinza no manto, e o gelo tira o tato dos dedos antes do almoço.",
+          "Aprendiz sempre quer raio gigante, mas uma chama precisa ou estaca de gelo é o que vence a luta."
         ]
       },
       "replies": [
@@ -310,10 +310,10 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "How do you keep elemental focus calm under combat pressure?", "pt": "Como mantem o foco elemental no meio do combate?"},
+          "label": {"en": "How do you keep your elemental spells focused during a fight?", "pt": "Como você mantém o foco dos feitiços no meio da briga?"},
           "phrases": ["how do you keep elemental focus in combat"],
           "phrases_pt": ["como mantem foco elemental durante batalha"],
-          "requires_any": ["combat", "focus", "combate", "foco"],
+          "requires_any": ["fight", "combat", "focused", "focus", "briga", "foco"],
           "disposition": {"respect": 2},
           "reaction": {
             "id": "answered",
@@ -321,14 +321,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Anchor breath slowly into staff grip—rage fractures fire-streams and freezes mist useless!",
-                "Rehearse cast forms till calm muscles weave patterns independently of shouting!",
-                "Never dump all mana in one panic volley; keep wards ready till dusk."
+                "Breathe slow and grip your staff tight. Getting mad wrecks fire streams and turns frost to mist.",
+                "Drill the hand signs until your muscles cast on autopilot even with arrows flying.",
+                "Don't blow all your mana in one panicked burst. Always leave enough left for a shield."
               ],
               "pt": [
-                "Prenda a respiracao no punho do cajado—raiva quebra a forma do feitico!",
-                "Treinar gestos ate o corpo responder sem susto mesmo sob flechas.",
-                "Nunca gaste toda a mana num unico golpe de panico."
+                "Respira fundo e segura firme o cajado. Raiva estraga a chama e transforma o gelo em névoa.",
+                "Treina os gestos até o corpo responder sozinho mesmo com flecha voando perto.",
+                "Nunca gasta toda a mana num golpe de pânico. Sempre guarda reserva pra uma defesa."
               ]
             }
           }
@@ -339,10 +339,10 @@
           "answers": ["acknowledge"],
           "tone": "plain",
           "outcome": "appreciated",
-          "label": {"en": "Calm poise beside raw fire or ice takes rare focus.", "pt": "Calma diante de fogo ou gelo exige concentracao rara."},
-          "phrases": ["poise beside raw fire or ice takes focus"],
-          "phrases_pt": ["equilibrio perto de fogo ou gelo exige foco"],
-          "requires_any": ["poise", "ice", "calma", "gelo"],
+          "label": {"en": "Staying cool around raw fire or ice takes real discipline.", "pt": "Manter a calma lidando com fogo ou gelo exige muita disciplina."},
+          "phrases": ["staying calm beside raw fire or ice takes discipline"],
+          "phrases_pt": ["calma perto de fogo ou gelo exige disciplina"],
+          "requires_any": ["discipline", "ice", "disciplina", "gelo"],
           "disposition": {"respect": 2, "warmth": 1},
           "reaction": {
             "id": "pleased",
@@ -350,14 +350,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "True words—power boils down to discipline beneath robes!",
-                "Walk safely past cold ridges and scorched craters alike.",
-                "Rare meeting someone outside orders who grasps elemental restraint!"
+                "Dead right. Real power is all about control, not making a big scene.",
+                "Watch your footing around icy ridges and scorched craters out there.",
+                "Refreshing to meet someone outside the towers who gets what restraint takes."
               ],
               "pt": [
-                "Palavra exata—poder real mora na disciplina, nunca no alarde!",
-                "Caminhe com cautela por montanhas frias e vales quentes.",
-                "Bom achar alguem que valorize autocontrole arcano!"
+                "Acertou em cheio. Poder de verdade tá no controle, não em fazer barulho.",
+                "Olho vivo nas encostas geladas e crateras queimadas por aí.",
+                "Bom demais conhecer alguém de fora que entende quanto custa ter autocontrole."
               ]
             }
           }
@@ -379,17 +379,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 34,
-      "prompt": {"en": "Golden blessings and gentle light.", "pt": "Bencaos claras e luz serena."},
+      "prompt": {"en": "Healing light and safe ground.", "pt": "Luz de cura e chão seguro."},
       "lines": {
         "en": [
-          "Holy spells heal broken bones rather than scorching stone—hardest magic is mending what darkness tore.",
-          "Bell-chimes at chapel doors soothe road-weary knights and drive undead back from graveyards cleanly.",
-          "Faith takes quiet steadiness more than fiery sermons."
+          "Holy magic fixes broken bones instead of blasting craters. Mending is always harder than breaking.",
+          "Chapel bells help tired travelers breathe easier and keep the undead back from the fence line.",
+          "Real faith is showing up to help every day, not yelling sermons from a podium."
         ],
         "pt": [
-          "Magia sagrada repara feridas em vez de abrir crateras—curar exige mais calma que ferir.",
-          "Sinos claros nos templos acalmam viajantes cansados e afastam mortos-vivos da cerca.",
-          "Fe verdadeira mora no cuidado diario, nao em gritos."
+          "Magia sagrada remenda osso quebrado em vez de abrir cratera. Curar dá bem mais trabalho que ferir.",
+          "Os sinos da capela acalmam viajante cansado e seguram os mortos-vivos longe da cerca.",
+          "Fé de verdade é estar presente pra ajudar todo dia, não ficar berrando sermão."
         ]
       },
       "replies": [
@@ -399,10 +399,10 @@
           "answers": ["clarify"],
           "tone": "gentle",
           "outcome": "engaged",
-          "label": {"en": "What weakens dark curses fastest along frontier roads?", "pt": "O que enfraquece maldicoes mais rapido nas estradas?"},
+          "label": {"en": "What breaks dark curses fastest out on the road?", "pt": "O que quebra maldições mais rápido na estrada?"},
           "phrases": ["what breaks dark curses along roads"],
           "phrases_pt": ["o que quebra maldicoes sombrias mais rapido"],
-          "requires_any": ["curses", "roads", "maldicoes", "estradas"],
+          "requires_any": ["curses", "breaks", "maldicoes", "quebra"],
           "disposition": {"warmth": 1, "respect": 2},
           "reaction": {
             "id": "guided",
@@ -410,14 +410,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Light, clean bandages, oak-hearth rest, and refusing despair! Fear feeds shadow spells twice fast.",
-                "Simple blessings shield travelers smoothly before poison sets deep.",
-                "Stay near honest folk when nights turn long."
+                "Bright light, clean bandages, warm rest, and keeping your nerve! Panic feeds shadow magic fast.",
+                "Simple wards catch trouble early before poison or rot sinks in deep.",
+                "Stick close to people you trust when the nights stretch out long."
               ],
               "pt": [
-                "Luz clara, abrigo seco e nao ceder ao desespero! Medo dobra a forca da sombra.",
-                "Cuidar cedo de ferimentos corta metade dos males da estrada.",
-                "Busque boa companhia quando a noite pesar."
+                "Luz clara, curativo limpo, descanso quente e cabeça no lugar! Medo alimenta sombra rapidinho.",
+                "Uma proteção simples segura o estrago cedo, antes que o veneno aprofunde.",
+                "Fica perto de gente de confiança quando a noite parecer longa demais."
               ]
             }
           }
@@ -428,7 +428,7 @@
           "answers": ["acknowledge"],
           "tone": "gentle",
           "outcome": "appreciated",
-          "label": {"en": "Sanctuaries like yours keep wounded scouts alive.", "pt": "Santuarios assim salvam muitos batedores feridos."},
+          "label": {"en": "Sanctuaries like yours keep a lot of hurt scouts alive.", "pt": "Santuários assim salvam muitos batedores feridos."},
           "phrases": ["sanctuaries like yours save wounded scouts"],
           "phrases_pt": ["templos assim salvam viajantes feridos"],
           "requires_any": ["sanctuaries", "scouts", "santuarios", "feridos"],
@@ -439,14 +439,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "May gentle light walk ahead of your boots whenever mist thickens.",
-                "Every healed limb restores peace for whole families down the valley.",
-                "Door stands welcoming anytime trails wear heavy."
+                "Thank you. Hope a little warm light stays ahead of you whenever the fog rolls in.",
+                "Every scout we patch up goes home to a family down in the valley. That's reason enough.",
+                "Door's always open if the trail beats you up."
               ],
               "pt": [
-                "Que luz calma siga adiante dos seus passos nas noites cerradas.",
-                "Cada vida amparada traz paz para o vale inteiro.",
-                "As portas ficam abertas sempre que precisar de abrigo."
+                "Obrigado. Tomara que uma luz boa acompanhe seus passos quando a neblina fechar.",
+                "Cada batedor que a gente cura volta inteiro pra família lá no vale. Já vale tudo.",
+                "A porta tá sempre aberta se a estrada judiar de você."
               ]
             }
           }
@@ -468,17 +468,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 34,
-      "prompt": {"en": "Clean alembics and mana draughts.", "pt": "Alambiques limpos e elixires."},
+      "prompt": {"en": "Clean glass and measured brews.", "pt": "Vidro limpo e elixires na medida."},
       "lines": {
         "en": [
-          "Witches guess by bubbling foam; apothecarists weigh roots to the grain for crisp mana elixirs!",
-          "Keep stoppers sealed tight after sunset or volatile ether vanishes before bells strike midnight.",
-          "Clean glassware solves half the mysteries novices blame on curses!"
+          "Witches eyeball their cauldrons by the foam. I weigh every root to the grain for clean mana brews!",
+          "Leave a stopper loose past sundown and the whole batch goes flat by midnight.",
+          "Washing your glassware solves most of the problems novices blame on bad curses!"
         ],
         "pt": [
-          "Bruxas vão pelo cheiro do vapor; boticarios pesam cada grao para firmar elixires claros!",
-          "Rolhas mal postas deixam o eter evaporar antes da meia-noite!",
-          "Vidro limpo resolve metade dos enigmas que novatos chamam de maldicao!"
+          "Bruxa vai no olho olhando a espuma. Eu peso cada raiz no grão pra fazer elixir limpo!",
+          "Deixou a rolha frouxa depois do pôr do sol, o lote inteiro evapora antes da meia-noite.",
+          "Lavar bem os frascos resolve quase tudo que novato põe na conta de maldição!"
         ]
       },
       "replies": [
@@ -488,10 +488,10 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "How do mana elixirs stay stable inside leather packs?", "pt": "Como os elixires de mana aguentam balanco na mochila?"},
+          "label": {"en": "How do mana elixirs survive bouncing around in a pack?", "pt": "Como os elixires de mana aguentam o balanço da mochila?"},
           "phrases": ["how do mana potions survive rough travel"],
           "phrases_pt": ["como pocoes de mana aguentam viagem longa"],
-          "requires_any": ["elixirs", "packs", "potions", "elixires", "mochila", "pocoes"],
+          "requires_any": ["elixirs", "potions", "survive", "elixires", "pocoes", "aguentam"],
           "disposition": {"respect": 2},
           "reaction": {
             "id": "explained",
@@ -499,14 +499,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Slow double-filtering removes sediment that bursts thin vials on horseback jolts!",
-                "Beeswax seals and wool wrapping absorb cold shocks neatly.",
-                "Treat flasks gently and potency lasts whole seasons cleanly."
+                "Double-filtering pulls out the grit that makes thin glass crack when a horse trots!",
+                "Wax seals and a scrap of wool cushion cold bumps nicely.",
+                "Treat the bottles right and a good batch stays strong for whole seasons."
               ],
               "pt": [
-                "Filtragem dupla tira residuos que racham o vidro no trote do cavalo!",
-                "Lacre de cera e pano macio seguram pancadas no caminho.",
-                "Bem guardado, o elixir conserva a forca por estacoes inteiras."
+                "Filtrar duas vezes tira o pó que racha vidro fino no galope do cavalo!",
+                "Lacre de cera e um pedaço de lã seguram bem qualquer tranco no frio.",
+                "Guardando direito, um lote bom mantém a força por estações inteiras."
               ]
             }
           }
@@ -517,10 +517,10 @@
           "answers": ["acknowledge"],
           "tone": "plain",
           "outcome": "appreciated",
-          "label": {"en": "Careful measurement turns risky alchemy into reliable medicine.", "pt": "Medida exata transforma alquimia em remedio seguro."},
+          "label": {"en": "Careful measuring turns risky alchemy into real medicine.", "pt": "Medida certa transforma alquimia arriscada em remédio de verdade."},
           "phrases": ["careful measurement turns alchemy into medicine"],
           "phrases_pt": ["medida precisa transforma alquimia em cura segura"],
-          "requires_any": ["measurement", "medicine", "medida", "remedio"],
+          "requires_any": ["measuring", "measurement", "medicine", "medida", "remedio", "cura"],
           "disposition": {"respect": 2, "warmth": 1},
           "reaction": {
             "id": "approved",
@@ -528,14 +528,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Precisely! Craft shines brightest when repeatability replaces luck.",
-                "Never underestimate a crisp scale and labeled shelf!",
-                "Appreciated speaking with someone sensible!"
+                "Exactly! Good alchemy works the same every time instead of leaning on luck.",
+                "Never sell short a clean scale and proper labels on the shelf.",
+                "Good talking to somebody who gets it!"
               ],
               "pt": [
-                "Exatamente! Oficio verdadeiro nao depende de sorte cega.",
-                "Balanca limpa e rotulo claro salvam vidas.",
-                "Muito bom conversar com alguem sensato!"
+                "Exatamente! Alquimia boa funciona igual toda vez, sem depender de sorte.",
+                "Nunca subestime uma balança limpa e rótulo claro na prateleira.",
+                "Bom demais conversar com quem entende!"
               ]
             }
           }
@@ -556,17 +556,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 18,
-      "prompt": {"en": "Leather bindings and arcane tables.", "pt": "Grimorios encadernados e runas."},
+      "prompt": {"en": "Stitched leather and tidy spellbooks.", "pt": "Couro costurado e grimórios organizados."},
       "lines": {
         "en": [
-          "Binding leather tight with arcane thread lets twelve fragile scrolls ride securely at one belt.",
-          "Inspect old tome bindings before battle—cracked spines snag page turns right when casting matters!",
-          "Every inscribed book preserves hard-won clarity across generations."
+          "Stitching leather tight with arcane thread lets twelve fragile scrolls ride safe on one belt.",
+          "Always check your binding before a fight. A cracked spine jams your pages right when it counts!",
+          "A well-made book passes hard-won tricks straight down to the next generation."
         ],
         "pt": [
-          "Encadernacao firme junta doze pergaminhos delicados no cinto sem rasgar.",
-          "Confira a lombada antes de sair—pagina presa atrapalha bem na hora decisiva!",
-          "Cada grimorio guarda decadas de estudo organizado."
+          "Costura firme com linha arcana segura doze pergaminhos delicados no cinto sem rasgar.",
+          "Sempre confere a lombada antes da luta. Página travada na hora H é pedir pra dar errado!",
+          "Um livro bem feito passa anos de estudo direto pra próxima geração."
         ]
       },
       "replies": [
@@ -576,10 +576,10 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "How long does organizing a balanced spellbook take?", "pt": "Quanto tempo leva montar um grimorio bem equilibrado?"},
+          "label": {"en": "How long does it take to put together a balanced spellbook?", "pt": "Quanto tempo leva pra montar um grimório bem equilibrado?"},
           "phrases": ["how long does organizing a spellbook take"],
           "phrases_pt": ["quanto tempo leva organizar um grimorio"],
-          "requires_any": ["organizing", "spellbook", "organizar", "grimorio"],
+          "requires_any": ["balanced", "organizing", "spellbook", "grimorio", "organizar"],
           "disposition": {"respect": 2},
           "reaction": {
             "id": "answered",
@@ -587,14 +587,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Months of testing—pairing escape wards beside offense leaves zero gaps under pressure!",
-                "Never cram five slow casts together without swift defenses on page one.",
-                "Tidy pages bring calm breath when torches flicker."
+                "Months of testing! Pairing escape spells beside attacks keeps you from getting cornered.",
+                "Don't stack five slow spells in a row without quick wards right on page one.",
+                "Clean pages keep you calm when the torches start flickering."
               ],
               "pt": [
-                "Meses de teste—equilibrar defesa e ataque evita falhas sob pressao!",
-                "Nunca encha paginas so de ataque esquecendo movimentacao e escudo.",
-                "Ordem no livro traz calma quando a luta aperta."
+                "Meses testando! Misturar feitiço de fuga com ataque evita ficar encurralado.",
+                "Não empilha cinco ataques lentos esquecendo escudo e fuga logo na primeira página.",
+                "Livro organizado dá uma paz danada quando as tochas começam a piscar."
               ]
             }
           }
@@ -605,10 +605,10 @@
           "answers": ["acknowledge"],
           "tone": "gentle",
           "outcome": "appreciated",
-          "label": {"en": "Carefully ordered gear beats frantic fumbling every day.", "pt": "Equipamento organizado vence improviso em qualquer dia."},
-          "phrases": ["organized spellbooks beat frantic fumbling"],
+          "label": {"en": "Sorted gear beats frantic fumbling any day.", "pt": "Equipamento em ordem vence o improviso em qualquer dia."},
+          "phrases": ["sorted gear beats frantic fumbling"],
           "phrases_pt": ["livro organizado vence improviso na luta"],
-          "requires_any": ["ordered", "fumbling", "organizado", "improviso"],
+          "requires_any": ["sorted", "fumbling", "ordem", "improviso"],
           "disposition": {"respect": 2, "warmth": 1},
           "reaction": {
             "id": "nodded",
@@ -616,14 +616,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Applies cleanly to swords, pouches, and spells alike!",
-                "Good principle to hold close on long adventures.",
-                "Well spoke, traveler!"
+                "True for swords, tool belts, and spellbooks alike!",
+                "Good rule to live by on any long trip.",
+                "You've got a good head on your shoulders."
               ],
               "pt": [
-                "Vale tanto para espadas quanto para bolsas e magias!",
-                "Principio firme para levar por toda viagem.",
-                "Falou bem, viajante!"
+                "Vale pra espada, cinto de ferramenta e grimório igual!",
+                "Regra ótima pra levar em qualquer viagem longa.",
+                "Você tem a cabeça no lugar."
               ]
             }
           }

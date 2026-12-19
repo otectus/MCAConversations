@@ -12,14 +12,14 @@
   "return_question": "conversations.cat.heartstead",
   "leave_lines": {
     "en": [
-      "Alright, back to the rhythm of the day. Catch you around sundown.",
-      "Good talking with you — time to keep my schedule moving.",
-      "See you on my next break around the square."
+      "Alright, better get back to my day. Catch you later!",
+      "Good talking with you. Gotta stay ahead of my chores.",
+      "See you around the square on my next break."
     ],
     "pt": [
-      "Beleza, voltando pro ritmo do dia. A gente se vê mais tarde.",
-      "Bom conversar contigo — hora de seguir minha rotina.",
-      "Te vejo na minha próxima pausa pela praça."
+      "Beleza, melhor eu voltar pras minhas coisas. Até mais!",
+      "Foi bom conversar. Preciso adiantar minhas tarefas.",
+      "A gente se esbarra pela praça na minha próxima pausa."
     ]
   },
   "ages": [
@@ -27,30 +27,30 @@
     "adult"
   ],
   "leave_label": {
-    "en": "I won't keep you from your day.",
-    "pt": "Não vou te segurar na sua rotina."
+    "en": "I won't hold you up any longer.",
+    "pt": "Não vou te atrasar mais."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else about your routine today?",
-      "pt": "Mais alguma novidade no seu dia?"
+      "en": "Anything else going on today?",
+      "pt": "Mais alguma coisa rolando hoje?"
     },
     "leave": {
-      "en": "Have a smooth rest of the day.",
-      "pt": "Tenha um ótimo resto de dia."
+      "en": "Have a good rest of your day.",
+      "pt": "Bom resto de dia pra você."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Every hour brings a different task — mornings for work, afternoons for errands and neighbors, nights for real rest.",
-        "I try to follow a steady rhythm so nothing slips through the cracks before dusk.",
-        "Between keeping busy and catching a quiet hobby, the village clock keeps everyone moving."
+        "Mornings are for work, afternoons are for errands, and nights are for crashing.",
+        "If I stick to a routine, I actually finish everything before dark.",
+        "Between chores and hobbies, there's always something keeping me busy around town."
       ],
       "pt": [
-        "Cada hora pede uma coisa — manhã pro serviço, tarde pras andanças e noite pro descanso.",
-        "Tento seguir um ritmo firme pra não deixar nada pra trás antes de escurecer.",
-        "Entre o trabalho e algum passatempo tranquilo, o relógio da vila não deixa ninguém parado."
+        "De manhã eu trabalho, de tarde resolvo as coisas, e à noite só quero descansar.",
+        "Quando sigo minha rotina direitinho, consigo terminar tudo antes de escurecer.",
+        "Entre o serviço e os passatempos, sempre tem alguma coisa me mantendo ocupado aqui."
       ]
     },
     "open": {
@@ -74,14 +74,14 @@
       },
       "lines": {
         "en": [
-          "Right now I'm in the middle of %2$s, though I always keep an eye on %3$s when time allows.",
-          "Caught me right during %2$s! Keeps my hands busy while %3$s stays sharp.",
-          "Today's schedule has me focused on %2$s, and practicing %3$s has been paying off lately."
+          "I'm right in the middle of %2$s, and I still sneak in practice on %3$s when I can.",
+          "You caught me right during %2$s. Still trying to get better at %3$s on the side.",
+          "Today it's all %2$s for me. At least all that work on %3$s is starting to pay off."
         ],
         "pt": [
-          "Agora mesmo estou cuidando de %2$s, mas sempre dou atenção a %3$s quando sobra um tempo.",
-          "Me pegou bem na hora de %2$s! Mantém a cabeça ocupada enquanto treino %3$s.",
-          "O horário de hoje me botou em %2$s, e treinar %3$s já está dando resultado."
+          "Tô bem no meio de %2$s agora, mas sempre dou um jeito de treinar %3$s quando sobra tempo.",
+          "Me pegou bem na hora de %2$s. E nos intervalos ainda tento melhorar em %3$s.",
+          "Hoje meu dia tá todo por conta de %2$s. Pelo menos o treino em %3$s tá valendo a pena."
         ]
       },
       "replies": [
@@ -94,20 +94,20 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "What's been going smoothly in your routine?",
-            "pt": "O que tem dado certo na sua rotina?"
+            "en": "What part of your routine is working best?",
+            "pt": "Que parte da sua rotina tá funcionando melhor?"
           },
           "phrases": [
-            "whats been going smoothly in your routine"
+            "what part of your routine is working best"
           ],
           "phrases_pt": [
-            "o que tem dado certo na sua rotina"
+            "que parte da sua rotina ta funcionando melhor"
           ],
           "requires_any": [
-            "smoothly",
             "routine",
-            "certo",
-            "rotina"
+            "part",
+            "rotina",
+            "funcionando"
           ],
           "disposition": {
             "familiarity": 2,
@@ -120,12 +120,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Having set hours for actual rest instead of burning straight through midnight changed everything.",
-                "Honestly, bumping into neighbors mid-errand keeps the whole day from turning mechanical."
+                "Actually taking real breaks instead of staying up past midnight changed everything.",
+                "Running into neighbors while I'm out on errands keeps the day from dragging."
               ],
               "pt": [
-                "Ter hora certa pra descansar em vez de varar a noite mudou tudo.",
-                "Cruzar com os vizinhos no meio das entregas deixa o dia bem mais leve."
+                "Parar pra descansar de verdade em vez de virar a noite mudou tudo.",
+                "Encontrar os vizinhos no meio das tarefas não deixa o dia ficar chato."
               ]
             },
             "epistemic": "observed",
@@ -142,20 +142,20 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "You keep a steadier rhythm than half the town.",
-            "pt": "Você mantém um ritmo mais firme que metade da vila."
+            "en": "You really stay on top of your schedule.",
+            "pt": "Você organiza seu horário direitinho."
           },
           "phrases": [
-            "you keep a steady rhythm"
+            "you really stay on top of your schedule"
           ],
           "phrases_pt": [
-            "voce mantem um ritmo firme"
+            "voce organiza seu horario direitinho"
           ],
           "requires_any": [
-            "steady",
-            "rhythm",
-            "ritmo",
-            "firme"
+            "schedule",
+            "stay",
+            "organiza",
+            "horario"
           ],
           "disposition": {
             "respect": 2,
@@ -181,12 +181,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Coming from you, that actually puts a little extra bounce in my step.",
-                "Ha! Takes trial and error, trust me, though today's clock is finally behaving."
+                "Thanks, that's actually really nice to hear.",
+                "Hah, took plenty of trial and error, trust me. Today just happened to go right."
               ],
               "pt": [
-                "Ouvindo isso de você até dá um gás extra pra continuar.",
-                "Haha! Foi na base da tentativa e erro, mas hoje tudo encaixou bem."
+                "Valeu, ouvir isso dá até um ânimo a mais.",
+                "Haha, foi na base da tentativa e erro, viu? Hoje que deu tudo certo."
               ]
             },
             "epistemic": "observed",
@@ -203,19 +203,19 @@
           "tone": "gentle",
           "outcome": "engaged",
           "label": {
-            "en": "Want company for a walk once this wraps up?",
-            "pt": "Quer companhia pra uma caminhada quando terminar?"
+            "en": "Want some company for a walk once you're done?",
+            "pt": "Quer companhia pra caminhar quando acabar?"
           },
           "phrases": [
-            "want company for a walk"
+            "want some company for a walk"
           ],
           "phrases_pt": [
-            "quer companhia pra uma caminhada"
+            "quer companhia pra caminhar"
           ],
           "requires_any": [
             "walk",
             "company",
-            "caminhada",
+            "caminhar",
             "companhia"
           ],
           "disposition": {
@@ -234,12 +234,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Would love that! Let's take the path past the lanterns.",
-                "Always down for a quiet stroll with good company."
+                "I'd love that! Let's take the path past the lanterns.",
+                "Sure, I'm always up for a walk with good company."
               ],
               "pt": [
-                "Com certeza! Vamos pegar a trilha lá perto das lanternas.",
-                "Sempre topo uma caminhada tranquila em boa companhia."
+                "Bora! Vamos pegar o caminho lá perto das lanternas.",
+                "Claro, sempre topo uma volta com boa companhia."
               ]
             },
             "epistemic": "observed",
@@ -265,19 +265,19 @@
         "heartstead_hobby"
       ],
       "prompt": {
-        "en": "Hobbies outside work hours.",
-        "pt": "O que você gosta fora do serviço."
+        "en": "What you do in your free time.",
+        "pt": "O que você faz no tempo livre."
       },
       "lines": {
         "en": [
-          "Off the clock, %2$s is honestly what keeps life from feeling like endless chores.",
-          "Whenever nobody's looking for tools or bread, I sneak in time for %2$s.",
-          "Every villager needs something purely theirs — mine has always been %2$s."
+          "When I'm off the clock, %2$s is what keeps every day from feeling like pure chores.",
+          "Whenever nobody needs a hand with anything, I sneak in some time for %2$s.",
+          "Everyone needs something they do just for fun. For me, that's always been %2$s."
         ],
         "pt": [
-          "Fora do expediente, %2$s é o que não deixa a vida virar só obrigação.",
-          "Quando ninguém está chamando, eu dou um jeito de curtir %2$s.",
-          "Todo mundo precisa de um gosto só seu — o meu sempre foi %2$s."
+          "Quando largo o serviço, %2$s é o que não deixa a vida virar só obrigação.",
+          "Quando ninguém tá precisando de nada, eu dou um jeito de curtir %2$s.",
+          "Todo mundo precisa de algo só por diversão. O meu sempre foi %2$s."
         ]
       },
       "replies": [
@@ -290,11 +290,11 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Tell me what you enjoy most about it.",
+            "en": "What do you enjoy most about it?",
             "pt": "Me conta o que você mais curte nisso."
           },
           "phrases": [
-            "tell me what you enjoy most about it"
+            "what do you enjoy most about it"
           ],
           "phrases_pt": [
             "me conta o que voce mais curte nisso"
@@ -316,12 +316,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "There's a quiet satisfaction in doing something just because you love it, with nobody grading you.",
-                "Makes the whole village feel like a real home instead of just a place you work."
+                "It just feels good doing something because you want to, with nobody watching.",
+                "It makes this place feel like an actual home, not just somewhere I work."
               ],
               "pt": [
-                "Dá uma paz enorme fazer algo só porque você gosta, sem cobrança nenhuma.",
-                "Faz a vila parecer casa de verdade, não só lugar de serviço."
+                "É bom demais fazer algo só porque dá vontade, sem ninguém cobrando.",
+                "Faz a vila parecer casa de verdade, não só lugar de trabalho."
               ]
             },
             "epistemic": "observed",
@@ -338,20 +338,20 @@
           "tone": "blunt",
           "outcome": "rebuffed",
           "label": {
-            "en": "Hobbies are fine, just keep the work done first.",
-            "pt": "Passatempo é bom, mas o serviço vem primeiro."
+            "en": "Hobbies are fine, as long as your chores get done first.",
+            "pt": "Passatempo é legal, mas as tarefas vêm primeiro."
           },
           "phrases": [
-            "hobbies are fine work comes first"
+            "hobbies are fine as long as chores get done first"
           ],
           "phrases_pt": [
-            "passatempo e bom mas o servico vem primeiro"
+            "passatempo e legal mas as tarefas vem primeiro"
           ],
           "requires_any": [
             "hobbies",
-            "first",
+            "chores",
             "passatempo",
-            "primeiro"
+            "tarefas"
           ],
           "disposition": {
             "warmth": -1,
@@ -364,12 +364,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Don't worry, my tasks get finished before I sit down.",
-                "Sure thing. Work first, always."
+                "Don't worry, I never skip my work for it.",
+                "Yeah, yeah. Chores always come first."
               ],
               "pt": [
-                "Pode deixar, eu termino tudo antes de descansar.",
-                "Com certeza. Serviço primeiro, sempre."
+                "Relaxa, nunca deixo o serviço de lado por causa disso.",
+                "Tá bom, tá bom. Obrigação sempre em primeiro lugar."
               ]
             },
             "epistemic": "observed",
@@ -418,19 +418,19 @@
       "max_mentions_per_7_days": 2,
       "vars_used": [],
       "prompt": {
-        "en": "Out by the water with a fishing line.",
-        "pt": "Pescando tranquilo perto da água."
+        "en": "Out fishing by the water.",
+        "pt": "Pescando lá na beira da água."
       },
       "lines": {
         "en": [
-          "Told myself I'd stay out by the river just till something bites — best excuse for quiet time all day.",
-          "If you hear splashing down by the bank, that's either supper tugging my line or me dropping bait again.",
-          "Honestly, half the joy of fishing here is watching the water slow down the whole village."
+          "I told myself I'm staying by the river till something bites. Best excuse to take a break all day.",
+          "If you hear a splash, that's either dinner on my line or me dropping the bait again.",
+          "Honestly, I mostly fish just to sit by the water and turn my brain off for a bit."
         ],
         "pt": [
-          "Prometi ficar na beira do rio até algum peixe morder — melhor desculpa pra ter sossego hoje.",
-          "Se ouvir barulho na margem, ou peguei o jantar ou deixei a isca cair de novo.",
-          "Metade da graça de pescar é ver a água acalmar o ritmo da vila inteira."
+          "Falei pra mim mesmo que só saio do rio quando algum peixe morder. Melhor desculpa pra descansar.",
+          "Se ouvir um barulho na água, ou peguei a janta ou deixei a isca cair de novo.",
+          "Na real, eu pesco mais pra ficar olhando a água e esvaziar a cabeça um pouco."
         ]
       },
       "replies": [
@@ -443,11 +443,11 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Mind if I cast a line alongside you?",
+            "en": "Can I cast a line next to you?",
             "pt": "Posso jogar uma linha aí do seu lado?"
           },
           "phrases": [
-            "mind if i cast a line alongside you"
+            "can i cast a line next to you"
           ],
           "phrases_pt": [
             "posso jogar uma linha ai do seu lado"
@@ -479,12 +479,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Plop down right beside me — plenty of river for two.",
-                "Always better with another patient soul on the bank."
+                "Grab a spot right here. Plenty of river for both of us.",
+                "Sure, it's always nicer fishing with some company."
               ],
               "pt": [
-                "Senta aqui do lado — tem rio que chega pros dois.",
-                "Sempre fica melhor com mais alguém paciente na margem."
+                "Senta aqui do lado. Tem rio que chega pros dois.",
+                "Claro, pescar com companhia é sempre muito melhor."
               ]
             },
             "epistemic": "observed",
@@ -501,20 +501,20 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Anything biting in this stretch?",
-            "pt": "Está pegando alguma coisa nesse trecho?"
+            "en": "Are the fish biting out here today?",
+            "pt": "Os peixes tão mordendo por aqui?"
           },
           "phrases": [
-            "anything biting in this stretch"
+            "are the fish biting out here today"
           ],
           "phrases_pt": [
-            "esta pegando alguma coisa nesse trecho"
+            "os peixes tao mordendo por aqui"
           ],
           "requires_any": [
+            "fish",
             "biting",
-            "stretch",
-            "pegando",
-            "trecho"
+            "peixes",
+            "mordendo"
           ],
           "disposition": {
             "familiarity": 1
@@ -526,12 +526,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Wait till shadows hit the reeds — that's when the fat salmon start cruising.",
-                "Couple nibbles already. Even if the bucket stays light, the afternoon's well spent."
+                "Wait till the sun drops a bit. That's when the big salmon start showing up.",
+                "Got a couple nibbles already. Even if I go home empty-handed, it's a good afternoon."
               ],
               "pt": [
-                "Espera a sombra bater na margem — é quando os peixes grandes encostam.",
-                "Já deu umas beliscadas. Mesmo se o balde voltar leve, valeu a tarde."
+                "Espera o sol baixar um pouco. É quando os peixes grandes aparecem.",
+                "Já deu umas beliscadas. Mesmo se eu sair de mãos abanando, valeu a tarde."
               ]
             },
             "epistemic": "observed",
@@ -569,19 +569,19 @@
       "max_mentions_per_7_days": 3,
       "vars_used": [],
       "prompt": {
-        "en": "Pressed for time right now.",
-        "pt": "Com pressa bem agora."
+        "en": "In a rush right now.",
+        "pt": "Na correria agora."
       },
       "lines": {
         "en": [
-          "I'm genuinely glad you stopped by, just caught right on the edge of something urgent!",
-          "Hold that thought for five minutes if you can — I have an immediate duty calling me.",
-          "Can we pick this back up in a bit? My hands are full right this second."
+          "Hey, glad you stopped by, I'm just stuck dealing with something urgent right now!",
+          "Hold that thought for a few minutes, okay? I've got something I have to handle right away.",
+          "Can we talk in a bit? My hands are completely full right now."
         ],
         "pt": [
-          "Que bom que passou aqui, só me pegou bem na correria de algo urgente!",
-          "Guarda esse assunto por um minutinho se der — preciso resolver isso já.",
-          "A gente continua jájá? Estou com uma obrigação urgente agora mesmo."
+          "Ei, que bom te ver, mas tô no meio de um negócio urgente bem agora!",
+          "Segura esse assunto uns minutinhos, tá? Preciso resolver uma coisa pra já.",
+          "A gente pode conversar já já? Tô com as mãos cheias nesse segundo."
         ]
       },
       "replies": [
@@ -594,8 +594,8 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Go handle it — we'll catch up right afterward.",
-            "pt": "Vai lá resolver — a gente conversa depois."
+            "en": "Go handle it, we'll catch up afterward.",
+            "pt": "Vai lá resolver, a gente conversa depois."
           },
           "phrases": [
             "go handle it well catch up afterward"
@@ -620,12 +620,12 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "You're a lifesaver. Catch you the moment I'm free!",
-                "Appreciated — promise I won't disappear on you!"
+                "You're a lifesaver. I'll find you the second I'm free!",
+                "Really appreciate it. Promise I won't run off on you!"
               ],
               "pt": [
-                "Você me salvou. Te procuro assim que terminar!",
-                "Valeu mesmo — prometo que volto já já!"
+                "Você me salvou. Te procuro assim que eu me livrar!",
+                "Valeu por entender. Prometo que volto logo!"
               ]
             },
             "epistemic": "observed",

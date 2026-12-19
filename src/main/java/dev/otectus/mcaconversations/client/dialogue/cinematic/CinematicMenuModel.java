@@ -473,30 +473,13 @@ public final class CinematicMenuModel {
                     actionOptions.add(fromMcaButton("locations", btn, CAT_ACTIONS, OptionState.AVAILABLE, "", actionOrder++));
                 }
             }
-            var tsActions = dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient
-                    .forVillager(in.villagerId());
-            if (tsActions.hasStory()) {
-                String rawLabel = tsActions.storyLabel();
-                Component storyComp = rawLabel.isBlank()
-                        ? Component.translatable("gui.mcaconversations.townstead.story_fallback")
-                        : (rawLabel.contains(".") && !rawLabel.contains(" ")
-                                ? Component.translatable(rawLabel)
-                                : Component.literal(rawLabel));
-                actionOptions.add(simpleAction(
-                        "townstead:story",
-                        CAT_ACTIONS,
-                        storyComp,
-                        CinematicTextures.Icon.TOWNSTEAD_LANTERN,
-                        OptionState.AVAILABLE,
-                        "",
-                        BadgeKind.NONE,
-                        ActionKind.CUSTOM_CALLBACK,
-                        -1,
-                        () -> dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
-                                .launchStoryFromCurrentScreen(in.villagerId(), tsActions.entityId()),
-                        actionOrder++));
-            }
-            if (tsActions.canOpenCareerTree()) {
+            // Townstead stories stay on Townstead's own screen: a villager with one is never on a
+            // generic route. The one link offered here is an ordinary on-duty Scribe's Career Tree,
+            // and only while the server's route grant for this villager says so.
+            if (dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient
+                    .careerLinkGranted(in.villagerId())) {
+                int careerEntityId = dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient
+                        .confirmedEntityId(in.villagerId());
                 actionOptions.add(simpleAction(
                         "townstead:career_tree",
                         CAT_ACTIONS,
@@ -508,7 +491,7 @@ public final class CinematicMenuModel {
                         ActionKind.CUSTOM_CALLBACK,
                         -1,
                         () -> dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
-                                .launchCareerTreeFromCurrentScreen(in.villagerId(), tsActions.entityId()),
+                                .launchCareerTreeFromCurrentScreen(in.villagerId(), careerEntityId),
                         actionOrder++));
             }
         }

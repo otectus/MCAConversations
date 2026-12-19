@@ -22,8 +22,8 @@
     "quiet"
   ],
   "leave_label": {
-    "en": "I'll leave you to the stacks.",
-    "pt": "Deixo você aí com as estantes."
+    "en": "See you around the shelves.",
+    "pt": "A gente se vê entre as estantes."
   },
   "slot_lang": {
     "ledger": {
@@ -35,59 +35,59 @@
       "pt": "o atlas antigo"
     },
     "herbal": {
-      "en": "the herbal",
-      "pt": "o herbário"
+      "en": "the herb guide",
+      "pt": "o guia de ervas"
     },
     "psalter": {
-      "en": "the psalter",
-      "pt": "o saltério"
+      "en": "the prayer book",
+      "pt": "o livro de orações"
     },
     "songbook": {
       "en": "the songbook",
-      "pt": "o cancioneiro"
+      "pt": "o livro de canções"
     },
     "field_notes": {
-      "en": "a bundle of field notes",
-      "pt": "um maço de anotações de campo"
+      "en": "a stack of field notes",
+      "pt": "um maço de notas de campo"
     },
     "damp": {
-      "en": "the damp",
+      "en": "the dampness",
       "pt": "a umidade"
     },
     "mould": {
-      "en": "the mould",
+      "en": "the mold",
       "pt": "o mofo"
     },
     "torn_gathering": {
-      "en": "a torn gathering",
-      "pt": "um caderno rasgado"
+      "en": "a torn section",
+      "pt": "uma parte rasgada"
     },
     "faded_ink": {
-      "en": "ink that has run",
-      "pt": "a tinta que escorreu"
+      "en": "bleeding ink",
+      "pt": "a tinta borrada"
     },
     "a_travelling_pedlar": {
-      "en": "a travelling pedlar",
+      "en": "a traveling peddler",
       "pt": "um mascate de passagem"
     },
     "a_dead_mans_estate": {
-      "en": "a dead man's estate",
-      "pt": "o espólio de um falecido"
+      "en": "a late neighbor's estate",
+      "pt": "um espólio da região"
     },
     "the_next_village": {
       "en": "the next village over",
       "pt": "a vila vizinha"
     },
     "a_child_who_asks": {
-      "en": "a child who keeps asking",
-      "pt": "uma criança que não para de perguntar"
+      "en": "a kid who keeps asking",
+      "pt": "uma criança cheia de perguntas"
     },
     "an_old_shepherd": {
       "en": "an old shepherd",
       "pt": "um pastor idoso"
     },
     "a_new_family": {
-      "en": "a family new to the village",
+      "en": "a new family in town",
       "pt": "uma família nova na vila"
     }
   },
@@ -147,14 +147,14 @@
           },
           "lines": {
             "en": [
-              "Pulled %2$s out of that damp cupboard at dawn, and %3$s had already soaked right through. I can press the pages flat or save the ink, not both.",
-              "I've been standing over %2$s for an hour now and %3$s is beating me. Need something to pull the wet out, and I've got nothing dry enough.",
-              "Hands off the back table. %2$s is spread out there, and %3$s got to it before I did."
+              "Pulled %2$s out at dawn, and now I'm dealing with %3$s. I can press it or save the ink, not both.",
+              "I've been fighting %3$s on %2$s for an hour. Nothing in this room is dry enough to blot it.",
+              "Watch the back table. I've got %2$s laid out there, and %3$s made a real mess of it."
             ],
             "pt": [
-              "Tirei %2$s do armário úmido de madrugada, mas %3$s já tinha atravessado tudo. Ou eu prenso as folhas ou salvo a tinta, os dois não dá.",
-              "Estou em cima de %2$s faz uma hora e %3$s está levando a melhor. Preciso de algo que puxe a água e não tenho nada que preste.",
-              "Mãos longe da mesa do fundo. %2$s está ali em cima, e %3$s chegou primeiro."
+              "Tirei %2$s do armário cedo e dei de cara com %3$s. Ou prenso as folhas ou salvo a tinta, os dois não dá.",
+              "Estou brigando com %3$s em cima da mesa faz uma hora. Preciso secar %2$s e não tenho nada que absorva.",
+              "Cuidado com a mesa do fundo. Espalhei %2$s ali por causa disso: %3$s fez um estrago."
             ]
           },
           "replies": [
@@ -171,15 +171,14 @@
                 "pt": "O que se perde se você prensar?"
               },
               "phrases": [
-                "what would pressing it cost",
-                "what happens if you flatten it"
+                "what does pressing it ruin",
+                "what happens if you press it flat"
               ],
               "requires_any": [
-                "lose",
                 "press",
-                "flat",
                 "pressing",
-                "flatten"
+                "flat",
+                "lost"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -204,14 +203,14 @@
                 },
                 "lines": {
                   "en": [
-                    "The names. Crooked pages flatten out over a winter, but %2$s ruins the writing for good, and nobody alive remembers what was on those lines.",
-                    "Everything that counts. The paper survives either way, and %2$s takes the one part anyone ever opens it for.",
-                    "Names and dates in the margins. I can fix bent paper, not %2$s, and the folks who knew those entries are long buried."
+                    "The names. Wavy pages flatten out over winter, but %2$s wipes out ink nobody alive remembers.",
+                    "Everything worth reading. The paper lasts either way, while %2$s ruins the part people actually need.",
+                    "Margin notes and dates. I can mend bent paper, not %2$s, and the people who knew them are long gone."
                   ],
                   "pt": [
-                    "Os nomes. Folha torta endireita num inverno, mas %2$s apaga tudo de vez, e não tem mais ninguém vivo que lembre o que estava ali.",
-                    "Tudo o que importa. O papel aguenta de qualquer jeito, só que %2$s leva justamente o que faz alguém abrir esse livro.",
-                    "Nomes e datas nas margens. Papel empenado eu dou jeito, já %2$s não tem volta, e quem sabia o que dizia já morreu faz tempo."
+                    "Os nomes. Folha torta endireita no inverno, mas %2$s apaga anotações que ninguém vivo lembra.",
+                    "Tudo que vale ler. O papel aguenta de qualquer jeito, só que %2$s acaba com o que importa.",
+                    "Datas e notas na margem. Papel amassado eu conserto, mas %2$s não tem volta."
                   ]
                 },
                 "replies": [
@@ -226,12 +225,12 @@
                     "commitment": true,
                     "advance": "active",
                     "label": {
-                      "en": "Hold on, I'll fetch you some wool.",
-                      "pt": "Espera aí, vou buscar um pouco de lã."
+                      "en": "Hold on, I'll bring you some wool.",
+                      "pt": "Espera, vou te trazer um pouco de lã."
                     },
                     "phrases": [
-                      "let me bring wool first",
-                      "wait, bring wool before you begin"
+                      "let me grab wool first",
+                      "wait i can bring you wool"
                     ],
                     "requires_any": [
                       "wool"
@@ -262,14 +261,14 @@
                       ],
                       "lines": {
                         "en": [
-                          "Alright, I'll leave %2$s right where it is till you're back. Thanks, I mean it, even if I'm usually too cranky to say so.",
-                          "Wool, of course. My head's full of cobwebs today, so I won't touch %2$s until you get back.",
-                          "Good thinking. I'll keep my hands off %2$s till you're standing here with it, and go swear at some other shelf meanwhile."
+                          "Alright, I won't touch %2$s till you're back. Thanks, really. I'm usually too cranky to say it.",
+                          "Wool, of course. My head's full of cobwebs today. I'll leave %2$s alone until you get back.",
+                          "Smart call. I'll keep my hands off %2$s till you're here and go grumble at another shelf."
                         ],
                         "pt": [
-                          "Certo, deixo %2$s do jeito que está até você voltar. Obrigada, de verdade, mesmo quando fico ranzinza demais para agradecer.",
-                          "Lã, claro que é lã. Minha cabeça está cheia de teia de aranha hoje, então não encosto em %2$s até você voltar.",
-                          "Bem pensado. Não mexo em %2$s até você aparecer com ela, e vou resmungar com outra estante enquanto isso."
+                          "Certo, deixo %2$s do jeito que está até você voltar. Valeu mesmo, nem sempre consigo agradecer direito.",
+                          "Lã, claro! Minha cabeça está cheia de teia hoje. Não vou mexer com %2$s até você voltar.",
+                          "Boa ideia. Tiro a mão da mesa, deixo %2$s esperando e vou resmungar com outra estante."
                         ]
                       }
                     }
@@ -283,16 +282,18 @@
                     "tone": "plain",
                     "outcome": "qualified",
                     "label": {
-                      "en": "Your craft, your hands. You'll figure it out.",
-                      "pt": "Seu ofício, suas mãos. Você vai saber fazer."
+                      "en": "Your books, your call. You know best.",
+                      "pt": "O livro é seu. Você sabe o que faz."
                     },
                     "phrases": [
-                      "your book your call",
-                      "your hands, your judgement"
+                      "your book your hands",
+                      "your hands your call"
                     ],
                     "requires_any": [
+                      "books",
                       "book",
-                      "hands"
+                      "hands",
+                      "call"
                     ],
                     "disposition": {
                       "respect": 3,
@@ -313,14 +314,14 @@
                       ],
                       "lines": {
                         "en": [
-                          "Can't tell if you trust me or just want out of the mess, so I'll call it trust. I'll blot %2$s dry and live with wavy pages.",
-                          "First person all week to hand the choice back to me. Everybody wants a say on %2$s until something goes wrong.",
-                          "Fair enough, then it's on my head. Check back later and see how %2$s turned out."
+                          "Can't tell if that's trust or dodging a mess, so I'll take trust. I'll blot %2$s and accept wavy pages.",
+                          "First person all week to leave it to me. Everyone has advice on %2$s until something tears.",
+                          "Alright, it's on me then. Swing by later and see how %2$s held up."
                         ],
                         "pt": [
-                          "Não sei se confia em mim ou só quer fugir da bucha, então vou fingir que é confiança. Vou secar %2$s com pano e aceitar as folhas tortas.",
-                          "Primeira pessoa na semana que devolve a escolha para mim. Todo mundo tem palpite sobre %2$s até dar errado.",
-                          "Justo, então fica nas minhas costas. Passa aqui depois para ver como %2$s ficou."
+                          "Não sei se é confiança ou fuga da bucha, mas vou aceitar. Vou secar %2$s com pano e aguentar as folhas tortas.",
+                          "Primeira pessoa na semana que devolve a escolha. Todo mundo opina sobre %2$s até dar errado.",
+                          "Certo, fica nas minhas costas. Passa depois pra ver se %2$s aguentou."
                         ]
                       }
                     }
@@ -337,16 +338,16 @@
               "tone": "plain",
               "outcome": "resisted",
               "label": {
-                "en": "Save the ink. Unreadable pages are just scrap.",
-                "pt": "Salve a tinta. Página ilegível é só lixo."
+                "en": "Save the ink. Unreadable pages are useless.",
+                "pt": "Salva a tinta. Página ilegível não serve."
               },
               "phrases": [
                 "the ink matters more than the pages",
-                "a book nobody can read is only paper"
+                "save the writing first"
               ],
               "requires_any": [
                 "ink",
-                "book"
+                "writing"
               ],
               "disposition": {
                 "respect": 1,
@@ -371,14 +372,14 @@
                 },
                 "lines": {
                   "en": [
-                    "Easy to say when you aren't holding it. Press %2$s wrong once and the spine snaps, then the ink has nowhere left to sit.",
-                    "The binding counts too. If %2$s falls to pieces in my lap, nobody cares how crisp the letters were.",
-                    "You wouldn't say that if your fingers were on it. Rip %2$s apart for the ink and you end up with a crate of loose scraps nobody can sort."
+                    "Easy to say from over there. Press %2$s wrong once and the spine snaps, leaving nothing to hold the ink.",
+                    "The binding matters too. If %2$s falls apart in my lap, crisp lettering won't save it.",
+                    "You'd change your tune holding it. Rip %2$s open for ink and you just get a box of loose scraps."
                   ],
                   "pt": [
-                    "Fácil falar sem estar segurando o bicho. Se eu prensar %2$s do jeito errado, a lombada estoura e a tinta não tem mais onde ficar.",
-                    "A costura também faz parte. Se %2$s se desmanchar no meu colo, ninguém liga se a letra estava nítida.",
-                    "Você não diria isso com a mão na massa. Desmontar %2$s pela tinta só dá uma caixa de folhas soltas que ninguém ordena mais."
+                    "Fácil falar de longe. Se eu prensar %2$s errado, a lombada estoura e a tinta fica sem chão.",
+                    "A costura também conta. Se %2$s se desmanchar no meu colo, letra bonita não resolve nada.",
+                    "Queria ver você segurando isso. Desmontar %2$s pela tinta só vira uma pilha de folha solta."
                   ]
                 },
                 "replies": [
@@ -392,16 +393,17 @@
                     "tone": "plain",
                     "outcome": "qualified",
                     "label": {
-                      "en": "Still, words matter more than the binding.",
+                      "en": "Still, the words matter more than the cover.",
                       "pt": "Mesmo assim, o texto vale mais que a capa."
                     },
                     "phrases": [
-                      "the words matter more than the shape",
-                      "i stand by that, words over shape"
+                      "the words matter more than the binding",
+                      "words come first over the cover"
                     ],
                     "requires_any": [
                       "words",
-                      "shape"
+                      "cover",
+                      "binding"
                     ],
                     "disposition": {
                       "respect": 2,
@@ -418,14 +420,14 @@
                       ],
                       "lines": {
                         "en": [
-                          "Fine, we don't agree, and I'd rather hear that than polite nodding. Still not tearing %2$s apart over your hunch.",
-                          "Ask me in a month and maybe I'll eat my words. Today %2$s stays stitched together.",
-                          "Heard you, and no. Folk around here would just nod and watch me wreck %2$s, so at least you've got a backbone."
+                          "Fine, we disagree. Beats polite nodding, at least. Still not tearing %2$s apart on a hunch.",
+                          "Ask me next month and maybe I'll eat crow. Today, %2$s stays stitched together.",
+                          "Heard you, and still no. Neighbors here just nod while I ruin %2$s, so good on you for pushing back."
                         ],
                         "pt": [
-                          "Tudo bem, não concordamos, e prefiro isso a gente balançando a cabeça por educação. Mesmo assim não desmonto %2$s por palpite seu.",
-                          "Me pergunta daqui a um mês e talvez eu mude de ideia. Hoje %2$s fica costurado.",
-                          "Ouvi, mas não. O pessoal daqui ia só concordar e me ver estragar %2$s, então pelo menos você tem opinião."
+                          "Beleza, a gente discorda. Prefiro isso a concordar por educação. Mesmo assim não desmonto %2$s.",
+                          "Me pergunta mês que vem e talvez eu mude de ideia. Hoje eu não mexo na costura, deixo %2$s do jeito que tá.",
+                          "Ouvi, mas não. O pessoal daqui só concorda e me vê estragar %2$s, então bom ver alguém firme."
                         ]
                       }
                     }
@@ -439,15 +441,16 @@
                     "tone": "plain",
                     "outcome": "qualified",
                     "label": {
-                      "en": "Fair enough. You're the one doing it.",
-                      "pt": "Justo. Quem está fazendo é você."
+                      "en": "Good point. You're the one fixing it.",
+                      "pt": "Faz sentido. Quem está consertando é você."
                     },
                     "phrases": [
-                      "fair enough your call",
-                      "you know it better than i do"
+                      "good point its your call",
+                      "you know fixing it better than me"
                     ],
                     "requires_any": [
-                      "fair",
+                      "point",
+                      "fixing",
                       "call",
                       "better"
                     ],
@@ -465,14 +468,14 @@
                       ],
                       "lines": {
                         "en": [
-                          "Thanks. And alright, you weren't completely wrong, so I'll copy the worst page by hand before I press the rest of %2$s.",
-                          "Then I'll take the slow road and stop second guessing myself. I'm not taking %2$s apart.",
-                          "Good. I think clearer after a good row. Turns out I'm mostly doing what you said anyway, just don't bring it up again."
+                          "Thanks. Okay, you had a point too. I'll copy the worst page by hand before pressing %2$s.",
+                          "Then I'll take the slow route and quit second-guessing myself. I'm not taking %2$s apart.",
+                          "Good. A quick debate clears my head. I'm basically doing what you said anyway, just don't gloat."
                         ],
                         "pt": [
-                          "Obrigada. E quer saber, você não falou bobagem, então vou copiar a pior folha à mão antes de prensar o resto de %2$s.",
-                          "Então vou pelo caminho demorado e paro de duvidar de mim. Não vou desmanchar %2$s.",
-                          "Ótimo. Penso melhor depois de discutir um pouco. No fim vou fazer quase o que você falou mesmo, só não fica lembrando disso."
+                          "Valeu. E quer saber, você não falou bobagem. Vou copiar a pior página antes de prensar %2$s.",
+                          "Então vou pelo jeito devagar e paro de duvidar. Não vou desmontar %2$s.",
+                          "Ótimo. Uma discussão curta clareia a mente. Vou fazer quase o que você disse, só não se gaba."
                         ]
                       }
                     }
@@ -487,16 +490,17 @@
               "tone": "plain",
               "outcome": "qualified",
               "label": {
-                "en": "No clue. I'd only be guessing.",
-                "pt": "Não faço ideia. Eu só estaria chutando."
+                "en": "Beats me. I'd only be guessing.",
+                "pt": "Não faço ideia. Eu só ia chutar."
               },
               "phrases": [
-                "that is beyond me id only be guessing",
-                "im guessing if i answer that"
+                "im only guessing here",
+                "that is beyond me id be guessing"
               ],
               "requires_any": [
-                "beyond",
-                "guessing"
+                "guessing",
+                "beats",
+                "beyond"
               ],
               "disposition": {
                 "familiarity": 1
@@ -509,14 +513,14 @@
                 "shape": "observe",
                 "lines": {
                   "en": [
-                    "Fair enough. Half the village doesn't know a spine from a board and still gives advice, so thanks for sparing me.",
-                    "Don't sweat it. I've been muttering at these walls since sunrise and just needed another pair of ears.",
-                    "I'd rather hear an honest no than a bad guess. Sometimes a mess just needs saying out loud."
+                    "Appreciated. Plenty of people don't know a spine from a cover and still preach at me.",
+                    "Don't worry about it. I've been muttering at these shelves since dawn and just needed ears.",
+                    "An honest shrug beats a bad guess every time. Sometimes a mess just needs saying out loud."
                   ],
                   "pt": [
-                    "Justo. Metade da vila não sabe o que é uma lombada e mesmo assim dá palpite, então obrigada por me poupar.",
-                    "Sem problema. Passei a manhã resmungando para as paredes e só precisava de outro par de ouvidos.",
-                    "Prefiro um não sincero a um chute furado. Às vezes a gente só precisa falar o problema em voz alta."
+                    "Agradeço. Muita gente aqui não sabe o que é uma lombada e mesmo assim adora dar palpite.",
+                    "Esquenta não. Passei a manhã resmungando pras paredes e só precisava de alguém ouvindo.",
+                    "Um dar de ombros sincero vale mais que chute furado. Às vezes só falar o problema já ajuda."
                   ]
                 }
               }
@@ -541,14 +545,14 @@
           },
           "lines": {
             "en": [
-              "%2$s is pressed under dry rags and stones. I swap the cloth twice a day and peek at it ten times more, which doesn't help a bit.",
-              "Going slow. %2$s dries like everything else around here, edges first and dead wet in the middle.",
-              "Better than yesterday, worse than I hoped. %2$s sits under two towels and a cobble, and I keep getting caught lifting the corner early."
+              "Got %2$s pinned under dry rags and stones. I swap cloths twice a day and peek way too often.",
+              "Going slow. Drying %2$s takes forever, edges crisp up first while the middle stays soggy.",
+              "Better than yesterday, worse than I hoped. Got %2$s under towels and a stone, and I keep peeking."
             ],
             "pt": [
-              "Prendi %2$s debaixo de panos secos e pedras. Troco os panos duas vezes por dia e fico espiando dez vezes mais, o que não adianta nada.",
-              "Vai devagar. %2$s seca como tudo por aqui, primeiro as bordas e o meio encharcado.",
-              "Melhor que ontem, pior do que eu queria. %2$s está embaixo de dois panos e uma pedra, e já levei bronca por levantar a ponta antes da hora."
+              "Prendi %2$s embaixo de panos secos e pedras. Troco o pano duas vezes ao dia e fico espiando toda hora.",
+              "Vai devagar. Secar %2$s demora demais, as pontas secam logo e o meio continua encharcado.",
+              "Melhor que ontem, pior do que eu queria. Deixei %2$s sob dois panos e uma pedra, e vivo levantando a ponta."
             ]
           },
           "replies": [
@@ -562,15 +566,16 @@
               "outcome": "engaged",
               "label": {
                 "en": "How much of it looks salvageable?",
-                "pt": "Quanto ainda dá para salvar?"
+                "pt": "Quanto ainda dá pra salvar?"
               },
               "phrases": [
-                "how much has recovered",
-                "how far along is it"
+                "how much can you save",
+                "how far along is it now"
               ],
               "requires_any": [
+                "salvageable",
                 "much",
-                "recovered",
+                "save",
                 "along"
               ],
               "disposition": {
@@ -586,14 +591,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "The outer leaves, mostly. The heart of %2$s is still a soggy lump, and there's no rushing wet paper.",
-                    "Enough to quit fretting. Check back in three days and I'll either be bragging about %2$s or hiding under the desk.",
-                    "Roughly two thirds. Funny how with %2$s, the last third is always the page somebody actually needs."
+                    "Outer pages mostly. The middle of %2$s is still a wet clump, and you can't rush damp paper.",
+                    "Enough to stop panicking. Check back in three days to see if I'm bragging about %2$s or hiding.",
+                    "About two thirds. Of course the last soaked bit in %2$s is always the exact page someone wants."
                   ],
                   "pt": [
-                    "As folhas de fora, quase todas. O miolo de %2$s continua um bolo molhado, e papel encharcado não tem pressa.",
-                    "O bastante para eu parar de arrancar os cabelos. Volta em três dias para ver se vou estar me gabando de %2$s ou escondida embaixo da mesa.",
-                    "Uns dois terços. Engraçado como em %2$s o último terço é sempre a folha que alguém precisava."
+                    "As folhas de fora, quase todas. O meio ainda está úmido, e não dá pra apressar %2$s.",
+                    "O bastante pra parar de arrancar os cabelos. Volta em três dias pra ver se eu salvei %2$s ou desisti.",
+                    "Uns dois terços. E claro que bem no último terço, abrindo %2$s, fica a folha que todo mundo quer."
                   ]
                 }
               }
@@ -607,16 +612,17 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Good thing you got it dry in time.",
-                "pt": "Ainda bem que tirou da água a tempo."
+                "en": "Good thing you caught it in time.",
+                "pt": "Ainda bem que pegou a tempo."
               },
               "phrases": [
-                "glad its drying at least",
-                "im glad you got to it"
+                "glad you caught it early",
+                "good thing you got there in time"
               ],
               "requires_any": [
+                "caught",
                 "glad",
-                "thing"
+                "time"
               ],
               "disposition": {
                 "warmth": 2
@@ -637,14 +643,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "You're telling me. I hauled %2$s out of that cupboard at arm's length like a wet badger.",
-                    "Out of the puddle anyway, even if my fingers still ache from wringing rags. Appreciate you saying so.",
-                    "That's what I tell myself every evening when my back locks up. Easier to believe it about %2$s when somebody else says it."
+                    "Tell me about it. I dragged %2$s out of that cupboard at arm's length like a wet badger.",
+                    "Out of the puddle, at least. My fingers still ache from wringing rags, so thanks for saying that.",
+                    "I tell myself that every night when my back locks up. Easier to believe about %2$s hearing it from you."
                   ],
                   "pt": [
-                    "Nem me fale. Tirei %2$s daquele armário com o braço esticado, parecia um bicho molhado que ia morder.",
-                    "Da poça já saiu, pelo menos, mesmo com meus dedos doendo de torcer pano. Valeu pela força.",
-                    "É o que repito toda noite quando minhas costas travam. Fica mais fácil acreditar nisso sobre %2$s quando outra pessoa fala."
+                    "Nem me fale. Puxei %2$s daquele armário com o braço esticado, parecia bicho bravo molhado.",
+                    "Pelo menos saiu da poça. Meus dedos ainda doem de torcer pano, então valeu pela força.",
+                    "Repito isso toda noite quando as costas travam. Fica mais fácil acreditar sobre %2$s ouvindo de você."
                   ]
                 }
               }
@@ -665,18 +671,18 @@
           ],
           "prompt": {
             "en": "Back in its spot.",
-            "pt": "Voltou para a estante."
+            "pt": "Voltou pra estante."
           },
           "lines": {
             "en": [
-              "%2$s survived. Won't ever lie flat again, looks like an old boot, but every name is readable and that's what counts.",
-              "Put %2$s back on the shelf an hour ago. Stood staring at it like a fool. Just a stack of sewn paper, and I stood staring.",
-              "All finished. %2$s buckles when you close it, yet not a single word washed out. I'll take that deal every day."
+              "We saved %2$s. Looks like an old boot and won't shut flat, but every single name is readable.",
+              "Shelved %2$s an hour ago, then just stood staring like a fool. It's only sewn paper, yet here I am.",
+              "All done. You close %2$s and it buckles, sure, but not a single word washed out. I'll take that."
             ],
             "pt": [
-              "%2$s aguentou. Nunca mais vai fechar direito, ficou feio que dói, mas dá para ler cada nome e era só isso que importava.",
-              "Coloquei %2$s na prateleira faz uma hora. Fiquei parada olhando feito boba. É só papel costurado, e eu fiquei lá olhando.",
-              "Pronto. %2$s empena na hora de fechar, mas não perdeu uma palavra. Eu fecho esse negócio todo dia."
+              "Salvamos %2$s. Ficou feio e nem fecha direito, mas dá pra ler cada nome e era só isso que importava.",
+              "Guardei %2$s faz uma hora e fiquei olhando sem acreditar. É só papel costurado, mas dá orgulho.",
+              "Tudo pronto. Quando você fecha %2$s dá uma empenada, mas não perdeu uma palavra. Negócio fechado."
             ]
           },
           "replies": [
@@ -689,17 +695,17 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "You did the real work. I just hauled.",
-                "pt": "Quem salvou foi você. Eu só carreguei peso."
+                "en": "You did the real work. I just carried wool.",
+                "pt": "Quem salvou foi você. Eu só trouxe a lã."
               },
               "phrases": [
                 "that was your work not mine",
-                "you saved it"
+                "you saved the whole thing"
               ],
               "requires_any": [
+                "work",
                 "saved",
-                "carried",
-                "work"
+                "carried"
               ],
               "disposition": {
                 "respect": 4,
@@ -721,14 +727,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Hauling at the right hour saved my neck. Without that I'd still be glaring at %2$s with wet rags.",
-                    "Take half the credit anyway. I'll be insufferable bragging about %2$s all week, so you might as well share the blame.",
-                    "I did the stitching, sure, but you showed up when it mattered. %2$s would be compost by now otherwise."
+                    "Showing up at the right hour saved my neck. Without you I'd still be glaring at %2$s.",
+                    "Take some credit anyway. I'll be bragging about %2$s all week, so share the blame.",
+                    "I did the stitching, sure, but you came through. Without that, %2$s would be compost right now."
                   ],
                   "pt": [
-                    "Carregar na hora certa salvou meu pescoço. Sem isso eu ainda estava encarando %2$s com pano molhado na mão.",
-                    "Fica com metade do mérito mesmo assim. Vou passar a semana inteira me gabando de %2$s, então divide a culpa comigo.",
-                    "A costura foi minha, claro, mas você apareceu na hora H. Sem isso, %2$s já tinha virado adubo."
+                    "Chegar na hora certa salvou minha pele. Sem isso eu ainda estava encarando %2$s com pano molhado.",
+                    "Aceita parte do mérito. Vou passar a semana me gabando, mostrando %2$s, então divide a culpa.",
+                    "A costura foi minha, claro, mas você salvou o dia. Sem isso, %2$s já teria virado adubo."
                   ]
                 }
               }
@@ -743,16 +749,16 @@
               "outcome": "engaged",
               "label": {
                 "en": "Can you still make out every page?",
-                "pt": "Ainda dá para ler todas as páginas?"
+                "pt": "Ainda dá pra ler todas as páginas?"
               },
               "phrases": [
-                "is all of it readable",
-                "can you read it all again"
+                "is all of it readable now",
+                "can you read every page again"
               ],
               "requires_any": [
-                "read",
+                "page",
                 "readable",
-                "still"
+                "read"
               ],
               "disposition": {
                 "familiarity": 2
@@ -767,14 +773,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "All but four smudged lines, and three of those are in another copy. Fourth one I'll have to corner an elder about.",
-                    "Every sheet of %2$s, long as you squint by the window. Good enough for me.",
-                    "Even the margin scrawls came back, and I thought those were toast. Somebody's grandmother left notes all through %2$s."
+                    "All but four smudged lines, and three are in another copy. The last one I'll ask an elder about.",
+                    "Every page in %2$s, long as you hold it by the window. Good enough for me.",
+                    "Even the margin notes survived. Turns out somebody's grandma scribbled all through %2$s."
                   ],
                   "pt": [
-                    "Tudo menos quatro linhas borradas, e três delas eu já achei em outra cópia. A quarta vou ter de perguntar para algum mais velho.",
-                    "Cada folha de %2$s, desde que você aperte o olho perto da janela. Para mim já serve.",
-                    "Até os rabiscos na margem voltaram, e eu já dava por perdido. A avó de alguém deixou anotações por toda parte em %2$s."
+                    "Tudo menos quatro linhas borradas, e três já achei em outra cópia. A quarta pergunto pros mais velhos.",
+                    "Cada página, abrindo %2$s perto da janela. Se apertar um pouco o olho, dá certo.",
+                    "Até os rabiscos na margem voltaram. A avó de alguém encheu %2$s de anotações."
                   ]
                 }
               }
@@ -800,14 +806,14 @@
           },
           "lines": {
             "en": [
-              "%2$s is gone. %3$s ate right through the middle sheets, and those were the only pages anybody ever looked up.",
-              "I gave up on %2$s three days back. %3$s had already ruined it, and I was just being stubborn.",
-              "I stopped trying. %2$s is past saving because %3$s chewed straight through the middle, right where the real records sat."
+              "I lost %2$s. The middle pages are ruined from %3$s, right where the real records were.",
+              "Gave up on %2$s three days ago. Honestly, %3$s finished it before I even started.",
+              "Had to stop trying. Couldn't save %2$s after %3$s wrecked the middle pages."
             ],
             "pt": [
-              "Perdi %2$s. %3$s comeu o miolo todo, e eram justamente as únicas folhas que o pessoal vinha consultar.",
-              "Desisti de %2$s faz três dias. %3$s já tinha estragado tudo, e eu estava só teimando.",
-              "Parei de tentar. Não dá mais para salvar %2$s porque %3$s atravessou o centro todinho, bem onde ficavam os registros que valiam."
+              "Perdi %2$s. O miolo se foi, e %3$s estragou bem as páginas que o povo consultava.",
+              "Desisti, não deu pra salvar %2$s. Na real, %3$s já tinha acabado com tudo e eu só teimei.",
+              "Parei de tentar. Não deu pra salvar %2$s depois que %3$s estragou o centro todinho."
             ]
           },
           "replies": [
@@ -820,12 +826,12 @@
               "tone": "gentle",
               "outcome": "appreciated",
               "label": {
-                "en": "Rough loss. I'm sorry about that.",
-                "pt": "Que perda ruim. Sinto muito mesmo."
+                "en": "Rough loss. I'm really sorry.",
+                "pt": "Que perda chata. Sinto muito."
               },
               "phrases": [
-                "im sorry thats a genuine loss",
-                "thats a loss and im sorry for it"
+                "im sorry thats a real loss",
+                "thats a tough loss"
               ],
               "requires_any": [
                 "loss",
@@ -851,14 +857,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Thanks for not brushing it off as just old paper. The empty covers are still on my bench because I can't bear to toss them.",
-                    "Four sheets and an index are all I got out. Copied that index twice over, just in case my own hands give out next.",
-                    "Four scraps and the index from %2$s. Copying it twice didn't fix a thing, though it kept me busy for an hour."
+                    "Thanks for not calling it just old paper. The empty covers are still sitting on my desk, I can't bring myself to toss them.",
+                    "Got four sheets and an index out. Copied that index twice over, just in case.",
+                    "Saved four scraps and an index from %2$s. Copying it twice didn't fix much, just kept me busy."
                   ],
                   "pt": [
-                    "Obrigada por não dizer que era só papel velho. As capas vazias ainda estão na bancada porque não tive coragem de jogar fora.",
-                    "Só sobraram quatro folhas e o índice. Copiei o índice duas vezes, vai que minha mão falha também.",
-                    "Quatro retalhos e o índice de %2$s. Copiar tudo duas vezes não resolveu nada, mas ao menos ocupou a cabeça por uma hora."
+                    "Valeu por não dizer que era só papel velho. A capa vazia ainda está na bancada, sem coragem de jogar fora.",
+                    "Só sobraram quatro folhas e o índice. Copiei esse índice duas vezes, por via das dúvidas.",
+                    "Tirei quatro retalhos e o índice antes de perder %2$s. Copiar duas vezes só ocupou minha cabeça."
                   ]
                 }
               }
@@ -873,17 +879,16 @@
               "outcome": "engaged",
               "label": {
                 "en": "Did you manage to save anything?",
-                "pt": "Conseguiu salvar alguma parte?"
+                "pt": "Conseguiu salvar alguma coisa?"
               },
               "phrases": [
                 "was anything left of it",
-                "did anything come through"
+                "did any part survive"
               ],
               "requires_any": [
-                "survive",
-                "survived",
-                "left",
-                "anything"
+                "save",
+                "anything",
+                "survive"
               ],
               "disposition": {
                 "familiarity": 2
@@ -898,14 +903,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Leather covers worth nothing, plus four front leaves worth their weight in gold.",
-                    "Just enough to prove %2$s sat on my shelf once. Not enough to read, so I propped the ruined covers back in its gap.",
-                    "Two names and one date. Wrote them into the new ledger with a note at the bottom, which is all the rescue left."
+                    "Worthless leather covers, plus four front leaves worth their weight in gold.",
+                    "Just enough to prove %2$s sat here once. Can't read it, so I propped the empty cover in its gap.",
+                    "Two names and a date. Copied them into the new book with a note at the bottom. Best I could do."
                   ],
                   "pt": [
-                    "A capa de couro que não vale nada, e quatro folhas da frente que valem ouro.",
-                    "Só o bastante para provar que %2$s existiu nesta estante. Ler mesmo não dá, então deixei a capa estragada lá no vão.",
-                    "Dois nomes e uma data. Passei para o livro novo com uma nota embaixo, que foi o máximo que deu para resgatar."
+                    "Uma capa de couro que não vale nada, e quatro folhas da frente que valem ouro.",
+                    "Só o bastante pra provar que %2$s existiu aqui. Ler não dá, então deixei a capa vazia no lugar.",
+                    "Dois nomes e uma data. Passei pro livro novo com uma nota embaixo. Foi o máximo que deu."
                   ]
                 }
               }
@@ -962,14 +967,14 @@
           },
           "lines": {
             "en": [
-              "%2$s has %3$s for sale and wants more coin than this room saw all year. Been running the numbers since Tuesday and they still come up short.",
-              "I can get %3$s off %2$s, only the price is absurd. Counted my purse four times and the coins haven't multiplied yet.",
-              "%2$s won't hold %3$s past market day. If I miss it, some rich collector will buy it just for the leather cover."
+              "Turns out %2$s is selling %3$s for more coin than this room saw all year. My math still comes up short.",
+              "I could buy %3$s from %2$s, only the price is wild. Counted my purse four times and nothing multiplied.",
+              "Look, %2$s won't hold %3$s past market day. If I miss it, some collector buys it just for the cover."
             ],
             "pt": [
-              "%2$s está vendendo %3$s e pede mais dinheiro do que entrou aqui o ano inteiro. Faço conta desde terça e a conta nunca fecha.",
-              "Dá para pegar %3$s com %2$s, só que o preço é um absurdo. Contei minhas moedas quatro vezes e nenhuma se multiplicou até agora.",
-              "%2$s não segura %3$s depois da feira. Se eu perder, vai parar na mão de algum rico que só quer a capa bonita."
+              "Acredita que %2$s está vendendo %3$s por uma fortuna? Faço conta desde terça e não fecha.",
+              "Dá pra conseguir %3$s negociando com %2$s, mas o preço é um absurdo. Contei minhas moedas e nada.",
+              "Olha, %2$s não vai segurar %3$s depois da feira. Se eu perder, vai parar na estante de algum rico."
             ]
           },
           "replies": [
@@ -1014,14 +1019,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Never even crossed my mind to ask them. That's half my trouble right there, isn't it. Alright, I'll catch folks by the well.",
-                    "They'll grumble first and ask how much second, which is how this place says yes. Might actually bring %2$s home.",
-                    "Chipping in together, right. Been brooding over %2$s like it's my private bill when half the village belongs in it."
+                    "Never even thought to ask. That's my whole problem right there, isn't it? Alright, I'll ask around.",
+                    "They'll grumble first, then open their pockets. Maybe we actually bring %2$s home.",
+                    "Chipping in together, right. I've been stressing over %2$s like it's my personal bill."
                   ],
                   "pt": [
-                    "Nem me passou pela cabeça pedir para eles. Aí já está metade do meu problema, né. Certo, vou abordar o pessoal lá no poço.",
-                    "Vão reclamar primeiro e perguntar quanto é depois, que é o jeito daqui dizer sim. Capaz até de eu trazer %2$s para casa.",
-                    "Todo mundo junto, faz sentido. Ando me mordendo por causa de %2$s como se fosse dívida só minha, quando é livro da vila inteira."
+                    "Nem me passou pela cabeça pedir. Aí está meu maior defeito, né? Certo, vou conversar no poço.",
+                    "Vão reclamar primeiro e perguntar o valor depois. Capaz até da gente trazer %2$s pra casa.",
+                    "Todo mundo junto, faz sentido. Ando me mordendo por causa disso, como se %2$s fosse conta só minha."
                   ]
                 },
                 "predicate": "plan"
@@ -1040,12 +1045,13 @@
                 "pt": "Por que tanto aperto por esse livro?"
               },
               "phrases": [
-                "why does it matter to you",
-                "what makes that book worth it"
+                "why does it matter so much",
+                "what makes that book worth buying"
               ],
               "requires_any": [
+                "worth",
                 "matter",
-                "worth"
+                "fuss"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -1061,14 +1067,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Because there's only one left and I held it myself. Half the books on my wishlist are ash by now, while %2$s is sitting thirty miles away.",
-                    "Somebody a hundred years from now is going to want that book, and I don't want to be the idiot who let it slip away.",
-                    "%2$s holds fifty years nobody bothered writing anywhere else. Lose it and that whole stretch vanishes, and nobody notices till they need proof."
+                    "Only one copy left, and I held it. Most books on my wishlist are ashes, while %2$s is right nearby.",
+                    "Someone a century from now will need it, and I won't be the fool who let it slip away.",
+                    "Fifty years of history sit in %2$s and nowhere else. Lose it and nobody notices till they need proof."
                   ],
                   "pt": [
-                    "Porque só existe um e eu segurei com minhas mãos. Metade dos livros que procuro já virou cinza, mas %2$s está ali a poucas léguas.",
-                    "Daqui a cem anos alguém vai precisar desse livro, e não quero ser a tonta que deixou escapar por mão fechada.",
-                    "%2$s guarda cinquenta anos que ninguém anotou em outro canto. Se sumir, esse tempo inteiro apaga, e ninguém repara até precisar de prova."
+                    "Só existe um e eu segurei nas mãos. Quase tudo que procuro já virou cinza, mas %2$s está logo ali.",
+                    "Daqui a cem anos alguém vai precisar disso, e não quero ser quem deixou escapar por teimosia.",
+                    "Tem cinquenta anos de história ali, só abrindo %2$s. Se sumir, ninguém repara até precisar de prova."
                   ]
                 }
               }
@@ -1092,14 +1098,14 @@
           },
           "lines": {
             "en": [
-              "%2$s is on the table. Eleven houses pitched in plus the innkeeper, and he threw in double what he could spare.",
-              "Got it. %2$s has been sitting out for two days because shelving it means I have to quit gawking at it.",
-              "We bought %2$s. Funny saying 'we' around here and actually meaning it for once."
+              "Look, %2$s is on the table. Eleven houses pitched in, and the innkeeper tossed in double.",
+              "Got it. Left %2$s out for two days because shelving it means I have to stop staring at it.",
+              "We actually bought %2$s. Feels good saying 'we' in this room and really meaning it."
             ],
             "pt": [
-              "%2$s está na mesa. Onze casas ajudaram mais o dono da taverna, que botou o dobro do que podia sem pensar duas vezes.",
-              "Consegui. Deixei %2$s na bancada faz dois dias porque, se eu guardar na estante, paro de ficar admirando.",
-              "Compramos %2$s. Estranho falar 'nós' aqui nessa sala e sentir que é verdade dessa vez."
+              "Olha só, %2$s já está na mesa. Onze casas ajudaram, e o dono da taverna botou o dobro.",
+              "Consegui. Deixei %2$s na bancada faz dois dias, porque se guardar na estante paro de admirar.",
+              "A gente comprou %2$s. Dá um gosto bom falar 'a gente' aqui e sentir que é verdade."
             ]
           },
           "replies": [
@@ -1112,7 +1118,7 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Mind if I take a look?",
+                "en": "Can I take a look at it?",
                 "pt": "Posso dar uma olhada?"
               },
               "phrases": [
@@ -1137,14 +1143,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Wash your hands first, then sure. Been waiting three days for someone to actually look inside %2$s instead of nodding politely.",
-                    "Go ahead, turn from the top corner so you don't fray the edge. Check the third gathering, that's the bit I wouldn't shut up about.",
-                    "Pull up a stool. I'll walk you through %2$s while you flip, and feel free to shut me up when I ramble."
+                    "Wash your hands first, then sure. Been waiting days for someone to actually open %2$s.",
+                    "Sure, turn from the top corner so you don't fray it. Check section three, that's the gem.",
+                    "Pull up a stool. I'll walk you through %2$s while you flip, and stop me if I ramble."
                   ],
                   "pt": [
-                    "Lava a mão antes, aí pode. Faz três dias que espero alguém querer olhar %2$s de verdade em vez de só acenar por educação.",
-                    "Vai lá, vira a folha pela ponta de cima para não esgarçar. Olha o terceiro caderno, é dessa parte que eu não parava de falar.",
-                    "Puxa um banco. Vou te contando sobre %2$s enquanto você olha, e pode me mandar calar a boca se eu me empolgar."
+                    "Lava a mão antes, aí pode. Faz dias que espero alguém querer abrir %2$s de verdade.",
+                    "Vai lá, vira pela ponta de cima pra não rasgar. Olha a terceira parte, é o melhor trecho.",
+                    "Puxa um banco. Vou te falando sobre %2$s enquanto você folheia, e me corta se eu me empolgar."
                   ]
                 }
               }
@@ -1163,12 +1169,12 @@
               },
               "phrases": [
                 "they gave because of how you asked",
-                "that was you asking well"
+                "you did a good job asking"
               ],
               "requires_any": [
                 "asked",
-                "gave",
-                "asking"
+                "asking",
+                "chipped"
               ],
               "disposition": {
                 "respect": 3,
@@ -1187,14 +1193,14 @@
                 "shape": "celebrate",
                 "lines": {
                   "en": [
-                    "I asked terribly, actually. Stumbled over the price twice and still got the coins, so that's all on them.",
-                    "Maybe. I had a whole speech about history lined up, then blurted out 'it has our names in it' and emptied their pockets.",
-                    "You're handing me credit that belongs to half the village, though I'm in too good a mood to argue today."
+                    "I asked terribly, honestly. Stumbled over the price twice and they still paid up. That's all on them.",
+                    "Maybe. I rehearsed a big speech, then blurted 'our names are inside' and everyone opened their purses.",
+                    "You're handing me credit that belongs to the neighbors, though I'm in too good a mood to argue."
                   ],
                   "pt": [
-                    "Pedi foi muito mal, na verdade. Gaguejei no preço duas vezes e mesmo assim soltaram a moeda, o mérito é todo deles.",
-                    "Sei lá. Ensaiei um discurso bonito sobre o futuro, mas na hora só saiu 'tem os nossos nomes aí dentro' e todo mundo abriu a bolsa.",
-                    "Você quer me dar mérito que é da vila inteira, mas estou de bom humor demais hoje para discutir."
+                    "Pedi super mal, na verdade. Gaguejei no preço duas vezes e mesmo assim pagaram. Mérito todo deles.",
+                    "Sei lá. Ensaiei um discurso enorme, mas só soltei 'tem nossos nomes aí' e abriram a bolsa.",
+                    "Esse mérito é dos vizinhos, mas tô de bom humor demais hoje pra discutir."
                   ]
                 }
               }
@@ -1239,14 +1245,14 @@
           },
           "lines": {
             "en": [
-              "I've been teaching %2$s to read after sundown. Crawls along at a snail's pace, and I can't tell if it's their eyes or my teaching.",
-              "%2$s always knocks right when I'm neck deep in mending, and I never say no. Not sure if that makes me kind or a pushover.",
-              "Three weeks in with %2$s and we're stuck knowing single words without catching the whole line. Everybody warned me about this hump, nobody told me how to cross it."
+              "Been teaching %2$s to read after sundown. Crawls along, and I don't know if it's them or my teaching.",
+              "Every time I'm buried in mending, %2$s knocks for a lesson. I never say no. Guess I'm a softie.",
+              "Three weeks with %2$s and we're stuck on single words. Everyone knows this wall, nobody knows a shortcut."
             ],
             "pt": [
-              "Tenho ensinado %2$s a ler no fim da tarde. Anda a passo de tartaruga, e não sei se ensino mal ou se é duro assim mesmo.",
-              "%2$s sempre aparece bem na hora que estou atolada de serviço, e eu nunca digo não. Não sei se é bondade ou falta de pulso.",
-              "Três semanas com %2$s e travamos no ponto de ler palavra solta sem pegar a frase inteira. Todo mundo avisa dessa fase, só ninguém ensina a passar dela."
+              "Tenho ensinado %2$s a ler no fim da tarde. Anda bem devagar, e não sei se o problema sou eu.",
+              "Sempre que me atolo de serviço, %2$s aparece pra aula, e eu nunca consigo dizer não.",
+              "Três semanas com %2$s, ainda travando em palavra solta. Todo mundo conhece essa fase, ninguém tem atalho."
             ]
           },
           "replies": [
@@ -1264,13 +1270,13 @@
                 "pt": "Segue firme. Três semanas não é nada."
               },
               "phrases": [
-                "keep going three weeks is early days",
-                "give it more weeks it is early yet"
+                "keep going three weeks is early",
+                "give it more weeks"
               ],
               "requires_any": [
-                "keep",
-                "early",
-                "weeks"
+                "weeks",
+                "stick",
+                "early"
               ],
               "disposition": {
                 "warmth": 3
@@ -1289,14 +1295,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Took me two whole years and an uncle with iron patience. I forget that every time I'm glaring at %2$s wishing it was next Tuesday.",
-                    "Yeah, I needed someone else to knock sense into me. I'll quit counting the weeks on my fingers.",
-                    "Alright, I'll stick it out, and I'll quit letting %2$s catch me squinting at the window light."
+                    "Took me two years and an uncle with endless patience. I forget that whenever I'm squinting at %2$s.",
+                    "Yeah, I needed someone to knock sense into me. I'll stop counting weeks on my fingers.",
+                    "Alright, I'll stick it out. And I'll quit letting %2$s catch me eyeing the sunset."
                   ],
                   "pt": [
-                    "Comigo levou dois anos e um tio de paciência infinita. Esqueço disso toda vez que fico olhando para %2$s torcendo para dar a hora.",
+                    "Comigo levou dois anos e um tio bem paciente. Esqueço disso quando fico olhando para %2$s.",
                     "É, eu precisava ouvir isso de fora. Vou parar de ficar contando semana nos dedos.",
-                    "Certo, vou aguentar firme, e paro de deixar %2$s me pegar olhando para o sol descendo na janela."
+                    "Certo, vou aguentar firme. E paro de deixar %2$s me pegar olhando o sol descer."
                   ]
                 }
               }
@@ -1311,14 +1317,13 @@
               "outcome": "engaged",
               "label": {
                 "en": "How are you going about it?",
-                "pt": "Como você faz para ensinar?"
+                "pt": "Como você está ensinando?"
               },
               "phrases": [
                 "what method are you using",
                 "how do you teach reading"
               ],
               "requires_any": [
-                "teaching",
                 "method",
                 "teach",
                 "going"
@@ -1336,14 +1341,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Clumsily, copying how an old clerk taught me. We start with names %2$s already knows, since a familiar name is half guessed already.",
-                    "Straight out of the village ledger, believe it or not. Real lines about mud and fences, and %2$s nailed 'flood' in one sitting.",
-                    "Alphabet first, own name next, then whatever word they ask for. Once they start asking, half the battle is won."
+                    "Clumsily, same way an old clerk taught me. We start with names %2$s already knows by heart.",
+                    "Straight from the village ledger. Real notes about mud and fences, and %2$s got 'flood' on day one.",
+                    "Letters first, their own name next, then whatever word they ask for. Curiosity does the rest."
                   ],
                   "pt": [
-                    "Do jeito torto que me ensinaram quando eu era pequena. Começamos pelos nomes que %2$s já conhece, porque nome conhecido já vem meio adivinhado.",
-                    "Pelo livro de registros mesmo, acredita. Frases reais sobre cerca e barro, e %2$s aprendeu 'enchente' numa tarde só.",
-                    "Letras primeiro, o próprio nome depois, e aí o que bater curiosidade. Quando começam a perguntar, metade do caminho já andou."
+                    "Do jeito torto que aprendi. Começamos com nomes que %2$s já conhece de cor.",
+                    "Pelo livro de registros mesmo. Frases sobre barro e cerca, e %2$s pegou 'enchente' no primeiro dia.",
+                    "Letras primeiro, o próprio nome depois, e aí o que der curiosidade. O resto vai sozinho."
                   ]
                 }
               }
@@ -1367,14 +1372,14 @@
           },
           "lines": {
             "en": [
-              "%2$s read a full page aloud on Thursday without stumbling once. Had to pretend a shelf needed dusting so they wouldn't see my eyes water.",
-              "Clicked just like folks said it would. Weeks of dead silence, then %2$s was halfway down the page before either of us realized.",
-              "%2$s started picking out books I didn't hand them. That puts me out of a job, and it's the best firing I've ever had."
+              "On Thursday, %2$s read a whole page aloud without a slip. I had to pretend a shelf needed dusting.",
+              "Clicked out of nowhere. Weeks of stumbling, then %2$s was halfway down a page before we noticed.",
+              "Now %2$s picks out books without asking me. Puts me out of a job, and I'm thrilled about it."
             ],
             "pt": [
-              "%2$s leu uma página inteira em voz alta na quinta sem gaguejar. Tive que fingir que ia tirar pó de uma estante para não me verem com o olho cheio d'água.",
-              "Virou a chave do nada, igual diziam. Semanas batendo cabeça, e de repente %2$s já estava no meio da página antes da gente notar.",
-              "%2$s começou a pegar livro que eu nem indiquei. Meu serviço acabou aí, e é a melhor demissão que eu já levei."
+              "Na quinta, %2$s leu uma página inteira em voz alta sem travar. Tive que fingir que ia tirar pó.",
+              "Virou a chave do nada. Semanas patinando, e de repente %2$s já estava no meio da página.",
+              "Agora %2$s escolhe livro sem me pedir. Fiquei sem serviço nisso, e nunca fiquei tão feliz."
             ]
           },
           "replies": [
@@ -1419,14 +1424,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Mine too, and I've been biting my tongue since Thursday so I don't sound like I'm bragging over %2$s.",
-                    "Told four people since morning and nobody's told me to shut up yet, so I'm keeping at it.",
-                    "Isn't it? I've mended plenty of stiff bindings in here, and none of it touches this."
+                    "Mine too. Been biting my tongue since Thursday so I don't brag nonstop about %2$s.",
+                    "Told four neighbors since breakfast and nobody's told me to zip it yet, so I'm keeping going.",
+                    "Right? I've mended plenty of tricky bindings here, and none of it beats this."
                   ],
                   "pt": [
-                    "Para mim também, e desde quinta me seguro para não sair por aí me gabando por causa de %2$s.",
-                    "Já contei para quatro pessoas desde cedo e ninguém mandou eu calar a boca ainda, então vou continuar falando.",
-                    "Não é? Já remendei muita lombada difícil aqui dentro, mas nada chega perto disso."
+                    "Pra mim também. Desde quinta me seguro pra não sair me gabando sobre %2$s.",
+                    "Já contei pra quatro vizinhos hoje e ninguém mandou eu parar ainda, então vou continuar.",
+                    "Né? Já remendei muita lombada difícil aqui dentro, mas nada chega perto disso."
                   ]
                 }
               }
@@ -1441,7 +1446,7 @@
               "outcome": "engaged",
               "label": {
                 "en": "What are they grabbing next?",
-                "pt": "O que vão pegar agora?"
+                "pt": "O que vão ler agora?"
               },
               "phrases": [
                 "what comes next for them",
@@ -1465,14 +1470,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Whatever catches their eye, and I had to sit on my hands not to make a reading list. %2$s doesn't need a teacher breathing down their neck, just let %2$s loose on the shelves.",
-                    "The old atlas, probably, plenty of maps and no preaching. After that it's none of my business, which takes getting used to.",
-                    "Asked for a story with a ship in it and I don't own one. Guess I'm hunting down sea tales next, and I'm not complaining."
+                    "Whatever catches their eye. I had to sit on my hands and just let %2$s loose on the shelves.",
+                    "The old atlas, probably. Lots of maps and no lectures. After that it's out of my hands.",
+                    "Asked for a ship story, and I don't own one. Guess I'm hunting down sea tales next."
                   ],
                   "pt": [
-                    "O que der na telha, e tive que sentar em cima das mãos para não montar lista. %2$s não precisa de ninguém cobrando lição, é só deixar %2$s escolher o que quiser na estante.",
-                    "O atlas velho, eu acho, cheio de mapa e sem sermão. Depois disso não é mais da minha conta, e custa um pouco aceitar.",
-                    "Pediram uma história com navio e não tenho nenhuma. Pelo jeito meu próximo trabalho é caçar livro de mar, e não estou reclamando."
+                    "O que der na telha. Tive que segurar a vontade de fazer lista e deixar %2$s livre nas estantes.",
+                    "O atlas antigo, acho. Cheio de mapa e sem sermão. Depois disso já não é mais comigo.",
+                    "Pediram uma história de navio e não tenho nenhuma. Pelo jeito vou caçar livro de mar agora."
                   ]
                 },
                 "predicate": "plan"
@@ -1490,23 +1495,23 @@
     },
     "bridge": {
       "label": {
-        "en": "What's the worst wreck you've ever fixed?",
-        "pt": "Qual foi o pior estrago que você consertou?"
+        "en": "What gives you the biggest headache with books?",
+        "pt": "O que mais dá dor de cabeça com os livros?"
       },
       "requires_any": [
+        "headache",
         "hardest",
-        "mend",
-        "thing",
-        "whats"
+        "trouble",
+        "books"
       ],
       "phrases": [
-        "what was the hardest repair youve done",
-        "whats the worst thing youve had to fix"
+        "what is the hardest part of keeping books",
+        "what gives you the most trouble with books"
       ]
     },
     "leave": {
-      "en": "I'll let you get back to work.",
-      "pt": "Vou deixar você voltar ao serviço."
+      "en": "Alright, catch you later.",
+      "pt": "Certo, até mais tarde."
     }
   }
 }

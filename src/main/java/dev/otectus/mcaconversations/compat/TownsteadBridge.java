@@ -238,7 +238,7 @@ public interface TownsteadBridge {
         };
     }
 
-    // --- Persona and story policy (exact-signature fallback; see TownsteadCapability#STORY_POLICY) --
+    // --- Persona, story and costume ownership (exact-signature fallbacks; see TownsteadCapability) ---
 
     /** Whether this villager is an authored Persona. {@link TownsteadPersonaView#UNKNOWN} when unbound. */
     default TownsteadPersonaView persona(Entity villager) {
@@ -247,7 +247,12 @@ public interface TownsteadBridge {
 
     /**
      * Rewrites a told-only Persona's full name to their given name wherever {@code viewer} has not
-     * been told the family name. Identity when unbound.
+     * been told the family name.
+     *
+     * <p>Identity for an adapter with no Personas to mask (the legacy facade, an absent mod).
+     * {@code null} when this adapter has Personas but cannot mask them, and the returned operator
+     * itself returns {@code null} for a text it failed to mask: a caller must then withhold the text,
+     * never fall back to the raw string.
      */
     default UnaryOperator<String> nameMask(ServerPlayer viewer) {
         return UnaryOperator.identity();
@@ -256,6 +261,50 @@ public interface TownsteadBridge {
     /** As {@link #nameMask}, for text that can reach anyone: every told-only family name is hidden. */
     default UnaryOperator<String> publicNameMask(MinecraftServer server) {
         return UnaryOperator.identity();
+    }
+
+    /**
+     * Whether Townstead offers {@code viewer} a story through this villager, or runs one with them.
+     * Presence only. {@link TownsteadProbe#UNKNOWN} when unbound or unanswerable.
+     */
+    default TownsteadProbe storyOwns(ServerPlayer viewer, Entity villager) {
+        return TownsteadProbe.UNKNOWN;
+    }
+
+    /** Whether this villager is in a running story scene, whoever it is with. */
+    default TownsteadProbe inScene(Entity villager) {
+        return TownsteadProbe.UNKNOWN;
+    }
+
+    /** Whether this ordinary villager is an on-duty Scribe whose Career Tree the player may open. */
+    default TownsteadProbe careerTreeLink(Entity villager) {
+        return TownsteadProbe.UNKNOWN;
+    }
+
+    /** Whether this entity is a costume host Townstead presents as a person. */
+    default TownsteadProbe costumeHost(Entity entity) {
+        return TownsteadProbe.UNKNOWN;
+    }
+
+    /**
+     * Whether the villager with this UUID, loaded or not, is registered as one of Townstead's Personas.
+     * Global membership only. Server thread only; {@link TownsteadProbe#UNKNOWN} when unbound, off the
+     * server thread, or the read failed. {@code NO} means "not registered now": it says nothing about
+     * stories, costumes or names.
+     */
+    default TownsteadProbe personaById(MinecraftServer server, UUID villager) {
+        return TownsteadProbe.UNKNOWN;
+    }
+
+    /**
+     * The villagers {@code player} currently has a non-complete story quest or contract with, as
+     * Townstead's {@code StoryService.activeGivers} reports them. Empty {@code Optional} when the read is
+     * unbound or failed; a present empty set is an established "none" (which includes the {@code stories}
+     * system being switched off). Absence from the set is not proof of no story offer. Per player, never
+     * shared; server thread only.
+     */
+    default Optional<Set<UUID>> storyGivers(ServerPlayer player) {
+        return Optional.empty();
     }
 
     /** The skills this villager has learned, as namespaced id strings. Never {@code null}. */
@@ -324,6 +373,67 @@ public interface TownsteadBridge {
     }
 
     // --------------------------------------------------------------------------- convenience
+
+    /** What one event subscription pass actually installed: live listeners and failed kinds. */
+    record SubscriptionReport(int live, int failed, List<String> failedKinds) {
+        public static final SubscriptionReport NONE = new SubscriptionReport(0, 0, List.of());
+
+        public SubscriptionReport {
+            failedKinds = failedKinds == null ? List.of() : List.copyOf(failedKinds);
+        }
+    }
+
+    /** One failing call site: the sanitized cause class (never a message), how often, and when first. */
+    record SiteFailure(String site, String causeClass, int count, long firstTick) {
+    }
+
+    /**
+     * An immutable snapshot of what this adapter declared, resolved at bind time and can use now, what
+     * it withdrew after a failure, its event subscriptions and its failing sites. Safe to print: it
+     * names capabilities and exception classes only.
+     */
+    record BindingHealth(Set<TownsteadCapability> declared, Set<TownsteadCapability> resolved,
+                         Set<TownsteadCapability> effective, Set<TownsteadCapability> withdrawn,
+                         SubscriptionReport subscription, List<SiteFailure> failures, long generation) {
+
+        public BindingHealth {
+            declared = Set.copyOf(declared);
+            resolved = Set.copyOf(resolved);
+            effective = Set.copyOf(effective);
+            withdrawn = Set.copyOf(withdrawn);
+            subscription = subscription == null ? SubscriptionReport.NONE : subscription;
+            failures = List.copyOf(failures);
+        }
+
+        /** Declared capabilities that never resolved against this build. */
+        public Set<TownsteadCapability> unresolved() {
+            java.util.Set<TownsteadCapability> out = new java.util.LinkedHashSet<>(declared);
+            out.removeAll(resolved);
+            return java.util.Collections.unmodifiableSet(out);
+        }
+    }
+
+    /** The current {@link BindingHealth}. Adapters with per-site bookkeeping override this. */
+    default BindingHealth bindingHealth(long generation) {
+        java.util.Set<TownsteadCapability> resolved = new java.util.LinkedHashSet<>(capabilities());
+        resolved.addAll(withdrawnCapabilities());
+        return new BindingHealth(declaredCapabilities(), resolved, capabilities(), withdrawnCapabilities(),
+                lastSubscription(), List.of(), generation);
+    }
+
+    /** The outcome of the most recent {@link #subscribeEvents}. */
+    default SubscriptionReport lastSubscription() {
+        return SubscriptionReport.NONE;
+    }
+
+    /** Capabilities withdrawn at runtime after a call failed in a way that cannot heal. */
+    default Set<TownsteadCapability> withdrawnCapabilities() {
+        return Set.of();
+    }
+
+    /** A world started: forget runtime withdrawals so a corrected install can recover. */
+    default void resetRuntimeHealth() {
+    }
 
     default boolean has(TownsteadCapability capability) {
         return capabilities().contains(capability);

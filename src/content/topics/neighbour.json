@@ -12,7 +12,7 @@
     "en": [
       "They'll work it out eventually, or they won't.",
       "Anyway, same old street.",
-      "We'll see how it shakes out."
+      "We'll see how it plays out."
     ],
     "pt": [
       "Uma hora eles se acertam, ou não.",
@@ -30,11 +30,11 @@
   },
   "followup": {
     "prompt": {
-      "en": "Anything else on the neighbours?",
+      "en": "Anything else on the neighbors?",
       "pt": "Mais alguma coisa dos vizinhos?"
     },
     "leave": {
-      "en": "That's enough neighbourhood talk.",
+      "en": "That's enough neighborhood talk.",
       "pt": "Já chega de falar dos vizinhos."
     }
   },
@@ -71,14 +71,14 @@
       },
       "lines": {
         "en": [
-          "Two houses down are at it again, and I'm keeping my head down until I know what actually happened.",
-          "People are already picking sides over that fence row, though half of them weren't even there.",
-          "If neighbours want to shout across the yard, I'd rather hear both stories before I say a word."
+          "Two houses down are at it again. I'm staying out of it till I know what happened.",
+          "People are already picking sides over that fence fight, even the ones who weren't there.",
+          "If neighbors want to shout across the yard, I want both stories before I say anything."
         ],
         "pt": [
-          "O pessoal duas casas pra lá começou a bater boca de novo, e eu prefiro ficar na minha até saber o que houve.",
-          "Já tem gente escolhendo lado nessa briga da cerca, mesmo sem ter visto nada.",
-          "Quando os vizinhos começam a gritar no quintal, prefiro ouvir os dois antes de abrir a boca."
+          "O pessoal duas casas pra lá começou a bater boca de novo. Tô fora até saber o que houve.",
+          "Já tem gente escolhendo lado nessa briga da cerca, mesmo quem nem estava lá.",
+          "Quando os vizinhos gritam no quintal, prefiro ouvir os dois lados antes de abrir a boca."
         ]
       },
       "replies": [
@@ -95,14 +95,14 @@
             "pt": "Fica fora disso até a poeira baixar."
           },
           "phrases": [
-            "keep refusing to take a side",
-            "stay out of the argument"
+            "stay out of the argument",
+            "keep clear until they cool off"
           ],
           "requires_any": [
-            "refusing",
-            "side",
+            "stay",
+            "cool",
             "argument",
-            "things"
+            "clear"
           ],
           "disposition": {
             "respect": 3,
@@ -117,13 +117,13 @@
             "lines": {
               "en": [
                 "That's the plan. No point making a bad week worse by guessing wrong.",
-                "Good advice, honestly. Unless someone's actually getting hurt, it's none of my business.",
-                "Yeah, better to let them cool off first. I'll step in if anyone actually asks for a hand."
+                "Good call. Unless someone's actually getting hurt, it's none of my business.",
+                "Yeah, better let them cool off first. I'll step in if anyone asks for help."
               ],
               "pt": [
                 "É o que eu vou fazer. Não adianta piorar a semana de ninguém dando palpite errado.",
-                "Bom conselho, na real. A menos que alguém esteja se machucando, não é problema meu.",
-                "Pois é, melhor deixar esfriar a cabeça. Só me meto se alguém pedir ajuda de verdade."
+                "Bem pensado. A menos que alguém esteja se machucando, não é problema meu.",
+                "Pois é, melhor deixar esfriar a cabeça. Só me meto se alguém pedir ajuda."
               ]
             },
             "epistemic": "inferred"
@@ -138,17 +138,18 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "How would you even find out what started it?",
-            "pt": "Como você ia descobrir o que começou isso?"
+            "en": "How would you find out what started it?",
+            "pt": "Como você descobriria o que começou isso?"
           },
           "phrases": [
-            "how would you find out whats behind it"
+            "how do you learn what started it",
+            "how would you get the real story"
           ],
           "requires_any": [
+            "started",
             "find",
-            "out",
-            "whats",
-            "behind"
+            "learn",
+            "story"
           ],
           "disposition": {
             "familiarity": 2
@@ -161,19 +162,19 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "I'd just ask them straight, if they feel like talking. Not the folks watching from the street.",
-                "Maybe I wouldn't. If they don't bring it up with me, I don't need to go digging.",
-                "Wait till the yard empties out and see if either of them says anything. Gossip never gets it right."
+                "I'd ask them straight, if they feel like talking. Not the crowd watching from the street.",
+                "Maybe I wouldn't. If they don't bring it up with me, I'm not going digging.",
+                "Wait till the yard empties out and see if either speaks up. Gossip never gets it right."
               ],
               "pt": [
-                "Perguntaria direto pra eles, se quiserem falar. Não pra quem ficou só olhando da rua.",
+                "Perguntaria direto pra eles, se quiserem falar. Não pro pessoal olhando da rua.",
                 "Talvez eu nem tente descobrir. Se não vierem me contar, não vou ficar bisbilhotando.",
-                "Espero o pessoal da rua ir embora e vejo se algum deles comenta. Fofoca nunca acerta."
+                "Espero o pessoal da rua sair e vejo se algum deles comenta. Fofoca nunca acerta."
               ]
             },
             "prompt": {
               "en": "Asking them directly.",
-              "pt": "Perguntar direto a eles."
+              "pt": "Perguntar direto pra eles."
             },
             "obligations": [
               "clarify",
@@ -196,29 +197,30 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Then I tell them plain that hearing them out isn't the same as backing them up.",
-                      "Look, I can listen to someone vent without nodding along to everything they say.",
-                      "If they push for an answer, I'll say I wasn't there and leave it at that."
+                      "Then I tell them straight that hearing them out doesn't mean backing them up.",
+                      "I can listen to someone vent without nodding along to everything they say.",
+                      "If they push for a verdict, I'll say I wasn't there and leave it at that."
                     ],
                     "pt": [
                       "Aí eu falo na lata que ouvir o desabafo não quer dizer que eu concordo.",
-                      "Olha, dá pra escutar alguém reclamar sem ter que dizer amém pra tudo.",
-                      "Se me pressionarem pra escolher, digo que eu não estava lá e pronto."
+                      "Dá pra escutar alguém reclamar sem ter que dizer amém pra tudo.",
+                      "Se me pressionarem pra escolher, digo que eu não tava lá e pronto."
                     ]
                   },
                   "temporal": "current"
                 },
                 "label": {
-                  "en": "What if both of them demand you back them?",
-                  "pt": "E se os dois exigirem que você dê razão?"
+                  "en": "What if they both demand you back them?",
+                  "pt": "E se os dois exigirem apoio?"
                 },
                 "phrases": [
-                  "what if both sides ask you to agree"
+                  "what if both sides push you to agree",
+                  "what if they demand you pick a side"
                 ],
                 "requires_any": [
-                  "both",
-                  "sides",
-                  "ask",
+                  "demand",
+                  "back",
+                  "push",
                   "agree"
                 ]
               },
@@ -238,32 +240,31 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Fair point. If one of them clearly knocked the post down, I'm not pretending otherwise.",
-                      "Well, sure. Being cautious isn't the same as playing dumb when the proof's sitting right there.",
-                      "I get what you mean. Once the facts are plain, you don't owe both stories equal weight."
+                      "Sure. If one of them clearly knocked the fence down, I'm not pretending otherwise.",
+                      "Well, yeah. Being careful isn't playing dumb when the proof's sitting right there.",
+                      "I get that. Once the facts are plain, I'm not treating both stories like they're equal."
                     ],
                     "pt": [
-                      "Tem razão. Se um deles derrubou a cerca na cara dura, não vou fingir que não vi.",
-                      "Pois é, concordo em parte. Ter cautela não é se fazer de cego quando a prova tá na cara.",
-                      "Entendo o que você diz. Quando dá pra ver o que aconteceu de verdade, não tem por que igualar as duas histórias."
+                      "Claro. Se um deles derrubou a cerca na cara dura, não vou fingir que não vi.",
+                      "Pois é. Ter cuidado não é se fazer de bobo quando a prova tá bem ali.",
+                      "Entendo. Quando dá pra ver o que aconteceu de verdade, não vou igualar as duas histórias."
                     ]
                   },
                   "temporal": "current"
                 },
                 "label": {
-                  "en": "Sometimes it's pretty obvious who's in the wrong.",
-                  "pt": "Às vezes tá na cara quem passou do ponto."
+                  "en": "Sometimes it's obvious who's in the wrong.",
+                  "pt": "Às vezes tá na cara quem tá errado."
                 },
                 "phrases": [
-                  "sometimes the facts already favour one side"
+                  "sometimes the facts are obvious",
+                  "sometimes one person is clearly wrong"
                 ],
                 "requires_any": [
-                  "sometimes",
+                  "obvious",
+                  "wrong",
                   "facts",
-                  "already",
-                  "favour",
-                  "one",
-                  "side"
+                  "clearly"
                 ]
               }
             ],
@@ -300,19 +301,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "Lending a neighbour a hand.",
+        "en": "Lending a neighbor a hand.",
         "pt": "Ajudar um vizinho sem alarde."
       },
       "lines": {
         "en": [
-          "If someone next door is having a rough week, I'd rather ask quietly what they need than make a show of it.",
-          "Half the time when folks offer help around here, they make it harder to say no than to just take it.",
-          "You want to pitch in for a neighbour, sure, just don't turn it into a whole street production."
+          "When someone next door has a rough week, I prefer asking in private what they need.",
+          "So many people offer help here in a way that makes you feel guilty saying no.",
+          "Pitching in for a neighbor is great, just don't turn it into a street spectacle."
         ],
         "pt": [
-          "Se alguém aqui perto tá numa semana difícil, prefiro perguntar na surdina o que precisa em vez de fazer cena.",
-          "Metade das vezes que o pessoal oferece ajuda por aqui, faz tanta pressão que fica chato recusar.",
-          "Dá pra dar uma força pro vizinho sem precisar anunciar pra rua inteira."
+          "Quando alguém aqui perto tá numa semana difícil, prefiro perguntar em particular o que precisa.",
+          "Muita gente oferece ajuda aqui de um jeito que deixa a pessoa sem graça de recusar.",
+          "Dar uma força pro vizinho é ótimo, só não precisa virar espetáculo na rua."
         ]
       },
       "replies": [
@@ -326,16 +327,16 @@
           "outcome": "engaged",
           "label": {
             "en": "How do you offer without making it awkward?",
-            "pt": "Como oferecer ajuda sem deixar a pessoa sem graça?"
+            "pt": "Como oferecer ajuda sem deixar ninguém sem graça?"
           },
           "phrases": [
-            "how would you offer without making a fuss"
+            "how do you offer without a fuss",
+            "how do you pitch in smoothly"
           ],
           "requires_any": [
             "offer",
-            "without",
-            "making",
-            "fuss"
+            "pitch",
+            "smoothly"
           ],
           "disposition": {
             "familiarity": 2
@@ -348,14 +349,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Keep it simple. Ask if they need an extra pair of hands, and drop it if they say no.",
-                "Catch them when nobody else is around and just mention you've got a free hour. Easy as that.",
-                "Don't make a speech out of it. Offer something specific, like hauling wood, so it doesn't feel like charity."
+                "Keep it simple. Ask if they want extra hands, and drop it if they say no.",
+                "Catch them alone and mention you've got a free hour. Easy as that.",
+                "Skip the speech. Offer something concrete, like hauling wood, so it doesn't feel like charity."
               ],
               "pt": [
-                "Simples. Pergunta se precisa de uma mão, e se disserem que não, muda de assunto.",
-                "Pega a pessoa num momento sem ninguém por perto e fala que tá com uma hora livre. Só isso.",
-                "Sem discurso. Oferece algo concreto, tipo carregar lenha, que aí nem parece favor pesado."
+                "Simples. Pergunta se precisa de uma mão, e se disserem não, muda de assunto.",
+                "Pega a pessoa sozinha e fala que tá com uma hora livre. Só isso.",
+                "Sem discurso. Oferece algo concreto, tipo carregar lenha, que nem parece caridade."
               ]
             },
             "epistemic": "inferred",
@@ -371,17 +372,16 @@
           "tone": "gentle",
           "outcome": "appreciated",
           "label": {
-            "en": "Looking out for each other keeps the place going.",
+            "en": "Looking out for each other keeps a village going.",
             "pt": "A vila só funciona quando um olha pelo outro."
           },
           "phrases": [
             "that is what a village is for",
-            "that is the point of living close"
+            "that is why neighbors stick together"
           ],
           "requires_any": [
             "village",
-            "close",
-            "point",
+            "neighbors",
             "looking"
           ],
           "disposition": {
@@ -394,14 +394,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "That's right. Nobody should feel ashamed just because they came up short one week.",
-                "Yeah, and taking a favour shouldn't mean owing the whole lane a story about your life.",
-                "Exactly. Good neighbours step up, then keep quiet about it afterward."
+                "Right. Nobody should feel ashamed just for coming up short one week.",
+                "Yeah, and taking a favor shouldn't mean owing the whole lane your life story.",
+                "For sure. Good neighbors step up, then don't brag about it afterward."
               ],
               "pt": [
-                "É isso aí. Ninguém devia morrer de vergonha só porque apertou numa semana.",
-                "Pois é, e aceitar uma ajuda não devia obrigar ninguém a dar satisfação pra rua inteira.",
-                "Com certeza. Vizinho bom ajuda na hora e não sai espalhando depois."
+                "Pois é. Ninguém devia ter vergonha só porque apertou numa semana.",
+                "É, e aceitar um favor não devia obrigar ninguém a dar satisfação pra rua inteira.",
+                "Com certeza. Vizinho bom ajuda na hora e não sai se gabando depois."
               ]
             },
             "epistemic": "inferred",
@@ -443,19 +443,19 @@
       "cooldown_days": 3,
       "max_mentions_per_7_days": 1,
       "prompt": {
-        "en": "The neighbours' get-together.",
+        "en": "The neighbors' get-together.",
         "pt": "Encontro na casa ao lado."
       },
       "lines": {
         "en": [
-          "The folks on the corner are having everyone over this week, and they specifically told me not to bring bread again.",
-          "There's a supper two doors down in a couple days, and I've been staring at my pantry trying to look useful.",
-          "They invited me over for dinner with two rules: bring a dish and tell them what I think of the new gate. I've got the dish sorted."
+          "The corner house is having everyone over this week, and they banned me from bringing bread.",
+          "There's a dinner two doors down soon, and I've been staring at my pantry for ideas.",
+          "Got invited to dinner with two rules: bring a dish and praise the new gate. Dish is sorted."
         ],
         "pt": [
-          "O pessoal da esquina vai juntar a vizinhança essa semana, e já avisaram que é pra eu levar qualquer coisa que não seja pão.",
-          "Vai ter uma janta duas casas pra lá nos próximos dias, e eu tô há três dias encarando a despensa tentando parecer útil.",
-          "Me chamaram pra comer lá essa semana esperando um prato pronto e uma opinião sobre o portão novo. O prato eu já resolvi."
+          "O pessoal da esquina vai juntar todo mundo essa semana, e me proibiram de levar pão de novo.",
+          "Vai ter uma janta duas casas pra lá logo mais, e eu tô encarando a despensa sem ideia.",
+          "Me chamaram pra jantar com duas regras: levar um prato e elogiar o portão novo. O prato já tá pronto."
         ]
       },
       "replies": [
@@ -472,13 +472,14 @@
             "pt": "E o que você decidiu levar?"
           },
           "phrases": [
-            "what did you settle on",
-            "which dish won in the end"
+            "what dish did you pick",
+            "what are you cooking for it"
           ],
           "requires_any": [
-            "settle",
+            "bringing",
             "dish",
-            "bringing"
+            "cooking",
+            "pick"
           ],
           "disposition": {
             "familiarity": 2
@@ -492,14 +493,14 @@
             "shape": "plan",
             "lines": {
               "en": [
-                "Baked apples with a bit of spice. Hard to go wrong with apples.",
-                "Nothing fancy. Fancy dishes are how you end up carrying a full pot back home.",
-                "Still haven't decided, to be honest. Probably whatever smells decent an hour before I walk over."
+                "Baked apples with a bit of spice. Hard to mess up apples.",
+                "Nothing fancy. Fancy dishes are how you end up hauling a full pot back home.",
+                "Still deciding. Probably whatever smells decent an hour before I head over."
               ],
               "pt": [
-                "Algo assado com as últimas maçãs que sobraram. Com maçã não tem erro.",
-                "Nada inventado demais. Receita metida a besta é receita que volta inteira na panela.",
-                "Pra falar a verdade, ainda tô improvisando. O que cheirar melhor uma hora antes de sair, eu levo."
+                "Maçãs assadas com um pouco de tempero. Com maçã não tem erro.",
+                "Nada metido a besta. Receita chique demais volta inteira na panela.",
+                "Ainda tô decidindo. O que cheirar melhor uma hora antes de sair, eu levo."
               ]
             }
           }
@@ -518,11 +519,12 @@
           },
           "phrases": [
             "i can carry something over for you",
-            "i will carry a dish over"
+            "want help hauling the food"
           ],
           "requires_any": [
             "carry",
-            "carrying"
+            "carrying",
+            "hauling"
           ],
           "disposition": {
             "warmth": 2,
@@ -537,14 +539,14 @@
             "shape": "plan",
             "lines": {
               "en": [
-                "If you happen to be walking by, sure. Don't go out of your way for it, though.",
-                "Appreciate that. It's only a few steps and one pot, so only help if you've actually got free hands.",
-                "That'd save me juggling two bowls at once. No stress if you get held up, I'll manage."
+                "If you're already walking by, sure. Don't go out of your way, though.",
+                "Thanks, really. It's just one pot a few doors down, so only if your hands are free.",
+                "That'd save me juggling two bowls at once. No worries if you get busy, I'll manage."
               ],
               "pt": [
-                "Se você estiver passando na hora, aceito sim. Mas não precisa desviar do seu caminho.",
-                "Valeu mesmo. É logo ali e a panela tá leve, então só ajuda se estiver com a mão livre.",
-                "Ia me salvar de equilibrar duas travessas sozinho. Mas se você se enrolar, eu dou meu jeito."
+                "Se você já estiver passando por aqui, aceito sim. Só não desvia do caminho.",
+                "Valeu mesmo. É só uma panela logo ali, então só ajuda se tiver com a mão livre.",
+                "Ia me salvar de equilibrar duas travessas. Se você se enrolar, eu dou meu jeito."
               ]
             }
           }
@@ -562,12 +564,14 @@
             "pt": "Espero que a noite lá seja boa."
           },
           "phrases": [
-            "i hope it goes easily",
-            "hope the evening goes well"
+            "hope the evening goes well",
+            "have a fun dinner over there"
           ],
           "requires_any": [
             "hope",
-            "easily"
+            "night",
+            "evening",
+            "fun"
           ],
           "disposition": {
             "warmth": 2
@@ -581,14 +585,14 @@
             "shape": "plan",
             "lines": {
               "en": [
-                "Fingers crossed. All it needs is decent food and nobody starting a row.",
-                "Thanks for that. Hopefully the new gate gets praised enough to keep everyone happy.",
-                "It'll be fine, mostly just small talk and full plates. Enjoy your own evening."
+                "Fingers crossed. All it needs is decent food and nobody starting a fight.",
+                "Thanks. Hopefully the new gate gets enough praise to keep everyone happy.",
+                "It'll be fine, mostly small talk and full plates. Enjoy your night too."
               ],
               "pt": [
-                "Tomara. Só precisa de comida decente e ninguém começando discussão.",
-                "Valeu. Tomara que elogiem o portão novo o suficiente pra deixar todo mundo feliz.",
-                "Vai ser tranquilo, no máximo conversa fiada e prato cheio. Aproveita sua noite também."
+                "Tomara. Só precisa de comida boa e ninguém começando briga.",
+                "Valeu. Tomara que elogiem o portão novo o bastante pra deixar todo mundo feliz.",
+                "Vai ser tranquilo, só conversa fiada e prato cheio. Aproveita sua noite também."
               ]
             }
           }

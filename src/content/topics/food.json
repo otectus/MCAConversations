@@ -17,7 +17,7 @@
     "pt": [
       "Vai lá comer alguma coisa antes que a fome aperte.",
       "Não deixa a comida esfriar por minha causa, não.",
-      "Tudo certo, pode ir lá fazer uma boquinha."
+      "Tudo certo, vai lá fazer uma boquinha."
     ]
   },
   "ages": [
@@ -25,7 +25,7 @@
     "adult"
   ],
   "leave_label": {
-    "en": "I'll let you get back to it.",
+    "en": "I'll head off, talk soon.",
     "pt": "Vou indo nessa, a gente se fala."
   },
   "followup": {
@@ -74,13 +74,13 @@
       "lines": {
         "en": [
           "Just some crusty bread and a hot bowl of soup would hit the spot today.",
-          "Honestly, I'm not fussy. A pot of vegetable soup and whatever bread's left on the shelf will do me fine.",
+          "I'm not picky. A pot of vegetable soup and some leftover bread will do me just fine.",
           "If I don't feel like standing over a stove for hours, I just throw together a quick soup."
         ],
         "pt": [
           "Um pãozinho cascudo com uma tigela de sopa quente caía muito bem hoje.",
-          "Sem frescura nenhuma, hoje eu só queria uma sopa de legumes e um pedaço de pão.",
-          "Quando não tô com paciência de cozinhar muito, eu resolvo o dia com uma sopa rápida mesmo."
+          "Não sou chato pra comer. Uma sopa de legumes e o pão que sobrou já resolvem meu dia.",
+          "Quando não tô com paciência de ficar horas no fogão, eu faço uma sopa rápida mesmo."
         ]
       },
       "replies": [
@@ -97,11 +97,13 @@
             "pt": "Como você costuma fazer sua sopa?"
           },
           "phrases": [
-            "how would you make the soup"
+            "how would you make the soup",
+            "whats your soup recipe"
           ],
           "requires_any": [
             "make",
-            "soup"
+            "soup",
+            "recipe"
           ],
           "disposition": {
             "familiarity": 2
@@ -113,14 +115,14 @@
             "shape": "teach_back",
             "lines": {
               "en": [
-                "Chop up whatever root vegetables are around, cover them in water, and let the pot simmer till everything goes soft.",
-                "Nothing fancy. Just toss in some onions and carrots, then taste the broth before you go wild with the salt.",
-                "Low heat and patience, mostly. Let the greens break down a bit and check the seasoning near the end."
+                "Chop whatever root vegetables are around, cover them in water, and let it simmer till it's soft.",
+                "Keep it simple. Toss in onions and carrots, then taste the broth before going wild with the salt.",
+                "Low heat and patience, mostly. Let the greens break down a bit and fix the seasoning near the end."
               ],
               "pt": [
-                "Pico os legumes que tiver por perto, cubro com água e deixo ferver devagar até tudo amaciar.",
-                "Nada de mais. Jogo cebola e cenoura na panela, e só acerto o sal depois de provar o caldo.",
-                "Fogo baixo e um pouco de paciência. Deixo cozinhar bem e vou provando no final pra não salgar demais."
+                "Pico os legumes que tiver por perto, cubro com água e deixo cozinhar devagar até amaciar.",
+                "Bem simples. Jogo cebola e cenoura na panela, e provo o caldo antes de pesar a mão no sal.",
+                "Fogo baixo e paciência. Deixo cozinhar bem e acerto o tempero mais pro final."
               ]
             },
             "prompt": {
@@ -148,30 +150,30 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Pinch by pinch, not by the handful. You can always toss in more salt, but you can't fish it back out.",
-                      "Usually it just needs a bit of garlic or black pepper, though sometimes letting it simmer five more minutes wakes it up.",
-                      "Don't panic and dump the whole spice jar in. Taste a spoonful first, then tweak one thing at a time."
+                      "Add salt a pinch at a time. You can always toss more in, but you can't fish it back out.",
+                      "Usually a bit of garlic or pepper fixes it. Or just let it boil down five more minutes.",
+                      "Don't panic and dump the whole spice jar in. Taste a spoonful, then tweak one thing at a time."
                     ],
                     "pt": [
-                      "Vai colocando aos poucos, sem exagerar. Sal a gente sempre pode pôr mais, mas tirar depois é impossível.",
-                      "Normalmente um pouco de alho ou pimenta resolve, ou então deixar apurar mais uns minutos no fogo.",
-                      "Só não sai jogando tudo que tem na prateleira. Corrige uma coisa de cada vez e prova de novo."
+                      "Vai pondo sal aos poucos. Sempre dá pra colocar mais, mas tirar depois é impossível.",
+                      "Geralmente um pouco de alho ou pimenta resolve. Ou deixa apurar mais uns cinco minutos.",
+                      "Só não sai jogando tudo da prateleira. Prova uma colherada e ajusta uma coisa de cada vez."
                     ]
                   },
                   "temporal": "current"
                 },
                 "label": {
-                  "en": "What if it turns out too bland?",
-                  "pt": "E se o caldo ficar meio sem gosto?"
+                  "en": "What if it comes out too bland?",
+                  "pt": "E se o caldo ficar sem gosto?"
                 },
                 "phrases": [
-                  "what if the soup tastes too plain"
+                  "what if the soup tastes too plain",
+                  "what if it tastes bland"
                 ],
                 "requires_any": [
-                  "soup",
-                  "tastes",
-                  "too",
-                  "plain"
+                  "bland",
+                  "plain",
+                  "tastes"
                 ]
               },
               {
@@ -190,32 +192,30 @@
                   "epistemic": "inferred",
                   "lines": {
                     "en": [
-                      "Fair enough. Keep the main pot mild and load up your own bowl at the table.",
-                      "Everyone's tongue is different. I'd rather leave the pepper grinder out so folks can fix their own.",
-                      "Suit yourself, just don't expect me to eat it if my eyes start watering."
+                      "Easy fix. Keep the main pot mild and load up your own bowl at the table.",
+                      "Everyone likes it different. Better to set the pepper on the table so people can season their own.",
+                      "Go for it, just don't make me eat it if it makes my eyes water."
                     ],
                     "pt": [
-                      "Faz sentido. Eu deixo a panela mais suave e cada um capricha no próprio prato.",
-                      "Cada um tem um gosto. Prefiro deixar a pimenta na mesa pra quem quiser arriscar.",
-                      "Tudo bem, só não me faz comer se tiver ardendo demais."
+                      "Fácil resolver. Deixo a panela suave e cada um capricha no próprio prato.",
+                      "Cada um tem um gosto. Melhor deixar a pimenta na mesa pra quem quiser caprichar.",
+                      "Fica à vontade, só não me faz comer se arder demais."
                     ]
                   },
                   "temporal": "current"
                 },
                 "label": {
-                  "en": "I prefer something with a sharper kick.",
-                  "pt": "Eu já prefiro comida bem mais temperada."
+                  "en": "I prefer food with a real kick.",
+                  "pt": "Eu prefiro comida bem mais temperada."
                 },
                 "phrases": [
-                  "i like food with a bit more bite"
+                  "i like food with more bite",
+                  "i want more spice in my food"
                 ],
                 "requires_any": [
-                  "like",
-                  "food",
-                  "bit",
-                  "more",
+                  "kick",
                   "bite",
-                  "something"
+                  "spice"
                 ]
               }
             ],
@@ -254,13 +254,13 @@
             "lines": {
               "en": [
                 "Right? Best part is mopping up the bottom of the bowl with a thick slice of bread.",
-                "Doesn't take much to make a good meal. Honestly, I'd gladly go back for seconds.",
-                "Glad you think so. Sit down with a warm bowl like that and you forget how cold it is outside."
+                "Doesn't take much to make a good meal. I'd go back for seconds without thinking twice.",
+                "You get it. Sit down with a warm bowl like that and you forget how sore your feet are."
               ],
               "pt": [
-                "Pois é, né? O melhor é limpar o fundo da tigela com um pedaço de pão.",
-                "Não precisa de muito pra comer bem. Eu com certeza repetiria o prato.",
-                "Que bom que concorda. Com uma tigela quente dessas, a gente até esquece o cansaço."
+                "Pois é, né? O melhor é limpar o fundo da tigela com uma fatia grossa de pão.",
+                "Não precisa de muito pra comer bem. Eu repetiria o prato sem pensar duas vezes.",
+                "Você entende bem. Com uma tigela quente dessas, a gente até esquece o cansaço."
               ]
             },
             "epistemic": "inferred",
@@ -307,18 +307,18 @@
       "max_mentions_per_7_days": 2,
       "prompt": {
         "en": "Eating through the winter.",
-        "pt": "Comida nos meses frios."
+        "pt": "Comida no inverno."
       },
       "lines": {
         "en": [
-          "By the middle of winter, eating the same stew every week gets old fast unless you switch things up.",
-          "Cold months mean living off whatever's stored away, so even tossing in a different herb feels like a treat.",
-          "I don't mind plain winter rations, I just wish they didn't taste identical fourteen nights in a row."
+          "By mid-winter, eating the same stew every week gets old fast unless you switch things up.",
+          "Cold months mean living off pantry stores, so even a new herb feels like a treat.",
+          "I don't mind plain winter rations, I just hate when they taste identical two weeks straight."
         ],
         "pt": [
-          "No meio do inverno, comer a mesma coisa todo dia enjoa rápido se a gente não der uma variada.",
-          "Quando esfria, a gente vive do que guardou na despensa, então até mudar um temperinho já salva o jantar.",
-          "Não ligo de comer comida simples no frio, só cansa quando tem o mesmo gosto catorze noites seguidas."
+          "No meio do inverno, comer o mesmo ensopado toda semana enjoa rápido se não variar.",
+          "No frio a gente vive do que guardou na despensa, então até mudar um temperinho salva a janta.",
+          "Não ligo pra comida simples no frio, só cansa quando tem o mesmo gosto duas semanas seguidas."
         ]
       },
       "replies": [
@@ -336,11 +336,10 @@
           },
           "phrases": [
             "how do you keep it interesting",
-            "what do you do to vary it"
+            "how do you switch it up"
           ],
           "requires_any": [
             "interesting",
-            "vary",
             "switch"
           ],
           "disposition": {
@@ -354,14 +353,14 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "Swap the seasoning out. Doesn't fix everything, but it beats hunting down fresh greens this time of year.",
-                "Roast your vegetables instead of boiling them to mush. Same boring turnips, completely different dinner.",
-                "Sometimes just getting a crisp crust on the pan wakes up food you've been staring at all month."
+                "Swap the seasoning out. Doesn't fix everything, but it beats hunting for fresh greens in winter.",
+                "Roast the vegetables instead of boiling them to mush. Same boring turnips, whole different dinner.",
+                "Even browning things in a hot pan wakes up food you've been staring at all month."
               ],
               "pt": [
-                "Troca o tempero. Não faz milagre, mas já quebra o galho sem precisar inventar receita difícil.",
-                "Em vez de cozinhar tudo na água até desmanchar, joga no forno pra assar. Muda da água pro vinho.",
-                "Às vezes só dar uma dourada na frigideira já dá outra cara pra comida que você tá comendo o mês inteiro."
+                "Troco o tempero. Não faz milagre, mas quebra o galho sem precisar caçar verdura no inverno.",
+                "Em vez de cozinhar na água até desmanchar, jogo no forno pra assar. Muda da água pro vinho.",
+                "Às vezes só dar uma dourada na frigideira já dá outra cara pra comida do mês inteiro."
               ]
             },
             "epistemic": "inferred",
@@ -378,17 +377,15 @@
           "outcome": "appreciated",
           "label": {
             "en": "Good company makes plain food taste better.",
-            "pt": "Com companhia boa, até comida simples melhora."
+            "pt": "Com boa companhia, até comida simples melhora."
           },
           "phrases": [
             "company helps a plain meal too"
           ],
           "requires_any": [
             "company",
-            "helps",
             "plain",
-            "meal",
-            "too"
+            "meal"
           ],
           "disposition": {
             "warmth": 3,
@@ -408,13 +405,13 @@
             "shape": "plan",
             "lines": {
               "en": [
-                "You're not wrong there. Pull up a chair anytime if you want to split a pot.",
-                "True enough, though I'd still feel bad serving my guests half-cooked potatoes.",
-                "Always. A full table and decent chatter beat eating alone over the hearth any night."
+                "Can't argue with that. Pull up a chair anytime if you want to split a pot.",
+                "True, though I'd still feel bad serving guests mushy potatoes.",
+                "Always. A full table and good chatter beat eating alone by the stove any night."
               ],
               "pt": [
                 "Nisso você tem razão. Quando quiser puxar uma cadeira e dividir a panela, é só chegar.",
-                "É verdade, mas mesmo assim eu ficaria sem graça de servir batata mal cozida pra visita.",
+                "Verdade, mas ainda assim eu ficaria sem graça de servir batata aguada pra visita.",
                 "Com certeza. Mesa cheia e conversa boa ganham fácil de jantar sozinho perto do fogão."
               ]
             },

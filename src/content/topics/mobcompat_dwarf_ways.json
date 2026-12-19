@@ -9,42 +9,42 @@
   "return_question": "conversations.cat.mobcompat",
   "leave_lines": {
     "en": [
-      "Keep solid stone beneath your boots.",
-      "Back to hammer and tally, then.",
-      "Don't buy timber where good granite stands."
+      "Keep solid ground under your boots.",
+      "Alright, back to the anvil for me.",
+      "Don't buy timber when good granite's right there."
     ],
     "pt": [
-      "Mantenha pedra firme sob as botas.",
-      "De volta ao martelo e as contas, entao.",
-      "Nunca compre madeira onde ha bom granito."
+      "Firme o passo por aí.",
+      "Beleza, hora de voltar pra bigorna.",
+      "Não compre madeira onde tem bom granito."
     ]
   },
   "ages": ["teen", "adult"],
   "leave_label": {
-    "en": "I'll leave you to the stone-halls.",
-    "pt": "Vou deixar voce com o trabalho da pedra."
+    "en": "See you around the stone halls.",
+    "pt": "A gente se vê pelos salões."
   },
   "followup": {
     "prompt": {
-      "en": "Anything else worth hammering out together?",
-      "pt": "Mais alguma coisa que valha martelar por hoje?"
+      "en": "Anything else you want to hammer out?",
+      "pt": "Mais alguma coisa pra gente acertar?"
     },
     "leave": {
-      "en": "Back above ground for me.",
-      "pt": "Hora de eu voltar para a superficie."
+      "en": "Time for me to head back up top.",
+      "pt": "Hora de voltar pra superfície."
     }
   },
   "funnel": {
     "legacy_lines": {
       "en": [
-        "Sunlight fades; carved bedrock keeps every mark a Dwarf ever chisels.",
-        "Good ale settles dust in the beard after twelve hours beside red bellows.",
-        "Never trust a Goblin's scales—check iron weight with your own thumb!"
+        "Sunlight comes and goes, but good stonework outlasts everyone who built it.",
+        "Nothing beats a cold mug of ale after twelve hours next to a hot forge.",
+        "Never trust a Goblin's scale. Check the iron weight yourself."
       ],
       "pt": [
-        "Luz do sol passa; rocha lavrada guarda cada marco que um Anao talha.",
-        "Boa cerveja limpa a poeira da barba depois de doze horas diante da forja.",
-        "Nunca confie na balanca de um Goblin—teste o peso do ferro com o proprio polegar!"
+        "O sol vai e volta, mas uma obra bem talhada dura mais que todo mundo.",
+        "Nada bate um caneco gelado depois de doze horas na frente da forja.",
+        "Nunca confie na balança de um Goblin. Confira o peso do ferro você mesmo."
       ]
     },
     "open": {
@@ -56,19 +56,19 @@
       "shape": "observe",
       "obligations": ["clarify", "acknowledge"],
       "prompt": {
-        "en": "Deep stone, beards, and stubborn pride.",
-        "pt": "Rocha funda, barbas e orgulho firme."
+        "en": "Deep stone, long beards, and stubborn pride.",
+        "pt": "Pedra funda, barbas longas e orgulho duro."
       },
       "lines": {
         "en": [
-          "Topsoil folk hurry from harvest to harvest. Under mountain stone, we build beams meant to outlast seven kings.",
-          "Beard's not decoration, mind you—tells your clan, your craft, and how many sparks you dodged!",
-          "Keep your word weighed clean as cold ingots. A cracked promise is worse than fractured ore."
+          "Up on the surface, people rush from one harvest to the next. Down here we build things to last.",
+          "A beard isn't just for show. It tells your clan, your trade, and how many forge sparks you've dodged.",
+          "Keep your word solid as cold iron. A broken promise is worse than a cracked pickaxe."
         ],
         "pt": [
-          "Povo do sol corre de safra em safra. Sob a montanha erguemos arcos para durar sete reinados.",
-          "Barba nao e enfeite: conta seu cla, seu oficio e quantas fagulhas voce enfrentou!",
-          "Mantenha a palavra inteira como lingote frio. Promessa rachada e pior que ferro torto."
+          "Lá em cima o pessoal corre de uma safra pra outra. Aqui embaixo a gente constrói pra durar.",
+          "Barba não é só enfeite. Ela mostra seu clã, seu ofício e quantas faíscas você já levou.",
+          "Palavra tem que ser firme como ferro frio. Promessa quebrada é pior que picareta rachada."
         ]
       },
       "replies": [
@@ -80,7 +80,7 @@
           "outcome": "engaged",
           "label": {
             "en": "Why is the rivalry with Goblins still so fierce?",
-            "pt": "Por que a rixa com os Goblins continua tao acesa?"
+            "pt": "Por que a rixa com os Goblins ainda é tão forte?"
           },
           "phrases": ["why do dwarfs and goblins still feud", "what sparked the dwarf goblin rivalry"],
           "phrases_pt": ["por que anoes e goblins brigam tanto", "de onde vem a rixa entre anoes e goblins"],
@@ -93,14 +93,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Because a Goblin claims your pickaxe was lying loose BEFORE you set it down! Three centuries of pilfered shafts don't mend with jokes.",
-                "They dig crooked galleries straight into load-bearing pillars, steal lanterns, and whine when roof-rock drops!",
-                "Leave one keg unwatched near a border seam and some green-eared sneak paints his clan sigil on it!"
+                "Because a Goblin swears your pickaxe was abandoned before you even put it down.",
+                "They tunnel right into support pillars, swipe our lanterns, and complain when the ceiling drops.",
+                "Leave one barrel unwatched near the border and some Goblin paints his mark on it."
               ],
               "pt": [
-                "Porque um Goblin jura que sua picareta estava sem dono antes mesmo de voce largar! Tres seculos de roubo nao somem com piada.",
-                "Cavam tuneis tortos em cima de pilares mestres, levam lanternas e ainda riem quando desaba!",
-                "Basta descuidar um barril perto da divisa e algum orelhudo ja troca o selo!"
+                "Porque um Goblin jura que a sua picareta estava abandonada antes mesmo de você largar.",
+                "Eles cavam direto nos pilares de sustento, levam nossas lanternas e ainda reclamam quando desaba.",
+                "É só descuidar de um barril na divisa que algum Goblin já pinta a marca dele em cima."
               ]
             },
             "epistemic": "inferred",
@@ -115,12 +115,12 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "Nobody matches Dwarven masons and smiths.",
-            "pt": "Ninguem supera pedreiros e ferreiros Anoes."
+            "en": "Dwarven masons and smiths are hard to beat.",
+            "pt": "Os pedreiros e ferreiros Anões não têm rival."
           },
-          "phrases": ["nobody matches dwarven masonry and smithing", "dwarven metalwork stands unmatched"],
-          "phrases_pt": ["ninguem supera a alvenaria e forja ana", "o trabalho anao nao tem igual"],
-          "requires_any": ["masonry", "smithing", "metalwork", "smiths", "alvenaria", "forja", "trabalho", "ferreiros"],
+          "phrases": ["dwarven masonry and smithing are hard to beat", "dwarven metalwork is unmatched"],
+          "phrases_pt": ["alvenaria e forja ana nao tem igual", "trabalho de ferreiro anao nao tem rival"],
+          "requires_any": ["masonry", "smithing", "metalwork", "smiths", "alvenaria", "forja", "ferreiros", "ferreiro"],
           "disposition": {"respect": 3, "warmth": 1},
           "affection": {
             "decision": "topic.dwarf_ways.praised",
@@ -135,14 +135,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Aye, speak true! Every chisel line stays plumb to bedrock, no crooked mortar hiding flaws!",
-                "Glad someone from daylight recognizes real temper instead of tin-plate junk!",
-                "Carve something honest once and your grandchildren still praise the joinery centuries ahead."
+                "You've got a good eye! Every joint sits dead level, no sloppy mortar hiding shortcuts.",
+                "Nice to meet someone from up top who knows real steel from tin junk.",
+                "Carve it right the first time, and your grandkids will still be bragging about the stonework."
               ],
               "pt": [
-                "Falou verdade pura! Cada corte fica no prumo da rocha, sem argamassa mal posta!",
-                "Bom saber que gente do sol distingue aco temperado de sucata!",
-                "Quando a obra sai bem feita, os netos ainda elogiam o corte seculos depois."
+                "Você tem olho bom! Cada encaixe fica no prumo, sem argamassa malfeita pra esconder defeito.",
+                "Bom ver alguém da superfície que sabe diferenciar aço de verdade de sucata.",
+                "Fazendo direito de primeira, até os seus netos ainda vão elogiar a obra."
               ]
             },
             "epistemic": "inferred",
@@ -157,12 +157,12 @@
           "tone": "blunt",
           "outcome": "resisted",
           "label": {
-            "en": "Sounds like Dwarves hold grudges out of sheer stubbornness.",
-            "pt": "Parece que Anoes guardam rancor por pura teimosia."
+            "en": "Sounds like Dwarves hold grudges just to be stubborn.",
+            "pt": "Parece que os Anões guardam rancor por pura teimosia."
           },
-          "phrases": ["dwarves only hold grudges from stubbornness", "too stubborn to let anything go"],
-          "phrases_pt": ["anoes so guardam rancor por teimosia", "orgulho duro demais para ceder"],
-          "requires_any": ["grudges", "stubbornness", "stubborn", "rancor", "teimosia", "ceder"],
+          "phrases": ["dwarves hold grudges out of stubbornness", "too stubborn to let a grudge go"],
+          "phrases_pt": ["anoes so guardam rancor por teimosia", "teimosos demais para deixar passar"],
+          "requires_any": ["grudges", "grudge", "stubbornness", "stubborn", "rancor", "teimosia", "teimosos"],
           "disposition": {"respect": -1, "tension": 2},
           "affection": {
             "decision": "topic.dwarf_ways.mocked",
@@ -177,14 +177,14 @@
             "shape": "observe",
             "lines": {
               "en": [
-                "Stubbornness keeps roof-stone overhead when tremors shake! Soft folk bend and blame the rock.",
-                "Harrumph. Come back when your boots outwear mountain granite.",
-                "Call it thick-skulled if you please—oaths mean nothing to folk who forget debts by Friday."
+                "Being stubborn keeps the ceiling from falling on your head. Soft people bend and blame the rock.",
+                "Sure, laugh now. Talk to me when your boots last longer than mountain granite.",
+                "Call it thick-headed if you want. Promises mean nothing to people who forget debts by Friday."
               ],
               "pt": [
-                "Teimosia segura o teto de pedra quando a serra treme! Gente mole dobra e chora.",
-                "Pois sim. Volte quando sua bota durar mais que granito vivo.",
-                "Chame de cabeca-dura se quiser—juramento nao vale nada para quem esquece a palavra."
+                "Teimosia segura o teto quando a serra treme. Gente mole dobra e ainda culpa a pedra.",
+                "Pode rir agora. Volta aqui quando a sua bota durar mais que granito.",
+                "Chame de cabeça-dura se quiser. Promessa não vale nada pra quem esquece a palavra na sexta."
               ]
             },
             "epistemic": "inferred",
@@ -204,19 +204,19 @@
       "shape": "observe",
       "obligations": ["clarify", "acknowledge"],
       "prompt": {
-        "en": "Of clan hospitality and honest labor.",
-        "pt": "Sobre hospitalidade e trabalho honesto."
+        "en": "Clan hospitality and honest work.",
+        "pt": "Hospitalidade de clã e trabalho honesto."
       },
       "lines": {
         "en": [
-          "Gruff outside the gate, maybe—but once a Dwarf shares salt and malt beside the hearth, your back is covered.",
-          "We measure wealth by finished craft and faithful kin, not empty boast around market squares.",
-          "Hard to win a Dwarven oath quickly, impossible to shake one once given cleanly."
+          "We might seem gruff at the gate, sure. Share a meal by our fire, though, and we've got your back.",
+          "We judge someone by finished craft and loyal family, not big talk in the market square.",
+          "It takes a while to earn a Dwarf's trust, but once you have it, we don't turn our backs."
         ],
         "pt": [
-          "Cara fechada fora do portao, talvez—mas quem divide o sal e o caneco com um Anao ganha aliado firme.",
-          "Medimos riqueza por obra bem acabada e cla fiel, nao por discurso vazio em praca.",
-          "Demoramos para jurar amizade, mas depois de selada nem montanha racha."
+          "A gente fecha a cara no portão, é verdade. Mas dividiu o pão perto do fogo, tá fechado com a gente.",
+          "Aqui a gente mede valor por obra bem feita e família unida, não por papo bonito na praça.",
+          "Demora pra ganhar a confiança de um Anão, mas depois que ganha, a gente não vira as costas."
         ]
       },
       "replies": [
@@ -227,12 +227,12 @@
           "tone": "plain",
           "outcome": "appreciated",
           "label": {
-            "en": "Honest trade and clear ledgers—that's how bargains ought to stand.",
-            "pt": "Negocio claro e livro justo—e assim que acordos devem ficar."
+            "en": "Honest deals and clear ledgers are the way to go.",
+            "pt": "Acordo honesto e contas claras são o melhor caminho."
           },
-          "phrases": ["honest trade and clear ledgers beat tricks"],
-          "phrases_pt": ["comercio honesto e palavra limpa valem mais"],
-          "requires_any": ["ledgers", "honest", "livro", "honesto"],
+          "phrases": ["honest deals and clear ledgers beat tricks", "honest bargaining with clear ledgers"],
+          "phrases_pt": ["negocio honesto e contas claras valem mais", "acordo honesto sem truque nas contas"],
+          "requires_any": ["ledgers", "honest", "contas", "honesto"],
           "disposition": {"respect": 3, "trust": 1},
           "reaction": {
             "id": "welcomed",
@@ -240,14 +240,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Now you speak our tongue! Fair coin, fair steel, and clean handshake after!",
-                "By the forge—bring that same honesty everywhere and you'll always find a seat in our hall!",
-                "Deal with clear balances and neither partner dreads seeing the other next winter."
+                "Now you're talking! Fair coin, good steel, and a firm handshake.",
+                "Keep that attitude on the road and you'll always have a seat at our table.",
+                "Keep the books clean, and nobody dreads running into each other next winter."
               ],
               "pt": [
-                "Agora sim falou nossa lingua! Moeda justa, ferro limpo e aperto firme!",
-                "Pela forja—leve essa mesma retidao pelos caminhos e tera sempre lugar na mesa!",
-                "Acordo transparente deixa os dois lados tranquilos no inverno seguinte."
+                "Agora sim você falou a minha língua! Moeda justa, aço bom e aperto de mão firme.",
+                "Leve esse respeito pelas estradas e sempre vai ter lugar na nossa mesa.",
+                "Com as contas em dia, ninguém precisa desviar o olhar no inverno seguinte."
               ]
             },
             "epistemic": "inferred",
@@ -262,12 +262,12 @@
           "tone": "plain",
           "outcome": "engaged",
           "label": {
-            "en": "Do mining songs really keep crew shifts in rhythm?",
-            "pt": "As cantigas de mina mantem mesmo o ritmo das turmas?"
+            "en": "Do mining songs really keep a crew on beat?",
+            "pt": "As cantigas de mina mantêm mesmo o ritmo da turma?"
           },
-          "phrases": ["do dwarven mining songs set hammer rhythm"],
-          "phrases_pt": ["cantigas anas mantem o ritmo da picareta"],
-          "requires_any": ["mining", "rhythm", "cantigas", "ritmo"],
+          "phrases": ["do dwarven mining songs set hammer rhythm", "do mining songs keep crews in rhythm"],
+          "phrases_pt": ["cantigas anas mantem o ritmo da picareta", "musicas de mina ajudam no ritmo"],
+          "requires_any": ["mining", "songs", "rhythm", "cantigas", "ritmo"],
           "disposition": {"familiarity": 2},
           "reaction": {
             "id": "sung_answer",
@@ -275,14 +275,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Every stroke drops on the deep beat! Stops two picks hitting at once and lifts tired arms!",
-                "Start a deep-drum chorus in shaft three and half the tavern joins by verse two!",
-                "Old ballads carry old haulers' lungs past stale choke-stone down at bedrock levels."
+                "Every swing lands on the beat! Keeps picks from clashing and takes your mind off sore arms.",
+                "Start a chorus in shaft three and the whole tavern joins in by the second verse.",
+                "Those old tunes keep a crew moving when the air gets thick down near bedrock."
               ],
               "pt": [
-                "Cada golpe cai na batida certa! Evita choque de picareta e levanta o animo da equipe!",
-                "Puxe o refrao no corredor fundo e a taverna inteira entra na segunda estrofe!",
-                "Cantiga antiga da folego ate na galeria mais funda onde o ar pesa."
+                "Cada golpe cai na batida certa! Evita choque de picareta e faz até esquecer o cansaço.",
+                "Puxa o refrão na galeria três que a taverna inteira entra na segunda estrofe.",
+                "Essas cantigas antigas dão fôlego até quando o ar pesa lá perto da rocha-mãe."
               ]
             },
             "epistemic": "inferred",
@@ -310,17 +310,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 32,
-      "prompt": {"en": "Glowing coals and facet cuts.", "pt": "Brasas vivas e lapidacao fina."},
+      "prompt": {"en": "Hot coals and cut gems.", "pt": "Brasas quentes e gemas lapidadas."},
       "lines": {
         "en": [
-          "True edge comes from patience at orange heat—rush quenching and brittle steel snaps on first shield!",
-          "Jewels sit asleep inside rough granite until a careful tap splits the light awake.",
-          "Heat, hammer, hone, inspect—skip just one turn at the wheel and the blade betrays its wielder."
+          "A good edge takes patience at the forge. Quench it too fast and the steel snaps on the first hit.",
+          "Gems hide inside rough granite until one careful tap wakes the color right up.",
+          "Heat, hammer, sharpen, check. Skip one step and the blade's going to fail when you need it."
         ],
         "pt": [
-          "Fio verdadeiro nasce na paciencia da brasa laranja—resfriar rapido demais quebra a lamina!",
-          "Gemas dormem na pedra bruta ate um toque exato despertar a luz por dentro.",
-          "Brasa, malho, pedra e revisao—pular uma etapa entrega o defeito no primeiro choque."
+          "Fio bom pede paciência na brasa. Se resfriar depressa demais, o aço quebra no primeiro golpe.",
+          "As gemas ficam escondidas na pedra bruta até um toque preciso acordar a cor.",
+          "Esquenta, martela, afia e revisa. Pulou uma etapa, a lâmina falha na hora H."
         ]
       },
       "replies": [
@@ -330,10 +330,10 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "What separates masterwork stone or steel from common fare?", "pt": "O que separa obra-prima ana de ferro comum?"},
-          "phrases": ["what makes dwarven masterwork craft stand out"],
-          "phrases_pt": ["o que torna a obra ana superior ao comum"],
-          "requires_any": ["masterwork", "steel", "superior", "comum"],
+          "label": {"en": "What sets masterwork steel apart from ordinary gear?", "pt": "O que diferencia o aço de mestre do ferro comum?"},
+          "phrases": ["what makes dwarven masterwork steel stand out", "difference between masterwork and ordinary steel"],
+          "phrases_pt": ["o que torna o aco anao melhor que o comum", "diferenca do ferro comum pro aco de mestre"],
+          "requires_any": ["masterwork", "steel", "mestre", "comum"],
           "disposition": {"respect": 2},
           "reaction": {
             "id": "explained",
@@ -341,14 +341,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Hearing the ring on anvil-horn! A clean bell note means zero cold seams inside.",
-                "Checking grain twice before touching file or whetstone—shortcuts show sooner or later.",
-                "Years of soot on one's knuckles teach what sparks mean before eyes finish blinking."
+                "Listen to it ring on the anvil. A clean bell tone means there aren't any hidden cracks.",
+                "Check the grain twice before you touch the whetstone. Shortcuts always show up later.",
+                "After years by the bellows, you can read the metal's heat just from the sparks."
               ],
               "pt": [
-                "O som na bigorna entrega tudo! Tinido limpo mostra ferro sem bolha interna.",
-                "Conferir o veio duas vezes antes do polimento—atalho sempre aparece no uso.",
-                "Anos de fuligem nas maos ensinam a ler a cor do metal antes da primeira martelada."
+                "Escute o som na bigorna. Um tinido limpo mostra que não tem rachadura por dentro.",
+                "Confira o veio duas vezes antes de afiar. Atalho sempre aparece depois no uso.",
+                "Depois de anos nos foles, a gente lê a temperatura do metal só pela cor das faíscas."
               ]
             }
           }
@@ -359,10 +359,10 @@
           "answers": ["acknowledge"],
           "tone": "plain",
           "outcome": "appreciated",
-          "label": {"en": "Hands like yours keep entire holds armed and proud.", "pt": "Maos como as suas sustentam fortalezas inteiras."},
-          "phrases": ["craftspeople like you keep holds standing proud"],
-          "phrases_pt": ["artesaos assim mantem a fortaleza de pe"],
-          "requires_any": ["holds", "proud", "fortalezas", "fortaleza", "sustentam"],
+          "label": {"en": "Smiths like you keep whole holds standing proud.", "pt": "Mãos como as suas mantêm fortalezas inteiras de pé."},
+          "phrases": ["smiths like you keep holds proud", "your skill keeps the whole hold proud"],
+          "phrases_pt": ["artesaos assim mantem a fortaleza de pe", "seu trabalho sustenta a fortaleza inteira"],
+          "requires_any": ["holds", "proud", "hold", "fortalezas", "fortaleza"],
           "disposition": {"respect": 2, "warmth": 1},
           "reaction": {
             "id": "accepted",
@@ -370,14 +370,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Aye, well spoken! Swords take glory, yet hammers win every battle months beforehand!",
-                "Bring clean ingots anytime you pass near the bellows.",
-                "Good steel asks little besides honest iron and a smith who never rushes coal-heat."
+                "Glad someone gets it! Swords get the glory, but hammers win the fight months earlier.",
+                "Bring clean ingots anytime you're passing the forge.",
+                "Good steel doesn't ask much. Just clean iron and a smith who won't rush the fire."
               ],
               "pt": [
-                "Verdade dita! A espada ganha a fama, mas o martelo vence meses antes!",
-                "Traga bom minerio quando passar perto dos foles.",
-                "Bom aco pede apenas ferro limpo e ferreiro sem pressa."
+                "Ainda bem que alguém vê isso! A espada leva a fama, mas o martelo vence meses antes.",
+                "Traga uns lingotes bons quando passar perto da forja.",
+                "Bom aço não pede muito. Só ferro limpo e um ferreiro sem pressa."
               ]
             }
           }
@@ -399,17 +399,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 30,
-      "prompt": {"en": "Heavy flagons and warm stew.", "pt": "Canecos cheios e ensopado quente."},
+      "prompt": {"en": "Full mugs and hot stew.", "pt": "Canecos cheios e ensopado quente."},
       "lines": {
         "en": [
-          "Thick mutton stew, dark roasted barley, and oak tables carved sturdy enough to stand on!",
-          "Surface beer tastes like creek water compared to dark cellar-aged stout drawn cool!",
-          "Roast spices hang warm through stone vaults whenever off-shift crews rattle wooden mugs."
+          "Thick mutton stew, dark roasted barley, and oak tables sturdy enough to stand on.",
+          "Surface beer tastes like creek water next to a cold pint aged down in our cellars.",
+          "The whole hall smells like roast spices as soon as the mining crew gets off shift."
         ],
         "pt": [
-          "Ensopado forte, cevada torrada e mesas de carvalho firmes para aguentar qualquer brinde!",
-          "Cerveja da superficie parece agua perto do barril envelhecido nas galerias fundas!",
-          "Cheiro de tempero forte toma o salao assim que a turma larga as picaretas."
+          "Ensopado encorpado, cevada torrada e mesas de carvalho firmes pra aguentar qualquer festa.",
+          "Cerveja da superfície parece água perto de um caneco envelhecido nos nossos porões.",
+          "O cheiro de tempero assado toma conta do salão assim que a turma larga o turno."
         ]
       },
       "replies": [
@@ -419,10 +419,10 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "How do you brew ale so rich below ground?", "pt": "Como preparam uma cerveja tao encorpada no subsolo?"},
-          "phrases": ["how do dwarfs brew cellar stout underground"],
-          "phrases_pt": ["como os anoes fazem cerveja tao forte no subsolo"],
-          "requires_any": ["brew", "ale", "cerveja", "subsolo"],
+          "label": {"en": "How do you brew ale that rich underground?", "pt": "Como vocês fazem uma cerveja tão forte no subsolo?"},
+          "phrases": ["how do dwarfs brew ale underground", "how do you make cellar stout"],
+          "phrases_pt": ["como os anoes fazem cerveja tao forte no subsolo", "segredo da cerveja ana"],
+          "requires_any": ["brew", "ale", "stout", "cerveja", "subsolo"],
           "disposition": {"warmth": 2, "familiarity": 1},
           "reaction": {
             "id": "shared",
@@ -430,14 +430,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Cool limestone vaults stay one steady chill year-round, and glowberry yeast gives deep amber bite!",
-                "Secret's roasted cave-root balanced with honey—warms ears right down to iron greaves!",
-                "Patience in deep barrels turns harsh malt silky smooth before tapping day arrives."
+                "Cool limestone cellars hold the exact same temperature all year, and glowberry yeast gives it bite.",
+                "The trick's roasted cave-root with a little honey. Warms you right down to your boots.",
+                "Give it time in the barrel and even harsh malt turns smooth by tapping day."
               ],
               "pt": [
-                "Camaras de calcario mantem o frio o ano inteiro e dao maturacao lenta ao malte!",
-                "O segredo esta na cevada bem torrada e um toque exato de mel!",
-                "Meses no barril quieto deixam o gole macio da borda ate o ultimo pingo."
+                "As câmaras de calcário mantêm o mesmo friozinho o ano todo, e a fermentação fica perfeita.",
+                "O truque é cevada bem torrada com um toque de mel. Esquenta até a ponta das botas.",
+                "Deixando descansar no barril sem pressa, o gole sai macio do começo ao fim."
               ]
             }
           }
@@ -448,10 +448,10 @@
           "answers": ["acknowledge"],
           "tone": "gentle",
           "outcome": "appreciated",
-          "label": {"en": "Here's to deep hearths and steady company.", "pt": "Um brinde as lareiras fundas e boa companhia."},
-          "phrases": ["toast to deep hearths and sturdy company"],
-          "phrases_pt": ["um brinde a boa mesa e companhia firme"],
-          "requires_any": ["hearths", "company", "brinde", "companhia"],
+          "label": {"en": "Here's to warm hearths and good company.", "pt": "Um brinde às lareiras quentes e à boa companhia."},
+          "phrases": ["toast to warm hearths and good company", "cheers to good company by the hearth"],
+          "phrases_pt": ["um brinde a boa mesa e companhia firme", "saude a boa companhia perto do fogo"],
+          "requires_any": ["hearths", "hearth", "company", "brinde", "companhia"],
           "disposition": {"warmth": 3},
           "reaction": {
             "id": "toasted",
@@ -459,14 +459,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "To stone that endures and friends who keep their word! Raise that flagon high!",
-                "Best toast heard this side of sunrise!",
-                "Drink deep and rest warm—mountain doors welcome travelers who speak straight!"
+                "To solid stone and friends who keep their word! Raise your mug!",
+                "Now that's the best toast I've heard all week.",
+                "Sit down and warm up. We always have room for travelers who shoot straight."
               ],
               "pt": [
-                "A pedra que resiste e aos amigos que nao falham! Erga esse caneco!",
-                "Melhor brinde ouvido por aqui nesta semana inteira!",
-                "Descanse junto ao fogo—porta da montanha reconhece viajante leal!"
+                "À pedra firme e aos amigos que cumprem a palavra! Levanta esse caneco!",
+                "Esse foi o melhor brinde que eu ouvi a semana inteira.",
+                "Senta e esquenta perto do fogo. Sempre tem lugar pra viajante que fala reto."
               ]
             }
           }
@@ -488,17 +488,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 34,
-      "prompt": {"en": "Iron shield and gate watch.", "pt": "Escudo de ferro no portao."},
+      "prompt": {"en": "Iron shields and gate duty.", "pt": "Escudo de ferro e vigia no portão."},
       "lines": {
         "en": [
-          "Shield-rim polished, axe balanced, and eyes fixed down every shadow along the tunnel mouth!",
-          "Between deep-cave creepers and sly Goblins sniffing the pantry, a Dwarf sentinel earns his salt!",
-          "Gate duty isn't flashy until alarms ring—then ten calm paces decide the whole bridge."
+          "Shield clean, axe balanced, and eyes on every shadow outside the tunnel mouth.",
+          "Between cave creepers and Goblins sniffing around the pantry, gate guards earn their pay.",
+          "Watch duty looks boring until the horn blows. Then ten calm steps decide the whole bridge."
         ],
         "pt": [
-          "Escudo firme, machado equilibrado e olho atento a cada sombra da entrada!",
-          "Entre monstros das cavernas e Goblins bisbilhotando a despensa, guarda Anao nao descansa!",
-          "Vigia parece parada ate soar a corneta—ai cada passo certo segura a ponte inteira."
+          "Escudo limpo, machado equilibrado e olho em cada sombra na boca do túnel.",
+          "Entre creepers nas cavernas e Goblins bisbilhotando a despensa, guarda Anão não tem sossego.",
+          "Vigia parece parada até a corneta tocar. Aí dez passos calmos decidem a ponte inteira."
         ]
       },
       "replies": [
@@ -508,9 +508,9 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "What is the hardest rule of holding a mountain gate?", "pt": "Qual a regra mais dura para defender o portao?"},
-          "phrases": ["what is the rule of holding a dwarven gate"],
-          "phrases_pt": ["qual a regra principal da guarda ana"],
+          "label": {"en": "What's the hardest rule of holding a mountain gate?", "pt": "Qual é a regra mais dura pra segurar um portão?"},
+          "phrases": ["what is the rule of holding a dwarven gate", "hardest part of guarding the mountain gate"],
+          "phrases_pt": ["qual a regra principal da guarda ana", "o que e mais dificil no portao"],
           "requires_any": ["gate", "holding", "portao", "regra"],
           "disposition": {"respect": 2},
           "reaction": {
@@ -519,14 +519,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Plant both heels before impact and never open bolt-bars on trust alone!",
-                "Shield-mate covers flank, never breaks formation for shiny distraction.",
-                "Tight stone passage favors discipline over flashy lunges every single skirmish."
+                "Plant your feet before impact, and never lift the bar just because someone talks nice.",
+                "You cover your partner's flank, and you never break line for a shiny distraction.",
+                "A tight tunnel rewards discipline over flashy swings every single time."
               ],
               "pt": [
-                "Fincar os pes antes do choque e nunca abrir tranca so por conversa!",
-                "Cada parceiro protege o flanco e ninguem abandona a linha.",
-                "Corredor estreito recompensa disciplina muito mais do que corrida cega."
+                "Finca os pés antes do impacto e nunca abre a tranca só por conversa bonita.",
+                "Cada um cobre o flanco do parceiro e ninguém sai da linha por distração.",
+                "Corredor estreito premia disciplina muito mais que golpe bonito."
               ]
             }
           }
@@ -537,10 +537,10 @@
           "answers": ["acknowledge"],
           "tone": "plain",
           "outcome": "appreciated",
-          "label": {"en": "Steady shields keep the folk inside sleeping easy.", "pt": "Escudos firmes garantem sono tranquilo la dentro."},
-          "phrases": ["steady shields keep the hall sleeping safely"],
-          "phrases_pt": ["escudos firmes protegem o sono da fortaleza"],
-          "requires_any": ["shields", "sleeping", "escudos", "sono"],
+          "label": {"en": "Good shields let everyone inside sleep easy.", "pt": "Escudos firmes deixam todo mundo dormir tranquilo."},
+          "phrases": ["good shields keep the hall sleeping safely", "solid shields let everyone sleep safe"],
+          "phrases_pt": ["escudos firmes garantem sono tranquilo", "guarda firme protege o sono da fortaleza"],
+          "requires_any": ["shields", "sleep", "sleeping", "escudos", "sono", "dormir"],
           "disposition": {"respect": 3},
           "reaction": {
             "id": "saluted",
@@ -548,14 +548,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Aye! While boots clang along these flagstones, craftspeople work in peace!",
-                "Honor to you too for respecting what watchmen stand in rain to guard.",
-                "May your own path stay steady whenever shadows gather near crossroads."
+                "That's the whole point! While our boots are on these stones, the smiths work in peace.",
+                "Thanks for saying so. Not everyone notices who stands out here in the rain.",
+                "Stay safe out there, especially once it gets dark near the crossroads."
               ],
               "pt": [
-                "Isso mesmo! Enquanto nossa bota ecoar nesta laje, o povo trabalha tranquilo!",
-                "Honra a voce por valorizar quem fica de pe na vigia.",
-                "Que sua marcha siga firme mesmo nas noites fechadas."
+                "É pra isso que a gente tá aqui! Enquanto nossa bota pisa nessa laje, o pessoal trabalha em paz.",
+                "Valeu por dizer isso. Nem todo mundo repara em quem fica aqui fora na chuva.",
+                "Se cuida lá fora, principalmente quando escurecer perto das encruzilhadas."
               ]
             }
           }
@@ -577,17 +577,17 @@
       ],
       "integrations": ["mcamobcompat"],
       "base_priority": 38,
-      "prompt": {"en": "Weight of gold and stone oath.", "pt": "Peso da coroa e juramento da serra."},
+      "prompt": {"en": "Gold crown and heavy responsibility.", "pt": "Coroa de ouro e responsabilidade grande."},
       "lines": {
         "en": [
-          "A crown beneath the mountain is no velvet hat—it binds every furnace, vein, and fallen kinsman to my name.",
-          "Rule demands judging miners' disputes fairly without favoring high guild houses over honest pick-hands.",
-          "Gold impresses strangers; kept promises hold clans together when deep seams turn lean."
+          "This crown isn't a fancy hat. Every furnace, mine shaft, and family in the hold rests on my word.",
+          "Leading means settling disputes fairly, without favoring big guild houses over ordinary miners.",
+          "Gold impresses visitors, sure. Kept promises are what hold a clan together in lean years."
         ],
         "pt": [
-          "Coroa sob a montanha nao e enfeite leve: liga cada fornalha, veio e nome do cla ao meu dever.",
-          "Reinar exige julgar disputas com peso igual entre mestres e mineradores.",
-          "Ouro impressiona de longe; palavra cumprida segura o povo nas epocas duras."
+          "Essa coroa não é chapéu de enfeite. Cada fornalha, mina e família daqui depende da minha palavra.",
+          "Liderar é julgar disputa com justiça, sem puxar sardinha pros mestres em cima dos mineradores.",
+          "Ouro impressiona quem chega de fora. O que segura o clã nos anos difíceis é palavra cumprida."
         ]
       },
       "replies": [
@@ -597,10 +597,10 @@
           "answers": ["clarify"],
           "tone": "plain",
           "outcome": "engaged",
-          "label": {"en": "What weighs heaviest on a Dwarven sovereign?", "pt": "O que pesa mais sobre um soberano Anao?"},
-          "phrases": ["what weighs heaviest on a dwarf king"],
-          "phrases_pt": ["o que pesa mais para o rei anao"],
-          "requires_any": ["king", "sovereign", "soberano", "pesa"],
+          "label": {"en": "What's the toughest part of being a Dwarven king?", "pt": "Qual é a parte mais difícil de ser rei Anão?"},
+          "phrases": ["what is hardest about being a dwarf king", "toughest call a dwarf king makes"],
+          "phrases_pt": ["o que e mais dificil para o rei anao", "qual a parte mais dura de reinar"],
+          "requires_any": ["king", "toughest", "rei", "dificil", "dura"],
           "disposition": {"respect": 3},
           "reaction": {
             "id": "royal_answer",
@@ -608,14 +608,14 @@
             "polarity": "mixed",
             "lines": {
               "en": [
-                "Ordering deep shafts sealed when fire-damp rises, knowing tools and proud halls stand behind.",
-                "Every clan remembers who kept bread, steel, and peace intact through lean winters.",
-                "Listening patiently to ten angry guild masters without losing sight of common folk."
+                "Sealing off a deep shaft when gas rises, knowing good tools and whole halls get left behind.",
+                "Every clan remembers who kept food, steel, and peace going through a bad winter.",
+                "Listening to ten angry guild bosses at once without forgetting the miners down below."
               ],
               "pt": [
-                "Ordenar o fechamento de galerias fundas para poupar vidas quando a serra ruge.",
-                "Todo cla lembra quem segurou o pao, o aco e a paz nos invernos mais duros.",
-                "Ouvir dez chefes exaltados sem esquecer quem trabalha la no fundo."
+                "Mandar fechar uma galeria funda quando o ar fica perigoso, deixando ferramentas e salões pra trás.",
+                "Todo clã lembra quem garantiu comida, aço e paz num inverno bravo.",
+                "Ouvir dez chefes de guilda gritando sem esquecer quem tá suando lá no fundo."
               ]
             }
           }
@@ -626,10 +626,10 @@
           "answers": ["acknowledge"],
           "tone": "plain",
           "outcome": "appreciated",
-          "label": {"en": "Few rulers carry duty as honestly as stone.", "pt": "Poucos governantes carregam o dever com tal firmeza."},
-          "phrases": ["few rulers carry duty like granite"],
-          "phrases_pt": ["poucos reis carregam o dever com tal firmeza"],
-          "requires_any": ["rulers", "duty", "governantes", "firmeza"],
+          "label": {"en": "Few rulers take their duty that seriously.", "pt": "Poucos governantes levam o dever tão a sério."},
+          "phrases": ["few rulers take their duty that seriously", "rare to see rulers honor their duty"],
+          "phrases_pt": ["poucos reis levam o dever tao a serio", "raro ver governantes tao firmes no dever"],
+          "requires_any": ["rulers", "duty", "governantes", "dever"],
           "disposition": {"respect": 3, "trust": 1},
           "reaction": {
             "id": "blessed",
@@ -637,14 +637,14 @@
             "polarity": "positive",
             "lines": {
               "en": [
-                "Well spoken! Walk fair through our gates, and the hold's gratitude travels beside you.",
-                "Rare to meet a daylight traveler with steady judgment. Stand proud.",
-                "Take word above ground that stone remembers faithful guests."
+                "Appreciate that. Walk straight through our halls and you'll always be welcome here.",
+                "You don't meet many surface travelers with that kind of sense. Good on you.",
+                "Tell people up top the mountain remembers good company."
               ],
               "pt": [
-                "Bem falado! Caminhe com retidao por nossos saloes e tera nossa estima.",
-                "Raro encontrar alguem da superficie com tamanho senso de justica.",
-                "Leve aos campos a certeza de que a montanha honra quem chega limpo."
+                "Agradeço de verdade. Pode andar de cabeça erguida nos nossos salões que vai ser sempre bem-vindo.",
+                "Não é todo dia que a gente encontra alguém da superfície com esse juízo. Gostei de ver.",
+                "Pode falar lá pra cima que a montanha lembra de quem chega com respeito."
               ]
             }
           }

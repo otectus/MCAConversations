@@ -8,6 +8,7 @@ import dev.otectus.mcaconversations.api.v1.model.MemoryCategory;
 import dev.otectus.mcaconversations.api.v1.model.MemoryView;
 import dev.otectus.mcaconversations.api.v1.spi.CorrespondenceDeliveryAdapter;
 import dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry;
+import dev.otectus.mcaconversations.compat.policy.CorrespondencePolicy;
 import dev.otectus.mcaconversations.debug.PerfCounters;
 import dev.otectus.mcaconversations.identity.VillagerIdentityRecord;
 import dev.otectus.mcaconversations.identity.VillagerIdentitySavedData;
@@ -65,30 +66,9 @@ public final class CorrespondenceManager {
         long today = WorldClock.gameDay(server);
         long nowTick = WorldClock.gameTime(server);
         SocialLifeSavedData data = SocialLifeSavedData.get(server);
-
-        long delayTicks = DEFAULT_DELIVERY_TICKS;
-        Optional<String> trackingId = Optional.empty();
-        for (CorrespondenceDeliveryAdapter adapter : SocialExtensionRegistry.instance().correspondenceAdapters()) {
-            try {
-                CorrespondenceDeliveryAdapter.DeliveryReceipt receipt = adapter.dispatchLetter(
-                        level,
-                        senderVillagerId,
-                        recipientPlayerId,
-                        (kind == null ? LetterKind.FRIENDLY_LETTER : kind).key(),
-                        Component.translatable(subjectKey == null ? "mcaconversations.letter.subject.friendly" : subjectKey),
-                        originPos);
-                if (receipt != null && receipt.handledPhysically()) {
-                    delayTicks = Math.max(0L, receipt.estimatedDeliveryTicks());
-                    trackingId = receipt.trackingId();
-                    break;
-                }
-            } catch (Throwable ignored) {
-            }
-        }
-
-        Optional<LetterRecord> created = composePure(
-                data, senderVillagerId, senderName, recipientPlayerId, kind, subjectKey, bodyKey,
-                tokens, settlementName, originPos, today, nowTick, delayTicks, trackingId);
+        Optional<LetterRecord> created = queuePure(data, CorrespondencePolicy.gate(server),
+                SocialExtensionRegistry.instance().correspondenceAdapters(), level, senderVillagerId, senderName,
+                recipientPlayerId, kind, subjectKey, bodyKey, tokens, settlementName, originPos, today, nowTick);
         created.ifPresent(letter -> SocialEventBus.emit(
                 SocialEventType.CORRESPONDENCE_SENT,
                 SOURCE,
@@ -101,6 +81,68 @@ public final class CorrespondenceManager {
                 SocialEventVisibility.PARTICIPANTS_ONLY,
                 Map.of("letter_id", letter.letterId().toString(), "kind", letter.kind().key())));
         return created;
+    }
+
+    /**
+     * The order {@link #composeAndQueue} follows, over given collaborators: the daily cap, then
+     * {@code gate} for this sender and the actual recipient, immediately before any physical carrier is
+     * handed the letter, then the record. A letter that is refused or deferred reaches no carrier, is
+     * not stored and spends no daily slot; a later attempt asks again.
+     */
+    public static Optional<LetterRecord> queuePure(
+            SocialLifeSavedData data,
+            CorrespondencePolicy.Gate gate,
+            java.util.Collection<CorrespondenceDeliveryAdapter> adapters,
+            @javax.annotation.Nullable ServerLevel level,
+            UUID senderVillagerId,
+            String senderName,
+            UUID recipientPlayerId,
+            LetterKind kind,
+            String subjectKey,
+            String bodyKey,
+            Map<String, String> tokens,
+            Optional<String> settlementName,
+            Optional<BlockPos> originPos,
+            long today,
+            long nowTick) {
+        if (data == null || gate == null || senderVillagerId == null || recipientPlayerId == null) {
+            return Optional.empty();
+        }
+        // The cap first, so a letter that will not be recorded is never handed to a carrier either.
+        if (data.lettersSentToPlayerOnDay(recipientPlayerId, today)
+                >= Math.max(0, McaConversationsConfig.correspondenceDailyCap())) {
+            return Optional.empty();
+        }
+        CorrespondencePolicy.Decision decision = gate.check(senderVillagerId, recipientPlayerId);
+        if (!decision.allowed()) {
+            return Optional.empty();
+        }
+        long delayTicks = DEFAULT_DELIVERY_TICKS;
+        Optional<String> trackingId = Optional.empty();
+        for (CorrespondenceDeliveryAdapter adapter : adapters == null
+                ? List.<CorrespondenceDeliveryAdapter>of() : adapters) {
+            try {
+                CorrespondenceDeliveryAdapter.DeliveryReceipt receipt = adapter.dispatchLetter(
+                        level,
+                        senderVillagerId,
+                        recipientPlayerId,
+                        (kind == null ? LetterKind.FRIENDLY_LETTER : kind).key(),
+                        // A key this mod owns, never a name: what a carrier is told carries no identity.
+                        Component.translatable(subjectKey == null || !subjectKey.startsWith("mcaconversations.letter.")
+                                ? LetterSenders.WITHHELD_SUBJECT : subjectKey),
+                        originPos);
+                if (receipt != null && receipt.handledPhysically()) {
+                    delayTicks = Math.max(0L, receipt.estimatedDeliveryTicks());
+                    trackingId = receipt.trackingId();
+                    break;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return composeWithAttachmentsPure(
+                data, senderVillagerId, senderName, recipientPlayerId, kind, subjectKey, bodyKey,
+                tokens, settlementName, originPos, today, nowTick, delayTicks, trackingId, List.of(),
+                (sender, recipient) -> decision);
     }
 
     public static long computeRouteDelayTicks(
@@ -152,11 +194,40 @@ public final class CorrespondenceManager {
             long deliveryDelayTicks,
             Optional<String> trackingId,
             List<LetterAttachment> attachments) {
-        if (data == null || senderVillagerId == null || recipientPlayerId == null) {
+        // Pure, so it cannot reach the server: with Personas possible this refuses, as an unknown must.
+        return composeWithAttachmentsPure(
+                data, senderVillagerId, senderName, recipientPlayerId, kind, subjectKey, bodyKey,
+                tokens, settlementName, originPos, today, nowTick, deliveryDelayTicks, trackingId, attachments,
+                CorrespondencePolicy.gate(null));
+    }
+
+    public static Optional<LetterRecord> composeWithAttachmentsPure(
+            SocialLifeSavedData data,
+            UUID senderVillagerId,
+            String senderName,
+            UUID recipientPlayerId,
+            LetterKind kind,
+            String subjectKey,
+            String bodyKey,
+            Map<String, String> tokens,
+            Optional<String> settlementName,
+            Optional<BlockPos> originPos,
+            long today,
+            long nowTick,
+            long deliveryDelayTicks,
+            Optional<String> trackingId,
+            List<LetterAttachment> attachments,
+            CorrespondencePolicy.Gate gate) {
+        if (data == null || senderVillagerId == null || recipientPlayerId == null || gate == null) {
             return Optional.empty();
         }
         int cap = Math.max(0, McaConversationsConfig.correspondenceDailyCap());
         if (data.lettersSentToPlayerOnDay(recipientPlayerId, today) >= cap) {
+            return Optional.empty();
+        }
+        // After the cap, so a refusal reads nothing it does not need; before the record, so a refused
+        // or deferred letter spends no daily slot and leaves nothing to deduplicate.
+        if (!gate.check(senderVillagerId, recipientPlayerId).allowed()) {
             return Optional.empty();
         }
         LetterKind safeKind = kind == null ? LetterKind.FRIENDLY_LETTER : kind;
@@ -256,7 +327,25 @@ public final class CorrespondenceManager {
             String pivotAction,
             long businessDay,
             long nowTick) {
-        if (data == null || playerId == null || letterId == null || pivotAction == null || pivotAction.isBlank()) {
+        return respondToLateLetterPure(data, relData, playerId, letterId, pivotAction, businessDay, nowTick,
+                CorrespondencePolicy.gate(null));
+    }
+
+    /**
+     * As above, asking {@code gate} before anything changes: a sender this player may contact is
+     * credited; one that may not keeps the reply uncredited; an undecided one changes nothing, so the
+     * player can answer again later.
+     */
+    public static boolean respondToLateLetterPure(
+            SocialLifeSavedData data,
+            RelationshipSavedData relData,
+            UUID playerId,
+            UUID letterId,
+            String pivotAction,
+            long businessDay,
+            long nowTick,
+            CorrespondencePolicy.Gate gate) {
+        if (gate == null || data == null || playerId == null || letterId == null || pivotAction == null || pivotAction.isBlank()) {
             return false;
         }
         Optional<LetterRecord> opt = data.letter(letterId);
@@ -273,11 +362,15 @@ public final class CorrespondenceManager {
                 && !"acknowledge_warmly".equals(normAction)) {
             return false;
         }
+        CorrespondencePolicy.Decision decision = gate.check(rec.senderVillagerId(), playerId);
+        if (decision.verdict() == CorrespondencePolicy.Verdict.DEFER) {
+            return false;
+        }
         if (data.markActionProcessedOrDuplicate(playerId, "late_pivot:" + letterId)) {
             return false;
         }
         data.putLetter(rec.withReply(normAction));
-        if (relData != null) {
+        if (relData != null && decision.allowed()) {
             RelationshipRecord rel = relData.getOrCreate(rec.senderVillagerId(), playerId);
             rel.add(RelationshipDimension.FAMILIARITY, 0.03F);
             rel.add(RelationshipDimension.AFFECTION, 0.03F);
@@ -343,12 +436,23 @@ public final class CorrespondenceManager {
         if (server == null) {
             return 0;
         }
-        SocialLifeSavedData data = SocialLifeSavedData.get(server);
-        long nowTick = WorldClock.gameTime(server);
-        long today = WorldClock.gameDay(server);
+        return tickDeliveriesPure(SocialLifeSavedData.get(server), WorldClock.gameTime(server),
+                WorldClock.gameDay(server), CorrespondencePolicy.gate(server));
+    }
+
+    /**
+     * Delivers every due letter {@code gate} allows. A letter it blocks or defers stays in transit,
+     * unchanged, and is asked about again on the next pass (this runs once a second): nothing is
+     * spent, duplicated or announced, and it is delivered once the evidence allows it, for instance
+     * after its recipient logs in. The gate is built per pass, so one recipient's story read is shared
+     * only within it.
+     */
+    public static int tickDeliveriesPure(SocialLifeSavedData data, long nowTick, long today,
+                                         CorrespondencePolicy.Gate gate) {
         int delivered = 0;
-        for (LetterRecord rec : data.allLetters()) {
-            if (!rec.delivered() && nowTick >= rec.deliverAtTick()) {
+        for (LetterRecord rec : List.copyOf(data.allLetters())) {
+            if (!rec.delivered() && nowTick >= rec.deliverAtTick()
+                    && gate.check(rec.senderVillagerId(), rec.recipientPlayerId()).allowed()) {
                 LetterRecord next = rec.markDelivered();
                 data.putLetter(next);
                 delivered++;
@@ -401,7 +505,17 @@ public final class CorrespondenceManager {
             return false;
         }
         String sanitized = replyTag.trim();
+        CorrespondencePolicy.Decision decision = CorrespondencePolicy.contact(server, rec.senderVillagerId(),
+                player.getUUID());
+        if (decision.verdict() == CorrespondencePolicy.Verdict.DEFER) {
+            // Not established yet: nothing is stored, so answering later still earns its credit.
+            return false;
+        }
         data.putLetter(rec.withReply(sanitized));
+        if (!decision.allowed()) {
+            // The reply is kept on the letter; nothing is credited to a sender Townstead owns.
+            return true;
+        }
         RelationshipSavedData relData = RelationshipSavedData.get(server);
         RelationshipRecord rel = relData.getOrCreate(rec.senderVillagerId(), player.getUUID());
         rel.add(RelationshipDimension.FAMILIARITY, 0.04F);

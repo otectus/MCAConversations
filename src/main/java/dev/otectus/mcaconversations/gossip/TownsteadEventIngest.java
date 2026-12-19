@@ -361,8 +361,11 @@ public final class TownsteadEventIngest {
     private static void tell(MinecraftServer server, GossipSavedData data, TownsteadSignal signal, GossipEventType type,
                              long now, String origin, Map<String, String> attributes) {
         Entity subject = entity(server, signal);
-        if (subject == null || !subject.isAlive() || !McaCompat.isMcaVillager(subject)) {
-            return; // unattributable: the origin is still recorded, so it is never told later either
+        if (subject == null || !subject.isAlive() || !McaCompat.isMcaVillager(subject)
+                || !dev.otectus.mcaconversations.compat.policy.AudienceNames.recordable(subject)) {
+            // Unattributable, or a protected subject (a Persona, a story actor, not yet known): the
+            // origin is still recorded, so it is never told later either.
+            return;
         }
         OptionalInt village = McaCompat.getHomeVillageId(subject);
         if (village.isEmpty()) {
@@ -378,6 +381,11 @@ public final class TownsteadEventIngest {
     private static void record(GossipSavedData data, TownsteadSignal signal, GossipEventType type, long now,
                                String origin, UUID subject, String name, Map<String, String> attributes) {
         if (data.log().hasOrigin(origin)) {
+            return;
+        }
+        // The durable claim outlives the gossip log's own pruning, so a replayed callback after a
+        // restart, or after the log trimmed this event, is never told twice.
+        if (!dev.otectus.mcaconversations.compat.state.TownsteadIntegrationLedger.claim(origin, now)) {
             return;
         }
         Map<String, String> attrs = new HashMap<>(attributes);

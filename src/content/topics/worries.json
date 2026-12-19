@@ -77,18 +77,18 @@
       "cooldown_days": 2,
       "max_mentions_per_7_days": 2,
       "prompt": {
-        "en": "What's weighing on you?",
-        "pt": "O que está pesando?"
+        "en": "What's got you worried?",
+        "pt": "O que tá te preocupando?"
       },
       "lines": {
         "en": [
           "I keep saying yes to favors when my own hands are already full.",
-          "Half the village thinks I've got spare hours, and I'm bad at telling them no.",
+          "Everyone around here thinks I've got free time, and I'm awful at saying no.",
           "My list keeps growing faster than the daylight does."
         ],
         "pt": [
           "Fico aceitando favor dos outros sendo que nem dei conta das minhas coisas.",
-          "Meia vila acha que eu tenho hora sobrando, e eu não sei dizer não.",
+          "Todo mundo por aqui acha que eu tô com tempo sobrando, e eu sou péssimo pra dizer não.",
           "Minha lista só cresce e o dia não rende."
         ]
       },
@@ -103,16 +103,17 @@
           "outcome": "accepted",
           "label": {
             "en": "What would actually help you catch up?",
-            "pt": "O que ajudaria a dar conta disso?"
+            "pt": "O que ajudaria você a pôr tudo em dia?"
           },
           "phrases": [
-            "what would make the workload manageable"
+            "how can you catch up on everything",
+            "what helps you clear your list"
           ],
           "requires_any": [
-            "make",
-            "workload",
-            "manageable",
-            "actually"
+            "catch",
+            "actually",
+            "clear",
+            "list"
           ],
           "disposition": {
             "trust": 3,
@@ -133,12 +134,12 @@
             "lines": {
               "en": [
                 "Honestly, picking two things to finish today and letting the rest wait.",
-                "Just telling folks Tuesday instead of promising tonight. Saves everyone the headache.",
+                "Just telling people 'next week' instead of promising tonight. Saves everyone the headache.",
                 "Sitting down for five minutes and crossing off what doesn't really matter."
               ],
               "pt": [
                 "Sinceramente, escolher duas coisas pra hoje e deixar o resto pra depois.",
-                "Só avisar que fica pra terça em vez de prometer pra hoje à noite. Poupa dor de cabeça.",
+                "Só avisar que fica pra semana que vem em vez de prometer pra hoje. Poupa dor de cabeça.",
                 "Parar cinco minutos e riscar da lista o que nem faz diferença."
               ]
             },
@@ -175,12 +176,12 @@
             "shape": "problem_solve",
             "lines": {
               "en": [
-                "Someone waits an extra day and gets sore at me. Not the end of the world, just ugly.",
+                "Someone waits an extra day and gets mad at me. Not the end of the world, just annoying.",
                 "I rush through half of it, botch the job, and have to redo it tomorrow anyway.",
                 "People stop counting on my word. That takes longer to fix than a missed chore."
               ],
               "pt": [
-                "Alguém espera um dia a mais e fica emburrado comigo. Não é o fim do mundo, mas é chato.",
+                "Alguém espera um dia a mais e fica emburrado comigo. Não é o fim do mundo, só é chato.",
                 "Faço tudo às pressas, sai malfeito e amanhã tenho que refazer do mesmo jeito.",
                 "O pessoal para de confiar na minha palavra. Isso dá mais trabalho pra consertar do que tarefa atrasada."
               ]
@@ -251,14 +252,14 @@
       },
       "lines": {
         "en": [
-          "Everything looks twice as crooked once the lamps go out.",
-          "During the day you stay busy. Then it gets quiet and your head starts inventing trouble.",
-          "Funny how a small doubt feels like a guaranteed disaster around midnight."
+          "Every little problem looks twice as bad once the lamps go out.",
+          "During the day I stay busy. Then night hits and my brain starts inventing trouble.",
+          "One small doubt can feel like a total disaster once midnight rolls around."
         ],
         "pt": [
-          "Tudo parece bem pior depois que as lamparinas se apagam.",
-          "De dia a gente se distrai. Aí bate o silêncio e a cabeça começa a inventar problema.",
-          "Engraçado como uma dúvida besta vira desastre certo perto da meia-noite."
+          "Qualquer probleminha parece o dobro de pior depois que as luzes apagam.",
+          "De dia eu me distraio. Aí chega a noite e minha cabeça começa a inventar problema.",
+          "Uma dúvida pequena parece desastre certo quando bate meia-noite."
         ]
       },
       "replies": [
@@ -275,11 +276,12 @@
             "pt": "Posso ficar aqui com você um pouco."
           },
           "phrases": [
-            "we can keep the conversation quiet"
+            "i can stay with you a bit",
+            "let me sit with you for a while"
           ],
           "requires_any": [
-            "keep",
-            "conversation",
+            "sit",
+            "stay",
             "while"
           ],
           "disposition": {
@@ -330,11 +332,9 @@
             "would a fresh look in daylight help"
           ],
           "requires_any": [
+            "sleeping",
             "fresh",
-            "look",
-            "daylight",
-            "help",
-            "sleeping"
+            "daylight"
           ],
           "disposition": {
             "familiarity": 3,
@@ -348,12 +348,12 @@
             "shape": "confide",
             "lines": {
               "en": [
-                "Maybe. Half the time morning shows you there wasn't much to panic over, and the other half it's still there.",
+                "Maybe. Sometimes morning makes it look silly, and sometimes the problem's still sitting there.",
                 "Hard to say. At least after some sleep I won't be arguing with shadows.",
                 "Probably won't make it vanish, no. Might keep me from making a dumb call tonight, though."
               ],
               "pt": [
-                "Talvez. Metade das vezes o dia mostra que era exagero, na outra metade o problema continua lá.",
+                "Talvez. Às vezes o dia mostra que era besteira, e às vezes o problema continua lá.",
                 "Difícil saber. Pelo menos depois de dormir eu paro de brigar com sombra.",
                 "Sumir não vai, não. Mas pelo menos evita que eu faça besteira hoje à noite."
               ]

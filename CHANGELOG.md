@@ -23,16 +23,34 @@ All notable changes to this project will be documented in this file. Format foll
 - Ask a friend to introduce you to another villager using `/conversations journal introduction`.
 - Villagers now remember when you've hurt them. You can apologize using `/conversations journal apologize`.
 - Discover local traditions and observances using `/conversations journal traditions`.
+- A new **Life here** wellbeing check-in for thirsty villagers, offered only while Townstead is actually simulating thirst.
 
 ### Changed
 
+- Redrew all 160 Cinematic icons, 8 status icons, and 15 conversation signals for clearer silhouettes at small GUI scales. Dialogue menus and the Social Journal now use matching selection markers, navigation arrows, and scroll controls.
+- Existing resource packs still work with the same texture paths and icon positions on the sprite sheets.
 - Improved compatibility between Townstead and Heartstead when both are installed, preventing duplicate needs, interactions, and rewards.
 - Improved support for Townstead's unique dialogue, animations, and character interactions.
+- Townstead's own characters now stay Townstead's. Authored characters (Personas), villagers offering or playing a Townstead story, and costumed villagers keep Townstead's dialogue. Conversations no longer greets them, chats with them, gossips about them, or writes letters and invitations from them, and it adds none of its own effects to gifts they receive. A conversation that is already open ends if one of these takes over the villager. A villager Conversations cannot read yet is left alone until it can.
+- Villager names now follow Townstead's rules about who knows whom, so a character's family name you were never told stays hidden. Lines that would reveal it are no longer overheard by other players.
+- Exhausted, collapsed or desperate villagers are spared small talk even when schedule respect is turned off.
+- `/conversations compat townstead status` now shows what kind of Townstead install was found, which ownership checks are working, and how often conversations were withheld and why.
+- Promises you made to a villager no longer run out while Townstead has taken that villager over. They pick up with the days they had left once you can talk to the villager normally again.
+- Townstead village news is remembered across restarts, so a repeated Townstead event is never told twice.
+- Letters already received from a villager Townstead now owns stay in your journal, but are shown as from "someone".
+- Letters and invitations from villagers that aren't nearby now check Townstead's own list of its characters, so one that became a Townstead character while you were away doesn't write to you, even after a restart. Each letter is checked for you in particular, when it's written, when it arrives, and before you reply or accept, so a villager in a Townstead story with one player can still write to another. A letter that can't be checked yet waits and arrives later instead of being lost, sent twice or counted against the day's limit.
+- While Townstead stories are switched on, a letter or invitation from a villager that isn't loaded waits until that villager is loaded again, since only then can Townstead say whether it is offering you a story.
+- Older letters from a hidden sender keep their attachments, but any name in the subject, text or place is no longer sent to your journal.
+- The network protocol is now `9`, so clients and servers must both update.
 
 ### Fixed
 
+- Fixed Heartstead quest notifications showing the entire icon sheet instead of the quest scroll.
 - Fixed conflicts with Townstead's dialogue menu, speech, and special interactions.
 - Fixed conversations being available to transformed werewolves when Townstead normally prevents them from speaking.
+- Fixed the Conversations menu sometimes replacing Townstead's own dialogue with one of its characters, and the dialogue-menu setting leaking into other villagers' screens.
+- Fixed villagers thanking a specific player for "helping" after a meal that player's gift could not be shown to have provided.
+- Fixed unreadable or switched-off Townstead needs sometimes reading as healthy.
 
 ## [2.0.1] - 2026-12-14
 

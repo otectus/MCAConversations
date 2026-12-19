@@ -43,14 +43,14 @@
         "lantern": 1.8,
         "let": 0.8,
         "bring": 0.8,
-        "proper": 0.8,
+        "good": 0.8,
         "fetch": 0.8
       },
       "requiresAny": [
         "lantern"
       ],
       "phrases": [
-        "let me bring you a proper lantern",
+        "let me bring you a good lantern",
         "i can bring you a lantern",
         "let me fetch a lantern for the round",
         "deixa que eu te trago uma lanterna"
@@ -65,9 +65,9 @@
         "followed": 1.8,
         "watch": 1.8,
         "others": 1.8,
-        "thing": 1.8,
+        "spoke": 1.8,
         "good": 0.8,
-        "spoke": 0.8,
+        "thing": 0.8,
         "first": 0.8,
         "once": 0.8,
         "said": 0.8,
@@ -77,7 +77,7 @@
         "followed",
         "watch",
         "others",
-        "thing"
+        "spoke"
       ],
       "phrases": [
         "good thing you spoke up first",
@@ -95,9 +95,9 @@
         "difference": 1.8,
         "separates": 1.8,
         "scare": 1.8,
-        "whats": 1.8,
+        "real": 1.8,
         "tell": 0.8,
-        "real": 0.8,
+        "whats": 0.8,
         "case": 0.8,
         "from": 0.8
       },
@@ -105,13 +105,13 @@
         "difference",
         "separates",
         "scare",
-        "whats"
+        "real"
       ],
       "phrases": [
         "how do you tell whats real",
         "how do you tell the difference",
         "what separates a real case from a scare",
-        "como voce sabe quando e serio"
+        "como voce sabe quando e real"
       ],
       "category": "topics"
     },
@@ -139,7 +139,7 @@
         "hold your ground until they have proof",
         "keep refusing until there is evidence",
         "hold out for actual evidence",
-        "nao ceda sem prova concreta"
+        "segura firme ate ter prova"
       ],
       "category": "topics"
     },
@@ -151,10 +151,10 @@
         "lane": 1.8,
         "against": 1.8,
         "standing": 1.8,
-        "streets": 1.8,
+        "mad": 1.8,
         "now": 0.8,
         "whole": 0.8,
-        "mad": 0.8,
+        "street": 0.8,
         "puts": 0.8,
         "everybody": 0.8
       },
@@ -162,13 +162,13 @@
         "lane",
         "against",
         "standing",
-        "streets"
+        "mad"
       ],
       "phrases": [
-        "now the whole streets mad at you",
+        "now the whole street is mad at you",
         "that puts you against the whole lane",
         "you are standing against everybody there",
-        "agora a rua inteira pega no seu pe"
+        "agora a rua inteira ta brava com voce"
       ],
       "category": "topics"
     },
@@ -195,7 +195,7 @@
         "how do they bounce back from that",
         "what happens to them afterwards",
         "how does a family recover from that",
-        "e como eles ficam depois disso"
+        "como eles se recuperam disso"
       ],
       "category": "topics"
     },
@@ -220,7 +220,7 @@
         "whats toughest about the night watch",
         "what is the hardest part of a night patrol",
         "hardest thing about the night patrol",
-        "o que pega mais na ronda"
+        "o que pega mais na ronda da noite"
       ],
       "category": "topics"
     },
@@ -257,12 +257,10 @@
         "reasons": 1.8,
         "keeping": 1.8,
         "yourself": 1.8,
-        "fair": 0.8,
-        "enough": 0.8,
-        "keep": 0.8,
-        "sound": 0.8,
         "makes": 0.8,
-        "sense": 0.8
+        "sense": 0.8,
+        "keep": 0.8,
+        "sound": 0.8
       },
       "requiresAny": [
         "private",
@@ -271,10 +269,10 @@
         "yourself"
       ],
       "phrases": [
-        "fair enough keep it to yourself",
+        "makes sense to keep it to yourself",
         "your reasons for keeping it private are sound",
         "keeping that private makes sense",
-        "faz sentido nao sair espalhando"
+        "faz sentido guardar isso pra voce"
       ],
       "category": "topics"
     },
@@ -297,7 +295,7 @@
         "give"
       ],
       "phrases": [
-        "can you give them another way",
+        "can you offer them another way",
         "could you offer them something else",
         "is there another thing you could give them",
         "da pra oferecer outra saida"
@@ -351,7 +349,7 @@
         "good stick to your guns",
         "hold the line on that",
         "keep the chapel out of the accusation",
-        "fez certo nao ceda nessa"
+        "fez certo segure firme"
       ],
       "category": "topics"
     },
@@ -425,7 +423,7 @@
         "every night is a heavy schedule",
         "every evening is a lot to give",
         "that is a great deal of your evenings",
-        "ir la toda noite pesa hein"
+        "ir la toda noite puxa demais ne"
       ],
       "category": "topics"
     },
@@ -436,8 +434,8 @@
       "keywords": {
         "helps": 1.8,
         "difference": 1.8,
-        "seems": 1.8,
-        "calm": 0.8,
+        "calm": 1.8,
+        "seems": 0.8,
         "down": 0.8,
         "actually": 0.8,
         "makes": 0.8,
@@ -446,13 +444,13 @@
       "requiresAny": [
         "helps",
         "difference",
-        "seems"
+        "calm"
       ],
       "phrases": [
         "what seems to calm them down",
         "what actually helps them",
         "what makes a difference to that fear",
-        "o que e que ajuda de verdade"
+        "o que ajuda a acalmar eles"
       ],
       "category": "topics"
     },
@@ -509,7 +507,7 @@
         "plain small talk fixed it",
         "ordinary conversation did that",
         "the ordinary hours were the medicine",
-        "conversa fiada resolveu tudo isso"
+        "conversa comum resolveu tudo"
       ],
       "category": "topics"
     },
@@ -535,7 +533,7 @@
         "whats written in there",
         "what does the register show",
         "what do the entries add up to",
-        "o que diz esse livro"
+        "o que ta anotado ai"
       ],
       "category": "topics"
     },
@@ -547,8 +545,8 @@
         "page": 1.8,
         "tally": 1.8,
         "aloud": 1.8,
-        "should": 1.8,
-        "read": 0.8,
+        "read": 1.8,
+        "should": 0.8,
         "out": 0.8,
         "more": 0.8,
         "often": 0.8,
@@ -559,7 +557,7 @@
         "page",
         "tally",
         "aloud",
-        "should"
+        "read"
       ],
       "phrases": [
         "you should read that out more",
@@ -575,22 +573,22 @@
       "context": "conversations.scene.work.priest.the_register.succeeded.respond",
       "keywords": {
         "winter": 1.8,
-        "accusation": 1.8,
+        "result": 1.8,
         "whole": 0.8,
         "zero": 0.8,
         "trouble": 0.8,
-        "result": 0.8,
-        "quiet": 0.8,
+        "accusation": 0.8,
+        "calm": 0.8,
         "doing": 0.8
       },
       "requiresAny": [
         "winter",
-        "accusation"
+        "result"
       ],
       "phrases": [
         "whole winter with zero trouble",
         "a winter with no accusation is a result",
-        "that quiet winter was your doing",
+        "that calm winter was your doing",
         "um inverno inteiro em paz"
       ],
       "category": "topics"
@@ -618,7 +616,7 @@
         "how can you be sure its safe",
         "how would you know it was safe",
         "what would prove the shorter period works",
-        "como vai ter certeza de que e seguro"
+        "como vai saber que e seguro"
       ],
       "category": "topics"
     },
@@ -681,7 +679,7 @@
         "proving the old rule still counts",
         "a result that changes nothing is still a result",
         "confirming the old method is worth knowing",
-        "provar que a regra funciona tambem vale"
+        "provar a regra antiga tambem vale"
       ],
       "category": "topics"
     },
@@ -692,8 +690,8 @@
       "keywords": {
         "tests": 1.8,
         "testing": 1.8,
-        "actually": 1.8,
-        "test": 0.8,
+        "test": 1.8,
+        "actually": 0.8,
         "involve": 0.8,
         "does": 0.8,
         "work": 0.8
@@ -701,7 +699,7 @@
       "requiresAny": [
         "tests",
         "testing",
-        "actually"
+        "test"
       ],
       "phrases": [
         "how do you actually test for it",
@@ -720,8 +718,6 @@
         "waiting": 1.8,
         "stick": 0.8,
         "six": 0.8,
-        "dont": 0.8,
-        "budge": 0.8,
         "make": 0.8,
         "wait": 0.8,
         "hold": 0.8,
@@ -732,10 +728,10 @@
         "waiting"
       ],
       "phrases": [
-        "stick to the six weeks dont budge",
+        "stick to the six weeks",
         "make them wait the six weeks",
         "hold to the waiting period",
-        "segura as seis semanas nao cede"
+        "segura as seis semanas"
       ],
       "category": "topics"
     },
@@ -764,7 +760,7 @@
         "need clean glass vials for the samples",
         "i can bring you bottles for samples",
         "let me fetch bottles for that",
-        "quer que eu traga frascos limpos pras amostras"
+        "quer frascos limpos pras amostras"
       ],
       "category": "topics"
     },
@@ -776,16 +772,16 @@
         "visit": 1.8,
         "visits": 1.8,
         "weekly": 1.8,
-        "every": 1.8,
+        "week": 1.8,
         "why": 0.8,
         "out": 0.8,
-        "week": 0.8
+        "every": 0.8
       },
       "requiresAny": [
         "visit",
         "visits",
         "weekly",
-        "every"
+        "week"
       ],
       "phrases": [
         "why go out there every week",
@@ -825,8 +821,8 @@
       "answer": "acknowledge_the_weight",
       "context": "conversations.scene.work.vampire_expert.the_case_i_got_wrong.failed.respond",
       "keywords": {
-        "carried": 1.8,
-        "carry": 1.8,
+        "remembered": 1.8,
+        "hold": 1.8,
         "years": 1.8,
         "youve": 0.8,
         "held": 0.8,
@@ -836,15 +832,15 @@
         "eleven": 0.8
       },
       "requiresAny": [
-        "carried",
-        "carry",
+        "remembered",
+        "hold",
         "years"
       ],
       "phrases": [
         "youve held onto that for years",
-        "you have carried that a long time",
-        "eleven years is a long time to carry it",
-        "voce carrega esse peso faz tempo"
+        "you have remembered that a long time",
+        "eleven years is a long time to hold it",
+        "voce guarda isso faz anos"
       ],
       "category": "topics"
     },
@@ -871,7 +867,7 @@
         "howd you change things after that",
         "what changed in your practice",
         "what did you do differently afterwards",
-        "o que mudou no seu trabalho depois disso"
+        "o que mudou no seu trabalho depois"
       ],
       "category": "topics"
     },
@@ -881,7 +877,7 @@
       "context": "conversations.scene.work.vampire_expert.the_case_i_got_wrong.remembered.respond",
       "keywords": {
         "others": 1.8,
-        "practise": 1.8,
+        "practice": 1.8,
         "line": 1.8,
         "two": 0.8,
         "learned": 0.8,
@@ -894,14 +890,14 @@
       },
       "requiresAny": [
         "others",
-        "practise",
+        "practice",
         "line"
       ],
       "phrases": [
         "two others learned the lesson from you",
         "two others hold the line because of you",
-        "others practise differently because you told them",
-        "dois colegas aprenderam com o seu relato"
+        "others practice differently because you told them",
+        "dois colegas aprenderam com voce"
       ],
       "category": "topics"
     }
