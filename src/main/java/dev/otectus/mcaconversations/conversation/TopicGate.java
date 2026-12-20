@@ -58,6 +58,13 @@ public final class TopicGate {
         if (entry.civicContact() && CivicBridge.speakerContext(player, villager).isEmpty()) return false;
         if (entry.realmContact() && !dev.otectus.mcaconversations.compat.RealmDialogue.test(
                 new dev.otectus.mcaconversations.compat.RealmDialogue.Query(null, true, null, null), player, villager)) return false;
+        if (entry.kingdomAudience()) {
+            if (player == null || player.getServer() == null
+                    || !dev.otectus.mcaconversations.compat.KingdomAudienceBridge.isAvailable()
+                    || !dev.otectus.mcaconversations.compat.KingdomAudienceBridge.capabilities(player.getServer()).allowsRead()) {
+                return false;
+            }
+        }
         if (entry.mobcompatGated()) {
             if (!dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver
                     .shouldShowMobCompatCategory(villager)) {
@@ -301,6 +308,7 @@ public final class TopicGate {
                         && entry.kingdomGate().map(kingdomEvaluator::test).orElse(true)
                         && (!entry.civicContact() || civicContactEvaluator.getAsBoolean())
                         && (!entry.realmContact() || realmContactEvaluator.getAsBoolean())
+                        && !entry.kingdomAudience()
                         && allowsFamily(entry, roles, familyEvaluator)
                         && !TopicExhaustion.hidden(entry, true, exhaustedEvaluator.test(entry)))
                 .orElse(true);

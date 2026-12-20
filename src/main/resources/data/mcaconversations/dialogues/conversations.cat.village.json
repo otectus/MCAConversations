@@ -6256,6 +6256,713 @@
       ]
     },
     {
+      "name": "kingdom_local_affairs",
+      "constraints": "!toddler,!baby",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.kingdom_local_affairs.settlement_ledger_check"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kingdom_local_affairs.settlement_ledger_check",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kingdom_local_affairs",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "kingdom_local_affairs.settlement_ledger_check.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.kingdom_local_affairs",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.kingdom_local_affairs.settlement_ledger_check.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.kingdom_local_affairs.settlement_ledger_check"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kingdom_local_affairs.settlement_ledger_check"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kingdom_local_affairs",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "kingdom_local_affairs.open"
+            },
+            "next": "conversations.topic.kingdom_local_affairs.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_local_affairs.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_local_affairs.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kingdom_politics_staffing",
+      "constraints": "!toddler,!baby",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.kingdom_politics_staffing.council_roster_talk"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kingdom_politics_staffing.council_roster_talk",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kingdom_politics_staffing",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "kingdom_politics_staffing.council_roster_talk.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.kingdom_politics_staffing",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.kingdom_politics_staffing.council_roster_talk.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.kingdom_politics_staffing.council_roster_talk"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kingdom_politics_staffing.council_roster_talk"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kingdom_politics_staffing",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "kingdom_politics_staffing.open"
+            },
+            "next": "conversations.topic.kingdom_politics_staffing.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_politics_staffing.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_politics_staffing.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kingdom_public_concerns",
+      "constraints": "!toddler,!baby",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.kingdom_public_concerns.commons_docket_talk"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kingdom_public_concerns.commons_docket_talk",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kingdom_public_concerns",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "kingdom_public_concerns.commons_docket_talk.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.kingdom_public_concerns",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.kingdom_public_concerns.commons_docket_talk.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.kingdom_public_concerns.commons_docket_talk"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kingdom_public_concerns.commons_docket_talk"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kingdom_public_concerns",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "kingdom_public_concerns.open"
+            },
+            "next": "conversations.topic.kingdom_public_concerns.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_public_concerns.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_public_concerns.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kingdom_diplomacy",
+      "constraints": "!toddler,!baby",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.kingdom_diplomacy.envoy_dispatches_talk"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kingdom_diplomacy.envoy_dispatches_talk",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kingdom_diplomacy",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "kingdom_diplomacy.envoy_dispatches_talk.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.kingdom_diplomacy",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.kingdom_diplomacy.envoy_dispatches_talk.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.kingdom_diplomacy.envoy_dispatches_talk"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kingdom_diplomacy.envoy_dispatches_talk"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kingdom_diplomacy",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "kingdom_diplomacy.open"
+            },
+            "next": "conversations.topic.kingdom_diplomacy.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_diplomacy.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_diplomacy.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kingdom_treasury",
+      "constraints": "!toddler,!baby",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.kingdom_treasury.treasury_ledger_talk"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kingdom_treasury.treasury_ledger_talk",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kingdom_treasury",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "kingdom_treasury.treasury_ledger_talk.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.kingdom_treasury",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.kingdom_treasury.treasury_ledger_talk.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.kingdom_treasury.treasury_ledger_talk"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kingdom_treasury.treasury_ledger_talk"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kingdom_treasury",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "kingdom_treasury.open"
+            },
+            "next": "conversations.topic.kingdom_treasury.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_treasury.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_treasury.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kingdom_justice",
+      "constraints": "!toddler,!baby",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.kingdom_justice.magistrate_docket_talk"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kingdom_justice.magistrate_docket_talk",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kingdom_justice",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "kingdom_justice.magistrate_docket_talk.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.kingdom_justice",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.kingdom_justice.magistrate_docket_talk.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.kingdom_justice.magistrate_docket_talk"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kingdom_justice.magistrate_docket_talk"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kingdom_justice",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "kingdom_justice.open"
+            },
+            "next": "conversations.topic.kingdom_justice.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_justice.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_justice.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kingdom_defence",
+      "constraints": "!toddler,!baby",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.kingdom_defence.garrison_watch_talk"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kingdom_defence.garrison_watch_talk",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kingdom_defence",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "kingdom_defence.garrison_watch_talk.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.kingdom_defence",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.kingdom_defence.garrison_watch_talk.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.kingdom_defence.garrison_watch_talk"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.kingdom_defence.garrison_watch_talk"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "kingdom_defence",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "kingdom_defence.open"
+            },
+            "next": "conversations.topic.kingdom_defence.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_defence.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_defence.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "vampirism_hunter_watch",
       "constraints": "!toddler,!baby",
       "results": [

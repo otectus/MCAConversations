@@ -1,0 +1,446 @@
+{
+  "_comment": [
+    "MCA: Kingdoms 0.6.0+ conversational governance topic (kingdom_politics_staffing). Gated strictly behind kingdom_audience."
+  ],
+  "topic": "kingdom_politics_staffing",
+  "repeatable": true,
+  "kingdom_audience": true,
+  "entry": {
+    "question": "conversations.cat.village",
+    "answer": "kingdom_politics_staffing"
+  },
+  "return_question": "conversations.cat.village",
+  "leave_lines": {
+    "en": [
+      "We'll leave council business right there.",
+      "That's enough office talk for today.",
+      "Let's pause the council discussion for now."
+    ],
+    "pt": [
+      "Deixamos os assuntos do conselho por aqui.",
+      "Já basta de conversa sobre cargos por hoje.",
+      "Vamos pausar a conversa do conselho por enquanto."
+    ]
+  },
+  "ages": [
+    "adult"
+  ],
+  "leave_label": {
+    "en": "That settles council talk.",
+    "pt": "Isso encerra o assunto do conselho."
+  },
+  "followup": {
+    "prompt": {
+      "en": "More council staffing to go over?",
+      "pt": "Mais alguma nomeação para tratar?"
+    },
+    "leave": {
+      "en": "We're finished with offices for now.",
+      "pt": "Terminamos com os cargos por agora."
+    }
+  },
+  "scenes": [
+    {
+      "name": "council_roster_talk",
+      "subject": "kingdom_politics_staffing.council_roster",
+      "shape": "problem_solve",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "integrations": [
+        "mcakingdoms"
+      ],
+      "base_priority": 36,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "min_variants": 3,
+      "epistemic": "observed",
+      "prompt": {
+        "en": "Talking over council posts and appointments.",
+        "pt": "Conversando sobre cargos do conselho e nomeações."
+      },
+      "lines": {
+        "en": [
+          "A council only runs smoothly when every seat is filled by somebody who actually said yes to the job.",
+          "If a local post is empty or needs a cleaner handover, you can sort out jurisdiction and terms face to face right here.",
+          "Folks pay attention to who sits on the council—especially when a replacement is handled openly instead of behind closed doors."
+        ],
+        "pt": [
+          "Um conselho só funciona direito quando cada cargo é ocupado por alguém que aceitou a função de verdade.",
+          "Se algum cargo local estiver vago ou precisar de substituição limpa, dá para acertar jurisdição e termos cara a cara aqui mesmo.",
+          "As pessoas reparam em quem ocupa o conselho—principalmente quando uma troca acontece às claras."
+        ]
+      },
+      "replies": [
+        {
+          "name": "discuss_vacant_offices",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How do I fill or replace an office right here?",
+            "pt": "Como preencho ou substituo um cargo aqui mesmo?"
+          },
+          "phrases": [
+            "fill a vacant council office face to face",
+            "appoint or replace a kingdom official here"
+          ],
+          "phrases_pt": [
+            "preencher cargo vago do conselho cara a cara",
+            "nomear ou substituir oficial do reino aqui"
+          ],
+          "requires_any": [
+            "vacant",
+            "office",
+            "official",
+            "vago",
+            "cargo",
+            "oficial"
+          ],
+          "reaction": {
+            "id": "discuss_vacant_offices_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Use the Politics tab while speaking with your candidate. You pick the office and jurisdiction, hear their honest answer, and confirm on the spot."
+              ],
+              "pt": [
+                "Use a aba Política enquanto conversa com seu candidato. Você escolhe o cargo e a jurisdição, ouve a resposta sincera e confirma na hora."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ack_consent_rule",
+          "stance": "candor",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Fair—every official should consent first.",
+            "pt": "Justo—toda nomeação deve ter consentimento antes."
+          },
+          "phrases": [
+            "officials should consent before appointment",
+            "player office offers require consent"
+          ],
+          "phrases_pt": [
+            "oficiais devem consentir antes da nomeacao",
+            "ofertas de cargo exigem consentimento"
+          ],
+          "requires_any": [
+            "consent",
+            "drafted",
+            "offers",
+            "consentimento",
+            "ofertas",
+            "nomeacao"
+          ],
+          "reaction": {
+            "id": "ack_consent_rule_ans",
+            "act": "accept",
+            "polarity": "positive",
+            "privacy": "discreet",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Exactly—villagers tell you straight if they're willing, and other players always get a proper offer to answer in their own time."
+              ],
+              "pt": [
+                "Exatamente—moradores dizem na hora se topam, e outros jogadores sempre recebem uma oferta formal para responder no tempo deles."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    }
+  ],
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "No council appointments are moving across my desk right now.",
+        "Everything on the roster looks settled for the moment.",
+        "Check back later if you want to talk council posts."
+      ],
+      "pt": [
+        "Nenhuma nomeação do conselho está passando por mim agora.",
+        "Tudo na lista de cargos parece resolvido por enquanto.",
+        "Passe outra hora se quiser conversar sobre cargos do conselho."
+      ]
+    },
+    "open": {
+      "subject": "kingdom_politics_staffing.appointments",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "problem_solve",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Council offices and appointments.",
+        "pt": "Cargos do conselho e nomeações."
+      },
+      "lines": {
+        "en": [
+          "Filling a council post works best face to face—nobody likes waking up to find their name tacked onto an office they never agreed to.",
+          "If you have appointing authority, you can ask someone to serve or arrange a clean handover right from the Politics tab.",
+          "Good staffing keeps the ledger steady: clear jurisdiction, clear duties, and no surprise vacancies."
+        ],
+        "pt": [
+          "Preencher um cargo funciona melhor cara a cara—ninguém gosta de descobrir do nada que foi nomeado sem combinar.",
+          "Se você tem autoridade para nomear, pode convidar alguém para servir ou fazer a troca limpa direto pela aba Política.",
+          "Boa nomeação mantém o registro firme: jurisdição clara, deveres claros e nenhuma vacância de surpresa."
+        ]
+      },
+      "vars_used": [],
+      "replies": [
+        {
+          "name": "ask_how_appoint",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How do appointments and handovers work here?",
+            "pt": "Como funcionam nomeações e trocas de cargo aqui?"
+          },
+          "phrases": [
+            "how do office appointments work here",
+            "how to replace an official cleanly"
+          ],
+          "phrases_pt": [
+            "como funcionam nomeacoes de cargo",
+            "como substituir um oficial"
+          ],
+          "requires_any": [
+            "appoint",
+            "appointments",
+            "replace",
+            "handover",
+            "nomeacoes",
+            "substituir",
+            "cargo"
+          ],
+          "reaction": {
+            "id": "ask_how_appoint_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Open the Politics tab with the person you want to serve. Willing adult residents can confirm in the same conversation, and other players receive a proper offer to accept or decline."
+              ],
+              "pt": [
+                "Abra a aba Política conversando com quem você quer convidar. Residentes adultos disponíveis confirmam na hora, e outros jogadores recebem uma oferta formal para aceitar ou recusar."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_who_eligible",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Who is actually eligible to hold a seat?",
+            "pt": "Quem realmente pode ocupar um cargo?"
+          },
+          "phrases": [
+            "who is eligible to hold an office",
+            "who can serve on the council"
+          ],
+          "phrases_pt": [
+            "quem pode ocupar um cargo no conselho",
+            "quem e elegivel para servir"
+          ],
+          "requires_any": [
+            "eligible",
+            "seat",
+            "serve",
+            "elegivel",
+            "ocupar",
+            "servir"
+          ],
+          "reaction": {
+            "id": "ask_who_eligible_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "An adult resident who isn't detained, deployed on active military duty, or already at the charter's office limit. Local offices always tie to one settlement."
+              ],
+              "pt": [
+                "Um residente adulto que não esteja detido, em serviço militar ativo nem no limite de cargos da carta. Cargos locais sempre pertencem a um único povoado."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    },
+    "more": {
+      "subject": "kingdom_politics_staffing.offers",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "problem_solve",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Pending offers and stepping down.",
+        "pt": "Ofertas pendentes e renúncia."
+      },
+      "lines": {
+        "en": [
+          "When you offer a post to another player—even a replacement—the current official keeps working until that offer is accepted.",
+          "Any ordinary official can step down cleanly at any time, though the crown leader follows succession or abdication instead.",
+          "Pending offers expire on their own if nobody answers, and they cancel automatically if the seat changes first."
+        ],
+        "pt": [
+          "Quando você oferece um cargo a outro jogador—mesmo em troca—o titular atual continua no posto até a oferta ser aceita.",
+          "Qualquer oficial comum pode renunciar de forma limpa, mas o líder do reino segue abdicação ou sucessão.",
+          "Ofertas pendentes expiram sozinhas se ficarem sem resposta, e são invalidadas se o assento mudar antes."
+        ]
+      },
+      "vars_used": [],
+      "replies": [
+        {
+          "name": "ask_player_consent",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Can someone force another player into office?",
+            "pt": "Alguém pode forçar outro jogador a assumir cargo?"
+          },
+          "phrases": [
+            "can you force another player into office",
+            "do players have to accept offers"
+          ],
+          "phrases_pt": [
+            "pode forcar outro jogador a aceitar cargo",
+            "jogadores precisam aceitar ofertas"
+          ],
+          "requires_any": [
+            "force",
+            "consent",
+            "accept",
+            "forcar",
+            "aceitar",
+            "consentimento"
+          ],
+          "reaction": {
+            "id": "ask_player_consent_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Never. Another player always gets an offer they have to accept themselves—even an operator can't bypass their consent."
+              ],
+              "pt": [
+                "Nunca. Outro jogador sempre recebe uma oferta que precisa aceitar pessoalmente—ninguém passa por cima disso."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_charter_amend",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Can an older kingdom adopt the newer local offices?",
+            "pt": "Um reino antigo pode adotar os novos cargos locais?"
+          },
+          "phrases": [
+            "can an older kingdom adopt local offices",
+            "amend constitution for local offices"
+          ],
+          "phrases_pt": [
+            "reino antigo pode adotar cargos locais",
+            "emendar constituicao para cargos locais"
+          ],
+          "requires_any": [
+            "adopt",
+            "amend",
+            "older",
+            "adotar",
+            "emendar",
+            "antigo"
+          ],
+          "reaction": {
+            "id": "ask_charter_amend_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Yes—the kingdom's leader can adopt Registrar, Reeve of Works, and Speaker for the Commons by constitutional amendment without disturbing existing seats."
+              ],
+              "pt": [
+                "Sim—o líder do reino pode adotar Registrador, Oficial de Obras e Porta-voz do Povo por emenda constitucional sem mexer nos cargos existentes."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    }
+  }
+}

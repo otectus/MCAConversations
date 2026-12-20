@@ -1,0 +1,57 @@
+{
+  "answers": [
+    {
+      "name": "ask_job_payout",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "kingdom_treasury.more.ask_job_payout_ans"
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_treasury.more.ask_job_payout_ans"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_treasurer_post",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "kingdom_treasury.more.ask_treasurer_post_ans"
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_treasury.more.ask_treasurer_post_ans"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.scene.kingdom_treasury.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

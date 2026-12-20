@@ -1912,6 +1912,139 @@
       "chat_required": false,
       "social_expansion": true,
       "repeatable": true
+    },
+    "kingdom_local_affairs": {
+      "entry": {
+        "question": "conversations.cat.village",
+        "answer": "kingdom_local_affairs"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.village",
+      "ages": [
+        "adult"
+      ],
+      "required_stance_families": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "chat_required": true,
+      "repeatable": true,
+      "kingdom_audience": true
+    },
+    "kingdom_politics_staffing": {
+      "entry": {
+        "question": "conversations.cat.village",
+        "answer": "kingdom_politics_staffing"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.village",
+      "ages": [
+        "adult"
+      ],
+      "required_stance_families": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "chat_required": true,
+      "repeatable": true,
+      "kingdom_audience": true
+    },
+    "kingdom_public_concerns": {
+      "entry": {
+        "question": "conversations.cat.village",
+        "answer": "kingdom_public_concerns"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.village",
+      "ages": [
+        "adult"
+      ],
+      "required_stance_families": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "chat_required": true,
+      "repeatable": true,
+      "kingdom_audience": true
+    },
+    "kingdom_diplomacy": {
+      "entry": {
+        "question": "conversations.cat.village",
+        "answer": "kingdom_diplomacy"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.village",
+      "ages": [
+        "adult"
+      ],
+      "required_stance_families": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "chat_required": true,
+      "repeatable": true,
+      "kingdom_audience": true
+    },
+    "kingdom_treasury": {
+      "entry": {
+        "question": "conversations.cat.village",
+        "answer": "kingdom_treasury"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.village",
+      "ages": [
+        "adult"
+      ],
+      "required_stance_families": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "chat_required": true,
+      "repeatable": true,
+      "kingdom_audience": true
+    },
+    "kingdom_justice": {
+      "entry": {
+        "question": "conversations.cat.village",
+        "answer": "kingdom_justice"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.village",
+      "ages": [
+        "adult"
+      ],
+      "required_stance_families": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "chat_required": true,
+      "repeatable": true,
+      "kingdom_audience": true
+    },
+    "kingdom_defence": {
+      "entry": {
+        "question": "conversations.cat.village",
+        "answer": "kingdom_defence"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.village",
+      "ages": [
+        "adult"
+      ],
+      "required_stance_families": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "chat_required": true,
+      "repeatable": true,
+      "kingdom_audience": true
     }
   }
 }

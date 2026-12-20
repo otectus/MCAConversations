@@ -139,7 +139,11 @@ public final class CinematicOptionArt {
         put(Icon.NOBLE_HOUSE, "house");
         put(Icon.REALM_CASTLE, "realm");
         put(Icon.GUILD_SEAL, "guild_contact", "guild");
-        put(Icon.REALM_COURT, "realm_court");
+        put(Icon.REALM_COURT, "realm_court", "kingdom_politics_staffing", "kingdom_diplomacy");
+        put(Icon.LOCATION, "kingdom_local_affairs", "kingdom_public_concerns");
+        put(Icon.TRADE, "kingdom_treasury");
+        put(Icon.COURT_GAVEL, "kingdom_justice");
+        put(Icon.ARMOR, "kingdom_defence");
 
         // Events & Story Topics
         put(Icon.INFORMATION, "news", "information", "explain", "tell_more");

@@ -204,6 +204,13 @@ class IntentMatcherTest {
         t.put("got a favorite spot around here", "village.place");
         t.put("any work on the guild board", "village.guild_contact");
         t.put("who represents the realm around here", "village.realm_court");
+        t.put("how are local settlement affairs going", "village.kingdom_local_affairs");
+        t.put("talk about council staffing and officials", "village.kingdom_politics_staffing");
+        t.put("check the settlement public concern docket", "village.kingdom_public_concerns");
+        t.put("any word on foreign treaties and diplomacy", "village.kingdom_diplomacy");
+        t.put("check kingdom treasury dues and treasurer", "village.kingdom_treasury");
+        t.put("ask the magistrate about warrants and bail", "village.kingdom_justice");
+        t.put("how do i enlist for garrison defence", "village.kingdom_defence");
         // capitals public-state starters (global, runtime-gated by MCA Capitals state)
         t.put("who rules here now", "capitals.crown");
         t.put("what is the court like", "capitals.court");

@@ -3,6 +3,28 @@
 All notable changes to this project will be documented in this file. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer.
 
+## [2.1.0] - December 19th, 2026
+
+### Added
+
+- **MCA: Kingdoms 0.6.0 Conversational Governance Companion (`KingdomAudienceBridge`, `DynamicAudienceService`, `KingdomsCinematicExtension`, `CompactKingdomsOverlay`, `DynamicAudienceChatRouter`, protocol `11`):**
+  - Added strict reflection-only `KingdomAudienceBridge` binding to `dev.otectus.mcakingdoms.api.conversation.KingdomAudienceApi` (`contractVersion == 1`, zero static Kingdoms links; degrades cleanly when Kingdoms is absent, older than 0.6.0, Standalone, or Living Realms is disabled).
+  - Added protocol **`11`** packets (`DynamicAudiencePageS2C`, `DynamicAudienceSelectC2S`, `DynamicAudienceActionC2S`, `DynamicAudienceClearS2C`) with hard `<= 16 KiB` wire-budget enforcement (`fitBudget`), monotonic revision/session matching, opaque single-use choice handles, and single-viewer privacy.
+  - Added conditional sidebar governance tabs (**Local Affairs**, **Politics**, **Diplomacy**, **Treasury**, **Justice**, **Defence**, sort orders `81`–`86`) with original `192×32` medieval sprite icons (`kingdoms_icons.png`) plus **Work** entries in `CINEMATIC` dialogue, and added the compact **Kingdom Affairs** overlay across `RESPONSIVE`, `MINIMAL`, and `MCA_ORIGINAL` styles without forcing a style or camera change.
+  - Added reflective specialist handoffs to Kingdoms' `InteractionClient` and `WarRoomV2Screen` wrapped in `ClientChoiceMessages.registerChildScreen` so closing a specialist screen returns cleanly to the villager and refreshes live records.
+  - Added EN and PT-BR/PT-PT natural governance intent routing in `DynamicAudienceChatRouter` for addressed private turns (bare `"yes"`/`"ok"`/`"sim"` never commits; requires explicit standalone option numbers matching the exact active `(sessionId, pageRevision, choiceHandle)`).
+  - Added 7 authored `kingdom_audience`-gated branching topic packs (`kingdom_local_affairs`, `kingdom_politics_staffing`, `kingdom_public_concerns`, `kingdom_diplomacy`, `kingdom_treasury`, `kingdom_justice`, `kingdom_defence`), starter chat intents, and full EN / PT-BR / PT-PT translations.
+  - Added client display-only `[kingdoms]` config toggles (`showKingdomsCategories`, `showKingdomsBadges`) in `mcaconversations-client.toml`.
+
+### Changed
+
+- **Cinematic SPI & Ecosystem Fixes (`CinematicMenuModel`, `CinematicDialogueGui`, `KingdomsSocialBridge`):**
+  - Fixed `CinematicMenuModel` to honor `CinematicCategorySpec.hideWhenEmpty()`, carry `subtitle` and `disabledReason` into `OptionEntry.tooltipLines`, preserve clickability on enabled `highlighted` confirmation options (`OptionState.AVAILABLE` + `BadgeKind.READY_GOLD`), compute unread badges on custom categories, and deduplicate harvested native Kingdoms widgets strictly by proven identity instead of hiding unrelated `"court"` widgets.
+  - Updated `CinematicDialogueGui` to preserve row focus by stable ID across refreshes, display live Kingdoms `speakerLine`/`statusLine`/inline input preview inside the dialogue box, and support bounded inline typing without confirming on Esc or focus loss.
+  - Fixed `KingdomsSocialBridge.probe()` to probe `KingdomsPoliticsApi`, `KingdomsRealmsApi`, `KingdomAudienceApi`, `OrganizationApi`, and `NativeWarfareApi` independently and added runtime-aware `summarizePoliticalClimate(MinecraftServer)`.
+  - Social contact memory is credited strictly after verified `APPLIED` outcomes (never on previews, hovers, backouts, refusals, or read-only checks).
+- The network protocol is now **`11`** (upgraded from `10` for `DynamicAudience*` payloads), so clients and servers must both update to `2.1.0`.
+
 ## [2.0.4] - December 19th, 2026
 
 ### Added

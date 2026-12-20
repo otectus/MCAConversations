@@ -49,7 +49,25 @@ public record TopicEntry(String id,
                          boolean romanticExpansion,
                          boolean socialExpansion,
                          Set<String> mobcompatSubRoles,
-                         Set<String> mobcompatAdapters) {
+                         Set<String> mobcompatAdapters,
+                         boolean kingdomAudience) {
+
+    /** Preserves 27-argument callers without kingdomAudience gating. */
+    public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
+                      Set<AgeGroup> ages, Set<StanceFamily> requiredStanceFamilies, boolean chatRequired,
+                      Optional<Arc> arc, Set<String> milestones, Map<String, Set<String>> exclusiveGroups,
+                      Optional<KingdomGateSpec> kingdomGate, boolean civicContact, boolean townstead,
+                      boolean repeatable, Optional<PlayerRole> playerRole, Optional<FamilyRequirement> family,
+                      boolean realmContact, Set<String> mobcompatSpecies, Set<String> mobcompatSurrenderStates,
+                      boolean heartstead, boolean vampirism, boolean werewolves,
+                      boolean romanticExpansion, boolean socialExpansion,
+                      Set<String> mobcompatSubRoles, Set<String> mobcompatAdapters) {
+        this(id, entryQuestion, entryAnswer, depth, returnQuestion, ages, requiredStanceFamilies, chatRequired,
+                arc, milestones, exclusiveGroups, kingdomGate, civicContact, townstead, repeatable, playerRole, family,
+                realmContact, mobcompatSpecies, mobcompatSurrenderStates,
+                heartstead, vampirism, werewolves, romanticExpansion, socialExpansion,
+                mobcompatSubRoles, mobcompatAdapters, false);
+    }
 
     /** Preserves 25-argument callers without subrole/adapter gating. */
     public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
@@ -336,6 +354,14 @@ public record TopicEntry(String id,
             }
             realmContact = flag.getAsBoolean();
         }
+        boolean kingdomAudience = false;
+        if (json.has("kingdom_audience")) {
+            JsonElement flag = json.get("kingdom_audience");
+            if (!flag.isJsonPrimitive() || !flag.getAsJsonPrimitive().isBoolean()) {
+                throw new IllegalArgumentException("topic '" + id + "' has a non-boolean \"kingdom_audience\"");
+            }
+            kingdomAudience = flag.getAsBoolean();
+        }
 
         // Offered only for specific MCA: Mob Compatibility species.
         Set<String> mobcompatSpecies = new LinkedHashSet<>();
@@ -446,7 +472,7 @@ public record TopicEntry(String id,
                 repeatable, playerRole, family, realmContact,
                 Set.copyOf(mobcompatSpecies), Set.copyOf(mobcompatSurrenderStates),
                 heartstead, vampirism, werewolves, romanticExpansion, socialExpansion,
-                Set.copyOf(mobcompatSubRoles), Set.copyOf(mobcompatAdapters));
+                Set.copyOf(mobcompatSubRoles), Set.copyOf(mobcompatAdapters), kingdomAudience);
     }
 
     private static final Set<String> ALLOWED_SURRENDER_STATES = Set.of(

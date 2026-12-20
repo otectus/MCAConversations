@@ -40,6 +40,7 @@ public final class ConversationsNetwork {
     private static volatile ChoicePacketSink sink = ChoicePacketSink.NONE;
     private static volatile PresentationPacketSink presentationSink = PresentationPacketSink.NONE;
     private static volatile SocialPacketSink socialSink = SocialPacketSink.NONE;
+    private static volatile DynamicAudiencePacketSink dynamicAudienceSink = DynamicAudiencePacketSink.NONE;
 
     private ConversationsNetwork() {
     }
@@ -72,6 +73,15 @@ public final class ConversationsNetwork {
 
     static SocialPacketSink socialSink() {
         return socialSink;
+    }
+
+    /** Installs the physical client's dynamic governance audience sink; client setup only. */
+    public static void installDynamicAudienceSink(DynamicAudiencePacketSink incoming) {
+        dynamicAudienceSink = incoming == null ? DynamicAudiencePacketSink.NONE : incoming;
+    }
+
+    static DynamicAudiencePacketSink dynamicAudienceSink() {
+        return dynamicAudienceSink;
     }
 
     public static void register() {
@@ -164,6 +174,19 @@ public final class ConversationsNetwork {
         CHANNEL.registerMessage(26, InteractionRouteQueryC2S.class,
                 InteractionRouteQueryC2S::encode, InteractionRouteQueryC2S::decode, InteractionRouteQueryC2S::handle,
                 java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        // Protocol 11 (2.1.0): bounded dynamic conversational governance audience (MCA: Kingdoms 0.6.0+).
+        CHANNEL.registerMessage(27, DynamicAudiencePageS2C.class,
+                DynamicAudiencePageS2C::encode, DynamicAudiencePageS2C::decode, DynamicAudiencePageS2C::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(28, DynamicAudienceSelectC2S.class,
+                DynamicAudienceSelectC2S::encode, DynamicAudienceSelectC2S::decode, DynamicAudienceSelectC2S::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(29, DynamicAudienceActionC2S.class,
+                DynamicAudienceActionC2S::encode, DynamicAudienceActionC2S::decode, DynamicAudienceActionC2S::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(30, DynamicAudienceClearS2C.class,
+                DynamicAudienceClearS2C::encode, DynamicAudienceClearS2C::decode, DynamicAudienceClearS2C::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     public static void sendOpenJournal(ServerPlayer player, OpenSocialJournalS2CPacket message) {
@@ -249,6 +272,30 @@ public final class ConversationsNetwork {
                         .ofPlayer(player.getUUID()).orElse(null));
     }
 
+    public static void sendDynamicAudiencePage(ServerPlayer player, DynamicAudiencePageS2C message) {
+        if (player != null && message != null && !player.hasDisconnected()) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+        }
+    }
+
+    public static void sendDynamicAudienceClear(ServerPlayer player, DynamicAudienceClearS2C message) {
+        if (player != null && message != null && !player.hasDisconnected()) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
+        }
+    }
+
+    public static void sendDynamicAudienceSelect(DynamicAudienceSelectC2S message) {
+        if (message != null) {
+            CHANNEL.sendToServer(message);
+        }
+    }
+
+    public static void sendDynamicAudienceAction(DynamicAudienceActionC2S message) {
+        if (message != null) {
+            CHANNEL.sendToServer(message);
+        }
+    }
+
     /** Announces an accepted discussion to the one player who is in it. */
     public static void sendOpened(ServerPlayer player, ConversationRef handle,
                                   dev.otectus.mcaconversations.conversation.ConversationSession.Frontend frontend) {
@@ -261,6 +308,7 @@ public final class ConversationsNetwork {
             net.minecraft.world.entity.Entity target = player.serverLevel().getEntity(handle.villagerId());
             // Unsolicited: may only invalidate a grant the client holds, never create one.
             dev.otectus.mcaconversations.compat.TownsteadSpecialActions.revokeIfOwned(player, target);
+            dev.otectus.mcaconversations.conversation.DynamicAudienceService.onConversationOpened(player, handle, frontend);
         }
     }
 
@@ -305,6 +353,8 @@ public final class ConversationsNetwork {
             return;
         }
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new ConversationClosedS2C(handle, reason));
+        dev.otectus.mcaconversations.conversation.DynamicAudienceService.onConversationClosed(
+                player, handle, reason == null ? "closed" : reason.name().toLowerCase(java.util.Locale.ROOT));
     }
 
     public static void sendOffer(ServerPlayer player, ChoiceOfferS2C offer) {

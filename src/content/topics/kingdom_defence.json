@@ -1,0 +1,447 @@
+{
+  "_comment": [
+    "MCA: Kingdoms 0.6.0+ conversational governance topic (kingdom_defence). Gated strictly behind kingdom_audience."
+  ],
+  "topic": "kingdom_defence",
+  "repeatable": true,
+  "kingdom_audience": true,
+  "entry": {
+    "question": "conversations.cat.village",
+    "answer": "kingdom_defence"
+  },
+  "return_question": "conversations.cat.village",
+  "leave_lines": {
+    "en": [
+      "We'll leave garrison matters there.",
+      "Stay sharp out on the roads.",
+      "Let's wrap up defence talk for now."
+    ],
+    "pt": [
+      "Deixamos os assuntos da guarnição por aqui.",
+      "Fique atento nas estradas.",
+      "Encerramos a conversa de defesa por enquanto."
+    ]
+  },
+  "ages": [
+    "adult"
+  ],
+  "leave_label": {
+    "en": "That covers defence.",
+    "pt": "Isso cobre a defesa."
+  },
+  "followup": {
+    "prompt": {
+      "en": "More garrison or patrol business?",
+      "pt": "Mais algum assunto de guarnição ou patrulha?"
+    },
+    "leave": {
+      "en": "That's all for defence today.",
+      "pt": "Por hoje é só sobre defesa."
+    }
+  },
+  "scenes": [
+    {
+      "name": "garrison_watch_talk",
+      "subject": "kingdom_defence.watch",
+      "shape": "problem_solve",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "integrations": [
+        "mcakingdoms"
+      ],
+      "base_priority": 36,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "min_variants": 3,
+      "epistemic": "observed",
+      "prompt": {
+        "en": "Checking garrison readiness and patrols.",
+        "pt": "Conferindo prontidão da guarnição e patrulhas."
+      },
+      "lines": {
+        "en": [
+          "The watch runs smoother when volunteers sign on properly and keep track of their kit.",
+          "Local escort and relief runs usually go straight through the garrison commander before anyone marches out.",
+          "If trouble reaches the borders, Field Command is where commanders coordinate regiments and larger operations."
+        ],
+        "pt": [
+          "A vigília corre bem melhor quando os voluntários se alistam direito e cuidam do equipamento.",
+          "Escoltas locais e missões de socorro costumam passar pelo comandante da guarnição antes de qualquer marcha.",
+          "Se o problema chegar às fronteiras, é pelo Comando de Campo que os comandantes organizam regimentos e operações maiores."
+        ]
+      },
+      "replies": [
+        {
+          "name": "check_garrison_duties",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What defence duties can I pick up here?",
+            "pt": "Quais tarefas de defesa posso assumir aqui?"
+          },
+          "phrases": [
+            "what garrison defence duties are available",
+            "join local garrison patrol or escort"
+          ],
+          "phrases_pt": [
+            "quais tarefas de defesa da guarnicao existem",
+            "entrar na patrulha ou escolta da guarnicao"
+          ],
+          "requires_any": [
+            "defence",
+            "patrol",
+            "escort",
+            "garrison",
+            "defesa",
+            "patrulha",
+            "escolta",
+            "guarnicao"
+          ],
+          "reaction": {
+            "id": "check_garrison_duties_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Open the Defence tab here to enlist in local service, inspect active defence contracts, or step straight into Field Command when authorized."
+              ],
+              "pt": [
+                "Abra a aba Defesa aqui para se alistar no serviço local, ver contratos de defesa ou abrir o Comando de Campo quando autorizado."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "note_watch_readiness",
+          "stance": "candor",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Good to see the gates are well watched.",
+            "pt": "Bom ver que os portões estão bem vigiados."
+          },
+          "phrases": [
+            "good to see town gates are well watched",
+            "garrison watch keeps roads secure"
+          ],
+          "phrases_pt": [
+            "bom ver os portoes bem vigiados",
+            "vigilia da guarnicao mantem as estradas seguras"
+          ],
+          "requires_any": [
+            "gates",
+            "watch",
+            "roads",
+            "portoes",
+            "vigilia",
+            "estradas"
+          ],
+          "reaction": {
+            "id": "note_watch_readiness_ans",
+            "act": "accept",
+            "polarity": "positive",
+            "privacy": "discreet",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Steady hands at the gate mean everybody else can get on with their work."
+              ],
+              "pt": [
+                "Mãos firmes nos portões significam que o resto da vila pode trabalhar em paz."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    }
+  ],
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "All quiet along the gates for the moment.",
+        "The watch reports no trouble on the roads today.",
+        "Check back later if you're looking to sign on for garrison duty."
+      ],
+      "pt": [
+        "Tudo calmo nos portões por enquanto.",
+        "A vigília não relatou problemas nas estradas hoje.",
+        "Passe outra hora se quiser se alistar para a guarnição."
+      ]
+    },
+    "open": {
+      "subject": "kingdom_defence.service",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "problem_solve",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Garrison service and town defence.",
+        "pt": "Serviço de guarnição e defesa da vila."
+      },
+      "lines": {
+        "en": [
+          "A settlement holds together when folks know who's watching the gates and who's keeping the peace.",
+          "Volunteers can enlist in local garrison service, take relief or escort contracts, and keep their borrowed kit in order.",
+          "For broader campaign maps and troop commands, the Defence tab hands you cleanly over to Field Command."
+        ],
+        "pt": [
+          "Um povoado se mantém firme quando todos sabem quem vigia os portões e mantém a ordem.",
+          "Voluntários podem se alistar na guarnição local, aceitar contratos de escolta ou socorro e cuidar do equipamento emprestado.",
+          "Para mapas de campanha e comando de tropas, a aba Defesa abre direto o Comando de Campo."
+        ]
+      },
+      "vars_used": [],
+      "replies": [
+        {
+          "name": "ask_enlist_garrison",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How do I enlist or help with local defence?",
+            "pt": "Como faço para me alistar ou ajudar na defesa local?"
+          },
+          "phrases": [
+            "how do i enlist in garrison defence",
+            "help defend this settlement"
+          ],
+          "phrases_pt": [
+            "como me alistar na defesa da guarnicao",
+            "ajudar a defender este povoado"
+          ],
+          "requires_any": [
+            "enlist",
+            "garrison",
+            "defend",
+            "alistar",
+            "guarnicao",
+            "defender"
+          ],
+          "reaction": {
+            "id": "ask_enlist_garrison_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Open the Defence tab right here to enlist in garrison service, check your service record, or pick up a verified escort or relief contract."
+              ],
+              "pt": [
+                "Abra a aba Defesa aqui mesmo para se alistar na guarnição, consultar sua ficha de serviço ou aceitar um contrato verificado."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_borrowed_gear",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What happens to borrowed garrison equipment?",
+            "pt": "O que acontece com o equipamento emprestado da guarnição?"
+          },
+          "phrases": [
+            "what about borrowed garrison equipment",
+            "return service gear before discharge"
+          ],
+          "phrases_pt": [
+            "equipamento emprestado da guarnicao",
+            "devolver equipamento militar"
+          ],
+          "requires_any": [
+            "borrowed",
+            "equipment",
+            "gear",
+            "emprestado",
+            "equipamento"
+          ],
+          "reaction": {
+            "id": "ask_borrowed_gear_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Return your issued kit before requesting an honorable discharge—the quartermaster checks every piece against your record."
+              ],
+              "pt": [
+                "Devolva o equipamento emprestado antes de pedir baixa honrosa—o intendente confere tudo na sua ficha."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    },
+    "more": {
+      "subject": "kingdom_defence.command",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "problem_solve",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Campaigns and protection.",
+        "pt": "Campanhas e proteção."
+      },
+      "lines": {
+        "en": [
+          "Soldiers currently deployed on active military lease can't juggle civilian council desks at the same time.",
+          "If you're commanding a force or reviewing military control, Field Command keeps all tactical orders in one place.",
+          "Civilian recovery work stays available even when military campaigns are switched off."
+        ],
+        "pt": [
+          "Soldados mobilizados em serviço militar ativo não acumulam cargos civis no conselho ao mesmo tempo.",
+          "Se você comanda tropas ou revisa controle militar, o Comando de Campo reúne todas as ordens táticas.",
+          "Contratos civis de apoio continuam disponíveis mesmo quando campanhas militares estão desativadas."
+        ]
+      },
+      "vars_used": [],
+      "replies": [
+        {
+          "name": "ask_field_command",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Where do I manage campaigns and troop orders?",
+            "pt": "Onde gerencio campanhas e ordens de tropas?"
+          },
+          "phrases": [
+            "where to manage campaigns and troops",
+            "open war room field command"
+          ],
+          "phrases_pt": [
+            "onde gerenciar campanhas e tropas",
+            "abrir comando de campo"
+          ],
+          "requires_any": [
+            "campaigns",
+            "troops",
+            "command",
+            "campanhas",
+            "tropas",
+            "comando"
+          ],
+          "reaction": {
+            "id": "ask_field_command_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Use the specialist War Room handoff inside the Defence tab—it keeps our conversation waiting until you step back."
+              ],
+              "pt": [
+                "Use o acesso ao Comando de Campo dentro da aba Defesa—nossa conversa fica esperando até você voltar."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_military_office_conflict",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How does active military duty affect council posts?",
+            "pt": "Como o serviço militar ativo afeta cargos no conselho?"
+          },
+          "phrases": [
+            "deployed soldier military duty and council office",
+            "military duty conflict with office"
+          ],
+          "phrases_pt": [
+            "soldado em servico pode ter cargo civil",
+            "conflito entre servico militar e cargo"
+          ],
+          "requires_any": [
+            "soldier",
+            "deployed",
+            "duty",
+            "militar",
+            "soldado",
+            "mobilizado",
+            "conflito"
+          ],
+          "reaction": {
+            "id": "ask_military_office_conflict_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Active watch comes first—once their deployment ends and they're back in town, they can serve on the council again."
+              ],
+              "pt": [
+                "O serviço ativo vem primeiro—quando a mobilização termina e ele volta à vila, pode servir no conselho normalmente."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    }
+  }
+}

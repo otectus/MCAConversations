@@ -101,6 +101,10 @@ class SignatureOverlayLintTest {
             "romantic_engagement_and_vows", "romantic_shared_umbrella",
             "social_expansion_correspondence", "social_expansion_repair");
 
+    private static final Set<String> KINGDOM_AUDIENCE_TOPICS = Set.of(
+            "kingdom_local_affairs", "kingdom_politics_staffing", "kingdom_public_concerns",
+            "kingdom_diplomacy", "kingdom_treasury", "kingdom_justice", "kingdom_defence");
+
     private static boolean isOptionalIntegrationPool(String pool) {
         if (pool == null) {
             return false;
@@ -125,6 +129,15 @@ class SignatureOverlayLintTest {
             }
         }
         for (String topic : HEARTSTEAD_TOPICS) {
+            if (pool.equals("chatmode.topic." + topic)
+                    || pool.equals("conversations." + topic)
+                    || pool.startsWith("conversations." + topic + ".")
+                    || pool.startsWith("conversations.topic." + topic + ".")
+                    || pool.startsWith("conversations.scene." + topic + ".")) {
+                return true;
+            }
+        }
+        for (String topic : KINGDOM_AUDIENCE_TOPICS) {
             if (pool.equals("chatmode.topic." + topic)
                     || pool.equals("conversations." + topic)
                     || pool.startsWith("conversations." + topic + ".")

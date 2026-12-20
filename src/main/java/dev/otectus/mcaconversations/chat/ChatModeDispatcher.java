@@ -319,6 +319,14 @@ public final class ChatModeDispatcher {
             }
         }
 
+        // 2.1.0: directed natural governance questions & explicit numbered governance selections
+        // (strictly private; never ambient; bare "yes"/"sim" never commits).
+        if (offered.isEmpty()
+                && DynamicAudienceChatRouter.tryHandleDirected(player, target.entity(), address.message(), now)) {
+            attend(target, player, now);
+            return;
+        }
+
         // A dynamic hub entry is an exact offer the villager has just made, so it is matched ahead
         // of the general corpus: a phrase the player was shown a moment ago should not have to win a
         // scoring contest against every topic in the pack (spec §14.2).

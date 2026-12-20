@@ -1,0 +1,447 @@
+{
+  "_comment": [
+    "MCA: Kingdoms 0.6.0+ conversational governance topic (kingdom_diplomacy). Gated strictly behind kingdom_audience."
+  ],
+  "topic": "kingdom_diplomacy",
+  "repeatable": true,
+  "kingdom_audience": true,
+  "entry": {
+    "question": "conversations.cat.village",
+    "answer": "kingdom_diplomacy"
+  },
+  "return_question": "conversations.cat.village",
+  "leave_lines": {
+    "en": [
+      "We'll leave foreign affairs there for now.",
+      "That's enough diplomacy for today.",
+      "Let's fold up the dispatches for now."
+    ],
+    "pt": [
+      "Deixamos os assuntos diplomáticos por aqui.",
+      "Já basta de diplomacia por hoje.",
+      "Vamos guardar os despachos por enquanto."
+    ]
+  },
+  "ages": [
+    "adult"
+  ],
+  "leave_label": {
+    "en": "That covers diplomacy.",
+    "pt": "Isso cobre a diplomacia."
+  },
+  "followup": {
+    "prompt": {
+      "en": "More dispatches or treaties to discuss?",
+      "pt": "Mais despachos ou tratados para tratar?"
+    },
+    "leave": {
+      "en": "Done with treaties for now.",
+      "pt": "Encerramos sobre tratados por agora."
+    }
+  },
+  "scenes": [
+    {
+      "name": "envoy_dispatches_talk",
+      "subject": "kingdom_diplomacy.dispatches",
+      "shape": "problem_solve",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "integrations": [
+        "mcakingdoms"
+      ],
+      "base_priority": 36,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "min_variants": 3,
+      "epistemic": "observed",
+      "prompt": {
+        "en": "Talking over envoys and treaty drafts.",
+        "pt": "Conversando sobre enviados e rascunhos de tratados."
+      },
+      "lines": {
+        "en": [
+          "Quiet drafts save everybody grief—you can trade terms with another envoy long before anyone puts a seal on a binding pact.",
+          "Whenever foreign courts send word, our diplomats check whether existing treaties still stand before proposing anything new.",
+          "If a draft is ready to become formal, only an official with treaty authority can carry it over the line."
+        ],
+        "pt": [
+          "Rascunhos discretos evitam muita dor de cabeça—dá para negociar termos com outro enviado bem antes de selar um pacto formal.",
+          "Sempre que cortes vizinhas mandam notícias, nossos diplomatas conferem se os tratados atuais seguem firmes antes de propor algo novo.",
+          "Quando um rascunho fica pronto para virar formal, só um oficial com autoridade de tratado pode fechá-lo."
+        ]
+      },
+      "replies": [
+        {
+          "name": "check_treaty_drafts",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How do I start or answer a treaty draft?",
+            "pt": "Como inicio ou respondo a um rascunho de tratado?"
+          },
+          "phrases": [
+            "start or counter a diplomatic treaty draft",
+            "review pending kingdom treaty drafts"
+          ],
+          "phrases_pt": [
+            "iniciar ou responder rascunho de tratado diplomatico",
+            "revisar rascunhos de tratados pendentes"
+          ],
+          "requires_any": [
+            "treaty",
+            "diplomatic",
+            "counter",
+            "tratado",
+            "tratados",
+            "diplomatico",
+            "rascunho",
+            "rascunhos"
+          ],
+          "reaction": {
+            "id": "check_treaty_drafts_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Open the Diplomacy tab to inspect standing pacts, draft nonbinding terms, or turn an agreed draft into a formal proposal."
+              ],
+              "pt": [
+                "Abra a aba Diplomacia para ver pactos ativos, redigir termos sem vínculo ou transformar um rascunho aceito em proposta formal."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "note_draft_caution",
+          "stance": "candor",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Sensible to test terms before sealing a treaty.",
+            "pt": "Sensato testar os termos antes de selar um tratado."
+          },
+          "phrases": [
+            "test treaty terms before formal signing",
+            "nonbinding diplomatic drafts prevent mistakes"
+          ],
+          "phrases_pt": [
+            "testar termos antes de assinar tratado",
+            "rascunhos preliminares evitam erros ao selar"
+          ],
+          "requires_any": [
+            "sealing",
+            "signing",
+            "nonbinding",
+            "selar",
+            "assinar",
+            "vinculo"
+          ],
+          "reaction": {
+            "id": "note_draft_caution_ans",
+            "act": "accept",
+            "polarity": "positive",
+            "privacy": "discreet",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Saves plenty of awkward apologies when both capitals know what they're signing up for."
+              ],
+              "pt": [
+                "Evita muito constrangimento quando as duas capitais sabem exatamente o que estão assinando."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    }
+  ],
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "No foreign dispatches have arrived since this morning.",
+        "The diplomatic pouch is empty for the moment.",
+        "Check back later if you're waiting on word from another court."
+      ],
+      "pt": [
+        "Nenhum despacho estrangeiro chegou desde hoje cedo.",
+        "A mala diplomática está vazia por enquanto.",
+        "Passe mais tarde se estiver esperando resposta de outra corte."
+      ]
+    },
+    "open": {
+      "subject": "kingdom_diplomacy.drafts",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "problem_solve",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Drafts, treaties, and envoys.",
+        "pt": "Rascunhos, tratados e enviados."
+      },
+      "lines": {
+        "en": [
+          "Most good treaties start as a quiet draft—you trade notes back and forth before anybody puts a royal seal on it.",
+          "Drafts bind nobody until an authorized official converts them into a formal proposal and both kingdoms sign.",
+          "If you hold diplomatic authority, the Diplomacy tab lets you review active treaties, counter-drafts, and standing proposals."
+        ],
+        "pt": [
+          "Os melhores tratados começam como rascunho discreto—as partes trocam notas antes de pôr selo oficial.",
+          "Rascunhos não vinculam ninguém até um oficial autorizado transformá-los em proposta formal e ambos os reinos assinarem.",
+          "Se você tem autoridade diplomática, a aba Diplomacia mostra tratados ativos, rascunhos e propostas pendentes."
+        ]
+      },
+      "vars_used": [],
+      "replies": [
+        {
+          "name": "ask_draft_vs_treaty",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What's the difference between a draft and a proposal?",
+            "pt": "Qual a diferença entre rascunho e proposta formal?"
+          },
+          "phrases": [
+            "difference between agreement draft and proposal",
+            "are drafts binding treaties"
+          ],
+          "phrases_pt": [
+            "diferenca entre rascunho e proposta",
+            "rascunhos sao vinculantes"
+          ],
+          "requires_any": [
+            "draft",
+            "proposal",
+            "binding",
+            "rascunho",
+            "proposta",
+            "vinculantes"
+          ],
+          "reaction": {
+            "id": "ask_draft_vs_treaty_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "A draft is strictly nonbinding—you can revise, send, return with comments, or withdraw it freely. Only a formal proposal signed by both sides takes legal force."
+              ],
+              "pt": [
+                "Um rascunho não vincula nada—dá para editar, enviar, devolver com notas ou retirar livremente. Só uma proposta formal assinada pelos dois lados entra em vigor."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_treaty_clauses",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What do signed agreements actually do?",
+            "pt": "O que os acordos assinados realmente fazem?"
+          },
+          "phrases": [
+            "what do signed kingdom agreements do",
+            "what effects do treaties have"
+          ],
+          "phrases_pt": [
+            "o que acordos assinados fazem",
+            "quais efeitos os tratados tem"
+          ],
+          "requires_any": [
+            "clauses",
+            "signed",
+            "agreements",
+            "treaties",
+            "acordos",
+            "tratados",
+            "efeitos"
+          ],
+          "reaction": {
+            "id": "ask_treaty_clauses_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Active clauses can open guild hospitality routes, enable neutral trade passage, set joint aid commitments, or establish diplomatic recognition—all checked against live signatures."
+              ],
+              "pt": [
+                "Cláusulas ativas podem abrir rotas de hospitalidade entre guildas, passagem comercial neutra, ajuda mútua ou reconhecimento diplomático—sempre conferidos em tempo real."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    },
+    "more": {
+      "subject": "kingdom_diplomacy.envoys",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "problem_solve",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Envoys and NPC council responses.",
+        "pt": "Enviados e respostas de conselhos."
+      },
+      "lines": {
+        "en": [
+          "When a kingdom opts into civilian NPC responses, an appointed NPC ratifier can evaluate incoming civilian treaties on the charter's terms.",
+          "War declarations and military pacts stay strictly in player hands—no clerk signs a kingdom into war.",
+          "Check Diplomacy beside us if you're tracking a proposal waiting on signatures."
+        ],
+        "pt": [
+          "Quando um reino ativa respostas civis de NPCs, um oficial com poder de ratificação pode avaliar acordos civis conforme a carta.",
+          "Declarações de guerra e pactos militares continuam estritamente nas mãos dos jogadores—nenhum escrivão mete um reino em guerra.",
+          "Veja a aba Diplomacia aqui ao lado se estiver acompanhando uma proposta aguardando assinatura."
+        ]
+      },
+      "vars_used": [],
+      "replies": [
+        {
+          "name": "ask_npc_ratify",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Can NPC officials sign treaties on their own?",
+            "pt": "Oficiais NPCs podem assinar tratados sozinhos?"
+          },
+          "phrases": [
+            "can npc officials ratify agreements",
+            "do npcs sign civilian treaties"
+          ],
+          "phrases_pt": [
+            "oficiais npcs podem assinar tratados",
+            "npcs ratificam acordos civis"
+          ],
+          "requires_any": [
+            "ratify",
+            "npc",
+            "npcs",
+            "civilian",
+            "ratificam",
+            "civis"
+          ],
+          "reaction": {
+            "id": "ask_npc_ratify_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Only civilian agreements, and only if that kingdom's constitution explicitly opted in—plus the signatory's office is rechecked before any signature counts."
+              ],
+              "pt": [
+                "Só acordos civis, e apenas se a constituição daquele reino tiver ativado isso expressamente—além da verificação contínua do cargo de quem assina."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_why_angry",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How do I find out why another realm is upset with us?",
+            "pt": "Como descubro por que outro reino está zangado conosco?"
+          },
+          "phrases": [
+            "why is another kingdom angry with us",
+            "check diplomatic grievances"
+          ],
+          "phrases_pt": [
+            "por que outro reino esta zangado",
+            "ver queixas diplomaticas"
+          ],
+          "requires_any": [
+            "angry",
+            "upset",
+            "grievances",
+            "zangado",
+            "queixas"
+          ],
+          "reaction": {
+            "id": "ask_why_angry_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Open Diplomacy to review active treaties, terminated accords, and realm relations—every grievance comes from recorded history."
+              ],
+              "pt": [
+                "Abra Diplomacia para revisar tratados ativos, acordos encerrados e relações—toda tensão vem do histórico registrado."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    }
+  }
+}

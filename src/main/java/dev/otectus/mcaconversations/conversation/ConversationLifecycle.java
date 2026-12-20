@@ -298,6 +298,8 @@ public final class ConversationLifecycle {
         ConversationPresence.clear();
         DangerLockout.clear();
         OpenRateLimiter.clear();
+        DynamicAudienceService.clearServerState();
+        dev.otectus.mcaconversations.chat.DynamicAudienceChatRouter.clearAll();
         ConversationHandle.beginServerEpoch();
     }
 }
