@@ -194,6 +194,8 @@ public final class ChoiceSelectionService {
         if (outcome.ok()) {
             if (MeaningfulExchange.counts(question, answer)) {
                 Relationships.creditContact(villager, player);
+            } else if (MeaningfulExchange.countsNativeReply(question, answer)) {
+                Relationships.creditNativeSpokenExchange(villager, player, question, answer);
             }
             if (suppressedClose) {
                 NativeGuiIntegration.reopenMainIfStillTerminal(player, villager, question, revision);

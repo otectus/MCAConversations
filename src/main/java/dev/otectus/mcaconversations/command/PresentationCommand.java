@@ -147,6 +147,24 @@ public final class PresentationCommand {
         }
         Map<String, Long> stats = AttentionService.stats();
         say(ctx.getSource(), "  counters " + (stats.isEmpty() ? "none yet" : new java.util.TreeMap<>(stats)));
+        long now = player.getServer() == null ? 0L : player.getServer().overworld().getGameTime();
+        long today = dev.otectus.mcaconversations.util.WorldClock.gameDay(player.level());
+        var lastInit = dev.otectus.mcaconversations.scene.InitiativeGate.lastTrace(player.getUUID());
+        long sharedRem = dev.otectus.mcaconversations.scene.InitiativeGate.lastPlayerAmbientTick(player.getUUID())
+                .map(t -> Math.max(0L, dev.otectus.mcaconversations.scene.InitiativeGate.sharedPlayerCooldownTicks() - (now - t)))
+                .orElse(0L);
+        var life = player.getServer() == null ? null
+                : dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(player.getServer());
+        java.util.UUID canonicalId = dev.otectus.mcaconversations.social.journal.SocialJournalService
+                .resolveCanonicalCharacterId(villager);
+        String followUp = life == null ? "none"
+                : life.stateChangeNotices().activeFollowUp(player.getUUID(), canonicalId, today)
+                        .map(n -> n.topic() + " (rev=" + n.revision() + ")")
+                        .orElse("none");
+        say(ctx.getSource(), "  initiative enabled=" + McaConversationsConfig.enableSocialInitiative()
+                + " sharedCooldownRem=" + sharedRem + "t passiveFollowUp=" + followUp
+                + " last=" + lastInit.map(t -> t.source() + "/" + t.purpose()
+                + (t.permitted() ? " PERMITTED" : " SUPPRESSED") + " (" + t.reason() + ")").orElse("none"));
         return Command.SINGLE_SUCCESS;
     }
 

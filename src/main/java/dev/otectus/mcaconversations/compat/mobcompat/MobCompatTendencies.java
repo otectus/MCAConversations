@@ -62,7 +62,11 @@ public final class MobCompatTendencies {
             Map.entry(MobCompatSpecies.RECRUIT, new Tendency(
                     0.90D, 0.90D, 0.95D, 1.20D, 1.10D, 3, 0.40D, false, false, "martial")),
             Map.entry(MobCompatSpecies.WORKER, new Tendency(
-                    1.10D, 0.95D, 1.10D, 1.05D, 0.90D, 1, 0.40D, true, false, "practical")));
+                    1.10D, 0.95D, 1.10D, 1.05D, 0.90D, 1, 0.40D, true, false, "practical")),
+            Map.entry(MobCompatSpecies.FANTASY_FACTION, new Tendency(
+                    0.95D, 0.95D, 0.90D, 1.25D, 1.15D, 3, 0.45D, false, false, "martial")),
+            Map.entry(MobCompatSpecies.MILLAGER, new Tendency(
+                    0.90D, 0.85D, 0.95D, 1.25D, 1.10D, 3, 0.45D, false, false, "disciplined")));
 
     private MobCompatTendencies() {
     }
@@ -83,6 +87,14 @@ public final class MobCompatTendencies {
             case GOBLIN_DRUNK -> base.withGreetAndDelay(1.40D, 0.75D);
             case RECRUIT_NOBLE -> base.withGreetAndDelay(0.85D, 1.10D);
             case WORKER_COOK -> base.withGreetAndDelay(1.25D, 0.95D);
+            case FACTION_KNIGHT_LEADER, MILLAGER_COMMANDER ->
+                    new Tendency(0.85D, 1.05D, 0.85D, 1.35D, 1.15D, 4, 0.45D, false, true, "commanding");
+            case FACTION_HEALER, MILLAGER_DOCTOR ->
+                    new Tendency(1.05D, 1.00D, 1.15D, 1.15D, 0.90D, 2, 0.50D, true, false, "measured");
+            case FACTION_EVIL_KNIGHT, FACTION_BANDIT, FACTION_ORC, FACTION_OUTLAW_MAGE, FACTION_ILLAGER_MERCENARY ->
+                    new Tendency(0.0D, 0.90D, 0.65D, 1.20D, 1.35D, 5, 0.55D, false, true, "stern");
+            case MILLAGER_LANCER, MILLAGER_SCOUTER ->
+                    base.withGreetAndDelay(0.95D, 0.80D);
             default -> base;
         };
         // Redeemed former outlaws (e.g., Illagers or Witches) begin cautious village greetings at a reserved pace.

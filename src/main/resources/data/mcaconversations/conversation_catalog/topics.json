@@ -1456,6 +1456,55 @@
         "worker"
       ]
     },
+    "fantasy_factions_ways": {
+      "entry": {
+        "question": "conversations.cat.mobcompat",
+        "answer": "fantasy_factions_ways"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.mobcompat",
+      "ages": [
+        "teen",
+        "adult"
+      ],
+      "required_stance_families": [
+        "curiosity",
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "dismissal",
+        "exit"
+      ],
+      "chat_required": true,
+      "repeatable": true,
+      "mobcompat_species": [
+        "fantasy_faction"
+      ]
+    },
+    "millager_watch": {
+      "entry": {
+        "question": "conversations.cat.mobcompat",
+        "answer": "millager_watch"
+      },
+      "depth": "quick",
+      "return_question": "conversations.cat.mobcompat",
+      "ages": [
+        "teen",
+        "adult"
+      ],
+      "required_stance_families": [
+        "curiosity",
+        "encouragement",
+        "practical_help",
+        "dismissal",
+        "exit"
+      ],
+      "chat_required": true,
+      "repeatable": true,
+      "mobcompat_species": [
+        "millager"
+      ]
+    },
     "surrender_parley": {
       "entry": {
         "question": "conversations.cat.mobcompat",

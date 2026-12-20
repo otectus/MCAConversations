@@ -1788,6 +1788,608 @@
       },
       "min_variants": 3
     },
+    "fantasy_factions_ways.healer_and_mage_camp.open": {
+      "topic": "fantasy_factions_ways",
+      "say": "conversations.scene.fantasy_factions_ways.healer_and_mage_camp",
+      "response_question": "conversations.scene.fantasy_factions_ways.healer_and_mage_camp.respond",
+      "npc_act": "explain",
+      "subject": "fantasy_factions_ways.support",
+      "polarity": "positive",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:fantasy_factions_ways"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "encouragement",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "curiosity",
+        "candor",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "fantasy_factions_ways.healer_and_mage_camp.open.shared": {
+      "topic": "fantasy_factions_ways",
+      "say": "conversations.scene.fantasy_factions_ways.healer_and_mage_camp.shared",
+      "response_question": "conversations.scene.fantasy_factions_ways.followup",
+      "npc_act": "explain",
+      "subject": "fantasy_factions_ways.support",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:fantasy_factions_ways"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "fantasy_factions_ways.healer_and_mage_camp.open.warm": {
+      "topic": "fantasy_factions_ways",
+      "say": "conversations.scene.fantasy_factions_ways.healer_and_mage_camp.warm",
+      "response_question": "conversations.scene.fantasy_factions_ways.followup",
+      "npc_act": "accept",
+      "subject": "fantasy_factions_ways.support",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:fantasy_factions_ways"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "fantasy_factions_ways.legacy": {
+      "topic": "fantasy_factions_ways",
+      "say": "conversations.fantasy_factions_ways.legacy",
+      "response_question": "conversations.cat.mobcompat",
+      "npc_act": "report",
+      "subject": "fantasy_factions_ways.talk",
+      "polarity": "positive",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "fantasy_factions_ways.more.accepted": {
+      "topic": "fantasy_factions_ways",
+      "say": "conversations.fantasy_factions_ways.more.accepted",
+      "response_question": "conversations.cat.mobcompat",
+      "npc_act": "accept",
+      "subject": "fantasy_factions_ways.camp_news",
+      "polarity": "positive",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:fantasy_factions_ways"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "fantasy_factions_ways.more.witnessed": {
+      "topic": "fantasy_factions_ways",
+      "say": "conversations.fantasy_factions_ways.more.witnessed",
+      "response_question": "conversations.cat.mobcompat",
+      "npc_act": "explain",
+      "subject": "fantasy_factions_ways.camp_news",
+      "polarity": "mixed",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:fantasy_factions_ways"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "fantasy_factions_ways.officer_watch_brief.open": {
+      "topic": "fantasy_factions_ways",
+      "say": "conversations.scene.fantasy_factions_ways.officer_watch_brief",
+      "response_question": "conversations.scene.fantasy_factions_ways.officer_watch_brief.respond",
+      "npc_act": "report",
+      "subject": "fantasy_factions_ways.officer",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:fantasy_factions_ways"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "encouragement",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "fantasy_factions_ways.officer_watch_brief.open.nodded": {
+      "topic": "fantasy_factions_ways",
+      "say": "conversations.scene.fantasy_factions_ways.officer_watch_brief.nodded",
+      "response_question": "conversations.scene.fantasy_factions_ways.followup",
+      "npc_act": "accept",
+      "subject": "fantasy_factions_ways.officer",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:fantasy_factions_ways"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "fantasy_factions_ways.officer_watch_brief.open.weighed": {
+      "topic": "fantasy_factions_ways",
+      "say": "conversations.scene.fantasy_factions_ways.officer_watch_brief.weighed",
+      "response_question": "conversations.scene.fantasy_factions_ways.followup",
+      "npc_act": "explain",
+      "subject": "fantasy_factions_ways.officer",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:fantasy_factions_ways"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "fantasy_factions_ways.open": {
+      "topic": "fantasy_factions_ways",
+      "say": "conversations.fantasy_factions_ways.open",
+      "response_question": "conversations.topic.fantasy_factions_ways.open.respond",
+      "npc_act": "report",
+      "subject": "fantasy_factions_ways.banners",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:fantasy_factions_ways"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "encouragement",
+        "dismissal",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "fantasy_factions_ways.open.explained": {
+      "topic": "fantasy_factions_ways",
+      "say": "conversations.fantasy_factions_ways.open.explained",
+      "response_question": "conversations.topic.fantasy_factions_ways.more.respond",
+      "npc_act": "explain",
+      "subject": "fantasy_factions_ways.banners",
+      "polarity": "positive",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:fantasy_factions_ways"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "fantasy_factions_ways.open.grateful": {
+      "topic": "fantasy_factions_ways",
+      "say": "conversations.fantasy_factions_ways.open.grateful",
+      "response_question": "conversations.topic.fantasy_factions_ways.more.respond",
+      "npc_act": "accept",
+      "subject": "fantasy_factions_ways.banners",
+      "polarity": "positive",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:fantasy_factions_ways"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "fantasy_factions_ways.open.guarded": {
+      "topic": "fantasy_factions_ways",
+      "say": "conversations.fantasy_factions_ways.open.guarded",
+      "response_question": "conversations.cat.mobcompat",
+      "npc_act": "deflect",
+      "subject": "fantasy_factions_ways.banners",
+      "polarity": "negative",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:fantasy_factions_ways"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "conversation_ended",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "fantasy_factions_ways.scene.leaving": {
+      "topic": "fantasy_factions_ways",
+      "say": "conversations.scene.fantasy_factions_ways.leaving",
+      "response_question": "conversations.cat.mobcompat",
+      "npc_act": "accept",
+      "subject": "fantasy_factions_ways.talk",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
     "goblin_ways.goblin_ballads.open": {
       "topic": "goblin_ways",
       "say": "conversations.scene.goblin_ways.goblin_ballads",
@@ -4457,6 +5059,608 @@
         "shape": "observe"
       },
       "min_variants": 3
+    },
+    "millager_watch.doctor_construct_reserve.open": {
+      "topic": "millager_watch",
+      "say": "conversations.scene.millager_watch.doctor_construct_reserve",
+      "response_question": "conversations.scene.millager_watch.doctor_construct_reserve.respond",
+      "npc_act": "explain",
+      "subject": "millager_watch.doctor",
+      "polarity": "positive",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:millager_watch"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "encouragement",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "millager_watch.doctor_construct_reserve.open.explained": {
+      "topic": "millager_watch",
+      "say": "conversations.scene.millager_watch.doctor_construct_reserve.explained",
+      "response_question": "conversations.scene.millager_watch.followup",
+      "npc_act": "explain",
+      "subject": "millager_watch.doctor",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:millager_watch"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "millager_watch.doctor_construct_reserve.open.grateful": {
+      "topic": "millager_watch",
+      "say": "conversations.scene.millager_watch.doctor_construct_reserve.grateful",
+      "response_question": "conversations.scene.millager_watch.followup",
+      "npc_act": "accept",
+      "subject": "millager_watch.doctor",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:millager_watch"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "millager_watch.lancer_charge_lane.open": {
+      "topic": "millager_watch",
+      "say": "conversations.scene.millager_watch.lancer_charge_lane",
+      "response_question": "conversations.scene.millager_watch.lancer_charge_lane.respond",
+      "npc_act": "explain",
+      "subject": "millager_watch.lancer",
+      "polarity": "positive",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:millager_watch"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "encouragement",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "millager_watch.lancer_charge_lane.open.coached": {
+      "topic": "millager_watch",
+      "say": "conversations.scene.millager_watch.lancer_charge_lane.coached",
+      "response_question": "conversations.scene.millager_watch.followup",
+      "npc_act": "explain",
+      "subject": "millager_watch.lancer",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:millager_watch"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "millager_watch.lancer_charge_lane.open.pleased": {
+      "topic": "millager_watch",
+      "say": "conversations.scene.millager_watch.lancer_charge_lane.pleased",
+      "response_question": "conversations.scene.millager_watch.followup",
+      "npc_act": "accept",
+      "subject": "millager_watch.lancer",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:millager_watch"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "millager_watch.legacy": {
+      "topic": "millager_watch",
+      "say": "conversations.millager_watch.legacy",
+      "response_question": "conversations.cat.mobcompat",
+      "npc_act": "report",
+      "subject": "millager_watch.talk",
+      "polarity": "positive",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "millager_watch.more.glad": {
+      "topic": "millager_watch",
+      "say": "conversations.millager_watch.more.glad",
+      "response_question": "conversations.cat.mobcompat",
+      "npc_act": "accept",
+      "subject": "millager_watch.formations",
+      "polarity": "positive",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:millager_watch"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "millager_watch.more.warned": {
+      "topic": "millager_watch",
+      "say": "conversations.millager_watch.more.warned",
+      "response_question": "conversations.cat.mobcompat",
+      "npc_act": "explain",
+      "subject": "millager_watch.formations",
+      "polarity": "mixed",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:millager_watch"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "millager_watch.open": {
+      "topic": "millager_watch",
+      "say": "conversations.millager_watch.open",
+      "response_question": "conversations.topic.millager_watch.open.respond",
+      "npc_act": "report",
+      "subject": "millager_watch.garrison",
+      "polarity": "positive",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:millager_watch"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "encouragement",
+        "dismissal",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "millager_watch.open.advised": {
+      "topic": "millager_watch",
+      "say": "conversations.millager_watch.open.advised",
+      "response_question": "conversations.topic.millager_watch.more.respond",
+      "npc_act": "explain",
+      "subject": "millager_watch.garrison",
+      "polarity": "positive",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:millager_watch"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "millager_watch.open.proud": {
+      "topic": "millager_watch",
+      "say": "conversations.millager_watch.open.proud",
+      "response_question": "conversations.topic.millager_watch.more.respond",
+      "npc_act": "accept",
+      "subject": "millager_watch.garrison",
+      "polarity": "positive",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:millager_watch"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "millager_watch.open.stern": {
+      "topic": "millager_watch",
+      "say": "conversations.millager_watch.open.stern",
+      "response_question": "conversations.cat.mobcompat",
+      "npc_act": "deflect",
+      "subject": "millager_watch.garrison",
+      "polarity": "negative",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:millager_watch"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "conversation_ended",
+      "context": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 3
+    },
+    "millager_watch.scene.leaving": {
+      "topic": "millager_watch",
+      "say": "conversations.scene.millager_watch.leaving",
+      "response_question": "conversations.cat.mobcompat",
+      "npc_act": "accept",
+      "subject": "millager_watch.talk",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
     },
     "redeemed_life.healing_betrayal_scar.open": {
       "topic": "redeemed_life",
@@ -10258,6 +11462,82 @@
         "acknowledge"
       ]
     },
+    "conversations.scene.fantasy_factions_ways.followup/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "subject:fantasy_factions_ways.*"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.fantasy_factions_ways.healer_and_mage_camp.respond/ask_recovery": {
+      "stance": "empathy",
+      "responds_to": [
+        "fantasy_factions_ways.healer_and_mage_camp.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.fantasy_factions_ways.healer_and_mage_camp.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "fantasy_factions_ways.healer_and_mage_camp.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.fantasy_factions_ways.healer_and_mage_camp.respond/thank_support": {
+      "stance": "encouragement",
+      "responds_to": [
+        "fantasy_factions_ways.healer_and_mage_camp.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.fantasy_factions_ways.officer_watch_brief.respond/ask_escort_or_report": {
+      "stance": "curiosity",
+      "responds_to": [
+        "fantasy_factions_ways.officer_watch_brief.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.fantasy_factions_ways.officer_watch_brief.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "fantasy_factions_ways.officer_watch_brief.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.fantasy_factions_ways.officer_watch_brief.respond/salute_watch": {
+      "stance": "encouragement",
+      "responds_to": [
+        "fantasy_factions_ways.officer_watch_brief.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.goblin_ways.followup/leave": {
       "stance": "exit",
       "responds_to": [
@@ -10683,6 +11963,82 @@
         "kobold_ways.warrior_spearline.open"
       ],
       "tone": "plain",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.millager_watch.doctor_construct_reserve.respond/ask_deploy_timing": {
+      "stance": "curiosity",
+      "responds_to": [
+        "millager_watch.doctor_construct_reserve.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.millager_watch.doctor_construct_reserve.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "millager_watch.doctor_construct_reserve.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.millager_watch.doctor_construct_reserve.respond/thank_medic": {
+      "stance": "encouragement",
+      "responds_to": [
+        "millager_watch.doctor_construct_reserve.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.millager_watch.followup/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "subject:millager_watch.*"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.millager_watch.lancer_charge_lane.respond/ask_charge_lane": {
+      "stance": "curiosity",
+      "responds_to": [
+        "millager_watch.lancer_charge_lane.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.millager_watch.lancer_charge_lane.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "millager_watch.lancer_charge_lane.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.millager_watch.lancer_charge_lane.respond/praise_mount": {
+      "stance": "encouragement",
+      "responds_to": [
+        "millager_watch.lancer_charge_lane.open"
+      ],
+      "tone": "gentle",
       "outcomes": [
         "appreciated"
       ],
@@ -11696,6 +13052,90 @@
         "acknowledge"
       ]
     },
+    "conversations.topic.fantasy_factions_ways.more.respond/ask_broken_standard": {
+      "stance": "curiosity",
+      "responds_to": [
+        "fantasy_factions_ways.open.explained",
+        "fantasy_factions_ways.open.grateful"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.fantasy_factions_ways.more.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "fantasy_factions_ways.open.explained",
+        "fantasy_factions_ways.open.grateful"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.fantasy_factions_ways.more.respond/offer_caution": {
+      "stance": "practical_help",
+      "responds_to": [
+        "fantasy_factions_ways.open.explained",
+        "fantasy_factions_ways.open.grateful"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.fantasy_factions_ways.open.respond/ask_allegiance": {
+      "stance": "curiosity",
+      "responds_to": [
+        "fantasy_factions_ways.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.fantasy_factions_ways.open.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "fantasy_factions_ways.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.fantasy_factions_ways.open.respond/praise_discipline": {
+      "stance": "encouragement",
+      "responds_to": [
+        "fantasy_factions_ways.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.fantasy_factions_ways.open.respond/question_motives": {
+      "stance": "dismissal",
+      "responds_to": [
+        "fantasy_factions_ways.open"
+      ],
+      "tone": "blunt",
+      "outcomes": [
+        "conversation_ended"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.topic.goblin_ways.more.respond/challenge_haggle": {
       "stance": "respectful_disagreement",
       "responds_to": [
@@ -11943,6 +13383,90 @@
       "tone": "blunt",
       "outcomes": [
         "conversation_ended"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.millager_watch.more.respond/ask_ruined_posts": {
+      "stance": "curiosity",
+      "responds_to": [
+        "millager_watch.open.advised",
+        "millager_watch.open.proud"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.millager_watch.more.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "millager_watch.open.advised",
+        "millager_watch.open.proud"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.millager_watch.more.respond/respect_orders": {
+      "stance": "practical_help",
+      "responds_to": [
+        "millager_watch.open.advised",
+        "millager_watch.open.proud"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.millager_watch.open.respond/ask_second_watch": {
+      "stance": "curiosity",
+      "responds_to": [
+        "millager_watch.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.millager_watch.open.respond/doubt_militia": {
+      "stance": "dismissal",
+      "responds_to": [
+        "millager_watch.open"
+      ],
+      "tone": "blunt",
+      "outcomes": [
+        "conversation_ended"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.millager_watch.open.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "millager_watch.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.millager_watch.open.respond/praise_garrison": {
+      "stance": "encouragement",
+      "responds_to": [
+        "millager_watch.open"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
       ],
       "answers_obligation": [
         "acknowledge"

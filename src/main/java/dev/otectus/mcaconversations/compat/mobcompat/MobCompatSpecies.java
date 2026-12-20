@@ -27,7 +27,9 @@ public enum MobCompatSpecies {
     ARCANE_WIZARD("arcane_wizard", false, false, false),
     VILLAGE_GUARD("village_guard", false, false, false),
     RECRUIT("recruit", false, false, false),
-    WORKER("worker", false, false, false);
+    WORKER("worker", false, false, false),
+    FANTASY_FACTION("fantasy_faction", false, false, false),
+    MILLAGER("millager", false, false, false);
 
     private static final Map<String, MobCompatSpecies> BY_ID = Arrays.stream(values())
             .collect(Collectors.toUnmodifiableMap(MobCompatSpecies::id, Function.identity()));

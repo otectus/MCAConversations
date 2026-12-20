@@ -890,6 +890,286 @@
       ],
       "category": "topics"
     },
+    "scene.fantasy_factions_ways.healer_and_mage_camp.ask_recovery": {
+      "question": "conversations.scene.fantasy_factions_ways.healer_and_mage_camp.respond",
+      "answer": "ask_recovery",
+      "context": "conversations.scene.fantasy_factions_ways.healer_and_mage_camp.respond",
+      "keywords": {
+        "supplies": 1.8,
+        "skirmishes": 1.8,
+        "suprimentos": 1.8,
+        "confrontos": 1.8,
+        "keep": 0.8,
+        "steady": 0.8,
+        "when": 0.8,
+        "flare": 0.8,
+        "healing": 0.8,
+        "during": 0.8
+      },
+      "requiresAny": [
+        "supplies",
+        "skirmishes",
+        "suprimentos",
+        "confrontos"
+      ],
+      "phrases": [
+        "how do you keep supplies steady when skirmishes flare up",
+        "how do you keep healing supplies steady during skirmishes",
+        "como voce mantem os suprimentos em dia quando os confrontos aumentam",
+        "como mantem suprimentos durante confrontos"
+      ],
+      "category": "topics"
+    },
+    "scene.fantasy_factions_ways.healer_and_mage_camp.thank_support": {
+      "question": "conversations.scene.fantasy_factions_ways.healer_and_mage_camp.respond",
+      "answer": "thank_support",
+      "context": "conversations.scene.fantasy_factions_ways.healer_and_mage_camp.respond",
+      "keywords": {
+        "patching": 1.8,
+        "credit": 1.8,
+        "feridos": 1.8,
+        "credito": 1.8,
+        "folks": 0.8,
+        "everyone": 0.8,
+        "back": 0.8,
+        "together": 0.8,
+        "deserve": 0.8,
+        "twice": 0.8,
+        "healers": 0.8
+      },
+      "requiresAny": [
+        "patching",
+        "credit",
+        "feridos",
+        "credito"
+      ],
+      "phrases": [
+        "the folks patching everyone back together deserve twice the credit",
+        "healers patching everyone up deserve twice the credit",
+        "quem remenda todo mundo depois da luta merece o dobro do credito",
+        "quem cuida dos feridos merece o dobro de credito"
+      ],
+      "category": "topics"
+    },
+    "scene.fantasy_factions_ways.more.ask_broken_standard": {
+      "question": "conversations.topic.fantasy_factions_ways.more.respond",
+      "answer": "ask_broken_standard",
+      "context": "conversations.topic.fantasy_factions_ways.more.respond",
+      "keywords": {
+        "standard": 1.8,
+        "torn": 1.8,
+        "broken": 1.8,
+        "estandarte": 1.8,
+        "rasgado": 1.8,
+        "heard": 0.8,
+        "any": 0.8,
+        "word": 0.8,
+        "patrol": 0.8,
+        "along": 0.8,
+        "ridge": 0.8,
+        "happened": 0.8
+      },
+      "requiresAny": [
+        "standard",
+        "torn",
+        "broken",
+        "estandarte",
+        "rasgado"
+      ],
+      "phrases": [
+        "heard any word about a torn patrol standard along the ridge",
+        "heard word about a torn patrol standard",
+        "what happened to the broken standard patrol",
+        "ouviu alguma noticia sobre um estandarte rasgado de patrulha na encosta",
+        "ouviu sobre o estandarte rasgado da patrulha"
+      ],
+      "category": "topics"
+    },
+    "scene.fantasy_factions_ways.more.offer_caution": {
+      "question": "conversations.topic.fantasy_factions_ways.more.respond",
+      "answer": "offer_caution",
+      "context": "conversations.topic.fantasy_factions_ways.more.respond",
+      "keywords": {
+        "scouts": 1.8,
+        "warning": 1.8,
+        "crossings": 1.8,
+        "batedores": 1.8,
+        "aviso": 1.8,
+        "spot": 0.8,
+        "rival": 0.8,
+        "ill": 0.8,
+        "pass": 0.8,
+        "straight": 0.8,
+        "back": 0.8,
+        "warn": 0.8
+      },
+      "requiresAny": [
+        "scouts",
+        "warning",
+        "crossings",
+        "batedores",
+        "aviso"
+      ],
+      "phrases": [
+        "if i spot rival scouts on the crossings ill pass the warning straight back",
+        "if i spot rival scouts i will warn you",
+        "se eu vir batedores rivais nas travessias trago o aviso direto para ca",
+        "se eu vir batedores rivais vou avisar"
+      ],
+      "category": "topics"
+    },
+    "scene.fantasy_factions_ways.officer_watch_brief.ask_escort_or_report": {
+      "question": "conversations.scene.fantasy_factions_ways.officer_watch_brief.respond",
+      "answer": "ask_escort_or_report",
+      "context": "conversations.scene.fantasy_factions_ways.officer_watch_brief.respond",
+      "keywords": {
+        "supply": 1.8,
+        "evidence": 1.8,
+        "suprimentos": 1.8,
+        "provas": 1.8,
+        "rather": 0.8,
+        "reinforce": 0.8,
+        "allied": 0.8,
+        "line": 0.8,
+        "pull": 0.8,
+        "back": 0.8,
+        "first": 0.8,
+        "bring": 0.8
+      },
+      "requiresAny": [
+        "supply",
+        "evidence",
+        "suprimentos",
+        "provas"
+      ],
+      "phrases": [
+        "would you rather reinforce the allied supply line or pull back with evidence first",
+        "reinforce allied supply line or bring evidence back",
+        "voce prefere reforcar a escolta de suprimentos ou recuar com provas primeiro",
+        "reforcar suprimentos aliados ou trazer provas primeiro"
+      ],
+      "category": "topics"
+    },
+    "scene.fantasy_factions_ways.officer_watch_brief.salute_watch": {
+      "question": "conversations.scene.fantasy_factions_ways.officer_watch_brief.respond",
+      "answer": "salute_watch",
+      "context": "conversations.scene.fantasy_factions_ways.officer_watch_brief.respond",
+      "keywords": {
+        "rotations": 1.8,
+        "charges": 1.8,
+        "rodizio": 1.8,
+        "investida": 1.8,
+        "clear": 0.8,
+        "beat": 0.8,
+        "reckless": 0.8,
+        "every": 0.8,
+        "time": 0.8
+      },
+      "requiresAny": [
+        "rotations",
+        "charges",
+        "rodizio",
+        "investida"
+      ],
+      "phrases": [
+        "clear rotations beat reckless charges every time",
+        "clear rotations beat reckless charges",
+        "rodizio organizado sempre vence investida imprudente",
+        "rodizio organizado vence investida imprudente"
+      ],
+      "category": "topics"
+    },
+    "scene.fantasy_factions_ways.open.ask_allegiance": {
+      "question": "conversations.topic.fantasy_factions_ways.open.respond",
+      "answer": "ask_allegiance",
+      "context": "conversations.topic.fantasy_factions_ways.open.respond",
+      "keywords": {
+        "patrols": 1.8,
+        "rival": 1.8,
+        "friend": 1.8,
+        "aliado": 1.8,
+        "patrulhas": 1.8,
+        "tell": 0.8,
+        "foggy": 0.8,
+        "road": 0.8
+      },
+      "requiresAny": [
+        "patrols",
+        "rival",
+        "friend",
+        "aliado",
+        "patrulhas"
+      ],
+      "phrases": [
+        "how do your patrols tell friend from rival on a foggy road",
+        "how do patrols tell friend from rival on the road",
+        "como suas patrulhas separam aliado de rival numa estrada com neblina",
+        "como as patrulhas distinguem aliado de rival"
+      ],
+      "category": "topics"
+    },
+    "scene.fantasy_factions_ways.open.praise_discipline": {
+      "question": "conversations.topic.fantasy_factions_ways.open.respond",
+      "answer": "praise_discipline",
+      "context": "conversations.topic.fantasy_factions_ways.open.respond",
+      "keywords": {
+        "patrols": 1.8,
+        "settlements": 1.8,
+        "raids": 1.8,
+        "patrulhas": 1.8,
+        "vilas": 1.8,
+        "steady": 0.8,
+        "keep": 0.8,
+        "small": 0.8,
+        "falling": 0.8,
+        "border": 0.8,
+        "safe": 0.8
+      },
+      "requiresAny": [
+        "patrols",
+        "settlements",
+        "raids",
+        "patrulhas",
+        "vilas"
+      ],
+      "phrases": [
+        "steady patrols keep small settlements from falling to border raids",
+        "steady patrols keep settlements safe from raids",
+        "patrulhas firmes impedem que pequenas vilas caiam para ataques de fronteira",
+        "patrulhas firmes protegem as vilas"
+      ],
+      "category": "topics"
+    },
+    "scene.fantasy_factions_ways.open.question_motives": {
+      "question": "conversations.topic.fantasy_factions_ways.open.respond",
+      "answer": "question_motives",
+      "context": "conversations.topic.fantasy_factions_ways.open.respond",
+      "keywords": {
+        "factions": 1.8,
+        "trouble": 1.8,
+        "faccoes": 1.8,
+        "problema": 1.8,
+        "armed": 0.8,
+        "usually": 0.8,
+        "bring": 0.8,
+        "much": 0.8,
+        "prevent": 0.8,
+        "stop": 0.8
+      },
+      "requiresAny": [
+        "factions",
+        "trouble",
+        "faccoes",
+        "problema"
+      ],
+      "phrases": [
+        "armed factions usually bring as much trouble as they prevent",
+        "armed factions bring as much trouble as they stop",
+        "faccoes armadas costumam trazer tanto problema quanto evitam",
+        "faccoes armadas trazem problema"
+      ],
+      "category": "topics"
+    },
     "scene.goblin_ways.goblin_ballads.ask_songs": {
       "question": "conversations.scene.goblin_ways.goblin_ballads.respond",
       "answer": "ask_songs",
@@ -2190,6 +2470,291 @@
         "uma fileira de lancas firme assim segura qualquer um",
         "fileira de lancas firme segura qualquer um",
         "dificil passar por essas lancas"
+      ],
+      "category": "topics"
+    },
+    "scene.millager_watch.doctor_construct_reserve.ask_deploy_timing": {
+      "question": "conversations.scene.millager_watch.doctor_construct_reserve.respond",
+      "answer": "ask_deploy_timing",
+      "context": "conversations.scene.millager_watch.doctor_construct_reserve.respond",
+      "keywords": {
+        "deploy": 1.8,
+        "construct": 1.8,
+        "reserve": 1.8,
+        "construto": 1.8,
+        "reserva": 1.8,
+        "when": 0.8,
+        "right": 0.8,
+        "moment": 0.8,
+        "instead": 0.8,
+        "holding": 0.8,
+        "back": 0.8
+      },
+      "requiresAny": [
+        "deploy",
+        "construct",
+        "reserve",
+        "construto",
+        "reserva"
+      ],
+      "phrases": [
+        "when is the right moment to deploy a construct instead of holding it back",
+        "when to deploy a construct instead of holding it in reserve",
+        "qual e a hora certa de acionar um construto em vez de segurar na reserva",
+        "quando acionar um construto ou segurar na reserva"
+      ],
+      "category": "topics"
+    },
+    "scene.millager_watch.doctor_construct_reserve.thank_medic": {
+      "question": "conversations.scene.millager_watch.doctor_construct_reserve.respond",
+      "answer": "thank_medic",
+      "context": "conversations.scene.millager_watch.doctor_construct_reserve.respond",
+      "keywords": {
+        "reserves": 1.8,
+        "judgment": 1.8,
+        "reservas": 1.8,
+        "criterio": 1.8,
+        "good": 0.8,
+        "saves": 0.8,
+        "more": 0.8,
+        "lives": 0.8,
+        "than": 0.8,
+        "reckless": 0.8,
+        "firepower": 0.8
+      },
+      "requiresAny": [
+        "reserves",
+        "judgment",
+        "reservas",
+        "criterio"
+      ],
+      "phrases": [
+        "good judgment on reserves saves more lives than reckless firepower",
+        "good judgment on reserves saves lives",
+        "bom criterio nas reservas salva mais vidas do que poder de fogo sem controle",
+        "bom criterio nas reservas salva vidas"
+      ],
+      "category": "topics"
+    },
+    "scene.millager_watch.lancer_charge_lane.ask_charge_lane": {
+      "question": "conversations.scene.millager_watch.lancer_charge_lane.respond",
+      "answer": "ask_charge_lane",
+      "context": "conversations.scene.millager_watch.lancer_charge_lane.respond",
+      "keywords": {
+        "roads": 1.8,
+        "charge": 1.8,
+        "lane": 1.8,
+        "estradas": 1.8,
+        "cavalaria": 1.8,
+        "should": 0.8,
+        "lay": 0.8,
+        "out": 0.8,
+        "cavalry": 0.8,
+        "never": 0.8,
+        "gets": 0.8,
+        "boxed": 0.8,
+        "lancers": 0.8,
+        "keep": 0.8,
+        "clear": 0.8
+      },
+      "requiresAny": [
+        "roads",
+        "charge",
+        "lane",
+        "estradas",
+        "cavalaria"
+      ],
+      "phrases": [
+        "how should we lay out roads so your cavalry never gets boxed in",
+        "how to lay out roads so lancers keep a clear charge lane",
+        "como devemos deixar as estradas para sua cavalaria nunca ficar presa",
+        "como deixar estradas livres para carga de cavalaria"
+      ],
+      "category": "topics"
+    },
+    "scene.millager_watch.lancer_charge_lane.praise_mount": {
+      "question": "conversations.scene.millager_watch.lancer_charge_lane.respond",
+      "answer": "praise_mount",
+      "context": "conversations.scene.millager_watch.lancer_charge_lane.respond",
+      "keywords": {
+        "mount": 1.8,
+        "steady": 1.8,
+        "montaria": 1.8,
+        "firme": 1.8,
+        "looks": 0.8,
+        "enough": 0.8,
+        "hold": 0.8,
+        "through": 0.8,
+        "any": 0.8,
+        "horn": 0.8,
+        "blast": 0.8
+      },
+      "requiresAny": [
+        "mount",
+        "steady",
+        "montaria",
+        "firme"
+      ],
+      "phrases": [
+        "your mount looks steady enough to hold through any horn blast",
+        "your mount looks steady through any horn blast",
+        "sua montaria parece firme o bastante para aguentar qualquer toque de corneta",
+        "sua montaria parece firme na batalha"
+      ],
+      "category": "topics"
+    },
+    "scene.millager_watch.more.ask_ruined_posts": {
+      "question": "conversations.topic.millager_watch.more.respond",
+      "answer": "ask_ruined_posts",
+      "context": "conversations.topic.millager_watch.more.respond",
+      "keywords": {
+        "ruined": 1.8,
+        "posts": 1.8,
+        "ruinas": 1.8,
+        "postos": 1.8,
+        "why": 0.8,
+        "wild": 0.8,
+        "look": 0.8,
+        "much": 0.8,
+        "like": 0.8,
+        "yours": 0.8,
+        "garrison": 0.8
+      },
+      "requiresAny": [
+        "ruined",
+        "posts",
+        "ruinas",
+        "postos"
+      ],
+      "phrases": [
+        "why do the ruined posts out in the wild look so much like yours",
+        "why do ruined posts look like garrison posts",
+        "por que os postos em ruinas la fora parecem tanto com os de voces",
+        "por que os postos em ruinas parecem com os de voces"
+      ],
+      "category": "topics"
+    },
+    "scene.millager_watch.more.respect_orders": {
+      "question": "conversations.topic.millager_watch.more.respond",
+      "answer": "respect_orders",
+      "context": "conversations.topic.millager_watch.more.respond",
+      "keywords": {
+        "arcs": 1.8,
+        "boundaries": 1.8,
+        "tiro": 1.8,
+        "limites": 1.8,
+        "ill": 0.8,
+        "stay": 0.8,
+        "firing": 0.8,
+        "respect": 0.8,
+        "post": 0.8
+      },
+      "requiresAny": [
+        "arcs",
+        "boundaries",
+        "tiro",
+        "limites"
+      ],
+      "phrases": [
+        "ill stay out of your firing arcs and respect the post boundaries",
+        "stay out of firing arcs and respect boundaries",
+        "vou ficar fora das linhas de tiro e respeitar os limites do posto",
+        "ficar fora da linha de tiro e respeitar limites"
+      ],
+      "category": "topics"
+    },
+    "scene.millager_watch.open.ask_second_watch": {
+      "question": "conversations.topic.millager_watch.open.respond",
+      "answer": "ask_second_watch",
+      "context": "conversations.topic.millager_watch.open.respond",
+      "keywords": {
+        "watch": 1.8,
+        "supplies": 1.8,
+        "defensive": 1.8,
+        "turno": 1.8,
+        "suprimentos": 1.8,
+        "defensivo": 1.8,
+        "does": 0.8,
+        "next": 0.8,
+        "need": 0.8,
+        "most": 0.8,
+        "reinforced": 0.8,
+        "backing": 0.8,
+        "second": 0.8,
+        "defense": 0.8,
+        "prepare": 0.8
+      },
+      "requiresAny": [
+        "watch",
+        "supplies",
+        "defensive",
+        "turno",
+        "suprimentos",
+        "defensivo"
+      ],
+      "phrases": [
+        "what does the next watch need most reinforced supplies or defensive backing",
+        "what does the second watch need supplies or defense",
+        "how to prepare the next watch",
+        "do que o proximo turno precisa mais reforco de suprimentos ou apoio defensivo",
+        "do que o proximo turno precisa suprimentos ou defesa"
+      ],
+      "category": "topics"
+    },
+    "scene.millager_watch.open.doubt_militia": {
+      "question": "conversations.topic.millager_watch.open.respond",
+      "answer": "doubt_militia",
+      "context": "conversations.topic.millager_watch.open.respond",
+      "keywords": {
+        "armor": 1.8,
+        "farming": 1.8,
+        "armadura": 1.8,
+        "calma": 1.8,
+        "looks": 0.8,
+        "lot": 0.8,
+        "quiet": 0.8,
+        "too": 0.8,
+        "much": 0.8
+      },
+      "requiresAny": [
+        "armor",
+        "farming",
+        "armadura",
+        "calma"
+      ],
+      "phrases": [
+        "looks like a lot of armor for a quiet farming village",
+        "too much armor for a quiet farming village",
+        "parece armadura demais para uma vila agricola tranquila",
+        "armadura demais para uma vila calma"
+      ],
+      "category": "topics"
+    },
+    "scene.millager_watch.open.praise_garrison": {
+      "question": "conversations.topic.millager_watch.open.respond",
+      "answer": "praise_garrison",
+      "context": "conversations.topic.millager_watch.open.respond",
+      "keywords": {
+        "defenders": 1.8,
+        "organized": 1.8,
+        "relief": 1.8,
+        "defensores": 1.8,
+        "organizados": 1.8,
+        "seeing": 0.8,
+        "real": 0.8
+      },
+      "requiresAny": [
+        "defenders",
+        "organized",
+        "relief",
+        "defensores",
+        "organizados"
+      ],
+      "phrases": [
+        "seeing real village defenders organized like this is a relief",
+        "seeing village defenders organized is a relief",
+        "ver defensores da vila organizados desse jeito da um baita alivio",
+        "ver defensores organizados da alivio"
       ],
       "category": "topics"
     },

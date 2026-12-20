@@ -14,6 +14,14 @@ what you've talked about before.
 
 ---
 
+## New in 2.0.4
+
+- **Comprehensive Dialogue Overhaul (EN / PT-BR / PT-PT) & Redrawn Icons:** Rewrote all 37 profession packs, 72 branching topic packs, 6 personality voice families, 21 personality overlays, 1,002 MobCompat entries, and Social 2.0/letter/journal/chronicle writing for natural, expressive dialogue, and redrew all 160 Cinematic icons, 8 status icons, and 15 conversation signals while preserving resource-pack paths and sprite coordinates.
+- **Townstead Character Ownership, Privacy & Wellbeing:** Townstead Personas, story participants, and costumed villagers keep Townstead's dialogue exclusively; villager family names respect Townstead discovery rules; promises pause while Townstead owns a villager; village news persists across restarts; letters/invitations honor Townstead ownership per player; and thirsty villagers gain a **Life here** wellbeing check-in when Townstead thirst is enabled.
+- **Social Journal Recovery, Pagination & Archival (Protocol `10`):** Spoken conversations and accepted gifts always record Known Villagers on the server regardless of client UI toggles, existing `2.0.2`/`2.0.3` saves automatically recover previously met villagers on login, and Social Journal sync now uses monotonic revisioned pagination (`MAX_ENCODED_BYTES = 24,576`) with per-player overflow archival beyond 256 hot players plus `/conversations journal inspect`.
+- **Actionable Village News & Crowd Coordination:** Eliminated repeated *"You showed up right on time..."* choruses by counting `STATE_CHANGE` notices against `maxInitiativesPerVillagerPlayerDay`, deduplicating public village events across witnesses in `StateChangeNoticeLedger`, and rotating single-speaker crowd selection cleanly.
+- **MCA: Mob Compatibility `0.4.3`, Quests Interop & Unified Portraits:** Added **Fantasy Knights & Factions** (`fantasy_factions_ways`) and **Millager** (`millager_watch`) topics/voices/sub-roles (`14` MobCompat topics / `80` catalog topics total), speaker-constrained `mcaconversations:talk_about`, persisted `mcaconversations:unlock_topic`, and shared head-centered `SpeakerPortraitRenderer` framing so short, tall, sleeping, crouching, and non-human rigs render cleanly in Cinematic and Choice screens.
+
 ## New in 2.0.3
 
 - **Heartstead (`pueblovivo`) Deep Integration (Optional):** Full reflection-only compatibility with Heartstead `1.27.2` (and `1.27.0`), unifying CINEMATIC dialogue, Aerial View / skill tree / mission access, needs & bounded moodlets, Townstead priority coordination, chat/gift deduplication, restaurants, pets & zoos, settlement progression, 8 branching topics, 6 shared outing adapters, and `/conversations compat heartstead`.
@@ -286,13 +294,16 @@ branches — *Are you happy? Remember when we met? What about our future? Is any
 | **Mod loader** | Forge 47.x (built against `47.4.10`) |
 | **Required** | [MCA Reborn](https://www.curseforge.com/minecraft/mc-mods/minecraft-comes-alive-reborn) `[7.6,8)` — built against `7.7.0-beta.2`, verified across `7.6.20`–`7.7.2`. **Not** `7.7.0-beta.1`, which is broken upstream with or without this mod |
 | **Only if MCA needs it** | [Architectury API](https://www.curseforge.com/minecraft/mc-mods/architectury-api) — required by MCA 7.6, dropped by MCA 7.7. This mod never asks for it |
-| **Multiplayer** | Both client and server must install MCA: Conversations at a matching protocol (**Protocol 7** for `2.0.0`–`2.0.1`) |
-| **Optional** | **MCA: Quests** `[0.8,)` — quest-aware dialogue, live `Quests` category in Cinematic mode, `talk_about` objective, and `unlock_topic` reward |
+| **Multiplayer** | Both client and server must install MCA: Conversations at a matching protocol (**Protocol 10** for `2.0.4`) |
+| **Optional** | **MCA: Quests** `[0.8,)` — quest-aware dialogue, live `Quests` category in Cinematic mode, speaker-constrained `talk_about` objective, and persisted `unlock_topic` reward |
 | **Optional** | **MCA: Reputation** `[0.2,)` — public standing, six-audience awareness, and villagers telling each other what you've done |
 | **Optional** | **MCA Capitals** `[1.3,)` — capitals talk about their sovereign, heirs, houses, and court |
 | **Optional** | **MCA: Kingdoms** `[0.1,)` (formerly Ultima Kingdoms) — kingdom-specific topics, guild contacts, council/warfare talk, and `realm_court` petitions/work (`0.4.0+`) |
 | **Optional** | **MCA: Crime** `[0.7,)` — wanted/heat/jail awareness, witnesses, guard challenges, and live `Crime` actions in Cinematic mode |
-| **Optional** | **MCA: Mob Compatibility** `0.3.4+` — excludes hostile raider/illager persons from village conversation |
+| **Optional** | **MCA: Mob Compatibility** `0.3.4+` / `0.4.1+` / `0.4.3+` — 14 species families (including Fantasy Knights & Factions and Millager + 19 sub-roles), 14 MobCompat topics, surrender/redemption dialogue, and hostile/non-NPC exclusions |
+| **Optional** | **Heartstead (`pueblovivo`)** `1.27.0+` / `1.27.2+` — unified CINEMATIC actions, needs/moodlets, personality facets, restaurants, pets/zoos, settlements, 8 branching topics, and 6 outing adapters |
+| **Optional** | **Vampirism & Werewolves** — zero-static-link native NPC dialogue packs (`hunter`, `vampire`, `werewolf_human`) and 4 supernatural branching topics |
+| **Optional** | **MCA: Romantic Expansion & MCA Social Expansion** — reflection-only relationship, vow/umbrella, and remote-correspondence integration |
 | **Optional** | **Townstead** `[0.7.5,0.9)` — *Life here* topics, needs, shifts, trades, calendar, Chronicles, and village spirit (via `api.v1` on `0.8.0+`), gossip, numbered choices, and clean emotion coexistence with Townstead's RPG screen |
 | **Optional** | **Runic Mods, Immersive Crafting & Effective Instruments** — zero-static-link reflective support for Runic Skills/Classes/Races/Gods/Lore, all 6 Immersive Crafting mods (`immersive_smithing`, `immersive_tanning`, `immersive_jewelry`, `immersive_enchanting`, `immersive_brewing`, `immersive_wool`) item provenance, and Effective Instruments performances |
 | **Optional** | **Serene Seasons** — villagers track the real season (Townstead or built-in calendar fallback otherwise) |

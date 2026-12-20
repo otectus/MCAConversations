@@ -34,6 +34,17 @@ public final class MobCompatBridge {
     private static final String REDEMPTION_RESULT_CLASS =
             "dev.otectus.mcamobcompat.api.MobCompatibilityAPI$RedemptionResult";
 
+    /** Hardcoded non-NPC entities (constructs, projectiles, seats, spawn helpers) excluded from social creation. */
+    private static final java.util.Set<String> NON_NPC_EXCLUSIONS = java.util.Set.of(
+            "millager:bee_golem",
+            "millager:explosive_arrow",
+            "millager:molotov_cocktail",
+            "millager:molotov_cocktail_plus",
+            "millager:tnt_projectile",
+            "villagerpatrols:camping_seat",
+            "villagerpatrols:wizard_magic_projectile",
+            "villagerpatrols:shadow_rider_spawn");
+
     public record SurrenderSnapshot(
             String stage,
             String cause,
@@ -79,15 +90,24 @@ public final class MobCompatBridge {
 
     private static Method characterInfoMethod;
     private static Method characterActorMethod;
+    private static Method characterIdentityMethod;
+    private static Method characterUuidMethod;
+    private static Method isProxyMethod;
+    private static Method isCharacterActorMethod;
     private static Method maySocializeMethod;
     private static Method isHostileCharacterMethod;
 
+    private static Method infoCharacterMethod;
+    private static Method infoActorMethod;
+    private static Method infoGenerationMethod;
     private static Method infoAdapterMethod;
     private static Method infoActorTypeMethod;
     private static Method infoStandingMethod;
     private static Method infoLifecycleMethod;
     private static Method infoLawEnforcementMethod;
     private static Method infoNativeTradingMethod;
+    private static Method infoCivilianMethod;
+    private static Method infoQuestGiverMethod;
 
     // 0.4.0 surrender & redemption optional bindings
     private static Method surrenderInfoMethod;
@@ -154,16 +174,25 @@ public final class MobCompatBridge {
                 Class<?> api = Class.forName(API_CLASS, false, loader);
                 characterInfoMethod = api.getMethod("characterInfo", Entity.class);
                 characterActorMethod = api.getMethod("characterActor", Entity.class);
+                characterIdentityMethod = optionalMethod(api, "characterIdentity", Entity.class);
+                characterUuidMethod = optionalMethod(api, "characterUuid", Entity.class);
+                isProxyMethod = optionalMethod(api, "isProxy", Entity.class);
+                isCharacterActorMethod = optionalMethod(api, "isCharacterActor", Entity.class);
                 maySocializeMethod = api.getMethod("maySocialize", Entity.class, Player.class);
                 isHostileCharacterMethod = api.getMethod("isHostileCharacter", Entity.class);
 
                 Class<?> infoClass = Class.forName("dev.otectus.mcamobcompat.api.CharacterInfo", false, loader);
+                infoCharacterMethod = optionalMethod(infoClass, "character");
+                infoActorMethod = optionalMethod(infoClass, "actor");
+                infoGenerationMethod = optionalMethod(infoClass, "generation");
                 infoAdapterMethod = infoClass.getMethod("adapter");
                 infoActorTypeMethod = infoClass.getMethod("actorType");
                 infoStandingMethod = infoClass.getMethod("standing");
                 infoLifecycleMethod = infoClass.getMethod("lifecycle");
                 infoLawEnforcementMethod = infoClass.getMethod("lawEnforcement");
                 infoNativeTradingMethod = infoClass.getMethod("nativeTrading");
+                infoCivilianMethod = optionalMethod(infoClass, "civilian");
+                infoQuestGiverMethod = optionalMethod(infoClass, "questGiver");
 
                 apiBound = true;
                 bindSurrenderApi(loader, api);
@@ -224,6 +253,123 @@ public final class MobCompatBridge {
         return surrenderApiBound;
     }
 
+    private static Method optionalMethod(Class<?> cls, String name, Class<?>... params) {
+        try {
+            return cls.getMethod(name, params);
+        } catch (NoSuchMethodException | LinkageError ignored) {
+            return null;
+        }
+    }
+
+    /** True when {@code actorType} is a construct, projectile, seat, vehicle, or config-excluded type. */
+    public static boolean isExcludedActorType(String actorType) {
+        if (actorType == null || actorType.isBlank()) {
+            return false;
+        }
+        String norm = actorType.trim().toLowerCase(Locale.ROOT);
+        if (NON_NPC_EXCLUSIONS.contains(norm) || norm.startsWith("smallships:")) {
+            return true;
+        }
+        return dev.otectus.mcaconversations.McaConversationsConfig.mobCompatExcludedActorTypes().contains(norm);
+    }
+
+    /**
+     * Resolves the persistent canonical character UUID shared across actor, hidden MCA identity,
+     * and released/redeemed resident forms. Returns empty for ordinary non-MobCompat entities.
+     */
+    public static Optional<UUID> canonicalCharacterUuid(Entity entity) {
+        if (entity == null || !isLoaded()) {
+            return Optional.empty();
+        }
+        ensureInit();
+        if (apiBound && characterUuidMethod != null) {
+            try {
+                Object res = characterUuidMethod.invoke(null, entity);
+                if (res instanceof Optional<?> opt && opt.isPresent() && opt.get() instanceof UUID id) {
+                    return Optional.of(id);
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        if (apiBound && characterInfoMethod != null && infoCharacterMethod != null) {
+            try {
+                Object optInfo = characterInfoMethod.invoke(null, entity);
+                if (optInfo instanceof Optional<?> opt && opt.isPresent()) {
+                    Object id = infoCharacterMethod.invoke(opt.get());
+                    if (id instanceof UUID uuid) {
+                        return Optional.of(uuid);
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        Entity identity = resolveIdentityEntity(entity);
+        return identity != null ? Optional.of(identity.getUUID()) : Optional.empty();
+    }
+
+    /**
+     * Resolves the hidden MCA identity entity for a native MobCompat actor, or returns {@code entity}
+     * itself when it is already an MCA villager. Never runs speculative reflection on arbitrary mobs.
+     */
+    public static Entity resolveIdentityEntity(Entity entity) {
+        if (entity == null) {
+            return null;
+        }
+        if (dev.otectus.mcaconversations.compat.McaCompat.isMcaVillager(entity)) {
+            return entity;
+        }
+        if (!isLoaded()) {
+            return null;
+        }
+        ensureInit();
+        if (apiBound && characterIdentityMethod != null) {
+            try {
+                Object res = characterIdentityMethod.invoke(null, entity);
+                if (res instanceof Optional<?> opt && opt.isPresent() && opt.get() instanceof Entity id) {
+                    return id;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Returns MobCompat's authoritative {@code CharacterInfo.questGiver()} check when bound and the
+     * entity is a MobCompat character; empty for ordinary non-MobCompat villagers.
+     */
+    public static Optional<Boolean> isQuestGiver(Entity entity) {
+        if (entity == null || !isLoaded()) {
+            return Optional.empty();
+        }
+        ensureInit();
+        if (!apiBound || characterInfoMethod == null) {
+            return Optional.empty();
+        }
+        try {
+            Object optInfo = characterInfoMethod.invoke(null, entity);
+            if (!(optInfo instanceof Optional<?> opt) || opt.isEmpty()) {
+                return Optional.empty();
+            }
+            Object info = opt.get();
+            if (infoQuestGiverMethod != null) {
+                Object val = infoQuestGiverMethod.invoke(info);
+                if (val instanceof Boolean b) {
+                    return Optional.of(b);
+                }
+            }
+            String standing = stringValue(infoStandingMethod.invoke(info));
+            String lifecycle = stringValue(infoLifecycleMethod.invoke(info));
+            boolean law = Boolean.TRUE.equals(infoLawEnforcementMethod.invoke(info));
+            boolean ok = "ACTIVE".equalsIgnoreCase(lifecycle)
+                    && !"HOSTILE".equalsIgnoreCase(standing)
+                    && !law;
+            return Optional.of(ok);
+        } catch (Throwable ignored) {
+            return Optional.empty();
+        }
+    }
+
     /** Resolves an MCA proxy entity (or native actor) into its {@link MobCompatProfile}. */
     public static Optional<MobCompatProfile> resolve(Entity entity) {
         if (entity == null || !isLoaded()) {
@@ -239,6 +385,11 @@ public final class MobCompatBridge {
         boolean hostileRole = hostileTag;
         boolean nativeTrading = false;
         boolean lawEnforcement = false;
+        boolean civilian = !hostileTag;
+        boolean questGiver = !hostileTag;
+        Optional<UUID> canonicalUuid = Optional.empty();
+        Optional<UUID> actorUuid = Optional.empty();
+        int generation = 0;
 
         if (apiBound) {
             try {
@@ -252,6 +403,21 @@ public final class MobCompatBridge {
                     nativeTrading = Boolean.TRUE.equals(infoNativeTradingMethod.invoke(info));
                     lawEnforcement = Boolean.TRUE.equals(infoLawEnforcementMethod.invoke(info));
                     hostileRole = hostileRole || "HOSTILE".equalsIgnoreCase(standing);
+                    if (infoCharacterMethod != null && infoCharacterMethod.invoke(info) instanceof UUID cu) {
+                        canonicalUuid = Optional.of(cu);
+                    }
+                    if (infoActorMethod != null && infoActorMethod.invoke(info) instanceof UUID au) {
+                        actorUuid = Optional.of(au);
+                    }
+                    if (infoGenerationMethod != null && infoGenerationMethod.invoke(info) instanceof Integer gen) {
+                        generation = Math.max(0, gen);
+                    }
+                    civilian = infoCivilianMethod != null
+                            ? Boolean.TRUE.equals(infoCivilianMethod.invoke(info))
+                            : (!hostileRole && !lawEnforcement);
+                    questGiver = infoQuestGiverMethod != null
+                            ? Boolean.TRUE.equals(infoQuestGiverMethod.invoke(info))
+                            : (civilian && "ACTIVE".equalsIgnoreCase(lifecycle));
                 }
             } catch (Throwable t) {
                 McaConversations.LOGGER.debug("MobCompat characterInfo failed", t);
@@ -265,19 +431,41 @@ public final class MobCompatBridge {
                 actorType = key.toString();
             }
         }
+        if (actor == null && actorType.isBlank()
+                && !dev.otectus.mcaconversations.compat.McaCompat.isMcaVillager(entity)) {
+            ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
+            if (key != null && (key.getNamespace().equals("villagerpatrols") || key.getNamespace().equals("millager"))) {
+                actorType = key.toString();
+                actor = entity;
+            }
+        }
 
+        if (isExcludedActorType(actorType)) {
+            return Optional.empty();
+        }
         if (adapter.isBlank() && actorType.isBlank()) {
             return Optional.empty();
         }
 
         String roleHint = readActorRoleHint(actor, actorType);
+        if (roleHint.isBlank() && dev.otectus.mcaconversations.compat.McaCompat.isMcaVillager(entity)) {
+            String profId = dev.otectus.mcaconversations.compat.McaCompat.getProfessionId(entity).orElse("");
+            if ("millager:commander".equalsIgnoreCase(profId)) {
+                roleHint = "millager:commander";
+            }
+        }
         Optional<MobCompatProfile> profile = MobCompatClassifier.classify(
                 adapter, actorType, roleHint, standing, lifecycle, hostileRole, nativeTrading, lawEnforcement);
         if (profile.isEmpty()) {
             return Optional.empty();
         }
         SurrenderSnapshot snap = surrenderInfo(entity);
-        return Optional.of(profile.get().withSurrenderSnapshot(snap));
+        boolean temporary = "visitor".equalsIgnoreCase(standing)
+                || profile.get().species() == MobCompatSpecies.FANTASY_FACTION
+                && ("visitor".equalsIgnoreCase(standing) || adapter.contains("patrol"));
+        return Optional.of(profile.get()
+                .withSurrenderSnapshot(snap)
+                .withIdentityMetadata(canonicalUuid, actorUuid, generation, civilian, questGiver, temporary, ""));
     }
 
     /** Reads MobCompat 0.4.0 surrender and redemption provenance for {@code entity}, or {@link SurrenderSnapshot#EMPTY}. */
@@ -440,7 +628,9 @@ public final class MobCompatBridge {
             return "suspended".equals(lifecycle)
                     || "visual_only".equals(lifecycle)
                     || "deceased".equals(lifecycle)
-                    || "quarantined".equals(lifecycle);
+                    || "quarantined".equals(lifecycle)
+                    || "waiting".equals(lifecycle)
+                    || "departed".equals(lifecycle);
         } catch (Throwable t) {
             return false;
         }

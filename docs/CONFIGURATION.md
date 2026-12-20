@@ -162,6 +162,11 @@ MCA: Conversations uses Forge/NeoForge's TOML configuration specs (and uses the 
 | `surrenderDialogue` | `true` | `true` / `false` | Enables MobCompat `0.4.1+` surrender/betrayal/redemption speech, `surrender_parley`, `redeemed_life`, and in-dialogue redemption |
 | `surrenderGossip` | `true` | `true` / `false` | Seeds surrender/betrayed/redeemed gossip and triggers witness barks/opinions |
 | `surrenderMemories` | `true` | `true` / `false` | Records lasting MCA memories, `SocialMemory` turning points, relationship/disposition shifts, and emotion causes |
+| `fantasyFactionsTopics` | `true` | `true` / `false` | *(2.0.4+)* Enables the `fantasy_factions_ways` topic for Fantasy Knights & Factions actors (`villagerpatrols`) |
+| `millagerTopics` | `true` | `true` / `false` | *(2.0.4+)* Enables the `millager_watch` topic for Millager actors (`millager`) |
+| `fantasyFactionsVoices` | `true` | `true` / `false` | *(2.0.4+)* Remaps chat-mode speech and mannerisms for Fantasy Knights & Factions actors |
+| `millagerVoices` | `true` | `true` / `false` | *(2.0.4+)* Remaps chat-mode speech and mannerisms for Millager actors |
+| `excludedActorTypes` | `[]` | list of entity IDs | *(2.0.4+)* Additional entity type IDs (`namespace:path`) excluded from MobCompat socialization alongside built-in non-NPC exclusions |
 
 ### `[heartstead]` *(2.0.3, optional Heartstead / `pueblovivo` integration)*
 
@@ -295,7 +300,7 @@ Synced to every client on connect.
 | `[rpg] dispositionDecayMultiplier` | `1.0` | `0.0`–`4.0` | Scale on drift toward personality baseline (`0` disables decay) |
 | `[rpg] dispositionDailyAxisCap` | `8` | `1`–`50` | Daily movement cap per axis per villager–player pair |
 | `[rpg] dispositionStaleDays` | `0` | `0`–`365` | Prune records untouched for this many days (`0` prunes on villager death only) |
-| `[dynamic] maxInitiativesPerVillagerPlayerDay` | `1` | `0`–`8` | Unprompted decision-page initiatives per pair per day (`0` disables) |
+| `[dynamic] maxInitiativesPerVillagerPlayerDay` | `1` | `0`–`8` | Unprompted initiatives per villager–player pair per day (`0` disables; since `2.0.4`, `STATE_CHANGE` notices count against this cap and are persisted in `StateChangeNoticeLedger`; only `ACUTE` escapes the daily cap) |
 | `[dynamic] initiativeCooldownTicks` | `300` | `20`–`24000` | Real-time floor (ticks) between unprompted initiatives |
 | `[dynamic] dynamicTopicSlots` | `3` | `0`–`3` | Number of contextual entries shown above the fixed hub categories |
 | `[topics] hideExhaustedTopics` | `true` | `true` / `false` | Hides non-repeatable catalog topics once discussed to completion |
@@ -382,7 +387,7 @@ Synced to every client on connect.
 | `[camera] cinematicShowPortrait` | `true` | `true` / `false` | Shows the live villager bust portrait beside the speaker nameplate in `CINEMATIC` mode |
 | `[accessibility] dialogueScale` | `1.0` | `0.75`–`1.5` | Scale multiplier for conversation overlays where adjustable |
 | `[accessibility] textSpeedMultiplier` | `1.0` | `0.5`–`3.0` | Multiplier for question text reveal speed when `questionRevealMode = FAST` |
-| `[journal] socialJournalEnabled` | `true` | `true` / `false` | Allows opening the restrained player Social Journal (default key `J`, or `/conversations journal`) |
+| `[journal] socialJournalEnabled` | `true` | `true` / `false` | Client UI visibility toggle for opening the restrained Social Journal (default key `J`, or `/conversations journal`); never suppresses server-side Known Villagers recording or existing-save recovery |
 
 ### `[emotions]` *(2.0.1+, client-only — exposed in the in-game Presentation drawer)*
 

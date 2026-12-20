@@ -34,7 +34,8 @@ The eight new `2.0.0` `SavedData` files under `<world>/data/` initialize lazily 
 - `mcaconversations_emotions.dat` (`EmotionSavedData` — cause-backed half-life emotional state)
 - `mcaconversations_ambitions.dat` (`AmbitionSavedData` — event-driven aspirations & commitment conflicts)
 - `mcaconversations_social_network.dat` (`SocialNetworkSavedData` — sparse NPC-to-NPC graph with `epistemicTrust` and up to 4 `SubjectStanceConflict`s)
-- `mcaconversations_social_life.dat` (`SocialLifeSavedData` — invitations, letters with attachments/late pivots, `InformationLedger` + `CorrectionEvent`s, introductions, `PlayerQuietPreferences`, `ClientActionIdempotencyBuffer`, `CulturalClueService`, return-summary dismissals, and disclosed player Social Journals)
+- `mcaconversations_social_life.dat` (`SocialLifeSavedData` — invitations, letters with attachments/late pivots, `InformationLedger` + `CorrectionEvent`s, introductions, `PlayerQuietPreferences`, `ClientActionIdempotencyBuffer`, `CulturalClueService`, return-summary dismissals, disclosed player Social Journals with automatic `2.0.2`/`2.0.3` Known Villagers recovery on login and lazy unloaded-entity retry, `StateChangeNoticeLedger` delivered-revision tracking, and canonical-UUID `mcaconversations:unlock_topic` persistence)
+- `mcaconversations_journal_<uuid>.dat` (`PlayerJournalArchiveSavedData`, `2.0.4+` — durable per-player overflow archive automatically created when a server exceeds 256 hot Social Journal players)
 - `mcaconversations_social_clock.dat` (`SocialClockSavedData` — monotonic business day & active-simulation clock)
 - `mcaconversations_site_institutions.dat` (`SiteInstitutionSavedData` — decoupled site leases, signature menus, consenting contracts, and handover ledgers)
 

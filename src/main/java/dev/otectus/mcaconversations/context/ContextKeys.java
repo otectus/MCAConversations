@@ -412,6 +412,18 @@ public final class ContextKeys {
             ContextKey.volatileOf("mobcompat.redeemed", Boolean.class);
     public static final ContextKey<Boolean> MOBCOMPAT_TRIGGER_PLAYER =
             ContextKey.volatileOf("mobcompat.trigger_player", Boolean.class);
+    public static final ContextKey<String> MOBCOMPAT_LIFECYCLE =
+            ContextKey.volatileOf("mobcompat.lifecycle", String.class);
+    public static final ContextKey<String> MOBCOMPAT_ACTOR_TYPE =
+            ContextKey.of("mobcompat.actor_type", String.class);
+    public static final ContextKey<Boolean> MOBCOMPAT_CIVILIAN =
+            ContextKey.volatileOf("mobcompat.civilian", Boolean.class);
+    public static final ContextKey<Boolean> MOBCOMPAT_QUEST_GIVER =
+            ContextKey.volatileOf("mobcompat.quest_giver", Boolean.class);
+    public static final ContextKey<Boolean> MOBCOMPAT_TEMPORARY =
+            ContextKey.of("mobcompat.temporary", Boolean.class);
+    public static final ContextKey<String> MOBCOMPAT_FACTION_ALIGNMENT =
+            ContextKey.volatileOf("mobcompat.faction_alignment", String.class);
 
     // --- Heartstead (pueblovivo, owned by HeartsteadContextSource) -----------------------------
     public static final ContextKey<Boolean> HEARTSTEAD_PRESENT =

@@ -1,130 +1,175 @@
 package dev.otectus.mcaconversations.scene;
 
+import dev.otectus.mcaconversations.FeatureId;
 import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.McaConversationsConfig;
-import dev.otectus.mcaconversations.FeatureId;
 import dev.otectus.mcaconversations.chat.ChatDelivery;
+import dev.otectus.mcaconversations.chat.UtteranceAudience;
 import dev.otectus.mcaconversations.chat.VillagerAttention;
-import dev.otectus.mcaconversations.compat.McaCompat;
 import dev.otectus.mcaconversations.compat.CapitalsCompat;
+import dev.otectus.mcaconversations.compat.McaCompat;
 import dev.otectus.mcaconversations.compat.ReputationBridge;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons;
+import dev.otectus.mcaconversations.conversation.ConversationCatalog;
+import dev.otectus.mcaconversations.conversation.ConversationCatalogLoader;
+import dev.otectus.mcaconversations.conversation.DeliveryIntent;
+import dev.otectus.mcaconversations.conversation.TopicEntry;
+import dev.otectus.mcaconversations.conversation.TopicGate;
 import dev.otectus.mcaconversations.court.CourtMemorySavedData;
 import dev.otectus.mcaconversations.history.CommitmentRecord;
 import dev.otectus.mcaconversations.history.EpisodeRecord;
 import dev.otectus.mcaconversations.history.History;
 import dev.otectus.mcaconversations.history.NarrativeValue;
 import dev.otectus.mcaconversations.history.PairHistory;
+import dev.otectus.mcaconversations.history.PrivacyLevel;
+import dev.otectus.mcaconversations.hub.DynamicHub;
+import dev.otectus.mcaconversations.hub.HubDomain;
+import dev.otectus.mcaconversations.locale.VariantPools;
+import dev.otectus.mcaconversations.social.journal.SocialJournalService;
+import dev.otectus.mcaconversations.social.journal.SocialLifeSavedData;
+import dev.otectus.mcaconversations.social.journal.StateChangeNoticeLedger;
 import dev.otectus.mcaconversations.template.SlotRenderer;
+import dev.otectus.mcaconversations.util.WorldClock;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalLong;
 import java.util.Set;
+import java.util.TreeMap;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Predicate;
 
 /**
- * Villagers who bring something up.
- *
- * <p>Everything needed for this existed and none of it was connected. {@link InitiativeGate} could
- * decide whether a villager may speak first, {@link BusyState} could say whether now is a bad moment,
- * {@link ScenePurpose} ranked ten reasons by how much of the player's attention each is worth
- * interrupting for, and a daily budget bounded the lot. The only caller was the proximity greeting,
- * which passes {@code Weight.BARK} and says hello. Nine of the ten purposes had no runtime path at
- * all, so a promise could come due, a rupture could sit unacknowledged, and a villager's own
- * situation could change, and none of it would ever be mentioned unless the player happened to ask.
- *
- * <h2>What it will raise</h2>
- *
- * <p>Four things, each read from a record that already exists — never from a guess, and never from a
- * generic sense that it has been a while:
- *
- * <ol>
- *   <li>a promise that has come due;</li>
- *   <li>a rupture between them that has not been acknowledged;</li>
- *   <li>a thread they left open and that is ready to pick up;</li>
- *   <li>their own situation having changed since the two of them last spoke.</li>
- * </ol>
- *
- * <p>A fifth is live only with MCA: Reputation installed: the village has just changed its mind about
- * this player, and this resident knows a deed behind it. It is held to the same standard as the four
- * above — a recorded crossing and a deed this villager actually knows, never a general sense that the
- * player has been doing well.
- *
- * <p>{@code LOW_STAKES} is deliberately absent. With nothing else outstanding it would fire every
- * day, and unlike the four above there is no record behind it to make it true.
- *
- * <h2>One line, and then it is the player's move</h2>
- *
- * <p>An initiative is a bark: the villager says the one sentence and stops. No screen opens, no input
- * is taken, and nothing is waiting for an answer. The follow-through is already built — {@code
- * DynamicHub} draws its contextual entries from the same threads and episodes this planner reads, so
- * a villager who has just mentioned a thread is already offering to continue it when the player walks
- * over. That is why nothing is frozen across the gap and there is nothing to invalidate.
- *
- * <p>The line itself is authored per purpose rather than taken from a scene. Every one of the shipped
- * scenes is a {@code topic:*} scene the player chooses, so a director call for {@code REPAIR} would
- * find nothing to say; and a scene opener is written to be followed by choices, which a bark is not.
+ * Villagers who bring something up — with a verified reason, an actionable follow-up route,
+ * atomic reservation/delivery, and a persisted per-player notice ledger so unchanged village news
+ * is never replayed in a chorus.
  */
 public final class InitiativePlanner {
 
-    /** Lang prefix for the four bark pools. Spoken from here, never named by a dialogue file. */
+    /** Lang prefix for initiative bark pools. */
     public static final String PHRASE_PREFIX = "conversations.initiative.";
+
+    /** Maximum age (in days) of an unannounced legacy episode before treating it as stale backlog. */
+    public static final long MAX_BACKLOG_AGE_DAYS = 7L;
+
+    /** Ticks a queued initiative may wait before its pending reservation lapses. */
+    static final long PENDING_TTL_TICKS = 200L;
+    static final int MAX_PENDING = 1024;
+
+    private static final AtomicLong NEXT_TOKEN = new AtomicLong(1L);
+
+    /** Reservation entry pairing a monotonic token with its expiry tick. */
+    record Reservation(long token, long expiresAtTick) {
+    }
+
+    /** villager|player -> active reservation (transient, bounded). */
+    private static final Map<String, Reservation> PENDING = Collections.synchronizedMap(
+            new LinkedHashMap<>(16, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, Reservation> eldest) {
+                    return size() > MAX_PENDING;
+                }
+            });
+
+    /** player -> active player-wide reservation so two villagers never queue simultaneously for one player. */
+    private static final Map<UUID, Reservation> PLAYER_PENDING = Collections.synchronizedMap(
+            new LinkedHashMap<>(16, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<UUID, Reservation> eldest) {
+                    return size() > MAX_PENDING;
+                }
+            });
 
     private InitiativePlanner() {
     }
 
     /**
-     * Something a villager has to say first, and the words for saying it.
-     *
-     * @param purpose why they are speaking, which is what the gate and the budget are told
-     * @param slot    the one concrete thing the line names — the promised item — or empty when the
-     *                line stands on its own
+     * Concrete, verified state-change candidate with stable provenance, revision, and follow-up route.
      */
-    public record Opening(ScenePurpose purpose, Optional<NarrativeValue> slot) {
+    public record StateChangeCandidate(
+            UUID episodeId,
+            String sourceEventKey,
+            String revision,
+            String topic,
+            HubDomain domain,
+            int salience,
+            long updatedDay,
+            long expiresDay) {
 
-        /** The lang key for this opening's pool. */
-        public String phrase() {
-            return PHRASE_PREFIX + purpose.key();
+        /** Domain-specific phrase pool if authored, falling back to generic state_change. */
+        public String domainPhraseKey() {
+            return PHRASE_PREFIX + "state_change." + domain.key();
         }
     }
 
     /**
-     * Which purposes are live for this pair, from records alone.
-     *
-     * <p>Pure, and the whole of the detection rule. Order of insertion does not matter — the caller
-     * ranks with {@link InitiativeGate#mostImportant}, which is the same ordering the plan uses for
-     * how much interrupting somebody each class is worth.
+     * Something a villager has to say first, and the words/provenance for saying it.
      */
+    public record Opening(
+            ScenePurpose purpose,
+            Optional<NarrativeValue> slot,
+            Optional<StateChangeCandidate> stateChange) {
+
+        public Opening(ScenePurpose purpose, Optional<NarrativeValue> slot) {
+            this(purpose, slot, Optional.empty());
+        }
+
+        /** The lang key for this opening's pool (domain-specific for actionable state changes). */
+        public String phrase() {
+            if (purpose == ScenePurpose.STATE_CHANGE && stateChange.isPresent()) {
+                String domainKey = stateChange.get().domainPhraseKey();
+                if (VariantPools.hasKey("dialogue." + domainKey)) {
+                    return domainKey;
+                }
+            }
+            return PHRASE_PREFIX + purpose.key();
+        }
+    }
+
+    // --- Pure detection & provenance selection ---------------------------------------------------
+
     static Set<ScenePurpose> candidates(PairHistory pair, List<EpisodeRecord> liveEpisodes, long today) {
         return candidates(pair, liveEpisodes, today, false, false);
     }
 
-    /**
-     * The same rule with the one thing that is not read from this pair's own records: whether the
-     * village has just changed its mind about this player and this villager is one to say so.
-     *
-     * <p>Passed in rather than looked up, so the detection rule stays pure and testable while the
-     * three conditions behind the flag ({@link dev.otectus.mcaconversations.compat.ReputationBridge
-     * #hasStandingRemark}) stay in the bridge that knows about the optional mod.
-     */
     static Set<ScenePurpose> candidates(PairHistory pair, List<EpisodeRecord> liveEpisodes, long today,
                                         boolean standingRemark) {
         return candidates(pair, liveEpisodes, today, standingRemark, false);
     }
 
-    /**
-     * The same rule again with the second flag no pair record can supply: this villager's own place at
-     * court has just changed, and they have not mentioned it yet.
-     *
-     * <p>Passed in for the same reason {@code standingRemark} is — the detection rule stays pure, and
-     * the court memory and the optional mod behind it stay in {@link #hasCourtRemark}.
-     */
     static Set<ScenePurpose> candidates(PairHistory pair, List<EpisodeRecord> liveEpisodes, long today,
                                         boolean standingRemark, boolean courtRemark) {
+        return candidates(pair, liveEpisodes, today, standingRemark, courtRemark,
+                null, null, null, topic -> true);
+    }
+
+    /**
+     * Full pure candidate evaluator enforcing real actionable state changes, privacy, shared-event
+     * deduplication, notice-ledger suppression, and follow-up topic reachability.
+     */
+    public static Set<ScenePurpose> candidates(
+            PairHistory pair,
+            List<EpisodeRecord> liveEpisodes,
+            long today,
+            boolean standingRemark,
+            boolean courtRemark,
+            UUID speakerId,
+            UUID playerId,
+            StateChangeNoticeLedger noticeLedger,
+            Predicate<String> topicReachable) {
         Set<ScenePurpose> out = new LinkedHashSet<>();
         if (pair != null) {
             if (!pair.due(today).isEmpty()) {
@@ -137,7 +182,8 @@ public final class InitiativePlanner {
                 out.add(ScenePurpose.RESUME);
             }
         }
-        if (changedSinceTheyLastSpoke(pair, liveEpisodes)) {
+        if (selectStateChange(pair, liveEpisodes, today, speakerId, playerId, noticeLedger, topicReachable)
+                .isPresent()) {
             out.add(ScenePurpose.STATE_CHANGE);
         }
         if (standingRemark) {
@@ -150,24 +196,133 @@ public final class InitiativePlanner {
     }
 
     /**
-     * Whether the villager's own situation has moved on since this player last heard about it.
-     *
-     * <p>Anchored on when the two of them last spoke rather than on a fixed number of days, so the
-     * player who was here yesterday and the player who has been away a season are each told the thing
-     * that is news <em>to them</em>. A pair that has never spoken is not owed an update on anything.
+     * Selects the single highest-salience, verified, actionable state-change episode that this
+     * player is allowed to hear, has a reachable follow-up topic, and has NOT already been
+     * announced to this player at its current meaningful revision.
      */
-    private static boolean changedSinceTheyLastSpoke(PairHistory pair, List<EpisodeRecord> liveEpisodes) {
+    public static Optional<StateChangeCandidate> selectStateChange(
+            PairHistory pair,
+            List<EpisodeRecord> liveEpisodes,
+            long today,
+            UUID speakerId,
+            UUID playerId,
+            StateChangeNoticeLedger noticeLedger,
+            Predicate<String> topicReachable) {
         if (pair == null || liveEpisodes == null || liveEpisodes.isEmpty()) {
-            return false;
+            return Optional.empty();
         }
-        java.util.OptionalLong lastTalked = pair.lastTalkedDay();
-        if (lastTalked.isEmpty()) {
-            return false;
+        OptionalLong lastTalkedOpt = pair.lastTalkedDay();
+        if (lastTalkedOpt.isEmpty()) {
+            return Optional.empty();
         }
-        return liveEpisodes.stream().anyMatch(episode -> episode.updatedDay() > lastTalked.getAsLong());
+        long lastTalked = lastTalkedOpt.getAsLong();
+        Predicate<String> routeCheck = topicReachable == null ? t -> true : topicReachable;
+
+        List<StateChangeCandidate> eligible = new ArrayList<>();
+        for (EpisodeRecord ep : liveEpisodes) {
+            if (ep == null || !ep.isLive(today)) {
+                continue;
+            }
+            if (ep.privacy() == PrivacyLevel.SPEAKER_ONLY) {
+                continue;
+            }
+            // Private/personal episode involving specific participants: never leak to outsiders.
+            if (playerId != null && !ep.participants().isEmpty()
+                    && !ep.participants().contains(playerId)
+                    && ep.privacy() != PrivacyLevel.PUBLIC) {
+                continue;
+            }
+            // Already explicitly witnessed by this player (and not an updated participant thread): not news.
+            if (playerId != null && ep.witnessedBy().contains(playerId.toString())
+                    && !ep.participants().contains(playerId)) {
+                continue;
+            }
+            // Must have moved on after last talk, OR had a genuine non-initial same-day transition.
+            boolean movedAfterTalk = ep.updatedDay() > lastTalked;
+            boolean sameDayProgression = ep.updatedDay() == lastTalked
+                    && ep.updatedDay() == today
+                    && ep.createdDay() <= today
+                    && (ep.state().isTerminal() || ep.state() != dev.otectus.mcaconversations.history.EpisodeState.ACTIVE
+                        || !ep.payload().isEmpty());
+            if (!movedAfterTalk && !sameDayProgression) {
+                continue;
+            }
+            // Conservative legacy-backlog guard: stale updates older than MAX_BACKLOG_AGE_DAYS are not
+            // announced unprompted when upgrading an older world.
+            if (today - ep.updatedDay() > MAX_BACKLOG_AGE_DAYS) {
+                continue;
+            }
+
+            String topic = DynamicHub.topicOf(ep);
+            Optional<HubDomain> domain = HubDomain.ofTopic(topic);
+            if (domain.isEmpty() || !routeCheck.test(topic)) {
+                continue; // No verified, playable follow-up route: suppress the teaser.
+            }
+
+            String sourceEventKey = sourceEventKeyFor(ep);
+            String revision = revisionFor(ep);
+            if (noticeLedger != null && playerId != null) {
+                if (noticeLedger.hasDelivered(playerId, sourceEventKey, revision)
+                        || noticeLedger.hasDeliveredForEpisode(playerId, speakerId, ep.id(), revision)) {
+                    continue; // Already announced at this exact revision to this player.
+                }
+            }
+
+            long expiresDay = ep.expiresDay().isPresent()
+                    ? ep.expiresDay().getAsLong()
+                    : today + MAX_BACKLOG_AGE_DAYS;
+            eligible.add(new StateChangeCandidate(
+                    ep.id(), sourceEventKey, revision, topic, domain.get(),
+                    ep.salience(), ep.updatedDay(), expiresDay));
+        }
+        if (eligible.isEmpty()) {
+            return Optional.empty();
+        }
+        eligible.sort(Comparator
+                .comparingInt(StateChangeCandidate::salience).reversed()
+                .thenComparing(Comparator.comparingLong(StateChangeCandidate::updatedDay).reversed())
+                .thenComparing(StateChangeCandidate::sourceEventKey)
+                .thenComparing(StateChangeCandidate::episodeId));
+        return Optional.of(eligible.get(0));
     }
 
-    /** The concrete thing the line names, for the one purpose that names one. */
+    /**
+     * Derives a stable source-event key. Public village-wide episodes shared by multiple witnesses
+     * collapse onto one shared source key so 20 residents never repeat the same public news;
+     * personal episodes remain scoped to their own episode UUID.
+     */
+    public static String sourceEventKeyFor(EpisodeRecord ep) {
+        if (ep == null) {
+            return "";
+        }
+        if (ep.privacy() == PrivacyLevel.PUBLIC) {
+            return "shared:" + ep.kind() + ":" + ep.subject() + ":" + ep.createdDay();
+        }
+        return "ep:" + ep.id();
+    }
+
+    /**
+     * Derives a meaningful content revision from state, payload, and milestones (excluding bare
+     * timestamp refreshes) so reloads or timestamp bumps never produce a spurious new revision,
+     * while genuine same-day state or fact changes do.
+     */
+    public static String revisionFor(EpisodeRecord ep) {
+        if (ep == null) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(ep.state().key());
+        if (!ep.payload().isEmpty()) {
+            TreeMap<String, String> sorted = new TreeMap<>();
+            ep.payload().forEach((k, v) -> sorted.put(k, v.kind().name() + ":" + v.raw()));
+            sb.append('#').append(Integer.toHexString(sorted.toString().hashCode()));
+        }
+        if (!ep.consumedMilestones().isEmpty()) {
+            sb.append('~').append(Integer.toHexString(new java.util.TreeSet<>(ep.consumedMilestones()).hashCode()));
+        }
+        return sb.toString().toLowerCase(Locale.ROOT);
+    }
+
     static Optional<NarrativeValue> slotFor(ScenePurpose purpose, PairHistory pair, long today) {
         if (purpose != ScenePurpose.DUE_COMMITMENT || pair == null) {
             return Optional.empty();
@@ -181,16 +336,55 @@ public final class InitiativePlanner {
                 || !McaConversationsConfig.dynamicFeature(FeatureId.HISTORY, false)) {
             return Optional.empty();
         }
+        if (MobCompatPersons.isNonSocialPerson(villager)) {
+            return Optional.empty();
+        }
+        Optional<Boolean> maySocialize = MobCompatBridge.maySocialize(villager, player);
+        if (maySocialize.isPresent() && !maySocialize.get()) {
+            return Optional.empty();
+        }
         try {
             PairHistory pair = History.pair(villager, player).orElse(null);
             List<EpisodeRecord> live = History.of(villager)
                     .map(history -> history.liveEpisodes(today))
                     .orElse(List.of());
-            Set<ScenePurpose> candidates = candidates(pair, live, today,
-                    ReputationBridge.hasStandingRemark(player, villager, gameTime(villager)),
-                    hasCourtRemark(villager, today));
+            StateChangeNoticeLedger ledger = player.getServer() == null
+                    ? null
+                    : SocialLifeSavedData.get(player.getServer()).stateChangeNotices();
+            UUID canonicalSpeaker = SocialJournalService.resolveCanonicalCharacterId(villager);
+            ConversationCatalog catalog = ConversationCatalogLoader.active();
+            Predicate<String> topicReachable = topic -> {
+                Optional<TopicEntry> entry = catalog.topic(topic);
+                return entry.map(e -> TopicGate.allows(e, villager, player)).orElse(true);
+            };
+            Optional<StateChangeCandidate> sc = selectStateChange(
+                    pair, live, today, canonicalSpeaker, player.getUUID(), ledger, topicReachable);
+            Set<ScenePurpose> candidates = new LinkedHashSet<>();
+            if (pair != null) {
+                if (!pair.due(today).isEmpty()) {
+                    candidates.add(ScenePurpose.DUE_COMMITMENT);
+                }
+                if (pair.rupture().isPresent()) {
+                    candidates.add(ScenePurpose.REPAIR);
+                }
+                if (!pair.resumable(today).isEmpty()) {
+                    candidates.add(ScenePurpose.RESUME);
+                }
+            }
+            if (sc.isPresent()) {
+                candidates.add(ScenePurpose.STATE_CHANGE);
+            }
+            if (ReputationBridge.hasStandingRemark(player, villager, gameTime(villager))) {
+                candidates.add(ScenePurpose.STANDING_REMARK);
+            }
+            if (hasCourtRemark(villager, today)) {
+                candidates.add(ScenePurpose.COURT_REMARK);
+            }
             return InitiativeGate.mostImportant(candidates)
-                    .map(purpose -> new Opening(purpose, slotFor(purpose, pair, today)));
+                    .map(purpose -> new Opening(
+                            purpose,
+                            slotFor(purpose, pair, today),
+                            purpose == ScenePurpose.STATE_CHANGE ? sc : Optional.empty()));
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("initiative planning failed; villager stays quiet", t);
             return Optional.empty();
@@ -198,64 +392,61 @@ public final class InitiativePlanner {
     }
 
     /**
-     * Ticks a queued initiative may wait for delivery before its pending mark lapses. Longer than the
-     * typed-chat delay cap (60 ticks) plus the scheduler's ordering slack, so a line that is still on
-     * its way is never raised twice, and a line that was dropped frees the pair again soon after.
-     */
-    static final long PENDING_TTL_TICKS = 200L;
-    static final int MAX_PENDING = 1024;
-
-    /** villager|player -> tick the queued initiative lapses; transient, bounded. */
-    private static final java.util.Map<String, Long> PENDING = new java.util.LinkedHashMap<>(16, 0.75f, true) {
-        @Override
-        protected boolean removeEldestEntry(java.util.Map.Entry<String, Long> eldest) {
-            return size() > MAX_PENDING;
-        }
-    };
-
-    /**
-     * Finds, gates and queues — the whole attempt.
+     * Finds, gates, reserves atomically, and queues one initiative line.
      *
-     * <p>The order is load-bearing: the gate is asked before anything is said, and everything the line
-     * uses up — the daily budget, the cooldown, a court or standing remark, the attention hold — is
-     * spent only when the line is <em>delivered</em>. Before 1.8.3 it was spent when the line was
-     * queued, so a player who walked out of earshot during the typing delay lost a remark they never
-     * heard (handoff §2.1). A villager that has something to raise but is asleep, muted or inside its
-     * cooldown says nothing and keeps its budget for when it can; one whose line is dropped keeps it too.
-     *
-     * @return true when a line was queued, so the caller knows not to also greet
+     * <p>Reserves BEFORE calling {@link #speak} with a monotonic token so synchronous callbacks,
+     * delayed callbacks, dropped lines, and stale receipts are all handled atomically.
      */
     public static boolean tryRaise(Entity villager, ServerPlayer player, long today, long now) {
+        if (villager == null || player == null) {
+            return false;
+        }
         try {
-            String pendingKey = villager.getUUID() + "|" + player.getUUID();
-            if (pending(pendingKey, now)) {
-                return true;
-            }
-            Optional<Opening> opening = find(villager, player, today);
-            if (opening.isEmpty()) {
+            UUID playerId = player.getUUID();
+            String pendingKey = villager.getUUID() + "|" + playerId;
+            if (pending(pendingKey, now) || hasPlayerPendingReservation(playerId, now)) {
+                InitiativeGate.recordTrace(playerId, now, "initiative", "pending", false,
+                        "another unsolicited line is already in flight");
                 return false;
             }
-            ScenePurpose purpose = opening.get().purpose();
-            if (InitiativeGate.decide(villager, player, purpose, false,
-                    InitiativeGate.Weight.FULL, today, now).refused()) {
+            Optional<Opening> openingOpt = find(villager, player, today);
+            if (openingOpt.isEmpty()) {
+                return false;
+            }
+            Opening opening = openingOpt.get();
+            ScenePurpose purpose = opening.purpose();
+            InitiativeGate.Decision decision = InitiativeGate.decide(
+                    villager, player, purpose, false, InitiativeGate.Weight.FULL, today, now);
+            if (decision.refused()) {
+                InitiativeGate.recordTrace(playerId, now, "initiative", purpose.key(), false, decision.reason());
+                return false;
+            }
+
+            long token = reserve(pendingKey, playerId, now);
+            if (token < 0L) {
                 return false;
             }
             Runnable onDelivered = () -> {
-                PENDING.remove(pendingKey);
+                if (!consumeReservation(pendingKey, playerId, token)) {
+                    return; // Stale or replaced receipt: do not commit twice.
+                }
                 long deliveredAt = villager.getServer() == null ? now
                         : villager.getServer().overworld().getGameTime();
-                commit(villager, player, purpose, today, deliveredAt);
-                if (villager.getServer() != null) {
-                    dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(villager.getServer())
-                            .factMentions()
-                            .recordMention(villager.getUUID(), player.getUUID(),
-                                    "initiative:" + purpose.key(), today, 0);
-                }
+                long deliveredDay = villager.getServer() == null ? today
+                        : WorldClock.gameDay(villager.getServer());
+                commit(villager, player, opening, deliveredDay, deliveredAt);
+                InitiativeGate.recordTrace(playerId, deliveredAt, "initiative", purpose.key(), true, "delivered");
             };
-            if (!speak(villager, player, opening.get(), onDelivered)) {
+            Runnable onDropped = () -> {
+                releaseReservation(pendingKey, playerId, token);
+                InitiativeGate.recordTrace(playerId, now, "initiative", purpose.key(), false, "dropped_before_delivery");
+            };
+
+            if (!speak(villager, player, opening, onDelivered, onDropped)) {
+                releaseReservation(pendingKey, playerId, token);
+                InitiativeGate.recordTrace(playerId, now, "initiative", purpose.key(), false, "no_line_resolved");
                 return false;
             }
-            PENDING.put(pendingKey, now + PENDING_TTL_TICKS);
             return true;
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("initiative delivery failed; villager stays quiet", t);
@@ -263,52 +454,143 @@ public final class InitiativePlanner {
         }
     }
 
+    /**
+     * Reserves pair and player slots atomically before scheduling delivery.
+     * Returns a positive token on success, or {@code -1L} if either slot is already reserved.
+     */
+    public static long reserve(String pairKey, UUID playerId, long now) {
+        synchronized (PENDING) {
+            if ((pairKey != null && pending(pairKey, now))
+                    || (playerId != null && hasPlayerPendingReservation(playerId, now))) {
+                return -1L;
+            }
+            long token = NEXT_TOKEN.incrementAndGet();
+            Reservation res = new Reservation(token, now + PENDING_TTL_TICKS);
+            if (pairKey != null) {
+                PENDING.put(pairKey, res);
+            }
+            if (playerId != null) {
+                PLAYER_PENDING.put(playerId, res);
+            }
+            return token;
+        }
+    }
+
+    /** Consumes a reservation iff {@code token} still matches (guards against duplicate/stale receipts). */
+    public static boolean consumeReservation(String pairKey, UUID playerId, long token) {
+        boolean matched = false;
+        synchronized (PENDING) {
+            Reservation cur = pairKey == null ? null : PENDING.get(pairKey);
+            if (cur != null && cur.token() == token) {
+                PENDING.remove(pairKey);
+                matched = true;
+            }
+        }
+        synchronized (PLAYER_PENDING) {
+            Reservation cur = playerId == null ? null : PLAYER_PENDING.get(playerId);
+            if (cur != null && cur.token() == token) {
+                PLAYER_PENDING.remove(playerId);
+                matched = true;
+            }
+        }
+        return matched;
+    }
+
+    /** Releases a failed or dropped reservation without spending any budget or notice. */
+    public static void releaseReservation(String pairKey, UUID playerId, long token) {
+        consumeReservation(pairKey, playerId, token);
+    }
+
     /** True while an initiative for this pair is queued and not yet delivered or lapsed. */
     static boolean pending(String key, long now) {
-        Long until = PENDING.get(key);
-        if (until == null) {
+        Reservation res = PENDING.get(key);
+        if (res == null) {
             return false;
         }
-        if (now >= until) {
-            PENDING.remove(key);
+        if (now >= res.expiresAtTick()) {
+            PENDING.remove(key, res);
             return false;
         }
         return true;
     }
 
+    /** True while ANY ordinary unsolicited line is already in flight for {@code playerId}. */
+    public static boolean hasPlayerPendingReservation(UUID playerId, long now) {
+        if (playerId == null) {
+            return false;
+        }
+        Reservation res = PLAYER_PENDING.get(playerId);
+        if (res == null) {
+            return false;
+        }
+        if (now >= res.expiresAtTick()) {
+            PLAYER_PENDING.remove(playerId, res);
+            return false;
+        }
+        return true;
+    }
+
+    public static void clearPlayer(UUID playerId) {
+        if (playerId == null) {
+            return;
+        }
+        PLAYER_PENDING.remove(playerId);
+        String suffix = "|" + playerId;
+        synchronized (PENDING) {
+            PENDING.keySet().removeIf(k -> k.endsWith(suffix));
+        }
+    }
+
     /** Test seam and server-stop path. */
     public static void resetPending() {
         PENDING.clear();
+        PLAYER_PENDING.clear();
+    }
+
+    /** Backwards-compatible commit helper. */
+    static void commit(Entity villager, ServerPlayer player, ScenePurpose purpose, long today, long now) {
+        commit(villager, player, new Opening(purpose, Optional.empty(), Optional.empty()), today, now);
     }
 
     /**
-     * What a delivered initiative spends. Runs once, from the line's delivery receipt, and never for a
-     * line that was dropped on its way.
+     * What a delivered initiative spends. Runs once, from the line's delivery receipt, using the
+     * delivery clock (safe across midnight), and never for a dropped line.
      */
-    static void commit(Entity villager, ServerPlayer player, ScenePurpose purpose, long today, long now) {
+    static void commit(Entity villager, ServerPlayer player, Opening opening, long deliveredDay, long deliveredAt) {
+        ScenePurpose purpose = opening.purpose();
         if (purpose == ScenePurpose.COURT_REMARK) {
-            // Spent the moment it is heard: one promotion is remarked on once, to whoever was
-            // there to hear it, and never again by the same villager.
             markCourtRemarked(villager);
         }
         if (purpose == ScenePurpose.STANDING_REMARK) {
-            // Spent the moment it is heard, so the next resident the player walks past does not
-            // congratulate them on the same thing. Untaken notes time out on their own.
-            ReputationBridge.consumeStandingRemark(player.getUUID(), now);
+            ReputationBridge.consumeStandingRemark(player.getUUID(), deliveredAt);
         }
-        InitiativeGate.record(villager, player, purpose, InitiativeGate.Weight.FULL, today, now);
-        attend(villager, player, now);
+        InitiativeGate.record(villager, player, purpose, InitiativeGate.Weight.FULL, deliveredDay, deliveredAt);
+        if (villager.getServer() != null) {
+            SocialLifeSavedData life = SocialLifeSavedData.get(villager.getServer());
+            UUID canonicalSpeaker = SocialJournalService.resolveCanonicalCharacterId(villager);
+            life.factMentions().recordMention(
+                    canonicalSpeaker, player.getUUID(),
+                    "initiative:" + purpose.key(), deliveredDay, 0);
+            if (purpose == ScenePurpose.STATE_CHANGE && opening.stateChange().isPresent()) {
+                StateChangeCandidate sc = opening.stateChange().get();
+                life.recordStateChangeNoticeDelivered(player.getUUID(),
+                        new StateChangeNoticeLedger.DeliveredNotice(
+                                sc.sourceEventKey(),
+                                sc.revision(),
+                                canonicalSpeaker,
+                                sc.episodeId(),
+                                sc.topic(),
+                                sc.domain().key(),
+                                deliveredDay,
+                                sc.expiresDay(),
+                                false));
+            }
+        }
+        attend(villager, player, deliveredAt);
     }
 
-    /**
-     * Says the line.
-     *
-     * <p>Built through MCA's own translatable path so the villager's personality and age voice apply,
-     * and delivered through {@link ChatDelivery}, which pins the pooled variant on the server — so two
-     * villagers raising the same kind of thing do not read as one narrator, and the same villager does
-     * not use the same wording twice running.
-     */
-    private static boolean speak(Entity villager, ServerPlayer player, Opening opening, Runnable onDelivered) {
+    private static boolean speak(Entity villager, ServerPlayer player, Opening opening,
+                                 Runnable onDelivered, Runnable onDropped) {
         List<Object> args = new ArrayList<>(1);
         opening.slot().ifPresent(value -> args.add(render(value, villager)));
         Optional<Component> line = McaCompat
@@ -318,17 +600,24 @@ public final class InitiativePlanner {
             return false;
         }
         Component finalLine = preserveWarmGreeting(villager, player, opening.purpose(), line.get());
+        // Player-specific updates (state changes, promises, repairs, resumes) are strictly private
+        // to the recipient so bystanders never see or hear another player's personal news.
+        UtteranceAudience audience = isPrivateInitiative(opening.purpose())
+                ? UtteranceAudience.participantOnly("personal initiative: " + opening.purpose().key())
+                : null;
         ChatDelivery.villagerSays(villager, player, finalLine, 0,
-                (dev.otectus.mcaconversations.chat.UtteranceAudience) null,
-                dev.otectus.mcaconversations.conversation.DeliveryIntent.initiative(onDelivered));
+                audience,
+                DeliveryIntent.initiative(onDelivered, onDropped));
         return true;
     }
 
-    /**
-     * Warm Greeting Preservation (Runecraft Ch. 06 / CONV-201): whenever speaking with a warm
-     * contact without active argument tension, prepend the relationship salutation clause ahead of
-     * operational initiative hooks so warm greetings survive busy queues.
-     */
+    static boolean isPrivateInitiative(ScenePurpose purpose) {
+        return purpose == ScenePurpose.STATE_CHANGE
+                || purpose == ScenePurpose.DUE_COMMITMENT
+                || purpose == ScenePurpose.REPAIR
+                || purpose == ScenePurpose.RESUME;
+    }
+
     private static Component preserveWarmGreeting(
             Entity villager,
             ServerPlayer player,
@@ -356,7 +645,7 @@ public final class InitiativePlanner {
                         .getDialogueLine(villager, player, headerOpt.get().salutationKey())
                         .map(built -> (Component) built);
                 if (greeting.isPresent()) {
-                    return net.minecraft.network.chat.Component.empty()
+                    return Component.empty()
                             .append(greeting.get())
                             .append(" ")
                             .append(leadLine);
@@ -381,13 +670,6 @@ public final class InitiativePlanner {
         };
     }
 
-    /**
-     * Whether this villager was given a court office recently enough to still be telling people.
-     *
-     * <p>Three gates, in the order that costs least: the switch, then the mod, then the memory. With
-     * MCA Capitals absent the memory is empty anyway, but a check that reaches storage on every
-     * approach scan of every villager is not one to leave to that.
-     */
     private static boolean hasCourtRemark(Entity villager, long today) {
         try {
             if (!McaConversationsConfig.COMMON.capitalRoleRemarkEnabled.get()
@@ -416,18 +698,15 @@ public final class InitiativePlanner {
         }
     }
 
-    /** The villager's own clock, which is the one the remark window is measured against. */
     private static long gameTime(Entity villager) {
         return villager.level() instanceof ServerLevel level ? level.getGameTime() : 0L;
     }
 
-    /** Renders the one slot a bark can carry, falling back the way every other slot does. */
     private static Component render(NarrativeValue value, Entity villager) {
         ServerLevel level = villager.level() instanceof ServerLevel serverLevel ? serverLevel : null;
         return SlotRenderer.render(value, level);
     }
 
-    /** Stop and face them, exactly as a greeting does — a line said over a shoulder is not raised. */
     private static void attend(Entity villager, ServerPlayer player, long now) {
         int ticks = McaConversationsConfig.chatModeAttentionTicks();
         if (ticks > 0) {

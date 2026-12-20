@@ -131,6 +131,58 @@ public final class MobCompatClassifier {
             "pyromancer", MobCompatSubRole.WIZARD_PYROMANCER,
             "cryomancer", MobCompatSubRole.WIZARD_CRYOMANCER);
 
+    /** Verified Fantasy Knights & Factions (villagerpatrols 1.0.3) humanoid roster. */
+    private static final Map<String, MobCompatSubRole> KNOWN_FANTASY_FACTIONS = Map.ofEntries(
+            Map.entry("knight", MobCompatSubRole.FACTION_KNIGHT),
+            Map.entry("knight_shield", MobCompatSubRole.FACTION_KNIGHT),
+            Map.entry("knight_leader", MobCompatSubRole.FACTION_KNIGHT_LEADER),
+            Map.entry("village_guard", MobCompatSubRole.FACTION_VILLAGE_GUARD),
+            Map.entry("village_guard_leader", MobCompatSubRole.FACTION_VILLAGE_GUARD),
+            Map.entry("male_healer", MobCompatSubRole.FACTION_HEALER),
+            Map.entry("female_healer", MobCompatSubRole.FACTION_HEALER),
+            Map.entry("male_wizard", MobCompatSubRole.FACTION_WIZARD),
+            Map.entry("female_wizard", MobCompatSubRole.FACTION_WIZARD),
+            Map.entry("elf", MobCompatSubRole.FACTION_ELF),
+            Map.entry("dwarf", MobCompatSubRole.FACTION_DWARF),
+            Map.entry("male_villager", MobCompatSubRole.FACTION_TRAVELER),
+            Map.entry("female_villager", MobCompatSubRole.FACTION_TRAVELER),
+            Map.entry("evil_knight", MobCompatSubRole.FACTION_EVIL_KNIGHT),
+            Map.entry("evil_knight_shield", MobCompatSubRole.FACTION_EVIL_KNIGHT),
+            Map.entry("evil_knight_leader", MobCompatSubRole.FACTION_EVIL_KNIGHT),
+            Map.entry("bandit", MobCompatSubRole.FACTION_BANDIT),
+            Map.entry("orc", MobCompatSubRole.FACTION_ORC),
+            Map.entry("evil_wizard", MobCompatSubRole.FACTION_OUTLAW_MAGE),
+            Map.entry("vampire", MobCompatSubRole.FACTION_OUTLAW_MAGE),
+            Map.entry("male_vampire_villager", MobCompatSubRole.FACTION_OUTLAW_MAGE),
+            Map.entry("female_vampire_villager", MobCompatSubRole.FACTION_OUTLAW_MAGE),
+            Map.entry("shadow", MobCompatSubRole.FACTION_OUTLAW_MAGE),
+            Map.entry("human_pillager", MobCompatSubRole.FACTION_ILLAGER_MERCENARY),
+            Map.entry("human_vindicator", MobCompatSubRole.FACTION_ILLAGER_MERCENARY),
+            Map.entry("human_evoker", MobCompatSubRole.FACTION_ILLAGER_MERCENARY),
+            Map.entry("human_swordsman", MobCompatSubRole.FACTION_ILLAGER_MERCENARY),
+            Map.entry("human_archer", MobCompatSubRole.FACTION_ILLAGER_MERCENARY),
+            Map.entry("human_horseman", MobCompatSubRole.FACTION_ILLAGER_MERCENARY),
+            Map.entry("human_ravager_rider", MobCompatSubRole.FACTION_ILLAGER_MERCENARY),
+            Map.entry("human_witch", MobCompatSubRole.FACTION_ILLAGER_MERCENARY));
+
+    private static final Set<String> EXCLUDED_FANTASY_FACTIONS = Set.of(
+            "camping_seat", "wizard_magic_projectile", "shadow_rider_spawn");
+
+    /** Verified Millager (Village Defenders 0.7.7) soldier roster. */
+    private static final Map<String, MobCompatSubRole> KNOWN_MILLAGERS = Map.of(
+            "swordmaster", MobCompatSubRole.MILLAGER_INFANTRY,
+            "mauler", MobCompatSubRole.MILLAGER_INFANTRY,
+            "rioter", MobCompatSubRole.MILLAGER_INFANTRY,
+            "breacher", MobCompatSubRole.MILLAGER_INFANTRY,
+            "archer", MobCompatSubRole.MILLAGER_ARCHER,
+            "scouter", MobCompatSubRole.MILLAGER_SCOUTER,
+            "lancer", MobCompatSubRole.MILLAGER_LANCER,
+            "doctor", MobCompatSubRole.MILLAGER_DOCTOR,
+            "commander", MobCompatSubRole.MILLAGER_COMMANDER);
+
+    private static final Set<String> EXCLUDED_MILLAGERS = Set.of(
+            "bee_golem", "explosive_arrow", "molotov_cocktail", "molotov_cocktail_plus", "tnt_projectile");
+
     private static final Set<String> ILLAGER_ADAPTER_PATHS = Set.of(
             "pillagers", "vindicators", "evokers", "illusioners",
             "illager_invasion", "savage_and_ravage", "it_takes_a_pillage",
@@ -246,6 +298,26 @@ public final class MobCompatClassifier {
             if ("recruits".equals(actorNs) || "recruits".equals(adapterPath)) {
                 return "villager_noble".equals(actorPath) ? MobCompatSubRole.RECRUIT_NOBLE : MobCompatSubRole.RECRUIT_SOLDIER;
             }
+            if ("villagerpatrols".equals(actorNs) || "fantasy_knights".equals(adapterPath)
+                    || "fantasy_knights_hostiles".equals(adapterPath)
+                    || "fantasy_factions".equals(adapterPath) || "villagerpatrols".equals(adapterPath)) {
+                if (EXCLUDED_FANTASY_FACTIONS.contains(actorPath)) {
+                    return null;
+                }
+                return KNOWN_FANTASY_FACTIONS.get(actorPath);
+            }
+            if ("millager".equals(actorNs) || "millager".equals(adapterPath)) {
+                if (EXCLUDED_MILLAGERS.contains(actorPath)) {
+                    return null;
+                }
+                if ("millager:commander".equals(hint) || "commander".equals(hint)) {
+                    return MobCompatSubRole.MILLAGER_COMMANDER;
+                }
+                return KNOWN_MILLAGERS.get(actorPath);
+            }
+        }
+        if ("millager:commander".equals(hint)) {
+            return MobCompatSubRole.MILLAGER_COMMANDER;
         }
 
         // 2. Fallback by adapter id / tag / unknown modded illager keywords.
@@ -266,6 +338,9 @@ public final class MobCompatClassifier {
             case "guardvillagers" -> MobCompatSubRole.VILLAGE_GUARD;
             case "recruits" -> MobCompatSubRole.RECRUIT_SOLDIER;
             case "workers" -> MobCompatSubRole.WORKER_LABORER;
+            case "fantasy_knights", "fantasy_knights_hostiles", "fantasy_factions", "villagerpatrols" ->
+                    KNOWN_FANTASY_FACTIONS.getOrDefault(actorPath, MobCompatSubRole.FACTION_KNIGHT);
+            case "millager" -> KNOWN_MILLAGERS.getOrDefault(actorPath, MobCompatSubRole.MILLAGER_INFANTRY);
             default -> null;
         };
     }

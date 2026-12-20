@@ -222,6 +222,7 @@ public final class NativeGuiIntegration {
             if (!ran) {
                 return false;
             }
+            Relationships.creditNativeSpokenExchange(villager, player, question, answer);
             if (stay.suppressedClose()) {
                 reopenMainIfStillTerminal(player, villager, question, revBefore);
             }

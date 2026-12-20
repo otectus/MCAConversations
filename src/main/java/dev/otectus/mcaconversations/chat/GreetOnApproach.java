@@ -3,6 +3,9 @@ package dev.otectus.mcaconversations.chat;
 import dev.otectus.mcaconversations.McaConversationsConfig;
 import dev.otectus.mcaconversations.chat.VillagerFinder.VillagerCandidate;
 import dev.otectus.mcaconversations.compat.McaCompat;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons;
+import dev.otectus.mcaconversations.conversation.DeliveryIntent;
 import dev.otectus.mcaconversations.personality.Personalities;
 import dev.otectus.mcaconversations.scene.InitiativeGate;
 import dev.otectus.mcaconversations.scene.InitiativePlanner;
@@ -12,37 +15,27 @@ import dev.otectus.mcaconversations.util.WorldClock;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Proactive greeting (spec §15 Phase 4, {@code chatModeGreetOnApproach}): a villager <em>may</em>
- * greet an opted-in player on the scan tick the player <em>enters</em> its hearing radius — never
- * merely for being inside it (edge detection, so standing in the square doesn't re-trigger).
+ * Coordinated crowd-aware proximity greeting and initiative scan ({@code chatModeGreetOnApproach}).
  *
- * <p>Whether a villager greets is a per-(villager, player, day) coin flip: {@code chatModeGreetChance}
- * scaled by personality (the peppy farmer usually says hi; the shy librarian rarely does), hashed
- * deterministically so leaving and re-entering the radius can never re-roll — but tomorrow's roll is a
- * fresh one. The hail itself is a genuine hello (the pool {@link GreetingPolicy} chooses for the pair's
- * relationship), tracked by its own {@code chatgreet.today} memory so it never consumes the GUI's
- * ask-how-you've-been budget.
- * At most one villager (the nearest eligible) greets per scan per player. Server thread only; scan
- * cadence is owned by the tick handler.
- *
- * <p><b>Since 1.5.0 this scan carries two things.</b> Before the greeting roll, each newly-entered
- * villager is asked whether it has something real to raise — a promise come due, an unacknowledged
- * rupture, a thread left open, a situation of its own that has changed (see
- * {@link InitiativePlanner}). If it has, that is what it says <em>instead</em> of hello: the same one
- * line, carrying something rather than nothing. The two halves keep separate switches and separate
- * budgets, so turning greetings off does not silence a due promise and vice versa.
+ * <p>Applies ONE shared per-recipient cooldown ({@code ambientPlayerCooldownTicks}) and ONE
+ * per-recipient pending reservation across both full initiatives and ordinary approach greetings,
+ * chooses at most one best eligible speaker with fair rotation and UUID tie-breaking, and commits
+ * cooldowns and greeting memory atomically on actual delivery rather than at dispatch.
  */
 public final class GreetOnApproach {
 
-    /** Daily proactive-hail budget, per villager→player (distinct from the checkin greet.today). */
+    /** Daily proactive-hail budget, per villager->player (distinct from the checkin greet.today). */
     private static final String GREET_MEMORY = "mcaconversations.chatgreet.today";
 
     /** Half a Minecraft day, matching the checkin cooldown convention in {@code greet.json}. */
@@ -69,26 +62,16 @@ public final class GreetOnApproach {
     /** Villagers each player was already near at the previous scan (edge-detection baseline). */
     private static final Map<UUID, Set<UUID>> INSIDE_LAST_SCAN = new ConcurrentHashMap<>();
 
-    /**
-     * When any villager last greeted each player (Stability spec §10.1). Crossing a busy square should
-     * get a greeting, not one from every villager the scan passes; each villager's own once-a-day
-     * limit still applies on top of this.
-     */
+    /** Kept in sync with {@link InitiativeGate} shared per-recipient cooldown. */
     private static final Map<UUID, Long> LAST_AMBIENT_GREET = new ConcurrentHashMap<>();
 
     private GreetOnApproach() {
     }
 
-    /** One scan over all online players. Caller gates on the config flags and the tick cadence. */
     public static void scan(MinecraftServer server) {
         scan(server, player -> true);
     }
 
-    /**
-     * One scan over the online players {@code due} selects. The tick handler passes the players whose
-     * turn it is this tick, so each player is still scanned once per 40 ticks but the server never
-     * scans all of them on the same tick (feedback remediation WP-D2).
-     */
     public static void scan(MinecraftServer server, java.util.function.Predicate<UUID> due) {
         double radius = McaConversationsConfig.chatModeRadius();
         long now = server.overworld().getGameTime();
@@ -108,26 +91,48 @@ public final class GreetOnApproach {
     }
 
     private static void scanPlayer(ServerPlayer player, double radius, long now) {
+        UUID playerId = player.getUUID();
         List<VillagerCandidate> candidates = VillagerFinder.candidates(player, radius);
         Set<UUID> current = new HashSet<>(candidates.size());
         for (VillagerCandidate c : candidates) {
             current.add(c.entity().getUUID());
         }
-        Set<UUID> entered = newlyEntered(INSIDE_LAST_SCAN.get(player.getUUID()), current);
-        INSIDE_LAST_SCAN.put(player.getUUID(), current);
+        Set<UUID> entered = newlyEntered(INSIDE_LAST_SCAN.get(playerId), current);
+        INSIDE_LAST_SCAN.put(playerId, current);
         if (entered.isEmpty()) {
             return;
         }
 
-        double baseChance = McaConversationsConfig.chatModeGreetChance();
-        boolean greetingsOn = McaConversationsConfig.COMMON.chatModeGreetOnApproach.get();
-        long gameDay = WorldClock.gameDay(player.level());
+        // Single shared gate before inspecting any crowd candidate: if this player already has an
+        // unsolicited line in flight or heard one inside ambientPlayerCooldownTicks, stay quiet.
+        if (!McaConversationsConfig.enableSocialInitiative()) {
+            InitiativeGate.recordTrace(playerId, now, "approach", "all", false, "enableSocialInitiative=false");
+            return;
+        }
+        if (InitiativePlanner.hasPlayerPendingReservation(playerId, now)
+                || InitiativeGate.isPlayerOnSharedCooldown(playerId, now)) {
+            InitiativeGate.recordTrace(playerId, now, "approach", "all", false, "shared_player_cooldown_or_pending");
+            return;
+        }
+        Long lastGreet = LAST_AMBIENT_GREET.get(playerId);
+        if (lastGreet != null && now >= lastGreet && now - lastGreet < McaConversationsConfig.ambientPlayerCooldownTicks()) {
+            InitiativeGate.recordTrace(playerId, now, "approach", "all", false, "ambient_player_cooldown");
+            return;
+        }
 
-        // Nearest newly-entered villager that has something to say; at most one speaker per scan
-        // per player, whichever of the two things they end up saying.
-        for (VillagerCandidate c : candidates) { // already nearest-first
-            if (!entered.contains(c.entity().getUUID())
-                    || !dev.otectus.mcaconversations.compat.Townstead.canTalk(c.entity())) {
+        List<VillagerCandidate> eligible = new ArrayList<>();
+        for (VillagerCandidate c : candidates) {
+            if (!entered.contains(c.entity().getUUID())) {
+                continue;
+            }
+            if (!dev.otectus.mcaconversations.compat.Townstead.canTalk(c.entity())) {
+                continue;
+            }
+            if (MobCompatPersons.isNonSocialPerson(c.entity())) {
+                continue;
+            }
+            Optional<Boolean> maySocialize = MobCompatBridge.maySocialize(c.entity(), player);
+            if (maySocialize.isPresent() && !maySocialize.get()) {
                 continue;
             }
             double mobCompatGreet = dev.otectus.mcaconversations.compat.mobcompat.MobCompatTendencies
@@ -135,24 +140,58 @@ public final class GreetOnApproach {
             if (mobCompatGreet <= 0.0D) {
                 continue;
             }
-            // Something real outranks a hello. It is the same single line either way, so a villager
-            // who is owed torches leads with the torches rather than spending the moment on "morning"
-            // and leaving the promise for the player to remember. Its own budget, gate and cooldown
-            // live in InitiativeGate, so this cannot make the world any more talkative than it was.
-            if (InitiativePlanner.tryRaise(c.entity(), player, gameDay, now)) {
-                return;
-            }
-            if (!greetingsOn) {
+            eligible.add(c);
+        }
+        if (eligible.isEmpty()) {
+            return;
+        }
+
+        // Fair rotation + stable tie-break: prefer speakers other than the last one who spoke,
+        // then nearest distance, then UUID order.
+        UUID lastSpeaker = InitiativeGate.lastSpeakerFor(playerId).orElse(null);
+        eligible.sort(Comparator
+                .comparing((VillagerCandidate c) -> c.entity().getUUID().equals(lastSpeaker))
+                .thenComparingDouble(c -> c.entity().distanceToSqr(player))
+                .thenComparing(c -> c.entity().getUUID()));
+
+        long gameDay = WorldClock.gameDay(player.level());
+
+        // Pass 1: choose the single highest-priority initiative across all eligible newly-entered
+        // candidates (never draining a backlog one NPC per scan without shared cooldown).
+        VillagerCandidate bestInitCandidate = null;
+        ScenePurpose bestPurpose = null;
+        for (VillagerCandidate c : eligible) {
+            Optional<InitiativePlanner.Opening> opening = InitiativePlanner.find(c.entity(), player, gameDay);
+            if (opening.isEmpty()) {
                 continue;
             }
-            String memoryId = MemoryIds.playerScoped(GREET_MEMORY, player.getUUID());
+            ScenePurpose purpose = opening.get().purpose();
+            if (InitiativeGate.decide(c.entity(), player, purpose, false,
+                    InitiativeGate.Weight.FULL, gameDay, now).refused()) {
+                continue;
+            }
+            if (bestPurpose == null || purpose.interruptionCost() < bestPurpose.interruptionCost()) {
+                bestPurpose = purpose;
+                bestInitCandidate = c;
+            }
+        }
+        if (bestInitCandidate != null
+                && InitiativePlanner.tryRaise(bestInitCandidate.entity(), player, gameDay, now)) {
+            return;
+        }
+
+        // Pass 2: ordinary approach greeting (at most one speaker, atomic reservation on delivery).
+        if (!McaConversationsConfig.COMMON.chatModeGreetOnApproach.get()) {
+            return;
+        }
+        double baseChance = McaConversationsConfig.chatModeGreetChance();
+        for (VillagerCandidate c : eligible) {
+            String memoryId = MemoryIds.playerScoped(GREET_MEMORY, playerId);
             if (McaCompat.hasMemory(c.entity(), memoryId)) {
-                continue; // already hailed this player today
+                continue;
             }
-            Long lastGreet = LAST_AMBIENT_GREET.get(player.getUUID());
-            if (lastGreet != null && now - lastGreet < McaConversationsConfig.ambientPlayerCooldownTicks()) {
-                continue; // another villager greeted this player moments ago
-            }
+            double mobCompatGreet = dev.otectus.mcaconversations.compat.mobcompat.MobCompatTendencies
+                    .greetMultiplier(c.entity());
             dev.otectus.mcaconversations.conversation.SocialFacts facts =
                     dev.otectus.mcaconversations.conversation.Relationships.facts(c.entity(), player);
             double weight = personalityWeight(McaCompat.getPersonality(c.entity()).orElse(""))
@@ -162,30 +201,59 @@ public final class GreetOnApproach {
                                     McaConversationsConfig.socialThresholds(),
                                     McaConversationsConfig.relationshipAwareDialogue()),
                             dev.otectus.mcaconversations.conversation.SocialPolicy.contact(facts));
-            if (!rollGreet(c.entity().getUUID(), player.getUUID(), gameDay, baseChance * weight)) {
-                continue; // not the greeting type today — no memory spent, tomorrow re-rolls
+            if (!rollGreet(c.entity().getUUID(), playerId, gameDay, baseChance * weight)) {
+                continue;
             }
-            // What the villager is doing right now decides whether the hello plays at all, after the
-            // roll and before the day's memory is spent: a suppressed greeting keeps its chance.
             TownsteadChatPolicy.Greeting greeting =
                     TownsteadChatPolicy.greeting(TownsteadChatPolicy.Facts.of(c.entity(), player));
             if (greeting == TownsteadChatPolicy.Greeting.SUPPRESS) {
                 continue;
             }
-            // Mute, what the villager is in the middle of, and the short real-time cooldown are
-            // all one policy and live in one place. A hail is a bark rather than a full initiative,
-            // so it does not spend the day's one chance to raise something that needs an answer.
-            if (InitiativeGate.decide(c.entity(), player, ScenePurpose.GREETING, false,
-                    InitiativeGate.Weight.BARK, gameDay, now).refused()) {
+            InitiativeGate.Decision gateDecision = InitiativeGate.decide(c.entity(), player, ScenePurpose.GREETING,
+                    false, InitiativeGate.Weight.BARK, gameDay, now);
+            if (gateDecision.refused()) {
+                InitiativeGate.recordTrace(playerId, now, "greeting", "greeting", false, gateDecision.reason());
                 continue;
             }
-            ChatModeDispatcher.proactiveGreet(c, player, now, greeting == TownsteadChatPolicy.Greeting.BRIEF);
-            LAST_AMBIENT_GREET.put(player.getUUID(), now);
-            InitiativeGate.record(c.entity(), player, ScenePurpose.GREETING,
-                    InitiativeGate.Weight.BARK, gameDay, now);
-            McaCompat.remember(c.entity(), memoryId, GREET_MEMORY_TICKS);
+
+            // Reserve atomically before enqueueing; commit memory & cooldown ONLY on actual delivery.
+            String pairKey = c.entity().getUUID() + "|" + playerId;
+            long token = InitiativePlanner.reserve(pairKey, playerId, now);
+            Runnable onDelivered = () -> {
+                if (!InitiativePlanner.consumeReservation(pairKey, playerId, token)) {
+                    return;
+                }
+                long deliveredAt = player.getServer() == null ? now
+                        : player.getServer().overworld().getGameTime();
+                long deliveredDay = player.getServer() == null ? gameDay
+                        : WorldClock.gameDay(player.getServer());
+                LAST_AMBIENT_GREET.put(playerId, deliveredAt);
+                InitiativeGate.record(c.entity(), player, ScenePurpose.GREETING,
+                        InitiativeGate.Weight.BARK, deliveredDay, deliveredAt);
+                McaCompat.remember(c.entity(), memoryId, GREET_MEMORY_TICKS);
+                InitiativeGate.recordTrace(playerId, deliveredAt, "greeting", "greeting", true, "delivered");
+            };
+            Runnable onDropped = () -> {
+                InitiativePlanner.releaseReservation(pairKey, playerId, token);
+                InitiativeGate.recordTrace(playerId, now, "greeting", "greeting", false, "dropped_before_delivery");
+            };
+            ChatModeDispatcher.proactiveGreet(c, player, now, greeting == TownsteadChatPolicy.Greeting.BRIEF,
+                    onDelivered, onDropped);
             return;
         }
+    }
+
+    /** Pure deterministic crowd selector testable without a running server. */
+    public static Optional<UUID> chooseBestSpeaker(List<UUID> orderedByDistance, UUID lastSpeaker) {
+        if (orderedByDistance == null || orderedByDistance.isEmpty()) {
+            return Optional.empty();
+        }
+        return orderedByDistance.stream()
+                .filter(id -> id != null)
+                .min(Comparator
+                        .comparing((UUID id) -> id.equals(lastSpeaker))
+                        .thenComparingInt(orderedByDistance::indexOf)
+                        .thenComparing(Comparator.naturalOrder()));
     }
 
     /** Multiplier on the greet chance for this personality (1.0 for unknown/neutral ones). */
@@ -197,11 +265,7 @@ public final class GreetOnApproach {
         return PERSONALITY_WEIGHT.getOrDefault(canonical, 1.0);
     }
 
-    /**
-     * Pure, deterministic per-(villager, player, day) greet roll: a splitmix64-style hash mapped to
-     * [0,1) and compared to {@code effectiveChance}. Same inputs → same answer all day (leaving and
-     * re-entering the radius cannot re-roll); a new day is a fresh flip.
-     */
+    /** Pure, deterministic per-(villager, player, day) greet roll. */
     static boolean rollGreet(UUID villager, UUID player, long gameDay, double effectiveChance) {
         if (effectiveChance >= 1.0) {
             return true;
@@ -218,15 +282,11 @@ public final class GreetOnApproach {
         h = (h ^ (h >>> 30)) * 0xBF58476D1CE4E5B9L;
         h = (h ^ (h >>> 27)) * 0x94D049BB133111EBL;
         h ^= (h >>> 31);
-        double unit = (h >>> 11) * 0x1.0p-53; // uniform [0,1)
+        double unit = (h >>> 11) * 0x1.0p-53;
         return unit < effectiveChance;
     }
 
-    /**
-     * Pure edge detection: the ids in {@code current} that were not in {@code previous} (null previous
-     * = first scan for this player: everyone present counts as newly entered, so a fresh login near a
-     * villager still gets one greeting attempt).
-     */
+    /** Pure edge detection: ids in {@code current} not present in {@code previous}. */
     static Set<UUID> newlyEntered(Set<UUID> previous, Set<UUID> current) {
         if (current.isEmpty()) {
             return Set.of();
@@ -243,13 +303,11 @@ public final class GreetOnApproach {
         return entered;
     }
 
-    /** Forgets proximity edges when the server stops. */
     public static void reset() {
         INSIDE_LAST_SCAN.clear();
         LAST_AMBIENT_GREET.clear();
     }
 
-    /** Drops a player's tracking on logout (mirrors {@code ChatModeSession.clear}). */
     public static void clear(UUID playerId) {
         INSIDE_LAST_SCAN.remove(playerId);
         LAST_AMBIENT_GREET.remove(playerId);

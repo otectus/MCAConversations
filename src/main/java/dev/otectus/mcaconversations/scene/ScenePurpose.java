@@ -102,9 +102,13 @@ public enum ScenePurpose {
         return this == ACUTE;
     }
 
-    /** True when this purpose counts against the daily unprompted-initiative cap (spec §11.2). */
+    /**
+     * True when this purpose counts against the daily unprompted-initiative cap (spec §11.2).
+     * Only genuinely acute emergencies bypass the daily budget; ordinary {@link #STATE_CHANGE}
+     * updates count so a village cannot drain a backlog of updates indefinitely.
+     */
     public boolean countsAgainstDailyCap() {
-        return isInitiative() && this != ACUTE && this != STATE_CHANGE;
+        return isInitiative() && this != ACUTE;
     }
 
     public static Optional<ScenePurpose> byKey(String key) {

@@ -399,6 +399,86 @@
           ]
         }
       }
+    },
+    "social20_mobcompat_fantasy_factions_banner": {
+      "domain": "community",
+      "schema_version": 2,
+      "weight": 12,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": true,
+      "conditions": {
+        "max_resentment": 0.6,
+        "cultures": ["mobcompat_fantasy_faction"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.mobcompat.fantasy_faction.start",
+          "responses": [
+            {
+              "id": "ask_road",
+              "label": "mcaconversations.social20.mobcompat.fantasy_faction.r.ask",
+              "attitude": "respectful",
+              "next": "patrol",
+              "deltas": { "respect": 0.04 }
+            }
+          ]
+        },
+        "patrol": {
+          "phrase": "mcaconversations.social20.mobcompat.fantasy_faction.patrol",
+          "responses": [
+            {
+              "id": "wish_safe",
+              "label": "mcaconversations.social20.mobcompat.fantasy_faction.r.farewell",
+              "attitude": "friendly",
+              "end": true,
+              "deltas": { "trust": 0.04, "warmth": 0.04 },
+              "emotion": "pride"
+            }
+          ]
+        }
+      }
+    },
+    "social20_mobcompat_millager_watch": {
+      "domain": "work",
+      "schema_version": 2,
+      "weight": 12,
+      "cooldown_days": 2,
+      "entry_node": "start",
+      "priority_tier": "ORDINARY_CONVERSATION",
+      "preserve_warm_greeting": true,
+      "conditions": {
+        "max_resentment": 0.6,
+        "cultures": ["mobcompat_millager"]
+      },
+      "nodes": {
+        "start": {
+          "phrase": "mcaconversations.social20.mobcompat.millager.start",
+          "responses": [
+            {
+              "id": "ask_watch",
+              "label": "mcaconversations.social20.mobcompat.millager.r.ask",
+              "attitude": "curious",
+              "next": "readiness",
+              "deltas": { "respect": 0.04 }
+            }
+          ]
+        },
+        "readiness": {
+          "phrase": "mcaconversations.social20.mobcompat.millager.readiness",
+          "responses": [
+            {
+              "id": "salute",
+              "label": "mcaconversations.social20.mobcompat.millager.r.salute",
+              "attitude": "respectful",
+              "end": true,
+              "deltas": { "trust": 0.04, "respect": 0.05 },
+              "emotion": "relief"
+            }
+          ]
+        }
+      }
     }
   }
 }

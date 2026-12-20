@@ -14,8 +14,8 @@ class MobCompatRootDialogueTest {
     @Test
     void emitsAllSpeciesWarmAndFeaturedSubRoleGreetingsBelowMobCompatOwnerPriority() {
         List<JsonObject> specs = MobCompatRootDialogue.buildRootResultJsons();
-        // 2 surrendered + 3 redeemed + 9 featured subroles + 12 species base + 10 non-hostile warm = 36
-        assertEquals(36, specs.size());
+        // 2 surrendered + 3 redeemed + 12 featured subroles + 14 species base + 12 non-hostile warm = 43
+        assertEquals(43, specs.size());
 
         int surrenderedCount = 0;
         int redeemedCount = 0;
@@ -72,8 +72,8 @@ class MobCompatRootDialogueTest {
         }
         assertEquals(2, surrenderedCount);
         assertEquals(3, redeemedCount);
-        assertEquals(9, subroleCount);
-        assertEquals(10, warmCount);
-        assertEquals(12, speciesCount);
+        assertEquals(12, subroleCount);
+        assertEquals(12, warmCount);
+        assertEquals(14, speciesCount);
     }
 }

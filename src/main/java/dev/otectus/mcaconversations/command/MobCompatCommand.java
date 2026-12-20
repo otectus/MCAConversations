@@ -59,6 +59,12 @@ public final class MobCompatCommand {
                 McaConversationsConfig.mobCompatSurrenderGossipEnabled(),
                 McaConversationsConfig.mobCompatSurrenderMemoriesEnabled(),
                 MobCompatEventObserver.isActive()), false);
+        source.sendSuccess(() -> Component.literal(
+                "  families: fantasyFactions(topics=" + McaConversationsConfig.mobCompatFantasyFactionsTopics()
+                        + ", voices=" + McaConversationsConfig.mobCompatFantasyFactionsVoices()
+                        + "), millager(topics=" + McaConversationsConfig.mobCompatMillagerTopics()
+                        + ", voices=" + McaConversationsConfig.mobCompatMillagerVoices()
+                        + "), excludedTypes=" + McaConversationsConfig.mobCompatExcludedActorTypes().size()), false);
         return Command.SINGLE_SUCCESS;
     }
 
@@ -111,6 +117,16 @@ public final class MobCompatCommand {
                 profile.betrayalCount(),
                 profile.isRedeemedResident(),
                 orDash(profile.formerActorType())), false);
+        String canonicalShort = profile.canonicalCharacterUuid().map(u -> u.toString().substring(0, 8)).orElse("-");
+        String actorShort = profile.actorUuid().map(u -> u.toString().substring(0, 8)).orElse("-");
+        String maySoc = MobCompatBridge.maySocialize(target, player).map(Object::toString).orElse("unbound");
+        source.sendSuccess(() -> Component.literal(
+                "  identity: canonical=" + canonicalShort + " actor=" + actorShort
+                        + " gen=" + profile.associationGeneration()
+                        + " civilian=" + profile.civilian()
+                        + " questGiver=" + profile.questGiver()
+                        + " maySocialize=" + maySoc
+                        + " alignment=" + orDash(profile.factionAlignment())), false);
         return Command.SINGLE_SUCCESS;
     }
 

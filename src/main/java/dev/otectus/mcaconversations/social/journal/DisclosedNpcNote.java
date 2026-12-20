@@ -33,6 +33,8 @@ public record DisclosedNpcNote(
 
     public static final int MAX_SHARED_MEMORY_KEYS = 8;
     public static final int MAX_MILESTONE_KEYS = 8;
+    /** Explicit sentinel for an unknown meeting or spoken day, preserving day 0 as valid. */
+    public static final long UNKNOWN_DAY = -1L;
 
     public DisclosedNpcNote {
         displayName = displayName == null ? "" : displayName;
@@ -53,6 +55,22 @@ public record DisclosedNpcNote(
                 disclosedInterests, disclosedAmbition, knownFamilyLinks,
                 relationshipLabelKey, sharedMemoryKeys, milestoneKeys,
                 firstMetDay, lastSpokenDay, true);
+    }
+
+    public DisclosedNpcNote markAlive() {
+        return !deceased ? this : new DisclosedNpcNote(
+                villagerId, displayName, knownProfession, lastKnownSettlement,
+                disclosedInterests, disclosedAmbition, knownFamilyLinks,
+                relationshipLabelKey, sharedMemoryKeys, milestoneKeys,
+                firstMetDay, lastSpokenDay, false);
+    }
+
+    public boolean hasKnownFirstMetDay() {
+        return firstMetDay >= 0L;
+    }
+
+    public boolean hasKnownLastSpokenDay() {
+        return lastSpokenDay >= 0L;
     }
 
     public CompoundTag save() {
@@ -88,8 +106,8 @@ public record DisclosedNpcNote(
                 tag.getString("rel_label"),
                 readStrings(tag, "memories"),
                 readStrings(tag, "milestones"),
-                tag.getLong("first_met"),
-                tag.getLong("last_spoken"),
+                tag.contains("first_met", Tag.TAG_LONG) ? tag.getLong("first_met") : UNKNOWN_DAY,
+                tag.contains("last_spoken", Tag.TAG_LONG) ? tag.getLong("last_spoken") : UNKNOWN_DAY,
                 tag.getBoolean("deceased"));
     }
 

@@ -151,6 +151,8 @@ public enum HubDomain {
             Map.entry("wanderer_ways", VILLAGE),
             Map.entry("arcane_ways", WORK),
             Map.entry("service_ways", WORK),
+            Map.entry("fantasy_factions_ways", VILLAGE),
+            Map.entry("millager_watch", WORK),
             Map.entry("surrender_parley", PERSONAL),
             Map.entry("redeemed_life", PERSONAL),
             // Heartstead (2.0.3): "Village Life & Bonds"

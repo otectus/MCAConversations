@@ -131,9 +131,108 @@ class MobCompatClassifierTest {
         MobCompatProfile visualOnly = classify("mcamobcompat:dwarfs_tyranny", "dwarfs_tyranny:dwarf_guard", "",
                 "friendly", "visual_only", false);
         assertFalse(visualOnly.isSocialActive());
+        MobCompatProfile released = classify("mcamobcompat:villagerpatrols", "villagerpatrols:knight", "",
+                "friendly", "released", false);
+        assertTrue(released.isReleasedResident(), "RELEASED actors must report isReleasedResident()");
+        assertTrue(released.isSocialActive(), "RELEASED residents remain socially active with former-role history");
+        MobCompatProfile waiting = classify("mcamobcompat:villagerpatrols", "villagerpatrols:knight", "",
+                "friendly", "waiting", false);
+        assertFalse(waiting.isSocialActive(), "WAITING actors must not be socially active");
+        MobCompatProfile departed = classify("mcamobcompat:villagerpatrols", "villagerpatrols:knight", "",
+                "friendly", "departed", false);
+        assertFalse(departed.isSocialActive(), "DEPARTED actors must not be socially active");
 
         Optional<MobCompatProfile> ordinary = MobCompatClassifier.classify(
                 null, "minecraft:villager", "", "friendly", "active", false, false, false);
         assertTrue(ordinary.isEmpty());
+    }
+
+    @Test
+    void classifiesAllThirtyFourFantasyKnightsAndFactionsRegistryRows() {
+        // 31 verified humanoid NPCs from villagerpatrols 1.0.3 -> FANTASY_FACTION with distinct subroles
+        String[] allHumanoids = {
+                "villagerpatrols:knight", "villagerpatrols:knight_shield", "villagerpatrols:knight_leader",
+                "villagerpatrols:village_guard", "villagerpatrols:village_guard_leader",
+                "villagerpatrols:male_healer", "villagerpatrols:female_healer",
+                "villagerpatrols:male_wizard", "villagerpatrols:female_wizard",
+                "villagerpatrols:elf", "villagerpatrols:dwarf",
+                "villagerpatrols:male_villager", "villagerpatrols:female_villager",
+                "villagerpatrols:evil_knight", "villagerpatrols:evil_knight_shield", "villagerpatrols:evil_knight_leader",
+                "villagerpatrols:bandit", "villagerpatrols:orc", "villagerpatrols:evil_wizard",
+                "villagerpatrols:vampire", "villagerpatrols:male_vampire_villager", "villagerpatrols:female_vampire_villager",
+                "villagerpatrols:shadow",
+                "villagerpatrols:human_pillager", "villagerpatrols:human_vindicator", "villagerpatrols:human_evoker",
+                "villagerpatrols:human_swordsman", "villagerpatrols:human_archer",
+                "villagerpatrols:human_horseman", "villagerpatrols:human_ravager_rider", "villagerpatrols:human_witch"
+        };
+        assertEquals(31, allHumanoids.length);
+        for (String actor : allHumanoids) {
+            MobCompatProfile p = classify("mcamobcompat:fantasy_factions", actor, "", "neutral", "active", false);
+            assertEquals(MobCompatSpecies.FANTASY_FACTION, p.species(), actor);
+            assertTrue(p.isSocialActive(), actor);
+        }
+        assertEquals(MobCompatSubRole.FACTION_KNIGHT_LEADER,
+                classify("mcamobcompat:fantasy_factions", "villagerpatrols:knight_leader", "", "friendly", "active", false).subRole());
+        assertEquals(MobCompatSubRole.FACTION_BANDIT,
+                classify("mcamobcompat:fantasy_knights_hostiles", "villagerpatrols:bandit", "", "hostile", "active", true).subRole());
+        assertEquals(MobCompatSubRole.FACTION_KNIGHT_LEADER,
+                classify("mcamobcompat:fantasy_knights", "villagerpatrols:knight_leader", "", "friendly", "active", false).subRole());
+        assertEquals(MobCompatSubRole.FACTION_HEALER,
+                classify("mcamobcompat:fantasy_factions", "villagerpatrols:male_healer", "", "friendly", "active", false).subRole());
+        assertEquals(MobCompatSubRole.FACTION_WIZARD,
+                classify("mcamobcompat:fantasy_factions", "villagerpatrols:female_wizard", "", "neutral", "active", false).subRole());
+
+        // 3 non-NPC objects/projectiles MUST be excluded even if an adapter ID were supplied
+        String[] excluded = {
+                "villagerpatrols:camping_seat",
+                "villagerpatrols:wizard_magic_projectile",
+                "villagerpatrols:shadow_rider_spawn"
+        };
+        for (String actor : excluded) {
+            assertTrue(MobCompatClassifier.classify("mcamobcompat:fantasy_factions", actor, "",
+                    "neutral", "active", false, false, false).isEmpty(), actor + " must classify empty");
+        }
+    }
+
+    @Test
+    void classifiesAllThirteenMillagerRegistryRowsAndExcludesConstructsAndProjectiles() {
+        // 8 garrison soldiers -> MILLAGER
+        assertEquals(MobCompatSubRole.MILLAGER_ARCHER,
+                classify("mcamobcompat:millager", "millager:archer", "", "friendly", "active", false).subRole());
+        assertEquals(MobCompatSubRole.MILLAGER_INFANTRY,
+                classify("mcamobcompat:millager", "millager:breacher", "", "friendly", "active", false).subRole());
+        assertEquals(MobCompatSubRole.MILLAGER_DOCTOR,
+                classify("mcamobcompat:millager", "millager:doctor", "", "friendly", "active", false).subRole());
+        assertEquals(MobCompatSubRole.MILLAGER_LANCER,
+                classify("mcamobcompat:millager", "millager:lancer", "", "friendly", "active", false).subRole());
+        assertEquals(MobCompatSubRole.MILLAGER_INFANTRY,
+                classify("mcamobcompat:millager", "millager:mauler", "", "friendly", "active", false).subRole());
+        assertEquals(MobCompatSubRole.MILLAGER_INFANTRY,
+                classify("mcamobcompat:millager", "millager:rioter", "", "friendly", "active", false).subRole());
+        assertEquals(MobCompatSubRole.MILLAGER_SCOUTER,
+                classify("mcamobcompat:millager", "millager:scouter", "", "friendly", "active", false).subRole());
+        assertEquals(MobCompatSubRole.MILLAGER_INFANTRY,
+                classify("mcamobcompat:millager", "millager:swordmaster", "", "friendly", "active", false).subRole());
+        // Villager Commander profession hint -> MILLAGER_COMMANDER
+        assertEquals(MobCompatSubRole.MILLAGER_COMMANDER,
+                classify("mcamobcompat:millager", "minecraft:villager", "millager:commander", "friendly", "active", false).subRole());
+
+        // Hostile standing overrides friendly default for shared-ID rogue outpost variants
+        MobCompatProfile rogue = classify("mcamobcompat:millager", "millager:archer", "", "hostile", "active", true);
+        assertEquals(MobCompatSpecies.MILLAGER, rogue.species());
+        assertTrue(rogue.hostileRole());
+
+        // 5 non-NPC constructs / projectiles MUST be excluded
+        String[] excluded = {
+                "millager:bee_golem",
+                "millager:explosive_arrow",
+                "millager:molotov_cocktail",
+                "millager:molotov_cocktail_plus",
+                "millager:tnt_projectile"
+        };
+        for (String actor : excluded) {
+            assertTrue(MobCompatClassifier.classify("mcamobcompat:millager", actor, "",
+                    "friendly", "active", false, false, false).isEmpty(), actor + " must classify empty");
+        }
     }
 }

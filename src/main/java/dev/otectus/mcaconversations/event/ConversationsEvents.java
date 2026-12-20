@@ -101,6 +101,8 @@ public final class ConversationsEvents {
             // per-player state that is not the session's to drop.
             ChatModeSession.clear(player.getUUID(), CloseReason.DISCONNECTED);
             GreetOnApproach.clear(player.getUUID());
+            dev.otectus.mcaconversations.scene.InitiativeGate.clearPlayer(player.getUUID());
+            dev.otectus.mcaconversations.scene.InitiativePlanner.clearPlayer(player.getUUID());
             dev.otectus.mcaconversations.compat.TownsteadSpecialActions.forget(player.getUUID());
             dev.otectus.mcaconversations.hub.DynamicHub.clear(player.getUUID());
             dev.otectus.mcaconversations.expression.ExpressionDirector.playerLeft(player.getUUID());
@@ -165,6 +167,7 @@ public final class ConversationsEvents {
         dev.otectus.mcaconversations.social.initiative.SocialInitiativeEngine.reset();
         dev.otectus.mcaconversations.social.group.GroupConversationManager.reset();
         dev.otectus.mcaconversations.social.activity.SocialActivityOrchestrator.reset();
+        dev.otectus.mcaconversations.social.journal.SocialJournalService.reset();
         dev.otectus.mcaconversations.api.v1.McaConversationsApi.installBackend(null);
         // After the clear, not before: an entry written by a straggler between here and the next
         // start belongs to neither epoch and so can never be served.
@@ -284,6 +287,7 @@ public final class ConversationsEvents {
             return;
         }
         McaCompat.syncPlayerFamilyName(player);
+        dev.otectus.mcaconversations.social.journal.SocialJournalService.reconcilePlayerJournalIfNeeded(player);
         dev.otectus.mcaconversations.compat.RomanticExpansion.playerLoggedIn(player);
         dev.otectus.mcaconversations.compat.SocialExpansion.playerLoggedIn(player);
     }
@@ -310,8 +314,10 @@ public final class ConversationsEvents {
             net.minecraft.server.MinecraftServer server = event.getLevel().getServer();
             // Observed one tick later, after the readiness barrier. This only retracts stale death news
             // and pending prunes, never creates any, so it runs for protected subjects too.
-            dev.otectus.mcaconversations.compat.policy.PersonaAccess.whenReady(entity,
-                    () -> GossipDetectors.onVillagerAlive(server, entity));
+            dev.otectus.mcaconversations.compat.policy.PersonaAccess.whenReady(entity, () -> {
+                GossipDetectors.onVillagerAlive(server, entity);
+                dev.otectus.mcaconversations.social.journal.SocialJournalService.onVillagerLoaded(server, entity);
+            });
         }
     }
 
@@ -396,6 +402,12 @@ public final class ConversationsEvents {
             if (!MobCompatPersons.isHostilePerson(villager)) {
                 GossipDetectors.onVillagerDeath(villager);
                 scheduleDeathPrune(villager);
+            }
+            if (villager.getServer() != null) {
+                java.util.UUID canonicalId = dev.otectus.mcaconversations.social.journal.SocialJournalService
+                        .resolveCanonicalCharacterId(villager);
+                dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(villager.getServer())
+                        .onVillagerRemoved(canonicalId);
             }
             ConversationSessions.clearVillager(villager.getUUID(), CloseReason.SPEAKER_DEAD);
             dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.villagerGone(villager.getUUID());

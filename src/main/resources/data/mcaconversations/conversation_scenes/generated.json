@@ -1837,6 +1837,98 @@
         "opening_beat": "dwarf_ways.tavern_hearth.open"
       }
     },
+    "topic.fantasy_factions_ways.healer_and_mage_camp": {
+      "purpose": "topic:fantasy_factions_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "fantasy_faction",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "in": [
+              "faction_healer",
+              "faction_wizard",
+              "faction_elf",
+              "faction_dwarf",
+              "faction_traveler"
+            ],
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.hostile_role",
+            "is": false,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.fantasy_factions_ways.healer_and_mage_camp.respond",
+        "opening_beat": "fantasy_factions_ways.healer_and_mage_camp.open"
+      }
+    },
+    "topic.fantasy_factions_ways.officer_watch_brief": {
+      "purpose": "topic:fantasy_factions_ways",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "fantasy_faction",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "in": [
+              "faction_knight_leader",
+              "faction_knight",
+              "faction_village_guard"
+            ],
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.hostile_role",
+            "is": false,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 36,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.fantasy_factions_ways.officer_watch_brief.respond",
+        "opening_beat": "fantasy_factions_ways.officer_watch_brief.open"
+      }
+    },
     "topic.fears.the_doorway_one": {
       "purpose": "topic:fears",
       "shape": "observe",
@@ -4193,6 +4285,88 @@
       "route": {
         "question": "conversations.scene.memories.the_one_who_is_not_here.respond",
         "opening_beat": "memories.the_one_who_is_not_here.open"
+      }
+    },
+    "topic.millager_watch.doctor_construct_reserve": {
+      "purpose": "topic:millager_watch",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "millager",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "millager_doctor",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.hostile_role",
+            "is": false,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 38,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.millager_watch.doctor_construct_reserve.respond",
+        "opening_beat": "millager_watch.doctor_construct_reserve.open"
+      }
+    },
+    "topic.millager_watch.lancer_charge_lane": {
+      "purpose": "topic:millager_watch",
+      "shape": "observe",
+      "profile": {
+        "ages": [
+          "teen",
+          "adult"
+        ]
+      },
+      "context": {
+        "conditions": [
+          {
+            "field": "mobcompat.species",
+            "is": "millager",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.subrole",
+            "is": "millager_lancer",
+            "unknown": "fail"
+          },
+          {
+            "field": "mobcompat.hostile_role",
+            "is": false,
+            "unknown": "fail"
+          }
+        ],
+        "integrations": [
+          "mcamobcompat"
+        ]
+      },
+      "selection": {
+        "base_priority": 38,
+        "cooldown_days": 2,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.millager_watch.lancer_charge_lane.respond",
+        "opening_beat": "millager_watch.lancer_charge_lane.open"
       }
     },
     "topic.neighbour.the_gathering_next_door": {

@@ -20,7 +20,7 @@ None of these modes alters MCA's own built-in AI chat if you have it enabled in 
 
 ## Hub categories and topic catalog
 
-The hub groups **70 cataloged topics** (including **8** optional Heartstead topics, **12** MCA: Mob Compatibility topics, and Lantern/Runecraft topics alongside the core sets) into clean categories instead of one flat list. Empty or ineligible categories hide automatically (for example, **Talk about us and family.** only appears for spouses and family members, **How's town life?** only appears when Townstead is installed, and **Village Life (Heartstead)** only appears when Heartstead `pueblovivo` is installed).
+The hub groups **80 cataloged topics** (including **8** optional Heartstead topics, **14** MCA: Mob Compatibility topics — 12 species/role + 2 surrender/redemption — and Lantern/Runecraft topics alongside the core sets) into clean categories instead of one flat list. Empty or ineligible categories hide automatically (for example, **Talk about us and family.** only appears for spouses and family members, **How's town life?** only appears when Townstead is installed, and **Village Life (Heartstead)** only appears when Heartstead `pueblovivo` is installed).
 
 | Hub Entry / Sub-Menu | Button Prompt | Topics Included |
 |---|---|---|
@@ -132,7 +132,7 @@ MCA: Conversations avoids repetitive lines through layered pools and overlays:
 
 ## 2.0.0 Social Dialogue System (`social_dialogues`)
 
-Alongside the 70 MCA catalog topics, **MCA: Conversations `2.0.0+`** introduces `SocialDialogueCatalog` (`data/<ns>/social_dialogues/*.json`), a declarative multi-turn DAG dialogue layer validated at startup and `/reload` (cyclic graphs and dangling `next` targets are rejected cleanly).
+Alongside the 80 MCA catalog topics, **MCA: Conversations `2.0.0+`** introduces `SocialDialogueCatalog` (`data/<ns>/social_dialogues/*.json`), a declarative multi-turn DAG dialogue layer validated at startup and `/reload` (cyclic graphs and dangling `next` targets are rejected cleanly).
 
 ### 51 built-in themes across 11 modular packs
 

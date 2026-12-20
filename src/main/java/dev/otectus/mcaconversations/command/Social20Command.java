@@ -71,7 +71,32 @@ public final class Social20Command {
                 .then(Commands.literal("introduction").executes(ctx -> introduction(ctx.getSource())))
                 .then(Commands.literal("apologize").executes(ctx -> apologize(ctx.getSource())))
                 .then(Commands.literal("traditions").executes(ctx -> traditions(ctx.getSource())))
+                .then(Commands.literal("inspect").executes(ctx -> inspectJournal(ctx.getSource())))
                 .executes(ctx -> openJournal(ctx.getSource()));
+    }
+
+    private static int inspectJournal(CommandSourceStack source) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        SocialLifeSavedData life = SocialLifeSavedData.get(player.getServer());
+        java.util.UUID pid = player.getUUID();
+        var summary = SocialJournalService.summarizePure(life, pid);
+        int recoveryVer = life.journalRecoveryVersion(pid);
+        int pendingRefs = life.pendingRecoveryRefs(pid).size();
+        int notices = life.stateChangeNotices().countForPlayer(pid);
+        var lastTrace = SocialJournalService.lastContactTrace(pid);
+        source.sendSuccess(() -> Component.literal(
+                "[Social Journal] known=" + summary.knownIndividuals()
+                        + " friends=" + summary.friendsCount()
+                        + " family=" + summary.familyCount()
+                        + " openInvites=" + summary.pendingInvitationsCount()
+                        + " unreadLetters=" + summary.unreadLettersCount()
+                        + " revision=" + life.journalRevision(pid)), false);
+        source.sendSuccess(() -> Component.literal(
+                "  recovery=v" + recoveryVer + " pendingUnloaded=" + pendingRefs
+                        + " deliveredNotices=" + notices
+                        + " lastContact=" + lastTrace.map(t -> t.source() + ":" + t.outcome()
+                        + "@t" + t.gameTick() + " (notes=" + t.noteCountAfter() + ")").orElse("none")), false);
+        return Command.SINGLE_SUCCESS;
     }
 
     public static LiteralArgumentBuilder<CommandSourceStack> subtree() {

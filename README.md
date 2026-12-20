@@ -12,6 +12,14 @@ Deeper, less repetitive villager conversations for **Minecraft Comes Alive: Rebo
 
 Start with the [documentation hub](docs/README.md) or [Getting Started](docs/GETTING_STARTED.md) for player guides, multi-version/loader setup, [commands](docs/COMMANDS.md), [configuration](docs/CONFIGURATION.md), [compatibility](docs/COMPATIBILITY.md), [pack authoring](docs/PACK_AUTHORS.md), and the [FAQ](docs/FAQ.md).
 
+## Features (2.0.4)
+
+- **Comprehensive Dialogue Overhaul (EN / PT-BR / PT-PT) & Redrawn Icons.** Rewrote all 37 profession packs, 72 branching topic packs, 6 personality voice families, 21 personality overlays, 1,002 MobCompat entries, and Social 2.0/letter/journal/chronicle text for natural conversational writing, and redrew all 160 Cinematic icons, 8 status icons, and 15 conversation signals while preserving existing resource-pack paths and coordinates.
+- **Townstead Character Ownership, Privacy & Wellbeing.** Townstead Personas, story participants, and costumed villagers stay exclusively with Townstead; family names respect Townstead discovery rules; promises pause while Townstead owns a villager; village news persists across restarts; letters/invitations check Townstead ownership per player (including unloaded villagers); and thirsty villagers gain a **Life here** wellbeing check-in when Townstead thirst is active.
+- **Social Journal Recovery, Pagination & Archival (Protocol `10`).** Spoken conversations and accepted gifts always record Known Villagers on the server regardless of client UI toggles; existing `2.0.2`/`2.0.3` saves recover previously met villagers automatically; journal sync uses monotonic revisioned pagination (`MAX_ENCODED_BYTES = 24,576`) with durable per-player overflow archival (`mcaconversations_journal_<uuid>`) beyond 256 hot players and `/conversations journal inspect`.
+- **Actionable Village News & Crowd Coordination.** `STATE_CHANGE` initiatives require a fresh actionable episode, count against `maxInitiativesPerVillagerPlayerDay`, deduplicate public village events across witnesses via `StateChangeNoticeLedger`, and rotate single-speaker crowd selection cleanly.
+- **MCA: Mob Compatibility `0.4.3`, Quests Interop & Unified Portraits.** Adds **Fantasy Knights & Factions** (`fantasy_factions_ways`) and **Millager** (`millager_watch`) coverage (`14` MobCompat topics / `80` catalog topics total; see [MobCompat 0.4.3 Coverage](docs/MOBCOMPAT-0.4.3-COVERAGE.md)), `mobcompat_subrole` / `mobcompat_adapter` gates, speaker-constrained `mcaconversations:talk_about`, `SocialLifeSavedData`-persisted `mcaconversations:unlock_topic`, and head-centered `SpeakerPortraitRenderer` framing across Cinematic and Choice screens.
+
 ## Features (2.0.3)
 
 - **Heartstead (`pueblovivo`) deep optional integration.** Reflectively integrates Heartstead `1.27.2` / `1.27.0` (zero static bytecode links) across needs, bounded moodlets, personality facets, NPC social bonds, settlements, restaurants/cafés/taverns, pets & zoos, villager favors (non-overlapping with `MCA: Quests`), and RPG/troops, with configurable dialogue UI, camera, overhead bubble, and animation ownership plus 8 Heartstead branching topics (`conversations.cat.heartstead`), 4 social20 dialogues, 6 shared outing adapters, and `/conversations compat heartstead`. See [Heartstead Integration](docs/HEARTSTEAD_INTEGRATION.md).
@@ -386,7 +394,7 @@ telling each other what you have done, and — from 0.6.0 — remarking on what 
 about their sovereign, heirs and court; court changes seed village gossip), **MCA: Kingdoms** `[0.1,)`, formerly Ultima Kingdoms
 (topics offered only in the right kingdom, guild contacts who relay requests to their guild, and `realm_court` petitions/work on 0.4.0+),
 **MCA: Crime** `[0.7,)` (wanted/heat/jail conditions, witnesses, and voiced guard lines),
-**MCA: Mob Compatibility** `0.3.4+` (keeps `mcamobcompat_hostile` raiders/illagers out of conversation),
+**MCA: Mob Compatibility** `0.3.4+` / `0.4.3+` (14 species/role archetypes including Fantasy Knights & Factions and Millager, surrender/redemption dialogue, unified portraits, and `mcamobcompat_hostile` guards — see [docs/MOBCOMPAT-0.4.3-COVERAGE.md](docs/MOBCOMPAT-0.4.3-COVERAGE.md)),
 **Townstead** `[0.7.5,0.9)`, verified against 0.7.6–0.8.1 (needs, schedules, trades, life
 stages, roots, buildings, village spirit and calendar become conversation state, with a *Life here*
 topic category, reactions, gossip, and numbered choices in its RPG dialogue screen; on 0.8.0+ also

@@ -568,6 +568,11 @@ public final class McaConversationsConfig {
         public final ForgeConfigSpec.BooleanValue mobCompatSurrenderDialogue;
         public final ForgeConfigSpec.BooleanValue mobCompatSurrenderGossip;
         public final ForgeConfigSpec.BooleanValue mobCompatSurrenderMemories;
+        public final ForgeConfigSpec.BooleanValue mobCompatFantasyFactionsTopics;
+        public final ForgeConfigSpec.BooleanValue mobCompatMillagerTopics;
+        public final ForgeConfigSpec.BooleanValue mobCompatFantasyFactionsVoices;
+        public final ForgeConfigSpec.BooleanValue mobCompatMillagerVoices;
+        public final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> mobCompatExcludedActorTypes;
 
         // --- Heartstead (pueblovivo) ---------------------------------------------------------------
         public final ForgeConfigSpec.BooleanValue heartsteadEnabled;
@@ -1068,6 +1073,22 @@ public final class McaConversationsConfig {
             mobCompatSurrenderMemories = b.comment(
                     "Record lasting MCA, SocialMemory, Relationship, Disposition, and Emotion memories from MobCompat surrender and redemption encounters.")
                     .define("surrenderMemories", true);
+            mobCompatFantasyFactionsTopics = b.comment(
+                    "Enable Fantasy Knights & Factions (villagerpatrols) dialogue topics when MobCompat bridges them.")
+                    .define("fantasyFactionsTopics", true);
+            mobCompatMillagerTopics = b.comment(
+                    "Enable Millager (Village Defenders) dialogue topics when MobCompat bridges them.")
+                    .define("millagerTopics", true);
+            mobCompatFantasyFactionsVoices = b.comment(
+                    "Enable Fantasy Knights & Factions (villagerpatrols) voice pools and root greetings.")
+                    .define("fantasyFactionsVoices", true);
+            mobCompatMillagerVoices = b.comment(
+                    "Enable Millager (Village Defenders) voice pools and root greetings.")
+                    .define("millagerVoices", true);
+            mobCompatExcludedActorTypes = b.comment(
+                    "Optional list of native entity type IDs (e.g. 'villagerpatrols:orc', 'millager:breacher') excluded from Conversations MobCompat profiles and topics.")
+                    .defineListAllowEmpty(java.util.List.of("excludedActorTypes"), java.util.List::of,
+                            v -> v instanceof String s && !s.isBlank());
             b.pop();
 
             b.push("heartstead");
@@ -2402,6 +2423,36 @@ public final class McaConversationsConfig {
 
     public static boolean mobCompatSurrenderMemoriesEnabled() {
         return mobCompatEnabled() && read(COMMON.mobCompatSurrenderMemories::get, true);
+    }
+
+    public static boolean mobCompatFantasyFactionsTopics() {
+        return mobCompatTopicsEnabled() && read(COMMON.mobCompatFantasyFactionsTopics::get, true);
+    }
+
+    public static boolean mobCompatMillagerTopics() {
+        return mobCompatTopicsEnabled() && read(COMMON.mobCompatMillagerTopics::get, true);
+    }
+
+    public static boolean mobCompatFantasyFactionsVoices() {
+        return mobCompatVoicesEnabled() && read(COMMON.mobCompatFantasyFactionsVoices::get, true);
+    }
+
+    public static boolean mobCompatMillagerVoices() {
+        return mobCompatVoicesEnabled() && read(COMMON.mobCompatMillagerVoices::get, true);
+    }
+
+    public static java.util.Set<String> mobCompatExcludedActorTypes() {
+        java.util.List<? extends String> raw = read(COMMON.mobCompatExcludedActorTypes::get, java.util.List.of());
+        if (raw == null || raw.isEmpty()) {
+            return java.util.Set.of();
+        }
+        java.util.Set<String> out = new java.util.LinkedHashSet<>();
+        for (String item : raw) {
+            if (item != null && !item.isBlank()) {
+                out.add(item.trim().toLowerCase(java.util.Locale.ROOT));
+            }
+        }
+        return java.util.Set.copyOf(out);
     }
 
     // --- Heartstead (2.0.3) never-throw accessors ------------------------------------------------

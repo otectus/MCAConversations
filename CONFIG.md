@@ -253,7 +253,7 @@ nothing new is read, written or generated.
 | `episodesEnabled` | `true` | Villagers carry concrete situations between conversations with states that change. Off means only evergreen scenes are selected and no promise is ever created. |
 | `socialOpinionsEnabled` | `true` | Bounded, *caused* social knowledge: opinions of named neighbours and the observed roles they hold — coworker, mentor, customer, someone avoided. Never a resident-by-resident graph: an edge needs a family tie, shared work or an observed event. |
 | `villageCultureEnabled` | `true` | Shared village tokens residents can agree or disagree about. |
-| `maxInitiativesPerVillagerPlayerDay` | `1` | How often one villager may open a *decision page* unprompted, per player per day. A passing hello is not counted against it; an emergency and a genuine change in something you already know about are not rationed by it either, though both still wait out `initiativeCooldownTicks`. `0` disables villager initiative entirely. |
+| `maxInitiativesPerVillagerPlayerDay` | `1` | How often one villager may raise an unprompted initiative per player per day. Only an emergency (`ACUTE`) escapes this daily cap; village news / state changes (`STATE_CHANGE`), due promises, repairs, and remarks are all rationed by it, persist per-player notice revisions across restarts so crowds never repeat the same news, and wait out both `initiativeCooldownTicks` and the shared per-player `ambientPlayerCooldownTicks`. `0` disables villager initiative entirely. |
 | `initiativeCooldownTicks` | `300` | Real-time floor between two unprompted lines from the same villager to the same player, whatever the daily budget still allows (300 = 15 s). This is the backstop that stops a villager talking at somebody standing next to them; the daily budget is what keeps the day quiet. Range 20–24000. |
 | `dynamicTopicSlots` | `3` | Context-specific entries above the six fixed hub categories. `0` keeps the six fixed categories alone. |
 | `debugDirector` | `false` | Log why each scene was chosen. Verbose; for authoring. |
@@ -626,7 +626,7 @@ Run `/conversations context capabilities` in game to see the live context fields
 
 ## `[mobcompat]`
 
-Optional [MCA: Mob Compatibility](docs/COMPATIBILITY.md) (`0.3.4+` / `0.4.1+`) integration. **Without MobCompat installed, none of this runs and standard villager dialogue is unchanged.**
+Optional [MCA: Mob Compatibility](docs/COMPATIBILITY.md) (`0.3.4+` / `0.4.1+` / `0.4.3+`) integration. **Without MobCompat installed, none of this runs and standard villager dialogue is unchanged.**
 
 | Option | Default | Meaning |
 |---|---|---|
@@ -639,6 +639,41 @@ Optional [MCA: Mob Compatibility](docs/COMPATIBILITY.md) (`0.3.4+` / `0.4.1+`) i
 | `surrenderDialogue` | `true` | Enable contextual surrender/betrayal/redemption speech, `surrender_parley` & `redeemed_life` topics, and in-dialogue redemption (`0.4.1+`) |
 | `surrenderGossip` | `true` | Seed village gossip (`outlaw_surrendered`, `outlaw_redeemed`, `surrender_betrayed`) and nearby villager witness barks/opinions (`0.4.1+`) |
 | `surrenderMemories` | `true` | Record lasting MCA memories, `SocialMemory` turning points, relationship/disposition shifts, and emotional causes from surrender encounters (`0.4.1+`) |
+| `fantasyFactionsTopics` | `true` | Enable Fantasy Knights & Factions (`villagerpatrols`) dialogue topics (`fantasy_factions_ways`) when MobCompat bridges them (`0.4.3+`) |
+| `millagerTopics` | `true` | Enable Millager (`millager`) dialogue topics (`millager_watch`) when MobCompat bridges them (`0.4.3+`) |
+| `fantasyFactionsVoices` | `true` | Enable Fantasy Knights & Factions voice pools and root greetings (`0.4.3+`) |
+| `millagerVoices` | `true` | Enable Millager voice pools and root greetings (`0.4.3+`) |
+| `excludedActorTypes` | `[]` | Optional list of native entity type IDs (e.g. `["villagerpatrols:orc", "millager:breacher"]`) excluded from Conversations MobCompat profiles and topics |
+
+### `[mobcompat]` Pack & Server Configuration Examples
+
+```toml
+# 1. Disable one family while keeping all others (mcaconversations-common.toml)
+[mobcompat]
+fantasyFactionsTopics = false
+fantasyFactionsVoices = false
+
+# 2. Exclude specific native entity types from Conversations MobCompat profiles
+[mobcompat]
+excludedActorTypes = ["villagerpatrols:orc", "millager:breacher"]
+
+# 3. Appearance-only / quiet server setup (keep vanilla MCA dialogue, disable unsolicited barks)
+[mobcompat]
+speciesVoices = false
+speciesTopics = false
+rootGreetings = false
+
+[social]
+enableSocialInitiative = false
+```
+
+### Quieting Unsolicited Interruptions — Options & Tradeoffs
+
+| Goal | Config Option | Tradeoff |
+|---|---|---|
+| Stop all unsolicited village news & social initiatives | `enableSocialInitiative = false` (common) or `maxInitiativesPerVillagerPlayerDay = 0` (server) | Keeps player-opened menus and passive `MIND` follow-up slots intact; villagers simply stop hailing you first. |
+| Slow down crowd chatter while keeping occasional greetings | Increase `ambientPlayerCooldownTicks` (e.g. `600` = 30s) and `initiativeCooldownTicks` (e.g. `1200` = 60s) | Preserves lively village news and greetings without back-to-back interruptions. |
+| Personal per-player quiet mode | Social Journal quiet toggle (`QUIET_PREF_UPDATE`) | Silences initiatives for that player only without affecting other players on the server. |
 
 ## `[heartstead]`
 
@@ -713,7 +748,7 @@ Optional API build overrides (`mcaQuestsApiPath`, `mcaReputationApiPath`) are Gr
 - `display.dialogueMenuStyle` default is **`CINEMATIC`** in 2.0.0 (`CINEMATIC`, `RESPONSIVE`, `MINIMAL`, `MCA_ORIGINAL`); existing saved files retain their explicitly stored preference. `display.overrideTownsteadDialogueGui` (`true` default for new configs; UI **Dialogue menu**: `MCA: Conversations` vs `Townstead RPG`) selects presentation only (`true` overrides Townstead's RPG dialogue screen cleanly; `false` yields ordinary Talk routes to Townstead's `RpgDialogueScreen` when available and enabled).
 - `[camera]`: `cinematicCameraEnabled` (`true`), `cinematicFovOffset` (`-10.0`, range `-25.0..0.0`), `cinematicSmoothness` (`0.18`, range `0.05..1.0`), `cinematicYieldToTownstead` (`true`).
 - `[accessibility]`: `dialogueScale` (`1.0`, range `0.75..1.5`), `textSpeedMultiplier` (`1.0`, range `0.5..3.0`).
-- `[journal]`: `socialJournalEnabled` (`true`).
+- `[journal]`: `socialJournalEnabled` (`true`, client UI visibility only — never suppresses server-side Known Villagers recording or existing-save recovery).
 
 ### Server `[social20]` (`<world>/serverconfig/mcaconversations-server.toml`)
 | Option | Default | Range | Meaning |

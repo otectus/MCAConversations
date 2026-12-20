@@ -1,0 +1,71 @@
+{
+  "answers": [
+    {
+      "name": "ask_deploy_timing",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "millager_watch.doctor_construct_reserve.open.explained"
+            },
+            "conversations_disposition_apply": {
+              "topic": "millager_watch.doctor",
+              "deltas": {
+                "respect": 2,
+                "trust": 1
+              }
+            },
+            "next": "conversations.scene.millager_watch.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.millager_watch.doctor_construct_reserve.explained"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "thank_medic",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "millager_watch.doctor_construct_reserve.open.grateful"
+            },
+            "conversations_disposition_apply": {
+              "topic": "millager_watch.doctor",
+              "deltas": {
+                "warmth": 2,
+                "respect": 2
+              }
+            },
+            "next": "conversations.scene.millager_watch.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.millager_watch.doctor_construct_reserve.grateful"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.millager_watch.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -841,21 +841,7 @@ public final class DialogueChoiceRenderer {
         if (speaker == null) {
             return;
         }
-        int inset = 2;
-        graphics.enableScissor(frame.x() + inset, frame.y() + inset,
-                frame.x() + frame.width() - inset, frame.y() + frame.height() - inset);
-        try {
-            // Villagers stand a little under two blocks, so half the well's height in pixels per
-            // block keeps a whole one inside the frame at any font size.
-            int scale = Math.max(6, (frame.height() - inset * 3) / 2);
-            InventoryScreen.renderEntityInInventoryFollowsAngle(graphics,
-                    frame.x() + frame.width() / 2, frame.y() + frame.height() - inset,
-                    scale, 0.0F, 0.0F, speaker);
-        } catch (Throwable ignored) {
-            // An empty frame is a far better outcome than a broken conversation screen.
-        } finally {
-            graphics.disableScissor();
-        }
+        SpeakerPortraitRenderer.render(graphics, frame, 2, speaker);
     }
 
     /**
