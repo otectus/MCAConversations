@@ -170,9 +170,38 @@ public final class McaCompat {
         McaHandles.rememberForever(villager, id);
     }
 
-    /** True when an unexpired LongTermMemory entry exists. Safe default: false. */
+    /** True when an unexpired LongTermMemory entry exists (or a persisted player-scoped unlock matches). */
     public static boolean hasMemory(Entity villager, String id) {
-        return McaHandles.memoryTicks(villager, id).orElse(0L) > 0L;
+        if (McaHandles.memoryTicks(villager, id).orElse(0L) > 0L) {
+            return true;
+        }
+        return checkPersistedTopicUnlock(villager, id);
+    }
+
+    private static boolean checkPersistedTopicUnlock(Entity villager, String id) {
+        if (villager == null || id == null || villager.getServer() == null) {
+            return false;
+        }
+        String prefix = dev.otectus.mcaconversations.state.MemoryIds.PREFIX + "unlock.";
+        if (!id.startsWith(prefix)) {
+            return false;
+        }
+        int lastDot = id.lastIndexOf('.');
+        if (lastDot <= prefix.length()) {
+            return false;
+        }
+        String topic = id.substring(prefix.length(), lastDot);
+        String uuidRaw = id.substring(lastDot + 1);
+        try {
+            UUID playerId = UUID.fromString(uuidRaw);
+            UUID canonicalId = dev.otectus.mcaconversations.social.journal.SocialJournalService
+                    .resolveCanonicalCharacterId(villager);
+            var life = dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(villager.getServer());
+            return life.hasPersistedTopicUnlock(playerId, canonicalId, topic)
+                    || life.hasPersistedTopicUnlock(playerId, villager.getUUID(), topic);
+        } catch (IllegalArgumentException ignored) {
+            return false;
+        }
     }
 
     /** Ticks remaining until the memory expires (0 = missing/expired). Safe default: empty. */

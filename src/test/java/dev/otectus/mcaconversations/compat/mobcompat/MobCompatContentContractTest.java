@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -29,6 +30,7 @@ class MobCompatContentContractTest {
     private static final List<String> MOBCOMPAT_TOPICS = List.of(
             "illager_ways", "witch_craft", "ribbit_ways", "dwarf_ways", "goblin_ways",
             "kobold_ways", "sea_dweller_ways", "wanderer_ways", "arcane_ways", "service_ways",
+            "fantasy_factions_ways", "millager_watch",
             "surrender_parley", "redeemed_life");
 
     private static final List<String> CHATMODE_STRANGER_SUFFIXES = List.of(
@@ -45,7 +47,8 @@ class MobCompatContentContractTest {
             MobCompatSubRole.DWARF_KING, MobCompatSubRole.GOBLIN_DRUNK, MobCompatSubRole.GOBLIN_BARD,
             MobCompatSubRole.RIBBIT_GUARD, MobCompatSubRole.KOBOLD_PIRATE, MobCompatSubRole.KOBOLD_RASCAL,
             MobCompatSubRole.WANDERING_WINEMAKER, MobCompatSubRole.PILLAGER,
-            MobCompatSubRole.ILLAGER_CONJURER, MobCompatSubRole.RECRUIT_NOBLE, MobCompatSubRole.WORKER_COOK);
+            MobCompatSubRole.ILLAGER_CONJURER, MobCompatSubRole.RECRUIT_NOBLE, MobCompatSubRole.WORKER_COOK,
+            MobCompatSubRole.FACTION_KNIGHT_LEADER, MobCompatSubRole.MILLAGER_LANCER, MobCompatSubRole.MILLAGER_DOCTOR);
 
     private static JsonObject readJson(String relative) throws IOException {
         return JsonParser.parseString(Files.readString(TestPaths.of(relative))).getAsJsonObject();
@@ -142,7 +145,7 @@ class MobCompatContentContractTest {
 
         JsonObject social20Species = readJson("src/main/resources/data/mcaconversations/social_dialogues/09_mobcompat_species.json")
                 .getAsJsonObject("topics");
-        assertEquals(10, social20Species.size());
+        assertEquals(12, social20Species.size());
 
         JsonObject social20Surrender = readJson("src/main/resources/data/mcaconversations/social_dialogues/10_mobcompat_surrender_redemption.json")
                 .getAsJsonObject("topics");

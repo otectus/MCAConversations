@@ -222,6 +222,8 @@ class IntentMatcherTest {
         t.put("where have your caravan roads taken you", "mobcompat.wanderer_ways");
         t.put("how do you discipline your arcane spells", "mobcompat.arcane_ways");
         t.put("tell me about life in the garrison and service", "mobcompat.service_ways");
+        t.put("tell me about the faction patrols and broken standard", "mobcompat.fantasy_factions_ways");
+        t.put("how is the millager garrison holding the second watch", "mobcompat.millager_watch");
         t.put("let us talk about your surrender and truce", "mobcompat.surrender_parley");
         t.put("how is your redeemed life in town", "mobcompat.redeemed_life");
         t.put("i want to redeem you into the village", "mobcompat.offer_redemption");

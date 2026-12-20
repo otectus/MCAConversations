@@ -40,7 +40,35 @@ public record MobCompatQuery(
         Optional<Integer> minBetrayals,
         Optional<Integer> maxBetrayals,
         Optional<Boolean> triggeringPlayerOnly,
-        boolean negate) {
+        boolean negate,
+        Set<String> adapters,
+        Set<String> lifecycles,
+        Set<String> factionAlignments,
+        Optional<Boolean> civilian,
+        Optional<Boolean> questGiver) {
+
+    /** Backwards-compatible 16-argument constructor. */
+    public MobCompatQuery(
+            Optional<Boolean> present,
+            Set<String> species,
+            Set<String> subRoles,
+            Set<String> standings,
+            Optional<Boolean> hostileRole,
+            Optional<Boolean> nativeTrader,
+            Optional<Boolean> aquatic,
+            Optional<Boolean> subterranean,
+            Set<String> surrenderStages,
+            Set<String> surrenderCauses,
+            Optional<Boolean> everSurrendered,
+            Optional<Boolean> redeemed,
+            Optional<Integer> minBetrayals,
+            Optional<Integer> maxBetrayals,
+            Optional<Boolean> triggeringPlayerOnly,
+            boolean negate) {
+        this(present, species, subRoles, standings, hostileRole, nativeTrader, aquatic, subterranean,
+                surrenderStages, surrenderCauses, everSurrendered, redeemed, minBetrayals, maxBetrayals,
+                triggeringPlayerOnly, negate, Set.of(), Set.of(), Set.of(), Optional.empty(), Optional.empty());
+    }
 
     /** Backwards-compatible 9-argument constructor without surrender/redemption filters. */
     public MobCompatQuery(
@@ -109,19 +137,27 @@ public record MobCompatQuery(
         Optional<Integer> maxBetrayals = optionalInt(obj, "max_betrayals");
         Optional<Boolean> triggeringPlayerOnly = optionalBool(obj, "triggering_player_only");
         boolean negate = optionalBool(obj, "not").orElse(false);
+        Set<String> adapters = readStrings(obj, "adapter");
+        Set<String> lifecycles = readStrings(obj, "lifecycle");
+        Set<String> factionAlignments = readStrings(obj, "faction_alignment");
+        Optional<Boolean> civilian = optionalBool(obj, "civilian");
+        Optional<Boolean> questGiver = optionalBool(obj, "quest_giver");
 
         if (present.isEmpty() && species.isEmpty() && subRoles.isEmpty() && standings.isEmpty()
                 && hostileRole.isEmpty() && nativeTrader.isEmpty() && aquatic.isEmpty() && subterranean.isEmpty()
                 && surrenderStages.isEmpty() && surrenderCauses.isEmpty()
                 && everSurrendered.isEmpty() && redeemed.isEmpty()
                 && minBetrayals.isEmpty() && maxBetrayals.isEmpty()
-                && triggeringPlayerOnly.isEmpty()) {
+                && triggeringPlayerOnly.isEmpty()
+                && adapters.isEmpty() && lifecycles.isEmpty() && factionAlignments.isEmpty()
+                && civilian.isEmpty() && questGiver.isEmpty()) {
             present = Optional.of(true);
         }
         return new MobCompatQuery(present, species, subRoles, standings,
                 hostileRole, nativeTrader, aquatic, subterranean,
                 surrenderStages, surrenderCauses, everSurrendered, redeemed,
-                minBetrayals, maxBetrayals, triggeringPlayerOnly, negate);
+                minBetrayals, maxBetrayals, triggeringPlayerOnly, negate,
+                adapters, lifecycles, factionAlignments, civilian, questGiver);
     }
 
     /** Evaluates this query purely against an optional {@link MobCompatProfile}. */
@@ -146,7 +182,9 @@ public record MobCompatQuery(
                 || !surrenderStages.isEmpty() || !surrenderCauses.isEmpty()
                 || everSurrendered.isPresent() || redeemed.isPresent()
                 || minBetrayals.isPresent() || maxBetrayals.isPresent()
-                || triggeringPlayerOnly.isPresent();
+                || triggeringPlayerOnly.isPresent()
+                || !adapters.isEmpty() || !lifecycles.isEmpty() || !factionAlignments.isEmpty()
+                || civilian.isPresent() || questGiver.isPresent();
         if (needsProfile) {
             if (!isPresent) {
                 return false;
@@ -200,6 +238,26 @@ public record MobCompatQuery(
                 if (triggeringPlayerOnly.get() != isTrigger) {
                     return false;
                 }
+            }
+            if (!adapters.isEmpty()) {
+                String actual = norm(p.adapter());
+                int colon = actual.indexOf(':');
+                String shortActual = colon >= 0 ? actual.substring(colon + 1) : actual;
+                if (!adapters.contains(actual) && !adapters.contains(shortActual)) {
+                    return false;
+                }
+            }
+            if (!lifecycles.isEmpty() && !lifecycles.contains(norm(p.lifecycle()))) {
+                return false;
+            }
+            if (!factionAlignments.isEmpty() && !factionAlignments.contains(norm(p.factionAlignment()))) {
+                return false;
+            }
+            if (civilian.isPresent() && civilian.get() != p.civilian()) {
+                return false;
+            }
+            if (questGiver.isPresent() && questGiver.get() != p.questGiver()) {
+                return false;
             }
         }
         return true;

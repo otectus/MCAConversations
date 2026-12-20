@@ -2887,6 +2887,316 @@
       ]
     },
     {
+      "name": "fantasy_factions_ways",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.fantasy_factions_ways.officer_watch_brief"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.fantasy_factions_ways.officer_watch_brief",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "fantasy_factions_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "fantasy_factions_ways.officer_watch_brief.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.fantasy_factions_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.fantasy_factions_ways.officer_watch_brief.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.fantasy_factions_ways.officer_watch_brief"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.fantasy_factions_ways.healer_and_mage_camp"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.fantasy_factions_ways.healer_and_mage_camp",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "fantasy_factions_ways",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "fantasy_factions_ways.healer_and_mage_camp.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.fantasy_factions_ways",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.fantasy_factions_ways.healer_and_mage_camp.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.fantasy_factions_ways.healer_and_mage_camp"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.fantasy_factions_ways.officer_watch_brief"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.fantasy_factions_ways.healer_and_mage_camp"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "fantasy_factions_ways",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "fantasy_factions_ways.open"
+            },
+            "next": "conversations.topic.fantasy_factions_ways.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.fantasy_factions_ways.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.fantasy_factions_ways.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "millager_watch",
+      "constraints": "!baby,!toddler",
+      "results": [
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.millager_watch.lancer_charge_lane"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.millager_watch.lancer_charge_lane",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "millager_watch",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "millager_watch.lancer_charge_lane.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.millager_watch",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.millager_watch.lancer_charge_lane.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.millager_watch.lancer_charge_lane"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "topic.millager_watch.doctor_construct_reserve"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.millager_watch.doctor_construct_reserve",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "millager_watch",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "millager_watch.doctor_construct_reserve.open"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.millager_watch",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.millager_watch.doctor_construct_reserve.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.millager_watch.doctor_construct_reserve"
+            }
+          }
+        },
+        {
+          "baseChance": 800,
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.millager_watch.lancer_charge_lane"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "topic.millager_watch.doctor_construct_reserve"
+              }
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "millager_watch",
+              "budget": "quick",
+              "branch": "funnel",
+              "beat": "millager_watch.open"
+            },
+            "next": "conversations.topic.millager_watch.open.respond",
+            "conversations_say": {
+              "phrase": "conversations.millager_watch.open"
+            }
+          }
+        },
+        {
+          "baseChance": 1,
+          "actions": {
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.millager_watch.legacy"
+            }
+          },
+          "conditions": [
+            {
+              "chance": -2000,
+              "conversations_enabled": "branching"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "offer_redemption",
       "constraints": "!baby,!toddler",
       "priority": 50,

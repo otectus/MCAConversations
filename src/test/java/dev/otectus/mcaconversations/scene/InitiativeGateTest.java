@@ -72,17 +72,17 @@ class InitiativeGateTest {
     }
 
     @Test
-    @DisplayName("only the two bypassing purposes escape the daily budget")
+    @DisplayName("only acute emergencies escape the daily budget; state changes are rationed")
     void dailyCapAppliesToOrdinaryInitiative() {
         assertFalse(ScenePurpose.ACUTE.countsAgainstDailyCap(),
                 "an emergency is not rationed");
-        assertFalse(ScenePurpose.STATE_CHANGE.countsAgainstDailyCap(),
-                "nor is a genuine change in something the player already knows about");
+        assertTrue(ScenePurpose.STATE_CHANGE.countsAgainstDailyCap(),
+                "village news / state changes count against the daily initiative cap");
         assertFalse(ScenePurpose.TOPIC.countsAgainstDailyCap());
 
         for (ScenePurpose purpose : List.of(ScenePurpose.GREETING, ScenePurpose.DUE_COMMITMENT,
                 ScenePurpose.SHARED_EVENT, ScenePurpose.OPINION_REQUEST, ScenePurpose.REPAIR,
-                ScenePurpose.LOW_STAKES, ScenePurpose.RESUME)) {
+                ScenePurpose.LOW_STAKES, ScenePurpose.RESUME, ScenePurpose.STATE_CHANGE)) {
             assertTrue(purpose.countsAgainstDailyCap(), purpose + " should be rationed");
         }
     }

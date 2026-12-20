@@ -114,6 +114,33 @@ public final class Relationships {
      * counted and can never flip afterwards.
      */
     public static void creditContact(Entity villager, ServerPlayer player) {
+        creditContactInternal(villager, player,
+                dev.otectus.mcaconversations.social.journal.SocialJournalService.ContactKind.SPOKEN_EXCHANGE);
+    }
+
+    /** Credits an accepted gift without fabricating a spoken-exchange date in the social journal. */
+    public static void creditGiftContact(Entity villager, ServerPlayer player) {
+        creditContactInternal(villager, player,
+                dev.otectus.mcaconversations.social.journal.SocialJournalService.ContactKind.ACCEPTED_GIFT);
+    }
+
+    /**
+     * Credits a successful non-navigation native MCA dialogue reply (e.g. {@code main/chat},
+     * {@code main/joke}, {@code main/story}, {@code main/flirt}) in the social journal.
+     */
+    public static void creditNativeSpokenExchange(Entity villager, ServerPlayer player,
+                                                  String question, String answer) {
+        if (villager == null || player == null || !MeaningfulExchange.countsNativeReply(question, answer)) {
+            return;
+        }
+        creditContactInternal(villager, player,
+                dev.otectus.mcaconversations.social.journal.SocialJournalService.ContactKind.SPOKEN_EXCHANGE);
+    }
+
+    private static void creditContactInternal(
+            Entity villager,
+            ServerPlayer player,
+            dev.otectus.mcaconversations.social.journal.SocialJournalService.ContactKind kind) {
         if (villager == null || player == null) {
             return;
         }
@@ -123,6 +150,12 @@ public final class Relationships {
             History.recordContact(villager, player, legacy);
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("contact credit failed; ignoring", t);
+        }
+        try {
+            dev.otectus.mcaconversations.social.journal.SocialJournalService
+                    .recordInteractionContact(villager, player, kind);
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("social journal contact recording failed; ignoring", t);
         }
     }
 

@@ -12,14 +12,18 @@ import dev.otectus.mcaconversations.network.SocialRunecraftSyncS2CPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 
 import java.util.Optional;
 
 /**
- * Physical client receiver for Protocol 7 social life packets ({@code 15..20}).
+ * Physical client receiver for social life packets ({@code 15..21}).
+ *
+ * <p>Tracks monotonic {@code syncRevision} and page state so delayed, duplicate, or out-of-order
+ * responses cannot overwrite newer journal data, and clears all cached state on logout/clone so
+ * one server's journal never leaks into another.
  */
 @EventBusSubscriber(modid = McaConversations.MOD_ID, value = Dist.CLIENT)
 public final class ClientSocialSink implements SocialPacketSink {
@@ -30,6 +34,9 @@ public final class ClientSocialSink implements SocialPacketSink {
     private static SocialRunecraftSyncS2CPacket latestRunecraftSync;
     private static GroupConversationUpdateS2CPacket activeGroup;
     private static SocialActivityHudS2CPacket activeActivity;
+    private static long syncRequestedAtMs;
+    private static long lastSyncArrivedAtMs;
+    private static int requestedPage;
 
     private ClientSocialSink() {
     }
@@ -50,11 +57,47 @@ public final class ClientSocialSink implements SocialPacketSink {
         return Optional.ofNullable(activeActivity);
     }
 
+    public static void markSyncRequested(int page) {
+        requestedPage = Math.max(0, page);
+        syncRequestedAtMs = System.currentTimeMillis();
+    }
+
+    public static long syncRequestedAtMs() {
+        return syncRequestedAtMs;
+    }
+
+    public static long lastSyncArrivedAtMs() {
+        return lastSyncArrivedAtMs;
+    }
+
+    public static int requestedPage() {
+        return requestedPage;
+    }
+
+    /** True when a sync request is currently in flight and no response has arrived since. */
+    public static boolean isAwaitingSync() {
+        return syncRequestedAtMs > 0L && lastSyncArrivedAtMs < syncRequestedAtMs;
+    }
+
+    /** Pure acceptance check: rejects strictly older revisions (same revision allowed for page switches). */
+    public static boolean shouldAcceptSync(SocialJournalSyncS2CPacket current, SocialJournalSyncS2CPacket incoming) {
+        if (incoming == null) {
+            return false;
+        }
+        if (current == null) {
+            return true;
+        }
+        return incoming.syncRevision() >= current.syncRevision();
+    }
+
     public static void clearAll() {
         latestSync = null;
         latestRunecraftSync = null;
         activeGroup = null;
         activeActivity = null;
+        syncRequestedAtMs = 0L;
+        lastSyncArrivedAtMs = 0L;
+        requestedPage = 0;
     }
 
     @Override
@@ -67,7 +110,11 @@ public final class ClientSocialSink implements SocialPacketSink {
 
     @Override
     public void syncSocialJournal(SocialJournalSyncS2CPacket message) {
+        if (!shouldAcceptSync(latestSync, message)) {
+            return;
+        }
         latestSync = message;
+        lastSyncArrivedAtMs = System.currentTimeMillis();
         Minecraft mc = Minecraft.getInstance();
         if (mc.screen instanceof SocialJournalScreen screen) {
             screen.refreshFromSync();

@@ -23,4 +23,27 @@ public final class MeaningfulExchange {
         }
         return ConversationGuard.isOurQuestion(question) || TopicGate.isCatalogStarter(question, answer);
     }
+
+    /**
+     * True for a genuine spoken native MCA dialogue reply (such as {@code main/chat}, {@code main/joke},
+     * {@code main/story}, {@code main/flirt}, {@code main/greet}) excluding menu navigation, exits,
+     * screen-switching actions, or root auto-init.
+     */
+    public static boolean countsNativeReply(String question, String answer) {
+        if (question == null || answer == null) {
+            return false;
+        }
+        String q = question.trim().toLowerCase(java.util.Locale.ROOT);
+        String a = answer.trim().toLowerCase(java.util.Locale.ROOT);
+        if (q.isEmpty() || a.isEmpty() || "root".equals(q)) {
+            return false;
+        }
+        if ("conversations".equals(a) || "back".equals(a) || "close".equals(a) || "cancel".equals(a)
+                || "next".equals(a) || "more".equals(a) || "exit".equals(a) || "leave".equals(a)
+                || "trade".equals(a) || "inventory".equals(a) || "pick_up".equals(a) || "gohome".equals(a)
+                || "mcamobcompat_other".equals(a)) {
+            return false;
+        }
+        return true;
+    }
 }

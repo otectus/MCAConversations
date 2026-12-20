@@ -94,7 +94,30 @@ public enum MobCompatSubRole {
 
     // Villager Workers
     WORKER_LABORER("worker_laborer", MobCompatSpecies.WORKER),
-    WORKER_COOK("worker_cook", MobCompatSpecies.WORKER);
+    WORKER_COOK("worker_cook", MobCompatSpecies.WORKER),
+
+    // Fantasy Knights & Factions (villagerpatrols 1.0.3)
+    FACTION_KNIGHT("faction_knight", MobCompatSpecies.FANTASY_FACTION),
+    FACTION_KNIGHT_LEADER("faction_knight_leader", MobCompatSpecies.FANTASY_FACTION),
+    FACTION_VILLAGE_GUARD("faction_village_guard", MobCompatSpecies.FANTASY_FACTION),
+    FACTION_HEALER("faction_healer", MobCompatSpecies.FANTASY_FACTION),
+    FACTION_WIZARD("faction_wizard", MobCompatSpecies.FANTASY_FACTION),
+    FACTION_ELF("faction_elf", MobCompatSpecies.FANTASY_FACTION),
+    FACTION_DWARF("faction_dwarf", MobCompatSpecies.FANTASY_FACTION),
+    FACTION_TRAVELER("faction_traveler", MobCompatSpecies.FANTASY_FACTION),
+    FACTION_EVIL_KNIGHT("faction_evil_knight", MobCompatSpecies.FANTASY_FACTION),
+    FACTION_BANDIT("faction_bandit", MobCompatSpecies.FANTASY_FACTION),
+    FACTION_ORC("faction_orc", MobCompatSpecies.FANTASY_FACTION),
+    FACTION_OUTLAW_MAGE("faction_outlaw_mage", MobCompatSpecies.FANTASY_FACTION),
+    FACTION_ILLAGER_MERCENARY("faction_illager_mercenary", MobCompatSpecies.FANTASY_FACTION),
+
+    // Millager (Village Defenders 0.7.7)
+    MILLAGER_COMMANDER("millager_commander", MobCompatSpecies.MILLAGER),
+    MILLAGER_INFANTRY("millager_infantry", MobCompatSpecies.MILLAGER),
+    MILLAGER_ARCHER("millager_archer", MobCompatSpecies.MILLAGER),
+    MILLAGER_SCOUTER("millager_scouter", MobCompatSpecies.MILLAGER),
+    MILLAGER_LANCER("millager_lancer", MobCompatSpecies.MILLAGER),
+    MILLAGER_DOCTOR("millager_doctor", MobCompatSpecies.MILLAGER);
 
     private static final Map<String, MobCompatSubRole> BY_ID = Arrays.stream(values())
             .collect(Collectors.toUnmodifiableMap(MobCompatSubRole::id, Function.identity()));

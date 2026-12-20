@@ -299,6 +299,68 @@
       ],
       "category": "topics"
     },
+    "mobcompat.fantasy_factions_ways": {
+      "question": "conversations.cat.mobcompat",
+      "answer": "fantasy_factions_ways",
+      "keywords": {
+        "faction": 1.8,
+        "factions": 1.8,
+        "knight": 1.7,
+        "standard": 1.7,
+        "watchfire": 1.7,
+        "crossing": 1.6,
+        "faccao": 1.8,
+        "cavaleiro": 1.7,
+        "estandarte": 1.7
+      },
+      "requiresAny": [
+        "faction",
+        "factions",
+        "knight",
+        "standard",
+        "watchfire",
+        "faccao",
+        "cavaleiro",
+        "estandarte"
+      ],
+      "phrases": [
+        "tell me about the faction patrols and broken standard",
+        "how do the border knights hold the crossing",
+        "fale sobre as patrulhas das faccoes e o estandarte",
+        "como os cavaleiros da fronteira mantem a vigia"
+      ],
+      "category": "topics"
+    },
+    "mobcompat.millager_watch": {
+      "question": "conversations.cat.mobcompat",
+      "answer": "millager_watch",
+      "keywords": {
+        "millager": 1.9,
+        "militia": 1.8,
+        "lancer": 1.8,
+        "muster": 1.7,
+        "garrison": 1.7,
+        "milicia": 1.8,
+        "lanceiro": 1.8,
+        "vigilia": 1.7
+      },
+      "requiresAny": [
+        "millager",
+        "militia",
+        "lancer",
+        "muster",
+        "milicia",
+        "lanceiro",
+        "vigilia"
+      ],
+      "phrases": [
+        "how is the millager garrison holding the second watch",
+        "tell me about the village militia and lancer charge lane",
+        "como a guarnicao millager segura o segundo turno",
+        "fale sobre a milicia da vila e a vigilia"
+      ],
+      "category": "topics"
+    },
     "mobcompat.surrender_parley": {
       "question": "conversations.cat.mobcompat",
       "answer": "surrender_parley",

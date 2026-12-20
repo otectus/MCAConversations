@@ -1,0 +1,459 @@
+{
+  "topic": "millager_watch",
+  "repeatable": true,
+  "mobcompat_species": ["millager"],
+  "entry": {
+    "question": "conversations.cat.mobcompat",
+    "answer": "millager_watch"
+  },
+  "return_question": "conversations.cat.mobcompat",
+  "leave_lines": {
+    "en": [
+      "Back to formation — the watch horn doesn't wait.",
+      "Keep the charge lane open and the wall lanterns lit.",
+      "Dismissed for now. Report back if you spot raiders on the ridge."
+    ],
+    "pt": [
+      "De volta à formação — a corneta de vigia não espera.",
+      "Mantenha o corredor de carga livre e as lanternas do muro acesas.",
+      "Dispensado por ora. Avise se vir saqueadores na encosta."
+    ]
+  },
+  "ages": ["teen", "adult"],
+  "leave_label": {
+    "en": "Good luck holding the village perimeter.",
+    "pt": "Boa sorte segurando o perímetro da vila."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Anything else about the garrison or the next watch?",
+      "pt": "Mais alguma coisa sobre a guarnição ou o próximo turno de vigia?"
+    },
+    "leave": {
+      "en": "I'll let you return to your post.",
+      "pt": "Vou deixar você voltar ao posto."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Drilled infantry, sharp scouts, and clean supply lines keep a village garrison standing through any raid wave.",
+        "Every defender has a lane to hold — breachers break shields, archers cover roofs, and doctors keep the line breathing.",
+        "Ruined outposts belong to enemies now; only posts flying our village banner answer to the muster horn."
+      ],
+      "pt": [
+        "Infantaria treinada, batedores atentos e suprimentos em dia mantêm a guarnição de pé em qualquer invasão.",
+        "Cada defensor tem sua função — invasores quebram escudos, arqueiros cobrem os telhados e médicos mantêm a linha viva.",
+        "Postos em ruínas hoje pertencem aos inimigos; só os postos com nosso estandarte respondem à corneta da vila."
+      ]
+    },
+    "open": {
+      "subject": "millager_watch.garrison",
+      "act": "report",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": ["clarify", "acknowledge"],
+      "prompt": {
+        "en": "Garrison drills, supply lines, and the second watch.",
+        "pt": "Treino da guarnição, suprimentos e o segundo turno de vigia."
+      },
+      "lines": {
+        "en": [
+          "Holding a village takes more than stout walls — infantry, cavalry, and field doctors all have to move on the same horn signal.",
+          "When raiders hit two gates at once, a well-stocked garrison wins before the bell finishes ringing.",
+          "We drill on the quiet mornings so nobody hesitates when the raid banner rises over the hill."
+        ],
+        "pt": [
+          "Defender uma vila exige mais que muros grossos — infantaria, cavalaria e médicos de campo precisam se mover no mesmo toque da corneta.",
+          "Quando saqueadores atacam dois portões ao mesmo tempo, uma guarnição bem abastecida vence antes mesmo do sino parar de tocar.",
+          "Treinamos nas manhãs calmas para ninguém hesitar quando o estandarte de invasão surge no morro."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_second_watch",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What does the next watch need most — reinforced supplies or defensive backing?",
+            "pt": "Do que o próximo turno precisa mais — reforço de suprimentos ou apoio defensivo?"
+          },
+          "phrases": ["what does the second watch need supplies or defense", "how to prepare the next watch"],
+          "phrases_pt": ["do que o proximo turno precisa suprimentos ou defesa"],
+          "requires_any": ["watch", "supplies", "defensive", "turno", "suprimentos", "defensivo"],
+          "disposition": {"respect": 2, "trust": 2},
+          "reaction": {
+            "id": "advised",
+            "act": "explain",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Reinforcing the supply crates keeps our archers fletched and shields mended through a long siege; backing a defensive sweep breaks enemy patrols before they reach the fences. Either way, the command post remembers who pitched in even after shifts rotate.",
+                "Don't mistake a horse, a summoned construct, or a ruined-post raider for one of our defenders — check in with a real garrison soldier or the commander before committing supplies.",
+                "Steady supply lines win slow weeks; disciplined defensive operations win bad nights. Tell the post which one you're backing and we'll plan around it."
+              ],
+              "pt": [
+                "Reforçar os suprimentos mantém os arqueiros com flechas e os escudos inteiros num cerco longo; apoiar uma operação defensiva quebra as patrulhas inimigas antes das cercas. De qualquer forma, o posto lembra quem ajudou mesmo após a troca de turno.",
+                "Não confunda montaria, construto invocado ou saqueador de posto em ruínas com um defensor nosso — fale com um soldado real da guarnição ou com o comandante antes de comprometer suprimentos.",
+                "Suprimentos firmes vencem semanas longas; operações defensivas disciplinadas vencem noites difíceis. Diga ao posto qual vai apoiar e planejamos em torno disso."
+              ]
+            }
+          }
+        },
+        {
+          "name": "praise_garrison",
+          "stance": "encouragement",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Seeing real village defenders organized like this is a relief.",
+            "pt": "Ver defensores da vila organizados desse jeito dá um baita alívio."
+          },
+          "phrases": ["seeing village defenders organized is a relief"],
+          "phrases_pt": ["ver defensores organizados da alivio"],
+          "requires_any": ["defenders", "organized", "relief", "defensores", "organizados"],
+          "disposition": {"warmth": 2, "respect": 2},
+          "affection": {
+            "decision": "topic.millager_watch.praised",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "proud",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "We got tired of watching farmers scatter every time a horn blew from the woods. Now the town answers back.",
+                "Discipline takes longer to build than a wooden palisade, and holds twice as long.",
+                "Good to hear. Keep the paths clear of stray carts and we'll handle the rest."
+              ],
+              "pt": [
+                "Cansamos de ver lavrador correndo toda vez que uma corneta tocava na mata. Agora a vila responde à altura.",
+                "Disciplina demora mais para erguer do que uma paliçada de madeira, mas aguenta o dobro.",
+                "Bom ouvir isso. Deixe os caminhos livres de carroças soltas que cuidamos do resto."
+              ]
+            }
+          }
+        },
+        {
+          "name": "doubt_militia",
+          "stance": "dismissal",
+          "answers": ["acknowledge"],
+          "tone": "blunt",
+          "outcome": "resisted",
+          "label": {
+            "en": "Looks like a lot of armor for a quiet farming village.",
+            "pt": "Parece armadura demais para uma vila agrícola tranquila."
+          },
+          "phrases": ["too much armor for a quiet farming village"],
+          "phrases_pt": ["armadura demais para uma vila calma"],
+          "requires_any": ["armor", "farming", "armadura", "calma"],
+          "disposition": {"warmth": -1, "tension": 2},
+          "affection": {
+            "decision": "topic.millager_watch.doubted",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "stern",
+            "act": "deflect",
+            "polarity": "negative",
+            "lines": {
+              "en": [
+                "Villages stay quiet precisely because raiders see steel at the gate before they draw a bow.",
+                "Wait until a full wave hits at dusk, then tell me we brought too many shields.",
+                "You're free to walk unarmed outside the lanterns. Our job is making sure everyone inside sleeps through the night."
+              ],
+              "pt": [
+                "As vilas só ficam calmas justamente porque saqueadores veem aço no portão antes de puxar o arco.",
+                "Espere uma onda inteira bater ao entardecer e depois me diga se trouxemos escudos demais.",
+                "Você é livre para andar desarmado fora das lanternas. Nosso trabalho é garantir que quem fica dentro durma em paz."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "more": {
+      "subject": "millager_watch.formations",
+      "act": "explain",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": ["clarify", "acknowledge"],
+      "prompt": {
+        "en": "Infantry formations, scouts, and command posts.",
+        "pt": "Formações de infantaria, batedores e postos de comando."
+      },
+      "lines": {
+        "en": [
+          "Scouters sound the warning horn early, rioters and maulers lock the choke points, and swordmasters cover the flank.",
+          "Command posts keep our muster orders straight so patrols rotate instead of burning out on one road.",
+          "Every unit knows its own limit — we don't chase raiders into blind caves when the village square still needs cover."
+        ],
+        "pt": [
+          "Os batedores tocam a corneta de alerta cedo, tropas de choque seguram os gargalos e os espadachins cobrem o flanco.",
+          "Os postos de comando mantêm as ordens claras para as patrulhas revezarem sem se esgotar numa estrada só.",
+          "Cada unidade conhece seu limite — não perseguimos saqueadores em cavernas cegas quando a praça ainda precisa de cobertura."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_ruined_posts",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Why do the ruined posts out in the wild look so much like yours?",
+            "pt": "Por que os postos em ruínas lá fora parecem tanto com os de vocês?"
+          },
+          "phrases": ["why do ruined posts look like garrison posts"],
+          "phrases_pt": ["por que os postos em ruinas parecem com os de voces"],
+          "requires_any": ["ruined", "posts", "ruinas", "postos"],
+          "disposition": {"respect": 1, "familiarity": 1},
+          "reaction": {
+            "id": "warned",
+            "act": "explain",
+            "polarity": "mixed",
+            "lines": {
+              "en": [
+                "Old frontier watchtowers that fell before we fortified this valley. Hostile patrols squatting in ruined posts are not our garrison — treat them as enemies.",
+                "Same stonework, completely different loyalties. Never walk up to a ruined-post patrol expecting village protection.",
+                "If you spot banners over broken masonry, mark it on your map and keep your shield up."
+              ],
+              "pt": [
+                "Eram torres antigas de fronteira que caíram antes de fortificarmos este vale. Patrulhas hostis ocupando postos em ruínas não são nossa guarnição — trate-as como inimigas.",
+                "Mesma pedra, lealdade completamente diferente. Nunca se aproxime de uma patrulha de posto em ruínas esperando proteção da vila.",
+                "Se vir estandartes sobre alvenaria quebrada, marque no mapa e mantenha o escudo erguido."
+              ]
+            }
+          }
+        },
+        {
+          "name": "respect_orders",
+          "stance": "practical_help",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "I'll stay out of your firing arcs and respect the post boundaries.",
+            "pt": "Vou ficar fora das linhas de tiro e respeitar os limites do posto."
+          },
+          "phrases": ["stay out of firing arcs and respect boundaries"],
+          "phrases_pt": ["ficar fora da linha de tiro e respeitar limites"],
+          "requires_any": ["arcs", "boundaries", "tiro", "limites"],
+          "disposition": {"trust": 2, "respect": 1},
+          "reaction": {
+            "id": "glad",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Best thing an ally can promise. Clean lanes save arrows and keep friendly armor unscratched.",
+                "That puts you ahead of half the merchants who park their donkeys right across the gate!",
+                "Appreciated. Call out if you see a breached wall and we'll dispatch a detail."
+              ],
+              "pt": [
+                "Melhor coisa que um aliado pode prometer. Corredor limpo poupa flecha e mantém armadura amiga sem arranhão.",
+                "Isso já deixa você na frente de metade dos mercadores que estacionam o burro bem no meio do portão!",
+                "Agradeço. Avise se vir muro rompido que mandamos reforço."
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "name": "lancer_charge_lane",
+      "subject": "millager_watch.lancer",
+      "shape": "observe",
+      "act": "explain",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "millager", "unknown": "fail"},
+        {"field": "mobcompat.subrole", "is": "millager_lancer", "unknown": "fail"},
+        {"field": "mobcompat.hostile_role", "is": false, "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 38,
+      "prompt": {"en": "Keeping a charge lane clear and caring for the mount.", "pt": "Manter o corredor de carga livre e cuidar da montaria."},
+      "lines": {
+        "en": [
+          "A lancer is only as fast as the lane ahead of the hooves — one stray fence post or stalled cart ruins a whole flank charge.",
+          "My mount and I work as partners, not one lump of armor: keep the road clear, let the horse build stride, and raiders scatter before the lance even drops.",
+          "People forget cavalry needs turning room. Give us twelve clean blocks by the outer road and we'll sweep the ridge clean."
+        ],
+        "pt": [
+          "Um lanceiro só corre o tanto que o caminho na frente dos cascos permite — uma cerca solta ou carroça parada estraga a carga de flanco inteira.",
+          "Eu e minha montaria trabalhamos como parceiros, não como um bloco só de ferro: deixe a estrada livre, o cavalo embala e os saqueadores recuam antes da lança abaixar.",
+          "O pessoal esquece que cavalaria precisa de espaço para manobrar. Dê doze blocos limpos na estrada externa e varremos a encosta."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_charge_lane",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "How should we lay out roads so your cavalry never gets boxed in?", "pt": "Como devemos deixar as estradas para sua cavalaria nunca ficar presa?"},
+          "phrases": ["how to lay out roads so lancers keep a clear charge lane"],
+          "phrases_pt": ["como deixar estradas livres para carga de cavalaria"],
+          "requires_any": ["roads", "charge", "lane", "estradas", "cavalaria"],
+          "disposition": {"respect": 2, "warmth": 1},
+          "reaction": {
+            "id": "coached",
+            "act": "explain",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Three blocks wide minimum, smooth slabs instead of jagged steps, and keep low tree branches pruned back along the outer approach.",
+                "Leave a wide apron outside the main gate so we can wheel around after a pass without trampling the wheat beds.",
+                "Keep torches on tall posts instead of waist-high hedges — horses shy less and spot flankers earlier."
+              ],
+              "pt": [
+                "Pelo menos três blocos de largura, lajes suaves em vez de degraus quebrados, e galhos baixos podados ao longo do acesso externo.",
+                "Deixe um pátio aberto fora do portão principal para manobrar depois da investida sem pisar no trigo.",
+                "Use tochas em postes altos em vez de cercas baixas — o cavalo estranha menos e enxerga flanqueadores antes."
+              ]
+            }
+          }
+        },
+        {
+          "name": "praise_mount",
+          "stance": "encouragement",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {"en": "Your mount looks steady enough to hold through any horn blast.", "pt": "Sua montaria parece firme o bastante para aguentar qualquer toque de corneta."},
+          "phrases": ["your mount looks steady through any horn blast"],
+          "phrases_pt": ["sua montaria parece firme na batalha"],
+          "requires_any": ["mount", "steady", "montaria", "firme"],
+          "disposition": {"warmth": 2, "respect": 1},
+          "reaction": {
+            "id": "pleased",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Better manners than half the infantry, too — just don't try talking tactical orders to the horse instead of me!",
+                "Years of drill and plenty of apples after every patrol. That's the secret.",
+                "Steady hooves save more riders than thick plates ever did."
+              ],
+              "pt": [
+                "Mais educado que metade da infantaria também — só não tente passar ordem tática para o cavalo no meu lugar!",
+                "Anos de treino e bastante maçã depois de cada patrulha. Esse é o segredo.",
+                "Casco firme salva mais cavaleiro do que armadura grossa jamais salvou."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "doctor_construct_reserve",
+      "subject": "millager_watch.doctor",
+      "shape": "observe",
+      "act": "explain",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "millager", "unknown": "fail"},
+        {"field": "mobcompat.subrole", "is": "millager_doctor", "unknown": "fail"},
+        {"field": "mobcompat.hostile_role", "is": false, "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 38,
+      "prompt": {"en": "Field triage and when to hold a construct in reserve.", "pt": "Triagem em campo e quando segurar um construto na reserva."},
+      "lines": {
+        "en": [
+          "Everyone asks why I don't loose every Bee Golem at the first arrow. Simple: burn your constructs on a feint and you have nothing left when the breachers arrive.",
+          "A construct is a tool, not a villager — deploy it to cover a wounded squad's pullback, then tidy up the line once the field settles.",
+          "Keeping iron reserves and bandages balanced is quiet work, right up until the moment it keeps the whole watch alive."
+        ],
+        "pt": [
+          "Todo mundo pergunta por que não solto cada Golem Abelha na primeira flecha. Simples: gaste os construtos numa finta e não sobra nada quando a força principal chegar.",
+          "Um construto é uma ferramenta, não um aldeão — acione para cobrir a retirada de um esquadrão ferido e recolha a linha quando o campo acalmar.",
+          "Equilibrar reservas de ferro e ataduras é trabalho silencioso, até o segundo em que mantém a vigia inteira viva."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_deploy_timing",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "When is the right moment to deploy a construct instead of holding it back?", "pt": "Qual é a hora certa de acionar um construto em vez de segurar na reserva?"},
+          "phrases": ["when to deploy a construct instead of holding it in reserve"],
+          "phrases_pt": ["quando acionar um construto ou segurar na reserva"],
+          "requires_any": ["deploy", "construct", "reserve", "construto", "reserva"],
+          "disposition": {"respect": 2, "trust": 1},
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Wait until the enemy commits to a breach or corners the archers. A construct dropped into an open lane buys ten seconds for triage and regroups the whole front.",
+                "Never deploy blind inside a crowded market square — save it for the chokepoints where its burst hits raiders instead of fences.",
+                "And once the threat breaks, let the summons clear cleanly so the garrison count stays honest."
+              ],
+              "pt": [
+                "Espere o inimigo se comprometer numa brecha ou encurralar os arqueiros. Um construto solto num gargalo compra dez segundos para triagem e reagrupa a frente inteira.",
+                "Nunca acione às cegas no meio de uma praça cheia — guarde para os pontos estreitos onde atinge saqueadores e não cercas.",
+                "E assim que a ameaça quebrar, deixe as invocações se desfazerem com limpeza para a conta da guarnição continuar exata."
+              ]
+            }
+          }
+        },
+        {
+          "name": "thank_medic",
+          "stance": "encouragement",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {"en": "Good judgment on reserves saves more lives than reckless firepower.", "pt": "Bom critério nas reservas salva mais vidas do que poder de fogo sem controle."},
+          "phrases": ["good judgment on reserves saves lives"],
+          "phrases_pt": ["bom criterio nas reservas salva vidas"],
+          "requires_any": ["reserves", "judgment", "reservas", "criterio"],
+          "disposition": {"warmth": 2, "respect": 2},
+          "reaction": {
+            "id": "grateful",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Glad someone agrees! Tell that to the breachers before they sprint ahead of my healing range again.",
+                "Patience keeps flasks full and patrols walking home under their own power.",
+                "Thank you. Come back if you ever need advice on stocking a garrison's medkit."
+              ],
+              "pt": [
+                "Que bom ver alguém concordar! Diga isso aos invasores antes que eles saiam correndo para fora do meu alcance de cura de novo.",
+                "Paciência mantém os frascos cheios e as patrulhas voltando para casa com as próprias pernas.",
+                "Obrigado. Volte se um dia precisar de conselho para abastecer o kit médico de uma guarnição."
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "answers": [
+    {
+      "name": "ask_broken_standard",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "fantasy_factions_ways.more.witnessed"
+            },
+            "conversations_disposition_apply": {
+              "topic": "fantasy_factions_ways.camp_news",
+              "deltas": {
+                "trust": 2,
+                "respect": 1
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.fantasy_factions_ways.more.witnessed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "offer_caution",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end",
+              "beat": "fantasy_factions_ways.more.accepted"
+            },
+            "conversations_disposition_apply": {
+              "topic": "fantasy_factions_ways.camp_news",
+              "deltas": {
+                "trust": 2,
+                "warmth": 1
+              }
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.fantasy_factions_ways.more.accepted"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.mobcompat",
+            "conversations_say": {
+              "phrase": "conversations.scene.fantasy_factions_ways.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -39,13 +39,21 @@ public final class JournalSurfaceBridge {
         if (mc == null || mc.player == null || !McaConversationsConfig.socialJournalEnabled()) {
             return;
         }
-        if (mc.getConnection() != null) {
-            ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
-                    SocialJournalActionC2SPacket.Action.REQUEST_SYNC,
-                    Optional.empty(),
-                    ""));
-        }
+        requestPageSync(mc, 0);
         mc.setScreen(new SocialJournalScreen(initialTab));
+    }
+
+    /** Requests a specific journal page from the server while tracking loading state. */
+    public static void requestPageSync(Minecraft mc, int pageIndex) {
+        if (mc == null || mc.getConnection() == null) {
+            return;
+        }
+        int safePage = Math.max(0, pageIndex);
+        ClientSocialSink.markSyncRequested(safePage);
+        ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
+                SocialJournalActionC2SPacket.Action.REQUEST_SYNC,
+                Optional.empty(),
+                "page=" + safePage));
     }
 
     public static int availableTabCount() {

@@ -559,21 +559,61 @@ usable like any other memory id. Gossip is deliberately not seeded from Crime: w
 installed, Crime's incidents already reach villagers as Reputation gossip candidates, and a second
 telling in a second voice is the duplication §30.4 forbids.
 
-## MCA: Mob Compatibility (optional, `0.3.4+` / `0.4.1+`)
+## MCA: Mob Compatibility (optional, `0.3.4+` / `0.4.1+` / `0.4.3+`)
 
 When MobCompat is absent, `mobcompat.*` context fields are unavailable, every MobCompat topic/branch
-self-hides via `conversations_mobcompat` and catalog `mobcompat_species` / `mobcompat_surrender_state`
-gates, and standard villagers behave identically.
+self-hides via `conversations_mobcompat` and catalog `mobcompat_species` / `mobcompat_subrole` /
+`mobcompat_adapter` / `mobcompat_surrender_state` gates, and standard villagers behave identically.
+See [docs/MOBCOMPAT-0.4.3-COVERAGE.md](docs/MOBCOMPAT-0.4.3-COVERAGE.md) for the complete verified
+entity matrix covering **Fantasy Knights & Factions** (`villagerpatrols`, 34 rows) and **Millager**
+(`millager`, 13 entity rows + 1 profession).
 
 - **Context fields (`ContextKeys`, owned by `MobCompatContextSource`):**
   `mobcompat.present`, `mobcompat.species`, `mobcompat.subrole`, `mobcompat.standing`*,
   `mobcompat.hostile_role`, `mobcompat.native_trader`, `mobcompat.aquatic`,
   `mobcompat.subterranean`, `mobcompat.adapter`, `mobcompat.surrender_stage`*,
   `mobcompat.surrender_cause`, `mobcompat.ever_surrendered`, `mobcompat.betrayal_count`*,
-  `mobcompat.redeemed`*, `mobcompat.trigger_player`* (starred fields are volatile).
+  `mobcompat.redeemed`*, `mobcompat.trigger_player`*, `mobcompat.canonical_uuid`,
+  `mobcompat.generation`, `mobcompat.civilian`, `mobcompat.quest_giver`,
+  `mobcompat.temporary`, `mobcompat.faction_alignment` (starred fields are volatile).
 - **Topic catalog gates (`conversation_catalog/topics.json`):**
-  - `mobcompat_species`: array of `MobCompatSpecies` IDs restricting when a topic appears under `conversations.cat.mobcompat`.
+  - `mobcompat_species`: array of `MobCompatSpecies` IDs (all 14 species including `fantasy_faction`, `millager`) restricting when a topic appears under `conversations.cat.mobcompat`.
+  - `mobcompat_subrole`: optional array of `MobCompatSubRole` IDs (e.g. `["faction_knight_leader", "millager_doctor"]`) restricting a topic to specific sub-roles.
+  - `mobcompat_adapter`: optional array of adapter IDs (e.g. `["mcamobcompat:fantasy_knights", "mcamobcompat:fantasy_knights_hostiles", "mcamobcompat:millager"]`).
   - `mobcompat_surrender_state`: array of allowed states (`calmly_surrendered`, `surrendered`, `retaliating`, `redeemed`, `ever_surrendered`, `betrayed`, `triggered_by_player`, `none`) restricting topics such as `surrender_parley` and `redeemed_life`.
+- **Quests interop (`mcaconversations:talk_about` & `mcaconversations:unlock_topic`, 2.0.4+):**
+  - `mcaconversations:talk_about` keeps legacy unrestricted topic matching when optional speaker fields are omitted, and accepts additive server-validated constraints: `speaker_uuid`, `speaker_role`, `speaker_species`, `speaker_adapter`, and `require_quest_giver`.
+  - `mcaconversations:unlock_topic` accepts optional `character_uuid` and persists the player-scoped topic unlock both to the resolved MCA identity memory and to `SocialLifeSavedData` under the canonical character UUID so unloaded/remote turn-ins never drop unlocks.
+
+```json
+// Example: role-gated topic entry (conversation_catalog/topics.json)
+"captain_briefing": {
+  "category": "mobcompat",
+  "mobcompat_species": ["fantasy_faction"],
+  "mobcompat_subrole": ["faction_knight_leader"],
+  "mobcompat_adapter": ["mcamobcompat:fantasy_knights"]
+}
+
+// Example: speaker-constrained quest objective + durable topic unlock reward (MCA: Quests)
+{
+  "objectives": [
+    {
+      "type": "mcaconversations:talk_about",
+      "topic": "fantasy_factions_ways",
+      "count": 1,
+      "speaker_species": "fantasy_faction",
+      "speaker_role": "faction_knight_leader",
+      "require_quest_giver": true
+    }
+  ],
+  "rewards": [
+    {
+      "type": "mcaconversations:unlock_topic",
+      "topic": "captain_briefing"
+    }
+  ]
+}
+```
 - **Surrender & Redemption gossip & memories (`0.4.1+`):** `MobCompatEventObserver` + `MobCompatSurrenderDirector` seed `outlaw_surrendered`, `outlaw_redeemed`, and `surrender_betrayed` gossip, emit witness barks + `SocialOpinionRecord` evaluations, and record permanent MCA/`SocialMemory` encounters.
 
 ## MCA: Romantic Expansion & Social Expansion (optional, `2.0.3+`)
@@ -2265,8 +2305,10 @@ followed the right one", and that is very hard to report without them.
 | `/conversations compat townstead status` | op | What the Townstead binding actually resolved. |
 | `/conversations compat romantic status` / `probe` | any / op | Romantic Expansion load/API status, active capabilities, event/dedup counters, and live binding probe. |
 | `/conversations compat socialexpansion status` / `probe` | any / op | Social Expansion load status, active capabilities, ingested exchanges/steps/purges, and live binding probe. |
-| `/conversations mobcompat status` | any | MobCompat load/binding status, `[mobcompat]` config flags, and event observer state. |
-| `/conversations mobcompat inspect` | op | Looked-at MobCompat character classification, standing, surrender/redemption state, tendencies, and voice sample. |
+| `/conversations mobcompat status` | any | MobCompat load/binding status, `[mobcompat]` config flags (including F1/M1 toggles and excluded types), and event observer state. |
+| `/conversations mobcompat inspect` | op | Looked-at MobCompat character canonical UUID, actor UUID, generation, classification, standing, civilian/quest-giver flags, surrender/redemption state, tendencies, and voice sample. |
+| `/conversations journal inspect` | op | Prints Social Journal note count, revision, recovery status, pending unloaded refs, last contact trace, and delivered state-change notice ledger size for the player. |
+| `/conversations attention inspect` | op | Prints villager attention focus, last initiative gate/cooldown/suppression trace, and active pending state-change follow-up state. |
 | `/conversations profile inspect` | op | The stable profile of the nearest villager: their interests, values, comfort, aversion, styles and origin, plus the seed they were generated from. |
 | `/conversations profile tokens` | op | The whole identity catalog, by family. |
 | `/conversations history inspect` | op | Every episode, opinion, observed role, thread, promise and claim the nearest villager holds; what their village keeps and what they make of it; the dynamic hub entries they would offer you; and what they share with you. |

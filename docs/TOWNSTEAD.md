@@ -59,7 +59,7 @@ about that villager.
   goes through its public mask. If a mask is unavailable or fails, a neutral "someone" is shown, never
   the raw name. A chat line is sent to bystanders only when the public mask leaves it unchanged.
 
-## Client grants (protocol 9)
+## Client grants (introduced in protocol 9; current protocol 10)
 
 The client never decides ownership. When MCA's interaction screen opens, the client sends
 `InteractionRouteQueryC2S`. The server answers with `TownsteadSpecialActionsS2C`: a route for that

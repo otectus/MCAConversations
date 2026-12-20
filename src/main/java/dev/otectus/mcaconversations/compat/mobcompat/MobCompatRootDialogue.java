@@ -55,7 +55,10 @@ public final class MobCompatRootDialogue {
             MobCompatSubRole.KOBOLD_PIRATE,
             MobCompatSubRole.WANDERING_WINEMAKER,
             MobCompatSubRole.RECRUIT_NOBLE,
-            MobCompatSubRole.WORKER_COOK);
+            MobCompatSubRole.WORKER_COOK,
+            MobCompatSubRole.FACTION_KNIGHT_LEADER,
+            MobCompatSubRole.MILLAGER_LANCER,
+            MobCompatSubRole.MILLAGER_DOCTOR);
 
     private MobCompatRootDialogue() {
     }

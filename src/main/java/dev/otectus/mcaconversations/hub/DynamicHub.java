@@ -152,8 +152,49 @@ public final class DynamicHub {
                                 records::episode, today))
                         .orElse(List.of()),
                 live, player.getUUID(), slotBudget());
+        plan = ensurePassiveNoticeFollowUp(plan, villager, player, today, slotBudget());
         plan = appendSpiTopicProposals(plan, villager, player, slotBudget());
         return withoutUnavailableTopics(plan, villager, player);
+    }
+
+    /**
+     * Ensures a villager who recently delivered an unsolicited village-news / state-change notice
+     * keeps that exact subject reachable in the hub ("Something on your mind?") even when attention
+     * bubbles are disabled, until the player actually asks about it.
+     */
+    private static HubPlan ensurePassiveNoticeFollowUp(
+            HubPlan base, Entity villager, ServerPlayer player, long today, int budget) {
+        if (budget <= 0 || player == null || villager == null || player.getServer() == null) {
+            return base == null ? HubPlan.EMPTY : base;
+        }
+        java.util.UUID canonicalSpeaker = dev.otectus.mcaconversations.social.journal.SocialJournalService
+                .resolveCanonicalCharacterId(villager);
+        var noticeOpt = dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(player.getServer())
+                .stateChangeNotices().activeFollowUp(player.getUUID(), canonicalSpeaker, today);
+        if (noticeOpt.isEmpty()) {
+            return base == null ? HubPlan.EMPTY : base;
+        }
+        Optional<HubSlot> followSlot = slotOf(HubSlot.Kind.MIND, noticeOpt.get().topic());
+        if (followSlot.isEmpty()) {
+            return base == null ? HubPlan.EMPTY : base;
+        }
+        List<HubSlot> current = base == null ? List.of() : base.slots();
+        for (HubSlot existing : current) {
+            if (existing.topic().equals(followSlot.get().topic())) {
+                return base;
+            }
+        }
+        List<HubSlot> merged = new ArrayList<>(Math.min(budget, current.size() + 1));
+        merged.add(followSlot.get());
+        for (HubSlot existing : current) {
+            if (merged.size() >= budget) {
+                break;
+            }
+            if (existing.kind() != HubSlot.Kind.MIND) {
+                merged.add(existing);
+            }
+        }
+        return new HubPlan(merged);
     }
 
     private static HubPlan appendSpiTopicProposals(HubPlan base, Entity villager, ServerPlayer player, int budget) {

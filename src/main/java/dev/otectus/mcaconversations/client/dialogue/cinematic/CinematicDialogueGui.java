@@ -950,21 +950,7 @@ public final class CinematicDialogueGui {
     }
 
     private void drawEntityPortrait(GuiGraphics graphics, Rect frame, LivingEntity speaker) {
-        int inset = 4;
-        int innerW = frame.width() - inset * 2;
-        int innerH = frame.height() - inset * 2;
-        if (innerW <= 4 || innerH <= 4) {
-            return;
-        }
-        try {
-            int scale = Math.max(10, Math.round(innerH * 0.60F));
-            InventoryScreen.renderEntityInInventoryFollowsAngle(
-                    graphics,
-                    frame.x() + inset, frame.y() + inset,
-                    frame.x() + frame.width() - inset, frame.y() + frame.height() - inset,
-                    scale, 0.0625F, 0.0F, 0.0F, speaker);
-        } catch (Throwable ignored) {
-        }
+        dev.otectus.mcaconversations.client.dialogue.SpeakerPortraitRenderer.render(graphics, frame, 4, speaker);
     }
 
     private void drawUtilityHeaderButtons(

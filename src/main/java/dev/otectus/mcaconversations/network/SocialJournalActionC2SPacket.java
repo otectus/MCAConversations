@@ -91,7 +91,8 @@ public record SocialJournalActionC2SPacket(
         }
         return switch (message.action()) {
             case REQUEST_SYNC -> {
-                SocialJournalService.sendSyncTo(sender);
+                SocialJournalService.reconcilePlayerJournalIfNeeded(sender);
+                SocialJournalService.sendSyncTo(sender, parseRequestedPage(message.argument()));
                 yield true;
             }
             case INVITATION_ACCEPT -> message.targetId().map(id -> {
@@ -201,5 +202,20 @@ public record SocialJournalActionC2SPacket(
                 return res.approved();
             }).orElse(false);
         };
+    }
+
+    private static int parseRequestedPage(String arg) {
+        if (arg == null || arg.isBlank()) {
+            return 0;
+        }
+        String trimmed = arg.trim();
+        if (trimmed.startsWith("page=")) {
+            trimmed = trimmed.substring("page=".length()).trim();
+        }
+        try {
+            return Math.max(0, Integer.parseInt(trimmed));
+        } catch (NumberFormatException ignored) {
+            return 0;
+        }
     }
 }

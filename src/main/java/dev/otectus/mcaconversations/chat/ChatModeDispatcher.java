@@ -870,6 +870,9 @@ public final class ChatModeDispatcher {
         if (ok) {
             if (dev.otectus.mcaconversations.conversation.MeaningfulExchange.counts(question, answer)) {
                 dev.otectus.mcaconversations.conversation.Relationships.creditContact(target.entity(), player);
+            } else if (dev.otectus.mcaconversations.conversation.MeaningfulExchange.countsNativeReply(question, answer)) {
+                dev.otectus.mcaconversations.conversation.Relationships.creditNativeSpokenExchange(
+                        target.entity(), player, question, answer);
             }
             // The redirect mixin may have recorded a follow-up currentQuestion during selectAnswer;
             // recordExchange marks the sticky target + resets the miss ladder without clearing it.
@@ -1263,6 +1266,12 @@ public final class ChatModeDispatcher {
         if (!ok) {
             return "selectAnswer failed for (" + questionId + ", " + answerName + ") — see debug log.";
         }
+        if (dev.otectus.mcaconversations.conversation.MeaningfulExchange.counts(questionId, answerName)) {
+            dev.otectus.mcaconversations.conversation.Relationships.creditContact(target.entity(), player);
+        } else if (dev.otectus.mcaconversations.conversation.MeaningfulExchange.countsNativeReply(questionId, answerName)) {
+            dev.otectus.mcaconversations.conversation.Relationships.creditNativeSpokenExchange(
+                    target.entity(), player, questionId, answerName);
+        }
         MinecraftServer server = player.getServer();
         long now = server != null ? server.overworld().getGameTime() : 0L;
         ChatModeSession.recordExchange(player.getUUID(), target.entity().getUUID(), now);
@@ -1280,8 +1289,13 @@ public final class ChatModeDispatcher {
      * reaches the ordinary path, which holds them then.
      */
     static void proactiveGreet(VillagerCandidate target, ServerPlayer player, long now, boolean brief) {
+        proactiveGreet(target, player, now, brief, null, null);
+    }
+
+    static void proactiveGreet(VillagerCandidate target, ServerPlayer player, long now, boolean brief,
+                               Runnable onDelivered, Runnable onDropped) {
         // Brief: a villager at work says hello without a gesture that could interrupt the job.
-        hail(target, player, now, 0, true, false, !brief);
+        hail(target, player, now, 0, true, false, !brief, onDelivered, onDropped);
     }
 
     /**
@@ -1346,19 +1360,26 @@ public final class ChatModeDispatcher {
 
     private static void hail(VillagerCandidate target, ServerPlayer player, long now, int stagger,
                              boolean makeSticky, boolean holdAttention, boolean react) {
+        hail(target, player, now, stagger, makeSticky, holdAttention, react, null, null);
+    }
+
+    private static void hail(VillagerCandidate target, ServerPlayer player, long now, int stagger,
+                             boolean makeSticky, boolean holdAttention, boolean react,
+                             Runnable onDelivered, Runnable onDropped) {
         // What the villager may assume decides the words: a first meeting never draws the pool that
         // greets old friends by name (Stability spec §9.2).
         String pool = greetingPool(target.entity(), player,
                 dev.otectus.mcaconversations.conversation.Relationships.facts(target.entity(), player));
         // The gesture rides on the line and plays when it is heard (handoff §8.1); a cold or guarded
         // hello comes with none, exactly as before.
+        boolean wave = react && GreetingPolicy.waves(pool)
+                && dev.otectus.mcaconversations.compat.mobcompat.MobCompatTendencies
+                        .ofEntity(target.entity()).allowWarmWave();
+        dev.otectus.mcaconversations.conversation.DeliveryIntent intent = wave
+                ? dev.otectus.mcaconversations.conversation.DeliveryIntent.greeting(onDelivered, onDropped)
+                : dev.otectus.mcaconversations.conversation.DeliveryIntent.none(onDelivered, onDropped);
         ChatDelivery.villagerSays(target.entity(), player, voiced(target.entity(), player, pool), stagger,
-                UtteranceAudience.ofStaticLine(pool),
-                react && GreetingPolicy.waves(pool)
-                        && dev.otectus.mcaconversations.compat.mobcompat.MobCompatTendencies
-                                .ofEntity(target.entity()).allowWarmWave()
-                        ? dev.otectus.mcaconversations.conversation.DeliveryIntent.GREETING
-                        : dev.otectus.mcaconversations.conversation.DeliveryIntent.NONE);
+                UtteranceAudience.ofStaticLine(pool), intent);
         if (makeSticky) {
             ChatModeSession.recordExchange(player.getUUID(), target.entity().getUUID(), now);
             dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.open(player, target.entity());

@@ -177,6 +177,9 @@ public final class ChatDelivery {
         if (!verdict.ok()) {
             // Routine: players walk away mid-sentence. Never a warning.
             McaConversations.LOGGER.debug("chat-mode reply dropped before delivery: {}", verdict);
+            if (context != null && context.intent() != null) {
+                context.intent().fireDropped();
+            }
             return false;
         }
         // Re-read at delivery: a villager that became Townstead's (a Persona registered, a story was
@@ -185,6 +188,9 @@ public final class ChatDelivery {
         if (!dev.otectus.mcaconversations.compat.policy.InteractionPolicy.generic(speaker, villager,
                 dev.otectus.mcaconversations.compat.policy.InteractionPolicy.Surface.AMBIENT)) {
             McaConversations.LOGGER.debug("chat-mode reply dropped before delivery: interaction now native");
+            if (context != null && context.intent() != null) {
+                context.intent().fireDropped();
+            }
             return false;
         }
         boolean lastLine = feedback != null && lineIndex == feedback.linesScheduled;

@@ -56,6 +56,11 @@ final class MobCompatClientRoleBridge {
     }
 
     private static Entity resolveNativeActor(Entity entity) {
+        // Authoritative client pair lookup first (never guesses a nearby lookalike when paired).
+        Entity paired = dev.otectus.mcaconversations.client.speech.MobCompatClientBridge.visibleBodyOf(entity);
+        if (paired != null) {
+            return paired;
+        }
         ensureInit();
         if (nearbyGuardOfMethod == null) {
             return null;

@@ -13,6 +13,14 @@ what you've talked about before.
 
 ---
 
+## New in 2.0.4
+
+- **Comprehensive Dialogue Overhaul (EN / PT-BR / PT-PT) & Redrawn Icons:** Rewrote all 37 profession packs, 72 branching topic packs, 6 personality voice families, 21 personality overlays, 1,002 MobCompat entries, and Social 2.0/letter/journal/chronicle writing for natural, expressive dialogue, and redrew all 160 Cinematic icons, 8 status icons, and 15 conversation signals while preserving resource-pack paths and sprite coordinates.
+- **Townstead Character Ownership, Privacy & Wellbeing:** Townstead Personas, story participants, and costumed villagers keep Townstead's dialogue exclusively; villager family names respect Townstead discovery rules; promises pause while Townstead owns a villager; village news persists across restarts; letters/invitations honor Townstead ownership per player; and thirsty villagers gain a **Life here** wellbeing check-in when Townstead thirst is enabled.
+- **Social Journal Recovery, Pagination & Archival (Protocol `10`):** Spoken conversations and accepted gifts always record Known Villagers on the server regardless of client UI toggles, existing `2.0.2`/`2.0.3` saves automatically recover previously met villagers on login, and Social Journal sync now uses monotonic revisioned pagination (`MAX_ENCODED_BYTES = 24,576`) with per-player overflow archival beyond 256 hot players plus `/conversations journal inspect`.
+- **Actionable Village News & Crowd Coordination:** Eliminated repeated *"You showed up right on time..."* choruses by counting `STATE_CHANGE` notices against `maxInitiativesPerVillagerPlayerDay`, deduplicating public village events across witnesses in `StateChangeNoticeLedger`, and rotating single-speaker crowd selection cleanly.
+- **MCA: Mob Compatibility `0.4.3`, Quests Interop & Unified Portraits:** Added **Fantasy Knights & Factions** (`fantasy_factions_ways`) and **Millager** (`millager_watch`) topics/voices/sub-roles (`14` MobCompat topics / `80` catalog topics total), speaker-constrained `mcaconversations:talk_about`, persisted `mcaconversations:unlock_topic`, and shared head-centered `SpeakerPortraitRenderer` framing so short, tall, sleeping, crouching, and non-human rigs render cleanly in Cinematic and Choice screens.
+
 ## New in 2.0.3
 
 - **Heartstead (`pueblovivo`) Deep Integration (Optional):** Full reflection-only compatibility with Heartstead `1.27.2` (and `1.27.0`), unifying CINEMATIC dialogue, Aerial View / skill tree / mission access, needs & bounded moodlets, Townstead priority coordination, chat/gift deduplication, restaurants, pets & zoos, settlement progression, 8 branching topics, 6 shared outing adapters, and `/conversations compat heartstead`.
@@ -247,14 +255,18 @@ about our future? Is anything weighing on you?*
 | **Minecraft** | 1.21.1 |
 | **Mod loader** | NeoForge 21.1.234+ |
 | **Java** | 21 |
-| **Required** | [MCA Reborn](https://www.curseforge.com/minecraft/mc-mods/minecraft-comes-alive-reborn) `[7.7.13,8)` for NeoForge (verified on `7.7.33`, `7.7.36-beta.3`, `7.8.0-beta.1`) |
-| **Optional** | **MCA: Quests** `[0.8,)` — quest-aware conversation lines |
-| **Optional** | **MCA: Reputation** `[0.2,)` — public standing, and villagers telling each other what you've done |
+| **Required** | [MCA Reborn](https://www.curseforge.com/minecraft/mc-mods/minecraft-comes-alive-reborn) `[7.7.13,8)` for NeoForge (verified on `7.7.13`, `7.7.33`, `7.7.36-beta.3`, `7.8.0-beta.1`, `7.8.1`, `7.8.2+1.21.1`) |
+| **Multiplayer** | Both client and server must install MCA: Conversations at a matching protocol (**Protocol 10** for `2.0.4`) |
+| **Optional** | **MCA: Quests** `[0.8,)` — quest-aware dialogue, live `Quests` category in Cinematic mode, speaker-constrained `talk_about` objective, and persisted `unlock_topic` reward |
+| **Optional** | **MCA: Reputation** `[0.2,)` — public standing, six-audience awareness, and villagers telling each other what you've done |
 | **Optional** | **MCA Capitals** `[1.3,)` — capitals talk about their sovereign, heirs, houses and court |
-| **Optional** | **MCA: Kingdoms** `[0.1,)` (formerly Ultima Kingdoms) — kingdom-specific topics, guild contacts, and `realm_court` petitions/work (`0.4.0+`) |
-| **Optional** | **MCA: Crime** `[0.7,)` — wanted/heat/jail awareness, witnesses, and guard challenge lines |
-| **Optional** | **MCA: Mob Compatibility** `0.3.4+` — excludes hostile raider/illager persons from village conversation |
-| **Optional** | **Townstead** `[0.7.5,0.9)` — the *Life here* topics, needs, schedules, trades, calendar and village spirit in conversation, reactions (with **Emotecraft**), gossip, and numbered choices in its RPG dialogue screen |
+| **Optional** | **MCA: Kingdoms** `[0.1,)` (formerly Ultima Kingdoms) — kingdom-specific topics, guild contacts, council/warfare talk, and `realm_court` petitions/work (`0.4.0+`) |
+| **Optional** | **MCA: Crime** `[0.7,)` — wanted/heat/jail awareness, witnesses, guard challenges, and live `Crime` actions in Cinematic mode |
+| **Optional** | **MCA: Mob Compatibility** `0.3.4+` / `0.4.1+` / `0.4.3+` — 14 species families (including Fantasy Knights & Factions and Millager + 19 sub-roles), 14 MobCompat topics, surrender/redemption dialogue, and hostile/non-NPC exclusions |
+| **Optional** | **Heartstead (`pueblovivo`)** `1.27.0+` / `1.27.2+` — unified CINEMATIC actions, needs/moodlets, personality facets, restaurants, pets/zoos, settlements, 8 branching topics, and 6 outing adapters |
+| **Optional** | **Vampirism & Werewolves** — zero-static-link native NPC dialogue packs (`hunter`, `vampire`, `werewolf_human`) and 4 supernatural branching topics |
+| **Optional** | **MCA: Romantic Expansion & MCA Social Expansion** — reflection-only relationship, vow/umbrella, and remote-correspondence integration |
+| **Optional** | **Townstead** `[0.7.5,0.9)` — *Life here* topics, needs, schedules, trades, calendar, Chronicles, and village spirit (via `api.v1` on `0.8.0+`), gossip, numbered choices, and clean emotion coexistence with Townstead's RPG screen |
 | **Optional** | **Serene Seasons** — villagers track the real season when installed (calendar fallback otherwise) |
 
 > This is an **add-on** — MCA Reborn must be installed for it to do anything. Every optional mod above is a soft dependency: install any, all, or none of them.
@@ -273,16 +285,11 @@ If you also run **MCA: Quests**, villagers become quest-aware in conversation: t
 
 ## Configuration
 
-Everything is toggleable in `config/mcaconversations-common.toml` (generated on first run):
+Three files, generated on first run:
 
-- Turn the whole Chat replacement off and get vanilla MCA Chat back.
-- Enable/disable topics, conversation moods, templated lines, weather/season/holiday lines, and village gossip independently.
-- Toggle the relationship vector, dialogue checks, and four-tier outcomes separately — each falls
-  back to a simpler documented behavior, all the way down to the classic pre-RPG experience.
-- Turn branching conversations off entirely and converted topics go back to their old one-line
-  answers, payout and all. If you'd rather the new economy were gentler or harsher, there's a global
-  multiplier, separate daily caps for hearts gained and lost, and a stronger-negatives switch.
-- Tune gossip scan frequency, event retention, how long gratitude lasts, each mood's duration, the calendar year length, which village events (marriage, birth, arrival, departure, …) get noticed, and the relationship system's gain/decay rates and daily anti-farming caps.
+- **`config/mcaconversations-common.toml`** — server/common features, topic toggles, relationships, gossip, initiatives, and optional mod bridges (`[townstead]`, `[heartstead]`, `[mobcompat]`, `[vampirism]`, `[werewolves]`, `[romantic_expansion]`, `[social_expansion]`, etc.).
+- **`config/mcaconversations-client.toml`** — dialogue style (`CINEMATIC`, `RESPONSIVE`, `MINIMAL`, `MCA_ORIGINAL`), `[emotions]` typography & animations, `[signals]` overhead speech bubbles, `[journal]` UI visibility, and Townstead dialogue menu preference (`overrideTownsteadDialogueGui`).
+- **`<world>/serverconfig/mcaconversations-server.toml`** — per-world overrides for Chat Mode, RPG economy caps, and history limits.
 
 Disabled features degrade to graceful fallback lines rather than breaking mid-conversation.
 

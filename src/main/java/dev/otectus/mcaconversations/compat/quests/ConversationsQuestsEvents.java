@@ -38,6 +38,14 @@ import java.util.UUID;
 public final class ConversationsQuestsEvents {
 
     private static final int VILLAGE_SEARCH_RADIUS = 128;
+    private static final int MAX_DEDUPE = 256;
+    private final java.util.Map<String, Long> recentOutcomes = java.util.Collections.synchronizedMap(
+            new java.util.LinkedHashMap<>(32, 0.75F, true) {
+                @Override
+                protected boolean removeEldestEntry(java.util.Map.Entry<String, Long> eldest) {
+                    return size() > MAX_DEDUPE;
+                }
+            });
 
     @SubscribeEvent
     public void onQuestCompleted(QuestCompletedEvent event) {
@@ -53,25 +61,34 @@ public final class ConversationsQuestsEvents {
         if (!McaConversationsConfig.COMMON.enableQuests.get() || player == null || player.level().isClientSide()) {
             return;
         }
+        // Resolve native MobCompat actors to their hidden MCA identity before recording memories.
+        Entity target = dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge.resolveIdentityEntity(villager);
         // Self-complete quests may have no giver; nothing to remember or gossip about then.
-        if (villager == null || !McaBridge.isAvailable() || !McaCompat.isMcaVillager(villager)) {
+        if (target == null || !McaBridge.isAvailable() || !McaCompat.isMcaVillager(target)) {
             return;
         }
+        long nowTick = target.level().getGameTime();
+        String dedupeKey = player.getUUID() + "|" + questId + "|" + completed;
+        Long prevTick = recentOutcomes.get(dedupeKey);
+        if (prevTick != null && nowTick >= prevTick && (nowTick - prevTick) <= 2L) {
+            return; // Ignore duplicate outcome event firing in the same transaction.
+        }
+        recentOutcomes.put(dedupeKey, nowTick);
         try {
             String memId = completed
                     ? MemoryIds.questCompleted(questId.toString())
                     : MemoryIds.questFailed(questId.toString());
-            McaCompat.rememberForever(villager, MemoryIds.playerScoped(memId, player.getUUID()));
-            StateTracker.apply(villager, player, StateRules.forQuest(completed));
+            McaCompat.rememberForever(target, MemoryIds.playerScoped(memId, player.getUUID()));
+            StateTracker.apply(target, player, StateRules.forQuest(completed));
             dev.otectus.mcaconversations.history.CommitmentObserver.onQuestOutcome(
-                    villager, player, questId, completed,
-                    Math.floorDiv(villager.level().getDayTime(), 24_000L));
+                    target, player, questId, completed,
+                    Math.floorDiv(target.level().getDayTime(), 24_000L));
             // §30.4: with MCA: Reputation active, its named quest incident is the canonical story —
             // seeding the generic QUEST event as well would have villagers telling the same deed
             // twice in two voices. Memories and state above still apply either way.
             if (completed && McaConversationsConfig.COMMON.enableGossip.get()
                     && !shouldSuppressGenericQuestGossip()) {
-                seedGossip(player, villager);
+                seedGossip(player, target);
             }
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("Quest event -> gossip/memory failed for {}; ignoring", questId, t);

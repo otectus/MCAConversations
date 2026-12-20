@@ -21,7 +21,7 @@ Machine-generated map of this mod. Read this first when picking the project up.
 ## Source layout
 
 ```
-dev.otectus.mcaconversations                         4 files
+dev.otectus.mcaconversations                         5 files
 dev.otectus.mcaconversations.api.v1                  1 file
 dev.otectus.mcaconversations.api.v1.event            5 files
 dev.otectus.mcaconversations.api.v1.model            41 files
@@ -33,7 +33,7 @@ dev.otectus.mcaconversations.check                   8 files
 dev.otectus.mcaconversations.client                  6 files
 dev.otectus.mcaconversations.client.attention        5 files
 dev.otectus.mcaconversations.client.camera           4 files
-dev.otectus.mcaconversations.client.dialogue         38 files
+dev.otectus.mcaconversations.client.dialogue         39 files
 dev.otectus.mcaconversations.client.dialogue.cinematic 14 files
 dev.otectus.mcaconversations.client.dialogue.cinematic.crime 1 file
 dev.otectus.mcaconversations.client.dialogue.cinematic.quests 1 file
@@ -48,7 +48,7 @@ dev.otectus.mcaconversations.client.socialexpansion  2 files
 dev.otectus.mcaconversations.client.speech           6 files
 dev.otectus.mcaconversations.client.townstead        8 files
 dev.otectus.mcaconversations.command                 12 files
-dev.otectus.mcaconversations.compat                  107 files
+dev.otectus.mcaconversations.compat                  110 files
 dev.otectus.mcaconversations.compat.capitals         3 files
 dev.otectus.mcaconversations.compat.crime            5 files
 dev.otectus.mcaconversations.compat.ecosystem        15 files
@@ -56,11 +56,13 @@ dev.otectus.mcaconversations.compat.emotecraft       1 file
 dev.otectus.mcaconversations.compat.heartstead       9 files
 dev.otectus.mcaconversations.compat.mca              4 files
 dev.otectus.mcaconversations.compat.mobcompat        16 files
-dev.otectus.mcaconversations.compat.quests           7 files
+dev.otectus.mcaconversations.compat.policy           6 files
+dev.otectus.mcaconversations.compat.quests           8 files
 dev.otectus.mcaconversations.compat.reputation       2 files
 dev.otectus.mcaconversations.compat.romantic         3 files
 dev.otectus.mcaconversations.compat.seasons          1 file
 dev.otectus.mcaconversations.compat.socialexpansion  2 files
+dev.otectus.mcaconversations.compat.state            3 files
 dev.otectus.mcaconversations.compat.supernatural     1 file
 dev.otectus.mcaconversations.compat.supernatural.native_dialogue 4 files
 dev.otectus.mcaconversations.compat.townstead        3 files
@@ -68,7 +70,7 @@ dev.otectus.mcaconversations.compat.townstead.v1     3 files
 dev.otectus.mcaconversations.compat.vampirism        5 files
 dev.otectus.mcaconversations.compat.werewolves       5 files
 dev.otectus.mcaconversations.context                 36 files
-dev.otectus.mcaconversations.conversation            87 files
+dev.otectus.mcaconversations.conversation            88 files
 dev.otectus.mcaconversations.court                   5 files
 dev.otectus.mcaconversations.debug                   4 files
 dev.otectus.mcaconversations.disposition             9 files
@@ -76,14 +78,14 @@ dev.otectus.mcaconversations.event                   2 files
 dev.otectus.mcaconversations.expression              19 files
 dev.otectus.mcaconversations.gift                    6 files
 dev.otectus.mcaconversations.gossip                  15 files
-dev.otectus.mcaconversations.history                 36 files
+dev.otectus.mcaconversations.history                 37 files
 dev.otectus.mcaconversations.hub                     6 files
 dev.otectus.mcaconversations.identity                10 files
 dev.otectus.mcaconversations.interiority             2 files
 dev.otectus.mcaconversations.locale                  3 files
 dev.otectus.mcaconversations.mixin                   15 files
 dev.otectus.mcaconversations.mixin.client            20 files
-dev.otectus.mcaconversations.network                 35 files
+dev.otectus.mcaconversations.network                 36 files
 dev.otectus.mcaconversations.personality             3 files
 dev.otectus.mcaconversations.profession              4 files
 dev.otectus.mcaconversations.progress                13 files
@@ -96,7 +98,7 @@ dev.otectus.mcaconversations.social.budget           2 files
 dev.otectus.mcaconversations.social.chronicle        2 files
 dev.otectus.mcaconversations.social.clock            3 files
 dev.otectus.mcaconversations.social.conflict         2 files
-dev.otectus.mcaconversations.social.correspondence   4 files
+dev.otectus.mcaconversations.social.correspondence   5 files
 dev.otectus.mcaconversations.social.dialogue         1 file
 dev.otectus.mcaconversations.social.economy          3 files
 dev.otectus.mcaconversations.social.emotion          5 files
@@ -109,7 +111,7 @@ dev.otectus.mcaconversations.social.information      3 files
 dev.otectus.mcaconversations.social.initiative       1 file
 dev.otectus.mcaconversations.social.institution      3 files
 dev.otectus.mcaconversations.social.invitation       6 files
-dev.otectus.mcaconversations.social.journal          3 files
+dev.otectus.mcaconversations.social.journal          5 files
 dev.otectus.mcaconversations.social.memory           3 files
 dev.otectus.mcaconversations.social.migration        1 file
 dev.otectus.mcaconversations.social.network          3 files
@@ -175,9 +177,10 @@ Run `check_mod.py` for a full consistency check (missing models, lang keys, text
 
 
 
+
 ## Current focus
 
-2.0.3 (NeoForge `1.21.1`, **protocol 8** `CustomPacketPayload`, full parity with Forge `1.20.1` `2.0.3` tracked in [`tools/parity/parity-2.0.3-adaptations.json`](tools/parity/parity-2.0.3-adaptations.json)). Built on NeoForge `21.1.268` (`[21.1.234,21.2)`) and MCA Reborn `7.8.2+1.21.1`, verified across the 6-version MCA matrix (`7.7.13`, `7.7.33`, `7.7.36-beta.3`, `7.8.0-beta.1`, `7.8.1`, `7.8.2+1.21.1`), Townstead (`0.7.6+1.21.1`, `0.7.7+1.21.1`, `0.8.1+1.21.1`, & `0.8.2+1.21.1`), Heartstead (`1.27.0` / `1.27.2`), Vampirism & Werewolves, MCA: Romantic Expansion (`1.1.5+1.21.1`), MCA Social Expansion (`1.0.1+1.21.1`), MCA Capitals `1.3.5`, and sibling APIs `mcaquests 1.9.3`, `mcareputation 0.6.6`, `mcacrime 0.9.7`.
+2.0.4 (NeoForge `1.21.1`, **protocol 10** `CustomPacketPayload`, full parity with Forge `1.20.1` `2.0.4`). Built on NeoForge `21.1.268` (`[21.1.234,21.2)`) and MCA Reborn `7.8.2+1.21.1`, verified across the 6-version MCA matrix (`7.7.13`, `7.7.33`, `7.7.36-beta.3`, `7.8.0-beta.1`, `7.8.1`, `7.8.2+1.21.1`), Townstead (`0.7.6+1.21.1`, `0.7.7+1.21.1`, `0.8.1+1.21.1`, & `0.8.2+1.21.1`), Heartstead (`1.27.0` / `1.27.2`), Vampirism & Werewolves, MCA: Romantic Expansion (`1.1.5+1.21.1`), MCA Social Expansion (`1.0.1+1.21.1`), MCA: Mob Compatibility `0.4.3`, MCA Capitals `1.3.5`, and sibling APIs `mcaquests`, `mcareputation`, `mcacrime`. Includes the 2.0.4 EN/PT-BR/PT-PT dialogue overhaul & icon redraw, Townstead ownership/privacy/promise/thirst updates, Social Journal recovery/pagination/overflow archival, actionable `STATE_CHANGE` crowd coordination (`StateChangeNoticeLedger`), MobCompat `0.4.3` & Quests interop, and shared `SpeakerPortraitRenderer`.
 
 ## Roadmap
 

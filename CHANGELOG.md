@@ -3,15 +3,20 @@
 All notable changes to this project will be documented in this file. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer.
 
-## [2.0.4] - 2026-12-19
+## [2.0.4] - December 19th, 2026
+
+### Added
+
+- A new **Life here** wellbeing check-in for thirsty villagers, offered only while Townstead is actually simulating thirst.
+
+### Changed
 
 - **Comprehensive Dialogue Overhaul (EN / PT-BR / PT-PT):** Rewrote and polished conversational writing across all 37 profession packs, 72 branching topic packs, 6 personality voice families, 21 personality overlays (`mca_dialogue_*`), all 1,002 MCA: Mob Compatibility dialogue/chat-mode entries (12 archetypes, 11 specialized roles, surrender/redemption/betrayal/witness/outlaw-gossip pools), category prompts/labels, Social 2.0 dialogues, letters, journal notes, justice responses, and chronicles to sound natural, conversational, and expressive while preserving distinct character voices, placeholder parity, and emotion-tag sidecars.
-- Redrew all 160 Cinematic icons, 8 status icons, and 15 conversation signals for clearer silhouettes at small GUI scales, with matching selection markers, navigation arrows, and scroll controls across dialogue menus and the Social Journal.
+- Redrew all 160 Cinematic icons, 8 status icons, and 15 conversation signals for clearer silhouettes at small GUI scales, with matching selection markers, navigation arrows, and scroll controls across dialogue menus and the Social Journal. Existing resource packs still work with the same texture paths and icon positions on the sprite sheets.
 - Townstead's own characters now stay Townstead's. Authored characters (Personas), villagers offering or playing a Townstead story, and costumed villagers keep Townstead's dialogue. Conversations no longer greets them, chats with them, gossips about them, or writes letters and invitations from them, and it adds none of its own effects to gifts they receive. A conversation that is already open ends if one of these takes over the villager. A villager Conversations cannot read yet is left alone until it can.
 - Villager names now follow Townstead's rules about who knows whom, so a character's family name you were never told stays hidden. Lines that would reveal it are no longer overheard by other players.
 - Exhausted, collapsed or desperate villagers are spared small talk even when schedule respect is turned off. Unreadable or switched-off Townstead needs no longer read as healthy.
 - Villagers no longer thank a specific player for "helping" after a meal that player's gift could not be shown to have provided.
-- A new **Life here** wellbeing check-in for thirsty villagers, offered only while Townstead is actually simulating thirst.
 - `/conversations compat townstead status` now shows what kind of Townstead install was found, which ownership checks are working, and how often conversations were withheld and why.
 - Promises you made to a villager no longer run out while Townstead has taken that villager over. They pick up with the days they had left once you can talk to the villager normally again.
 - Townstead village news is remembered across restarts, so a repeated Townstead event is never told twice.
@@ -19,7 +24,16 @@ All notable changes to this project will be documented in this file. Format foll
 - Letters and invitations from villagers that aren't nearby now check Townstead's own list of its characters, so one that became a Townstead character while you were away doesn't write to you, even after a restart. Each letter is checked for you in particular, when it's written, when it arrives, and before you reply or accept, so a villager in a Townstead story with one player can still write to another. A letter that can't be checked yet waits and arrives later instead of being lost, sent twice or counted against the day's limit.
 - While Townstead stories are switched on, a letter or invitation from a villager that isn't loaded waits until that villager is loaded again, since only then can Townstead say whether it is offering you a story.
 - Older letters from a hidden sender keep their attachments, but any name in the subject, text or place is no longer sent to your journal.
-- The network protocol is now `9` (new `mcaconversations:interaction_route_query` payload; `townstead_special_actions` reshaped), so clients and servers must both update.
+- **Social Journal Recovery, Population & Scalability**: Ordinary spoken conversations (GUI dialogue cards, classic MCA replies, Cinematic, and Chat Mode) and accepted gifts now always record Known Villagers on the server regardless of client journal UI toggles. Existing 2.0.2/2.0.3 saves automatically recover previously met villagers (including MCA-only fiancés/spouses) on login and lazy-retry unloaded entities without fake placeholders. Added deterministic ordering, revisioned count+UTF-8-byte-bounded pagination (`MAX_ENCODED_BYTES = 24,576`, surrogate-pair-safe clamping), post-filter invitation totals, durable per-player overflow archival (`mcaconversations_journal_<uuid>`) beyond 256 hot players, UUID-anchored client selection, loading/empty/unavailable+retry UI states, and viewer-scoped `AudienceNames` projection masking. Fixed day-0 first-meeting preservation, non-spoken `lastSpokenDay` handling, and relationship labels downgrading known/engaged villagers to `stranger`.
+- **Actionable Village News & Crowd Coordination**: Eliminated the repeated *"You showed up right on time. A lot's happened since we last talked."* chorus. `STATE_CHANGE` notices now count against `maxInitiativesPerVillagerPlayerDay`, require a fresh actionable episode with a reachable follow-up route, persist per-player delivered revisions in `StateChangeNoticeLedger` (collapsing shared public village events across all witnesses onto one source key while preserving passive `MIND` follow-up in the menu), honor `enableSocialInitiative`, quiet preferences, and `ambientPlayerCooldownTicks` before crowd scans, rotate fair single-speaker selection, and reserve delivery slots atomically before scheduling.
+- **MCA: Mob Compatibility 0.4.3 & Quests Interop (`C1–C5`)**: Extended `MobCompatBridge`/`MobCompatClassifier`/`MobCompatProfile` for 0.4.3 identity/actor/generation/civilian/quest-giver metadata, `RELEASED` resident handling, **Fantasy Knights & Factions** (`villagerpatrols`, 34 rows) and **Millager** (`millager`, 13 entity rows + 1 profession) with 19 sub-roles, explicit non-NPC exclusions, `fantasy_factions_ways` & `millager_watch` topics/voices/mannerisms/root greetings (EN/PT-BR/PT-PT), per-family config toggles (`fantasyFactionsTopics`, `millagerTopics`, `fantasyFactionsVoices`, `millagerVoices`, `excludedActorTypes`), checked-in coverage matrix ([docs/MOBCOMPAT-0.4.3-COVERAGE.md](docs/MOBCOMPAT-0.4.3-COVERAGE.md)), `mobcompat_subrole`/`mobcompat_adapter` catalog gates, 6 new `mobcompat.*` context keys, unified `SpeakerPortraitRenderer` (`MobCompatClientBridge.portraitTargetOf`, `RenderNameTagEvent` suppression with `TriState.FALSE`, riding/sitting compensation, neutral placeholder), speaker-constrained `mcaconversations:talk_about`, `SocialLifeSavedData`-persisted `mcaconversations:unlock_topic`, live reach & quest-giver authorization checks, event dedupe, `/conversations journal inspect`, and extended `/conversations attention inspect` and `/conversations mobcompat status|inspect`.
+- The network protocol is now **`10`** (upgraded from `9` for revisioned paginated Social Journal sync), so clients and servers must both update to `2.0.4`.
+
+### Fixed
+
+- Fixed Heartstead quest notifications showing the entire icon sheet instead of the quest scroll.
+- Fixed Cinematic and Choice speaker portraits clipping off-screen or mis-framing short, tall, sleeping, crouching, or non-human rigs (including Ribbits, Guard Ribbits, children, and dwarves) by routing both portrait paths through shared head-centered `SpeakerPortraitRenderer` with full pose restoration.
+- Fixed the Conversations menu sometimes replacing Townstead's own dialogue for authored characters or stories.
 
 ## [2.0.3] - 2026-12-16
 
@@ -67,13 +81,7 @@ All notable changes to this project will be documented in this file. Format foll
   - **Tier 3 (Townstead & External MCA Add-Ons)**: Parses `Name: body`, CJK `Name：body`, `<Name> body`, `[Name] body`, `§7Name: §obody` (`StoryCalls`), `mcacrime.dialogue.line`, `mcaquests.hint.says`, and custom `chatModeMessageFormat` lines, matching live tracked `VillagerLike` entities while rejecting player chat, `ClickEvent` lines, indented debug output, and non-speech system translation keys.
 - **Diagnostics & Tests**: Added `intercepted`/`suppressed` counters to `ClientDiagnostics` / `/conversations client diagnose`, updated `PresentationSettingsTest`, `SpokenLinesTest`, and `BundledExpressionContentTest`, added `VillagerChatInterceptionTest`, and added `tools/expressions/signal_icons.py`.
 
-### Changed
-
-- Redrew all 160 Cinematic icons, 8 status icons, and 15 conversation signals for clearer silhouettes at small GUI scales. Dialogue menus and the Social Journal now use matching selection markers, navigation arrows, and scroll controls.
-- Existing resource packs still work with the same texture paths and icon positions on the sprite sheets.
-
 ### Fixed
-- Fixed Heartstead quest notifications showing the entire icon sheet instead of the quest scroll.
 - **Distorted & Compressed Sprites Across Conversation Interfaces (`CinematicDialogueGui`, `CinematicLayout`, `DialogueCardSkin`, `SocialJournalScreen`, `CinematicOptionArt`, `CinematicTextures`, `icons.png`):**
   - Fixed non-uniform sprite scaling, compressed header action buttons (`CinematicLayout` `btnSize = 20`), nine-slice stretching in `DialogueCardSkin`, and icon atlas/UV dimension mismatches (`512x512` / `32x32` `icons.png`) across Cinematic controls, options, indicators, and Social Journal screens so pixel art renders at crisp proportions across GUI scales and aspect ratios.
 - **MCA: Mob Compatibility `"Other"` Button Interaction Closing (`NativeGuiIntegration`, `CinematicDialogueGui`, `NativeGuiIntegrationTest`):**

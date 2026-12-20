@@ -1,4 +1,4 @@
-> **Current status: `2.0.3` (protocol 8) full parity with Forge `1.20.1` `2.0.3`.** See [CHANGELOG.md](CHANGELOG.md), [`tools/parity/parity-2.0.3-adaptations.json`](tools/parity/parity-2.0.3-adaptations.json), and [Compatibility and integrations](docs/COMPATIBILITY.md) for current platform requirements, Living Social World `2.0.x`, Heartstead, Vampirism & Werewolves, Romantic & Social Expansion, and Townstead dialogue menu parity.
+> **Current status: `2.0.4` (protocol 10) full parity with Forge `1.20.1` `2.0.4`.** See [CHANGELOG.md](CHANGELOG.md), [`tools/parity/parity-2.0.3-adaptations.json`](tools/parity/parity-2.0.3-adaptations.json), and [Compatibility and integrations](docs/COMPATIBILITY.md) for current platform requirements, Living Social World `2.0.x`, Dialogue Overhaul, Townstead ownership/privacy, Social Journal recovery/pagination/archival, MobCompat `0.4.3` & Quests interop, Heartstead, Vampirism & Werewolves, and Romantic & Social Expansion parity.
 > The older 1.6.0 inventory below is retained as historical port documentation.
 
 # PARITY.md — MCA: Conversations 1.20.1 Forge (v1.6.0) → 1.21.1 NeoForge

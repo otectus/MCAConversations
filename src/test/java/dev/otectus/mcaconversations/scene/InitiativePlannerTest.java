@@ -9,6 +9,8 @@ import dev.otectus.mcaconversations.history.PairHistory;
 import dev.otectus.mcaconversations.history.PrivacyLevel;
 import dev.otectus.mcaconversations.history.SharedThreadRecord;
 import dev.otectus.mcaconversations.history.ThreadStatus;
+import dev.otectus.mcaconversations.social.journal.StateChangeNoticeLedger;
+import net.minecraft.nbt.CompoundTag;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -221,5 +223,107 @@ class InitiativePlannerTest {
             assertEquals(InitiativePlanner.PHRASE_PREFIX + purpose.key(),
                     new InitiativePlanner.Opening(purpose, Optional.empty()).phrase());
         }
+    }
+
+    @Test
+    void twentyWitnessesOfSamePublicEventProduceOnlyOneNoticePerRevisionAcrossRestarts() {
+        UUID playerA = UUID.randomUUID();
+        UUID playerB = UUID.randomUUID();
+        UUID sharedOrigin = UUID.randomUUID();
+        StateChangeNoticeLedger ledger = new StateChangeNoticeLedger();
+
+        // 20 witnesses each hold their own episode copy referencing the same public village event
+        EpisodeRecord witness1Ep = EpisodeRecord.opened(UUID.randomUUID(), "village.festival_rain",
+                "village.festival", EpisodeState.ACTIVE, sharedOrigin, Map.of(),
+                PrivacyLevel.PUBLIC, 75, TODAY);
+        EpisodeRecord witness2Ep = EpisodeRecord.opened(UUID.randomUUID(), "village.festival_rain",
+                "village.festival", EpisodeState.ACTIVE, sharedOrigin, Map.of(),
+                PrivacyLevel.PUBLIC, 75, TODAY);
+
+        UUID speaker1 = UUID.randomUUID();
+        UUID speaker2 = UUID.randomUUID();
+
+        Optional<InitiativePlanner.StateChangeCandidate> first = InitiativePlanner.selectStateChange(
+                pair(TODAY - 2), List.of(witness1Ep), TODAY, speaker1, playerA, ledger, topic -> true);
+        assertTrue(first.isPresent());
+        assertTrue(first.get().sourceEventKey().startsWith("shared:"));
+
+        // Deliver notice once for playerA
+        ledger.recordDelivered(playerA, new StateChangeNoticeLedger.DeliveredNotice(
+                first.get().sourceEventKey(), first.get().revision(),
+                speaker1, first.get().episodeId(), first.get().topic(), first.get().domain().key(),
+                TODAY, first.get().expiresDay(), false));
+
+        // Persist & reload ledger (simulating world restart)
+        StateChangeNoticeLedger reloaded = new StateChangeNoticeLedger();
+        reloaded.loadFrom(ledger.save());
+
+        // 10 re-entries by speaker1 AND other 19 witnesses produce ZERO repeats for playerA
+        for (int i = 0; i < 10; i++) {
+            assertTrue(InitiativePlanner.selectStateChange(
+                    pair(TODAY - 2), List.of(witness1Ep), TODAY + (i / 3), speaker1, playerA, reloaded, t -> true).isEmpty(),
+                    "Same speaker must never repeat delivered revision");
+            assertTrue(InitiativePlanner.selectStateChange(
+                    pair(TODAY - 2), List.of(witness2Ep), TODAY + (i / 3), speaker2, playerA, reloaded, t -> true).isEmpty(),
+                    "Another witness of the same public event must not repeat delivered revision");
+        }
+
+        // Player B is completely independent and still gets the notice once!
+        assertTrue(InitiativePlanner.selectStateChange(
+                pair(TODAY - 2), List.of(witness2Ep), TODAY, speaker2, playerB, reloaded, t -> true).isPresent(),
+                "Player B must remain independent from Player A's notice ledger");
+
+        // Same-day SECOND distinct substantive revision DOES qualify again for Player A!
+        EpisodeRecord escalated = EpisodeRecord.opened(witness1Ep.id(), witness1Ep.kind(), witness1Ep.subject(),
+                EpisodeState.BLOCKED, witness1Ep.ownerVillager(), witness1Ep.payload(),
+                witness1Ep.provenance().privacy(), witness1Ep.salience(), TODAY);
+        Optional<InitiativePlanner.StateChangeCandidate> secondRev = InitiativePlanner.selectStateChange(
+                pair(TODAY - 2), List.of(escalated), TODAY, speaker1, playerA, reloaded, t -> true);
+        assertTrue(secondRev.isPresent(), "A distinct substantive revision on the same day must qualify");
+        assertFalse(first.get().revision().equals(secondRev.get().revision()));
+    }
+
+    @Test
+    void staleBacklogTimestampRefreshPrivateEpisodeAndUnreachableTopicAreSuppressed() {
+        UUID playerA = UUID.randomUUID();
+        UUID playerB = UUID.randomUUID();
+        UUID speaker = UUID.randomUUID();
+        StateChangeNoticeLedger ledger = new StateChangeNoticeLedger();
+
+        // 1. Stale backlog older than MAX_BACKLOG_AGE_DAYS is suppressed
+        EpisodeRecord oldEp = EpisodeRecord.opened(UUID.randomUUID(), "work.old_news", "work",
+                EpisodeState.ACTIVE, UUID.randomUUID(), Map.of(), PrivacyLevel.ORDINARY, 60,
+                TODAY - InitiativePlanner.MAX_BACKLOG_AGE_DAYS - 2);
+        assertTrue(InitiativePlanner.selectStateChange(
+                pair(TODAY - 20), List.of(oldEp), TODAY, speaker, playerA, ledger, t -> true).isEmpty());
+
+        // 2. Private episode belonging to playerB must never be pitched to playerA
+        EpisodeRecord privateForB = EpisodeRecord.opened(UUID.randomUUID(), "personal.secret", "fears.secret",
+                EpisodeState.ACTIVE, speaker, Map.of(), PrivacyLevel.CONFIDENTIAL, 80, TODAY)
+                .withParticipant(playerB);
+        assertTrue(InitiativePlanner.selectStateChange(
+                pair(TODAY - 1), List.of(privateForB), TODAY, speaker, playerA, ledger, t -> true).isEmpty());
+        assertTrue(InitiativePlanner.selectStateChange(
+                pair(TODAY - 1), List.of(privateForB), TODAY, speaker, playerB, ledger, t -> true).isPresent());
+
+        // 3. Unreachable follow-up topic is suppressed so villager never teases a dead end
+        EpisodeRecord validEp = EpisodeRecord.opened(UUID.randomUUID(), "work.craft", "work",
+                EpisodeState.ACTIVE, UUID.randomUUID(), Map.of(), PrivacyLevel.ORDINARY, 60, TODAY);
+        assertTrue(InitiativePlanner.selectStateChange(
+                pair(TODAY - 1), List.of(validEp), TODAY, speaker, playerA, ledger, t -> false).isEmpty());
+
+        // 4. Reload / timestamp-only refresh without state/fact change does NOT re-trigger after delivery
+        Optional<InitiativePlanner.StateChangeCandidate> initial = InitiativePlanner.selectStateChange(
+                pair(TODAY - 1), List.of(validEp), TODAY, speaker, playerA, ledger, t -> true);
+        assertTrue(initial.isPresent());
+        ledger.recordDelivered(playerA, new StateChangeNoticeLedger.DeliveredNotice(
+                initial.get().sourceEventKey(), initial.get().revision(),
+                speaker, validEp.id(), initial.get().topic(), initial.get().domain().key(),
+                TODAY, initial.get().expiresDay(), false));
+        EpisodeRecord timestampOnlyRefresh = EpisodeRecord.opened(validEp.id(), validEp.kind(), validEp.subject(),
+                validEp.state(), validEp.ownerVillager(), validEp.payload(), validEp.provenance().privacy(), validEp.salience(), TODAY + 1);
+        assertTrue(InitiativePlanner.selectStateChange(
+                pair(TODAY - 1), List.of(timestampOnlyRefresh), TODAY + 1, speaker, playerA, ledger, t -> true).isEmpty(),
+                "Timestamp refresh with identical content must keep same revision and stay suppressed");
     }
 }

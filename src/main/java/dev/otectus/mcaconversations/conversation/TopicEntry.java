@@ -47,7 +47,24 @@ public record TopicEntry(String id,
                          boolean vampirism,
                          boolean werewolves,
                          boolean romanticExpansion,
-                         boolean socialExpansion) {
+                         boolean socialExpansion,
+                         Set<String> mobcompatSubRoles,
+                         Set<String> mobcompatAdapters) {
+
+    /** Preserves 25-argument callers without subrole/adapter gating. */
+    public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
+                      Set<AgeGroup> ages, Set<StanceFamily> requiredStanceFamilies, boolean chatRequired,
+                      Optional<Arc> arc, Set<String> milestones, Map<String, Set<String>> exclusiveGroups,
+                      Optional<KingdomGateSpec> kingdomGate, boolean civicContact, boolean townstead,
+                      boolean repeatable, Optional<PlayerRole> playerRole, Optional<FamilyRequirement> family,
+                      boolean realmContact, Set<String> mobcompatSpecies, Set<String> mobcompatSurrenderStates,
+                      boolean heartstead, boolean vampirism, boolean werewolves,
+                      boolean romanticExpansion, boolean socialExpansion) {
+        this(id, entryQuestion, entryAnswer, depth, returnQuestion, ages, requiredStanceFamilies, chatRequired,
+                arc, milestones, exclusiveGroups, kingdomGate, civicContact, townstead, repeatable, playerRole, family,
+                realmContact, mobcompatSpecies, mobcompatSurrenderStates,
+                heartstead, vampirism, werewolves, romanticExpansion, socialExpansion, Set.of(), Set.of());
+    }
 
     /** A topic preserving 24-argument callers without Social Expansion gating. */
     public TopicEntry(String id, String entryQuestion, String entryAnswer, DepthClass depth, String returnQuestion,
@@ -395,21 +412,51 @@ public record TopicEntry(String id,
             socialExpansion = flag.getAsBoolean();
         }
 
+        // Offered only for specific MCA: Mob Compatibility sub-roles or adapters (independent of species).
+        Set<String> mobcompatSubRoles = new LinkedHashSet<>();
+        if (json.has("mobcompat_subrole")) {
+            for (JsonElement element : requireArray(json, "mobcompat_subrole", id)) {
+                if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isString()) {
+                    throw new IllegalArgumentException("topic '" + id + "' mobcompat_subrole entries must be strings");
+                }
+                String sr = element.getAsString().trim().toLowerCase(java.util.Locale.ROOT);
+                if (dev.otectus.mcaconversations.compat.mobcompat.MobCompatSubRole.byId(sr).isEmpty()) {
+                    throw new IllegalArgumentException(
+                            "topic '" + id + "' lists unknown mobcompat_subrole '" + sr + "'");
+                }
+                mobcompatSubRoles.add(sr);
+            }
+        }
+        Set<String> mobcompatAdapters = new LinkedHashSet<>();
+        if (json.has("mobcompat_adapter")) {
+            for (JsonElement element : requireArray(json, "mobcompat_adapter", id)) {
+                if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isString()) {
+                    throw new IllegalArgumentException("topic '" + id + "' mobcompat_adapter entries must be strings");
+                }
+                String ad = element.getAsString().trim().toLowerCase(java.util.Locale.ROOT);
+                if (!ad.isEmpty()) {
+                    mobcompatAdapters.add(ad);
+                }
+            }
+        }
+
         return new TopicEntry(id, entryQuestion, entryAnswer, depth, returnQuestion,
                 Set.copyOf(ages), Set.copyOf(families), chatRequired, arc,
                 Set.copyOf(milestones), Map.copyOf(exclusiveGroups), kingdomGate, civicContact, townstead,
                 repeatable, playerRole, family, realmContact,
                 Set.copyOf(mobcompatSpecies), Set.copyOf(mobcompatSurrenderStates),
-                heartstead, vampirism, werewolves, romanticExpansion, socialExpansion);
+                heartstead, vampirism, werewolves, romanticExpansion, socialExpansion,
+                Set.copyOf(mobcompatSubRoles), Set.copyOf(mobcompatAdapters));
     }
 
     private static final Set<String> ALLOWED_SURRENDER_STATES = Set.of(
             "calmly_surrendered", "surrendered", "retaliating", "redeemed",
             "ever_surrendered", "betrayed", "triggered_by_player", "none");
 
-    /** True when the topic is restricted to MCA: Mob Compatibility species or surrender state. */
+    /** True when the topic is restricted to MCA: Mob Compatibility species, subrole, adapter, or surrender state. */
     public boolean mobcompatGated() {
-        return !mobcompatSpecies.isEmpty() || !mobcompatSurrenderStates.isEmpty();
+        return !mobcompatSpecies.isEmpty() || !mobcompatSurrenderStates.isEmpty()
+                || !mobcompatSubRoles.isEmpty() || !mobcompatAdapters.isEmpty();
     }
 
     /** True when the topic says what the player must be to the speaker, or what the speaker must have. */

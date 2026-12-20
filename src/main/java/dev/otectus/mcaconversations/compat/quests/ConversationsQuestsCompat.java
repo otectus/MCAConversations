@@ -55,6 +55,9 @@ public final class ConversationsQuestsCompat implements QuestsBridge.QuestQuerie
     @Override
     public boolean hasEligibleOffer(ServerPlayer player, Entity villager) {
         try {
+            if (!isAuthorizedQuestGiver(player, villager)) {
+                return false;
+            }
             return QuestManager.hasEligibleOffer(player, villager);
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("Quests hasEligibleOffer failed; defaulting false", t);
@@ -141,6 +144,9 @@ public final class ConversationsQuestsCompat implements QuestsBridge.QuestQuerie
     @Override
     public void openMenu(ServerPlayer player, Entity villager) {
         try {
+            if (!isLiveReachableForQuestAction(player, villager) || !isAuthorizedQuestGiver(player, villager)) {
+                return;
+            }
             QuestManager.open(player, villager);
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("Quests openMenu failed; ignoring", t);
@@ -150,6 +156,9 @@ public final class ConversationsQuestsCompat implements QuestsBridge.QuestQuerie
     @Override
     public void accept(ServerPlayer player, Entity villager, String questId) {
         try {
+            if (!isLiveReachableForQuestAction(player, villager) || !isAuthorizedQuestGiver(player, villager)) {
+                return;
+            }
             ResourceLocation id = ResourceLocation.tryParse(questId);
             if (id != null) {
                 QuestManager.accept(player, villager, id);
@@ -162,12 +171,51 @@ public final class ConversationsQuestsCompat implements QuestsBridge.QuestQuerie
     @Override
     public void signalTopicTalked(ServerPlayer player, Entity villager, String topic) {
         try {
+            if (player == null || villager == null || topic == null || topic.isBlank()
+                    || !isLiveReachableForQuestAction(player, villager)) {
+                return;
+            }
             ResourceLocation signal = ResourceLocation.tryParse("mcaconversations:" + topic);
             if (signal != null) {
-                QuestManager.notifyExternalObjective(player, signal, villager.getUUID());
+                java.util.UUID canonicalId = dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge
+                        .canonicalCharacterUuid(villager).orElse(villager.getUUID());
+                var profile = dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver.profileOf(villager);
+                boolean questGiver = isAuthorizedQuestGiver(player, villager);
+                try (AutoCloseable ignored = TalkAboutObjective.openSignalContext(
+                        new TalkAboutObjective.SignalSpeakerContext(canonicalId, profile, questGiver))) {
+                    QuestManager.notifyExternalObjective(player, signal, canonicalId);
+                }
             }
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("Quests signalTopicTalked({}) failed; ignoring", topic, t);
         }
+    }
+
+    private static boolean isLiveReachableForQuestAction(ServerPlayer player, Entity villager) {
+        if (player == null || villager == null || player.hasDisconnected()
+                || !player.isAlive() || player.isSpectator()
+                || !villager.isAlive() || villager.isRemoved()
+                || player.level() != villager.level()) {
+            return false;
+        }
+        return player.distanceToSqr(villager) <= 144.0D;
+    }
+
+    private static boolean isAuthorizedQuestGiver(ServerPlayer player, Entity villager) {
+        if (player == null || villager == null) {
+            return false;
+        }
+        if (dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons.isNonSocialPerson(villager)
+                && !dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge.isCalmlySurrendered(villager)) {
+            return false;
+        }
+        Optional<Boolean> maySoc = dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge
+                .maySocialize(villager, player);
+        if (maySoc.isPresent() && !maySoc.get()) {
+            return false;
+        }
+        Optional<Boolean> giver = dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge
+                .isQuestGiver(villager);
+        return giver.orElse(true);
     }
 }

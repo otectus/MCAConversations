@@ -1,0 +1,459 @@
+{
+  "topic": "fantasy_factions_ways",
+  "repeatable": true,
+  "mobcompat_species": ["fantasy_faction"],
+  "entry": {
+    "question": "conversations.cat.mobcompat",
+    "answer": "fantasy_factions_ways"
+  },
+  "return_question": "conversations.cat.mobcompat",
+  "leave_lines": {
+    "en": [
+      "Back to the road before the banner moves on.",
+      "Keep your cloak dry and your watch sharp.",
+      "May the road between factions hold steady."
+    ],
+    "pt": [
+      "De volta à estrada antes que o estandarte siga adiante.",
+      "Mantenha a capa seca e a vigília atenta.",
+      "Que a estrada entre as facções siga firme."
+    ]
+  },
+  "ages": ["teen", "adult"],
+  "leave_label": {
+    "en": "Safe travels along your patrol route.",
+    "pt": "Boa viagem pela sua rota de patrulha."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Anything else about the patrols or banners out here?",
+      "pt": "Mais alguma coisa sobre as patrulhas ou os estandartes por aqui?"
+    },
+    "leave": {
+      "en": "I'll let you keep your post.",
+      "pt": "Vou deixar você no seu posto."
+    }
+  },
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Every banner on the border answers to a different oath, and smart travelers learn which colors share a fire.",
+        "Out past the lantern posts, a calm word saves more steel than a drawn sword ever did.",
+        "Patrols come and go with the ridges, so we trade news before dusk claims the road."
+      ],
+      "pt": [
+        "Cada estandarte na fronteira responde a um juramento diferente, e quem viaja bem aprende quais cores dividem a fogueira.",
+        "Fora da linha das lanternas, uma palavra calma poupa mais aço do que uma lâmina puxada.",
+        "As patrulhas vão e voltam pelas colinas, então trocamos notícias antes do anoitecer tomar a estrada."
+      ]
+    },
+    "open": {
+      "subject": "fantasy_factions_ways.banners",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": ["clarify", "acknowledge"],
+      "prompt": {
+        "en": "Banners, road oaths, and border watches.",
+        "pt": "Estandartes, juramentos de estrada e vigias de fronteira."
+      },
+      "lines": {
+        "en": [
+          "Half the tension on these border roads comes from riders mistaking a tired patrol for an ambush.",
+          "Knights, village guards, and wandering mages all cross the same bridges, though not all under one crest.",
+          "When a skirmish flares near the ridge, we count who stood their ground before we count the loot."
+        ],
+        "pt": [
+          "Metade da tensão nessas estradas de fronteira vem de cavaleiros confundindo patrulha cansada com emboscada.",
+          "Cavaleiros, guardas de vila e magos errantes cruzam as mesmas pontes, mas nem todos sob o mesmo brasão.",
+          "Quando um confronto estoura perto da encosta, contamos quem manteve a posição antes de contar qualquer espólio."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_allegiance",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How do your patrols tell friend from rival on a foggy road?",
+            "pt": "Como suas patrulhas separam aliado de rival numa estrada com neblina?"
+          },
+          "phrases": ["how do patrols tell friend from rival on the road"],
+          "phrases_pt": ["como as patrulhas distinguem aliado de rival"],
+          "requires_any": ["patrols", "rival", "friend", "aliado", "patrulhas"],
+          "disposition": {"respect": 2, "familiarity": 1},
+          "reaction": {
+            "id": "explained",
+            "act": "explain",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Call signs at twenty paces, lowered visors, and checking whether the banner matches the escort order.",
+                "Never trust a cloak alone — look at how a column keeps its spacing and whether their healer rides behind the shields.",
+                "We challenge once in plain speech. Honest riders answer; raiders reach for iron."
+              ],
+              "pt": [
+                "Senha a vinte passos, viseira abaixada e conferir se o estandarte bate com a ordem de escolta.",
+                "Nunca confie só no manto — olhe o espaçamento da coluna e se o curandeiro segue atrás dos escudos.",
+                "Chamamos uma vez em voz clara. Quem é honesto responde; bandido já busca o ferro."
+              ]
+            }
+          }
+        },
+        {
+          "name": "praise_discipline",
+          "stance": "encouragement",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "Steady patrols keep small settlements from falling to border raids.",
+            "pt": "Patrulhas firmes impedem que pequenas vilas caiam para ataques de fronteira."
+          },
+          "phrases": ["steady patrols keep settlements safe from raids"],
+          "phrases_pt": ["patrulhas firmes protegem as vilas"],
+          "requires_any": ["patrols", "settlements", "raids", "patrulhas", "vilas"],
+          "disposition": {"warmth": 2, "respect": 2},
+          "affection": {
+            "decision": "topic.fantasy_factions_ways.praised",
+            "delta": 1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "grateful",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "That means something out here. Most folks only see the dust we kick up, not the ambushes we turned back.",
+                "Glad someone notices the miles we log between watchfires.",
+                "We hold the crossings so farmers only have to argue with the weather."
+              ],
+              "pt": [
+                "Isso vale muito por aqui. A maioria só vê a poeira da marcha, não as emboscadas que desviamos.",
+                "Bom saber que alguém repara nas léguas que fazemos entre as fogueiras de vigia.",
+                "Seguramos as travessias para os lavradores só precisarem lidar com o tempo."
+              ]
+            }
+          }
+        },
+        {
+          "name": "question_motives",
+          "stance": "dismissal",
+          "answers": ["acknowledge"],
+          "tone": "blunt",
+          "outcome": "resisted",
+          "label": {
+            "en": "Armed factions usually bring as much trouble as they prevent.",
+            "pt": "Facções armadas costumam trazer tanto problema quanto evitam."
+          },
+          "phrases": ["armed factions bring as much trouble as they stop"],
+          "phrases_pt": ["faccoes armadas trazem problema"],
+          "requires_any": ["factions", "trouble", "faccoes", "problema"],
+          "disposition": {"warmth": -1, "tension": 2},
+          "affection": {
+            "decision": "topic.fantasy_factions_ways.doubted",
+            "delta": -1,
+            "budget": "quick",
+            "policy": "once"
+          },
+          "reaction": {
+            "id": "guarded",
+            "act": "deflect",
+            "polarity": "negative",
+            "lines": {
+              "en": [
+                "Fair suspicion — plenty of rogue knights earned that reputation. Judge us by the crossings we leave standing.",
+                "Speak for the dark crests if you like. Our orders are to escort, not to loot.",
+                "Keep your distance if you doubt our colors, just don't block the road when a column passes."
+              ],
+              "pt": [
+                "Suspeita justa — muito cavaleiro desgarrado fez fama ruim. Julgue-nos pelas travessias que mantemos de pé.",
+                "Fale pelos brasões sombrios se quiser. Nossa ordem é escoltar, não saquear.",
+                "Mantenha distância se duvida das nossas cores, só não feche a estrada quando a coluna passar."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "more": {
+      "subject": "fantasy_factions_ways.camp_news",
+      "act": "explain",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "shape": "observe",
+      "obligations": ["clarify", "acknowledge"],
+      "prompt": {
+        "en": "Watchfires, healers, and passing travelers.",
+        "pt": "Fogueiras de vigia, curandeiros e viajantes de passagem."
+      },
+      "lines": {
+        "en": [
+          "Even rival banners leave lone travelers and bards alone near neutral wells when winter sets in.",
+          "A good healer or road wizard turns a broken skirmish into a clean retreat before anyone loses a banner.",
+          "We swap maps at dusk so nobody camps inside a ravine that bandits already staked out."
+        ],
+        "pt": [
+          "Até estandartes rivais deixam viajantes solitários e bardos em paz perto dos poços neutros quando o inverno chega.",
+          "Um bom curandeiro ou mago de estrada transforma um confronto perdido numa retirada limpa antes de perder o estandarte.",
+          "Trocamos mapas ao entardecer para ninguém acampar num desfiladeiro já marcado por bandidos."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_broken_standard",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Heard any word about a torn patrol standard along the ridge?",
+            "pt": "Ouviu alguma notícia sobre um estandarte rasgado de patrulha na encosta?"
+          },
+          "phrases": ["heard word about a torn patrol standard", "what happened to the broken standard patrol"],
+          "phrases_pt": ["ouviu sobre o estandarte rasgado da patrulha"],
+          "requires_any": ["standard", "torn", "broken", "estandarte", "rasgado"],
+          "disposition": {"trust": 2, "respect": 1},
+          "reaction": {
+            "id": "witnessed",
+            "act": "explain",
+            "polarity": "mixed",
+            "lines": {
+              "en": [
+                "Aye — two scouts split after an ambush by dark-crested riders. One swore the supply wagon still needs an escort; the other wanted hard evidence brought back first.",
+                "Saw the torn pennon myself near the ford. Either someone escorts the allied supplies through, or we take the proof back to the watch before committing another squad.",
+                "Don't trust any lookalike wearing battered plate out there — verify the crest before handing over supplies or evidence."
+              ],
+              "pt": [
+                "Sim — dois batedores se separaram depois de uma emboscada de cavaleiros de brasão sombrio. Um disse que os suprimentos ainda precisam de escolta; o outro quis levar provas antes.",
+                "Vi o estandarte rasgado perto do vau. Ou alguém escolta os suprimentos aliados até o posto, ou levamos a prova de volta antes de arriscar outro esquadrão.",
+                "Não confie em impostor de armadura amassada por lá — confira o brasão antes de entregar suprimentos ou provas."
+              ]
+            }
+          }
+        },
+        {
+          "name": "offer_caution",
+          "stance": "practical_help",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {
+            "en": "If I spot rival scouts on the crossings, I'll pass the warning straight back.",
+            "pt": "Se eu vir batedores rivais nas travessias, trago o aviso direto para cá."
+          },
+          "phrases": ["if i spot rival scouts i will warn you"],
+          "phrases_pt": ["se eu vir batedores rivais vou avisar"],
+          "requires_any": ["scouts", "warning", "crossings", "batedores", "aviso"],
+          "disposition": {"trust": 2, "warmth": 1},
+          "reaction": {
+            "id": "accepted",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Appreciated. Accurate road reports are worth more than a chest of blunt iron.",
+                "Good — bring facts, not campfire rumors, and our officer will act on them.",
+                "Deal. Keep your eye on the tree line and we'll keep the bridge open behind you."
+              ],
+              "pt": [
+                "Agradeço. Relato preciso da estrada vale mais do que um baú de ferro cego.",
+                "Ótimo — traga fatos, não boato de fogueira, e nosso oficial vai agir.",
+                "Combinado. Fique de olho na linha das árvores e nós mantemos a ponte aberta atrás de você."
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "name": "officer_watch_brief",
+      "subject": "fantasy_factions_ways.officer",
+      "shape": "observe",
+      "act": "report",
+      "polarity": "mixed",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "fantasy_faction", "unknown": "fail"},
+        {"field": "mobcompat.subrole", "in": ["faction_knight_leader", "faction_knight", "faction_village_guard"], "unknown": "fail"},
+        {"field": "mobcompat.hostile_role", "is": false, "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 36,
+      "prompt": {"en": "Watch rotations and holding the crossing.", "pt": "Turnos de vigia e defesa da travessia."},
+      "lines": {
+        "en": [
+          "Rotation is tight tonight — half the lance is checking the ridge markers while the shields hold the village gate.",
+          "An officer's real headache isn't the fight itself; it's keeping tired patrols fed and honest about what they actually saw.",
+          "If a patrol reports opposing crests near the river, we double the relief watch before lighting the beacons."
+        ],
+        "pt": [
+          "O rodízio está apertado hoje — metade da tropa confere os marcos da encosta enquanto os escudos seguram o portão da vila.",
+          "A dor de cabeça real de um oficial não é a luta; é manter patrulhas cansadas alimentadas e honestas sobre o que realmente viram.",
+          "Se uma patrulha relata brasões hostis perto do rio, dobramos a troca de guarda antes de acender os fachos."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_escort_or_report",
+          "stance": "curiosity",
+          "answers": ["clarify"],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {"en": "Would you rather reinforce the allied supply line or pull back with evidence first?", "pt": "Você prefere reforçar a escolta de suprimentos ou recuar com provas primeiro?"},
+          "phrases": ["reinforce allied supply line or bring evidence back"],
+          "phrases_pt": ["reforcar suprimentos aliados ou trazer provas primeiro"],
+          "requires_any": ["supply", "evidence", "suprimentos", "provas"],
+          "disposition": {"respect": 2, "trust": 1},
+          "reaction": {
+            "id": "weighed",
+            "act": "explain",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Escorting the supply pack keeps the forward post alive tonight; bringing evidence back keeps us from marching blind into a trap tomorrow. Both choices carry real weight.",
+                "If our forward watch is short on arrows, an escort saves lives right away. If the opposing knights shifted camps, clean proof saves the whole company.",
+                "Pick the route you can actually see through — half-finished promises cost more than honest caution."
+              ],
+              "pt": [
+                "Escoltar os suprimentos mantém o posto avançado vivo hoje; trazer provas evita marchar no escuro para uma armadilha amanhã. As duas escolhas pesam de verdade.",
+                "Se a vigia avançada está sem flechas, a escolta salva vidas na hora. Se os cavaleiros rivais mudaram de acampamento, prova limpa salva a companhia inteira.",
+                "Escolha o caminho que você consegue cumprir até o fim — promessa pela metade custa mais do que cautela honesta."
+              ]
+            }
+          }
+        },
+        {
+          "name": "salute_watch",
+          "stance": "encouragement",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {"en": "Clear rotations beat reckless charges every time.", "pt": "Rodízio organizado sempre vence investida imprudente."},
+          "phrases": ["clear rotations beat reckless charges"],
+          "phrases_pt": ["rodizio organizado vence investida imprudente"],
+          "requires_any": ["rotations", "charges", "rodizio", "investida"],
+          "disposition": {"respect": 2, "warmth": 1},
+          "reaction": {
+            "id": "nodded",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Finally, someone who understands logistics instead of ballads.",
+                "That's the rule pinned inside every guardhouse worth its roof.",
+                "Hold to that mindset and you'll outlast half the hotheads on this frontier."
+              ],
+              "pt": [
+                "Finalmente alguém que entende logística em vez de balada.",
+                "Essa é a regra pregada em todo posto de guarda que presta.",
+                "Guarde essa cabeça fria e você dura mais que metade dos esquentados dessa fronteira."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "healer_and_mage_camp",
+      "subject": "fantasy_factions_ways.support",
+      "shape": "observe",
+      "act": "explain",
+      "polarity": "positive",
+      "predicate": "observation",
+      "temporal": "current",
+      "obligations": ["clarify", "acknowledge"],
+      "conditions": [
+        {"field": "mobcompat.species", "is": "fantasy_faction", "unknown": "fail"},
+        {"field": "mobcompat.subrole", "in": ["faction_healer", "faction_wizard", "faction_elf", "faction_dwarf", "faction_traveler"], "unknown": "fail"},
+        {"field": "mobcompat.hostile_role", "is": false, "unknown": "fail"}
+      ],
+      "integrations": ["mcamobcompat"],
+      "base_priority": 34,
+      "prompt": {"en": "Mending bruised patrols and reading the weather.", "pt": "Cuidar de patrulhas feridas e ler os sinais da estrada."},
+      "lines": {
+        "en": [
+          "Knights brag about armor until a long march leaves half the patrol limping to my satchel for poultices.",
+          "Wizards and healers rarely start the border fights, yet we are always the last ones packing up after the smoke clears.",
+          "Elves, dwarves, and road travelers see the border differently — we watch which trails stay quiet, not who plants the tallest banner."
+        ],
+        "pt": [
+          "Cavaleiros se gabam da armadura até uma marcha longa trazer metade da patrulha mancando atrás de curativo na minha bolsa.",
+          "Magos e curandeiros raramente começam as brigas de fronteira, mas somos sempre os últimos a arrumar as coisas depois da fumaça baixar.",
+          "Elfos, anões e viajantes veem a fronteira de outro jeito — olhamos quais trilhas seguem tranquilas, não quem finca o estandarte mais alto."
+        ]
+      },
+      "replies": [
+        {
+          "name": "ask_recovery",
+          "stance": "empathy",
+          "answers": ["clarify"],
+          "tone": "gentle",
+          "outcome": "engaged",
+          "label": {"en": "How do you keep supplies steady when skirmishes flare up?", "pt": "Como você mantém os suprimentos em dia quando os confrontos aumentam?"},
+          "phrases": ["how do you keep healing supplies steady during skirmishes"],
+          "phrases_pt": ["como mantem suprimentos durante confrontos"],
+          "requires_any": ["supplies", "skirmishes", "suprimentos", "confrontos"],
+          "disposition": {"warmth": 2, "trust": 1},
+          "reaction": {
+            "id": "shared",
+            "act": "explain",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Dry herbs, clean water flasks, and trading with friendly villages before winter closes the mountain pass.",
+                "Never carry everything in one pack — split remedies across the column so one lost horse doesn't doom the patrol.",
+                "Calm hands save twice as many bandages as hurried ones."
+              ],
+              "pt": [
+                "Ervas secas, cantis limpos e troca com vilas amigas antes que o inverno feche a passagem da serra.",
+                "Nunca carregue tudo numa bolsa só — divida os remédios na coluna para um cavalo perdido não condenar a patrulha.",
+                "Mão calma economiza o dobro de ataduras que mão apressada."
+              ]
+            }
+          }
+        },
+        {
+          "name": "thank_support",
+          "stance": "encouragement",
+          "answers": ["acknowledge"],
+          "tone": "gentle",
+          "outcome": "appreciated",
+          "label": {"en": "The folks patching everyone back together deserve twice the credit.", "pt": "Quem remenda todo mundo depois da luta merece o dobro do crédito."},
+          "phrases": ["healers patching everyone up deserve twice the credit"],
+          "phrases_pt": ["quem cuida dos feridos merece o dobro de credito"],
+          "requires_any": ["patching", "credit", "feridos", "credito"],
+          "disposition": {"warmth": 2, "respect": 2},
+          "reaction": {
+            "id": "warm",
+            "act": "accept",
+            "polarity": "positive",
+            "lines": {
+              "en": [
+                "Kindly said. A warm kettle and a quiet evening beat fanfare any day.",
+                "Thank you — just promise not to walk into an opposing patrol without checking the ridge first.",
+                "Hear that? Someone finally remembered who keeps the knights standing!"
+              ],
+              "pt": [
+                "Muito gentil da sua parte. Chaleira quente e noite calma ganham de fanfarra em qualquer dia.",
+                "Obrigado — só prometa não entrar numa patrulha hostil sem conferir a encosta primeiro.",
+                "Ouviu isso? Alguém finalmente lembrou quem mantém os cavaleiros de pé!"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

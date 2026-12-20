@@ -32,7 +32,7 @@ public final class MobCompatVoice {
             return basePhrase;
         }
         Optional<MobCompatProfile> profile = MobCompatResolver.profileOf(villager);
-        if (profile.isEmpty()) {
+        if (profile.isEmpty() || !MobCompatResolver.isFamilyVoicesEnabled(profile.get().species())) {
             return basePhrase;
         }
         return remapPhrase(basePhrase, profile.get(), VariantPools::hasKey);

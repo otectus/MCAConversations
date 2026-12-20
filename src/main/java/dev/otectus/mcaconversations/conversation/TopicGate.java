@@ -68,6 +68,16 @@ public final class TopicGate {
                             .matchesSpeciesIds(villager, entry.mobcompatSpecies())) {
                 return false;
             }
+            if (!entry.mobcompatSubRoles().isEmpty()
+                    && !dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver
+                            .matchesSubRoleIds(villager, entry.mobcompatSubRoles())) {
+                return false;
+            }
+            if (!entry.mobcompatAdapters().isEmpty()
+                    && !dev.otectus.mcaconversations.compat.mobcompat.MobCompatResolver
+                            .matchesAdapterIds(villager, entry.mobcompatAdapters())) {
+                return false;
+            }
             if (!entry.mobcompatSurrenderStates().isEmpty()) {
                 if (!dev.otectus.mcaconversations.McaConversationsConfig.mobCompatSurrenderDialogueEnabled()) {
                     return false;

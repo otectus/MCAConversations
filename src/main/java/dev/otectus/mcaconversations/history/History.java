@@ -597,6 +597,14 @@ public final class History {
             ConversationHistorySavedData.get(server).mutate(villager.getUUID(),
                     history -> history.pair(playerId).recordPlayed(scene, subject, shape, topic, today),
                     true);
+            // Acknowledge any passive village-news follow-up for THIS exact topic only (unrelated
+            // small talk leaves other delivered notices intact).
+            if (topic != null && !topic.isBlank()) {
+                UUID canonicalSpeaker = dev.otectus.mcaconversations.social.journal.SocialJournalService
+                        .resolveCanonicalCharacterId(villager);
+                dev.otectus.mcaconversations.social.journal.SocialLifeSavedData.get(server)
+                        .acknowledgeStateChangeTopic(playerId, canonicalSpeaker, topic);
+            }
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("recency write failed; ignoring", t);
         }

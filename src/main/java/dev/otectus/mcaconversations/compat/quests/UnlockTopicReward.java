@@ -3,25 +3,35 @@ package dev.otectus.mcaconversations.compat.quests;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.otectus.mcaconversations.compat.McaCompat;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge;
+import dev.otectus.mcaconversations.social.journal.SocialLifeSavedData;
+import dev.otectus.mcaconversations.state.MemoryIds;
 import dev.otectus.mcaquests.quest.reward.QuestReward;
 import dev.otectus.mcaquests.quest.reward.QuestRewardType;
-import dev.otectus.mcaconversations.compat.McaCompat;
-import dev.otectus.mcaconversations.state.MemoryIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
 import javax.annotation.Nullable;
+import java.util.Optional;
+import java.util.UUID;
 
 /**
- * MCA: Quests reward {@code mcaconversations:unlock_topic} — completing the quest writes a permanent Conversations
- * unlock flag on the giver villager (player-scoped), which a deeper Conversations conversation branch can gate
- * on via the native {@code memory} condition. No-op when the giver is gone (documented safe default).
+ * MCA: Quests reward {@code mcaconversations:unlock_topic} — completing the quest writes a permanent
+ * player-scoped Conversations unlock flag both to the character's MCA identity memory (resolving
+ * native MobCompat actors to their persistent identity first!) AND to {@link SocialLifeSavedData}
+ * under the canonical character UUID so unloaded/remote turn-ins never silently drop a promised unlock.
  */
-public record UnlockTopicReward(String topic) implements QuestReward {
+public record UnlockTopicReward(String topic, Optional<String> characterUuid) implements QuestReward {
+
+    public UnlockTopicReward(String topic) {
+        this(topic, Optional.empty());
+    }
 
     public static final MapCodec<UnlockTopicReward> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            Codec.STRING.fieldOf("topic").forGetter(UnlockTopicReward::topic)
+            Codec.STRING.fieldOf("topic").forGetter(UnlockTopicReward::topic),
+            Codec.STRING.optionalFieldOf("character_uuid").forGetter(UnlockTopicReward::characterUuid)
     ).apply(instance, UnlockTopicReward::new));
 
     /** Set once by {@code ConversationsQuestsCompat.register()} so {@link #type()} returns the registered type. */
@@ -40,9 +50,26 @@ public record UnlockTopicReward(String topic) implements QuestReward {
 
     @Override
     public void grant(ServerPlayer player, @Nullable Entity villager) {
-        if (villager == null || !McaCompat.isMcaVillager(villager)) {
+        if (player == null || topic == null || topic.isBlank()) {
             return;
         }
-        McaCompat.rememberForever(villager, MemoryIds.playerScoped(MemoryIds.unlock(topic), player.getUUID()));
+        Entity identity = MobCompatBridge.resolveIdentityEntity(villager);
+        UUID canonicalId = null;
+        if (villager != null) {
+            canonicalId = MobCompatBridge.canonicalCharacterUuid(villager)
+                    .orElse(identity != null ? identity.getUUID() : villager.getUUID());
+        } else if (characterUuid.isPresent()) {
+            try {
+                canonicalId = UUID.fromString(characterUuid.get().trim());
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+        if (identity != null && McaCompat.isMcaVillager(identity)) {
+            McaCompat.rememberForever(identity, MemoryIds.playerScoped(MemoryIds.unlock(topic), player.getUUID()));
+        }
+        if (canonicalId != null && player.getServer() != null) {
+            SocialLifeSavedData.get(player.getServer())
+                    .recordTopicUnlock(player.getUUID(), canonicalId, topic);
+        }
     }
 }

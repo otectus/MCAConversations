@@ -7,15 +7,20 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
 /**
- * Protocol 7 packet 16: synchronizes strictly disclosed social journal entries, open invitations,
- * and delivered correspondence. Never carries hidden numeric personality scores or undisclosed secrets.
+ * Protocol 10 packet 16: synchronizes revisioned, paginated, strictly disclosed social journal
+ * entries, open invitations, and delivered correspondence. Never carries hidden numeric personality
+ * scores or undisclosed secrets.
  */
 public record SocialJournalSyncS2CPacket(
+        long syncRevision,
+        int pageIndex,
+        int pageCount,
         int knownCount,
         int friendsCount,
         int familyCount,
@@ -38,9 +43,32 @@ public record SocialJournalSyncS2CPacket(
     public static final int MAX_INVITES = 64;
     public static final int MAX_LETTERS = 64;
     public static final int MAX_TAGS_PER_NOTE = 16;
+    /** Soft UTF-8 encoded payload budget so multilingual/emoji journals stay well below 32 KiB. */
+    public static final int MAX_ENCODED_BYTES = 24_576;
     private static final int MAX_STR = 128;
 
+    /** Backwards-compatible 10-argument constructor defaulting revision=0, page=0/1. */
+    public SocialJournalSyncS2CPacket(
+            int knownCount,
+            int friendsCount,
+            int familyCount,
+            int professionalCount,
+            int pendingInvitations,
+            int unreadLetters,
+            long lastUpdatedDay,
+            List<NoteEntry> notes,
+            List<InviteEntry> invitations,
+            List<LetterEntry> letters) {
+        this(0L, 0, 1, knownCount, friendsCount, familyCount, professionalCount,
+                pendingInvitations, unreadLetters, lastUpdatedDay, notes, invitations, letters);
+    }
+
     public SocialJournalSyncS2CPacket {
+        pageIndex = Math.max(0, pageIndex);
+        pageCount = Math.max(1, pageCount);
+        if (pageIndex >= pageCount) {
+            pageIndex = pageCount - 1;
+        }
         notes = notes == null ? List.of() : List.copyOf(notes);
         invitations = invitations == null ? List.of() : List.copyOf(invitations);
         letters = letters == null ? List.of() : List.copyOf(letters);
@@ -75,10 +103,20 @@ public record SocialJournalSyncS2CPacket(
             settlementName = clampStr(settlementName);
             relationshipLabelKey = clampStr(relationshipLabelKey);
             disclosedAmbition = clampStr(disclosedAmbition);
-            interests = interests == null ? List.of() : List.copyOf(interests);
-            familyLinks = familyLinks == null ? List.of() : List.copyOf(familyLinks);
-            memoryKeys = memoryKeys == null ? List.of() : List.copyOf(memoryKeys);
-            milestoneKeys = milestoneKeys == null ? List.of() : List.copyOf(milestoneKeys);
+            interests = clampList(interests);
+            familyLinks = clampList(familyLinks);
+            memoryKeys = clampList(memoryKeys);
+            milestoneKeys = clampList(milestoneKeys);
+        }
+
+        /** Conservative UTF-8 encoded byte estimate used by server pagination. */
+        public int estimatedEncodedBytes() {
+            int bytes = 16 + 16 + 1;
+            bytes += utfBytes(displayName) + utfBytes(profession) + utfBytes(settlementName)
+                    + utfBytes(relationshipLabelKey) + utfBytes(disclosedAmbition);
+            bytes += listBytes(interests) + listBytes(familyLinks)
+                    + listBytes(memoryKeys) + listBytes(milestoneKeys);
+            return bytes;
         }
     }
 
@@ -123,14 +161,49 @@ public record SocialJournalSyncS2CPacket(
         }
     }
 
-    private static String clampStr(String raw) {
+    /** Surrogate-pair-safe string clamp so supplementary characters (emoji/CJK ext) are never split. */
+    public static String clampStr(String raw) {
         if (raw == null) {
             return "";
         }
-        return raw.length() <= MAX_STR ? raw : raw.substring(0, MAX_STR);
+        if (raw.length() <= MAX_STR) {
+            return raw;
+        }
+        int end = MAX_STR;
+        if (end > 0 && Character.isHighSurrogate(raw.charAt(end - 1))) {
+            end--;
+        }
+        return raw.substring(0, end);
     }
 
-    private static void encode(FriendlyByteBuf buf, SocialJournalSyncS2CPacket m) {
+    private static List<String> clampList(List<String> raw) {
+        if (raw == null || raw.isEmpty()) {
+            return List.of();
+        }
+        int cap = Math.min(raw.size(), MAX_TAGS_PER_NOTE);
+        List<String> out = new ArrayList<>(cap);
+        for (int i = 0; i < cap; i++) {
+            out.add(clampStr(raw.get(i)));
+        }
+        return List.copyOf(out);
+    }
+
+    private static int utfBytes(String s) {
+        return 4 + (s == null ? 0 : s.getBytes(StandardCharsets.UTF_8).length);
+    }
+
+    private static int listBytes(List<String> list) {
+        int total = 4;
+        for (String item : list) {
+            total += utfBytes(item);
+        }
+        return total;
+    }
+
+    public static void encode(FriendlyByteBuf buf, SocialJournalSyncS2CPacket m) {
+        buf.writeVarLong(m.syncRevision());
+        buf.writeVarInt(m.pageIndex());
+        buf.writeVarInt(m.pageCount());
         buf.writeVarInt(m.knownCount());
         buf.writeVarInt(m.friendsCount());
         buf.writeVarInt(m.familyCount());
@@ -184,7 +257,13 @@ public record SocialJournalSyncS2CPacket(
         }
     }
 
-    static SocialJournalSyncS2CPacket decode(FriendlyByteBuf buf) {
+    public static SocialJournalSyncS2CPacket decode(FriendlyByteBuf buf) {
+        long revision = buf.readVarLong();
+        int pageIndex = buf.readVarInt();
+        int pageCount = buf.readVarInt();
+        if (pageCount < 1 || pageCount > 64 || pageIndex < 0 || pageIndex >= pageCount) {
+            throw new DecoderException("invalid journal page metadata: " + pageIndex + "/" + pageCount);
+        }
         int known = buf.readVarInt();
         int friends = buf.readVarInt();
         int family = buf.readVarInt();
@@ -253,6 +332,7 @@ public record SocialJournalSyncS2CPacket(
         }
 
         return new SocialJournalSyncS2CPacket(
+                revision, pageIndex, pageCount,
                 known, friends, family, prof, pendingInv, unread, updated, notes, invites, letters);
     }
 
