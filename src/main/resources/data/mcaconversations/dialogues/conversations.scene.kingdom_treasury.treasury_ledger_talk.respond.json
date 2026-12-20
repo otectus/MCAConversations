@@ -1,0 +1,57 @@
+{
+  "answers": [
+    {
+      "name": "check_open_dues",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "kingdom_treasury.treasury_ledger_talk.open.check_open_dues_ans"
+            },
+            "next": "conversations.scene.kingdom_treasury.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.kingdom_treasury.treasury_ledger_talk.check_open_dues_ans"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "note_ledger_discipline",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "kingdom_treasury.treasury_ledger_talk.open.note_ledger_discipline_ans"
+            },
+            "next": "conversations.scene.kingdom_treasury.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.kingdom_treasury.treasury_ledger_talk.note_ledger_discipline_ans"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.scene.kingdom_treasury.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

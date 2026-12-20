@@ -1825,6 +1825,9 @@ public final class McaConversationsConfig {
         // [social_expansion] (2.0.3)
         public final ModConfigSpec.BooleanValue socialExpansionShowContextualAction;
         public final ModConfigSpec.BooleanValue socialExpansionYieldCameraToScreens;
+        // [kingdoms] (2.1.0, display-only client toggles; never grant server authority)
+        public final ModConfigSpec.BooleanValue showKingdomsCategories;
+        public final ModConfigSpec.BooleanValue showKingdomsBadges;
 
         Client(ModConfigSpec.Builder b) {
             b.push("display");
@@ -2065,6 +2068,17 @@ public final class McaConversationsConfig {
                     "Yield Conversations cinematic camera and focus cleanly whenever a Social Expansion screen is open.")
                     .define("yieldCameraToScreens", true);
             b.pop();
+
+            b.push("kingdoms");
+            showKingdomsCategories = b.comment(
+                    "Display contextual MCA: Kingdoms 0.6+ governance tabs (Local Affairs, Politics, Diplomacy,",
+                    "Treasury, Justice, Defence) inside villager dialogue when applicable. Display-only; server",
+                    "permissions and eligibility are always enforced by MCA: Kingdoms.")
+                    .define("showKingdomsCategories", true);
+            showKingdomsBadges = b.comment(
+                    "Display unread/status badges on contextual MCA: Kingdoms governance tabs and options.")
+                    .define("showKingdomsBadges", true);
+            b.pop();
         }
     }
 
@@ -2301,6 +2315,14 @@ public final class McaConversationsConfig {
 
     public static boolean emotionAnimationsEnabled() {
         return read(CLIENT.emotionAnimationsEnabled::get, true);
+    }
+
+    public static boolean showKingdomsCategories() {
+        return read(CLIENT.showKingdomsCategories::get, true);
+    }
+
+    public static boolean showKingdomsBadges() {
+        return read(CLIENT.showKingdomsBadges::get, true);
     }
 
     public static double emotionAnimationIntensity() {

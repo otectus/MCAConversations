@@ -231,6 +231,1503 @@
       ],
       "category": "topics"
     },
+    "scene.kingdom_defence.garrison_watch_talk.check_garrison_duties": {
+      "question": "conversations.scene.kingdom_defence.garrison_watch_talk.respond",
+      "answer": "check_garrison_duties",
+      "context": "conversations.scene.kingdom_defence.garrison_watch_talk.respond",
+      "keywords": {
+        "defence": 1.8,
+        "patrol": 1.8,
+        "escort": 1.8,
+        "garrison": 1.8,
+        "defesa": 1.8,
+        "patrulha": 1.8,
+        "escolta": 1.8,
+        "guarnicao": 1.8,
+        "duties": 0.8,
+        "pick": 0.8,
+        "here": 0.8,
+        "available": 0.8,
+        "join": 0.8,
+        "local": 0.8
+      },
+      "requiresAny": [
+        "defence",
+        "patrol",
+        "escort",
+        "garrison",
+        "defesa",
+        "patrulha",
+        "escolta",
+        "guarnicao"
+      ],
+      "phrases": [
+        "what defence duties can i pick up here",
+        "what garrison defence duties are available",
+        "join local garrison patrol or escort",
+        "quais tarefas de defesa posso assumir aqui",
+        "quais tarefas de defesa da guarnicao existem",
+        "entrar na patrulha ou escolta da guarnicao"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_defence.garrison_watch_talk.note_watch_readiness": {
+      "question": "conversations.scene.kingdom_defence.garrison_watch_talk.respond",
+      "answer": "note_watch_readiness",
+      "context": "conversations.scene.kingdom_defence.garrison_watch_talk.respond",
+      "keywords": {
+        "gates": 1.8,
+        "watch": 1.8,
+        "roads": 1.8,
+        "portoes": 1.8,
+        "vigilia": 1.8,
+        "estradas": 1.8,
+        "good": 0.8,
+        "see": 0.8,
+        "well": 0.8,
+        "watched": 0.8,
+        "town": 0.8,
+        "keeps": 0.8,
+        "secure": 0.8
+      },
+      "requiresAny": [
+        "gates",
+        "watch",
+        "roads",
+        "portoes",
+        "vigilia",
+        "estradas"
+      ],
+      "phrases": [
+        "good to see the gates are well watched",
+        "good to see town gates are well watched",
+        "garrison watch keeps roads secure",
+        "bom ver que os portoes estao bem vigiados",
+        "bom ver os portoes bem vigiados",
+        "vigilia da guarnicao mantem as estradas seguras"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_defence.more.ask_field_command": {
+      "question": "conversations.topic.kingdom_defence.more.respond",
+      "answer": "ask_field_command",
+      "context": "conversations.topic.kingdom_defence.more.respond",
+      "keywords": {
+        "campaigns": 1.8,
+        "troops": 1.8,
+        "command": 1.8,
+        "campanhas": 1.8,
+        "tropas": 1.8,
+        "comando": 1.8,
+        "where": 0.8,
+        "manage": 0.8,
+        "troop": 0.8,
+        "orders": 0.8,
+        "open": 0.8,
+        "war": 0.8,
+        "room": 0.8,
+        "field": 0.8
+      },
+      "requiresAny": [
+        "campaigns",
+        "troops",
+        "command",
+        "campanhas",
+        "tropas",
+        "comando"
+      ],
+      "phrases": [
+        "where do i manage campaigns and troop orders",
+        "where to manage campaigns and troops",
+        "open war room field command",
+        "onde gerencio campanhas e ordens de tropas",
+        "onde gerenciar campanhas e tropas",
+        "abrir comando de campo"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_defence.more.ask_military_office_conflict": {
+      "question": "conversations.topic.kingdom_defence.more.respond",
+      "answer": "ask_military_office_conflict",
+      "context": "conversations.topic.kingdom_defence.more.respond",
+      "keywords": {
+        "soldier": 1.8,
+        "deployed": 1.8,
+        "duty": 1.8,
+        "militar": 1.8,
+        "soldado": 1.8,
+        "mobilizado": 1.8,
+        "conflito": 1.8,
+        "does": 0.8,
+        "active": 0.8,
+        "military": 0.8,
+        "affect": 0.8,
+        "council": 0.8,
+        "posts": 0.8,
+        "office": 0.8,
+        "conflict": 0.8
+      },
+      "requiresAny": [
+        "soldier",
+        "deployed",
+        "duty",
+        "militar",
+        "soldado",
+        "mobilizado",
+        "conflito"
+      ],
+      "phrases": [
+        "how does active military duty affect council posts",
+        "deployed soldier military duty and council office",
+        "military duty conflict with office",
+        "como o servico militar ativo afeta cargos no conselho",
+        "soldado em servico pode ter cargo civil",
+        "conflito entre servico militar e cargo"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_defence.open.ask_borrowed_gear": {
+      "question": "conversations.topic.kingdom_defence.open.respond",
+      "answer": "ask_borrowed_gear",
+      "context": "conversations.topic.kingdom_defence.open.respond",
+      "keywords": {
+        "borrowed": 1.8,
+        "equipment": 1.8,
+        "gear": 1.8,
+        "emprestado": 1.8,
+        "equipamento": 1.8,
+        "happens": 0.8,
+        "return": 0.8,
+        "service": 0.8,
+        "before": 0.8,
+        "discharge": 0.8
+      },
+      "requiresAny": [
+        "borrowed",
+        "equipment",
+        "gear",
+        "emprestado",
+        "equipamento"
+      ],
+      "phrases": [
+        "what happens to borrowed garrison equipment",
+        "what about borrowed garrison equipment",
+        "return service gear before discharge",
+        "o que acontece com o equipamento emprestado da guarnicao",
+        "equipamento emprestado da guarnicao",
+        "devolver equipamento militar"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_defence.open.ask_enlist_garrison": {
+      "question": "conversations.topic.kingdom_defence.open.respond",
+      "answer": "ask_enlist_garrison",
+      "context": "conversations.topic.kingdom_defence.open.respond",
+      "keywords": {
+        "enlist": 1.8,
+        "garrison": 1.8,
+        "defend": 1.8,
+        "alistar": 1.8,
+        "guarnicao": 1.8,
+        "defender": 1.8,
+        "help": 0.8,
+        "local": 0.8,
+        "defence": 0.8,
+        "settlement": 0.8
+      },
+      "requiresAny": [
+        "enlist",
+        "garrison",
+        "defend",
+        "alistar",
+        "guarnicao",
+        "defender"
+      ],
+      "phrases": [
+        "how do i enlist or help with local defence",
+        "how do i enlist in garrison defence",
+        "help defend this settlement",
+        "como faco para me alistar ou ajudar na defesa local",
+        "como me alistar na defesa da guarnicao",
+        "ajudar a defender este povoado"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_diplomacy.envoy_dispatches_talk.check_treaty_drafts": {
+      "question": "conversations.scene.kingdom_diplomacy.envoy_dispatches_talk.respond",
+      "answer": "check_treaty_drafts",
+      "context": "conversations.scene.kingdom_diplomacy.envoy_dispatches_talk.respond",
+      "keywords": {
+        "treaty": 1.8,
+        "diplomatic": 1.8,
+        "counter": 1.8,
+        "tratado": 1.8,
+        "tratados": 1.8,
+        "diplomatico": 1.8,
+        "rascunho": 1.8,
+        "rascunhos": 1.8,
+        "start": 0.8,
+        "answer": 0.8,
+        "draft": 0.8,
+        "review": 0.8,
+        "pending": 0.8,
+        "kingdom": 0.8
+      },
+      "requiresAny": [
+        "treaty",
+        "diplomatic",
+        "counter",
+        "tratado",
+        "tratados",
+        "diplomatico",
+        "rascunho",
+        "rascunhos"
+      ],
+      "phrases": [
+        "how do i start or answer a treaty draft",
+        "start or counter a diplomatic treaty draft",
+        "review pending kingdom treaty drafts",
+        "como inicio ou respondo a um rascunho de tratado",
+        "iniciar ou responder rascunho de tratado diplomatico",
+        "revisar rascunhos de tratados pendentes"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_diplomacy.envoy_dispatches_talk.note_draft_caution": {
+      "question": "conversations.scene.kingdom_diplomacy.envoy_dispatches_talk.respond",
+      "answer": "note_draft_caution",
+      "context": "conversations.scene.kingdom_diplomacy.envoy_dispatches_talk.respond",
+      "keywords": {
+        "sealing": 1.8,
+        "signing": 1.8,
+        "nonbinding": 1.8,
+        "selar": 1.8,
+        "assinar": 1.8,
+        "vinculo": 1.8,
+        "sensible": 0.8,
+        "test": 0.8,
+        "terms": 0.8,
+        "before": 0.8,
+        "formal": 0.8,
+        "prevent": 0.8,
+        "mistakes": 0.8
+      },
+      "requiresAny": [
+        "sealing",
+        "signing",
+        "nonbinding",
+        "selar",
+        "assinar",
+        "vinculo"
+      ],
+      "phrases": [
+        "sensible to test terms before sealing a treaty",
+        "test treaty terms before formal signing",
+        "nonbinding diplomatic drafts prevent mistakes",
+        "sensato testar os termos antes de selar um tratado",
+        "testar termos antes de assinar tratado",
+        "rascunhos preliminares evitam erros ao selar"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_diplomacy.more.ask_npc_ratify": {
+      "question": "conversations.topic.kingdom_diplomacy.more.respond",
+      "answer": "ask_npc_ratify",
+      "context": "conversations.topic.kingdom_diplomacy.more.respond",
+      "keywords": {
+        "ratify": 1.8,
+        "npc": 1.8,
+        "npcs": 1.8,
+        "civilian": 1.8,
+        "ratificam": 1.8,
+        "civis": 1.8,
+        "officials": 0.8,
+        "sign": 0.8,
+        "treaties": 0.8,
+        "their": 0.8,
+        "own": 0.8,
+        "agreements": 0.8
+      },
+      "requiresAny": [
+        "ratify",
+        "npc",
+        "npcs",
+        "civilian",
+        "ratificam",
+        "civis"
+      ],
+      "phrases": [
+        "can npc officials sign treaties on their own",
+        "can npc officials ratify agreements",
+        "do npcs sign civilian treaties",
+        "oficiais npcs podem assinar tratados sozinhos",
+        "oficiais npcs podem assinar tratados",
+        "npcs ratificam acordos civis"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_diplomacy.more.ask_why_angry": {
+      "question": "conversations.topic.kingdom_diplomacy.more.respond",
+      "answer": "ask_why_angry",
+      "context": "conversations.topic.kingdom_diplomacy.more.respond",
+      "keywords": {
+        "angry": 1.8,
+        "upset": 1.8,
+        "grievances": 1.8,
+        "zangado": 1.8,
+        "queixas": 1.8,
+        "find": 0.8,
+        "out": 0.8,
+        "why": 0.8,
+        "another": 0.8,
+        "realm": 0.8,
+        "kingdom": 0.8,
+        "check": 0.8,
+        "diplomatic": 0.8
+      },
+      "requiresAny": [
+        "angry",
+        "upset",
+        "grievances",
+        "zangado",
+        "queixas"
+      ],
+      "phrases": [
+        "how do i find out why another realm is upset with us",
+        "why is another kingdom angry with us",
+        "check diplomatic grievances",
+        "como descubro por que outro reino esta zangado conosco",
+        "por que outro reino esta zangado",
+        "ver queixas diplomaticas"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_diplomacy.open.ask_draft_vs_treaty": {
+      "question": "conversations.topic.kingdom_diplomacy.open.respond",
+      "answer": "ask_draft_vs_treaty",
+      "context": "conversations.topic.kingdom_diplomacy.open.respond",
+      "keywords": {
+        "draft": 1.8,
+        "proposal": 1.8,
+        "binding": 1.8,
+        "rascunho": 1.8,
+        "proposta": 1.8,
+        "vinculantes": 1.8,
+        "whats": 0.8,
+        "difference": 0.8,
+        "between": 0.8,
+        "agreement": 0.8,
+        "drafts": 0.8
+      },
+      "requiresAny": [
+        "draft",
+        "proposal",
+        "binding",
+        "rascunho",
+        "proposta",
+        "vinculantes"
+      ],
+      "phrases": [
+        "whats the difference between a draft and a proposal",
+        "difference between agreement draft and proposal",
+        "are drafts binding treaties",
+        "qual a diferenca entre rascunho e proposta formal",
+        "diferenca entre rascunho e proposta",
+        "rascunhos sao vinculantes"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_diplomacy.open.ask_treaty_clauses": {
+      "question": "conversations.topic.kingdom_diplomacy.open.respond",
+      "answer": "ask_treaty_clauses",
+      "context": "conversations.topic.kingdom_diplomacy.open.respond",
+      "keywords": {
+        "clauses": 1.8,
+        "signed": 1.8,
+        "agreements": 1.8,
+        "treaties": 1.8,
+        "acordos": 1.8,
+        "tratados": 1.8,
+        "efeitos": 1.8,
+        "actually": 0.8,
+        "kingdom": 0.8,
+        "effects": 0.8
+      },
+      "requiresAny": [
+        "clauses",
+        "signed",
+        "agreements",
+        "treaties",
+        "acordos",
+        "tratados",
+        "efeitos"
+      ],
+      "phrases": [
+        "what do signed agreements actually do",
+        "what do signed kingdom agreements do",
+        "what effects do treaties have",
+        "o que os acordos assinados realmente fazem",
+        "o que acordos assinados fazem",
+        "quais efeitos os tratados tem"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_justice.magistrate_docket_talk.check_legal_standing": {
+      "question": "conversations.scene.kingdom_justice.magistrate_docket_talk.respond",
+      "answer": "check_legal_standing",
+      "context": "conversations.scene.kingdom_justice.magistrate_docket_talk.respond",
+      "keywords": {
+        "warrants": 1.8,
+        "magistrate": 1.8,
+        "cases": 1.8,
+        "mandados": 1.8,
+        "magistrado": 1.8,
+        "processos": 1.8,
+        "check": 0.8,
+        "active": 0.8,
+        "inspect": 0.8,
+        "court": 0.8,
+        "docket": 0.8
+      },
+      "requiresAny": [
+        "warrants",
+        "magistrate",
+        "cases",
+        "mandados",
+        "magistrado",
+        "processos"
+      ],
+      "phrases": [
+        "how can i check active warrants or cases",
+        "check active kingdom warrants and legal cases",
+        "inspect magistrate court docket",
+        "como posso conferir mandados ou processos ativos",
+        "conferir mandados e processos ativos do reino",
+        "ver registro judicial do magistrado"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_justice.magistrate_docket_talk.note_due_process": {
+      "question": "conversations.scene.kingdom_justice.magistrate_docket_talk.respond",
+      "answer": "note_due_process",
+      "context": "conversations.scene.kingdom_justice.magistrate_docket_talk.respond",
+      "keywords": {
+        "courts": 1.8,
+        "process": 1.8,
+        "statutes": 1.8,
+        "tribunais": 1.8,
+        "processo": 1.8,
+        "estatutos": 1.8,
+        "good": 0.8,
+        "stick": 0.8,
+        "written": 0.8,
+        "records": 0.8,
+        "follow": 0.8,
+        "due": 0.8,
+        "bail": 0.8
+      },
+      "requiresAny": [
+        "courts",
+        "process",
+        "statutes",
+        "tribunais",
+        "processo",
+        "estatutos"
+      ],
+      "phrases": [
+        "good that the courts stick to written records",
+        "kingdom courts follow written legal records",
+        "due process for warrants and bail",
+        "bom que os tribunais sigam registros escritos",
+        "tribunais do reino seguem registros escritos",
+        "processo justo para mandados e fianca"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_justice.more.ask_appeal_decision": {
+      "question": "conversations.topic.kingdom_justice.more.respond",
+      "answer": "ask_appeal_decision",
+      "context": "conversations.topic.kingdom_justice.more.respond",
+      "keywords": {
+        "contest": 1.8,
+        "appeal": 1.8,
+        "unfair": 1.8,
+        "contestar": 1.8,
+        "recorrer": 1.8,
+        "injusto": 1.8,
+        "charge": 0.8,
+        "case": 0.8,
+        "realm": 0.8
+      },
+      "requiresAny": [
+        "contest",
+        "appeal",
+        "unfair",
+        "contestar",
+        "recorrer",
+        "injusto"
+      ],
+      "phrases": [
+        "how do i contest an unfair charge or case",
+        "how to contest a charge or appeal",
+        "appeal a realm case",
+        "como contesto uma cobranca ou processo injusto",
+        "como contestar uma cobranca ou processo",
+        "recorrer de uma decisao"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_justice.more.ask_check_petition": {
+      "question": "conversations.topic.kingdom_justice.more.respond",
+      "answer": "ask_check_petition",
+      "context": "conversations.topic.kingdom_justice.more.respond",
+      "keywords": {
+        "petition": 1.8,
+        "request": 1.8,
+        "turned": 1.8,
+        "peticao": 1.8,
+        "pedido": 1.8,
+        "resultado": 1.8,
+        "see": 0.8,
+        "out": 0.8,
+        "court": 0.8,
+        "turn": 0.8,
+        "check": 0.8,
+        "status": 0.8
+      },
+      "requiresAny": [
+        "petition",
+        "request",
+        "turned",
+        "peticao",
+        "pedido",
+        "resultado"
+      ],
+      "phrases": [
+        "how do i see how my request turned out",
+        "how did my court petition turn out",
+        "check status of my request",
+        "como vejo o resultado da minha peticao",
+        "como ficou o resultado da minha peticao",
+        "ver status do meu pedido"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_justice.open.ask_clear_warrant": {
+      "question": "conversations.topic.kingdom_justice.open.respond",
+      "answer": "ask_clear_warrant",
+      "context": "conversations.topic.kingdom_justice.open.respond",
+      "keywords": {
+        "warrant": 1.8,
+        "bail": 1.8,
+        "clear": 1.8,
+        "mandado": 1.8,
+        "fianca": 1.8,
+        "limpar": 1.8,
+        "post": 0.8,
+        "pay": 0.8,
+        "settle": 0.8,
+        "active": 0.8,
+        "cleanly": 0.8
+      },
+      "requiresAny": [
+        "warrant",
+        "bail",
+        "clear",
+        "mandado",
+        "fianca",
+        "limpar"
+      ],
+      "phrases": [
+        "how do i clear a warrant or post bail",
+        "how to clear a warrant or pay bail",
+        "settle active warrant cleanly",
+        "como faco para limpar um mandado ou pagar fianca",
+        "como limpar mandado ou pagar fianca",
+        "resolver mandado ativo"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_justice.open.ask_detained_rights": {
+      "question": "conversations.topic.kingdom_justice.open.respond",
+      "answer": "ask_detained_rights",
+      "context": "conversations.topic.kingdom_justice.open.respond",
+      "keywords": {
+        "detained": 1.8,
+        "custody": 1.8,
+        "prison": 1.8,
+        "detido": 1.8,
+        "preso": 1.8,
+        "custodia": 1.8,
+        "villager": 0.8,
+        "still": 0.8,
+        "appointed": 0.8,
+        "office": 0.8,
+        "resident": 0.8,
+        "hold": 0.8,
+        "villagers": 0.8
+      },
+      "requiresAny": [
+        "detained",
+        "custody",
+        "prison",
+        "detido",
+        "preso",
+        "custodia"
+      ],
+      "phrases": [
+        "can a detained villager still be appointed to office",
+        "can a detained resident hold office",
+        "detained villagers and office",
+        "um residente detido pode ser nomeado para algum cargo",
+        "residente detido pode ocupar cargo",
+        "aldeao preso pode ser nomeado"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_local_affairs.more.ask_small_tasks": {
+      "question": "conversations.topic.kingdom_local_affairs.more.respond",
+      "answer": "ask_small_tasks",
+      "context": "conversations.topic.kingdom_local_affairs.more.respond",
+      "keywords": {
+        "errands": 1.8,
+        "assignments": 1.8,
+        "tasks": 1.8,
+        "tarefas": 1.8,
+        "encargos": 1.8,
+        "officials": 0.8,
+        "hand": 0.8,
+        "out": 0.8,
+        "small": 0.8,
+        "locally": 0.8,
+        "give": 0.8,
+        "limited": 0.8,
+        "here": 0.8
+      },
+      "requiresAny": [
+        "errands",
+        "assignments",
+        "tasks",
+        "tarefas",
+        "encargos"
+      ],
+      "phrases": [
+        "do officials hand out small errands locally",
+        "do officials give small local errands",
+        "limited local assignments here",
+        "os oficiais passam tarefas pequenas por aqui",
+        "oficiais passam tarefas pequenas aqui",
+        "encargos locais limitados"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_local_affairs.more.ask_who_prioritizes": {
+      "question": "conversations.topic.kingdom_local_affairs.more.respond",
+      "answer": "ask_who_prioritizes",
+      "context": "conversations.topic.kingdom_local_affairs.more.respond",
+      "keywords": {
+        "priority": 1.8,
+        "prioritizes": 1.8,
+        "project": 1.8,
+        "prioridade": 1.8,
+        "prioriza": 1.8,
+        "projeto": 1.8,
+        "who": 0.8,
+        "picks": 0.8,
+        "which": 0.8,
+        "town": 0.8,
+        "goes": 0.8,
+        "first": 0.8,
+        "public": 0.8,
+        "works": 0.8
+      },
+      "requiresAny": [
+        "priority",
+        "prioritizes",
+        "project",
+        "prioridade",
+        "prioriza",
+        "projeto"
+      ],
+      "phrases": [
+        "who picks which town project goes first",
+        "who picks the priority town project",
+        "who prioritizes local public works",
+        "quem escolhe qual projeto da vila vem primeiro",
+        "quem escolhe a prioridade das obras",
+        "quem prioriza projetos locais"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_local_affairs.open.ask_local_priorities": {
+      "question": "conversations.topic.kingdom_local_affairs.open.respond",
+      "answer": "ask_local_priorities",
+      "context": "conversations.topic.kingdom_local_affairs.open.respond",
+      "keywords": {
+        "attention": 1.8,
+        "priorities": 1.8,
+        "local": 1.8,
+        "atencao": 1.8,
+        "prioridades": 1.8,
+        "locais": 1.8,
+        "needs": 0.8,
+        "around": 0.8,
+        "town": 0.8,
+        "right": 0.8,
+        "now": 0.8
+      },
+      "requiresAny": [
+        "attention",
+        "priorities",
+        "local",
+        "atencao",
+        "prioridades",
+        "locais"
+      ],
+      "phrases": [
+        "what needs attention around town right now",
+        "what needs attention in town right now",
+        "local settlement priorities right now",
+        "o que precisa de atencao na vila agora",
+        "prioridades locais do povoado"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_local_affairs.open.ask_residence_rules": {
+      "question": "conversations.topic.kingdom_local_affairs.open.respond",
+      "answer": "ask_residence_rules",
+      "context": "conversations.topic.kingdom_local_affairs.open.respond",
+      "keywords": {
+        "register": 1.8,
+        "resident": 1.8,
+        "residence": 1.8,
+        "registrar": 1.8,
+        "residencia": 1.8,
+        "residente": 1.8,
+        "folks": 0.8,
+        "residents": 0.8,
+        "here": 0.8
+      },
+      "requiresAny": [
+        "register",
+        "resident",
+        "residence",
+        "registrar",
+        "residencia",
+        "residente"
+      ],
+      "phrases": [
+        "how do folks register as residents here",
+        "how do residents register here",
+        "register residence in this settlement",
+        "como o pessoal registra residencia aqui",
+        "como registrar residencia aqui",
+        "como virar residente neste povoado"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_local_affairs.settlement_ledger_check.check_town_upkeep": {
+      "question": "conversations.scene.kingdom_local_affairs.settlement_ledger_check.respond",
+      "answer": "check_town_upkeep",
+      "context": "conversations.scene.kingdom_local_affairs.settlement_ledger_check.respond",
+      "keywords": {
+        "upkeep": 1.8,
+        "settlement": 1.8,
+        "works": 1.8,
+        "manutencao": 1.8,
+        "obras": 1.8,
+        "povoado": 1.8,
+        "holding": 0.8,
+        "check": 0.8,
+        "progress": 0.8
+      },
+      "requiresAny": [
+        "upkeep",
+        "settlement",
+        "works",
+        "manutencao",
+        "obras",
+        "povoado"
+      ],
+      "phrases": [
+        "how is town upkeep holding up",
+        "how is local settlement upkeep holding up",
+        "check town upkeep and works progress",
+        "como anda a manutencao da vila",
+        "como anda a manutencao local da vila",
+        "conferir obras e manutencao do povoado"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_local_affairs.settlement_ledger_check.note_local_roster": {
+      "question": "conversations.scene.kingdom_local_affairs.settlement_ledger_check.respond",
+      "answer": "note_local_roster",
+      "context": "conversations.scene.kingdom_local_affairs.settlement_ledger_check.respond",
+      "keywords": {
+        "books": 1.8,
+        "registry": 1.8,
+        "clerk": 1.8,
+        "roster": 1.8,
+        "registro": 1.8,
+        "registros": 1.8,
+        "escrivao": 1.8,
+        "lista": 1.8,
+        "good": 0.8,
+        "know": 0.8,
+        "who": 0.8,
+        "keeps": 0.8,
+        "here": 0.8
+      },
+      "requiresAny": [
+        "books",
+        "registry",
+        "clerk",
+        "roster",
+        "registro",
+        "registros",
+        "escrivao",
+        "lista"
+      ],
+      "phrases": [
+        "good to know who keeps the books here",
+        "who keeps the local town registry",
+        "local settlement clerk and roster",
+        "bom saber quem cuida dos registros por aqui",
+        "quem cuida do registro local da vila",
+        "escrivao e lista local do povoado"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_politics_staffing.council_roster_talk.ack_consent_rule": {
+      "question": "conversations.scene.kingdom_politics_staffing.council_roster_talk.respond",
+      "answer": "ack_consent_rule",
+      "context": "conversations.scene.kingdom_politics_staffing.council_roster_talk.respond",
+      "keywords": {
+        "consent": 1.8,
+        "drafted": 1.8,
+        "offers": 1.8,
+        "consentimento": 1.8,
+        "ofertas": 1.8,
+        "nomeacao": 1.8,
+        "fairevery": 0.8,
+        "should": 0.8,
+        "first": 0.8,
+        "officials": 0.8,
+        "before": 0.8,
+        "appointment": 0.8,
+        "player": 0.8,
+        "require": 0.8
+      },
+      "requiresAny": [
+        "consent",
+        "drafted",
+        "offers",
+        "consentimento",
+        "ofertas",
+        "nomeacao"
+      ],
+      "phrases": [
+        "fairevery official should consent first",
+        "officials should consent before appointment",
+        "player office offers require consent",
+        "justotoda nomeacao deve ter consentimento antes",
+        "oficiais devem consentir antes da nomeacao",
+        "ofertas de cargo exigem consentimento"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_politics_staffing.council_roster_talk.discuss_vacant_offices": {
+      "question": "conversations.scene.kingdom_politics_staffing.council_roster_talk.respond",
+      "answer": "discuss_vacant_offices",
+      "context": "conversations.scene.kingdom_politics_staffing.council_roster_talk.respond",
+      "keywords": {
+        "vacant": 1.8,
+        "office": 1.8,
+        "official": 1.8,
+        "vago": 1.8,
+        "cargo": 1.8,
+        "oficial": 1.8,
+        "fill": 0.8,
+        "replace": 0.8,
+        "right": 0.8,
+        "here": 0.8,
+        "council": 0.8,
+        "face": 0.8,
+        "appoint": 0.8,
+        "kingdom": 0.8
+      },
+      "requiresAny": [
+        "vacant",
+        "office",
+        "official",
+        "vago",
+        "cargo",
+        "oficial"
+      ],
+      "phrases": [
+        "how do i fill or replace an office right here",
+        "fill a vacant council office face to face",
+        "appoint or replace a kingdom official here",
+        "como preencho ou substituo um cargo aqui mesmo",
+        "preencher cargo vago do conselho cara a cara",
+        "nomear ou substituir oficial do reino aqui"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_politics_staffing.more.ask_charter_amend": {
+      "question": "conversations.topic.kingdom_politics_staffing.more.respond",
+      "answer": "ask_charter_amend",
+      "context": "conversations.topic.kingdom_politics_staffing.more.respond",
+      "keywords": {
+        "adopt": 1.8,
+        "amend": 1.8,
+        "older": 1.8,
+        "adotar": 1.8,
+        "emendar": 1.8,
+        "antigo": 1.8,
+        "kingdom": 0.8,
+        "newer": 0.8,
+        "local": 0.8,
+        "offices": 0.8,
+        "constitution": 0.8
+      },
+      "requiresAny": [
+        "adopt",
+        "amend",
+        "older",
+        "adotar",
+        "emendar",
+        "antigo"
+      ],
+      "phrases": [
+        "can an older kingdom adopt the newer local offices",
+        "can an older kingdom adopt local offices",
+        "amend constitution for local offices",
+        "um reino antigo pode adotar os novos cargos locais",
+        "reino antigo pode adotar cargos locais",
+        "emendar constituicao para cargos locais"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_politics_staffing.more.ask_player_consent": {
+      "question": "conversations.topic.kingdom_politics_staffing.more.respond",
+      "answer": "ask_player_consent",
+      "context": "conversations.topic.kingdom_politics_staffing.more.respond",
+      "keywords": {
+        "force": 1.8,
+        "consent": 1.8,
+        "accept": 1.8,
+        "forcar": 1.8,
+        "aceitar": 1.8,
+        "consentimento": 1.8,
+        "someone": 0.8,
+        "another": 0.8,
+        "player": 0.8,
+        "into": 0.8,
+        "office": 0.8,
+        "players": 0.8,
+        "offers": 0.8
+      },
+      "requiresAny": [
+        "force",
+        "consent",
+        "accept",
+        "forcar",
+        "aceitar",
+        "consentimento"
+      ],
+      "phrases": [
+        "can someone force another player into office",
+        "can you force another player into office",
+        "do players have to accept offers",
+        "alguem pode forcar outro jogador a assumir cargo",
+        "pode forcar outro jogador a aceitar cargo",
+        "jogadores precisam aceitar ofertas"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_politics_staffing.open.ask_how_appoint": {
+      "question": "conversations.topic.kingdom_politics_staffing.open.respond",
+      "answer": "ask_how_appoint",
+      "context": "conversations.topic.kingdom_politics_staffing.open.respond",
+      "keywords": {
+        "appoint": 1.8,
+        "appointments": 1.8,
+        "replace": 1.8,
+        "handover": 1.8,
+        "nomeacoes": 1.8,
+        "substituir": 1.8,
+        "cargo": 1.8,
+        "handovers": 0.8,
+        "work": 0.8,
+        "here": 0.8,
+        "official": 0.8,
+        "cleanly": 0.8
+      },
+      "requiresAny": [
+        "appoint",
+        "appointments",
+        "replace",
+        "handover",
+        "nomeacoes",
+        "substituir",
+        "cargo"
+      ],
+      "phrases": [
+        "how do appointments and handovers work here",
+        "how do office appointments work here",
+        "how to replace an official cleanly",
+        "como funcionam nomeacoes e trocas de cargo aqui",
+        "como funcionam nomeacoes de cargo",
+        "como substituir um oficial"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_politics_staffing.open.ask_who_eligible": {
+      "question": "conversations.topic.kingdom_politics_staffing.open.respond",
+      "answer": "ask_who_eligible",
+      "context": "conversations.topic.kingdom_politics_staffing.open.respond",
+      "keywords": {
+        "eligible": 1.8,
+        "seat": 1.8,
+        "serve": 1.8,
+        "elegivel": 1.8,
+        "ocupar": 1.8,
+        "servir": 1.8,
+        "who": 0.8,
+        "actually": 0.8,
+        "hold": 0.8,
+        "council": 0.8
+      },
+      "requiresAny": [
+        "eligible",
+        "seat",
+        "serve",
+        "elegivel",
+        "ocupar",
+        "servir"
+      ],
+      "phrases": [
+        "who is actually eligible to hold a seat",
+        "who is eligible to hold an office",
+        "who can serve on the council",
+        "quem realmente pode ocupar um cargo",
+        "quem pode ocupar um cargo no conselho",
+        "quem e elegivel para servir"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_public_concerns.commons_docket_talk.note_evidence_bar": {
+      "question": "conversations.scene.kingdom_public_concerns.commons_docket_talk.respond",
+      "answer": "note_evidence_bar",
+      "context": "conversations.scene.kingdom_public_concerns.commons_docket_talk.respond",
+      "keywords": {
+        "evidence": 1.8,
+        "shortages": 1.8,
+        "honest": 1.8,
+        "fatos": 1.8,
+        "escassez": 1.8,
+        "seria": 1.8,
+        "requiring": 0.8,
+        "real": 0.8,
+        "keeps": 0.8,
+        "grounded": 0.8,
+        "need": 0.8,
+        "back": 0.8
+      },
+      "requiresAny": [
+        "evidence",
+        "shortages",
+        "honest",
+        "fatos",
+        "escassez",
+        "seria"
+      ],
+      "phrases": [
+        "requiring real evidence keeps the docket honest",
+        "grounded settlement concerns need real evidence",
+        "real shortages back public concerns",
+        "exigir fatos reais mantem a pauta seria",
+        "questoes publicas precisam de fatos reais",
+        "escassez real sustenta questoes publicas"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_public_concerns.commons_docket_talk.review_open_concerns": {
+      "question": "conversations.scene.kingdom_public_concerns.commons_docket_talk.respond",
+      "answer": "review_open_concerns",
+      "context": "conversations.scene.kingdom_public_concerns.commons_docket_talk.respond",
+      "keywords": {
+        "sponsor": 1.8,
+        "concerns": 1.8,
+        "docket": 1.8,
+        "patrocinar": 1.8,
+        "questoes": 1.8,
+        "pauta": 1.8,
+        "where": 0.8,
+        "inspect": 0.8,
+        "open": 0.8,
+        "check": 0.8,
+        "concern": 0.8
+      },
+      "requiresAny": [
+        "sponsor",
+        "concerns",
+        "docket",
+        "patrocinar",
+        "questoes",
+        "pauta"
+      ],
+      "phrases": [
+        "where can i inspect or sponsor open concerns",
+        "inspect or sponsor open public concerns",
+        "check settlement concern docket",
+        "onde posso ver ou patrocinar questoes abertas",
+        "ver ou patrocinar questoes publicas abertas",
+        "conferir pauta de questoes do povoado"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_public_concerns.more.ask_reopen_concern": {
+      "question": "conversations.topic.kingdom_public_concerns.more.respond",
+      "answer": "ask_reopen_concern",
+      "context": "conversations.topic.kingdom_public_concerns.more.respond",
+      "keywords": {
+        "dismissed": 1.8,
+        "reopened": 1.8,
+        "reopen": 1.8,
+        "recusada": 1.8,
+        "reaberta": 1.8,
+        "reabrir": 1.8,
+        "concern": 0.8,
+        "brought": 0.8,
+        "back": 0.8,
+        "later": 0.8,
+        "bring": 0.8
+      },
+      "requiresAny": [
+        "dismissed",
+        "reopened",
+        "reopen",
+        "recusada",
+        "reaberta",
+        "reabrir"
+      ],
+      "phrases": [
+        "can a dismissed concern be brought back later",
+        "can a dismissed concern be reopened",
+        "bring back dismissed concern",
+        "uma questao recusada pode voltar depois",
+        "questao recusada pode ser reaberta",
+        "reabrir assunto desestimado"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_public_concerns.more.ask_where_track_concerns": {
+      "question": "conversations.topic.kingdom_public_concerns.more.respond",
+      "answer": "ask_where_track_concerns",
+      "context": "conversations.topic.kingdom_public_concerns.more.respond",
+      "keywords": {
+        "track": 1.8,
+        "check": 1.8,
+        "open": 1.8,
+        "acompanhar": 1.8,
+        "ver": 1.8,
+        "abertas": 1.8,
+        "where": 0.8,
+        "concerns": 0.8,
+        "town": 0.8,
+        "here": 0.8
+      },
+      "requiresAny": [
+        "track",
+        "check",
+        "open",
+        "acompanhar",
+        "ver",
+        "abertas"
+      ],
+      "phrases": [
+        "where can i check open concerns for this town",
+        "where to check open concerns here",
+        "track town concerns",
+        "onde vejo as questoes abertas desta vila",
+        "onde ver questoes abertas da vila",
+        "acompanhar questoes locais"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_public_concerns.open.ask_speaker_role": {
+      "question": "conversations.topic.kingdom_public_concerns.open.respond",
+      "answer": "ask_speaker_role",
+      "context": "conversations.topic.kingdom_public_concerns.open.respond",
+      "keywords": {
+        "speaker": 1.8,
+        "commons": 1.8,
+        "porta": 1.8,
+        "voz": 1.8,
+        "povo": 1.8,
+        "does": 0.8,
+        "actually": 0.8,
+        "role": 0.8
+      },
+      "requiresAny": [
+        "speaker",
+        "commons",
+        "porta",
+        "voz",
+        "povo"
+      ],
+      "phrases": [
+        "what does the speaker for the commons actually do",
+        "what does the commons speaker do",
+        "role of speaker for the commons",
+        "o que o portavoz do povo faz na pratica",
+        "o que o porta voz do povo faz",
+        "papel do porta voz comunitario"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_public_concerns.open.ask_what_concerns_qualify": {
+      "question": "conversations.topic.kingdom_public_concerns.open.respond",
+      "answer": "ask_what_concerns_qualify",
+      "context": "conversations.topic.kingdom_public_concerns.open.respond",
+      "keywords": {
+        "concern": 1.8,
+        "counts": 1.8,
+        "verified": 1.8,
+        "questao": 1.8,
+        "publica": 1.8,
+        "verificadas": 1.8,
+        "real": 0.8,
+        "public": 0.8,
+        "local": 0.8,
+        "concerns": 0.8
+      },
+      "requiresAny": [
+        "concern",
+        "counts",
+        "verified",
+        "questao",
+        "publica",
+        "verificadas"
+      ],
+      "phrases": [
+        "what counts as a real public concern",
+        "what counts as a public concern",
+        "how are local concerns verified",
+        "o que conta como uma questao publica valida",
+        "o que conta como questao publica",
+        "como as questoes locais sao verificadas"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_treasury.more.ask_job_payout": {
+      "question": "conversations.topic.kingdom_treasury.more.respond",
+      "answer": "ask_job_payout",
+      "context": "conversations.topic.kingdom_treasury.more.respond",
+      "keywords": {
+        "rewards": 1.8,
+        "guaranteed": 1.8,
+        "payout": 1.8,
+        "payouts": 1.8,
+        "recompensas": 1.8,
+        "garantidas": 1.8,
+        "pagamento": 1.8,
+        "job": 0.8,
+        "once": 0.8,
+        "finish": 0.8,
+        "where": 0.8,
+        "come": 0.8,
+        "from": 0.8
+      },
+      "requiresAny": [
+        "rewards",
+        "guaranteed",
+        "payout",
+        "payouts",
+        "recompensas",
+        "garantidas",
+        "pagamento"
+      ],
+      "phrases": [
+        "are job rewards guaranteed once i finish",
+        "are realm job rewards guaranteed",
+        "where do job payouts come from",
+        "as recompensas dos servicos sao garantidas ao terminar",
+        "recompensas de servico sao garantidas",
+        "de onde sai o pagamento dos trabalhos"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_treasury.more.ask_treasurer_post": {
+      "question": "conversations.topic.kingdom_treasury.more.respond",
+      "answer": "ask_treasurer_post",
+      "context": "conversations.topic.kingdom_treasury.more.respond",
+      "keywords": {
+        "treasurer": 1.8,
+        "tesoureiro": 1.8,
+        "player": 0.8,
+        "villager": 0.8,
+        "serve": 0.8,
+        "someone": 0.8,
+        "appointed": 0.8,
+        "who": 0.8
+      },
+      "requiresAny": [
+        "treasurer",
+        "tesoureiro"
+      ],
+      "phrases": [
+        "can a player or villager serve as treasurer",
+        "can someone be appointed treasurer",
+        "who can serve as realm treasurer",
+        "um jogador ou aldeao pode servir como tesoureiro",
+        "alguem pode ser nomeado tesoureiro",
+        "quem pode ser tesoureiro do reino"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_treasury.open.ask_hardship_relief": {
+      "question": "conversations.topic.kingdom_treasury.open.respond",
+      "answer": "ask_hardship_relief",
+      "context": "conversations.topic.kingdom_treasury.open.respond",
+      "keywords": {
+        "hardship": 1.8,
+        "installments": 1.8,
+        "relief": 1.8,
+        "prazo": 1.8,
+        "parcelamento": 1.8,
+        "alivio": 1.8,
+        "work": 0.8,
+        "request": 0.8,
+        "time": 0.8,
+        "ask": 0.8
+      },
+      "requiresAny": [
+        "hardship",
+        "installments",
+        "relief",
+        "prazo",
+        "parcelamento",
+        "alivio"
+      ],
+      "phrases": [
+        "how do hardship relief and installments work",
+        "request tax hardship relief on time",
+        "ask for tax relief or installments",
+        "como funcionam o parcelamento e o alivio fiscal",
+        "pedir prazo extra de imposto",
+        "pedir alivio fiscal ou parcelamento"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_treasury.open.ask_pay_taxes": {
+      "question": "conversations.topic.kingdom_treasury.open.respond",
+      "answer": "ask_pay_taxes",
+      "context": "conversations.topic.kingdom_treasury.open.respond",
+      "keywords": {
+        "taxes": 1.8,
+        "owe": 1.8,
+        "bill": 1.8,
+        "impostos": 1.8,
+        "devo": 1.8,
+        "quitar": 1.8,
+        "pay": 0.8,
+        "off": 0.8,
+        "settle": 0.8,
+        "open": 0.8
+      },
+      "requiresAny": [
+        "taxes",
+        "owe",
+        "bill",
+        "impostos",
+        "devo",
+        "quitar"
+      ],
+      "phrases": [
+        "how can i pay off what i owe",
+        "how can i pay off my taxes",
+        "settle my open tax bill",
+        "como posso quitar o que devo",
+        "como posso pagar meus impostos",
+        "quitar minha conta de imposto"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_treasury.treasury_ledger_talk.check_open_dues": {
+      "question": "conversations.scene.kingdom_treasury.treasury_ledger_talk.respond",
+      "answer": "check_open_dues",
+      "context": "conversations.scene.kingdom_treasury.treasury_ledger_talk.respond",
+      "keywords": {
+        "dues": 1.8,
+        "treasury": 1.8,
+        "funds": 1.8,
+        "debitos": 1.8,
+        "tesouro": 1.8,
+        "fundos": 1.8,
+        "where": 0.8,
+        "check": 0.8,
+        "contribute": 0.8,
+        "open": 0.8,
+        "kingdom": 0.8,
+        "tax": 0.8
+      },
+      "requiresAny": [
+        "dues",
+        "treasury",
+        "funds",
+        "debitos",
+        "tesouro",
+        "fundos"
+      ],
+      "phrases": [
+        "where can i check my dues or contribute funds",
+        "check open kingdom tax dues and treasury",
+        "contribute funds to kingdom treasury",
+        "onde confiro meus debitos ou contribuo com fundos",
+        "conferir debitos fiscais e tesouro do reino",
+        "contribuir com fundos para o tesouro"
+      ],
+      "category": "topics"
+    },
+    "scene.kingdom_treasury.treasury_ledger_talk.note_ledger_discipline": {
+      "question": "conversations.scene.kingdom_treasury.treasury_ledger_talk.respond",
+      "answer": "note_ledger_discipline",
+      "context": "conversations.scene.kingdom_treasury.treasury_ledger_talk.respond",
+      "keywords": {
+        "solvent": 1.8,
+        "allowance": 1.8,
+        "caps": 1.8,
+        "cota": 1.8,
+        "saudavel": 1.8,
+        "limites": 1.8,
+        "strict": 0.8,
+        "daily": 0.8,
+        "keep": 0.8,
+        "budget": 0.8,
+        "accounts": 0.8,
+        "rules": 0.8
+      },
+      "requiresAny": [
+        "solvent",
+        "allowance",
+        "caps",
+        "cota",
+        "saudavel",
+        "limites"
+      ],
+      "phrases": [
+        "strict daily caps keep the treasury solvent",
+        "daily treasury budget caps keep accounts solvent",
+        "treasury daily allowance rules",
+        "limites diarios rigidos mantem o tesouro saudavel",
+        "limites diarios do tesouro mantem as contas em dia",
+        "regras da cota diaria do tesouro"
+      ],
+      "category": "topics"
+    },
     "scene.realm_court.audience_ready.ask_how_decided": {
       "question": "conversations.scene.realm_court.audience_ready.respond",
       "answer": "ask_how_decided",

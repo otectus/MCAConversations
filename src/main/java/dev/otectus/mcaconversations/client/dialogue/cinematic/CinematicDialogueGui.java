@@ -180,6 +180,7 @@ public final class CinematicDialogueGui {
 
     private String selectedCategoryId = CinematicMenuModel.CAT_CONVERSATIONS;
     private int focusedOptionIndex;
+    private String focusedOptionId = "";
     private int categoryScroll;
     private int optionsScroll;
     private int dialogueScroll;
@@ -249,6 +250,7 @@ public final class CinematicDialogueGui {
         settingsResetState.reset();
         selectedCategoryId = CinematicMenuModel.CAT_CONVERSATIONS;
         focusedOptionIndex = 0;
+        focusedOptionId = "";
         categoryScroll = 0;
         optionsScroll = 0;
         dialogueScroll = 0;
@@ -453,6 +455,7 @@ public final class CinematicDialogueGui {
                 crimeModLoaded,
                 in.previewProvider() != null ? in.previewProvider().answerResolver() : null));
         lastSnapshot = snapshot;
+        dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.onHostScreenResumed(in.villagerId());
 
         // Keep selectedCategoryId valid if optional category vanished
         if (snapshot.categories().stream().noneMatch(c -> c.id().equals(selectedCategoryId))) {
@@ -460,13 +463,25 @@ public final class CinematicDialogueGui {
                     ? CinematicMenuModel.CAT_CONVERSATIONS
                     : snapshot.categories().get(0).id();
             focusedOptionIndex = 0;
+            focusedOptionId = "";
             optionsScroll = 0;
         }
 
         List<CinematicMenuModel.OptionEntry> activeOptions = snapshot.optionsFor(selectedCategoryId);
+        // Preserve keyboard/mouse focus across dynamic page refreshes by stable option ID (§9.3).
+        if (!focusedOptionId.isEmpty()) {
+            for (int i = 0; i < activeOptions.size(); i++) {
+                if (focusedOptionId.equals(activeOptions.get(i).id())) {
+                    focusedOptionIndex = i;
+                    break;
+                }
+            }
+        }
         if (focusedOptionIndex >= activeOptions.size()) {
             focusedOptionIndex = Math.max(0, activeOptions.size() - 1);
         }
+        focusedOptionId = (focusedOptionIndex >= 0 && focusedOptionIndex < activeOptions.size())
+                ? activeOptions.get(focusedOptionIndex).id() : "";
 
         // Handle Gift Mode: keep world & hotbar clear with compact top instruction banner
         if (in.inGiftMode()) {
@@ -2492,7 +2507,20 @@ public final class CinematicDialogueGui {
                 closeUtilityDrawer();
                 return true;
             }
+            dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.clearInput();
             return false; // Let InteractScreen.keyPressed -> onClose() run cleanly
+        }
+
+        // Inline optional note input when a Kingdoms dynamic audience page accepts short text (never confirms on Esc/focus loss).
+        if (activeDrawer == UtilityDrawer.NONE && selectedCategoryId.startsWith("mcakingdoms:")
+                && lastInput.villagerId() != null) {
+            var dynPage = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                    .pageFor(lastInput.villagerId()).orElse(null);
+            if (dynPage != null && dynPage.acceptsInput() && keyCode == GLFW.GLFW_KEY_BACKSPACE
+                    && !dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.inputBuffer().isEmpty()) {
+                dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.backspaceInput();
+                return true;
+            }
         }
 
         // Complete typewriter on non-Esc key if mid-reveal
@@ -2591,6 +2619,21 @@ public final class CinematicDialogueGui {
             return true;
         }
         return true;
+    }
+
+    public boolean charTyped(char codePoint, int modifiers) {
+        if (lastInput == null || lastInput.inGiftMode() || activeDrawer != UtilityDrawer.NONE) {
+            return false;
+        }
+        if (selectedCategoryId.startsWith("mcakingdoms:") && lastInput.villagerId() != null) {
+            var dynPage = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                    .pageFor(lastInput.villagerId()).orElse(null);
+            if (dynPage != null && dynPage.acceptsInput() && !Character.isISOControl(codePoint)) {
+                dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.appendInputChar(codePoint);
+                return true;
+            }
+        }
+        return false;
     }
 
     private boolean handleDrawerKey(int keyCode, int scanCode) {
@@ -3011,6 +3054,14 @@ public final class CinematicDialogueGui {
 
     private long computeQuestionKey(RenderInput in, ClientChoiceState.ClientChoiceOffer offer,
                                     ClientChoiceState.Lapse lapse) {
+        if (selectedCategoryId != null && selectedCategoryId.startsWith("mcakingdoms:") && in.villagerId() != null) {
+            var dyn = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.pageFor(in.villagerId());
+            if (dyn.isPresent()) {
+                var p = dyn.get();
+                int inputHash = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.inputBuffer().hashCode();
+                return 0x4B494E47L ^ (p.pageRevision() * 31L) ^ selectedCategoryId.hashCode() ^ (inputHash * 17L);
+            }
+        }
         if (lapse != null) {
             return 0x4C415053L ^ lapse.revision() ^ lapse.reason().ordinal();
         }
@@ -3037,7 +3088,17 @@ public final class CinematicDialogueGui {
         dialogueScroll = 0;
 
         EmotionMarkupParser.ParsedDialogue parsed;
-        if (lapse != null) {
+        if (selectedCategoryId != null && selectedCategoryId.startsWith("mcakingdoms:") && in.villagerId() != null) {
+            var dynPrompt = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                    .spokenPromptFor(in.villagerId(), selectedCategoryId);
+            if (dynPrompt.isPresent()) {
+                parsed = EmotionMarkupParser.parse(Component.literal(dynPrompt.get()));
+            } else {
+                FormattedText raw = resolveRawQuestionText(in);
+                parsed = EmotionSourceResolver.resolve(raw, in.speakerName(), in.silent())
+                        .stripLeadingSpeakerPrefix(in.speakerName(), in.silent());
+            }
+        } else if (lapse != null) {
             parsed = EmotionMarkupParser.parse(ClientChoiceMessages.explanation(lapse.reason()));
         } else {
             FormattedText raw = resolveRawQuestionText(in);

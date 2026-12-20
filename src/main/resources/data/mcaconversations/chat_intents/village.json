@@ -2357,6 +2357,277 @@
       ],
       "category": "topics"
     },
+    "village.kingdom_local_affairs": {
+      "question": "conversations.cat.village",
+      "answer": "kingdom_local_affairs",
+      "keywords": {
+        "local": 1.4,
+        "affairs": 1.6,
+        "settlement": 1.4,
+        "upkeep": 1.5,
+        "registrar": 1.6,
+        "reeve": 1.6,
+        "povoado": 1.5,
+        "assuntos": 1.4,
+        "locais": 1.4
+      },
+      "requiresAny": [
+        "affairs",
+        "upkeep",
+        "registrar",
+        "reeve",
+        "povoado",
+        "assuntos"
+      ],
+      "antiKeywords": [
+        "dynasty",
+        "crown",
+        "petition",
+        "rumors",
+        "neighbors"
+      ],
+      "phrases": [
+        "how are local settlement affairs going",
+        "check local settlement upkeep and registrar",
+        "tell me about local settlement affairs",
+        "como andam os assuntos locais do povoado",
+        "fala me sobre os assuntos locais do povoado"
+      ],
+      "category": "topics"
+    },
+    "village.kingdom_politics_staffing": {
+      "question": "conversations.cat.village",
+      "answer": "kingdom_politics_staffing",
+      "keywords": {
+        "appoint": 1.6,
+        "appointment": 1.6,
+        "appointments": 1.6,
+        "council": 1.4,
+        "official": 1.5,
+        "officials": 1.5,
+        "staffing": 1.6,
+        "office": 1.4,
+        "nomear": 1.6,
+        "nomeacoes": 1.6,
+        "conselho": 1.4,
+        "cargos": 1.5
+      },
+      "requiresAny": [
+        "appoint",
+        "appointment",
+        "appointments",
+        "official",
+        "officials",
+        "staffing",
+        "nomear",
+        "nomeacoes",
+        "cargos"
+      ],
+      "antiKeywords": [
+        "dynasty",
+        "crown",
+        "throne",
+        "petition",
+        "treaty"
+      ],
+      "phrases": [
+        "who serves on the council offices here",
+        "how do kingdom official appointments operate",
+        "talk about council staffing and officials",
+        "como funcionam os cargos e nomeacoes do conselho",
+        "quem ocupa cargos oficiais no conselho"
+      ],
+      "category": "topics"
+    },
+    "village.kingdom_public_concerns": {
+      "question": "conversations.cat.village",
+      "answer": "kingdom_public_concerns",
+      "keywords": {
+        "concern": 1.6,
+        "concerns": 1.6,
+        "commons": 1.6,
+        "docket": 1.5,
+        "sponsor": 1.5,
+        "questoes": 1.5,
+        "publicas": 1.5,
+        "pauta": 1.5
+      },
+      "requiresAny": [
+        "concern",
+        "concerns",
+        "commons",
+        "docket",
+        "questoes",
+        "pauta"
+      ],
+      "antiKeywords": [
+        "rumors",
+        "gossip",
+        "petition",
+        "warrant"
+      ],
+      "phrases": [
+        "are there public concerns around town",
+        "check the settlement public concern docket",
+        "speak about commons concerns in town",
+        "ha questoes publicas preocupando a vila",
+        "conferir a pauta de questoes publicas"
+      ],
+      "category": "topics"
+    },
+    "village.kingdom_diplomacy": {
+      "question": "conversations.cat.village",
+      "answer": "kingdom_diplomacy",
+      "keywords": {
+        "diplomacy": 1.7,
+        "treaty": 1.7,
+        "treaties": 1.7,
+        "foreign": 1.4,
+        "pact": 1.5,
+        "diplomacia": 1.7,
+        "tratado": 1.7,
+        "tratados": 1.7,
+        "rascunho": 1.5
+      },
+      "requiresAny": [
+        "diplomacy",
+        "treaty",
+        "treaties",
+        "pact",
+        "diplomacia",
+        "tratado",
+        "tratados"
+      ],
+      "antiKeywords": [
+        "petition",
+        "warrant",
+        "taxes",
+        "garrison"
+      ],
+      "phrases": [
+        "any word on foreign treaties and diplomacy",
+        "talk about kingdom treaties and diplomatic drafts",
+        "alguma novidade sobre tratados estrangeiros",
+        "fala me sobre diplomacia e tratados"
+      ],
+      "category": "topics"
+    },
+    "village.kingdom_treasury": {
+      "question": "conversations.cat.village",
+      "answer": "kingdom_treasury",
+      "keywords": {
+        "treasury": 1.7,
+        "treasurer": 1.7,
+        "taxes": 1.5,
+        "dues": 1.5,
+        "ledger": 1.4,
+        "tesouro": 1.7,
+        "tesoureiro": 1.7,
+        "impostos": 1.5,
+        "debitos": 1.5
+      },
+      "requiresAny": [
+        "treasury",
+        "treasurer",
+        "taxes",
+        "dues",
+        "tesouro",
+        "tesoureiro",
+        "impostos",
+        "debitos"
+      ],
+      "antiKeywords": [
+        "petition",
+        "warrant",
+        "treaty",
+        "garrison"
+      ],
+      "phrases": [
+        "how do taxes and the treasury run here",
+        "check kingdom treasury dues and treasurer",
+        "como funcionam os impostos e o tesouro aqui",
+        "conferir debitos fiscais e o tesouro"
+      ],
+      "category": "topics"
+    },
+    "village.kingdom_justice": {
+      "question": "conversations.cat.village",
+      "answer": "kingdom_justice",
+      "keywords": {
+        "justice": 1.7,
+        "warrant": 1.7,
+        "warrants": 1.7,
+        "bail": 1.7,
+        "magistrate": 1.7,
+        "justica": 1.7,
+        "mandado": 1.7,
+        "mandados": 1.7,
+        "fianca": 1.7,
+        "magistrado": 1.7
+      },
+      "requiresAny": [
+        "justice",
+        "warrant",
+        "warrants",
+        "bail",
+        "magistrate",
+        "justica",
+        "mandado",
+        "mandados",
+        "fianca",
+        "magistrado"
+      ],
+      "antiKeywords": [
+        "petition",
+        "treaty",
+        "taxes",
+        "garrison"
+      ],
+      "phrases": [
+        "how are warrants and court justice handled",
+        "ask the magistrate about warrants and bail",
+        "como funcionam mandados e justica aqui",
+        "falar sobre mandados e fianca com o magistrado"
+      ],
+      "category": "topics"
+    },
+    "village.kingdom_defence": {
+      "question": "conversations.cat.village",
+      "answer": "kingdom_defence",
+      "keywords": {
+        "defence": 1.7,
+        "defense": 1.7,
+        "garrison": 1.7,
+        "enlist": 1.6,
+        "defesa": 1.7,
+        "guarnicao": 1.7,
+        "alistar": 1.6
+      },
+      "requiresAny": [
+        "defence",
+        "defense",
+        "garrison",
+        "enlist",
+        "defesa",
+        "guarnicao",
+        "alistar"
+      ],
+      "antiKeywords": [
+        "petition",
+        "warrant",
+        "treaty",
+        "taxes",
+        "vampire",
+        "hunter"
+      ],
+      "phrases": [
+        "how is the garrison defence holding up",
+        "how do i enlist for garrison defence",
+        "como esta a guarnicao e defesa da vila",
+        "como me alistar na defesa da guarnicao"
+      ],
+      "category": "topics"
+    },
     "village.vampirism_hunter_watch": {
       "question": "conversations.cat.village",
       "answer": "vampirism_hunter_watch",

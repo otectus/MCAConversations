@@ -5,7 +5,9 @@ import dev.otectus.mcaconversations.api.v1.model.WarfareStatusView;
 import dev.otectus.mcaconversations.api.v1.spi.CivicCouncilDebateSpi;
 import dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry;
 import dev.otectus.mcaconversations.api.v1.spi.WarfareStatusSpi;
+import dev.otectus.mcaconversations.compat.KingdomAudienceBridge;
 import dev.otectus.mcaconversations.compat.KingdomsIdentity;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 
 import java.util.ArrayList;
@@ -13,14 +15,18 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Reflection-only ecosystem facade for MCA: Kingdoms 0.5.0+ political, realm, warfare, and
- * settlement economics APIs without creating any static bytecode dependency.
+ * Reflection-only ecosystem facade for MCA: Kingdoms 0.6.0+ political, realm, audience, organization,
+ * and warfare APIs without creating any static bytecode dependency.
+ *
+ * <p>Probes each API class independently and distinguishes installed classes from live runtime module
+ * capability (so Standalone or Living-Realms-disabled servers never report active Realms).
  */
 public final class KingdomsSocialBridge {
 
     private static volatile Optional<Class<?>> politicsApi = Optional.empty();
     private static volatile Optional<Class<?>> organizationApi = Optional.empty();
     private static volatile Optional<Class<?>> realmsApi = Optional.empty();
+    private static volatile Optional<Class<?>> audienceApi = Optional.empty();
     private static volatile Optional<Class<?>> warfareApi = Optional.empty();
 
     private KingdomsSocialBridge() {
@@ -33,48 +39,91 @@ public final class KingdomsSocialBridge {
             politicsApi = Optional.empty();
             organizationApi = Optional.empty();
             realmsApi = Optional.empty();
+            audienceApi = Optional.empty();
             warfareApi = Optional.empty();
             return new IntegrationRegistry.Entry("mca_kingdoms", "mcakingdoms", "MCA: Kingdoms",
                     IntegrationStatus.ABSENT, "Mod not installed; standalone settlement mode.");
         }
         politicsApi = IntegrationRegistry.findClass(
-                "dev.otectus.mcakingdoms.api.McaKingdomsApi",
-                "dev.otectus.mcakingdoms.api.KingdomsService");
+                "dev.otectus.mcakingdoms.api.politics.KingdomsPoliticsApi",
+                "dev.otectus.mcakingdoms.api.McaKingdomsApi");
         organizationApi = IntegrationRegistry.findClass(
                 "dev.otectus.mcakingdoms.api.factions.organization.OrganizationApi",
                 "dev.otectus.mcakingdoms.api.factions.organization.OrganizationService");
         realmsApi = IntegrationRegistry.findClass(
-                "dev.otectus.mcakingdoms.api.factions.KingdomsFactionsApi",
-                "dev.otectus.mcakingdoms.api.factions.KingdomsFactionsService");
+                "dev.otectus.mcakingdoms.api.realms.KingdomsRealmsApi",
+                "dev.otectus.mcakingdoms.api.realms.RealmConversationApi");
+        audienceApi = IntegrationRegistry.findClass(
+                "dev.otectus.mcakingdoms.api.conversation.KingdomAudienceApi");
         warfareApi = IntegrationRegistry.findClass(
                 "dev.otectus.mcakingdoms.api.warfare.v1.NativeWarfareApi",
                 "dev.otectus.mcakingdoms.api.warfare.WarfareApi");
 
-        int bound = (politicsApi.isPresent() ? 1 : 0) + (organizationApi.isPresent() ? 1 : 0)
-                + (realmsApi.isPresent() ? 1 : 0) + (warfareApi.isPresent() ? 1 : 0);
-        if (bound == 4) {
+        int bound = (politicsApi.isPresent() ? 1 : 0)
+                + (organizationApi.isPresent() ? 1 : 0)
+                + (realmsApi.isPresent() ? 1 : 0)
+                + (audienceApi.isPresent() ? 1 : 0)
+                + (warfareApi.isPresent() ? 1 : 0);
+        if (politicsApi.isPresent() && audienceApi.isPresent()) {
             return new IntegrationRegistry.Entry("mca_kingdoms", "mcakingdoms", "MCA: Kingdoms",
-                    IntegrationStatus.ACTIVE, "All 4 Kingdoms APIs (Politics, Organization, Realms, Warfare) bound reflectively.");
+                    IntegrationStatus.ACTIVE,
+                    "Kingdoms 0.6+ conversational governance bound reflectively (" + bound + "/5 APIs found; realms="
+                            + realmsApi.isPresent() + ", warfare=" + warfareApi.isPresent() + ").");
         }
         if (bound > 0) {
             return new IntegrationRegistry.Entry("mca_kingdoms", "mcakingdoms", "MCA: Kingdoms",
-                    IntegrationStatus.DEGRADED, "Partial Kingdoms API binding (" + bound + "/4 APIs found).");
+                    IntegrationStatus.DEGRADED, "Partial Kingdoms API binding (" + bound + "/5 APIs found).");
         }
         return new IntegrationRegistry.Entry("mca_kingdoms", "mcakingdoms", "MCA: Kingdoms",
-                IntegrationStatus.DEGRADED, "Kingdoms loaded without expected v1 API classes.");
+                IntegrationStatus.DEGRADED, "Kingdoms loaded without expected public API classes.");
     }
 
     public static boolean hasPoliticalApis() {
         return politicsApi.isPresent() || organizationApi.isPresent();
     }
 
+    public static boolean hasAudienceApi() {
+        return audienceApi.isPresent() && KingdomAudienceBridge.isAvailable();
+    }
+
+    public static boolean hasRealmsApi() {
+        return realmsApi.isPresent();
+    }
+
+    /** Runtime-verified political climate summary respecting Standalone / disabled-Realms configuration. */
+    public static Optional<String> summarizePoliticalClimate(MinecraftServer server) {
+        if (!hasPoliticalApis()) {
+            return Optional.empty();
+        }
+        if (server != null && KingdomAudienceBridge.isAvailable()) {
+            KingdomAudienceBridge.Capabilities caps = KingdomAudienceBridge.capabilities(server);
+            if (!caps.available()) {
+                return Optional.empty();
+            }
+            if (caps.realms() && caps.warfare()) {
+                return Optional.of("active_realms_and_warfare");
+            }
+            if (caps.realms()) {
+                return Optional.of("active_realms");
+            }
+            return Optional.of(caps.warfare() ? "active_politics_and_warfare" : "active_politics");
+        }
+        return summarizePoliticalClimate();
+    }
+
     public static Optional<String> summarizePoliticalClimate() {
         if (!hasPoliticalApis()) {
             return Optional.empty();
         }
-        return Optional.of(warfareApi.isPresent() ? "active_realms_and_warfare" : "active_realms");
+        boolean realmsModulePresent = realmsApi.isPresent()
+                && IntegrationRegistry.findClass("dev.otectus.mcakingdoms.realm.RealmsModuleBootstrap").isPresent();
+        if (realmsModulePresent) {
+            return Optional.of(warfareApi.isPresent() ? "active_realms_and_warfare" : "active_realms");
+        }
+        return Optional.of(warfareApi.isPresent() ? "active_politics_and_warfare" : "active_politics");
     }
 
+    /** Public summary only — viewer-less SPI never exposes private offers, covert roles, or hidden data. */
     public static List<CouncilDebateView> activeCouncilDebates(
             ServerLevel level, Optional<String> settlementId) {
         List<CouncilDebateView> out = new ArrayList<>();
@@ -90,6 +139,7 @@ public final class KingdomsSocialBridge {
         return List.copyOf(out);
     }
 
+    /** Public summary only — viewer-less SPI never exposes covert or private tactical state. */
     public static Optional<WarfareStatusView> currentWarfareStatus(
             ServerLevel level, Optional<String> settlementId) {
         for (WarfareStatusSpi spi : SocialExtensionRegistry.instance().warfareStatusProviders()) {

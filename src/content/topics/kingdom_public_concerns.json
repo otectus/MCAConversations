@@ -1,0 +1,444 @@
+{
+  "_comment": [
+    "MCA: Kingdoms 0.6.0+ conversational governance topic (kingdom_public_concerns). Gated strictly behind kingdom_audience."
+  ],
+  "topic": "kingdom_public_concerns",
+  "repeatable": true,
+  "kingdom_audience": true,
+  "entry": {
+    "question": "conversations.cat.village",
+    "answer": "kingdom_public_concerns"
+  },
+  "return_question": "conversations.cat.village",
+  "leave_lines": {
+    "en": [
+      "We'll set public concerns aside for now.",
+      "That's the local petitions noted.",
+      "We can revisit those concerns later."
+    ],
+    "pt": [
+      "Deixamos as questões públicas por aqui.",
+      "Ficam anotadas as demandas locais.",
+      "Voltamos a essas questões mais tarde."
+    ]
+  },
+  "ages": [
+    "adult"
+  ],
+  "leave_label": {
+    "en": "That covers public concerns.",
+    "pt": "Isso cobre as questões públicas."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Another local issue to bring up?",
+      "pt": "Alguma outra questão local para levantar?"
+    },
+    "leave": {
+      "en": "Nothing else to raise right now.",
+      "pt": "Nada mais a levantar agora."
+    }
+  },
+  "scenes": [
+    {
+      "name": "commons_docket_talk",
+      "subject": "kingdom_public_concerns.docket",
+      "shape": "problem_solve",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "integrations": [
+        "mcakingdoms"
+      ],
+      "base_priority": 36,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "min_variants": 3,
+      "epistemic": "observed",
+      "prompt": {
+        "en": "Reviewing settlement public concerns.",
+        "pt": "Revisando questões públicas do povoado."
+      },
+      "lines": {
+        "en": [
+          "People around town talk plenty, but the council docket only opens when a concern points to real shortages, unrest, or stalled public works.",
+          "When a local issue gets backed by a Speaker for the Commons, it stops being tavern gossip and becomes an actual agenda item.",
+          "If something here is pressing, raising it cleanly gets far better results than letting resentment simmer."
+        ],
+        "pt": [
+          "O povo na vila comenta bastante, mas a pauta do conselho só abre quando há falta real de suprimentos, inquietação ou obra parada.",
+          "Quando uma questão local ganha o apoio do Porta-voz do Povo, deixa de ser boato de taverna e vira item oficial de pauta.",
+          "Se houver algo urgente por aqui, registrar o caso direitinho funciona muito melhor do que deixar a insatisfação crescer."
+        ]
+      },
+      "replies": [
+        {
+          "name": "review_open_concerns",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Where can I inspect or sponsor open concerns?",
+            "pt": "Onde posso ver ou patrocinar questões abertas?"
+          },
+          "phrases": [
+            "inspect or sponsor open public concerns",
+            "check settlement concern docket"
+          ],
+          "phrases_pt": [
+            "ver ou patrocinar questoes publicas abertas",
+            "conferir pauta de questoes do povoado"
+          ],
+          "requires_any": [
+            "sponsor",
+            "concerns",
+            "docket",
+            "patrocinar",
+            "questoes",
+            "pauta"
+          ],
+          "reaction": {
+            "id": "review_open_concerns_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Open Local Affairs or Politics to see grounded concerns for this settlement, endorse active ones, or formally answer them if you hold authority."
+              ],
+              "pt": [
+                "Abra Assuntos Locais ou Política para ver as questões verificadas deste povoado, apoiá-las ou respondê-las formalmente se tiver autoridade."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "note_evidence_bar",
+          "stance": "candor",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Requiring real evidence keeps the docket honest.",
+            "pt": "Exigir fatos reais mantém a pauta séria."
+          },
+          "phrases": [
+            "grounded settlement concerns need real evidence",
+            "real shortages back public concerns"
+          ],
+          "phrases_pt": [
+            "questoes publicas precisam de fatos reais",
+            "escassez real sustenta questoes publicas"
+          ],
+          "requires_any": [
+            "evidence",
+            "shortages",
+            "honest",
+            "fatos",
+            "escassez",
+            "seria"
+          ],
+          "reaction": {
+            "id": "note_evidence_bar_ans",
+            "act": "accept",
+            "polarity": "positive",
+            "privacy": "discreet",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Aye—when a concern appears on the docket, everybody knows it came from actual town records."
+              ],
+              "pt": [
+                "Pois é—quando um caso aparece na pauta, todo mundo sabe que saiu dos registros reais da vila."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    }
+  ],
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "No urgent settlement concerns are waiting on the docket right now.",
+        "Things around town are quiet enough for today.",
+        "Check back if a real shortage or stalled project turns up."
+      ],
+      "pt": [
+        "Nenhuma questão urgente do povoado está aguardando na pauta agora.",
+        "As coisas pela vila estão calmas o bastante hoje.",
+        "Volte a falar se surgir falta real de suprimentos ou obra parada."
+      ]
+    },
+    "open": {
+      "subject": "kingdom_public_concerns.raising",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "problem_solve",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Raising grounded settlement concerns.",
+        "pt": "Levantando questões reais do povoado."
+      },
+      "lines": {
+        "en": [
+          "The council listens faster when a concern points straight to an empty storehouse or a stalled build, not just grumbling.",
+          "Every public concern on the docket ties back to a verified settlement record—shortages, unrest, or unfunded public works.",
+          "If something here genuinely needs fixing, a Speaker for the Commons can sponsor it straight onto the council's desk."
+        ],
+        "pt": [
+          "O conselho escuta muito mais rápido quando a queixa aponta um depósito vazio ou obra parada de verdade, não só reclamação.",
+          "Toda questão pública na pauta vem de um registro verificado do povoado—escassez, inquietação ou obra sem recursos.",
+          "Se algo aqui realmente precisa de solução, o Porta-voz do Povo pode patrocinar o caso direto ao conselho."
+        ]
+      },
+      "vars_used": [],
+      "replies": [
+        {
+          "name": "ask_what_concerns_qualify",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What counts as a real public concern?",
+            "pt": "O que conta como uma questão pública válida?"
+          },
+          "phrases": [
+            "what counts as a public concern",
+            "how are local concerns verified"
+          ],
+          "phrases_pt": [
+            "o que conta como questao publica",
+            "como as questoes locais sao verificadas"
+          ],
+          "requires_any": [
+            "concern",
+            "counts",
+            "verified",
+            "questao",
+            "publica",
+            "verificadas"
+          ],
+          "reaction": {
+            "id": "ask_what_concerns_qualify_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Only issues backed by live settlement records—low food stocks, rising unrest, or an approved public work still waiting on materials."
+              ],
+              "pt": [
+                "Apenas problemas comprovados nos registros do povoado—pouco alimento, agitação crescente ou obra pública aprovada aguardando material."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_speaker_role",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What does the Speaker for the Commons actually do?",
+            "pt": "O que o Porta-voz do Povo faz na prática?"
+          },
+          "phrases": [
+            "what does the commons speaker do",
+            "role of speaker for the commons"
+          ],
+          "phrases_pt": [
+            "o que o porta voz do povo faz",
+            "papel do porta voz comunitario"
+          ],
+          "requires_any": [
+            "speaker",
+            "commons",
+            "porta",
+            "voz",
+            "povo"
+          ],
+          "reaction": {
+            "id": "ask_speaker_role_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "They sponsor verified local concerns so they stay in front of the council, track follow-through, or return issues once the underlying shortage is genuinely solved."
+              ],
+              "pt": [
+                "Ele patrocina questões locais verificadas para mantê-las diante do conselho, acompanha a resposta ou devolve o caso quando o problema real é resolvido."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    },
+    "more": {
+      "subject": "kingdom_public_concerns.resolution",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "problem_solve",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Closing and reopening concerns.",
+        "pt": "Encerrando e reabrindo questões."
+      },
+      "lines": {
+        "en": [
+          "Nobody can mark a concern solved just to tidy the board—the actual shortage or work has to clear first.",
+          "If the council dismisses a concern with a reason, it stays closed unless fresh material evidence changes the situation.",
+          "Check Local Affairs anytime to see what's open here."
+        ],
+        "pt": [
+          "Ninguém pode marcar uma questão como resolvida só para limpar o quadro—o problema real precisa acabar primeiro.",
+          "Se o conselho recusa uma questão com justificativa, ela só reabre se surgirem novas provas concretas.",
+          "Veja Assuntos Locais quando quiser conferir o que está aberto."
+        ]
+      },
+      "vars_used": [],
+      "replies": [
+        {
+          "name": "ask_reopen_concern",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Can a dismissed concern be brought back later?",
+            "pt": "Uma questão recusada pode voltar depois?"
+          },
+          "phrases": [
+            "can a dismissed concern be reopened",
+            "bring back dismissed concern"
+          ],
+          "phrases_pt": [
+            "questao recusada pode ser reaberta",
+            "reabrir assunto desestimado"
+          ],
+          "requires_any": [
+            "dismissed",
+            "reopened",
+            "reopen",
+            "recusada",
+            "reaberta",
+            "reabrir"
+          ],
+          "reaction": {
+            "id": "ask_reopen_concern_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Only if circumstances materially change—same facts won't spam the council twice."
+              ],
+              "pt": [
+                "Só se a situação mudar de fato—os mesmos dados não ficam inundando o conselho repetidamente."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_where_track_concerns",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Where can I check open concerns for this town?",
+            "pt": "Onde vejo as questões abertas desta vila?"
+          },
+          "phrases": [
+            "where to check open concerns here",
+            "track town concerns"
+          ],
+          "phrases_pt": [
+            "onde ver questoes abertas da vila",
+            "acompanhar questoes locais"
+          ],
+          "requires_any": [
+            "track",
+            "check",
+            "open",
+            "acompanhar",
+            "ver",
+            "abertas"
+          ],
+          "reaction": {
+            "id": "ask_where_track_concerns_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Right inside the Local Affairs tab here—or ask an appointed Speaker or Steward directly."
+              ],
+              "pt": [
+                "Direto na aba Assuntos Locais aqui mesmo—ou perguntando ao Porta-voz ou Intendente."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    }
+  }
+}

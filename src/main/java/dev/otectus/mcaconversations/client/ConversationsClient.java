@@ -35,6 +35,12 @@ public final class ConversationsClient {
         event.enqueueWork(() -> ConversationsNetwork.installPresentationSink(ClientPresentation.INSTANCE));
         // 2.0.0: social journal, invitations, correspondence, and shared-activity client sink.
         event.enqueueWork(() -> ConversationsNetwork.installSocialSink(ClientSocialSink.INSTANCE));
+        // 2.1.0: protocol 11 dynamic conversational governance audience sink & CINEMATIC extension.
+        event.enqueueWork(() -> ConversationsNetwork.installDynamicAudienceSink(
+                dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.INSTANCE));
+        event.enqueueWork(() -> dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry.instance()
+                .registerCinematicGuiExtension(
+                        dev.otectus.mcaconversations.client.kingdoms.KingdomsCinematicExtension.INSTANCE));
         // Townstead 0.8.0+: Townstead draws its own choice numbers, at our display preference. Asked
         // once per client session (the request is last-caller-wins); a no-op without that API.
         event.enqueueWork(dev.otectus.mcaconversations.client.townstead.TownsteadClientV1::installNumberingPolicy);

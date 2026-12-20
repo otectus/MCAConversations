@@ -1,0 +1,448 @@
+{
+  "_comment": [
+    "MCA: Kingdoms 0.6.0+ conversational governance topic (kingdom_local_affairs). Gated strictly behind kingdom_audience."
+  ],
+  "topic": "kingdom_local_affairs",
+  "repeatable": true,
+  "kingdom_audience": true,
+  "entry": {
+    "question": "conversations.cat.village",
+    "answer": "kingdom_local_affairs"
+  },
+  "return_question": "conversations.cat.village",
+  "leave_lines": {
+    "en": [
+      "We can leave village affairs there for now.",
+      "That's the local ledger covered for today.",
+      "Let's set settlement business aside until later."
+    ],
+    "pt": [
+      "Podemos deixar os assuntos locais por aqui.",
+      "Isso cobre o registro da vila por hoje.",
+      "Deixamos os assuntos do povoado para depois."
+    ]
+  },
+  "ages": [
+    "adult"
+  ],
+  "leave_label": {
+    "en": "That covers local affairs.",
+    "pt": "Isso cobre os assuntos locais."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Anything else happening in town?",
+      "pt": "Mais alguma coisa acontecendo na vila?"
+    },
+    "leave": {
+      "en": "That's all for town business.",
+      "pt": "Por hoje é só sobre a vila."
+    }
+  },
+  "scenes": [
+    {
+      "name": "settlement_ledger_check",
+      "subject": "kingdom_local_affairs.ledger_check",
+      "shape": "problem_solve",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "integrations": [
+        "mcakingdoms"
+      ],
+      "base_priority": 36,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "min_variants": 3,
+      "epistemic": "observed",
+      "prompt": {
+        "en": "Checking the local settlement ledger.",
+        "pt": "Conferindo o registro local do povoado."
+      },
+      "lines": {
+        "en": [
+          "The town hall board only catches half of what changes around here—most of the real work happens between the registrar and the works reeve.",
+          "If you want the honest state of local upkeep, check who is keeping the census and whether any works project is stalled for timber.",
+          "Between newcomers registering residency and crews patching the roads, there is always something local worth reviewing."
+        ],
+        "pt": [
+          "O mural da prefeitura só mostra metade do que muda por aqui—o grosso do trabalho passa pelo escrivão e pelo encarregado de obras.",
+          "Se quiser saber a situação real da vila, confira quem mantém o censo e se alguma obra pública está parada por falta de material.",
+          "Entre recém-chegados registrando moradia e equipes cuidando das ruas, sempre há algum assunto local para revisar."
+        ]
+      },
+      "replies": [
+        {
+          "name": "check_town_upkeep",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How is town upkeep holding up?",
+            "pt": "Como anda a manutenção da vila?"
+          },
+          "phrases": [
+            "how is local settlement upkeep holding up",
+            "check town upkeep and works progress"
+          ],
+          "phrases_pt": [
+            "como anda a manutencao local da vila",
+            "conferir obras e manutencao do povoado"
+          ],
+          "requires_any": [
+            "upkeep",
+            "settlement",
+            "works",
+            "manutencao",
+            "obras",
+            "povoado"
+          ],
+          "reaction": {
+            "id": "check_town_upkeep_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Open the Local Affairs tab here and you'll see active public works, residency status, and who handles the day-to-day ledger."
+              ],
+              "pt": [
+                "Abra a aba Assuntos Locais aqui mesmo para ver obras públicas ativas, situação de moradia e quem cuida dos registros."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "note_local_roster",
+          "stance": "candor",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Good to know who keeps the books here.",
+            "pt": "Bom saber quem cuida dos registros por aqui."
+          },
+          "phrases": [
+            "who keeps the local town registry",
+            "local settlement clerk and roster"
+          ],
+          "phrases_pt": [
+            "quem cuida do registro local da vila",
+            "escrivao e lista local do povoado"
+          ],
+          "requires_any": [
+            "books",
+            "registry",
+            "clerk",
+            "roster",
+            "registro",
+            "registros",
+            "escrivao",
+            "lista"
+          ],
+          "reaction": {
+            "id": "note_local_roster_ans",
+            "act": "accept",
+            "polarity": "positive",
+            "privacy": "discreet",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Makes life smoother when everybody knows who answers for the town rolls."
+              ],
+              "pt": [
+                "A vida corre bem melhor quando todo mundo sabe quem responde pelos registros da vila."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    }
+  ],
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "Town records are quiet for the moment.",
+        "Nothing new has reached the local board today.",
+        "Check back later if you want to go over settlement upkeep."
+      ],
+      "pt": [
+        "Os registros da vila estão calmos por enquanto.",
+        "Não chegou novidade nenhuma ao mural local hoje.",
+        "Passe mais tarde se quiser rever a manutenção do povoado."
+      ]
+    },
+    "open": {
+      "subject": "kingdom_local_affairs.status",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "problem_solve",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Checking local settlement affairs.",
+        "pt": "Verificando assuntos locais do povoado."
+      },
+      "lines": {
+        "en": [
+          "Things around town are easy enough to follow if you check who's actually keeping the books.",
+          "Between public works and who lives where, there's always a bit of local upkeep to talk over.",
+          "If you want the honest state of the settlement, ask—the notices only tell half of it."
+        ],
+        "pt": [
+          "Fica fácil acompanhar a vila quando você sabe quem cuida dos registros de verdade.",
+          "Entre obras públicas e quem mora onde, sempre tem alguma coisa local para acertar.",
+          "Se quiser saber a situação real do povoado, pode perguntar—o mural só conta metade."
+        ]
+      },
+      "vars_used": [],
+      "replies": [
+        {
+          "name": "ask_local_priorities",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "What needs attention around town right now?",
+            "pt": "O que precisa de atenção na vila agora?"
+          },
+          "phrases": [
+            "what needs attention in town right now",
+            "local settlement priorities right now"
+          ],
+          "phrases_pt": [
+            "o que precisa de atencao na vila agora",
+            "prioridades locais do povoado"
+          ],
+          "requires_any": [
+            "attention",
+            "priorities",
+            "local",
+            "atencao",
+            "prioridades",
+            "locais"
+          ],
+          "reaction": {
+            "id": "ask_local_priorities_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Open the Local Affairs tab beside us to see live public works, open concerns, and who holds local posts here.",
+                "Check the Local Affairs tab right here—it pulls the current ledger for this settlement without sending you elsewhere."
+              ],
+              "pt": [
+                "Abra a aba Assuntos Locais aqui ao lado para ver obras públicas, questões abertas e quem ocupa os cargos locais.",
+                "Confira a aba Assuntos Locais aqui mesmo—ela mostra o registro atual deste povoado na hora."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_residence_rules",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How do folks register as residents here?",
+            "pt": "Como o pessoal registra residência aqui?"
+          },
+          "phrases": [
+            "how do residents register here",
+            "register residence in this settlement"
+          ],
+          "phrases_pt": [
+            "como registrar residencia aqui",
+            "como virar residente neste povoado"
+          ],
+          "requires_any": [
+            "register",
+            "resident",
+            "residence",
+            "registrar",
+            "residencia",
+            "residente"
+          ],
+          "reaction": {
+            "id": "ask_residence_rules_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Sleeping in a bed shows you stayed, but recording your civic residence puts you on the rolls properly. A Registrar can walk you right through it."
+              ],
+              "pt": [
+                "Dormir aqui mostra passagem, mas registrar sua residência cívica coloca seu nome no livro. Um Registrador pode orientar todo o passo a passo."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    },
+    "more": {
+      "subject": "kingdom_local_affairs.works",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "problem_solve",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Public works and town upkeep.",
+        "pt": "Obras públicas e manutenção da vila."
+      },
+      "lines": {
+        "en": [
+          "Public works only move forward when real materials reach the site—promises don't lay a single stone.",
+          "A Reeve of Works keeps track of which local project comes first so supplies aren't split three ways.",
+          "If a build is stalled, the Local Affairs tab shows what's actually missing."
+        ],
+        "pt": [
+          "Obras públicas só andam quando os materiais chegam de verdade—promessa não assenta pedra.",
+          "Um Oficial de Obras define qual projeto local tem prioridade para não espalhar recursos à toa.",
+          "Se alguma obra parou, a aba Assuntos Locais mostra exatamente o que está faltando."
+        ]
+      },
+      "vars_used": [],
+      "replies": [
+        {
+          "name": "ask_who_prioritizes",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Who picks which town project goes first?",
+            "pt": "Quem escolhe qual projeto da vila vem primeiro?"
+          },
+          "phrases": [
+            "who picks the priority town project",
+            "who prioritizes local public works"
+          ],
+          "phrases_pt": [
+            "quem escolhe a prioridade das obras",
+            "quem prioriza projetos locais"
+          ],
+          "requires_any": [
+            "priority",
+            "prioritizes",
+            "project",
+            "prioridade",
+            "prioriza",
+            "projeto"
+          ],
+          "reaction": {
+            "id": "ask_who_prioritizes_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "The settlement's Reeve of Works, if the council appointed one here—otherwise the council reviews projects directly."
+              ],
+              "pt": [
+                "O Oficial de Obras do povoado, se o conselho nomeou um—senão o próprio conselho avalia os projetos."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_small_tasks",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Do officials hand out small errands locally?",
+            "pt": "Os oficiais passam tarefas pequenas por aqui?"
+          },
+          "phrases": [
+            "do officials give small local errands",
+            "limited local assignments here"
+          ],
+          "phrases_pt": [
+            "oficiais passam tarefas pequenas aqui",
+            "encargos locais limitados"
+          ],
+          "requires_any": [
+            "errands",
+            "assignments",
+            "tasks",
+            "tarefas",
+            "encargos"
+          ],
+          "reaction": {
+            "id": "ask_small_tasks_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Sometimes—delivering an introduction or checking a nearby notice. You can always return an errand without penalty if plans change."
+              ],
+              "pt": [
+                "Às vezes—entregar uma apresentação ou levar um aviso. Você sempre pode devolver a tarefa sem penalidade se mudar de ideia."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    }
+  }
+}

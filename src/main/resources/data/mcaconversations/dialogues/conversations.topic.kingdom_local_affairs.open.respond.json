@@ -1,0 +1,57 @@
+{
+  "answers": [
+    {
+      "name": "ask_local_priorities",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "kingdom_local_affairs.open.ask_local_priorities_ans"
+            },
+            "next": "conversations.topic.kingdom_local_affairs.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_local_affairs.open.ask_local_priorities_ans"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_residence_rules",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "kingdom_local_affairs.open.ask_residence_rules_ans"
+            },
+            "next": "conversations.topic.kingdom_local_affairs.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_local_affairs.open.ask_residence_rules_ans"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.scene.kingdom_local_affairs.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

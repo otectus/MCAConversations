@@ -1,0 +1,445 @@
+{
+  "_comment": [
+    "MCA: Kingdoms 0.6.0+ conversational governance topic (kingdom_justice). Gated strictly behind kingdom_audience."
+  ],
+  "topic": "kingdom_justice",
+  "repeatable": true,
+  "kingdom_audience": true,
+  "entry": {
+    "question": "conversations.cat.village",
+    "answer": "kingdom_justice"
+  },
+  "return_question": "conversations.cat.village",
+  "leave_lines": {
+    "en": [
+      "We'll leave legal matters there.",
+      "That's enough court business for now.",
+      "Let's put the statutes away for today."
+    ],
+    "pt": [
+      "Deixamos as questões legais por aqui.",
+      "Já basta de assuntos judiciais por hoje.",
+      "Vamos guardar os estatutos por agora."
+    ]
+  },
+  "ages": [
+    "adult"
+  ],
+  "leave_label": {
+    "en": "That covers legal matters.",
+    "pt": "Isso encerra as questões legais."
+  },
+  "followup": {
+    "prompt": {
+      "en": "Another legal question to clear up?",
+      "pt": "Mais alguma dúvida sobre a lei?"
+    },
+    "leave": {
+      "en": "No more legal business right now.",
+      "pt": "Nada mais sobre a lei agora."
+    }
+  },
+  "scenes": [
+    {
+      "name": "magistrate_docket_talk",
+      "subject": "kingdom_justice.docket",
+      "shape": "problem_solve",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "integrations": [
+        "mcakingdoms"
+      ],
+      "base_priority": 36,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "min_variants": 3,
+      "epistemic": "observed",
+      "prompt": {
+        "en": "Checking warrants and magistrate proceedings.",
+        "pt": "Conferindo mandados e processos do magistrado."
+      },
+      "lines": {
+        "en": [
+          "Magistrates go strictly by what is written on the court docket—rumors don't open a warrant and excuses don't close one.",
+          "If somebody owes a fine or needs to post bail, settling it straight through the Justice tab is far cleaner than dodging guards.",
+          "Wardens and judges keep careful logs of every release and pardon so nothing slips through the cracks."
+        ],
+        "pt": [
+          "Magistrados seguem à risca o que consta no registro judicial—boato não abre mandado e desculpa não encerra processo.",
+          "Se alguém deve multa ou precisa pagar fiança, acertar direto pela aba Justiça é bem mais limpo do que fugir dos guardas.",
+          "Carcereiros e juízes anotam cada soltura e perdão com cuidado para nada passar batido."
+        ]
+      },
+      "replies": [
+        {
+          "name": "check_legal_standing",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How can I check active warrants or cases?",
+            "pt": "Como posso conferir mandados ou processos ativos?"
+          },
+          "phrases": [
+            "check active kingdom warrants and legal cases",
+            "inspect magistrate court docket"
+          ],
+          "phrases_pt": [
+            "conferir mandados e processos ativos do reino",
+            "ver registro judicial do magistrado"
+          ],
+          "requires_any": [
+            "warrants",
+            "magistrate",
+            "cases",
+            "mandados",
+            "magistrado",
+            "processos"
+          ],
+          "reaction": {
+            "id": "check_legal_standing_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Open the Justice tab here to see any warrants tied to you, post bail, or handle magistrate rulings if you hold judicial office."
+              ],
+              "pt": [
+                "Abra a aba Justiça aqui para ver mandados ligados a você, pagar fiança ou decidir casos se você ocupar cargo judicial."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "note_due_process",
+          "stance": "candor",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Good that the courts stick to written records.",
+            "pt": "Bom que os tribunais sigam registros escritos."
+          },
+          "phrases": [
+            "kingdom courts follow written legal records",
+            "due process for warrants and bail"
+          ],
+          "phrases_pt": [
+            "tribunais do reino seguem registros escritos",
+            "processo justo para mandados e fianca"
+          ],
+          "requires_any": [
+            "courts",
+            "process",
+            "statutes",
+            "tribunais",
+            "processo",
+            "estatutos"
+          ],
+          "reaction": {
+            "id": "note_due_process_ans",
+            "act": "accept",
+            "polarity": "positive",
+            "privacy": "discreet",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "It keeps the peace when everybody knows the rules are written down and checked before anyone acts."
+              ],
+              "pt": [
+                "Mantém a paz quando todo mundo sabe que as regras são escritas e conferidas antes de qualquer decisão."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    }
+  ],
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "The magistrate's docket is quiet for now.",
+        "No active warrants or hearings need my desk right now.",
+        "Check back later if you have legal business to sort out."
+      ],
+      "pt": [
+        "O registro do magistrado está tranquilo por enquanto.",
+        "Nenhum mandado ou audiência precisa da minha mesa agora.",
+        "Passe outra hora se tiver alguma questão judicial para resolver."
+      ]
+    },
+    "open": {
+      "subject": "kingdom_justice.warrants",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "problem_solve",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Warrants, bail, and custody.",
+        "pt": "Mandados, fiança e custódia."
+      },
+      "lines": {
+        "en": [
+          "Better to settle a warrant cleanly than let fines stack up into outlawry.",
+          "Magistrates and wardens go strictly by the docket—active warrants, bail terms, and recorded custody.",
+          "If you have an active warrant or case here, the Justice tab shows your exact options."
+        ],
+        "pt": [
+          "Melhor resolver um mandado logo do que deixar as multas acumularem até virar fora da lei.",
+          "Magistrados e guardas seguem o registro à risca—mandados ativos, termos de fiança e custódia.",
+          "Se você tiver um mandado ou processo aberto aqui, a aba Justiça mostra suas opções exatas."
+        ]
+      },
+      "vars_used": [],
+      "replies": [
+        {
+          "name": "ask_clear_warrant",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How do I clear a warrant or post bail?",
+            "pt": "Como faço para limpar um mandado ou pagar fiança?"
+          },
+          "phrases": [
+            "how to clear a warrant or pay bail",
+            "settle active warrant cleanly"
+          ],
+          "phrases_pt": [
+            "como limpar mandado ou pagar fianca",
+            "resolver mandado ativo"
+          ],
+          "requires_any": [
+            "warrant",
+            "bail",
+            "clear",
+            "mandado",
+            "fianca",
+            "limpar"
+          ],
+          "reaction": {
+            "id": "ask_clear_warrant_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Open the Justice tab to inspect what's owed, pay bail if eligible, or surrender voluntarily to have the case reviewed."
+              ],
+              "pt": [
+                "Abra a aba Justiça para ver o valor devido, pagar fiança se disponível ou se apresentar voluntariamente para revisão."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_detained_rights",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Can a detained villager still be appointed to office?",
+            "pt": "Um residente detido pode ser nomeado para algum cargo?"
+          },
+          "phrases": [
+            "can a detained resident hold office",
+            "detained villagers and office"
+          ],
+          "phrases_pt": [
+            "residente detido pode ocupar cargo",
+            "aldeao preso pode ser nomeado"
+          ],
+          "requires_any": [
+            "detained",
+            "custody",
+            "prison",
+            "detido",
+            "preso",
+            "custodia"
+          ],
+          "reaction": {
+            "id": "ask_detained_rights_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "No—anyone in custody is ineligible for council posts until their detention ends cleanly."
+              ],
+              "pt": [
+                "Não—quem está sob custódia não pode assumir cargos no conselho até sair da detenção."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    },
+    "more": {
+      "subject": "kingdom_justice.petitions",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "problem_solve",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Appeals and court hearings.",
+        "pt": "Recursos e audiências."
+      },
+      "lines": {
+        "en": [
+          "If you think a tax charge or enforcement order was made in error, file a formal review before it escalates.",
+          "Human rulers hear petitions directly, while native courts weigh written evidence and standing.",
+          "Every decision records its outcome so you can check back without guessing."
+        ],
+        "pt": [
+          "Se achar que uma cobrança ou ordem judicial foi erro, peça revisão formal antes que escale.",
+          "Governantes jogadores decidem petições diretamente, enquanto cortes nativas avaliam provas e histórico.",
+          "Toda decisão registra o resultado para você conferir depois sem ficar no escuro."
+        ]
+      },
+      "vars_used": [],
+      "replies": [
+        {
+          "name": "ask_appeal_decision",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How do I contest an unfair charge or case?",
+            "pt": "Como contesto uma cobrança ou processo injusto?"
+          },
+          "phrases": [
+            "how to contest a charge or appeal",
+            "appeal a realm case"
+          ],
+          "phrases_pt": [
+            "como contestar uma cobranca ou processo",
+            "recorrer de uma decisao"
+          ],
+          "requires_any": [
+            "contest",
+            "appeal",
+            "unfair",
+            "contestar",
+            "recorrer",
+            "injusto"
+          ],
+          "reaction": {
+            "id": "ask_appeal_decision_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "File a dispute or grievance through Justice or Treasury—the grounds are logged right onto the case file."
+              ],
+              "pt": [
+                "Registre uma contestação ou queixa em Justiça ou Tesouro—o motivo fica gravado direto no processo."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_check_petition",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How do I see how my request turned out?",
+            "pt": "Como vejo o resultado da minha petição?"
+          },
+          "phrases": [
+            "how did my court petition turn out",
+            "check status of my request"
+          ],
+          "phrases_pt": [
+            "como ficou o resultado da minha peticao",
+            "ver status do meu pedido"
+          ],
+          "requires_any": [
+            "petition",
+            "request",
+            "turned",
+            "peticao",
+            "pedido",
+            "resultado"
+          ],
+          "reaction": {
+            "id": "ask_check_petition_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Check Justice or Local Affairs—every open and decided petition shows its status and recorded reference."
+              ],
+              "pt": [
+                "Veja em Justiça ou Assuntos Locais—toda petição aberta ou decidida mostra o status e a referência registrada."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -38,6 +38,7 @@ final class TopicPackCompiler {
     private final String entryQuestion;
     private final String entryAnswer;
     private final List<String> ages;
+    private final boolean isKingdomAudience;
     private final boolean isHeartstead;
     private final boolean isVampirism;
     private final boolean isWerewolves;
@@ -68,6 +69,13 @@ final class TopicPackCompiler {
             throw new IllegalStateException(where + " has a non-boolean realm_contact");
         }
         out.ownTopicRealmContact(topic, source.has("realm_contact") && source.get("realm_contact").getAsBoolean());
+        if (source.has("kingdom_audience") && (!source.get("kingdom_audience").isJsonPrimitive()
+                || !source.get("kingdom_audience").getAsJsonPrimitive().isBoolean())) {
+            throw new IllegalStateException(where + " has a non-boolean kingdom_audience");
+        }
+        boolean isKingdomAudience = source.has("kingdom_audience") && source.get("kingdom_audience").getAsBoolean();
+        out.ownTopicKingdomAudience(topic, isKingdomAudience);
+        this.isKingdomAudience = isKingdomAudience;
         if (source.has("townstead") && (!source.get("townstead").isJsonPrimitive()
                 || !source.get("townstead").getAsJsonPrimitive().isBoolean())) {
             throw new IllegalStateException(where + " has a non-boolean townstead");
@@ -138,10 +146,11 @@ final class TopicPackCompiler {
         // profession pack's owner ends up filed under a mod it has nothing to do with.
         String defaultOwner = !mobcompatSpecies.isEmpty() || !mobcompatSurrenderStates.isEmpty()
                 ? "mcamobcompat"
+                : (isKingdomAudience ? "mcakingdoms"
                 : (isHeartstead ? "pueblovivo"
                 : (isRomanticExpansion ? "romantic_expansion"
                 : (isSocialExpansion ? "social_expansion"
-                : ((isVampirism || isWerewolves) ? "supernatural" : ""))));
+                : ((isVampirism || isWerewolves) ? "supernatural" : "")))));
         out.beginOwner(defaultOwner);
         compileSlotLang();
         JsonArray scenes = source.getAsJsonArray("scenes");

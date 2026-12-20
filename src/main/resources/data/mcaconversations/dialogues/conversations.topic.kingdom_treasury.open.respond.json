@@ -1,0 +1,57 @@
+{
+  "answers": [
+    {
+      "name": "ask_pay_taxes",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "kingdom_treasury.open.ask_pay_taxes_ans"
+            },
+            "next": "conversations.topic.kingdom_treasury.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_treasury.open.ask_pay_taxes_ans"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_hardship_relief",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "kingdom_treasury.open.ask_hardship_relief_ans"
+            },
+            "next": "conversations.topic.kingdom_treasury.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_treasury.open.ask_hardship_relief_ans"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.scene.kingdom_treasury.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "_comment": [
+    "MCA: Kingdoms 0.6.0+ conversational governance topic (kingdom_treasury). Gated strictly behind kingdom_audience."
+  ],
+  "topic": "kingdom_treasury",
+  "repeatable": true,
+  "kingdom_audience": true,
+  "entry": {
+    "question": "conversations.cat.village",
+    "answer": "kingdom_treasury"
+  },
+  "return_question": "conversations.cat.village",
+  "leave_lines": {
+    "en": [
+      "We'll close the ledger for now.",
+      "That's enough coin counting for today.",
+      "Let's leave taxes and accounts there."
+    ],
+    "pt": [
+      "Fechamos o livro-caixa por agora.",
+      "Já basta de contar moedas por hoje.",
+      "Deixamos impostos e contas por aqui."
+    ]
+  },
+  "ages": [
+    "adult"
+  ],
+  "leave_label": {
+    "en": "That settles treasury talk.",
+    "pt": "Isso encerra o assunto do tesouro."
+  },
+  "followup": {
+    "prompt": {
+      "en": "More accounts or bills to check?",
+      "pt": "Mais contas ou impostos para conferir?"
+    },
+    "leave": {
+      "en": "Done with the ledger for today.",
+      "pt": "Encerramos o livro-caixa por hoje."
+    }
+  },
+  "scenes": [
+    {
+      "name": "treasury_ledger_talk",
+      "subject": "kingdom_treasury.ledger",
+      "shape": "problem_solve",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "integrations": [
+        "mcakingdoms"
+      ],
+      "base_priority": 36,
+      "cooldown_days": 1,
+      "max_mentions_per_7_days": 3,
+      "vars_used": [],
+      "min_variants": 3,
+      "epistemic": "observed",
+      "prompt": {
+        "en": "Checking treasury accounts and tax dues.",
+        "pt": "Conferindo contas do tesouro e tributos."
+      },
+      "lines": {
+        "en": [
+          "The hall treasury tracks every tax bill and daily stipend cap right down to the last coin.",
+          "If your taxes are piling up or you want to put emeralds toward a settlement project, you don't need to trek across the kingdom to sort it.",
+          "Treasurers are strict about the daily cap, though—swapping out who sits at the desk doesn't magically refill the allowance."
+        ],
+        "pt": [
+          "O tesouro da corte registra cada conta de imposto e cada limite diário até a última moeda.",
+          "Se seus impostos estiverem acumulando ou você quiser ajudar uma obra local, não precisa atravessar o reino para resolver.",
+          "Os tesoureiros são rígidos com o teto diário—trocar quem ocupa a cadeira não zera a cota já gasta no dia."
+        ]
+      },
+      "replies": [
+        {
+          "name": "check_open_dues",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Where can I check my dues or contribute funds?",
+            "pt": "Onde confiro meus débitos ou contribuo com fundos?"
+          },
+          "phrases": [
+            "check open kingdom tax dues and treasury",
+            "contribute funds to kingdom treasury"
+          ],
+          "phrases_pt": [
+            "conferir debitos fiscais e tesouro do reino",
+            "contribuir com fundos para o tesouro"
+          ],
+          "requires_any": [
+            "dues",
+            "treasury",
+            "funds",
+            "debitos",
+            "tesouro",
+            "fundos"
+          ],
+          "reaction": {
+            "id": "check_open_dues_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Open the Treasury tab here to review open bills, settle dues, or fund authorized civic projects."
+              ],
+              "pt": [
+                "Abra a aba Tesouro aqui para conferir contas abertas, quitar débitos ou financiar obras cívicas autorizadas."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "note_ledger_discipline",
+          "stance": "candor",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Strict daily caps keep the treasury solvent.",
+            "pt": "Limites diários rígidos mantêm o tesouro saudável."
+          },
+          "phrases": [
+            "daily treasury budget caps keep accounts solvent",
+            "treasury daily allowance rules"
+          ],
+          "phrases_pt": [
+            "limites diarios do tesouro mantem as contas em dia",
+            "regras da cota diaria do tesouro"
+          ],
+          "requires_any": [
+            "solvent",
+            "allowance",
+            "caps",
+            "cota",
+            "saudavel",
+            "limites"
+          ],
+          "reaction": {
+            "id": "note_ledger_discipline_ans",
+            "act": "accept",
+            "polarity": "positive",
+            "privacy": "discreet",
+            "shape": "observe",
+            "lines": {
+              "en": [
+                "Hard to argue with an honest ledger—keeps both the council and the merchants sleeping easier."
+              ],
+              "pt": [
+                "Difícil discutir com um livro-caixa honesto—deixa tanto o conselho quanto os mercadores mais tranquilos."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    }
+  ],
+  "funnel": {
+    "legacy_lines": {
+      "en": [
+        "The ledger is balanced for the moment.",
+        "Nothing new on the tax rolls just now.",
+        "Check back later if you want to go over dues or treasury accounts."
+      ],
+      "pt": [
+        "O livro-caixa está fechado por enquanto.",
+        "Nenhuma novidade nos registros de impostos agora.",
+        "Passe mais tarde se quiser conferir débitos ou contas do tesouro."
+      ]
+    },
+    "open": {
+      "subject": "kingdom_treasury.bills",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "problem_solve",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Bills, taxes, and treasury accounts.",
+        "pt": "Contas, impostos e tesouro."
+      },
+      "lines": {
+        "en": [
+          "Every coin paid into the hall treasury goes onto the ledger—nothing is debited until the save settles cleanly.",
+          "If you owe local taxes or want to ask for installments, you can handle it straight through the Treasury tab.",
+          "Treasurers watch daily budgets closely, and swapping who holds the desk never resets what the seat already spent today."
+        ],
+        "pt": [
+          "Cada moeda paga ao tesouro entra no livro—nada é debitado sem registro seguro.",
+          "Se você tiver impostos em aberto ou quiser parcelar, dá para resolver direto pela aba Tesouro.",
+          "Tesorias vigiam o limite diário de perto, e trocar quem ocupa o posto não zera o gasto do dia."
+        ]
+      },
+      "vars_used": [],
+      "replies": [
+        {
+          "name": "ask_pay_taxes",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How can I pay off what I owe?",
+            "pt": "Como posso quitar o que devo?"
+          },
+          "phrases": [
+            "how can i pay off my taxes",
+            "settle my open tax bill"
+          ],
+          "phrases_pt": [
+            "como posso pagar meus impostos",
+            "quitar minha conta de imposto"
+          ],
+          "requires_any": [
+            "taxes",
+            "owe",
+            "bill",
+            "impostos",
+            "devo",
+            "quitar"
+          ],
+          "reaction": {
+            "id": "ask_pay_taxes_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Open the Treasury tab right here to see your exact balance, pay in full, request installments, or dispute a duplicate charge."
+              ],
+              "pt": [
+                "Abra a aba Tesouro aqui mesmo para ver o saldo exato, pagar tudo, pedir parcelamento ou contestar cobrança duplicada."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_hardship_relief",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "How do hardship relief and installments work?",
+            "pt": "Como funcionam o parcelamento e o alívio fiscal?"
+          },
+          "phrases": [
+            "request tax hardship relief on time",
+            "ask for tax relief or installments"
+          ],
+          "phrases_pt": [
+            "pedir prazo extra de imposto",
+            "pedir alivio fiscal ou parcelamento"
+          ],
+          "requires_any": [
+            "hardship",
+            "installments",
+            "relief",
+            "prazo",
+            "parcelamento",
+            "alivio"
+          ],
+          "reaction": {
+            "id": "ask_hardship_relief_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Ask early—before grace periods lapse. You can set up installments or petition the court for temporary hardship relief."
+              ],
+              "pt": [
+                "Peça cedo—antes do fim da carência. Você pode parcelar ou enviar uma petição de alívio temporário à corte."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    },
+    "more": {
+      "subject": "kingdom_treasury.jobs",
+      "act": "report",
+      "polarity": "neutral",
+      "predicate": "observation",
+      "temporal": "current",
+      "privacy": "discreet",
+      "shape": "problem_solve",
+      "obligations": [
+        "clarify",
+        "acknowledge"
+      ],
+      "prompt": {
+        "en": "Funded jobs and treasury reserves.",
+        "pt": "Serviços pagos e reservas do tesouro."
+      },
+      "lines": {
+        "en": [
+          "Realm supply jobs always reserve their reward up front—if the coffers can't cover it, the job isn't posted.",
+          "Finished a delivery? You can claim your reserved coin directly from Treasury or Work.",
+          "Remember, spending a favour on a petition is always your choice—plain requests never burn one automatically."
+        ],
+        "pt": [
+          "Serviços de suprimento do reino sempre reservam a recompensa antes—se não houver fundo, nem vai ao mural.",
+          "Terminou uma entrega? Dá para receber sua recompensa reservada direto em Tesouro ou Trabalho.",
+          "E lembre: gastar um favor numa petição é sempre escolha sua—pedidos comuns nunca consomem favor sozinhos."
+        ]
+      },
+      "vars_used": [],
+      "replies": [
+        {
+          "name": "ask_job_payout",
+          "stance": "practical_help",
+          "answers": [
+            "clarify"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Are job rewards guaranteed once I finish?",
+            "pt": "As recompensas dos serviços são garantidas ao terminar?"
+          },
+          "phrases": [
+            "are realm job rewards guaranteed",
+            "where do job payouts come from"
+          ],
+          "phrases_pt": [
+            "recompensas de servico sao garantidas",
+            "de onde sai o pagamento dos trabalhos"
+          ],
+          "requires_any": [
+            "rewards",
+            "guaranteed",
+            "payout",
+            "payouts",
+            "recompensas",
+            "garantidas",
+            "pagamento"
+          ],
+          "reaction": {
+            "id": "ask_job_payout_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Yes—the treasury locks the coin aside when the job goes up, so it's waiting when your delivery is verified."
+              ],
+              "pt": [
+                "Sim—o tesouro trava o valor na hora que o serviço é publicado, garantindo o pagamento na entrega."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        },
+        {
+          "name": "ask_treasurer_post",
+          "stance": "curiosity",
+          "answers": [
+            "acknowledge"
+          ],
+          "tone": "plain",
+          "outcome": "engaged",
+          "label": {
+            "en": "Can a player or villager serve as Treasurer?",
+            "pt": "Um jogador ou aldeão pode servir como Tesoureiro?"
+          },
+          "phrases": [
+            "can someone be appointed treasurer",
+            "who can serve as realm treasurer"
+          ],
+          "phrases_pt": [
+            "alguem pode ser nomeado tesoureiro",
+            "quem pode ser tesoureiro do reino"
+          ],
+          "requires_any": [
+            "treasurer",
+            "tesoureiro"
+          ],
+          "reaction": {
+            "id": "ask_treasurer_post_ans",
+            "act": "explain",
+            "polarity": "neutral",
+            "privacy": "discreet",
+            "shape": "teach_back",
+            "lines": {
+              "en": [
+                "Yes—both Treasurer and Clerk are full ordinary court posts now, appointable and replaceable right through Politics."
+              ],
+              "pt": [
+                "Sim—tanto Tesoureiro quanto Escrivão são cargos plenos da corte agora, podendo ser nomeados e trocados pela aba Política."
+              ]
+            },
+            "min_variants": 1,
+            "epistemic": "observed",
+            "temporal": "current"
+          }
+        }
+      ]
+    }
+  }
+}

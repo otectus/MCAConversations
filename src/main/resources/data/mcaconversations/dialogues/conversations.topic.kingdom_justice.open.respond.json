@@ -1,0 +1,57 @@
+{
+  "answers": [
+    {
+      "name": "ask_clear_warrant",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "kingdom_justice.open.ask_clear_warrant_ans"
+            },
+            "next": "conversations.topic.kingdom_justice.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_justice.open.ask_clear_warrant_ans"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_detained_rights",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "kingdom_justice.open.ask_detained_rights_ans"
+            },
+            "next": "conversations.topic.kingdom_justice.more.respond",
+            "conversations_say": {
+              "phrase": "conversations.kingdom_justice.open.ask_detained_rights_ans"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.village",
+            "conversations_say": {
+              "phrase": "conversations.scene.kingdom_justice.leaving"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

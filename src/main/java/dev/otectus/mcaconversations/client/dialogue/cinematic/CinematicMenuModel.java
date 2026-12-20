@@ -632,6 +632,12 @@ public final class CinematicMenuModel {
                     if (CAT_CRIME.equals(cat) && crimeHandledByBridge && isNativeCrimeLauncher(hw.key())) {
                         continue;
                     }
+                    if (CAT_KINGDOMS.equals(cat)
+                            && dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                                    .hasActivePageFor(in.villagerId())
+                            && isNativeKingdomsLauncher(hw.key())) {
+                        continue;
+                    }
                     target.add(new OptionEntry(
                             "hw:" + hw.key(),
                             cat,
@@ -658,6 +664,7 @@ public final class CinematicMenuModel {
                 in.offer() != null || (in.mcaDialogAnswers() != null && !in.mcaDialogAnswers().isEmpty()),
                 in.groupActive());
         Map<String, CategoryEntry> customCategories = new LinkedHashMap<>();
+        Map<String, Boolean> customHideWhenEmpty = new LinkedHashMap<>();
         List<HeaderExtensionEntry> headerActions = new ArrayList<>();
         List<CinematicNotificationSpec> notifications = new ArrayList<>();
 
@@ -680,6 +687,7 @@ public final class CinematicMenuModel {
                                 spec.textureWidth(), spec.textureHeight(),
                                 false,
                                 spec.sortOrder()));
+                        customHideWhenEmpty.putIfAbsent(catId, spec.hideWhenEmpty());
                     }
                 }
                 List<CinematicOptionSpec> opts = ext.options(extCtx);
@@ -691,10 +699,17 @@ public final class CinematicMenuModel {
                         String catId = resolveExtensionCategoryId(spec.categoryId());
                         List<OptionEntry> target = byCategory.computeIfAbsent(catId, k -> new ArrayList<>());
                         OptionState st = !spec.enabled() ? OptionState.DISABLED
-                                : (spec.newlyUnlocked() ? OptionState.NEWLY_UNLOCKED
-                                : (spec.highlighted() ? OptionState.ACTIVE : OptionState.AVAILABLE));
+                                : (spec.newlyUnlocked() ? OptionState.NEWLY_UNLOCKED : OptionState.AVAILABLE);
                         BadgeKind bk = st == OptionState.NEWLY_UNLOCKED ? BadgeKind.NEW_CYAN
-                                : (st == OptionState.ACTIVE ? BadgeKind.ACTIVE_GOLD : BadgeKind.NONE);
+                                : (spec.highlighted() ? BadgeKind.READY_GOLD
+                                : (!spec.badgeText().isBlank() ? BadgeKind.CONTEXT_AMBER : BadgeKind.NONE));
+                        List<Component> tips = new ArrayList<>();
+                        if (spec.subtitle() != null && !spec.subtitle().getString().isBlank()) {
+                            tips.add(spec.subtitle().copy().withStyle(ChatFormatting.GRAY));
+                        }
+                        if (!spec.enabled() && spec.disabledReason() != null && !spec.disabledReason().getString().isBlank()) {
+                            tips.add(spec.disabledReason().copy().withStyle(ChatFormatting.RED));
+                        }
                         target.add(new OptionEntry(
                                 "spi:" + ext.id() + ":" + spec.id(),
                                 catId,
@@ -706,7 +721,7 @@ public final class CinematicMenuModel {
                                 spec.iconWidth(), spec.iconHeight(),
                                 spec.textureWidth(), spec.textureHeight(),
                                 st, false,
-                                spec.badgeText(), bk, List.of(),
+                                spec.badgeText(), bk, tips,
                                 ActionKind.SPI_OPTION,
                                 -1, 0, "", "", null, null, null, null,
                                 ext.id(), spec.id(),
@@ -774,8 +789,14 @@ public final class CinematicMenuModel {
 
         for (CategoryEntry custom : customCategories.values()) {
             List<OptionEntry> list = immutableMap.get(custom.id());
-            if (list != null && !list.isEmpty()) {
-                categories.add(custom);
+            boolean hideWhenEmpty = Boolean.TRUE.equals(customHideWhenEmpty.getOrDefault(custom.id(), Boolean.TRUE));
+            if (list != null && (!list.isEmpty() || !hideWhenEmpty)) {
+                boolean customHasNew = list.stream()
+                        .anyMatch(o -> o.state() == OptionState.NEWLY_UNLOCKED || !o.badgeText().isEmpty());
+                categories.add(new CategoryEntry(
+                        custom.id(), custom.label(), custom.fallbackIcon(), custom.customIconTexture(),
+                        custom.customU(), custom.customV(), custom.customW(), custom.customH(),
+                        custom.texW(), custom.texH(), customHasNew, custom.sortOrder()));
             }
         }
         categories.sort(Comparator.comparingInt(CategoryEntry::sortOrder));
@@ -994,6 +1015,13 @@ public final class CinematicMenuModel {
     private static boolean isNativeCrimeLauncher(String key) {
         String s = key == null ? "" : key.toLowerCase(Locale.ROOT);
         return s.contains("mcacrime.crime") || s.equals("crime") || s.equals("law & crime");
+    }
+
+    /** Matches ONLY proven MCA: Kingdoms opener widgets; never hides unrelated widgets containing "court". */
+    private static boolean isNativeKingdomsLauncher(String key) {
+        String s = key == null ? "" : key.toLowerCase(Locale.ROOT);
+        return s.startsWith("mcakingdoms.") || s.startsWith("gui.mcakingdoms.")
+                || s.startsWith("key.mcakingdoms.") || s.equals("kingdom hub");
     }
 
     private static void addBuiltInCategory(

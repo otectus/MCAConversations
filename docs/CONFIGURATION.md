@@ -418,3 +418,12 @@ Synced to every client on connect.
 | `[romantic_expansion] yieldHudAndCamera` | `true` | `true` / `false` | Yields Conversations cinematic camera, focus, and HUD cleanly while a Romantic Expansion GUI or carry state is active |
 | `[social_expansion] showContextualAction` | `true` | `true` / `false` | Shows one contextual header button in `CINEMATIC` dialogue to open the native Social Expansion contact screen when holding a device |
 | `[social_expansion] yieldCameraToScreens` | `true` | `true` / `false` | Yields Conversations cinematic camera and focus cleanly whenever a Social Expansion screen is open |
+
+### `[kingdoms]` *(2.1.0+, display-only client toggles — `mcaconversations-client.toml`)*
+
+These client preferences control display only; server permissions, office eligibility, and conversational governance access are always enforced server-side by MCA: Kingdoms (`config/mcakingdoms-common.toml` `[conversation]`).
+
+| Key | Default | Values | Effect |
+|---|---|---|---|
+| `showKingdomsCategories` | `true` | `true` / `false` | Displays conditional MCA: Kingdoms 0.6.0+ governance tabs (`Local Affairs`, `Politics`, `Diplomacy`, `Treasury`, `Justice`, `Defence`) in `CINEMATIC` dialogue and the compact **Kingdom Affairs** overlay in `RESPONSIVE` / `MINIMAL` / `MCA_ORIGINAL` styles |
+| `showKingdomsBadges` | `true` | `true` / `false` | Displays unread/action badges on conditional MCA: Kingdoms governance tabs and options |

@@ -584,6 +584,2820 @@
       },
       "min_variants": 1
     },
+    "kingdom_defence.garrison_watch_talk.open": {
+      "topic": "kingdom_defence",
+      "say": "conversations.scene.kingdom_defence.garrison_watch_talk",
+      "response_question": "conversations.scene.kingdom_defence.garrison_watch_talk.respond",
+      "npc_act": "report",
+      "subject": "kingdom_defence.watch",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_defence"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "problem_solve"
+      },
+      "min_variants": 3
+    },
+    "kingdom_defence.garrison_watch_talk.open.check_garrison_duties_ans": {
+      "topic": "kingdom_defence",
+      "say": "conversations.scene.kingdom_defence.garrison_watch_talk.check_garrison_duties_ans",
+      "response_question": "conversations.scene.kingdom_defence.followup",
+      "npc_act": "explain",
+      "subject": "kingdom_defence.watch",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:kingdom_defence"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_defence.garrison_watch_talk.open.note_watch_readiness_ans": {
+      "topic": "kingdom_defence",
+      "say": "conversations.scene.kingdom_defence.garrison_watch_talk.note_watch_readiness_ans",
+      "response_question": "conversations.scene.kingdom_defence.followup",
+      "npc_act": "accept",
+      "subject": "kingdom_defence.watch",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:kingdom_defence"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 1
+    },
+    "kingdom_defence.legacy": {
+      "topic": "kingdom_defence",
+      "say": "conversations.kingdom_defence.legacy",
+      "response_question": "conversations.cat.village",
+      "npc_act": "report",
+      "subject": "kingdom_defence.talk",
+      "polarity": "positive",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "kingdom_defence.more.ask_field_command_ans": {
+      "topic": "kingdom_defence",
+      "say": "conversations.kingdom_defence.more.ask_field_command_ans",
+      "response_question": "conversations.cat.village",
+      "npc_act": "explain",
+      "subject": "kingdom_defence.command",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:kingdom_defence"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_defence.more.ask_military_office_conflict_ans": {
+      "topic": "kingdom_defence",
+      "say": "conversations.kingdom_defence.more.ask_military_office_conflict_ans",
+      "response_question": "conversations.cat.village",
+      "npc_act": "explain",
+      "subject": "kingdom_defence.command",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:kingdom_defence"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_defence.open": {
+      "topic": "kingdom_defence",
+      "say": "conversations.kingdom_defence.open",
+      "response_question": "conversations.topic.kingdom_defence.open.respond",
+      "npc_act": "report",
+      "subject": "kingdom_defence.service",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_defence"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "problem_solve"
+      },
+      "min_variants": 3
+    },
+    "kingdom_defence.open.ask_borrowed_gear_ans": {
+      "topic": "kingdom_defence",
+      "say": "conversations.kingdom_defence.open.ask_borrowed_gear_ans",
+      "response_question": "conversations.topic.kingdom_defence.more.respond",
+      "npc_act": "explain",
+      "subject": "kingdom_defence.service",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_defence"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_defence.open.ask_enlist_garrison_ans": {
+      "topic": "kingdom_defence",
+      "say": "conversations.kingdom_defence.open.ask_enlist_garrison_ans",
+      "response_question": "conversations.topic.kingdom_defence.more.respond",
+      "npc_act": "explain",
+      "subject": "kingdom_defence.service",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_defence"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_defence.scene.leaving": {
+      "topic": "kingdom_defence",
+      "say": "conversations.scene.kingdom_defence.leaving",
+      "response_question": "conversations.cat.village",
+      "npc_act": "accept",
+      "subject": "kingdom_defence.talk",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "kingdom_diplomacy.envoy_dispatches_talk.open": {
+      "topic": "kingdom_diplomacy",
+      "say": "conversations.scene.kingdom_diplomacy.envoy_dispatches_talk",
+      "response_question": "conversations.scene.kingdom_diplomacy.envoy_dispatches_talk.respond",
+      "npc_act": "report",
+      "subject": "kingdom_diplomacy.dispatches",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_diplomacy"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "problem_solve"
+      },
+      "min_variants": 3
+    },
+    "kingdom_diplomacy.envoy_dispatches_talk.open.check_treaty_drafts_ans": {
+      "topic": "kingdom_diplomacy",
+      "say": "conversations.scene.kingdom_diplomacy.envoy_dispatches_talk.check_treaty_drafts_ans",
+      "response_question": "conversations.scene.kingdom_diplomacy.followup",
+      "npc_act": "explain",
+      "subject": "kingdom_diplomacy.dispatches",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:kingdom_diplomacy"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_diplomacy.envoy_dispatches_talk.open.note_draft_caution_ans": {
+      "topic": "kingdom_diplomacy",
+      "say": "conversations.scene.kingdom_diplomacy.envoy_dispatches_talk.note_draft_caution_ans",
+      "response_question": "conversations.scene.kingdom_diplomacy.followup",
+      "npc_act": "accept",
+      "subject": "kingdom_diplomacy.dispatches",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:kingdom_diplomacy"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 1
+    },
+    "kingdom_diplomacy.legacy": {
+      "topic": "kingdom_diplomacy",
+      "say": "conversations.kingdom_diplomacy.legacy",
+      "response_question": "conversations.cat.village",
+      "npc_act": "report",
+      "subject": "kingdom_diplomacy.talk",
+      "polarity": "positive",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "kingdom_diplomacy.more.ask_npc_ratify_ans": {
+      "topic": "kingdom_diplomacy",
+      "say": "conversations.kingdom_diplomacy.more.ask_npc_ratify_ans",
+      "response_question": "conversations.cat.village",
+      "npc_act": "explain",
+      "subject": "kingdom_diplomacy.envoys",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:kingdom_diplomacy"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_diplomacy.more.ask_why_angry_ans": {
+      "topic": "kingdom_diplomacy",
+      "say": "conversations.kingdom_diplomacy.more.ask_why_angry_ans",
+      "response_question": "conversations.cat.village",
+      "npc_act": "explain",
+      "subject": "kingdom_diplomacy.envoys",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:kingdom_diplomacy"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_diplomacy.open": {
+      "topic": "kingdom_diplomacy",
+      "say": "conversations.kingdom_diplomacy.open",
+      "response_question": "conversations.topic.kingdom_diplomacy.open.respond",
+      "npc_act": "report",
+      "subject": "kingdom_diplomacy.drafts",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_diplomacy"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "problem_solve"
+      },
+      "min_variants": 3
+    },
+    "kingdom_diplomacy.open.ask_draft_vs_treaty_ans": {
+      "topic": "kingdom_diplomacy",
+      "say": "conversations.kingdom_diplomacy.open.ask_draft_vs_treaty_ans",
+      "response_question": "conversations.topic.kingdom_diplomacy.more.respond",
+      "npc_act": "explain",
+      "subject": "kingdom_diplomacy.drafts",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_diplomacy"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_diplomacy.open.ask_treaty_clauses_ans": {
+      "topic": "kingdom_diplomacy",
+      "say": "conversations.kingdom_diplomacy.open.ask_treaty_clauses_ans",
+      "response_question": "conversations.topic.kingdom_diplomacy.more.respond",
+      "npc_act": "explain",
+      "subject": "kingdom_diplomacy.drafts",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_diplomacy"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_diplomacy.scene.leaving": {
+      "topic": "kingdom_diplomacy",
+      "say": "conversations.scene.kingdom_diplomacy.leaving",
+      "response_question": "conversations.cat.village",
+      "npc_act": "accept",
+      "subject": "kingdom_diplomacy.talk",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "kingdom_justice.legacy": {
+      "topic": "kingdom_justice",
+      "say": "conversations.kingdom_justice.legacy",
+      "response_question": "conversations.cat.village",
+      "npc_act": "report",
+      "subject": "kingdom_justice.talk",
+      "polarity": "positive",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "kingdom_justice.magistrate_docket_talk.open": {
+      "topic": "kingdom_justice",
+      "say": "conversations.scene.kingdom_justice.magistrate_docket_talk",
+      "response_question": "conversations.scene.kingdom_justice.magistrate_docket_talk.respond",
+      "npc_act": "report",
+      "subject": "kingdom_justice.docket",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_justice"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "problem_solve"
+      },
+      "min_variants": 3
+    },
+    "kingdom_justice.magistrate_docket_talk.open.check_legal_standing_ans": {
+      "topic": "kingdom_justice",
+      "say": "conversations.scene.kingdom_justice.magistrate_docket_talk.check_legal_standing_ans",
+      "response_question": "conversations.scene.kingdom_justice.followup",
+      "npc_act": "explain",
+      "subject": "kingdom_justice.docket",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:kingdom_justice"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_justice.magistrate_docket_talk.open.note_due_process_ans": {
+      "topic": "kingdom_justice",
+      "say": "conversations.scene.kingdom_justice.magistrate_docket_talk.note_due_process_ans",
+      "response_question": "conversations.scene.kingdom_justice.followup",
+      "npc_act": "accept",
+      "subject": "kingdom_justice.docket",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:kingdom_justice"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 1
+    },
+    "kingdom_justice.more.ask_appeal_decision_ans": {
+      "topic": "kingdom_justice",
+      "say": "conversations.kingdom_justice.more.ask_appeal_decision_ans",
+      "response_question": "conversations.cat.village",
+      "npc_act": "explain",
+      "subject": "kingdom_justice.petitions",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:kingdom_justice"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_justice.more.ask_check_petition_ans": {
+      "topic": "kingdom_justice",
+      "say": "conversations.kingdom_justice.more.ask_check_petition_ans",
+      "response_question": "conversations.cat.village",
+      "npc_act": "explain",
+      "subject": "kingdom_justice.petitions",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:kingdom_justice"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_justice.open": {
+      "topic": "kingdom_justice",
+      "say": "conversations.kingdom_justice.open",
+      "response_question": "conversations.topic.kingdom_justice.open.respond",
+      "npc_act": "report",
+      "subject": "kingdom_justice.warrants",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_justice"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "problem_solve"
+      },
+      "min_variants": 3
+    },
+    "kingdom_justice.open.ask_clear_warrant_ans": {
+      "topic": "kingdom_justice",
+      "say": "conversations.kingdom_justice.open.ask_clear_warrant_ans",
+      "response_question": "conversations.topic.kingdom_justice.more.respond",
+      "npc_act": "explain",
+      "subject": "kingdom_justice.warrants",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_justice"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_justice.open.ask_detained_rights_ans": {
+      "topic": "kingdom_justice",
+      "say": "conversations.kingdom_justice.open.ask_detained_rights_ans",
+      "response_question": "conversations.topic.kingdom_justice.more.respond",
+      "npc_act": "explain",
+      "subject": "kingdom_justice.warrants",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_justice"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_justice.scene.leaving": {
+      "topic": "kingdom_justice",
+      "say": "conversations.scene.kingdom_justice.leaving",
+      "response_question": "conversations.cat.village",
+      "npc_act": "accept",
+      "subject": "kingdom_justice.talk",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "kingdom_local_affairs.legacy": {
+      "topic": "kingdom_local_affairs",
+      "say": "conversations.kingdom_local_affairs.legacy",
+      "response_question": "conversations.cat.village",
+      "npc_act": "report",
+      "subject": "kingdom_local_affairs.talk",
+      "polarity": "positive",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "kingdom_local_affairs.more.ask_small_tasks_ans": {
+      "topic": "kingdom_local_affairs",
+      "say": "conversations.kingdom_local_affairs.more.ask_small_tasks_ans",
+      "response_question": "conversations.cat.village",
+      "npc_act": "explain",
+      "subject": "kingdom_local_affairs.works",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:kingdom_local_affairs"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_local_affairs.more.ask_who_prioritizes_ans": {
+      "topic": "kingdom_local_affairs",
+      "say": "conversations.kingdom_local_affairs.more.ask_who_prioritizes_ans",
+      "response_question": "conversations.cat.village",
+      "npc_act": "explain",
+      "subject": "kingdom_local_affairs.works",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:kingdom_local_affairs"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_local_affairs.open": {
+      "topic": "kingdom_local_affairs",
+      "say": "conversations.kingdom_local_affairs.open",
+      "response_question": "conversations.topic.kingdom_local_affairs.open.respond",
+      "npc_act": "report",
+      "subject": "kingdom_local_affairs.status",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_local_affairs"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "problem_solve"
+      },
+      "min_variants": 3
+    },
+    "kingdom_local_affairs.open.ask_local_priorities_ans": {
+      "topic": "kingdom_local_affairs",
+      "say": "conversations.kingdom_local_affairs.open.ask_local_priorities_ans",
+      "response_question": "conversations.topic.kingdom_local_affairs.more.respond",
+      "npc_act": "explain",
+      "subject": "kingdom_local_affairs.status",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_local_affairs"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_local_affairs.open.ask_residence_rules_ans": {
+      "topic": "kingdom_local_affairs",
+      "say": "conversations.kingdom_local_affairs.open.ask_residence_rules_ans",
+      "response_question": "conversations.topic.kingdom_local_affairs.more.respond",
+      "npc_act": "explain",
+      "subject": "kingdom_local_affairs.status",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_local_affairs"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_local_affairs.scene.leaving": {
+      "topic": "kingdom_local_affairs",
+      "say": "conversations.scene.kingdom_local_affairs.leaving",
+      "response_question": "conversations.cat.village",
+      "npc_act": "accept",
+      "subject": "kingdom_local_affairs.talk",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "kingdom_local_affairs.settlement_ledger_check.open": {
+      "topic": "kingdom_local_affairs",
+      "say": "conversations.scene.kingdom_local_affairs.settlement_ledger_check",
+      "response_question": "conversations.scene.kingdom_local_affairs.settlement_ledger_check.respond",
+      "npc_act": "report",
+      "subject": "kingdom_local_affairs.ledger_check",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_local_affairs"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "problem_solve"
+      },
+      "min_variants": 3
+    },
+    "kingdom_local_affairs.settlement_ledger_check.open.check_town_upkeep_ans": {
+      "topic": "kingdom_local_affairs",
+      "say": "conversations.scene.kingdom_local_affairs.settlement_ledger_check.check_town_upkeep_ans",
+      "response_question": "conversations.scene.kingdom_local_affairs.followup",
+      "npc_act": "explain",
+      "subject": "kingdom_local_affairs.ledger_check",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:kingdom_local_affairs"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 1
+    },
+    "kingdom_local_affairs.settlement_ledger_check.open.note_local_roster_ans": {
+      "topic": "kingdom_local_affairs",
+      "say": "conversations.scene.kingdom_local_affairs.settlement_ledger_check.note_local_roster_ans",
+      "response_question": "conversations.scene.kingdom_local_affairs.followup",
+      "npc_act": "accept",
+      "subject": "kingdom_local_affairs.ledger_check",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:kingdom_local_affairs"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 1
+    },
+    "kingdom_politics_staffing.council_roster_talk.open": {
+      "topic": "kingdom_politics_staffing",
+      "say": "conversations.scene.kingdom_politics_staffing.council_roster_talk",
+      "response_question": "conversations.scene.kingdom_politics_staffing.council_roster_talk.respond",
+      "npc_act": "report",
+      "subject": "kingdom_politics_staffing.council_roster",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_politics_staffing"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "problem_solve"
+      },
+      "min_variants": 3
+    },
+    "kingdom_politics_staffing.council_roster_talk.open.ack_consent_rule_ans": {
+      "topic": "kingdom_politics_staffing",
+      "say": "conversations.scene.kingdom_politics_staffing.council_roster_talk.ack_consent_rule_ans",
+      "response_question": "conversations.scene.kingdom_politics_staffing.followup",
+      "npc_act": "accept",
+      "subject": "kingdom_politics_staffing.council_roster",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:kingdom_politics_staffing"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 1
+    },
+    "kingdom_politics_staffing.council_roster_talk.open.discuss_vacant_offices_ans": {
+      "topic": "kingdom_politics_staffing",
+      "say": "conversations.scene.kingdom_politics_staffing.council_roster_talk.discuss_vacant_offices_ans",
+      "response_question": "conversations.scene.kingdom_politics_staffing.followup",
+      "npc_act": "explain",
+      "subject": "kingdom_politics_staffing.council_roster",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:kingdom_politics_staffing"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_politics_staffing.legacy": {
+      "topic": "kingdom_politics_staffing",
+      "say": "conversations.kingdom_politics_staffing.legacy",
+      "response_question": "conversations.cat.village",
+      "npc_act": "report",
+      "subject": "kingdom_politics_staffing.talk",
+      "polarity": "positive",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "kingdom_politics_staffing.more.ask_charter_amend_ans": {
+      "topic": "kingdom_politics_staffing",
+      "say": "conversations.kingdom_politics_staffing.more.ask_charter_amend_ans",
+      "response_question": "conversations.cat.village",
+      "npc_act": "explain",
+      "subject": "kingdom_politics_staffing.offers",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:kingdom_politics_staffing"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_politics_staffing.more.ask_player_consent_ans": {
+      "topic": "kingdom_politics_staffing",
+      "say": "conversations.kingdom_politics_staffing.more.ask_player_consent_ans",
+      "response_question": "conversations.cat.village",
+      "npc_act": "explain",
+      "subject": "kingdom_politics_staffing.offers",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:kingdom_politics_staffing"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_politics_staffing.open": {
+      "topic": "kingdom_politics_staffing",
+      "say": "conversations.kingdom_politics_staffing.open",
+      "response_question": "conversations.topic.kingdom_politics_staffing.open.respond",
+      "npc_act": "report",
+      "subject": "kingdom_politics_staffing.appointments",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_politics_staffing"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "problem_solve"
+      },
+      "min_variants": 3
+    },
+    "kingdom_politics_staffing.open.ask_how_appoint_ans": {
+      "topic": "kingdom_politics_staffing",
+      "say": "conversations.kingdom_politics_staffing.open.ask_how_appoint_ans",
+      "response_question": "conversations.topic.kingdom_politics_staffing.more.respond",
+      "npc_act": "explain",
+      "subject": "kingdom_politics_staffing.appointments",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_politics_staffing"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_politics_staffing.open.ask_who_eligible_ans": {
+      "topic": "kingdom_politics_staffing",
+      "say": "conversations.kingdom_politics_staffing.open.ask_who_eligible_ans",
+      "response_question": "conversations.topic.kingdom_politics_staffing.more.respond",
+      "npc_act": "explain",
+      "subject": "kingdom_politics_staffing.appointments",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_politics_staffing"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_politics_staffing.scene.leaving": {
+      "topic": "kingdom_politics_staffing",
+      "say": "conversations.scene.kingdom_politics_staffing.leaving",
+      "response_question": "conversations.cat.village",
+      "npc_act": "accept",
+      "subject": "kingdom_politics_staffing.talk",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "kingdom_public_concerns.commons_docket_talk.open": {
+      "topic": "kingdom_public_concerns",
+      "say": "conversations.scene.kingdom_public_concerns.commons_docket_talk",
+      "response_question": "conversations.scene.kingdom_public_concerns.commons_docket_talk.respond",
+      "npc_act": "report",
+      "subject": "kingdom_public_concerns.docket",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_public_concerns"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "problem_solve"
+      },
+      "min_variants": 3
+    },
+    "kingdom_public_concerns.commons_docket_talk.open.note_evidence_bar_ans": {
+      "topic": "kingdom_public_concerns",
+      "say": "conversations.scene.kingdom_public_concerns.commons_docket_talk.note_evidence_bar_ans",
+      "response_question": "conversations.scene.kingdom_public_concerns.followup",
+      "npc_act": "accept",
+      "subject": "kingdom_public_concerns.docket",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:kingdom_public_concerns"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 1
+    },
+    "kingdom_public_concerns.commons_docket_talk.open.review_open_concerns_ans": {
+      "topic": "kingdom_public_concerns",
+      "say": "conversations.scene.kingdom_public_concerns.commons_docket_talk.review_open_concerns_ans",
+      "response_question": "conversations.scene.kingdom_public_concerns.followup",
+      "npc_act": "explain",
+      "subject": "kingdom_public_concerns.docket",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:kingdom_public_concerns"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_public_concerns.legacy": {
+      "topic": "kingdom_public_concerns",
+      "say": "conversations.kingdom_public_concerns.legacy",
+      "response_question": "conversations.cat.village",
+      "npc_act": "report",
+      "subject": "kingdom_public_concerns.talk",
+      "polarity": "positive",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "kingdom_public_concerns.more.ask_reopen_concern_ans": {
+      "topic": "kingdom_public_concerns",
+      "say": "conversations.kingdom_public_concerns.more.ask_reopen_concern_ans",
+      "response_question": "conversations.cat.village",
+      "npc_act": "explain",
+      "subject": "kingdom_public_concerns.resolution",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:kingdom_public_concerns"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_public_concerns.more.ask_where_track_concerns_ans": {
+      "topic": "kingdom_public_concerns",
+      "say": "conversations.kingdom_public_concerns.more.ask_where_track_concerns_ans",
+      "response_question": "conversations.cat.village",
+      "npc_act": "explain",
+      "subject": "kingdom_public_concerns.resolution",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:kingdom_public_concerns"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_public_concerns.open": {
+      "topic": "kingdom_public_concerns",
+      "say": "conversations.kingdom_public_concerns.open",
+      "response_question": "conversations.topic.kingdom_public_concerns.open.respond",
+      "npc_act": "report",
+      "subject": "kingdom_public_concerns.raising",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_public_concerns"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "problem_solve"
+      },
+      "min_variants": 3
+    },
+    "kingdom_public_concerns.open.ask_speaker_role_ans": {
+      "topic": "kingdom_public_concerns",
+      "say": "conversations.kingdom_public_concerns.open.ask_speaker_role_ans",
+      "response_question": "conversations.topic.kingdom_public_concerns.more.respond",
+      "npc_act": "explain",
+      "subject": "kingdom_public_concerns.raising",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_public_concerns"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_public_concerns.open.ask_what_concerns_qualify_ans": {
+      "topic": "kingdom_public_concerns",
+      "say": "conversations.kingdom_public_concerns.open.ask_what_concerns_qualify_ans",
+      "response_question": "conversations.topic.kingdom_public_concerns.more.respond",
+      "npc_act": "explain",
+      "subject": "kingdom_public_concerns.raising",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_public_concerns"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_public_concerns.scene.leaving": {
+      "topic": "kingdom_public_concerns",
+      "say": "conversations.scene.kingdom_public_concerns.leaving",
+      "response_question": "conversations.cat.village",
+      "npc_act": "accept",
+      "subject": "kingdom_public_concerns.talk",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "kingdom_treasury.legacy": {
+      "topic": "kingdom_treasury",
+      "say": "conversations.kingdom_treasury.legacy",
+      "response_question": "conversations.cat.village",
+      "npc_act": "report",
+      "subject": "kingdom_treasury.talk",
+      "polarity": "positive",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "kingdom_treasury.more.ask_job_payout_ans": {
+      "topic": "kingdom_treasury",
+      "say": "conversations.kingdom_treasury.more.ask_job_payout_ans",
+      "response_question": "conversations.cat.village",
+      "npc_act": "explain",
+      "subject": "kingdom_treasury.jobs",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:kingdom_treasury"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_treasury.more.ask_treasurer_post_ans": {
+      "topic": "kingdom_treasury",
+      "say": "conversations.kingdom_treasury.more.ask_treasurer_post_ans",
+      "response_question": "conversations.cat.village",
+      "npc_act": "explain",
+      "subject": "kingdom_treasury.jobs",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "facts": [
+        "topic:kingdom_treasury"
+      ],
+      "allowed_stances": [
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_treasury.open": {
+      "topic": "kingdom_treasury",
+      "say": "conversations.kingdom_treasury.open",
+      "response_question": "conversations.topic.kingdom_treasury.open.respond",
+      "npc_act": "report",
+      "subject": "kingdom_treasury.bills",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_treasury"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "problem_solve"
+      },
+      "min_variants": 3
+    },
+    "kingdom_treasury.open.ask_hardship_relief_ans": {
+      "topic": "kingdom_treasury",
+      "say": "conversations.kingdom_treasury.open.ask_hardship_relief_ans",
+      "response_question": "conversations.topic.kingdom_treasury.more.respond",
+      "npc_act": "explain",
+      "subject": "kingdom_treasury.bills",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_treasury"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_treasury.open.ask_pay_taxes_ans": {
+      "topic": "kingdom_treasury",
+      "say": "conversations.kingdom_treasury.open.ask_pay_taxes_ans",
+      "response_question": "conversations.topic.kingdom_treasury.more.respond",
+      "npc_act": "explain",
+      "subject": "kingdom_treasury.bills",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_treasury"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_treasury.scene.leaving": {
+      "topic": "kingdom_treasury",
+      "say": "conversations.scene.kingdom_treasury.leaving",
+      "response_question": "conversations.cat.village",
+      "npc_act": "accept",
+      "subject": "kingdom_treasury.talk",
+      "polarity": "neutral",
+      "openness": "ends_conversation",
+      "allowed_stances": [
+        "exit"
+      ]
+    },
+    "kingdom_treasury.treasury_ledger_talk.open": {
+      "topic": "kingdom_treasury",
+      "say": "conversations.scene.kingdom_treasury.treasury_ledger_talk",
+      "response_question": "conversations.scene.kingdom_treasury.treasury_ledger_talk.respond",
+      "npc_act": "report",
+      "subject": "kingdom_treasury.ledger",
+      "polarity": "neutral",
+      "openness": "invites_followup",
+      "facts": [
+        "topic:kingdom_treasury"
+      ],
+      "allowed_stances": [
+        "practical_help",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "shape": "problem_solve"
+      },
+      "min_variants": 3
+    },
+    "kingdom_treasury.treasury_ledger_talk.open.check_open_dues_ans": {
+      "topic": "kingdom_treasury",
+      "say": "conversations.scene.kingdom_treasury.treasury_ledger_talk.check_open_dues_ans",
+      "response_question": "conversations.scene.kingdom_treasury.followup",
+      "npc_act": "explain",
+      "subject": "kingdom_treasury.ledger",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:kingdom_treasury"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "teach_back"
+      },
+      "min_variants": 1
+    },
+    "kingdom_treasury.treasury_ledger_talk.open.note_ledger_discipline_ans": {
+      "topic": "kingdom_treasury",
+      "say": "conversations.scene.kingdom_treasury.treasury_ledger_talk.note_ledger_discipline_ans",
+      "response_question": "conversations.scene.kingdom_treasury.followup",
+      "npc_act": "accept",
+      "subject": "kingdom_treasury.ledger",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "topic:kingdom_treasury"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "observation",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "discreet",
+        "obligations": [
+          "acknowledge"
+        ],
+        "shape": "observe"
+      },
+      "min_variants": 1
+    },
     "realm_court.audience_ready.open": {
       "topic": "realm_court",
       "say": "conversations.scene.realm_court.audience_ready",
@@ -1298,6 +4112,300 @@
       "tone": "plain",
       "exit": true
     },
+    "conversations.scene.kingdom_defence.followup/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "subject:kingdom_defence.*"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.kingdom_defence.garrison_watch_talk.respond/check_garrison_duties": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_defence.garrison_watch_talk.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.kingdom_defence.garrison_watch_talk.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_defence.garrison_watch_talk.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.kingdom_defence.garrison_watch_talk.respond/note_watch_readiness": {
+      "stance": "candor",
+      "responds_to": [
+        "kingdom_defence.garrison_watch_talk.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.kingdom_diplomacy.envoy_dispatches_talk.respond/check_treaty_drafts": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_diplomacy.envoy_dispatches_talk.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.kingdom_diplomacy.envoy_dispatches_talk.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_diplomacy.envoy_dispatches_talk.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.kingdom_diplomacy.envoy_dispatches_talk.respond/note_draft_caution": {
+      "stance": "candor",
+      "responds_to": [
+        "kingdom_diplomacy.envoy_dispatches_talk.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.kingdom_diplomacy.followup/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "subject:kingdom_diplomacy.*"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.kingdom_justice.followup/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "subject:kingdom_justice.*"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.kingdom_justice.magistrate_docket_talk.respond/check_legal_standing": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_justice.magistrate_docket_talk.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.kingdom_justice.magistrate_docket_talk.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_justice.magistrate_docket_talk.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.kingdom_justice.magistrate_docket_talk.respond/note_due_process": {
+      "stance": "candor",
+      "responds_to": [
+        "kingdom_justice.magistrate_docket_talk.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.kingdom_local_affairs.followup/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "subject:kingdom_local_affairs.*"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.kingdom_local_affairs.settlement_ledger_check.respond/check_town_upkeep": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_local_affairs.settlement_ledger_check.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.kingdom_local_affairs.settlement_ledger_check.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_local_affairs.settlement_ledger_check.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.kingdom_local_affairs.settlement_ledger_check.respond/note_local_roster": {
+      "stance": "candor",
+      "responds_to": [
+        "kingdom_local_affairs.settlement_ledger_check.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.kingdom_politics_staffing.council_roster_talk.respond/ack_consent_rule": {
+      "stance": "candor",
+      "responds_to": [
+        "kingdom_politics_staffing.council_roster_talk.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.kingdom_politics_staffing.council_roster_talk.respond/discuss_vacant_offices": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_politics_staffing.council_roster_talk.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.kingdom_politics_staffing.council_roster_talk.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_politics_staffing.council_roster_talk.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.kingdom_politics_staffing.followup/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "subject:kingdom_politics_staffing.*"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.kingdom_public_concerns.commons_docket_talk.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_public_concerns.commons_docket_talk.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.kingdom_public_concerns.commons_docket_talk.respond/note_evidence_bar": {
+      "stance": "candor",
+      "responds_to": [
+        "kingdom_public_concerns.commons_docket_talk.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.kingdom_public_concerns.commons_docket_talk.respond/review_open_concerns": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_public_concerns.commons_docket_talk.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.kingdom_public_concerns.followup/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "subject:kingdom_public_concerns.*"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.kingdom_treasury.followup/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "subject:kingdom_treasury.*"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.kingdom_treasury.treasury_ledger_talk.respond/check_open_dues": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_treasury.treasury_ledger_talk.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.kingdom_treasury.treasury_ledger_talk.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_treasury.treasury_ledger_talk.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.kingdom_treasury.treasury_ledger_talk.respond/note_ledger_discipline": {
+      "stance": "candor",
+      "responds_to": [
+        "kingdom_treasury.treasury_ledger_talk.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.realm_court.audience_ready.respond/ask_how_decided": {
       "stance": "curiosity",
       "responds_to": [
@@ -1433,6 +4541,503 @@
       "answers_obligation": [
         "clarify"
       ]
+    },
+    "conversations.topic.kingdom_defence.more.respond/ask_field_command": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_defence.open.ask_enlist_garrison_ans",
+        "kingdom_defence.open.ask_borrowed_gear_ans"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.kingdom_defence.more.respond/ask_military_office_conflict": {
+      "stance": "curiosity",
+      "responds_to": [
+        "kingdom_defence.open.ask_enlist_garrison_ans",
+        "kingdom_defence.open.ask_borrowed_gear_ans"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.kingdom_defence.more.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_defence.open.ask_enlist_garrison_ans",
+        "kingdom_defence.open.ask_borrowed_gear_ans"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.kingdom_defence.open.respond/ask_borrowed_gear": {
+      "stance": "curiosity",
+      "responds_to": [
+        "kingdom_defence.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.kingdom_defence.open.respond/ask_enlist_garrison": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_defence.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.kingdom_defence.open.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_defence.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.kingdom_diplomacy.more.respond/ask_npc_ratify": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_diplomacy.open.ask_draft_vs_treaty_ans",
+        "kingdom_diplomacy.open.ask_treaty_clauses_ans"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.kingdom_diplomacy.more.respond/ask_why_angry": {
+      "stance": "curiosity",
+      "responds_to": [
+        "kingdom_diplomacy.open.ask_draft_vs_treaty_ans",
+        "kingdom_diplomacy.open.ask_treaty_clauses_ans"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.kingdom_diplomacy.more.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_diplomacy.open.ask_draft_vs_treaty_ans",
+        "kingdom_diplomacy.open.ask_treaty_clauses_ans"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.kingdom_diplomacy.open.respond/ask_draft_vs_treaty": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_diplomacy.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.kingdom_diplomacy.open.respond/ask_treaty_clauses": {
+      "stance": "curiosity",
+      "responds_to": [
+        "kingdom_diplomacy.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.kingdom_diplomacy.open.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_diplomacy.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.kingdom_justice.more.respond/ask_appeal_decision": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_justice.open.ask_clear_warrant_ans",
+        "kingdom_justice.open.ask_detained_rights_ans"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.kingdom_justice.more.respond/ask_check_petition": {
+      "stance": "curiosity",
+      "responds_to": [
+        "kingdom_justice.open.ask_clear_warrant_ans",
+        "kingdom_justice.open.ask_detained_rights_ans"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.kingdom_justice.more.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_justice.open.ask_clear_warrant_ans",
+        "kingdom_justice.open.ask_detained_rights_ans"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.kingdom_justice.open.respond/ask_clear_warrant": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_justice.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.kingdom_justice.open.respond/ask_detained_rights": {
+      "stance": "curiosity",
+      "responds_to": [
+        "kingdom_justice.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.kingdom_justice.open.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_justice.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.kingdom_local_affairs.more.respond/ask_small_tasks": {
+      "stance": "curiosity",
+      "responds_to": [
+        "kingdom_local_affairs.open.ask_local_priorities_ans",
+        "kingdom_local_affairs.open.ask_residence_rules_ans"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.kingdom_local_affairs.more.respond/ask_who_prioritizes": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_local_affairs.open.ask_local_priorities_ans",
+        "kingdom_local_affairs.open.ask_residence_rules_ans"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.kingdom_local_affairs.more.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_local_affairs.open.ask_local_priorities_ans",
+        "kingdom_local_affairs.open.ask_residence_rules_ans"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.kingdom_local_affairs.open.respond/ask_local_priorities": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_local_affairs.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.kingdom_local_affairs.open.respond/ask_residence_rules": {
+      "stance": "curiosity",
+      "responds_to": [
+        "kingdom_local_affairs.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.kingdom_local_affairs.open.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_local_affairs.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.kingdom_politics_staffing.more.respond/ask_charter_amend": {
+      "stance": "curiosity",
+      "responds_to": [
+        "kingdom_politics_staffing.open.ask_how_appoint_ans",
+        "kingdom_politics_staffing.open.ask_who_eligible_ans"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.kingdom_politics_staffing.more.respond/ask_player_consent": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_politics_staffing.open.ask_how_appoint_ans",
+        "kingdom_politics_staffing.open.ask_who_eligible_ans"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.kingdom_politics_staffing.more.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_politics_staffing.open.ask_how_appoint_ans",
+        "kingdom_politics_staffing.open.ask_who_eligible_ans"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.kingdom_politics_staffing.open.respond/ask_how_appoint": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_politics_staffing.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.kingdom_politics_staffing.open.respond/ask_who_eligible": {
+      "stance": "curiosity",
+      "responds_to": [
+        "kingdom_politics_staffing.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.kingdom_politics_staffing.open.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_politics_staffing.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.kingdom_public_concerns.more.respond/ask_reopen_concern": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_public_concerns.open.ask_what_concerns_qualify_ans",
+        "kingdom_public_concerns.open.ask_speaker_role_ans"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.kingdom_public_concerns.more.respond/ask_where_track_concerns": {
+      "stance": "curiosity",
+      "responds_to": [
+        "kingdom_public_concerns.open.ask_what_concerns_qualify_ans",
+        "kingdom_public_concerns.open.ask_speaker_role_ans"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.kingdom_public_concerns.more.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_public_concerns.open.ask_what_concerns_qualify_ans",
+        "kingdom_public_concerns.open.ask_speaker_role_ans"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.kingdom_public_concerns.open.respond/ask_speaker_role": {
+      "stance": "curiosity",
+      "responds_to": [
+        "kingdom_public_concerns.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.kingdom_public_concerns.open.respond/ask_what_concerns_qualify": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_public_concerns.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.kingdom_public_concerns.open.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_public_concerns.open"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.kingdom_treasury.more.respond/ask_job_payout": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_treasury.open.ask_pay_taxes_ans",
+        "kingdom_treasury.open.ask_hardship_relief_ans"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.kingdom_treasury.more.respond/ask_treasurer_post": {
+      "stance": "curiosity",
+      "responds_to": [
+        "kingdom_treasury.open.ask_pay_taxes_ans",
+        "kingdom_treasury.open.ask_hardship_relief_ans"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.kingdom_treasury.more.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_treasury.open.ask_pay_taxes_ans",
+        "kingdom_treasury.open.ask_hardship_relief_ans"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.topic.kingdom_treasury.open.respond/ask_hardship_relief": {
+      "stance": "curiosity",
+      "responds_to": [
+        "kingdom_treasury.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.topic.kingdom_treasury.open.respond/ask_pay_taxes": {
+      "stance": "practical_help",
+      "responds_to": [
+        "kingdom_treasury.open"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.topic.kingdom_treasury.open.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "kingdom_treasury.open"
+      ],
+      "tone": "plain",
+      "exit": true
     }
   }
 }

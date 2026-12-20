@@ -3731,6 +3731,167 @@
         "opening_beat": "interests.the_part_that_still_amuses_me.open"
       }
     },
+    "topic.kingdom_defence.garrison_watch_talk": {
+      "purpose": "topic:kingdom_defence",
+      "shape": "problem_solve",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "integrations": [
+          "mcakingdoms"
+        ]
+      },
+      "selection": {
+        "base_priority": 36,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.kingdom_defence.garrison_watch_talk.respond",
+        "opening_beat": "kingdom_defence.garrison_watch_talk.open"
+      }
+    },
+    "topic.kingdom_diplomacy.envoy_dispatches_talk": {
+      "purpose": "topic:kingdom_diplomacy",
+      "shape": "problem_solve",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "integrations": [
+          "mcakingdoms"
+        ]
+      },
+      "selection": {
+        "base_priority": 36,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.kingdom_diplomacy.envoy_dispatches_talk.respond",
+        "opening_beat": "kingdom_diplomacy.envoy_dispatches_talk.open"
+      }
+    },
+    "topic.kingdom_justice.magistrate_docket_talk": {
+      "purpose": "topic:kingdom_justice",
+      "shape": "problem_solve",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "integrations": [
+          "mcakingdoms"
+        ]
+      },
+      "selection": {
+        "base_priority": 36,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.kingdom_justice.magistrate_docket_talk.respond",
+        "opening_beat": "kingdom_justice.magistrate_docket_talk.open"
+      }
+    },
+    "topic.kingdom_local_affairs.settlement_ledger_check": {
+      "purpose": "topic:kingdom_local_affairs",
+      "shape": "problem_solve",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "integrations": [
+          "mcakingdoms"
+        ]
+      },
+      "selection": {
+        "base_priority": 36,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.kingdom_local_affairs.settlement_ledger_check.respond",
+        "opening_beat": "kingdom_local_affairs.settlement_ledger_check.open"
+      }
+    },
+    "topic.kingdom_politics_staffing.council_roster_talk": {
+      "purpose": "topic:kingdom_politics_staffing",
+      "shape": "problem_solve",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "integrations": [
+          "mcakingdoms"
+        ]
+      },
+      "selection": {
+        "base_priority": 36,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.kingdom_politics_staffing.council_roster_talk.respond",
+        "opening_beat": "kingdom_politics_staffing.council_roster_talk.open"
+      }
+    },
+    "topic.kingdom_public_concerns.commons_docket_talk": {
+      "purpose": "topic:kingdom_public_concerns",
+      "shape": "problem_solve",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "integrations": [
+          "mcakingdoms"
+        ]
+      },
+      "selection": {
+        "base_priority": 36,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.kingdom_public_concerns.commons_docket_talk.respond",
+        "opening_beat": "kingdom_public_concerns.commons_docket_talk.open"
+      }
+    },
+    "topic.kingdom_treasury.treasury_ledger_talk": {
+      "purpose": "topic:kingdom_treasury",
+      "shape": "problem_solve",
+      "profile": {
+        "ages": [
+          "adult"
+        ]
+      },
+      "context": {
+        "integrations": [
+          "mcakingdoms"
+        ]
+      },
+      "selection": {
+        "base_priority": 36,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 3
+      },
+      "route": {
+        "question": "conversations.scene.kingdom_treasury.treasury_ledger_talk.respond",
+        "opening_beat": "kingdom_treasury.treasury_ledger_talk.open"
+      }
+    },
     "topic.kobold_ways.den_craft": {
       "purpose": "topic:kobold_ways",
       "shape": "observe",

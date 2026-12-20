@@ -153,6 +153,13 @@ public final class ContentCompiler {
         topicRomanticExpansion.put(topic, required);
     }
 
+    /** Topics gated behind MCA: Kingdoms 0.6.0+ conversational governance; written as kingdom_audience. */
+    private final Map<String, Boolean> topicKingdomAudience = new TreeMap<>();
+
+    void ownTopicKingdomAudience(String topic, boolean required) {
+        topicKingdomAudience.put(topic, required);
+    }
+
     /** Topics gated behind MCA Social Expansion; written to the catalog row as social_expansion. */
     private final Map<String, Boolean> topicSocialExpansion = new TreeMap<>();
 
@@ -715,6 +722,19 @@ public final class ContentCompiler {
             if (before == authored.getValue() && (authored.getValue() || !row.has("realm_contact"))) continue;
             if (authored.getValue()) row.addProperty("realm_contact", true);
             else row.remove("realm_contact");
+            changed = true;
+        }
+        for (Map.Entry<String, Boolean> authored : topicKingdomAudience.entrySet()) {
+            JsonObject row = topics.has(authored.getKey()) && topics.get(authored.getKey()).isJsonObject()
+                    ? topics.getAsJsonObject(authored.getKey()) : null;
+            if (row == null) {
+                throw new IllegalStateException("authored topic '" + authored.getKey()
+                        + "' has no runtime catalog row");
+            }
+            boolean before = row.has("kingdom_audience") && row.get("kingdom_audience").getAsBoolean();
+            if (before == authored.getValue() && (authored.getValue() || !row.has("kingdom_audience"))) continue;
+            if (authored.getValue()) row.addProperty("kingdom_audience", true);
+            else row.remove("kingdom_audience");
             changed = true;
         }
         for (Map.Entry<String, Boolean> authored : topicTownstead.entrySet()) {

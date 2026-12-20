@@ -8,11 +8,15 @@
 
 Deeper, less repetitive villager conversations for **Minecraft Comes Alive: Reborn**.
 
-Shared gameplay and content track the Forge 1.20.1 line at **2.0.4**. Start with the
+Shared gameplay and content track the Forge 1.20.1 line at **2.1.0**. Start with the
 [documentation hub](docs/README.md) or [Getting Started](docs/GETTING_STARTED.md) for player guides,
 [commands](docs/COMMANDS.md), [configuration](docs/CONFIGURATION.md), [compatibility](docs/COMPATIBILITY.md),
 [pack authoring](docs/PACK_AUTHORS.md), and the [FAQ](docs/FAQ.md). The parity manifest for each release
 lives in `tools/parity/`.
+
+## Features (2.1.0)
+
+- **MCA: Kingdoms `0.6.0+` Conversational Governance Companion (Protocol `11`).** Strict reflection-only integration via `KingdomAudienceBridge` (`contractVersion == 1`, zero static Kingdoms bytecode links) adding conditional sidebar governance tabs (**Local Affairs**, **Politics**, **Diplomacy**, **Treasury**, **Justice**, **Defence**, plus **Work** entries) with original medieval icons in `CINEMATIC` dialogue, a compact **Kingdom Affairs** overlay in `RESPONSIVE`/`MINIMAL`/`MCA_ORIGINAL` styles, reflective specialist handoffs to Kingdoms' Task Hub and War Room (`ClientChoiceMessages.registerChildScreen`), private EN/PT chat governance routing requiring explicit option numbers to commit, 7 `kingdom_audience`-gated branching topic packs (`87` catalog topics total), client display-only `[kingdoms]` toggles, and Cinematic SPI fixes (`hideWhenEmpty`, subtitles/disabled reasons, clickable highlighted confirmations, proven-identity deduplication). Degrades cleanly when Kingdoms is absent, Standalone, older than `0.6.0`, or Living Realms is disabled.
 
 ## Features (2.0.4)
 
