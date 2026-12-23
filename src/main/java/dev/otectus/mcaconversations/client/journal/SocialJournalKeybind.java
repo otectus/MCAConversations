@@ -3,8 +3,6 @@ package dev.otectus.mcaconversations.client.journal;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.McaConversationsConfig;
-import dev.otectus.mcaconversations.network.ConversationsNetwork;
-import dev.otectus.mcaconversations.network.SocialJournalActionC2SPacket;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
@@ -14,8 +12,6 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
-
-import java.util.Optional;
 
 /**
  * Keybind ({@code J} by default, rebindable) opening the restrained social journal screen.

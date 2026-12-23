@@ -111,6 +111,53 @@
       ],
       "category": "topics"
     },
+    "scene.work.delightchef.short_feast.active.ask_delivery_reminder": {
+      "question": "conversations.scene.work.delightchef.short_feast.active.respond",
+      "answer": "ask_delivery_reminder",
+      "context": "conversations.scene.work.delightchef.short_feast.active.respond",
+      "keywords": {
+        "remind": 1.8,
+        "need": 1.8,
+        "when": 1.8,
+        "give": 0.8
+      },
+      "requiresAny": [
+        "remind",
+        "need",
+        "when"
+      ],
+      "phrases": [
+        "remind me what you need and by when",
+        "remind me what you need",
+        "how do i give it to you and when",
+        "me lembra o que precisa e ate quando"
+      ],
+      "category": "topics"
+    },
+    "scene.work.delightchef.short_feast.active.say_still_working_on_it": {
+      "question": "conversations.scene.work.delightchef.short_feast.active.respond",
+      "answer": "say_still_working_on_it",
+      "context": "conversations.scene.work.delightchef.short_feast.active.respond",
+      "keywords": {
+        "working": 1.8,
+        "soon": 1.8,
+        "gathering": 1.8,
+        "still": 0.8,
+        "bringing": 0.8
+      },
+      "requiresAny": [
+        "working",
+        "soon",
+        "gathering"
+      ],
+      "phrases": [
+        "im still working on bringing it soon",
+        "i am still working on bringing it soon",
+        "still gathering what you need",
+        "ainda estou providenciando ja trago"
+      ],
+      "category": "topics"
+    },
     "scene.work.delightchef.short_feast.blocked.advise_saying_so": {
       "question": "conversations.scene.work.delightchef.short_feast.blocked.respond",
       "answer": "advise_saying_so",
@@ -183,6 +230,58 @@
         "i can bring carrots for the pot",
         "let me fetch carrots for that",
         "posso trazer umas cenouras pra ca"
+      ],
+      "category": "topics"
+    },
+    "scene.work.delightchef.short_feast.failed.apologize_missed_delivery": {
+      "question": "conversations.scene.work.delightchef.short_feast.failed.respond",
+      "answer": "apologize_missed_delivery",
+      "context": "conversations.scene.work.delightchef.short_feast.failed.respond",
+      "keywords": {
+        "sorry": 1.8,
+        "missed": 1.8,
+        "held": 1.8,
+        "got": 0.8,
+        "bringing": 0.8,
+        "time": 0.8,
+        "window": 0.8
+      },
+      "requiresAny": [
+        "sorry",
+        "missed",
+        "held"
+      ],
+      "phrases": [
+        "sorry i got held up and missed it",
+        "sorry i missed bringing that in time",
+        "i got held up and missed the window",
+        "desculpa o atraso acabei perdendo o prazo"
+      ],
+      "category": "topics"
+    },
+    "scene.work.delightchef.short_feast.failed.ask_how_it_turned_out": {
+      "question": "conversations.scene.work.delightchef.short_feast.failed.respond",
+      "answer": "ask_how_it_turned_out",
+      "context": "conversations.scene.work.delightchef.short_feast.failed.respond",
+      "keywords": {
+        "workaround": 1.8,
+        "hold": 1.8,
+        "turn": 1.8,
+        "makeshift": 0.8,
+        "fix": 0.8,
+        "out": 0.8,
+        "end": 0.8
+      },
+      "requiresAny": [
+        "workaround",
+        "hold",
+        "turn"
+      ],
+      "phrases": [
+        "did your workaround hold up",
+        "did the makeshift fix hold up",
+        "how did it turn out in the end",
+        "o improviso aguentou bem"
       ],
       "category": "topics"
     },
@@ -374,6 +473,53 @@
       ],
       "category": "topics"
     },
+    "scene.work.delightcook.bruised_deliveries.active.ask_delivery_reminder": {
+      "question": "conversations.scene.work.delightcook.bruised_deliveries.active.respond",
+      "answer": "ask_delivery_reminder",
+      "context": "conversations.scene.work.delightcook.bruised_deliveries.active.respond",
+      "keywords": {
+        "remind": 1.8,
+        "need": 1.8,
+        "when": 1.8,
+        "give": 0.8
+      },
+      "requiresAny": [
+        "remind",
+        "need",
+        "when"
+      ],
+      "phrases": [
+        "remind me what you need and by when",
+        "remind me what you need",
+        "how do i give it to you and when",
+        "me lembra o que precisa e ate quando"
+      ],
+      "category": "topics"
+    },
+    "scene.work.delightcook.bruised_deliveries.active.say_still_working_on_it": {
+      "question": "conversations.scene.work.delightcook.bruised_deliveries.active.respond",
+      "answer": "say_still_working_on_it",
+      "context": "conversations.scene.work.delightcook.bruised_deliveries.active.respond",
+      "keywords": {
+        "working": 1.8,
+        "soon": 1.8,
+        "gathering": 1.8,
+        "still": 0.8,
+        "bringing": 0.8
+      },
+      "requiresAny": [
+        "working",
+        "soon",
+        "gathering"
+      ],
+      "phrases": [
+        "im still working on bringing it soon",
+        "i am still working on bringing it soon",
+        "still gathering what you need",
+        "ainda estou providenciando ja trago"
+      ],
+      "category": "topics"
+    },
     "scene.work.delightcook.bruised_deliveries.blocked.advise_refusing": {
       "question": "conversations.scene.work.delightcook.bruised_deliveries.blocked.respond",
       "answer": "advise_refusing",
@@ -427,6 +573,58 @@
         "i can bring you potatoes this week",
         "let me fetch potatoes for the kitchen",
         "posso trazer batatas boas essa semana"
+      ],
+      "category": "topics"
+    },
+    "scene.work.delightcook.bruised_deliveries.failed.apologize_missed_delivery": {
+      "question": "conversations.scene.work.delightcook.bruised_deliveries.failed.respond",
+      "answer": "apologize_missed_delivery",
+      "context": "conversations.scene.work.delightcook.bruised_deliveries.failed.respond",
+      "keywords": {
+        "sorry": 1.8,
+        "missed": 1.8,
+        "held": 1.8,
+        "got": 0.8,
+        "bringing": 0.8,
+        "time": 0.8,
+        "window": 0.8
+      },
+      "requiresAny": [
+        "sorry",
+        "missed",
+        "held"
+      ],
+      "phrases": [
+        "sorry i got held up and missed it",
+        "sorry i missed bringing that in time",
+        "i got held up and missed the window",
+        "desculpa o atraso acabei perdendo o prazo"
+      ],
+      "category": "topics"
+    },
+    "scene.work.delightcook.bruised_deliveries.failed.ask_how_it_turned_out": {
+      "question": "conversations.scene.work.delightcook.bruised_deliveries.failed.respond",
+      "answer": "ask_how_it_turned_out",
+      "context": "conversations.scene.work.delightcook.bruised_deliveries.failed.respond",
+      "keywords": {
+        "workaround": 1.8,
+        "hold": 1.8,
+        "turn": 1.8,
+        "makeshift": 0.8,
+        "fix": 0.8,
+        "out": 0.8,
+        "end": 0.8
+      },
+      "requiresAny": [
+        "workaround",
+        "hold",
+        "turn"
+      ],
+      "phrases": [
+        "did your workaround hold up",
+        "did the makeshift fix hold up",
+        "how did it turn out in the end",
+        "o improviso aguentou bem"
       ],
       "category": "topics"
     },

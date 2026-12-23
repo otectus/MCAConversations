@@ -1,6 +1,7 @@
 package dev.otectus.mcaconversations.mixin;
 
 import dev.otectus.mcaconversations.McaConversations;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge;
 import dev.otectus.mcaconversations.conversation.ChoiceSelectionService;
 import dev.otectus.mcaconversations.conversation.ConversationGuard;
 import dev.otectus.mcaconversations.conversation.ConversationSession;
@@ -45,7 +46,7 @@ import java.util.UUID;
 @Mixin(targets = {
         "forge.net.mca.network.c2s.InteractionDialogueMessage",
         "forge.net.conczin.mca.network.c2s.InteractionDialogueMessage",
-}, remap = false)
+}, priority = 950, remap = false)
 public abstract class InteractionDialogueMessageMixin {
 
     @Shadow
@@ -69,17 +70,42 @@ public abstract class InteractionDialogueMessageMixin {
         if (mcaconversations$scoped) {
             mcaconversations$scoped = false;
             dev.otectus.mcaconversations.conversation.DialoguePairScope.closeCurrent();
+            // Native MCA dialogue ran on passthrough (e.g. keepDialogueGuiOpen=false or non-owned
+            // interact state): credit spoken contact if this was a genuine spoken reply rather than
+            // hub/menu navigation. Deduplicated per tick in SocialJournalService.
+            if (player != null && villagerUUID != null) {
+                try {
+                    net.minecraft.world.entity.Entity villager = player.serverLevel().getEntity(villagerUUID);
+                    if (villager != null) {
+                        boolean chatRedirectsToHub = dev.otectus.mcaconversations.McaConversationsConfig
+                                .hubEntryMode().replacesMcaChat()
+                                && dev.otectus.mcaconversations.compat.TownsteadStoryPolicy
+                                        .genericAllowed(villager, player);
+                        dev.otectus.mcaconversations.conversation.Relationships.creditNativeSpokenExchange(
+                                villager, player, question, answer, chatRedirectsToHub);
+                    }
+                } catch (Throwable t) {
+                    McaConversations.LOGGER.debug("Native dialogue contact credit failed; ignoring", t);
+                }
+            }
         }
     }
 
     @Inject(method = "receive", at = @At("HEAD"), cancellable = true, require = 0)
     private void mcaconversations$validateSubmission(ServerPlayer player, CallbackInfo ci) {
-        if (!ConversationGuard.isOurQuestion(question) && !TopicGate.isCatalogStarter(question, answer)) {
-            if (NativeGuiIntegration.tryHandleNativeDialogueSubmission(player, villagerUUID, question, answer)) {
+        if (player != null && villagerUUID != null) {
+            net.minecraft.world.entity.Entity entity = player.serverLevel().getEntity(villagerUUID);
+            if (entity != null && !MobCompatBridge.mayDialogue(entity, player)) {
                 ci.cancel();
                 return;
             }
-            // MCA's own receive runs next and may resolve "chat": name the pair for the redirect.
+        }
+        if (!ConversationGuard.isOurQuestion(question) && !TopicGate.isCatalogStarter(question, answer)) {
+            if (NativeGuiIntegration.handleNativeDialogueSubmission(player, villagerUUID, question, answer).enteredMca()) {
+                ci.cancel();
+                return;
+            }
+            // MCA's own receive runs next ONLY on NOT_DISPATCHED: name the pair for the redirect.
             // Closed at RETURN; a throw leaves a scope that goes stale at the next tick.
             dev.otectus.mcaconversations.conversation.DialoguePairScope.push(player, villagerUUID);
             mcaconversations$scoped = true;

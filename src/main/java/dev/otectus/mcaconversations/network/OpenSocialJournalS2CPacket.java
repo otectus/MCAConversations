@@ -7,11 +7,13 @@ import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
-/** Protocol 7 packet 15: requests the client to open its restrained social journal screen. */
+/** Protocol 7+ packet 15: requests the client to open its restrained social journal screen. */
 public record OpenSocialJournalS2CPacket(int initialTab) {
 
+    public static final int MAX_TAB_INDEX = 4;
+
     public OpenSocialJournalS2CPacket {
-        initialTab = Math.max(0, Math.min(2, initialTab));
+        initialTab = Math.max(0, Math.min(MAX_TAB_INDEX, initialTab));
     }
 
     static void encode(OpenSocialJournalS2CPacket message, FriendlyByteBuf buf) {

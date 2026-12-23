@@ -1,0 +1,77 @@
+{
+  "answers": [
+    {
+      "name": "ask_delivery_reminder",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.cartographer.stalled_survey.active.reminded"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.cartographer.paper",
+              "deltas": {
+                "familiarity": 1
+              }
+            },
+            "conversations_thread": {
+              "op": "open",
+              "template": "work.cartographer.stalled_survey"
+            },
+            "next": "conversations.scene.work.cartographer.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.cartographer.stalled_survey.active.reminded"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "say_still_working_on_it",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.cartographer.stalled_survey.active.patient"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.cartographer.paper",
+              "deltas": {
+                "trust": 1
+              }
+            },
+            "conversations_thread": {
+              "op": "open",
+              "template": "work.cartographer.stalled_survey"
+            },
+            "next": "conversations.scene.work.cartographer.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.cartographer.stalled_survey.active.patient"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.profession",
+            "conversations_say": {
+              "phrase": "conversations.work.prof.cartographer.leave"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

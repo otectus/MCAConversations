@@ -37,6 +37,7 @@ public final class DynamicAudienceChatRouter {
             String categoryId,
             List<KingdomAudienceBridge.OptionView> listedOptions,
             UUID backHandle,
+            UUID checkOperationId,
             long updatedTick) {
     }
 
@@ -78,6 +79,12 @@ public final class DynamicAudienceChatRouter {
                 "mandado", "fianca", "detido", "me render", "justica")) {
             return Optional.of("mcakingdoms:justice");
         }
+        // Espionage & frontier reconnaissance (EN + PT)
+        if (containsAny(s, "espionage", "spymaster", "spy", "scout", "sabotage", "covert", "intel",
+                "intelligence", "whispers", "frontier", "recon", "reconnaissance", "espionagem",
+                "espiar", "espiao", "batedor", "sabotagem", "fronteira", "inteligencia")) {
+            return Optional.of("mcakingdoms:espionage");
+        }
         // Defence (EN + PT)
         if (containsAny(s, "defence", "defense", "garrison", "campaign", "patrol", "muster", "enlist",
                 "defesa", "guarnicao", "campanha", "patrulha", "alistar")) {
@@ -108,27 +115,45 @@ public final class DynamicAudienceChatRouter {
         };
     }
 
-    /** Parses an explicit standalone digit ("1".."8") for an active listed turn; rejects everything else. */
+    /** Parses an explicit standalone choice number ("1".."99") for an active listed turn; rejects everything else. */
     public static OptionalInt parseExplicitNumber(String rawMessage, int maxOptions) {
         if (rawMessage == null || maxOptions <= 0) return OptionalInt.empty();
         String trimmed = rawMessage.strip();
-        if (trimmed.length() != 1 || !Character.isDigit(trimmed.charAt(0))) {
+        if (trimmed.isEmpty() || trimmed.length() > 2) {
             return OptionalInt.empty();
         }
-        int n = trimmed.charAt(0) - '0';
+        for (int i = 0; i < trimmed.length(); i++) {
+            if (!Character.isDigit(trimmed.charAt(i))) {
+                return OptionalInt.empty();
+            }
+        }
+        int n = Integer.parseInt(trimmed);
         return (n >= 1 && n <= maxOptions) ? OptionalInt.of(n) : OptionalInt.empty();
     }
 
-    /** Parses "<digit> <search/note text>" strictly for options that declare {@code acceptsInput == true}. */
+    /** Parses "<number> <search/note text>" strictly for options that declare {@code acceptsInput == true}. */
     public static Optional<Map.Entry<Integer, String>> parseNumberWithInput(String rawMessage, int maxOptions) {
         if (rawMessage == null || maxOptions <= 0) return Optional.empty();
         String trimmed = rawMessage.strip();
-        if (trimmed.length() < 3 || !Character.isDigit(trimmed.charAt(0)) || !Character.isWhitespace(trimmed.charAt(1))) {
+        int space = -1;
+        for (int i = 0; i < trimmed.length(); i++) {
+            if (Character.isWhitespace(trimmed.charAt(i))) {
+                space = i;
+                break;
+            }
+        }
+        if (space <= 0 || space > 2) {
             return Optional.empty();
         }
-        int n = trimmed.charAt(0) - '0';
+        String numPart = trimmed.substring(0, space);
+        for (int i = 0; i < numPart.length(); i++) {
+            if (!Character.isDigit(numPart.charAt(i))) {
+                return Optional.empty();
+            }
+        }
+        int n = Integer.parseInt(numPart);
         if (n < 1 || n > maxOptions) return Optional.empty();
-        String rest = trimmed.substring(2).strip();
+        String rest = trimmed.substring(space + 1).strip();
         if (rest.isEmpty()) return Optional.empty();
         return Optional.of(Map.entry(n, rest.length() > 256 ? rest.substring(0, 256) : rest));
     }
@@ -150,15 +175,28 @@ public final class DynamicAudienceChatRouter {
         ChatAudienceTurn active = ACTIVE_TURNS.get(player.getUUID());
         if (active != null) {
             if (!active.villagerId().equals(villager.getUUID()) || now - active.updatedTick() > CHAT_PAGE_TTL_TICKS) {
-                ACTIVE_TURNS.remove(player.getUUID());
+                closeTurn(player, active, CloseReason.TIMED_OUT);
                 active = null;
             }
         }
         if (active != null) {
             if ("cancel".equals(norm) || "cancelar".equals(norm) || "nevermind".equals(norm)) {
-                ACTIVE_TURNS.remove(player.getUUID());
-                KingdomAudienceBridge.close(player, active.sessionId());
-                sendPrivateLine(player, villager, "Alright, we'll leave that aside.");
+                closeTurn(player, active, CloseReason.COMPLETED);
+                sendPrivateComponent(player, villager,
+                        Component.translatable("mcaconversations.audience.chat.cancelled"));
+                return true;
+            }
+            if (("check".equals(norm) || "status".equals(norm) || "verificar".equals(norm))
+                    && active.checkOperationId() != null) {
+                Map<String, Object> result = KingdomAudienceBridge.check(player, active.checkOperationId());
+                Object rawSummary = result == null ? null : result.getOrDefault("summary", result.get("message"));
+                String summary = rawSummary == null ? "" : String.valueOf(rawSummary);
+                if (summary.isBlank()) {
+                    sendPrivateComponent(player, villager,
+                            Component.translatable("mcaconversations.audience.chat.check_none"));
+                } else {
+                    sendPrivateLine(player, villager, summary);
+                }
                 return true;
             }
             if (("back".equals(norm) || "voltar".equals(norm)) && active.backHandle() != null) {
@@ -166,16 +204,20 @@ public final class DynamicAudienceChatRouter {
             }
             if (isBareAffirmation(norm)) {
                 // Explicitly refuse bare "yes"/"sim" on a governance turn so players never commit accidentally.
-                sendPrivateLine(player, villager,
-                        "Type the exact option number shown above to confirm or choose, or type 'cancel'.");
+                sendPrivateComponent(player, villager,
+                        Component.translatable("mcaconversations.audience.chat.confirm_number_required"));
                 return true;
             }
             OptionalInt explicit = parseExplicitNumber(message, active.listedOptions().size());
             if (explicit.isPresent()) {
                 KingdomAudienceBridge.OptionView chosen = active.listedOptions().get(explicit.getAsInt() - 1);
                 if (!chosen.enabled()) {
-                    sendPrivateLine(player, villager,
-                            chosen.disabledReason().isBlank() ? "That option isn't available right now." : chosen.disabledReason());
+                    if (chosen.disabledReason().isBlank()) {
+                        sendPrivateComponent(player, villager,
+                                Component.translatable("mcaconversations.audience.chat.option_unavailable"));
+                    } else {
+                        sendPrivateLine(player, villager, chosen.disabledReason());
+                    }
                     return true;
                 }
                 return advanceTurn(player, villager, active, chosen.choiceHandle(), "", now);
@@ -203,6 +245,7 @@ public final class DynamicAudienceChatRouter {
         UUID sessionId = handleOpt.get().sessionId();
         Optional<KingdomAudienceBridge.PageView> pageOpt = DynamicAudienceService.openForChat(player, villager, sessionId);
         if (pageOpt.isEmpty()) {
+            ConversationLifecycle.terminate(handleOpt.get(), CloseReason.COMPLETED);
             return false;
         }
         KingdomAudienceBridge.PageView page = pageOpt.get();
@@ -223,20 +266,34 @@ public final class DynamicAudienceChatRouter {
         return true;
     }
 
+    private static void closeTurn(ServerPlayer player, ChatAudienceTurn turn, CloseReason reason) {
+        if (player == null || turn == null) {
+            return;
+        }
+        ACTIVE_TURNS.remove(player.getUUID(), turn);
+        KingdomAudienceBridge.close(player, turn.sessionId());
+        ConversationLifecycle.terminateIfCurrent(player.getUUID(), turn.sessionId(), turn.villagerId(), reason);
+    }
+
     private static boolean advanceTurn(ServerPlayer player, Entity villager, ChatAudienceTurn active,
                                        UUID choiceHandle, String optionalInput, long now) {
         Optional<KingdomAudienceBridge.PageView> nextOpt = DynamicAudienceService.selectForChat(
                 player, villager, active.sessionId(), active.pageRevision(), choiceHandle, optionalInput);
         if (nextOpt.isEmpty()) {
-            ACTIVE_TURNS.remove(player.getUUID());
-            sendPrivateLine(player, villager, "That option expired. Ask again if you still want to review it.");
+            closeTurn(player, active, CloseReason.TIMED_OUT);
+            sendPrivateComponent(player, villager,
+                    Component.translatable("mcaconversations.audience.chat.expired"));
             return true;
         }
         KingdomAudienceBridge.PageView next = nextOpt.get();
         if (!next.ok()) {
-            ACTIVE_TURNS.remove(player.getUUID());
-            sendPrivateLine(player, villager,
-                    next.speakerLine().isBlank() ? "That couldn't be completed right now." : next.speakerLine());
+            closeTurn(player, active, CloseReason.COMPLETED);
+            if (next.speakerLine().isBlank()) {
+                sendPrivateComponent(player, villager,
+                        Component.translatable("mcaconversations.audience.chat.refused"));
+            } else {
+                sendPrivateLine(player, villager, next.speakerLine());
+            }
             return true;
         }
         String targetCat = !next.activeCategoryId().isBlank() ? next.activeCategoryId() : active.categoryId();
@@ -258,11 +315,15 @@ public final class DynamicAudienceChatRouter {
         }
         if (chosen == null) {
             ACTIVE_TURNS.remove(player.getUUID());
-            sendPrivateLine(player, villager, "There's no kingdom business I can handle here right now.");
+            KingdomAudienceBridge.close(player, sessionId);
+            ConversationLifecycle.terminateIfCurrent(player.getUUID(), sessionId, villager.getUUID(), CloseReason.COMPLETED);
+            sendPrivateComponent(player, villager,
+                    Component.translatable("mcaconversations.audience.chat.none_available"));
             return;
         }
         String line = page.speakerLine();
-        if (!page.statusLine().isBlank()) {
+        String scope = page.handoffPrefill().getOrDefault("_scope", "").trim();
+        if (!page.statusLine().isBlank() && !page.statusLine().trim().equals(scope)) {
             line = line.isBlank() ? page.statusLine() : line + " (" + page.statusLine() + ")";
         }
         if (!line.isBlank()) {
@@ -283,19 +344,29 @@ public final class DynamicAudienceChatRouter {
             }
             player.sendSystemMessage(row);
         }
+        StringBuilder hints = new StringBuilder();
         if (page.canBack() && page.backChoiceHandle() != null) {
-            player.sendSystemMessage(Component.literal("  [back / cancel]").withStyle(ChatFormatting.DARK_GRAY));
+            hints.append("back / ");
         }
+        if (page.checkOperationId() != null) {
+            hints.append("check / ");
+        }
+        hints.append("cancel");
+        player.sendSystemMessage(Component.literal("  [" + hints + "]").withStyle(ChatFormatting.DARK_GRAY));
         ACTIVE_TURNS.put(player.getUUID(), new ChatAudienceTurn(
                 sessionId, villager.getUUID(), page.pageRevision(), chosen.id(),
-                opts, page.backChoiceHandle(), now));
+                opts, page.backChoiceHandle(), page.checkOperationId(), now));
     }
 
     private static void sendPrivateLine(ServerPlayer player, Entity villager, String text) {
+        sendPrivateComponent(player, villager, Component.literal(text));
+    }
+
+    private static void sendPrivateComponent(ServerPlayer player, Entity villager, Component content) {
         Component msg = Component.literal("<").withStyle(ChatFormatting.GOLD)
                 .append(villager.getDisplayName().copy().withStyle(ChatFormatting.GOLD))
                 .append(Component.literal("> ").withStyle(ChatFormatting.GOLD))
-                .append(Component.literal(text).withStyle(ChatFormatting.WHITE));
+                .append(content.copy().withStyle(ChatFormatting.WHITE));
         player.sendSystemMessage(msg);
     }
 

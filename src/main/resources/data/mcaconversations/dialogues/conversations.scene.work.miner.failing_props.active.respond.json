@@ -1,0 +1,77 @@
+{
+  "answers": [
+    {
+      "name": "ask_delivery_reminder",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.miner.failing_props.active.reminded"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.miner.props",
+              "deltas": {
+                "familiarity": 1
+              }
+            },
+            "conversations_thread": {
+              "op": "open",
+              "template": "work.miner.failing_props"
+            },
+            "next": "conversations.scene.work.miner.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.miner.failing_props.active.reminded"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "say_still_working_on_it",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.miner.failing_props.active.patient"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.miner.props",
+              "deltas": {
+                "trust": 1
+              }
+            },
+            "conversations_thread": {
+              "op": "open",
+              "template": "work.miner.failing_props"
+            },
+            "next": "conversations.scene.work.miner.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.miner.failing_props.active.patient"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.profession",
+            "conversations_say": {
+              "phrase": "conversations.work.prof.miner.leave"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

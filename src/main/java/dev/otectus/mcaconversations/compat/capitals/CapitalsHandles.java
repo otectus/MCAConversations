@@ -461,13 +461,13 @@ final class CapitalsHandles {
     }
 
     static String familyNodeName(Object level, UUID entity) {
-        return has(CapitalsCapability.NAMES)
+        return R.has(CapitalsBinding.FAMILY_NODE_NAME)
                 ? asString(ref("getFamilyNodeName", H_FAMILY_NAME, level, entity)) : "";
     }
 
     /** Capitals' own view of an MCA village name. Only a fallback; ours is asked first. */
     static String villageName(Object level, int villageId) {
-        return has(CapitalsCapability.NAMES)
+        return R.has(CapitalsBinding.VILLAGE_NAME)
                 ? asString(ref("getVillageName", H_VILLAGE_NAME, level, villageId)) : "";
     }
 

@@ -14,7 +14,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.AABB;
 
-import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -55,38 +54,50 @@ public final class SocialInitiativeEngine {
             long proposedTick) {
     }
 
-    private record PairKey(UUID villagerId, UUID playerId) {
-    }
-
-    private static final int MAX_STATE_ENTRIES = 2048;
+    public static final long PENDING_OFFER_TTL_TICKS = 2_400L;
+    private static final int MAX_TRACKED_PLAYERS = 512;
+    private static final int MAX_VILLAGERS_PER_PLAYER = 128;
     private static final long POSTPONE_COOLDOWN_TICKS = 1_200L;
     private static final long DECLINE_COOLDOWN_TICKS = 6_000L;
     private static final long IGNORE_COOLDOWN_TICKS = 2_400L;
     private static final long COMBAT_QUIET_TICKS = 200L;
 
-    private static final Map<PairKey, Long> COOLDOWN_UNTIL_TICK = Collections.synchronizedMap(
-            new LinkedHashMap<>(64, 0.75F, true) {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<PairKey, Long> eldest) {
-                    return size() > MAX_STATE_ENTRIES;
-                }
-            });
+    private static final Object STATE_LOCK = new Object();
 
-    private static final Map<PairKey, DailyCount> DAILY_COUNTS = Collections.synchronizedMap(
-            new LinkedHashMap<>(64, 0.75F, true) {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<PairKey, DailyCount> eldest) {
-                    return size() > MAX_STATE_ENTRIES;
-                }
-            });
+    private static final Map<UUID, Map<UUID, Long>> COOLDOWN_UNTIL_BY_PLAYER =
+            newBoundedPlayerMap();
 
-    private static final Map<UUID, Long> PLAYER_LAST_INITIATIVE = Collections.synchronizedMap(
+    private static final Map<UUID, Map<UUID, DailyCount>> DAILY_COUNTS_BY_PLAYER =
+            newBoundedPlayerMap();
+
+    private static final Map<UUID, Map<UUID, Long>> PENDING_OFFERS_BY_PLAYER =
+            newBoundedPlayerMap();
+
+    private static final Map<UUID, Long> PLAYER_LAST_INITIATIVE =
             new LinkedHashMap<>(64, 0.75F, true) {
                 @Override
                 protected boolean removeEldestEntry(Map.Entry<UUID, Long> eldest) {
-                    return size() > 512;
+                    return size() > MAX_TRACKED_PLAYERS;
                 }
-            });
+            };
+
+    private static <V> Map<UUID, Map<UUID, V>> newBoundedPlayerMap() {
+        return new LinkedHashMap<>(64, 0.75F, true) {
+            @Override
+            protected boolean removeEldestEntry(Map.Entry<UUID, Map<UUID, V>> eldest) {
+                return size() > MAX_TRACKED_PLAYERS;
+            }
+        };
+    }
+
+    private static <V> Map<UUID, V> newBoundedVillagerMap() {
+        return new LinkedHashMap<>(16, 0.75F, true) {
+            @Override
+            protected boolean removeEldestEntry(Map.Entry<UUID, V> eldest) {
+                return size() > MAX_VILLAGERS_PER_PLAYER;
+            }
+        };
+    }
 
     private record DailyCount(long day, int count) {
     }
@@ -95,21 +106,57 @@ public final class SocialInitiativeEngine {
     }
 
     public static void reset() {
-        COOLDOWN_UNTIL_TICK.clear();
-        DAILY_COUNTS.clear();
-        PLAYER_LAST_INITIATIVE.clear();
+        synchronized (STATE_LOCK) {
+            COOLDOWN_UNTIL_BY_PLAYER.clear();
+            DAILY_COUNTS_BY_PLAYER.clear();
+            PENDING_OFFERS_BY_PLAYER.clear();
+            PLAYER_LAST_INITIATIVE.clear();
+        }
     }
 
     public static void clearPlayer(UUID playerId) {
         if (playerId == null) {
             return;
         }
-        PLAYER_LAST_INITIATIVE.remove(playerId);
-        synchronized (COOLDOWN_UNTIL_TICK) {
-            COOLDOWN_UNTIL_TICK.keySet().removeIf(k -> playerId.equals(k.playerId()));
+        synchronized (STATE_LOCK) {
+            PLAYER_LAST_INITIATIVE.remove(playerId);
+            COOLDOWN_UNTIL_BY_PLAYER.remove(playerId);
+            DAILY_COUNTS_BY_PLAYER.remove(playerId);
+            PENDING_OFFERS_BY_PLAYER.remove(playerId);
         }
-        synchronized (DAILY_COUNTS) {
-            DAILY_COUNTS.keySet().removeIf(k -> playerId.equals(k.playerId()));
+    }
+
+    /** Records that the server offered an initiative from {@code villagerId} to {@code playerId}. */
+    public static void registerPendingOffer(UUID villagerId, UUID playerId, long nowTick) {
+        if (villagerId == null || playerId == null) {
+            return;
+        }
+        synchronized (STATE_LOCK) {
+            PENDING_OFFERS_BY_PLAYER
+                    .computeIfAbsent(playerId, ignored -> newBoundedVillagerMap())
+                    .put(villagerId, nowTick + PENDING_OFFER_TTL_TICKS);
+        }
+    }
+
+    /** True if {@code playerId} currently holds a live, unexpired server-issued initiative offer from {@code villagerId}. */
+    public static boolean hasPendingOffer(UUID villagerId, UUID playerId, long nowTick) {
+        if (villagerId == null || playerId == null) {
+            return false;
+        }
+        synchronized (STATE_LOCK) {
+            Map<UUID, Long> offers = PENDING_OFFERS_BY_PLAYER.get(playerId);
+            if (offers == null) {
+                return false;
+            }
+            Long expiresAt = offers.get(villagerId);
+            if (expiresAt == null) {
+                return false;
+            }
+            if (nowTick > expiresAt) {
+                offers.remove(villagerId);
+                return false;
+            }
+            return true;
         }
     }
 
@@ -210,18 +257,21 @@ public final class SocialInitiativeEngine {
             return Optional.empty();
         }
         long globalCooldown = Math.max(20L, McaConversationsConfig.initiativeCooldownTicks());
-        Long playerLast = PLAYER_LAST_INITIATIVE.get(playerId);
-        if (playerLast != null && nowTick - playerLast < globalCooldown) {
-            return Optional.empty();
-        }
-        PairKey key = new PairKey(villagerId, playerId);
-        Long blockedUntil = COOLDOWN_UNTIL_TICK.get(key);
-        if (blockedUntil != null && nowTick < blockedUntil) {
-            return Optional.empty();
-        }
-        DailyCount dc = DAILY_COUNTS.get(key);
-        if (dc != null && dc.day() == today && dc.count() >= dailyCap) {
-            return Optional.empty();
+        synchronized (STATE_LOCK) {
+            Long playerLast = PLAYER_LAST_INITIATIVE.get(playerId);
+            if (playerLast != null && nowTick - playerLast < globalCooldown) {
+                return Optional.empty();
+            }
+            Map<UUID, Long> cooldowns = COOLDOWN_UNTIL_BY_PLAYER.get(playerId);
+            Long blockedUntil = cooldowns == null ? null : cooldowns.get(villagerId);
+            if (blockedUntil != null && nowTick < blockedUntil) {
+                return Optional.empty();
+            }
+            Map<UUID, DailyCount> daily = DAILY_COUNTS_BY_PLAYER.get(playerId);
+            DailyCount dc = daily == null ? null : daily.get(villagerId);
+            if (dc != null && dc.day() == today && dc.count() >= dailyCap) {
+                return Optional.empty();
+            }
         }
 
         if (resentment >= 0.45F) {
@@ -253,6 +303,7 @@ public final class SocialInitiativeEngine {
         if (score < 0.35F) {
             return Optional.empty();
         }
+        registerPendingOffer(villagerId, playerId, nowTick);
         return Optional.of(new InitiativeOpportunity(
                 villagerId,
                 playerId,
@@ -260,6 +311,39 @@ public final class SocialInitiativeEngine {
                 "conversations.initiative." + reason.name().toLowerCase(java.util.Locale.ROOT),
                 Math.min(1.0F, score),
                 nowTick));
+    }
+
+    /**
+     * Validates that the server issued a live initiative offer for {@code (villagerId, playerId)},
+     * consumes it atomically so it cannot be replayed, and records the player's decision.
+     *
+     * @return {@code true} if a live server-issued offer was consumed and recorded
+     */
+    public static boolean consumePendingOfferAndRecordDecision(
+            UUID villagerId,
+            UUID playerId,
+            PlayerDecision decision,
+            long nowTick,
+            long today) {
+        if (villagerId == null || playerId == null || decision == null) {
+            return false;
+        }
+        synchronized (STATE_LOCK) {
+            Map<UUID, Long> offers = PENDING_OFFERS_BY_PLAYER.get(playerId);
+            if (offers == null) {
+                return false;
+            }
+            Long expiresAt = offers.get(villagerId);
+            if (expiresAt == null) {
+                return false;
+            }
+            offers.remove(villagerId);
+            if (nowTick > expiresAt) {
+                return false;
+            }
+            recordDecisionLocked(villagerId, playerId, decision, nowTick, today);
+            return true;
+        }
     }
 
     /**
@@ -271,17 +355,27 @@ public final class SocialInitiativeEngine {
         if (villagerId == null || playerId == null || decision == null) {
             return;
         }
-        PairKey key = new PairKey(villagerId, playerId);
-        PLAYER_LAST_INITIATIVE.put(playerId, nowTick);
-        DailyCount prev = DAILY_COUNTS.get(key);
-        int nextCount = (prev != null && prev.day() == today) ? prev.count() + 1 : 1;
-        DAILY_COUNTS.put(key, new DailyCount(today, nextCount));
+        synchronized (STATE_LOCK) {
+            recordDecisionLocked(villagerId, playerId, decision, nowTick, today);
+        }
+    }
 
+    private static void recordDecisionLocked(UUID villagerId, UUID playerId, PlayerDecision decision,
+                                             long nowTick, long today) {
+        PLAYER_LAST_INITIATIVE.put(playerId, nowTick);
+        Map<UUID, DailyCount> daily = DAILY_COUNTS_BY_PLAYER
+                .computeIfAbsent(playerId, ignored -> newBoundedVillagerMap());
+        DailyCount prev = daily.get(villagerId);
+        int nextCount = (prev != null && prev.day() == today) ? prev.count() + 1 : 1;
+        daily.put(villagerId, new DailyCount(today, nextCount));
+
+        Map<UUID, Long> cooldowns = COOLDOWN_UNTIL_BY_PLAYER
+                .computeIfAbsent(playerId, ignored -> newBoundedVillagerMap());
         switch (decision) {
-            case ACCEPT -> COOLDOWN_UNTIL_TICK.remove(key);
-            case POSTPONE -> COOLDOWN_UNTIL_TICK.put(key, nowTick + POSTPONE_COOLDOWN_TICKS);
-            case DECLINE -> COOLDOWN_UNTIL_TICK.put(key, nowTick + DECLINE_COOLDOWN_TICKS);
-            case IGNORE -> COOLDOWN_UNTIL_TICK.put(key, nowTick + IGNORE_COOLDOWN_TICKS);
+            case ACCEPT -> cooldowns.remove(villagerId);
+            case POSTPONE -> cooldowns.put(villagerId, nowTick + POSTPONE_COOLDOWN_TICKS);
+            case DECLINE -> cooldowns.put(villagerId, nowTick + DECLINE_COOLDOWN_TICKS);
+            case IGNORE -> cooldowns.put(villagerId, nowTick + IGNORE_COOLDOWN_TICKS);
         }
     }
 }

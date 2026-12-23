@@ -205,7 +205,7 @@ public final class ConversationLifecycle {
                 if (removed[0] != null && why != CloseReason.COMPLETED && why != CloseReason.DISCONNECTED) {
                     removed[0].turnContext().ifPresent(ctx ->
                             dev.otectus.mcaconversations.social.flow.InterruptedConversationCache
-                                    .storeInterrupted(ctx, System.currentTimeMillis()));
+                                    .storeInterrupted(ctx, removed[0].lastActivityGameTime()));
                 }
             });
             // 3. Only this handle's attention. A villager taken over keeps the new owner's hold.

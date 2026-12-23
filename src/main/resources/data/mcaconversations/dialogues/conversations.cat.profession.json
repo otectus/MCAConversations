@@ -66,6 +66,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.shady_wizard.misfire.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.shady_wizard.misfire.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.shady_wizard.misfire.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.shady_wizard.misfire.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.shady_wizard.misfire.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.shady_wizard.misfire.succeeded"
               }
             },
@@ -112,6 +164,58 @@
               "slots": [
                 "working"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.shady_wizard.misfire.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.shady_wizard.misfire.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.shady_wizard.misfire.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.shady_wizard.misfire.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.shady_wizard.misfire.failed"
             }
           }
         },
@@ -397,6 +501,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.delightchef.short_feast.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.delightchef.short_feast.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.delightchef.short_feast.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.delightchef.short_feast.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.delightchef.short_feast.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.delightchef.short_feast.succeeded"
               }
             },
@@ -443,6 +599,58 @@
               "slots": [
                 "occasion"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.delightchef.short_feast.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.delightchef.short_feast.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.delightchef.short_feast.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.delightchef.short_feast.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.delightchef.short_feast.failed"
             }
           }
         },
@@ -835,6 +1043,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.delightcook.bruised_deliveries.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.delightcook.bruised_deliveries.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.delightcook.bruised_deliveries.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.delightcook.bruised_deliveries.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.delightcook.bruised_deliveries.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.delightcook.bruised_deliveries.succeeded"
               }
             },
@@ -878,6 +1138,58 @@
             "next": "conversations.scene.work.delightcook.bruised_deliveries.succeeded.respond",
             "conversations_say": {
               "phrase": "conversations.scene.work.delightcook.bruised_deliveries.succeeded"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.delightcook.bruised_deliveries.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.delightcook.bruised_deliveries.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.delightcook.bruised_deliveries.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.delightcook.bruised_deliveries.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.delightcook.bruised_deliveries.failed"
             }
           }
         },
@@ -1053,6 +1365,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.scribe.inherited_error.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.scribe.inherited_error.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.scribe.inherited_error.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.scribe.inherited_error.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.scribe.inherited_error.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.scribe.inherited_error.succeeded"
               }
             },
@@ -1099,6 +1463,58 @@
               "slots": [
                 "source"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.scribe.inherited_error.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.scribe.inherited_error.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.scribe.inherited_error.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.scribe.inherited_error.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.scribe.inherited_error.failed"
             }
           }
         },
@@ -1491,6 +1907,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.adventurer.unfinished_delve.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.adventurer.unfinished_delve.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.adventurer.unfinished_delve.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.adventurer.unfinished_delve.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.adventurer.unfinished_delve.failed"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.adventurer.bad_route.active"
               }
             },
@@ -1712,6 +2180,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.archer.arrow_shortage.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.archer.arrow_shortage.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.archer.arrow_shortage.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.archer.arrow_shortage.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.archer.arrow_shortage.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.archer.arrow_shortage.succeeded"
               }
             },
@@ -1758,6 +2278,58 @@
               "slots": [
                 "range"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.archer.arrow_shortage.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.archer.arrow_shortage.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.archer.arrow_shortage.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.archer.arrow_shortage.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.archer.arrow_shortage.failed"
             }
           }
         },
@@ -1975,6 +2547,118 @@
             "next": "conversations.scene.work.archer.teaching_a_child.succeeded.respond",
             "conversations_say": {
               "phrase": "conversations.scene.work.archer.teaching_a_child.succeeded"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.archer.arrow_faults.blocked"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.archer.arrow_faults.blocked",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.archer.arrow_faults.blocked"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.archer.arrow_faults.blocked.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.archer.arrow_faults.blocked",
+              "slots": [
+                "fault",
+                "range"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.archer.arrow_faults.succeeded"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.archer.arrow_faults.succeeded",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.archer.arrow_faults.succeeded"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.archer.arrow_faults.succeeded.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.archer.arrow_faults.succeeded",
+              "slots": [
+                "fault",
+                "range"
+              ]
             }
           }
         },
@@ -2304,6 +2988,58 @@
                 "place",
                 "fault"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.guard.weak_point.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.guard.weak_point.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.guard.weak_point.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.guard.weak_point.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.guard.weak_point.active"
             }
           }
         },
@@ -2701,6 +3437,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.mercenary.unpaid_contract.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.mercenary.unpaid_contract.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.mercenary.unpaid_contract.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.mercenary.unpaid_contract.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.mercenary.unpaid_contract.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.mercenary.unpaid_contract.succeeded"
               }
             },
@@ -2747,6 +3535,58 @@
               "slots": [
                 "job"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.mercenary.unpaid_contract.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.mercenary.unpaid_contract.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.mercenary.unpaid_contract.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.mercenary.unpaid_contract.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.mercenary.unpaid_contract.failed"
             }
           }
         },
@@ -2977,6 +3817,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.outlaw.old_debt.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.outlaw.old_debt.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.outlaw.old_debt.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.outlaw.old_debt.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.outlaw.old_debt.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.outlaw.old_debt.succeeded"
               }
             },
@@ -3023,6 +3915,58 @@
               "slots": [
                 "creditor"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.outlaw.old_debt.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.outlaw.old_debt.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.outlaw.old_debt.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.outlaw.old_debt.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.outlaw.old_debt.failed"
             }
           }
         },
@@ -3308,6 +4252,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.armorer.stalled_commission.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.armorer.stalled_commission.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.armorer.stalled_commission.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.armorer.stalled_commission.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.armorer.stalled_commission.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.armorer.stalled_commission.succeeded"
               }
             },
@@ -3354,6 +4350,58 @@
               "slots": [
                 "piece"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.armorer.stalled_commission.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.armorer.stalled_commission.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.armorer.stalled_commission.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.armorer.stalled_commission.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.armorer.stalled_commission.failed"
             }
           }
         },
@@ -3695,6 +4743,113 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.butcher.spoiling_store.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.butcher.spoiling_store.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.butcher.spoiling_store.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.butcher.spoiling_store.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.butcher.spoiling_store.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.butcher.spoiling_store.succeeded"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.butcher.spoiling_store.succeeded",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.butcher.spoiling_store.succeeded"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.butcher.spoiling_store.succeeded.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.butcher.spoiling_store.succeeded",
+              "slots": [
+                "meat"
+              ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.butcher.spoiling_store.failed"
               }
             },
@@ -3913,6 +5068,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.cartographer.stalled_survey.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.cartographer.stalled_survey.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.cartographer.stalled_survey.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.cartographer.stalled_survey.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.cartographer.stalled_survey.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.cartographer.stalled_survey.succeeded"
               }
             },
@@ -3959,6 +5166,58 @@
               "slots": [
                 "region"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.cartographer.stalled_survey.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.cartographer.stalled_survey.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.cartographer.stalled_survey.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.cartographer.stalled_survey.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.cartographer.stalled_survey.failed"
             }
           }
         },
@@ -4398,6 +5657,58 @@
               "slots": [
                 "person"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.cleric.sitting_up.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.cleric.sitting_up.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.cleric.sitting_up.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.cleric.sitting_up.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.cleric.sitting_up.failed"
             }
           }
         },
@@ -5019,6 +6330,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.fisherman.torn_gear.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.fisherman.torn_gear.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.fisherman.torn_gear.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.fisherman.torn_gear.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.fisherman.torn_gear.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.fisherman.torn_gear.succeeded"
               }
             },
@@ -5065,6 +6428,58 @@
               "slots": [
                 "water"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.fisherman.torn_gear.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.fisherman.torn_gear.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.fisherman.torn_gear.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.fisherman.torn_gear.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.fisherman.torn_gear.failed"
             }
           }
         },
@@ -5172,7 +6587,10 @@
             },
             "next": "conversations.scene.work.fisherman.empty_water.succeeded.respond",
             "conversations_say": {
-              "phrase": "conversations.scene.work.fisherman.empty_water.succeeded"
+              "phrase": "conversations.scene.work.fisherman.empty_water.succeeded",
+              "slots": [
+                "water"
+              ]
             }
           }
         },
@@ -5293,6 +6711,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.fletcher.crooked_batch.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.fletcher.crooked_batch.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.fletcher.crooked_batch.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.fletcher.crooked_batch.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.fletcher.crooked_batch.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.fletcher.crooked_batch.succeeded"
               }
             },
@@ -5339,6 +6809,58 @@
               "slots": [
                 "batch"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.fletcher.crooked_batch.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.fletcher.crooked_batch.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.fletcher.crooked_batch.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.fletcher.crooked_batch.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.fletcher.crooked_batch.failed"
             }
           }
         },
@@ -5618,6 +7140,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.leatherworker.stubborn_hide.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.leatherworker.stubborn_hide.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.leatherworker.stubborn_hide.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.leatherworker.stubborn_hide.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.leatherworker.stubborn_hide.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.leatherworker.stubborn_hide.succeeded"
               }
             },
@@ -5661,6 +7235,58 @@
             "next": "conversations.scene.work.leatherworker.stubborn_hide.succeeded.respond",
             "conversations_say": {
               "phrase": "conversations.scene.work.leatherworker.stubborn_hide.succeeded"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.leatherworker.stubborn_hide.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.leatherworker.stubborn_hide.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.leatherworker.stubborn_hide.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.leatherworker.stubborn_hide.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.leatherworker.stubborn_hide.failed"
             }
           }
         },
@@ -6444,6 +8070,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.mason.bad_stone.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.mason.bad_stone.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.mason.bad_stone.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.mason.bad_stone.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.mason.bad_stone.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.mason.bad_stone.succeeded"
               }
             },
@@ -6487,6 +8165,58 @@
             "next": "conversations.scene.work.mason.bad_stone.succeeded.respond",
             "conversations_say": {
               "phrase": "conversations.scene.work.mason.bad_stone.succeeded"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.mason.bad_stone.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.mason.bad_stone.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.mason.bad_stone.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.mason.bad_stone.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.mason.bad_stone.failed"
             }
           }
         },
@@ -7045,6 +8775,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.none.trade_decision.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.none.trade_decision.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.none.trade_decision.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.none.trade_decision.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.none.trade_decision.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.none.trade_decision.succeeded"
               }
             },
@@ -7432,6 +9214,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.shepherd.hard_lambing.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.shepherd.hard_lambing.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.shepherd.hard_lambing.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.shepherd.hard_lambing.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.shepherd.hard_lambing.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.shepherd.hard_lambing.succeeded"
               }
             },
@@ -7478,6 +9312,58 @@
               "slots": [
                 "ewe"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.shepherd.hard_lambing.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.shepherd.hard_lambing.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.shepherd.hard_lambing.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.shepherd.hard_lambing.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.shepherd.hard_lambing.failed"
             }
           }
         },
@@ -7760,6 +9646,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.toolsmith.failed_tool.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.toolsmith.failed_tool.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.toolsmith.failed_tool.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.toolsmith.failed_tool.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.toolsmith.failed_tool.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.toolsmith.failed_tool.succeeded"
               }
             },
@@ -7806,6 +9744,58 @@
               "slots": [
                 "tool"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.toolsmith.failed_tool.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.toolsmith.failed_tool.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.toolsmith.failed_tool.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.toolsmith.failed_tool.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.toolsmith.failed_tool.failed"
             }
           }
         },
@@ -8253,6 +10243,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.weaponsmith.returned_blade.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.weaponsmith.returned_blade.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.weaponsmith.returned_blade.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.weaponsmith.returned_blade.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.weaponsmith.returned_blade.failed"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.weaponsmith.trade_argument.active"
               }
             },
@@ -8419,6 +10461,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.enderian.lost_consignment.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.enderian.lost_consignment.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.enderian.lost_consignment.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.enderian.lost_consignment.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.enderian.lost_consignment.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.enderian.lost_consignment.succeeded"
               }
             },
@@ -8465,6 +10559,58 @@
               "slots": [
                 "goods"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.enderian.lost_consignment.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.enderian.lost_consignment.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.enderian.lost_consignment.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.enderian.lost_consignment.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.enderian.lost_consignment.failed"
             }
           }
         },
@@ -8686,6 +10832,58 @@
                 "device",
                 "fault"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.engineer.prototype_fault.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.engineer.prototype_fault.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.engineer.prototype_fault.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.engineer.prototype_fault.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.engineer.prototype_fault.active"
             }
           }
         },
@@ -9082,6 +11280,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.florist.failed_bed.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.florist.failed_bed.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.florist.failed_bed.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.florist.failed_bed.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.florist.failed_bed.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.florist.failed_bed.succeeded"
               }
             },
@@ -9128,6 +11378,58 @@
               "slots": [
                 "bed"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.florist.failed_bed.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.florist.failed_bed.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.florist.failed_bed.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.florist.failed_bed.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.florist.failed_bed.failed"
             }
           }
         },
@@ -9630,6 +11932,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.hunter.robbed_line.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.hunter.robbed_line.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.hunter.robbed_line.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.hunter.robbed_line.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.hunter.robbed_line.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.hunter.robbed_line.succeeded"
               }
             },
@@ -9673,6 +12027,58 @@
             "next": "conversations.scene.work.hunter.robbed_line.succeeded.respond",
             "conversations_say": {
               "phrase": "conversations.scene.work.hunter.robbed_line.succeeded"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.hunter.robbed_line.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.hunter.robbed_line.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.hunter.robbed_line.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.hunter.robbed_line.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.hunter.robbed_line.failed"
             }
           }
         },
@@ -9846,6 +12252,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.miner.failing_props.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.miner.failing_props.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.miner.failing_props.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.miner.failing_props.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.miner.failing_props.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.miner.failing_props.succeeded"
               }
             },
@@ -9892,6 +12350,58 @@
               "slots": [
                 "place"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.miner.failing_props.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.miner.failing_props.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.miner.failing_props.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.miner.failing_props.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.miner.failing_props.failed"
             }
           }
         },
@@ -10012,6 +12522,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.netherian.spoiled_load.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.netherian.spoiled_load.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.netherian.spoiled_load.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.netherian.spoiled_load.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.netherian.spoiled_load.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.netherian.spoiled_load.succeeded"
               }
             },
@@ -10058,6 +12620,58 @@
               "slots": [
                 "load"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.netherian.spoiled_load.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.netherian.spoiled_load.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.netherian.spoiled_load.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.netherian.spoiled_load.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.netherian.spoiled_load.failed"
             }
           }
         },
@@ -10398,6 +13012,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.oceanographer.broken_instrument.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.oceanographer.broken_instrument.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.oceanographer.broken_instrument.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.oceanographer.broken_instrument.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.oceanographer.broken_instrument.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.oceanographer.broken_instrument.succeeded"
               }
             },
@@ -10441,6 +13107,58 @@
             "next": "conversations.scene.work.oceanographer.broken_instrument.succeeded.respond",
             "conversations_say": {
               "phrase": "conversations.scene.work.oceanographer.broken_instrument.succeeded"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.oceanographer.broken_instrument.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.oceanographer.broken_instrument.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.oceanographer.broken_instrument.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.oceanographer.broken_instrument.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.oceanographer.broken_instrument.failed"
             }
           }
         },
@@ -10613,6 +13331,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.woodworker.warped_piece.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.woodworker.warped_piece.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.woodworker.warped_piece.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.woodworker.warped_piece.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.woodworker.warped_piece.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.woodworker.warped_piece.succeeded"
               }
             },
@@ -10659,6 +13429,58 @@
               "slots": [
                 "piece"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.woodworker.warped_piece.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.woodworker.warped_piece.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.woodworker.warped_piece.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.woodworker.warped_piece.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.woodworker.warped_piece.failed"
             }
           }
         },
@@ -10996,6 +13818,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.hunter_expert.failing_lantern.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.hunter_expert.failing_lantern.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.hunter_expert.failing_lantern.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.hunter_expert.failing_lantern.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.hunter_expert.failing_lantern.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.hunter_expert.failing_lantern.succeeded"
               }
             },
@@ -11039,6 +13913,58 @@
             "next": "conversations.scene.work.hunter_expert.failing_lantern.succeeded.respond",
             "conversations_say": {
               "phrase": "conversations.scene.work.hunter_expert.failing_lantern.succeeded"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.hunter_expert.failing_lantern.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.hunter_expert.failing_lantern.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.hunter_expert.failing_lantern.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.hunter_expert.failing_lantern.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.hunter_expert.failing_lantern.failed"
             }
           }
         },
@@ -11324,6 +14250,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.priest.frightened_family.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.priest.frightened_family.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.priest.frightened_family.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.priest.frightened_family.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.priest.frightened_family.failed"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.priest.the_register.active"
               }
             },
@@ -11487,6 +14465,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.vampire_expert.demand_for_certainty.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.vampire_expert.demand_for_certainty.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.vampire_expert.demand_for_certainty.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.vampire_expert.demand_for_certainty.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.vampire_expert.demand_for_certainty.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.vampire_expert.demand_for_certainty.succeeded"
               }
             },
@@ -11533,6 +14563,58 @@
               "slots": [
                 "family"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.vampire_expert.demand_for_certainty.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.vampire_expert.demand_for_certainty.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.vampire_expert.demand_for_certainty.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.vampire_expert.demand_for_certainty.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.vampire_expert.demand_for_certainty.failed"
             }
           }
         },
@@ -11815,6 +14897,58 @@
             {
               "chance": 900,
               "conversations_scene": {
+                "is": "work.werewolf_expert.unfunded_precautions.active"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.werewolf_expert.unfunded_precautions.active",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.werewolf_expert.unfunded_precautions.active"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.werewolf_expert.unfunded_precautions.active.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.werewolf_expert.unfunded_precautions.active"
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
                 "is": "work.werewolf_expert.unfunded_precautions.succeeded"
               }
             },
@@ -11861,6 +14995,58 @@
               "slots": [
                 "place"
               ]
+            }
+          }
+        },
+        {
+          "baseChance": 0,
+          "conditions": [
+            {
+              "chance": 900,
+              "conversations_scene": {
+                "is": "work.werewolf_expert.unfunded_precautions.failed"
+              }
+            },
+            {
+              "chance": -5000,
+              "conversations_scene": {
+                "is": "work.werewolf_expert.unfunded_precautions.failed",
+                "not": true
+              }
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "dynamic"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "episodes"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "branching"
+            },
+            {
+              "chance": -2000,
+              "conversations_disabled": "topics"
+            }
+          ],
+          "actions": {
+            "conversations_session": {
+              "op": "begin",
+              "topic": "work",
+              "budget": "standard",
+              "branch": "scene",
+              "beat": "work.werewolf_expert.unfunded_precautions.failed"
+            },
+            "conversations_record": {
+              "id": "mcaconversations.cooldown.work",
+              "var": "player",
+              "time": 36000
+            },
+            "next": "conversations.scene.work.werewolf_expert.unfunded_precautions.failed.respond",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.werewolf_expert.unfunded_precautions.failed"
             }
           }
         },

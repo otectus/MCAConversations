@@ -221,6 +221,53 @@
       ],
       "category": "topics"
     },
+    "scene.work.werewolf_expert.unfunded_precautions.active.ask_delivery_reminder": {
+      "question": "conversations.scene.work.werewolf_expert.unfunded_precautions.active.respond",
+      "answer": "ask_delivery_reminder",
+      "context": "conversations.scene.work.werewolf_expert.unfunded_precautions.active.respond",
+      "keywords": {
+        "remind": 1.8,
+        "need": 1.8,
+        "when": 1.8,
+        "give": 0.8
+      },
+      "requiresAny": [
+        "remind",
+        "need",
+        "when"
+      ],
+      "phrases": [
+        "remind me what you need and by when",
+        "remind me what you need",
+        "how do i give it to you and when",
+        "me lembra o que precisa e ate quando"
+      ],
+      "category": "topics"
+    },
+    "scene.work.werewolf_expert.unfunded_precautions.active.say_still_working_on_it": {
+      "question": "conversations.scene.work.werewolf_expert.unfunded_precautions.active.respond",
+      "answer": "say_still_working_on_it",
+      "context": "conversations.scene.work.werewolf_expert.unfunded_precautions.active.respond",
+      "keywords": {
+        "working": 1.8,
+        "soon": 1.8,
+        "gathering": 1.8,
+        "still": 0.8,
+        "bringing": 0.8
+      },
+      "requiresAny": [
+        "working",
+        "soon",
+        "gathering"
+      ],
+      "phrases": [
+        "im still working on bringing it soon",
+        "i am still working on bringing it soon",
+        "still gathering what you need",
+        "ainda estou providenciando ja trago"
+      ],
+      "category": "topics"
+    },
     "scene.work.werewolf_expert.unfunded_precautions.blocked.advise_the_comparison": {
       "question": "conversations.scene.work.werewolf_expert.unfunded_precautions.blocked.respond",
       "answer": "advise_the_comparison",
@@ -300,6 +347,58 @@
         "i can bring you iron bars for the shutters",
         "let me fetch bars for that",
         "posso te trazer barras de ferro"
+      ],
+      "category": "topics"
+    },
+    "scene.work.werewolf_expert.unfunded_precautions.failed.apologize_missed_delivery": {
+      "question": "conversations.scene.work.werewolf_expert.unfunded_precautions.failed.respond",
+      "answer": "apologize_missed_delivery",
+      "context": "conversations.scene.work.werewolf_expert.unfunded_precautions.failed.respond",
+      "keywords": {
+        "sorry": 1.8,
+        "missed": 1.8,
+        "held": 1.8,
+        "got": 0.8,
+        "bringing": 0.8,
+        "time": 0.8,
+        "window": 0.8
+      },
+      "requiresAny": [
+        "sorry",
+        "missed",
+        "held"
+      ],
+      "phrases": [
+        "sorry i got held up and missed it",
+        "sorry i missed bringing that in time",
+        "i got held up and missed the window",
+        "desculpa o atraso acabei perdendo o prazo"
+      ],
+      "category": "topics"
+    },
+    "scene.work.werewolf_expert.unfunded_precautions.failed.ask_how_it_turned_out": {
+      "question": "conversations.scene.work.werewolf_expert.unfunded_precautions.failed.respond",
+      "answer": "ask_how_it_turned_out",
+      "context": "conversations.scene.work.werewolf_expert.unfunded_precautions.failed.respond",
+      "keywords": {
+        "workaround": 1.8,
+        "hold": 1.8,
+        "turn": 1.8,
+        "makeshift": 0.8,
+        "fix": 0.8,
+        "out": 0.8,
+        "end": 0.8
+      },
+      "requiresAny": [
+        "workaround",
+        "hold",
+        "turn"
+      ],
+      "phrases": [
+        "did your workaround hold up",
+        "did the makeshift fix hold up",
+        "how did it turn out in the end",
+        "o improviso aguentou bem"
       ],
       "category": "topics"
     },

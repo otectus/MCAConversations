@@ -1,0 +1,77 @@
+{
+  "answers": [
+    {
+      "name": "ask_active_progress",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.none.trade_decision.active.still_preparing"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.none.between_trades",
+              "deltas": {
+                "familiarity": 1
+              }
+            },
+            "conversations_thread": {
+              "op": "open",
+              "template": "work.none.trade_decision"
+            },
+            "next": "conversations.scene.work.none.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.none.trade_decision.active.still_preparing"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "encourage_active",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.none.trade_decision.active.reassured"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.none.between_trades",
+              "deltas": {
+                "warmth": 2
+              }
+            },
+            "conversations_thread": {
+              "op": "open",
+              "template": "work.none.trade_decision"
+            },
+            "next": "conversations.scene.work.none.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.none.trade_decision.active.reassured"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.profession",
+            "conversations_say": {
+              "phrase": "conversations.work.prof.none.leave"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -47,6 +47,51 @@ class TownsteadDialogueGuiOverrideTest {
         });
         assertFalse(MixinTargetPlugin.hasIsRpgDialogueEnabled(nonStaticOrWrongReturn));
         assertFalse(MixinTargetPlugin.hasIsRpgDialogueEnabled(null));
+
+        byte[] withButtonPressed = buildConfigClass(cw ->
+                cw.visitMethod(Opcodes.ACC_PUBLIC, "buttonPressed", "(Ljava/lang/Object;)V", null, null).visitEnd());
+        assertTrue(MixinTargetPlugin.hasButtonPressedMethod(withButtonPressed));
+        assertFalse(MixinTargetPlugin.hasButtonPressedMethod(legacy));
+    }
+
+    @Test
+    void numberingPolicyLeavesNativeScreensAtTownsteadDefaultAndScopesGenericScreens() {
+        // Non-RPG, native-owned (Persona/story/costume), or ungranted screens ALWAYS keep Townstead default (true).
+        assertTrue(TownsteadClientV1.resolveNumberingForScreen(false, false, false, false));
+        assertTrue(TownsteadClientV1.resolveNumberingForScreen(true, true, true, false),
+                "C03: native Persona/story/costume screen must keep Townstead default numbering");
+        assertTrue(TownsteadClientV1.resolveNumberingForScreen(true, false, false, false),
+                "C03: ungranted screen must keep Townstead default numbering");
+        // Permitted generic RPG screen obeys Conversations' preference.
+        assertTrue(TownsteadClientV1.resolveNumberingForScreen(true, false, true, true));
+        assertFalse(TownsteadClientV1.resolveNumberingForScreen(true, false, true, false));
+    }
+
+    @Test
+    void parentRestorePolicyRejectsRuntimeIdReuseReplacementScreenAndInvalidStates() {
+        assertTrue(TownsteadDialogueGuiOverride.canRestoreParentPure(
+                true, true, true, false, false, true, true, true, true, false, false));
+        // Entity runtime-id reuse with different UUID must be rejected (C05).
+        assertFalse(TownsteadDialogueGuiOverride.canRestoreParentPure(
+                true, true, true, false, false, true, false, true, true, false, false));
+        // Replacement screen open in the meantime must never be overwritten.
+        assertFalse(TownsteadDialogueGuiOverride.canRestoreParentPure(
+                true, true, true, false, false, true, true, true, true, false, true));
+        // Connection / dimension / retirement / session / range / canTalk / route checks.
+        assertFalse(TownsteadDialogueGuiOverride.canRestoreParentPure(
+                true, false, true, false, false, true, true, true, true, false, false));
+        assertFalse(TownsteadDialogueGuiOverride.canRestoreParentPure(
+                true, true, false, false, false, true, true, true, true, false, false));
+        assertFalse(TownsteadDialogueGuiOverride.canRestoreParentPure(
+                true, true, true, true, false, true, true, true, true, false, false));
+        assertFalse(TownsteadDialogueGuiOverride.canRestoreParentPure(
+                true, true, true, false, true, true, true, true, true, false, false));
+        assertFalse(TownsteadDialogueGuiOverride.canRestoreParentPure(
+                true, true, true, false, false, true, true, false, true, false, false));
+        assertFalse(TownsteadDialogueGuiOverride.canRestoreParentPure(
+                true, true, true, false, false, true, true, true, false, false, false));
+        assertFalse(TownsteadDialogueGuiOverride.canRestoreParentPure(
+                true, true, true, false, false, true, true, true, true, true, false));
     }
 
     private static byte[] buildConfigClass(java.util.function.Consumer<ClassWriter> body) {

@@ -1,7 +1,9 @@
 package dev.otectus.mcaconversations.mixin;
 
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge;
 import dev.otectus.mcaconversations.conversation.NativeGuiIntegration;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -21,7 +23,7 @@ import java.util.UUID;
 @Mixin(targets = {
         "forge.net.mca.network.c2s.InteractionDialogueInitMessage",
         "forge.net.conczin.mca.network.c2s.InteractionDialogueInitMessage",
-}, remap = false)
+}, priority = 950, remap = false)
 public abstract class InteractionDialogueInitMessageMixin {
 
     @Shadow(remap = false)
@@ -30,7 +32,14 @@ public abstract class InteractionDialogueInitMessageMixin {
 
     @Inject(method = "receive", at = @At("HEAD"), cancellable = true, require = 0)
     private void mcaconversations$keepGuiOpenOnInit(ServerPlayer player, CallbackInfo ci) {
-        if (NativeGuiIntegration.tryHandleDialogueInit(player, villagerUUID)) {
+        if (player != null && villagerUUID != null) {
+            Entity entity = player.serverLevel().getEntity(villagerUUID);
+            if (entity != null && !MobCompatBridge.mayDialogue(entity, player)) {
+                ci.cancel();
+                return;
+            }
+        }
+        if (NativeGuiIntegration.handleDialogueInit(player, villagerUUID).enteredMca()) {
             ci.cancel();
         }
     }

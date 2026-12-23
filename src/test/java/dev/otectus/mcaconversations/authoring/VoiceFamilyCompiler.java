@@ -55,7 +55,7 @@ public final class VoiceFamilyCompiler {
     /** Where the overlays it expands into live. */
     public static final String ASSETS_DIR = "src/main/resources/assets";
 
-    static final List<String> LOCALES = List.of("en_us", "pt_br");
+    static final List<String> LOCALES = List.of("en_us", "pt_br", "pt_pt");
 
     private static final Gson GSON = new GsonBuilder()
             .setPrettyPrinting()
@@ -127,12 +127,13 @@ public final class VoiceFamilyCompiler {
         for (Map.Entry<String, JsonElement> entry : lines.entrySet()) {
             JsonObject pair = entry.getValue().getAsJsonObject();
             for (String locale : LOCALES) {
-                if (!pair.has(locale)) {
+                String sourceLocale = pair.has(locale) ? locale : ("pt_pt".equals(locale) && pair.has("pt_br") ? "pt_br" : null);
+                if (sourceLocale == null) {
                     throw new IllegalStateException(personality + " line '" + entry.getKey()
                             + "' has no " + locale + "; both locales are authored together");
                 }
                 byLocale.get(locale).put(personality + "." + entry.getKey(),
-                        pair.get(locale).getAsString());
+                        pair.get(sourceLocale).getAsString());
             }
         }
     }

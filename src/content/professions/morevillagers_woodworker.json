@@ -102,7 +102,7 @@
       "commitment": {
         "id": "work.woodworker.bring_planks",
         "resolver": "gift_tag_received",
-        "target": "registry_id:minecraft:oak_planks",
+        "target": "registry_id:minecraft:planks",
         "due_after_days": 3
       },
       "states": [
@@ -235,14 +235,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Bring some and I'll remake %2$s right away, before the owners even catch the warp.",
-                    "Grab quarter-sawn if the end grain's tight. Costs twice as much and saves four times the grief.",
-                    "Deal. That warped board goes straight on my wall with the rest of my pricey mistakes."
+                    "Bring some and I'll remake %2$s right away, before the owners even catch the warp. Hand me planks with Gift within 3 days.",
+                    "Grab quarter-sawn if the end grain's tight. Costs twice as much and saves four times the grief. Hand me planks with Gift within 3 days.",
+                    "Deal. That warped board goes straight on my wall with the rest of my pricey mistakes. Hand me planks with Gift within 3 days."
                   ],
                   "pt": [
-                    "Se trouxer, eu refaço %2$s logo, antes mesmo dos donos perceberem o empeno.",
-                    "Pega corte radial se o veio tiver bem fechado. Custa o dobro e poupa quatro vezes a raiva.",
-                    "Fechado. A tábua torta vai direto pra parede, fazer companhia pros meus outros erros caros."
+                    "Se trouxer, eu refaço %2$s logo, antes mesmo dos donos perceberem o empeno. Me entrega tábuas com Presentear em até 3 dias.",
+                    "Pega corte radial se o veio tiver bem fechado. Custa o dobro e poupa quatro vezes a raiva. Me entrega tábuas com Presentear em até 3 dias.",
+                    "Fechado. A tábua torta vai direto pra parede, fazer companhia pros meus outros erros caros. Me entrega tábuas com Presentear em até 3 dias."
                   ]
                 }
               }
@@ -293,6 +293,122 @@
                     "Pois é, eles nem desconfiam. Abrir o jogo é obrigação minha, só assim durmo em paz.",
                     "Você tem razão. Vou culpar a madeira, mas nós dois sabemos bem quem escolheu a tábua.",
                     "Me custa uma semana e carvalho bom. Ainda sai mais barato que passar lá sabendo que escondi erro."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Bench is clear.",
+            "pt": "Bancada pronta."
+          },
+          "lines": {
+            "en": [
+              "Workpiece is clamped and waiting on planks. Hand it to me with Gift within 3 days.",
+              "Can't finish the set until planks lands on my bench — just use Gift when you've got it.",
+              "Holding my place on this order for planks. Anytime in the next 3 days with Gift works."
+            ],
+            "pt": [
+              "Peça presa na bancada esperando tábuas. Me entrega com Presentear em até 3 dias.",
+              "Não consigo fechar o lote até tábuas cair na mesa — usa Presentear quando tiver.",
+              "Segurando o lugar dessa encomenda por tábuas. Qualquer hora nos próximos 3 dias com Presentear serve."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Need planks, handed straight over with Gift inside 3 days.",
+                    "Hold planks and use Gift on me — that gives me what I need within our 3-day window.",
+                    "Just planks. Give it to me using Gift anytime in 3 days before I patch it another way."
+                  ],
+                  "pt": [
+                    "Preciso de tábuas, entregue direto com Presentear dentro de 3 dias.",
+                    "Segura tábuas e usa Presentear comigo — resolve dentro do prazo de 3 dias.",
+                    "Só tábuas. Entrega usando Presentear em até 3 dias antes de eu improvisar."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Plenty of other trimming to keep my hands busy while you gather it.",
+                    "Appreciate the update. Drop it off whenever your pack's got room.",
+                    "Sounds good — I'll keep the jig set up till you swing back."
+                  ],
+                  "pt": [
+                    "Tenho bastante acabamento pra fazer enquanto você junta isso.",
+                    "Valeu por avisar. Passa aqui quando tiver folga na mochila.",
+                    "Beleza — deixo o molde montado esperando você voltar."
                   ]
                 }
               }
@@ -371,6 +487,125 @@
                     "A memória amacia com o tempo. Uma tábua torta num prego nunca mente.",
                     "Aprendi com minha mestra. Aos dezenove eu achava mórbido, aí cheguei nos trinta e entendi.",
                     "Tudo ali era bom encaixe estragado por pressa. São os únicos erros que vale guardar."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Cobbled it together.",
+            "pt": "Juntei o que tinha."
+          },
+          "lines": {
+            "en": [
+              "Time ran past 3 days without planks, so I pieced the job together from offcuts.",
+              "Once our window closed on planks, I had to trim down spare stock and make it work.",
+              "Sorted the order myself after 3 days went by without planks. Roads get busy — I get it."
+            ],
+            "pt": [
+              "Passaram os 3 dias sem tábuas, então montei o serviço usando retalhos.",
+              "Quando fechou o prazo de tábuas, tive que adaptar o resto do estoque.",
+              "Resolvi a encomenda sozinho depois de 3 dias sem tábuas. Estrada ocupa — entendo."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "All good. Owning a missed mark beats twenty excuses.",
+                    "Don't dwell on it — the job's off my bench and we're even.",
+                    "Fair enough. Plenty of seasons left for another trade."
+                  ],
+                  "pt": [
+                    "Tudo certo. Assumir o atraso vale mais que vinte desculpas.",
+                    "Não esquenta — o serviço saiu da bancada e tá tudo resolvido.",
+                    "Tranquilo. Ainda tem muita temporada pela frente."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "A bit mismatched if you squint, though every seam holds tight.",
+                    "Took twice the patience with offcuts, still got the customer smiling.",
+                    "Held up fine. Reminded me never to run the shelf down to bare wood."
+                  ],
+                  "pt": [
+                    "Meio remendado se olhar de perto, mas firme em cada junta.",
+                    "Deu o dobro de trabalho com sobra, e ainda agradou quem encomendou.",
+                    "Aguentou bem. Serviu pra nunca mais deixar a prateleira zerada."
                   ]
                 }
               }

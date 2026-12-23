@@ -71,6 +71,18 @@
     "but_the_doorway": {
       "en": "the shop doorway",
       "pt": "a porta do açougue"
+    },
+    "but_cold_smokehouse": {
+      "en": "no fuel for the smokehouse",
+      "pt": "sem carvão pro defumador"
+    },
+    "but_wet_fuel": {
+      "en": "damp fuel that won't catch",
+      "pt": "lenha úmida que não pega fogo"
+    },
+    "but_dying_embers": {
+      "en": "a smokehouse pit down to cold ash",
+      "pt": "o defumador só nas cinzas frias"
     }
   },
   "episodes": [
@@ -358,9 +370,9 @@
       "expires_after_days": 20,
       "slots": {
         "problem": [
-          "but_no_salt",
-          "but_a_warm_week",
-          "but_a_leaking_cellar"
+          "but_cold_smokehouse",
+          "but_wet_fuel",
+          "but_dying_embers"
         ],
         "meat": [
           "but_a_side_of_pork",
@@ -371,7 +383,7 @@
       "commitment": {
         "id": "work.butcher.bring_salt",
         "resolver": "gift_tag_received",
-        "target": "registry_id:minecraft:sugar",
+        "target": "registry_id:minecraft:coals",
         "due_after_days": 3
       },
       "states": [
@@ -399,14 +411,14 @@
           },
           "lines": {
             "en": [
-              "Got %3$s on the hook and %2$s. Good meat spoiling right in front of me.",
-              "With %2$s, %3$s lasts four days tops. After that it's hound scraps and a beast wasted.",
-              "Catching a sour whiff off %3$s already. Till Friday with %2$s and it's ruined."
+              "Got %3$s on the rack and %2$s. Good meat won't cure in cold air.",
+              "With %2$s, %3$s has three days tops before it turns. After that it's a beast wasted.",
+              "Smokehouse is stone cold — %2$s with %3$s still waiting to be cured."
             ],
             "pt": [
-              "Tô com %3$s no gancho e %2$s. Carne boa estragando na minha cara.",
-              "Com %2$s, %3$s dura no máximo quatro dias. Depois é lixo e um bicho perdido.",
-              "Já sinto cheiro azedo rondando %3$s. Até sexta com %2$s, vai tudo pro lixo."
+              "Tô com %3$s no gancho e %2$s. Carne boa não defuma no ar frio.",
+              "Com %2$s, %3$s aguenta no máximo três dias antes de estragar. Depois é um bicho perdido.",
+              "O defumador esfriou de vez — %2$s com %3$s esperando pra curar."
             ]
           },
           "replies": [
@@ -465,15 +477,17 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I can fetch salt to cure it.",
-                "pt": "Posso trazer sal pra curar isso."
+                "en": "I can bring coal for the smokehouse.",
+                "pt": "Posso trazer carvão pro defumador."
               },
               "phrases": [
-                "i can bring you curing supplies",
-                "let me fetch what you need to cure it"
+                "i can bring you coal for the smokehouse",
+                "let me fetch coal or charcoal to cure it"
               ],
               "requires_any": [
-                "curing",
+                "coal",
+                "charcoal",
+                "smokehouse",
                 "cure"
               ],
               "disposition": {
@@ -502,14 +516,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Do that and %2$s lasts till spring. Four kitchens stay fed, and I won't forget you stepped up.",
-                    "Drop it by the cellar door and I'll stay up salting till dawn. Beats staring at spoiling hooks.",
-                    "Bring it over. And once it's cured, you're taking a cut home, no arguing in my doorway."
+                    "Hand me coal or charcoal with Gift within 3 days and %2$s lasts till spring. Four kitchens stay fed.",
+                    "Bring me coal with Gift inside 3 days and I'll keep the smokehouse going till dawn. Beats watching hooks spoil.",
+                    "Just use Gift while holding coal or charcoal before 3 days are up — once it's smoked, you're taking a cut home."
                   ],
                   "pt": [
-                    "Se fizer isso, %2$s aguenta até a primavera. Quatro casas garantem janta, não esqueço da força.",
-                    "Deixa na porta do porão que viro a noite salgando. Melhor que olhar gancho estragar.",
-                    "Pode trazer. E quando curar, você leva um corte pra casa, sem discutir na minha porta."
+                    "Me entrega carvão com Presentear em até 3 dias que %2$s aguenta até a primavera. Quatro casas garantem janta.",
+                    "Traz carvão com Presentear dentro de 3 dias que mantenho o defumador aceso até amanhecer.",
+                    "Usa Presentear com carvão na mão antes de passarem 3 dias — quando defumar, você leva um corte pra casa."
                   ]
                 }
               }
@@ -555,6 +569,242 @@
                     "Aham, e ensinar a vila toda a pechinchar até o inverno. Nunca mais pagam preço cheio.",
                     "Faz isso uma vez e todo mundo espera a sobra barata. Quebra o açougue mais rápido que calor.",
                     "Talvez uns cortes pra quem cozinha hoje. O resto prefiro salgar às pressas que queimar preço."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Waiting on stock.",
+            "pt": "Esperando estoque."
+          },
+          "lines": {
+            "en": [
+              "Still holding the prep until coal or charcoal arrives. Hand it over with Gift anytime inside 3 days.",
+              "Keeping the rack clear for coal or charcoal — whenever you've got it ready, use Gift on me.",
+              "Everything's staged except coal or charcoal. Get it to me with Gift within 3 days and we're set."
+            ],
+            "pt": [
+              "Ainda segurando o preparo até chegar carvão. Entrega com Presentear dentro de 3 dias.",
+              "Deixando tudo no jeito esperando carvão — quando estiver na mão, usa Presentear.",
+              "Tudo separado menos carvão. Me traz com Presentear em até 3 dias que resolve."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Just coal or charcoal — hold it and use Gift on me before 3 days are up.",
+                    "Bring coal or charcoal and hand it directly over with Gift within 3 days.",
+                    "All I'm short on is coal or charcoal. Hand it to me with Gift inside 3 days."
+                  ],
+                  "pt": [
+                    "Só carvão — segura na mão e usa Presentear comigo antes de fechar 3 dias.",
+                    "Traz carvão e me entrega direto com Presentear em até 3 dias.",
+                    "Só tá faltando carvão. Entrega com Presentear dentro de 3 dias."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Good — I can stretch the prep a little longer while you're out.",
+                    "Thanks for checking in. Hand it straight to me as soon as you're back.",
+                    "Glad it's on your list. I'll keep things ready here."
+                  ],
+                  "pt": [
+                    "Ótimo — consigo segurar o preparo mais um pouco enquanto você busca.",
+                    "Valeu por dar notícias. Me entrega assim que voltar.",
+                    "Bom saber que tá na lista. Vou manter tudo pronto por aqui."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "succeeded",
+          "shape": "reminisce",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "slots_used": [
+            "meat"
+          ],
+          "prompt": {
+            "en": "Smokehouse held.",
+            "pt": "O defumador segurou."
+          },
+          "lines": {
+            "en": [
+              "Saved %2$s. Kept a steady coal bed under the rack all night — smells like proper winter stores now.",
+              "That fuel you brought saved %2$s cleanly. Four families won't eat thin come frost.",
+              "Hung, cured, and sealed dry. %2$s is set for winter, and I owe you a share when you're hungry."
+            ],
+            "pt": [
+              "Salvei %2$s. Mantive a brasa firme a noite inteira — agora sim tem cheiro de estoque de inverno.",
+              "Aquele carvão que você trouxe salvou %2$s limpo. Quatro famílias não passam aperto no frio.",
+              "Defumado e bem seco. %2$s tá garantido pro inverno, e te devo um corte quando bater fome."
+            ]
+          },
+          "replies": [
+            {
+              "name": "glad_meat_saved",
+              "stance": "encouragement",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Glad the meat was saved.",
+                "pt": "Que bom que a carne se salvou."
+              },
+              "phrases": [
+                "glad the meat was saved",
+                "good to hear the smokehouse saved it"
+              ],
+              "requires_any": [
+                "saved",
+                "smokehouse",
+                "meat"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 2
+              },
+              "reaction": {
+                "id": "butcher_relieved",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "That's the whole trade right there — honoring the animal by wasting nothing.",
+                    "Couldn't have pulled it off without your coal. My word to the farmer stays good.",
+                    "Means more than you think. First cold snap, half the village will smell that rack."
+                  ],
+                  "pt": [
+                    "Esse é o ofício inteiro — respeitar o animal não desperdiçando nada.",
+                    "Não teria conseguido sem seu carvão. Minha palavra com o fazendeiro continua de pé.",
+                    "Vale mais do que parece. No primeiro frio, meia vila vai sentir o cheiro desse fumeiro."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_curing_result",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "How did the curing turn out?",
+                "pt": "Como ficou a cura?"
+              },
+              "phrases": [
+                "how did the curing turn out",
+                "did the smoke hold through the night"
+              ],
+              "requires_any": [
+                "curing",
+                "smoke",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 2
+              },
+              "reaction": {
+                "id": "butcher_described_cure",
+                "act": "explain",
+                "polarity": "positive",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Even crust, dry center, zero sour edge. Kept the firebox low until dawn so nothing scorched.",
+                    "Better than I hoped — hung high on the oak pegs, firm to the thumb, ready to last through snow.",
+                    "Clean smoke all the way through. The farmer checked the rack at sunrise and didn't find a single bad cut."
+                  ],
+                  "pt": [
+                    "Casca uniforme, miolo seco, nada azedo. Segurei a brasa baixa até amanhecer pra não queimar.",
+                    "Melhor do que eu esperava — pendurado firme no carvalho, pronto pra atravessar o frio.",
+                    "Fumaça limpa do começo ao fim. O fazendeiro olhou tudo cedo e não achou um corte ruim."
                   ]
                 }
               }

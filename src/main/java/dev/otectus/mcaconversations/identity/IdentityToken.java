@@ -3,6 +3,7 @@ package dev.otectus.mcaconversations.identity;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import dev.otectus.mcaconversations.personality.Personalities;
 
 import java.util.LinkedHashSet;
 import java.util.Locale;
@@ -74,11 +75,25 @@ public record IdentityToken(String id,
         professions = Set.copyOf(professions);
         archetypes = Set.copyOf(archetypes);
         favourArchetypes = Set.copyOf(favourArchetypes);
-        favourPersonalities = Set.copyOf(favourPersonalities);
+        favourPersonalities = canonicalPersonalitySet(favourPersonalities);
         neverWithProfessions = Set.copyOf(neverWithProfessions);
-        neverWithPersonalities = Set.copyOf(neverWithPersonalities);
+        neverWithPersonalities = canonicalPersonalitySet(neverWithPersonalities);
         conflicts = Set.copyOf(conflicts);
         integrations = Set.copyOf(integrations);
+    }
+
+    private static Set<String> canonicalPersonalitySet(Set<String> raw) {
+        if (raw == null || raw.isEmpty()) {
+            return Set.of();
+        }
+        Set<String> out = new LinkedHashSet<>(raw.size());
+        for (String entry : raw) {
+            String canon = Personalities.canonical(entry);
+            if (!canon.isEmpty()) {
+                out.add(canon);
+            }
+        }
+        return Set.copyOf(out);
     }
 
     /** The id a record and a trace store: {@code interest:animals}. */
@@ -103,7 +118,13 @@ public record IdentityToken(String id,
         if (professionId != null && neverWithProfessions.contains(professionId)) {
             return false;
         }
-        return personality == null || !neverWithPersonalities.contains(personality);
+        if (personality != null) {
+            String canon = Personalities.canonical(personality);
+            if (!canon.isEmpty() && neverWithPersonalities.contains(canon)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** Base weight plus favour bonuses. Never below {@link #MIN_WEIGHT}. */
@@ -112,8 +133,11 @@ public record IdentityToken(String id,
         if (archetype != null && favourArchetypes.contains(archetype)) {
             total += FAVOUR_BONUS;
         }
-        if (personality != null && favourPersonalities.contains(personality)) {
-            total += FAVOUR_BONUS;
+        if (personality != null) {
+            String canon = Personalities.canonical(personality);
+            if (!canon.isEmpty() && favourPersonalities.contains(canon)) {
+                total += FAVOUR_BONUS;
+            }
         }
         return Math.max(MIN_WEIGHT, total);
     }

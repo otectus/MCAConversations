@@ -36,7 +36,28 @@ public abstract class InteractionVillagerMessageMixin {
     @Inject(method = "receive", at = @At("HEAD"), cancellable = true, require = 0)
     private void mcaconversations$keepGuiOpenForCommand(ServerPlayer player, CallbackInfo ci) {
         if (NativeGuiIntegration.tryHandleVillagerCommand(player, villagerUUID, command)) {
+            mcaconversations$recordCommandContact(player);
             ci.cancel();
+        }
+    }
+
+    @Inject(method = "receive", at = @At("RETURN"), require = 0)
+    private void mcaconversations$afterNativeVillagerCommand(ServerPlayer player, CallbackInfo ci) {
+        mcaconversations$recordCommandContact(player);
+    }
+
+    @org.spongepowered.asm.mixin.Unique
+    private void mcaconversations$recordCommandContact(ServerPlayer player) {
+        if (player == null || villagerUUID == null || command == null) {
+            return;
+        }
+        try {
+            net.minecraft.world.entity.Entity villager = player.serverLevel().getEntity(villagerUUID);
+            if (villager != null) {
+                dev.otectus.mcaconversations.conversation.Relationships
+                        .creditVillagerCommandContact(villager, player, command);
+            }
+        } catch (Throwable ignored) {
         }
     }
 }

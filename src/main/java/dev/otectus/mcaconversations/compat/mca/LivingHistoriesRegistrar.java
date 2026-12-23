@@ -386,9 +386,13 @@ public final class LivingHistoriesRegistrar {
         Optional<UUID> bound = planOf(player).flatMap(ConversationPlan::episodeId);
         if (bound.isPresent()) {
             // A remembered scene acts on its pinned episode, including SUCCEEDED -> REMEMBERED.
-            // Looking up a live copy by kind both lost that transition and could alter a newer story.
-            return History.of(villager).flatMap(history -> history.episode(bound.get()))
+            // If the bound episode has a different kind, fall back to the live episode of the requested kind.
+            Optional<dev.otectus.mcaconversations.history.EpisodeRecord> exact = History.of(villager)
+                    .flatMap(history -> history.episode(bound.get()))
                     .filter(episode -> episode.kind().equals(kind) && !episode.hasExpired(today));
+            if (exact.isPresent()) {
+                return exact;
+            }
         }
         return History.liveEpisode(villager, kind, today);
     }
@@ -524,7 +528,8 @@ public final class LivingHistoriesRegistrar {
      * places the mod does not own — and is cached onto the session so the next condition reuses it.
      */
     private static ConversationContextSnapshot snapshotFor(Entity villager, ServerPlayer player) {
-        Optional<ConversationSession> session = ConversationSessions.raw(player.getUUID());
+        Optional<ConversationSession> session = ConversationSessions.raw(player.getUUID())
+                .filter(live -> villager != null && villager.getUUID().equals(live.villagerId()));
         Optional<ConversationContextSnapshot> existing =
                 session.flatMap(ConversationSession::snapshot);
         if (existing.isPresent()) {
@@ -556,7 +561,7 @@ public final class LivingHistoriesRegistrar {
 
     private static long dayOf(Entity villager) {
         return villager == null || villager.level() == null
-                ? 0L : villager.level().getDayTime() / 24000L;
+                ? 0L : dev.otectus.mcaconversations.util.WorldClock.gameDay(villager.level());
     }
 
     /** Exposed for the trace: the pair record behind a condition, if any. */

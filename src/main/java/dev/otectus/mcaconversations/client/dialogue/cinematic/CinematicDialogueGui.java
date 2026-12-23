@@ -193,11 +193,10 @@ public final class CinematicDialogueGui {
     private ResourceLocation activeExtensionDrawerPanelId;
 
     private boolean syncRequested;
-    private boolean autoTalkAttempted;
-    private int mainHarvestFrames;
     private int ticksAlive;
 
     private long cachedQuestionKey = -1L;
+    private long cachedWrapKey = -1L;
     private int cachedQuestionWidth = -1;
     private int cachedFontId = -1;
     private int cachedResGen = -1;
@@ -264,10 +263,9 @@ public final class CinematicDialogueGui {
         activeExtensionDrawerExtId = null;
         activeExtensionDrawerPanelId = null;
         syncRequested = false;
-        autoTalkAttempted = false;
-        mainHarvestFrames = 0;
         ticksAlive = 0;
         cachedQuestionKey = -1L;
+        cachedWrapKey = -1L;
         cachedEmotionStamp = -1;
         questionLayout = EmotionLineLayout.empty(EmotionProfile.SurfaceTone.LIGHT);
         wrappedQuestion = List.of();
@@ -310,6 +308,22 @@ public final class CinematicDialogueGui {
         syncConfirmationArming();
     }
 
+    /** Captures opening inputs (right-click, Shift, Enter, Space, left-click) held at screen open. */
+    public void captureOpeningHeldInputs() {
+        try {
+            long window = Minecraft.getInstance().getWindow().getWindow();
+            arming.captureOpeningHeld(control -> isControlDown(window, control),
+                    ConfirmationArming.POINTER,
+                    ConfirmationArming.POINTER_RIGHT,
+                    GLFW.GLFW_KEY_LEFT_SHIFT,
+                    GLFW.GLFW_KEY_RIGHT_SHIFT,
+                    GLFW.GLFW_KEY_ENTER,
+                    GLFW.GLFW_KEY_KP_ENTER,
+                    GLFW.GLFW_KEY_SPACE);
+        } catch (Throwable ignored) {
+        }
+    }
+
     public boolean confirmPress(int control) {
         return arming.press(control);
     }
@@ -336,21 +350,20 @@ public final class CinematicDialogueGui {
                 && ClientSocialSink.latestSync().isEmpty()) {
             syncRequested = true;
             try {
-                ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
-                        SocialJournalActionC2SPacket.Action.REQUEST_SYNC, Optional.empty(), ""));
+                JournalSurfaceBridge.requestPagesSync(mc, 0, 0, 0);
             } catch (Throwable ignored) {
             }
         }
 
-        // Harvest sibling/third-party buttons while MCA's main layout is live, and wait 2 frames
-        // before auto-opening dialogue so mods adding buttons in ScreenEvent.Render.Pre run first.
+        // Harvest sibling/third-party buttons while MCA's main layout is live. Auto-Talk itself runs
+        // exclusively on the client tick inside TalkOwnershipCoordinator, never mid-render.
         if (in.hostScreen() != null) {
             harvester.harvest(in.hostScreen());
             String activeMcaLayout = McaClientScreenBridge.activeScreen(in.hostScreen());
             if ("main".equals(activeMcaLayout) && !McaClientScreenBridge.rawConstraints(in.hostScreen()).isEmpty()) {
-                mainHarvestFrames++;
+                dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator
+                        .noteMainHarvestFrame(in.hostScreen());
             }
-            maybeAutoOpenDialogue(in);
         }
 
         ClientChoiceState choiceState = ClientChoiceMessages.state();
@@ -394,7 +407,7 @@ public final class CinematicDialogueGui {
         if (!currentMcaLayout.equals(lastSyncedLayout)) {
             if (!isCoreMcaLayout || "professions".equals(currentMcaLayout)) {
                 selectedCategoryId = CinematicMenuModel.CAT_ACTIONS;
-                focusedOptionIndex = 0;
+                resetFocusedOption();
                 optionsScroll = 0;
                 activeDrawer = UtilityDrawer.NONE;
             }
@@ -425,6 +438,20 @@ public final class CinematicDialogueGui {
         CrimeCinematicBridge.Snapshot crimeSnapshot = crimeModLoaded
                 ? CrimeCinematicBridge.snapshot(in.villagerId()) : null;
 
+        boolean hasOfferOrAnswers = offer != null
+                || (in.mcaDialogAnswers() != null && !in.mcaDialogAnswers().isEmpty()
+                && in.activeQuestionId() != null && !in.activeQuestionId().isBlank());
+        dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.TalkUiState talkUiState =
+                dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.TalkUiState.IDLE;
+        if (in.previewProvider() == null && in.hostScreen() != null) {
+            var hostCtx = dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator
+                    .contextFor(in.hostScreen());
+            if (hostCtx != null) {
+                talkUiState = hostCtx.talkUiState(
+                        ClientChoiceController.cinematicAutoOpenDialogue(), hasOfferOrAnswers);
+            }
+        }
+
         CinematicMenuModel.Snapshot snapshot = CinematicMenuModel.build(new CinematicMenuModel.Input(
                 in.villagerId(),
                 profile.name() != null && !profile.name().getString().isBlank() ? profile.name() : in.speakerName(),
@@ -453,7 +480,8 @@ public final class CinematicDialogueGui {
                 hasReadyQuestBadge,
                 crimeSnapshot,
                 crimeModLoaded,
-                in.previewProvider() != null ? in.previewProvider().answerResolver() : null));
+                in.previewProvider() != null ? in.previewProvider().answerResolver() : null,
+                talkUiState));
         lastSnapshot = snapshot;
         dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.onHostScreenResumed(in.villagerId());
 
@@ -470,12 +498,14 @@ public final class CinematicDialogueGui {
         List<CinematicMenuModel.OptionEntry> activeOptions = snapshot.optionsFor(selectedCategoryId);
         // Preserve keyboard/mouse focus across dynamic page refreshes by stable option ID (§9.3).
         if (!focusedOptionId.isEmpty()) {
+            int matched = -1;
             for (int i = 0; i < activeOptions.size(); i++) {
                 if (focusedOptionId.equals(activeOptions.get(i).id())) {
-                    focusedOptionIndex = i;
+                    matched = i;
                     break;
                 }
             }
+            focusedOptionIndex = matched >= 0 ? matched : 0;
         }
         if (focusedOptionIndex >= activeOptions.size()) {
             focusedOptionIndex = Math.max(0, activeOptions.size() - 1);
@@ -514,16 +544,22 @@ public final class CinematicDialogueGui {
 
         boolean showPortrait = ClientChoiceController.cinematicShowPortrait()
                 && ClientChoiceController.showSpeakerPortrait() && in.speaker() != null;
+        Component kingdomsBreadcrumb = (activeDrawer == UtilityDrawer.NONE
+                && isDynamicAudienceCategory(in.villagerId(), selectedCategoryId))
+                ? dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                        .breadcrumbFor(in.villagerId(), selectedCategoryId).orElse(null)
+                : null;
         boolean hasBreadcrumb = activeDrawer == UtilityDrawer.NONE
-                && CinematicMenuModel.CAT_CONVERSATIONS.equals(selectedCategoryId)
-                && snapshot.breadcrumb() != null;
+                && ((CinematicMenuModel.CAT_CONVERSATIONS.equals(selectedCategoryId) && snapshot.breadcrumb() != null)
+                || kingdomsBreadcrumb != null);
         int extraUtilCount = Math.min(2, snapshot.headerActions().size());
 
         double scale = ClientChoiceController.dialogueScale();
         int utilityCount = BUILTIN_UTILITIES + extraUtilCount;
         long questionKey = computeQuestionKey(in, offer, lapse);
+        long wrapKey = computeWrapKey(in, questionKey);
         ensureWrappedQuestion(font, CinematicLayout.textWidth(screenW, scale, showPortrait, utilityCount),
-                questionKey, in, lapse);
+                questionKey, wrapKey, in, lapse);
 
         CinematicLayout.Layout layout = CinematicLayout.compute(
                 screenW, screenH, font.lineHeight,
@@ -568,26 +604,6 @@ public final class CinematicDialogueGui {
         } else if (pendingTooltip != null) {
             graphics.renderTooltip(font, pendingTooltip, mouseX, mouseY);
         }
-    }
-
-    private void maybeAutoOpenDialogue(RenderInput in) {
-        if (autoTalkAttempted || in.inGiftMode() || !ClientChoiceController.cinematicAutoOpenDialogue()) {
-            return;
-        }
-        if (in.activeQuestionId() != null && !in.activeQuestionId().isBlank()) {
-            autoTalkAttempted = true;
-            return;
-        }
-        if (ClientChoiceMessages.state().offer().isPresent()) {
-            autoTalkAttempted = true;
-            return;
-        }
-        boolean ready = mainHarvestFrames >= 2 || ticksAlive >= 10;
-        if (!ready) {
-            return;
-        }
-        autoTalkAttempted = true;
-        McaClientScreenBridge.pressLayoutButtonById(in.hostScreen(), "main", "gui.button.talk");
     }
 
     private void drawGiftBanner(GuiGraphics g, Font font, Rect banner, int mouseX, int mouseY) {
@@ -734,8 +750,15 @@ public final class CinematicDialogueGui {
                 }
             }
         });
-        if (lastProfile != null && !lastProfile.professionOrAge().getString().isBlank()) {
-            String roleStr = CinematicLabelResolver.resolveComponentOrHumanize(lastProfile.professionOrAge()).getString();
+        String rawRoleStr = (lastProfile != null && !lastProfile.professionOrAge().getString().isBlank())
+                ? CinematicLabelResolver.resolveComponentOrHumanize(lastProfile.professionOrAge()).getString()
+                : "";
+        String civicRoleStr = lastInput != null
+                ? dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                        .speakerRoleFor(lastInput.villagerId()).orElse("")
+                : "";
+        String roleStr = combineRoleLabel(civicRoleStr, rawRoleStr);
+        if (!roleStr.isBlank()) {
             int availRoleW = utilLeft - 6 - metaCursorX[0];
             if (availRoleW >= 26) {
                 int roleTextW = Math.min(availRoleW - 10, font.width(roleStr));
@@ -751,7 +774,10 @@ public final class CinematicDialogueGui {
                         metaCursorX[0], pillY, pillW, pillH, spkAlpha);
                 g.drawString(font, shownRole, metaCursorX[0] + 5,
                         DialogueChoiceLayout.centeredTextY(new Rect(metaCursorX[0], pillY, pillW, pillH), font.lineHeight),
-                        CinematicPalette.withAlpha(CinematicPalette.GOLD_MUTED, spkAlpha), true);
+                        CinematicPalette.withAlpha(
+                                !civicRoleStr.isBlank() ? CinematicPalette.GOLD_ACCENT : CinematicPalette.GOLD_MUTED,
+                                spkAlpha),
+                        true);
             }
         }
 
@@ -1191,9 +1217,21 @@ public final class CinematicDialogueGui {
         rawOptionDocRects.clear();
         breadcrumbBackRect = null;
 
-        if (layout.optionsHeader() != null && snapshot.breadcrumb() != null) {
+        Component kingdomsCrumb = (lastInput != null && isDynamicAudienceCategory(lastInput.villagerId(), selectedCategoryId))
+                ? dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                        .breadcrumbFor(lastInput.villagerId(), selectedCategoryId).orElse(null)
+                : null;
+        Component activeBreadcrumb = kingdomsCrumb != null
+                ? kingdomsCrumb
+                : (CinematicMenuModel.CAT_CONVERSATIONS.equals(selectedCategoryId) ? snapshot.breadcrumb() : null);
+        boolean showBreadcrumbBack = kingdomsCrumb != null
+                ? (lastInput != null && dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                        .canBackInCategory(lastInput.villagerId(), selectedCategoryId))
+                : snapshot.hasBackInDialogue();
+
+        if (layout.optionsHeader() != null && activeBreadcrumb != null) {
             Rect hdr = layout.optionsHeader();
-            if (snapshot.hasBackInDialogue()) {
+            if (showBreadcrumbBack) {
                 Component back = Component.translatable("gui.mcaconversations.utility.back");
                 int bw = Math.max(36, font.width(back) + 18);
                 breadcrumbBackRect = new Rect(hdr.x(), hdr.y(), bw, hdr.height());
@@ -1214,7 +1252,7 @@ public final class CinematicDialogueGui {
             int crumbX = breadcrumbBackRect != null ? breadcrumbBackRect.x() + breadcrumbBackRect.width() + 8 : hdr.x();
             int crumbW = Math.max(20, hdr.x() + hdr.width() - crumbX);
             String crumb = font.plainSubstrByWidth(
-                    CinematicLabelResolver.resolveComponentOrHumanize(snapshot.breadcrumb()).getString(), crumbW);
+                    CinematicLabelResolver.resolveComponentOrHumanize(activeBreadcrumb).getString(), crumbW);
             int separator = crumb.indexOf('›');
             Component trail = separator < 0 ? Component.literal(crumb)
                     : Component.empty().append(crumb.substring(0, separator))
@@ -1266,7 +1304,7 @@ public final class CinematicDialogueGui {
                 Rect hitRect = new Rect(rawRect.x(), clipTop, rawRect.width(), clipBot - clipTop);
                 placedRows.add(new PlacedRow(hitRect, i, options.get(i)));
                 if (mouseMoved && hitRect.contains(mouseX, mouseY)) {
-                    focusedOptionIndex = i;
+                    setFocusedOption(i, options);
                 }
             }
             docY += rh + rowGap;
@@ -1773,34 +1811,70 @@ public final class CinematicDialogueGui {
                 }
             }
         }
-        SocialJournalSyncS2CPacket sync = ClientSocialSink.latestSync().orElse(null);
-        if (sync != null && p.villagerId() != null) {
-            for (SocialJournalSyncS2CPacket.NoteEntry note : sync.notes()) {
-                if (!p.villagerId().equals(note.villagerId())) {
-                    continue;
+        if (p.villagerId() != null) {
+            dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                    .civicProfileFor(p.villagerId())
+                    .ifPresent(civic -> {
+                        out.add(DrawerEntry.header(Component.translatable("gui.mcaconversations.cinematic.info.kingdoms")));
+                        if (!civic.roleTitle().isBlank()) {
+                            out.add(DrawerEntry.info(
+                                    Component.translatable("gui.mcaconversations.cinematic.info.kingdoms.office"),
+                                    Component.literal(civic.roleTitle()),
+                                    CinematicPalette.GOLD_ACCENT));
+                        }
+                        if (!civic.scope().isBlank()) {
+                            out.add(DrawerEntry.info(
+                                    Component.translatable("gui.mcaconversations.cinematic.info.kingdoms.settlement"),
+                                    Component.literal(civic.scope()),
+                                    CinematicPalette.TEXT_PRIMARY));
+                        }
+                        if (!civic.culture().isBlank()) {
+                            out.add(DrawerEntry.info(
+                                    Component.translatable("gui.mcaconversations.cinematic.info.kingdoms.culture"),
+                                    Component.literal(civic.culture()),
+                                    CinematicPalette.TEXT_MUTED));
+                        }
+                        if (!civic.homeland().isBlank()) {
+                            out.add(DrawerEntry.info(
+                                    Component.translatable("gui.mcaconversations.cinematic.info.kingdoms.homeland"),
+                                    Component.literal(civic.homeland()),
+                                    CinematicPalette.TEXT_MUTED));
+                        }
+                    });
+        }
+        SocialJournalSyncS2CPacket.NoteEntry matchedNote = null;
+        if (p.villagerId() != null) {
+            matchedNote = ClientSocialSink.findCachedNote(p.villagerId()).orElse(null);
+            if (matchedNote == null && lastInput != null && lastInput.speaker() != null) {
+                net.minecraft.world.entity.Entity body =
+                        dev.otectus.mcaconversations.client.speech.MobCompatClientBridge.visibleBodyOf(lastInput.speaker());
+                if (body != null) {
+                    matchedNote = ClientSocialSink.findCachedNote(body.getUUID()).orElse(null);
                 }
-                out.add(DrawerEntry.header(Component.translatable("gui.mcaconversations.cinematic.info.relationship")));
-                out.add(DrawerEntry.info(
-                        CinematicLabelResolver.resolveKeyOrHumanize("mcaconversations.relationship.prose." + note.relationshipLabelKey()),
-                        null, CinematicPalette.CYAN_TEXT));
-                if (!note.settlementName().isBlank()) {
-                    out.add(DrawerEntry.info(Component.translatable("mcaconversations.journal.settlement", note.settlementName()),
-                            null, CinematicPalette.TEXT_MUTED));
+            }
+        }
+        if (matchedNote != null) {
+            SocialJournalSyncS2CPacket.NoteEntry note = matchedNote;
+            out.add(DrawerEntry.header(Component.translatable("gui.mcaconversations.cinematic.info.relationship")));
+            out.add(DrawerEntry.info(
+                    CinematicLabelResolver.resolveKeyOrHumanize("mcaconversations.relationship.prose." + note.relationshipLabelKey()),
+                    null, CinematicPalette.CYAN_TEXT));
+            if (!note.settlementName().isBlank()) {
+                out.add(DrawerEntry.info(Component.translatable("mcaconversations.journal.settlement", note.settlementName()),
+                        null, CinematicPalette.TEXT_MUTED));
+            }
+            if (!note.disclosedAmbition().isBlank()) {
+                out.add(DrawerEntry.info(Component.translatable("mcaconversations.journal.ambition",
+                                CinematicLabelResolver.resolveKeyOrHumanize(note.disclosedAmbition())),
+                        null, CinematicPalette.TEXT_MUTED));
+            }
+            if (!note.interests().isEmpty()) {
+                List<String> formattedInterests = new ArrayList<>(note.interests().size());
+                for (String interest : note.interests()) {
+                    formattedInterests.add(CinematicLabelResolver.resolveKeyOrHumanize(interest).getString());
                 }
-                if (!note.disclosedAmbition().isBlank()) {
-                    out.add(DrawerEntry.info(Component.translatable("mcaconversations.journal.ambition",
-                                    CinematicLabelResolver.resolveKeyOrHumanize(note.disclosedAmbition())),
-                            null, CinematicPalette.TEXT_MUTED));
-                }
-                if (!note.interests().isEmpty()) {
-                    List<String> formattedInterests = new ArrayList<>(note.interests().size());
-                    for (String interest : note.interests()) {
-                        formattedInterests.add(CinematicLabelResolver.resolveKeyOrHumanize(interest).getString());
-                    }
-                    out.add(DrawerEntry.info(Component.translatable("mcaconversations.journal.interests",
-                            String.join(", ", formattedInterests)), null, CinematicPalette.TEXT_MUTED));
-                }
-                break;
+                out.add(DrawerEntry.info(Component.translatable("mcaconversations.journal.interests",
+                        String.join(", ", formattedInterests)), null, CinematicPalette.TEXT_MUTED));
             }
         }
     }
@@ -2042,6 +2116,14 @@ public final class CinematicDialogueGui {
                     () -> JournalSurfaceBridge.openSocialJournal(Minecraft.getInstance(), 1)));
             out.add(DrawerEntry.action(Component.translatable("mcaconversations.journal.tab.letters"), null,
                     () -> JournalSurfaceBridge.openSocialJournal(Minecraft.getInstance(), 2)));
+            var standingSync = ClientSocialSink.latestRunecraftSync().orElse(null);
+            if (standingSync == null || !standingSync.standingEntries().isEmpty()
+                    || !standingSync.mutedSettlements().isEmpty()) {
+                out.add(DrawerEntry.action(Component.translatable("mcaconversations.journal.tab.standing"), null,
+                        () -> JournalSurfaceBridge.openSocialJournal(Minecraft.getInstance(), 3)));
+            }
+            out.add(DrawerEntry.action(Component.translatable("mcaconversations.journal.tab.summary"), null,
+                    () -> JournalSurfaceBridge.openSocialJournal(Minecraft.getInstance(), 4)));
         }
         for (EcosystemWidgetHarvester.HarvestedWidget hw : harvester.widgetsForCategory(CinematicMenuModel.CAT_RELATIONSHIPS)) {
             out.add(DrawerEntry.action(hw.label(), null, () -> EcosystemWidgetHarvester.invokeWidget(hw.widget())));
@@ -2056,9 +2138,13 @@ public final class CinematicDialogueGui {
             if (!rSync.standingEntries().isEmpty()) {
                 out.add(DrawerEntry.header(Component.translatable("gui.mcaconversations.cinematic.community.standing")));
                 for (var st : rSync.standingEntries()) {
+                    String bandKey = "mcaconversations.standing.band." + st.bandKey();
+                    Component bandComp = net.minecraft.client.resources.language.I18n.exists(bandKey)
+                            ? Component.translatable(bandKey)
+                            : CinematicLabelResolver.resolveKeyOrHumanize(st.bandKey());
                     out.add(DrawerEntry.info(
                             CinematicLabelResolver.resolveKeyOrHumanize("mcaconversations.standing.audience." + st.audienceKey()),
-                            CinematicLabelResolver.resolveKeyOrHumanize(st.bandKey()), CinematicPalette.TEXT_MUTED));
+                            bandComp, CinematicPalette.TEXT_MUTED));
                 }
             }
         });
@@ -2363,9 +2449,21 @@ public final class CinematicDialogueGui {
         }
 
         // Check breadcrumb back
-        if (breadcrumbBackRect != null && breadcrumbBackRect.contains(mouseX, mouseY)
-                && lastSnapshot != null && lastSnapshot.hasBackInDialogue()) {
-            if (confirmPress(ConfirmationArming.POINTER)) {
+        if (breadcrumbBackRect != null && breadcrumbBackRect.contains(mouseX, mouseY) && lastSnapshot != null) {
+            if (!motion.isRevealComplete()) {
+                motion.completeReveal();
+            }
+            if (isDynamicAudienceCategory(lastInput.villagerId(), selectedCategoryId)
+                    && dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                            .canBackInCategory(lastInput.villagerId(), selectedCategoryId)) {
+                if (confirmPress(ConfirmationArming.POINTER)
+                        && dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                                .goBack(lastInput.villagerId(), selectedCategoryId)) {
+                    DialogueUiSounds.focus();
+                }
+                return true;
+            }
+            if (lastSnapshot.hasBackInDialogue() && confirmPress(ConfirmationArming.POINTER)) {
                 triggerDialogueChoice(lastSnapshot.backDialogueIndex());
             }
             return true;
@@ -2418,10 +2516,11 @@ public final class CinematicDialogueGui {
         // Check options rows
         for (PlacedRow pr : placedRows) {
             if (pr.rect().contains(mouseX, mouseY)) {
-                focusedOptionIndex = pr.index();
+                List<CinematicMenuModel.OptionEntry> opts = lastSnapshot != null
+                        ? lastSnapshot.optionsFor(selectedCategoryId) : List.of();
+                setFocusedOption(pr.index(), opts);
                 if (!motion.isRevealComplete()) {
                     motion.completeReveal();
-                    return true;
                 }
                 if (confirmPress(ConfirmationArming.POINTER)) {
                     activateOption(pr.entry());
@@ -2511,15 +2610,40 @@ public final class CinematicDialogueGui {
             return false; // Let InteractScreen.keyPressed -> onClose() run cleanly
         }
 
-        // Inline optional note input when a Kingdoms dynamic audience page accepts short text (never confirms on Esc/focus loss).
-        if (activeDrawer == UtilityDrawer.NONE && selectedCategoryId.startsWith("mcakingdoms:")
-                && lastInput.villagerId() != null) {
+        // Inline text input when an active Kingdoms dynamic audience page accepts text/numbers/search:
+        // keep typing isolated from dialogue hotkeys (E/Q/I/H/P/Space/1-9) so players can type freely.
+        if (activeDrawer == UtilityDrawer.NONE && isDynamicAudienceCategory(lastInput.villagerId(), selectedCategoryId)) {
             var dynPage = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
                     .pageFor(lastInput.villagerId()).orElse(null);
-            if (dynPage != null && dynPage.acceptsInput() && keyCode == GLFW.GLFW_KEY_BACKSPACE
-                    && !dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.inputBuffer().isEmpty()) {
-                dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.backspaceInput();
-                return true;
+            if (dynPage != null && dynPage.acceptsInput()) {
+                if (keyCode == GLFW.GLFW_KEY_BACKSPACE) {
+                    if (!dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.inputBuffer().isEmpty()) {
+                        dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.backspaceInput();
+                    }
+                    return true;
+                }
+                if (keyCode == GLFW.GLFW_KEY_UP) {
+                    moveOptionFocus(-1);
+                    return true;
+                }
+                if (keyCode == GLFW.GLFW_KEY_DOWN) {
+                    moveOptionFocus(1);
+                    return true;
+                }
+                if (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) {
+                    if (!motion.isRevealComplete()) {
+                        motion.completeReveal();
+                    }
+                    if (confirmPress(keyCode) && lastSnapshot != null) {
+                        activateDynamicInputOption(lastSnapshot.optionsFor(selectedCategoryId), dynPage);
+                    }
+                    return true;
+                }
+                // Let printable keys reach charTyped without triggering I/H/P/E/Q/1-9/Space shortcuts.
+                if (keyCode != GLFW.GLFW_KEY_TAB && keyCode != GLFW.GLFW_KEY_LEFT && keyCode != GLFW.GLFW_KEY_RIGHT
+                        && keyCode != GLFW.GLFW_KEY_PAGE_UP && keyCode != GLFW.GLFW_KEY_PAGE_DOWN) {
+                    return false;
+                }
             }
         }
 
@@ -2553,12 +2677,15 @@ public final class CinematicDialogueGui {
         if (ClientChoiceController.numericShortcutsEnabled() && lastSnapshot != null) {
             OptionalInt digit = DialogueChoiceInput.digit(keyCode, modifiers);
             if (digit.isPresent()) {
+                if (!motion.isRevealComplete()) {
+                    motion.completeReveal();
+                }
                 if (confirmPress(keyCode)) {
                     int num = digit.getAsInt();
                     List<CinematicMenuModel.OptionEntry> opts = lastSnapshot.optionsFor(selectedCategoryId);
                     for (int i = 0; i < opts.size(); i++) {
                         if (opts.get(i).shortcutNumber() == num) {
-                            focusedOptionIndex = i;
+                            setFocusedOption(i, opts);
                             activateOption(opts.get(i));
                             break;
                         }
@@ -2584,14 +2711,14 @@ public final class CinematicDialogueGui {
             cycleCategory(1);
             return true;
         }
-        if (keyCode == GLFW.GLFW_KEY_HOME) {
-            focusedOptionIndex = 0;
+        if (keyCode == GLFW.GLFW_KEY_HOME && lastSnapshot != null) {
+            setFocusedOption(0, lastSnapshot.optionsFor(selectedCategoryId));
             ensureFocusedOptionVisible();
             return true;
         }
         if (keyCode == GLFW.GLFW_KEY_END && lastSnapshot != null) {
             List<CinematicMenuModel.OptionEntry> opts = lastSnapshot.optionsFor(selectedCategoryId);
-            focusedOptionIndex = Math.max(0, opts.size() - 1);
+            setFocusedOption(Math.max(0, opts.size() - 1), opts);
             ensureFocusedOptionVisible();
             return true;
         }
@@ -2625,15 +2752,60 @@ public final class CinematicDialogueGui {
         if (lastInput == null || lastInput.inGiftMode() || activeDrawer != UtilityDrawer.NONE) {
             return false;
         }
-        if (selectedCategoryId.startsWith("mcakingdoms:") && lastInput.villagerId() != null) {
+        if (isDynamicAudienceCategory(lastInput.villagerId(), selectedCategoryId)) {
             var dynPage = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
                     .pageFor(lastInput.villagerId()).orElse(null);
             if (dynPage != null && dynPage.acceptsInput() && !Character.isISOControl(codePoint)) {
+                if (!motion.isRevealComplete()) {
+                    motion.completeReveal();
+                }
                 dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.appendInputChar(codePoint);
                 return true;
             }
         }
         return false;
+    }
+
+    private static boolean isDynamicAudienceCategory(UUID villagerId, String categoryId) {
+        if (villagerId == null || categoryId == null) {
+            return false;
+        }
+        return categoryId.startsWith("mcakingdoms:")
+                || dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                        .ownsCategory(villagerId, categoryId);
+    }
+
+    private void activateDynamicInputOption(List<CinematicMenuModel.OptionEntry> opts,
+                                            dev.otectus.mcaconversations.network.DynamicAudiencePageS2C dynPage) {
+        if (opts == null || opts.isEmpty()) {
+            return;
+        }
+        String typed = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.inputBuffer();
+        if (!typed.isEmpty()) {
+            // Prefer the focused option if it accepts input, otherwise find the category's input-accepting option.
+            if (focusedOptionIndex >= 0 && focusedOptionIndex < opts.size()) {
+                CinematicMenuModel.OptionEntry focused = opts.get(focusedOptionIndex);
+                var payload = dev.otectus.mcaconversations.client.kingdoms.KingdomsCinematicExtension
+                        .resolveOptionEntry(focused.id(), dynPage);
+                if (payload.isPresent() && payload.get().acceptsInput() && payload.get().enabled()) {
+                    activateOption(focused);
+                    return;
+                }
+            }
+            for (int i = 0; i < opts.size(); i++) {
+                CinematicMenuModel.OptionEntry candidate = opts.get(i);
+                var payload = dev.otectus.mcaconversations.client.kingdoms.KingdomsCinematicExtension
+                        .resolveOptionEntry(candidate.id(), dynPage);
+                if (payload.isPresent() && payload.get().acceptsInput() && payload.get().enabled()) {
+                    setFocusedOption(i, opts);
+                    activateOption(candidate);
+                    return;
+                }
+            }
+        }
+        if (focusedOptionIndex >= 0 && focusedOptionIndex < opts.size()) {
+            activateOption(opts.get(focusedOptionIndex));
+        }
     }
 
     private boolean handleDrawerKey(int keyCode, int scanCode) {
@@ -2650,6 +2822,15 @@ public final class CinematicDialogueGui {
             moveDrawerFocus(1);
             return true;
         }
+        if (activeDrawer == UtilityDrawer.INFO && (keyCode == GLFW.GLFW_KEY_LEFT || keyCode == GLFW.GLFW_KEY_RIGHT)) {
+            InfoTab[] tabs = InfoTab.values();
+            int next = Math.floorMod(activeInfoTab.ordinal() + (keyCode == GLFW.GLFW_KEY_RIGHT ? 1 : -1), tabs.length);
+            activeInfoTab = tabs[next];
+            drawerScroll = 0;
+            drawerSelectedIndex = 0;
+            DialogueUiSounds.focus();
+            return true;
+        }
         if (activeDrawer == UtilityDrawer.SETTINGS && (keyCode == GLFW.GLFW_KEY_LEFT || keyCode == GLFW.GLFW_KEY_RIGHT)) {
             int rowIdx = settingsRowIndexForDrawerSelection();
             if (rowIdx >= 0 && settings.cycle(rowIdx, keyCode == GLFW.GLFW_KEY_RIGHT ? 1 : -1)) {
@@ -2662,10 +2843,16 @@ public final class CinematicDialogueGui {
                 || keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER
                 || keyCode == GLFW.GLFW_KEY_SPACE) {
             if (confirmPress(keyCode)) {
-                for (PlacedDrawerRow dr : placedDrawerRows) {
-                    if (dr.index() == drawerSelectedIndex && dr.entry().onClick() != null) {
-                        dr.entry().onClick().run();
-                        break;
+                List<DrawerEntry> entries = buildDrawerEntries();
+                if (drawerSelectedIndex >= 0 && drawerSelectedIndex < entries.size()
+                        && entries.get(drawerSelectedIndex).onClick() != null) {
+                    entries.get(drawerSelectedIndex).onClick().run();
+                } else {
+                    for (PlacedDrawerRow dr : placedDrawerRows) {
+                        if (dr.index() == drawerSelectedIndex && dr.entry().onClick() != null) {
+                            dr.entry().onClick().run();
+                            break;
+                        }
                     }
                 }
             }
@@ -2719,6 +2906,19 @@ public final class CinematicDialogueGui {
         if (lastSnapshot == null) {
             return;
         }
+        if (!motion.isRevealComplete()) {
+            motion.completeReveal();
+            return;
+        }
+        if (lastInput != null && isDynamicAudienceCategory(lastInput.villagerId(), selectedCategoryId)) {
+            var dynPage = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                    .pageFor(lastInput.villagerId()).orElse(null);
+            if (dynPage != null && dynPage.canBack() && dynPage.backChoiceHandle() != null) {
+                dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                        .selectChoice(lastInput.villagerId(), dynPage.backChoiceHandle());
+                return;
+            }
+        }
         if (CinematicMenuModel.CAT_CONVERSATIONS.equals(selectedCategoryId) && lastSnapshot.hasBackInDialogue()) {
             triggerDialogueChoice(lastSnapshot.backDialogueIndex());
             return;
@@ -2744,15 +2944,30 @@ public final class CinematicDialogueGui {
             } else if (CinematicMenuModel.CAT_CRIME.equals(selectedCategoryId)) {
                 CrimeCinematicBridge.onCategoryDeactivated();
             }
+            dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.clearInput();
             selectedCategoryId = categoryId;
-            focusedOptionIndex = 0;
+            resetFocusedOption();
             optionsScroll = 0;
             DialogueUiSounds.focus();
-            if (lastInput != null && lastInput.hostScreen() != null && lastInput.villagerId() != null) {
-                if (CinematicMenuModel.CAT_QUESTS.equals(categoryId)) {
-                    QuestCinematicBridge.request(lastInput.villagerId(), lastInput.hostScreen());
-                } else if (CinematicMenuModel.CAT_CRIME.equals(categoryId)) {
-                    CrimeCinematicBridge.request(lastInput.villagerId(), lastInput.hostScreen());
+            if (lastInput != null && lastInput.villagerId() != null) {
+                if (lastInput.hostScreen() != null) {
+                    if (CinematicMenuModel.CAT_QUESTS.equals(categoryId)) {
+                        QuestCinematicBridge.request(lastInput.villagerId(), lastInput.hostScreen());
+                    } else if (CinematicMenuModel.CAT_CRIME.equals(categoryId)) {
+                        CrimeCinematicBridge.request(lastInput.villagerId(), lastInput.hostScreen());
+                    }
+                }
+                if (isDynamicAudienceCategory(lastInput.villagerId(), categoryId)) {
+                    String canon = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                            .canonicalAudienceCategoryId(categoryId);
+                    dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                            .pageFor(lastInput.villagerId())
+                            .ifPresent(p -> {
+                                if (!canon.equals(p.activeCategoryId())) {
+                                    dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                                            .switchCategory(lastInput.villagerId(), canon);
+                                }
+                            });
                 }
             }
         }
@@ -2774,6 +2989,44 @@ public final class CinematicDialogueGui {
         selectCategory(cats.get(next).id());
     }
 
+    private void resetFocusedOption() {
+        focusedOptionIndex = 0;
+        focusedOptionId = "";
+    }
+
+    private void setFocusedOption(int index, List<CinematicMenuModel.OptionEntry> opts) {
+        if (opts == null || opts.isEmpty()) {
+            resetFocusedOption();
+            return;
+        }
+        int clamped = Math.max(0, Math.min(opts.size() - 1, index));
+        focusedOptionIndex = clamped;
+        String id = opts.get(clamped).id();
+        focusedOptionId = id == null ? "" : id;
+    }
+
+    private static String combineRoleLabel(String civicRole, String rawProfession) {
+        String civic = civicRole == null ? "" : civicRole.trim();
+        String prof = rawProfession == null ? "" : rawProfession.trim();
+        if (civic.isEmpty()) {
+            return prof;
+        }
+        if (prof.isEmpty() || civic.equalsIgnoreCase(prof) || isUnemployedLabel(prof)) {
+            return civic;
+        }
+        return civic + " \u00B7 " + prof;
+    }
+
+    private static boolean isUnemployedLabel(String label) {
+        String low = label.toLowerCase(Locale.ROOT);
+        if (low.equals("jobless") || low.equals("none") || low.equals("unemployed")
+                || low.equals("desempregado") || low.equals("desempregada")) {
+            return true;
+        }
+        String localizedNone = Component.translatable("entity.minecraft.villager.none").getString();
+        return !localizedNone.isBlank() && localizedNone.equalsIgnoreCase(label);
+    }
+
     private void moveOptionFocus(int delta) {
         if (lastSnapshot == null) {
             return;
@@ -2782,7 +3035,7 @@ public final class CinematicDialogueGui {
         if (opts.isEmpty()) {
             return;
         }
-        focusedOptionIndex = Math.max(0, Math.min(opts.size() - 1, focusedOptionIndex + delta));
+        setFocusedOption(focusedOptionIndex + delta, opts);
         DialogueUiSounds.focus();
         ensureFocusedOptionVisible();
     }
@@ -2906,17 +3159,30 @@ public final class CinematicDialogueGui {
             case START_TALK -> {
                 DialogueUiSounds.focus();
                 if (lastInput.hostScreen() != null) {
-                    McaClientScreenBridge.pressLayoutButtonById(lastInput.hostScreen(), "main", "gui.button.talk");
+                    if (dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator
+                            .contextFor(lastInput.hostScreen()) != null) {
+                        dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator
+                                .requestManualTalk(lastInput.hostScreen());
+                    } else {
+                        McaClientScreenBridge.pressLayoutButtonById(
+                                lastInput.hostScreen(), "main", "gui.button.talk");
+                    }
                 }
             }
             case MCA_BUTTON, OPEN_FAMILY_TREE -> {
                 DialogueUiSounds.focus();
                 if (lastInput.hostScreen() != null && opt.rawMcaButton() != null) {
-                    if ("gui.button.pose".equals(opt.mcaButtonId())) {
+                    boolean poseHandoff = "gui.button.pose".equals(opt.mcaButtonId());
+                    if (poseHandoff) {
                         dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
                                 .beginChildScreenHandoff(lastInput.villagerId(), lastInput.hostScreen());
                     }
-                    McaClientScreenBridge.pressMcaButton(lastInput.hostScreen(), opt.rawMcaButton());
+                    boolean pressed = McaClientScreenBridge.pressMcaButton(
+                            lastInput.hostScreen(), opt.rawMcaButton());
+                    if (poseHandoff && !pressed) {
+                        dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
+                                .cancelPendingHandoff(lastInput.hostScreen());
+                    }
                     if (!isScreenExitingButton(opt)) {
                         scheduleInteractRefresh(3);
                     }
@@ -3039,7 +3305,8 @@ public final class CinematicDialogueGui {
         }
         return switch (id) {
             case "gui.button.trade", "gui.button.inventory", "gui.button.pick_up",
-                    "gui.button.ridehorse", "gui.button.family_tree", "gui.button.gift",
+                    "gui.button.ridehorse", "gui.button.familyTree", "gui.button.family_tree",
+                    "gui.button.gift", "gui.button.gohome",
                     "gui.button.mcamobcompat_other", "gui.button.pose",
                     "gui.button.townstead_persona_leave" -> true;
             default -> false;
@@ -3054,12 +3321,15 @@ public final class CinematicDialogueGui {
 
     private long computeQuestionKey(RenderInput in, ClientChoiceState.ClientChoiceOffer offer,
                                     ClientChoiceState.Lapse lapse) {
-        if (selectedCategoryId != null && selectedCategoryId.startsWith("mcakingdoms:") && in.villagerId() != null) {
-            var dyn = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.pageFor(in.villagerId());
-            if (dyn.isPresent()) {
-                var p = dyn.get();
-                int inputHash = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.inputBuffer().hashCode();
-                return 0x4B494E47L ^ (p.pageRevision() * 31L) ^ selectedCategoryId.hashCode() ^ (inputHash * 17L);
+        if (isDynamicAudienceCategory(in.villagerId(), selectedCategoryId)) {
+            var dynPrompt = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                    .spokenPromptFor(in.villagerId(), selectedCategoryId);
+            if (dynPrompt.isPresent()) {
+                var p = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                        .pageFor(in.villagerId()).orElse(null);
+                if (p != null) {
+                    return 0x4B494E47L ^ (p.pageRevision() * 31L) ^ p.speakerLine().hashCode();
+                }
             }
         }
         if (lapse != null) {
@@ -3070,17 +3340,27 @@ public final class CinematicDialogueGui {
         return qRev * 31L + oRev;
     }
 
+    private long computeWrapKey(RenderInput in, long questionKey) {
+        if (isDynamicAudienceCategory(in.villagerId(), selectedCategoryId)) {
+            int inputHash = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
+                    .inputBuffer().hashCode();
+            return questionKey ^ ((long) inputHash * 17L) ^ selectedCategoryId.hashCode();
+        }
+        return questionKey;
+    }
+
     private void ensureWrappedQuestion(
-            Font font, int width, long questionKey, RenderInput in, ClientChoiceState.Lapse lapse) {
+            Font font, int width, long questionKey, long wrapKey, RenderInput in, ClientChoiceState.Lapse lapse) {
         int fontId = System.identityHashCode(font);
         int resGen = ClientUiResourceGeneration.current();
         int emotionStamp = EmotionClientSettings.cacheStamp();
-        if (questionKey == cachedQuestionKey && width == cachedQuestionWidth
+        if (questionKey == cachedQuestionKey && wrapKey == cachedWrapKey && width == cachedQuestionWidth
                 && fontId == cachedFontId && resGen == cachedResGen
                 && emotionStamp == cachedEmotionStamp) {
             return;
         }
         cachedQuestionKey = questionKey;
+        cachedWrapKey = wrapKey;
         cachedQuestionWidth = width;
         cachedFontId = fontId;
         cachedResGen = resGen;
@@ -3088,7 +3368,7 @@ public final class CinematicDialogueGui {
         dialogueScroll = 0;
 
         EmotionMarkupParser.ParsedDialogue parsed;
-        if (selectedCategoryId != null && selectedCategoryId.startsWith("mcakingdoms:") && in.villagerId() != null) {
+        if (isDynamicAudienceCategory(in.villagerId(), selectedCategoryId)) {
             var dynPrompt = dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState
                     .spokenPromptFor(in.villagerId(), selectedCategoryId);
             if (dynPrompt.isPresent()) {
@@ -3175,11 +3455,19 @@ public final class CinematicDialogueGui {
     private void syncConfirmationArming() {
         try {
             long window = Minecraft.getInstance().getWindow().getWindow();
-            arming.sync(control -> control == ConfirmationArming.POINTER
-                    ? GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_LEFT) != GLFW.GLFW_RELEASE
-                    : GLFW.glfwGetKey(window, control) != GLFW.GLFW_RELEASE);
+            arming.sync(control -> isControlDown(window, control));
         } catch (Throwable ignored) {
         }
+    }
+
+    private static boolean isControlDown(long window, int control) {
+        if (control == ConfirmationArming.POINTER) {
+            return GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_LEFT) != GLFW.GLFW_RELEASE;
+        }
+        if (control == ConfirmationArming.POINTER_RIGHT) {
+            return GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_RIGHT) != GLFW.GLFW_RELEASE;
+        }
+        return GLFW.glfwGetKey(window, control) != GLFW.GLFW_RELEASE;
     }
 
     /** Returns the resolved label for a Conversations dialogue choice index, for history tracking. */

@@ -7,6 +7,7 @@ import dev.otectus.mcaconversations.client.dialogue.DialogueChoiceLayout;
 import dev.otectus.mcaconversations.client.townstead.NumberedChoicePanelBridge;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
@@ -27,7 +28,7 @@ public abstract class TownsteadChoicePanelMixin implements NumberedChoicePanelBr
     @Shadow private int hoveredIndex;
     @Shadow private int selectedIndex;
     @Shadow private int scrollOffset;
-    @Shadow private List<Integer> entryHeights;
+    @Shadow @Final private List<Integer> entryHeights;
     @Shadow private int x;
     @Shadow private int y;
     @Shadow private int width;

@@ -263,6 +263,156 @@
         "shape": "reminisce"
       }
     },
+    "work.delightchef.short_feast.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.delightchef.short_feast.active",
+      "response_question": "conversations.scene.work.delightchef.short_feast.active.respond",
+      "npc_act": "report",
+      "subject": "work.delightchef.ingredients",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:delightchef"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "chefsdelight:delightchef",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.delightchef.short_feast.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.delightchef.short_feast.active.patient",
+      "response_question": "conversations.scene.work.delightchef.followup",
+      "npc_act": "accept",
+      "subject": "work.delightchef.ingredients",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:delightchef"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "chefsdelight:delightchef",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.delightchef.short_feast.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.delightchef.short_feast.active.reminded",
+      "response_question": "conversations.scene.work.delightchef.followup",
+      "npc_act": "explain",
+      "subject": "work.delightchef.ingredients",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:delightchef"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "chefsdelight:delightchef",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.delightchef.short_feast.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.delightchef.short_feast.blocked",
@@ -478,6 +628,156 @@
           "blocked"
         ],
         "shape": "problem_solve"
+      }
+    },
+    "work.delightchef.short_feast.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.delightchef.short_feast.failed",
+      "response_question": "conversations.scene.work.delightchef.short_feast.failed.respond",
+      "npc_act": "report",
+      "subject": "work.delightchef.ingredients",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:delightchef"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "chefsdelight:delightchef",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.delightchef.short_feast.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.delightchef.short_feast.failed.explained_fallback",
+      "response_question": "conversations.scene.work.delightchef.followup",
+      "npc_act": "explain",
+      "subject": "work.delightchef.ingredients",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:delightchef"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "chefsdelight:delightchef",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.delightchef.short_feast.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.delightchef.short_feast.failed.forgiven",
+      "response_question": "conversations.scene.work.delightchef.followup",
+      "npc_act": "accept",
+      "subject": "work.delightchef.ingredients",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:delightchef"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "chefsdelight:delightchef",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.delightchef.short_feast.succeeded": {
@@ -1116,6 +1416,156 @@
         "shape": "reminisce"
       }
     },
+    "work.delightcook.bruised_deliveries.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.delightcook.bruised_deliveries.active",
+      "response_question": "conversations.scene.work.delightcook.bruised_deliveries.active.respond",
+      "npc_act": "report",
+      "subject": "work.delightcook.stores",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:delightcook"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "chefsdelight:delightcook",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.delightcook.bruised_deliveries.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.delightcook.bruised_deliveries.active.patient",
+      "response_question": "conversations.scene.work.delightcook.followup",
+      "npc_act": "accept",
+      "subject": "work.delightcook.stores",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:delightcook"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "chefsdelight:delightcook",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.delightcook.bruised_deliveries.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.delightcook.bruised_deliveries.active.reminded",
+      "response_question": "conversations.scene.work.delightcook.followup",
+      "npc_act": "explain",
+      "subject": "work.delightcook.stores",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:delightcook"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "chefsdelight:delightcook",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.delightcook.bruised_deliveries.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.delightcook.bruised_deliveries.blocked",
@@ -1273,6 +1723,156 @@
           "active"
         ],
         "shape": "plan"
+      }
+    },
+    "work.delightcook.bruised_deliveries.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.delightcook.bruised_deliveries.failed",
+      "response_question": "conversations.scene.work.delightcook.bruised_deliveries.failed.respond",
+      "npc_act": "report",
+      "subject": "work.delightcook.stores",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:delightcook"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "chefsdelight:delightcook",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.delightcook.bruised_deliveries.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.delightcook.bruised_deliveries.failed.explained_fallback",
+      "response_question": "conversations.scene.work.delightcook.followup",
+      "npc_act": "explain",
+      "subject": "work.delightcook.stores",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:delightcook"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "chefsdelight:delightcook",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.delightcook.bruised_deliveries.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.delightcook.bruised_deliveries.failed.forgiven",
+      "response_question": "conversations.scene.work.delightcook.followup",
+      "npc_act": "accept",
+      "subject": "work.delightcook.stores",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:delightcook"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "chefsdelight:delightcook",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.delightcook.bruised_deliveries.succeeded": {
@@ -1784,6 +2384,46 @@
         "acknowledge"
       ]
     },
+    "conversations.scene.work.delightchef.short_feast.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.delightchef.short_feast.active"
+      ],
+      "requires_facts": [
+        "work:delightchef"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.delightchef.short_feast.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.delightchef.short_feast.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.delightchef.short_feast.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.delightchef.short_feast.active"
+      ],
+      "requires_facts": [
+        "work:delightchef"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.delightchef.short_feast.blocked.respond/advise_saying_so": {
       "stance": "candor",
       "responds_to": [
@@ -1852,6 +2492,46 @@
         "lack"
       ],
       "commitment": "work.delightchef.bring_carrots"
+    },
+    "conversations.scene.work.delightchef.short_feast.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.delightchef.short_feast.failed"
+      ],
+      "requires_facts": [
+        "work:delightchef"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.delightchef.short_feast.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.delightchef.short_feast.failed"
+      ],
+      "requires_facts": [
+        "work:delightchef"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.delightchef.short_feast.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.delightchef.short_feast.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.delightchef.short_feast.succeeded.respond/ask_about_the_spare": {
       "stance": "curiosity",
@@ -2026,6 +2706,46 @@
         "dish"
       ]
     },
+    "conversations.scene.work.delightcook.bruised_deliveries.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.delightcook.bruised_deliveries.active"
+      ],
+      "requires_facts": [
+        "work:delightcook"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.delightcook.bruised_deliveries.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.delightcook.bruised_deliveries.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.delightcook.bruised_deliveries.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.delightcook.bruised_deliveries.active"
+      ],
+      "requires_facts": [
+        "work:delightcook"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.delightcook.bruised_deliveries.blocked.respond/advise_refusing": {
       "stance": "candor",
       "responds_to": [
@@ -2072,6 +2792,46 @@
         "problem"
       ],
       "commitment": "work.delightcook.bring_potatoes"
+    },
+    "conversations.scene.work.delightcook.bruised_deliveries.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.delightcook.bruised_deliveries.failed"
+      ],
+      "requires_facts": [
+        "work:delightcook"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.delightcook.bruised_deliveries.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.delightcook.bruised_deliveries.failed"
+      ],
+      "requires_facts": [
+        "work:delightcook"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.delightcook.bruised_deliveries.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.delightcook.bruised_deliveries.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.delightcook.bruised_deliveries.succeeded.respond/leave": {
       "stance": "exit",

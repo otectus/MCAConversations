@@ -88,4 +88,103 @@ final class SixAudienceStandingAndJusticeTest {
         assertTrue(witnessedWithRestitution.eligibleForRestitutionDialogue());
         assertFalse(witnessedWithRestitution.officialRecordCleared(), "Bridge must never clear wanted records");
     }
+
+    @Test
+    void standaloneMcaSignalsProduceNonNeutralStandingAcrossAllSixAudiencesWithoutSpi() {
+        RelationshipRecord trusted = new RelationshipRecord();
+        trusted.add(RelationshipDimension.TRUST, 0.70F);
+
+        var signals = new SixAudienceStandingResolver.DefaultStandingSignals(
+                java.util.OptionalInt.of(48),
+                java.util.OptionalInt.empty(),
+                8, 62,
+                3, 66,
+                2, 74,
+                2, 55,
+                2, 58,
+                1, 45,
+                1,
+                false);
+
+        Map<StandingAudience, AudienceStandingView> resolved = SixAudienceStandingResolver.resolveWithSignalsPure(
+                Map.of(), trusted, "", 0L, signals);
+
+        assertEquals(6, resolved.size());
+        for (StandingAudience audience : StandingAudience.values()) {
+            AudienceStandingView view = resolved.get(audience);
+            assertNotNull(view);
+            assertNotEquals("neutral", view.standingBandKey(),
+                    "Standalone signals must move " + audience + " away from hardcoded neutral");
+            assertTrue(view.numericScore() > 0, "Expected positive score for " + audience);
+            assertTrue(view.primaryReasonKey().isPresent(), "Expected reason key for " + audience);
+        }
+    }
+
+    @Test
+    void cleanCrimeBandsNeverEmitFalseActiveWarrantWhileOutlawFlagsGuardOnly() {
+        RelationshipRecord trusted = new RelationshipRecord();
+        trusted.add(RelationshipDimension.TRUST, 0.75F);
+        var signals = new SixAudienceStandingResolver.DefaultStandingSignals(
+                java.util.OptionalInt.of(25), java.util.OptionalInt.empty(),
+                4, 50, 1, 50, 1, 50, 1, 50, 1, 50, 0, 0, 0, false);
+
+        for (String cleanBand : new String[]{"", "clear", "neutral", "lawful", "none", "citizen"}) {
+            Map<StandingAudience, AudienceStandingView> res = SixAudienceStandingResolver.resolveWithSignalsPure(
+                    Map.of(), trusted, cleanBand, 0L, signals);
+            AudienceStandingView guard = res.get(StandingAudience.GUARD_JUSTICE);
+            assertNotEquals("mcaconversations.standing.guard.active_warrant", guard.primaryReasonKey().orElse(""),
+                    "Clean band '" + cleanBand + "' with 0 heat must never emit active_warrant");
+            assertTrue(guard.numericScore() >= 0,
+                    "Clean band '" + cleanBand + "' with 0 heat must not force negative guard standing");
+        }
+
+        Map<StandingAudience, AudienceStandingView> outlaw = SixAudienceStandingResolver.resolveWithSignalsPure(
+                Map.of(), trusted, "outlaw", 0L, signals);
+        AudienceStandingView outlawGuard = outlaw.get(StandingAudience.GUARD_JUSTICE);
+        assertEquals("outlaw", outlawGuard.standingBandKey());
+        assertEquals("mcaconversations.standing.guard.active_warrant", outlawGuard.primaryReasonKey().orElse(""));
+        assertTrue(outlawGuard.numericScore() < 0);
+        assertTrue(outlawGuard.confidentialPersonalTrustSeparated(),
+                "Legal heat must keep private interpersonal trust separated (T06)");
+    }
+
+    @Test
+    void activeStandingHidesAudiencesWhoseOptionalCompanionModsAreAbsent() {
+        RelationshipRecord trusted = new RelationshipRecord();
+        trusted.add(RelationshipDimension.TRUST, 0.70F);
+        var signals = new SixAudienceStandingResolver.DefaultStandingSignals(
+                java.util.OptionalInt.of(40), java.util.OptionalInt.empty(),
+                5, 55, 2, 60, 2, 65, 1, 50, 1, 50, 1, 50, 1, false);
+
+        // Standalone MCA Reborn + MCA: Conversations: only Settlement Commons is active.
+        Map<StandingAudience, AudienceStandingView> standalone = SixAudienceStandingResolver.resolveActivePure(
+                Map.of(), trusted, "", 0L, signals, SixAudienceStandingResolver.AudienceAvailability.STANDALONE);
+        assertEquals(java.util.Set.of(StandingAudience.SETTLEMENT_COMMONS), standalone.keySet(),
+                "Absent optional mods must not emit Watch, Civic Council, Guild, Merchant, or Tradition standing");
+
+        // Crime + Kingdoms installed -> only Commons + Guard + Civic Council appear.
+        var crimeAndKingdoms = new SixAudienceStandingResolver.AudienceAvailability(true, true, false, false, false);
+        Map<StandingAudience, AudienceStandingView> partial = SixAudienceStandingResolver.resolveActivePure(
+                Map.of(), trusted, "lawful", 0L, signals, crimeAndKingdoms);
+        assertEquals(java.util.Set.of(
+                StandingAudience.SETTLEMENT_COMMONS,
+                StandingAudience.GUARD_JUSTICE,
+                StandingAudience.CIVIC_COUNCIL), partial.keySet());
+
+        // External AudienceStandingSpi override promotes its audience even without static mod flag.
+        Map<StandingAudience, AudienceStandingView> withSpi = SixAudienceStandingResolver.resolveActivePure(
+                Map.of(StandingAudience.GUILD_CRAFTERS, new AudienceStandingView(
+                        StandingAudience.GUILD_CRAFTERS, "esteemed", 72, false, Optional.of("guild.override"))),
+                trusted, "", 0L, signals, SixAudienceStandingResolver.AudienceAvailability.STANDALONE);
+        assertEquals(java.util.Set.of(StandingAudience.SETTLEMENT_COMMONS, StandingAudience.GUILD_CRAFTERS),
+                withSpi.keySet());
+
+        // Adverse standing band helper separates positive bands from rumors/warrants.
+        assertFalse(SixAudienceStandingResolver.isAdverseStandingBand("warm"));
+        assertFalse(SixAudienceStandingResolver.isAdverseStandingBand("trusted"));
+        assertFalse(SixAudienceStandingResolver.isAdverseStandingBand("neutral"));
+        assertTrue(SixAudienceStandingResolver.isAdverseStandingBand("wary"));
+        assertTrue(SixAudienceStandingResolver.isAdverseStandingBand("controversial"));
+        assertTrue(SixAudienceStandingResolver.isAdverseStandingBand("outlaw"));
+    }
 }

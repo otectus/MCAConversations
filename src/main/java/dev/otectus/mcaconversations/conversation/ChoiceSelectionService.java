@@ -192,15 +192,36 @@ public final class ChoiceSelectionService {
             outcome = ChoiceOutcome.EXECUTION_FAILED;
         }
         if (outcome.ok()) {
-            if (MeaningfulExchange.counts(question, answer)) {
-                Relationships.creditContact(villager, player);
-            } else if (MeaningfulExchange.countsNativeReply(question, answer)) {
-                Relationships.creditNativeSpokenExchange(villager, player, question, answer);
+            try {
+                boolean credited = false;
+                if (MeaningfulExchange.counts(question, answer)) {
+                    Relationships.creditContact(villager, player);
+                    credited = true;
+                } else {
+                    boolean chatRedirectsToHub = McaConversationsConfig.hubEntryMode().replacesMcaChat()
+                            && dev.otectus.mcaconversations.compat.TownsteadStoryPolicy.genericAllowed(villager, player);
+                    if (MeaningfulExchange.countsNativeReply(question, answer, chatRedirectsToHub)) {
+                        Relationships.creditNativeSpokenExchange(villager, player, question, answer, chatRedirectsToHub);
+                        credited = true;
+                    }
+                }
+                if (credited) {
+                    dev.otectus.mcaconversations.social.journal.OrganicSocialDirector
+                            .onSpokenExchange(villager, player, question, answer);
+                }
+            } catch (Throwable creditErr) {
+                McaConversations.LOGGER.warn("post-selection contact credit failed for {}/{}: {}",
+                        question, answer, creditErr.toString());
             }
-            if (suppressedClose) {
-                NativeGuiIntegration.reopenMainIfStillTerminal(player, villager, question, revision);
+            try {
+                if (suppressedClose) {
+                    NativeGuiIntegration.reopenMainIfStillTerminal(player, villager, question, revision);
+                }
+                reofferAfterTerminal(player, villager, question, revision, now);
+            } catch (Throwable reopenErr) {
+                McaConversations.LOGGER.warn("post-selection reopen failed for {}/{}: {}",
+                        question, answer, reopenErr.toString());
             }
-            reofferAfterTerminal(player, villager, question, revision, now);
             ConversationsNetwork.clearOffer(player, revision, ChoiceClearS2C.Reason.CONSUMED);
             return outcome;
         }

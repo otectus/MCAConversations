@@ -72,7 +72,12 @@ public final class Social20Command {
                 .then(Commands.literal("apologize").executes(ctx -> apologize(ctx.getSource())))
                 .then(Commands.literal("traditions").executes(ctx -> traditions(ctx.getSource())))
                 .then(Commands.literal("inspect").executes(ctx -> inspectJournal(ctx.getSource())))
-                .executes(ctx -> openJournal(ctx.getSource()));
+                .then(Commands.literal("open")
+                        .executes(ctx -> openJournal(ctx.getSource(), 0))
+                        .then(Commands.argument("tab", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 4))
+                                .executes(ctx -> openJournal(ctx.getSource(),
+                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "tab")))))
+                .executes(ctx -> openJournal(ctx.getSource(), 0));
     }
 
     private static int inspectJournal(CommandSourceStack source) throws CommandSyntaxException {
@@ -84,6 +89,11 @@ public final class Social20Command {
         int pendingRefs = life.pendingRecoveryRefs(pid).size();
         int notices = life.stateChangeNotices().countForPlayer(pid);
         var lastTrace = SocialJournalService.lastContactTrace(pid);
+        var curPages = SocialJournalService.currentPagesFor(pid);
+        var previewPacket = SocialJournalService.buildSyncPacket(
+                player.serverLevel(), pid, 0L, curPages.notesPage(), curPages.invitesPage(), curPages.lettersPage());
+        int wireBytes = dev.otectus.mcaconversations.network.SocialJournalSyncS2CPacket
+                .measureEncodedBytes(previewPacket);
         source.sendSuccess(() -> Component.literal(
                 "[Social Journal] known=" + summary.knownIndividuals()
                         + " friends=" + summary.friendsCount()
@@ -91,6 +101,11 @@ public final class Social20Command {
                         + " openInvites=" + summary.pendingInvitationsCount()
                         + " unreadLetters=" + summary.unreadLettersCount()
                         + " revision=" + life.journalRevision(pid)), false);
+        source.sendSuccess(() -> Component.literal(
+                "  pages=notes:" + (previewPacket.pageIndex() + 1) + "/" + previewPacket.pageCount()
+                        + " invites:" + (previewPacket.invitesPageIndex() + 1) + "/" + previewPacket.invitesPageCount()
+                        + " letters:" + (previewPacket.lettersPageIndex() + 1) + "/" + previewPacket.lettersPageCount()
+                        + " wireBytes=" + wireBytes + "/" + dev.otectus.mcaconversations.network.SocialJournalSyncS2CPacket.MAX_ENCODED_BYTES), false);
         source.sendSuccess(() -> Component.literal(
                 "  recovery=v" + recoveryVer + " pendingUnloaded=" + pendingRefs
                         + " deliveredNotices=" + notices
@@ -121,7 +136,7 @@ public final class Social20Command {
 
     private static int introduction(CommandSourceStack source) throws CommandSyntaxException {
         var player = source.getPlayerOrException();
-        if (!McaConversationsConfig.socialJournalEnabled() || !McaConversationsConfig.relationshipAwareDialogue()
+        if (!McaConversationsConfig.enableSocialJournal() || !McaConversationsConfig.relationshipAwareDialogue()
                 || !player.isAlive() || player.isSpectator()) return 0;
         var level = player.serverLevel();
         var server = source.getServer();
@@ -137,7 +152,18 @@ public final class Social20Command {
             var relationship = RelationshipService.inspect(server, contact, player);
             if (relationship.activeRoles().contains("stranger")
                     && SocialIntroductionService.redeemIntroduction(life, network, RelationshipSavedData.get(server),
-                    playerId, contact.getUUID(), "", scope, day).redeemed()) {
+                    playerId, dev.otectus.mcaconversations.social.CanonicalActorIds.of(contact), "", scope, day).redeemed()) {
+                SocialJournalService.recordInteractionContact(
+                        contact, player, SocialJournalService.ContactKind.RELATIONSHIP_LINK);
+                SocialJournalService.recordDisclosure(
+                        level, dev.otectus.mcaconversations.social.CanonicalActorIds.of(contact), player,
+                        McaCompat.getVillagerName(contact).orElse(contact.getDisplayName().getString()),
+                        McaCompat.getProfessionId(contact).orElse("villager"),
+                        McaCompat.getHomeVillageName(contact),
+                        Optional.empty(), Optional.empty(), Optional.empty(),
+                        Optional.of("mcaconversations.journal.memory.met_via_introduction"),
+                        Optional.empty());
+                SocialJournalService.sendSyncTo(player);
                 player.sendSystemMessage(Component.translatable("mcaconversations.journal.met", contact.getName()));
                 return Command.SINGLE_SUCCESS;
             }
@@ -169,7 +195,7 @@ public final class Social20Command {
         ServerPlayer player = source.getPlayerOrException();
         var target = nearestVillager(player).filter(v -> v.isAlive() && player.distanceToSqr(v) <= 25
                 && player.hasLineOfSight(v) && !dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons.isHostilePerson(v));
-        if (!McaConversationsConfig.socialJournalEnabled() || !McaConversationsConfig.relationshipAwareDialogue()
+        if (!McaConversationsConfig.enableSocialJournal() || !McaConversationsConfig.relationshipAwareDialogue()
                 || !McaConversationsConfig.COMMON.enableStates.get() || player.isSpectator() || !player.isAlive()
                 || target.isEmpty() || RelationshipService.inspect(source.getServer(), target.get(), player).resentment() <= 0) {
             source.sendFailure(Component.translatable("mcaconversations.journal.no_conflict"));
@@ -186,7 +212,7 @@ public final class Social20Command {
     }
 
     private static int traditions(CommandSourceStack source) throws CommandSyntaxException {
-        if (!McaConversationsConfig.socialJournalEnabled()) return 0;
+        if (!McaConversationsConfig.enableSocialJournal()) return 0;
         var player = source.getPlayerOrException();
         var village = nearestVillager(player).map(McaCompat::getHomeVillageId).orElse(java.util.OptionalInt.empty());
         var entries = dev.otectus.mcaconversations.social.tradition.TraditionsService.upcomingObservances(
@@ -199,13 +225,13 @@ public final class Social20Command {
         return entries.size();
     }
 
-    private static int openJournal(CommandSourceStack source) throws CommandSyntaxException {
+    private static int openJournal(CommandSourceStack source, int tab) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
-        if (!McaConversationsConfig.socialJournalEnabled()) {
-            source.sendFailure(Component.literal("Social Journal is disabled in client config or server policy."));
+        if (!McaConversationsConfig.enableSocialJournal()) {
+            source.sendFailure(Component.literal("Social Journal is disabled in server configuration."));
             return 0;
         }
-        SocialJournalService.openJournalFor(player, 0);
+        SocialJournalService.openJournalFor(player, Math.max(0, Math.min(4, tab)));
         return Command.SINGLE_SUCCESS;
     }
 

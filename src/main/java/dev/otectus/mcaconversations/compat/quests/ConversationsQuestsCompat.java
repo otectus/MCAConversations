@@ -63,6 +63,11 @@ public final class ConversationsQuestsCompat implements QuestsBridge.QuestQuerie
         }
     }
 
+    private static java.util.UUID canonicalGiverId(Entity villager) {
+        return dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge
+                .canonicalCharacterUuid(villager).orElse(villager.getUUID());
+    }
+
     @Override
     public boolean hasActive(ServerPlayer player, Entity villager, boolean thisVillagerOnly, int min) {
         try {
@@ -70,9 +75,16 @@ public final class ConversationsQuestsCompat implements QuestsBridge.QuestQuerie
             if (data.isEmpty()) {
                 return false;
             }
-            int count = thisVillagerOnly
-                    ? data.get().byVillager(villager.getUUID()).size()
-                    : data.get().activeCount();
+            int count;
+            if (!thisVillagerOnly) {
+                count = data.get().activeCount();
+            } else {
+                java.util.UUID canonical = canonicalGiverId(villager);
+                count = data.get().byVillager(canonical).size();
+                if (count == 0 && !canonical.equals(villager.getUUID())) {
+                    count = data.get().byVillager(villager.getUUID()).size();
+                }
+            }
             return count >= min;
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("Quests hasActive failed; defaulting false", t);
@@ -110,9 +122,15 @@ public final class ConversationsQuestsCompat implements QuestsBridge.QuestQuerie
             if (data.isEmpty()) {
                 return 0;
             }
-            return thisVillagerOnly
-                    ? data.get().history().completionCountByGiver(villager.getUUID())
-                    : data.get().history().totalCompletions();
+            if (!thisVillagerOnly) {
+                return data.get().history().totalCompletions();
+            }
+            java.util.UUID canonical = canonicalGiverId(villager);
+            int count = data.get().history().completionCountByGiver(canonical);
+            if (!canonical.equals(villager.getUUID())) {
+                count += data.get().history().completionCountByGiver(villager.getUUID());
+            }
+            return count;
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("Quests completedCount failed; defaulting 0", t);
             return 0;
@@ -130,9 +148,15 @@ public final class ConversationsQuestsCompat implements QuestsBridge.QuestQuerie
             if (data.isEmpty()) {
                 return 0;
             }
-            return thisVillagerOnly
-                    ? data.get().history().completionCountByGiver(id, villager.getUUID())
-                    : data.get().history().completionCount(id);
+            if (!thisVillagerOnly) {
+                return data.get().history().completionCount(id);
+            }
+            java.util.UUID canonical = canonicalGiverId(villager);
+            int count = data.get().history().completionCountByGiver(id, canonical);
+            if (!canonical.equals(villager.getUUID())) {
+                count += data.get().history().completionCountByGiver(id, villager.getUUID());
+            }
+            return count;
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("Quests completedCountForQuest({}) failed; defaulting 0", questId, t);
             return 0;

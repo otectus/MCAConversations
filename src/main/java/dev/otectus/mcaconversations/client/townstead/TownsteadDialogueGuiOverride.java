@@ -5,32 +5,36 @@ import dev.otectus.mcaconversations.McaConversationsConfig;
 import dev.otectus.mcaconversations.client.dialogue.ClientChoiceMessages;
 import dev.otectus.mcaconversations.client.dialogue.DialogueUiSounds;
 import dev.otectus.mcaconversations.client.dialogue.cinematic.McaClientScreenBridge;
+import dev.otectus.mcaconversations.client.dialogue.dev.DialogueTraceLog;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import javax.annotation.Nullable;
 import java.lang.reflect.Field;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Coordinates Townstead's RPG interaction GUI ({@code RpgDialogueScreen}) with MCA: Conversations.
+ * Coordinates Townstead's RPG interaction GUI ({@code RpgDialogueScreen}) and child handoff screens
+ * ({@code CareerScreen}, {@code PosePickerScreen}) with MCA: Conversations (C01, C05).
  *
- * <p>Resolves the active dialogue menu exclusively through {@link DialogueMenuResolver}. Every
- * decision is scoped to one screen and one villager and needs a live generic route grant from the
- * server ({@link TownsteadSpecialActionsClient}); without one (pending, unknown, a Persona, a story,
- * a costume) Townstead's own route is untouched. Never cancels an opening screen without a verified
- * replacement, never re-sends a dialogue init, and restores the parent Conversations screen after a
- * child handoff (Career Tree, Poses) finishes without rerolling offers.
+ * <p>Resolves the active dialogue menu exclusively through {@link DialogueMenuResolver} and
+ * {@link TalkOwnershipCoordinator}. Child restoration observes {@link ScreenEvent.Closing} (since
+ * NeoForge/Forge post {@code Opening} only for non-null destinations) and defers restoration until
+ * {@code setScreen} completes, rechecking connection, dimension, entity UUID <b>and</b> runtime id,
+ * range, alive state, route authority, session, and absence of any replacement screen.
  */
 @Mod.EventBusSubscriber(modid = McaConversations.MOD_ID, value = Dist.CLIENT)
 public final class TownsteadDialogueGuiOverride {
@@ -43,17 +47,28 @@ public final class TownsteadDialogueGuiOverride {
             "com.aetherianartificer.townstead.client.gui.pose.PosePickerScreen";
     private static final double RESTORE_MAX_DIST_SQR = 256.0D;
 
-    private record Handoff(
+    private static final long HANDOFF_OPEN_TIMEOUT_NANOS = 4_000_000_000L;
+
+    record Handoff(
             UUID villagerUuid,
             int entityId,
+            @Nullable Object connection,
+            @Nullable ResourceLocation dimension,
+            long parentOpenToken,
+            @Nullable UUID sessionId,
             Screen parentScreen,
-            boolean story) {
+            @Nullable Screen observedChildScreen,
+            boolean story,
+            long startedAtNanos) {
+
+        boolean childObserved() {
+            return observedChildScreen != null;
+        }
     }
 
-    @Nullable
-    private static Handoff activeHandoff;
-    @Nullable
-    private static Screen suspendReleaseParent;
+    @Nullable private static Handoff activeHandoff;
+    @Nullable private static Screen suspendReleaseParent;
+    private static boolean restoringParent;
 
     private TownsteadDialogueGuiOverride() {
     }
@@ -63,29 +78,32 @@ public final class TownsteadDialogueGuiOverride {
     }
 
     /**
-     * Whether Townstead's RPG-dialogue switch should read "off" right now. Scoped to one click: only
-     * while an MCA interaction screen is current, for its own villager, holding a live generic route
-     * grant from the server. Everywhere else (no screen, another screen, a pending or refused route, a
-     * Persona, a story, a costume) Townstead's own preference is returned unchanged, so its native
-     * route opens exactly as it would without this mod. The preference itself is never written.
+     * Scoped modern Townstead (0.8.0+) config gate override: delegates to
+     * {@link TalkOwnershipCoordinator#shouldOverrideModernTownsteadGate()} so the override applies
+     * ONLY to an approved generic Talk action on the active MCA host screen.
      */
     public static boolean shouldOverrideConfigGate() {
+        expireStalePendingHandoff(System.nanoTime());
         if (!isOverrideActive() || activeHandoff != null) {
             return false;
         }
-        Screen current = Minecraft.getInstance().screen;
-        if (!McaClientScreenBridge.isMcaInteractScreen(current)) {
-            return false;
-        }
-        Object villager = readField(current, "villager");
-        return villager instanceof Entity entity
-                && TownsteadSpecialActionsClient.genericGranted(entity.getUUID());
+        return TalkOwnershipCoordinator.shouldOverrideModernTownsteadGate();
     }
 
     public static boolean isCostumeScreen(@Nullable Object screen) {
         return screen != null
                 && RPG_DIALOGUE_SCREEN.equals(screen.getClass().getName())
                 && readBooleanField(screen, "costume", false);
+    }
+
+    /** True when Townstead's {@code RpgDialogueScreen} is running native authored/costume content. */
+    public static boolean isNativeRpgScreen(@Nullable Object screen) {
+        if (screen == null || !RPG_DIALOGUE_SCREEN.equals(screen.getClass().getName())) {
+            return false;
+        }
+        return readBooleanField(screen, "costume", false)
+                || readBooleanField(screen, "persona", false)
+                || readBooleanField(screen, "storyActive", false);
     }
 
     public static boolean shouldSuppressScreen(@Nullable Object screen) {
@@ -99,8 +117,6 @@ public final class TownsteadDialogueGuiOverride {
         if (!(idObj instanceof UUID uuid) || isHandoffActive(uuid)) {
             return false;
         }
-        // Pending or unknown always passes through: only a live generic grant for this villager may
-        // keep Townstead's screen from opening, and only before it is live.
         if (!TownsteadSpecialActionsClient.genericGranted(uuid)) {
             return false;
         }
@@ -131,13 +147,27 @@ public final class TownsteadDialogueGuiOverride {
     }
 
     public static boolean isSuspendingParentRelease(@Nullable Object screen) {
+        expireStalePendingHandoff(System.nanoTime());
         return screen != null && screen == suspendReleaseParent;
+    }
+
+    private static void expireStalePendingHandoff(long nowNanos) {
+        Handoff h = activeHandoff;
+        if (h == null || h.childObserved()) {
+            return;
+        }
+        if (nowNanos - h.startedAtNanos() > HANDOFF_OPEN_TIMEOUT_NANOS) {
+            DialogueTraceLog.record(TownsteadSpecialActionsClient.currentClientTick(), "handoff.timeout",
+                    "villager=" + DialogueTraceLog.shortUuid(h.villagerUuid()));
+            activeHandoff = null;
+            suspendReleaseParent = null;
+        }
     }
 
     public static boolean launchCareerTreeFromCurrentScreen(@Nullable UUID villagerUuid, int entityId) {
         Minecraft mc = Minecraft.getInstance();
         Screen current = mc.screen;
-        if (!McaClientScreenBridge.isMcaInteractScreen(current) || villagerUuid == null) {
+        if (!McaClientScreenBridge.isMcaInteractScreen(current) || villagerUuid == null || mc.level == null) {
             return false;
         }
         if (!TownsteadSpecialActionsClient.careerLinkGranted(villagerUuid)) {
@@ -147,7 +177,17 @@ public final class TownsteadDialogueGuiOverride {
         if (resolvedId < 0 || !TownsteadClientV1.canTalk(resolvedId)) {
             return false;
         }
-        activeHandoff = new Handoff(villagerUuid, resolvedId, current, false);
+        activeHandoff = new Handoff(
+                villagerUuid,
+                resolvedId,
+                mc.getConnection(),
+                mc.level.dimension().location(),
+                TalkOwnershipCoordinator.currentOpenToken(),
+                ClientChoiceMessages.currentRef().sessionId(),
+                current,
+                null,
+                false,
+                System.nanoTime());
         suspendReleaseParent = current;
         if (!TownsteadClientV1.sendCareerTreeRequest(resolvedId)) {
             suspendReleaseParent = null;
@@ -158,43 +198,80 @@ public final class TownsteadDialogueGuiOverride {
     }
 
     public static void beginChildScreenHandoff(@Nullable UUID villagerUuid, @Nullable Screen parentScreen) {
-        if (villagerUuid == null || !McaClientScreenBridge.isMcaInteractScreen(parentScreen)) {
+        Minecraft mc = Minecraft.getInstance();
+        if (villagerUuid == null || !McaClientScreenBridge.isMcaInteractScreen(parentScreen)
+                || mc == null || mc.level == null) {
             return;
         }
-        int resolvedId = resolveEntityId(Minecraft.getInstance(), villagerUuid, -1);
-        activeHandoff = new Handoff(villagerUuid, resolvedId, parentScreen, false);
+        int resolvedId = resolveEntityId(mc, villagerUuid, -1);
+        if (resolvedId < 0) {
+            return;
+        }
+        activeHandoff = new Handoff(
+                villagerUuid,
+                resolvedId,
+                mc.getConnection(),
+                mc.level.dimension().location(),
+                TalkOwnershipCoordinator.currentOpenToken(),
+                ClientChoiceMessages.currentRef().sessionId(),
+                parentScreen,
+                null,
+                false,
+                System.nanoTime());
         suspendReleaseParent = parentScreen;
+    }
+
+    /** Rolls back a staged pending handoff if button dispatch failed before any child opened. */
+    public static void cancelPendingHandoff(@Nullable Screen parentScreen) {
+        Handoff h = activeHandoff;
+        if (h != null && !h.childObserved() && (parentScreen == null || h.parentScreen() == parentScreen)) {
+            activeHandoff = null;
+            suspendReleaseParent = null;
+        }
     }
 
     public static void onChildScreenClosed(@Nullable Object closedScreen, @Nullable UUID villagerUuid) {
         if (closedScreen != null) {
             ClientChoiceMessages.unregisterChildScreen(closedScreen);
         }
-        if (activeHandoff == null || closedScreen == null) {
+        Handoff h = activeHandoff;
+        if (h == null || closedScreen == null) {
+            return;
+        }
+        if (h.observedChildScreen() != null && h.observedChildScreen() != closedScreen) {
             return;
         }
         if (!isHandoffChildScreen(closedScreen)) {
             return;
         }
-        if (villagerUuid != null && !villagerUuid.equals(activeHandoff.villagerUuid())) {
+        if (villagerUuid != null && !villagerUuid.equals(h.villagerUuid())) {
             return;
         }
-        Handoff handoff = activeHandoff;
-        activeHandoff = null;
-        suspendReleaseParent = null;
-        Minecraft mc = Minecraft.getInstance();
-        if (canRestoreParent(mc, handoff)) {
-            mc.tell(() -> {
-                if (mc.screen == null && canRestoreParent(mc, handoff)) {
-                    mc.setScreen(handoff.parentScreen());
-                }
-            });
-        }
+        scheduleDeferredRestore(h);
     }
 
     public static void clearSessionState() {
         activeHandoff = null;
         suspendReleaseParent = null;
+        restoringParent = false;
+    }
+
+    @SubscribeEvent
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        expireStalePendingHandoff(System.nanoTime());
+    }
+
+    @SubscribeEvent
+    public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        clearSessionState();
+    }
+
+    @SubscribeEvent
+    public static void onClone(ClientPlayerNetworkEvent.Clone event) {
+        clearSessionState();
     }
 
     @SubscribeEvent
@@ -202,27 +279,43 @@ public final class TownsteadDialogueGuiOverride {
         Minecraft mc = Minecraft.getInstance();
         Screen current = event.getCurrentScreen();
         Screen opening = event.getNewScreen();
+        expireStalePendingHandoff(System.nanoTime());
 
         if (activeHandoff != null) {
             if (opening != null && isHandoffChildScreen(opening)) {
+                activeHandoff = new Handoff(
+                        activeHandoff.villagerUuid(),
+                        activeHandoff.entityId(),
+                        activeHandoff.connection(),
+                        activeHandoff.dimension(),
+                        activeHandoff.parentOpenToken(),
+                        activeHandoff.sessionId(),
+                        activeHandoff.parentScreen(),
+                        opening,
+                        activeHandoff.story(),
+                        activeHandoff.startedAtNanos());
                 ClientChoiceMessages.registerChildScreen(opening, activeHandoff.villagerUuid());
-                return;
-            }
-            if (opening == null && isHandoffChildScreen(current)) {
-                Handoff handoff = activeHandoff;
-                activeHandoff = null;
-                suspendReleaseParent = null;
-                if (current != null) {
-                    ClientChoiceMessages.unregisterChildScreen(current);
-                }
-                if (canRestoreParent(mc, handoff)) {
-                    event.setNewScreen(handoff.parentScreen());
-                }
+                DialogueTraceLog.record(TownsteadSpecialActionsClient.currentClientTick(), "handoff.child_open",
+                        "child=" + opening.getClass().getSimpleName());
                 return;
             }
             if (opening != null && opening == activeHandoff.parentScreen()) {
                 activeHandoff = null;
                 suspendReleaseParent = null;
+                return;
+            }
+            // Any unrelated non-null screen replacing either the parent or the child cancels the
+            // handoff so we NEVER overwrite a replacement screen (C05).
+            if (opening != null) {
+                Handoff dropped = activeHandoff;
+                activeHandoff = null;
+                suspendReleaseParent = null;
+                if (dropped.observedChildScreen() != null) {
+                    ClientChoiceMessages.unregisterChildScreen(dropped.observedChildScreen());
+                }
+                if (dropped.childObserved() && current == dropped.observedChildScreen()) {
+                    retireSuspendedParent(dropped.parentScreen());
+                }
                 return;
             }
         }
@@ -233,8 +326,18 @@ public final class TownsteadDialogueGuiOverride {
             UUID villagerUuid = resolveVillagerUuid(current);
             Object vObj = readField(current, "villager");
             int entityId = vObj instanceof Entity e ? e.getId() : -1;
-            if (villagerUuid != null) {
-                activeHandoff = new Handoff(villagerUuid, entityId, current, false);
+            if (villagerUuid != null && entityId >= 0 && mc != null && mc.level != null) {
+                activeHandoff = new Handoff(
+                        villagerUuid,
+                        entityId,
+                        mc.getConnection(),
+                        mc.level.dimension().location(),
+                        TalkOwnershipCoordinator.currentOpenToken(),
+                        ClientChoiceMessages.currentRef().sessionId(),
+                        current,
+                        opening,
+                        false,
+                        System.nanoTime());
                 suspendReleaseParent = current;
                 ClientChoiceMessages.registerChildScreen(opening, villagerUuid);
                 return;
@@ -242,11 +345,13 @@ public final class TownsteadDialogueGuiOverride {
         }
 
         if (McaClientScreenBridge.isMcaInteractScreen(opening)) {
-            DialogueMenuResolver.consumeOneShotFallbackNotice().ifPresent(notice -> {
-                if (mc.player != null) {
-                    mc.player.displayClientMessage(notice, false);
-                }
-            });
+            if (!restoringParent) {
+                DialogueMenuResolver.consumeOneShotFallbackNotice().ifPresent(notice -> {
+                    if (mc != null && mc.player != null) {
+                        mc.player.displayClientMessage(notice, false);
+                    }
+                });
+            }
             return;
         }
 
@@ -255,9 +360,7 @@ public final class TownsteadDialogueGuiOverride {
         }
         Object villager = readField(opening, "villager");
         if (McaClientScreenBridge.isMcaInteractScreen(current)) {
-            // Townstead's screen is opening over MCA's even though the click was scoped to generic
-            // dialogue. No second dialogue init is sent to "rescue" it and nothing is cancelled
-            // without a verified replacement: the native screen opens.
+            // Never switch screens mid-render or send a second dialogue init.
             return;
         }
         if (villager != null) {
@@ -268,29 +371,146 @@ public final class TownsteadDialogueGuiOverride {
         }
     }
 
-    private static boolean canRestoreParent(Minecraft mc, Handoff handoff) {
-        if (handoff == null || mc == null || mc.level == null || mc.player == null || !mc.player.isAlive()) {
+    /**
+     * Observes normal screen closes (Esc, Done, pose confirmation -> {@code setScreen(null)}).
+     * Forge 1.20.1 only posts {@code ScreenEvent.Opening} for non-null screens, so
+     * {@code ScreenEvent.Closing} is the authoritative normal-close hook (C05).
+     */
+    @SubscribeEvent
+    public static void onScreenClosing(ScreenEvent.Closing event) {
+        Screen closing = event.getScreen();
+        Handoff h = activeHandoff;
+        if (h == null || closing == null) {
+            return;
+        }
+        if (h.childObserved() && closing == h.observedChildScreen()) {
+            ClientChoiceMessages.unregisterChildScreen(closing);
+            scheduleDeferredRestore(h);
+            return;
+        }
+        if (!h.childObserved() && closing == h.parentScreen()) {
+            // Parent dismissed before the requested child ever arrived: drop handoff so teardown runs.
+            activeHandoff = null;
+            suspendReleaseParent = null;
+        }
+    }
+
+    private static void scheduleDeferredRestore(Handoff handoff) {
+        activeHandoff = null;
+        suspendReleaseParent = null;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc == null) {
+            return;
+        }
+        mc.tell(() -> {
+            if (mc.screen != null) {
+                // An unrelated screen opened in the meantime: never overwrite it; retire suspended parent.
+                retireSuspendedParent(handoff.parentScreen());
+                return;
+            }
+            if (canRestoreParent(mc, handoff)) {
+                DialogueTraceLog.record(TownsteadSpecialActionsClient.currentClientTick(), "handoff.restore",
+                        "villager=" + DialogueTraceLog.shortUuid(handoff.villagerUuid()));
+                restoringParent = true;
+                try {
+                    mc.setScreen(handoff.parentScreen());
+                } finally {
+                    restoringParent = false;
+                }
+            } else {
+                DialogueTraceLog.record(TownsteadSpecialActionsClient.currentClientTick(), "handoff.retire",
+                        "villager=" + DialogueTraceLog.shortUuid(handoff.villagerUuid()));
+                retireSuspendedParent(handoff.parentScreen());
+            }
+        });
+    }
+
+    private static void retireSuspendedParent(@Nullable Screen parent) {
+        if (parent == null) {
+            return;
+        }
+        try {
+            parent.removed();
+        } catch (Throwable ignored) {
+            ClientChoiceMessages.screenClosed(parent);
+            TalkOwnershipCoordinator.releaseHost(parent);
+        }
+    }
+
+    static boolean canRestoreParent(Minecraft mc, Handoff handoff) {
+        if (handoff == null || mc == null || mc.level == null || mc.player == null
+                || !mc.player.isAlive() || mc.player.isRemoved()) {
+            return false;
+        }
+        if (!Objects.equals(mc.getConnection(), handoff.connection())) {
+            return false;
+        }
+        if (handoff.dimension() != null && !handoff.dimension().equals(mc.level.dimension().location())) {
             return false;
         }
         if (ClientChoiceMessages.retiredByServer()) {
             return false;
         }
-        Entity target = handoff.entityId() >= 0
-                ? mc.level.getEntity(handoff.entityId())
-                : null;
-        if (target == null && handoff.parentScreen() != null) {
-            Object v = readField(handoff.parentScreen(), "villager");
-            if (v instanceof Entity e) {
-                target = e;
-            }
+        if (handoff.sessionId() != null && ClientChoiceMessages.isSessionClosed(handoff.sessionId())) {
+            return false;
         }
-        if (target == null || !target.isAlive() || target.isRemoved()) {
+        // Require BOTH runtime id AND UUID agreement so entity runtime id reuse can never restore
+        // the wrong villager's parent screen (C05).
+        Entity target = handoff.entityId() >= 0 ? mc.level.getEntity(handoff.entityId()) : null;
+        if (!matchesExpectedEntity(target, handoff.entityId(), handoff.villagerUuid())) {
+            return false;
+        }
+        if (!target.isAlive() || target.isRemoved()) {
             return false;
         }
         if (target.level() != mc.player.level() || mc.player.distanceToSqr(target) > RESTORE_MAX_DIST_SQR) {
             return false;
         }
-        return TownsteadClientV1.canTalk(target.getId());
+        if (!TownsteadClientV1.canTalk(target.getId())) {
+            return false;
+        }
+        TalkOwnershipCoordinator.HostContext hostCtx = TalkOwnershipCoordinator.contextFor(handoff.parentScreen());
+        if (hostCtx != null && (hostCtx.released()
+                || hostCtx.routeStatus() == TalkOwnershipCoordinator.RouteStatus.NATIVE
+                || hostCtx.routeStatus() == TalkOwnershipCoordinator.RouteStatus.SILENT)) {
+            return false;
+        }
+        return true;
+    }
+
+    /** Pure entity identity check preventing entity runtime-id reuse false positives. */
+    static boolean matchesExpectedEntity(@Nullable Entity entity, int expectedRuntimeId, @Nullable UUID expectedUuid) {
+        return entity != null
+                && expectedUuid != null
+                && expectedRuntimeId >= 0
+                && entity.getId() == expectedRuntimeId
+                && expectedUuid.equals(entity.getUUID());
+    }
+
+    /** Pure policy check for unit tests covering connection/dimension/entity/route/retirement gates. */
+    static boolean canRestoreParentPure(
+            boolean contextAlive,
+            boolean sameConnection,
+            boolean sameDimension,
+            boolean retiredByServer,
+            boolean sessionClosed,
+            boolean runtimeIdMatches,
+            boolean uuidMatches,
+            boolean withinRange,
+            boolean canTalk,
+            boolean routeRevoked,
+            boolean replacementScreenPresent) {
+        return contextAlive
+                && sameConnection
+                && sameDimension
+                && !retiredByServer
+                && !sessionClosed
+                && runtimeIdMatches
+                && uuidMatches
+                && withinRange
+                && canTalk
+                && !routeRevoked
+                && !replacementScreenPresent;
     }
 
     private static boolean isHandoffChildScreen(@Nullable Object screen) {
@@ -342,9 +562,6 @@ public final class TownsteadDialogueGuiOverride {
         if (screen == null || font == null || villagerId == null || readBooleanField(screen, "inGiftMode", false)) {
             return List.of();
         }
-        // Stories are Townstead's: a villager with one is never on a generic route, so Conversations
-        // offers no story entry of its own. The only link left is an ordinary on-duty Scribe's Career
-        // Tree, and only while the server's grant says so.
         if (!TownsteadSpecialActionsClient.careerLinkGranted(villagerId)) {
             return List.of();
         }

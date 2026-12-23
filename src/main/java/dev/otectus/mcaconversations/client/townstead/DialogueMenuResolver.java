@@ -136,6 +136,15 @@ public final class DialogueMenuResolver {
         }
     }
 
+    /** True when Townstead is loaded on a legacy 0.7.x build lacking {@code isRpgDialogueEnabled()}. */
+    public static boolean isLegacyTownsteadNoRpgGate() {
+        if (!isTownsteadLoaded() || !isTownsteadSupported()) {
+            return false;
+        }
+        resolveTownsteadConfigHandles();
+        return legacyNoRpgGate;
+    }
+
     private static void resolveTownsteadConfigHandles() {
         if (configHandleResolved) {
             return;

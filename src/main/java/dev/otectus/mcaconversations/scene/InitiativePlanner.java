@@ -242,8 +242,9 @@ public final class InitiativePlanner {
             boolean sameDayProgression = ep.updatedDay() == lastTalked
                     && ep.updatedDay() == today
                     && ep.createdDay() <= today
-                    && (ep.state().isTerminal() || ep.state() != dev.otectus.mcaconversations.history.EpisodeState.ACTIVE
-                        || !ep.payload().isEmpty());
+                    && (ep.state().isTerminal()
+                        || ep.state() != dev.otectus.mcaconversations.history.EpisodeState.ACTIVE
+                        || !ep.consumedMilestones().isEmpty());
             if (!movedAfterTalk && !sameDayProgression) {
                 continue;
             }
@@ -353,9 +354,10 @@ public final class InitiativePlanner {
                     : SocialLifeSavedData.get(player.getServer()).stateChangeNotices();
             UUID canonicalSpeaker = SocialJournalService.resolveCanonicalCharacterId(villager);
             ConversationCatalog catalog = ConversationCatalogLoader.active();
+            boolean hasCatalog = !catalog.topics().isEmpty();
             Predicate<String> topicReachable = topic -> {
                 Optional<TopicEntry> entry = catalog.topic(topic);
-                return entry.map(e -> TopicGate.allows(e, villager, player)).orElse(true);
+                return entry.map(e -> TopicGate.allows(e, villager, player)).orElse(!hasCatalog);
             };
             Optional<StateChangeCandidate> sc = selectStateChange(
                     pair, live, today, canonicalSpeaker, player.getUUID(), ledger, topicReachable);
@@ -371,6 +373,10 @@ public final class InitiativePlanner {
                     candidates.add(ScenePurpose.RESUME);
                 }
             }
+            if (dev.otectus.mcaconversations.social.flow.InterruptedConversationCache
+                    .peekResumable(player.getUUID(), villager.getUUID(), gameTime(villager)).isPresent()) {
+                candidates.add(ScenePurpose.RESUME);
+            }
             if (sc.isPresent()) {
                 candidates.add(ScenePurpose.STATE_CHANGE);
             }
@@ -380,11 +386,49 @@ public final class InitiativePlanner {
             if (hasCourtRemark(villager, today)) {
                 candidates.add(ScenePurpose.COURT_REMARK);
             }
-            return InitiativeGate.mostImportant(candidates)
-                    .map(purpose -> new Opening(
-                            purpose,
-                            slotFor(purpose, pair, today),
-                            purpose == ScenePurpose.STATE_CHANGE ? sc : Optional.empty()));
+            if (candidates.isEmpty()) {
+                return Optional.empty();
+            }
+            // Arbitrate competing purposes through DialoguePriorityArbitrator with per-pair fact cooldowns.
+            List<dev.otectus.mcaconversations.social.flow.DialoguePriorityArbitrator.DialogueCandidate> arbCandidates =
+                    new ArrayList<>(candidates.size());
+            Map<String, ScenePurpose> purposeById = new LinkedHashMap<>();
+            for (ScenePurpose p : candidates) {
+                String cid = "initiative:" + p.key();
+                purposeById.put(cid, p);
+                Optional<String> factId = switch (p) {
+                    case STATE_CHANGE -> sc.map(StateChangeCandidate::sourceEventKey);
+                    case STANDING_REMARK, COURT_REMARK -> Optional.of(cid);
+                    default -> Optional.empty();
+                };
+                int rev = p == ScenePurpose.STATE_CHANGE && sc.isPresent() ? sc.get().revision().hashCode() : 0;
+                int weight = p == ScenePurpose.STATE_CHANGE && sc.isPresent() ? sc.get().salience() : 10;
+                arbCandidates.add(new dev.otectus.mcaconversations.social.flow.DialoguePriorityArbitrator.DialogueCandidate(
+                        cid,
+                        mapPurposeToTier(p),
+                        PHRASE_PREFIX + p.key(),
+                        factId,
+                        rev,
+                        weight,
+                        true,
+                        p != ScenePurpose.REPAIR));
+            }
+            var rel = player.getServer() == null ? null
+                    : dev.otectus.mcaconversations.social.relationship.RelationshipService
+                            .inspect(player.getServer(), villager, player);
+            var tracker = player.getServer() == null ? null
+                    : SocialLifeSavedData.get(player.getServer()).factMentions();
+            boolean hasTension = rel != null && rel.resentment() >= 0.35F;
+            Optional<ScenePurpose> winner = dev.otectus.mcaconversations.social.flow.DialoguePriorityArbitrator
+                    .arbitrate(arbCandidates, rel, hasTension, tracker, canonicalSpeaker, player.getUUID(), today, false)
+                    .map(open -> purposeById.get(open.leadClause().candidateId()));
+            if (winner.isEmpty()) {
+                winner = InitiativeGate.mostImportant(candidates);
+            }
+            return winner.map(purpose -> new Opening(
+                    purpose,
+                    slotFor(purpose, pair, today),
+                    purpose == ScenePurpose.STATE_CHANGE ? sc : Optional.empty()));
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("initiative planning failed; villager stays quiet", t);
             return Optional.empty();

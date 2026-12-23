@@ -25,6 +25,7 @@ public abstract class HeartsteadGiftsMixin {
             String itemId = player.getMainHandItem().isEmpty()
                     ? "" : String.valueOf(player.getMainHandItem().getItem());
             HeartsteadChatCoordination.recordGiftFromHeartstead(entity, player, itemId);
+            dev.otectus.mcaconversations.conversation.Relationships.creditGiftContact(entity, player);
         }
     }
 }

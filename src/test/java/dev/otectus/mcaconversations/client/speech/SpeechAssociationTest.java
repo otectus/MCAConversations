@@ -106,4 +106,24 @@ class SpeechAssociationTest {
         assertEquals(Optional.of("dialogue.conversations.family"),
                 exact(resolved.getKey(), true, new ArrayList<>()));
     }
+
+    @Test
+    void nestedMannerismWrappersUnwrapWithBoundedDepthAndIgnoreNonMannerismKeys() {
+        Component inner = Component.translatable("#Efriendly.dialogue.conversations.family.child.doing/2");
+        Component layer1 = Component.translatable("mcaconversations.mannerism.outer/1", inner);
+        Component layer2 = Component.translatable("mcaconversations.mannerism.outer/2", layer1);
+        assertEquals("#Efriendly.dialogue.conversations.family.child.doing/2",
+                SpeechAssociation.translatable(layer2).getKey());
+
+        // Depth cap prevents runaway recursion on deeply nested mannerism wrappers.
+        Component deep = inner;
+        for (int i = 0; i < 12; i++) {
+            deep = Component.translatable("mcaconversations.mannerism.nest/" + i, deep);
+        }
+        assertTrue(SpeechAssociation.translatable(deep).getKey().startsWith("mcaconversations.mannerism."));
+
+        // Non-mannerism wrapper must NOT unwrap its argument.
+        Component nonMannerism = Component.translatable("chat.type.text", inner);
+        assertEquals("chat.type.text", SpeechAssociation.translatable(nonMannerism).getKey());
+    }
 }

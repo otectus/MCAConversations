@@ -679,6 +679,12 @@ public final class ChatModeDispatcher {
                         .insultTensionBonus(target.entity()));
         Dispositions.apply(target.entity(), player,
                 new DispositionApply("chatmode.insult", Map.of(DispositionAxis.TENSION, tension)));
+        dev.otectus.mcaconversations.conversation.Relationships.creditContact(target.entity(), player);
+        if (McaConversationsConfig.relationshipAwareDialogue()) {
+            dev.otectus.mcaconversations.social.conflict.ConflictService.recordConflict(
+                    target.entity(), player,
+                    dev.otectus.mcaconversations.social.conflict.ConflictSeverity.MINOR_DISAGREEMENT, "insult");
+        }
     }
 
     /** Goodbye line + end stickiness (spec §9): the villager stops being the default target. */
@@ -697,6 +703,7 @@ public final class ChatModeDispatcher {
         deflect(target, player, pool.substring("chatmode.".length()), wave
                 ? dev.otectus.mcaconversations.conversation.DeliveryIntent.FAREWELL
                 : dev.otectus.mcaconversations.conversation.DeliveryIntent.NONE);
+        dev.otectus.mcaconversations.conversation.Relationships.creditContact(target.entity(), player);
         Session s = ChatModeSession.get(player.getUUID());
         s.villagerId = null;
         s.clearQuestion();
@@ -1389,6 +1396,7 @@ public final class ChatModeDispatcher {
         if (makeSticky) {
             ChatModeSession.recordExchange(player.getUUID(), target.entity().getUUID(), now);
             dev.otectus.mcaconversations.compat.TownsteadDialogueTracking.open(player, target.entity());
+            dev.otectus.mcaconversations.conversation.Relationships.creditContact(target.entity(), player);
         }
         if (holdAttention) {
             attend(target, player, now);

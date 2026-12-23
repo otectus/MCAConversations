@@ -165,6 +165,10 @@ public final class McaBinding {
         return new Member(Kind.VIRTUAL, ownerRelative, name, ret, arity, null, false);
     }
 
+    private static Member optionalVirtual(String ownerRelative, String name, Class<?> ret, int arity, Class<?> hint) {
+        return new Member(Kind.VIRTUAL, ownerRelative, name, ret, arity, hint, false);
+    }
+
     private static Member statik(String ownerRelative, String name, Class<?> ret, int arity) {
         return new Member(Kind.STATIC, ownerRelative, name, ret, arity, null, true);
     }
@@ -454,9 +458,8 @@ public final class McaBinding {
 
     /** MCA's assigned chore — the difference between "working" and "working on what you asked". */
     public static final Member BRAIN_GET_CURRENT_JOB = virtual(C_BRAIN, "getCurrentJob", Object.class, 0);
-    /** Panic and grief are the two states that must silence ordinary initiative (spec §11.2). */
+    /** Panic silences ordinary initiative (spec §11.2); grief is read non-mutatingly from Brain activity {@code mca:grieve}. */
     public static final Member BRAIN_IS_PANICKING = virtual(C_BRAIN, "isPanicking", boolean.class, 0);
-    public static final Member BRAIN_SHOULD_GRIEVE = virtual(C_BRAIN, "shouldGrieve", boolean.class, 0);
 
     /** {@code BlockPos} of the assigned workplace; compared against the villager's own position. */
     public static final Member RESIDENCY_GET_WORKPLACE = virtual(C_RESIDENCY, "getWorkplace", Object.class, 0);
@@ -520,6 +523,9 @@ public final class McaBinding {
     public static final Member VILLAGE_GET_MAX_POPULATION =
             optionalVirtual(C_VILLAGE, "getMaxPopulation", int.class, 0);
     public static final Member VILLAGE_GET_TAXES = optionalVirtual(C_VILLAGE, "getTaxes", float.class, 0);
+    /** Per-player village reputation ({@code Village.getReputation(Player)} -> {@code int}). */
+    public static final Member VILLAGE_GET_REPUTATION =
+            optionalVirtual(C_VILLAGE, "getReputation", int.class, 1, net.minecraft.world.entity.player.Player.class);
 
     // Optional dialogue result builders (used for MobCompat species/role root greetings)
     public static final Member RESULT_CLASS = optionalCls(C_RESULT);
@@ -555,7 +561,7 @@ public final class McaBinding {
             GET_PROFESSION_ID, GET_VILLAGER_INVENTORY, VILLAGER_INVENTORY_FIELD,
             GET_TRAITS, TRAITS_GET_TRAITS, TRAIT_GET_ID,
             TRAIT_ID_LEGACY,
-            BRAIN_GET_CURRENT_JOB, BRAIN_IS_PANICKING, BRAIN_SHOULD_GRIEVE,
+            BRAIN_GET_CURRENT_JOB, BRAIN_IS_PANICKING,
             RESIDENCY_GET_WORKPLACE, RESIDENCY_GET_HOME,
             NODE_IS_DECEASED, NODE_PARTNER, NODE_FATHER, NODE_MOTHER, NODE_SIBLINGS, NODE_CHILDREN,
             NODE_PROFESSION_ID,
@@ -566,7 +572,7 @@ public final class McaBinding {
             NODE_IS_RELATIVE, NODE_IS_BLOOD_RELATIVE, NODE_IS_GRAND_PARENT, NODE_IS_UNCLE, NODE_GENDER,
             BRAIN_GET_MOOD_VALUE, BRAIN_GET_MOVE_STATE, MEMORIES_GET_FATIGUE, MEMORIES_GET_LAST_SEEN,
             VILLAGER_GET_NICKNAME, VILLAGE_GET_CENTER, VILLAGE_HAS_BUILDING, VILLAGE_GET_MAX_POPULATION,
-            VILLAGE_GET_TAXES,
+            VILLAGE_GET_TAXES, VILLAGE_GET_REPUTATION,
             RESULT_CLASS, QUESTION_GET_ANSWERS, ANSWER_GET_RESULTS, RESULT_FROM_JSON);
 
     // ---------------------------------------------------------------------------------------------
@@ -591,7 +597,12 @@ public final class McaBinding {
     public static final Member SPEECH_LAST_RESOLVED_KEY = getter(C_COMMON_SPEECH, "lastResolvedKey");
     public static final Member SPEECH_LAST_RESOLVED_KEY_SET = setter(C_COMMON_SPEECH, "lastResolvedKey");
     public static final Member SPEECH_TRANSLATIONS = getter(C_COMMON_SPEECH, "translations");
-    public static final Member DIALOGUE_APPLY_FALLBACK = statik(C_DIALOGUE_TYPE, "applyFallback", Object.class, 1);
+    public static final Member DIALOGUE_APPLY_FALLBACK = optionalStatik(C_DIALOGUE_TYPE, "applyFallback", Object.class, 1);
+    public static final Member DIALOGUE_APPLY_FALLBACK_GATED =
+            optionalStatik(C_DIALOGUE_TYPE, "applyFallback", Object.class, 2);
+    /** The gate MCA 7.8 hands {@link #DIALOGUE_APPLY_FALLBACK_GATED}; false where it does not bind. */
+    public static final Member CLIENT_EXPANDED_PERSONALITY =
+            optionalStatik("MCAClient", "useExpandedPersonalityTranslations", boolean.class, 0);
     public static final Member SPEECH_MANAGER_INSTANCE = staticGetter(C_SPEECH_MANAGER, "INSTANCE");
     public static final Member SPEECH_ON_CHAT_MESSAGE = virtual(C_SPEECH_MANAGER, "onChatMessage", void.class, 2);
     /** Read only by {@code /conversations client diagnose}; optional, so a rename costs a diagnostic line. */
@@ -600,7 +611,8 @@ public final class McaBinding {
     /** Every client-only member, in declaration order. Resolved only on the physical client. */
     public static final List<Member> CLIENT_MANIFEST = List.of(
             SPEECH_COMMON_INSTANCE, SPEECH_LAST_RESOLVED_KEY, SPEECH_LAST_RESOLVED_KEY_SET,
-            SPEECH_TRANSLATIONS, DIALOGUE_APPLY_FALLBACK, SPEECH_MANAGER_INSTANCE, SPEECH_ON_CHAT_MESSAGE,
+            SPEECH_TRANSLATIONS, DIALOGUE_APPLY_FALLBACK, DIALOGUE_APPLY_FALLBACK_GATED,
+            CLIENT_EXPANDED_PERSONALITY, SPEECH_MANAGER_INSTANCE, SPEECH_ON_CHAT_MESSAGE,
             CONFIG_ONLINE_TTS_MODEL);
 
     // ---------------------------------------------------------------------------------------------
@@ -754,6 +766,19 @@ public final class McaBinding {
             } catch (Throwable t) {
                 record(member, missingRequired, missingOptional);
             }
+        }
+
+        // Fallback pairs where either member satisfies the capability; suppress optional-missing
+        // noise for the inactive half when the live half already bound cleanly.
+        if (resolved.containsKey(VILLAGER_INVENTORY_FIELD)) {
+            missingOptional.remove(GET_VILLAGER_INVENTORY.toString());
+        } else if (resolved.containsKey(GET_VILLAGER_INVENTORY)) {
+            missingOptional.remove(VILLAGER_INVENTORY_FIELD.toString());
+        }
+        if (resolved.containsKey(TRAIT_GET_ID)) {
+            missingOptional.remove(TRAIT_ID_LEGACY.toString());
+        } else if (resolved.containsKey(TRAIT_ID_LEGACY)) {
+            missingOptional.remove(TRAIT_GET_ID.toString());
         }
 
         Status status = missingRequired.isEmpty() ? Status.BOUND : Status.PARTIAL;

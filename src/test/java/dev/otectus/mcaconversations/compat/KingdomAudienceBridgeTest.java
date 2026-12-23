@@ -17,6 +17,7 @@ class KingdomAudienceBridgeTest {
     @AfterEach
     void cleanup() {
         KingdomAudienceBridge.reset();
+        dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry.instance().clearAllForTesting();
     }
 
     @Test
@@ -158,5 +159,49 @@ class KingdomAudienceBridgeTest {
         assertEquals(2, parsed.categories().get(0).options().size());
         assertEquals("war_room", parsed.categories().get(0).options().get(1).handoffTarget());
         assertEquals("Brookstead", parsed.categories().get(0).options().get(1).handoffPrefill().get("settlementName"));
+    }
+
+    @Test
+    void projectsActiveDebatesAndWarfareStatusThroughRegisteredSocialSpis() {
+        KingdomAudienceBridge.installTestProvider(new KingdomAudienceBridge.TestProvider() {
+            @Override public Map<String, Object> capabilities(net.minecraft.server.MinecraftServer server) { return Map.of("available", true, "accessMode", "FULL"); }
+            @Override public Map<String, Object> open(net.minecraft.server.level.ServerPlayer viewer, net.minecraft.world.entity.Entity speaker, UUID session) { return Map.of("ok", false); }
+            @Override public Map<String, Object> choose(net.minecraft.server.level.ServerPlayer viewer, net.minecraft.world.entity.Entity speaker, UUID session, long pageRevision, UUID choice, String input) { return Map.of("ok", false); }
+            @Override public Map<String, Object> check(net.minecraft.server.level.ServerPlayer viewer, UUID operation) { return Map.of(); }
+            @Override public void close(net.minecraft.server.level.ServerPlayer viewer, UUID session) { }
+
+            @Override
+            public List<Map<String, Object>> activeDebates(net.minecraft.server.level.ServerLevel level, String settlementId) {
+                return List.of(Map.of(
+                        "debateId", "concern:food-1",
+                        "settlementId", settlementId,
+                        "subjectTag", "mcakingdoms:concern_food_shortage",
+                        "motionKey", "politics.mcakingdoms.concern.food_shortage",
+                        "activeFactions", List.of("mcakingdoms:yew"),
+                        "openedBusinessDay", 12L,
+                        "activeSession", true));
+            }
+
+            @Override
+            public Map<String, Object> warfareStatus(net.minecraft.server.level.ServerLevel level, String settlementId) {
+                return Map.of(
+                        "settlementId", settlementId,
+                        "activeHostilities", true,
+                        "alertLevelKey", "contested",
+                        "contestedRoutes", List.of("Yewholt - Alderford"),
+                        "updatedBusinessDay", 14L);
+            }
+        });
+
+        var debates = KingdomsSocialBridge.activeCouncilDebates(null, Optional.of("yewholt-1"));
+        assertEquals(1, debates.size());
+        assertEquals("concern:food-1", debates.get(0).debateId());
+        assertEquals(Optional.of("yewholt-1"), debates.get(0).settlementId());
+
+        var warfare = KingdomsSocialBridge.currentWarfareStatus(null, Optional.of("yewholt-1"));
+        assertTrue(warfare.isPresent());
+        assertTrue(warfare.get().activeHostilities());
+        assertEquals("contested", warfare.get().alertLevelKey());
+        assertEquals(List.of("Yewholt - Alderford"), warfare.get().contestedRoutes());
     }
 }

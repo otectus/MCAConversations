@@ -74,6 +74,14 @@
     "flo_the_one_from_the_high_road": {
       "en": "the one from the high road",
       "pt": "a da estrada alta"
+    },
+    "flo_starved_soil": {
+      "en": "soil starved of nutrients",
+      "pt": "terra fraca sem nutrientes"
+    },
+    "flo_exhausted_loam": {
+      "en": "exhausted planting loam",
+      "pt": "substrato exaurido"
     }
   },
   "episodes": [
@@ -94,9 +102,9 @@
           "flo_the_frames"
         ],
         "cause": [
-          "flo_a_late_frost",
           "flo_soil_gone_sour",
-          "flo_something_eating_the_roots"
+          "flo_starved_soil",
+          "flo_exhausted_loam"
         ]
       },
       "commitment": {
@@ -236,14 +244,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Good, I'll work it into %2$s this week. Might still save autumn stock before I owe refunds.",
-                    "That saves me a whole season, almost a year here. People think flowers just pop up overnight.",
-                    "Deal. Come autumn, the best bunch from that bed is yours, and don't try paying me for it."
+                    "Good, I'll work it into %2$s this week. Might still save autumn stock before I owe refunds. Hand me bone meal with Gift within 3 days.",
+                    "That saves me a whole season, almost a year here. People think flowers just pop up overnight. Hand me bone meal with Gift within 3 days.",
+                    "Deal. Come autumn, the best bunch from that bed is yours, and don't try paying me for it. Hand me bone meal with Gift within 3 days."
                   ],
                   "pt": [
-                    "Ótimo, já uso pra adubar %2$s esta semana. Talvez ainda salve o outono sem devolver moeda.",
-                    "Você me poupou uma estação inteira, quase um ano aqui. O povo acha que flor nasce do nada.",
-                    "Fechado. No outono, o melhor corte daquele canteiro é seu, e nem tente me pagar."
+                    "Ótimo, já uso pra adubar %2$s esta semana. Talvez ainda salve o outono sem devolver moeda. Me entrega farinha de osso com Presentear em até 3 dias.",
+                    "Você me poupou uma estação inteira, quase um ano aqui. O povo acha que flor nasce do nada. Me entrega farinha de osso com Presentear em até 3 dias.",
+                    "Fechado. No outono, o melhor corte daquele canteiro é seu, e nem tente me pagar. Me entrega farinha de osso com Presentear em até 3 dias."
                   ]
                 }
               }
@@ -294,6 +302,122 @@
                     "Dois são casamentos. Se eu aviso agora dá tempo de mudar, deixar pro outono estraga o dia deles.",
                     "Pior que você tem razão. Passei a manhã arrancando mato só pra adiar quatro conversas chatas.",
                     "Passo lá esta semana. Melhor levar o que ainda tenho vivo do que aparecer só com desculpa."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Holding the line.",
+            "pt": "Segurando as pontas."
+          },
+          "lines": {
+            "en": [
+              "Still making do until bone meal gets here. Pass it to me with Gift within 3 days.",
+              "Keeping watch and waiting on bone meal — hold it and use Gift whenever you're ready.",
+              "Saved space in my pack for bone meal. Anytime over the next 3 days with Gift helps."
+            ],
+            "pt": [
+              "Ainda me virando até farinha de osso chegar. Me passa com Presentear em até 3 dias.",
+              "De olho e esperando farinha de osso — segura na mão e usa Presentear quando puder.",
+              "Guardei espaço na bolsa pra farinha de osso. Qualquer hora nos próximos 3 dias com Presentear ajuda."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Just bone meal, given directly with Gift within 3 days.",
+                    "Hold bone meal and use Gift on me — that settles it inside our 3-day window.",
+                    "Bring bone meal and pass it over with Gift anytime within 3 days."
+                  ],
+                  "pt": [
+                    "Só farinha de osso, entregue direto com Presentear em até 3 dias.",
+                    "Segura farinha de osso e usa Presentear comigo — resolve dentro dos 3 dias.",
+                    "Traz farinha de osso e me entrega com Presentear dentro de 3 dias."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Thank you for keeping it in mind. I'll be around whenever you can spare a moment.",
+                    "No hurry beyond our window — knowing it's coming already eases half the worry.",
+                    "Appreciate you stopping by to say so. Hand it over when you have it."
+                  ],
+                  "pt": [
+                    "Obrigado por manter isso em mente. Vou estar por perto quando der.",
+                    "Sem pressa fora do prazo — saber que vem já alivia metade da preocupação.",
+                    "Valeu por passar e avisar. Me entrega quando conseguir."
                   ]
                 }
               }
@@ -371,6 +495,125 @@
                     "Bem mais leve que onze noites perdendo o sono por isso. Sempre é assim, e eu nunca aprendo.",
                     "Uma senhora chorou na varanda. Levei um susto até notar que era saudade da mãe, não das flores.",
                     "Foram muito mais gentis comigo do que eu fui. Voltei pra casa meio sem graça, mas que alívio."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Got through somehow.",
+            "pt": "Dei conta mesmo assim."
+          },
+          "lines": {
+            "en": [
+              "Once 3 days went by without bone meal, I had to borrow around and cover the gap.",
+              "Couldn't pause past 3 days waiting on bone meal, so I improvised till dawn.",
+              "Found another way once our window closed on bone meal. No bitterness — I know you've got your own fights."
+            ],
+            "pt": [
+              "Quando passaram os 3 dias sem farinha de osso, pedi ajuda por perto e cobri o rombo.",
+              "Não dava pra esperar mais de 3 dias por farinha de osso, então improvisei até amanhecer.",
+              "Achei outro jeito quando o prazo de farinha de osso fechou. Sem mágoa — sei que você tem suas batalhas."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "No blame here. Returning to say so is kindness enough.",
+                    "We managed, and you're still welcome at my door.",
+                    "It's behind us now. Keep yourself safe out there first."
+                  ],
+                  "pt": [
+                    "Sem culpa aqui. Voltar pra dizer isso já é gentileza bastante.",
+                    "A gente deu conta, e você continua bem-vindo aqui.",
+                    "Já passou. Cuida de ficar inteiro lá fora primeiro."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Tighter than anyone liked, yet everyone came through intact.",
+                    "Scraped by on borrowed supplies and stubbornness, and it held.",
+                    "Held together through the worst of it, which is all that matters."
+                  ],
+                  "pt": [
+                    "Mais apertado do que queríamos, mas todo mundo saiu inteiro.",
+                    "Deu pra passar com empréstimo e teimosia, e segurou.",
+                    "Aguentou o pior momento, que no fim é o que importa."
                   ]
                 }
               }

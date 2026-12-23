@@ -45,7 +45,14 @@ public final class GroupDirector {
     }
 
     public static boolean enabled() {
-        return McaConversationsConfig.dynamicFeature(FeatureId.GROUP, false);
+        if (!McaConversationsConfig.dynamicFeature(FeatureId.GROUP, false)) {
+            return false;
+        }
+        try {
+            return McaConversationsConfig.enableGroupConversations();
+        } catch (Throwable ignored) {
+            return true;
+        }
     }
 
     /**
@@ -149,6 +156,9 @@ public final class GroupDirector {
             dev.otectus.mcaconversations.chat.ChatModeSession.Session chat =
                     dev.otectus.mcaconversations.chat.ChatModeSession.peek(player.getUUID());
             if (bystander == lead || !McaCompat.isMcaVillager(bystander) || !bystander.isAlive()
+                    || dev.otectus.mcaconversations.compat.mobcompat.MobCompatPersons.isNonSocialPerson(bystander)
+                    || dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge.maySocialize(bystander, player)
+                            .map(allowed -> !allowed).orElse(false)
                     || !dev.otectus.mcaconversations.compat.Townstead.canTalk(bystander)
                     || McaCompat.isBaby(bystander) || bystander.distanceToSqr(lead) > EARSHOT * EARSHOT
                     || McaCompat.isInteractingWith(bystander).isPresent()

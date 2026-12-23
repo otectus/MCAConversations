@@ -134,4 +134,83 @@ class NativeGuiIntegrationTest {
                         UtteranceAgreement.GRACE_TICKS)
         );
     }
+
+    @Test
+    void c06FailureBeforeDispatchFallsThroughWhilePostEntryAndPostProcessingNeverReplayEffects() {
+        UUID playerId = UUID.randomUUID();
+        UUID villagerId = UUID.randomUUID();
+
+        // 1. Pre-dispatch unavailability -> NOT_DISPATCHED (caller may fall through), no effects, scopes closed.
+        int[] creditCalls = {0};
+        int[] recoveryCalls = {0};
+        var preFail = NativeGuiIntegration.executeGuardedNativeSubmission(
+                playerId, villagerId,
+                () -> dev.otectus.mcaconversations.compat.mca.McaHandles.DispatchResult.NOT_DISPATCHED,
+                () -> creditCalls[0]++,
+                () -> {},
+                () -> recoveryCalls[0]++,
+                "main", "chat");
+        assertEquals(dev.otectus.mcaconversations.compat.mca.McaHandles.DispatchResult.NOT_DISPATCHED, preFail);
+        assertFalse(preFail.enteredMca());
+        assertEquals(0, creditCalls[0]);
+        assertEquals(0, recoveryCalls[0]);
+        assertFalse(NativeGuiIntegration.hasActiveStayScopeForTest());
+
+        // 2. Failure after counted MCA effect -> FAILED_AFTER_ENTRY (caller MUST cancel; never replay!), scopes closed.
+        int[] effectCount = {0};
+        var postEntryFail = NativeGuiIntegration.executeGuardedNativeSubmission(
+                playerId, villagerId,
+                () -> {
+                    effectCount[0]++;
+                    throw new IllegalStateException("MCA threw mid-action after granting hearts");
+                },
+                () -> creditCalls[0]++,
+                () -> {},
+                () -> recoveryCalls[0]++,
+                "main", "joke");
+        assertEquals(dev.otectus.mcaconversations.compat.mca.McaHandles.DispatchResult.FAILED_AFTER_ENTRY, postEntryFail);
+        assertTrue(postEntryFail.enteredMca(), "Caller MUST cancel native fallthrough after post-entry failure");
+        assertEquals(1, effectCount[0]);
+        assertEquals(0, creditCalls[0], "Post-credit must not run on FAILED_AFTER_ENTRY");
+        assertEquals(1, recoveryCalls[0], "Post-entry failure recovery must run once");
+        assertFalse(NativeGuiIntegration.hasActiveStayScopeForTest());
+
+        // 3. Failure in post-processing (credit + reopenMain) -> COMPLETED (caller cancels; effect runs once!), scopes closed.
+        int[] postReopenCalls = {0};
+        var postProcFail = NativeGuiIntegration.executeGuardedNativeSubmission(
+                playerId, villagerId,
+                () -> {
+                    effectCount[0]++;
+                    NativeGuiIntegration.trySuppress(playerId, villagerId);
+                    return dev.otectus.mcaconversations.compat.mca.McaHandles.DispatchResult.COMPLETED;
+                },
+                () -> {
+                    creditCalls[0]++;
+                    throw new RuntimeException("credit boom");
+                },
+                () -> {
+                    postReopenCalls[0]++;
+                    throw new RuntimeException("reopen boom");
+                },
+                () -> recoveryCalls[0]++,
+                "main", "greet");
+        assertEquals(dev.otectus.mcaconversations.compat.mca.McaHandles.DispatchResult.COMPLETED, postProcFail);
+        assertTrue(postProcFail.enteredMca());
+        assertEquals(2, effectCount[0]);
+        assertEquals(1, creditCalls[0]);
+        assertEquals(1, postReopenCalls[0]);
+        assertFalse(NativeGuiIntegration.hasActiveStayScopeForTest());
+
+        // 4. Dialogue init pipeline distinguishes NOT_DISPATCHED vs FAILED_AFTER_ENTRY cleanly.
+        assertEquals(dev.otectus.mcaconversations.compat.mca.McaHandles.DispatchResult.NOT_DISPATCHED,
+                NativeGuiIntegration.executeGuardedDialogueInit(
+                        playerId, villagerId,
+                        () -> dev.otectus.mcaconversations.compat.mca.McaHandles.DispatchResult.NOT_DISPATCHED));
+        var initBoom = NativeGuiIntegration.executeGuardedDialogueInit(
+                playerId, villagerId,
+                () -> { throw new RuntimeException("init boom after entry"); });
+        assertEquals(dev.otectus.mcaconversations.compat.mca.McaHandles.DispatchResult.FAILED_AFTER_ENTRY, initBoom);
+        assertTrue(initBoom.enteredMca());
+        assertFalse(NativeGuiIntegration.hasActiveStayScopeForTest());
+    }
 }

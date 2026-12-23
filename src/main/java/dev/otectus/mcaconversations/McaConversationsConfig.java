@@ -1482,6 +1482,7 @@ public final class McaConversationsConfig {
         public final ForgeConfigSpec.BooleanValue hideExhaustedTopics;
 
         // 2.0.0: Living social world settings
+        public final ForgeConfigSpec.BooleanValue enableSocialJournal;
         public final ForgeConfigSpec.BooleanValue enableSocialInitiative;
         public final ForgeConfigSpec.DoubleValue invitationFrequencyMultiplier;
         public final ForgeConfigSpec.DoubleValue emotionDecayMultiplier;
@@ -1726,6 +1727,8 @@ public final class McaConversationsConfig {
 
             b.push("social20");
             b.comment("MCA: Conversations 2.0 Living Social World server-side policies and scalability budgets.");
+            enableSocialJournal = b.comment("Enable Social Journal server commands and synchronization.")
+                    .define("enableSocialJournal", true);
             enableSocialInitiative = b.comment("Allow NPCs to gently initiate greetings, news, and invitations when calm.")
                     .define("enableSocialInitiative", true);
             invitationFrequencyMultiplier = b.comment("Scale on NPC-issued social invitations.")
@@ -2341,6 +2344,10 @@ public final class McaConversationsConfig {
 
     public static boolean emotionChatFormatting() {
         return read(CLIENT.emotionChatFormatting::get, true);
+    }
+
+    public static boolean enableSocialJournal() {
+        return serverBool(SERVER.enableSocialJournal, true);
     }
 
     public static boolean enableSocialInitiative() {

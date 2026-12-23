@@ -1,0 +1,78 @@
+{
+  "answers": [
+    {
+      "name": "apologize_missed_delivery",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.priest.frightened_family.failed.forgiven"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.priest.the_frightened",
+              "deltas": {
+                "warmth": 2,
+                "trust": 1
+              }
+            },
+            "conversations_thread": {
+              "op": "resolve",
+              "template": "work.priest.frightened_family"
+            },
+            "next": "conversations.scene.work.priest.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.priest.frightened_family.failed.forgiven"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_how_it_turned_out",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.priest.frightened_family.failed.explained_fallback"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.priest.the_frightened",
+              "deltas": {
+                "familiarity": 1
+              }
+            },
+            "conversations_thread": {
+              "op": "resolve",
+              "template": "work.priest.frightened_family"
+            },
+            "next": "conversations.scene.work.priest.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.priest.frightened_family.failed.explained_fallback"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.profession",
+            "conversations_say": {
+              "phrase": "conversations.work.prof.priest.leave"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

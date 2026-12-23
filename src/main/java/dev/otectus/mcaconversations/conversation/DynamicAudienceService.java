@@ -1,9 +1,12 @@
 package dev.otectus.mcaconversations.conversation;
 
 import dev.otectus.mcaconversations.McaConversations;
+import dev.otectus.mcaconversations.attention.AttentionService;
 import dev.otectus.mcaconversations.compat.KingdomAudienceBridge;
 import dev.otectus.mcaconversations.compat.McaCompat;
 import dev.otectus.mcaconversations.compat.TownsteadStoryPolicy;
+import dev.otectus.mcaconversations.expression.ExpressionDirector;
+import dev.otectus.mcaconversations.history.History;
 import dev.otectus.mcaconversations.network.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -54,6 +57,7 @@ public final class DynamicAudienceService {
         }
         ACTIVE.put(player.getUUID(), new ActiveSession(
                 ref.sessionId(), speaker.getUUID(), page.pageRevision(), ContentGeneration.current(), page));
+        AttentionService.markKingdomsOfferConsumed(player, speaker);
         ConversationsNetwork.sendDynamicAudiencePage(player, DynamicAudiencePageS2C.fromBridge(ref, page));
     }
 
@@ -251,18 +255,30 @@ public final class DynamicAudienceService {
         KingdomAudienceBridge.PageView reply = KingdomAudienceBridge.choose(
                 player, speaker, effectiveRef.sessionId(), msg.pageRevision(), msg.choiceHandle(), msg.optionalInput());
         if (!reply.ok()) {
-            // Re-open fresh root page or report non-fatal status line if revision/state drifted.
+            // Re-open fresh page in the player's active category if revision/state drifted.
             if ("stale_revision".equals(reply.errorCode()) || "stale_page".equals(reply.errorCode())
                     || "unknown_choice".equals(reply.errorCode()) || "stale_choice".equals(reply.errorCode())
                     || "session_expired".equals(reply.errorCode())) {
+                String prevCat = current != null && current.latestPage() != null
+                        ? current.latestPage().activeCategoryId() : "";
                 KingdomAudienceBridge.PageView fresh = KingdomAudienceBridge.open(player, speaker, effectiveRef.sessionId());
+                if (fresh.ok() && !prevCat.isBlank() && !prevCat.equals(fresh.activeCategoryId())) {
+                    UUID switchHandle = findSwitchHandle(fresh, prevCat);
+                    if (switchHandle != null) {
+                        KingdomAudienceBridge.PageView switched = KingdomAudienceBridge.choose(
+                                player, speaker, effectiveRef.sessionId(), fresh.pageRevision(), switchHandle, "");
+                        if (switched.ok()) {
+                            fresh = switched;
+                        }
+                    }
+                }
                 if (fresh.ok()) {
                     KingdomAudienceBridge.PageView withNotice = new KingdomAudienceBridge.PageView(
                             true, fresh.pageRevision(), fresh.activeCategoryId(), fresh.activeSubjectKey(),
                             fresh.speakerLine(),
                             reply.speakerLine().isBlank() ? "Options refreshed after state change." : reply.speakerLine(),
                             fresh.canBack(), fresh.backChoiceHandle(), fresh.acceptsInput(), fresh.inputHint(),
-                            fresh.categories(), "REFUSED", null, "", "", Map.of(), reply.errorCode());
+                            fresh.categories(), "REFUSED", null, "", "", fresh.handoffPrefill(), reply.errorCode());
                     ACTIVE.put(player.getUUID(), new ActiveSession(
                             effectiveRef.sessionId(), speaker.getUUID(), withNotice.pageRevision(), ContentGeneration.current(), withNotice));
                     ConversationsNetwork.sendDynamicAudiencePage(player, DynamicAudiencePageS2C.fromBridge(effectiveRef, withNotice));
@@ -275,19 +291,55 @@ public final class DynamicAudienceService {
         ACTIVE.put(player.getUUID(), new ActiveSession(
                 effectiveRef.sessionId(), speaker.getUUID(), reply.pageRevision(), ContentGeneration.current(), reply));
         recordMemoryIfCommitted(player, speaker, reply);
+        AttentionService.markKingdomsOfferConsumed(player, speaker);
         ConversationsNetwork.sendDynamicAudiencePage(player, DynamicAudiencePageS2C.fromBridge(effectiveRef, reply));
     }
 
     /**
-     * Social memory invariant (§9.3): credit contact ONLY when the owning Kingdoms service returned
-     * a verified {@code APPLIED} outcome (never on preview, hover, navigation, backout, refusal, or check).
+     * Social memory & expression invariant (§9.3): credit contact ONLY when the owning Kingdoms service
+     * returned a verified {@code APPLIED} outcome; record realm job/petition promises in {@link History}
+     * on verified {@code APPLIED}/{@code PENDING} commitment references; and play non-intrusive body
+     * language reactions on explicit decisions.
      */
     private static void recordMemoryIfCommitted(ServerPlayer player, Entity speaker, KingdomAudienceBridge.PageView reply) {
-        if (reply != null && "APPLIED".equalsIgnoreCase(reply.outcomeKind())) {
+        if (reply == null) return;
+        String outcome = reply.outcomeKind();
+        if ("APPLIED".equalsIgnoreCase(outcome)) {
             try {
                 Relationships.creditContact(speaker, player);
             } catch (Throwable t) {
                 McaConversations.LOGGER.debug("could not credit contact after committed audience outcome", t);
+            }
+            try {
+                ExpressionDirector.stateTransition(speaker, player, ReactionSemantic.ACKNOWLEDGE);
+            } catch (Throwable ignored) {
+            }
+        } else if ("PENDING".equalsIgnoreCase(outcome)) {
+            try {
+                ExpressionDirector.stateTransition(speaker, player, ReactionSemantic.ACKNOWLEDGE);
+            } catch (Throwable ignored) {
+            }
+        } else if ("REFUSED".equalsIgnoreCase(outcome)) {
+            try {
+                ExpressionDirector.stateTransition(speaker, player, ReactionSemantic.BOUNDARY);
+            } catch (Throwable ignored) {
+            }
+        }
+
+        if ("APPLIED".equalsIgnoreCase(outcome) || "PENDING".equalsIgnoreCase(outcome)) {
+            String commitRef = reply.handoffPrefill().getOrDefault("_commitRef", "").trim();
+            int colon = commitRef.indexOf(':');
+            if (colon > 0) {
+                String kind = commitRef.substring(0, colon);
+                String rawUuid = commitRef.substring(colon + 1);
+                if (("petition".equals(kind) || "job".equals(kind)) && player.getServer() != null) {
+                    try {
+                        UUID refId = UUID.fromString(rawUuid);
+                        long today = player.getServer().overworld().getDayTime() / 24_000L;
+                        History.promiseRealm(speaker, player, kind, refId, today, "job".equals(kind) ? 3L : 2L);
+                    } catch (Throwable ignored) {
+                    }
+                }
             }
         }
     }

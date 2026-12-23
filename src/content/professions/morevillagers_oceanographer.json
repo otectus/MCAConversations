@@ -74,6 +74,14 @@
     "oce_the_headman": {
       "en": "the village chief",
       "pt": "o líder da vila"
+    },
+    "oce_a_clouded_lens": {
+      "en": "a clouded sight glass",
+      "pt": "uma lente embaçada"
+    },
+    "oce_a_shattered_sight": {
+      "en": "a shattered compass glass",
+      "pt": "um vidro de bússola quebrado"
     }
   },
   "episodes": [
@@ -376,8 +384,8 @@
       "slots": {
         "fault": [
           "oce_a_cracked_glass",
-          "oce_a_bent_arm",
-          "oce_a_line_that_has_stretched"
+          "oce_a_clouded_lens",
+          "oce_a_shattered_sight"
         ]
       },
       "commitment": {
@@ -464,14 +472,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Do that and I'm back on the water Thursday. Nine lost days beats losing a whole season.",
-                    "Grab a thick, flat pane if you see one. I can grind the bevel myself, and I miss the wheel.",
-                    "Please do. I'll note your name right in the margin beside the fix, same as every good turn."
+                    "Do that and I'm back on the water the next 3 days. Nine lost days beats losing a whole season. Just use Gift while holding glass.",
+                    "Grab a thick, flat pane if you see one. I can grind the bevel myself, and I miss the wheel. Hand me glass with Gift within 3 days.",
+                    "Please do. I'll note your name right in the margin beside the fix, same as every good turn. Hand me glass with Gift within 3 days."
                   ],
                   "pt": [
-                    "Se trouxer, quinta já volto pra água. Nove dias perdidos dói bem menos que a estação toda.",
-                    "Pega um vidro grosso e liso se achar. Eu mesma faço o corte no rebolo, já tava com saudade.",
-                    "Traz sim. Vou anotar seu nome na margem do conserto, como faço com tudo que presta aqui."
+                    "Se trouxer, dentro de 3 dias já volto pra água. Nove dias perdidos dói bem menos que a estação toda. Me entrega vidro com Presentear em até 3 dias.",
+                    "Pega um vidro grosso e liso se achar. Eu mesma faço o corte no rebolo, já tava com saudade. Me entrega vidro com Presentear em até 3 dias.",
+                    "Traz sim. Vou anotar seu nome na margem do conserto, como faço com tudo que presta aqui. Me entrega vidro com Presentear em até 3 dias."
                   ]
                 }
               }
@@ -518,6 +526,122 @@
                     "Mais que os dias. Um buraco no livro já vira desculpa pra qualquer teimoso jogar o resto fora.",
                     "Daqui a dez anos alguém vai checar esta primavera e achar uma folha em branco assinada por mim.",
                     "Trocar peça no meio da estação faz você duvidar se as duas metades medem igual. Esse é o pior."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Waiting on stock.",
+            "pt": "Esperando estoque."
+          },
+          "lines": {
+            "en": [
+              "Still holding the prep until glass arrives. Hand it over with Gift anytime inside 3 days.",
+              "Keeping the rack clear for glass — whenever you've got it ready, use Gift on me.",
+              "Everything's staged except glass. Get it to me with Gift within 3 days and we're set."
+            ],
+            "pt": [
+              "Ainda segurando o preparo até chegar vidro. Entrega com Presentear dentro de 3 dias.",
+              "Deixando tudo no jeito esperando vidro — quando estiver na mão, usa Presentear.",
+              "Tudo separado menos vidro. Me traz com Presentear em até 3 dias que resolve."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Just glass — hold it and use Gift on me before 3 days are up.",
+                    "Bring glass and hand it directly over with Gift within 3 days.",
+                    "All I'm short on is glass. Hand it to me with Gift inside 3 days."
+                  ],
+                  "pt": [
+                    "Só vidro — segura na mão e usa Presentear comigo antes de fechar 3 dias.",
+                    "Traz vidro e me entrega direto com Presentear em até 3 dias.",
+                    "Só tá faltando vidro. Entrega com Presentear dentro de 3 dias."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Good — I can stretch the prep a little longer while you're out.",
+                    "Thanks for checking in. Hand it straight to me as soon as you're back.",
+                    "Glad it's on your list. I'll keep things ready here."
+                  ],
+                  "pt": [
+                    "Ótimo — consigo segurar o preparo mais um pouco enquanto você busca.",
+                    "Valeu por dar notícias. Me entrega assim que voltar.",
+                    "Bom saber que tá na lista. Vou manter tudo pronto por aqui."
                   ]
                 }
               }
@@ -592,6 +716,125 @@
                     "Deu vontade de preencher, viu. Uma hora com a pena na mão e ninguém vivo ia notar diferença.",
                     "Valeu. Folha em branco prova que não menti quando o aparelho quebrou, e isso vale mais que tinta.",
                     "Quem pegar este livro depois nem vai me conhecer. Só vai ver se deixei os buracos honestos."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Made do with less.",
+            "pt": "Me virei com menos."
+          },
+          "lines": {
+            "en": [
+              "Had to improvise once 3 days passed without glass — couldn't let the stores sit.",
+              "When glass didn't make it inside 3 days, I scrambled and worked with what I had.",
+              "Ended up scraping by on my own after the 3-day window closed on glass. No grudge."
+            ],
+            "pt": [
+              "Tive que improvisar quando passaram os 3 dias sem vidro — estoque não espera.",
+              "Como vidro não chegou em 3 dias, me virei com o que tinha na mão.",
+              "Acabei dando um jeito sozinho depois que venceu o prazo de vidro. Sem mágoa."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Don't lose sleep over it. Life outside the fence runs on its own clock.",
+                    "We're fine — coming back to say sorry says plenty about you.",
+                    "Water under the bridge. Next busy week we'll try again."
+                  ],
+                  "pt": [
+                    "Não perde o sono por isso. A vida fora da cerca tem seu próprio ritmo.",
+                    "Tá tudo bem — voltar pra se desculpar já diz muito.",
+                    "Águas passadas. Na próxima correria a gente tenta de novo."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Thinner margin than I planned, though nobody went hungry.",
+                    "Rougher finish than usual, still kept the village fed on schedule.",
+                    "Got me through the crunch. Next time I'll lay in extras a week early."
+                  ],
+                  "pt": [
+                    "Margem mais apertada do que eu queria, mas ninguém ficou na mão.",
+                    "Menos caprichado que o normal, ainda deu conta do recado no prazo.",
+                    "Segurei o aperto. Da próxima garanto estoque uma semana antes."
                   ]
                 }
               }

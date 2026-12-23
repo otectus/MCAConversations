@@ -32,6 +32,8 @@ class TownsteadUiMixinProbeTest {
             Class<?> screen = Class.forName(
                     "com.aetherianartificer.townstead.client.gui.dialogue.RpgDialogueScreen", false, loader);
             // Both generations keep the one input shim on the screen's key handler, plus lifecycle hooks.
+            if (!declaresMethod(screen, "m_7856_")) problems.add("RpgDialogueScreen method m_7856_ is missing");
+            if (!declaresMethod(screen, "m_86600_")) problems.add("RpgDialogueScreen method m_86600_ is missing");
             if (!declaresMethod(screen, "m_7933_")) problems.add("RpgDialogueScreen method m_7933_ is missing");
             if (!declaresMethod(screen, "m_7379_")) problems.add("RpgDialogueScreen method m_7379_ is missing");
             if (!declaresMethod(screen, "m_7861_")) problems.add("RpgDialogueScreen method m_7861_ is missing");

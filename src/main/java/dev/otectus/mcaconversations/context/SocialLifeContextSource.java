@@ -47,7 +47,11 @@ public final class SocialLifeContextSource implements ConversationContextSource 
         List<InvitationView> invites = McaConversationsApi.queryInvitations(level, request.player().getUUID());
         int forVillager = 0;
         for (InvitationView inv : invites) {
-            if (request.villager().getUUID().equals(inv.issuerVillagerId())) {
+            String st = inv.state();
+            boolean open = "pending".equalsIgnoreCase(st)
+                    || "postponed".equalsIgnoreCase(st)
+                    || "accepted".equalsIgnoreCase(st);
+            if (open && request.villager().getUUID().equals(inv.issuerVillagerId())) {
                 forVillager++;
             }
         }

@@ -260,10 +260,15 @@ public final class InvitationManager {
             }
             return new EvaluatedIssueResult(Optional.empty(), letter, scored.decision(), scored.score());
         }
+        long graceDays = 3L;
+        try {
+            graceDays = Math.max(1L, dev.otectus.mcaconversations.McaConversationsConfig.personalGraceDays());
+        } catch (Throwable ignored) {
+        }
         InvitationRecord rec = issuePure(
                 data, issuerVillagerId, Set.of(targetPlayerId), kind, activityId,
                 Optional.empty(), settlementId, Optional.empty(), Optional.empty(),
-                false, Optional.empty(), today, 3L);
+                false, Optional.empty(), today, graceDays);
         return new EvaluatedIssueResult(Optional.of(rec), Optional.empty(), scored.decision(), scored.score());
     }
 

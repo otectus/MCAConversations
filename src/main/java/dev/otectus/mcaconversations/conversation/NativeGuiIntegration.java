@@ -197,69 +197,172 @@ public final class NativeGuiIntegration {
 
     /**
      * Handles a native MCA {@code InteractionDialogueMessage} when the player is inside an active
-     * GUI session (including {@code MCA_ORIGINAL} or direct native submissions). Returns {@code true}
-     * if handled here and the caller should cancel MCA's default packet receiver.
+     * GUI session, distinguishing pre-dispatch unavailability ({@link McaHandles.DispatchResult#NOT_DISPATCHED})
+     * from post-entry failure ({@link McaHandles.DispatchResult#FAILED_AFTER_ENTRY}) so MCA's native
+     * handler is NEVER re-entered after side effects may already have fired (C06).
      */
-    public static boolean tryHandleNativeDialogueSubmission(ServerPlayer player, UUID villagerId,
-                                                            String question, String answer) {
+    public static McaHandles.DispatchResult handleNativeDialogueSubmission(
+            ServerPlayer player, UUID villagerId, String question, String answer) {
         if (!McaConversationsConfig.keepDialogueGuiOpen() || player == null || villagerId == null
                 || question == null || answer == null) {
-            return false;
+            return McaHandles.DispatchResult.NOT_DISPATCHED;
         }
         if (player.hasDisconnected() || !player.isAlive() || player.isSpectator()) {
-            return false;
+            return McaHandles.DispatchResult.NOT_DISPATCHED;
         }
         Entity villager = resolveOwnedVillager(player, villagerId);
         if (villager == null || !TownsteadStoryPolicy.genericAllowed(villager, player)) {
-            return false;
+            return McaHandles.DispatchResult.NOT_DISPATCHED;
         }
+        long revBefore = currentOfferRevision(player);
+        return executeGuardedNativeSubmission(
+                player.getUUID(),
+                villagerId,
+                () -> {
+                    try (DialoguePairScope pair = DialoguePairScope.open(player, villagerId)) {
+                        return McaCompat.selectAnswerDetailed(villager, player, question, answer);
+                    }
+                },
+                () -> Relationships.creditNativeSpokenExchange(villager, player, question, answer),
+                () -> reopenMainIfStillTerminal(player, villager, question, revBefore),
+                () -> recoverAfterPostEntryFailure(player, revBefore),
+                question,
+                answer);
+    }
+
+    /** Backwards-compatible boolean facade: true whenever MCA was entered (COMPLETED or FAILED_AFTER_ENTRY). */
+    public static boolean tryHandleNativeDialogueSubmission(ServerPlayer player, UUID villagerId,
+                                                            String question, String answer) {
+        return handleNativeDialogueSubmission(player, villagerId, question, answer).enteredMca();
+    }
+
+    /** Pure, testable execution pipeline for C06 failure-injection tests without a live Minecraft server. */
+    static McaHandles.DispatchResult executeGuardedNativeSubmission(
+            UUID playerId,
+            UUID villagerId,
+            java.util.function.Supplier<McaHandles.DispatchResult> dispatch,
+            Runnable postCredit,
+            Runnable postReopenMain,
+            Runnable postFailureRecovery,
+            String question,
+            String answer) {
         try (ContentOperation ignored = ContentOperation.open();
              OfferDispatch.Turn turn = OfferDispatch.openTurn();
-             DialoguePairScope pair = DialoguePairScope.open(player, villagerId);
-             GuiStayScope stay = openStayScope(player, villagerId, true)) {
-            long revBefore = currentOfferRevision(player);
-            boolean ran = McaCompat.selectAnswer(villager, player, question, answer);
-            if (!ran) {
-                return false;
+             GuiStayScope stay = openScope(playerId, villagerId, true)) {
+            McaHandles.DispatchResult result;
+            try {
+                result = dispatch.get();
+            } catch (Throwable t) {
+                McaConversations.LOGGER.warn("native dialogue dispatch threw for {}/{}: {}",
+                        question, answer, t.toString());
+                result = McaHandles.DispatchResult.FAILED_AFTER_ENTRY;
             }
-            Relationships.creditNativeSpokenExchange(villager, player, question, answer);
+            if (result == null || result == McaHandles.DispatchResult.NOT_DISPATCHED) {
+                return McaHandles.DispatchResult.NOT_DISPATCHED;
+            }
+            if (result == McaHandles.DispatchResult.FAILED_AFTER_ENTRY) {
+                try {
+                    if (postFailureRecovery != null) {
+                        postFailureRecovery.run();
+                    }
+                } catch (Throwable recoveryErr) {
+                    McaConversations.LOGGER.debug("native dialogue failure recovery threw", recoveryErr);
+                }
+                return McaHandles.DispatchResult.FAILED_AFTER_ENTRY;
+            }
+            // MCA dispatch completed; isolate post-processing so a throw here can NEVER fall through
+            // to MCA or replay effects.
+            try {
+                if (postCredit != null) {
+                    postCredit.run();
+                }
+            } catch (Throwable creditErr) {
+                McaConversations.LOGGER.warn("native dialogue post-credit failed for {}/{}: {}",
+                        question, answer, creditErr.toString());
+            }
             if (stay.suppressedClose()) {
-                reopenMainIfStillTerminal(player, villager, question, revBefore);
+                try {
+                    if (postReopenMain != null) {
+                        postReopenMain.run();
+                    }
+                } catch (Throwable reopenErr) {
+                    McaConversations.LOGGER.warn("native dialogue reopen-main failed for {}/{}: {}",
+                            question, answer, reopenErr.toString());
+                }
             }
-            return true;
-        } catch (Throwable t) {
-            McaConversations.LOGGER.debug("native dialogue stay-open execution failed for {}/{}", question, answer, t);
-            return false;
+            return McaHandles.DispatchResult.COMPLETED;
         }
     }
 
     /**
-     * Handles MCA's {@code InteractionDialogueInitMessage} inside a stay-in-GUI scope so even a
-     * terminal {@code root} rejection ({@code busy}, {@code goaway}, {@code greet.negative}) keeps
-     * the GUI open and speaks in the bubble rather than flashing closed to chat.
+     * Handles MCA's {@code InteractionDialogueInitMessage} inside a stay-in-GUI scope with explicit
+     * pre/post-entry separation so an exception after entering MCA never triggers a duplicate init (C06).
      */
-    public static boolean tryHandleDialogueInit(ServerPlayer player, UUID villagerId) {
+    public static McaHandles.DispatchResult handleDialogueInit(ServerPlayer player, UUID villagerId) {
         if (!McaConversationsConfig.keepDialogueGuiOpen() || !McaHandles.supportsDialogueInit()
                 || player == null || villagerId == null) {
-            return false;
+            return McaHandles.DispatchResult.NOT_DISPATCHED;
         }
         if (player.hasDisconnected() || !player.isAlive() || player.isSpectator()) {
-            return false;
+            return McaHandles.DispatchResult.NOT_DISPATCHED;
         }
         Entity villager = player.serverLevel().getEntity(villagerId);
         if (villager == null || !villager.isAlive() || !McaCompat.isMcaVillager(villager)
                 || !TownsteadStoryPolicy.genericAllowed(villager, player)) {
-            return false;
+            return McaHandles.DispatchResult.NOT_DISPATCHED;
         }
+        return executeGuardedDialogueInit(
+                player.getUUID(),
+                villagerId,
+                () -> {
+                    try (DialoguePairScope pair = DialoguePairScope.open(player, villagerId)) {
+                        return McaHandles.initRootDialogueDetailed(villager, player);
+                    }
+                });
+    }
+
+    /** Backwards-compatible boolean facade: true whenever MCA init was entered. */
+    public static boolean tryHandleDialogueInit(ServerPlayer player, UUID villagerId) {
+        return handleDialogueInit(player, villagerId).enteredMca();
+    }
+
+    /** Pure, testable execution pipeline for C06 init failure-injection tests. */
+    static McaHandles.DispatchResult executeGuardedDialogueInit(
+            UUID playerId,
+            UUID villagerId,
+            java.util.function.Supplier<McaHandles.DispatchResult> dispatch) {
         try (ContentOperation ignored = ContentOperation.open();
              OfferDispatch.Turn turn = OfferDispatch.openTurn();
-             DialoguePairScope pair = DialoguePairScope.open(player, villagerId);
-             GuiStayScope stay = openStayScope(player, villagerId, false)) {
-            return McaHandles.initRootDialogue(villager, player);
-        } catch (Throwable t) {
-            McaConversations.LOGGER.debug("native dialogue init stay-open failed for {}", villagerId, t);
-            return false;
+             GuiStayScope stay = openScope(playerId, villagerId, false)) {
+            try {
+                McaHandles.DispatchResult result = dispatch.get();
+                return result == null ? McaHandles.DispatchResult.NOT_DISPATCHED : result;
+            } catch (Throwable t) {
+                McaConversations.LOGGER.warn("native dialogue init threw after entry: {}", t.toString());
+                return McaHandles.DispatchResult.FAILED_AFTER_ENTRY;
+            }
         }
+    }
+
+    private static void recoverAfterPostEntryFailure(ServerPlayer player, long revBefore) {
+        if (player == null || player.hasDisconnected()) {
+            return;
+        }
+        if (revBefore >= 0L) {
+            ConversationSessions.raw(player.getUUID()).ifPresent(session -> {
+                var cur = session.currentOffer().orElse(null);
+                if (cur != null && cur.revision() == revBefore) {
+                    session.clearOffer();
+                    dev.otectus.mcaconversations.network.ConversationsNetwork.clearOffer(
+                            player, revBefore, dev.otectus.mcaconversations.network.ChoiceClearS2C.Reason.EXECUTION_FAILED);
+                }
+            });
+        }
+    }
+
+    /** Package-private test inspection helper confirming all thread-local stay scopes are closed. */
+    static boolean hasActiveStayScopeForTest() {
+        return CURRENT_SCOPE.get() != null;
     }
 
     /**

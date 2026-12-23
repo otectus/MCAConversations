@@ -270,6 +270,156 @@
         "shape": "reminisce"
       }
     },
+    "work.shady_wizard.misfire.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.shady_wizard.misfire.active",
+      "response_question": "conversations.scene.work.shady_wizard.misfire.active.respond",
+      "npc_act": "report",
+      "subject": "work.shady_wizard.a_misfire",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:shady_wizard"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "ars_nouveau:shady_wizard",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.shady_wizard.misfire.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.shady_wizard.misfire.active.patient",
+      "response_question": "conversations.scene.work.shady_wizard.followup",
+      "npc_act": "accept",
+      "subject": "work.shady_wizard.a_misfire",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:shady_wizard"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "ars_nouveau:shady_wizard",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.shady_wizard.misfire.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.shady_wizard.misfire.active.reminded",
+      "response_question": "conversations.scene.work.shady_wizard.followup",
+      "npc_act": "explain",
+      "subject": "work.shady_wizard.a_misfire",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:shady_wizard"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "ars_nouveau:shady_wizard",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.shady_wizard.misfire.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.shady_wizard.misfire.blocked",
@@ -484,6 +634,156 @@
           "blocked"
         ],
         "shape": "observe"
+      }
+    },
+    "work.shady_wizard.misfire.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.shady_wizard.misfire.failed",
+      "response_question": "conversations.scene.work.shady_wizard.misfire.failed.respond",
+      "npc_act": "report",
+      "subject": "work.shady_wizard.a_misfire",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:shady_wizard"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "ars_nouveau:shady_wizard",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.shady_wizard.misfire.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.shady_wizard.misfire.failed.explained_fallback",
+      "response_question": "conversations.scene.work.shady_wizard.followup",
+      "npc_act": "explain",
+      "subject": "work.shady_wizard.a_misfire",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:shady_wizard"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "ars_nouveau:shady_wizard",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.shady_wizard.misfire.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.shady_wizard.misfire.failed.forgiven",
+      "response_question": "conversations.scene.work.shady_wizard.followup",
+      "npc_act": "accept",
+      "subject": "work.shady_wizard.a_misfire",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:shady_wizard"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "ars_nouveau:shady_wizard",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.shady_wizard.misfire.succeeded": {
@@ -951,6 +1251,46 @@
         "page"
       ]
     },
+    "conversations.scene.work.shady_wizard.misfire.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.shady_wizard.misfire.active"
+      ],
+      "requires_facts": [
+        "work:shady_wizard"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.shady_wizard.misfire.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.shady_wizard.misfire.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.shady_wizard.misfire.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.shady_wizard.misfire.active"
+      ],
+      "requires_facts": [
+        "work:shady_wizard"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.shady_wizard.misfire.blocked.respond/ask_why_stop": {
       "stance": "curiosity",
       "responds_to": [
@@ -1019,6 +1359,46 @@
         "result"
       ],
       "commitment": "work.shady_wizard.bring_lapis"
+    },
+    "conversations.scene.work.shady_wizard.misfire.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.shady_wizard.misfire.failed"
+      ],
+      "requires_facts": [
+        "work:shady_wizard"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.shady_wizard.misfire.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.shady_wizard.misfire.failed"
+      ],
+      "requires_facts": [
+        "work:shady_wizard"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.shady_wizard.misfire.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.shady_wizard.misfire.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.shady_wizard.misfire.succeeded.respond/ask_about_the_notes": {
       "stance": "curiosity",

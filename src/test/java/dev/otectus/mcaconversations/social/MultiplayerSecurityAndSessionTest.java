@@ -33,6 +33,7 @@ class MultiplayerSecurityAndSessionTest {
         GroupConversationManager.reset();
         SocialActivityOrchestrator.reset();
         SocialInitiativeEngine.reset();
+        SocialJournalActionC2SPacket.reset();
     }
 
     @Test
@@ -84,5 +85,37 @@ class MultiplayerSecurityAndSessionTest {
         GroupConversationManager.leaveOrRemove(ownerPlayer);
         GroupConversationManager.leaveOrRemove(invitedPlayer);
         assertTrue(GroupConversationManager.session(session.sessionId()).isEmpty());
+    }
+
+    @Test
+    void enforcesSyncRateLimitAndVouchValidation() {
+        UUID player = UUID.randomUUID();
+        var page0Req1 = new SocialJournalActionC2SPacket.SyncRequest(1L, 0, 0, 0, "", 0, 0);
+        var page0Req2 = new SocialJournalActionC2SPacket.SyncRequest(2L, 0, 0, 0, "", 0, 0);
+
+        // Identical page/filter/search within 10 ticks is throttled even when requestId increments.
+        assertTrue(SocialJournalActionC2SPacket.allowSyncRequest(player, page0Req1, 100L));
+        assertFalse(SocialJournalActionC2SPacket.allowSyncRequest(player, page0Req2, 105L));
+        assertTrue(SocialJournalActionC2SPacket.allowSyncRequest(player, page0Req2, 110L));
+
+        // Rapid distinct filter/page switches are allowed up to SYNC_BURST_MAX in 20 ticks, then throttled.
+        SocialJournalActionC2SPacket.clearPlayer(player);
+        for (int i = 0; i < SocialJournalActionC2SPacket.SYNC_BURST_MAX; i++) {
+            var distinct = new SocialJournalActionC2SPacket.SyncRequest(i + 1L, i, 0, 0, "", 0, 0);
+            assertTrue(SocialJournalActionC2SPacket.allowSyncRequest(player, distinct, 200L + i));
+        }
+        var seventh = new SocialJournalActionC2SPacket.SyncRequest(99L, 99, 0, 0, "", 0, 0);
+        assertFalse(SocialJournalActionC2SPacket.allowSyncRequest(player, seventh, 210L));
+        assertTrue(SocialJournalActionC2SPacket.allowSyncRequest(player, seventh, 220L));
+
+        // Vouch rate limiting and obligation key validation.
+        assertTrue(SocialJournalActionC2SPacket.allowVouchRequest(player, 300L));
+        assertFalse(SocialJournalActionC2SPacket.allowVouchRequest(player, 310L));
+        assertTrue(SocialJournalActionC2SPacket.allowVouchRequest(player, 320L));
+
+        assertEquals(Optional.of("general_vouch"), SocialJournalActionC2SPacket.sanitizeObligationKey("   "));
+        assertEquals(Optional.of("guild.loan:42-a"), SocialJournalActionC2SPacket.sanitizeObligationKey(" guild.loan:42-a "));
+        assertTrue(SocialJournalActionC2SPacket.sanitizeObligationKey("bad key with spaces").isEmpty());
+        assertTrue(SocialJournalActionC2SPacket.sanitizeObligationKey("x".repeat(65)).isEmpty());
     }
 }

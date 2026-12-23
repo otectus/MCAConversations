@@ -309,6 +309,122 @@
           ]
         },
         {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "plan",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Still working up to it.",
+            "pt": "Ainda me preparando."
+          },
+          "lines": {
+            "en": [
+              "Still working up the nerve. Check back in a couple of days — I told you I'd go within 4 days.",
+              "Haven't backed out yet. Give me the 4 days we talked about and ask me again.",
+              "Still on my mind every morning. Knowing you'll check back keeps me from putting it off forever."
+            ],
+            "pt": [
+              "Ainda criando coragem. Passa de novo em alguns dias — prometi ir dentro de 4 dias.",
+              "Não desisti não. Me dá os 4 dias que combinamos e pergunta de novo.",
+              "Ainda penso nisso toda manhã. Saber que você vai voltar a perguntar não me deixa enrolar."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_active_progress",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Have you spoken to them yet?",
+                "pt": "Já falou com eles?"
+              },
+              "phrases": [
+                "have you gone to ask yet",
+                "did you speak to them already"
+              ],
+              "requires_any": [
+                "ask",
+                "spoken",
+                "speak"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "still_preparing",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Not yet — rehearsing what to say so I don't trip over my own words.",
+                    "Nearly knocked twice yesterday and lost my nerve at the step. I'll go.",
+                    "Going soon. Ask me once a few days pass and I'll have a real answer."
+                  ],
+                  "pt": [
+                    "Ainda não — ensaiando o que dizer pra não gaguejar na hora.",
+                    "Quase bati na porta duas vezes ontem e travei no degrau. Eu vou.",
+                    "Vou em breve. Pergunta daqui a uns dias que já terei uma resposta."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "encourage_active",
+              "stance": "encouragement",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Take your time — I'll check back.",
+                "pt": "Sem pressa — volto a perguntar."
+              },
+              "phrases": [
+                "take your time i will check back later",
+                "take your time and tell me how it goes"
+              ],
+              "requires_any": [
+                "check",
+                "time",
+                "rush"
+              ],
+              "disposition": {
+                "warmth": 2
+              },
+              "reaction": {
+                "id": "reassured",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Appreciate you not breathing down my neck. I'll get it done.",
+                    "Thanks. Having someone ask without pushing makes it easier to walk through that door.",
+                    "Fair enough. Next time you see me after a couple of days, hold me to it."
+                  ],
+                  "pt": [
+                    "Valeu por não ficar me cobrando em cima. Vou resolver isso.",
+                    "Obrigado. Alguém perguntar sem pressionar deixa mais fácil encarar a porta.",
+                    "Combinado. Da próxima vez depois de uns dias, pode me cobrar."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
           "state": "succeeded",
           "shape": "celebrate",
           "predicate": "status_change",

@@ -79,7 +79,7 @@ minecraft {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
-    // Architectury API (hard runtime dependency of MCA Reborn's Forge build).
+    // Architectury API (optional dev-runtime repository for legacy MCA 7.6 runs; MCA 7.7+ dropped it).
     maven { url = 'https://maven.architectury.dev/' }
 
     // MCA Reborn via Modrinth Maven. exclusiveContent keeps this repo scoped to the
@@ -210,8 +210,8 @@ dependencies {
         add('townsteadProbeMca', "maven.modrinth:minecraft-comes-alive-reborn:${project.property('townsteadMcaVersion')}")
     }
 
-    // Architectury API (Forge) — required at runtime by MCA. deobf for dev remapping.
-    implementation fg.deobf("dev.architectury:architectury-forge:${architectury_version}")
+    // Architectury API (Forge) is no longer needed on compileClasspath: MCA 7.7+ dropped it and
+    // MCAConversations has zero Architectury imports. Kept off `implementation` cleanly.
 
     // MCA: Quests — OPTIONAL integration, compile-only. Resolved from the vendored, hash-pinned API
     // jar in libs/api/ (see gradle/sibling-apis.properties), not from a sibling checkout: a clean clone

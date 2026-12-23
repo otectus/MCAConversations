@@ -79,6 +79,14 @@
     "arc_a_wandering_eye": {
       "en": "eyes that won't stay on target",
       "pt": "olhos que não firmam no alvo"
+    },
+    "arc_frayed_vanes": {
+      "en": "frayed fletching",
+      "pt": "penas desfiadas"
+    },
+    "arc_soaked_fletching": {
+      "en": "waterlogged fletching",
+      "pt": "penas encharcadas"
     }
   },
   "episodes": [
@@ -92,9 +100,8 @@
       "slots": {
         "lack": [
           "arc_no_feathers",
-          "arc_green_shafts",
-          "arc_soft_points",
-          "arc_a_split_nock"
+          "arc_frayed_vanes",
+          "arc_soaked_fletching"
         ],
         "range": [
           "arc_the_long_butts",
@@ -133,14 +140,14 @@
           },
           "lines": {
             "en": [
-              "Stuck with %2$s down at %3$s, flinging crooked junk I wouldn't hand a rookie.",
-              "Can't shoot clean with %2$s. Anyone can pull a string, but bad gear ruins your aim.",
-              "Been fighting %2$s out at %3$s. You can watch every arrow wobble midair before it drops."
+              "See that last arrow out at %3$s? Went sideways the moment it left the bow — %2$s.",
+              "Fighting %2$s down at %3$s. You can watch every shot wobble midair before it even drops.",
+              "Can't hold a group at %3$s with %2$s. Anyone can pull a string, but ruined feathers wreck the flight."
             ],
             "pt": [
-              "Tô lutando com %2$s lá para %3$s, soltando flecha torta que dá vergonha.",
-              "Não dá pra mirar direito com %2$s. Puxar a corda é fácil, difícil é compensar material ruim.",
-              "Tô apanhando com %2$s indo até %3$s. Dá pra ver a flecha bambear no ar antes de cair."
+              "Viu a última flecha lá para %3$s? Saiu de lado assim que largou o arco — %2$s.",
+              "Tô lutando com %2$s indo até %3$s. Dá pra ver cada tiro bambear no ar antes de cair.",
+              "Não consigo fechar grupo em %3$s com %2$s. Puxar a corda é fácil, difícil é voar reto sem pena inteira."
             ]
           },
           "replies": [
@@ -153,18 +160,19 @@
               "tone": "plain",
               "outcome": "engaged",
               "label": {
-                "en": "Does it throw your aim off much?",
-                "pt": "Atrapalha tanto assim a mira?"
+                "en": "Was it the wind, or the fletching?",
+                "pt": "Foi o vento ou são as penas?"
               },
               "phrases": [
-                "how much difference does that make",
-                "does the fletching change the flight much"
+                "was it the wind",
+                "how much difference does the fletching make",
+                "does it throw your aim off much"
               ],
               "requires_any": [
-                "difference",
+                "wind",
                 "fletching",
-                "flight",
-                "throw"
+                "difference",
+                "aim"
               ],
               "disposition": {
                 "familiarity": 2,
@@ -177,18 +185,19 @@
                 "predicate": "work_problem",
                 "shape": "problem_solve",
                 "slots_used": [
+                  "lack",
                   "range"
                 ],
                 "lines": {
                   "en": [
-                    "Up close, barely. Out by the back line at %2$s, it drifts a full shoulder wide.",
-                    "Scatters the group. Five land tight in a palm, and the sixth sails into the weeds.",
-                    "Enough that I quit blaming the breeze. A crooked shaft misses in dead calm air."
+                    "I wish it were the wind. Look at %2$s on this shaft — there's hardly anything left to hold a line out at %3$s.",
+                    "Dead calm air and it still drifts a shoulder wide at %3$s. Five land tight, the sixth sails into the weeds because of %2$s.",
+                    "Quit blaming the breeze an hour ago. Up close it hides, but past twenty paces at %3$s, %2$s ruins the whole flight."
                   ],
                   "pt": [
-                    "De perto, quase nada. Lá no fundo, olhando %2$s, desvia a largura de um ombro.",
-                    "Espalha o grupo todo. Cinco caem num palmo, e a sexta vai parar lá no mato.",
-                    "O bastante pra eu parar de culpar o vento. Flecha ruim erra até sem brisa nenhuma."
+                    "Quem dera fosse o vento. Olha %2$s nessa flecha — mal sobrou pena pra segurar a linha até %3$s.",
+                    "Sem brisa nenhuma e ainda desvia um palmo em %3$s. Cinco acertam, a sexta some no mato por causa de %2$s.",
+                    "Parei de culpar o vento faz tempo. De perto disfarça, mas longe em %3$s, %2$s acaba com o voo."
                   ]
                 }
               }
@@ -204,10 +213,11 @@
               "commitment": true,
               "advance": "active",
               "label": {
-                "en": "I can drop off some feathers later.",
-                "pt": "Posso te trazer umas penas depois."
+                "en": "I'll bring you feathers.",
+                "pt": "Eu te trago penas."
               },
               "phrases": [
+                "i will bring you feathers",
                 "i can bring you feathers",
                 "let me find some feathers for that"
               ],
@@ -238,14 +248,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Give me one night with a knife and waxed thread. I'll have real arrows by dawn.",
-                    "Grey goose quills if you spot any. They hold straight even when the glue gets damp.",
-                    "Saves me days of picking through ditches. My thumbs could sure use the break."
+                    "That'd save my whole quiver. Hand me a feather with Gift within 3 days, and I'll have clean arrows bound that same night.",
+                    "Appreciate it. Just hold a feather and use Gift on me anytime in the next 3 days — I'll strip and whip the vanes myself.",
+                    "Saves me days of combing ditches. Bring me a feather with Gift before 3 days are up and my thumbs can finally rest."
                   ],
                   "pt": [
-                    "Me dá uma noite com faca e linha encerada. De manhã já tô com flecha boa de novo.",
-                    "Se achar pena cinza de ganso, traz dessas. Elas entortam menos com umidade na cola.",
-                    "Me poupa dias catando pena por aí. Meus dedos agradecem demais."
+                    "Isso salva minha aljava inteira. Me entrega uma pena com Presentear em até 3 dias, e na mesma noite eu amarro flechas novas.",
+                    "Valeu demais. Segura uma pena e usa Presentear comigo dentro de 3 dias — eu mesmo aparo e colo as penas.",
+                    "Me poupa dias catando pena por aí. Traz uma pena com Presentear antes de passarem 3 dias e meus dedos descansam."
                   ]
                 }
               }
@@ -259,17 +269,18 @@
               "tone": "plain",
               "outcome": "resisted",
               "label": {
-                "en": "Stick to short targets till you restock.",
-                "pt": "Treina mais de perto por enquanto."
+                "en": "Could you practice closer in?",
+                "pt": "Dá pra treinar mais de perto por enquanto?"
               },
               "phrases": [
+                "could you practice closer in",
                 "shoot closer until you are resupplied",
                 "practice at short range for now"
               ],
               "requires_any": [
                 "closer",
                 "short",
-                "resupplied"
+                "practice"
               ],
               "disposition": {
                 "respect": 1
@@ -283,13 +294,173 @@
                 "lines": {
                   "en": [
                     "Smart advice, still stings. Close targets breed lazy draws I spend winter fixing.",
-                    "Sure. A month of that and I'm deadly at ten paces, useless past the fence.",
-                    "You've got a point. I'll drill form up close and grumble the whole walk back."
+                    "Sure — ten paces lets me drill release, even if it leaves me rusty past the fence.",
+                    "You've got a point. I'll work form up close till I can re-fletch, and grumble the whole walk back."
                   ],
                   "pt": [
                     "Faz sentido, mas dá raiva. Alvo perto deixa a puxada preguiçosa, e levo meses pra corrigir.",
-                    "Beleza. Um mês nisso e fico craque a dez passos, mas não acerto nada depois da cerca.",
-                    "Tá certo. Treino postura de perto, deixo o alvo longo pra lá e volto resmungando."
+                    "Beleza — a dez passos dá pra treinar a soltura, mesmo enferrujando no tiro longo.",
+                    "Tá certo. Treino postura de perto até refazer as penas, e volto resmungando."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "wish_luck_fixing",
+              "stance": "empathy",
+              "answers": [
+                "decide"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "I hope you can fix it.",
+                "pt": "Tomara que consiga consertar."
+              },
+              "phrases": [
+                "i hope you can fix it",
+                "good luck fixing the arrows"
+              ],
+              "requires_any": [
+                "hope",
+                "fix",
+                "luck"
+              ],
+              "disposition": {
+                "warmth": 1
+              },
+              "reaction": {
+                "id": "acknowledged_wellwish",
+                "act": "accept",
+                "polarity": "neutral",
+                "predicate": "opinion",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "I'll manage somehow — always do, even if it means raiding every chicken coop's fence line.",
+                    "Appreciate it. Half of archery is stubbornness and waxed thread anyway.",
+                    "Thanks. If I find decent quills by dusk, I'll have a straight half-dozen back by morning."
+                  ],
+                  "pt": [
+                    "Dou um jeito — sempre dou, nem que eu tenha que catar pena perto de todo galinheiro.",
+                    "Valeu. Metade do arco e flecha é teimosia e linha encerada mesmo.",
+                    "Obrigado. Se eu achar boas penas até o anoitecer, amanhã já tenho meia dúzia reta."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Waiting on kit.",
+            "pt": "Esperando o equipamento."
+          },
+          "lines": {
+            "en": [
+              "Still running light till a feather turns up. Hand it over with Gift within 3 days.",
+              "Gear's laid out waiting on a feather — hold it and use Gift when you pass by.",
+              "Holding off my next round till a feather comes in. Anytime in the next 3 days with Gift."
+            ],
+            "pt": [
+              "Ainda saindo desfalcado até aparecer uma pena. Entrega com Presentear em até 3 dias.",
+              "Equipamento aberto esperando uma pena — segura na mão e usa Presentear quando passar.",
+              "Segurando a próxima ronda até chegar uma pena. Qualquer hora em 3 dias com Presentear."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Need a feather — hold it and use Gift on me inside 3 days.",
+                    "Hand me a feather with Gift within 3 days so I can square my gear away.",
+                    "Just a feather, passed over using Gift before our 3-day clock runs down."
+                  ],
+                  "pt": [
+                    "Preciso de uma pena — segura na mão e usa Presentear comigo dentro de 3 dias.",
+                    "Me entrega uma pena com Presentear em até 3 dias pra eu ajeitar o equipamento.",
+                    "Só uma pena, entregue usando Presentear antes dos 3 dias acabarem."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Copy that. I'll stay sharp till you get back with it.",
+                    "Appreciate the heads-up. Find me on post when you've got it.",
+                    "Good to hear — I'll be right along my usual post."
+                  ],
+                  "pt": [
+                    "Entendido. Sigo atento até você voltar com isso.",
+                    "Valeu pelo aviso. Me procura no posto quando estiver na mão.",
+                    "Bom saber — vou estar por aqui no mesmo trecho."
                   ]
                 }
               }
@@ -364,6 +535,125 @@
                     "Quase sem graça. Sem susto. Seis tiros seguidos vão onde você olhou, e é só isso.",
                     "A cabeça finalmente sossega. O braço sobe, a corda escapa e a mão faz tudo sozinha.",
                     "Parece que a quarta flecha já decorou o caminho. Bobagem dizer isso, mas é bem assim."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Patched my kit.",
+            "pt": "Remendei meu kit."
+          },
+          "lines": {
+            "en": [
+              "Window closed on a feather after 3 days, so I scrounged field spares and kept moving.",
+              "Couldn't wait past 3 days without a feather. Rigged a field fix and took my shift anyway.",
+              "Sorted my own kit once 3 days slipped by without a feather. No harm done."
+            ],
+            "pt": [
+              "O prazo de 3 dias fechou sem uma pena, então catei sobra em campo e segui.",
+              "Não dava pra esperar mais de 3 dias sem uma pena. Fiz um quebra-galho e assumi o turno.",
+              "Ajeitei meu equipamento sozinho depois de 3 dias sem uma pena. Sem estresse."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Happens out here. Straight talk clears the ledger fast.",
+                    "No grudge — I've missed worse rendezvous than a supply drop.",
+                    "You're good. Next time the trail's calmer, we'll call it square."
+                  ],
+                  "pt": [
+                    "Acontece nesse ramo. Papo reto limpa a conta rápido.",
+                    "Sem bronca — já perdi coisa pior que entrega atrasada.",
+                    "Tá tranquilo. Da próxima vez com a estrada calma a gente compensa."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Ugly rigging, solid enough to survive a wet patrol.",
+                    "Not pretty, didn't snap when it mattered — that's my bar.",
+                    "Bought me enough time to restock properly without skipping watch."
+                  ],
+                  "pt": [
+                    "Feio de ver, firme o bastante pra aguentar patrulha na chuva.",
+                    "Sem beleza, mas não falhou na hora H — pra mim basta.",
+                    "Me ganhou tempo pra repor direito sem furar a guarda."
                   ]
                 }
               }
@@ -796,12 +1086,12 @@
           "lines": {
             "en": [
               "Sank three straight in the straw, then spun round staring like I'd done magic.",
-              "The flinch just vanished. Didn't see when, just heard a clean release by dusk.",
+              "Whatever was tripping them up just clicked. Didn't see the exact moment — just heard a clean release by dusk.",
               "Caught them muttering my cues before I even spoke. Didn't expect that till autumn."
             ],
             "pt": [
               "Cravou três seguidas no feno e olhou pra mim como se eu tivesse feito mágica.",
-              "O tranco na soltura sumiu. Nem vi quando foi, só reparei no tiro limpo ao entardecer.",
+              "O que tava travando finalmente destravou. Nem vi o momento exato — só ouvi o tiro limpo ao entardecer.",
               "Peguei murmurando minhas dicas antes de eu abrir a boca. Não esperava isso tão cedo."
             ]
           },
@@ -847,6 +1137,237 @@
                     "O mérito é de quem treinou. Eu só segurei flecha sobrando e dei um toque por semana.",
                     "Fico feliz no meu canto, mas na frente dos outros o mérito é todo da criança.",
                     "Só porque mordi a língua na hora certa. Cansa mais do que puxar arco pesado."
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "work.arrow_faults",
+      "subject": "work.archer.supply",
+      "initial_state": "blocked",
+      "salience": 52,
+      "due_after_days": 4,
+      "expires_after_days": 22,
+      "slots": {
+        "fault": [
+          "arc_green_shafts",
+          "arc_soft_points",
+          "arc_a_split_nock"
+        ],
+        "range": [
+          "arc_the_long_butts",
+          "arc_the_orchard_range",
+          "arc_the_river_bank"
+        ]
+      },
+      "states": [
+        {
+          "state": "blocked",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "decide"
+          ],
+          "slots_used": [
+            "fault",
+            "range"
+          ],
+          "identity_values": [
+            "precision",
+            "independence"
+          ],
+          "prompt": {
+            "en": "Bad batch of arrows.",
+            "pt": "Lote ruim de flechas."
+          },
+          "lines": {
+            "en": [
+              "Sorted through half my quiver at %3$s and set six aside — every one of them has %2$s.",
+              "Feathers are fine this week, yet I'm still culling arrows at %3$s over %2$s.",
+              "Nothing slows down a range morning like spotting %2$s just before you draw."
+            ],
+            "pt": [
+              "Revisei metade da aljava lá para %3$s e separei seis — todas com %2$s.",
+              "As penas tão boas essa semana, mas continuo descartando flecha em %3$s por causa de %2$s.",
+              "Nada atrasa mais um treino do que descobrir %2$s bem na hora de puxar o arco."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_fault_cause",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Can you salvage any of them?",
+                "pt": "Dá pra aproveitar alguma delas?"
+              },
+              "phrases": [
+                "can you salvage those arrows",
+                "is that batch worth repairing"
+              ],
+              "requires_any": [
+                "salvage",
+                "repairing",
+                "worth"
+              ],
+              "disposition": {
+                "familiarity": 2
+              },
+              "reaction": {
+                "id": "salvage_explained",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "work_problem",
+                "shape": "problem_solve",
+                "slots_used": [
+                  "fault"
+                ],
+                "lines": {
+                  "en": [
+                    "Parts, maybe — strip what's sound and rebuild from scratch. Never shoot %2$s hoping it'll behave.",
+                    "The good fittings come off and go in the tin. Shooting through %2$s is how bows get cracked.",
+                    "Half a morning at the bench fixes it cleanly. Easier to cut losses than chase wild shots."
+                  ],
+                  "pt": [
+                    "Peças, talvez — tiro o que presta e refaço do zero. Nunca atiro com %2$s torcendo pra dar certo.",
+                    "O que presta vai pra lata de peças. Insistir com %2$s é pedir pra rachar o arco.",
+                    "Meia manhã na bancada resolve direito. Melhor refazer do que correr atrás de tiro torto."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "suggest_bench_rebuild",
+              "stance": "candor",
+              "answers": [
+                "decide"
+              ],
+              "tone": "plain",
+              "outcome": "appreciated",
+              "advance": "succeeded",
+              "label": {
+                "en": "Pull the bad ones and rebuild them at the bench.",
+                "pt": "Separa as ruins e refaz na bancada."
+              },
+              "phrases": [
+                "pull the bad arrows and rebuild them",
+                "strip the damaged batch at the bench"
+              ],
+              "requires_any": [
+                "pull",
+                "rebuild",
+                "bench",
+                "strip"
+              ],
+              "disposition": {
+                "respect": 2,
+                "warmth": 1
+              },
+              "reaction": {
+                "id": "decided_rebuild",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "temporal": "future",
+                "shape": "plan",
+                "episode_states": [
+                  "blocked",
+                  "succeeded"
+                ],
+                "lines": {
+                  "en": [
+                    "Right call. Better to shoot four true arrows than a dozen I don't trust.",
+                    "Agreed — I'll strip the bad ones tonight, check every shaft and nock, and start clean tomorrow.",
+                    "Needed that nudge. Leaving questionable gear in the quiver only tempts you to use it."
+                  ],
+                  "pt": [
+                    "Decisão certa. Melhor atirar quatro flechas firmes do que uma dúzia sem confiança.",
+                    "Fechado — desmonto as ruins hoje à noite, confiro cada haste e encaixe, e recomeço limpo amanhã.",
+                    "Precisava desse empurrão. Deixar material duvidoso na aljava só dá tentação de usar."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "succeeded",
+          "shape": "reminisce",
+          "obligations": [
+            "acknowledge"
+          ],
+          "slots_used": [
+            "fault",
+            "range"
+          ],
+          "prompt": {
+            "en": "Quiver's sorted.",
+            "pt": "Aljava revisada."
+          },
+          "lines": {
+            "en": [
+              "Stripped out every arrow with %2$s and rebuilt the lot. Back to clean shooting out at %3$s.",
+              "Bench work paid off — cleared out %2$s and the whole quiver flies straight at %3$s again.",
+              "No more second-guessing at full draw. Fixed %2$s cleanly, and my grouping at %3$s proves it."
+            ],
+            "pt": [
+              "Tirei fora toda flecha com %2$s e refiz o lote. Voltei a atirar limpo em %3$s.",
+              "O trabalho na bancada compensou — resolvi %2$s e a aljava toda voltou a voar reto em %3$s.",
+              "Chega de duvidar na puxada. Corrigi %2$s direito, e meu grupo em %3$s mostra a diferença."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ack_sorted_quiver",
+              "stance": "encouragement",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Glad the rebuild paid off.",
+                "pt": "Que bom que valeu a pena refazer."
+              },
+              "phrases": [
+                "glad the rebuild paid off",
+                "good to hear the arrows fly straight now"
+              ],
+              "requires_any": [
+                "rebuild",
+                "paid",
+                "straight"
+              ],
+              "disposition": {
+                "warmth": 2
+              },
+              "reaction": {
+                "id": "glad_rebuilt",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Every time. Good gear isn't glamorous, it just stops getting in your way.",
+                    "Worth every splinter. Funny how calm your hands feel when you trust your own quiver.",
+                    "Thanks for talking me out of nursing a bad batch along."
+                  ],
+                  "pt": [
+                    "Sempre vale. Material bom não chama atenção, só para de atrapalhar.",
+                    "Valeu cada farpa. Engraçado como a mão fica firme quando você confia na aljava.",
+                    "Valeu por me convencer a não ficar empurrando lote ruim com a barriga."
                   ]
                 }
               }

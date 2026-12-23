@@ -86,9 +86,42 @@ public final class SocialJournalService {
     public record ContactTrace(String source, String outcome, long gameTick, int noteCountAfter) {
     }
 
+    public static final int FILTER_ALL = 0;
+    public static final int FILTER_FRIENDS = 1;
+    public static final int FILTER_FAMILY = 2;
+    public static final int FILTER_IN_MEMORY = 3;
+
+    public static final int SORT_RECENT = 0;
+    public static final int SORT_NAME = 1;
+    public static final int SORT_RELATIONSHIP = 2;
+
+    /** Per-player remembered pagination & People query cursor across all three paginated collections. */
+    public record PageSelection(
+            int notesPage,
+            int invitesPage,
+            int lettersPage,
+            String searchQuery,
+            int filterMode,
+            int sortMode) {
+        public static final PageSelection FIRST = new PageSelection(0, 0, 0, "", FILTER_ALL, SORT_RECENT);
+
+        public PageSelection(int notesPage, int invitesPage, int lettersPage) {
+            this(notesPage, invitesPage, lettersPage, "", FILTER_ALL, SORT_RECENT);
+        }
+
+        public PageSelection {
+            notesPage = Math.max(0, notesPage);
+            invitesPage = Math.max(0, invitesPage);
+            lettersPage = Math.max(0, lettersPage);
+            searchQuery = searchQuery == null ? "" : searchQuery.trim();
+            filterMode = Math.max(FILTER_ALL, Math.min(FILTER_IN_MEMORY, filterMode));
+            sortMode = Math.max(SORT_RECENT, Math.min(SORT_RELATIONSHIP, sortMode));
+        }
+    }
+
     private static final int MAX_DEDUPE_ENTRIES = 1024;
     private static final int MAX_TRACE_PLAYERS = 256;
-    private static final int MAX_NOTES_BUDGET_RESERVE_BYTES = 4096;
+    private static final int MIN_COLLECTION_SLICE_BYTES = 1024;
 
     /** (player|canonicalNpc|kind) -> last gameTick recorded; deduplicates multi-callback turns. */
     private static final Map<String, Long> RECENT_CONTACTS = Collections.synchronizedMap(
@@ -107,6 +140,9 @@ public final class SocialJournalService {
                 }
             });
 
+    private static final java.util.Set<UUID> DIRTY_SYNC_PLAYERS =
+            java.util.concurrent.ConcurrentHashMap.newKeySet();
+
     private static final Comparator<DisclosedNpcNote> STABLE_NOTE_ORDER = Comparator
             .comparingLong(DisclosedNpcNote::lastSpokenDay).reversed()
             .thenComparing(Comparator.comparingLong(DisclosedNpcNote::firstMetDay).reversed())
@@ -119,6 +155,30 @@ public final class SocialJournalService {
     public static void reset() {
         RECENT_CONTACTS.clear();
         LAST_TRACE.clear();
+        LAST_PAGES_BY_PLAYER.clear();
+        DIRTY_SYNC_PLAYERS.clear();
+    }
+
+    /** Queues a coalesced end-of-tick journal sync push for {@code playerId} (max 1/tick). */
+    public static void markPlayerDirty(UUID playerId) {
+        if (playerId != null) {
+            DIRTY_SYNC_PLAYERS.add(playerId);
+        }
+    }
+
+    /** Flushes coalesced journal updates to online players at tick end (server thread only). */
+    public static void flushDirtySyncs(MinecraftServer server) {
+        if (server == null || DIRTY_SYNC_PLAYERS.isEmpty()) {
+            return;
+        }
+        List<UUID> pending = new ArrayList<>(DIRTY_SYNC_PLAYERS);
+        DIRTY_SYNC_PLAYERS.clear();
+        for (UUID playerId : pending) {
+            ServerPlayer player = server.getPlayerList().getPlayer(playerId);
+            if (player != null && !player.hasDisconnected()) {
+                sendSyncTo(player);
+            }
+        }
     }
 
     public static Optional<ContactTrace> lastContactTrace(UUID playerId) {
@@ -186,6 +246,7 @@ public final class SocialJournalService {
                 false);
 
         int count = data.journalForPlayer(player.getUUID()).size();
+        markPlayerDirty(player.getUUID());
         recordTrace(player.getUUID(), kind.name(), "upserted", nowTick, count);
         if (McaConversationsConfig.COMMON.debugLogging.get()) {
             McaConversations.LOGGER.debug(
@@ -212,10 +273,7 @@ public final class SocialJournalService {
     }
 
     public static UUID resolveCanonicalCharacterId(Entity villager) {
-        if (villager == null) {
-            return new UUID(0L, 0L);
-        }
-        return MobCompatBridge.canonicalCharacterUuid(villager).orElse(villager.getUUID());
+        return dev.otectus.mcaconversations.social.CanonicalActorIds.of(villager);
     }
 
     private static String resolveSafeDisplayName(Entity villager, ServerPlayer player) {
@@ -266,8 +324,11 @@ public final class SocialJournalService {
         if (McaCompat.isMarriedToPlayer(villager, playerId)) {
             return "spouse";
         }
-        if (McaCompat.isEngagedWith(villager, playerId) || McaCompat.isPromisedTo(villager, playerId)) {
+        if (McaCompat.isEngagedWith(villager, playerId)) {
             return "engaged";
+        }
+        if (McaCompat.isPromisedTo(villager, playerId)) {
+            return "promised";
         }
         McaCompat.PlayerPartnerView partner = McaCompat.playerPartner(player);
         if (partner.partnerUuid().map(id -> id.equals(canonicalId) || id.equals(villager.getUUID())).orElse(false)) {
@@ -275,7 +336,7 @@ public final class SocialJournalService {
                 return "spouse";
             }
             if (partner.engagedWithVillager()) {
-                return "engaged";
+                return "promised".equals(partner.relationshipState()) ? "promised" : "engaged";
             }
         }
         if (McaCompat.getParents(level, canonicalId).contains(playerId)
@@ -348,6 +409,7 @@ public final class SocialJournalService {
                 today,
                 today,
                 false);
+        markPlayerDirty(player.getUUID());
     }
 
     /** Backwards-compatible 13-argument pure disclosure writer (treats call as spoken on {@code today}). */
@@ -534,6 +596,20 @@ public final class SocialJournalService {
 
     // --- Existing-save journal recovery (idempotent, non-creating, zero progression) --------------
 
+    /**
+     * Pure helper: lazily reconciles deceased/revived flags on an archived player journal BEFORE
+     * hot restoration clears the archived marker.
+     */
+    public static int reconcileArchivedDeceasedIfNeededPure(
+            SocialLifeSavedData life,
+            UUID playerId,
+            java.util.function.Predicate<UUID> isDeceased) {
+        if (life == null || playerId == null || isDeceased == null || !life.isPlayerArchived(playerId)) {
+            return 0;
+        }
+        return life.reconcilePlayerDeceasedFlags(playerId, isDeceased);
+    }
+
     /** Runs idempotent existing-save recovery for {@code player} if not yet completed or pending refs exist. */
     public static RecoveryReport reconcilePlayerJournalIfNeeded(ServerPlayer player) {
         if (player == null || player.getServer() == null || player.hasDisconnected()) {
@@ -542,6 +618,13 @@ public final class SocialJournalService {
         MinecraftServer server = player.getServer();
         SocialLifeSavedData life = SocialLifeSavedData.get(server);
         UUID playerId = player.getUUID();
+        // Always reconcile deceased/revived flags on archived journals BEFORE any early return or
+        // journalForPlayer() call clears archivedPlayerIds.
+        int archivedDeceasedUpdated = reconcileArchivedDeceasedIfNeededPure(
+                life, playerId, id -> McaCompat.isDeceased(player.serverLevel(), id));
+        if (archivedDeceasedUpdated > 0) {
+            markPlayerDirty(playerId);
+        }
         boolean needsFull = life.journalRecoveryVersion(playerId) < SocialLifeSavedData.CURRENT_JOURNAL_RECOVERY_VERSION;
         Set<UUID> pending = life.pendingRecoveryRefs(playerId);
         if (!needsFull && pending.isEmpty()) {
@@ -570,6 +653,11 @@ public final class SocialJournalService {
         int recoveredPartner = recoverAuthoritativePartner(server, player, life);
         int recoveredHistory = 0;
 
+        // Lazily reconcile deceased flags on restored archived journals against MCA FamilyTree.
+        if (life.isPlayerArchived(playerId)) {
+            life.reconcilePlayerDeceasedFlags(playerId, id -> McaCompat.isDeceased(level, id));
+        }
+
         Optional<ConversationHistorySavedData> histOpt = ConversationHistorySavedData.peek(server);
         if (histOpt.isPresent()) {
             ConversationHistoryStore store = histOpt.get().store();
@@ -581,7 +669,98 @@ public final class SocialJournalService {
                     villagerId -> resolveRecoveryMetadata(server, level, player, villagerId));
         }
 
-        // Retry any previously pending unloaded references.
+        // Recovery v2: recover MCA FamilyTree relatives (children, parents, siblings) non-destructively.
+        Set<UUID> familyIds = new LinkedHashSet<>();
+        familyIds.addAll(McaCompat.getChildren(level, playerId));
+        familyIds.addAll(McaCompat.getParents(level, playerId));
+        familyIds.addAll(McaCompat.getSiblings(level, playerId));
+        for (UUID relId : familyIds) {
+            if (relId == null || relId.equals(playerId) || McaCompat.isFamilyNodePlayer(level, relId)
+                    || life.isNotePruned(playerId, relId)) {
+                continue;
+            }
+            RecoveryMetadata meta = resolveRecoveryMetadata(server, level, player, relId);
+            if (meta != null && meta.authoritativeNameAvailable()) {
+                boolean existed = life.note(playerId, meta.canonicalId()).isPresent();
+                recordDisclosurePure(
+                        life, playerId, meta.canonicalId(), meta.displayName(), meta.profession(),
+                        meta.settlement(), Optional.empty(), Optional.empty(), Optional.empty(),
+                        Optional.empty(), Optional.empty(),
+                        "acquaintance".equals(meta.relationshipLabel()) ? "family_member" : meta.relationshipLabel(),
+                        today, false, DisclosedNpcNote.UNKNOWN_DAY, DisclosedNpcNote.UNKNOWN_DAY, true);
+                if (meta.deceased()) {
+                    life.onVillagerRemoved(meta.canonicalId());
+                }
+                if (!existed) {
+                    recoveredPartner++;
+                }
+            }
+        }
+
+        // Recovery v2: recover pairs from DispositionSavedData, RelationshipSavedData, and GiftMemory.
+        Set<UUID> auxiliaryIds = new LinkedHashSet<>();
+        try {
+            var dispData = dev.otectus.mcaconversations.disposition.DispositionSavedData.get(server);
+            for (UUID vid : dispData.villagerIds()) {
+                if (dispData.get(vid, playerId).isPresent()) {
+                    auxiliaryIds.add(vid);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            var relData = dev.otectus.mcaconversations.social.relationship.RelationshipSavedData.get(server);
+            auxiliaryIds.addAll(relData.villagerIdsForPlayer(playerId));
+        } catch (Throwable ignored) {
+        }
+        try {
+            dev.otectus.mcaconversations.gift.ConversationsCapabilities.get(player)
+                    .ifPresent(gifts -> auxiliaryIds.addAll(gifts.villagerIds()));
+        } catch (Throwable ignored) {
+        }
+        for (UUID auxId : auxiliaryIds) {
+            if (auxId == null || life.isNotePruned(playerId, auxId)) {
+                continue;
+            }
+            RecoveryMetadata meta = resolveRecoveryMetadata(server, level, player, auxId);
+            if (meta == null) {
+                life.addPendingRecoveryRef(playerId, auxId);
+                continue;
+            }
+            if (life.isNotePruned(playerId, meta.canonicalId())) {
+                continue;
+            }
+            boolean existed = life.note(playerId, meta.canonicalId()).isPresent();
+            if (!meta.authoritativeNameAvailable() && !existed) {
+                life.addPendingRecoveryRef(playerId, meta.canonicalId());
+                continue;
+            }
+            recordDisclosurePure(
+                    life, playerId, meta.canonicalId(), meta.displayName(), meta.profession(),
+                    meta.settlement(), Optional.empty(), Optional.empty(), Optional.empty(),
+                    Optional.empty(), Optional.empty(), meta.relationshipLabel(),
+                    today, false, DisclosedNpcNote.UNKNOWN_DAY, DisclosedNpcNote.UNKNOWN_DAY, true);
+            if (meta.deceased()) {
+                life.onVillagerRemoved(meta.canonicalId());
+            }
+            if (!existed) {
+                recoveredHistory++;
+            }
+        }
+
+        // Recovery v2: scan nearby already-loaded MCA villagers with existing MCA Memories (0 chunk loads).
+        try {
+            var nearby = level.getEntities(player, player.getBoundingBox().inflate(64.0D),
+                    e -> e.isAlive() && McaCompat.isMcaVillager(e));
+            for (Entity v : nearby) {
+                if (recoverLoadedVillagerWithMcaMemory(server, level, v, player, life, today)) {
+                    recoveredHistory++;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+
+        // Retry any previously pending unloaded references (preserving firstMetDay separately from lastSpokenDay).
         for (UUID pendingId : new ArrayList<>(life.pendingRecoveryRefs(playerId))) {
             RecoveryMetadata meta = resolveRecoveryMetadata(server, level, player, pendingId);
             if (meta != null && meta.authoritativeNameAvailable()) {
@@ -589,11 +768,13 @@ public final class SocialJournalService {
                         .flatMap(vh -> vh.peekPair(playerId));
                 long spokenDay = pair.map(PairHistory::lastTalkedDay).filter(OptionalLong::isPresent)
                         .map(OptionalLong::getAsLong).orElse(DisclosedNpcNote.UNKNOWN_DAY);
+                long firstMetDay = pair.map(PairHistory::firstMetDay).filter(OptionalLong::isPresent)
+                        .map(OptionalLong::getAsLong).orElse(spokenDay);
                 recordDisclosurePure(
                         life, playerId, meta.canonicalId(), meta.displayName(), meta.profession(),
                         meta.settlement(), Optional.empty(), Optional.empty(), Optional.empty(),
                         Optional.empty(), Optional.empty(), meta.relationshipLabel(),
-                        today, false, spokenDay, spokenDay, true);
+                        today, false, firstMetDay, spokenDay, true);
                 if (meta.deceased()) {
                     life.onVillagerRemoved(meta.canonicalId());
                 }
@@ -754,7 +935,7 @@ public final class SocialJournalService {
                 false,
                 DisclosedNpcNote.UNKNOWN_DAY,
                 DisclosedNpcNote.UNKNOWN_DAY,
-                false);
+                true);
         if (McaCompat.isDeceased(level, canonicalId)) {
             life.onVillagerRemoved(canonicalId);
         }
@@ -762,21 +943,100 @@ public final class SocialJournalService {
         return existed ? 0 : 1;
     }
 
-    /** Retries pending unloaded recovery references when a villager entity joins a level. */
+    private static boolean recoverLoadedVillagerWithMcaMemory(
+            MinecraftServer server,
+            ServerLevel level,
+            Entity villager,
+            ServerPlayer player,
+            SocialLifeSavedData life,
+            long today) {
+        if (villager == null || player == null || !isJournalEligibleSpeaker(villager, player)) {
+            return false;
+        }
+        UUID canonicalId = resolveCanonicalCharacterId(villager);
+        UUID playerId = player.getUUID();
+        if (life.note(playerId, canonicalId).isPresent() || life.isNotePruned(playerId, canonicalId)) {
+            return false;
+        }
+        int hearts = McaCompat.getHearts(player, villager);
+        long lastSeen = McaCompat.lastSeenTick(villager, player).orElse(0L);
+        int fatigue = McaCompat.interactionFatigue(villager, player).orElse(0);
+        boolean partnerOrFamily = McaCompat.isMarriedToPlayer(villager, playerId)
+                || McaCompat.isEngagedWith(villager, playerId)
+                || McaCompat.isPromisedTo(villager, playerId)
+                || McaCompat.isRelative(level, canonicalId, playerId);
+        if (hearts == 0 && lastSeen <= 0L && fatigue <= 0 && !partnerOrFamily) {
+            return false;
+        }
+        String safeName = resolveSafeDisplayName(villager, player);
+        String prof = resolveProfessionToken(villager);
+        Optional<String> settlement = resolveSafeSettlement(villager, player);
+        String relLabel = resolveAuthoritativeRelationshipLabel(level, villager, canonicalId, player);
+        recordDisclosurePure(
+                life, playerId, canonicalId, safeName, prof, settlement,
+                Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
+                relLabel, today, false, DisclosedNpcNote.UNKNOWN_DAY, DisclosedNpcNote.UNKNOWN_DAY, true);
+        return true;
+    }
+
+    /** Reconciles a single newly-loaded villager that was previously queued in {@code pendingRecoveryRefs}. */
+    private static boolean reconcileSinglePendingVillager(
+            ServerLevel level,
+            Entity villager,
+            ServerPlayer player,
+            SocialLifeSavedData life,
+            UUID canonicalId,
+            long today) {
+        UUID playerId = player.getUUID();
+        life.removePendingRecoveryRef(playerId, canonicalId);
+        if (!canonicalId.equals(villager.getUUID())) {
+            life.removePendingRecoveryRef(playerId, villager.getUUID());
+        }
+        if (!isJournalEligibleSpeaker(villager, player) || life.isNotePruned(playerId, canonicalId)) {
+            return false;
+        }
+        String safeName = resolveSafeDisplayName(villager, player);
+        if (safeName.isBlank()) {
+            return false;
+        }
+        String prof = resolveProfessionToken(villager);
+        Optional<String> settlement = resolveSafeSettlement(villager, player);
+        String relLabel = resolveAuthoritativeRelationshipLabel(level, villager, canonicalId, player);
+        recordDisclosurePure(
+                life, playerId, canonicalId, safeName, prof, settlement,
+                Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
+                relLabel, today, false, DisclosedNpcNote.UNKNOWN_DAY, DisclosedNpcNote.UNKNOWN_DAY, true);
+        return true;
+    }
+
+    /** Retries pending unloaded recovery references and opportunistically backfills pre-existing MCA memories. */
     public static void onVillagerLoaded(MinecraftServer server, Entity villager) {
-        if (server == null || villager == null || !McaCompat.isMcaVillager(villager)) {
+        if (server == null || villager == null
+                || !dev.otectus.mcaconversations.social.CanonicalActorIds.isSocialActor(villager)) {
             return;
         }
         UUID canonicalId = resolveCanonicalCharacterId(villager);
         SocialLifeSavedData life = SocialLifeSavedData.get(server);
-        // Verified alive: clear any stale deceased mark (e.g., Staff of Life revival).
-        if (villager.isAlive() && !villager.isRemoved()) {
-            life.onVillagerRevived(canonicalId);
-        }
+        long today = WorldClock.gameDay(server);
+        // Verified alive: clear any stale deceased mark (e.g., Staff of Life revival) and mark ONLY
+        // players whose deceased flag actually transitioned from deceased -> alive.
+        Set<UUID> revivedForPlayers = (villager.isAlive() && !villager.isRemoved())
+                ? life.onVillagerRevivedAffected(canonicalId)
+                : Set.of();
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-            Set<UUID> pending = life.pendingRecoveryRefs(player.getUUID());
+            UUID playerId = player.getUUID();
+            boolean dirty = revivedForPlayers.contains(playerId);
+            Set<UUID> pending = life.pendingRecoveryRefs(playerId);
             if (pending.contains(canonicalId) || pending.contains(villager.getUUID())) {
-                reconcilePlayerJournal(player);
+                if (reconcileSinglePendingVillager(player.serverLevel(), villager, player, life, canonicalId, today)) {
+                    dirty = true;
+                }
+            } else if (villager.level() == player.serverLevel() && McaCompat.isMcaVillager(villager)
+                    && recoverLoadedVillagerWithMcaMemory(server, player.serverLevel(), villager, player, life, today)) {
+                dirty = true;
+            }
+            if (dirty) {
+                markPlayerDirty(playerId);
             }
         }
     }
@@ -816,16 +1076,39 @@ public final class SocialJournalService {
     }
 
     private static Entity findLoadedEntityAcrossLevels(MinecraftServer server, UUID id) {
+        return findLoadedEntity(server, null, id, null);
+    }
+
+    private static Entity findLoadedEntity(
+            MinecraftServer server,
+            @javax.annotation.Nullable ServerLevel preferredLevel,
+            UUID id,
+            @javax.annotation.Nullable Map<UUID, Optional<Entity>> cache) {
         if (server == null || id == null) {
             return null;
         }
-        for (ServerLevel lvl : server.getAllLevels()) {
-            Entity e = lvl.getEntity(id);
-            if (e != null) {
-                return e;
+        if (cache != null) {
+            Optional<Entity> cached = cache.get(id);
+            if (cached != null) {
+                return cached.orElse(null);
             }
         }
-        return null;
+        Entity found = preferredLevel != null ? preferredLevel.getEntity(id) : null;
+        if (found == null) {
+            for (ServerLevel lvl : server.getAllLevels()) {
+                if (lvl == preferredLevel) {
+                    continue;
+                }
+                found = lvl.getEntity(id);
+                if (found != null) {
+                    break;
+                }
+            }
+        }
+        if (cache != null) {
+            cache.put(id, Optional.ofNullable(found));
+        }
+        return found;
     }
 
     // --- Summaries & projection ------------------------------------------------------------------
@@ -920,25 +1203,179 @@ public final class SocialJournalService {
     }
 
     public static SocialJournalSyncS2CPacket buildSyncPacket(ServerLevel level, UUID playerId) {
-        return buildSyncPacket(level, playerId, 0);
+        return buildSyncPacket(level, playerId, 0L, 0, 0, 0);
     }
 
     public static SocialJournalSyncS2CPacket buildSyncPacket(ServerLevel level, UUID playerId, int requestedPage) {
+        return buildSyncPacket(level, playerId, 0L, requestedPage, 0, 0);
+    }
+
+    public static SocialJournalSyncS2CPacket buildSyncPacket(
+            ServerLevel level,
+            UUID playerId,
+            long requestId,
+            int notesPage,
+            int invitesPage,
+            int lettersPage) {
+        return buildSyncPacket(level, playerId, requestId, notesPage, invitesPage, lettersPage,
+                "", FILTER_ALL, SORT_RECENT);
+    }
+
+    public static SocialJournalSyncS2CPacket buildSyncPacket(
+            ServerLevel level,
+            UUID playerId,
+            long requestId,
+            int notesPage,
+            int invitesPage,
+            int lettersPage,
+            String searchQuery,
+            int filterMode,
+            int sortMode) {
+        return buildSyncPacket(level, playerId, requestId, notesPage, invitesPage, lettersPage,
+                searchQuery, filterMode, sortMode, null);
+    }
+
+    private static SocialJournalSyncS2CPacket buildSyncPacket(
+            ServerLevel level,
+            UUID playerId,
+            long requestId,
+            int notesPage,
+            int invitesPage,
+            int lettersPage,
+            String searchQuery,
+            int filterMode,
+            int sortMode,
+            @javax.annotation.Nullable Map<UUID, Optional<Entity>> loadedCache) {
         if (level == null || level.getServer() == null || playerId == null) {
-            return new SocialJournalSyncS2CPacket(0L, 0, 1, 0, 0, 0, 0, 0, 0, 0L, List.of(), List.of(), List.of());
+            return new SocialJournalSyncS2CPacket(
+                    0L, Math.max(0L, requestId), 0, 1, 0, 1, 0, 1,
+                    0, 0, 0, 0, 0, 0, 0L, List.of(), List.of(), List.of());
         }
         MinecraftServer server = level.getServer();
         ServerPlayer reader = server.getPlayerList().getPlayer(playerId);
+        SocialLifeSavedData life = SocialLifeSavedData.get(server);
+        if (reader != null) {
+            refreshLiveNotesForPlayer(server, level, reader, life, loadedCache);
+        }
         // Rechecked at every send: note names, settlements, letters, and invitations are masked for
         // this reader on projection, and blocked issuers are excluded before counts are computed.
         CorrespondencePolicy.GiverCache givers = new CorrespondencePolicy.GiverCache();
-        return buildSyncPacketPure(SocialLifeSavedData.get(server), playerId, requestedPage,
+        return buildSyncPacketPure(life, playerId,
+                requestId, notesPage, invitesPage, lettersPage,
+                searchQuery, filterMode, sortMode,
                 note -> presentNoteForViewer(reader, note),
                 letter -> LetterSenders.present(server, reader, letter),
                 invitation -> CorrespondencePolicy.contact(
                         server, invitation.issuerVillagerId(), playerId, givers).blocked()
                         ? Optional.empty()
-                        : Optional.of(AudienceNames.forViewer(reader, invitation.settlementName().orElse("")).orElse("")));
+                        : Optional.of(AudienceNames.forViewer(reader, invitation.settlementName().orElse("")).orElse("")),
+                issuerId -> resolveInviteIssuerName(server, level, reader, life, playerId, issuerId));
+    }
+
+    /**
+     * Overlays live MCA authoritative state (marriage/divorce, profession, rename, settlement,
+     * deceased/revived) onto stored notes with zero chunk loading so stale labels never persist.
+     */
+    private static void refreshLiveNotesForPlayer(
+            MinecraftServer server,
+            ServerLevel level,
+            ServerPlayer player,
+            SocialLifeSavedData life,
+            @javax.annotation.Nullable Map<UUID, Optional<Entity>> loadedCache) {
+        UUID playerId = player.getUUID();
+        Map<UUID, DisclosedNpcNote> existingNotes = life.journalForPlayer(playerId);
+        if (existingNotes.isEmpty()) {
+            return;
+        }
+        McaCompat.PlayerPartnerView partner = McaCompat.playerPartner(player);
+        long today = WorldClock.gameDay(server);
+        for (DisclosedNpcNote note : existingNotes.values()) {
+            UUID npcId = note.villagerId();
+            Entity loaded = findLoadedEntity(server, level, npcId, loadedCache);
+            String nextName = note.displayName();
+            String nextProf = note.knownProfession();
+            Optional<String> nextSettlement = note.lastKnownSettlement();
+            String nextRel = note.relationshipLabelKey();
+            boolean nextDeceased = note.deceased();
+
+            if (loaded != null && loaded.isAlive() && !loaded.isRemoved()) {
+                nextDeceased = false;
+                String liveName = resolveSafeDisplayName(loaded, player);
+                if (!liveName.isBlank() && !"Villager".equals(liveName)) {
+                    nextName = liveName;
+                }
+                String liveProf = resolveProfessionToken(loaded);
+                if (!liveProf.isBlank() && (!"villager".equals(liveProf) || nextProf.isBlank())) {
+                    nextProf = liveProf;
+                }
+                Optional<String> liveSett = resolveSafeSettlement(loaded, player);
+                if (liveSett.isPresent()) {
+                    nextSettlement = liveSett;
+                }
+                nextRel = resolveAuthoritativeRelationshipLabel(level, loaded, npcId, player);
+            } else {
+                boolean treeDead = McaCompat.isDeceased(level, npcId);
+                if (treeDead) {
+                    nextDeceased = true;
+                }
+                Optional<String> treeName = McaCompat.familyTreeName(level, npcId).filter(s -> !s.isBlank());
+                if (treeName.isPresent() && (nextName.isBlank() || "Villager".equals(nextName))) {
+                    nextName = AudienceNames.forViewer(player, treeName.get()).orElse(LetterSenders.NEUTRAL_KEY);
+                }
+                boolean isCurrentPartner = partner.partnerUuid().map(npcId::equals).orElse(false)
+                        && (partner.marriedToVillager() || partner.engagedWithVillager());
+                if (isCurrentPartner) {
+                    nextRel = partner.marriedToVillager()
+                            ? "spouse"
+                            : ("promised".equals(partner.relationshipState()) ? "promised" : "engaged");
+                } else if ("spouse".equals(nextRel) || "engaged".equals(nextRel) || "promised".equals(nextRel)) {
+                    // Authoritative MCA divorce/breakup while entity was unloaded: demote cleanly.
+                    nextRel = "former_partner";
+                }
+            }
+
+            if (!nextName.equals(note.displayName())
+                    || !nextProf.equals(note.knownProfession())
+                    || !nextSettlement.equals(note.lastKnownSettlement())
+                    || !nextRel.equals(note.relationshipLabelKey())
+                    || nextDeceased != note.deceased()) {
+                DisclosedNpcNote refreshed = new DisclosedNpcNote(
+                        npcId, nextName, nextProf, nextSettlement,
+                        note.disclosedInterests(), note.disclosedAmbition(),
+                        note.knownFamilyLinks(), nextRel,
+                        note.sharedMemoryKeys(), note.milestoneKeys(),
+                        note.firstMetDay(), note.lastSpokenDay(), nextDeceased);
+                life.putBackfilledNote(playerId, refreshed, Math.max(0L, today));
+            }
+        }
+    }
+
+    private static String resolveInviteIssuerName(
+            MinecraftServer server,
+            ServerLevel level,
+            ServerPlayer reader,
+            SocialLifeSavedData life,
+            UUID playerId,
+            UUID issuerId) {
+        if (issuerId == null) {
+            return LetterSenders.NEUTRAL_KEY;
+        }
+        Optional<DisclosedNpcNote> note = life.note(playerId, issuerId);
+        if (note.isPresent() && !note.get().displayName().isBlank()) {
+            String raw = note.get().displayName();
+            return LetterSenders.NEUTRAL_KEY.equals(raw)
+                    ? LetterSenders.NEUTRAL_KEY
+                    : AudienceNames.forViewer(reader, raw).orElse(LetterSenders.NEUTRAL_KEY);
+        }
+        Entity loaded = findLoadedEntityAcrossLevels(server, issuerId);
+        if (loaded != null) {
+            return resolveSafeDisplayName(loaded, reader);
+        }
+        Optional<String> tree = McaCompat.familyTreeName(level, issuerId).filter(s -> !s.isBlank());
+        if (tree.isPresent()) {
+            return AudienceNames.forViewer(reader, tree.get()).orElse(LetterSenders.NEUTRAL_KEY);
+        }
+        return LetterSenders.NEUTRAL_KEY;
     }
 
     private static NotePresentation presentNoteForViewer(ServerPlayer reader, DisclosedNpcNote note) {
@@ -956,11 +1393,21 @@ public final class SocialJournalService {
     }
 
     public static SocialJournalSyncS2CPacket buildSyncPacketPure(SocialLifeSavedData data, UUID playerId) {
-        return buildSyncPacketPure(data, playerId, 0);
+        return buildSyncPacketPure(data, playerId, 0L, 0, 0, 0);
     }
 
     public static SocialJournalSyncS2CPacket buildSyncPacketPure(SocialLifeSavedData data, UUID playerId, int requestedPage) {
-        return buildSyncPacketPure(data, playerId, requestedPage,
+        return buildSyncPacketPure(data, playerId, 0L, requestedPage, 0, 0);
+    }
+
+    public static SocialJournalSyncS2CPacket buildSyncPacketPure(
+            SocialLifeSavedData data,
+            UUID playerId,
+            long requestId,
+            int notesPage,
+            int invitesPage,
+            int lettersPage) {
+        return buildSyncPacketPure(data, playerId, requestId, notesPage, invitesPage, lettersPage,
                 NotePresentation::passthrough,
                 letter -> new LetterSenders.Presentation(true,
                         letter.senderName(), letter.subjectKey(), letter.bodyKey(),
@@ -974,14 +1421,10 @@ public final class SocialJournalService {
             UUID playerId,
             Function<LetterRecord, LetterSenders.Presentation> present,
             Function<InvitationRecord, Optional<String>> invitationSettlement) {
-        return buildSyncPacketPure(data, playerId, 0, NotePresentation::passthrough, present, invitationSettlement);
+        return buildSyncPacketPure(data, playerId, 0L, 0, 0, 0, NotePresentation::passthrough, present, invitationSettlement);
     }
 
-    /**
-     * Full pure sync builder: filters and projects notes, invitations, and letters for the viewer,
-     * computes totals strictly after filtering, sorts notes deterministically, and paginates within
-     * both count and UTF-8 byte bounds so every permitted entry is reachable.
-     */
+    /** Backwards-compatible 6-argument pure sync builder (notes page only, requestId=0). */
     public static SocialJournalSyncS2CPacket buildSyncPacketPure(
             SocialLifeSavedData data,
             UUID playerId,
@@ -989,17 +1432,62 @@ public final class SocialJournalService {
             Function<DisclosedNpcNote, NotePresentation> notePresenter,
             Function<LetterRecord, LetterSenders.Presentation> present,
             Function<InvitationRecord, Optional<String>> invitationSettlement) {
-        List<DisclosedNpcNote> sortedNotes = new ArrayList<>(data.journalForPlayer(playerId).values());
-        sortedNotes.sort(STABLE_NOTE_ORDER);
+        return buildSyncPacketPure(data, playerId, 0L, requestedPage, 0, 0,
+                notePresenter, present, invitationSettlement);
+    }
 
-        List<DisclosedNpcNote> visibleNotes = new ArrayList<>(sortedNotes.size());
-        List<SocialJournalSyncS2CPacket.NoteEntry> allNoteEntries = new ArrayList<>(sortedNotes.size());
-        for (DisclosedNpcNote n : sortedNotes) {
+    public static SocialJournalSyncS2CPacket buildSyncPacketPure(
+            SocialLifeSavedData data,
+            UUID playerId,
+            long requestId,
+            int requestedNotesPage,
+            int requestedInvitesPage,
+            int requestedLettersPage,
+            Function<DisclosedNpcNote, NotePresentation> notePresenter,
+            Function<LetterRecord, LetterSenders.Presentation> present,
+            Function<InvitationRecord, Optional<String>> invitationSettlement) {
+        return buildSyncPacketPure(data, playerId, requestId,
+                requestedNotesPage, requestedInvitesPage, requestedLettersPage,
+                "", FILTER_ALL, SORT_RECENT,
+                notePresenter, present, invitationSettlement,
+                issuerId -> data.note(playerId, issuerId).map(DisclosedNpcNote::displayName).orElse(""));
+    }
+
+    /**
+     * Full pure sync builder (Protocol 13): projects, searches, filters, and sorts People notes,
+     * projects Invitations (with masked issuerName + locationHint) and Letters, computes global
+     * summary totals strictly after visibility filtering, and paginates ALL THREE collections
+     * contiguously within {@link SocialJournalSyncS2CPacket#MAX_ENCODED_BYTES} with zero silent drops.
+     */
+    public static SocialJournalSyncS2CPacket buildSyncPacketPure(
+            SocialLifeSavedData data,
+            UUID playerId,
+            long requestId,
+            int requestedNotesPage,
+            int requestedInvitesPage,
+            int requestedLettersPage,
+            String searchQuery,
+            int filterMode,
+            int sortMode,
+            Function<DisclosedNpcNote, NotePresentation> notePresenter,
+            Function<LetterRecord, LetterSenders.Presentation> present,
+            Function<InvitationRecord, Optional<String>> invitationSettlement,
+            Function<UUID, String> inviteIssuerNameResolver) {
+        List<DisclosedNpcNote> allPlayerNotes = new ArrayList<>(data.journalForPlayer(playerId).values());
+        allPlayerNotes.sort(noteComparator(sortMode));
+
+        String normQuery = searchQuery == null ? "" : searchQuery.trim().toLowerCase(Locale.ROOT);
+        List<DisclosedNpcNote> visibleNotes = new ArrayList<>(allPlayerNotes.size());
+        List<SocialJournalSyncS2CPacket.NoteEntry> allNoteEntries = new ArrayList<>(allPlayerNotes.size());
+        for (DisclosedNpcNote n : allPlayerNotes) {
             NotePresentation shown = notePresenter.apply(n);
             if (shown == null || !shown.visible()) {
                 continue;
             }
             visibleNotes.add(n);
+            if (!matchesFilterAndQuery(n, shown, normQuery, filterMode)) {
+                continue;
+            }
             allNoteEntries.add(new SocialJournalSyncS2CPacket.NoteEntry(
                     n.villagerId(),
                     shown.displayName(),
@@ -1017,7 +1505,8 @@ public final class SocialJournalService {
         }
 
         List<InvitationRecord> visibleOpenInvites = new ArrayList<>();
-        List<SocialJournalSyncS2CPacket.InviteEntry> inviteEntries = new ArrayList<>();
+        List<InvitationRecord> eligibleInvites = new ArrayList<>();
+        Map<UUID, String> inviteSettlements = new java.util.HashMap<>();
         for (InvitationRecord inv : data.allInvitations()) {
             if (!inv.participantIds().contains(playerId)) {
                 continue;
@@ -1029,69 +1518,290 @@ public final class SocialJournalService {
             if (inv.state().isOpen()) {
                 visibleOpenInvites.add(inv);
             }
-            if (inviteEntries.size() < SocialJournalSyncS2CPacket.MAX_INVITES) {
-                inviteEntries.add(new SocialJournalSyncS2CPacket.InviteEntry(
-                        inv.invitationId(),
-                        inv.issuerVillagerId(),
-                        inv.kind().key(),
-                        inv.state().name().toLowerCase(Locale.ROOT),
-                        settlement.get(),
-                        inv.issuedGameDay(),
-                        inv.expiryDay(),
-                        inv.strictCommitment(),
-                        inv.noteKey().orElse("")));
-            }
+            eligibleInvites.add(inv);
+            inviteSettlements.put(inv.invitationId(), settlement.get());
+        }
+        eligibleInvites.sort(Comparator
+                .comparing((InvitationRecord i) -> !i.state().isOpen())
+                .thenComparing(Comparator.comparingLong(InvitationRecord::issuedGameDay).reversed())
+                .thenComparing(InvitationRecord::invitationId));
+        List<SocialJournalSyncS2CPacket.InviteEntry> allInviteEntries = new ArrayList<>(eligibleInvites.size());
+        for (InvitationRecord inv : eligibleInvites) {
+            String issuerName = inviteIssuerNameResolver == null
+                    ? "" : Optional.ofNullable(inviteIssuerNameResolver.apply(inv.issuerVillagerId())).orElse("");
+            String locHint = inv.proposedLocation()
+                    .map(pos -> pos.getX() + ", " + pos.getY() + ", " + pos.getZ())
+                    .orElse("");
+            allInviteEntries.add(new SocialJournalSyncS2CPacket.InviteEntry(
+                    inv.invitationId(),
+                    inv.issuerVillagerId(),
+                    issuerName,
+                    inv.kind().key(),
+                    inv.state().name().toLowerCase(Locale.ROOT),
+                    inviteSettlements.getOrDefault(inv.invitationId(), ""),
+                    locHint,
+                    inv.issuedGameDay(),
+                    inv.expiryDay(),
+                    inv.strictCommitment(),
+                    inv.noteKey().orElse("")));
         }
 
         List<LetterRecord> visibleDeliveredLetters = new ArrayList<>();
-        List<SocialJournalSyncS2CPacket.LetterEntry> letterEntries = new ArrayList<>();
         for (LetterRecord letter : data.lettersForPlayer(playerId)) {
-            if (!letter.delivered()) {
-                continue;
+            if (letter.delivered()) {
+                visibleDeliveredLetters.add(letter);
             }
-            visibleDeliveredLetters.add(letter);
-            if (letterEntries.size() < SocialJournalSyncS2CPacket.MAX_LETTERS) {
-                LetterSenders.Presentation shown = present.apply(letter);
-                letterEntries.add(new SocialJournalSyncS2CPacket.LetterEntry(
-                        letter.letterId(),
-                        letter.senderVillagerId(),
-                        shown.sender(),
-                        letter.kind().key(),
-                        shown.subject(),
-                        shown.body(),
-                        shown.settlement(),
-                        letter.sentGameDay(),
-                        letter.read(),
-                        letter.playerReplyKey().orElse("")));
-            }
+        }
+        List<LetterRecord> sortedLetters = new ArrayList<>(visibleDeliveredLetters);
+        sortedLetters.sort(Comparator
+                .comparing(LetterRecord::read)
+                .thenComparing((LetterRecord l) -> l.attachments().isEmpty() || l.attachmentsClaimed())
+                .thenComparing(Comparator.comparingLong(LetterRecord::sentGameDay).reversed())
+                .thenComparing(LetterRecord::letterId));
+        long latestDay = data.lastJournalUpdateDay(playerId);
+        List<SocialJournalSyncS2CPacket.LetterEntry> allLetterEntries = new ArrayList<>(sortedLetters.size());
+        for (LetterRecord letter : sortedLetters) {
+            LetterSenders.Presentation shown = present.apply(letter);
+            boolean hasAttachment = !letter.attachments().isEmpty();
+            boolean lateEligible = letter.playerReplyKey().isEmpty()
+                    && (letter.lifecycleState() == dev.otectus.mcaconversations.api.v1.model.LetterLifecycleState.LATE_PIVOTED_FOLLOWUP
+                    || (latestDay > 0L && letter.sentGameDay() + 3L < latestDay));
+            allLetterEntries.add(new SocialJournalSyncS2CPacket.LetterEntry(
+                    letter.letterId(),
+                    letter.senderVillagerId(),
+                    shown.sender(),
+                    letter.kind().key(),
+                    shown.subject(),
+                    shown.body(),
+                    shown.settlement(),
+                    letter.sentGameDay(),
+                    letter.read(),
+                    letter.playerReplyKey().orElse(""),
+                    hasAttachment,
+                    letter.attachmentsClaimed(),
+                    lateEligible));
         }
 
         SocialJournalSummaryView summary = summarizeFiltered(
                 visibleNotes, visibleOpenInvites, visibleDeliveredLetters,
-                playerId, data.lastJournalUpdateDay(playerId));
+                playerId, latestDay);
+        long revision = data.journalRevision(playerId);
+        long safeReqId = Math.max(0L, requestId);
 
-        // Paginate note entries under BOTH MAX_NOTES and MAX_ENCODED_BYTES so no note is dropped.
-        int noteByteBudget = Math.max(4096,
-                SocialJournalSyncS2CPacket.MAX_ENCODED_BYTES - MAX_NOTES_BUDGET_RESERVE_BYTES);
-        List<List<SocialJournalSyncS2CPacket.NoteEntry>> pages = paginateNotes(allNoteEntries, noteByteBudget);
-        int pageCount = Math.max(1, pages.size());
-        int pageIndex = Math.max(0, Math.min(pageCount - 1, requestedPage));
-        List<SocialJournalSyncS2CPacket.NoteEntry> pageNotes = pages.isEmpty() ? List.of() : pages.get(pageIndex);
+        int headerReserve = SocialJournalSyncS2CPacket.measureHeaderBytes(
+                revision, safeReqId,
+                SocialJournalSyncS2CPacket.MAX_PAGES - 1, SocialJournalSyncS2CPacket.MAX_PAGES,
+                SocialJournalSyncS2CPacket.MAX_PAGES - 1, SocialJournalSyncS2CPacket.MAX_PAGES,
+                SocialJournalSyncS2CPacket.MAX_PAGES - 1, SocialJournalSyncS2CPacket.MAX_PAGES,
+                summary.knownIndividuals(), summary.friendsCount(), summary.familyCount(),
+                summary.professionalContactsCount(), summary.pendingInvitationsCount(),
+                summary.unreadLettersCount(), summary.lastUpdatedDay());
+        int totalBodyBudget = Math.max(3 * MIN_COLLECTION_SLICE_BYTES,
+                SocialJournalSyncS2CPacket.MAX_ENCODED_BYTES - headerReserve - 32);
 
-        return new SocialJournalSyncS2CPacket(
-                data.journalRevision(playerId),
-                pageIndex,
-                pageCount,
-                summary.knownIndividuals(),
-                summary.friendsCount(),
-                summary.familyCount(),
-                summary.professionalContactsCount(),
-                summary.pendingInvitationsCount(),
-                summary.unreadLettersCount(),
-                summary.lastUpdatedDay(),
-                pageNotes,
-                inviteEntries,
-                letterEntries);
+        int notesTotalBytes = totalNoteBytes(allNoteEntries);
+        int invitesTotalBytes = totalInviteBytes(allInviteEntries);
+        int lettersTotalBytes = totalLetterBytes(allLetterEntries);
+        int notesNeed = allNoteEntries.isEmpty() ? 0 : Math.max(1, notesTotalBytes);
+        int invitesNeed = allInviteEntries.isEmpty() ? 0 : Math.max(1, invitesTotalBytes);
+        int lettersNeed = allLetterEntries.isEmpty() ? 0 : Math.max(1, lettersTotalBytes);
+
+        // Shrink budget and re-paginate cleanly if exact serialized bytes ever exceed MAX_ENCODED_BYTES
+        // so zero entries are ever silently dropped across page boundaries.
+        SocialJournalSyncS2CPacket packet = null;
+        for (int attempt = 0; attempt < 5; attempt++) {
+            int[] slices = allocateCollectionBudgets(totalBodyBudget, notesNeed, invitesNeed, lettersNeed);
+            List<List<SocialJournalSyncS2CPacket.NoteEntry>> notePages = paginateNotes(allNoteEntries, slices[0]);
+            List<List<SocialJournalSyncS2CPacket.InviteEntry>> invitePages = paginateInvites(allInviteEntries, slices[1]);
+            List<List<SocialJournalSyncS2CPacket.LetterEntry>> letterPages = paginateLetters(allLetterEntries, slices[2]);
+
+            if (notePages.size() > SocialJournalSyncS2CPacket.MAX_PAGES) {
+                notePages = notePages.subList(0, SocialJournalSyncS2CPacket.MAX_PAGES);
+            }
+            if (invitePages.size() > SocialJournalSyncS2CPacket.MAX_PAGES) {
+                invitePages = invitePages.subList(0, SocialJournalSyncS2CPacket.MAX_PAGES);
+            }
+            if (letterPages.size() > SocialJournalSyncS2CPacket.MAX_PAGES) {
+                letterPages = letterPages.subList(0, SocialJournalSyncS2CPacket.MAX_PAGES);
+            }
+
+            int notePageCount = Math.max(1, notePages.size());
+            int notePageIdx = Math.max(0, Math.min(notePageCount - 1, requestedNotesPage));
+            int invitePageCount = Math.max(1, invitePages.size());
+            int invitePageIdx = Math.max(0, Math.min(invitePageCount - 1, requestedInvitesPage));
+            int letterPageCount = Math.max(1, letterPages.size());
+            int letterPageIdx = Math.max(0, Math.min(letterPageCount - 1, requestedLettersPage));
+
+            packet = new SocialJournalSyncS2CPacket(
+                    revision, safeReqId,
+                    notePageIdx, notePageCount,
+                    invitePageIdx, invitePageCount,
+                    letterPageIdx, letterPageCount,
+                    summary.knownIndividuals(),
+                    summary.friendsCount(),
+                    summary.familyCount(),
+                    summary.professionalContactsCount(),
+                    summary.pendingInvitationsCount(),
+                    summary.unreadLettersCount(),
+                    summary.lastUpdatedDay(),
+                    notePages.isEmpty() ? List.of() : notePages.get(notePageIdx),
+                    invitePages.isEmpty() ? List.of() : invitePages.get(invitePageIdx),
+                    letterPages.isEmpty() ? List.of() : letterPages.get(letterPageIdx));
+
+            int encoded = SocialJournalSyncS2CPacket.measureEncodedBytes(packet);
+            if (encoded <= SocialJournalSyncS2CPacket.MAX_ENCODED_BYTES) {
+                return packet;
+            }
+            int overshoot = (encoded - SocialJournalSyncS2CPacket.MAX_ENCODED_BYTES) + 128;
+            totalBodyBudget = Math.max(3 * MIN_COLLECTION_SLICE_BYTES, totalBodyBudget - overshoot);
+        }
+        return packet;
+    }
+
+    private static Comparator<DisclosedNpcNote> noteComparator(int sortMode) {
+        if (sortMode == SORT_NAME) {
+            return Comparator
+                    .comparing((DisclosedNpcNote n) -> n.displayName() == null ? "" : n.displayName().toLowerCase(Locale.ROOT))
+                    .thenComparing(DisclosedNpcNote::villagerId);
+        }
+        if (sortMode == SORT_RELATIONSHIP) {
+            return Comparator
+                    .comparingInt((DisclosedNpcNote n) -> relationshipSortRank(n.relationshipLabelKey())).reversed()
+                    .thenComparing(n -> n.displayName() == null ? "" : n.displayName().toLowerCase(Locale.ROOT))
+                    .thenComparing(DisclosedNpcNote::villagerId);
+        }
+        return STABLE_NOTE_ORDER;
+    }
+
+    private static int relationshipSortRank(String label) {
+        if (label == null) return 0;
+        return switch (label) {
+            case "spouse", "romantic_partner" -> 100;
+            case "engaged", "promised" -> 90;
+            case "family_member" -> 85;
+            case "confidant" -> 80;
+            case "close_friend" -> 70;
+            case "friend" -> 60;
+            case "mentor", "apprentice", "business_associate", "neighbor" -> 45;
+            case "acquaintance" -> 30;
+            case "former_partner" -> 20;
+            case "rival" -> 10;
+            case "adversary" -> 5;
+            default -> 0;
+        };
+    }
+
+    private static boolean matchesFilterAndQuery(
+            DisclosedNpcNote n, NotePresentation shown, String normQuery, int filterMode) {
+        String lbl = n.relationshipLabelKey();
+        boolean passesFilter = switch (filterMode) {
+            case FILTER_FRIENDS -> !n.deceased() && ("friend".equals(lbl) || "close_friend".equals(lbl)
+                    || "confidant".equals(lbl) || "mentor".equals(lbl)
+                    || "apprentice".equals(lbl) || "business_associate".equals(lbl) || "neighbor".equals(lbl));
+            case FILTER_FAMILY -> "spouse".equals(lbl) || "engaged".equals(lbl) || "promised".equals(lbl)
+                    || "family_member".equals(lbl) || "romantic_partner".equals(lbl)
+                    || !n.knownFamilyLinks().isEmpty();
+            case FILTER_IN_MEMORY -> n.deceased();
+            default -> true;
+        };
+        if (!passesFilter) {
+            return false;
+        }
+        if (normQuery.isEmpty()) {
+            return true;
+        }
+        String name = shown.displayName() == null ? "" : shown.displayName().toLowerCase(Locale.ROOT);
+        String sett = shown.settlementName() == null ? "" : shown.settlementName().toLowerCase(Locale.ROOT);
+        String prof = n.knownProfession() == null ? "" : n.knownProfession().toLowerCase(Locale.ROOT);
+        return name.contains(normQuery) || sett.contains(normQuery) || prof.contains(normQuery)
+                || (lbl != null && lbl.toLowerCase(Locale.ROOT).contains(normQuery));
+    }
+
+    /**
+     * Allocates per-collection page byte budgets so sparse tabs do not starve active tabs while
+     * populated tabs each receive a guaranteed minimum slice and the sum never exceeds {@code totalBudget}.
+     */
+    static int[] allocateCollectionBudgets(int totalBudget, int notesNeed, int invitesNeed, int lettersNeed) {
+        int[] needs = {Math.max(0, notesNeed), Math.max(0, invitesNeed), Math.max(0, lettersNeed)};
+        int[] weights = {46, 27, 27};
+        int[] alloc = new int[3];
+        long sumNeeds = (long) needs[0] + needs[1] + needs[2];
+        if (sumNeeds <= totalBudget) {
+            alloc[1] = needs[1];
+            alloc[2] = needs[2];
+            int used = alloc[1] + alloc[2];
+            alloc[0] = Math.max(needs[0], Math.max(MIN_COLLECTION_SLICE_BYTES, totalBudget - used));
+            return alloc;
+        }
+        int remaining = totalBudget;
+        int activeWeight = 0;
+        for (int i = 0; i < 3; i++) {
+            if (needs[i] > 0) {
+                int floor = Math.min(needs[i], MIN_COLLECTION_SLICE_BYTES);
+                alloc[i] = floor;
+                remaining -= floor;
+                if (needs[i] > alloc[i]) {
+                    activeWeight += weights[i];
+                }
+            }
+        }
+        // Two passes: distribute proportionally, capping at each collection's need, then redistribute surplus.
+        for (int pass = 0; pass < 3 && remaining > 0 && activeWeight > 0; pass++) {
+            int nextActiveWeight = 0;
+            int roundPool = remaining;
+            for (int i = 0; i < 3; i++) {
+                int deficit = needs[i] - alloc[i];
+                if (deficit <= 0) {
+                    continue;
+                }
+                int share = (int) Math.min(deficit, ((long) roundPool * weights[i]) / activeWeight);
+                if (share > 0) {
+                    alloc[i] += share;
+                    remaining -= share;
+                }
+                if (needs[i] > alloc[i]) {
+                    nextActiveWeight += weights[i];
+                }
+            }
+            if (roundPool == remaining) {
+                // Give leftover rounding dust to the first still-hungry collection.
+                for (int i = 0; i < 3 && remaining > 0; i++) {
+                    int deficit = needs[i] - alloc[i];
+                    if (deficit > 0) {
+                        int give = Math.min(deficit, remaining);
+                        alloc[i] += give;
+                        remaining -= give;
+                    }
+                }
+                break;
+            }
+            activeWeight = nextActiveWeight;
+        }
+        return alloc;
+    }
+
+    private static int totalNoteBytes(List<SocialJournalSyncS2CPacket.NoteEntry> list) {
+        int sum = 0;
+        for (var e : list) {
+            sum += SocialJournalSyncS2CPacket.measureNoteBytes(e);
+        }
+        return sum;
+    }
+
+    private static int totalInviteBytes(List<SocialJournalSyncS2CPacket.InviteEntry> list) {
+        int sum = 0;
+        for (var e : list) {
+            sum += SocialJournalSyncS2CPacket.measureInviteBytes(e);
+        }
+        return sum;
+    }
+
+    private static int totalLetterBytes(List<SocialJournalSyncS2CPacket.LetterEntry> list) {
+        int sum = 0;
+        for (var e : list) {
+            sum += SocialJournalSyncS2CPacket.measureLetterBytes(e);
+        }
+        return sum;
     }
 
     static List<List<SocialJournalSyncS2CPacket.NoteEntry>> paginateNotes(
@@ -1100,14 +1810,74 @@ public final class SocialJournalService {
         if (allNotes == null || allNotes.isEmpty()) {
             return List.of(List.of());
         }
+        int safeBudget = Math.max(MIN_COLLECTION_SLICE_BYTES, byteBudget);
         List<List<SocialJournalSyncS2CPacket.NoteEntry>> pages = new ArrayList<>();
         List<SocialJournalSyncS2CPacket.NoteEntry> current = new ArrayList<>();
         int currentBytes = 0;
-        for (SocialJournalSyncS2CPacket.NoteEntry entry : allNotes) {
-            int entryBytes = entry.estimatedEncodedBytes();
+        for (SocialJournalSyncS2CPacket.NoteEntry raw : allNotes) {
+            SocialJournalSyncS2CPacket.NoteEntry entry = raw.fitWithinByteBudget(safeBudget);
+            int entryBytes = SocialJournalSyncS2CPacket.measureNoteBytes(entry);
             if (!current.isEmpty()
                     && (current.size() >= SocialJournalSyncS2CPacket.MAX_NOTES
-                    || currentBytes + entryBytes > byteBudget)) {
+                    || currentBytes + entryBytes > safeBudget)) {
+                pages.add(List.copyOf(current));
+                current = new ArrayList<>();
+                currentBytes = 0;
+            }
+            current.add(entry);
+            currentBytes += entryBytes;
+        }
+        if (!current.isEmpty()) {
+            pages.add(List.copyOf(current));
+        }
+        return pages;
+    }
+
+    static List<List<SocialJournalSyncS2CPacket.InviteEntry>> paginateInvites(
+            List<SocialJournalSyncS2CPacket.InviteEntry> allInvites,
+            int byteBudget) {
+        if (allInvites == null || allInvites.isEmpty()) {
+            return List.of(List.of());
+        }
+        int safeBudget = Math.max(MIN_COLLECTION_SLICE_BYTES, byteBudget);
+        List<List<SocialJournalSyncS2CPacket.InviteEntry>> pages = new ArrayList<>();
+        List<SocialJournalSyncS2CPacket.InviteEntry> current = new ArrayList<>();
+        int currentBytes = 0;
+        for (SocialJournalSyncS2CPacket.InviteEntry raw : allInvites) {
+            SocialJournalSyncS2CPacket.InviteEntry entry = raw.fitWithinByteBudget(safeBudget);
+            int entryBytes = SocialJournalSyncS2CPacket.measureInviteBytes(entry);
+            if (!current.isEmpty()
+                    && (current.size() >= SocialJournalSyncS2CPacket.MAX_INVITES
+                    || currentBytes + entryBytes > safeBudget)) {
+                pages.add(List.copyOf(current));
+                current = new ArrayList<>();
+                currentBytes = 0;
+            }
+            current.add(entry);
+            currentBytes += entryBytes;
+        }
+        if (!current.isEmpty()) {
+            pages.add(List.copyOf(current));
+        }
+        return pages;
+    }
+
+    static List<List<SocialJournalSyncS2CPacket.LetterEntry>> paginateLetters(
+            List<SocialJournalSyncS2CPacket.LetterEntry> allLetters,
+            int byteBudget) {
+        if (allLetters == null || allLetters.isEmpty()) {
+            return List.of(List.of());
+        }
+        int safeBudget = Math.max(MIN_COLLECTION_SLICE_BYTES, byteBudget);
+        List<List<SocialJournalSyncS2CPacket.LetterEntry>> pages = new ArrayList<>();
+        List<SocialJournalSyncS2CPacket.LetterEntry> current = new ArrayList<>();
+        int currentBytes = 0;
+        for (SocialJournalSyncS2CPacket.LetterEntry raw : allLetters) {
+            SocialJournalSyncS2CPacket.LetterEntry entry = raw.fitWithinByteBudget(safeBudget);
+            int entryBytes = SocialJournalSyncS2CPacket.measureLetterBytes(entry);
+            if (!current.isEmpty()
+                    && (current.size() >= SocialJournalSyncS2CPacket.MAX_LETTERS
+                    || currentBytes + entryBytes > safeBudget)) {
                 pages.add(List.copyOf(current));
                 current = new ArrayList<>();
                 currentBytes = 0;
@@ -1122,27 +1892,60 @@ public final class SocialJournalService {
     }
 
     public static SocialRunecraftSyncS2CPacket buildRunecraftSyncPacket(ServerPlayer player) {
+        return buildRunecraftSyncPacket(player, null);
+    }
+
+    private static SocialRunecraftSyncS2CPacket buildRunecraftSyncPacket(
+            ServerPlayer player,
+            @javax.annotation.Nullable Map<UUID, Optional<Entity>> loadedCache) {
         if (player == null || player.getServer() == null) {
-            return new SocialRunecraftSyncS2CPacket(List.of(), List.of(), false, false, List.of(), List.of());
+            return new SocialRunecraftSyncS2CPacket(List.of(), List.of(), false, false, List.of(), List.of(), "");
         }
         var server = player.getServer();
+        ServerLevel level = player.serverLevel();
         var life = SocialLifeSavedData.get(server);
         var memories = SocialMemorySavedData.get(server);
         var sites = SiteInstitutionSavedData.get(server);
         long businessDay = SocialClockGovernor.businessDay(server);
 
-        var standingMap = SixAudienceStandingResolver.resolveAll(
-                player.serverLevel(), player, Optional.empty(), null);
+        java.util.OptionalInt nearestVillage = McaCompat.findNearestVillageId(level, player.blockPosition(), 96);
+        Optional<String> settlementId = nearestVillage.isPresent()
+                ? Optional.of(level.dimension().location() + "|" + nearestVillage.getAsInt())
+                : Optional.empty();
+        String settlementName = nearestVillage.isPresent()
+                ? McaCompat.getVillageName(level, nearestVillage.getAsInt())
+                        .flatMap(name -> AudienceNames.forViewer(player, name))
+                        .orElse("")
+                : "";
+
+        dev.otectus.mcaconversations.social.relationship.RelationshipRecord bestPersonalRel = null;
+        var relData = dev.otectus.mcaconversations.social.relationship.RelationshipSavedData.get(server);
+        for (UUID npcId : life.journalForPlayer(player.getUUID()).keySet()) {
+            var recOpt = relData.peek(npcId, player.getUUID());
+            if (recOpt.isPresent()) {
+                var rec = recOpt.get();
+                if (bestPersonalRel == null
+                        || rec.get(dev.otectus.mcaconversations.social.relationship.RelationshipDimension.TRUST)
+                        > bestPersonalRel.get(dev.otectus.mcaconversations.social.relationship.RelationshipDimension.TRUST)) {
+                    bestPersonalRel = rec;
+                }
+            }
+        }
+
+        var standingMap = SixAudienceStandingResolver.resolveActive(
+                level, player, settlementId, bestPersonalRel, loadedCache);
         List<SocialRunecraftSyncS2CPacket.StandingSummaryEntry> standing = new ArrayList<>();
         for (var view : standingMap.values()) {
             standing.add(new SocialRunecraftSyncS2CPacket.StandingSummaryEntry(
                     view.audience().key(),
                     view.standingBandKey(),
-                    view.primaryReasonKey().orElse("")));
+                    view.primaryReasonKey().orElse(""),
+                    view.confidentialPersonalTrustSeparated()));
         }
 
         List<SocialRunecraftSyncS2CPacket.ReturnCardEntry> cards = new ArrayList<>();
         MinecraftServer cardServer = player.getServer();
+        CorrespondencePolicy.GiverCache givers = new CorrespondencePolicy.GiverCache();
         for (var card : ReturnSummaryService.buildLetterCards(
                 life, memories, sites, player.getUUID(),
                 PerspectiveVoiceRenderer.Voice.SETTLEMENT_CHRONICLER, businessDay,
@@ -1151,13 +1954,23 @@ public final class SocialJournalService {
                         return Optional.empty();
                     }
                     var shown = LetterSenders.present(cardServer, player, letter);
-                    return shown.senderVisible() && !LetterSenders.NEUTRAL_KEY.equals(shown.sender())
+                    return shown.senderVisible()
                             ? Optional.of(new ReturnSummaryService.LetterCardText(
                                     shown.sender(), shown.settlement(), shown.subject()))
                             : Optional.empty();
+                },
+                inv -> {
+                    if (CorrespondencePolicy.contact(cardServer, inv.issuerVillagerId(), player.getUUID(), givers).blocked()) {
+                        return Optional.empty();
+                    }
+                    String issuer = resolveInviteIssuerName(cardServer, level, player, life, player.getUUID(), inv.issuerVillagerId());
+                    String sett = AudienceNames.forViewer(player, inv.settlementName().orElse("")).orElse("");
+                    return Optional.of(new ReturnSummaryService.InviteCardText(
+                            issuer, sett, "mcaconversations.invitation." + inv.kind().key()));
                 })) {
             cards.add(new SocialRunecraftSyncS2CPacket.ReturnCardEntry(
-                    card.cardId(), card.proseLine(), card.recordedDay()));
+                    card.cardId(), card.proseLine(), card.recordedDay(),
+                    card.templateKey(), card.actorLabel(), card.settlementLabel(), card.detailKey()));
         }
 
         var quiet = life.quietPreferences().get(player.getUUID());
@@ -1168,21 +1981,81 @@ public final class SocialJournalService {
 
         return new SocialRunecraftSyncS2CPacket(
                 standing, cards, quiet.doNotDisturb(), quiet.quietHoursOnly(),
-                List.copyOf(quiet.mutedSettlements()), choiceIds);
+                List.copyOf(quiet.mutedSettlements()), choiceIds, settlementName);
+    }
+
+    private static final Map<UUID, PageSelection> LAST_PAGES_BY_PLAYER =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    public static void clearPlayerPage(UUID playerId) {
+        if (playerId != null) {
+            LAST_PAGES_BY_PLAYER.remove(playerId);
+            LAST_TRACE.remove(playerId);
+            DIRTY_SYNC_PLAYERS.remove(playerId);
+        }
+    }
+
+    public static PageSelection currentPagesFor(UUID playerId) {
+        return playerId == null ? PageSelection.FIRST
+                : LAST_PAGES_BY_PLAYER.getOrDefault(playerId, PageSelection.FIRST);
     }
 
     public static void sendSyncTo(ServerPlayer player) {
-        sendSyncTo(player, 0);
+        if (player == null) {
+            return;
+        }
+        PageSelection pages = currentPagesFor(player.getUUID());
+        sendSyncTo(player, 0L, pages.notesPage(), pages.invitesPage(), pages.lettersPage(),
+                pages.searchQuery(), pages.filterMode(), pages.sortMode());
     }
 
-    public static void sendSyncTo(ServerPlayer player, int pageIndex) {
+    public static void sendSyncTo(ServerPlayer player, int notesPage) {
+        if (player == null) {
+            return;
+        }
+        PageSelection prev = currentPagesFor(player.getUUID());
+        sendSyncTo(player, 0L, notesPage, prev.invitesPage(), prev.lettersPage(),
+                prev.searchQuery(), prev.filterMode(), prev.sortMode());
+    }
+
+    public static void sendSyncTo(
+            ServerPlayer player,
+            long requestId,
+            int notesPage,
+            int invitesPage,
+            int lettersPage) {
+        if (player == null) {
+            return;
+        }
+        PageSelection prev = currentPagesFor(player.getUUID());
+        sendSyncTo(player, requestId, notesPage, invitesPage, lettersPage,
+                prev.searchQuery(), prev.filterMode(), prev.sortMode());
+    }
+
+    public static void sendSyncTo(
+            ServerPlayer player,
+            long requestId,
+            int notesPage,
+            int invitesPage,
+            int lettersPage,
+            String searchQuery,
+            int filterMode,
+            int sortMode) {
         if (player == null || player.hasDisconnected()) {
             return;
         }
+        Map<UUID, Optional<Entity>> loadedCache = new java.util.HashMap<>();
+        SocialJournalSyncS2CPacket packet = buildSyncPacket(
+                player.serverLevel(), player.getUUID(), requestId,
+                notesPage, invitesPage, lettersPage,
+                searchQuery, filterMode, sortMode, loadedCache);
+        LAST_PAGES_BY_PLAYER.put(player.getUUID(), new PageSelection(
+                packet.pageIndex(), packet.invitesPageIndex(), packet.lettersPageIndex(),
+                searchQuery, filterMode, sortMode));
         // Standard journal sync stays completely independent of Runecraft sync.
-        ConversationsNetwork.sendJournalSync(player, buildSyncPacket(player.serverLevel(), player.getUUID(), pageIndex));
+        ConversationsNetwork.sendJournalSync(player, packet);
         try {
-            ConversationsNetwork.sendRunecraftSync(player, buildRunecraftSyncPacket(player));
+            ConversationsNetwork.sendRunecraftSync(player, buildRunecraftSyncPacket(player, loadedCache));
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("Optional Runecraft social sync skipped", t);
         }
@@ -1193,7 +2066,7 @@ public final class SocialJournalService {
             return;
         }
         reconcilePlayerJournalIfNeeded(player);
-        sendSyncTo(player, 0);
+        sendSyncTo(player, 0L, 0, 0, 0);
         ConversationsNetwork.sendOpenJournal(player, new OpenSocialJournalS2CPacket(tab));
     }
 

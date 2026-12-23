@@ -206,7 +206,54 @@ public final class CinematicMenuModel {
             boolean hasReadyQuestBadge,
             CrimeCinematicBridge.Snapshot crimeSnapshot,
             boolean crimeModLoaded,
-            java.util.function.Function<String, Component> previewAnswerResolver) {
+            java.util.function.Function<String, Component> previewAnswerResolver,
+            dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.TalkUiState talkUiState) {
+
+        public Input {
+            talkUiState = talkUiState == null
+                    ? dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.TalkUiState.IDLE
+                    : talkUiState;
+        }
+
+        /** Backward-compatible 28-arg constructor preserved for callers and tests without explicit talkUiState. */
+        public Input(
+                UUID villagerId,
+                Component villagerName,
+                String activeLayout,
+                String activeQuestionId,
+                List<String> mcaDialogAnswers,
+                ClientChoiceState.ClientChoiceOffer offer,
+                ClientChoiceState.Lapse lapse,
+                Set<String> constraints,
+                String currentJob,
+                String moveState,
+                List<McaClientScreenBridge.McaButtonSpec> mainButtons,
+                List<McaClientScreenBridge.McaButtonSpec> interactButtons,
+                List<McaClientScreenBridge.McaButtonSpec> workButtons,
+                List<McaClientScreenBridge.McaButtonSpec> locationButtons,
+                List<McaClientScreenBridge.McaButtonSpec> professionButtons,
+                List<McaClientScreenBridge.McaButtonSpec> activeLayoutButtons,
+                Runnable returnToMainLayout,
+                EcosystemWidgetHarvester harvester,
+                SocialJournalSyncS2CPacket socialSync,
+                SocialActivityHudS2CPacket activeActivity,
+                boolean groupActive,
+                boolean socialJournalEnabled,
+                QuestCinematicBridge.Snapshot questSnapshot,
+                boolean questsModLoaded,
+                boolean hasReadyQuestBadge,
+                CrimeCinematicBridge.Snapshot crimeSnapshot,
+                boolean crimeModLoaded,
+                java.util.function.Function<String, Component> previewAnswerResolver) {
+            this(villagerId, villagerName, activeLayout, activeQuestionId, mcaDialogAnswers,
+                    offer, lapse, constraints, currentJob, moveState,
+                    mainButtons, interactButtons, workButtons, locationButtons, professionButtons,
+                    activeLayoutButtons, returnToMainLayout,
+                    harvester, socialSync, activeActivity, groupActive, socialJournalEnabled,
+                    questSnapshot, questsModLoaded, hasReadyQuestBadge, crimeSnapshot, crimeModLoaded,
+                    previewAnswerResolver,
+                    dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.TalkUiState.IDLE);
+        }
 
         /** Backward-compatible 27-arg constructor preserved for callers and tests without activeLayoutButtons. */
         public Input(
@@ -381,6 +428,24 @@ public final class CinematicMenuModel {
                         i, 0, "", ansId, null, null, null, null, null, null,
                         i));
             }
+        } else if (in.talkUiState() == dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.TalkUiState.LOADING) {
+            convOptions.add(informationalRow(
+                    "talk_loading",
+                    CAT_CONVERSATIONS,
+                    Component.translatable("gui.mcaconversations.cinematic.talk_loading"),
+                    CinematicTextures.Icon.CHAT_BUBBLES,
+                    1));
+        } else if (in.talkUiState() == dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.TalkUiState.RETRY) {
+            convOptions.add(simpleAction(
+                    "start_talk",
+                    CAT_CONVERSATIONS,
+                    Component.translatable("gui.mcaconversations.cinematic.talk_retry"),
+                    CinematicTextures.Icon.CHAT_BUBBLES,
+                    OptionState.AVAILABLE,
+                    "",
+                    BadgeKind.NONE,
+                    ActionKind.START_TALK,
+                    -1, null, 1));
         } else {
             convOptions.add(simpleAction(
                     "start_talk",
@@ -685,7 +750,7 @@ public final class CinematicMenuModel {
                                 spec.iconTexture(),
                                 spec.iconU(), spec.iconV(), spec.iconWidth(), spec.iconHeight(),
                                 spec.textureWidth(), spec.textureHeight(),
-                                false,
+                                spec.hasBadge(),
                                 spec.sortOrder()));
                         customHideWhenEmpty.putIfAbsent(catId, spec.hideWhenEmpty());
                     }
@@ -791,8 +856,8 @@ public final class CinematicMenuModel {
             List<OptionEntry> list = immutableMap.get(custom.id());
             boolean hideWhenEmpty = Boolean.TRUE.equals(customHideWhenEmpty.getOrDefault(custom.id(), Boolean.TRUE));
             if (list != null && (!list.isEmpty() || !hideWhenEmpty)) {
-                boolean customHasNew = list.stream()
-                        .anyMatch(o -> o.state() == OptionState.NEWLY_UNLOCKED || !o.badgeText().isEmpty());
+                boolean customHasNew = custom.hasNewBadge() || list.stream()
+                        .anyMatch(o -> o.state() == OptionState.NEWLY_UNLOCKED);
                 categories.add(new CategoryEntry(
                         custom.id(), custom.label(), custom.fallbackIcon(), custom.customIconTexture(),
                         custom.customU(), custom.customV(), custom.customW(), custom.customH(),

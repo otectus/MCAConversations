@@ -145,13 +145,46 @@ public final class ClientPresentation implements PresentationPacketSink {
         return SpokenLines.offerExternal(speaker, line, entityId, ClientAttentionState.clientTick(), ticks);
     }
 
-    private static int findEntityId(net.minecraft.client.multiplayer.ClientLevel level, UUID speaker) {
+    private static final int MAX_ENTITY_ID_CACHE = 512;
+    private static final java.util.Map<UUID, Integer> ENTITY_ID_CACHE =
+            new java.util.LinkedHashMap<>(64, 0.75F, true) {
+                @Override
+                protected boolean removeEldestEntry(java.util.Map.Entry<UUID, Integer> eldest) {
+                    return size() > MAX_ENTITY_ID_CACHE;
+                }
+            };
+
+    /**
+     * O(1)-cached lookup of a client-loaded entity by UUID, validated via {@code level.getEntity(id)}
+     * and falling back to scanning {@code entitiesForRendering()} only on cache miss or ID reuse.
+     */
+    @javax.annotation.Nullable
+    public static net.minecraft.world.entity.Entity findLoadedEntity(
+            @javax.annotation.Nullable net.minecraft.client.multiplayer.ClientLevel level,
+            @javax.annotation.Nullable UUID speaker) {
+        if (level == null || speaker == null) {
+            return null;
+        }
+        Integer cachedId = ENTITY_ID_CACHE.get(speaker);
+        if (cachedId != null) {
+            net.minecraft.world.entity.Entity cached = level.getEntity(cachedId);
+            if (cached != null && speaker.equals(cached.getUUID())) {
+                return cached;
+            }
+            ENTITY_ID_CACHE.remove(speaker);
+        }
         for (net.minecraft.world.entity.Entity entity : level.entitiesForRendering()) {
             if (speaker.equals(entity.getUUID())) {
-                return entity.getId();
+                ENTITY_ID_CACHE.put(speaker, entity.getId());
+                return entity;
             }
         }
-        return -1;
+        return null;
+    }
+
+    private static int findEntityId(net.minecraft.client.multiplayer.ClientLevel level, UUID speaker) {
+        net.minecraft.world.entity.Entity entity = findLoadedEntity(level, speaker);
+        return entity == null ? -1 : entity.getId();
     }
 
     /** "Remind me later" (or, with {@code mute}, "stop showing this villager's signals") for one villager. */
@@ -205,11 +238,13 @@ public final class ClientPresentation implements PresentationPacketSink {
         if (event.getRenderer().getModel() instanceof HumanoidModel<?> model) {
             McaPoseAdapter.restore(model);
         }
+        dev.otectus.mcaconversations.client.expression.TownsteadPoseRoute.clearFrameRefs();
     }
 
     @SubscribeEvent
     public static void onEntityLeave(EntityLeaveLevelEvent event) {
         if (event.getLevel().isClientSide()) {
+            ENTITY_ID_CACHE.remove(event.getEntity().getUUID());
             VillagerExpressionController.entityGone(event.getEntity());
             SpokenLines.forget(event.getEntity().getUUID());
         }
@@ -217,6 +252,7 @@ public final class ClientPresentation implements PresentationPacketSink {
 
     @SubscribeEvent
     public static void onLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
+        ENTITY_ID_CACHE.clear();
         VillagerExpressionController.disconnected();
         ClientAttentionState.clear();
         SpokenLines.clear();
@@ -226,6 +262,7 @@ public final class ClientPresentation implements PresentationPacketSink {
 
     @SubscribeEvent
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        ENTITY_ID_CACHE.clear();
         VillagerExpressionController.disconnected();
         ClientAttentionState.clear();
         SpokenLines.clear();
@@ -236,11 +273,16 @@ public final class ClientPresentation implements PresentationPacketSink {
         dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge.forget();
         dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient.clear();
         dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride.clearSessionState();
+        dev.otectus.mcaconversations.client.townstead.RpgDialogueHudCoordinator.reset();
+        dev.otectus.mcaconversations.client.dialogue.ClientChoiceMessages.onDisconnected();
+        dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.clear();
+        dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicHudSuppressor.clear();
     }
 
     @SubscribeEvent
     public static void onRespawnOrDimension(ClientPlayerNetworkEvent.Clone event) {
         // A respawn or a dimension change replaces the client level: nothing attached to the old one stays.
+        ENTITY_ID_CACHE.clear();
         VillagerExpressionController.clear();
         ClientAttentionState.clear();
         SpokenLines.clear();
@@ -251,6 +293,10 @@ public final class ClientPresentation implements PresentationPacketSink {
         dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge.forget();
         dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient.clear();
         dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride.clearSessionState();
+        dev.otectus.mcaconversations.client.townstead.RpgDialogueHudCoordinator.reset();
+        dev.otectus.mcaconversations.client.dialogue.ClientChoiceMessages.onDisconnected();
+        dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.clear();
+        dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicHudSuppressor.clear();
     }
 
     /** MOD bus: the clip registry rebuilds with every client resource reload. */

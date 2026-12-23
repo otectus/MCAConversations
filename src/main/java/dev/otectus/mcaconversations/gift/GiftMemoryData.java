@@ -32,6 +32,10 @@ public final class GiftMemoryData implements INBTSerializable<CompoundTag> {
         return Optional.ofNullable(byVillager.get(villager));
     }
 
+    public java.util.Set<UUID> villagerIds() {
+        return java.util.Set.copyOf(byVillager.keySet());
+    }
+
     public int size() {
         return byVillager.size();
     }

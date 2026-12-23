@@ -611,13 +611,21 @@ public final class McaCompat {
      * while a {@code ChatModeSession} redirect scope is open. Returns false on any failure. <b>Server side
      * only.</b>
      */
-    public static boolean selectAnswer(Entity villager, ServerPlayer player, String questionId, String answerName) {
-        // Names the pair for any "chat" lookup MCA performs while running this answer.
+    /**
+     * Drives MCA's dialogue engine with explicit tri-state outcome distinguishing pre-dispatch
+     * unavailability from post-entry failure so callers never replay side effects (C06).
+     */
+    public static McaHandles.DispatchResult selectAnswerDetailed(
+            Entity villager, ServerPlayer player, String questionId, String answerName) {
         try (dev.otectus.mcaconversations.conversation.DialoguePairScope ignored =
                      dev.otectus.mcaconversations.conversation.DialoguePairScope.open(player,
                              villager == null ? null : villager.getUUID())) {
-            return McaHandles.selectAnswer(villager, player, questionId, answerName);
+            return McaHandles.selectAnswerDetailed(villager, player, questionId, answerName);
         }
+    }
+
+    public static boolean selectAnswer(Entity villager, ServerPlayer player, String questionId, String answerName) {
+        return selectAnswerDetailed(villager, player, questionId, answerName) == McaHandles.DispatchResult.COMPLETED;
     }
 
     /**
@@ -850,6 +858,11 @@ public final class McaCompat {
 
     public static OptionalDouble villageTaxes(ServerLevel level, int villageId) {
         return McaHandles.villageTaxes(level, villageId);
+    }
+
+    /** Authoritative MCA {@code Village.getReputation(Player)} score for {@code player}, or empty. */
+    public static OptionalInt getVillageReputation(ServerLevel level, int villageId, Player player) {
+        return McaHandles.villageReputation(level, villageId, player);
     }
 
     /** Sends a fresh constraint-filtered native MCA dialogue menu (e.g. {@code "main"}) without triggering actions. */

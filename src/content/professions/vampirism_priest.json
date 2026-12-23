@@ -511,14 +511,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Keeps the corners lit and gives my hands something useful. Beats showing up with empty talk.",
-                    "Leave them by my door and I'll drop them off. Chapel wax calms nerves faster than store candles.",
-                    "Please do, and leave your name off them. Feeling in debt to a neighbor just ruins sleep more."
+                    "Keeps the corners lit and gives my hands something useful. Beats showing up with empty talk. Hand me a candle with Gift within 2 days.",
+                    "Hand me a candle with Gift within 2 days and I'll drop them off. Chapel wax calms nerves faster than store candles.",
+                    "Please do, and leave your name off them. Feeling in debt to a neighbor just ruins sleep more. Hand me a candle with Gift within 2 days."
                   ],
                   "pt": [
-                    "Clareia os cantos da casa e me dá algo prático pra levar. Melhor que chegar de mão abanando.",
-                    "Deixa na capela que eu entrego. Vela vinda daqui acalma mais a cabeça deles do que vela comprada.",
-                    "Aceito sim, mas sem dizer seu nome. Sentir que deve favor só dá mais motivo pra perder o sono."
+                    "Clareia os cantos da casa e me dá algo prático pra levar. Melhor que chegar de mão abanando. Me entrega uma vela com Presentear em até 2 dias.",
+                    "Deixa na capela que eu entrego. Vela vinda daqui acalma mais a cabeça deles do que vela comprada. Me entrega uma vela com Presentear em até 2 dias.",
+                    "Aceito sim, mas sem dizer seu nome. Sentir que deve favor só dá mais motivo pra perder o sono. Me entrega uma vela com Presentear em até 2 dias."
                   ]
                 }
               }
@@ -641,6 +641,125 @@
                     "Melhor remédio que eu tenho, mesmo parecendo sem graça de fora. Ninguém bota fé em cura simples.",
                     "Vai ver cinco semanas passavam sozinhas. Mesmo assim, prefiro gastar sola do que ficar em casa.",
                     "Só nabo e telhado furado, toda semana. Se eu levasse discursão, a gente tava acordado até hoje."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Cobbled it together.",
+            "pt": "Juntei o que tinha."
+          },
+          "lines": {
+            "en": [
+              "Time ran past 2 days without a candle, so I pieced the job together from offcuts.",
+              "Once our window closed on a candle, I had to trim down spare stock and make it work.",
+              "Sorted the order myself after 2 days went by without a candle. Roads get busy — I get it."
+            ],
+            "pt": [
+              "Passaram os 2 dias sem uma vela, então montei o serviço usando retalhos.",
+              "Quando fechou o prazo de uma vela, tive que adaptar o resto do estoque.",
+              "Resolvi a encomenda sozinho depois de 2 dias sem uma vela. Estrada ocupa — entendo."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "All good. Owning a missed mark beats twenty excuses.",
+                    "Don't dwell on it — the job's off my bench and we're even.",
+                    "Fair enough. Plenty of seasons left for another trade."
+                  ],
+                  "pt": [
+                    "Tudo certo. Assumir o atraso vale mais que vinte desculpas.",
+                    "Não esquenta — o serviço saiu da bancada e tá tudo resolvido.",
+                    "Tranquilo. Ainda tem muita temporada pela frente."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "A bit mismatched if you squint, though every seam holds tight.",
+                    "Took twice the patience with offcuts, still got the customer smiling.",
+                    "Held up fine. Reminded me never to run the shelf down to bare wood."
+                  ],
+                  "pt": [
+                    "Meio remendado se olhar de perto, mas firme em cada junta.",
+                    "Deu o dobro de trabalho com sobra, e ainda agradou quem encomendou.",
+                    "Aguentou bem. Serviu pra nunca mais deixar a prateleira zerada."
                   ]
                 }
               }

@@ -83,6 +83,9 @@ final class ChroniclesUiMigrationAndServerSafetyTest {
         var cards = ReturnSummaryService.buildSummaryCards(
                 life, memories, sites, player, PerspectiveVoiceRenderer.Voice.SETTLEMENT_CHRONICLER, 12L);
         assertEquals(3, cards.size());
+        for (var card : cards) {
+            assertFalse(card.templateKey().isBlank(), "ReturnSummaryCard must carry structured templateKey: " + card);
+        }
 
         assertTrue(ReturnSummaryService.dismissCard(life, player, cards.get(0).cardId()));
         SocialLifeSavedData reloaded = SocialLifeSavedData.load(life.save(new CompoundTag()));

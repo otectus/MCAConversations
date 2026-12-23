@@ -429,3 +429,10 @@ These client preferences control display only; server permissions, office eligib
 |---|---|---|---|
 | `showKingdomsCategories` | `true` | `true` / `false` | Displays conditional MCA: Kingdoms 0.6.0+ governance tabs (`Local Affairs`, `Politics`, `Diplomacy`, `Treasury`, `Justice`, `Defence`) in `CINEMATIC` dialogue and the compact **Kingdom Affairs** overlay in `RESPONSIVE` / `MINIMAL` / `MCA_ORIGINAL` styles |
 | `showKingdomsBadges` | `true` | `true` / `false` | Displays unread/action badges on conditional MCA: Kingdoms governance tabs and options |
+
+### Client diagnostic JVM properties *(2.1.2+)*
+
+| Property | Default | Effect |
+|---|---|---|
+| `-Dmcaconversations.diag.trace=true` | `false` | Starts the bounded zero-PII client dialogue state trace (`DialogueTraceLog`) at launch; can also be toggled at runtime with `/conversations client trace on\|off\|dump` |
+| `-Dmcaconversations.diag.text=true` | `false` | Includes raw utterance text lines in `/conversations client diagnose` output (omitted by default) |

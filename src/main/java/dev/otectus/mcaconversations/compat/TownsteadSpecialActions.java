@@ -131,6 +131,13 @@ public final class TownsteadSpecialActions {
         }
     }
 
+    /** Clears all process-static rate/revision state on server stop. */
+    public static void reset() {
+        RATE.clear();
+        REVISIONS.clear();
+        LAST_REQUEST.clear();
+    }
+
     /** True when the integration is on at all; used to skip the query plumbing entirely when not. */
     public static boolean relevant() {
         return Townstead.isLoaded() && McaConversationsConfig.COMMON != null;

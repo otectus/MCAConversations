@@ -4,9 +4,15 @@ import dev.otectus.mcaconversations.client.dialogue.ClientChoiceController;
 import dev.otectus.mcaconversations.client.dialogue.ClientChoiceMessages;
 import dev.otectus.mcaconversations.client.dialogue.DialogueChoiceInput;
 import dev.otectus.mcaconversations.client.dialogue.DialogueHostScreen;
+import dev.otectus.mcaconversations.client.dialogue.dev.DialogueTraceLog;
+import dev.otectus.mcaconversations.client.townstead.RpgDialogueHudCoordinator;
 import dev.otectus.mcaconversations.client.townstead.TownsteadChoiceAccess;
 import dev.otectus.mcaconversations.client.townstead.TownsteadClientV1;
+import dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride;
+import dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient;
 import dev.otectus.mcaconversations.conversation.ConversationSession;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
@@ -19,26 +25,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.UUID;
 
 /**
- * Dialogue lifecycle and input shim on Townstead's {@code RpgDialogueScreen}.
+ * Dialogue lifecycle and input shim on Townstead's {@code RpgDialogueScreen} (C01, C03).
  *
- * <p>Lifecycle: Townstead replaces MCA's {@code InteractScreen} when active, so this mixin also
- * claims the graphical frontend on {@link ClientChoiceMessages} for the screen's lifetime. That
- * lets {@code ConversationPresenceTracker} send periodic presence heartbeats so active discussions
- * do not time out after the 5-second lease, releases cleanly on close/removal, and honors
- * server-initiated termination despite Townstead's {@code userInitiatedClose} guard.
- *
- * <p>On Townstead 0.8.0 and later (the public client API) the input shim exists because Townstead's
- * native branch selects by top-row digit whenever its panel is numbered, without consulting
- * Conversations' separate {@code numericResponseShortcuts} preference or its modifier and keypad
- * policy. So here: a permitted digit selects the Nth visible row by that row's own index through
- * {@code selectChoice} and is consumed exactly once; a top-row digit Conversations does not accept
- * — shortcuts off, or a modifier held — is stopped before the native branch without being consumed;
- * anything else is left to Townstead. Numbers on screen and shortcuts stay independent preferences.
- *
- * <p>On older Townstead builds the legacy adapter selects through the decorated panel, as before.
+ * <p>Uses SRG method aliases alongside Mojmap names for Forge 1.20.1 compatibility.
  */
 @Pseudo
 @Mixin(targets = "com.aetherianartificer.townstead.client.gui.dialogue.RpgDialogueScreen", remap = false)
@@ -53,46 +47,111 @@ public abstract class TownsteadRpgDialogueScreenMixin implements DialogueHostScr
 
     @Unique private boolean mcaconversations$released;
     @Unique private boolean mcaconversations$closedByServer;
-    @Unique private boolean mcaconversations$skipSessionLifecycle;
+    @Unique private boolean mcaconversations$nativeOwned;
+    @Unique private boolean mcaconversations$claimedGeneric;
+    @Unique private static volatile boolean mcaconversations$logHandleResolved;
+    @Unique private static volatile Field mcaconversations$logField;
+    @Unique private static volatile Method mcaconversations$logIsOpenMethod;
 
-    /**
-     * Claims Townstead's screen as this mod's graphical frontend only for a villager the server granted
-     * a generic route on this screen. A Persona, a story, a costume, or a villager whose route is still
-     * pending or unknown keeps a purely native screen: no lifecycle claim, no digit capture, no local
-     * clearing and no close packet from this mod.
-     */
     @Inject(method = "<init>", at = @At("RETURN"), require = 0, remap = false)
-    private void mcaconversations$claimDialogueScreen(@Coerce Object villager, CallbackInfo ci) {
+    private void mcaconversations$initState(@Coerce Object villager, CallbackInfo ci) {
         mcaconversations$closedByServer = false;
-        boolean isCostume = dev.otectus.mcaconversations.client.townstead
-                .TownsteadDialogueGuiOverride.isCostumeScreen(this);
-        boolean granted = dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient
-                .genericGranted(villagerUUID);
-        mcaconversations$skipSessionLifecycle = isCostume || !granted;
-        if (mcaconversations$skipSessionLifecycle
-                || dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
-                        .shouldSuppressScreen(this)) {
+        mcaconversations$released = false;
+        mcaconversations$claimedGeneric = false;
+        Minecraft mc = Minecraft.getInstance();
+        boolean currentHideGui = mc != null && mc.options != null && mc.options.hideGui;
+        RpgDialogueHudCoordinator.onOpened(this, currentHideGui);
+        mcaconversations$nativeOwned = TownsteadDialogueGuiOverride.isNativeRpgScreen(this);
+        if (mcaconversations$nativeOwned) {
             mcaconversations$released = true;
             return;
         }
+        if (!TownsteadDialogueGuiOverride.shouldSuppressScreen(this)
+                && TownsteadSpecialActionsClient.genericGranted(villagerUUID)) {
+            mcaconversations$bindGeneric();
+        }
+    }
+
+    @Inject(method = {"init", "m_7856_"}, at = @At("TAIL"), require = 0, remap = false)
+    private void mcaconversations$onInit(CallbackInfo ci) {
+        mcaconversations$reconcileOwnership();
+    }
+
+    @Inject(method = {"tick", "m_86600_"}, at = @At("TAIL"), require = 0, remap = false)
+    private void mcaconversations$onTick(CallbackInfo ci) {
+        mcaconversations$reconcileOwnership();
+    }
+
+    @Unique
+    private void mcaconversations$reconcileOwnership() {
+        if (mcaconversations$released || mcaconversations$closedByServer) {
+            return;
+        }
+        if (TownsteadDialogueGuiOverride.isNativeRpgScreen(this)) {
+            if (mcaconversations$claimedGeneric) {
+                ClientChoiceMessages.screenClosed(this);
+                mcaconversations$claimedGeneric = false;
+            }
+            mcaconversations$nativeOwned = true;
+            mcaconversations$released = true;
+            return;
+        }
+        if (mcaconversations$nativeOwned) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc == null || mc.screen != (Object) this) {
+            return;
+        }
+        boolean genericGranted = TownsteadSpecialActionsClient.genericGranted(villagerUUID);
+        if (!mcaconversations$claimedGeneric && genericGranted
+                && !TownsteadDialogueGuiOverride.shouldSuppressScreen(this)) {
+            mcaconversations$bindGeneric();
+        } else if (mcaconversations$claimedGeneric && !genericGranted
+                && !TownsteadSpecialActionsClient.isQueryPending(villagerUUID)) {
+            ClientChoiceMessages.screenClosed(this);
+            mcaconversations$claimedGeneric = false;
+            mcaconversations$nativeOwned = true;
+        }
+    }
+
+    @Unique
+    private void mcaconversations$bindGeneric() {
+        mcaconversations$claimedGeneric = true;
         mcaconversations$released = false;
-        ClientChoiceMessages.screenOpened(this, villagerUUID);
+        ClientChoiceMessages.screenOpened(this, villagerUUID, true);
+        DialogueTraceLog.record(TownsteadSpecialActionsClient.currentClientTick(), "rpg.bind",
+                "villager=" + DialogueTraceLog.shortUuid(villagerUUID));
     }
 
     @Inject(method = {"onClose", "m_7379_"}, at = @At("TAIL"), require = 0, remap = false)
     private void mcaconversations$onClose(CallbackInfo ci) {
-        if (!userInitiatedClose) {
+        if (!userInitiatedClose && !mcaconversations$closedByServer) {
             return;
         }
+        mcaconversations$restoreHideGui();
         mcaconversations$releaseScreen();
     }
 
     @Inject(method = {"removed", "m_7861_"}, at = @At("TAIL"), require = 0, remap = false)
     private void mcaconversations$onRemoved(CallbackInfo ci) {
-        if (!userInitiatedClose) {
+        if (!userInitiatedClose && !mcaconversations$closedByServer) {
             return;
         }
+        mcaconversations$restoreHideGui();
         mcaconversations$releaseScreen();
+    }
+
+    @Unique
+    private void mcaconversations$restoreHideGui() {
+        Minecraft mc = Minecraft.getInstance();
+        boolean anotherRpgOpen = mc != null && mc.screen != null && mc.screen != (Object) this
+                && TownsteadClientV1.isRpgDialogueScreen(mc.screen);
+        RpgDialogueHudCoordinator.onClosed(this, anotherRpgOpen).ifPresent(baseline -> {
+            if (mc != null && mc.options != null) {
+                mc.options.hideGui = baseline;
+            }
+        });
     }
 
     @Override
@@ -103,33 +162,39 @@ public abstract class TownsteadRpgDialogueScreenMixin implements DialogueHostScr
 
     @Unique
     private void mcaconversations$releaseScreen() {
-        dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
-                .onChildScreenClosed(this, villagerUUID);
-        if (mcaconversations$released || mcaconversations$skipSessionLifecycle) {
-            mcaconversations$released = true;
+        TownsteadDialogueGuiOverride.onChildScreenClosed(this, villagerUUID);
+        if (mcaconversations$released) {
             return;
         }
         mcaconversations$released = true;
+        if (!mcaconversations$claimedGeneric || mcaconversations$nativeOwned) {
+            return;
+        }
+        mcaconversations$claimedGeneric = false;
         ClientChoiceMessages.state().clearLocal(ConversationSession.Frontend.GUI);
         if (!mcaconversations$closedByServer && !ClientChoiceMessages.retiredByServer()) {
             ClientChoiceController.closeConversation();
         }
         ClientChoiceMessages.screenClosed(this);
+        DialogueTraceLog.record(TownsteadSpecialActionsClient.currentClientTick(), "rpg.release",
+                "villager=" + DialogueTraceLog.shortUuid(villagerUUID)
+                        + " serverClosed=" + mcaconversations$closedByServer);
     }
 
     @Inject(method = {"keyPressed", "m_7933_"}, at = @At("HEAD"),
             cancellable = true, require = 0, remap = false)
     private void mcaconversations$numberedChoice(int keyCode, int scanCode, int modifiers,
                                                 CallbackInfoReturnable<Boolean> cir) {
-        if (mcaconversations$skipSessionLifecycle || mcaconversations$released
-                || dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride.isCostumeScreen(this)
-                || !dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient
-                        .numericOverlayGranted(villagerUUID)) {
-            // Not ours: every key, digits included, goes to Townstead's own handling.
+        if (mcaconversations$nativeOwned || mcaconversations$released || !mcaconversations$claimedGeneric
+                || TownsteadDialogueGuiOverride.isNativeRpgScreen(this)
+                || !TownsteadSpecialActionsClient.numericOverlayGranted(villagerUUID)) {
+            return;
+        }
+        Screen screen = (Screen) (Object) this;
+        if (mcaconversations$isDialogueLogOpen() || screen.getFocused() instanceof EditBox) {
             return;
         }
         if (TownsteadClientV1.available()) {
-            Screen screen = (Screen) (Object) this;
             if (!TownsteadClientV1.isDialogueScreen(screen)) {
                 return;
             }
@@ -142,10 +207,11 @@ public abstract class TownsteadRpgDialogueScreenMixin implements DialogueHostScr
                     ? DialogueChoiceInput.digit(keyCode, modifiers) : java.util.OptionalInt.empty();
             if (digit.isPresent()) {
                 int row = TownsteadClientV1.rowForDigit(TownsteadClientV1.visibleRowIndices(screen), digit.getAsInt());
-                if (row >= 0) {
-                    TownsteadClientV1.select(screen, row);
+                if (row >= 0 && TownsteadClientV1.select(screen, row)) {
+                    cir.setReturnValue(true);
+                } else if (topRow) {
+                    cir.setReturnValue(false);
                 }
-                cir.setReturnValue(true);
             } else if (topRow) {
                 cir.setReturnValue(false);
             }
@@ -157,6 +223,39 @@ public abstract class TownsteadRpgDialogueScreenMixin implements DialogueHostScr
         java.util.OptionalInt digit = DialogueChoiceInput.digit(keyCode, modifiers);
         if (digit.isPresent() && TownsteadChoiceAccess.selectVisibleDigit(this, digit.getAsInt())) {
             cir.setReturnValue(true);
+        }
+    }
+
+    @Unique
+    private boolean mcaconversations$isDialogueLogOpen() {
+        if (!mcaconversations$logHandleResolved) {
+            synchronized (TownsteadRpgDialogueScreenMixin.class) {
+                if (!mcaconversations$logHandleResolved) {
+                    try {
+                        Field f = this.getClass().getDeclaredField("log");
+                        f.setAccessible(true);
+                        mcaconversations$logField = f;
+                        Method m = f.getType().getMethod("isOpen");
+                        m.setAccessible(true);
+                        mcaconversations$logIsOpenMethod = m;
+                    } catch (Throwable ignored) {
+                        mcaconversations$logField = null;
+                        mcaconversations$logIsOpenMethod = null;
+                    }
+                    mcaconversations$logHandleResolved = true;
+                }
+            }
+        }
+        Field f = mcaconversations$logField;
+        Method m = mcaconversations$logIsOpenMethod;
+        if (f == null || m == null) {
+            return false;
+        }
+        try {
+            Object log = f.get(this);
+            return log != null && Boolean.TRUE.equals(m.invoke(log));
+        } catch (Throwable ignored) {
+            return false;
         }
     }
 }

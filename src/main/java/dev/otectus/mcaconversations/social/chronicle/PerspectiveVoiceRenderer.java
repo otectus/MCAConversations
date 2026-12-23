@@ -44,7 +44,6 @@ public final class PerspectiveVoiceRenderer {
         if (input == null || input.isBlank()) {
             return "things stayed quiet with nothing major happening";
         }
-        String sanitized = METER_LEAK.matcher(input.trim()).replaceAll("[noted]");
-        return sanitized.toLowerCase(Locale.ROOT).equals(sanitized) ? sanitized : sanitized;
+        return METER_LEAK.matcher(input.trim()).replaceAll("[noted]");
     }
 }

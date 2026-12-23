@@ -70,5 +70,36 @@ class RelationshipServiceTest {
         assertEquals(0.55F, read.get(RelationshipDimension.AFFECTION), 0.001F);
         assertEquals(Set.of(RelationshipRole.FRIEND, RelationshipRole.MENTOR), read.roles());
         assertEquals(CourtshipStage.COURTING, read.courtshipStage());
+        assertTrue(reloaded.villagerIdsForPlayer(p).contains(v),
+                "villagerIdsForPlayer must index persisted pairs for Journal Recovery v2");
+    }
+
+    @Test
+    void authoritativeRolesAdvanceThroughPositiveTiersAndDemoteIntoRivalOrAdversary() {
+        RelationshipRecord rec = new RelationshipRecord();
+        rec.set(RelationshipDimension.FAMILIARITY, 0.50F);
+
+        // Positive progression from MCA hearts
+        RelationshipService.syncAuthoritativeRoles(rec, 48, false, false, false, false);
+        assertTrue(rec.roles().contains(RelationshipRole.FRIEND));
+        assertFalse(rec.roles().contains(RelationshipRole.CLOSE_FRIEND));
+
+        RelationshipService.syncAuthoritativeRoles(rec, 68, false, false, false, false);
+        assertTrue(rec.roles().contains(RelationshipRole.CLOSE_FRIEND));
+
+        RelationshipService.syncAuthoritativeRoles(rec, 85, false, false, false, false);
+        assertTrue(rec.roles().contains(RelationshipRole.CONFIDANT));
+
+        // Falling into negative hearts must demote friendship roles and assign RIVAL -> ADVERSARY
+        RelationshipService.syncAuthoritativeRoles(rec, -25, false, false, false, false);
+        assertTrue(rec.roles().contains(RelationshipRole.RIVAL));
+        assertFalse(rec.roles().contains(RelationshipRole.FRIEND));
+        assertFalse(rec.roles().contains(RelationshipRole.CLOSE_FRIEND));
+        assertFalse(rec.roles().contains(RelationshipRole.CONFIDANT));
+        assertFalse(rec.roles().contains(RelationshipRole.ADVERSARY));
+
+        RelationshipService.syncAuthoritativeRoles(rec, -60, false, false, false, false);
+        assertTrue(rec.roles().contains(RelationshipRole.ADVERSARY));
+        assertFalse(rec.roles().contains(RelationshipRole.RIVAL));
     }
 }

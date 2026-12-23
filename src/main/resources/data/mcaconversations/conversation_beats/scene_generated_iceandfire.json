@@ -315,6 +315,156 @@
         "shape": "reminisce"
       }
     },
+    "work.scribe.inherited_error.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.scribe.inherited_error.active",
+      "response_question": "conversations.scene.work.scribe.inherited_error.active.respond",
+      "npc_act": "report",
+      "subject": "work.scribe.errors",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:scribe"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "iceandfire:scribe",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.scribe.inherited_error.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.scribe.inherited_error.active.patient",
+      "response_question": "conversations.scene.work.scribe.followup",
+      "npc_act": "accept",
+      "subject": "work.scribe.errors",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:scribe"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "iceandfire:scribe",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.scribe.inherited_error.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.scribe.inherited_error.active.reminded",
+      "response_question": "conversations.scene.work.scribe.followup",
+      "npc_act": "explain",
+      "subject": "work.scribe.errors",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:scribe"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "iceandfire:scribe",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.scribe.inherited_error.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.scribe.inherited_error.blocked",
@@ -536,6 +686,156 @@
           "active"
         ],
         "shape": "plan"
+      }
+    },
+    "work.scribe.inherited_error.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.scribe.inherited_error.failed",
+      "response_question": "conversations.scene.work.scribe.inherited_error.failed.respond",
+      "npc_act": "report",
+      "subject": "work.scribe.errors",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:scribe"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "iceandfire:scribe",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.scribe.inherited_error.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.scribe.inherited_error.failed.explained_fallback",
+      "response_question": "conversations.scene.work.scribe.followup",
+      "npc_act": "explain",
+      "subject": "work.scribe.errors",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:scribe"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "iceandfire:scribe",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.scribe.inherited_error.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.scribe.inherited_error.failed.forgiven",
+      "response_question": "conversations.scene.work.scribe.followup",
+      "npc_act": "accept",
+      "subject": "work.scribe.errors",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:scribe"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "iceandfire:scribe",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.scribe.inherited_error.succeeded": {
@@ -1018,6 +1318,46 @@
       "tone": "plain",
       "exit": true
     },
+    "conversations.scene.work.scribe.inherited_error.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.scribe.inherited_error.active"
+      ],
+      "requires_facts": [
+        "work:scribe"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.scribe.inherited_error.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.scribe.inherited_error.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.scribe.inherited_error.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.scribe.inherited_error.active"
+      ],
+      "requires_facts": [
+        "work:scribe"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.scribe.inherited_error.blocked.respond/ask_what_she_should_do": {
       "stance": "curiosity",
       "responds_to": [
@@ -1086,6 +1426,46 @@
         "source"
       ],
       "commitment": "work.scribe.bring_paper"
+    },
+    "conversations.scene.work.scribe.inherited_error.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.scribe.inherited_error.failed"
+      ],
+      "requires_facts": [
+        "work:scribe"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.scribe.inherited_error.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.scribe.inherited_error.failed"
+      ],
+      "requires_facts": [
+        "work:scribe"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.scribe.inherited_error.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.scribe.inherited_error.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.scribe.inherited_error.succeeded.respond/ask_about_the_argument": {
       "stance": "curiosity",

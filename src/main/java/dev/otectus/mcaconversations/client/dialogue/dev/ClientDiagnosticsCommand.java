@@ -56,7 +56,11 @@ public final class ClientDiagnosticsCommand {
                                                         .DialogueMenuResolver.Choice.TOWNSTEAD_RPG))))
                         .then(Commands.literal("speech-trace")
                                 .then(Commands.literal("on").executes(ctx -> trace(ctx, true)))
-                                .then(Commands.literal("off").executes(ctx -> trace(ctx, false))))));
+                                .then(Commands.literal("off").executes(ctx -> trace(ctx, false))))
+                        .then(Commands.literal("trace")
+                                .then(Commands.literal("on").executes(ctx -> dialogueTrace(ctx, true)))
+                                .then(Commands.literal("off").executes(ctx -> dialogueTrace(ctx, false)))
+                                .then(Commands.literal("dump").executes(ClientDiagnosticsCommand::dumpDialogueTrace)))));
     }
 
     private static int openSettings(CommandContext<CommandSourceStack> ctx) {
@@ -100,6 +104,26 @@ public final class ClientDiagnosticsCommand {
     private static int trace(CommandContext<CommandSourceStack> ctx, boolean on) {
         ClientDiagnostics.speechTrace(on);
         say("speech-trace " + (on ? "on: one INFO line per speech hand-off in latest.log" : "off"));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int dialogueTrace(CommandContext<CommandSourceStack> ctx, boolean on) {
+        DialogueTraceLog.setEnabled(on);
+        say("dialogue trace " + (on
+                ? "on (run=" + DialogueTraceLog.runId() + ", ring=" + DialogueTraceLog.CAPACITY + ", zero-PII)"
+                : "off (buffered=" + DialogueTraceLog.size() + ")"));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static int dumpDialogueTrace(CommandContext<CommandSourceStack> ctx) {
+        List<String> lines = DialogueTraceLog.recent(32);
+        say("dialogue trace dump (run=" + DialogueTraceLog.runId()
+                + ", enabled=" + DialogueTraceLog.enabled()
+                + ", showing=" + lines.size() + "/" + DialogueTraceLog.size() + "):");
+        for (String line : lines) {
+            say("  " + line);
+            McaConversations.LOGGER.info("[dialogue-trace-dump] {}", line);
+        }
         return Command.SINGLE_SUCCESS;
     }
 
@@ -179,6 +203,11 @@ public final class ClientDiagnosticsCommand {
                     + (text ? " text=\"" + entry.speechText() + "\"" : ""));
         }
         lines.add("  " + dev.otectus.mcaconversations.client.townstead.DialogueMenuResolver.diagnoseLine());
+        lines.add("  " + dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.diagnoseLine()
+                + " " + dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient.diagnoseLine()
+                + " traceRun=" + DialogueTraceLog.runId()
+                + " traceOn=" + DialogueTraceLog.enabled()
+                + " traceBuffered=" + DialogueTraceLog.size());
         lines.forEach(line -> McaConversations.LOGGER.info("[diagnose] {}", line));
         return lines;
     }

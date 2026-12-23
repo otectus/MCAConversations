@@ -139,7 +139,7 @@
       "due_after_days": 7,
       "expires_after_days": 22
     },
-    "work.arrow_shortage": {
+    "work.arrow_faults": {
       "subject": "work.archer.supply",
       "professions": [
         "mca:archer"
@@ -158,15 +158,62 @@
         "abandoned->remembered"
       ],
       "required_slots": [
+        "fault",
+        "range"
+      ],
+      "slot_options": {
+        "fault": [
+          "arc_green_shafts",
+          "arc_soft_points",
+          "arc_a_split_nock"
+        ],
+        "range": [
+          "arc_the_long_butts",
+          "arc_the_orchard_range",
+          "arc_the_river_bank"
+        ]
+      },
+      "privacy": "ordinary",
+      "salience": 52,
+      "due_after_days": 4,
+      "expires_after_days": 22
+    },
+    "work.arrow_shortage": {
+      "subject": "work.archer.supply",
+      "professions": [
+        "mca:archer"
+      ],
+      "initial_state": "blocked",
+      "states": [
+        "blocked",
+        "active",
+        "succeeded",
+        "failed",
+        "abandoned",
+        "remembered"
+      ],
+      "transitions": [
+        "blocked->active",
+        "active->blocked",
+        "blocked->succeeded",
+        "blocked->failed",
+        "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
+        "succeeded->remembered",
+        "failed->remembered",
+        "abandoned->remembered"
+      ],
+      "required_slots": [
         "lack",
         "range"
       ],
       "slot_options": {
         "lack": [
           "arc_no_feathers",
-          "arc_green_shafts",
-          "arc_soft_points",
-          "arc_a_split_nock"
+          "arc_frayed_vanes",
+          "arc_soaked_fletching"
         ],
         "range": [
           "arc_the_long_butts",
@@ -324,14 +371,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -571,14 +627,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -587,8 +652,8 @@
       "slot_options": {
         "fault": [
           "oce_a_cracked_glass",
-          "oce_a_bent_arm",
-          "oce_a_line_that_has_stretched"
+          "oce_a_clouded_lens",
+          "oce_a_shattered_sight"
         ]
       },
       "privacy": "ordinary",
@@ -607,14 +672,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -624,7 +698,7 @@
         "problem": [
           "cook_bruised_vegetables",
           "cook_short_weight",
-          "cook_deliveries_that_come_late"
+          "cook_soft_spuds"
         ]
       },
       "privacy": "ordinary",
@@ -786,14 +860,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -807,9 +890,9 @@
           "fle_the_guard_order"
         ],
         "fault": [
-          "fle_a_warp_in_the_grain",
-          "fle_glue_that_will_not_hold",
-          "fle_uneven_nocks"
+          "fle_green_wood",
+          "fle_bent_shafts",
+          "fle_knotty_sticks"
         ]
       },
       "privacy": "ordinary",
@@ -863,10 +946,9 @@
           "home_plot"
         ],
         "cause": [
-          "standing_water",
-          "thin_soil",
-          "late_frost",
-          "root_rot"
+          "far_tired_soil",
+          "far_depleted_loam",
+          "far_thin_earth"
         ]
       },
       "privacy": "ordinary",
@@ -934,14 +1016,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -1165,14 +1256,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -1186,9 +1286,9 @@
           "flo_the_frames"
         ],
         "cause": [
-          "flo_a_late_frost",
           "flo_soil_gone_sour",
-          "flo_something_eating_the_roots"
+          "flo_starved_soil",
+          "flo_exhausted_loam"
         ]
       },
       "privacy": "ordinary",
@@ -1207,14 +1307,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -1315,14 +1424,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -1331,8 +1449,8 @@
       "slot_options": {
         "fault": [
           "hex_a_lantern_with_a_cracked_glass",
-          "hex_a_strap_that_has_perished",
-          "hex_boots_that_let_water"
+          "hex_a_guttering_lantern",
+          "hex_a_dented_lamp"
         ]
       },
       "privacy": "ordinary",
@@ -1351,14 +1469,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -1436,13 +1563,16 @@
       "states": [
         "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
         "active->succeeded",
+        "active->failed",
         "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -1507,14 +1637,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -1676,14 +1815,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -1856,14 +2004,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -1872,9 +2029,9 @@
       ],
       "slot_options": {
         "goods": [
-          "end_a_consignment_of_pearls",
-          "end_a_crate_of_dark_glass",
-          "end_a_box_of_stone_i_cannot_name"
+          "end_a_sack_of_pearls",
+          "end_a_jar_of_pearls",
+          "end_a_pearl_parcel"
         ],
         "cause": [
           "end_a_carrier_who_turned_back",
@@ -1967,14 +2124,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -2181,14 +2347,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -2396,15 +2571,21 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
         "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
         "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
         "failed->remembered",
         "abandoned->remembered"
@@ -2651,13 +2832,16 @@
       "states": [
         "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
         "active->succeeded",
+        "active->failed",
         "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -2683,14 +2867,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -2757,14 +2950,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -2779,8 +2981,8 @@
         ],
         "lack": [
           "chef_no_root_vegetables",
-          "chef_a_short_grain_harvest",
-          "chef_nothing_to_make_it_rich"
+          "chef_short_carrots",
+          "chef_wilted_roots"
         ]
       },
       "privacy": "ordinary",
@@ -2800,13 +3002,16 @@
       "states": [
         "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
         "active->succeeded",
+        "active->failed",
         "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -2868,14 +3073,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -2885,8 +3099,8 @@
       "slot_options": {
         "load": [
           "net_a_load_of_quartz",
-          "net_a_crate_of_red_stone",
-          "net_a_bundle_of_dry_stalks"
+          "net_a_satchel_of_quartz",
+          "net_cracked_quartz"
         ],
         "cause": [
           "net_a_cracked_water_skin",
@@ -2910,13 +3124,22 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
+        "succeeded",
         "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
+        "blocked->succeeded",
         "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
+        "succeeded->remembered",
         "failed->remembered",
         "abandoned->remembered"
       ],
@@ -2926,9 +3149,9 @@
       ],
       "slot_options": {
         "problem": [
-          "but_no_salt",
-          "but_a_warm_week",
-          "but_a_leaking_cellar"
+          "but_cold_smokehouse",
+          "but_wet_fuel",
+          "but_dying_embers"
         ],
         "meat": [
           "but_a_side_of_pork",
@@ -2949,14 +3172,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -2971,8 +3203,8 @@
         ],
         "lack": [
           "arm_no_iron_left",
-          "arm_a_cracked_hearth",
-          "arm_wet_charcoal"
+          "arm_short_ingots",
+          "arm_thin_bar_stock"
         ]
       },
       "privacy": "ordinary",
@@ -2988,14 +3220,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -3009,9 +3250,9 @@
           "car_the_broken_coast"
         ],
         "lack": [
-          "car_no_paper",
-          "car_ink_that_runs",
-          "car_a_broken_rule"
+          "car_no_good_paper",
+          "car_damp_sheets",
+          "car_torn_folio"
         ]
       },
       "privacy": "ordinary",
@@ -3027,14 +3268,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -3564,14 +3814,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -3580,9 +3839,9 @@
       ],
       "slot_options": {
         "damage": [
-          "fis_a_torn_net",
-          "fis_a_rotted_line",
-          "fis_a_split_gunwale"
+          "fis_a_ripped_net",
+          "fis_a_frayed_line",
+          "fis_unraveled_mesh"
         ],
         "water": [
           "fis_the_deep_bend",
@@ -3635,15 +3894,21 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
         "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
         "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
         "failed->remembered",
         "abandoned->remembered"
@@ -3754,6 +4019,7 @@
         "blocked",
         "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
@@ -3761,10 +4027,13 @@
         "blocked->active",
         "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
         "active->succeeded",
+        "active->failed",
         "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -3780,9 +4049,8 @@
         ],
         "obstacle": [
           "adv_no_light_left",
-          "adv_water_to_the_knee",
-          "adv_a_hinge_that_will_not_move",
-          "adv_a_sound_below"
+          "adv_spent_torches",
+          "adv_pitch_dark_drop"
         ]
       },
       "privacy": "ordinary",
@@ -3798,14 +4066,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -3840,14 +4117,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -3951,14 +4237,23 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
+        "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
+        "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
+        "failed->remembered",
         "abandoned->remembered"
       ],
       "required_slots": [
@@ -3993,15 +4288,21 @@
       "initial_state": "blocked",
       "states": [
         "blocked",
+        "active",
         "succeeded",
         "failed",
         "abandoned",
         "remembered"
       ],
       "transitions": [
+        "blocked->active",
+        "active->blocked",
         "blocked->succeeded",
         "blocked->failed",
         "blocked->abandoned",
+        "active->succeeded",
+        "active->failed",
+        "active->abandoned",
         "succeeded->remembered",
         "failed->remembered",
         "abandoned->remembered"
@@ -4018,10 +4319,9 @@
           "granary_corner"
         ],
         "fault": [
-          "a_gap_in_the_torches",
           "a_rotten_post",
           "a_gate_that_sticks",
-          "no_line_of_sight"
+          "a_split_palisade"
         ]
       },
       "privacy": "ordinary",

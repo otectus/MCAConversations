@@ -4,22 +4,28 @@ import dev.otectus.mcaconversations.UiSymbols;
 import dev.otectus.mcaconversations.client.ClientSocialSink;
 import dev.otectus.mcaconversations.client.dialogue.DialogueChoiceLayout;
 import dev.otectus.mcaconversations.client.dialogue.DialogueChoiceLayout.Rect;
-import dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicLabelResolver;
 import dev.otectus.mcaconversations.client.dialogue.DialogueUiSounds;
+import dev.otectus.mcaconversations.client.dialogue.SpeakerPortraitRenderer;
+import dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicLabelResolver;
 import dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicNineSlice;
 import dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicPalette;
 import dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicTextures;
 import dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicTextures.Icon;
+import dev.otectus.mcaconversations.client.speech.MobCompatClientBridge;
 import dev.otectus.mcaconversations.network.ConversationsNetwork;
 import dev.otectus.mcaconversations.network.SocialJournalActionC2SPacket;
 import dev.otectus.mcaconversations.network.SocialJournalSyncS2CPacket;
 import dev.otectus.mcaconversations.network.SocialRunecraftSyncS2CPacket;
+import dev.otectus.mcaconversations.social.journal.SocialJournalService;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import org.lwjgl.glfw.GLFW;
 
 import javax.annotation.Nullable;
@@ -32,8 +38,9 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * CINEMATIC two-pane RPG Social Journal presenting disclosed relationships, open invitations,
- * correspondence, public standing, and return summaries without exposing hidden numeric meters.
+ * CINEMATIC two-pane RPG Social Journal presenting disclosed relationships (with portraits,
+ * search, filtering, and sorting), open invitations, correspondence, six-audience standing,
+ * and localized return summaries without exposing hidden numeric meters.
  */
 public final class SocialJournalScreen extends Screen {
 
@@ -43,6 +50,10 @@ public final class SocialJournalScreen extends Screen {
     private static final int TAB_STANDING = 3;
     private static final int TAB_SUMMARY = 4;
     private static final int TAB_COUNT = 5;
+
+    private static final long SYNC_TIMEOUT_NANOS = 4_000_000_000L;
+    private static final long SEARCH_DEBOUNCE_NANOS = 250_000_000L;
+    private static final long LETTER_READ_DWELL_NANOS = 750_000_000L;
 
     private record MasterItem(
             int index,
@@ -58,6 +69,7 @@ public final class SocialJournalScreen extends Screen {
     private record ActionSpec(
             Icon icon,
             Component label,
+            boolean primary,
             Runnable onClick) {
     }
 
@@ -69,32 +81,36 @@ public final class SocialJournalScreen extends Screen {
 
     private int activeTab;
     private int selectedIndex;
-    @Nullable
-    private UUID selectedPersonId;
-    @Nullable
-    private UUID selectedInviteId;
-    @Nullable
-    private UUID selectedLetterId;
+    @Nullable private UUID selectedPersonId;
+    @Nullable private UUID selectedInviteId;
+    @Nullable private UUID selectedLetterId;
     private int listScroll;
     private int detailScroll;
     private int listDocHeight;
     private int detailDocHeight;
-    private static final long SYNC_TIMEOUT_MS = 4_000L;
 
+    // People query state (synced server-side across all pages via Protocol 13 REQUEST_SYNC)
+    private String searchQuery = "";
+    private int filterMode = SocialJournalService.FILTER_ALL;
+    private int sortMode = SocialJournalService.SORT_RECENT;
+    @Nullable private EditBox searchBox;
+    private long searchDirtySinceNanos = 0L;
+
+    // Dwell-gated unread-letter tracking (prevents transient arrow/tab hops marking unread letters read)
     private final Set<UUID> markedReadLetterIds = new HashSet<>();
+    private long letterDwellStartNanos = 0L;
+    @Nullable private UUID letterDwellCandidateId;
 
     // Transient frame hit-test geometry
-    @Nullable
-    private Rect closeButtonRect;
-    @Nullable
-    private Rect lastListViewport;
-    @Nullable
-    private Rect lastDetailViewport;
+    @Nullable private Rect closeButtonRect;
+    @Nullable private Rect filterChipRect;
+    @Nullable private Rect sortChipRect;
+    @Nullable private Rect lastListViewport;
+    @Nullable private Rect lastDetailViewport;
     private final List<PlacedRect<Integer>> placedTabs = new ArrayList<>(TAB_COUNT);
     private final List<PlacedRect<Integer>> placedListRows = new ArrayList<>();
     private final List<PlacedRect<ActionSpec>> placedActions = new ArrayList<>();
-    @Nullable
-    private Component pendingTooltip;
+    @Nullable private Component pendingTooltip;
 
     public SocialJournalScreen(int initialTab) {
         super(Component.translatable("mcaconversations.journal.title"));
@@ -105,15 +121,80 @@ public final class SocialJournalScreen extends Screen {
     @Override
     protected void init() {
         clearWidgets();
+        searchBox = new EditBox(this.font, 0, 0, 100, 14,
+                Component.translatable("mcaconversations.journal.search_hint"));
+        searchBox.setMaxLength(40);
+        searchBox.setBordered(true);
+        searchBox.setValue(searchQuery);
+        searchBox.setHint(Component.translatable("mcaconversations.journal.search_hint"));
+        searchBox.setResponder(this::onSearchChanged);
+        searchBox.setVisible(activeTab == TAB_PEOPLE);
+        addRenderableWidget(searchBox);
+        positionSearchBox();
+
         clampSelectedIndex();
-        markSelectedLetterReadIfNeeded();
+        captureAnchoredSelection();
+        armLetterDwell();
+    }
+
+    private void onSearchChanged(String next) {
+        String sanitized = next == null ? "" : next.trim();
+        if (!sanitized.equals(searchQuery)) {
+            searchQuery = sanitized;
+            searchDirtySinceNanos = System.nanoTime();
+        }
+    }
+
+    private void positionSearchBox() {
+        if (searchBox == null) {
+            return;
+        }
+        int panelW = Math.max(280, Math.min(520, this.width - 24));
+        int hintsReserve = 26;
+        int panelH = Math.max(186, Math.min(286, this.height - 20 - hintsReserve));
+        int left = (this.width - panelW) / 2;
+        int top = Math.max(14, (this.height - hintsReserve - panelH) / 2);
+        int innerX = left + 10;
+        int innerW = panelW - 20;
+        int listW = Math.max(96, Math.min(182, Math.round(innerW * 0.36F)));
+        int bodyTop = top + 44;
+        searchBox.setX(innerX);
+        searchBox.setY(bodyTop);
+        searchBox.setWidth(listW);
+        searchBox.setVisible(activeTab == TAB_PEOPLE);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (searchBox != null) {
+            searchBox.tick();
+        }
+        long now = System.nanoTime();
+        if (searchDirtySinceNanos != 0L && (now - searchDirtySinceNanos) >= SEARCH_DEBOUNCE_NANOS) {
+            searchDirtySinceNanos = 0L;
+            requestPeopleQueryChange(0);
+        }
+        if (activeTab == TAB_LETTERS && letterDwellCandidateId != null && letterDwellStartNanos != 0L
+                && (now - letterDwellStartNanos) >= LETTER_READ_DWELL_NANOS) {
+            markSelectedLetterReadNow();
+            letterDwellStartNanos = 0L;
+        }
     }
 
     public void refreshFromSync() {
+        // Reconcile pending read marks: if server still reports a letter unread, allow future retry.
+        ClientSocialSink.latestSync().ifPresent(sync -> {
+            for (SocialJournalSyncS2CPacket.LetterEntry l : sync.letters()) {
+                if (!l.read()) {
+                    markedReadLetterIds.remove(l.letterId());
+                }
+            }
+        });
         restoreAnchoredSelection();
         clampSelectedIndex();
         captureAnchoredSelection();
-        markSelectedLetterReadIfNeeded();
+        armLetterDwell();
     }
 
     private void restoreAnchoredSelection() {
@@ -162,7 +243,33 @@ public final class SocialJournalScreen extends Screen {
         }
     }
 
+    private List<Integer> visibleTabs(@Nullable SocialRunecraftSyncS2CPacket rSync) {
+        List<Integer> tabs = new ArrayList<>(TAB_COUNT);
+        tabs.add(TAB_PEOPLE);
+        tabs.add(TAB_INVITES);
+        tabs.add(TAB_LETTERS);
+        if (rSync == null || !rSync.standingEntries().isEmpty() || !rSync.mutedSettlements().isEmpty()) {
+            tabs.add(TAB_STANDING);
+        }
+        tabs.add(TAB_SUMMARY);
+        return tabs;
+    }
+
+    private void ensureActiveTabVisible() {
+        List<Integer> visible = visibleTabs(ClientSocialSink.latestRunecraftSync().orElse(null));
+        if (!visible.contains(this.activeTab)) {
+            this.activeTab = visible.get(0);
+            this.selectedIndex = 0;
+            this.listScroll = 0;
+            this.detailScroll = 0;
+            if (searchBox != null) {
+                searchBox.setVisible(activeTab == TAB_PEOPLE);
+            }
+        }
+    }
+
     private void clampSelectedIndex() {
+        ensureActiveTabVisible();
         int count = currentEntryCount();
         if (count <= 0) {
             selectedIndex = 0;
@@ -184,7 +291,8 @@ public final class SocialJournalScreen extends Screen {
     }
 
     private void switchTab(int tab) {
-        int clamped = Math.max(0, Math.min(TAB_COUNT - 1, tab));
+        List<Integer> visible = visibleTabs(ClientSocialSink.latestRunecraftSync().orElse(null));
+        int clamped = visible.contains(tab) ? tab : visible.get(0);
         if (this.activeTab == clamped) {
             return;
         }
@@ -192,24 +300,38 @@ public final class SocialJournalScreen extends Screen {
         this.selectedIndex = 0;
         this.listScroll = 0;
         this.detailScroll = 0;
+        if (searchBox != null) {
+            searchBox.setVisible(activeTab == TAB_PEOPLE);
+            if (activeTab != TAB_PEOPLE) {
+                searchBox.setFocused(false);
+            }
+        }
+        restoreAnchoredSelection();
+        clampSelectedIndex();
+        captureAnchoredSelection();
         DialogueUiSounds.focus();
-        markSelectedLetterReadIfNeeded();
+        armLetterDwell();
     }
 
-    private void selectEntry(int index) {
+    private void selectEntry(int index, boolean explicitClick) {
         int count = currentEntryCount();
         if (count <= 0) {
             this.selectedIndex = 0;
             return;
         }
         int clamped = Math.max(0, Math.min(count - 1, index));
-        if (clamped != this.selectedIndex) {
-            this.selectedIndex = clamped;
-            captureAnchoredSelection();
+        boolean changed = clamped != this.selectedIndex;
+        this.selectedIndex = clamped;
+        captureAnchoredSelection();
+        if (changed) {
             this.detailScroll = 0;
             ensureSelectionVisible();
             DialogueUiSounds.focus();
-            markSelectedLetterReadIfNeeded();
+        }
+        if (explicitClick && activeTab == TAB_LETTERS) {
+            markSelectedLetterReadNow();
+        } else {
+            armLetterDwell();
         }
     }
 
@@ -221,7 +343,7 @@ public final class SocialJournalScreen extends Screen {
             detailScroll = 0;
             ensureSelectionVisible();
             DialogueUiSounds.focus();
-            markSelectedLetterReadIfNeeded();
+            armLetterDwell();
         }
     }
 
@@ -229,7 +351,7 @@ public final class SocialJournalScreen extends Screen {
         if (lastListViewport == null) {
             return;
         }
-        int rowStride = 28; // 25px row + 3px gap
+        int rowStride = 28;
         int topY = selectedIndex * rowStride;
         int bottomY = topY + 25;
         if (topY < listScroll) {
@@ -239,7 +361,29 @@ public final class SocialJournalScreen extends Screen {
         }
     }
 
-    private void markSelectedLetterReadIfNeeded() {
+    private void armLetterDwell() {
+        if (activeTab != TAB_LETTERS) {
+            letterDwellCandidateId = null;
+            letterDwellStartNanos = 0L;
+            return;
+        }
+        SocialJournalSyncS2CPacket sync = ClientSocialSink.latestSync().orElse(null);
+        if (sync == null || sync.letters().isEmpty()) {
+            letterDwellCandidateId = null;
+            letterDwellStartNanos = 0L;
+            return;
+        }
+        var letter = sync.letters().get(Math.min(selectedIndex, sync.letters().size() - 1));
+        if (!letter.read()) {
+            letterDwellCandidateId = letter.letterId();
+            letterDwellStartNanos = System.nanoTime();
+        } else {
+            letterDwellCandidateId = null;
+            letterDwellStartNanos = 0L;
+        }
+    }
+
+    private void markSelectedLetterReadNow() {
         if (activeTab != TAB_LETTERS) {
             return;
         }
@@ -258,45 +402,95 @@ public final class SocialJournalScreen extends Screen {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (keyCode == GLFW.GLFW_KEY_UP || keyCode == GLFW.GLFW_KEY_LEFT) {
+        if (searchBox != null && searchBox.isVisible() && searchBox.isFocused()) {
+            if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+                searchBox.setFocused(false);
+                return true;
+            }
+            if (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) {
+                searchDirtySinceNanos = 0L;
+                requestPeopleQueryChange(0);
+                searchBox.setFocused(false);
+                return true;
+            }
+            if (searchBox.keyPressed(keyCode, scanCode, modifiers)) {
+                return true;
+            }
+            // Swallow letter/number keys while typing in search so hotkeys 1-5 don't jump tabs.
+            if (keyCode != GLFW.GLFW_KEY_TAB && keyCode != GLFW.GLFW_KEY_UP && keyCode != GLFW.GLFW_KEY_DOWN) {
+                return true;
+            }
+        }
+        if (keyCode == GLFW.GLFW_KEY_UP) {
             moveSelection(-1);
             return true;
         }
-        if (keyCode == GLFW.GLFW_KEY_DOWN || keyCode == GLFW.GLFW_KEY_RIGHT) {
+        if (keyCode == GLFW.GLFW_KEY_DOWN) {
             moveSelection(1);
             return true;
         }
-        if (keyCode == GLFW.GLFW_KEY_1) {
-            switchTab(TAB_PEOPLE);
+        if (keyCode == GLFW.GLFW_KEY_LEFT) {
+            List<Integer> visible = visibleTabs(ClientSocialSink.latestRunecraftSync().orElse(null));
+            int curPos = Math.max(0, visible.indexOf(activeTab));
+            switchTab(visible.get(Math.floorMod(curPos - 1, visible.size())));
             return true;
         }
-        if (keyCode == GLFW.GLFW_KEY_2) {
-            switchTab(TAB_INVITES);
+        if (keyCode == GLFW.GLFW_KEY_RIGHT) {
+            List<Integer> visible = visibleTabs(ClientSocialSink.latestRunecraftSync().orElse(null));
+            int curPos = Math.max(0, visible.indexOf(activeTab));
+            switchTab(visible.get(Math.floorMod(curPos + 1, visible.size())));
             return true;
         }
-        if (keyCode == GLFW.GLFW_KEY_3) {
-            switchTab(TAB_LETTERS);
-            return true;
+        if (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER || keyCode == GLFW.GLFW_KEY_SPACE) {
+            for (PlacedRect<ActionSpec> act : placedActions) {
+                if (act.value().primary()) {
+                    DialogueUiSounds.focus();
+                    act.value().onClick().run();
+                    return true;
+                }
+            }
         }
-        if (keyCode == GLFW.GLFW_KEY_4) {
-            switchTab(TAB_STANDING);
-            return true;
-        }
-        if (keyCode == GLFW.GLFW_KEY_5) {
-            switchTab(TAB_SUMMARY);
-            return true;
+        if (keyCode >= GLFW.GLFW_KEY_1 && keyCode <= GLFW.GLFW_KEY_5) {
+            List<Integer> visible = visibleTabs(ClientSocialSink.latestRunecraftSync().orElse(null));
+            int slot = keyCode - GLFW.GLFW_KEY_1;
+            if (slot < visible.size()) {
+                switchTab(visible.get(slot));
+                return true;
+            }
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (searchBox != null && searchBox.isVisible()) {
+            boolean overSearch = mouseX >= searchBox.getX() && mouseX <= searchBox.getX() + searchBox.getWidth()
+                    && mouseY >= searchBox.getY() && mouseY <= searchBox.getY() + searchBox.getHeight();
+            if (overSearch) {
+                searchBox.setFocused(true);
+                return super.mouseClicked(mouseX, mouseY, button);
+            } else if (searchBox.isFocused()) {
+                searchBox.setFocused(false);
+            }
+        }
         if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             return super.mouseClicked(mouseX, mouseY, button);
         }
         if (closeButtonRect != null && closeButtonRect.contains(mouseX, mouseY)) {
             DialogueUiSounds.page();
             onClose();
+            return true;
+        }
+        if (activeTab == TAB_PEOPLE && filterChipRect != null && filterChipRect.contains(mouseX, mouseY)) {
+            filterMode = (filterMode + 1) % 4;
+            DialogueUiSounds.focus();
+            requestPeopleQueryChange(0);
+            return true;
+        }
+        if (activeTab == TAB_PEOPLE && sortChipRect != null && sortChipRect.contains(mouseX, mouseY)) {
+            sortMode = (sortMode + 1) % 3;
+            DialogueUiSounds.focus();
+            requestPeopleQueryChange(0);
             return true;
         }
         for (PlacedRect<Integer> tab : placedTabs) {
@@ -307,7 +501,7 @@ public final class SocialJournalScreen extends Screen {
         }
         for (PlacedRect<Integer> row : placedListRows) {
             if (row.rect().contains(mouseX, mouseY)) {
-                selectEntry(row.value());
+                selectEntry(row.value(), true);
                 return true;
             }
         }
@@ -349,8 +543,11 @@ public final class SocialJournalScreen extends Screen {
         placedTabs.clear();
         placedListRows.clear();
         placedActions.clear();
+        filterChipRect = null;
+        sortChipRect = null;
         pendingTooltip = null;
         clampSelectedIndex();
+        positionSearchBox();
 
         int panelW = Math.max(280, Math.min(520, this.width - 24));
         int hintsReserve = 26;
@@ -358,21 +555,17 @@ public final class SocialJournalScreen extends Screen {
         int left = (this.width - panelW) / 2;
         int top = Math.max(14, (this.height - hintsReserve - panelH) / 2);
 
-        // Outer charcoal RPG frame
         CinematicNineSlice.blitNineSlice(graphics, CinematicTextures.PANEL_CHARCOAL, 48, 48, 12,
                 left, top, panelW, panelH, 1.0F);
 
-        // Centered overlapping header plaque + Close button
-        drawHeaderPlaque(graphics, left, top, panelW);
+        drawHeaderPlaque(graphics, left, top, panelW, mouseX, mouseY);
         drawCloseButton(graphics, left, top, panelW, mouseX, mouseY);
 
         SocialJournalSyncS2CPacket sync = ClientSocialSink.latestSync().orElse(null);
         SocialRunecraftSyncS2CPacket rSync = ClientSocialSink.latestRunecraftSync().orElse(null);
 
-        // 5 category tabs
         drawTabStrip(graphics, left, top, panelW, sync, rSync, mouseX, mouseY);
 
-        // Two-pane body
         int bodyTop = top + 44;
         int bodyH = panelH - 54;
         int innerX = left + 10;
@@ -382,14 +575,21 @@ public final class SocialJournalScreen extends Screen {
         int pageX = dividerX + 5;
         int pageW = innerX + innerW - pageX;
 
-        Rect listArea = new Rect(innerX, bodyTop, listW, bodyH);
+        int listTop = bodyTop;
+        int listH = bodyH;
+        if (activeTab == TAB_PEOPLE) {
+            drawPeopleToolbar(graphics, innerX, bodyTop + 16, listW, mouseX, mouseY);
+            listTop = bodyTop + 34;
+            listH = Math.max(24, bodyH - 34);
+        }
+
+        Rect listArea = new Rect(innerX, listTop, listW, listH);
         Rect pageArea = new Rect(pageX, bodyTop, pageW, bodyH);
 
         drawMasterList(graphics, listArea, sync, rSync, mouseX, mouseY);
         drawVerticalDivider(graphics, dividerX, bodyTop + 4, bodyTop + bodyH - 4);
         drawDetailPage(graphics, pageArea, sync, rSync, mouseX, mouseY);
 
-        // Keybind hints strip below panel
         int hintsY = Math.min(this.height - 20, top + panelH + 5);
         int hintsW = Math.min(panelW, 340);
         Rect hintsBar = new Rect((this.width - hintsW) / 2, hintsY, hintsW, 17);
@@ -402,7 +602,50 @@ public final class SocialJournalScreen extends Screen {
         }
     }
 
-    private void drawHeaderPlaque(GuiGraphics g, int panelX, int panelY, int panelW) {
+    private void drawPeopleToolbar(GuiGraphics g, int x, int y, int width, int mouseX, int mouseY) {
+        int gap = 3;
+        int halfW = Math.max(36, (width - gap) / 2);
+        filterChipRect = new Rect(x, y, halfW, 15);
+        sortChipRect = new Rect(x + halfW + gap, y, Math.max(36, width - halfW - gap), 15);
+
+        drawChip(g, filterChipRect, filterChipLabel(), filterMode != SocialJournalService.FILTER_ALL, mouseX, mouseY);
+        drawChip(g, sortChipRect, sortChipLabel(), sortMode != SocialJournalService.SORT_RECENT, mouseX, mouseY);
+    }
+
+    private void drawChip(GuiGraphics g, Rect r, Component label, boolean active, int mouseX, int mouseY) {
+        boolean hovered = r.contains(mouseX, mouseY);
+        CinematicNineSlice.blitNineSlice(g,
+                (active || hovered) ? CinematicTextures.SELECTION_CYAN : CinematicTextures.ROW_IDLE,
+                (active || hovered) ? 36 : 32, (active || hovered) ? 24 : 20, (active || hovered) ? 8 : 6,
+                r.x(), r.y(), r.width(), r.height(), hovered ? 1.0F : 0.90F);
+        String raw = label.getString();
+        String shown = clampString(this.font, raw, Math.max(12, r.width() - 8));
+        g.drawString(this.font, shown, r.x() + (r.width() - this.font.width(shown)) / 2,
+                DialogueChoiceLayout.centeredTextY(r, this.font.lineHeight),
+                (active || hovered) ? CinematicPalette.TEXT_FOCUSED : CinematicPalette.TEXT_PRIMARY, false);
+        if (hovered && this.font.width(raw) > r.width() - 8) {
+            pendingTooltip = label;
+        }
+    }
+
+    private Component filterChipLabel() {
+        return switch (filterMode) {
+            case SocialJournalService.FILTER_FRIENDS -> Component.translatable("mcaconversations.journal.filter.friends");
+            case SocialJournalService.FILTER_FAMILY -> Component.translatable("mcaconversations.journal.filter.family");
+            case SocialJournalService.FILTER_IN_MEMORY -> Component.translatable("mcaconversations.journal.filter.in_memory");
+            default -> Component.translatable("mcaconversations.journal.filter.all");
+        };
+    }
+
+    private Component sortChipLabel() {
+        return switch (sortMode) {
+            case SocialJournalService.SORT_NAME -> Component.translatable("mcaconversations.journal.sort.name");
+            case SocialJournalService.SORT_RELATIONSHIP -> Component.translatable("mcaconversations.journal.sort.bond");
+            default -> Component.translatable("mcaconversations.journal.sort.recent");
+        };
+    }
+
+    private void drawHeaderPlaque(GuiGraphics g, int panelX, int panelY, int panelW, int mouseX, int mouseY) {
         String titleStr = this.title.getString();
         int plaqueW = Math.min(panelW - 76, Math.max(124, this.font.width(titleStr) + 34));
         int plaqueX = panelX + (panelW - plaqueW) / 2;
@@ -424,6 +667,11 @@ public final class SocialJournalScreen extends Screen {
         g.drawString(this.font, shown, startX + 21,
                 DialogueChoiceLayout.centeredTextY(plaque, this.font.lineHeight),
                 CinematicPalette.SPEAKER_GOLD, true);
+
+        if (plaque.contains(mouseX, mouseY)
+                && JournalSurfaceBridge.hasKeyConflict(this.minecraft, SocialJournalKeybind.OPEN_JOURNAL)) {
+            pendingTooltip = Component.translatable("mcaconversations.journal.key_conflict_hint");
+        }
     }
 
     private void drawCloseButton(GuiGraphics g, int panelX, int panelY, int panelW, int mouseX, int mouseY) {
@@ -462,24 +710,27 @@ public final class SocialJournalScreen extends Screen {
                 Component.translatable("mcaconversations.journal.tab.summary")
         };
         int[] counts = {
-                0,
+                sync == null ? 0 : sync.knownCount(),
                 sync == null ? 0 : sync.pendingInvitations(),
                 sync == null ? 0 : sync.unreadLetters(),
                 0,
                 rSync == null ? 0 : rSync.returnCards().size()
         };
 
+        List<Integer> visible = visibleTabs(rSync);
+        int visibleCount = Math.max(1, visible.size());
         int tabsX = panelX + 10;
         int tabsW = panelW - 20;
         int gap = 4;
-        int tabW = (tabsW - gap * (TAB_COUNT - 1)) / TAB_COUNT;
+        int tabW = (tabsW - gap * (visibleCount - 1)) / visibleCount;
         int tabY = panelY + 16;
         int tabH = 22;
         boolean compact = tabW < 72;
 
-        for (int i = 0; i < TAB_COUNT; i++) {
-            int x = tabsX + i * (tabW + gap);
-            int w = (i == TAB_COUNT - 1) ? (tabsX + tabsW - x) : tabW;
+        for (int slot = 0; slot < visibleCount; slot++) {
+            int i = visible.get(slot);
+            int x = tabsX + slot * (tabW + gap);
+            int w = (slot == visibleCount - 1) ? (tabsX + tabsW - x) : tabW;
             Rect r = new Rect(x, tabY, w, tabH);
             placedTabs.add(new PlacedRect<>(r, i));
 
@@ -556,7 +807,8 @@ public final class SocialJournalScreen extends Screen {
             lastListViewport = area;
             listDocHeight = 0;
             listScroll = 0;
-            Component emptyMsg = emptyMessageForTab(sync != null);
+            boolean hasData = (activeTab == TAB_STANDING || activeTab == TAB_SUMMARY) ? (rSync != null) : (sync != null);
+            Component emptyMsg = emptyMessageForTab(hasData);
             g.drawWordWrap(this.font, emptyMsg, area.x() + 4, area.y() + 8, Math.max(40, area.width() - 8),
                     CinematicPalette.TEXT_MUTED);
             return;
@@ -645,12 +897,14 @@ public final class SocialJournalScreen extends Screen {
                 SocialJournalSyncS2CPacket.NoteEntry n = sync.notes().get(i);
                 Icon icon = n.deceased() ? Icon.SHARED_HISTORY
                         : ("spouse".equals(n.relationshipLabelKey()) || "engaged".equals(n.relationshipLabelKey())
+                        || "promised".equals(n.relationshipLabelKey())
                         || "romantic_partner".equals(n.relationshipLabelKey()) || "family_member".equals(n.relationshipLabelKey())
                         ? Icon.FAMILY_HEARTH : Icon.PEOPLE_TRIO);
                 String rel = Component.translatable("mcaconversations.relationship.prose." + n.relationshipLabelKey()).getString();
+                String prof = localizeProfession(n.profession());
                 String sub = n.deceased()
                         ? rel + " · " + Component.translatable("mcaconversations.journal.in_memory").getString()
-                        : (n.profession().isBlank() ? rel : rel + " · " + formatToken(n.profession()));
+                        : (prof.isBlank() ? rel : rel + " · " + prof);
                 items.add(new MasterItem(i, icon, displayNameLabel(n.displayName()), sub, false));
             }
         } else if (activeTab == TAB_INVITES && sync != null) {
@@ -666,14 +920,18 @@ public final class SocialJournalScreen extends Screen {
                     default -> Icon.ACTIVITIES;
                 };
                 String title = Component.translatable("mcaconversations.invitation." + inv.kindKey()).getString();
-                String sub = formatToken(inv.stateKey()) + " · " + (inv.settlementName().isBlank()
-                        ? ("d" + inv.expiryDay()) : inv.settlementName());
+                String stateLabel = localizeInvitationState(inv.stateKey());
+                String whoOrPlace = !inv.issuerName().isBlank() ? displayNameLabel(inv.issuerName())
+                        : (!inv.settlementName().isBlank() ? inv.settlementName()
+                                : Component.translatable("mcaconversations.journal.day_short",
+                                        Long.toString(inv.expiryDay())).getString());
+                String sub = stateLabel + " · " + whoOrPlace;
                 items.add(new MasterItem(i, icon, title, sub, "pending".equals(inv.stateKey())));
             }
         } else if (activeTab == TAB_LETTERS && sync != null) {
             for (int i = 0; i < sync.letters().size(); i++) {
                 SocialJournalSyncS2CPacket.LetterEntry l = sync.letters().get(i);
-                String subject = Component.translatable(l.subjectKey()).getString();
+                String subject = localizeComponent(l.subjectKey()).getString();
                 items.add(new MasterItem(i, Icon.LIFE_QUILL, senderLabel(l), subject, !l.read()));
             }
         } else if (activeTab == TAB_STANDING && rSync != null) {
@@ -688,7 +946,7 @@ public final class SocialJournalScreen extends Screen {
                     default -> Icon.LAUREL_STANDING;
                 };
                 String title = Component.translatable("mcaconversations.standing.audience." + st.audienceKey()).getString();
-                String band = localizeOrFormat(st.bandKey());
+                String band = localizeStandingBand(st.bandKey());
                 items.add(new MasterItem(i, icon, title, band, false));
             }
         } else if (activeTab == TAB_SUMMARY && rSync != null) {
@@ -696,7 +954,7 @@ public final class SocialJournalScreen extends Screen {
                 var card = rSync.returnCards().get(i);
                 String title = Component.translatable("mcaconversations.journal.summary_header",
                         Integer.toString(i + 1), Integer.toString(rSync.returnCards().size())).getString();
-                items.add(new MasterItem(i, Icon.SHARED_HISTORY, title, card.proseLine(), false));
+                items.add(new MasterItem(i, Icon.SHARED_HISTORY, title, resolveReturnCardText(card).getString(), false));
             }
         }
         return items;
@@ -716,12 +974,27 @@ public final class SocialJournalScreen extends Screen {
         int padX = 11;
         int padTop = 9;
         int padBot = footerH > 0 ? footerH + 10 : 9;
+
+        // Render framed speaker portrait at top-right on People tab when a contact is selected.
+        boolean showPortrait = activeTab == TAB_PEOPLE && sync != null && !sync.notes().isEmpty() && page.width() >= 150;
+        int portraitSize = 32;
+        if (showPortrait) {
+            var n = sync.notes().get(Math.min(selectedIndex, sync.notes().size() - 1));
+            Rect portraitRect = new Rect(page.x() + page.width() - padX - portraitSize - 4,
+                    page.y() + padTop, portraitSize, portraitSize);
+            CinematicNineSlice.blitNineSlice(g, CinematicTextures.NAMEPLATE_FRAME, 36, 24, 6,
+                    portraitRect.x(), portraitRect.y(), portraitRect.width(), portraitRect.height(), 0.92F);
+            LivingEntity liveEntity = n.deceased() ? null : findLoadedClientEntity(n.villagerId());
+            SpeakerPortraitRenderer.render(g, portraitRect, 2, liveEntity);
+        }
+
         int textAreaW = Math.max(40, page.width() - padX * 2 - 8);
+        int headerWrapW = showPortrait ? Math.max(40, textAreaW - portraitSize - 10) : textAreaW;
         Rect viewport = new Rect(page.x() + padX, page.y() + padTop,
                 page.width() - padX * 2, Math.max(24, page.height() - padTop - padBot));
         lastDetailViewport = viewport;
 
-        List<DetailParagraph> paragraphs = buildDetailParagraphs(sync, rSync, textAreaW);
+        List<DetailParagraph> paragraphs = buildDetailParagraphs(sync, rSync, textAreaW, headerWrapW);
         int step = DialogueChoiceLayout.lineStep(this.font.lineHeight);
         int totalH = 0;
         for (DetailParagraph p : paragraphs) {
@@ -759,38 +1032,80 @@ public final class SocialJournalScreen extends Screen {
         }
     }
 
+    @Nullable
+    private LivingEntity findLoadedClientEntity(@Nullable UUID canonicalId) {
+        if (canonicalId == null || this.minecraft == null || this.minecraft.level == null) {
+            return null;
+        }
+        for (Entity e : this.minecraft.level.entitiesForRendering()) {
+            if (!(e instanceof LivingEntity living) || !living.isAlive()) {
+                continue;
+            }
+            if (canonicalId.equals(living.getUUID())) {
+                return living;
+            }
+            Entity body = MobCompatClientBridge.visibleBodyOf(living);
+            if (body != null && canonicalId.equals(body.getUUID())) {
+                return living;
+            }
+        }
+        return null;
+    }
+
     private List<DetailParagraph> buildDetailParagraphs(
             @Nullable SocialJournalSyncS2CPacket sync,
             @Nullable SocialRunecraftSyncS2CPacket rSync,
-            int width) {
+            int width,
+            int headerWidth) {
         List<DetailParagraph> out = new ArrayList<>();
         if (activeTab == TAB_STANDING) {
             if (rSync == null || rSync.standingEntries().isEmpty()) {
-                addParagraph(out, Component.translatable("mcaconversations.journal.no_standing"),
+                addParagraph(out, emptyMessageForTab(rSync != null),
                         width, CinematicPalette.PARCHMENT_INK_MUTED, 4);
                 return out;
             }
+            Component scopeHeader = rSync.activeSettlementName().isBlank()
+                    ? Component.translatable("mcaconversations.journal.standing.regional")
+                    : Component.translatable("mcaconversations.journal.standing.in_settlement", rSync.activeSettlementName());
+            addParagraph(out, scopeHeader, width, CinematicPalette.PARCHMENT_INK_MUTED, 4);
+
             var st = rSync.standingEntries().get(Math.min(selectedIndex, rSync.standingEntries().size() - 1));
             addParagraph(out, Component.translatable("mcaconversations.standing.audience." + st.audienceKey()),
-                    width, CinematicPalette.PARCHMENT_INK, 4);
-            addParagraph(out, Component.literal(localizeOrFormat(st.bandKey())),
-                    width, 0xFF3F2914, 6);
+                    width, CinematicPalette.PARCHMENT_INK, 3);
+            addParagraph(out, Component.literal(localizeStandingBand(st.bandKey())),
+                    width, 0xFF3F2914, 5);
             if (!st.reasonKey().isBlank()) {
-                addParagraph(out, localizeComponent(st.reasonKey()), width, CinematicPalette.PARCHMENT_INK, 6);
+                addParagraph(out, localizeComponent(st.reasonKey()), width, CinematicPalette.PARCHMENT_INK, 5);
+            }
+            if (st.confidentialTrustSeparated()
+                    && dev.otectus.mcaconversations.social.standing.SixAudienceStandingResolver
+                            .isAdverseStandingBand(st.bandKey())) {
+                addParagraph(out, Component.translatable("mcaconversations.journal.standing.personal_trust_kept"),
+                        width, 0xFF355D35, 5);
+            }
+            if (!rSync.mutedSettlements().isEmpty()) {
+                addParagraph(out, Component.translatable("mcaconversations.journal.muted_settlements",
+                                String.join(", ", rSync.mutedSettlements())),
+                        width, CinematicPalette.PARCHMENT_INK_MUTED, 4);
             }
             return out;
         }
         if (activeTab == TAB_SUMMARY) {
             if (rSync == null || rSync.returnCards().isEmpty()) {
-                addParagraph(out, Component.translatable("mcaconversations.journal.no_summary"),
+                addParagraph(out, emptyMessageForTab(rSync != null),
                         width, CinematicPalette.PARCHMENT_INK_MUTED, 4);
                 return out;
             }
             var card = rSync.returnCards().get(Math.min(selectedIndex, rSync.returnCards().size() - 1));
             addParagraph(out, Component.translatable("mcaconversations.journal.summary_header",
                             Integer.toString(selectedIndex + 1), Integer.toString(rSync.returnCards().size())),
-                    width, CinematicPalette.PARCHMENT_INK, 6);
-            addParagraph(out, Component.literal(card.proseLine()), width, CinematicPalette.PARCHMENT_INK, 6);
+                    width, CinematicPalette.PARCHMENT_INK, 5);
+            addParagraph(out, resolveReturnCardText(card), width, CinematicPalette.PARCHMENT_INK, 5);
+            if (card.recordedDay() >= 0L) {
+                addParagraph(out, Component.translatable("mcaconversations.journal.day_label",
+                                Long.toString(card.recordedDay())),
+                        width, CinematicPalette.PARCHMENT_INK_MUTED, 3);
+            }
             return out;
         }
         if (sync == null) {
@@ -800,8 +1115,10 @@ public final class SocialJournalScreen extends Screen {
         }
         if (activeTab == TAB_PEOPLE) {
             if (sync.notes().isEmpty()) {
-                addParagraph(out, Component.translatable("mcaconversations.journal.no_people"),
-                        width, CinematicPalette.PARCHMENT_INK_MUTED, 4);
+                Component msg = (!searchQuery.isEmpty() || filterMode != SocialJournalService.FILTER_ALL)
+                        ? Component.translatable("mcaconversations.journal.no_matches")
+                        : Component.translatable("mcaconversations.journal.no_people");
+                addParagraph(out, msg, width, CinematicPalette.PARCHMENT_INK_MUTED, 4);
                 return out;
             }
             var n = sync.notes().get(Math.min(selectedIndex, sync.notes().size() - 1));
@@ -811,7 +1128,21 @@ public final class SocialJournalScreen extends Screen {
                     .append(Component.translatable("mcaconversations.journal.in_memory"))
                     .append("]")
                     : Component.literal(personName);
-            addParagraph(out, heading, width, CinematicPalette.PARCHMENT_INK, 3);
+            addParagraph(out, heading, headerWidth, CinematicPalette.PARCHMENT_INK, 3);
+
+            Component subtitle = Component.translatable("mcaconversations.relationship.prose." + n.relationshipLabelKey());
+            String profLabel = localizeProfession(n.profession());
+            if (!profLabel.isBlank()) {
+                subtitle = subtitle.copy().append(" · ").append(profLabel);
+            }
+            addParagraph(out, subtitle, headerWidth, 0xFF3F2914, 4);
+
+            addParagraph(out, Component.translatable("mcaconversations.journal.summary_counts",
+                            Integer.toString(sync.knownCount()),
+                            Integer.toString(sync.friendsCount()),
+                            Integer.toString(sync.familyCount())),
+                    headerWidth, CinematicPalette.PARCHMENT_INK_MUTED, 4);
+
             if (sync.pageCount() > 1) {
                 addParagraph(out, Component.translatable("mcaconversations.journal.page_info",
                                 Integer.toString(sync.pageIndex() + 1),
@@ -819,16 +1150,29 @@ public final class SocialJournalScreen extends Screen {
                                 Integer.toString(sync.knownCount())),
                         width, CinematicPalette.PARCHMENT_INK_MUTED, 3);
             }
-
-            Component subtitle = Component.translatable("mcaconversations.relationship.prose." + n.relationshipLabelKey());
-            if (!n.profession().isBlank()) {
-                subtitle = subtitle.copy().append(" · ").append(formatToken(n.profession()));
+            if (ClientSocialSink.isAwaitingSync()) {
+                addParagraph(out, Component.translatable("mcaconversations.journal.switching_page"),
+                        width, CinematicPalette.PARCHMENT_INK_MUTED, 3);
             }
-            addParagraph(out, subtitle, width, 0xFF3F2914, 6);
 
             if (!n.settlementName().isBlank()) {
                 addParagraph(out, Component.translatable("mcaconversations.journal.settlement", n.settlementName()),
                         width, CinematicPalette.PARCHMENT_INK_MUTED, 3);
+            }
+            if (n.firstMetDay() >= 0L || n.lastSpokenDay() >= 0L) {
+                if (n.firstMetDay() >= 0L && n.lastSpokenDay() >= 0L) {
+                    addParagraph(out, Component.translatable("mcaconversations.journal.met_and_spoken",
+                                    Long.toString(n.firstMetDay()), Long.toString(n.lastSpokenDay())),
+                            width, CinematicPalette.PARCHMENT_INK_MUTED, 3);
+                } else if (n.firstMetDay() >= 0L) {
+                    addParagraph(out, Component.translatable("mcaconversations.journal.first_met",
+                                    Long.toString(n.firstMetDay())),
+                            width, CinematicPalette.PARCHMENT_INK_MUTED, 3);
+                } else {
+                    addParagraph(out, Component.translatable("mcaconversations.journal.last_spoken",
+                                    Long.toString(n.lastSpokenDay())),
+                            width, CinematicPalette.PARCHMENT_INK_MUTED, 3);
+                }
             }
             if (!n.disclosedAmbition().isBlank()) {
                 addParagraph(out, Component.translatable("mcaconversations.journal.ambition",
@@ -844,8 +1188,21 @@ public final class SocialJournalScreen extends Screen {
                         width, CinematicPalette.PARCHMENT_INK, 3);
             }
             if (!n.familyLinks().isEmpty()) {
-                addParagraph(out, Component.literal(String.join(", ", n.familyLinks())),
+                List<String> formattedFamily = new ArrayList<>(n.familyLinks().size());
+                for (String raw : n.familyLinks()) {
+                    formattedFamily.add(formatFamilyLink(raw));
+                }
+                addParagraph(out, Component.translatable("mcaconversations.journal.family",
+                                String.join(", ", formattedFamily)),
                         width, CinematicPalette.PARCHMENT_INK_MUTED, 4);
+            }
+            if (!n.milestoneKeys().isEmpty()) {
+                addParagraph(out, Component.translatable("mcaconversations.journal.milestones").copy().append(":"),
+                        width, 0xFF3F2914, 2);
+                for (String mKey : n.milestoneKeys()) {
+                    addParagraph(out, Component.literal("★ ").append(localizeComponent(mKey)),
+                            width, 0xFF355D35, 2);
+                }
             }
             if (!n.memoryKeys().isEmpty()) {
                 addParagraph(out, Component.translatable("mcaconversations.journal.memories").copy().append(":"),
@@ -865,13 +1222,32 @@ public final class SocialJournalScreen extends Screen {
             }
             var inv = sync.invitations().get(Math.min(selectedIndex, sync.invitations().size() - 1));
             addParagraph(out, Component.translatable("mcaconversations.invitation." + inv.kindKey()),
-                    width, CinematicPalette.PARCHMENT_INK, 4);
+                    width, CinematicPalette.PARCHMENT_INK, 3);
+            if (!inv.issuerName().isBlank()) {
+                addParagraph(out, Component.translatable("mcaconversations.journal.invite_from",
+                                displayNameLabel(inv.issuerName())),
+                        width, 0xFF3F2914, 3);
+            }
+            if (sync.invitesPageCount() > 1) {
+                addParagraph(out, Component.translatable("mcaconversations.journal.page_info_entries",
+                                Integer.toString(sync.invitesPageIndex() + 1),
+                                Integer.toString(sync.invitesPageCount())),
+                        width, CinematicPalette.PARCHMENT_INK_MUTED, 3);
+            }
+            if (ClientSocialSink.isAwaitingSync()) {
+                addParagraph(out, Component.translatable("mcaconversations.journal.switching_page"),
+                        width, CinematicPalette.PARCHMENT_INK_MUTED, 3);
+            }
             addParagraph(out, Component.translatable("mcaconversations.journal.invite_state",
-                            formatToken(inv.stateKey()), Long.toString(inv.expiryDay())),
+                            localizeInvitationState(inv.stateKey()), Long.toString(inv.expiryDay())),
                     width, 0xFF3F2914, 4);
             if (!inv.settlementName().isBlank()) {
                 addParagraph(out, Component.translatable("mcaconversations.journal.settlement", inv.settlementName()),
-                        width, CinematicPalette.PARCHMENT_INK_MUTED, 4);
+                        width, CinematicPalette.PARCHMENT_INK_MUTED, 3);
+            }
+            if (!inv.locationHint().isBlank()) {
+                addParagraph(out, Component.translatable("mcaconversations.journal.invite_location", inv.locationHint()),
+                        width, CinematicPalette.PARCHMENT_INK_MUTED, 3);
             }
             if (!inv.noteKey().isBlank()) {
                 addParagraph(out, localizeComponent(inv.noteKey()),
@@ -891,10 +1267,21 @@ public final class SocialJournalScreen extends Screen {
                 ? senderLabel(l)
                 : senderLabel(l) + " · " + l.settlementName();
         addParagraph(out, Component.literal(header), width, 0xFF3F2914, 3);
+        if (sync.lettersPageCount() > 1) {
+            addParagraph(out, Component.translatable("mcaconversations.journal.page_info_entries",
+                            Integer.toString(sync.lettersPageIndex() + 1),
+                            Integer.toString(sync.lettersPageCount())),
+                    width, CinematicPalette.PARCHMENT_INK_MUTED, 3);
+        }
+        if (ClientSocialSink.isAwaitingSync()) {
+            addParagraph(out, Component.translatable("mcaconversations.journal.switching_page"),
+                    width, CinematicPalette.PARCHMENT_INK_MUTED, 3);
+        }
         addParagraph(out, localizeComponent(l.subjectKey()), width, CinematicPalette.PARCHMENT_INK, 6);
         addParagraph(out, localizeComponent(l.bodyKey()), width, CinematicPalette.PARCHMENT_INK, 6);
         if (!l.replyKey().isBlank()) {
-            addParagraph(out, Component.empty().append(UiSymbols.glyph("✓")).append(" ").append(localizeComponent(l.replyKey())),
+            addParagraph(out, Component.empty().append(UiSymbols.glyph("✓")).append(" ")
+                            .append(localizeReplyKey(l.replyKey())),
                     width, 0xFF355D35, 4);
         }
         return out;
@@ -907,80 +1294,171 @@ public final class SocialJournalScreen extends Screen {
         }
     }
 
+    private void requestPeopleQueryChange(int notesPage) {
+        selectedIndex = 0;
+        listScroll = 0;
+        detailScroll = 0;
+        SocialJournalSyncS2CPacket sync = ClientSocialSink.latestSync().orElse(null);
+        int invPage = sync == null ? ClientSocialSink.requestedInvitesPage() : sync.invitesPageIndex();
+        int letPage = sync == null ? ClientSocialSink.requestedLettersPage() : sync.lettersPageIndex();
+        JournalSurfaceBridge.requestQuerySync(this.minecraft, notesPage, invPage, letPage,
+                searchQuery, filterMode, sortMode);
+    }
+
+    private void requestPageChange(int notesPage, int invitesPage, int lettersPage) {
+        selectedIndex = 0;
+        listScroll = 0;
+        detailScroll = 0;
+        JournalSurfaceBridge.requestQuerySync(this.minecraft, notesPage, invitesPage, lettersPage,
+                searchQuery, filterMode, sortMode);
+    }
+
     private List<ActionSpec> buildTabActions(
             @Nullable SocialJournalSyncS2CPacket sync,
             @Nullable SocialRunecraftSyncS2CPacket rSync) {
         List<ActionSpec> out = new ArrayList<>();
-        if (sync == null && (activeTab == TAB_PEOPLE || activeTab == TAB_INVITES || activeTab == TAB_LETTERS)
-                && isSyncTimedOut()) {
+        if (isActiveTabTimedOut()) {
             out.add(new ActionSpec(Icon.SHARED_HISTORY,
                     Component.translatable("mcaconversations.journal.action.retry"),
-                    () -> JournalSurfaceBridge.requestPageSync(this.minecraft, ClientSocialSink.requestedPage())));
-            return out;
+                    true,
+                    () -> JournalSurfaceBridge.requestQuerySync(this.minecraft,
+                            ClientSocialSink.requestedNotesPage(),
+                            ClientSocialSink.requestedInvitesPage(),
+                            ClientSocialSink.requestedLettersPage(),
+                            searchQuery, filterMode, sortMode)));
+            boolean missing = (activeTab == TAB_STANDING || activeTab == TAB_SUMMARY) ? (rSync == null) : (sync == null);
+            if (missing) {
+                return out;
+            }
         }
         if (sync != null && activeTab == TAB_PEOPLE && sync.pageCount() > 1) {
             if (sync.pageIndex() > 0) {
                 int prev = sync.pageIndex() - 1;
                 out.add(new ActionSpec(Icon.VERB_LEAVE,
                         Component.translatable("mcaconversations.journal.action.prev_page"),
-                        () -> JournalSurfaceBridge.requestPageSync(this.minecraft, prev)));
+                        false,
+                        () -> requestPageChange(prev, sync.invitesPageIndex(), sync.lettersPageIndex())));
             }
             if (sync.pageIndex() + 1 < sync.pageCount()) {
                 int next = sync.pageIndex() + 1;
                 out.add(new ActionSpec(Icon.VERB_ACCEPT,
                         Component.translatable("mcaconversations.journal.action.next_page"),
-                        () -> JournalSurfaceBridge.requestPageSync(this.minecraft, next)));
+                        false,
+                        () -> requestPageChange(next, sync.invitesPageIndex(), sync.lettersPageIndex())));
             }
-        } else if (sync != null && activeTab == TAB_INVITES && !sync.invitations().isEmpty()) {
-            var inv = sync.invitations().get(Math.min(selectedIndex, sync.invitations().size() - 1));
-            if ("pending".equals(inv.stateKey()) || "postponed".equals(inv.stateKey())) {
-                out.add(new ActionSpec(Icon.VERB_ACCEPT,
-                        Component.translatable("mcaconversations.journal.action.accept"),
-                        () -> ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
-                                SocialJournalActionC2SPacket.Action.INVITATION_ACCEPT,
-                                Optional.of(inv.invitationId()), ""))));
-                out.add(new ActionSpec(Icon.REGRETS_HOURGLASS,
-                        Component.translatable("mcaconversations.journal.action.postpone"),
-                        () -> ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
-                                SocialJournalActionC2SPacket.Action.INVITATION_POSTPONE,
-                                Optional.of(inv.invitationId()), ""))));
-                out.add(new ActionSpec(Icon.VERB_DECLINE,
-                        Component.translatable("mcaconversations.journal.action.decline"),
-                        () -> ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
-                                SocialJournalActionC2SPacket.Action.INVITATION_DECLINE,
-                                Optional.of(inv.invitationId()), ""))));
+        } else if (sync != null && activeTab == TAB_INVITES) {
+            if (!sync.invitations().isEmpty()) {
+                var inv = sync.invitations().get(Math.min(selectedIndex, sync.invitations().size() - 1));
+                if ("pending".equals(inv.stateKey()) || "postponed".equals(inv.stateKey())) {
+                    out.add(new ActionSpec(Icon.VERB_ACCEPT,
+                            Component.translatable("mcaconversations.journal.action.accept"),
+                            true,
+                            () -> ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
+                                    SocialJournalActionC2SPacket.Action.INVITATION_ACCEPT,
+                                    Optional.of(inv.invitationId()), ""))));
+                    out.add(new ActionSpec(Icon.REGRETS_HOURGLASS,
+                            Component.translatable("mcaconversations.journal.action.postpone"),
+                            false,
+                            () -> ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
+                                    SocialJournalActionC2SPacket.Action.INVITATION_POSTPONE,
+                                    Optional.of(inv.invitationId()), ""))));
+                    out.add(new ActionSpec(Icon.VERB_DECLINE,
+                            Component.translatable("mcaconversations.journal.action.decline"),
+                            false,
+                            () -> ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
+                                    SocialJournalActionC2SPacket.Action.INVITATION_DECLINE,
+                                    Optional.of(inv.invitationId()), ""))));
+                } else if ("accepted".equals(inv.stateKey())) {
+                    out.add(new ActionSpec(Icon.VERB_DECLINE,
+                            Component.translatable("mcaconversations.journal.action.cancel"),
+                            false,
+                            () -> ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
+                                    SocialJournalActionC2SPacket.Action.INVITATION_DECLINE,
+                                    Optional.of(inv.invitationId()), "cancel"))));
+                }
             }
-        } else if (sync != null && activeTab == TAB_LETTERS && !sync.letters().isEmpty()) {
-            var letter = sync.letters().get(Math.min(selectedIndex, sync.letters().size() - 1));
-            if (letter.replyKey().isBlank()) {
-                out.add(new ActionSpec(Icon.VERB_THANKS,
-                        Component.translatable("mcaconversations.journal.action.reply"),
-                        () -> ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
-                                SocialJournalActionC2SPacket.Action.LETTER_REPLY,
-                                Optional.of(letter.letterId()), "warm_thanks"))));
+            if (sync.invitesPageCount() > 1) {
+                if (sync.invitesPageIndex() > 0) {
+                    int prev = sync.invitesPageIndex() - 1;
+                    out.add(new ActionSpec(Icon.VERB_LEAVE,
+                            Component.translatable("mcaconversations.journal.action.prev_page"),
+                            false,
+                            () -> requestPageChange(sync.pageIndex(), prev, sync.lettersPageIndex())));
+                }
+                if (sync.invitesPageIndex() + 1 < sync.invitesPageCount()) {
+                    int next = sync.invitesPageIndex() + 1;
+                    out.add(new ActionSpec(Icon.VERB_ACCEPT,
+                            Component.translatable("mcaconversations.journal.action.next_page"),
+                            false,
+                            () -> requestPageChange(sync.pageIndex(), next, sync.lettersPageIndex())));
+                }
             }
-            out.add(new ActionSpec(Icon.GIFT,
-                    Component.translatable("mcaconversations.journal.action.claim"),
-                    () -> ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
-                            SocialJournalActionC2SPacket.Action.LETTER_CLAIM_ATTACHMENT,
-                            Optional.of(letter.letterId()), "claim"))));
-            out.add(new ActionSpec(Icon.SHAKE_HAND,
-                    Component.translatable("mcaconversations.journal.action.late_pivot"),
-                    () -> ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
-                            SocialJournalActionC2SPacket.Action.LETTER_LATE_PIVOT,
-                            Optional.of(letter.letterId()), "acknowledge_warmly"))));
-        } else if (activeTab == TAB_STANDING) {
-            Component quietLabel = rSync != null && rSync.doNotDisturb()
+        } else if (sync != null && activeTab == TAB_LETTERS) {
+            if (!sync.letters().isEmpty()) {
+                var letter = sync.letters().get(Math.min(selectedIndex, sync.letters().size() - 1));
+                if (letter.replyKey().isBlank()) {
+                    out.add(new ActionSpec(Icon.VERB_THANKS,
+                            Component.translatable("mcaconversations.journal.action.reply"),
+                            true,
+                            () -> ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
+                                    SocialJournalActionC2SPacket.Action.LETTER_REPLY,
+                                    Optional.of(letter.letterId()),
+                                    "mcaconversations.journal.letter.reply.warm_thanks"))));
+                }
+                if (letter.hasAttachment() && !letter.attachmentClaimed()) {
+                    out.add(new ActionSpec(Icon.GIFT,
+                            Component.translatable("mcaconversations.journal.action.claim"),
+                            true,
+                            () -> ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
+                                    SocialJournalActionC2SPacket.Action.LETTER_CLAIM_ATTACHMENT,
+                                    Optional.of(letter.letterId()), "claim"))));
+                }
+                if (letter.replyKey().isBlank() && letter.lateEligible()) {
+                    out.add(new ActionSpec(Icon.SHAKE_HAND,
+                            Component.translatable("mcaconversations.journal.action.late_pivot"),
+                            false,
+                            () -> ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
+                                    SocialJournalActionC2SPacket.Action.LETTER_LATE_PIVOT,
+                                    Optional.of(letter.letterId()),
+                                    "mcaconversations.journal.letter.reply.acknowledge_warmly"))));
+                }
+            }
+            if (sync.lettersPageCount() > 1) {
+                if (sync.lettersPageIndex() > 0) {
+                    int prev = sync.lettersPageIndex() - 1;
+                    out.add(new ActionSpec(Icon.VERB_LEAVE,
+                            Component.translatable("mcaconversations.journal.action.prev_page"),
+                            false,
+                            () -> requestPageChange(sync.pageIndex(), sync.invitesPageIndex(), prev)));
+                }
+                if (sync.lettersPageIndex() + 1 < sync.lettersPageCount()) {
+                    int next = sync.lettersPageIndex() + 1;
+                    out.add(new ActionSpec(Icon.VERB_ACCEPT,
+                            Component.translatable("mcaconversations.journal.action.next_page"),
+                            false,
+                            () -> requestPageChange(sync.pageIndex(), sync.invitesPageIndex(), next)));
+                }
+            }
+        } else if (activeTab == TAB_STANDING && rSync != null) {
+            Component dndLabel = rSync.doNotDisturb()
                     ? Component.translatable("mcaconversations.journal.action.dnd_on")
                     : Component.translatable("mcaconversations.journal.action.dnd_off");
-            out.add(new ActionSpec(Icon.SET_MUTE, quietLabel,
+            out.add(new ActionSpec(Icon.SET_MUTE, dndLabel, false,
                     () -> ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
                             SocialJournalActionC2SPacket.Action.QUIET_PREF_UPDATE,
                             Optional.empty(), "toggle_dnd"))));
+            Component quietHoursLabel = rSync.quietHoursOnly()
+                    ? Component.translatable("mcaconversations.journal.action.quiet_hours_on")
+                    : Component.translatable("mcaconversations.journal.action.quiet_hours_off");
+            out.add(new ActionSpec(Icon.CAMPFIRE_NIGHT, quietHoursLabel, false,
+                    () -> ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
+                            SocialJournalActionC2SPacket.Action.QUIET_PREF_UPDATE,
+                            Optional.empty(), "toggle_quiet_hours"))));
         } else if (activeTab == TAB_SUMMARY && rSync != null && !rSync.returnCards().isEmpty()) {
             var card = rSync.returnCards().get(Math.min(selectedIndex, rSync.returnCards().size() - 1));
             out.add(new ActionSpec(Icon.VERB_LEAVE,
                     Component.translatable("mcaconversations.journal.action.dismiss"),
+                    true,
                     () -> ConversationsNetwork.sendSocialAction(new SocialJournalActionC2SPacket(
                             SocialJournalActionC2SPacket.Action.RETURN_SUMMARY_DISMISS,
                             Optional.empty(), card.cardId()))));
@@ -1054,7 +1532,8 @@ public final class SocialJournalScreen extends Screen {
     private void drawHintsStrip(GuiGraphics g, Rect bar) {
         CinematicNineSlice.blitNineSlice(g, CinematicTextures.NAMEPLATE_FRAME, 36, 24, 8,
                 bar.x(), bar.y(), bar.width(), bar.height(), 0.92F);
-        String[] caps = {"1-5", "↑/↓", "Esc"};
+        int tabCount = visibleTabs(ClientSocialSink.latestRunecraftSync().orElse(null)).size();
+        String[] caps = {"1-" + tabCount, "↑/↓", "Esc"};
         String[] labels = {
                 Component.translatable("gui.mcaconversations.cinematic.hint.quick_select").getString(),
                 Component.translatable("gui.mcaconversations.cinematic.hint.navigate").getString(),
@@ -1088,42 +1567,130 @@ public final class SocialJournalScreen extends Screen {
         }
     }
 
-    private boolean isSyncTimedOut() {
-        long requestedAt = ClientSocialSink.syncRequestedAtMs();
-        return ClientSocialSink.isAwaitingSync()
-                && requestedAt > 0L
-                && (System.currentTimeMillis() - requestedAt) >= SYNC_TIMEOUT_MS;
+    private boolean isActiveTabAwaitingSync() {
+        return (activeTab == TAB_STANDING || activeTab == TAB_SUMMARY)
+                ? ClientSocialSink.isAwaitingRunecraftSync()
+                : ClientSocialSink.isAwaitingSync();
+    }
+
+    private boolean isActiveTabTimedOut() {
+        return (activeTab == TAB_STANDING || activeTab == TAB_SUMMARY)
+                ? ClientSocialSink.isRunecraftSyncTimedOut(SYNC_TIMEOUT_NANOS)
+                : ClientSocialSink.isSyncTimedOut(SYNC_TIMEOUT_NANOS);
     }
 
     private Component emptyMessageForTab(boolean hasSync) {
-        if (activeTab == TAB_STANDING) {
-            return Component.translatable("mcaconversations.journal.no_standing");
-        }
-        if (activeTab == TAB_SUMMARY) {
-            return Component.translatable("mcaconversations.journal.no_summary");
-        }
         if (!hasSync) {
-            if (isSyncTimedOut()) {
+            if (isActiveTabTimedOut()) {
                 return Component.translatable("mcaconversations.journal.unavailable");
             }
-            if (ClientSocialSink.isAwaitingSync()) {
+            if (isActiveTabAwaitingSync()) {
                 return Component.translatable("mcaconversations.journal.loading");
             }
             return Component.translatable("mcaconversations.journal.empty");
         }
         return switch (activeTab) {
-            case TAB_PEOPLE -> Component.translatable("mcaconversations.journal.no_people");
+            case TAB_PEOPLE -> (!searchQuery.isEmpty() || filterMode != SocialJournalService.FILTER_ALL)
+                    ? Component.translatable("mcaconversations.journal.no_matches")
+                    : Component.translatable("mcaconversations.journal.no_people");
             case TAB_INVITES -> Component.translatable("mcaconversations.journal.no_invitations");
-            default -> Component.translatable("mcaconversations.journal.no_letters");
+            case TAB_LETTERS -> Component.translatable("mcaconversations.journal.no_letters");
+            case TAB_STANDING -> Component.translatable("mcaconversations.journal.no_standing");
+            default -> Component.translatable("mcaconversations.journal.no_summary");
         };
     }
 
-    private static String displayNameLabel(String name) {
-        if (name == null || name.isBlank()) {
-            return "Villager";
+    private static Component resolveReturnCardText(SocialRunecraftSyncS2CPacket.ReturnCardEntry card) {
+        if (card.templateKey() != null && !card.templateKey().isBlank() && I18n.exists(card.templateKey())) {
+            Component actor = displayNameComponent(card.actorLabel());
+            Component detail = localizeComponent(card.detailKey());
+            if (!card.settlementLabel().isBlank()) {
+                return Component.translatable(card.templateKey(), actor, card.settlementLabel(), detail);
+            }
+            return Component.translatable(card.templateKey(), actor, detail);
         }
-        return "mcaconversations.townstead.someone".equals(name)
-                ? Component.translatable(name).getString() : name;
+        return Component.literal(card.proseLine());
+    }
+
+    private static Component displayNameComponent(String name) {
+        if (name == null || name.isBlank()) {
+            return Component.translatable("mcaconversations.journal.villager_fallback");
+        }
+        if ("mcaconversations.townstead.someone".equals(name) || I18n.exists(name)) {
+            return Component.translatable(name);
+        }
+        return Component.literal(name);
+    }
+
+    private static String displayNameLabel(String name) {
+        return displayNameComponent(name).getString();
+    }
+
+    private static String localizeStandingBand(String rawBand) {
+        if (rawBand == null || rawBand.isBlank()) {
+            return "";
+        }
+        String key = "mcaconversations.standing.band." + rawBand.trim().toLowerCase(Locale.ROOT);
+        if (I18n.exists(key)) {
+            return I18n.get(key);
+        }
+        return localizeOrFormat(rawBand);
+    }
+
+    private static String localizeInvitationState(String rawState) {
+        if (rawState == null || rawState.isBlank()) {
+            return "";
+        }
+        String key = "mcaconversations.invitation.state." + rawState.trim().toLowerCase(Locale.ROOT);
+        if (I18n.exists(key)) {
+            return I18n.get(key);
+        }
+        return formatToken(rawState);
+    }
+
+    private static String localizeProfession(String rawProf) {
+        if (rawProf == null || rawProf.isBlank()) {
+            return "";
+        }
+        String norm = rawProf.trim().toLowerCase(Locale.ROOT);
+        if ("villager".equals(norm) || "none".equals(norm)) {
+            return Component.translatable("mcaconversations.journal.villager_fallback").getString();
+        }
+        String mcKey = "entity.minecraft.villager." + norm;
+        if (I18n.exists(mcKey)) {
+            return I18n.get(mcKey);
+        }
+        String mcaKey = "entity.minecraft.villager.mca." + norm;
+        if (I18n.exists(mcaKey)) {
+            return I18n.get(mcaKey);
+        }
+        return formatToken(norm);
+    }
+
+    private static Component localizeReplyKey(String rawReply) {
+        if ("warm_thanks".equals(rawReply)) {
+            return Component.translatable("mcaconversations.journal.letter.reply.warm_thanks");
+        }
+        if ("acknowledge_warmly".equals(rawReply)) {
+            return Component.translatable("mcaconversations.journal.letter.reply.acknowledge_warmly");
+        }
+        return localizeComponent(rawReply);
+    }
+
+    private static String formatFamilyLink(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return "";
+        }
+        int colon = raw.indexOf(':');
+        if (colon > 0 && colon + 1 < raw.length()) {
+            String rel = raw.substring(0, colon).trim().toLowerCase(Locale.ROOT);
+            String who = raw.substring(colon + 1).trim();
+            String key = "mcaconversations.journal.family_rel." + rel;
+            if (I18n.exists(key)) {
+                return Component.translatable(key, displayNameLabel(who)).getString();
+            }
+        }
+        return raw;
     }
 
     private static Component localizeComponent(String raw) {
@@ -1177,8 +1744,6 @@ public final class SocialJournalScreen extends Screen {
 
     /** The sender as sent, or the neutral reference the server substitutes for a protected sender. */
     private static String senderLabel(SocialJournalSyncS2CPacket.LetterEntry letter) {
-        String name = letter.senderName();
-        return "mcaconversations.townstead.someone".equals(name)
-                ? Component.translatable(name).getString() : name;
+        return displayNameLabel(letter.senderName());
     }
 }

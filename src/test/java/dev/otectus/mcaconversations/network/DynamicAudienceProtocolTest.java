@@ -21,8 +21,8 @@ class DynamicAudienceProtocolTest {
     }
 
     @Test
-    void networkProtocolIsEleven() {
-        assertEquals("11", NetworkProtocol.version());
+    void networkProtocolIsCurrent() {
+        assertEquals("13", NetworkProtocol.version());
     }
 
     @Test

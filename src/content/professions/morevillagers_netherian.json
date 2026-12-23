@@ -70,6 +70,14 @@
     "net_a_woman_with_debts": {
       "en": "a woman with debts",
       "pt": "uma mulher endividada"
+    },
+    "net_a_satchel_of_quartz": {
+      "en": "a satchel of cut quartz",
+      "pt": "uma bolsa de quartzo cortado"
+    },
+    "net_cracked_quartz": {
+      "en": "a parcel of shattered quartz",
+      "pt": "um pacote de quartzo quebrado"
     }
   },
   "episodes": [
@@ -86,8 +94,8 @@
       "slots": {
         "load": [
           "net_a_load_of_quartz",
-          "net_a_crate_of_red_stone",
-          "net_a_bundle_of_dry_stalks"
+          "net_a_satchel_of_quartz",
+          "net_cracked_quartz"
         ],
         "cause": [
           "net_a_cracked_water_skin",
@@ -226,14 +234,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Do that, and I won't need another run before frost hits.",
-                    "Saves me nine days on the trail. Soon as this sells, I'm sleeping straight past noon.",
-                    "Deal. While I'm in town, you get my stock at cost, no haggling."
+                    "Do that, and I won't need another run before frost hits. Hand me nether quartz with Gift within 4 days.",
+                    "Saves me nine days on the trail. Soon as this sells, I'm sleeping straight past noon. Hand me nether quartz with Gift within 4 days.",
+                    "Deal. While I'm in town, you get my stock at cost, no haggling. Hand me nether quartz with Gift within 4 days."
                   ],
                   "pt": [
-                    "Se fizer isso, eu não preciso encarar outra viagem antes da geada.",
-                    "Você me poupa nove dias de estrada. Assim que vender isso, eu só acordo depois do almoço.",
-                    "Fechado. Enquanto eu estiver na vila, você leva tudo a preço de custo, sem pechinchar."
+                    "Se fizer isso, eu não preciso encarar outra viagem antes da geada. Me entrega quartzo com Presentear em até 4 dias.",
+                    "Você me poupa nove dias de estrada. Assim que vender isso, eu só acordo depois do almoço. Me entrega quartzo com Presentear em até 4 dias.",
+                    "Fechado. Enquanto eu estiver na vila, você leva tudo a preço de custo, sem pechinchar. Me entrega quartzo com Presentear em até 4 dias."
                   ]
                 }
               }
@@ -284,6 +292,122 @@
                     "Lucro menor, é verdade, mas bem menos dor de cabeça. Difícil brigar com essa conta com o joelho moído.",
                     "Nove anos sozinha só pra não depender do passo de ninguém. Teimosia sai mais caro que dividir o ganho.",
                     "Talvez seja hora. Uma comerciante da outra serra já pediu pra ir junto duas vezes, e eu desconversei."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Notes are paused.",
+            "pt": "Anotações paradas."
+          },
+          "lines": {
+            "en": [
+              "My desk is stacked waiting on nether quartz. Hand it over with Gift anytime within 4 days.",
+              "Paused my drafts till nether quartz shows up — use Gift while holding it.",
+              "Everything's marked and waiting for nether quartz. You've got 4 days to pass it over with Gift."
+            ],
+            "pt": [
+              "Mesa empilhada só esperando quartzo. Entrega com Presentear em até 4 dias.",
+              "Parei os rascunhos até chegar quartzo — usa Presentear segurando o item.",
+              "Tudo marcado esperando quartzo. Você tem 4 dias pra passar com Presentear."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Just nether quartz — use Gift while holding it within 4 days from when you offered.",
+                    "Bring nether quartz to my desk and pass it with Gift inside 4 days.",
+                    "All that's missing is nether quartz. Hand it over with Gift anytime inside 4 days."
+                  ],
+                  "pt": [
+                    "Só quartzo — usa Presentear segurando o item em até 4 dias de quando ofereceu.",
+                    "Traz quartzo aqui na mesa e entrega com Presentear dentro de 4 dias.",
+                    "Só falta quartzo. Passa com Presentear dentro de 4 dias."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Splendid — plenty of cross-referencing to do while you track it down.",
+                    "Good of you to check in. Bring it whenever your errands bring you back.",
+                    "No alarm yet. My ink stays capped till you've got it."
+                  ],
+                  "pt": [
+                    "Ótimo — tenho bastante conferência pra fazer enquanto você busca.",
+                    "Bom você passar pra avisar. Traz quando suas voltas te trouxerem aqui.",
+                    "Sem pressa ainda. Minha tinta fica tampada esperando você."
                   ]
                 }
               }
@@ -360,6 +484,125 @@
                     "Mochila mais leve e muito mais papo. Ela já fala antes do sol nascer, nem sei de onde tira fôlego.",
                     "Ela achou um furo num odre logo no segundo dia. Sozinha, eu só ia notar quando secasse tudo.",
                     "Dormi direto sem ficar de olho nas coisas. Depois de nove anos sozinha, meu corpo até estranhou."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Worked around it.",
+            "pt": "Contornei o problema."
+          },
+          "lines": {
+            "en": [
+              "After 4 days without nether quartz, I had to substitute notes and salvage the draft.",
+              "My 4-day margin closed on nether quartz, so I pieced together an alternate method.",
+              "Moved ahead without nether quartz once the window passed. Slowed me down, nothing fatal."
+            ],
+            "pt": [
+              "Depois de 4 dias sem quartzo, tive que adaptar as notas e salvar o rascunho.",
+              "Meu prazo de 4 dias venceu sem quartzo, então montei um caminho alternativo.",
+              "Segui adiante sem quartzo quando passou o tempo. Atrasou um pouco, mas nada grave."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Think nothing of it — travelers rarely keep tidy calendars.",
+                    "Refreshingly honest. Far better than promising a second time and vanishing.",
+                    "We're quite square. Scholars adapt or get nothing written."
+                  ],
+                  "pt": [
+                    "Não se preocupe — viajante raramente tem agenda certinha.",
+                    "Sinceridade rara. Muito melhor que prometer de novo e sumir.",
+                    "Estamos quites. Quem estuda aprende a se adaptar ou não termina nada."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Clumsier margins, accurate enough to stand up to scrutiny.",
+                    "Took twice the candle wax, though the conclusions came out sound.",
+                    "Serviceable work — and a pointed reminder to keep backups locked away."
+                  ],
+                  "pt": [
+                    "Margens meio apertadas, mas fiel o bastante pra aguentar revisão.",
+                    "Gastou o dobro de vela, só que o resultado saiu firme.",
+                    "Serviu bem — e me lembrou de guardar reserva trancada."
                   ]
                 }
               }

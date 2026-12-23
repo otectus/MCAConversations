@@ -266,4 +266,276 @@ class SocialJournalRecoveryAndPaginationTest {
         assertFalse(ClientSocialSink.shouldAcceptSync(rev5Page0, rev4Stale), "Strictly older revision must be rejected");
         assertTrue(ClientSocialSink.shouldAcceptSync(rev5Page0, rev6Newer), "Newer revision must be accepted");
     }
+
+    @Test
+    void j02PaginatesAllThreeCollectionsWithinRealByteBudgetAndCorrelatesRequests() {
+        SocialLifeSavedData life = SocialLifeSavedData.createEmptyForTest();
+        UUID player = UUID.randomUUID();
+
+        long rev0 = life.journalRevision(player);
+        for (int i = 0; i < 80; i++) {
+            InvitationState state = i >= 70 ? InvitationState.PENDING : InvitationState.COMPLETED;
+            life.putInvitation(new InvitationRecord(
+                    new UUID(20L, i + 1L), new UUID(30L, i + 1L), Set.of(player),
+                    InvitationKind.DINNER, state,
+                    new ResourceLocation("mcaconversations", "dinner"),
+                    Optional.empty(), Optional.of("港町桜🌟-" + "長い町名".repeat(12) + i), i,
+                    Optional.empty(), Optional.empty(), false, Optional.of("note.key." + "x".repeat(40) + i), i + 5L));
+        }
+        long revAfterInvites = life.journalRevision(player);
+        assertTrue(revAfterInvites >= rev0 + 80);
+
+        for (int i = 0; i < 80; i++) {
+            boolean read = i < 70;
+            life.putLetter(new dev.otectus.mcaconversations.social.correspondence.LetterRecord(
+                    new UUID(40L, i + 1L), new UUID(50L, i + 1L),
+                    "差出人🌟" + "手紙".repeat(15) + i, player,
+                    dev.otectus.mcaconversations.social.correspondence.LetterKind.FRIENDLY_LETTER,
+                    "subject.key." + i, "body.key." + i,
+                    java.util.Map.of(),
+                    Optional.of("村落名🌟-" + "日本語".repeat(12) + i),
+                    Optional.empty(),
+                    i, i, true, read, Optional.empty(), Optional.empty()));
+        }
+        long revAfterLetters = life.journalRevision(player);
+        assertTrue(revAfterLetters >= revAfterInvites + 80);
+
+        List<String> maxTags = new ArrayList<>();
+        for (int t = 0; t < 16; t++) {
+            maxTags.add("🌟".repeat(60) + t);
+        }
+        UUID giantNpc = new UUID(99L, 1L);
+        life.putNote(player, new DisclosedNpcNote(
+                giantNpc, "巨人🌟".repeat(20), "smith", Optional.of("首都🌟".repeat(20)),
+                Set.copyOf(maxTags), Optional.of("野望🌟".repeat(20)), Set.copyOf(maxTags),
+                "spouse", maxTags, maxTags, 1L, 999L, false), 999L);
+        for (int i = 0; i < 60; i++) {
+            SocialJournalService.recordDisclosurePure(
+                    life, player, new UUID(60L, i + 1L),
+                    "住民🌟-" + "名前".repeat(10) + i, "farmer", Optional.of("里🌟-" + i),
+                    Optional.of("gardening"), Optional.of("ambition"), Optional.empty(),
+                    Optional.of("mem." + i), Optional.of("ms." + i), "friend", i);
+        }
+
+        SocialJournalSyncS2CPacket first = SocialJournalService.buildSyncPacketPure(life, player, 42L, 0, 0, 0);
+        assertEquals(42L, first.requestId());
+        assertTrue(first.pageCount() >= 2);
+        assertTrue(first.invitesPageCount() >= 2);
+        assertTrue(first.lettersPageCount() >= 2);
+
+        int totalInvitesSeen = 0;
+        for (int ip = 0; ip < first.invitesPageCount(); ip++) {
+            SocialJournalSyncS2CPacket pkt = SocialJournalService.buildSyncPacketPure(life, player, 42L, 0, ip, 0);
+            int wireBytes = SocialJournalSyncS2CPacket.measureEncodedBytes(pkt);
+            assertTrue(wireBytes <= SocialJournalSyncS2CPacket.MAX_ENCODED_BYTES);
+            FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+            SocialJournalSyncS2CPacket.encode(pkt, buf);
+            SocialJournalSyncS2CPacket decoded = SocialJournalSyncS2CPacket.decode(buf);
+            buf.release();
+            assertEquals(ip, decoded.invitesPageIndex());
+            assertEquals(first.invitesPageCount(), decoded.invitesPageCount());
+            totalInvitesSeen += decoded.invitations().size();
+        }
+        assertEquals(80, totalInvitesSeen);
+
+        int totalLettersSeen = 0;
+        for (int lp = 0; lp < first.lettersPageCount(); lp++) {
+            SocialJournalSyncS2CPacket pkt = SocialJournalService.buildSyncPacketPure(life, player, 42L, 0, 0, lp);
+            assertTrue(SocialJournalSyncS2CPacket.measureEncodedBytes(pkt) <= SocialJournalSyncS2CPacket.MAX_ENCODED_BYTES);
+            totalLettersSeen += pkt.letters().size();
+        }
+        assertEquals(80, totalLettersSeen);
+
+        int totalNotesSeen = 0;
+        boolean sawGiant = false;
+        for (int np = 0; np < first.pageCount(); np++) {
+            SocialJournalSyncS2CPacket pkt = SocialJournalService.buildSyncPacketPure(life, player, 42L, np, 0, 0);
+            assertTrue(SocialJournalSyncS2CPacket.measureEncodedBytes(pkt) <= SocialJournalSyncS2CPacket.MAX_ENCODED_BYTES);
+            for (var n : pkt.notes()) {
+                if (giantNpc.equals(n.villagerId())) {
+                    sawGiant = true;
+                    assertEquals("spouse", n.relationshipLabelKey());
+                }
+            }
+            totalNotesSeen += pkt.notes().size();
+        }
+        assertTrue(sawGiant);
+        assertEquals(61, totalNotesSeen);
+
+        String formatted = dev.otectus.mcaconversations.network.SocialJournalActionC2SPacket
+                .formatSyncArgument(99L, 2, 1, 3);
+        var parsed = dev.otectus.mcaconversations.network.SocialJournalActionC2SPacket.parseSyncRequest(formatted);
+        assertEquals(99L, parsed.requestId());
+        assertEquals(2, parsed.notesPage());
+        assertEquals(1, parsed.invitesPage());
+        assertEquals(3, parsed.lettersPage());
+        var legacyParsed = dev.otectus.mcaconversations.network.SocialJournalActionC2SPacket.parseSyncRequest("page=4");
+        assertEquals(0L, legacyParsed.requestId());
+        assertEquals(4, legacyParsed.notesPage());
+
+        ClientSocialSink.clearAll();
+        SocialJournalSyncS2CPacket cur = new SocialJournalSyncS2CPacket(
+                10L, 1L, 0, 3, 0, 2, 0, 2, 10, 0, 0, 0, 0, 0, 1L, List.of(), List.of(), List.of());
+        SocialJournalSyncS2CPacket superseded = new SocialJournalSyncS2CPacket(
+                10L, 1L, 0, 3, 0, 2, 0, 2, 10, 0, 0, 0, 0, 0, 1L, List.of(), List.of(), List.of());
+        SocialJournalSyncS2CPacket unsolicitedWrongPage = new SocialJournalSyncS2CPacket(
+                11L, 0L, 0, 3, 0, 2, 0, 2, 10, 0, 0, 0, 0, 0, 1L, List.of(), List.of(), List.of());
+        SocialJournalSyncS2CPacket matchingSolicited = new SocialJournalSyncS2CPacket(
+                10L, 2L, 2, 3, 1, 2, 0, 2, 10, 0, 0, 0, 0, 0, 1L, List.of(), List.of(), List.of());
+
+        assertFalse(ClientSocialSink.shouldAcceptSync(cur, superseded, true, 2L, 2, 1, 0));
+        assertFalse(ClientSocialSink.shouldAcceptSync(cur, unsolicitedWrongPage, true, 2L, 2, 1, 0));
+        assertTrue(ClientSocialSink.shouldAcceptSync(cur, matchingSolicited, true, 2L, 2, 1, 0));
+
+        SocialJournalSyncS2CPacket highPage = new SocialJournalSyncS2CPacket(
+                1L, 1L, 200, 256, 100, 200, 50, 150, 0, 0, 0, 0, 0, 0, 0L, List.of(), List.of(), List.of());
+        FriendlyByteBuf highBuf = new FriendlyByteBuf(Unpooled.buffer());
+        SocialJournalSyncS2CPacket.encode(highPage, highBuf);
+        SocialJournalSyncS2CPacket decodedHigh = SocialJournalSyncS2CPacket.decode(highBuf);
+        highBuf.release();
+        assertEquals(200, decodedHigh.pageIndex());
+        assertEquals(256, decodedHigh.pageCount());
+        assertEquals(100, decodedHigh.invitesPageIndex());
+        assertEquals(50, decodedHigh.lettersPageIndex());
+    }
+
+    @Test
+    void protocol13PersistsRevisionsHandlesNullNbtFiltersAndRepaginatesContiguously() {
+        // SJ-020: load(null) must not throw NPE
+        SocialLifeSavedData fromNull = SocialLifeSavedData.load(null);
+        assertEquals(0, fromNull.journalForPlayer(UUID.randomUUID()).size());
+        assertTrue(SocialLifeSavedData.CURRENT_JOURNAL_RECOVERY_VERSION >= 2);
+
+        SocialLifeSavedData life = SocialLifeSavedData.createEmptyForTest();
+        UUID player = UUID.randomUUID();
+        UUID alice = new UUID(100L, 1L);
+        UUID bob = new UUID(100L, 2L);
+        UUID carol = new UUID(100L, 3L);
+
+        SocialJournalService.recordDisclosurePure(
+                life, player, alice, "Alice", "farmer", Optional.of("Oakvale"),
+                Optional.of("baking"), Optional.empty(), Optional.empty(),
+                Optional.of("mem.prefix.1"), Optional.of("ms.prefix.1"), "friend", 10L);
+        SocialJournalService.recordDisclosurePure(
+                life, player, bob, "Bob", "smith", Optional.of("Ironridge"),
+                Optional.empty(), Optional.empty(), Optional.empty(),
+                Optional.empty(), Optional.empty(), "spouse", 5L);
+        SocialJournalService.recordDisclosurePure(
+                life, player, carol, "Carol", "cleric", Optional.of("Oakvale"),
+                Optional.empty(), Optional.empty(), Optional.empty(),
+                Optional.empty(), Optional.empty(), "acquaintance", 2L);
+        life.onVillagerRemoved(carol);
+
+        long revBeforeReload = life.journalRevision(player);
+        assertTrue(revBeforeReload > 0L);
+
+        // SJ-022: journalRevision must persist across save/load
+        SocialLifeSavedData reloaded = SocialLifeSavedData.load(life.save(new CompoundTag()));
+        assertEquals(revBeforeReload, reloaded.journalRevision(player));
+
+        // SJ-028: stripNoteKeysByPrefix must bump journalRevision and remove matching prefix keys
+        boolean stripped = reloaded.stripNoteKeysByPrefix(player, alice, "mem.prefix.", "ms.prefix.");
+        assertTrue(stripped);
+        assertTrue(reloaded.journalRevision(player) > revBeforeReload);
+        assertTrue(reloaded.note(player, alice).orElseThrow().sharedMemoryKeys().isEmpty());
+        assertTrue(reloaded.note(player, alice).orElseThrow().milestoneKeys().isEmpty());
+
+        // SJ-028: reconcilePlayerDeceasedFlags restores revived NPC cleanly
+        reloaded.reconcilePlayerDeceasedFlags(player, id -> false);
+        assertFalse(reloaded.note(player, carol).orElseThrow().deceased());
+        reloaded.reconcilePlayerDeceasedFlags(player, id -> id.equals(carol));
+        assertTrue(reloaded.note(player, carol).orElseThrow().deceased());
+
+        // SJ-036: server-side search, filter, and sort
+        var friendsOnly = SocialJournalService.buildSyncPacketPure(
+                reloaded, player, 1L, 0, 0, 0, "",
+                SocialJournalService.FILTER_FRIENDS, SocialJournalService.SORT_NAME,
+                SocialJournalService.NotePresentation::passthrough,
+                l -> new LetterSenders.Presentation(true, l.senderName(), l.subjectKey(), l.bodyKey(), l.settlementName().orElse("")),
+                inv -> Optional.of(inv.settlementName().orElse("")),
+                id -> "");
+        assertEquals(1, friendsOnly.notes().size());
+        assertEquals("Alice", friendsOnly.notes().get(0).displayName());
+
+        var familyOnly = SocialJournalService.buildSyncPacketPure(
+                reloaded, player, 2L, 0, 0, 0, "",
+                SocialJournalService.FILTER_FAMILY, SocialJournalService.SORT_NAME,
+                SocialJournalService.NotePresentation::passthrough,
+                l -> new LetterSenders.Presentation(true, l.senderName(), l.subjectKey(), l.bodyKey(), l.settlementName().orElse("")),
+                inv -> Optional.of(inv.settlementName().orElse("")),
+                id -> "");
+        assertEquals(1, familyOnly.notes().size());
+        assertEquals("Bob", familyOnly.notes().get(0).displayName());
+
+        var memoryOnly = SocialJournalService.buildSyncPacketPure(
+                reloaded, player, 3L, 0, 0, 0, "",
+                SocialJournalService.FILTER_IN_MEMORY, SocialJournalService.SORT_NAME,
+                SocialJournalService.NotePresentation::passthrough,
+                l -> new LetterSenders.Presentation(true, l.senderName(), l.subjectKey(), l.bodyKey(), l.settlementName().orElse("")),
+                inv -> Optional.of(inv.settlementName().orElse("")),
+                id -> "");
+        assertEquals(1, memoryOnly.notes().size());
+        assertEquals("Carol", memoryOnly.notes().get(0).displayName());
+
+        var searchOakvale = SocialJournalService.buildSyncPacketPure(
+                reloaded, player, 4L, 0, 0, 0, "oakvale",
+                SocialJournalService.FILTER_ALL, SocialJournalService.SORT_NAME,
+                SocialJournalService.NotePresentation::passthrough,
+                l -> new LetterSenders.Presentation(true, l.senderName(), l.subjectKey(), l.bodyKey(), l.settlementName().orElse("")),
+                inv -> Optional.of(inv.settlementName().orElse("")),
+                id -> "");
+        assertEquals(List.of("Alice", "Carol"),
+                searchOakvale.notes().stream().map(SocialJournalSyncS2CPacket.NoteEntry::displayName).toList());
+
+        // Protocol 13 SyncRequest round-trip with search/filter/sort
+        String arg = dev.otectus.mcaconversations.network.SocialJournalActionC2SPacket
+                .formatSyncArgument(77L, 1, 2, 3, "oak vale", SocialJournalService.FILTER_FRIENDS, SocialJournalService.SORT_NAME);
+        var parsed = dev.otectus.mcaconversations.network.SocialJournalActionC2SPacket.parseSyncRequest(arg);
+        assertEquals(77L, parsed.requestId());
+        assertEquals(1, parsed.notesPage());
+        assertEquals(2, parsed.invitesPage());
+        assertEquals(3, parsed.lettersPage());
+        assertEquals("oak vale", parsed.searchQuery());
+        assertEquals(SocialJournalService.FILTER_FRIENDS, parsed.filterMode());
+        assertEquals(SocialJournalService.SORT_NAME, parsed.sortMode());
+    }
+
+    @Test
+    void reconcilesArchivedDeceasedFlagsAtRecoveryV2AndScopesRevivedAffectedPlayers() {
+        // MC-007: spill player0 (already at recovery v2, empty pending refs) into archived storage.
+        SocialLifeSavedData life = SocialLifeSavedData.createEmptyForTest();
+        UUID player0 = new UUID(0L, 1000L);
+        UUID villagerV = new UUID(1L, 1000L);
+        SocialJournalService.recordDisclosurePure(
+                life, player0, villagerV, "Hannah", "farmer", Optional.of("Riverhold"),
+                Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
+                "friend", 1L);
+        life.setJournalRecoveryVersion(player0, SocialLifeSavedData.CURRENT_JOURNAL_RECOVERY_VERSION);
+
+        for (int p = 1; p <= SocialLifeSavedData.MAX_PLAYERS_JOURNAL + 2; p++) {
+            UUID pid = new UUID(0L, 2000L + p);
+            UUID nid = new UUID(1L, 2000L + p);
+            SocialJournalService.recordDisclosurePure(
+                    life, pid, nid, "Other" + p, "smith", Optional.empty(),
+                    Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
+                    "acquaintance", p);
+        }
+        assertTrue(life.isPlayerArchived(player0), "player0 should be archived after 256-player overflow");
+
+        // Reconcile archived deceased flags BEFORE hot restore clears archived status.
+        int updated = SocialJournalService.reconcileArchivedDeceasedIfNeededPure(
+                life, player0, id -> villagerV.equals(id));
+        assertEquals(1, updated);
+        assertFalse(life.isPlayerArchived(player0));
+        assertTrue(life.note(player0, villagerV).orElseThrow().deceased(),
+                "Archived recovery-v2 player must reflect deceased status on return");
+
+        // MC-011: onVillagerRevivedAffected returns ONLY players whose deceased flag actually flipped.
+        UUID unaffectedPlayer = new UUID(0L, 2001L);
+        assertEquals(Set.of(player0), life.onVillagerRevivedAffected(villagerV));
+        assertFalse(life.note(player0, villagerV).orElseThrow().deceased());
+        assertEquals(Set.of(), life.onVillagerRevivedAffected(villagerV),
+                "Second load of already-alive villager must affect zero players");
+        assertFalse(life.onVillagerRevivedAffected(villagerV).contains(unaffectedPlayer));
+    }
 }

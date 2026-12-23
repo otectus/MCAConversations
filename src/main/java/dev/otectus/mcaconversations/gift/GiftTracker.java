@@ -44,6 +44,10 @@ public final class GiftTracker {
         // An accepted gift is a real meeting whatever the gift-memory settings below say, so it
         // counts toward recognition on its own (Stability spec §8.5). It pays no familiarity.
         dev.otectus.mcaconversations.conversation.Relationships.creditGiftContact(villager, player);
+        try {
+            dev.otectus.mcaconversations.social.journal.OrganicSocialDirector.onGiftAccepted(villager, player);
+        } catch (Throwable ignored) {
+        }
         // Whether it helped is Townstead's to say, a tick from now (Townstead spec §14).
         GiftNeedObservation.onAccepted(villager, player,
                 String.valueOf(ForgeRegistries.ITEMS.getKey(stack.getItem())));
@@ -60,6 +64,30 @@ public final class GiftTracker {
             }
         }
 
+        recordGiftMemoryAndState(villager, player, stack, now);
+    }
+
+    /**
+     * Records contact, gratitude state, and last-gift memory when a promised delivery was fulfilled
+     * directly via {@link CommitmentObserver#tryFulfillPromisedGift}, without re-running commitment
+     * settlement a second time.
+     */
+    public static void recordPromisedGiftFulfilled(Entity villager, ServerPlayer player, ItemStack stack) {
+        if (villager == null || player == null || stack == null || stack.isEmpty()) {
+            return;
+        }
+        dev.otectus.mcaconversations.conversation.Relationships.creditGiftContact(villager, player);
+        try {
+            dev.otectus.mcaconversations.social.journal.OrganicSocialDirector.onGiftAccepted(villager, player);
+        } catch (Throwable ignored) {
+        }
+        GiftNeedObservation.onAccepted(villager, player,
+                String.valueOf(ForgeRegistries.ITEMS.getKey(stack.getItem())));
+        long now = WorldClock.gameTime(player.serverLevel());
+        recordGiftMemoryAndState(villager, player, stack, now);
+    }
+
+    private static void recordGiftMemoryAndState(Entity villager, ServerPlayer player, ItemStack stack, long now) {
         if (!McaConversationsConfig.COMMON.enableStates.get() && !McaConversationsConfig.COMMON.enableTemplates.get()) {
             return;
         }

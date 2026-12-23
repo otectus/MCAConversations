@@ -74,6 +74,14 @@
     "end_the_far_field_at_night": {
       "en": "the far field at night",
       "pt": "o campo distante à noite"
+    },
+    "end_a_jar_of_pearls": {
+      "en": "a wrapped parcel of pearls",
+      "pt": "um pacote de pérolas"
+    },
+    "end_a_pearl_parcel": {
+      "en": "my last consignment of ender pearls",
+      "pt": "minha última remessa de pérolas do ender"
     }
   },
   "episodes": [
@@ -89,9 +97,9 @@
       ],
       "slots": {
         "goods": [
-          "end_a_consignment_of_pearls",
-          "end_a_crate_of_dark_glass",
-          "end_a_box_of_stone_i_cannot_name"
+          "end_a_sack_of_pearls",
+          "end_a_jar_of_pearls",
+          "end_a_pearl_parcel"
         ],
         "cause": [
           "end_a_carrier_who_turned_back",
@@ -233,14 +241,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "That saves my season and gets buyers off my back. I'll pay full rate, no haggling.",
-                    "First person here to offer a hand before grilling me about where I'm from.",
-                    "Drop them off at the stall, not my house. At the stall I'm on the clock, at home I'm wiped out."
+                    "That saves my season and gets buyers off my back. I'll pay full rate, no haggling. Hand me an ender pearl with Gift within 4 days.",
+                    "First person here to offer a hand before grilling me about where I'm from. Hand me an ender pearl with Gift within 4 days.",
+                    "Hand me an ender pearl with Gift within 4 days. At the stall I'm on the clock, at home I'm wiped out."
                   ],
                   "pt": [
-                    "Isso salva a estação e tira os clientes do meu pé. Pago o preço cheio, sem pechincha.",
-                    "Primeira pessoa aqui que oferece ajuda antes de me interrogar sobre de onde eu vim.",
-                    "Traz na barraca, não lá em casa. Na barraca eu tô trabalhando, em casa eu só quero descansar."
+                    "Isso salva a estação e tira os clientes do meu pé. Pago o preço cheio, sem pechincha. Me entrega uma pérola do ender com Presentear em até 4 dias.",
+                    "Primeira pessoa aqui que oferece ajuda antes de me interrogar sobre de onde eu vim. Me entrega uma pérola do ender com Presentear em até 4 dias.",
+                    "Traz com Presentear, não lá em casa. Na barraca eu tô trabalhando, em casa eu só quero descansar."
                   ]
                 }
               }
@@ -291,6 +299,122 @@
                     "Oito dias de barraca fechada. Conta doída, e eu fugi dela a semana toda porque você tem razão.",
                     "Melhor oito dias na lama do que mais uma carta educada. Acho que faltava esse empurrão.",
                     "Vou pela estrada de baixo, então. Demora mais, mas passo por menos vilas me encarando."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Notes are paused.",
+            "pt": "Anotações paradas."
+          },
+          "lines": {
+            "en": [
+              "My desk is stacked waiting on an ender pearl. Hand it over with Gift anytime within 4 days.",
+              "Paused my drafts till an ender pearl shows up — use Gift while holding it.",
+              "Everything's marked and waiting for an ender pearl. You've got 4 days to pass it over with Gift."
+            ],
+            "pt": [
+              "Mesa empilhada só esperando uma pérola do ender. Entrega com Presentear em até 4 dias.",
+              "Parei os rascunhos até chegar uma pérola do ender — usa Presentear segurando o item.",
+              "Tudo marcado esperando uma pérola do ender. Você tem 4 dias pra passar com Presentear."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Just an ender pearl — use Gift while holding it within 4 days from when you offered.",
+                    "Bring an ender pearl to my desk and pass it with Gift inside 4 days.",
+                    "All that's missing is an ender pearl. Hand it over with Gift anytime inside 4 days."
+                  ],
+                  "pt": [
+                    "Só uma pérola do ender — usa Presentear segurando o item em até 4 dias de quando ofereceu.",
+                    "Traz uma pérola do ender aqui na mesa e entrega com Presentear dentro de 4 dias.",
+                    "Só falta uma pérola do ender. Passa com Presentear dentro de 4 dias."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Splendid — plenty of cross-referencing to do while you track it down.",
+                    "Good of you to check in. Bring it whenever your errands bring you back.",
+                    "No alarm yet. My ink stays capped till you've got it."
+                  ],
+                  "pt": [
+                    "Ótimo — tenho bastante conferência pra fazer enquanto você busca.",
+                    "Bom você passar pra avisar. Traz quando suas voltas te trouxerem aqui.",
+                    "Sem pressa ainda. Minha tinta fica tampada esperando você."
                   ]
                 }
               }
@@ -368,6 +492,125 @@
                     "Estrada vazia por quilômetros. Dormi melhor no relento lá fora do que na minha cama o ano todo.",
                     "Oito dias sem ninguém me secando. Só notei a tensão quando meus ombros finalmente baixaram.",
                     "Chuva no terceiro dia, ensopado bom no quinto, e uma hora de papo sobre cabras no sexto."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Worked around it.",
+            "pt": "Contornei o problema."
+          },
+          "lines": {
+            "en": [
+              "After 4 days without an ender pearl, I had to substitute notes and salvage the draft.",
+              "My 4-day margin closed on an ender pearl, so I pieced together an alternate method.",
+              "Moved ahead without an ender pearl once the window passed. Slowed me down, nothing fatal."
+            ],
+            "pt": [
+              "Depois de 4 dias sem uma pérola do ender, tive que adaptar as notas e salvar o rascunho.",
+              "Meu prazo de 4 dias venceu sem uma pérola do ender, então montei um caminho alternativo.",
+              "Segui adiante sem uma pérola do ender quando passou o tempo. Atrasou um pouco, mas nada grave."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Think nothing of it — travelers rarely keep tidy calendars.",
+                    "Refreshingly honest. Far better than promising a second time and vanishing.",
+                    "We're quite square. Scholars adapt or get nothing written."
+                  ],
+                  "pt": [
+                    "Não se preocupe — viajante raramente tem agenda certinha.",
+                    "Sinceridade rara. Muito melhor que prometer de novo e sumir.",
+                    "Estamos quites. Quem estuda aprende a se adaptar ou não termina nada."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Clumsier margins, accurate enough to stand up to scrutiny.",
+                    "Took twice the candle wax, though the conclusions came out sound.",
+                    "Serviceable work — and a pointed reminder to keep backups locked away."
+                  ],
+                  "pt": [
+                    "Margens meio apertadas, mas fiel o bastante pra aguentar revisão.",
+                    "Gastou o dobro de vela, só que o resultado saiu firme.",
+                    "Serviu bem — e me lembrou de guardar reserva trancada."
                   ]
                 }
               }

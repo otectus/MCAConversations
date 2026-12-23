@@ -81,6 +81,9 @@ public final class AttentionProviders {
         if (!rules.rules(AttentionRule.Provider.TOWNSTEAD_NEED).isEmpty()) {
             needs(villager, now, out);
         }
+        if (!rules.rules(AttentionRule.Provider.KINGDOMS_AUDIENCE).isEmpty()) {
+            kingdomsAudience(villager, player, today, out);
+        }
         return out;
     }
 
@@ -229,6 +232,40 @@ public final class AttentionProviders {
         }
         out.add(new AttentionCandidate(AttentionRule.Provider.TOWNSTEAD_NEED, primary, "need:" + primary, band, true,
                 "wellbeing", PreviewDisclosure.CATEGORY, 0L, band == 2 ? 90 : 55));
+    }
+
+    static void kingdomsAudience(Entity villager, ServerPlayer player, long today, List<AttentionCandidate> out) {
+        if (!dev.otectus.mcaconversations.compat.KingdomAudienceBridge.isAvailable()) {
+            return;
+        }
+        dev.otectus.mcaconversations.compat.KingdomAudienceBridge.attentionSignal(player, villager)
+                .ifPresent(sig -> {
+                    String routeTopic = routeTopicForKingdomsCategory(sig.category());
+                    String opp = sig.urgent() ? "urgent" : "routine";
+                    out.add(new AttentionCandidate(
+                            AttentionRule.Provider.KINGDOMS_AUDIENCE,
+                            opp,
+                            sig.sourceKey(),
+                            sig.revision(),
+                            true,
+                            routeTopic,
+                            PreviewDisclosure.KNOWN_SUBJECT,
+                            today,
+                            sig.urgent() ? 78 : 58));
+                });
+    }
+
+    private static String routeTopicForKingdomsCategory(String categoryId) {
+        if (categoryId == null) return "kingdom_politics_staffing";
+        return switch (categoryId) {
+            case "mcakingdoms:local_affairs" -> "kingdom_local_affairs";
+            case "mcakingdoms:diplomacy" -> "kingdom_diplomacy";
+            case "mcakingdoms:treasury" -> "kingdom_treasury";
+            case "mcakingdoms:justice" -> "kingdom_justice";
+            case "mcakingdoms:defence", "mcakingdoms:espionage" -> "kingdom_defence";
+            case "mcaconversations:work", "work" -> "kingdom_treasury";
+            default -> "kingdom_politics_staffing";
+        };
     }
 
     /** Need sources a pair may still hold a record for, so a resolved need can be retired. */

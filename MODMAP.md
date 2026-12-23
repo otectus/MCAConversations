@@ -34,11 +34,11 @@ dev.otectus.mcaconversations.check                   8 files
 dev.otectus.mcaconversations.client                  6 files
 dev.otectus.mcaconversations.client.attention        5 files
 dev.otectus.mcaconversations.client.camera           4 files
-dev.otectus.mcaconversations.client.dialogue         39 files
+dev.otectus.mcaconversations.client.dialogue         41 files
 dev.otectus.mcaconversations.client.dialogue.cinematic 14 files
 dev.otectus.mcaconversations.client.dialogue.cinematic.crime 1 file
 dev.otectus.mcaconversations.client.dialogue.cinematic.quests 1 file
-dev.otectus.mcaconversations.client.dialogue.dev     5 files
+dev.otectus.mcaconversations.client.dialogue.dev     6 files
 dev.otectus.mcaconversations.client.dialogue.emotion 10 files
 dev.otectus.mcaconversations.client.emotecraft       1 file
 dev.otectus.mcaconversations.client.expression       6 files
@@ -48,7 +48,7 @@ dev.otectus.mcaconversations.client.kingdoms         3 files
 dev.otectus.mcaconversations.client.romantic         1 file
 dev.otectus.mcaconversations.client.socialexpansion  2 files
 dev.otectus.mcaconversations.client.speech           6 files
-dev.otectus.mcaconversations.client.townstead        8 files
+dev.otectus.mcaconversations.client.townstead        10 files
 dev.otectus.mcaconversations.command                 12 files
 dev.otectus.mcaconversations.compat                  111 files
 dev.otectus.mcaconversations.compat.capitals         3 files
@@ -86,14 +86,14 @@ dev.otectus.mcaconversations.identity                10 files
 dev.otectus.mcaconversations.interiority             2 files
 dev.otectus.mcaconversations.locale                  3 files
 dev.otectus.mcaconversations.mixin                   14 files
-dev.otectus.mcaconversations.mixin.client            20 files
+dev.otectus.mcaconversations.mixin.client            21 files
 dev.otectus.mcaconversations.network                 40 files
 dev.otectus.mcaconversations.personality             3 files
 dev.otectus.mcaconversations.profession              4 files
 dev.otectus.mcaconversations.progress                13 files
 dev.otectus.mcaconversations.scene                   21 files
 dev.otectus.mcaconversations.season                  4 files
-dev.otectus.mcaconversations.social                  1 file
+dev.otectus.mcaconversations.social                  2 files
 dev.otectus.mcaconversations.social.activity         3 files
 dev.otectus.mcaconversations.social.ambition         4 files
 dev.otectus.mcaconversations.social.budget           2 files
@@ -113,7 +113,7 @@ dev.otectus.mcaconversations.social.information      3 files
 dev.otectus.mcaconversations.social.initiative       1 file
 dev.otectus.mcaconversations.social.institution      3 files
 dev.otectus.mcaconversations.social.invitation       6 files
-dev.otectus.mcaconversations.social.journal          5 files
+dev.otectus.mcaconversations.social.journal          6 files
 dev.otectus.mcaconversations.social.memory           3 files
 dev.otectus.mcaconversations.social.migration        1 file
 dev.otectus.mcaconversations.social.network          3 files
@@ -184,10 +184,13 @@ Run `check_mod.py` for a full consistency check (missing models, lang keys, text
 
 
 
+
+
+
+
 ## Current focus
 
-2.0.4 (Forge `1.20.1`, **protocol 10** `SimpleChannel`, full feature parity with NeoForge `1.21.1` `2.0.4`):
-Comprehensive EN/PT-BR/PT-PT dialogue overhaul & redrawn icons, Townstead character ownership/privacy/promise/letter safeguards + thirst wellbeing check-in, Social Journal recovery/revisioned pagination (`MAX_ENCODED_BYTES = 24,576`) & per-player overflow archival (`mcaconversations_journal_<uuid>`), actionable `STATE_CHANGE` village news & `StateChangeNoticeLedger` crowd coordination, MCA: Mob Compatibility `0.4.3` coverage (`fantasy_factions_ways`, `millager_watch`, 19 sub-roles, `docs/MOBCOMPAT-0.4.3-COVERAGE.md`), Quests interop (`mcaconversations:talk_about` speaker constraints, `SocialLifeSavedData`-persisted `mcaconversations:unlock_topic`), and shared head-centered `SpeakerPortraitRenderer` — building on Living Social World `2.0.0–2.0.3` (Heartstead, Vampirism & Werewolves, Romantic & Social Expansion, Cinematic feature parity, shader-safe overhead speech bubbles, and standalone `api.v1`).
+2.1.2 (Forge `1.20.1`, **protocol 13** `SimpleChannel`, full feature parity with NeoForge `1.21.1` `2.1.2`). Built on Forge `47.4.10` (verified on `47.4.23`) and MCA Reborn `7.7.6+1.20.1`, verified across the 10-version MCA probe matrix (`7.6.20`–`7.7.6+1.20.1`), Townstead (`0.8.2+1.20.1` with MCA `7.7.5`/`7.7.6` and legacy `0.7.6+1.20.1` with MCA `7.6.26` + Architectury `9.2.14` + Patchouli), MCA: Kingdoms `0.6.2`, Heartstead, Vampirism & Werewolves, Romantic & Social Expansion, MobCompat `0.4.3`, MCA Capitals `1.3.6`, and updated compile-only sibling APIs (`mcaquests 2.0.6`, `mcareputation 0.7.3`, `mcacrime 1.0.6`). Ships the Living Social Journal overhaul (search/filter/sort, organic disclosures/letters/condolences, six-audience standing with settlement context, localized return cards, negative-heart role demotion, protocol 13 three-collection pagination inside `MAX_ENCODED_BYTES = 24,576`), promised supply-item gift fulfillment (`CommitmentObserver`), 61 expanded profession work scenes & 21 `pt_pt` personality overlays, Kingdoms Espionage/War Room/overhead attention/SPI providers, canonical MobCompat actor identity (`CanonicalActorIds`), and C01–C07 / J02 stability hardening (`TalkOwnershipCoordinator`, `InteractScreenLegacyTalkMixin`, `RpgDialogueHudCoordinator`, `TownsteadSpecialActionsClient`, `TownsteadDialogueGuiOverride`, `ClientDynamicAudienceState`, `/conversations client trace`).
 
 ## History Summary (1.8.0 – 1.8.7)
 

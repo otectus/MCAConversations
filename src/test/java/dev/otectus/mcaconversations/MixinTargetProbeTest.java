@@ -2,6 +2,11 @@ package dev.otectus.mcaconversations;
 
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
+import org.objectweb.asm.AnnotationVisitor;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassVisitor;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Shadow;
 
 import java.io.File;
@@ -179,7 +184,123 @@ class MixinTargetProbeTest {
         if (mixin.equals("InteractScreenChoiceMixin")) {
             checkQuestionCapture(jar, target, problems);
         }
+        checkDeclaredInjectTargets(jar, mixin, compiled.classFile(), target, problems);
+        checkDialogueSecurityPriority(mixin, compiled.classFile(), problems);
         checkShadows(jar, mixin, compiled.binaryName(), target, problems);
+    }
+
+    /**
+     * Strict: every {@code @Inject(method = ...)} annotation on an MCA mixin must resolve at least
+     * one declared method name directly on {@code target} (not merely inherited from a superclass
+     * like {@code Screen}), so {@code require = 0} cannot silently leave dead hooks (MC-001).
+     */
+    private static void checkDeclaredInjectTargets(Path jar, String mixin, Path classFile,
+                                                   Class<?> target, List<String> problems) {
+        try {
+            byte[] bytes = Files.readAllBytes(classFile);
+            new ClassReader(bytes).accept(new ClassVisitor(Opcodes.ASM9) {
+                @Override
+                public MethodVisitor visitMethod(int access, String methodName, String desc,
+                                                 String sig, String[] exceptions) {
+                    return new MethodVisitor(Opcodes.ASM9) {
+                        @Override
+                        public AnnotationVisitor visitAnnotation(String annDesc, boolean visible) {
+                            if (!"Lorg/spongepowered/asm/mixin/injection/Inject;".equals(annDesc)) {
+                                return null;
+                            }
+                            List<String> rawTargets = new ArrayList<>();
+                            return new AnnotationVisitor(Opcodes.ASM9) {
+                                @Override
+                                public AnnotationVisitor visitArray(String name) {
+                                    if (!"method".equals(name)) {
+                                        return null;
+                                    }
+                                    return new AnnotationVisitor(Opcodes.ASM9) {
+                                        @Override
+                                        public void visit(String ignored, Object value) {
+                                            if (value instanceof String s) {
+                                                rawTargets.add(s);
+                                            }
+                                        }
+                                    };
+                                }
+
+                                @Override
+                                public void visitEnd() {
+                                    if (rawTargets.isEmpty()) {
+                                        return;
+                                    }
+                                    boolean anyDeclared = false;
+                                    for (String raw : rawTargets) {
+                                        String mName = extractInjectMethodName(raw);
+                                        if ("<init>".equals(mName)
+                                                ? target.getDeclaredConstructors().length > 0
+                                                : declaresMethod(target, mName)) {
+                                            anyDeclared = true;
+                                            break;
+                                        }
+                                    }
+                                    if (!anyDeclared) {
+                                        problems.add(jar.getFileName() + ": " + mixin + "." + methodName
+                                                + " @Inject targets " + rawTargets
+                                                + ", none of which are declared directly on " + target.getName()
+                                                + " (inherited methods fail silently with require = 0)");
+                                    }
+                                }
+                            };
+                        }
+                    };
+                }
+            }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    /** Enforces XM-001 priority ordering (< 1000) so MCAMobCompatibility security gates execute first. */
+    private static void checkDialogueSecurityPriority(String mixin, Path classFile, List<String> problems) {
+        if (!"InteractionDialogueInitMessageMixin".equals(mixin)
+                && !"InteractionDialogueMessageMixin".equals(mixin)) {
+            return;
+        }
+        try {
+            int[] priority = {1000};
+            new ClassReader(Files.readAllBytes(classFile)).accept(new ClassVisitor(Opcodes.ASM9) {
+                @Override
+                public AnnotationVisitor visitAnnotation(String annDesc, boolean visible) {
+                    if (!"Lorg/spongepowered/asm/mixin/Mixin;".equals(annDesc)) {
+                        return null;
+                    }
+                    return new AnnotationVisitor(Opcodes.ASM9) {
+                        @Override
+                        public void visit(String name, Object value) {
+                            if ("priority".equals(name) && value instanceof Integer p) {
+                                priority[0] = p;
+                            }
+                        }
+                    };
+                }
+            }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+            if (priority[0] >= 1000) {
+                problems.add(mixin + " must declare @Mixin(priority < 1000) (found " + priority[0]
+                        + ") so MCAMobCompatibility/McaDialogueHook security gates execute first (XM-001)");
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private static String extractInjectMethodName(String raw) {
+        String s = raw == null ? "" : raw.trim();
+        int semi = s.indexOf(';');
+        if (semi >= 0 && s.startsWith("L")) {
+            s = s.substring(semi + 1);
+        }
+        int paren = s.indexOf('(');
+        if (paren >= 0) {
+            s = s.substring(0, paren);
+        }
+        return s;
     }
 
     /**
@@ -318,8 +439,8 @@ class MixinTargetProbeTest {
         return false;
     }
 
-    /** A compiled mixin: its binary name, for reflection, and the MCA classes it names as targets. */
-    private record CompiledMixin(String binaryName, Set<String> targets) {
+    /** A compiled mixin: its binary name, class file path, and the MCA classes it names as targets. */
+    private record CompiledMixin(String binaryName, Path classFile, Set<String> targets) {
     }
 
     /** Mixin simple name to the MCA class names its compiled form mentions. */
@@ -347,7 +468,7 @@ class MixinTargetProbeTest {
                         String binaryName = MIXIN_PACKAGE + "."
                                 + relative.substring(0, relative.length() - ".class".length())
                                         .replace('/', '.');
-                        out.put(name, new CompiledMixin(binaryName, targets));
+                        out.put(name, new CompiledMixin(binaryName, p, targets));
                     }
                 } catch (IOException e) {
                     throw new UncheckedIOException(e);

@@ -690,14 +690,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Do that and %2$s is back up by Thursday. Then I can focus on who's pinching my catch.",
-                    "Good. I'll run a fresh line higher up out of sight and leave the old one out as bait.",
-                    "Deal. First hare out of it is yours, and don't bother arguing with me about it."
+                    "Do that and %2$s is back up inside 3 days. Then I can focus on who's pinching my catch. Just use Gift while holding string.",
+                    "Good. I'll run a fresh line higher up out of sight and leave the old one out as bait. Hand me string with Gift within 3 days.",
+                    "Deal. First hare out of it is yours, and don't bother arguing with me about it. Hand me string with Gift within 3 days."
                   ],
                   "pt": [
-                    "Trazendo isso, até quinta %2$s volta a rodar. Aí descubro quem tá passando a mão.",
-                    "Ótimo. Monto uma linha nova mais pro alto e deixo a velha armada só de chamariz.",
-                    "Fechado. A primeira lebre que cair é sua, e nem adianta querer recusar."
+                    "Trazendo isso, até dentro de 3 dias %2$s volta a rodar. Aí descubro quem tá passando a mão. Me entrega linha com Presentear em até 3 dias.",
+                    "Ótimo. Monto uma linha nova mais pro alto e deixo a velha armada só de chamariz. Me entrega linha com Presentear em até 3 dias.",
+                    "Fechado. A primeira lebre que cair é sua, e nem adianta querer recusar. Me entrega linha com Presentear em até 3 dias."
                   ]
                 }
               }
@@ -747,6 +747,122 @@
                     "Já pensei, tô enrolando. Depois de ver a cara vou ter que agir, e espero que não seja vizinho.",
                     "Duas horas no frio antes de clarear pra flagrar um vizinho. Plano certo, manhã horrível.",
                     "Se for quem eu penso, tem quatro crianças com fome naquela casa. Aí o assunto vira outro."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Waiting on kit.",
+            "pt": "Esperando o equipamento."
+          },
+          "lines": {
+            "en": [
+              "Still running light till string turns up. Hand it over with Gift within 3 days.",
+              "Gear's laid out waiting on string — hold it and use Gift when you pass by.",
+              "Holding off my next round till string comes in. Anytime in the next 3 days with Gift."
+            ],
+            "pt": [
+              "Ainda saindo desfalcado até aparecer linha. Entrega com Presentear em até 3 dias.",
+              "Equipamento aberto esperando linha — segura na mão e usa Presentear quando passar.",
+              "Segurando a próxima ronda até chegar linha. Qualquer hora em 3 dias com Presentear."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Need string — hold it and use Gift on me inside 3 days.",
+                    "Hand me string with Gift within 3 days so I can square my gear away.",
+                    "Just string, passed over using Gift before our 3-day clock runs down."
+                  ],
+                  "pt": [
+                    "Preciso de linha — segura na mão e usa Presentear comigo dentro de 3 dias.",
+                    "Me entrega linha com Presentear em até 3 dias pra eu ajeitar o equipamento.",
+                    "Só linha, entregue usando Presentear antes dos 3 dias acabarem."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Copy that. I'll stay sharp till you get back with it.",
+                    "Appreciate the heads-up. Find me on post when you've got it.",
+                    "Good to hear — I'll be right along my usual post."
+                  ],
+                  "pt": [
+                    "Entendido. Sigo atento até você voltar com isso.",
+                    "Valeu pelo aviso. Me procura no posto quando estiver na mão.",
+                    "Bom saber — vou estar por aqui no mesmo trecho."
                   ]
                 }
               }
@@ -821,6 +937,125 @@
                     "Foi prático. Quem caça o próprio jantar larga o meu em paz, e ainda fico com fama boa.",
                     "Melhor que expor a família pra vila inteira e ganhar vizinho que nem olha na minha cara.",
                     "Minha avó teria soltado os cachorros neles. Vai ver ela tinha razão, mas eu fiz do meu jeito."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Patched my kit.",
+            "pt": "Remendei meu kit."
+          },
+          "lines": {
+            "en": [
+              "Window closed on string after 3 days, so I scrounged field spares and kept moving.",
+              "Couldn't wait past 3 days without string. Rigged a field fix and took my shift anyway.",
+              "Sorted my own kit once 3 days slipped by without string. No harm done."
+            ],
+            "pt": [
+              "O prazo de 3 dias fechou sem linha, então catei sobra em campo e segui.",
+              "Não dava pra esperar mais de 3 dias sem linha. Fiz um quebra-galho e assumi o turno.",
+              "Ajeitei meu equipamento sozinho depois de 3 dias sem linha. Sem estresse."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Happens out here. Straight talk clears the ledger fast.",
+                    "No grudge — I've missed worse rendezvous than a supply drop.",
+                    "You're good. Next time the trail's calmer, we'll call it square."
+                  ],
+                  "pt": [
+                    "Acontece nesse ramo. Papo reto limpa a conta rápido.",
+                    "Sem bronca — já perdi coisa pior que entrega atrasada.",
+                    "Tá tranquilo. Da próxima vez com a estrada calma a gente compensa."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Ugly rigging, solid enough to survive a wet patrol.",
+                    "Not pretty, didn't snap when it mattered — that's my bar.",
+                    "Bought me enough time to restock properly without skipping watch."
+                  ],
+                  "pt": [
+                    "Feio de ver, firme o bastante pra aguentar patrulha na chuva.",
+                    "Sem beleza, mas não falhou na hora H — pra mim basta.",
+                    "Me ganhou tempo pra repor direito sem furar a guarda."
                   ]
                 }
               }

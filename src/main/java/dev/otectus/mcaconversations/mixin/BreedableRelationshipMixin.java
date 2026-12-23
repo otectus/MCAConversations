@@ -3,6 +3,7 @@ package dev.otectus.mcaconversations.mixin;
 import dev.otectus.mcaconversations.McaConversations;
 import dev.otectus.mcaconversations.compat.mca.McaHandles;
 import dev.otectus.mcaconversations.gift.GiftTracker;
+import dev.otectus.mcaconversations.history.CommitmentObserver;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -11,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Records accepted gifts for the gratitude state and the {@code last_gift_item} template variable.
@@ -50,6 +52,41 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 }, remap = false)
 public abstract class BreedableRelationshipMixin {
 
+    @Inject(method = "giveGift", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
+    private void mcaconversations$onGiveGift(ServerPlayer player, @Coerce Object memories, CallbackInfo ci) {
+        if (player == null) {
+            return;
+        }
+        ItemStack held = player.getMainHandItem();
+        if (held.isEmpty()) {
+            return;
+        }
+        try {
+            McaHandles.relationshipVillager(this).ifPresent(villager -> {
+                if (CommitmentObserver.tryFulfillPromisedGift(villager, player, held)) {
+                    ci.cancel();
+                }
+            });
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("Promised-gift delivery hook failed; falling back to MCA gift", t);
+        }
+    }
+
+    @Inject(method = "handleSpecialCaseGift", at = @At("RETURN"), require = 0, remap = false)
+    private void mcaconversations$onSpecialCaseGift(ServerPlayer player, ItemStack stack,
+                                                    CallbackInfoReturnable<Boolean> cir) {
+        if (player == null || cir == null || !cir.getReturnValueZ()) {
+            return;
+        }
+        try {
+            McaHandles.relationshipVillager(this).ifPresent(villager ->
+                    dev.otectus.mcaconversations.conversation.Relationships
+                            .creditSpecialCaseGiftContact(villager, player));
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("Special-case gift journal hook failed; ignoring", t);
+        }
+    }
+
     @Inject(method = "acceptGift", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;split(I)Lnet/minecraft/world/item/ItemStack;",
             shift = At.Shift.BEFORE, remap = true), require = 0, remap = false)
@@ -58,8 +95,10 @@ public abstract class BreedableRelationshipMixin {
         try {
             McaHandles.relationshipVillager(this)
                     .ifPresent(villager -> {
-                        dev.otectus.mcaconversations.compat.HeartsteadChatCoordination
-                                .wasRecentlyHandledByHeartsteadGift(villager, player);
+                        if (dev.otectus.mcaconversations.compat.HeartsteadChatCoordination
+                                .wasRecentlyHandledByHeartsteadGift(villager, player)) {
+                            return;
+                        }
                         GiftTracker.recordAcceptedGift(villager, player, stack.copyWithCount(1));
                     });
         } catch (Throwable t) {

@@ -90,6 +90,10 @@
     "the_night_boots": {
       "en": "the patrol boots",
       "pt": "as botas de ronda"
+    },
+    "a_split_palisade": {
+      "en": "a split palisade plank",
+      "pt": "uma tábua rachada na paliçada"
     }
   },
   "episodes": [
@@ -108,16 +112,15 @@
           "granary_corner"
         ],
         "fault": [
-          "a_gap_in_the_torches",
           "a_rotten_post",
           "a_gate_that_sticks",
-          "no_line_of_sight"
+          "a_split_palisade"
         ]
       },
       "commitment": {
         "id": "work.guard.bring_timber",
         "resolver": "gift_tag_received",
-        "target": "registry_id:minecraft:oak_planks",
+        "target": "registry_id:minecraft:planks",
         "due_after_days": 3
       },
       "states": [
@@ -253,14 +256,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Deal. We patch it this week, and I stop nagging the council about %2$s.",
-                    "One afternoon to fix a month of headaches. Don't expect a speech, just my thanks.",
-                    "Meet me by %2$s around dusk. I've had nails and a hammer ready for two weeks."
+                    "Deal. We patch it this week, and I stop nagging the council about %2$s. Hand me planks with Gift within 3 days.",
+                    "One afternoon to fix a month of headaches. Don't expect a speech, just my thanks. Hand me planks with Gift within 3 days.",
+                    "Hand me planks with Gift within 3 days and we'll patch %2$s. I've had nails and a hammer ready for two weeks."
                   ],
                   "pt": [
-                    "Fechado. A gente arruma essa semana e eu paro de cobrar o conselho sobre %2$s.",
-                    "Uma tarde pra resolver um mês de dor de cabeça. Não faço discurso, mas valeu mesmo.",
-                    "Me encontra indo até %2$s ao escurecer. Faz duas semanas que deixei martelo e prego prontos."
+                    "Fechado. A gente arruma essa semana e eu paro de cobrar o conselho sobre %2$s. Me entrega tábuas com Presentear em até 3 dias.",
+                    "Uma tarde pra resolver um mês de dor de cabeça. Não faço discurso, mas valeu mesmo. Me entrega tábuas com Presentear em até 3 dias.",
+                    "Me encontra indo até %2$s ao escurecer. Faz duas semanas que deixei martelo e prego prontos. Me entrega tábuas com Presentear em até 3 dias."
                   ]
                 }
               }
@@ -309,6 +312,122 @@
                     "Pra acharem que faço escândalo com %2$s? Só dá pra gritar alarme uma vez antes de ignorarem.",
                     "Se eu gritar emergência, tiram dois da vigia do rio. Aí quem perde o sono com o rio sou eu.",
                     "Fácil falar quando sua palavra não paga o salário. Prefiro parecer sem graça e ter crédito."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Waiting on kit.",
+            "pt": "Esperando o equipamento."
+          },
+          "lines": {
+            "en": [
+              "Still running light till planks turns up. Hand it over with Gift within 3 days.",
+              "Gear's laid out waiting on planks — hold it and use Gift when you pass by.",
+              "Holding off my next round till planks comes in. Anytime in the next 3 days with Gift."
+            ],
+            "pt": [
+              "Ainda saindo desfalcado até aparecer tábuas. Entrega com Presentear em até 3 dias.",
+              "Equipamento aberto esperando tábuas — segura na mão e usa Presentear quando passar.",
+              "Segurando a próxima ronda até chegar tábuas. Qualquer hora em 3 dias com Presentear."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Need planks — hold it and use Gift on me inside 3 days.",
+                    "Hand me planks with Gift within 3 days so I can square my gear away.",
+                    "Just planks, passed over using Gift before our 3-day clock runs down."
+                  ],
+                  "pt": [
+                    "Preciso de tábuas — segura na mão e usa Presentear comigo dentro de 3 dias.",
+                    "Me entrega tábuas com Presentear em até 3 dias pra eu ajeitar o equipamento.",
+                    "Só tábuas, entregue usando Presentear antes dos 3 dias acabarem."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Copy that. I'll stay sharp till you get back with it.",
+                    "Appreciate the heads-up. Find me on post when you've got it.",
+                    "Good to hear — I'll be right along my usual post."
+                  ],
+                  "pt": [
+                    "Entendido. Sigo atento até você voltar com isso.",
+                    "Valeu pelo aviso. Me procura no posto quando estiver na mão.",
+                    "Bom saber — vou estar por aqui no mesmo trecho."
                   ]
                 }
               }

@@ -94,6 +94,20 @@ public final class RelationshipSavedData extends SavedData {
         return byVillager.size();
     }
 
+    /** Returns all villager UUIDs that have a recorded relationship entry with {@code playerId}. */
+    public java.util.Set<UUID> villagerIdsForPlayer(UUID playerId) {
+        if (playerId == null) {
+            return java.util.Set.of();
+        }
+        java.util.Set<UUID> out = new java.util.LinkedHashSet<>();
+        for (Map.Entry<UUID, Map<UUID, RelationshipRecord>> e : byVillager.entrySet()) {
+            if (e.getValue().containsKey(playerId)) {
+                out.add(e.getKey());
+            }
+        }
+        return java.util.Set.copyOf(out);
+    }
+
     @Override
     public CompoundTag save(CompoundTag root) {
         ListTag villagers = new ListTag();

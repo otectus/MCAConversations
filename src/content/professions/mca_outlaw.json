@@ -227,14 +227,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Alright. Writing the sum on my bench, and you're getting every coin back.",
-                    "Cuts two years down to one. Not getting soft on you, just know that's a real dent.",
-                    "Careful handing me coin in daylight. Neighbors here love assuming the worst."
+                    "Alright. Writing the sum on my bench, and you're getting every coin back. Hand me a coin or emerald with Gift within 4 days.",
+                    "Cuts two years down to one. Not getting soft on you, just know that's a real dent. Hand me a coin or emerald with Gift within 4 days.",
+                    "Careful handing me coin in daylight. Neighbors here love assuming the worst. Hand me a coin or emerald with Gift within 4 days."
                   ],
                   "pt": [
-                    "Fechado. Vou riscar a conta na bancada e você recebe cada moeda de volta.",
-                    "Corta dois anos pra um. Não vou fazer cena, mas isso alivia demais.",
-                    "Cuidado me passando moeda de dia. Os vizinhos daqui adoram pensar besteira."
+                    "Fechado. Vou riscar a conta com Presentear e você recebe cada moeda de volta.",
+                    "Corta dois anos pra um. Não vou fazer cena, mas isso alivia demais. Me entrega uma moeda ou esmeralda com Presentear em até 4 dias.",
+                    "Cuidado me passando moeda de dia. Os vizinhos daqui adoram pensar besteira. Me entrega uma moeda ou esmeralda com Presentear em até 4 dias."
                   ]
                 }
               }
@@ -278,6 +278,122 @@
                     "Fazer quem eu lesei fingir educação na própria porta? Isso ia servir só pra mim.",
                     "Só se me chamarem. Já invadi a vida dessa gente uma vez.",
                     "Mandei dois bilhetes curtos. Só os fatos, sem pedir resposta. É o limite sem convite."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Waiting on kit.",
+            "pt": "Esperando o equipamento."
+          },
+          "lines": {
+            "en": [
+              "Still running light till a coin or emerald turns up. Hand it over with Gift within 4 days.",
+              "Gear's laid out waiting on a coin or emerald — hold it and use Gift when you pass by.",
+              "Holding off my next round till a coin or emerald comes in. Anytime in the next 4 days with Gift."
+            ],
+            "pt": [
+              "Ainda saindo desfalcado até aparecer uma moeda ou esmeralda. Entrega com Presentear em até 4 dias.",
+              "Equipamento aberto esperando uma moeda ou esmeralda — segura na mão e usa Presentear quando passar.",
+              "Segurando a próxima ronda até chegar uma moeda ou esmeralda. Qualquer hora em 4 dias com Presentear."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Need a coin or emerald — hold it and use Gift on me inside 4 days.",
+                    "Hand me a coin or emerald with Gift within 4 days so I can square my gear away.",
+                    "Just a coin or emerald, passed over using Gift before our 4-day clock runs down."
+                  ],
+                  "pt": [
+                    "Preciso de uma moeda ou esmeralda — segura na mão e usa Presentear comigo dentro de 4 dias.",
+                    "Me entrega uma moeda ou esmeralda com Presentear em até 4 dias pra eu ajeitar o equipamento.",
+                    "Só uma moeda ou esmeralda, entregue usando Presentear antes dos 4 dias acabarem."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Copy that. I'll stay sharp till you get back with it.",
+                    "Appreciate the heads-up. Find me on post when you've got it.",
+                    "Good to hear — I'll be right along my usual post."
+                  ],
+                  "pt": [
+                    "Entendido. Sigo atento até você voltar com isso.",
+                    "Valeu pelo aviso. Me procura no posto quando estiver na mão.",
+                    "Bom saber — vou estar por aqui no mesmo trecho."
                   ]
                 }
               }
@@ -354,6 +470,125 @@
                     "Recebido por completo. Só isso. Seco feito ferro frio, e já li umas quarenta vezes.",
                     "Nada simpático, nada cruel também. Falando sério, eu esperava coisa bem pior.",
                     "Três palavras numa letra caprichada. Essa eu guardo só pra mim."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Patched my kit.",
+            "pt": "Remendei meu kit."
+          },
+          "lines": {
+            "en": [
+              "Window closed on a coin or emerald after 4 days, so I scrounged field spares and kept moving.",
+              "Couldn't wait past 4 days without a coin or emerald. Rigged a field fix and took my shift anyway.",
+              "Sorted my own kit once 4 days slipped by without a coin or emerald. No harm done."
+            ],
+            "pt": [
+              "O prazo de 4 dias fechou sem uma moeda ou esmeralda, então catei sobra em campo e segui.",
+              "Não dava pra esperar mais de 4 dias sem uma moeda ou esmeralda. Fiz um quebra-galho e assumi o turno.",
+              "Ajeitei meu equipamento sozinho depois de 4 dias sem uma moeda ou esmeralda. Sem estresse."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Happens out here. Straight talk clears the ledger fast.",
+                    "No grudge — I've missed worse rendezvous than a supply drop.",
+                    "You're good. Next time the trail's calmer, we'll call it square."
+                  ],
+                  "pt": [
+                    "Acontece nesse ramo. Papo reto limpa a conta rápido.",
+                    "Sem bronca — já perdi coisa pior que entrega atrasada.",
+                    "Tá tranquilo. Da próxima vez com a estrada calma a gente compensa."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Ugly rigging, solid enough to survive a wet patrol.",
+                    "Not pretty, didn't snap when it mattered — that's my bar.",
+                    "Bought me enough time to restock properly without skipping watch."
+                  ],
+                  "pt": [
+                    "Feio de ver, firme o bastante pra aguentar patrulha na chuva.",
+                    "Sem beleza, mas não falhou na hora H — pra mim basta.",
+                    "Me ganhou tempo pra repor direito sem furar a guarda."
                   ]
                 }
               }

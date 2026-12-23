@@ -1,0 +1,77 @@
+{
+  "answers": [
+    {
+      "name": "ask_delivery_reminder",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.fletcher.crooked_batch.active.reminded"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.fletcher.batch_work",
+              "deltas": {
+                "familiarity": 1
+              }
+            },
+            "conversations_thread": {
+              "op": "open",
+              "template": "work.fletcher.crooked_batch"
+            },
+            "next": "conversations.scene.work.fletcher.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.fletcher.crooked_batch.active.reminded"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "say_still_working_on_it",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.fletcher.crooked_batch.active.patient"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.fletcher.batch_work",
+              "deltas": {
+                "trust": 1
+              }
+            },
+            "conversations_thread": {
+              "op": "open",
+              "template": "work.fletcher.crooked_batch"
+            },
+            "next": "conversations.scene.work.fletcher.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.fletcher.crooked_batch.active.patient"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.profession",
+            "conversations_say": {
+              "phrase": "conversations.work.prof.fletcher.leave"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

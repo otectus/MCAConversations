@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "mcaconversations:kingdoms_audience",
+  "enabled": true,
+  "comment": "An official or contact has an active MCA: Kingdoms offer, covert directive, job payout, petition, or briefing waiting for the player.",
+  "provider": "mcaconversations:kingdoms_audience",
+  "category": "mcaconversations:follow_up",
+  "priority": 76,
+  "preview_disclosure": "known_subject",
+  "audience": "eligible_player",
+  "requirements": {
+    "adult_speaker": true,
+    "available_route": true
+  },
+  "novelty": "source_semantic_revision",
+  "consume_on": "matching_line_delivered",
+  "urgency": 2
+}

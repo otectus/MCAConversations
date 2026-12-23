@@ -24,22 +24,30 @@ public final class MeaningfulExchange {
         return ConversationGuard.isOurQuestion(question) || TopicGate.isCatalogStarter(question, answer);
     }
 
+    public static boolean countsNativeReply(String question, String answer) {
+        return countsNativeReply(question, answer, false);
+    }
+
     /**
      * True for a genuine spoken native MCA dialogue reply (such as {@code main/chat}, {@code main/joke},
-     * {@code main/story}, {@code main/flirt}, {@code main/greet}) excluding menu navigation, exits,
-     * screen-switching actions, or root auto-init.
+     * {@code main/story}, {@code main/flirt}, {@code main/greet}) excluding menu navigation, hub
+     * redirects, exits, screen-switching actions, or root auto-init.
      */
-    public static boolean countsNativeReply(String question, String answer) {
+    public static boolean countsNativeReply(String question, String answer, boolean chatRedirectsToHub) {
         if (question == null || answer == null) {
             return false;
         }
         String q = question.trim().toLowerCase(java.util.Locale.ROOT);
         String a = answer.trim().toLowerCase(java.util.Locale.ROOT);
-        if (q.isEmpty() || a.isEmpty() || "root".equals(q)) {
+        if (q.isEmpty() || a.isEmpty() || "root".equals(q)
+                || "conversations".equals(q) || q.startsWith("conversations.")) {
+            return false;
+        }
+        if (chatRedirectsToHub && "main".equals(q) && "chat".equals(a)) {
             return false;
         }
         if ("conversations".equals(a) || "back".equals(a) || "close".equals(a) || "cancel".equals(a)
-                || "next".equals(a) || "more".equals(a) || "exit".equals(a) || "leave".equals(a)
+                || "next".equals(a) || "prev".equals(a) || "more".equals(a) || "exit".equals(a) || "leave".equals(a)
                 || "trade".equals(a) || "inventory".equals(a) || "pick_up".equals(a) || "gohome".equals(a)
                 || "mcamobcompat_other".equals(a)) {
             return false;

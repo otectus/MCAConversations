@@ -25,6 +25,7 @@
             "conversations_say": {
               "phrase": "conversations.scene.work.archer.arrow_shortage.blocked.explained",
               "slots": [
+                "lack",
                 "range"
               ]
             }
@@ -100,6 +101,34 @@
             "next": "conversations.scene.work.archer.followup",
             "conversations_say": {
               "phrase": "conversations.scene.work.archer.arrow_shortage.blocked.resisted"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "wish_luck_fixing",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.archer.arrow_shortage.blocked.acknowledged_wellwish"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.archer.supply",
+              "deltas": {
+                "warmth": 1
+              }
+            },
+            "conversations_thread": {
+              "op": "open",
+              "template": "work.archer.arrow_shortage"
+            },
+            "next": "conversations.scene.work.archer.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.archer.arrow_shortage.blocked.acknowledged_wellwish"
             }
           }
         }
