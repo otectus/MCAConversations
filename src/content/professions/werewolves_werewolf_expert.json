@@ -231,14 +231,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then we'll get %2$s done this week and skip the fight. Guess I'll never know if they'd have caved.",
-                    "Fair warning: do this right, nothing happens, and nobody thanks us. That's a win to me.",
-                    "Deal. I'll ink the date on the sheet too. That page will outlast the current headman."
+                    "Then we'll get %2$s done this week and skip the fight. Guess I'll never know if they'd have caved. Hand me iron bars with Gift within 4 days.",
+                    "Fair warning: do this right, nothing happens, and nobody thanks us. That's a win to me. Hand me iron bars with Gift within 4 days.",
+                    "Deal. I'll ink the date on the sheet too. That page will outlast the current headman. Hand me iron bars with Gift within 4 days."
                   ],
                   "pt": [
-                    "Então resolvemos %2$s essa semana e acaba a briga. Nunca vou saber se iam ceder no grito.",
-                    "Já aviso: dando certo, não acontece nada e ninguém agradece. Pra mim, isso é vitória.",
-                    "Fechado. Marco a data a tinta na folha. Esse papel vai durar mais que o chefe atual."
+                    "Então resolvemos %2$s essa semana e acaba a briga. Nunca vou saber se iam ceder no grito. Me entrega grades de ferro com Presentear em até 4 dias.",
+                    "Já aviso: dando certo, não acontece nada e ninguém agradece. Pra mim, isso é vitória. Me entrega grades de ferro com Presentear em até 4 dias.",
+                    "Fechado. Marco a data a tinta na folha. Esse papel vai durar mais que o chefe atual. Me entrega grades de ferro com Presentear em até 4 dias."
                   ]
                 }
               }
@@ -289,6 +289,122 @@
                     "Bem na reunião enquanto escolhem o assado. Meio duro, claro, mas pura verdade.",
                     "Segurei a língua pra não parecer a chata estragando a festa. Besteira minha enrolar por isso.",
                     "Faz sentido. Número solto ninguém ouve. Compara com a mesa da festa e decidem na hora."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Holding the line.",
+            "pt": "Segurando as pontas."
+          },
+          "lines": {
+            "en": [
+              "Still making do until iron bars gets here. Pass it to me with Gift within 4 days.",
+              "Keeping watch and waiting on iron bars — hold it and use Gift whenever you're ready.",
+              "Saved space in my pack for iron bars. Anytime over the next 4 days with Gift helps."
+            ],
+            "pt": [
+              "Ainda me virando até grades de ferro chegar. Me passa com Presentear em até 4 dias.",
+              "De olho e esperando grades de ferro — segura na mão e usa Presentear quando puder.",
+              "Guardei espaço na bolsa pra grades de ferro. Qualquer hora nos próximos 4 dias com Presentear ajuda."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Just iron bars, given directly with Gift within 4 days.",
+                    "Hold iron bars and use Gift on me — that settles it inside our 4-day window.",
+                    "Bring iron bars and pass it over with Gift anytime within 4 days."
+                  ],
+                  "pt": [
+                    "Só grades de ferro, entregue direto com Presentear em até 4 dias.",
+                    "Segura grades de ferro e usa Presentear comigo — resolve dentro dos 4 dias.",
+                    "Traz grades de ferro e me entrega com Presentear dentro de 4 dias."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Thank you for keeping it in mind. I'll be around whenever you can spare a moment.",
+                    "No hurry beyond our window — knowing it's coming already eases half the worry.",
+                    "Appreciate you stopping by to say so. Hand it over when you have it."
+                  ],
+                  "pt": [
+                    "Obrigado por manter isso em mente. Vou estar por perto quando der.",
+                    "Sem pressa fora do prazo — saber que vem já alivia metade da preocupação.",
+                    "Valeu por passar e avisar. Me entrega quando conseguir."
                   ]
                 }
               }
@@ -365,6 +481,125 @@
                     "Onze tarefas pra quatro anos de lua, com o nome de quem assumiu cada uma. Essa coluna resolve.",
                     "Dois itens são só lanternas numa viela escura. Nem é lobisomem, é só pra evitar pânico.",
                     "A última linha explica o que fazer se eu faltar. Demorei mais nela que nas outras dez."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Got through somehow.",
+            "pt": "Dei conta mesmo assim."
+          },
+          "lines": {
+            "en": [
+              "Once 4 days went by without iron bars, I had to borrow around and cover the gap.",
+              "Couldn't pause past 4 days waiting on iron bars, so I improvised till dawn.",
+              "Found another way once our window closed on iron bars. No bitterness — I know you've got your own fights."
+            ],
+            "pt": [
+              "Quando passaram os 4 dias sem grades de ferro, pedi ajuda por perto e cobri o rombo.",
+              "Não dava pra esperar mais de 4 dias por grades de ferro, então improvisei até amanhecer.",
+              "Achei outro jeito quando o prazo de grades de ferro fechou. Sem mágoa — sei que você tem suas batalhas."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "No blame here. Returning to say so is kindness enough.",
+                    "We managed, and you're still welcome at my door.",
+                    "It's behind us now. Keep yourself safe out there first."
+                  ],
+                  "pt": [
+                    "Sem culpa aqui. Voltar pra dizer isso já é gentileza bastante.",
+                    "A gente deu conta, e você continua bem-vindo aqui.",
+                    "Já passou. Cuida de ficar inteiro lá fora primeiro."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Tighter than anyone liked, yet everyone came through intact.",
+                    "Scraped by on borrowed supplies and stubbornness, and it held.",
+                    "Held together through the worst of it, which is all that matters."
+                  ],
+                  "pt": [
+                    "Mais apertado do que queríamos, mas todo mundo saiu inteiro.",
+                    "Deu pra passar com empréstimo e teimosia, e segurou.",
+                    "Aguentou o pior momento, que no fim é o que importa."
                   ]
                 }
               }

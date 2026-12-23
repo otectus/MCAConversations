@@ -236,14 +236,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Good. I'll sew a signed note behind %2$s so the next scribe knows who to argue with.",
-                    "Sewn in, never loose. Loose sheets walk off before the ink dries, and that's worse than nothing.",
-                    "I'll copy it twice and bind both volumes. One single correction is just begging for a roof leak."
+                    "Good. I'll sew a signed note behind %2$s so the next scribe knows who to argue with. Hand me paper with Gift within 3 days.",
+                    "Sewn in, never loose. Loose sheets walk off before the ink dries, and that's worse than nothing. Hand me paper with Gift within 3 days.",
+                    "I'll copy it twice and bind both volumes. One single correction is just begging for a roof leak. Hand me paper with Gift within 3 days."
                   ],
                   "pt": [
-                    "Ótimo. Vou costurar uma nota assinada junto com %2$s pra quem vier depois saber com quem discutir.",
-                    "Costurada, nunca solta. Folha solta some antes da tinta secar, e isso só confunde mais.",
-                    "Vou copiar duas vezes e prender nos dois volumes. Uma cópia só está pedindo goteira."
+                    "Ótimo. Vou costurar uma nota assinada junto com %2$s pra quem vier depois saber com quem discutir. Me entrega papel com Presentear em até 3 dias.",
+                    "Costurada, nunca solta. Folha solta some antes da tinta secar, e isso só confunde mais. Me entrega papel com Presentear em até 3 dias.",
+                    "Vou copiar duas vezes e prender nos dois volumes. Uma cópia só está pedindo goteira. Me entrega papel com Presentear em até 3 dias."
                   ]
                 }
               }
@@ -295,6 +295,122 @@
                     "É a regra, mesmo quando a mão coça pra ajeitar a frase. Mexer no texto dos outros nunca acaba bem.",
                     "Se começar a polir o texto, vira livro seu. Quem lê depois acha que está vendo a fonte original.",
                     "Precisava ouvir isso de fora. Outro escrivão ia achar que é só preguiça de passar a limpo."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Notes are paused.",
+            "pt": "Anotações paradas."
+          },
+          "lines": {
+            "en": [
+              "My desk is stacked waiting on paper. Hand it over with Gift anytime within 3 days.",
+              "Paused my drafts till paper shows up — use Gift while holding it.",
+              "Everything's marked and waiting for paper. You've got 3 days to pass it over with Gift."
+            ],
+            "pt": [
+              "Mesa empilhada só esperando papel. Entrega com Presentear em até 3 dias.",
+              "Parei os rascunhos até chegar papel — usa Presentear segurando o item.",
+              "Tudo marcado esperando papel. Você tem 3 dias pra passar com Presentear."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Just paper — use Gift while holding it within 3 days from when you offered.",
+                    "Bring paper to my desk and pass it with Gift inside 3 days.",
+                    "All that's missing is paper. Hand it over with Gift anytime inside 3 days."
+                  ],
+                  "pt": [
+                    "Só papel — usa Presentear segurando o item em até 3 dias de quando ofereceu.",
+                    "Traz papel aqui na mesa e entrega com Presentear dentro de 3 dias.",
+                    "Só falta papel. Passa com Presentear dentro de 3 dias."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Splendid — plenty of cross-referencing to do while you track it down.",
+                    "Good of you to check in. Bring it whenever your errands bring you back.",
+                    "No alarm yet. My ink stays capped till you've got it."
+                  ],
+                  "pt": [
+                    "Ótimo — tenho bastante conferência pra fazer enquanto você busca.",
+                    "Bom você passar pra avisar. Traz quando suas voltas te trouxerem aqui.",
+                    "Sem pressa ainda. Minha tinta fica tampada esperando você."
                   ]
                 }
               }
@@ -372,6 +488,125 @@
                     "Jurou que a escrita antiga estava certa, e talvez esteja. Agora tem duas notas lado a lado.",
                     "Chegou bufando e acabou debruçado na mesa por uma hora. Livro aberto transforma briga em curiosidade.",
                     "A família da avó dele usava mesmo a outra escrita. Só um vizinho de verdade traz esse detalhe."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Worked around it.",
+            "pt": "Contornei o problema."
+          },
+          "lines": {
+            "en": [
+              "After 3 days without paper, I had to substitute notes and salvage the draft.",
+              "My 3-day margin closed on paper, so I pieced together an alternate method.",
+              "Moved ahead without paper once the window passed. Slowed me down, nothing fatal."
+            ],
+            "pt": [
+              "Depois de 3 dias sem papel, tive que adaptar as notas e salvar o rascunho.",
+              "Meu prazo de 3 dias venceu sem papel, então montei um caminho alternativo.",
+              "Segui adiante sem papel quando passou o tempo. Atrasou um pouco, mas nada grave."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Think nothing of it — travelers rarely keep tidy calendars.",
+                    "Refreshingly honest. Far better than promising a second time and vanishing.",
+                    "We're quite square. Scholars adapt or get nothing written."
+                  ],
+                  "pt": [
+                    "Não se preocupe — viajante raramente tem agenda certinha.",
+                    "Sinceridade rara. Muito melhor que prometer de novo e sumir.",
+                    "Estamos quites. Quem estuda aprende a se adaptar ou não termina nada."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Clumsier margins, accurate enough to stand up to scrutiny.",
+                    "Took twice the candle wax, though the conclusions came out sound.",
+                    "Serviceable work — and a pointed reminder to keep backups locked away."
+                  ],
+                  "pt": [
+                    "Margens meio apertadas, mas fiel o bastante pra aguentar revisão.",
+                    "Gastou o dobro de vela, só que o resultado saiu firme.",
+                    "Serviu bem — e me lembrou de guardar reserva trancada."
                   ]
                 }
               }
@@ -595,12 +830,12 @@
           "lines": {
             "en": [
               "Forty pages copied, eleven slips, and she caught every one herself. That's the whole job.",
-              "Three hours from me, eight from her. Shelves fill faster than ever, and my wrists get a break.",
+              "Took a day off the desk, switched to brighter tallow, and the ledger stopped fighting me.",
               "Had her writing margin notes before neat letters. She thought I was nuts the first week, now she gets it."
             ],
             "pt": [
               "Quarenta páginas, onze deslizes, e ela mesma marcou os onze. O ofício inteiro é isso aí.",
-              "Três horas minhas, oito dela. A estante anda como nunca, e meus pulsos enfim descansam.",
+              "Tirei um dia longe da mesa, troquei a iluminação e o registro parou de brigar comigo.",
               "Ensinei nota de margem antes de caligrafia. Na primeira semana ela achou estranho, agora entendeu."
             ]
           },

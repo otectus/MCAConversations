@@ -406,7 +406,14 @@ public final class ReflectiveCapitalsBridge implements CapitalsBridge {
         }
         Object record = recordOf(court.capitalId(), level.getGameTime());
         String name = record == null ? "" : CapitalsHandles.resolveDisplayName(level, record, entity);
-        return name.isBlank() ? CapitalsHandles.familyNodeName(level, entity) : name;
+        if (!name.isBlank()) {
+            return name;
+        }
+        String bridgeName = CapitalsHandles.familyNodeName(level, entity);
+        if (!bridgeName.isBlank()) {
+            return bridgeName;
+        }
+        return McaCompat.familyTreeName(level, entity).orElse("");
     }
 
     /** Config is not loaded during early startup; the documented default stands in for that window. */

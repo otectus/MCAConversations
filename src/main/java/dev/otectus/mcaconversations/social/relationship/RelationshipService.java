@@ -39,8 +39,12 @@ public final class RelationshipService {
             return emptyView(villager == null ? new UUID(0L, 0L) : villager.getUUID(),
                     player == null ? new UUID(0L, 0L) : player.getUUID());
         }
+        UUID canonicalId = dev.otectus.mcaconversations.social.CanonicalActorIds.of(villager);
         RelationshipRecord base = server == null ? new RelationshipRecord()
-                : RelationshipSavedData.get(server).peek(villager.getUUID(), player.getUUID())
+                : RelationshipSavedData.get(server).peek(canonicalId, player.getUUID())
+                        .or(() -> canonicalId.equals(villager.getUUID())
+                                ? Optional.empty()
+                                : RelationshipSavedData.get(server).peek(villager.getUUID(), player.getUUID()))
                         .orElseGet(RelationshipRecord::new);
 
         int hearts = McaCompat.getHearts(player, villager);
@@ -49,11 +53,12 @@ public final class RelationshipService {
         boolean engagedWith = McaCompat.isEngagedWith(villager, player.getUUID());
         boolean promisedTo = McaCompat.isPromisedTo(villager, player.getUUID());
         boolean relative = player.serverLevel() != null
-                && McaCompat.isRelative(player.serverLevel(), villager.getUUID(), player.getUUID());
+                && (McaCompat.isRelative(player.serverLevel(), canonicalId, player.getUUID())
+                || McaCompat.isRelative(player.serverLevel(), villager.getUUID(), player.getUUID()));
 
         RelationshipRecord snapshot = RelationshipRecord.load(base.save());
         syncAuthoritativeRoles(snapshot, hearts, marriedTo, engagedWith, promisedTo, relative);
-        return snapshot.toApiView(villager.getUUID(), player.getUUID(), hearts, state);
+        return snapshot.toApiView(canonicalId, player.getUUID(), hearts, state);
     }
 
     /** Inspects by UUID for API queries, including unloaded villagers. */
@@ -67,7 +72,19 @@ public final class RelationshipService {
             return Optional.of(inspect(level.getServer(), loaded, player));
         }
         Optional<RelationshipRecord> opt = RelationshipSavedData.get(level.getServer()).peek(villagerId, playerId);
-        return opt.map(rec -> rec.toApiView(villagerId, playerId, 0, "single"));
+        McaCompat.PlayerPartnerView partner = McaCompat.playerPartner(level, playerId);
+        boolean isPartner = partner.partnerUuid().map(villagerId::equals).orElse(false);
+        boolean marriedTo = isPartner && partner.marriedToVillager();
+        boolean engagedWith = isPartner && partner.engagedWithVillager() && "engaged".equals(partner.relationshipState());
+        boolean promisedTo = isPartner && partner.engagedWithVillager() && "promised".equals(partner.relationshipState());
+        boolean relative = McaCompat.isRelative(level, villagerId, playerId);
+        if (opt.isEmpty() && !marriedTo && !engagedWith && !promisedTo && !relative) {
+            return Optional.empty();
+        }
+        RelationshipRecord snapshot = opt.map(r -> RelationshipRecord.load(r.save())).orElseGet(RelationshipRecord::new);
+        syncAuthoritativeRoles(snapshot, 0, marriedTo, engagedWith, promisedTo, relative);
+        String state = marriedTo ? "married" : (engagedWith ? "engaged" : (promisedTo ? "promised" : "single"));
+        return Optional.of(snapshot.toApiView(villagerId, playerId, 0, state));
     }
 
     /**
@@ -86,11 +103,18 @@ public final class RelationshipService {
         MinecraftServer server = villager.getServer();
         long today = WorldClock.gameDay(server);
         long nowTick = WorldClock.gameTime(server);
+        UUID canonicalId = dev.otectus.mcaconversations.social.CanonicalActorIds.of(villager);
         RelationshipSavedData data = RelationshipSavedData.get(server);
-        RelationshipRecord record = data.getOrCreate(villager.getUUID(), player.getUUID());
+        RelationshipRecord record = data.getOrCreate(canonicalId, player.getUUID());
 
         boolean offCooldown = (nowTick - record.lastGainTick()) >= COOLDOWN_TICKS || record.lastGainTick() == 0L;
-        float scale = offCooldown ? record.computeGainMultiplier(categoryTag, today) : 0.0F;
+        float progressionMult = 1.0F;
+        try {
+            progressionMult = Math.max(0.0F, (float) dev.otectus.mcaconversations.McaConversationsConfig
+                    .relationshipProgressionMultiplier());
+        } catch (Throwable ignored) {
+        }
+        float scale = offCooldown ? record.computeGainMultiplier(categoryTag, today) * progressionMult : 0.0F;
         boolean romanceEligible = McaCompat.isRomanceEligible(villager, player);
 
         float oldTrust = record.get(RelationshipDimension.TRUST);
@@ -128,7 +152,10 @@ public final class RelationshipService {
         boolean marriedTo = McaCompat.isMarriedToPlayer(villager, player.getUUID());
         boolean engagedWith = McaCompat.isEngagedWith(villager, player.getUUID());
         boolean promisedTo = McaCompat.isPromisedTo(villager, player.getUUID());
-        boolean relative = McaCompat.isRelative(player.serverLevel(), villager.getUUID(), player.getUUID());
+        boolean relative = player.serverLevel() != null
+                && (McaCompat.isRelative(player.serverLevel(), canonicalId, player.getUUID())
+                || (!canonicalId.equals(villager.getUUID())
+                        && McaCompat.isRelative(player.serverLevel(), villager.getUUID(), player.getUUID())));
 
         syncAuthoritativeRoles(record, hearts, marriedTo, engagedWith, promisedTo, relative);
         if (explicitRomanticAction && romanceEligible
@@ -140,22 +167,22 @@ public final class RelationshipService {
 
         if (!wasFriend && record.hasRole(RelationshipRole.FRIEND)) {
             SocialEventBus.emit(SocialEventType.FRIENDSHIP_MILESTONE_REACHED, SOURCE_REL,
-                    Optional.of(villager.getUUID()), Optional.of(player.getUUID()),
-                    Set.of(villager.getUUID(), player.getUUID()), Optional.empty(),
+                    Optional.of(canonicalId), Optional.of(player.getUUID()),
+                    Set.of(canonicalId, player.getUUID()), Optional.empty(),
                     today, nowTick, SocialEventVisibility.PARTICIPANTS_ONLY,
                     Map.of("role", "friend", "target", "friendship:friend"));
         }
         float trustDelta = record.get(RelationshipDimension.TRUST) - oldTrust;
         if (Math.abs(trustDelta) >= 0.10F || (oldFam < 0.25F && record.get(RelationshipDimension.FAMILIARITY) >= 0.25F)) {
             SocialEventBus.emit(SocialEventType.TRUST_CHANGED, SOURCE_REL,
-                    Optional.of(villager.getUUID()), Optional.of(player.getUUID()),
-                    Set.of(villager.getUUID(), player.getUUID()), Optional.empty(),
+                    Optional.of(canonicalId), Optional.of(player.getUUID()),
+                    Set.of(canonicalId, player.getUUID()), Optional.empty(),
                     today, nowTick, SocialEventVisibility.PARTICIPANTS_ONLY,
                     Map.of("delta", Float.toString(trustDelta)));
         }
 
         String state = McaCompat.relationshipState(villager).orElse("single");
-        return record.toApiView(villager.getUUID(), player.getUUID(), hearts, state);
+        return record.toApiView(canonicalId, player.getUUID(), hearts, state);
     }
 
     /** Assigns or clears explicit contextual roles such as MENTOR, APPRENTICE, NEIGHBOR, BUSINESS_ASSOCIATE. */
@@ -189,31 +216,54 @@ public final class RelationshipService {
         float riv = record.get(RelationshipDimension.RIVALRY);
         float res = record.get(RelationshipDimension.RESENTMENT);
 
-        if (fam >= 0.12F || record.interactionCount() >= 2 || mcaHearts >= 10) {
+        if (fam >= 0.12F || record.interactionCount() >= 1 || mcaHearts >= 10 || mcaHearts <= -10) {
             record.removeRole(RelationshipRole.STRANGER);
             record.addRole(RelationshipRole.ACQUAINTANCE);
         }
-        if ((fam >= 0.40F && (aff >= 0.30F || mcaHearts >= 40)) || mcaHearts >= 50) {
-            record.addRole(RelationshipRole.FRIEND);
+
+        // Negative / hostile heart & resentment roles (prevents -100 hearts showing "Acquaintance").
+        boolean adversary = mcaHearts <= -50 || (res >= 0.75F && trust <= -0.35F);
+        boolean rival = !adversary && (mcaHearts <= -20 || riv >= 0.45F || res >= 0.50F);
+        if (adversary) {
+            record.addRole(RelationshipRole.ADVERSARY);
+            record.removeRole(RelationshipRole.RIVAL);
+            record.removeRole(RelationshipRole.FRIEND);
+            record.removeRole(RelationshipRole.CLOSE_FRIEND);
+            record.removeRole(RelationshipRole.CONFIDANT);
+        } else {
+            record.removeRole(RelationshipRole.ADVERSARY);
         }
-        if (fam >= 0.68F && (aff >= 0.55F || mcaHearts >= 75) && trust >= 0.40F) {
-            record.addRole(RelationshipRole.CLOSE_FRIEND);
-        }
-        if (trust >= 0.72F && fam >= 0.65F && res < 0.25F) {
-            record.addRole(RelationshipRole.CONFIDANT);
-        }
-        if (prof >= 0.45F) {
-            record.addRole(RelationshipRole.BUSINESS_ASSOCIATE);
-        }
-        if (riv >= 0.45F) {
+        if (rival) {
             record.addRole(RelationshipRole.RIVAL);
+            record.removeRole(RelationshipRole.CLOSE_FRIEND);
+            record.removeRole(RelationshipRole.CONFIDANT);
+            if (mcaHearts <= -20) {
+                record.removeRole(RelationshipRole.FRIEND);
+            }
         } else {
             record.removeRole(RelationshipRole.RIVAL);
         }
-        if (res >= 0.75F && trust <= -0.35F) {
-            record.addRole(RelationshipRole.ADVERSARY);
-        } else {
-            record.removeRole(RelationshipRole.ADVERSARY);
+
+        // Positive progression aligned with MCA hearts + dimensions, WITH demotion on drops.
+        if (!adversary && !rival && ((fam >= 0.40F && (aff >= 0.30F || mcaHearts >= 35)) || mcaHearts >= 45)) {
+            record.addRole(RelationshipRole.FRIEND);
+        } else if (mcaHearts < 15 && fam < 0.35F) {
+            record.removeRole(RelationshipRole.FRIEND);
+        }
+        if (!adversary && !rival && (mcaHearts >= 65
+                || (fam >= 0.65F && (aff >= 0.50F || mcaHearts >= 55) && trust >= 0.35F))) {
+            record.addRole(RelationshipRole.CLOSE_FRIEND);
+        } else if (mcaHearts < 40 && fam < 0.55F) {
+            record.removeRole(RelationshipRole.CLOSE_FRIEND);
+        }
+        if (!adversary && !rival && (mcaHearts >= 80
+                || (trust >= 0.70F && fam >= 0.60F && res < 0.25F && mcaHearts >= 0))) {
+            record.addRole(RelationshipRole.CONFIDANT);
+        } else if (mcaHearts < 50 && trust < 0.55F) {
+            record.removeRole(RelationshipRole.CONFIDANT);
+        }
+        if (prof >= 0.45F) {
+            record.addRole(RelationshipRole.BUSINESS_ASSOCIATE);
         }
         if (relative) {
             record.addRole(RelationshipRole.FAMILY_MEMBER);

@@ -1,5 +1,6 @@
 package dev.otectus.mcaconversations.client.speech;
 
+import net.minecraft.network.chat.Component;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -94,5 +95,33 @@ class SpeechAssociationTest {
         assertTrue(SpeechAssociation.owned("dialogue.conversations.x"));
         assertTrue(SpeechAssociation.owned("dialogue.chatmode.y"));
         assertTrue(!SpeechAssociation.owned("dialogue.main") && !SpeechAssociation.owned(null));
+    }
+
+    @Test
+    void mannerismWrapperUnwrapsToInnerDialogueKey() {
+        Component inner = Component.translatable("#Efriendly.dialogue.conversations.family");
+        Component wrapped = Component.translatable("mcaconversations.mannerism.dwarf.casual/1", inner);
+        var resolved = SpeechAssociation.translatable(wrapped);
+        assertEquals("#Efriendly.dialogue.conversations.family", resolved.getKey());
+        assertEquals(Optional.of("dialogue.conversations.family"),
+                exact(resolved.getKey(), true, new ArrayList<>()));
+    }
+
+    @Test
+    void nestedMannerismWrappersUnwrapWithBoundedDepthAndIgnoreNonMannerismKeys() {
+        Component inner = Component.translatable("#Efriendly.dialogue.conversations.family.child.doing/2");
+        Component layer1 = Component.translatable("mcaconversations.mannerism.outer/1", inner);
+        Component layer2 = Component.translatable("mcaconversations.mannerism.outer/2", layer1);
+        assertEquals("#Efriendly.dialogue.conversations.family.child.doing/2",
+                SpeechAssociation.translatable(layer2).getKey());
+
+        Component deep = inner;
+        for (int i = 0; i < 12; i++) {
+            deep = Component.translatable("mcaconversations.mannerism.nest/" + i, deep);
+        }
+        assertTrue(SpeechAssociation.translatable(deep).getKey().startsWith("mcaconversations.mannerism."));
+
+        Component nonMannerism = Component.translatable("chat.type.text", inner);
+        assertEquals("chat.type.text", SpeechAssociation.translatable(nonMannerism).getKey());
     }
 }

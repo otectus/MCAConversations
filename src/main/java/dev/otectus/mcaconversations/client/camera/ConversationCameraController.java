@@ -103,7 +103,7 @@ public final class ConversationCameraController {
 
     @SubscribeEvent
     public static void onComputeFov(ViewportEvent.ComputeFov event) {
-        if (blendProgress <= 0.01F || !shouldFrame(Minecraft.getInstance())) {
+        if (blendProgress <= 0.01F || autoFallbackTriggered) {
             return;
         }
         double delta = McaConversationsConfig.cinematicFovOffset() * easeCubic(blendProgress);
@@ -112,11 +112,15 @@ public final class ConversationCameraController {
 
     @SubscribeEvent
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        consecutiveCameraFailures = 0;
+        autoFallbackTriggered = false;
         release();
     }
 
     @SubscribeEvent
     public static void onClone(ClientPlayerNetworkEvent.Clone event) {
+        consecutiveCameraFailures = 0;
+        autoFallbackTriggered = false;
         release();
     }
 
@@ -159,6 +163,11 @@ public final class ConversationCameraController {
         }
         if (dev.otectus.mcaconversations.client.socialexpansion.SocialExpansionClientBridge
                 .shouldYieldCameraToScreen()) {
+            return false;
+        }
+        var hostCtx = dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator
+                .contextFor(currentScreen);
+        if (hostCtx != null && !hostCtx.allowsConversationsPresentation()) {
             return false;
         }
         return ClientChoiceMessages.isOwnedDialogueScreen(currentScreen);

@@ -1,0 +1,78 @@
+{
+  "answers": [
+    {
+      "name": "glad_meat_saved",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.butcher.spoiling_store.succeeded.butcher_relieved"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.butcher.winter_store",
+              "deltas": {
+                "warmth": 2,
+                "trust": 2
+              }
+            },
+            "conversations_thread": {
+              "op": "resolve",
+              "template": "work.butcher.spoiling_store"
+            },
+            "next": "conversations.scene.work.butcher.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.butcher.spoiling_store.succeeded.butcher_relieved"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_curing_result",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.butcher.spoiling_store.succeeded.butcher_described_cure"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.butcher.winter_store",
+              "deltas": {
+                "familiarity": 2
+              }
+            },
+            "conversations_thread": {
+              "op": "resolve",
+              "template": "work.butcher.spoiling_store"
+            },
+            "next": "conversations.scene.work.butcher.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.butcher.spoiling_store.succeeded.butcher_described_cure"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.profession",
+            "conversations_say": {
+              "phrase": "conversations.work.prof.butcher.leave"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

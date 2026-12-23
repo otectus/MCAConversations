@@ -8,6 +8,156 @@
     "is what lets the build refuse a page where the villager asks and nothing answers."
   ],
   "beats": {
+    "work.hunter_expert.failing_lantern.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.hunter_expert.failing_lantern.active",
+      "response_question": "conversations.scene.work.hunter_expert.failing_lantern.active.respond",
+      "npc_act": "report",
+      "subject": "work.hunter_expert.the_kit",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:hunter_expert"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "vampirism:hunter_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.hunter_expert.failing_lantern.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.hunter_expert.failing_lantern.active.patient",
+      "response_question": "conversations.scene.work.hunter_expert.followup",
+      "npc_act": "accept",
+      "subject": "work.hunter_expert.the_kit",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:hunter_expert"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "vampirism:hunter_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.hunter_expert.failing_lantern.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.hunter_expert.failing_lantern.active.reminded",
+      "response_question": "conversations.scene.work.hunter_expert.followup",
+      "npc_act": "explain",
+      "subject": "work.hunter_expert.the_kit",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:hunter_expert"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "vampirism:hunter_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.hunter_expert.failing_lantern.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.hunter_expert.failing_lantern.blocked",
@@ -163,6 +313,156 @@
           "blocked"
         ],
         "shape": "problem_solve"
+      }
+    },
+    "work.hunter_expert.failing_lantern.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.hunter_expert.failing_lantern.failed",
+      "response_question": "conversations.scene.work.hunter_expert.failing_lantern.failed.respond",
+      "npc_act": "report",
+      "subject": "work.hunter_expert.the_kit",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:hunter_expert"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "vampirism:hunter_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.hunter_expert.failing_lantern.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.hunter_expert.failing_lantern.failed.explained_fallback",
+      "response_question": "conversations.scene.work.hunter_expert.followup",
+      "npc_act": "explain",
+      "subject": "work.hunter_expert.the_kit",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:hunter_expert"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "vampirism:hunter_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.hunter_expert.failing_lantern.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.hunter_expert.failing_lantern.failed.forgiven",
+      "response_question": "conversations.scene.work.hunter_expert.followup",
+      "npc_act": "accept",
+      "subject": "work.hunter_expert.the_kit",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:hunter_expert"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "vampirism:hunter_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.hunter_expert.failing_lantern.succeeded": {
@@ -1271,6 +1571,156 @@
         "shape": "observe"
       }
     },
+    "work.priest.frightened_family.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.priest.frightened_family.failed",
+      "response_question": "conversations.scene.work.priest.frightened_family.failed.respond",
+      "npc_act": "report",
+      "subject": "work.priest.the_frightened",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:priest"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "vampirism:priest",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.priest.frightened_family.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.priest.frightened_family.failed.explained_fallback",
+      "response_question": "conversations.scene.work.priest.followup",
+      "npc_act": "explain",
+      "subject": "work.priest.the_frightened",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:priest"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "vampirism:priest",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.priest.frightened_family.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.priest.frightened_family.failed.forgiven",
+      "response_question": "conversations.scene.work.priest.followup",
+      "npc_act": "accept",
+      "subject": "work.priest.the_frightened",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:priest"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "vampirism:priest",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
     "work.priest.frightened_family.succeeded": {
       "topic": "work",
       "say": "conversations.scene.work.priest.frightened_family.succeeded",
@@ -1894,6 +2344,156 @@
         "shape": "reminisce"
       }
     },
+    "work.vampire_expert.demand_for_certainty.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.vampire_expert.demand_for_certainty.active",
+      "response_question": "conversations.scene.work.vampire_expert.demand_for_certainty.active.respond",
+      "npc_act": "report",
+      "subject": "work.vampire_expert.families",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:vampire_expert"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "vampirism:vampire_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.vampire_expert.demand_for_certainty.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.vampire_expert.demand_for_certainty.active.patient",
+      "response_question": "conversations.scene.work.vampire_expert.followup",
+      "npc_act": "accept",
+      "subject": "work.vampire_expert.families",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:vampire_expert"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "vampirism:vampire_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.vampire_expert.demand_for_certainty.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.vampire_expert.demand_for_certainty.active.reminded",
+      "response_question": "conversations.scene.work.vampire_expert.followup",
+      "npc_act": "explain",
+      "subject": "work.vampire_expert.families",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:vampire_expert"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "vampirism:vampire_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.vampire_expert.demand_for_certainty.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.vampire_expert.demand_for_certainty.blocked",
@@ -2115,6 +2715,156 @@
           "active"
         ],
         "shape": "plan"
+      }
+    },
+    "work.vampire_expert.demand_for_certainty.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.vampire_expert.demand_for_certainty.failed",
+      "response_question": "conversations.scene.work.vampire_expert.demand_for_certainty.failed.respond",
+      "npc_act": "report",
+      "subject": "work.vampire_expert.families",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:vampire_expert"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "vampirism:vampire_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.vampire_expert.demand_for_certainty.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.vampire_expert.demand_for_certainty.failed.explained_fallback",
+      "response_question": "conversations.scene.work.vampire_expert.followup",
+      "npc_act": "explain",
+      "subject": "work.vampire_expert.families",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:vampire_expert"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "vampirism:vampire_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.vampire_expert.demand_for_certainty.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.vampire_expert.demand_for_certainty.failed.forgiven",
+      "response_question": "conversations.scene.work.vampire_expert.followup",
+      "npc_act": "accept",
+      "subject": "work.vampire_expert.families",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:vampire_expert"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "vampirism:vampire_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.vampire_expert.demand_for_certainty.succeeded": {
@@ -2480,6 +3230,46 @@
     }
   },
   "replies": {
+    "conversations.scene.work.hunter_expert.failing_lantern.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.hunter_expert.failing_lantern.active"
+      ],
+      "requires_facts": [
+        "work:hunter_expert"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.hunter_expert.failing_lantern.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.hunter_expert.failing_lantern.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.hunter_expert.failing_lantern.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.hunter_expert.failing_lantern.active"
+      ],
+      "requires_facts": [
+        "work:hunter_expert"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.hunter_expert.failing_lantern.blocked.respond/ask_about_the_round": {
       "stance": "curiosity",
       "responds_to": [
@@ -2526,6 +3316,46 @@
         "fault"
       ],
       "commitment": "work.hunter_expert.bring_lantern"
+    },
+    "conversations.scene.work.hunter_expert.failing_lantern.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.hunter_expert.failing_lantern.failed"
+      ],
+      "requires_facts": [
+        "work:hunter_expert"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.hunter_expert.failing_lantern.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.hunter_expert.failing_lantern.failed"
+      ],
+      "requires_facts": [
+        "work:hunter_expert"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.hunter_expert.failing_lantern.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.hunter_expert.failing_lantern.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.hunter_expert.failing_lantern.succeeded.respond/leave": {
       "stance": "exit",
@@ -2897,6 +3727,46 @@
       ],
       "commitment": "work.priest.bring_candles"
     },
+    "conversations.scene.work.priest.frightened_family.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.priest.frightened_family.failed"
+      ],
+      "requires_facts": [
+        "work:priest"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.priest.frightened_family.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.priest.frightened_family.failed"
+      ],
+      "requires_facts": [
+        "work:priest"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.priest.frightened_family.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.priest.frightened_family.failed"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
     "conversations.scene.work.priest.frightened_family.succeeded.respond/leave": {
       "stance": "exit",
       "responds_to": [
@@ -3067,6 +3937,46 @@
         "work"
       ]
     },
+    "conversations.scene.work.vampire_expert.demand_for_certainty.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.vampire_expert.demand_for_certainty.active"
+      ],
+      "requires_facts": [
+        "work:vampire_expert"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.vampire_expert.demand_for_certainty.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.vampire_expert.demand_for_certainty.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.vampire_expert.demand_for_certainty.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.vampire_expert.demand_for_certainty.active"
+      ],
+      "requires_facts": [
+        "work:vampire_expert"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.vampire_expert.demand_for_certainty.blocked.respond/ask_about_the_tests": {
       "stance": "curiosity",
       "responds_to": [
@@ -3135,6 +4045,46 @@
         "symptom"
       ],
       "commitment": "work.vampire_expert.bring_bottles"
+    },
+    "conversations.scene.work.vampire_expert.demand_for_certainty.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.vampire_expert.demand_for_certainty.failed"
+      ],
+      "requires_facts": [
+        "work:vampire_expert"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.vampire_expert.demand_for_certainty.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.vampire_expert.demand_for_certainty.failed"
+      ],
+      "requires_facts": [
+        "work:vampire_expert"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.vampire_expert.demand_for_certainty.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.vampire_expert.demand_for_certainty.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.vampire_expert.demand_for_certainty.succeeded.respond/ask_about_the_visits": {
       "stance": "curiosity",

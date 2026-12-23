@@ -1,0 +1,78 @@
+{
+  "answers": [
+    {
+      "name": "apologize_missed_delivery",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.enderian.lost_consignment.failed.forgiven"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.enderian.pearls",
+              "deltas": {
+                "warmth": 2,
+                "trust": 1
+              }
+            },
+            "conversations_thread": {
+              "op": "resolve",
+              "template": "work.enderian.lost_consignment"
+            },
+            "next": "conversations.scene.work.enderian.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.enderian.lost_consignment.failed.forgiven"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ask_how_it_turned_out",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.enderian.lost_consignment.failed.explained_fallback"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.enderian.pearls",
+              "deltas": {
+                "familiarity": 1
+              }
+            },
+            "conversations_thread": {
+              "op": "resolve",
+              "template": "work.enderian.lost_consignment"
+            },
+            "next": "conversations.scene.work.enderian.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.enderian.lost_consignment.failed.explained_fallback"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.profession",
+            "conversations_say": {
+              "phrase": "conversations.work.prof.enderian.leave"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

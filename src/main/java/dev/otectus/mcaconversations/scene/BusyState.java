@@ -110,11 +110,22 @@ public enum BusyState {
             return NONE;
         }
         try {
+            Entity nativeActor = dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge
+                    .resolveNativeActor(villager);
             if (McaCompat.isPanicking(villager)) {
                 return PANICKING;
             }
             if (villager instanceof Mob mob && mob.getTarget() != null && mob.getTarget().isAlive()) {
                 return FIGHTING;
+            }
+            if (nativeActor != null && nativeActor != villager) {
+                if (nativeActor instanceof Mob nativeMob
+                        && nativeMob.getTarget() != null && nativeMob.getTarget().isAlive()) {
+                    return FIGHTING;
+                }
+                if (nativeActor instanceof LivingEntity nativeLiving && nativeLiving.isSleeping()) {
+                    return SLEEPING;
+                }
             }
             if (villager instanceof LivingEntity living && living.isSleeping()) {
                 return SLEEPING;
@@ -187,7 +198,14 @@ public enum BusyState {
             if (rt == null) return false;
             Object mgr = handles.activityManager().invoke(rt);
             if (mgr == null) return false;
-            return Boolean.TRUE.equals(handles.isEntityInActivity().invoke(mgr, villager.getUUID()));
+            if (Boolean.TRUE.equals(handles.isEntityInActivity().invoke(mgr, villager.getUUID()))) {
+                return true;
+            }
+            Optional<UUID> canonical = dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge
+                    .canonicalCharacterUuid(villager);
+            return canonical.isPresent()
+                    && !canonical.get().equals(villager.getUUID())
+                    && Boolean.TRUE.equals(handles.isEntityInActivity().invoke(mgr, canonical.get()));
         } catch (Throwable t) {
             activitiesUnavailable = true;
             return false;

@@ -81,7 +81,7 @@ public final class EcosystemContextSource implements ConversationContextSource {
             builder.put(ContextKey.custom(
                     ResourceLocation.tryBuild("mcaconversations", "eco_quests_eligible"), Boolean.class), true);
         }
-        KingdomsSocialBridge.summarizePoliticalClimate().ifPresent(climate -> builder.put(
+        KingdomsSocialBridge.summarizePoliticalClimate(level.getServer()).ifPresent(climate -> builder.put(
                 ContextKey.custom(ResourceLocation.tryBuild("mcaconversations", "eco_political_climate"), String.class),
                 climate));
         ReputationSocialBridge.publicBandLabel(request.player(), request.villager()).ifPresent(band -> builder.put(

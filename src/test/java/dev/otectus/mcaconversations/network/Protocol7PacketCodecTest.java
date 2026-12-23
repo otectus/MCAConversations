@@ -23,7 +23,7 @@ class Protocol7PacketCodecTest {
         roundTrip(
                 OpenSocialJournalS2CPacket.TYPE,
                 OpenSocialJournalS2CPacket.STREAM_CODEC,
-                new OpenSocialJournalS2CPacket(2),
+                new OpenSocialJournalS2CPacket(4),
                 "open_social_journal");
         roundTrip(
                 SocialJournalSyncS2CPacket.TYPE,
@@ -35,8 +35,8 @@ class Protocol7PacketCodecTest {
                                 "masterwork_anvil", List.of("metalwork"), List.of(),
                                 List.of("forged_blade"), List.of("guild_welcome"), 2L, 12L, false)),
                         List.of(new SocialJournalSyncS2CPacket.InviteEntry(
-                                UUID.randomUUID(), UUID.randomUUID(), "workshop_tour", "pending",
-                                "Ironridge", 11L, 14L, false, "bring_ingots")),
+                                UUID.randomUUID(), UUID.randomUUID(), "Rowan", "workshop_tour", "pending",
+                                "Ironridge", "12, 64, -8", 11L, 14L, false, "bring_ingots")),
                         List.of(new SocialJournalSyncS2CPacket.LetterEntry(
                                 UUID.randomUUID(), UUID.randomUUID(), "Rowan", "friendly_letter",
                                 "mcaconversations.letter.subject.friendly_letter",
@@ -84,9 +84,13 @@ class Protocol7PacketCodecTest {
                 SocialRunecraftSyncS2CPacket.TYPE,
                 SocialRunecraftSyncS2CPacket.STREAM_CODEC,
                 new SocialRunecraftSyncS2CPacket(
-                        List.of(new SocialRunecraftSyncS2CPacket.StandingSummaryEntry("settlement_commons", "trusted", "fair_trade")),
-                        List.of(new SocialRunecraftSyncS2CPacket.ReturnCardEntry("letter:1", "Nell wrote from Cinderbank.", 14L)),
-                        true, false, List.of("reedwater"), List.of("share_secret_herb")),
+                        List.of(new SocialRunecraftSyncS2CPacket.StandingSummaryEntry(
+                                "settlement_commons", "trusted", "fair_trade", true)),
+                        List.of(new SocialRunecraftSyncS2CPacket.ReturnCardEntry(
+                                "letter:1", "Nell wrote from Cinderbank.", 14L,
+                                "mcaconversations.return.card.letter.settlement", "Nell", "Cinderbank",
+                                "mcaconversations.letter.subject.friendly_letter")),
+                        true, false, List.of("reedwater"), List.of("share_secret_herb"), "Cinderbank"),
                 "social_runecraft_sync");
     }
 

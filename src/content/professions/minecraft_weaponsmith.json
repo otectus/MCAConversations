@@ -498,14 +498,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Good. She gets her own sword back before dusk, which is the one piece of this I can fix.",
-                    "Drop it by and I'll skip lunch. Nobody should walk patrol with borrowed iron they don't trust.",
-                    "Deal. I'll rewrap the grip while the fire's hot. That old leather's been chewing her thumb up."
+                    "Good. She gets her own sword back before dusk, which is the one piece of this I can fix. Hand me an iron ingot with Gift within 3 days.",
+                    "Hand me an iron ingot with Gift within 3 days and I'll skip lunch. Nobody should walk patrol with borrowed iron they don't trust.",
+                    "Deal. I'll rewrap the grip while the fire's hot. That old leather's been chewing her thumb up. Hand me an iron ingot with Gift within 3 days."
                   ],
                   "pt": [
-                    "Ótimo. Ela pega a espada antes do turno, que é a única parte disso que tá no meu alcance.",
-                    "Traz aí que eu viro a manhã trabalhando. Ninguém merece fazer ronda com ferro emprestado.",
-                    "Fechado. Aproveito e troco o couro do cabo. Faz meses que aquilo tá machucando a mão dela."
+                    "Ótimo. Ela pega a espada antes do turno, que é a única parte disso que tá no meu alcance. Me entrega uma barra de ferro com Presentear em até 3 dias.",
+                    "Traz aí que eu viro a manhã trabalhando. Ninguém merece fazer ronda com ferro emprestado. Me entrega uma barra de ferro com Presentear em até 3 dias.",
+                    "Fechado. Aproveito e troco o couro do cabo. Faz meses que aquilo tá machucando a mão dela. Me entrega uma barra de ferro com Presentear em até 3 dias."
                   ]
                 }
               }
@@ -578,6 +578,125 @@
                     "Ficar na minha não custa nada, e era o único jeito de ajudar. Não tem mérito nisso.",
                     "Tem vizinho demais cercando a guarda no poço no dia seguinte cheio de pergunta. Me irrita.",
                     "Quando quiser, ela conta pra quem escolher. Não precisa ser pra quem amolou a espada."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Patched it cold.",
+            "pt": "Remendei no improviso."
+          },
+          "lines": {
+            "en": [
+              "Our 3-day window ran dry on an iron ingot, so I melted down scrap and finished it rough.",
+              "Couldn't leave the forge idle past 3 days without an iron ingot. Scraped up leftovers and got it done.",
+              "Had to hammer out a fallback once time passed on an iron ingot. Extra sweat, no hard feelings."
+            ],
+            "pt": [
+              "Os 3 dias acabaram sem uma barra de ferro, então derreti sucata e fechei no bruto.",
+              "Não dava pra deixar a forja parada depois de 3 dias sem uma barra de ferro. Juntei sobras e resolvi.",
+              "Tive que martelar um improviso quando venceu o prazo de uma barra de ferro. Mais suor, sem ressentimento."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "No sweat. At least you came straight back and said it to my face.",
+                    "Happens on the road. The piece held together and we're square.",
+                    "Forget it — you didn't duck past my shop pretending nothing happened, and that counts."
+                  ],
+                  "pt": [
+                    "Esquenta não. Pelo menos você voltou e falou na minha cara.",
+                    "Estrada é assim mesmo. A peça aguentou e estamos quites.",
+                    "Deixa pra lá — você não sumiu fingindo que não combinou nada, isso já vale."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Heavier than I'd like, but solid enough to earn its keep.",
+                    "Not showroom steel, though it won't crack under real use.",
+                    "Cost me an extra evening at the anvil, and taught me to keep a spare bar hidden."
+                  ],
+                  "pt": [
+                    "Ficou mais pesado do que eu queria, mas firme pro serviço.",
+                    "Não é aço de vitrine, só não vai rachar no uso de verdade.",
+                    "Me custou uma noite extra na bigorna e serviu de lição pra guardar reserva."
                   ]
                 }
               }

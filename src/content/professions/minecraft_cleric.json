@@ -496,14 +496,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Leave it right on the porch step. Exhausted people shouldn't have to stand around making small talk.",
-                    "Good idea. Nobody there has lit the oven in four days, and pride won't let them ask.",
-                    "Thanks. I'll say it's from you. Neighbors take a friend's loaf way easier than church handouts."
+                    "Hand me bread with Gift within 2 days. Exhausted people shouldn't have to stand around making small talk.",
+                    "Good idea. Nobody there has lit the oven in four days, and pride won't let them ask. Hand me bread with Gift within 2 days.",
+                    "Thanks. I'll say it's from you. Neighbors take a friend's loaf way easier than church handouts. Hand me bread with Gift within 2 days."
                   ],
                   "pt": [
-                    "Deixa no degrau da porta. Quem está esgotado não tem cabeça pra ficar agradecendo de pé.",
-                    "Boa ideia. Faz quatro dias que ninguém acende o fogão lá, e o orgulho não deixa pedirem.",
-                    "Valeu. Vou dizer que veio de você. O pessoal aceita pão de vizinho bem melhor que caridade."
+                    "Deixa com Presentear da porta. Quem está esgotado não tem cabeça pra ficar agradecendo de pé.",
+                    "Boa ideia. Faz quatro dias que ninguém acende o fogão lá, e o orgulho não deixa pedirem. Me entrega pão com Presentear em até 2 dias.",
+                    "Valeu. Vou dizer que veio de você. O pessoal aceita pão de vizinho bem melhor que caridade. Me entrega pão com Presentear em até 2 dias."
                   ]
                 }
               }
@@ -621,6 +621,125 @@
                     "Vale pra quem mora naquela casa, e já basta. Nem todo serviço precisa de plateia.",
                     "Bom ouvir isso. Todo mundo pergunta da manhã, ninguém pergunta das horas antes do sol nascer.",
                     "Nem fico contando de propósito. Se começar a anotar favor, daqui a pouco vou querer cobrança."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Got through somehow.",
+            "pt": "Dei conta mesmo assim."
+          },
+          "lines": {
+            "en": [
+              "Once 2 days went by without bread, I had to borrow around and cover the gap.",
+              "Couldn't pause past 2 days waiting on bread, so I improvised till dawn.",
+              "Found another way once our window closed on bread. No bitterness — I know you've got your own fights."
+            ],
+            "pt": [
+              "Quando passaram os 2 dias sem pão, pedi ajuda por perto e cobri o rombo.",
+              "Não dava pra esperar mais de 2 dias por pão, então improvisei até amanhecer.",
+              "Achei outro jeito quando o prazo de pão fechou. Sem mágoa — sei que você tem suas batalhas."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "No blame here. Returning to say so is kindness enough.",
+                    "We managed, and you're still welcome at my door.",
+                    "It's behind us now. Keep yourself safe out there first."
+                  ],
+                  "pt": [
+                    "Sem culpa aqui. Voltar pra dizer isso já é gentileza bastante.",
+                    "A gente deu conta, e você continua bem-vindo aqui.",
+                    "Já passou. Cuida de ficar inteiro lá fora primeiro."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Tighter than anyone liked, yet everyone came through intact.",
+                    "Scraped by on borrowed supplies and stubbornness, and it held.",
+                    "Held together through the worst of it, which is all that matters."
+                  ],
+                  "pt": [
+                    "Mais apertado do que queríamos, mas todo mundo saiu inteiro.",
+                    "Deu pra passar com empréstimo e teimosia, e segurou.",
+                    "Aguentou o pior momento, que no fim é o que importa."
                   ]
                 }
               }
@@ -786,12 +905,12 @@
           "lines": {
             "en": [
               "They caught me by the well last week. Didn't want a thing, just thanked me for skipping the fairy tales.",
-              "Took a full year. The mother stopped me in the square to say she was mad for months, then got it.",
+              "They stopped me in the square later and thanked me for sitting through the silence instead of pretending.",
               "Told them I had no answers and kept showing up anyway. Sticking around beats a slick speech."
             ],
             "pt": [
               "Me pararam no poço semana passada. Não queriam nada, só agradecer por eu não inventar história.",
-              "Levou um ano. A mãe me parou na praça pra dizer que ficou furiosa meses, até entender.",
+              "Me pararam na praça depois pra agradecer por ter ficado no silêncio em vez de inventar resposta.",
               "Falei que não tinha resposta e continuei indo. Ficar por perto valeu mais que discurso bonito."
             ]
           },

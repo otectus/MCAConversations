@@ -59,17 +59,40 @@ about that villager.
   goes through its public mask. If a mask is unavailable or fails, a neutral "someone" is shown, never
   the raw name. A chat line is sent to bystanders only when the public mask leaves it unchanged.
 
-## Client grants (introduced in protocol 9; current protocol 10)
+## Client grants, Talk ownership, and screen lifecycle (protocol 9–13; hardened in 2.1.2)
 
-The client never decides ownership. When MCA's interaction screen opens, the client sends
-`InteractionRouteQueryC2S`. The server answers with `TownsteadSpecialActionsS2C`: a route for that
-exact villager (dimension, UUID and entity id), with a request id, a revision and a time-to-live of
-at most 40 ticks. The answer carries no Persona or story information.
+The client never decides ownership. When MCA's interaction screen opens, `TalkOwnershipCoordinator`
+opens a fresh host token and `TownsteadSpecialActionsClient.queryForNewOpen(...)` invalidates any
+prior grant (including same-UUID reopens on the same tick) before sending `InteractionRouteQueryC2S`.
+The server answers with `TownsteadSpecialActionsS2C`: a route for that exact villager (dimension,
+UUID and entity id), with a request id, epoch, revision, generation and a time-to-live of at most
+40 ticks. The answer carries no Persona or story information.
 
-A grant lets the client show Conversations' screen instead of Townstead's RPG screen. It also gates
-numbered shortcuts inside the RPG screen and the Career Tree link. Grants are re-queried before they
-expire and dropped when the screen closes. Any reply other than generic revokes the grant. A reply
-that is out of order or malformed is ignored.
+- **No first-frame flash or Talk race (`C01`/`C04`)**: While a route query is in flight on modern
+  Townstead `0.8.x`, `TalkOwnershipCoordinator` withholds Conversations presentation, HUD hiding,
+  and cinematic camera framing until a generic route is confirmed (never running `maybeAutoOpenDialogue`
+  during `render()`). If `CINEMATIC` Talk is awaiting choices, it renders a non-interactive loading
+  state transitioning to a localized retry prompt, and held opening inputs must release before any
+  choice can arm or fire (`ConfirmationArming`).
+- **Legacy Townstead `0.7.6` (`InteractScreenLegacyTalkMixin`)**: When Townstead is installed
+  without `TownsteadConfig.isRpgDialogueEnabled()`, `MixinTargetPlugin` enables a narrow priority-900
+  guard on `InteractScreen.buttonPressed` that mirrors MCA's `gui.button.talk` initialization when
+  the player prefers `MCA: Conversations` and leaves `Townstead RPG` mode intact.
+- **Scoped renewals & revocation floor (`C02`)**: Renewals for the same open host (`queryRenewal`)
+  keep the live grant while maintaining a bounded 4-entry in-flight ring for slow links. An
+  unsolicited revocation (`request == 0`) can never grant, validates epoch, dimension, incarnation,
+  session, and revision, advances the revision floor even while a query is in flight, and
+  permanently blocks delayed lower-revision replies. All state clears on disconnect or world change.
+- **`RpgDialogueScreen` lifecycle & `F1` HUD (`C03`)**: `TownsteadRpgDialogueScreenMixin` binds
+  pending generic transitions without ever taking over native Persona/story/costume screens,
+  preserves same-villager utterance ledgers, guards digit shortcuts while Townstead's `DialogueLog`
+  or an `EditBox` has focus, restricts `TownsteadClientV1` numbering overrides strictly to
+  Conversations-granted generic screens, checks `selectChoice`'s boolean return, and restores
+  pre-existing `F1` (`options.hideGui`) cleanly on close.
+- **Child screen restoration (`C05`)**: `TownsteadDialogueGuiOverride` tracks the exact opened child
+  screen via `ScreenEvent.Closing` and defers restoration via `Minecraft.tell(...)`, restoring the
+  suspended parent only when connection, dimension, entity runtimeId **and** UUID, alive/range/
+  `canTalk`, route, session, monotonic timeout, and absence of a replacement screen all verify.
 
 ## Letters and invitations
 

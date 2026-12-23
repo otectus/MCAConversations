@@ -109,7 +109,7 @@ public final class IntegrationRegistry {
         return Optional.ofNullable(all().get(id));
     }
 
-    static boolean isModLoaded(String modId) {
+    public static boolean isModLoaded(String modId) {
         try {
             return ModList.get() != null && ModList.get().isLoaded(modId);
         } catch (Throwable ignored) {

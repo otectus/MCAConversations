@@ -72,10 +72,25 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
      * be shown to whoever is spoken to next.
      */
     public static void screenOpened(Object owner, UUID villagerId) {
+        screenOpened(owner, villagerId, false);
+    }
+
+    /**
+     * Claims the graphical frontend for the villager an interaction screen was opened for.
+     *
+     * <p>When {@code preserveSameVillagerLedger} is {@code true} and the previous claim belonged
+     * to the exact same villager (e.g. pending-to-generic binding or approved RPG transfer), any
+     * valid in-flight offer and utterance ledger for that villager are preserved instead of wiped
+     * twice (C03).
+     */
+    public static void screenOpened(Object owner, UUID villagerId, boolean preserveSameVillagerLedger) {
         if (owner == null) {
             return;
         }
-        if (screen != owner) {
+        boolean sameVillager = preserveSameVillagerLedger
+                && villagerId != null
+                && villagerId.equals(screenVillagerId != null ? screenVillagerId : lastVillagerId);
+        if (screen != owner && !sameVillager) {
             STATE.clearLocal(ConversationSession.Frontend.GUI);
             ClientUtteranceLedger.get().screenOpened();
         }
@@ -222,6 +237,23 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
                 && STATE.activeFor(ConversationSession.Frontend.CHAT);
     }
 
+    /** True when {@code sessionId} is in this connection's recently closed/retired ring. */
+    public static boolean isSessionClosed(UUID sessionId) {
+        synchronizeConnection();
+        return sessionId != null && CLOSED.contains(sessionId);
+    }
+
+    /** True when this client holds an active, matching host or child screen for {@code villagerId}. */
+    public static boolean hasAuthorizedHostFor(UUID villagerId) {
+        synchronizeConnection();
+        synchronizeScreen();
+        if (villagerId == null) {
+            return false;
+        }
+        return (screen != null && villagerId.equals(screenVillagerId))
+                || (childScreen != null && villagerId.equals(childVillagerId));
+    }
+
     /** The villager whose interaction screen is open on this client, or null if none is. */
     public static UUID screenVillagerId() {
         synchronizeScreen();
@@ -280,7 +312,11 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
             clearChildScreen();
             return;
         }
-        reconcileScreen(Minecraft.getInstance().screen);
+        Minecraft mc = Minecraft.getInstance();
+        if (mc == null) {
+            return;
+        }
+        reconcileScreen(mc.screen);
     }
 
     static void reconcileScreen(Object current) {
@@ -313,8 +349,32 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
         STATE.clearLocal(ConversationSession.Frontend.GUI);
     }
 
+    /** Explicit disconnect/world-change cleanup so no screen, connection, or villager leaks on title screen. */
+    public static void onDisconnected() {
+        STATE.resetConnection();
+        ClientDialogueHistory.clear();
+        ClientUtteranceLedger.get().clear();
+        clearChildScreen();
+        screen = null;
+        screenVillagerId = null;
+        lastVillagerId = null;
+        screenShown = false;
+        handleSessionId = null;
+        handleVillagerId = null;
+        CLOSED.clear();
+        connection = null;
+        dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.clear();
+        dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.clearAll();
+        dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride.clearSessionState();
+        dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient.clear();
+    }
+
     private static void synchronizeConnection() {
-        Object current = Minecraft.getInstance().getConnection();
+        Minecraft mc = Minecraft.getInstance();
+        if (mc == null) {
+            return;
+        }
+        Object current = mc.getConnection();
         if (connection != current) {
             STATE.resetConnection();
             // A new connection is a new sequence of revisions and a new set of conversations, so the
@@ -333,6 +393,9 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
             // old one's and there is nothing left to recognise.
             CLOSED.clear();
             connection = current;
+            dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.clear();
+            dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.clearAll();
+            dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride.clearSessionState();
         }
     }
 
@@ -356,6 +419,12 @@ public final class ClientChoiceMessages implements ChoicePacketSink {
         }
         handleSessionId = message.handle().sessionId();
         handleVillagerId = message.handle().villagerId();
+        dev.otectus.mcaconversations.client.dialogue.dev.DialogueTraceLog.record(
+                dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient.currentClientTick(),
+                "session.open",
+                "session=" + dev.otectus.mcaconversations.client.dialogue.dev.DialogueTraceLog.shortUuid(handleSessionId)
+                        + " villager=" + dev.otectus.mcaconversations.client.dialogue.dev.DialogueTraceLog.shortUuid(handleVillagerId));
+        dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.onSessionOpened(message.handle());
     }
 
     @Override

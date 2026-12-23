@@ -378,6 +378,25 @@ public final class History {
             }
             CommitmentRecord settled = current.resolved(outcome, today);
             data.mutate(villagerId, history -> history.pair(playerId).putCommitment(settled), true);
+            // Advance the linked episode when a tracked promise reaches a decisive outcome so
+            // follow-up conversations reflect the fulfillment or missed deadline immediately.
+            if (settled.episodeId().isPresent()) {
+                EpisodeState targetEpisodeState = settled.state() == CommitmentRecord.State.KEPT
+                        ? EpisodeState.SUCCEEDED
+                        : settled.state() == CommitmentRecord.State.BROKEN
+                                ? EpisodeState.FAILED
+                                : null;
+                if (targetEpisodeState != null) {
+                    UUID linkedEpisodeId = settled.episodeId().get();
+                    EpisodeRecord linked = data.peek(villagerId)
+                            .flatMap(h -> h.episode(linkedEpisodeId))
+                            .orElse(null);
+                    if (linked != null && !linked.state().isTerminal()) {
+                        transition(villager, linkedEpisodeId, targetEpisodeState, today);
+                        witness(villager, linkedEpisodeId, player, today);
+                    }
+                }
+            }
             if (settled.state() == CommitmentRecord.State.KEPT
                     && villager.level() instanceof net.minecraft.server.level.ServerLevel level) {
                 // A kept promise, after it is stored: one Townstead Chronicle moment per promise made.

@@ -5,6 +5,7 @@ import dev.otectus.mcaconversations.McaConversationsConfig;
 import dev.otectus.mcaconversations.compat.heartstead.HeartsteadTextDecoder;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.Entity;
@@ -758,20 +759,27 @@ public final class HeartsteadClientBridge {
         if (model == null) {
             return;
         }
-        Class<?> cls = model.getClass();
-        if (cls != cachedWearModelClass) {
-            cachedWearModelClass = cls;
-            wearRightArmField = field(cls, "rightArmwear");
-            wearLeftArmField = field(cls, "leftArmwear");
-        }
-        try {
-            if (wearRightArmField != null && wearRightArmField.get(model) instanceof ModelPart part) {
-                part.copyFrom(model.rightArm);
+        if (model instanceof PlayerModel<?> playerModel) {
+            // MCA 7.8.1+ VillagerPlayerModel extends PlayerModel (rightSleeve/leftSleeve), replacing
+            // the removed 7.7.x rightArmwear/leftArmwear fields.
+            playerModel.rightSleeve.copyFrom(model.rightArm);
+            playerModel.leftSleeve.copyFrom(model.leftArm);
+        } else {
+            Class<?> cls = model.getClass();
+            if (cls != cachedWearModelClass) {
+                cachedWearModelClass = cls;
+                wearRightArmField = firstField(cls, "rightSleeve", "rightArmwear");
+                wearLeftArmField = firstField(cls, "leftSleeve", "leftArmwear");
             }
-            if (wearLeftArmField != null && wearLeftArmField.get(model) instanceof ModelPart part) {
-                part.copyFrom(model.leftArm);
+            try {
+                if (wearRightArmField != null && wearRightArmField.get(model) instanceof ModelPart part) {
+                    part.copyFrom(model.rightArm);
+                }
+                if (wearLeftArmField != null && wearLeftArmField.get(model) instanceof ModelPart part) {
+                    part.copyFrom(model.leftArm);
+                }
+            } catch (Throwable ignored) {
             }
-        } catch (Throwable ignored) {
         }
         model.hat.copyFrom(model.head);
     }
@@ -836,6 +844,12 @@ public final class HeartsteadClientBridge {
         } catch (Throwable ignored) {
         }
         return null;
+    }
+
+    @Nullable
+    private static Field firstField(Class<?> cls, String primary, String fallback) {
+        Field found = field(cls, primary);
+        return found != null ? found : field(cls, fallback);
     }
 
     @Nullable

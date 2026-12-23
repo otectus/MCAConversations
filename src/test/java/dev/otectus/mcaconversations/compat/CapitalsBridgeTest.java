@@ -181,6 +181,57 @@ class CapitalsBridgeTest {
                 "We read Capitals' registry, so it must load first.");
     }
 
+    @Test
+    void missingMcaIntegrationBridgeDoesNotRevokeNamesCapability() throws Exception {
+        // MC-005: CapitalNameService#resolveDisplayName must stay bound and keep CapitalsCapability.NAMES
+        // active even when optional fallback util.MCAIntegrationBridge is absent.
+        String pkg = "com.majesttyx.mcacapitals.".replace('.', '/');
+        byte[] managerBytes = emitClass(pkg + "capital/CapitalManager", null, null);
+        byte[] namesBytes = emitClass(pkg + "capital/CapitalNameService",
+                "resolveDisplayName", "(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;");
+
+        ClassLoader synthetic = new ClassLoader(CapitalsBridgeTest.class.getClassLoader()) {
+            @Override
+            protected Class<?> findClass(String name) throws ClassNotFoundException {
+                if ((pkg + "capital/CapitalManager").replace('/', '.').equals(name)) {
+                    return defineClass(name, managerBytes, 0, managerBytes.length);
+                }
+                if ((pkg + "capital/CapitalNameService").replace('/', '.').equals(name)) {
+                    return defineClass(name, namesBytes, 0, namesBytes.length);
+                }
+                throw new ClassNotFoundException(name);
+            }
+        };
+
+        dev.otectus.mcaconversations.compat.capitals.CapitalsBinding.Resolution res =
+                dev.otectus.mcaconversations.compat.capitals.CapitalsBinding.resolveAgainst(synthetic);
+        assertTrue(res.has(CapitalsCapability.NAMES),
+                "CapitalsCapability.NAMES must stay active when CapitalNameService resolves without MCAIntegrationBridge");
+        assertTrue(res.has(dev.otectus.mcaconversations.compat.capitals.CapitalsBinding.RESOLVE_DISPLAY_NAME));
+        assertFalse(res.has(dev.otectus.mcaconversations.compat.capitals.CapitalsBinding.FAMILY_NODE_NAME));
+        assertFalse(res.has(dev.otectus.mcaconversations.compat.capitals.CapitalsBinding.VILLAGE_NAME));
+        assertTrue(res.unresolved().stream().noneMatch(u -> u.contains("MCAIntegrationBridge")),
+                "Optional MCAIntegrationBridge misses must not pollute unresolved required members: " + res.unresolved());
+    }
+
+    private static byte[] emitClass(String internalName, String staticMethod, String methodDesc) {
+        org.objectweb.asm.ClassWriter cw = new org.objectweb.asm.ClassWriter(0);
+        cw.visit(org.objectweb.asm.Opcodes.V17, org.objectweb.asm.Opcodes.ACC_PUBLIC,
+                internalName, null, "java/lang/Object", null);
+        if (staticMethod != null && methodDesc != null) {
+            org.objectweb.asm.MethodVisitor mv = cw.visitMethod(
+                    org.objectweb.asm.Opcodes.ACC_PUBLIC | org.objectweb.asm.Opcodes.ACC_STATIC,
+                    staticMethod, methodDesc, null, null);
+            mv.visitCode();
+            mv.visitLdcInsn("Capital Test");
+            mv.visitInsn(org.objectweb.asm.Opcodes.ARETURN);
+            mv.visitMaxs(1, 3);
+            mv.visitEnd();
+        }
+        cw.visitEnd();
+        return cw.toByteArray();
+    }
+
     /** A bridge that claims everything bound, for the install-and-clear test only. */
     private static final class StubBridge implements CapitalsBridge {
 

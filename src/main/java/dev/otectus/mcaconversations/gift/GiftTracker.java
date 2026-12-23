@@ -60,6 +60,28 @@ public final class GiftTracker {
             }
         }
 
+        recordGiftMemoryAndState(villager, player, stack, now);
+        dev.otectus.mcaconversations.social.journal.OrganicSocialDirector.onGiftAccepted(villager, player);
+    }
+
+    /**
+     * Records contact, gratitude state, and last-gift memory when a promised delivery was fulfilled
+     * directly via {@link CommitmentObserver#tryFulfillPromisedGift}, without re-running commitment
+     * settlement a second time.
+     */
+    public static void recordPromisedGiftFulfilled(Entity villager, ServerPlayer player, ItemStack stack) {
+        if (villager == null || player == null || stack == null || stack.isEmpty()) {
+            return;
+        }
+        dev.otectus.mcaconversations.conversation.Relationships.creditGiftContact(villager, player);
+        GiftNeedObservation.onAccepted(villager, player,
+                String.valueOf(BuiltInRegistries.ITEM.getKey(stack.getItem())));
+        long now = WorldClock.gameTime(player.serverLevel());
+        recordGiftMemoryAndState(villager, player, stack, now);
+        dev.otectus.mcaconversations.social.journal.OrganicSocialDirector.onGiftAccepted(villager, player);
+    }
+
+    private static void recordGiftMemoryAndState(Entity villager, ServerPlayer player, ItemStack stack, long now) {
         if (!McaConversationsConfig.COMMON.enableStates.get() && !McaConversationsConfig.COMMON.enableTemplates.get()) {
             return;
         }

@@ -317,6 +317,9 @@ public final class McaBinding {
      */
     public static final Member VILLAGE_GET_RESIDENTS =
             virtual(C_VILLAGE, "getResidents", Object.class, 1, ServerLevel.class);
+    /** Per-player village reputation ({@code Village.getReputation(Player)} -> {@code int}). */
+    public static final Member VILLAGE_GET_REPUTATION =
+            virtual(C_VILLAGE, "getReputation", int.class, 1, net.minecraft.world.entity.player.Player.class);
     public static final Member VILLAGE_MANAGER_GET = statik(C_VILLAGE_MANAGER, "get", Object.class, 1);
     public static final Member VILLAGE_MANAGER_GET_OR_EMPTY = virtual(C_VILLAGE_MANAGER, "getOrEmpty", Object.class, 1);
     // Arity 2 picks findNearestVillage(BlockPos, int) over findNearestVillage(Entity).
@@ -447,14 +450,8 @@ public final class McaBinding {
 
     /** MCA's assigned chore — the difference between "working" and "working on what you asked". */
     public static final Member BRAIN_GET_CURRENT_JOB = virtual(C_BRAIN, "getCurrentJob", Object.class, 0);
-    /** Panic and grief are the two states that must silence ordinary initiative (spec §11.2). */
+    /** Panic silences ordinary initiative (spec §11.2); grief is read non-mutatingly from Brain activity {@code mca:grieve}. */
     public static final Member BRAIN_IS_PANICKING = virtual(C_BRAIN, "isPanicking", boolean.class, 0);
-    /**
-     * Gone in MCA 7.8.0-beta.1, where mourning moved to {@code entity.ai.Mourning}; optional since 1.8.4.
-     * {@code McaHandles.isGrieving} reads MCA's {@code mca:grieve} brain activity first and this only
-     * where it bound.
-     */
-    public static final Member BRAIN_SHOULD_GRIEVE = optionalVirtual(C_BRAIN, "shouldGrieve", boolean.class, 0);
 
     /** {@code BlockPos} of the assigned workplace; compared against the villager's own position. */
     public static final Member RESIDENCY_GET_WORKPLACE = virtual(C_RESIDENCY, "getWorkplace", Object.class, 0);
@@ -536,7 +533,7 @@ public final class McaBinding {
             GET_MEMORIES_FOR_PLAYER, REWARD_HEARTS, GET_PERSONALITY, GET_MOOD, GET_HEARTS, MOOD_GET_NAME,
             MEMORY_REMEMBER_FOREVER, MEMORY_REMEMBER_FOR, MEMORY_GET, MEMORY_PARSE_ID,
             GET_HOME_VILLAGE, VILLAGE_GET_ID, VILLAGE_GET_NAME, VILLAGE_RESIDENT_UUIDS,
-            VILLAGE_RESIDENT_NAMES, VILLAGE_GET_RESIDENTS,
+            VILLAGE_RESIDENT_NAMES, VILLAGE_GET_RESIDENTS, VILLAGE_GET_REPUTATION,
             VILLAGE_MANAGER_GET, VILLAGE_MANAGER_GET_OR_EMPTY, FIND_NEAREST_VILLAGE,
             RELATIONSHIP_OF, GET_PARTNER_UUID, GET_PARTNER_NAME, IS_MARRIED, IS_MARRIED_TO,
             GET_RELATIONSHIP_WORLD, GET_RELATIONSHIP_UUID,
@@ -553,7 +550,7 @@ public final class McaBinding {
             GET_PROFESSION_ID, GET_VILLAGER_INVENTORY, VILLAGER_INVENTORY_FIELD,
             GET_TRAITS, TRAITS_GET_TRAITS, TRAIT_GET_ID,
             TRAIT_ID_LEGACY,
-            BRAIN_GET_CURRENT_JOB, BRAIN_IS_PANICKING, BRAIN_SHOULD_GRIEVE,
+            BRAIN_GET_CURRENT_JOB, BRAIN_IS_PANICKING,
             RESIDENCY_GET_WORKPLACE, RESIDENCY_GET_HOME,
             NODE_IS_DECEASED, NODE_PARTNER, NODE_FATHER, NODE_MOTHER, NODE_SIBLINGS, NODE_CHILDREN,
             NODE_PROFESSION_ID,
@@ -761,6 +758,19 @@ public final class McaBinding {
             } catch (Throwable t) {
                 record(member, missingRequired, missingOptional);
             }
+        }
+
+        // Fallback pairs where either member satisfies the capability; suppress optional-missing
+        // noise for the inactive half when the live half already bound cleanly.
+        if (resolved.containsKey(VILLAGER_INVENTORY_FIELD)) {
+            missingOptional.remove(GET_VILLAGER_INVENTORY.toString());
+        } else if (resolved.containsKey(GET_VILLAGER_INVENTORY)) {
+            missingOptional.remove(VILLAGER_INVENTORY_FIELD.toString());
+        }
+        if (resolved.containsKey(TRAIT_GET_ID)) {
+            missingOptional.remove(TRAIT_ID_LEGACY.toString());
+        } else if (resolved.containsKey(TRAIT_ID_LEGACY)) {
+            missingOptional.remove(TRAIT_GET_ID.toString());
         }
 
         Status status = missingRequired.isEmpty() ? Status.BOUND : Status.PARTIAL;

@@ -1,0 +1,49 @@
+{
+  "answers": [
+    {
+      "name": "ack_sorted_quiver",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.archer.arrow_faults.succeeded.glad_rebuilt"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.archer.supply",
+              "deltas": {
+                "warmth": 2
+              }
+            },
+            "conversations_thread": {
+              "op": "resolve",
+              "template": "work.archer.arrow_faults"
+            },
+            "next": "conversations.scene.work.archer.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.archer.arrow_faults.succeeded.glad_rebuilt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.profession",
+            "conversations_say": {
+              "phrase": "conversations.work.prof.archer.leave"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

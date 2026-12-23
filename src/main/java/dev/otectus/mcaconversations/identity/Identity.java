@@ -237,7 +237,7 @@ public final class Identity {
         String professionId = McaCompat.getProfessionId(villager).orElse(null);
         ProfessionProfile profile = ProfessionProfileLoader.profile(professionId,
                 McaCompat.getProfessionText(villager).map(c -> c.getString()).orElse("villager"));
-        String personality = Personalities.normalize(McaCompat.getPersonality(villager).orElse(null));
+        String personality = Personalities.canonical(McaCompat.getPersonality(villager).orElse(null));
 
         Optional<VillagerIdentityRecord> generated = VillagerIdentityGenerator.generate(
                 catalog, seed, age, professionId, profile.archetype().key(), personality);

@@ -71,6 +71,14 @@
     "fle_a_neighbour_in_a_temper": {
       "en": "a neighbor in a temper",
       "pt": "um vizinho bufando de raiva"
+    },
+    "fle_bent_shafts": {
+      "en": "warped shaft blanks",
+      "pt": "hastes tortas"
+    },
+    "fle_knotty_sticks": {
+      "en": "knotty sticks that split",
+      "pt": "gravetos cheios de nó que racham"
     }
   },
   "episodes": [
@@ -88,9 +96,9 @@
           "fle_the_guard_order"
         ],
         "fault": [
-          "fle_a_warp_in_the_grain",
-          "fle_glue_that_will_not_hold",
-          "fle_uneven_nocks"
+          "fle_green_wood",
+          "fle_bent_shafts",
+          "fle_knotty_sticks"
         ]
       },
       "commitment": {
@@ -126,7 +134,7 @@
             "en": [
               "Finished fletching %2$s before I noticed %3$s. Whole lot of hours down the drain.",
               "Look at %2$s here, ruined by %3$s. Close enough only gets an archer killed.",
-              "They want %2$s by Friday, and it's got %3$s. My eyes burn just sorting them."
+              "They want %2$s within 3 days, and it's got %3$s. My eyes burn just sorting them."
             ],
             "pt": [
               "Terminei de emplumar %2$s antes de notar %3$s. Horas de serviço jogadas fora.",
@@ -227,14 +235,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Bring them dry and straight, then. I'll stay up late and have the whole lot done by Thursday.",
-                    "Just pick straight grain, please. Twenty clean sticks beat a hundred crooked ones any day.",
-                    "Deal. Soon as you drop them off, this ruined pile goes straight in the fire."
+                    "Bring them dry and straight, then. I'll stay up late and have the whole lot done inside 3 days. Just use Gift while holding a stick.",
+                    "Just pick straight grain, please. Twenty clean sticks beat a hundred crooked ones any day. Hand me a stick with Gift within 3 days.",
+                    "Deal. Soon as you drop them off, this ruined pile goes straight in the fire. Hand me a stick with Gift within 3 days."
                   ],
                   "pt": [
-                    "Trazendo seco e reto, viro a noite e deixo tudo pronto até quinta.",
-                    "Só escolhe madeira reta, por favor. Vinte gravetos bons valem mais que cem tortos.",
-                    "Fechado. Assim que você deixar aqui, jogo esse monte estragado direto no fogo."
+                    "Trazendo seco e reto, viro a noite e deixo tudo pronto até dentro de 3 dias. Me entrega um graveto com Presentear em até 3 dias.",
+                    "Só escolhe madeira reta, por favor. Vinte gravetos bons valem mais que cem tortos. Me entrega um graveto com Presentear em até 3 dias.",
+                    "Fechado. Assim que você deixar aqui, jogo esse monte estragado direto no fogo. Me entrega um graveto com Presentear em até 3 dias."
                   ]
                 }
               }
@@ -285,6 +293,122 @@
                     "Você tem razão. Uma flecha ruim na aljava é pior que arco vazio.",
                     "Quatro dias de calo no dedo virando fumaça. Antes cinza que meu nome em porcaria.",
                     "Tenho um caixote embaixo da bancada cheio de 'quem sabe' faz quatro anos. Virou lenha."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Bench is clear.",
+            "pt": "Bancada pronta."
+          },
+          "lines": {
+            "en": [
+              "Workpiece is clamped and waiting on a stick. Hand it to me with Gift within 3 days.",
+              "Can't finish the set until a stick lands on my bench — just use Gift when you've got it.",
+              "Holding my place on this order for a stick. Anytime in the next 3 days with Gift works."
+            ],
+            "pt": [
+              "Peça presa na bancada esperando um graveto. Me entrega com Presentear em até 3 dias.",
+              "Não consigo fechar o lote até um graveto cair na mesa — usa Presentear quando tiver.",
+              "Segurando o lugar dessa encomenda por um graveto. Qualquer hora nos próximos 3 dias com Presentear serve."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Need a stick, handed straight over with Gift inside 3 days.",
+                    "Hold a stick and use Gift on me — that gives me what I need within our 3-day window.",
+                    "Just a stick. Give it to me using Gift anytime in 3 days before I patch it another way."
+                  ],
+                  "pt": [
+                    "Preciso de um graveto, entregue direto com Presentear dentro de 3 dias.",
+                    "Segura um graveto e usa Presentear comigo — resolve dentro do prazo de 3 dias.",
+                    "Só um graveto. Entrega usando Presentear em até 3 dias antes de eu improvisar."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Plenty of other trimming to keep my hands busy while you gather it.",
+                    "Appreciate the update. Drop it off whenever your pack's got room.",
+                    "Sounds good — I'll keep the jig set up till you swing back."
+                  ],
+                  "pt": [
+                    "Tenho bastante acabamento pra fazer enquanto você junta isso.",
+                    "Valeu por avisar. Passa aqui quando tiver folga na mochila.",
+                    "Beleza — deixo o molde montado esperando você voltar."
                   ]
                 }
               }
@@ -359,6 +483,125 @@
                     "Haste boa rola lisa na ponta do dedo. Qualquer empeno vibra antes mesmo do olho pegar.",
                     "Olhar de ponta engana. Rola numa tábua reta que a madeira não consegue esconder.",
                     "Já fiz dez mil flechas e ainda testo uma por uma. Confiou sem olhar, mandou porcaria."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Cobbled it together.",
+            "pt": "Juntei o que tinha."
+          },
+          "lines": {
+            "en": [
+              "Time ran past 3 days without a stick, so I pieced the job together from offcuts.",
+              "Once our window closed on a stick, I had to trim down spare stock and make it work.",
+              "Sorted the order myself after 3 days went by without a stick. Roads get busy — I get it."
+            ],
+            "pt": [
+              "Passaram os 3 dias sem um graveto, então montei o serviço usando retalhos.",
+              "Quando fechou o prazo de um graveto, tive que adaptar o resto do estoque.",
+              "Resolvi a encomenda sozinho depois de 3 dias sem um graveto. Estrada ocupa — entendo."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "All good. Owning a missed mark beats twenty excuses.",
+                    "Don't dwell on it — the job's off my bench and we're even.",
+                    "Fair enough. Plenty of seasons left for another trade."
+                  ],
+                  "pt": [
+                    "Tudo certo. Assumir o atraso vale mais que vinte desculpas.",
+                    "Não esquenta — o serviço saiu da bancada e tá tudo resolvido.",
+                    "Tranquilo. Ainda tem muita temporada pela frente."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "A bit mismatched if you squint, though every seam holds tight.",
+                    "Took twice the patience with offcuts, still got the customer smiling.",
+                    "Held up fine. Reminded me never to run the shelf down to bare wood."
+                  ],
+                  "pt": [
+                    "Meio remendado se olhar de perto, mas firme em cada junta.",
+                    "Deu o dobro de trabalho com sobra, e ainda agradou quem encomendou.",
+                    "Aguentou bem. Serviu pra nunca mais deixar a prateleira zerada."
                   ]
                 }
               }

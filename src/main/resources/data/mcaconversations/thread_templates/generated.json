@@ -61,8 +61,21 @@
       "episode_kind": "work.unfinished_delve",
       "resume_scenes": [
         "work.adventurer.unfinished_delve.succeeded",
+        "work.adventurer.unfinished_delve.failed",
         "work.adventurer.unfinished_delve.active",
         "work.adventurer.unfinished_delve.blocked"
+      ],
+      "cooldown_days": 1,
+      "expires_after_days": 20,
+      "privacy": "ordinary"
+    },
+    "work.archer.arrow_faults": {
+      "topic": "work",
+      "subject": "work.archer.supply",
+      "episode_kind": "work.arrow_faults",
+      "resume_scenes": [
+        "work.archer.arrow_faults.succeeded",
+        "work.archer.arrow_faults.blocked"
       ],
       "cooldown_days": 1,
       "expires_after_days": 20,
@@ -74,6 +87,8 @@
       "episode_kind": "work.arrow_shortage",
       "resume_scenes": [
         "work.archer.arrow_shortage.succeeded",
+        "work.archer.arrow_shortage.failed",
+        "work.archer.arrow_shortage.active",
         "work.archer.arrow_shortage.blocked"
       ],
       "cooldown_days": 1,
@@ -133,6 +148,8 @@
       "episode_kind": "work.stalled_commission",
       "resume_scenes": [
         "work.armorer.stalled_commission.succeeded",
+        "work.armorer.stalled_commission.failed",
+        "work.armorer.stalled_commission.active",
         "work.armorer.stalled_commission.blocked"
       ],
       "cooldown_days": 1,
@@ -156,7 +173,9 @@
       "subject": "work.butcher.winter_store",
       "episode_kind": "work.spoiling_store",
       "resume_scenes": [
+        "work.butcher.spoiling_store.succeeded",
         "work.butcher.spoiling_store.failed",
+        "work.butcher.spoiling_store.active",
         "work.butcher.spoiling_store.blocked"
       ],
       "cooldown_days": 1,
@@ -181,6 +200,8 @@
       "episode_kind": "work.stalled_survey",
       "resume_scenes": [
         "work.cartographer.stalled_survey.succeeded",
+        "work.cartographer.stalled_survey.failed",
+        "work.cartographer.stalled_survey.active",
         "work.cartographer.stalled_survey.blocked"
       ],
       "cooldown_days": 1,
@@ -241,6 +262,7 @@
       "episode_kind": "work.sitting_up",
       "resume_scenes": [
         "work.cleric.sitting_up.succeeded",
+        "work.cleric.sitting_up.failed",
         "work.cleric.sitting_up.active"
       ],
       "cooldown_days": 1,
@@ -299,6 +321,8 @@
       "episode_kind": "work.short_feast",
       "resume_scenes": [
         "work.delightchef.short_feast.succeeded",
+        "work.delightchef.short_feast.failed",
+        "work.delightchef.short_feast.active",
         "work.delightchef.short_feast.blocked"
       ],
       "cooldown_days": 1,
@@ -335,6 +359,8 @@
       "episode_kind": "work.bruised_deliveries",
       "resume_scenes": [
         "work.delightcook.bruised_deliveries.succeeded",
+        "work.delightcook.bruised_deliveries.failed",
+        "work.delightcook.bruised_deliveries.active",
         "work.delightcook.bruised_deliveries.blocked"
       ],
       "cooldown_days": 1,
@@ -371,6 +397,8 @@
       "episode_kind": "work.lost_consignment",
       "resume_scenes": [
         "work.enderian.lost_consignment.succeeded",
+        "work.enderian.lost_consignment.failed",
+        "work.enderian.lost_consignment.active",
         "work.enderian.lost_consignment.blocked"
       ],
       "cooldown_days": 1,
@@ -419,6 +447,7 @@
       "resume_scenes": [
         "work.engineer.prototype_fault.succeeded",
         "work.engineer.prototype_fault.failed",
+        "work.engineer.prototype_fault.active",
         "work.engineer.prototype_fault.blocked"
       ],
       "cooldown_days": 1,
@@ -492,6 +521,8 @@
       "episode_kind": "work.torn_gear",
       "resume_scenes": [
         "work.fisherman.torn_gear.succeeded",
+        "work.fisherman.torn_gear.failed",
+        "work.fisherman.torn_gear.active",
         "work.fisherman.torn_gear.blocked"
       ],
       "cooldown_days": 1,
@@ -516,6 +547,8 @@
       "episode_kind": "work.crooked_batch",
       "resume_scenes": [
         "work.fletcher.crooked_batch.succeeded",
+        "work.fletcher.crooked_batch.failed",
+        "work.fletcher.crooked_batch.active",
         "work.fletcher.crooked_batch.blocked"
       ],
       "cooldown_days": 1,
@@ -540,6 +573,8 @@
       "episode_kind": "work.failed_bed",
       "resume_scenes": [
         "work.florist.failed_bed.succeeded",
+        "work.florist.failed_bed.failed",
+        "work.florist.failed_bed.active",
         "work.florist.failed_bed.blocked"
       ],
       "cooldown_days": 1,
@@ -601,6 +636,7 @@
       "resume_scenes": [
         "work.guard.weak_point.succeeded",
         "work.guard.weak_point.failed",
+        "work.guard.weak_point.active",
         "work.guard.weak_point.blocked"
       ],
       "cooldown_days": 1,
@@ -636,6 +672,8 @@
       "episode_kind": "work.robbed_line",
       "resume_scenes": [
         "work.hunter.robbed_line.succeeded",
+        "work.hunter.robbed_line.failed",
+        "work.hunter.robbed_line.active",
         "work.hunter.robbed_line.blocked"
       ],
       "cooldown_days": 1,
@@ -648,6 +686,8 @@
       "episode_kind": "work.failing_lantern",
       "resume_scenes": [
         "work.hunter_expert.failing_lantern.succeeded",
+        "work.hunter_expert.failing_lantern.failed",
+        "work.hunter_expert.failing_lantern.active",
         "work.hunter_expert.failing_lantern.blocked"
       ],
       "cooldown_days": 1,
@@ -694,6 +734,8 @@
       "episode_kind": "work.stubborn_hide",
       "resume_scenes": [
         "work.leatherworker.stubborn_hide.succeeded",
+        "work.leatherworker.stubborn_hide.failed",
+        "work.leatherworker.stubborn_hide.active",
         "work.leatherworker.stubborn_hide.blocked"
       ],
       "cooldown_days": 1,
@@ -756,6 +798,8 @@
       "episode_kind": "work.bad_stone",
       "resume_scenes": [
         "work.mason.bad_stone.succeeded",
+        "work.mason.bad_stone.failed",
+        "work.mason.bad_stone.active",
         "work.mason.bad_stone.blocked"
       ],
       "cooldown_days": 1,
@@ -816,6 +860,8 @@
       "episode_kind": "work.unpaid_contract",
       "resume_scenes": [
         "work.mercenary.unpaid_contract.succeeded",
+        "work.mercenary.unpaid_contract.failed",
+        "work.mercenary.unpaid_contract.active",
         "work.mercenary.unpaid_contract.blocked"
       ],
       "cooldown_days": 1,
@@ -840,6 +886,8 @@
       "episode_kind": "work.failing_props",
       "resume_scenes": [
         "work.miner.failing_props.succeeded",
+        "work.miner.failing_props.failed",
+        "work.miner.failing_props.active",
         "work.miner.failing_props.blocked"
       ],
       "cooldown_days": 1,
@@ -863,6 +911,8 @@
       "episode_kind": "work.spoiled_load",
       "resume_scenes": [
         "work.netherian.spoiled_load.succeeded",
+        "work.netherian.spoiled_load.failed",
+        "work.netherian.spoiled_load.active",
         "work.netherian.spoiled_load.blocked"
       ],
       "cooldown_days": 1,
@@ -959,6 +1009,7 @@
       "resume_scenes": [
         "work.none.trade_decision.succeeded",
         "work.none.trade_decision.failed",
+        "work.none.trade_decision.active",
         "work.none.trade_decision.blocked"
       ],
       "cooldown_days": 1,
@@ -971,6 +1022,8 @@
       "episode_kind": "work.broken_instrument",
       "resume_scenes": [
         "work.oceanographer.broken_instrument.succeeded",
+        "work.oceanographer.broken_instrument.failed",
+        "work.oceanographer.broken_instrument.active",
         "work.oceanographer.broken_instrument.blocked"
       ],
       "cooldown_days": 1,
@@ -1018,6 +1071,8 @@
       "episode_kind": "work.old_debt",
       "resume_scenes": [
         "work.outlaw.old_debt.succeeded",
+        "work.outlaw.old_debt.failed",
+        "work.outlaw.old_debt.active",
         "work.outlaw.old_debt.blocked"
       ],
       "cooldown_days": 1,
@@ -1054,6 +1109,7 @@
       "episode_kind": "work.frightened_family",
       "resume_scenes": [
         "work.priest.frightened_family.succeeded",
+        "work.priest.frightened_family.failed",
         "work.priest.frightened_family.active"
       ],
       "cooldown_days": 1,
@@ -1090,6 +1146,8 @@
       "episode_kind": "work.inherited_error",
       "resume_scenes": [
         "work.scribe.inherited_error.succeeded",
+        "work.scribe.inherited_error.failed",
+        "work.scribe.inherited_error.active",
         "work.scribe.inherited_error.blocked"
       ],
       "cooldown_days": 1,
@@ -1126,6 +1184,8 @@
       "episode_kind": "work.misfire",
       "resume_scenes": [
         "work.shady_wizard.misfire.succeeded",
+        "work.shady_wizard.misfire.failed",
+        "work.shady_wizard.misfire.active",
         "work.shady_wizard.misfire.blocked"
       ],
       "cooldown_days": 1,
@@ -1162,6 +1222,8 @@
       "episode_kind": "work.hard_lambing",
       "resume_scenes": [
         "work.shepherd.hard_lambing.succeeded",
+        "work.shepherd.hard_lambing.failed",
+        "work.shepherd.hard_lambing.active",
         "work.shepherd.hard_lambing.blocked"
       ],
       "cooldown_days": 1,
@@ -1198,6 +1260,8 @@
       "episode_kind": "work.failed_tool",
       "resume_scenes": [
         "work.toolsmith.failed_tool.succeeded",
+        "work.toolsmith.failed_tool.failed",
+        "work.toolsmith.failed_tool.active",
         "work.toolsmith.failed_tool.blocked"
       ],
       "cooldown_days": 1,
@@ -1234,6 +1298,8 @@
       "episode_kind": "work.demand_for_certainty",
       "resume_scenes": [
         "work.vampire_expert.demand_for_certainty.succeeded",
+        "work.vampire_expert.demand_for_certainty.failed",
+        "work.vampire_expert.demand_for_certainty.active",
         "work.vampire_expert.demand_for_certainty.blocked"
       ],
       "cooldown_days": 1,
@@ -1257,6 +1323,7 @@
       "episode_kind": "work.returned_blade",
       "resume_scenes": [
         "work.weaponsmith.returned_blade.succeeded",
+        "work.weaponsmith.returned_blade.failed",
         "work.weaponsmith.returned_blade.active"
       ],
       "cooldown_days": 1,
@@ -1317,6 +1384,8 @@
       "episode_kind": "work.unfunded_precautions",
       "resume_scenes": [
         "work.werewolf_expert.unfunded_precautions.succeeded",
+        "work.werewolf_expert.unfunded_precautions.failed",
+        "work.werewolf_expert.unfunded_precautions.active",
         "work.werewolf_expert.unfunded_precautions.blocked"
       ],
       "cooldown_days": 1,
@@ -1352,6 +1421,8 @@
       "episode_kind": "work.warped_piece",
       "resume_scenes": [
         "work.woodworker.warped_piece.succeeded",
+        "work.woodworker.warped_piece.failed",
+        "work.woodworker.warped_piece.active",
         "work.woodworker.warped_piece.blocked"
       ],
       "cooldown_days": 1,

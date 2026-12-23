@@ -106,7 +106,8 @@ class McaBindingProbeTest {
                         jar.getFileName() + " has the gated applyFallback but not MCAClient.useExpandedPersonalityTranslations");
 
                 String jarName = jar.getFileName().toString();
-                if (jarName.contains("7.8.1") || jarName.contains("7.8.2")) {
+                String declaredVersion = readDeclaredVersion(jar);
+                if (isAtLeastVersion(declaredVersion, 7, 8, 1)) {
                     for (McaBinding.Member member : List.of(
                             McaBinding.TRAIT_GET_ID,
                             McaBinding.REL_GET_STATE,
@@ -129,11 +130,11 @@ class McaBindingProbeTest {
                             McaBinding.VILLAGE_GET_MAX_POPULATION,
                             McaBinding.VILLAGE_GET_TAXES)) {
                         assertTrue(resolution.has(member),
-                                jarName + " is expected to resolve 2.0.0 MCA member: " + member);
+                                jarName + " (version " + declaredVersion + ") is expected to resolve 2.0.0 MCA member: " + member);
                     }
                 }
 
-                System.out.println("[probe] " + jarName + " -> " + resolution.root()
+                System.out.println("[probe] " + jarName + " (v" + declaredVersion + ") -> " + resolution.root()
                         + (resolution.unresolvedOptional().isEmpty() ? ""
                                 : " (optional absent, fallbacks apply: " + resolution.unresolvedOptional() + ")"));
             }
@@ -196,6 +197,46 @@ class McaBindingProbeTest {
                 PROBE_CLASS + " was loaded from " + location + " instead of the jar under test ("
                         + jar.toAbsolutePath() + "). MCA is leaking in from the parent loader — check "
                         + "McaHidingClassLoader.");
+    }
+
+    private static String readDeclaredVersion(Path jar) {
+        try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(jar.toFile())) {
+            java.util.zip.ZipEntry toml = zip.getEntry("META-INF/neoforge.mods.toml");
+            if (toml == null) {
+                toml = zip.getEntry("META-INF/mods.toml");
+            }
+            if (toml != null) {
+                String text = new String(zip.getInputStream(toml).readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+                java.util.regex.Matcher matcher = java.util.regex.Pattern
+                        .compile("(?m)^\\s*version\\s*=\\s*\"([^\"]+)\"").matcher(text);
+                if (matcher.find()) {
+                    return matcher.group(1).trim();
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return jar.getFileName().toString();
+    }
+
+    private static boolean isAtLeastVersion(String version, int minMajor, int minMinor, int minPatch) {
+        if (version == null) {
+            return false;
+        }
+        java.util.regex.Matcher matcher = java.util.regex.Pattern
+                .compile("(\\d+)\\.(\\d+)\\.(\\d+)").matcher(version);
+        if (!matcher.find()) {
+            return false;
+        }
+        int major = Integer.parseInt(matcher.group(1));
+        int minor = Integer.parseInt(matcher.group(2));
+        int patch = Integer.parseInt(matcher.group(3));
+        if (major != minMajor) {
+            return major > minMajor;
+        }
+        if (minor != minMinor) {
+            return minor > minMinor;
+        }
+        return patch >= minPatch;
     }
 
     private static List<Path> probeJars() {

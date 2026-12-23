@@ -28,23 +28,22 @@ public final class PerspectiveVoiceRenderer {
             boolean secretRedacted) {
         Voice safeVoice = voice == null ? Voice.SETTLEMENT_CHRONICLER : voice;
         String safeContact = contactName == null || contactName.isBlank() ? "A neighbor" : contactName.trim();
-        String safeSettlement = settlementName == null || settlementName.isBlank() ? "the settlement" : settlementName.trim();
+        String safeSettlement = settlementName == null || settlementName.isBlank() ? "around town" : settlementName.trim();
         String cleanSummary = secretRedacted
-                ? "private matters remained confidential"
+                ? "kept private and confidential"
                 : sanitizeNoMeters(rawSummary);
 
         return switch (safeVoice) {
             case FIRST_PERSON_CONTACT -> safeContact + " writes from " + safeSettlement + ": \"" + cleanSummary + "\"";
-            case SETTLEMENT_CHRONICLER -> "In " + safeSettlement + ", " + safeContact + " — " + cleanSummary + ".";
+            case SETTLEMENT_CHRONICLER -> "In " + safeSettlement + ", " + safeContact + ": " + cleanSummary + ".";
             case NEUTRAL_LEDGER -> "[" + safeSettlement + "] " + safeContact + ": " + cleanSummary;
         };
     }
 
     public static String sanitizeNoMeters(String input) {
         if (input == null || input.isBlank()) {
-            return "quiet days passed without formal incident";
+            return "things stayed quiet with nothing major happening";
         }
-        String sanitized = METER_LEAK.matcher(input.trim()).replaceAll("[noted]");
-        return sanitized.toLowerCase(Locale.ROOT).equals(sanitized) ? sanitized : sanitized;
+        return METER_LEAK.matcher(input.trim()).replaceAll("[noted]");
     }
 }

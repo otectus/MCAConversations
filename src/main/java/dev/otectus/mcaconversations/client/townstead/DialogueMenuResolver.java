@@ -104,6 +104,18 @@ public final class DialogueMenuResolver {
     }
 
     /**
+     * True when Townstead is installed and lacks {@code TownsteadConfig.isRpgDialogueEnabled()} /
+     * {@code USE_RPG_DIALOGUE} (Townstead 0.7.x legacy generation).
+     */
+    public static boolean isLegacyTownsteadNoRpgGate() {
+        if (!isTownsteadLoaded() || !isTownsteadSupported()) {
+            return false;
+        }
+        resolveTownsteadConfigHandles();
+        return legacyNoRpgGate;
+    }
+
+    /**
      * Reads Townstead's own {@code [dialogue] useRpgDialogue} state directly, bypassing our
      * config mixin so turning Townstead back on always reads Townstead's real client config.
      */

@@ -316,7 +316,8 @@ public final class AttentionService {
             boolean fresh = ledger.isNew(player.getUUID(), villager.getUUID(), candidate.source(), candidate.revision(),
                     candidate.newWithoutRecord());
             boolean unresolved = candidate.provider() == AttentionRule.Provider.PROMISE_DUE
-                    || candidate.provider() == AttentionRule.Provider.TOWNSTEAD_NEED;
+                    || candidate.provider() == AttentionRule.Provider.TOWNSTEAD_NEED
+                    || candidate.provider() == AttentionRule.Provider.KINGDOMS_AUDIENCE;
             if (!fresh && !(reminders && unresolved)) {
                 continue;
             }
@@ -484,7 +485,8 @@ public final class AttentionService {
             Offer offer = viewer == null ? null : viewer.offers.get(villager.getUUID());
             if (offer != null && offer.candidate().routeTopic().equals(topic)
                     && (offer.candidate().provider() == AttentionRule.Provider.PROMISE_DUE
-                    || offer.candidate().provider() == AttentionRule.Provider.TOWNSTEAD_NEED)) {
+                    || offer.candidate().provider() == AttentionRule.Provider.TOWNSTEAD_NEED
+                    || offer.candidate().provider() == AttentionRule.Provider.KINGDOMS_AUDIENCE)) {
                 ledger.markDelivered(player, villager.getUUID(), offer.candidate().source(), offer.candidate().revision());
                 changed = true;
             }
@@ -563,6 +565,24 @@ public final class AttentionService {
     public static void invalidate(UUID player, UUID villager) {
         if (player != null && villager != null) {
             enqueue(new Pair(player, villager));
+        }
+    }
+
+    /** Marks any active {@link AttentionRule.Provider#KINGDOMS_AUDIENCE} signal delivered when the player opens or acts in a Kingdoms audience. */
+    public static void markKingdomsOfferConsumed(ServerPlayer player, Entity villager) {
+        if (player == null || villager == null || player.getServer() == null
+                || !McaConversationsConfig.attentionEnabled()) {
+            return;
+        }
+        Viewer viewer = VIEWERS.get(player.getUUID());
+        Offer offer = viewer == null ? null : viewer.offers.get(villager.getUUID());
+        if (offer != null && offer.candidate().provider() == AttentionRule.Provider.KINGDOMS_AUDIENCE) {
+            NoveltyLedgerSavedData data = NoveltyLedgerSavedData.get(player.getServer());
+            data.ledger().markDelivered(player.getUUID(), villager.getUUID(),
+                    offer.candidate().source(), offer.candidate().revision());
+            data.changed();
+            remove(viewer, villager.getUUID());
+            count("consumed");
         }
     }
 

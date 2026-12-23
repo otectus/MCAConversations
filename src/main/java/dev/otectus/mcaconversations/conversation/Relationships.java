@@ -130,17 +130,61 @@ public final class Relationships {
      */
     public static void creditNativeSpokenExchange(Entity villager, ServerPlayer player,
                                                   String question, String answer) {
-        if (villager == null || player == null || !MeaningfulExchange.countsNativeReply(question, answer)) {
+        creditNativeSpokenExchange(villager, player, question, answer, false);
+    }
+
+    /** Overload allowing callers to specify whether {@code main/chat} redirected into a hub menu. */
+    public static void creditNativeSpokenExchange(Entity villager, ServerPlayer player,
+                                                  String question, String answer,
+                                                  boolean chatRedirectsToHub) {
+        if (villager == null || player == null
+                || !MeaningfulExchange.countsNativeReply(question, answer, chatRedirectsToHub)) {
             return;
         }
         creditContactInternal(villager, player,
-                dev.otectus.mcaconversations.social.journal.SocialJournalService.ContactKind.SPOKEN_EXCHANGE);
+                dev.otectus.mcaconversations.social.journal.SocialJournalService.ContactKind.SPOKEN_EXCHANGE,
+                "native:" + question + ":" + answer);
+    }
+
+    /** Credits an MCA special-case gift (rings, bouquets, cakes, divorce papers, etc.). */
+    public static void creditSpecialCaseGiftContact(Entity villager, ServerPlayer player) {
+        creditContactInternal(villager, player,
+                dev.otectus.mcaconversations.social.journal.SocialJournalService.ContactKind.RELATIONSHIP_LINK,
+                "special_gift");
+    }
+
+    /** Credits a social or family MCA villager command (trade, hire, adopt, apologize, divorce, etc.). */
+    public static void creditVillagerCommandContact(Entity villager, ServerPlayer player, String command) {
+        if (villager == null || player == null || command == null || command.isBlank()) {
+            return;
+        }
+        String norm = command.trim().toLowerCase(java.util.Locale.ROOT);
+        boolean socialCommand = switch (norm) {
+            case "trade", "hire_short", "hire_long", "adopt", "procreate", "apologize",
+                    "divorceconfirm", "divorce", "stay_in_village", "follow", "stay", "move",
+                    "ask_to_marry", "gift" -> true;
+            default -> false;
+        };
+        if (!socialCommand) {
+            return;
+        }
+        creditContactInternal(villager, player,
+                dev.otectus.mcaconversations.social.journal.SocialJournalService.ContactKind.RELATIONSHIP_LINK,
+                "command:" + norm);
     }
 
     private static void creditContactInternal(
             Entity villager,
             ServerPlayer player,
             dev.otectus.mcaconversations.social.journal.SocialJournalService.ContactKind kind) {
+        creditContactInternal(villager, player, kind, kind == null ? "contact" : kind.name().toLowerCase(java.util.Locale.ROOT));
+    }
+
+    private static void creditContactInternal(
+            Entity villager,
+            ServerPlayer player,
+            dev.otectus.mcaconversations.social.journal.SocialJournalService.ContactKind kind,
+            String categoryTag) {
         if (villager == null || player == null) {
             return;
         }
@@ -152,10 +196,56 @@ public final class Relationships {
             McaConversations.LOGGER.debug("contact credit failed; ignoring", t);
         }
         try {
+            applyUnifiedSocialRelationship(villager, player, kind, categoryTag);
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("unified social relationship update failed; ignoring", t);
+        }
+        try {
             dev.otectus.mcaconversations.social.journal.SocialJournalService
                     .recordInteractionContact(villager, player, kind);
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("social journal contact recording failed; ignoring", t);
+        }
+    }
+
+    private static void applyUnifiedSocialRelationship(
+            Entity villager,
+            ServerPlayer player,
+            dev.otectus.mcaconversations.social.journal.SocialJournalService.ContactKind kind,
+            String categoryTag) {
+        if (villager.getServer() == null) {
+            return;
+        }
+        java.util.EnumMap<dev.otectus.mcaconversations.social.relationship.RelationshipDimension, Float> deltas =
+                new java.util.EnumMap<>(dev.otectus.mcaconversations.social.relationship.RelationshipDimension.class);
+        String tag = categoryTag == null ? "talk" : categoryTag.toLowerCase(java.util.Locale.ROOT);
+        boolean explicitRomantic = tag.contains("flirt") || tag.contains("romantic") || tag.contains("special_gift");
+        if (kind == dev.otectus.mcaconversations.social.journal.SocialJournalService.ContactKind.ACCEPTED_GIFT) {
+            deltas.put(dev.otectus.mcaconversations.social.relationship.RelationshipDimension.FAMILIARITY, 0.03F);
+            deltas.put(dev.otectus.mcaconversations.social.relationship.RelationshipDimension.GRATITUDE, 0.06F);
+            deltas.put(dev.otectus.mcaconversations.social.relationship.RelationshipDimension.AFFECTION, 0.04F);
+        } else if (tag.contains("trade") || tag.contains("hire") || tag.contains("work")) {
+            deltas.put(dev.otectus.mcaconversations.social.relationship.RelationshipDimension.FAMILIARITY, 0.03F);
+            deltas.put(dev.otectus.mcaconversations.social.relationship.RelationshipDimension.PROFESSIONAL_CONFIDENCE, 0.06F);
+            deltas.put(dev.otectus.mcaconversations.social.relationship.RelationshipDimension.RESPECT, 0.02F);
+        } else {
+            deltas.put(dev.otectus.mcaconversations.social.relationship.RelationshipDimension.FAMILIARITY, 0.04F);
+            deltas.put(dev.otectus.mcaconversations.social.relationship.RelationshipDimension.TRUST, 0.02F);
+            deltas.put(dev.otectus.mcaconversations.social.relationship.RelationshipDimension.AFFECTION, 0.015F);
+        }
+        dev.otectus.mcaconversations.social.relationship.RelationshipService.applyInteraction(
+                villager, player, tag, deltas, explicitRomantic);
+        // Contextual neighbor role once a home-village resident has been met across multiple days.
+        if (McaCompat.getHomeVillageId(villager).isPresent()) {
+            int days = History.pair(villager, player).map(PairHistory::contactDays).orElse(0);
+            if (days >= 3) {
+                dev.otectus.mcaconversations.social.relationship.RelationshipService.assignRole(
+                        villager.getServer(),
+                        dev.otectus.mcaconversations.social.CanonicalActorIds.of(villager),
+                        player.getUUID(),
+                        dev.otectus.mcaconversations.social.relationship.RelationshipRole.NEIGHBOR,
+                        true);
+            }
         }
     }
 

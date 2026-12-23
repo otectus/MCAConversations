@@ -343,6 +343,13 @@ public final class QuestCinematicBridge {
         publish(null, State.IDLE, List.of());
     }
 
+    @SubscribeEvent
+    public static void onClone(ClientPlayerNetworkEvent.Clone event) {
+        pending = null;
+        captured = null;
+        publish(null, State.IDLE, List.of());
+    }
+
     private static Row toRow(UUID villagerId, String id, Object card, int index)
             throws ReflectiveOperationException {
         Object qidRaw = optionalInvoke(card, "questId").orElse(null);

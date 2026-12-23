@@ -239,6 +239,7 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    maxHeapSize = '2g'
     // ModDevGradle's unitTest runner works out of build/minecraft-junit, so the content lints,
     // locale parity and mixin-JSON tests cannot reach src/ through a bare relative path.
     systemProperty 'mcaconversations.projectRoot', project.projectDir.absolutePath

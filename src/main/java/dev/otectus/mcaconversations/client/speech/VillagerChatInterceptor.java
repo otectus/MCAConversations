@@ -292,14 +292,11 @@ public final class VillagerChatInterceptor {
 
     private static Component resolveSpeakerName(
             @Nullable ClientLevel level, @Nullable UUID speaker, Component fullMessage) {
-        if (level != null && speaker != null) {
-            for (Entity entity : level.entitiesForRendering()) {
-                if (speaker.equals(entity.getUUID())) {
-                    Entity visible = MobCompatClientBridge.visibleBodyOf(entity);
-                    Entity named = visible != null ? visible : entity;
-                    return named.getDisplayName();
-                }
-            }
+        Entity entity = ClientPresentation.findLoadedEntity(level, speaker);
+        if (entity != null) {
+            Entity visible = MobCompatClientBridge.visibleBodyOf(entity);
+            Entity named = visible != null ? visible : entity;
+            return named.getDisplayName();
         }
         Optional<VillagerChatParser.ParsedLine> parsed = VillagerChatParser.parse(
                 fullMessage, McaConversationsConfig.chatModeMessageFormat());
@@ -367,6 +364,9 @@ public final class VillagerChatInterceptor {
     }
 
     private static void addEntityNames(Entity entity, List<String> names) {
+        dev.otectus.mcaconversations.compat.McaCompat.getVillagerName(entity)
+                .filter(n -> !n.isBlank())
+                .ifPresent(names::add);
         if (entity.getName() != null) {
             names.add(entity.getName().getString());
         }

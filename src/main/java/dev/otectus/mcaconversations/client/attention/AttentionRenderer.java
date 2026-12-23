@@ -347,8 +347,11 @@ public final class AttentionRenderer {
     }
 
     private static double bubbleLift(Entity entity, boolean townstead) {
+        boolean hasNamePlate = entity.hasCustomName()
+                || dev.otectus.mcaconversations.compat.McaCompat.getVillagerName(entity)
+                        .filter(n -> !n.isBlank()).isPresent();
         return entity.getBbHeight() + 0.3D
-                + (entity.hasCustomName() ? 0.25D : 0.0D)
+                + (hasNamePlate ? 0.25D : 0.0D)
                 + (townstead ? 0.28D : 0.0D);
     }
 

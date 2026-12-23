@@ -4307,6 +4307,522 @@
     "dialogue.chatmode.hail.recognized/4": {
       "en_us": "Thought I spotted a familiar face coming up the road! How's it going?",
       "pt_br": "Bem que eu achei que era um rosto conhecido subindo a estrada! Tudo certo?"
+    },
+    "dialogue.conversations.scene.work.archer.arrow_faults.blocked/1": {
+      "en_us": "Checked my quiver out at %3$s and pulled six right out — every one had %2$s.",
+      "pt_br": "Conferi a aljava em %3$s e tirei seis na hora — todas com %2$s."
+    },
+    "dialogue.conversations.scene.work.archer.arrow_faults.blocked/2": {
+      "en_us": "Caught %2$s down at %3$s just in time. Bad shafts aren't worth anybody's knuckles.",
+      "pt_br": "Peguei %2$s em %3$s bem na hora. Flecha estragada não vale machucar a mão."
+    },
+    "dialogue.conversations.scene.work.archer.arrow_faults.blocked/3": {
+      "en_us": "Looked like a full quiver till I spotted %2$s — better to catch it here than in the woods.",
+      "pt_br": "Parecia aljava cheia até achar %2$s — melhor descobrir aqui do que no mato."
+    },
+    "dialogue.conversations.scene.work.archer.arrow_shortage.blocked/1": {
+      "en_us": "Catch that last shot out at %3$s? Went sideways right off the bow — %2$s, believe it or not.",
+      "pt_br": "Pegou aquele último tiro em %3$s? Saiu de lado na hora — %2$s, acredita?"
+    },
+    "dialogue.conversations.scene.work.archer.arrow_shortage.blocked/2": {
+      "en_us": "Been wrestling with %2$s down at %3$s. Makes me look like I forgot which end points forward.",
+      "pt_br": "Tô brigando com %2$s lá em %3$s. Até parece que esqueci qual ponta vai pra frente."
+    },
+    "dialogue.conversations.scene.work.archer.arrow_shortage.blocked/3": {
+      "en_us": "No grouping cleanly at %3$s while I'm stuck with %2$s — good feathers make all the difference.",
+      "pt_br": "Não tem como acertar bonito em %3$s com %2$s — pena boa faz toda a diferença."
+    },
+    "dialogue.conversations.scene.work.archer.arrow_shortage.blocked.accepted/1": {
+      "en_us": "You're a gem! Hand me a feather with Gift within 3 days and I'll have clean flights by sundown.",
+      "pt_br": "Você é demais! Me entrega uma pena com Presentear em até 3 dias que acerto o voo até o entardecer."
+    },
+    "dialogue.conversations.scene.work.archer.arrow_shortage.blocked.accepted/2": {
+      "en_us": "Now that's a neighbor talking. Pass a feather with Gift inside 3 days and I owe you a round at the butts.",
+      "pt_br": "Assim que se fala! Passa uma pena com Presentear em até 3 dias que te devo uma rodada no alvo."
+    },
+    "dialogue.conversations.scene.work.archer.arrow_shortage.blocked.accepted/3": {
+      "en_us": "Appreciate you stepping in — hand me a feather with Gift within 3 days and my quiver's saved.",
+      "pt_br": "Valeu por ajudar — me entrega uma pena com Presentear em até 3 dias que minha aljava tá salva."
+    },
+    "dialogue.conversations.scene.work.archer.arrow_shortage.succeeded/1": {
+      "en_us": "Forty matched arrows sitting pretty in the quiver! My group at %2$s came right back by dusk.",
+      "pt_br": "Quarenta flechas caprichadas na aljava! Meu grupo em %2$s voltou com tudo no fim do dia."
+    },
+    "dialogue.conversations.scene.work.archer.arrow_shortage.succeeded/2": {
+      "en_us": "Not one crooked shot all afternoon — felt like myself again out there.",
+      "pt_br": "Nenhum tiro torto a tarde toda — voltei a me sentir eu mesmo lá fora."
+    },
+    "dialogue.conversations.scene.work.archer.arrow_shortage.succeeded/3": {
+      "en_us": "Re-fletched every last one and tested them at %2$s. Appreciate the save, friend.",
+      "pt_br": "Troquei as penas de todas e testei em %2$s. Valeu demais pela força, amigo."
+    },
+    "dialogue.conversations.scene.work.archer.missed_shot.active/1": {
+      "en_us": "Blew a picture-perfect shot at %2$s from forty paces — been chewing on it since yesterday!",
+      "pt_br": "Perdi um tiro de livro em %2$s a quarenta passos — remoendo isso desde ontem!"
+    },
+    "dialogue.conversations.scene.work.archer.missed_shot.active/2": {
+      "en_us": "Had %2$s lined up nice at forty paces and rushed it like a rookie.",
+      "pt_br": "Tinha %2$s bem alinhado a quarenta passos e apressei feito novato."
+    },
+    "dialogue.conversations.scene.work.archer.missed_shot.active/3": {
+      "en_us": "Still grumbling over missing %2$s yesterday — pride bruises slower than shins.",
+      "pt_br": "Ainda resmungando por errar %2$s ontem — orgulho dói mais que canela."
+    },
+    "dialogue.conversations.scene.work.archer.teaching_a_child.active/1": {
+      "en_us": "Got a village kid eager to learn the bow even with %2$s — keeping it fun so they stick with it!",
+      "pt_br": "Tem criança da vila animada pra aprender arco mesmo com %2$s — mantendo leve pra continuar!"
+    },
+    "dialogue.conversations.scene.work.archer.teaching_a_child.active/2": {
+      "en_us": "Helping a young neighbor work around %2$s. Push too hard and the joy's gone.",
+      "pt_br": "Ajudando um jovem vizinho a lidar com %2$s. Puxar demais tira a graça."
+    },
+    "dialogue.conversations.scene.work.archer.teaching_a_child.active/3": {
+      "en_us": "Teaching a kid with %2$s has me smiling more than my own practice ever did.",
+      "pt_br": "Ensinar uma criança com %2$s me faz sorrir mais que meu próprio treino."
+    },
+    "dialogue.conversations.scene.work.armorer.stalled_commission.blocked/1": {
+      "en_us": "Got %2$s resting half-riveted on the bench — %3$s threw a wrench in my week.",
+      "pt_br": "Tô com %2$s meio rebitado na bancada — %3$s atrapalhou minha semana inteira."
+    },
+    "dialogue.conversations.scene.work.armorer.stalled_commission.blocked/2": {
+      "en_us": "Promised %2$s for market day, then %3$s decided to test my patience.",
+      "pt_br": "Prometi %2$s pro dia de mercado, aí %3$s resolveu testar minha paciência."
+    },
+    "dialogue.conversations.scene.work.armorer.stalled_commission.blocked/3": {
+      "en_us": "Stuck with %3$s while %2$s cools down. Always happens on the orders you care about most.",
+      "pt_br": "Preso com %3$s enquanto %2$s esfria. Sempre nas encomendas mais importantes."
+    },
+    "dialogue.conversations.scene.work.armorer.stalled_commission.blocked.accepted/1": {
+      "en_us": "Bring an iron ingot with Gift within 3 days and %2$s walks out gleaming — you're saving my neck!",
+      "pt_br": "Traz barra de ferro com Presentear em até 3 dias que %2$s sai brilhando — salvou minha pele!"
+    },
+    "dialogue.conversations.scene.work.armorer.stalled_commission.blocked.accepted/2": {
+      "en_us": "Hand me an iron ingot with Gift inside 3 days and I'll have sparks flying before you hit the gate.",
+      "pt_br": "Me entrega barra de ferro com Presentear em até 3 dias que já subo faísca antes de você sair."
+    },
+    "dialogue.conversations.scene.work.armorer.stalled_commission.blocked.accepted/3": {
+      "en_us": "Much appreciated! Pass an iron ingot with Gift within 3 days — %2$s will be built by two pairs of hands.",
+      "pt_br": "Valeu demais! Entrega barra de ferro com Presentear em até 3 dias — %2$s feito a quatro mãos."
+    },
+    "dialogue.conversations.scene.work.butcher.hard_slaughter.blocked/1": {
+      "en_us": "Put off dealing with %2$s twice now — wish this part of the job ever felt ordinary.",
+      "pt_br": "Adiei lidar com %2$s duas vezes já — quem dera essa parte ficasse fácil."
+    },
+    "dialogue.conversations.scene.work.butcher.hard_slaughter.blocked/2": {
+      "en_us": "Dragging out %2$s helps neither the beast nor me, just hard walking out there.",
+      "pt_br": "Adiar %2$s não ajuda o animal nem a mim, só custa dar o primeiro passo."
+    },
+    "dialogue.conversations.scene.work.butcher.hard_slaughter.blocked/3": {
+      "en_us": "Still stalling on %2$s this week. Good to have someone to admit it to.",
+      "pt_br": "Ainda segurando %2$s essa semana. Bom ter com quem desabafar."
+    },
+    "dialogue.conversations.scene.work.butcher.spoiling_store.blocked/1": {
+      "en_us": "Got %3$s hanging in the smokehouse and %2$s — rough day to run out of heat.",
+      "pt_br": "Tô com %3$s no defumador e %2$s — dia danado pra faltar fogo."
+    },
+    "dialogue.conversations.scene.work.butcher.spoiling_store.blocked/2": {
+      "en_us": "Full rack of %3$s waiting while I'm stuck with %2$s. Give it two days and it's gone.",
+      "pt_br": "Fumeiro lotado de %3$s enquanto fico preso com %2$s. Mais dois dias e já era."
+    },
+    "dialogue.conversations.scene.work.butcher.spoiling_store.blocked/3": {
+      "en_us": "Hard to watch %3$s wait on a dead firebox because of %2$s — four kitchens are counting on this batch.",
+      "pt_br": "Difícil ver %3$s esperando fogo morto por causa de %2$s — quatro cozinhas contam com esse lote."
+    },
+    "dialogue.conversations.scene.work.butcher.spoiling_store.blocked.accepted/1": {
+      "en_us": "Now that's a true neighbor! Hand me coal or charcoal with Gift within 3 days and %2$s lasts to spring.",
+      "pt_br": "Aí sim é vizinho de verdade! Me entrega carvão com Presentear em até 3 dias que %2$s vai até a primavera."
+    },
+    "dialogue.conversations.scene.work.butcher.spoiling_store.blocked.accepted/2": {
+      "en_us": "Appreciate you jumping in — pass coal or charcoal with Gift inside 3 days and I'll save you the best cut.",
+      "pt_br": "Valeu por ajudar — passa carvão com Presentear em até 3 dias que guardo o melhor corte pra você."
+    },
+    "dialogue.conversations.scene.work.butcher.spoiling_store.blocked.accepted/3": {
+      "en_us": "You're keeping four kitchens warm this winter. Bring coal or charcoal with Gift within 3 days!",
+      "pt_br": "Você tá garantindo quatro mesas esse inverno. Traz carvão com Presentear em até 3 dias!"
+    },
+    "dialogue.conversations.scene.work.butcher.spoiling_store.succeeded/1": {
+      "en_us": "Saved %2$s, thanks to you! Kept the coals humming all night — smells mighty fine in there.",
+      "pt_br": "Salvei %2$s, graças a você! Mantive a brasa acesa a noite toda — tá cheirando bonito."
+    },
+    "dialogue.conversations.scene.work.butcher.spoiling_store.succeeded/2": {
+      "en_us": "Your coal saved %2$s without a bad cut! Four kitchens owe you a plate come winter.",
+      "pt_br": "Seu carvão salvou %2$s sem perder um corte! Quatro cozinhas te devem um prato no frio."
+    },
+    "dialogue.conversations.scene.work.butcher.spoiling_store.succeeded/3": {
+      "en_us": "Smoked, sealed, and waiting for frost. %2$s is safe, and your share's got your name on it.",
+      "pt_br": "Defumado, guardado e pronto pro frio. %2$s tá salvo, e sua parte tem seu nome."
+    },
+    "dialogue.conversations.scene.work.cartographer.stalled_survey.blocked/1": {
+      "en_us": "Still scraping mud off my boots from %2$s, only to run straight into %3$s!",
+      "pt_br": "Ainda tirando barro da bota de %2$s, pra dar de cara com %3$s!"
+    },
+    "dialogue.conversations.scene.work.cartographer.stalled_survey.blocked/2": {
+      "en_us": "Pocket full of four weeks of notes on %2$s, all held hostage by %3$s.",
+      "pt_br": "Bolso cheio de quatro semanas de notas de %2$s, reféns de %3$s."
+    },
+    "dialogue.conversations.scene.work.cartographer.stalled_survey.blocked/3": {
+      "en_us": "Paced every mile of %2$s — just dying to ink it before %3$s turns memory into guesswork.",
+      "pt_br": "Andei cada trecho de %2$s — doido pra passar a limpo antes que %3$s vire chute."
+    },
+    "dialogue.conversations.scene.work.cartographer.stalled_survey.blocked.accepted/1": {
+      "en_us": "Dry sheets? Music to my ears! Hand me paper with Gift within 3 days and %2$s comes alive!",
+      "pt_br": "Folha seca? Música pros meus ouvidos! Entrega papel com Presentear em até 3 dias que %2$s ganha vida!"
+    },
+    "dialogue.conversations.scene.work.cartographer.stalled_survey.blocked.accepted/2": {
+      "en_us": "Pass paper with Gift inside 3 days — excuse the ink stains on my sleeves for the next couple days!",
+      "pt_br": "Passa papel com Presentear em até 3 dias — desculpa a tinta na manga pelos próximos dias!"
+    },
+    "dialogue.conversations.scene.work.cartographer.stalled_survey.blocked.accepted/3": {
+      "en_us": "Bring paper with Gift within 3 days and I owe you a fine map — might tuck your name in the border too.",
+      "pt_br": "Traz papel com Presentear em até 3 dias que te devo um mapa bonito — com seu nome na borda."
+    },
+    "dialogue.conversations.scene.work.cartographer.wrong_map.blocked/1": {
+      "en_us": "Four maps out the door before I heard about %2$s — first buyer marched in soaked and steaming!",
+      "pt_br": "Quatro mapas vendidos antes de eu ouvir de %2$s — primeiro cliente voltou molhado e bufando!"
+    },
+    "dialogue.conversations.scene.work.cartographer.wrong_map.blocked/2": {
+      "en_us": "Put my signature on clear road straight over %2$s — tough lesson to swallow.",
+      "pt_br": "Assinei estrada livre bem em cima de %2$s — lição dura de engolir."
+    },
+    "dialogue.conversations.scene.work.cartographer.wrong_map.blocked/3": {
+      "en_us": "Missing %2$s isn't a harmless typo when folks trust your ink to get home before dark.",
+      "pt_br": "Errar %2$s não é detalhe quando o pessoal confia no seu mapa pra voltar antes da noite."
+    },
+    "dialogue.conversations.scene.work.cleric.closed_door.blocked/1": {
+      "en_us": "Splashed through mud all the way to %2$s and still got %3$s — guess I need a softer knock!",
+      "pt_br": "Pisei lama até %2$s e ainda levei %3$s — acho que preciso bater mais leve!"
+    },
+    "dialogue.conversations.scene.work.cleric.closed_door.blocked/2": {
+      "en_us": "Checked on %2$s again and ran into %3$s. My knees grumble, though I'll keep walking back.",
+      "pt_br": "Passei em %2$s de novo e topei com %3$s. Joelho reclama, mas continuo indo."
+    },
+    "dialogue.conversations.scene.work.cleric.closed_door.blocked/3": {
+      "en_us": "Another round of %3$s this morning. Folks hate owing a favor even to a friend.",
+      "pt_br": "Mais uma rodada de %3$s hoje cedo. O povo detesta dever favor até pra amigo."
+    },
+    "dialogue.conversations.scene.work.cleric.closed_door.blocked.accepted/1": {
+      "en_us": "Eleven years showing up with soup and speeches before asking what's wrong — busted!",
+      "pt_br": "Onze anos chegando com sopa e discurso antes de perguntar — me pegou!"
+    },
+    "dialogue.conversations.scene.work.cleric.closed_door.blocked.accepted/2": {
+      "en_us": "Good call! Next visit I'll ask from the porch step with zero pushing.",
+      "pt_br": "Boa ideia! Próxima visita pergunto da varanda sem forçar nada."
+    },
+    "dialogue.conversations.scene.work.cleric.closed_door.blocked.accepted/3": {
+      "en_us": "Fair point, friend. Asking means respecting a polite 'not today'.",
+      "pt_br": "Verdade, amigo. Perguntar pede respeitar um 'hoje não'."
+    },
+    "dialogue.conversations.scene.work.farmer.crop_failing.blocked/1": {
+      "en_us": "Yellow tips showed up on %2$s over by %3$s — looks like %4$s moved in uninvited.",
+      "pt_br": "Apareceu ponta amarela em %2$s perto de %3$s — %4$s chegou sem convite."
+    },
+    "dialogue.conversations.scene.work.farmer.crop_failing.blocked/2": {
+      "en_us": "Walk past %3$s and you'll see %4$s giving %2$s a real beating this week.",
+      "pt_br": "Passando por %3$s dá pra ver %4$s castigando %2$s essa semana."
+    },
+    "dialogue.conversations.scene.work.farmer.crop_failing.blocked/3": {
+      "en_us": "Tough break out at %3$s with %4$s hitting %2$s right before harvest.",
+      "pt_br": "Azar brabo em %3$s com %4$s pegando %2$s bem antes da colheita."
+    },
+    "dialogue.conversations.scene.work.farmer.crop_failing.blocked.accepted/1": {
+      "en_us": "You're bailing out %2$s at the eleventh hour! Hand me bone meal with Gift within 3 days.",
+      "pt_br": "Você tá salvando %2$s nos acréscimos! Me entrega farinha de osso com Presentear em até 3 dias."
+    },
+    "dialogue.conversations.scene.work.farmer.crop_failing.blocked.accepted/2": {
+      "en_us": "Nearly tore up %2$s tomorrow morning — pass bone meal with Gift inside 3 days and we'll coax it back!",
+      "pt_br": "Quase arranquei %2$s amanhã cedo — passa farinha de osso com Presentear em até 3 dias que recuperamos!"
+    },
+    "dialogue.conversations.scene.work.farmer.crop_failing.blocked.accepted/3": {
+      "en_us": "Gladly! Let's give %2$s one good fighting chance — bring bone meal with Gift within 3 days.",
+      "pt_br": "Com prazer! Vamos dar uma boa chance pra %2$s — traz farinha de osso com Presentear em até 3 dias."
+    },
+    "dialogue.conversations.scene.work.farmer.price_dispute.blocked/1": {
+      "en_us": "Stopped by %3$s and got last year's offer on %2$s — haven't walked out, haven't shaken hands either.",
+      "pt_br": "Passei em %3$s e recebi oferta do ano passado em %2$s — não saí nem apertei a mão."
+    },
+    "dialogue.conversations.scene.work.farmer.price_dispute.blocked/2": {
+      "en_us": "Owe myself a fair sit-down with %3$s over %2$s; dodging it hurts my purse.",
+      "pt_br": "Preciso de uma conversa franca com %3$s sobre %2$s; fugir só aperta meu bolso."
+    },
+    "dialogue.conversations.scene.work.farmer.price_dispute.blocked/3": {
+      "en_us": "Tools and flour climb every season, yet %3$s still expects %2$s for peanuts.",
+      "pt_br": "Ferramenta e farinha sobem todo ano, e %3$s ainda quer %2$s por troco."
+    },
+    "dialogue.conversations.scene.work.fisherman.torn_gear.blocked/1": {
+      "en_us": "Stuck dry-docked with %2$s while %3$s is putting on a show out there!",
+      "pt_br": "Fiquei no seco com %2$s enquanto %3$s dá show lá na água!"
+    },
+    "dialogue.conversations.scene.work.fisherman.torn_gear.blocked/2": {
+      "en_us": "Been telling myself six nights running I'll fix %2$s the moment good twine turns up.",
+      "pt_br": "Faz seis noites que digo que arrumo %2$s assim que aparecer linha boa."
+    },
+    "dialogue.conversations.scene.work.fisherman.torn_gear.blocked/3": {
+      "en_us": "Best run of the month at %3$s, and I'm shore-bound wrestling %2$s.",
+      "pt_br": "Melhor cardume do mês em %3$s, e eu na margem brigando com %2$s."
+    },
+    "dialogue.conversations.scene.work.fisherman.torn_gear.blocked.accepted/1": {
+      "en_us": "Hand me string with Gift within 3 days and you'll smell fish frying from %2$s by supper!",
+      "pt_br": "Me entrega linha com Presentear em até 3 dias que tem peixe de %2$s fritando no jantar!"
+    },
+    "dialogue.conversations.scene.work.fisherman.torn_gear.blocked.accepted/2": {
+      "en_us": "Pass string with Gift inside 3 days and I'll knot every mesh tonight — saves my whole week.",
+      "pt_br": "Passa linha com Presentear em até 3 dias que dou cada nó hoje — salvou minha semana."
+    },
+    "dialogue.conversations.scene.work.fisherman.torn_gear.blocked.accepted/3": {
+      "en_us": "Deal, friend! Two fresh trout with your name on them — bring string with Gift within 3 days.",
+      "pt_br": "Fechado, amigo! Dois peixes frescos separados pra você — traz linha com Presentear em até 3 dias."
+    },
+    "dialogue.conversations.scene.work.fletcher.crooked_batch.blocked/1": {
+      "en_us": "Wrapped up %2$s only to catch %3$s at the end — tough afternoon on the bench!",
+      "pt_br": "Fechei %2$s só pra achar %3$s no final — tarde pesada na bancada!"
+    },
+    "dialogue.conversations.scene.work.fletcher.crooked_batch.blocked/2": {
+      "en_us": "Look at %2$s here, spoiled by %3$s. Wouldn't put crooked shafts in a friend's quiver.",
+      "pt_br": "Olha %2$s aqui, estragado por %3$s. Nunca boto flecha torta na aljava de amigo."
+    },
+    "dialogue.conversations.scene.work.fletcher.crooked_batch.blocked/3": {
+      "en_us": "Promised %2$s inside 3 days, and %3$s turned my stack into kindling.",
+      "pt_br": "Prometi %2$s em 3 dias, e %3$s transformou meu lote em lenha."
+    },
+    "dialogue.conversations.scene.work.fletcher.crooked_batch.blocked.accepted/1": {
+      "en_us": "Dry and straight — hand me a stick with Gift within 3 days and I'll turn this whole order around!",
+      "pt_br": "Seco e reto — me entrega um graveto com Presentear em até 3 dias que viro esse jogo!"
+    },
+    "dialogue.conversations.scene.work.fletcher.crooked_batch.blocked.accepted/2": {
+      "en_us": "Just pick clean grain and pass a stick with Gift inside 3 days — twenty true shafts beat a hundred crooked ones.",
+      "pt_br": "Só escolhe madeira limpa e passa um graveto com Presentear em até 3 dias — vinte retos valem ouro."
+    },
+    "dialogue.conversations.scene.work.fletcher.crooked_batch.blocked.accepted/3": {
+      "en_us": "Appreciate it! Bring a stick with Gift within 3 days and this bad batch keeps the fireplace warm.",
+      "pt_br": "Valeu demais! Traz um graveto com Presentear em até 3 dias e esse lote ruim vira lenha."
+    },
+    "dialogue.conversations.scene.work.guard.night_sighting.blocked/1": {
+      "en_us": "Caught sight of %2$s out past %3$s two nights straight — sticking to facts before rumors fly!",
+      "pt_br": "Avistei %2$s lá pra %3$s duas noites seguidas — fico nos fatos antes do boato crescer!"
+    },
+    "dialogue.conversations.scene.work.guard.night_sighting.blocked/2": {
+      "en_us": "Wrote a plain report on %2$s by %3$s, and by sunrise the tavern had added wings and fire.",
+      "pt_br": "Fiz um relato simples de %2$s em %3$s, e de manhã a taverna já tinha posto asa e fogo."
+    },
+    "dialogue.conversations.scene.work.guard.night_sighting.blocked/3": {
+      "en_us": "Ran into %2$s over by %3$s last shift — squashing wild stories beat walking ten miles.",
+      "pt_br": "Topei com %2$s perto de %3$s no turno — apagar boato cansou mais que andar léguas."
+    },
+    "dialogue.conversations.scene.work.guard.weak_point.blocked/1": {
+      "en_us": "Got %3$s over by %2$s — reported it twice and all I got back was a polite nod.",
+      "pt_br": "Tem %3$s lá em %2$s — avisei duas vezes e só recebi um sorriso educado."
+    },
+    "dialogue.conversations.scene.work.guard.weak_point.blocked/2": {
+      "en_us": "Take a walk past %2$s at dusk; %3$s practically announces itself.",
+      "pt_br": "Dá uma passada em %2$s ao cair da tarde; %3$s se denuncia sozinho."
+    },
+    "dialogue.conversations.scene.work.guard.weak_point.blocked/3": {
+      "en_us": "Still dealing with %3$s at %2$s. Might just fix it myself before frost hits.",
+      "pt_br": "Ainda lidando com %3$s em %2$s. Capaz de eu mesmo consertar antes do frio."
+    },
+    "dialogue.conversations.scene.work.guard.weak_point.blocked.accepted/1": {
+      "en_us": "Deal! Hand me planks with Gift within 3 days and we patch %2$s without another committee meeting!",
+      "pt_br": "Fechado! Me entrega tábuas com Presentear em até 3 dias que arrumamos %2$s sem reunião!"
+    },
+    "dialogue.conversations.scene.work.guard.weak_point.blocked.accepted/2": {
+      "en_us": "One good afternoon together beats a month of nagging — pass planks with Gift inside 3 days.",
+      "pt_br": "Uma boa tarde juntos bate um mês de cobrança — passa tábuas com Presentear em até 3 dias."
+    },
+    "dialogue.conversations.scene.work.guard.weak_point.blocked.accepted/3": {
+      "en_us": "Bring planks with Gift within 3 days and %2$s is solid again — nails are already in my pocket!",
+      "pt_br": "Traz tábuas com Presentear em até 3 dias e %2$s fica firme — pregos já estão no bolso!"
+    },
+    "dialogue.conversations.scene.work.leatherworker.stubborn_hide.blocked/1": {
+      "en_us": "Pulled %2$s out after eleven weeks and ran face-first into %3$s — rough day at the vats!",
+      "pt_br": "Tirei %2$s depois de onze semanas e dei de cara com %3$s — dia brabo nos tanques!"
+    },
+    "dialogue.conversations.scene.work.leatherworker.stubborn_hide.blocked/2": {
+      "en_us": "Exact same lime and water on %2$s, and %3$s decided to humble me anyway.",
+      "pt_br": "Exatamente a mesma cal em %2$s, e %3$s resolveu testar minha paciência."
+    },
+    "dialogue.conversations.scene.work.leatherworker.stubborn_hide.blocked/3": {
+      "en_us": "Buyer's expecting clean stitchwork, and I'm stuck staring down %2$s with %3$s.",
+      "pt_br": "Cliente esperando costura limpa, e eu encarando %2$s com %3$s."
+    },
+    "dialogue.conversations.scene.work.leatherworker.stubborn_hide.blocked.accepted/1": {
+      "en_us": "Gets the order right out on time! Hand me leather with Gift within 4 days and I'll start fresh tomorrow.",
+      "pt_br": "Faz o pedido sair no dia certo! Me entrega couro com Presentear em até 4 dias que recomeço amanhã."
+    },
+    "dialogue.conversations.scene.work.leatherworker.stubborn_hide.blocked.accepted/2": {
+      "en_us": "You're rescuing a whole season here — pass leather with Gift inside 4 days, friend!",
+      "pt_br": "Você tá resgatando uma estação inteira — passa couro com Presentear em até 4 dias, amigo!"
+    },
+    "dialogue.conversations.scene.work.leatherworker.stubborn_hide.blocked.accepted/3": {
+      "en_us": "Deal! Bring leather with Gift within 4 days and I'll sew you something tough out of the offcuts.",
+      "pt_br": "Fechado! Traz couro com Presentear em até 4 dias que costuro algo resistente das sobras."
+    },
+    "dialogue.conversations.scene.work.leatherworker.the_complaint.blocked/1": {
+      "en_us": "Got another earful from %2$s on the lime pits — can't blame them, just wish I had another stream!",
+      "pt_br": "Levei mais uma bronca de %2$s pelos tanques — entendo bem, só queria ter outro riacho!"
+    },
+    "dialogue.conversations.scene.work.leatherworker.the_complaint.blocked/2": {
+      "en_us": "No denying the stink; my nose gave up years ago, which doesn't help %2$s at supper.",
+      "pt_br": "Não dá pra negar o cheiro; meu nariz desistiu faz tempo, mas %2$s sofre no jantar."
+    },
+    "dialogue.conversations.scene.work.leatherworker.the_complaint.blocked/3": {
+      "en_us": "%2$s wants the vats hauled across the river — miles from the water every hide needs.",
+      "pt_br": "%2$s quer levar os tanques pro outro lado do rio — longe da água que todo couro pede."
+    },
+    "dialogue.conversations.scene.work.librarian.acquisition.blocked/1": {
+      "en_us": "%2$s is asking a small fortune for %3$s — counted my purse four times and not a single coin multiplied!",
+      "pt_br": "%2$s pediu uma fortuna por %3$s — contei a bolsa quatro vezes e nenhuma moeda se multiplicou!"
+    },
+    "dialogue.conversations.scene.work.librarian.acquisition.blocked/2": {
+      "en_us": "Would love bringing %3$s back from %2$s for the whole village to read, only the math's against me.",
+      "pt_br": "Adoraria trazer %3$s de %2$s pra vila inteira ler, só que a matemática tá contra mim."
+    },
+    "dialogue.conversations.scene.work.librarian.acquisition.blocked/3": {
+      "en_us": "%2$s only holds %3$s till market day — would hate seeing a collector lock it behind glass.",
+      "pt_br": "%2$s só segura %3$s até o mercado — pena ver um colecionador trancar no vidro."
+    },
+    "dialogue.conversations.scene.work.librarian.damaged_volume.blocked/1": {
+      "en_us": "Pulled %2$s out at dawn straight into %3$s — rescue the ink or save the shape, tough call!",
+      "pt_br": "Peguei %2$s cedo e dei de cara com %3$s — salvar a tinta ou a forma, escolha dura!"
+    },
+    "dialogue.conversations.scene.work.librarian.damaged_volume.blocked/2": {
+      "en_us": "Wrestled %3$s on %2$s for an hour straight without one dry blotter in reach.",
+      "pt_br": "Briguei com %3$s em %2$s uma hora seguida sem um papel seco por perto."
+    },
+    "dialogue.conversations.scene.work.librarian.damaged_volume.blocked/3": {
+      "en_us": "Watch your elbow by the back table — %2$s is spread out after %3$s made a fine mess.",
+      "pt_br": "Cuidado perto da mesa dos fundos — %2$s tá aberto depois da bagunça de %3$s."
+    },
+    "dialogue.conversations.scene.work.mason.bad_stone.blocked/1": {
+      "en_us": "Take a peek at %2$s — enough to test any mason's patience before breakfast!",
+      "pt_br": "Dá uma olhada em %2$s — suficiente pra testar a paciência de qualquer pedreiro cedo!"
+    },
+    "dialogue.conversations.scene.work.mason.bad_stone.blocked/2": {
+      "en_us": "Spent the morning tapping %2$s with a mallet and barely pulled two clean rows out of six.",
+      "pt_br": "Passei a manhã batendo em %2$s e mal salvei duas fileiras limpas em seis."
+    },
+    "dialogue.conversations.scene.work.mason.bad_stone.blocked/3": {
+      "en_us": "Wagon rolled up with %2$s while the quarry's four days out — scaffold's waiting on better rock.",
+      "pt_br": "Carroça chegou com %2$s e a pedreira a quatro dias — andaime esperando pedra melhor."
+    },
+    "dialogue.conversations.scene.work.mason.bad_stone.blocked.accepted/1": {
+      "en_us": "Bring stone with Gift within 3 days and we'll have that wall climbing before the week's out!",
+      "pt_br": "Traz pedra com Presentear em até 3 dias que essa parede sobe ainda essa semana!"
+    },
+    "dialogue.conversations.scene.work.mason.bad_stone.blocked.accepted/2": {
+      "en_us": "Keep it dry if you can, friend — wet stone hates frost. Pass stone with Gift inside 3 days.",
+      "pt_br": "Mantém seco se puder, amigo — pedra úmida detesta frio. Passa pedra com Presentear em até 3 dias."
+    },
+    "dialogue.conversations.scene.work.mason.bad_stone.blocked.accepted/3": {
+      "en_us": "Appreciate it! Your blocks earn pride of place in the corners — bring stone with Gift within 3 days.",
+      "pt_br": "Valeu demais! Suas pedras vão direto pros cantos — traz pedra com Presentear em até 3 dias."
+    },
+    "dialogue.conversations.scene.work.mason.rushed_foundation.blocked/1": {
+      "en_us": "They want %2$s up for the festival right over %3$s — warned them twice and they still smile and push!",
+      "pt_br": "Querem %2$s pronto pra festa bem em cima de %3$s — avisei duas vezes e seguem insistindo!"
+    },
+    "dialogue.conversations.scene.work.mason.rushed_foundation.blocked/2": {
+      "en_us": "Build %2$s on %3$s and it'll look sharp three years before giving everyone a nasty surprise.",
+      "pt_br": "Subir %2$s sobre %3$s fica bonito três anos até dar um susto geral."
+    },
+    "dialogue.conversations.scene.work.mason.rushed_foundation.blocked/3": {
+      "en_us": "Always the same dance with %2$s: everyone agrees quality matters, then asks if it dries tonight!",
+      "pt_br": "Sempre a mesma dança com %2$s: concordam que firmeza importa e perguntam se seca hoje!"
+    },
+    "dialogue.conversations.scene.work.mercenary.unpaid_contract.blocked/1": {
+      "en_us": "Three weeks of tall tales from %3$s and still not a copper for %2$s!",
+      "pt_br": "Três semanas de história fiada de %3$s e nem um cobre por %2$s!"
+    },
+    "dialogue.conversations.scene.work.mercenary.unpaid_contract.blocked/2": {
+      "en_us": "Knocked out %2$s clean and early, and %3$s has me chasing shadows for my own pay.",
+      "pt_br": "Entreguei %2$s limpo e adiantado, e %3$s me faz correr atrás do próprio pagamento."
+    },
+    "dialogue.conversations.scene.work.mercenary.unpaid_contract.blocked/3": {
+      "en_us": "Took %2$s on a handshake like a trusting fool — %3$s sure developed a short memory.",
+      "pt_br": "Aceitei %2$s no aperto de mão — %3$s arrumou memória bem curta."
+    },
+    "dialogue.conversations.scene.work.mercenary.unpaid_contract.blocked.accepted/1": {
+      "en_us": "You're a lifesaver — I'll pay you right back once they cough it up! Pass a coin or emerald with Gift within 4 days.",
+      "pt_br": "Você salvou minha pele — devolvo assim que pagarem! Passa moeda ou esmeralda com Presentear em até 4 dias."
+    },
+    "dialogue.conversations.scene.work.mercenary.unpaid_contract.blocked.accepted/2": {
+      "en_us": "Pride never fed anyone anyway! Hand me a coin or emerald with Gift inside 4 days.",
+      "pt_br": "Orgulho nunca encheu barriga mesmo! Me entrega moeda ou esmeralda com Presentear em até 4 dias."
+    },
+    "dialogue.conversations.scene.work.mercenary.unpaid_contract.blocked.accepted/3": {
+      "en_us": "Count me in your debt, friend — bring a coin or emerald with Gift within 4 days.",
+      "pt_br": "Pode me botar na sua conta, amigo — traz moeda ou esmeralda com Presentear em até 4 dias."
+    },
+    "dialogue.conversations.scene.work.outlaw.old_associate.blocked/1": {
+      "en_us": "Talk about ghosts knocking — %2$s strolled straight to my door like no years passed!",
+      "pt_br": "Falando em fantasma batendo na porta — %2$s apareceu como se nada tivesse passado!"
+    },
+    "dialogue.conversations.scene.work.outlaw.old_associate.blocked/2": {
+      "en_us": "Fed %2$s supper and bit my tongue, and three days later they're still warming a tavern stool.",
+      "pt_br": "Dei janta pra %2$s e segurei a língua, mas três dias depois ainda tá na taverna."
+    },
+    "dialogue.conversations.scene.work.outlaw.old_associate.blocked/3": {
+      "en_us": "Sure as sunrise %2$s wants something; nobody rides four days through mud to check cabbages.",
+      "pt_br": "Certeza que %2$s quer algo; ninguém pega quatro dias de lama pra olhar repolho."
+    },
+    "dialogue.conversations.scene.work.shepherd.hard_lambing.blocked/1": {
+      "en_us": "Got %2$s fighting hard plus %3$s — my back's singing and sunrise is still miles away!",
+      "pt_br": "Tô com %2$s lutando duro e ainda %3$s — costas gritando e o sol longe de nascer!"
+    },
+    "dialogue.conversations.scene.work.shepherd.hard_lambing.blocked/2": {
+      "en_us": "Between %3$s and %2$s I've forgotten what a chair feels like! One alone I'd manage.",
+      "pt_br": "Entre %3$s e %2$s até esqueci o que é cadeira! Um sozinho eu tirava de letra."
+    },
+    "dialogue.conversations.scene.work.shepherd.hard_lambing.blocked/3": {
+      "en_us": "Keeping watch over %2$s all night long — dead on my feet, though the flock always comes first.",
+      "pt_br": "De vigília com %2$s a noite inteira — pregado de cansaço, mas o rebanho vem primeiro."
+    },
+    "dialogue.conversations.scene.work.shepherd.hard_lambing.blocked.accepted/1": {
+      "en_us": "That'll save %2$s and the little one — plus buy me two hours of real sleep! Hand me wool with Gift within 2 days.",
+      "pt_br": "Isso salva %2$s e o pequenininho — e me rende duas horas de sono! Entrega lã com Presentear em até 2 dias."
+    },
+    "dialogue.conversations.scene.work.shepherd.hard_lambing.blocked.accepted/2": {
+      "en_us": "Pass wool with Gift inside 2 days; I've been living out of that lambing shed all week.",
+      "pt_br": "Passa lã com Presentear em até 2 dias; tô morando naquele galpão a semana inteira."
+    },
+    "dialogue.conversations.scene.work.shepherd.hard_lambing.blocked.accepted/3": {
+      "en_us": "Thanks a million — bring wool with Gift within 2 days and come meet the lambs next week!",
+      "pt_br": "Valeu demais — traz lã com Presentear em até 2 dias e vem conhecer os cordeiros semana que vem!"
+    },
+    "dialogue.conversations.scene.work.toolsmith.failed_tool.blocked/1": {
+      "en_us": "Had %2$s snap right in someone's grip last week — blamed %3$s, and I'm still kicking myself.",
+      "pt_br": "%2$s quebrou na mão de um cliente semana passada — coisa de %3$s, ainda tô bravo comigo."
+    },
+    "dialogue.conversations.scene.work.toolsmith.failed_tool.blocked/2": {
+      "en_us": "Spent four days turning that scrap over; %3$s did it, and I'm setting it right.",
+      "pt_br": "Passei quatro dias olhando o aço quebrado; foi %3$s, e vou consertar direito."
+    },
+    "dialogue.conversations.scene.work.toolsmith.failed_tool.blocked/3": {
+      "en_us": "Thank heavens nobody caught a bruise when %2$s flew off mid-swing!",
+      "pt_br": "Ainda bem que ninguém se machucou quando %2$s escapou no meio do golpe!"
+    },
+    "dialogue.conversations.scene.work.toolsmith.failed_tool.blocked.accepted/1": {
+      "en_us": "Gets %2$s right back in their hands inside 3 days — beats excuses every time! Use Gift with an iron ingot.",
+      "pt_br": "Põe %2$s de volta na mão deles em 3 dias — bem melhor que desculpa! Usa Presentear com barra de ferro."
+    },
+    "dialogue.conversations.scene.work.toolsmith.failed_tool.blocked.accepted/2": {
+      "en_us": "Appreciate the iron — saves a good neighbor two weeks waiting! Hand it over with Gift within 3 days.",
+      "pt_br": "Valeu pelo ferro — poupa duas semanas pro vizinho! Entrega com Presentear em até 3 dias."
+    },
+    "dialogue.conversations.scene.work.toolsmith.failed_tool.blocked.accepted/3": {
+      "en_us": "Deal! Forging the neck extra heavy so it outlasts us both — pass an iron ingot with Gift inside 3 days.",
+      "pt_br": "Fechado! Forjo o pescoço bem reforçado pra durar décadas — passa barra de ferro com Presentear em até 3 dias."
+    },
+    "dialogue.conversations.scene.work.weaponsmith.uneasy_commission.blocked/1": {
+      "en_us": "%3$s dropped by asking for %2$s and dodged every simple question — iron's staying cold.",
+      "pt_br": "%3$s passou pedindo %2$s e fugiu de toda pergunta simples — o ferro segue frio."
+    },
+    "dialogue.conversations.scene.work.weaponsmith.uneasy_commission.blocked/2": {
+      "en_us": "Made dozens of %2$s for folks, yet %3$s's order kept my forge dark all morning.",
+      "pt_br": "Fiz dezenas de %2$s por aí, mas o pedido de %3$s deixou minha forja apagada."
+    },
+    "dialogue.conversations.scene.work.weaponsmith.uneasy_commission.blocked/3": {
+      "en_us": "Coin rang true and %3$s smiled nicely, still something smells off about the whole business.",
+      "pt_br": "A moeda era boa e %3$s sorriu bonito, mas tem algo esquisito nessa história."
     }
   }
 }

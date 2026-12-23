@@ -27,4 +27,19 @@ class MeaningfulExchangeTest {
     void anUnownedQuestionThatIsNotACatalogStarterDoesNot() {
         assertFalse(MeaningfulExchange.counts("somepack.shop", "buy"));
     }
+
+    @Test
+    void nativeRepliesExcludeConversationsHubAndRedirectedChatMenu() {
+        assertFalse(MeaningfulExchange.countsNativeReply("conversations", "work", true));
+        assertFalse(MeaningfulExchange.countsNativeReply("conversations.cat.chitchat", "day", false));
+        assertFalse(MeaningfulExchange.countsNativeReply("main", "conversations", false));
+        assertFalse(MeaningfulExchange.countsNativeReply("main", "prev", false));
+        assertFalse(MeaningfulExchange.countsNativeReply("main", "chat", true),
+                "Hub-redirected main/chat opens menu and must not credit contact");
+        assertTrue(MeaningfulExchange.countsNativeReply("main", "chat", false),
+                "Vanilla MCA main/chat without hub redirect is a genuine spoken exchange");
+        assertTrue(MeaningfulExchange.countsNativeReply("chat", "good", true),
+                "Native MCA spoken dialogue reply must credit contact");
+        assertTrue(MeaningfulExchange.countsNativeReply("joke", "laugh", false));
+    }
 }

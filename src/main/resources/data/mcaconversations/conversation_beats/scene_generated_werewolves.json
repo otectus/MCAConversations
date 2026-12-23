@@ -576,6 +576,156 @@
         "shape": "reminisce"
       }
     },
+    "work.werewolf_expert.unfunded_precautions.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.werewolf_expert.unfunded_precautions.active",
+      "response_question": "conversations.scene.work.werewolf_expert.unfunded_precautions.active.respond",
+      "npc_act": "report",
+      "subject": "work.werewolf_expert.precautions",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:werewolf_expert"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "werewolves:werewolf_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.werewolf_expert.unfunded_precautions.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.werewolf_expert.unfunded_precautions.active.patient",
+      "response_question": "conversations.scene.work.werewolf_expert.followup",
+      "npc_act": "accept",
+      "subject": "work.werewolf_expert.precautions",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:werewolf_expert"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "werewolves:werewolf_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.werewolf_expert.unfunded_precautions.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.werewolf_expert.unfunded_precautions.active.reminded",
+      "response_question": "conversations.scene.work.werewolf_expert.followup",
+      "npc_act": "explain",
+      "subject": "work.werewolf_expert.precautions",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:werewolf_expert"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "werewolves:werewolf_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.werewolf_expert.unfunded_precautions.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.werewolf_expert.unfunded_precautions.blocked",
@@ -797,6 +947,156 @@
           "blocked"
         ],
         "shape": "problem_solve"
+      }
+    },
+    "work.werewolf_expert.unfunded_precautions.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.werewolf_expert.unfunded_precautions.failed",
+      "response_question": "conversations.scene.work.werewolf_expert.unfunded_precautions.failed.respond",
+      "npc_act": "report",
+      "subject": "work.werewolf_expert.precautions",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:werewolf_expert"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "werewolves:werewolf_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.werewolf_expert.unfunded_precautions.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.werewolf_expert.unfunded_precautions.failed.explained_fallback",
+      "response_question": "conversations.scene.work.werewolf_expert.followup",
+      "npc_act": "explain",
+      "subject": "work.werewolf_expert.precautions",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:werewolf_expert"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "werewolves:werewolf_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.werewolf_expert.unfunded_precautions.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.werewolf_expert.unfunded_precautions.failed.forgiven",
+      "response_question": "conversations.scene.work.werewolf_expert.followup",
+      "npc_act": "accept",
+      "subject": "work.werewolf_expert.precautions",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:werewolf_expert"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "werewolves:werewolf_expert",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.werewolf_expert.unfunded_precautions.succeeded": {
@@ -1091,6 +1391,46 @@
         "asker"
       ]
     },
+    "conversations.scene.work.werewolf_expert.unfunded_precautions.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.werewolf_expert.unfunded_precautions.active"
+      ],
+      "requires_facts": [
+        "work:werewolf_expert"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.werewolf_expert.unfunded_precautions.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.werewolf_expert.unfunded_precautions.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.werewolf_expert.unfunded_precautions.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.werewolf_expert.unfunded_precautions.active"
+      ],
+      "requires_facts": [
+        "work:werewolf_expert"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.werewolf_expert.unfunded_precautions.blocked.respond/advise_the_comparison": {
       "stance": "candor",
       "responds_to": [
@@ -1159,6 +1499,46 @@
         "window"
       ],
       "commitment": "work.werewolf_expert.bring_bars"
+    },
+    "conversations.scene.work.werewolf_expert.unfunded_precautions.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.werewolf_expert.unfunded_precautions.failed"
+      ],
+      "requires_facts": [
+        "work:werewolf_expert"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.werewolf_expert.unfunded_precautions.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.werewolf_expert.unfunded_precautions.failed"
+      ],
+      "requires_facts": [
+        "work:werewolf_expert"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.werewolf_expert.unfunded_precautions.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.werewolf_expert.unfunded_precautions.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.werewolf_expert.unfunded_precautions.succeeded.respond/ask_about_the_sheet": {
       "stance": "curiosity",

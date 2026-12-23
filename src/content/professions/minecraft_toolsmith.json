@@ -233,14 +233,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "That puts %2$s back in their hands by Friday. Way better than making excuses.",
-                    "I'd have eaten the cost myself. Taking your iron just saves them two weeks of waiting.",
-                    "Done. I'm forging the neck thicker this time. They'll complain it's heavy, and it'll outlast them."
+                    "That puts %2$s back in their hands inside 3 days. Way better than making excuses. Just use Gift while holding an iron ingot.",
+                    "I'd have eaten the cost myself. Taking your iron just saves them two weeks of waiting. Hand me an iron ingot with Gift within 3 days.",
+                    "Done. I'm forging the neck thicker this time. They'll complain it's heavy, and it'll outlast them. Hand me an iron ingot with Gift within 3 days."
                   ],
                   "pt": [
-                    "Assim entrego %2$s de volta sexta-feira. Bem melhor que ficar dando desculpa.",
-                    "Eu ia bancar do meu bolso. Pego seu ferro só pra não deixar o pessoal esperando duas semanas.",
-                    "Fechado. Vou reforçar o pescoço da peça dessa vez. Vão reclamar, mas vai durar vinte anos."
+                    "Assim entrego %2$s de volta dentro de 3 dias. Bem melhor que ficar dando desculpa. Me entrega uma barra de ferro com Presentear em até 3 dias.",
+                    "Eu ia bancar do meu bolso. Pego seu ferro só pra não deixar o pessoal esperando duas semanas. Me entrega uma barra de ferro com Presentear em até 3 dias.",
+                    "Fechado. Vou reforçar o pescoço da peça dessa vez. Vão reclamar, mas vai durar vinte anos. Me entrega uma barra de ferro com Presentear em até 3 dias."
                   ]
                 }
               }
@@ -291,6 +291,122 @@
                     "Verdade. Minha parte, não a bagunça toda. A culpa quase me fez assumir até o que não era meu.",
                     "Isso. Quando aponto meu erro direto, o freguês costuma admitir o dele sem eu cobrar.",
                     "Resolvo na porta mesmo, bem direto. Discurso longo só serve pra aliviar quem fala."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Anvil's waiting.",
+            "pt": "Bigorna parada."
+          },
+          "lines": {
+            "en": [
+              "Tongs are laid out waiting on an iron ingot. Hand it over with Gift anytime in the next 3 days.",
+              "Forge is banked low till an iron ingot shows up — use Gift when you have it on you.",
+              "Holding the piece cold until an iron ingot gets here. You've still got 3 days to hand it over with Gift."
+            ],
+            "pt": [
+              "Tenaz na mesa só esperando uma barra de ferro. Entrega com Presentear dentro de 3 dias.",
+              "Forja em brasa baixa até chegar uma barra de ferro — usa Presentear quando estiver com isso.",
+              "Segurando a peça fria até vir uma barra de ferro. Ainda tem 3 dias pra entregar com Presentear."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Just an iron ingot — hold it and use Gift on me inside 3 days from when you offered.",
+                    "Bring an iron ingot to the forge and hand it over with Gift within 3 days.",
+                    "All I need is an iron ingot. Use Gift while holding it so I can fire the hearth — anytime in 3 days."
+                  ],
+                  "pt": [
+                    "Só uma barra de ferro — segura na mão e usa Presentear comigo em até 3 dias de quando ofereceu.",
+                    "Traz uma barra de ferro aqui na forja e entrega com Presentear dentro de 3 dias.",
+                    "Só preciso de uma barra de ferro. Usa Presentear segurando o item pra eu acender o fogo — dentro de 3 dias."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "No rush inside our 3-day mark — iron doesn't spoil overnight.",
+                    "Good to know. Bring it when you swing back past the anvil.",
+                    "Fair enough. The blank's staying put till you're ready."
+                  ],
+                  "pt": [
+                    "Sem pressa dentro dos 3 dias — ferro não estraga da noite pro dia.",
+                    "Bom saber. Traz quando passar de novo pela bigorna.",
+                    "Beleza. A peça fica guardada esperando você voltar."
                   ]
                 }
               }
@@ -366,6 +482,125 @@
                     "Mais uma ida ao fogo e confiro o fio lá fora no sol. Quinze minutos que pegam qualquer dobra.",
                     "Pergunto pra que vão usar já desconfiando. Falam em cortar mato querendo dizer alavancar pedra.",
                     "Guardo onze lâminas quebradas na prateleira do fundo. Visita acha estranho, mas é minha melhor aula."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Patched it cold.",
+            "pt": "Remendei no improviso."
+          },
+          "lines": {
+            "en": [
+              "Our 3-day window ran dry on an iron ingot, so I melted down scrap and finished it rough.",
+              "Couldn't leave the forge idle past 3 days without an iron ingot. Scraped up leftovers and got it done.",
+              "Had to hammer out a fallback once time passed on an iron ingot. Extra sweat, no hard feelings."
+            ],
+            "pt": [
+              "Os 3 dias acabaram sem uma barra de ferro, então derreti sucata e fechei no bruto.",
+              "Não dava pra deixar a forja parada depois de 3 dias sem uma barra de ferro. Juntei sobras e resolvi.",
+              "Tive que martelar um improviso quando venceu o prazo de uma barra de ferro. Mais suor, sem ressentimento."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "No sweat. At least you came straight back and said it to my face.",
+                    "Happens on the road. The piece held together and we're square.",
+                    "Forget it — you didn't duck past my shop pretending nothing happened, and that counts."
+                  ],
+                  "pt": [
+                    "Esquenta não. Pelo menos você voltou e falou na minha cara.",
+                    "Estrada é assim mesmo. A peça aguentou e estamos quites.",
+                    "Deixa pra lá — você não sumiu fingindo que não combinou nada, isso já vale."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Heavier than I'd like, but solid enough to earn its keep.",
+                    "Not showroom steel, though it won't crack under real use.",
+                    "Cost me an extra evening at the anvil, and taught me to keep a spare bar hidden."
+                  ],
+                  "pt": [
+                    "Ficou mais pesado do que eu queria, mas firme pro serviço.",
+                    "Não é aço de vitrine, só não vai rachar no uso de verdade.",
+                    "Me custou uma noite extra na bigorna e serviu de lição pra guardar reserva."
                   ]
                 }
               }

@@ -70,6 +70,70 @@ public final class CommitmentObserver {
     }
 
     /**
+     * Intercepts an MCA {@code giveGift} gesture when the player is holding an item they explicitly
+     * promised to bring this specific villager.
+     *
+     * <p>MCA's gift registry excludes common supply items such as feathers, sticks, planks, paper,
+     * torches, string, glass, quartz, and lanterns, so relying solely on {@code acceptGift} left
+     * most profession supply promises unfinishable. Running after MCA: Quests' command hook and
+     * before MCA's {@code GiftType} rejection ensures quest deliveries stay owned by Quests,
+     * promised supplies are accepted once by the matching villager (never double-credited), and
+     * ordinary gifts to other villagers pass through to MCA unchanged.
+     */
+    public static boolean tryFulfillPromisedGift(Entity villager, ServerPlayer player, ItemStack heldStack) {
+        if (villager == null || player == null || heldStack == null || heldStack.isEmpty()
+                || !History.enabled()
+                || dev.otectus.mcaconversations.gift.PrivateItemGuard.shouldSkipGiftTracking(heldStack)
+                || dev.otectus.mcaconversations.compat.policy.EffectGuard.withheld(player, villager)
+                || !dev.otectus.mcaconversations.compat.policy.InteractionPolicy.generic(player, villager,
+                        dev.otectus.mcaconversations.compat.policy.InteractionPolicy.Surface.SOCIAL)) {
+            return false;
+        }
+        try {
+            CommitmentRecord matched = null;
+            for (CommitmentRecord commitment : outstanding(villager, player)) {
+                if (commitment.madeBy() == CommitmentRecord.Party.PLAYER
+                        && commitment.resolver() == CommitmentResolver.GIFT_TAG_RECEIVED
+                        && satisfies(commitment.target(), heldStack)) {
+                    matched = commitment;
+                    break;
+                }
+            }
+            if (matched == null) {
+                return false;
+            }
+            if (dev.otectus.mcaconversations.compat.HeartsteadChatCoordination
+                    .wasRecentlyHandledByHeartsteadGift(villager, player)) {
+                return false;
+            }
+            long today = WorldClock.gameDay(player.serverLevel());
+            ItemStack delivered = heldStack.copyWithCount(1);
+            var settled = History.settle(villager, player, matched.id(), CommitmentRecord.State.KEPT, today);
+            if (settled.isEmpty() || settled.get().state() != CommitmentRecord.State.KEPT) {
+                return false;
+            }
+            if (!player.getAbilities().instabuild) {
+                heldStack.shrink(1);
+            }
+            dev.otectus.mcaconversations.gift.GiftTracker.recordPromisedGiftFulfilled(villager, player, delivered);
+            dev.otectus.mcaconversations.compat.mca.McaHandles.rewardHearts(villager, player, 4);
+            net.minecraft.network.chat.Component itemName = delivered.getHoverName();
+            int variant = Math.floorMod(villager.getUUID().hashCode() ^ (int) today, 4);
+            net.minecraft.network.chat.Component ack = net.minecraft.network.chat.Component.translatable(
+                    "mcaconversations.commitment.gift_delivered." + variant, itemName);
+            if (!dev.otectus.mcaconversations.compat.mca.McaHandles.sendDialogueLine(player, ack)) {
+                dev.otectus.mcaconversations.chat.ChatDelivery.villagerSays(villager, player, ack, 0,
+                        dev.otectus.mcaconversations.chat.UtteranceAudience.participantOnly("commitment delivery"),
+                        dev.otectus.mcaconversations.conversation.DeliveryIntent.NONE);
+            }
+            return true;
+        } catch (Throwable t) {
+            McaConversations.LOGGER.debug("promised-gift interception failed; falling back to MCA gift", t);
+            return false;
+        }
+    }
+
+    /**
      * Settles any promise this gift satisfies.
      *
      * <p>Called from the accepted-gift path, which already runs for every gift MCA accepts, so a

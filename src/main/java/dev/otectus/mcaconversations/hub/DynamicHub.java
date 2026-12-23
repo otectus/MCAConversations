@@ -137,24 +137,60 @@ public final class DynamicHub {
      * without a server.
      */
     static HubPlan planFor(Entity villager, ServerPlayer player, long today) {
+        int budget = slotBudget();
         Optional<VillagerHistory> history = History.of(villager);
-        if (history.isEmpty()) {
-            return HubPlan.EMPTY;
+        HubPlan plan;
+        if (history.isPresent()) {
+            VillagerHistory records = history.get();
+            Optional<PairHistory> pair = records.peekPair(player.getUUID());
+            List<EpisodeRecord> live = records.liveEpisodes(today);
+            plan = build(pair.map(record -> ContinuationResolver.continuable(record,
+                                    NarrativeCatalogLoader.active(), SceneCatalogLoader.active(),
+                                    records::episode, today))
+                            .orElse(List.of()),
+                    live, player.getUUID(), budget);
+        } else {
+            plan = HubPlan.EMPTY;
         }
-        Optional<PairHistory> pair = history.get().peekPair(player.getUUID());
-        List<EpisodeRecord> live = history.get().liveEpisodes(today);
-        // Only threads that still have an authored way back are offered as something to continue. A
-        // ready thread whose template or resume scene left with a datapack would put a button on the
-        // menu that opens nothing, which is the one thing a standing offer must never do.
-        VillagerHistory records = history.get();
-        HubPlan plan = build(pair.map(record -> ContinuationResolver.continuable(record,
-                                NarrativeCatalogLoader.active(), SceneCatalogLoader.active(),
-                                records::episode, today))
-                        .orElse(List.of()),
-                live, player.getUUID(), slotBudget());
-        plan = ensurePassiveNoticeFollowUp(plan, villager, player, today, slotBudget());
-        plan = appendSpiTopicProposals(plan, villager, player, slotBudget());
+        plan = ensureInterruptedResumeSlot(plan, villager, player, budget);
+        plan = ensurePassiveNoticeFollowUp(plan, villager, player, today, budget);
+        plan = appendSpiTopicProposals(plan, villager, player, budget);
         return withoutUnavailableTopics(plan, villager, player);
+    }
+
+    /** Surfaces an interrupted conversation's topic at the top of the hub so returning players pick up where they left off. */
+    private static HubPlan ensureInterruptedResumeSlot(HubPlan base, Entity villager, ServerPlayer player, int budget) {
+        if (budget <= 0 || villager == null || player == null || !(villager.level() instanceof net.minecraft.server.level.ServerLevel level)) {
+            return base == null ? HubPlan.EMPTY : base;
+        }
+        var ctxOpt = dev.otectus.mcaconversations.social.flow.InterruptedConversationCache
+                .peekResumable(player.getUUID(), villager.getUUID(), level.getGameTime());
+        if (ctxOpt.isEmpty()) {
+            return base == null ? HubPlan.EMPTY : base;
+        }
+        String topic = ctxOpt.get().activeTopicId().orElse("");
+        if (topic == null || topic.isBlank()) {
+            return base == null ? HubPlan.EMPTY : base;
+        }
+        Optional<HubSlot> slot = slotOf(HubSlot.Kind.CONTINUE, topic);
+        if (slot.isEmpty()) {
+            return base == null ? HubPlan.EMPTY : base;
+        }
+        List<HubSlot> current = base == null ? List.of() : base.slots();
+        for (HubSlot existing : current) {
+            if (existing.topic().equals(slot.get().topic())) {
+                return base;
+            }
+        }
+        List<HubSlot> merged = new ArrayList<>(Math.min(budget, current.size() + 1));
+        merged.add(slot.get());
+        for (HubSlot existing : current) {
+            if (merged.size() >= budget) break;
+            if (existing.kind() != HubSlot.Kind.CONTINUE) {
+                merged.add(existing);
+            }
+        }
+        return new HubPlan(merged);
     }
 
     /**
@@ -260,9 +296,10 @@ public final class DynamicHub {
     /** Drops every slot whose catalog age, kingdom or standing restriction no longer passes. */
     static HubPlan withoutUnavailableTopics(HubPlan plan, Entity villager, ServerPlayer player) {
         ConversationCatalog catalog = ConversationCatalogLoader.active();
+        boolean hasCatalog = !catalog.topics().isEmpty();
         List<HubSlot> kept = new ArrayList<>(plan.slots().size());
         for (HubSlot slot : plan.slots()) {
-            if (catalog.topic(slot.topic()).map(entry -> TopicGate.allows(entry, villager, player)).orElse(true)) {
+            if (catalog.topic(slot.topic()).map(entry -> TopicGate.allows(entry, villager, player)).orElse(!hasCatalog)) {
                 kept.add(slot);
             }
         }

@@ -236,14 +236,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Saves my memory from guessing. Means I can hand %2$s real proof six weeks from Tuesday.",
-                    "Sounds small, I know. Clean glass is the gap between hard notes and guesswork.",
-                    "Gladly. I'll wax-seal and date each one, so any mistake leaves a trail."
+                    "Saves my memory from guessing. Means I can hand %2$s real proof once you hand them over within 3 days. Just use Gift while holding a glass bottle.",
+                    "Sounds small, I know. Clean glass is the gap between hard notes and guesswork. Hand me a glass bottle with Gift within 3 days.",
+                    "Gladly. I'll wax-seal and date each one, so any mistake leaves a trail. Hand me a glass bottle with Gift within 3 days."
                   ],
                   "pt": [
-                    "Assim não dependo da memória. Posso entregar uma prova firme pra %2$s em seis semanas.",
-                    "Parece detalhe, né? Mas vidro limpo separa um registro sério de um chute.",
-                    "Aceito sim. Vou lacrar e datar cada um, que aí qualquer erro deixa rastro."
+                    "Assim não dependo da memória. Posso entregar uma prova firme pra %2$s em seis semanas. Me entrega um frasco de vidro com Presentear em até 3 dias.",
+                    "Parece detalhe, né? Mas vidro limpo separa um registro sério de um chute. Me entrega um frasco de vidro com Presentear em até 3 dias.",
+                    "Aceito sim. Vou lacrar e datar cada um, que aí qualquer erro deixa rastro. Me entrega um frasco de vidro com Presentear em até 3 dias."
                   ]
                 }
               }
@@ -293,6 +293,122 @@
                     "Vou manter o prazo e passar lá toda semana. Dá um ritmo pra espera em vez de desespero.",
                     "É o certo. A vez em que cortei quatro dias por pena, errei feio e custei onze anos a uma família.",
                     "Valeu pelo apoio. Mandar uma família apavorada esperar é a parte mais dura desse trabalho."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Holding the line.",
+            "pt": "Segurando as pontas."
+          },
+          "lines": {
+            "en": [
+              "Still making do until a glass bottle gets here. Pass it to me with Gift within 3 days.",
+              "Keeping watch and waiting on a glass bottle — hold it and use Gift whenever you're ready.",
+              "Saved space in my pack for a glass bottle. Anytime over the next 3 days with Gift helps."
+            ],
+            "pt": [
+              "Ainda me virando até um frasco de vidro chegar. Me passa com Presentear em até 3 dias.",
+              "De olho e esperando um frasco de vidro — segura na mão e usa Presentear quando puder.",
+              "Guardei espaço na bolsa pra um frasco de vidro. Qualquer hora nos próximos 3 dias com Presentear ajuda."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Just a glass bottle, given directly with Gift within 3 days.",
+                    "Hold a glass bottle and use Gift on me — that settles it inside our 3-day window.",
+                    "Bring a glass bottle and pass it over with Gift anytime within 3 days."
+                  ],
+                  "pt": [
+                    "Só um frasco de vidro, entregue direto com Presentear em até 3 dias.",
+                    "Segura um frasco de vidro e usa Presentear comigo — resolve dentro dos 3 dias.",
+                    "Traz um frasco de vidro e me entrega com Presentear dentro de 3 dias."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Thank you for keeping it in mind. I'll be around whenever you can spare a moment.",
+                    "No hurry beyond our window — knowing it's coming already eases half the worry.",
+                    "Appreciate you stopping by to say so. Hand it over when you have it."
+                  ],
+                  "pt": [
+                    "Obrigado por manter isso em mente. Vou estar por perto quando der.",
+                    "Sem pressa fora do prazo — saber que vem já alivia metade da preocupação.",
+                    "Valeu por passar e avisar. Me entrega quando conseguir."
                   ]
                 }
               }
@@ -372,6 +488,125 @@
                     "Mandar esperar e sumir é só abandono educado. Já estive desse lado uma vez.",
                     "Noto cada mudancinha na hora em vez de adivinhar no fim. Melhora o exame e mostra respeito.",
                     "E impede que corram atrás de picareta prometendo resposta num dia. Sempre tem um na esquina."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Got through somehow.",
+            "pt": "Dei conta mesmo assim."
+          },
+          "lines": {
+            "en": [
+              "Once 3 days went by without a glass bottle, I had to borrow around and cover the gap.",
+              "Couldn't pause past 3 days waiting on a glass bottle, so I improvised till dawn.",
+              "Found another way once our window closed on a glass bottle. No bitterness — I know you've got your own fights."
+            ],
+            "pt": [
+              "Quando passaram os 3 dias sem um frasco de vidro, pedi ajuda por perto e cobri o rombo.",
+              "Não dava pra esperar mais de 3 dias por um frasco de vidro, então improvisei até amanhecer.",
+              "Achei outro jeito quando o prazo de um frasco de vidro fechou. Sem mágoa — sei que você tem suas batalhas."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "No blame here. Returning to say so is kindness enough.",
+                    "We managed, and you're still welcome at my door.",
+                    "It's behind us now. Keep yourself safe out there first."
+                  ],
+                  "pt": [
+                    "Sem culpa aqui. Voltar pra dizer isso já é gentileza bastante.",
+                    "A gente deu conta, e você continua bem-vindo aqui.",
+                    "Já passou. Cuida de ficar inteiro lá fora primeiro."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Tighter than anyone liked, yet everyone came through intact.",
+                    "Scraped by on borrowed supplies and stubbornness, and it held.",
+                    "Held together through the worst of it, which is all that matters."
+                  ],
+                  "pt": [
+                    "Mais apertado do que queríamos, mas todo mundo saiu inteiro.",
+                    "Deu pra passar com empréstimo e teimosia, e segurou.",
+                    "Aguentou o pior momento, que no fim é o que importa."
                   ]
                 }
               }

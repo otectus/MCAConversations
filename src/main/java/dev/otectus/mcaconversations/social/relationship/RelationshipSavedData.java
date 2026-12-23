@@ -93,6 +93,20 @@ public final class RelationshipSavedData extends SavedData {
         return map == null ? Map.of() : Map.copyOf(map);
     }
 
+    /** Returns every villager UUID that has a persisted relationship record with {@code playerId}. */
+    public java.util.Set<UUID> villagerIdsForPlayer(UUID playerId) {
+        if (playerId == null) {
+            return java.util.Set.of();
+        }
+        java.util.Set<UUID> out = new java.util.LinkedHashSet<>();
+        for (Map.Entry<UUID, Map<UUID, RelationshipRecord>> e : byVillager.entrySet()) {
+            if (e.getValue().containsKey(playerId)) {
+                out.add(e.getKey());
+            }
+        }
+        return java.util.Set.copyOf(out);
+    }
+
     public int villagerCount() {
         return byVillager.size();
     }

@@ -109,7 +109,10 @@ public final class CinematicDialogueKeybinds {
 
     private static boolean matches(KeyMapping mapping, int keyCode, int scanCode, int fallbackKeyCode) {
         try {
-            if (mapping != null && !mapping.isUnbound()) {
+            if (mapping != null) {
+                if (mapping.isUnbound()) {
+                    return false;
+                }
                 return mapping.matches(keyCode, scanCode);
             }
         } catch (Throwable ignored) {

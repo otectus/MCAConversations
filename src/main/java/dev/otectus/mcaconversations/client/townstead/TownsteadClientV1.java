@@ -255,7 +255,57 @@ public final class TownsteadClientV1 {
     }
 
     /**
-     * Asks Townstead to number its rows exactly when Conversations' display preference says so. Made
+     * Scoped numbering predicate for Townstead's {@code ChoicePanel}: applies Conversations'
+     * display preference ONLY on permitted generic {@code RpgDialogueScreen} instances, leaving
+     * Townstead's native default numbering ({@code true}) untouched on Personas, stories, costumes,
+     * and non-generic screens (C03).
+     */
+    public static boolean shouldNumberActiveScreen() {
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        Screen screen = mc == null ? null : mc.screen;
+        if (!isRpgDialogueScreen(screen)) {
+            return true;
+        }
+        if (TownsteadDialogueGuiOverride.isNativeRpgScreen(screen)) {
+            return true;
+        }
+        java.util.UUID villagerId = readVillagerUuid(screen);
+        if (villagerId == null || !TownsteadSpecialActionsClient.numericOverlayGranted(villagerId)) {
+            return true;
+        }
+        return ClientChoiceController.numberingEnabled();
+    }
+
+    /** Pure numbering policy seam for unit tests. */
+    static boolean resolveNumberingForScreen(
+            boolean isRpgScreen,
+            boolean isNativeOwned,
+            boolean numericOverlayGranted,
+            boolean conversationsNumberingEnabled) {
+        if (!isRpgScreen || isNativeOwned || !numericOverlayGranted) {
+            return true;
+        }
+        return conversationsNumberingEnabled;
+    }
+
+    @Nullable
+    private static java.util.UUID readVillagerUuid(Screen screen) {
+        for (Class<?> c = screen.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
+            try {
+                java.lang.reflect.Field f = c.getDeclaredField("villagerUUID");
+                f.setAccessible(true);
+                Object v = f.get(screen);
+                return v instanceof java.util.UUID id ? id : null;
+            } catch (NoSuchFieldException ignored) {
+            } catch (Throwable t) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Asks Townstead to number its rows according to {@link #shouldNumberActiveScreen()}. Made
      * once per client session; a later call is a no-op.
      */
     public static void installNumberingPolicy() {
@@ -264,7 +314,7 @@ public final class TownsteadClientV1 {
             return;
         }
         try {
-            BooleanSupplier numbered = ClientChoiceController::numberingEnabled;
+            BooleanSupplier numbered = TownsteadClientV1::shouldNumberActiveScreen;
             b.setNumbering().invoke(b.api(), numbered);
             numberingInstalled = true;
         } catch (Throwable t) {

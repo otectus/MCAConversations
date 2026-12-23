@@ -73,6 +73,11 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
     static final String TOWNSTEAD_CONFIG_OVERRIDE_MIXIN =
             "dev.otectus.mcaconversations.mixin.client.TownsteadConfigDialogueOverrideMixin";
 
+    /** Priority-900 legacy Talk guard (0.7.x Townstead without isRpgDialogueEnabled; skipped on 0.8.0+ or when Townstead is absent). */
+    static final String LEGACY_TOWNSTEAD_TALK_MIXIN =
+            "dev.otectus.mcaconversations.mixin.client.InteractScreenLegacyTalkMixin";
+    static final String TOWNSTEAD_CONFIG = "com.aetherianartificer.townstead.TownsteadConfig";
+
     /** Priority-900 guard capturing MCA InteractScreen state before Heartstead clears dialogQuestionText. */
     static final String HEARTSTEAD_INTERACT_GUARD_MIXIN =
             "dev.otectus.mcaconversations.mixin.client.HeartsteadInteractGuardMixin";
@@ -108,6 +113,17 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
         if (TOWNSTEAD_CONFIG_OVERRIDE_MIXIN.equals(mixinClassName)) {
             byte[] bytes = classBytes(owner, targetClassName);
             return bytes == null || hasIsRpgDialogueEnabled(bytes);
+        }
+        if (LEGACY_TOWNSTEAD_TALK_MIXIN.equals(mixinClassName)) {
+            if (!Boolean.TRUE.equals(present("townstead", TOWNSTEAD_CONFIG))) {
+                return false;
+            }
+            byte[] configBytes = classBytes("townstead", TOWNSTEAD_CONFIG);
+            if (configBytes == null || hasIsRpgDialogueEnabled(configBytes)) {
+                return false;
+            }
+            byte[] screenBytes = classBytes(owner, targetClassName);
+            return screenBytes == null || hasButtonPressedMethod(screenBytes);
         }
         if (HEARTSTEAD_INTERACT_GUARD_MIXIN.equals(mixinClassName)) {
             return Boolean.TRUE.equals(present("pueblovivo", HEARTSTEAD_DIALOGUE_UI));
@@ -249,6 +265,27 @@ public final class MixinTargetPlugin implements IMixinConfigPlugin {
                 if ("isRpgDialogueEnabled".equals(method.name)
                         && (method.access & org.objectweb.asm.Opcodes.ACC_STATIC) != 0
                         && "()Z".equals(method.desc)) {
+                    return true;
+                }
+            }
+            return false;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** True when {@code InteractScreen} declares non-static 1-arg {@code buttonPressed}. */
+    public static boolean hasButtonPressedMethod(byte[] bytes) {
+        if (bytes == null) {
+            return false;
+        }
+        try {
+            ClassNode node = new ClassNode();
+            new org.objectweb.asm.ClassReader(bytes).accept(node, org.objectweb.asm.ClassReader.SKIP_CODE);
+            for (org.objectweb.asm.tree.MethodNode method : node.methods) {
+                if ("buttonPressed".equals(method.name)
+                        && (method.access & org.objectweb.asm.Opcodes.ACC_STATIC) == 0
+                        && org.objectweb.asm.Type.getArgumentTypes(method.desc).length == 1) {
                     return true;
                 }
             }

@@ -654,7 +654,7 @@ final class VampirismBinding {
         return norm;
     }
 
-    static Object unwrapResult(Object result) {
+    public static Object unwrapResult(Object result) {
         if (result == null) {
             return null;
         }
@@ -663,13 +663,16 @@ final class VampirismBinding {
         }
         try {
             Method resolve = result.getClass().getMethod("resolve");
-            Object inner = resolve.invoke(result);
-            if (inner instanceof Optional<?> opt) {
-                return opt.orElse(null);
+            if (Optional.class.isAssignableFrom(resolve.getReturnType())) {
+                Object inner = resolve.invoke(result);
+                return inner instanceof Optional<?> opt ? opt.orElse(null) : null;
             }
+        } catch (NoSuchMethodException ignored) {
+            return result;
         } catch (Throwable ignored) {
+            return null;
         }
-        return null;
+        return result;
     }
 
     private static Class<?> loadOptional(String name, ClassLoader loader) {

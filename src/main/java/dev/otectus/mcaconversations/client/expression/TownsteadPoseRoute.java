@@ -173,12 +173,21 @@ public final class TownsteadPoseRoute {
         }
     }
 
+    /** Releases per-entity render refs as soon as RenderLivingEvent.Post completes. */
+    public static void clearFrameRefs() {
+        currentModel = null;
+        currentEntity = null;
+        snapshotTaken = false;
+    }
+
     /** Logout or world change: no reference to the last model or villager outlives its world. */
     public static void forget() {
         currentModel = null;
         currentEntity = null;
         snapshotTaken = false;
         rig = false;
+        stoodDown = false;
+        unobserved = 0;
     }
 
     /** For diagnostics: whether the route is in use, how often it ran and how often it yielded. */

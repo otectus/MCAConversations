@@ -227,7 +227,7 @@ public final class MobCompatSurrenderDirector {
         if (formerActorUuid != null) {
             ConversationSessions.clearVillager(formerActorUuid, CloseReason.COMPLETED);
         }
-        closeActiveConversations(redeemedPerson, player);
+        closeActiveConversations(redeemedPerson, player, CloseReason.COMPLETED);
 
         MobCompatProfile profile = MobCompatResolver.profileOf(redeemedPerson)
                 .orElseGet(() -> resolveFallbackProfile(redeemedPerson, formerAdapter, formerActorType, "none"));
@@ -255,12 +255,17 @@ public final class MobCompatSurrenderDirector {
     }
 
     private static void closeActiveConversations(Entity villager, @Nullable ServerPlayer player) {
+        closeActiveConversations(villager, player, CloseReason.ATTACKED);
+    }
+
+    private static void closeActiveConversations(Entity villager, @Nullable ServerPlayer player, CloseReason reason) {
         if (villager == null) {
             return;
         }
-        ConversationSessions.clearVillager(villager.getUUID(), CloseReason.ATTACKED);
+        CloseReason effective = reason == null ? CloseReason.COMPLETED : reason;
+        ConversationSessions.clearVillager(villager.getUUID(), effective);
         if (player != null) {
-            ChatModeSession.clear(player.getUUID(), CloseReason.ATTACKED);
+            ChatModeSession.clear(player.getUUID(), effective);
             McaCompat.stopInteractingIfOwned(villager, player.getUUID());
         }
     }
@@ -654,8 +659,11 @@ public final class MobCompatSurrenderDirector {
 
     private static boolean offCooldown(Map<UUID, Long> map, UUID id, long now, long cooldownTicks) {
         Long prev = map.get(id);
-        if (prev != null && (now - prev) < cooldownTicks) {
+        if (prev != null && (now - prev) >= 0L && (now - prev) < cooldownTicks) {
             return false;
+        }
+        if (map.size() >= 512) {
+            map.entrySet().removeIf(e -> (now - e.getValue()) < 0L || (now - e.getValue()) >= cooldownTicks * 4L);
         }
         map.put(id, now);
         return true;

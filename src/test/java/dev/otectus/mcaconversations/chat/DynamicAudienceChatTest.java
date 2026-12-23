@@ -29,6 +29,10 @@ class DynamicAudienceChatTest {
                 DynamicAudienceChatRouter.classifyIntent("Can I pay bail for my warrant?"));
         assertEquals(Optional.of("mcakingdoms:defence"),
                 DynamicAudienceChatRouter.classifyIntent("How do I enlist in the garrison?"));
+        assertEquals(Optional.of("mcakingdoms:espionage"),
+                DynamicAudienceChatRouter.classifyIntent("Can I scout the town or check intel whispers?"));
+        assertEquals(Optional.of("mcakingdoms:espionage"),
+                DynamicAudienceChatRouter.classifyIntent("Any frontier reconnaissance routes open?"));
 
         // Portuguese (PT-BR / PT-PT)
         assertEquals(Optional.of("mcakingdoms:politics"),
@@ -41,6 +45,8 @@ class DynamicAudienceChatTest {
                 DynamicAudienceChatRouter.classifyIntent("Por que eles estão zangados conosco?"));
         assertEquals(Optional.of("mcakingdoms:local_affairs"),
                 DynamicAudienceChatRouter.classifyIntent("Como ficou meu pedido?"));
+        assertEquals(Optional.of("mcakingdoms:espionage"),
+                DynamicAudienceChatRouter.classifyIntent("Como anda a espionagem e os batedores na fronteira?"));
     }
 
     @Test

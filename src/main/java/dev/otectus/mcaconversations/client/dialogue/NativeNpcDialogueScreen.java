@@ -186,7 +186,8 @@ public final class NativeNpcDialogueScreen extends Screen {
         if (Boolean.TRUE.equals(McaConversationsConfig.CLIENT.numberedResponses.get())
                 && keyCode >= GLFW.GLFW_KEY_1 && keyCode <= GLFW.GLFW_KEY_9) {
             int index = keyCode - GLFW.GLFW_KEY_1;
-            if (index >= 0 && index < activeChoiceIds.size() && choiceButtons.get(index).active) {
+            if (index >= 0 && index < activeChoiceIds.size() && index < choiceButtons.size()
+                    && choiceButtons.get(index).visible && choiceButtons.get(index).active) {
                 selectChoice(activeChoiceIds.get(index));
                 return true;
             }
@@ -218,13 +219,26 @@ public final class NativeNpcDialogueScreen extends Screen {
         g.drawWordWrap(font, bodyComp, innerX, headerY + 28, innerWidth, 0xFFE2E6EF);
     }
 
-    @Override
-    public void onClose() {
-        if (!closedByServer) {
+    private boolean closeNotified;
+
+    private void notifyCloseOnce() {
+        if (!closedByServer && !closeNotified) {
+            closeNotified = true;
             ConversationsNetwork.sendNativeDialogueSelect(new NativeNpcDialogueSelectC2S(
                     state.sessionId(), state.revision(), "", true));
         }
+    }
+
+    @Override
+    public void onClose() {
+        notifyCloseOnce();
         super.onClose();
+    }
+
+    @Override
+    public void removed() {
+        notifyCloseOnce();
+        super.removed();
     }
 
     @Override

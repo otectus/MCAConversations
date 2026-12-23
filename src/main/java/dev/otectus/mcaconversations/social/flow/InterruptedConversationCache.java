@@ -42,11 +42,32 @@ public final class InterruptedConversationCache {
             return Optional.empty();
         }
         ConversationTurnContext ctx = CACHE.remove(new PairKey(playerId, villagerId));
-        if (ctx == null || nowTick - ctx.lastTurnTick() > RESUME_TTL_TICKS) {
+        if (ctx == null || isExpired(ctx, nowTick)) {
             return Optional.empty();
         }
         ctx.resume(nowTick);
         return Optional.of(ctx);
+    }
+
+    public static Optional<ConversationTurnContext> peekResumable(UUID playerId, UUID villagerId, long nowTick) {
+        if (playerId == null || villagerId == null) {
+            return Optional.empty();
+        }
+        PairKey key = new PairKey(playerId, villagerId);
+        ConversationTurnContext ctx = CACHE.get(key);
+        if (ctx == null) {
+            return Optional.empty();
+        }
+        if (isExpired(ctx, nowTick)) {
+            CACHE.remove(key, ctx);
+            return Optional.empty();
+        }
+        return Optional.of(ctx);
+    }
+
+    private static boolean isExpired(ConversationTurnContext ctx, long nowTick) {
+        long elapsed = nowTick - ctx.lastTurnTick();
+        return elapsed < 0L || elapsed > RESUME_TTL_TICKS;
     }
 
     public static void clearPlayer(UUID playerId) {

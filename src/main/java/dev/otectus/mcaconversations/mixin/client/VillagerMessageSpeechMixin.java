@@ -66,15 +66,12 @@ public abstract class VillagerMessageSpeechMixin {
             index = 0, require = 0)
     private Component mcaconversations$beforeChat(Component chat) {
         try {
-            if (dev.otectus.mcaconversations.client.townstead.TownsteadClientV1
-                    .isRpgDialogueScreen(Minecraft.getInstance().screen)) {
-                return chat;
-            }
             ClientDiagnostics.fired(ClientDiagnostics.Hook.VILLAGER_MESSAGE);
             Component fallbackContent = mcaconversations$message(chat);
-            SpeechAssociation.beforeChat(fallbackContent);
             Component content = mcaconversations$pendingContent != null
                     ? mcaconversations$pendingContent : fallbackContent;
+            SpeechAssociation.beforeChat(content);
+            mcaconversations$sighted(content, ClientUtteranceLedger.Surface.CHAT);
             VillagerChatInterceptor.armVillagerMessage(
                     mcaconversations$pendingUuid, content, chat, VillagerChatInterceptor.inDialogueGuiPhrase());
         } catch (Throwable t) {
@@ -98,13 +95,23 @@ public abstract class VillagerMessageSpeechMixin {
     private Component mcaconversations$beforeSpeech(Component message) {
         try {
             Component spoken = SpeechAssociation.beforeSpeech(message, null);
-            mcaconversations$sighted(message);
-            return dev.otectus.mcaconversations.client.dialogue.emotion.EmotionSourceResolver
-                    .sanitizeForSpeech(spoken);
+            mcaconversations$sighted(message, ClientUtteranceLedger.Surface.SPEECH);
+            if (!mcaconversations$townsteadScreenOpen()) {
+                spoken = dev.otectus.mcaconversations.client.dialogue.emotion.EmotionSourceResolver
+                        .sanitizeForSpeech(spoken);
+            }
+            return spoken;
         } catch (Throwable t) {
             McaConversations.LOGGER.debug("speech association before speech failed; MCA's behaviour stands", t);
             return message;
         }
+    }
+
+    @Unique
+    private static boolean mcaconversations$townsteadScreenOpen() {
+        Minecraft minecraft = Minecraft.getInstance();
+        return dev.otectus.mcaconversations.client.townstead.TownsteadClientV1
+                .isRpgDialogueScreen(minecraft.screen);
     }
 
     /** The chat line is {@code prefix().copy().append(message())}: the message is the last sibling. */
@@ -115,10 +122,13 @@ public abstract class VillagerMessageSpeechMixin {
     }
 
     @Unique
-    private static void mcaconversations$sighted(Component message) {
+    private static void mcaconversations$sighted(Component message, ClientUtteranceLedger.Surface surface) {
+        if (message == null) {
+            return;
+        }
         UtteranceTag.read(message).ifPresent(id -> {
             Minecraft minecraft = Minecraft.getInstance();
-            ClientUtteranceLedger.get().record(id, message, ClientUtteranceLedger.Surface.SPEECH,
+            ClientUtteranceLedger.get().record(id, message, surface,
                     minecraft.player == null ? 0L : minecraft.player.tickCount);
         });
     }

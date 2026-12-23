@@ -97,6 +97,14 @@
     "the_baker": {
       "en": "the baker",
       "pt": "o padeiro"
+    },
+    "far_depleted_loam": {
+      "en": "depleted loam",
+      "pt": "terra cansada sem adubo"
+    },
+    "far_thin_earth": {
+      "en": "thin, starved soil",
+      "pt": "solo fraco e pobre"
     }
   },
   "episodes": [
@@ -121,10 +129,9 @@
           "home_plot"
         ],
         "cause": [
-          "standing_water",
-          "thin_soil",
-          "late_frost",
-          "root_rot"
+          "far_tired_soil",
+          "far_depleted_loam",
+          "far_thin_earth"
         ]
       },
       "commitment": {
@@ -268,14 +275,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then I'll hold off plowing %2$s till you're back. You're really bailing me out.",
-                    "Wait, really? Had my hoe ready to tear up %2$s tomorrow morning.",
-                    "I won't say no to that. I'll give %2$s one last shot, then I stop fighting it."
+                    "Then I'll hold off plowing %2$s till you're back. You're really bailing me out. Hand me bone meal with Gift within 3 days.",
+                    "Wait, really? Had my hoe ready to tear up %2$s tomorrow morning. Hand me bone meal with Gift within 3 days.",
+                    "I won't say no to that. I'll give %2$s one last shot, then I stop fighting it. Hand me bone meal with Gift within 3 days."
                   ],
                   "pt": [
-                    "Então não viro %2$s até você voltar. Tá me salvando de verdade.",
-                    "Sério mesmo? Já tava com a enxada pronta pra virar %2$s amanhã cedo.",
-                    "Não recuso, não. Dou mais uma chance para %2$s, depois eu largo de mão."
+                    "Então não viro %2$s até você voltar. Tá me salvando de verdade. Me entrega farinha de osso com Presentear em até 3 dias.",
+                    "Sério mesmo? Já tava com a enxada pronta pra virar %2$s amanhã cedo. Me entrega farinha de osso com Presentear em até 3 dias.",
+                    "Não recuso, não. Dou mais uma chance para %2$s, depois eu largo de mão. Me entrega farinha de osso com Presentear em até 3 dias."
                   ]
                 }
               }

@@ -96,7 +96,7 @@
       "commitment": {
         "id": "work.shepherd.bring_wool",
         "resolver": "gift_tag_received",
-        "target": "registry_id:minecraft:white_wool",
+        "target": "registry_id:minecraft:wool",
         "due_after_days": 2
       },
       "states": [
@@ -225,14 +225,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "That might save %2$s and the smallest lamb. Means I can finally get two hours of sleep.",
-                    "Drop it by the pen, not my door. I've been living out of that shed since Sunday.",
-                    "Thanks a ton. Come back in a week and see them bouncing round, you'll have earned it."
+                    "That might save %2$s and the smallest lamb. Means I can finally get two hours of sleep. Hand me wool with Gift within 2 days.",
+                    "Hand me wool with Gift within 2 days. I've been living out of that shed since Sunday.",
+                    "Thanks a ton. Come back in a week and see them bouncing round, you'll have earned it. Hand me wool with Gift within 2 days."
                   ],
                   "pt": [
-                    "Isso pode salvar %2$s e o menorzinho. E eu finalmente consigo dormir umas duas horas.",
-                    "Deixa lá no curral, não na minha porta. Tô morando naquele galpão desde domingo.",
-                    "Valeu demais. Volta numa semana pra ver os filhotes pulando por aí, você mereceu."
+                    "Isso pode salvar %2$s e o menorzinho. E eu finalmente consigo dormir umas duas horas. Me entrega lã com Presentear em até 2 dias.",
+                    "Deixa lá no curral, não na minha porta. Tô morando naquele galpão desde domingo. Me entrega lã com Presentear em até 2 dias.",
+                    "Valeu demais. Volta numa semana pra ver os filhotes pulando por aí, você mereceu. Me entrega lã com Presentear em até 2 dias."
                   ]
                 }
               }
@@ -283,6 +283,122 @@
                     "Faz nove anos que não peço ajuda. Dá vergonha bater em porta pedindo vigia de noite.",
                     "Mais um par de mãos ajudava, claro. O chato é que pediu ajuda uma vez, a vila toda dá palpite.",
                     "Tem razão. Vou chamar o filho do padeiro. Já acorda antes do galo e não faz fofoca."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Bench is clear.",
+            "pt": "Bancada pronta."
+          },
+          "lines": {
+            "en": [
+              "Workpiece is clamped and waiting on wool. Hand it to me with Gift within 2 days.",
+              "Can't finish the set until wool lands on my bench — just use Gift when you've got it.",
+              "Holding my place on this order for wool. Anytime in the next 2 days with Gift works."
+            ],
+            "pt": [
+              "Peça presa na bancada esperando lã. Me entrega com Presentear em até 2 dias.",
+              "Não consigo fechar o lote até lã cair na mesa — usa Presentear quando tiver.",
+              "Segurando o lugar dessa encomenda por lã. Qualquer hora nos próximos 2 dias com Presentear serve."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Need wool, handed straight over with Gift inside 2 days.",
+                    "Hold wool and use Gift on me — that gives me what I need within our 2-day window.",
+                    "Just wool. Give it to me using Gift anytime in 2 days before I patch it another way."
+                  ],
+                  "pt": [
+                    "Preciso de lã, entregue direto com Presentear dentro de 2 dias.",
+                    "Segura lã e usa Presentear comigo — resolve dentro do prazo de 2 dias.",
+                    "Só lã. Entrega usando Presentear em até 2 dias antes de eu improvisar."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Plenty of other trimming to keep my hands busy while you gather it.",
+                    "Appreciate the update. Drop it off whenever your pack's got room.",
+                    "Sounds good — I'll keep the jig set up till you swing back."
+                  ],
+                  "pt": [
+                    "Tenho bastante acabamento pra fazer enquanto você junta isso.",
+                    "Valeu por avisar. Passa aqui quando tiver folga na mochila.",
+                    "Beleza — deixo o molde montado esperando você voltar."
                   ]
                 }
               }
@@ -358,6 +474,125 @@
                     "Xingo uma noite, lavo o rosto e sigo. Não dá pra ficar de luto com mais vinte esperando comida.",
                     "Enterro nos fundos e marco num mourão. Nove anos de marcas, nunca olho pras antigas.",
                     "Acham que cuidar de bicho deixa a gente frio. Na real falta tempo pra desabar com serviço esperando."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Cobbled it together.",
+            "pt": "Juntei o que tinha."
+          },
+          "lines": {
+            "en": [
+              "Time ran past 2 days without wool, so I pieced the job together from offcuts.",
+              "Once our window closed on wool, I had to trim down spare stock and make it work.",
+              "Sorted the order myself after 2 days went by without wool. Roads get busy — I get it."
+            ],
+            "pt": [
+              "Passaram os 2 dias sem lã, então montei o serviço usando retalhos.",
+              "Quando fechou o prazo de lã, tive que adaptar o resto do estoque.",
+              "Resolvi a encomenda sozinho depois de 2 dias sem lã. Estrada ocupa — entendo."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "All good. Owning a missed mark beats twenty excuses.",
+                    "Don't dwell on it — the job's off my bench and we're even.",
+                    "Fair enough. Plenty of seasons left for another trade."
+                  ],
+                  "pt": [
+                    "Tudo certo. Assumir o atraso vale mais que vinte desculpas.",
+                    "Não esquenta — o serviço saiu da bancada e tá tudo resolvido.",
+                    "Tranquilo. Ainda tem muita temporada pela frente."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "A bit mismatched if you squint, though every seam holds tight.",
+                    "Took twice the patience with offcuts, still got the customer smiling.",
+                    "Held up fine. Reminded me never to run the shelf down to bare wood."
+                  ],
+                  "pt": [
+                    "Meio remendado se olhar de perto, mas firme em cada junta.",
+                    "Deu o dobro de trabalho com sobra, e ainda agradou quem encomendou.",
+                    "Aguentou bem. Serviu pra nunca mais deixar a prateleira zerada."
                   ]
                 }
               }

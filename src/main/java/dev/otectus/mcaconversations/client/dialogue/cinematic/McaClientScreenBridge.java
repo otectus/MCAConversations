@@ -249,6 +249,18 @@ public final class McaClientScreenBridge {
         return widget != null && widget.getClass().getName().endsWith("AbstractDynamicScreen$ButtonEx");
     }
 
+    public static String buttonIdentifier(Object apiButton) {
+        if (apiButton == null) {
+            return null;
+        }
+        try {
+            ensureButtonHandles(apiButton);
+            return btnIdentifierMethod != null && btnIdentifierMethod.invoke(apiButton) instanceof String id ? id : null;
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
     public static String mcaWidgetIdentifier(Object widget) {
         if (!isMcaButtonWidget(widget)) {
             return null;
@@ -443,6 +455,15 @@ public final class McaClientScreenBridge {
             McaConversations.LOGGER.debug("Failed to send native MCA dialogue answer", t);
             return false;
         }
+    }
+
+    /** True when the reflective handles required for {@link #sendMcaDialogueInit} resolved cleanly. */
+    public static boolean canSendMcaDialogueInit(Screen screen) {
+        if (!isMcaInteractScreen(screen)) {
+            return false;
+        }
+        ensureDialogueNetworkHandles(screen);
+        return !dialogueNetworkFailed && dialogueInitMsgCtor != null && sendDialogueToServerMethod != null;
     }
 
     /**

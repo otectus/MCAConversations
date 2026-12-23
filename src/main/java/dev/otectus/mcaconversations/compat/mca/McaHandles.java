@@ -115,6 +115,7 @@ public final class McaHandles {
     private static final MethodHandle H_RESIDENT_UUIDS = R.handle(McaBinding.VILLAGE_RESIDENT_UUIDS);
     private static final MethodHandle H_RESIDENT_NAMES = R.handle(McaBinding.VILLAGE_RESIDENT_NAMES);
     private static final MethodHandle H_GET_RESIDENTS = R.handle(McaBinding.VILLAGE_GET_RESIDENTS);
+    private static final MethodHandle H_VILLAGE_REPUTATION = R.handle(McaBinding.VILLAGE_GET_REPUTATION);
     private static final MethodHandle H_MANAGER_GET = R.handle(McaBinding.VILLAGE_MANAGER_GET);
     private static final MethodHandle H_MANAGER_GET_OR_EMPTY = R.handle(McaBinding.VILLAGE_MANAGER_GET_OR_EMPTY);
     private static final MethodHandle H_NEAREST_VILLAGE = R.handle(McaBinding.FIND_NEAREST_VILLAGE);
@@ -174,7 +175,6 @@ public final class McaHandles {
     private static final MethodHandle H_TRAIT_ID_LEGACY = R.handle(McaBinding.TRAIT_ID_LEGACY);
     private static final MethodHandle H_CURRENT_JOB = R.handle(McaBinding.BRAIN_GET_CURRENT_JOB);
     private static final MethodHandle H_IS_PANICKING = R.handle(McaBinding.BRAIN_IS_PANICKING);
-    private static final MethodHandle H_SHOULD_GRIEVE = R.handle(McaBinding.BRAIN_SHOULD_GRIEVE);
     private static final MethodHandle H_WORKPLACE = R.handle(McaBinding.RESIDENCY_GET_WORKPLACE);
     private static final MethodHandle H_HOME_POS = R.handle(McaBinding.RESIDENCY_GET_HOME);
     private static final MethodHandle H_NODE_DECEASED = R.handle(McaBinding.NODE_IS_DECEASED);
@@ -594,21 +594,48 @@ public final class McaHandles {
     // The dialogue engine
     // ==============================================================================================
 
-    /** Drives MCA's engine exactly as a GUI button click would. Returns false on any failure. */
-    public static boolean selectAnswer(Object villager, ServerPlayer player, String questionId, String answerName) {
-        if (!isVillager(villager) || player == null) {
-            return false;
+    /**
+     * Tri-state execution outcome for server-side MCA dialogue dispatch (C06).
+     * Callers may fall through to MCA's native handler ONLY on {@link #NOT_DISPATCHED}; both
+     * {@link #COMPLETED} and {@link #FAILED_AFTER_ENTRY} MUST cancel native fallthrough so side
+     * effects (hearts, items, memories, speech) are never executed twice.
+     */
+    public enum DispatchResult {
+        NOT_DISPATCHED,
+        COMPLETED,
+        FAILED_AFTER_ENTRY;
+
+        public boolean enteredMca() {
+            return this != NOT_DISPATCHED;
+        }
+    }
+
+    /** Drives MCA's engine exactly as a GUI button click would, distinguishing pre-dispatch vs post-entry failure. */
+    public static DispatchResult selectAnswerDetailed(Object villager, ServerPlayer player,
+                                                      String questionId, String answerName) {
+        if (!isVillager(villager) || player == null || !R.has(McaBinding.DIALOGUES_SELECT_ANSWER)) {
+            return DispatchResult.NOT_DISPATCHED;
         }
         Object dialogues = dialogues();
         if (dialogues == null) {
-            return false;
+            return DispatchResult.NOT_DISPATCHED;
         }
         try {
             H_SELECT_ANSWER.invoke(dialogues, villager, player, questionId, answerName);
-            return true;
+            return DispatchResult.COMPLETED;
         } catch (Throwable t) {
-            return false;
+            dev.otectus.mcaconversations.McaConversations.LOGGER.warn(
+                    "MCA selectAnswer threw after entry (question={}, answer={}): {}",
+                    questionId, answerName, t.toString());
+            dev.otectus.mcaconversations.McaConversations.LOGGER.debug(
+                    "MCA selectAnswer post-entry stacktrace", t);
+            return DispatchResult.FAILED_AFTER_ENTRY;
         }
+    }
+
+    /** Drives MCA's engine exactly as a GUI button click would. Returns false on any failure. */
+    public static boolean selectAnswer(Object villager, ServerPlayer player, String questionId, String answerName) {
+        return selectAnswerDetailed(villager, player, questionId, answerName) == DispatchResult.COMPLETED;
     }
 
     /** Builds a fresh constraint-filtered menu through MCA's own response constructor. Runs no actions. */
@@ -642,16 +669,17 @@ public final class McaHandles {
                 && R.has(McaBinding.NETWORK_SEND_TO_PLAYER);
     }
 
-    /** Replicates MCA's {@code InteractionDialogueInitMessage} server flow. */
-    public static boolean initRootDialogue(Object villager, ServerPlayer player) {
+    /** Replicates MCA's {@code InteractionDialogueInitMessage} server flow with pre/post-entry distinction (C06). */
+    public static DispatchResult initRootDialogueDetailed(Object villager, ServerPlayer player) {
         if (!isVillager(villager) || player == null || !supportsDialogueInit()) {
-            return false;
+            return DispatchResult.NOT_DISPATCHED;
         }
         Object dialogues = dialogues();
         Object root = ref(H_GET_QUESTION, dialogues, "root");
         if (root == null) {
-            return false;
+            return DispatchResult.NOT_DISPATCHED;
         }
+        boolean entered = false;
         try {
             boolean auto = (boolean) H_QUESTION_IS_AUTO.invoke(root);
             if (auto) {
@@ -659,17 +687,36 @@ public final class McaHandles {
                 String qName = ref(H_QUESTION_GET_NAME, root) instanceof String s ? s : "root";
                 String aName = ref(H_ANSWER_GET_NAME, answer) instanceof String s ? s : null;
                 if (aName == null) {
-                    return false;
+                    return DispatchResult.NOT_DISPATCHED;
                 }
+                entered = true;
                 H_SELECT_ANSWER.invoke(dialogues, villager, player, qName, aName);
-                return true;
+                return DispatchResult.COMPLETED;
             }
             Object packet = H_NEW_DIALOGUE_RESPONSE.invoke(root, player, villager);
+            if (packet == null) {
+                return DispatchResult.NOT_DISPATCHED;
+            }
+            entered = true;
             H_SEND_TO_PLAYER.invoke(packet, player);
-            return true;
+            return DispatchResult.COMPLETED;
         } catch (Throwable t) {
-            return false;
+            if (entered) {
+                dev.otectus.mcaconversations.McaConversations.LOGGER.warn(
+                        "MCA initRootDialogue threw after entry: {}", t.toString());
+                dev.otectus.mcaconversations.McaConversations.LOGGER.debug(
+                        "MCA initRootDialogue post-entry stacktrace", t);
+                return DispatchResult.FAILED_AFTER_ENTRY;
+            }
+            dev.otectus.mcaconversations.McaConversations.LOGGER.debug(
+                    "MCA initRootDialogue failed prior to entry", t);
+            return DispatchResult.NOT_DISPATCHED;
         }
+    }
+
+    /** Replicates MCA's {@code InteractionDialogueInitMessage} server flow. */
+    public static boolean initRootDialogue(Object villager, ServerPlayer player) {
+        return initRootDialogueDetailed(villager, player) == DispatchResult.COMPLETED;
     }
 
     /** True when MCA's {@code EntityCommandHandler#handle(ServerPlayer, String)} resolved. */
@@ -1197,22 +1244,21 @@ public final class McaHandles {
     private static final String GRIEVE_ACTIVITY = "mca:grieve";
 
     /**
-     * True while MCA's brain says the villager is grieving: its grieve activity is running, or, on an MCA
-     * that still has it, {@code VillagerBrain.shouldGrieve()} (removed in 7.8.0-beta.1).
+     * True while MCA's brain is actively running the {@code mca:grieve} activity. Reads the vanilla
+     * brain activity non-mutatingly without depending on {@code VillagerBrain#shouldGrieve()}, which
+     * was removed in MCA 7.8.x and mutated {@code LAST_GRIEVE} on 7.7.x.
      */
     public static boolean isGrieving(Object villager) {
         if (!isVillager(villager) || !(villager instanceof net.minecraft.world.entity.LivingEntity living)) {
             return false;
         }
         try {
-            if (living.getBrain().getActiveNonCoreActivity()
-                    .map(activity -> GRIEVE_ACTIVITY.equals(activity.getName())).orElse(false)) {
-                return true;
-            }
+            return living.getBrain().getActiveNonCoreActivity()
+                    .map(activity -> GRIEVE_ACTIVITY.equals(activity.getName()))
+                    .orElse(false);
         } catch (Throwable ignored) {
-            // An unreadable brain is not grief; fall through to MCA's own answer.
+            return false;
         }
-        return boolOf(H_SHOULD_GRIEVE, brain(villager)); // an unbound member is a stub returning false
     }
 
     /** The assigned workplace block, if MCA has one for this villager. */
@@ -1270,9 +1316,11 @@ public final class McaHandles {
         if (!isVillager(villager) || probes == null || probes.isEmpty()) {
             return Set.of();
         }
-        // 7.7's getInventory() first, then 7.6.20's private `inventory` field. An unbound member is a
-        // stub returning null, so the fallback costs one null check rather than a version test.
-        Object inventory = ref(H_VILLAGER_INVENTORY, villager);
+        // Vanilla InventoryCarrier#getInventory compiles directly to SRG m_35311_() on Forge 1.20.1;
+        // fall back to reflective method/field lookup only for non-InventoryCarrier mocks or 7.6.20.
+        Object inventory = villager instanceof net.minecraft.world.entity.npc.InventoryCarrier carrier
+                ? carrier.getInventory()
+                : ref(H_VILLAGER_INVENTORY, villager);
         if (inventory == null) {
             inventory = ref(H_VILLAGER_INVENTORY_FIELD, villager);
         }
@@ -1493,6 +1541,22 @@ public final class McaHandles {
         }
         try {
             return OptionalInt.of((int) H_VILLAGE_POPULATION.invoke(village));
+        } catch (Throwable t) {
+            return OptionalInt.empty();
+        }
+    }
+
+    /** Per-player reputation inside an MCA village ({@code Village.getReputation(Player)}). */
+    public static OptionalInt villageReputation(ServerLevel level, int villageId, Player player) {
+        if (level == null || player == null) {
+            return OptionalInt.empty();
+        }
+        Object village = village(level, villageId);
+        if (village == null) {
+            return OptionalInt.empty();
+        }
+        try {
+            return OptionalInt.of((int) H_VILLAGE_REPUTATION.invoke(village, player));
         } catch (Throwable t) {
             return OptionalInt.empty();
         }

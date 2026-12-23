@@ -30,7 +30,7 @@
     },
     "work.butcher.bring_salt": {
       "resolver": "gift_tag_received",
-      "target": "registry_id:minecraft:sugar",
+      "target": "registry_id:minecraft:coals",
       "due_after_days": 3,
       "made_by": "player",
       "thread": "work.butcher.spoiling_store"
@@ -107,7 +107,7 @@
     },
     "work.guard.bring_timber": {
       "resolver": "gift_tag_received",
-      "target": "registry_id:minecraft:oak_planks",
+      "target": "registry_id:minecraft:planks",
       "due_after_days": 3,
       "made_by": "player",
       "thread": "work.guard.weak_point"
@@ -156,7 +156,7 @@
     },
     "work.miner.bring_timber": {
       "resolver": "gift_tag_received",
-      "target": "registry_id:minecraft:oak_planks",
+      "target": "registry_id:minecraft:planks",
       "due_after_days": 3,
       "made_by": "player",
       "thread": "work.miner.failing_props"
@@ -211,7 +211,7 @@
     },
     "work.shepherd.bring_wool": {
       "resolver": "gift_tag_received",
-      "target": "registry_id:minecraft:white_wool",
+      "target": "registry_id:minecraft:wool",
       "due_after_days": 2,
       "made_by": "player",
       "thread": "work.shepherd.hard_lambing"
@@ -246,7 +246,7 @@
     },
     "work.woodworker.bring_planks": {
       "resolver": "gift_tag_received",
-      "target": "registry_id:minecraft:oak_planks",
+      "target": "registry_id:minecraft:planks",
       "due_after_days": 3,
       "made_by": "player",
       "thread": "work.woodworker.warped_piece"

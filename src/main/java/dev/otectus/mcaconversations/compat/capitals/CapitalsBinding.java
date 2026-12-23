@@ -77,20 +77,27 @@ public final class CapitalsBinding {
         private final Class<?> returnType;
         private final int arity;
         private final CapitalsCapability capability;
+        private final boolean optional;
 
         private Member(Kind kind, String ownerRelative, String name, Class<?> returnType, int arity,
-                       CapitalsCapability capability) {
+                       CapitalsCapability capability, boolean optional) {
             this.kind = kind;
             this.ownerRelative = ownerRelative;
             this.name = name;
             this.returnType = returnType;
             this.arity = arity;
             this.capability = capability;
+            this.optional = optional;
         }
 
         /** The capability this member belongs to. */
         public CapitalsCapability capability() {
             return capability;
+        }
+
+        /** True for fallback-only members whose absence must not revoke their parent capability. */
+        public boolean optional() {
+            return optional;
         }
 
         @Override
@@ -115,12 +122,17 @@ public final class CapitalsBinding {
 
     private static Member statik(String ownerRelative, String name, Class<?> ret, int arity,
                                  CapitalsCapability capability) {
-        return new Member(Kind.STATIC, ownerRelative, name, ret, arity, capability);
+        return new Member(Kind.STATIC, ownerRelative, name, ret, arity, capability, false);
+    }
+
+    private static Member optionalStatik(String ownerRelative, String name, Class<?> ret, int arity,
+                                         CapitalsCapability capability) {
+        return new Member(Kind.STATIC, ownerRelative, name, ret, arity, capability, true);
     }
 
     private static Member virtual(String ownerRelative, String name, Class<?> ret, int arity,
                                   CapitalsCapability capability) {
-        return new Member(Kind.VIRTUAL, ownerRelative, name, ret, arity, capability);
+        return new Member(Kind.VIRTUAL, ownerRelative, name, ret, arity, capability, false);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -265,14 +277,14 @@ public final class CapitalsBinding {
     public static final Member DECLARED_CAPITAL_ID =
             statik(O_ALLEGIANCE, "getDeclaredCapitalId", Object.class, 2, ALLEGIANCE);
 
-    // NAMES. getVillageName is bound only as a fallback: a capital's name is the MCA village name,
-    // and this mod reads that through its own MCA binding first.
+    // NAMES. CapitalNameService#resolveDisplayName is primary; MCAIntegrationBridge helpers are
+    // optional fallbacks whose absence or MCA linkage drift must never revoke CapitalsCapability.NAMES.
     public static final Member RESOLVE_DISPLAY_NAME =
             statik(O_NAMES, "resolveDisplayName", Object.class, 3, NAMES);
     public static final Member FAMILY_NODE_NAME =
-            statik(O_MCA_BRIDGE, "getFamilyNodeName", Object.class, 2, NAMES);
+            optionalStatik(O_MCA_BRIDGE, "getFamilyNodeName", Object.class, 2, NAMES);
     public static final Member VILLAGE_NAME =
-            statik(O_MCA_BRIDGE, "getVillageName", Object.class, 2, NAMES);
+            optionalStatik(O_MCA_BRIDGE, "getVillageName", Object.class, 2, NAMES);
 
     /** Every member, in declaration order. The single source of truth for what this mod touches. */
     public static final List<Member> MANIFEST = List.of(
@@ -393,7 +405,9 @@ public final class CapitalsBinding {
                 // Recorded below as an ordinary miss; see the javadoc for why this must not escape.
             }
             if (handle == null) {
-                unresolved.add(member + " (" + owner.failure() + ")");
+                if (!member.optional()) {
+                    unresolved.add(member + " (" + owner.failure() + ")");
+                }
             } else {
                 resolved.put(member, handle);
             }
@@ -401,7 +415,7 @@ public final class CapitalsBinding {
 
         EnumSet<CapitalsCapability> bound = EnumSet.copyOf(DECLARED_CAPABILITIES);
         for (Member member : MANIFEST) {
-            if (!resolved.containsKey(member)) {
+            if (!member.optional() && !resolved.containsKey(member)) {
                 bound.remove(member.capability);
             }
         }

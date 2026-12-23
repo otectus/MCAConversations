@@ -9,6 +9,7 @@ import dev.otectus.mcaconversations.client.dialogue.DialogueChoiceInput;
 import dev.otectus.mcaconversations.client.dialogue.DialogueChoiceRenderer;
 import dev.otectus.mcaconversations.client.dialogue.ClientUtteranceLedger;
 import dev.otectus.mcaconversations.client.dialogue.DialogueHitTarget;
+import dev.otectus.mcaconversations.client.dialogue.InteractScreenChoiceHost;
 import dev.otectus.mcaconversations.client.dialogue.UtteranceAgreement;
 import dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicDialogueGui;
 import dev.otectus.mcaconversations.client.dialogue.cinematic.CinematicHudSuppressor;
@@ -41,7 +42,7 @@ import java.util.UUID;
 /** Narrow responsive-choice adapter for MCA's existing interaction screen. */
 @Pseudo
 @Mixin(targets = "net.conczin.mca.client.gui.InteractScreen", priority = 1100, remap = false)
-public abstract class InteractScreenChoiceMixin {
+public abstract class InteractScreenChoiceMixin implements InteractScreenChoiceHost {
 
     @Shadow(remap = false) private List<String> dialogAnswers;
     @Shadow(remap = false) private String dialogAnswerHover;
@@ -70,27 +71,36 @@ public abstract class InteractScreenChoiceMixin {
     @Unique private boolean mcaconversations$silentQuestion;
     @Unique private boolean mcaconversations$suppressed;
     @Unique private int mcaconversations$refreshIn;
+    @Unique private boolean mcaconversations$released;
 
     @Inject(method = "<init>", at = @At("RETURN"), require = 0, remap = false)
     private void mcaconversations$captureVillager(@Coerce Object villager, CallbackInfo ci) {
         dev.otectus.mcaconversations.client.dialogue.dev.ClientDiagnostics.fired(
                 dev.otectus.mcaconversations.client.dialogue.dev.ClientDiagnostics.Hook.INTERACT_SCREEN);
-        if (villager instanceof Entity entity) {
-            mcaconversations$villagerId = entity.getUUID();
-            mcaconversations$speakerName = entity.getDisplayName().copy();
+        Entity entity = null;
+        if (villager instanceof Entity e) {
+            entity = e;
+            mcaconversations$villagerId = e.getUUID();
+            mcaconversations$speakerName = e.getDisplayName().copy();
             // Held for the screen's lifetime only, which is the villager's own: MCA's screen already
             // owns this reference, and it is released in onClose alongside everything else.
-            if (entity instanceof LivingEntity living) {
+            if (e instanceof LivingEntity living) {
                 mcaconversations$speaker = living;
             }
-            // Where Townstead is installed, ask once who owns this villager's interaction. Until the
-            // answer arrives the screen behaves natively; no-op without Townstead.
-            dev.otectus.mcaconversations.client.townstead.TownsteadSpecialActionsClient.query(entity);
         }
-        // Claimed here, before any offer for this villager can arrive, and claiming drops whatever
-        // the previous screen left behind. A screen that was replaced rather than closed — MCA's own
-        // family tree button does exactly that — never runs the close path below.
-        ClientChoiceMessages.screenOpened(this, mcaconversations$villagerId);
+        // Require held opening inputs (right-click, Shift, Enter, Space) to be released before any
+        // option can activate.
+        mcaconversations$renderer.captureOpeningHeldInputs();
+        mcaconversations$cinematic.captureOpeningHeldInputs();
+        // Register this host screen with the single Talk/route ownership coordinator. When Townstead
+        // is installed, ownership stays pending until the server route reply arrives; we do NOT claim
+        // presentation, suppress HUD, start camera framing, or auto-Talk while pending or when the
+        // player's resolved preference is Townstead RPG.
+        var hostCtx = dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator
+                .registerInteractScreen(this, entity);
+        if (hostCtx.allowsConversationsPresentation()) {
+            ClientChoiceMessages.screenOpened(this, mcaconversations$villagerId);
+        }
     }
 
     @Inject(method = "setSpouse", at = @At("TAIL"), require = 0, remap = false)
@@ -176,12 +186,25 @@ public abstract class InteractScreenChoiceMixin {
 
     @Inject(method = "tick", at = @At("TAIL"), require = 0, remap = false)
     private void mcaconversations$tickChoiceCard(CallbackInfo ci) {
+        Screen self = (Screen) (Object) this;
+        boolean hasGuiOffer = ClientChoiceMessages.state().offer()
+                .filter(o -> o.frontend() == ConversationSession.Frontend.GUI)
+                .isPresent();
+        boolean subjectAlive = mcaconversations$speaker == null
+                || (mcaconversations$speaker.isAlive() && !mcaconversations$speaker.isRemoved());
+        dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.tickHost(
+                self,
+                inGiftMode,
+                dialogQuestionId,
+                hasGuiOffer,
+                ClientChoiceController.cinematicAutoOpenDialogue(),
+                subjectAlive);
         mcaconversations$renderer.tick();
         mcaconversations$cinematic.tick();
         mcaconversations$nativeOverlay.tick(mcaconversations$active(), dialogQuestionText != null);
         if (mcaconversations$refreshIn > 0 && --mcaconversations$refreshIn == 0
-                && !((Screen) (Object) this).children().isEmpty()) {
-            McaClientScreenBridge.requestInteractDataRefresh((Screen) (Object) this, mcaconversations$speaker);
+                && !self.children().isEmpty()) {
+            McaClientScreenBridge.requestInteractDataRefresh(self, mcaconversations$speaker);
         }
     }
 
@@ -189,6 +212,7 @@ public abstract class InteractScreenChoiceMixin {
             cancellable = true, require = 0, remap = false)
     private void mcaconversations$hideLegacyChoices(GuiGraphics graphics, int mouseX, int mouseY,
                                                     float partialTick, CallbackInfo ci) {
+        dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.ensureInstalled(this);
         if (dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge
                 .shouldYieldInteractUiToHeartstead()) {
             CinematicHudSuppressor.clear();
@@ -207,6 +231,11 @@ public abstract class InteractScreenChoiceMixin {
         // the next press has to be able to act on it.
         mcaconversations$renderer.syncConfirmationInput();
         mcaconversations$cinematic.syncConfirmationInput();
+        var hostCtx = dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.contextFor(this);
+        if (hostCtx != null && !hostCtx.allowsConversationsPresentation()) {
+            CinematicHudSuppressor.clear();
+            return;
+        }
         if (mcaconversations$active() || mcaconversations$renderer.hasOutgoingPresentation()) {
             if (ClientChoiceController.cinematicDialogueEnabled()) {
                 CinematicHudSuppressor.update(true, inGiftMode);
@@ -230,6 +259,14 @@ public abstract class InteractScreenChoiceMixin {
         }
     }
 
+    @Unique
+    private boolean mcaconversations$nonCinematicOverlaysAllowed() {
+        var hostCtx = dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.contextFor(this);
+        return (hostCtx == null || hostCtx.allowsConversationsPresentation())
+                && ClientChoiceController.conversationsDialogueEnabled()
+                && !ClientChoiceController.cinematicDialogueEnabled();
+    }
+
     @Inject(method = "render", at = @At("TAIL"), require = 0, remap = false)
     private void mcaconversations$renderChoiceCard(GuiGraphics graphics, int mouseX, int mouseY,
                                                    float partialTick, CallbackInfo ci) {
@@ -238,18 +275,18 @@ public abstract class InteractScreenChoiceMixin {
                 graphics, self.width, self.height, partialTick);
         if (restored != null) {
             dialogQuestionText = restored;
-            dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
-                    .renderNonCinematicActionPills(self, graphics, mouseX, mouseY, mcaconversations$villagerId);
+            if (mcaconversations$nonCinematicOverlaysAllowed()) {
+                dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
+                        .renderNonCinematicActionPills(self, graphics, mouseX, mouseY, mcaconversations$villagerId);
+            }
             return;
         }
         if (!mcaconversations$suppressed) {
-            if (!mcaconversations$active() || !ClientChoiceController.cinematicDialogueEnabled()) {
+            if (mcaconversations$nonCinematicOverlaysAllowed()) {
                 dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
                         .renderNonCinematicActionPills(self, graphics, mouseX, mouseY, mcaconversations$villagerId);
-                if (!ClientChoiceController.cinematicDialogueEnabled()) {
-                    dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.onHostScreenResumed(mcaconversations$villagerId);
-                    mcaconversations$kingdomsCompact.render(graphics, self.width, self.height, mouseX, mouseY, mcaconversations$villagerId);
-                }
+                dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.onHostScreenResumed(mcaconversations$villagerId);
+                mcaconversations$kingdomsCompact.render(graphics, self.width, self.height, mouseX, mouseY, mcaconversations$villagerId);
             }
             return;
         }
@@ -264,9 +301,9 @@ public abstract class InteractScreenChoiceMixin {
                 mcaconversations$speaker);
         mcaconversations$renderer.lapseReturn(() -> ClientChoiceController.returnToTopics(
                 mcaconversations$villagerId));
-        dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
-                .renderNonCinematicActionPills(self, graphics, mouseX, mouseY, mcaconversations$villagerId);
-        if (!ClientChoiceController.cinematicDialogueEnabled()) {
+        if (mcaconversations$nonCinematicOverlaysAllowed()) {
+            dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
+                    .renderNonCinematicActionPills(self, graphics, mouseX, mouseY, mcaconversations$villagerId);
             dev.otectus.mcaconversations.client.kingdoms.ClientDynamicAudienceState.onHostScreenResumed(mcaconversations$villagerId);
             mcaconversations$kingdomsCompact.render(graphics, self.width, self.height, mouseX, mouseY, mcaconversations$villagerId);
         }
@@ -316,6 +353,12 @@ public abstract class InteractScreenChoiceMixin {
             java.util.OptionalInt digit = DialogueChoiceInput.digit(keyCode, modifiers);
             if (digit.isPresent()) {
                 mcaconversations$renderer.keyboardInput();
+                // Reveal-first protection: a key that finishes revealing text must never also select a choice.
+                if (!mcaconversations$renderer.isRevealComplete()) {
+                    mcaconversations$renderer.completeReveal();
+                    cir.setReturnValue(true);
+                    return;
+                }
                 // Consumed whether or not it confirms. An auto-repeat that we decline must not fall
                 // through to whatever the host screen would have done with the same digit.
                 if (mcaconversations$renderer.confirmPress(keyCode)) {
@@ -331,6 +374,11 @@ public abstract class InteractScreenChoiceMixin {
         switch (keyCode) {
             case GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_KP_ENTER, GLFW.GLFW_KEY_SPACE -> {
                 mcaconversations$renderer.keyboardInput();
+                if (!mcaconversations$renderer.isRevealComplete()) {
+                    mcaconversations$renderer.completeReveal();
+                    cir.setReturnValue(true);
+                    return;
+                }
                 if (mcaconversations$renderer.confirmPress(keyCode)) {
                     mcaconversations$select(state.focusedIndex());
                 }
@@ -356,69 +404,69 @@ public abstract class InteractScreenChoiceMixin {
      */
     @Inject(method = "buttonPressed", at = @At("TAIL"), require = 0, remap = false)
     private void mcaconversations$refreshAfterCommand(@Coerce Object button, CallbackInfo ci) {
+        String buttonId = McaClientScreenBridge.buttonIdentifier(button);
+        if (buttonId != null && !"gui.button.talk".equals(buttonId)) {
+            dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.noteManualInteraction(this);
+        }
         mcaconversations$refreshIn = McaClientScreenBridge.notifiesServer(button)
                 && !ClientChoiceController.cinematicDialogueEnabled() ? 3 : 0;
     }
 
     /**
-     * Release tracking. The screen may not override this at all, which is why the renderer also
-     * reconciles against the window every frame; both paths feed the same arming state.
+     * Dispatched from {@link dev.otectus.mcaconversations.client.dialogue.InteractScreenChoiceEvents}
+     * because MCA's {@code InteractScreen} does not consistently declare {@code charTyped},
+     * {@code keyReleased}, {@code mouseReleased}, {@code mouseDragged}, or {@code removed} directly.
      */
-    @Inject(method = "charTyped", at = @At("HEAD"),
-            cancellable = true, require = 0, remap = false)
-    private void mcaconversations$charTyped(char codePoint, int modifiers, CallbackInfoReturnable<Boolean> cir) {
+    @Override
+    public boolean mcaconversations$onCharTyped(char codePoint, int modifiers) {
         if (dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge
                 .shouldYieldInteractUiToHeartstead()) {
-            return;
+            return false;
         }
         if (mcaconversations$kingdomsCompact.isOpen()
                 && mcaconversations$kingdomsCompact.charTyped(codePoint, mcaconversations$villagerId)) {
-            cir.setReturnValue(true);
-            return;
+            return true;
         }
-        if (mcaconversations$active() && ClientChoiceController.cinematicDialogueEnabled()
-                && mcaconversations$cinematic.charTyped(codePoint, modifiers)) {
-            cir.setReturnValue(true);
-        }
+        return mcaconversations$active() && ClientChoiceController.cinematicDialogueEnabled()
+                && mcaconversations$cinematic.charTyped(codePoint, modifiers);
     }
 
-    @Inject(method = "keyReleased", at = @At("HEAD"), require = 0, remap = false)
-    private void mcaconversations$keyReleased(int keyCode, int scanCode, int modifiers,
-                                              CallbackInfoReturnable<Boolean> cir) {
+    @Override
+    public void mcaconversations$onKeyReleased(int keyCode, int scanCode, int modifiers) {
         mcaconversations$renderer.confirmRelease(keyCode);
         mcaconversations$cinematic.confirmRelease(keyCode);
     }
 
-    @Inject(method = "mouseReleased", at = @At("HEAD"),
-            cancellable = true, require = 0, remap = false)
-    private void mcaconversations$mouseReleased(double mouseX, double mouseY, int button,
-                                                CallbackInfoReturnable<Boolean> cir) {
+    @Override
+    public boolean mcaconversations$onMouseReleased(double mouseX, double mouseY, int button) {
         if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             mcaconversations$renderer.confirmRelease(ConfirmationArming.POINTER);
+        } else if (button == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+            mcaconversations$renderer.confirmRelease(ConfirmationArming.POINTER_RIGHT);
+            mcaconversations$cinematic.confirmRelease(ConfirmationArming.POINTER_RIGHT);
         }
         if (dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge
                 .shouldYieldInteractUiToHeartstead()) {
-            return;
+            return false;
         }
-        if (mcaconversations$active() && ClientChoiceController.cinematicDialogueEnabled()
-                && mcaconversations$cinematic.mouseReleased(mouseX, mouseY, button)) {
-            cir.setReturnValue(true);
-        }
+        return mcaconversations$active() && ClientChoiceController.cinematicDialogueEnabled()
+                && mcaconversations$cinematic.mouseReleased(mouseX, mouseY, button);
     }
 
-    @Inject(method = "mouseDragged", at = @At("HEAD"),
-            cancellable = true, require = 0, remap = false)
-    private void mcaconversations$mouseDragged(double mouseX, double mouseY, int button,
-                                               double dragX, double dragY,
-                                               CallbackInfoReturnable<Boolean> cir) {
+    @Override
+    public boolean mcaconversations$onMouseDragged(double mouseX, double mouseY, int button,
+                                                   double dragX, double dragY) {
         if (dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge
                 .shouldYieldInteractUiToHeartstead()) {
-            return;
+            return false;
         }
-        if (mcaconversations$active() && ClientChoiceController.cinematicDialogueEnabled()
-                && mcaconversations$cinematic.mouseDragged(mouseX, mouseY, button)) {
-            cir.setReturnValue(true);
-        }
+        return mcaconversations$active() && ClientChoiceController.cinematicDialogueEnabled()
+                && mcaconversations$cinematic.mouseDragged(mouseX, mouseY, button);
+    }
+
+    @Override
+    public void mcaconversations$onScreenClosing() {
+        mcaconversations$releaseScreen();
     }
 
     @Inject(method = "mouseClicked", at = @At("HEAD"),
@@ -431,12 +479,13 @@ public abstract class InteractScreenChoiceMixin {
         }
         if (!mcaconversations$active()) {
             if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT
-                    && !ClientChoiceController.cinematicDialogueEnabled()
+                    && mcaconversations$nonCinematicOverlaysAllowed()
                     && mcaconversations$kingdomsCompact.mouseClicked(mouseX, mouseY, mcaconversations$villagerId)) {
                 cir.setReturnValue(true);
                 return;
             }
             if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT
+                    && mcaconversations$nonCinematicOverlaysAllowed()
                     && dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
                             .clickNonCinematicActionPill((Screen) (Object) this, mouseX, mouseY,
                                     mcaconversations$villagerId)) {
@@ -458,12 +507,19 @@ public abstract class InteractScreenChoiceMixin {
         if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             return;
         }
-        if (mcaconversations$kingdomsCompact.mouseClicked(mouseX, mouseY, mcaconversations$villagerId)) {
+        if (mcaconversations$nonCinematicOverlaysAllowed()
+                && mcaconversations$kingdomsCompact.mouseClicked(mouseX, mouseY, mcaconversations$villagerId)) {
             cir.setReturnValue(true);
             return;
         }
-        if (dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
-                .clickNonCinematicActionPill((Screen) (Object) this, mouseX, mouseY, mcaconversations$villagerId)) {
+        if (mcaconversations$nonCinematicOverlaysAllowed()
+                && dev.otectus.mcaconversations.client.townstead.TownsteadDialogueGuiOverride
+                        .clickNonCinematicActionPill((Screen) (Object) this, mouseX, mouseY, mcaconversations$villagerId)) {
+            cir.setReturnValue(true);
+            return;
+        }
+        if (!mcaconversations$renderer.isRevealComplete()) {
+            mcaconversations$renderer.completeReveal();
             cir.setReturnValue(true);
             return;
         }
@@ -493,6 +549,11 @@ public abstract class InteractScreenChoiceMixin {
         double delta = scrollY;
         if (dev.otectus.mcaconversations.client.heartstead.HeartsteadClientBridge
                 .shouldYieldInteractUiToHeartstead()) {
+            return;
+        }
+        if (mcaconversations$kingdomsCompact.isOpen()
+                && mcaconversations$kingdomsCompact.mouseScrolled(delta)) {
+            cir.setReturnValue(true);
             return;
         }
         if (mcaconversations$active()) {
@@ -536,6 +597,10 @@ public abstract class InteractScreenChoiceMixin {
             dev.otectus.mcaconversations.client.camera.ConversationCameraController.release();
             return;
         }
+        if (mcaconversations$released) {
+            return;
+        }
+        mcaconversations$released = true;
         ClientChoiceMessages.state().clearLocal(ConversationSession.Frontend.GUI);
         if (!ClientChoiceMessages.retiredByServer()) {
             // The one exception: this window is closing because the server already ended the
@@ -543,6 +608,7 @@ public abstract class InteractScreenChoiceMixin {
             dev.otectus.mcaconversations.client.dialogue.ClientChoiceController.closeConversation();
         }
         ClientChoiceMessages.screenClosed(this);
+        dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.releaseHost(this);
         mcaconversations$renderer.reset();
         mcaconversations$cinematic.reset();
         mcaconversations$kingdomsCompact.reset();
@@ -592,6 +658,10 @@ public abstract class InteractScreenChoiceMixin {
      */
     @Unique
     private boolean mcaconversations$active() {
+        var hostCtx = dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator.contextFor(this);
+        if (hostCtx != null && !hostCtx.allowsConversationsPresentation()) {
+            return false;
+        }
         if (ClientChoiceController.cinematicDialogueEnabled()) {
             return ClientChoiceController.numberingEnabled();
         }

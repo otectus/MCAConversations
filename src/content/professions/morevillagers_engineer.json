@@ -239,14 +239,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Then I can file a real bracket instead of shimming %2$s with wood scraps. Might hold, too.",
-                    "Saves me a week of scavenging. Once %2$s runs, I'm showing it off to the whole street.",
-                    "Set it on the corner there. Hang around ten minutes if you can, I want fresh eyes on it."
+                    "Then I can file a real bracket instead of shimming %2$s with wood scraps. Might hold, too. Hand me an iron ingot with Gift within 3 days.",
+                    "Saves me a week of scavenging. Once %2$s runs, I'm showing it off to the whole street. Hand me an iron ingot with Gift within 3 days.",
+                    "Hand me an iron ingot with Gift within 3 days. Hang around ten minutes if you can, I want fresh eyes on it."
                   ],
                   "pt": [
-                    "Aí eu limo uma peça de ferro de verdade em vez de calçar %2$s com madeira. Assim eu confio.",
-                    "Me poupa uma semana de garimpo. Assim que %2$s rodar, vou mostrar pra rua inteira.",
-                    "Pode deixar ali no canto. Fica uns dez minutos se puder, quero outro par de olhos no teste."
+                    "Aí eu limo uma peça de ferro de verdade em vez de calçar %2$s com madeira. Assim eu confio. Me entrega uma barra de ferro com Presentear em até 3 dias.",
+                    "Me poupa uma semana de garimpo. Assim que %2$s rodar, vou mostrar pra rua inteira. Me entrega uma barra de ferro com Presentear em até 3 dias.",
+                    "Pode deixar ali no canto. Fica uns dez minutos se puder, quero outro par de olhos no teste. Me entrega uma barra de ferro com Presentear em até 3 dias."
                   ]
                 }
               }
@@ -295,6 +295,122 @@
                     "Corda e braço moído também funcionam. Fazer %2$s dá duas semanas ruins, mas poupa costas por anos.",
                     "Você fala igual a mim de madrugada. Já quase troquei tudo por uma alavanca simples duas vezes.",
                     "O simples ficaria pronto pro jantar, nisso concordo. Mas na primavera já virava pó."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Anvil's waiting.",
+            "pt": "Bigorna parada."
+          },
+          "lines": {
+            "en": [
+              "Tongs are laid out waiting on an iron ingot. Hand it over with Gift anytime in the next 3 days.",
+              "Forge is banked low till an iron ingot shows up — use Gift when you have it on you.",
+              "Holding the piece cold until an iron ingot gets here. You've still got 3 days to hand it over with Gift."
+            ],
+            "pt": [
+              "Tenaz na mesa só esperando uma barra de ferro. Entrega com Presentear dentro de 3 dias.",
+              "Forja em brasa baixa até chegar uma barra de ferro — usa Presentear quando estiver com isso.",
+              "Segurando a peça fria até vir uma barra de ferro. Ainda tem 3 dias pra entregar com Presentear."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Just an iron ingot — hold it and use Gift on me inside 3 days from when you offered.",
+                    "Bring an iron ingot to the forge and hand it over with Gift within 3 days.",
+                    "All I need is an iron ingot. Use Gift while holding it so I can fire the hearth — anytime in 3 days."
+                  ],
+                  "pt": [
+                    "Só uma barra de ferro — segura na mão e usa Presentear comigo em até 3 dias de quando ofereceu.",
+                    "Traz uma barra de ferro aqui na forja e entrega com Presentear dentro de 3 dias.",
+                    "Só preciso de uma barra de ferro. Usa Presentear segurando o item pra eu acender o fogo — dentro de 3 dias."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "No rush inside our 3-day mark — iron doesn't spoil overnight.",
+                    "Good to know. Bring it when you swing back past the anvil.",
+                    "Fair enough. The blank's staying put till you're ready."
+                  ],
+                  "pt": [
+                    "Sem pressa dentro dos 3 dias — ferro não estraga da noite pro dia.",
+                    "Bom saber. Traz quando passar de novo pela bigorna.",
+                    "Beleza. A peça fica guardada esperando você voltar."
                   ]
                 }
               }

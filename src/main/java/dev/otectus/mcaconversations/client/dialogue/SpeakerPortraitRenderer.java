@@ -12,6 +12,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderNameTagEvent;
@@ -43,8 +44,13 @@ public final class SpeakerPortraitRenderer {
     private SpeakerPortraitRenderer() {
     }
 
+    /** True while a GUI portrait render pass is active (suppresses nameplates cleanly via event). */
+    public static boolean isRendering() {
+        return rendering;
+    }
+
     /** Suppresses floating nameplates/healthbars while rendering a portrait bust. */
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRenderNameTag(RenderNameTagEvent event) {
         if (rendering) {
             event.setCanRender(TriState.FALSE);

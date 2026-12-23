@@ -35,7 +35,13 @@ class TownsteadUiMixinProbeTest {
             Class<?> screen = Class.forName(
                     "com.aetherianartificer.townstead.client.gui.dialogue.RpgDialogueScreen", false, loader);
             // Both generations keep the one input shim on the screen's key handler plus lifecycle hooks.
-            // 1.21.1 is mojmap (`keyPressed`, `onClose`, `removed`); legacy 1.20.1 uses SRG names.
+            // 1.21.1 is mojmap (`init`, `tick`, `keyPressed`, `onClose`, `removed`); legacy 1.20.1 uses SRG names.
+            if (!declaresMethod(screen, "init") && !declaresMethod(screen, "m_7856_")) {
+                problems.add("RpgDialogueScreen method init (or m_7856_) is missing");
+            }
+            if (!declaresMethod(screen, "tick") && !declaresMethod(screen, "m_86600_")) {
+                problems.add("RpgDialogueScreen method tick (or m_86600_) is missing");
+            }
             if (!declaresMethod(screen, "keyPressed") && !declaresMethod(screen, "m_7933_")) {
                 problems.add("RpgDialogueScreen method keyPressed (or m_7933_) is missing");
             }

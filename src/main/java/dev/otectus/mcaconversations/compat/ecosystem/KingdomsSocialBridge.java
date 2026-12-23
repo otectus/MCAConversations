@@ -7,6 +7,7 @@ import dev.otectus.mcaconversations.api.v1.spi.SocialExtensionRegistry;
 import dev.otectus.mcaconversations.api.v1.spi.WarfareStatusSpi;
 import dev.otectus.mcaconversations.compat.KingdomAudienceBridge;
 import dev.otectus.mcaconversations.compat.KingdomsIdentity;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 
@@ -29,7 +30,48 @@ public final class KingdomsSocialBridge {
     private static volatile Optional<Class<?>> audienceApi = Optional.empty();
     private static volatile Optional<Class<?>> warfareApi = Optional.empty();
 
+    public static final ResourceLocation DEBATES_SPI_ID = ResourceLocation.fromNamespaceAndPath("mcaconversations", "kingdoms_council_debates");
+    public static final ResourceLocation WARFARE_SPI_ID = ResourceLocation.fromNamespaceAndPath("mcaconversations", "kingdoms_warfare_status");
+
+    private static final CivicCouncilDebateSpi DEBATE_SPI = new CivicCouncilDebateSpi() {
+        @Override
+        public ResourceLocation id() {
+            return DEBATES_SPI_ID;
+        }
+
+        @Override
+        public List<CouncilDebateView> activeDebates(ServerLevel level, Optional<String> settlementId) {
+            return KingdomAudienceBridge.activeDebates(level, settlementId);
+        }
+    };
+
+    private static final WarfareStatusSpi WARFARE_SPI = new WarfareStatusSpi() {
+        @Override
+        public ResourceLocation id() {
+            return WARFARE_SPI_ID;
+        }
+
+        @Override
+        public Optional<WarfareStatusView> inspectWarfareStatus(ServerLevel level, Optional<String> settlementId) {
+            return KingdomAudienceBridge.warfareStatus(level, settlementId);
+        }
+    };
+
     private KingdomsSocialBridge() {
+    }
+
+    public static void ensureSpiProvidersRegistered() {
+        SocialExtensionRegistry reg = SocialExtensionRegistry.instance();
+        boolean hasDebate = reg.civicCouncilDebateProviders().stream()
+                .anyMatch(p -> DEBATES_SPI_ID.equals(p.id()));
+        if (!hasDebate) {
+            reg.registerCivicCouncilDebateProvider(DEBATE_SPI);
+        }
+        boolean hasWarfare = reg.warfareStatusProviders().stream()
+                .anyMatch(p -> WARFARE_SPI_ID.equals(p.id()));
+        if (!hasWarfare) {
+            reg.registerWarfareStatusProvider(WARFARE_SPI);
+        }
     }
 
     public static IntegrationRegistry.Entry probe() {
@@ -58,6 +100,10 @@ public final class KingdomsSocialBridge {
         warfareApi = IntegrationRegistry.findClass(
                 "dev.otectus.mcakingdoms.api.warfare.v1.NativeWarfareApi",
                 "dev.otectus.mcakingdoms.api.warfare.WarfareApi");
+
+        if (audienceApi.isPresent()) {
+            ensureSpiProvidersRegistered();
+        }
 
         int bound = (politicsApi.isPresent() ? 1 : 0)
                 + (organizationApi.isPresent() ? 1 : 0)
@@ -97,35 +143,43 @@ public final class KingdomsSocialBridge {
         }
         if (server != null && KingdomAudienceBridge.isAvailable()) {
             KingdomAudienceBridge.Capabilities caps = KingdomAudienceBridge.capabilities(server);
-            if (!caps.available()) {
-                return Optional.empty();
-            }
-            if (caps.realms() && caps.warfare()) {
-                return Optional.of("active_realms_and_warfare");
-            }
-            if (caps.realms()) {
-                return Optional.of("active_realms");
-            }
-            return Optional.of(caps.warfare() ? "active_politics_and_warfare" : "active_politics");
+            return summarizePoliticalClimatePure(true, true, caps.available(), caps.realms(), caps.warfare());
         }
         return summarizePoliticalClimate();
     }
 
     public static Optional<String> summarizePoliticalClimate() {
-        if (!hasPoliticalApis()) {
+        return summarizePoliticalClimatePure(hasPoliticalApis(), false, false, realmsApi.isPresent(), warfareApi.isPresent());
+    }
+
+    /** Pure climate-summary decision shared by live server capability checks and unit tests. */
+    public static Optional<String> summarizePoliticalClimatePure(
+            boolean hasPoliticalApis,
+            boolean runtimeCapabilitiesQueried,
+            boolean runtimeAvailable,
+            boolean realmsEnabled,
+            boolean warfareEnabled) {
+        if (!hasPoliticalApis) {
             return Optional.empty();
         }
-        boolean realmsModulePresent = realmsApi.isPresent()
-                && IntegrationRegistry.findClass("dev.otectus.mcakingdoms.realm.RealmsModuleBootstrap").isPresent();
-        if (realmsModulePresent) {
-            return Optional.of(warfareApi.isPresent() ? "active_realms_and_warfare" : "active_realms");
+        if (runtimeCapabilitiesQueried && !runtimeAvailable) {
+            return Optional.empty();
         }
-        return Optional.of(warfareApi.isPresent() ? "active_politics_and_warfare" : "active_politics");
+        if (realmsEnabled && warfareEnabled) {
+            return Optional.of("active_realms_and_warfare");
+        }
+        if (realmsEnabled) {
+            return Optional.of("active_realms");
+        }
+        return Optional.of(warfareEnabled ? "active_politics_and_warfare" : "active_politics");
     }
 
     /** Public summary only — viewer-less SPI never exposes private offers, covert roles, or hidden data. */
     public static List<CouncilDebateView> activeCouncilDebates(
             ServerLevel level, Optional<String> settlementId) {
+        if (KingdomAudienceBridge.isAvailable()) {
+            ensureSpiProvidersRegistered();
+        }
         List<CouncilDebateView> out = new ArrayList<>();
         for (CivicCouncilDebateSpi spi : SocialExtensionRegistry.instance().civicCouncilDebateProviders()) {
             try {
@@ -142,6 +196,9 @@ public final class KingdomsSocialBridge {
     /** Public summary only — viewer-less SPI never exposes covert or private tactical state. */
     public static Optional<WarfareStatusView> currentWarfareStatus(
             ServerLevel level, Optional<String> settlementId) {
+        if (KingdomAudienceBridge.isAvailable()) {
+            ensureSpiProvidersRegistered();
+        }
         for (WarfareStatusSpi spi : SocialExtensionRegistry.instance().warfareStatusProviders()) {
             try {
                 Optional<WarfareStatusView> view = spi.inspectWarfareStatus(level, settlementId);

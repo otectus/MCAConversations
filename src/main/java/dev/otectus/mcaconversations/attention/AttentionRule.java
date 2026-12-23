@@ -40,7 +40,9 @@ public record AttentionRule(String id, Provider provider, Optional<String> oppor
         /** A topic arc whose next authored stage this pair has reached and not yet heard. */
         ARC_FOLLOWUP("arc_followup"),
         /** A Townstead need in crisis or deficit, with the state-aware care topic to discuss it. */
-        TOWNSTEAD_NEED("townstead_need");
+        TOWNSTEAD_NEED("townstead_need"),
+        /** An actionable MCA: Kingdoms offer, covert brief, job payout, petition, or briefing. */
+        KINGDOMS_AUDIENCE("kingdoms_audience");
 
         private final String key;
 

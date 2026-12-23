@@ -75,6 +75,14 @@
     "hex_the_week_before_midwinter": {
       "en": "the week before midwinter",
       "pt": "a semana antes do inverno pesado"
+    },
+    "hex_a_guttering_lantern": {
+      "en": "a lantern that gutters in every gust",
+      "pt": "uma lanterna que apaga em qualquer vento"
+    },
+    "hex_a_dented_lamp": {
+      "en": "a dented patrol lantern with a loose pane",
+      "pt": "uma lanterna amassada com vidro solto"
     }
   },
   "episodes": [
@@ -382,8 +390,8 @@
       "slots": {
         "fault": [
           "hex_a_lantern_with_a_cracked_glass",
-          "hex_a_strap_that_has_perished",
-          "hex_boots_that_let_water"
+          "hex_a_guttering_lantern",
+          "hex_a_dented_lamp"
         ]
       },
       "commitment": {
@@ -470,14 +478,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "You've no idea how well I'll sleep with solid glass between my flame and the wind.",
-                    "Call it a loan and let me pay you back by spring. Free favors nag at me on night shift.",
-                    "Deal. Come walk the route sometime if your boots can handle the mud."
+                    "You've no idea how well I'll sleep with solid glass between my flame and the wind. Hand me a lantern with Gift within 3 days.",
+                    "Call it a loan and let me pay you back by spring. Free favors nag at me on night shift. Hand me a lantern with Gift within 3 days.",
+                    "Deal. Come walk the route sometime if your boots can handle the mud. Hand me a lantern with Gift within 3 days."
                   ],
                   "pt": [
-                    "Você não imagina o alívio de ter vidro inteiro entre a chama e o vento.",
-                    "Trata como empréstimo que eu pago até a primavera. Favor de graça me incomoda na madrugada.",
-                    "Fechado. Qualquer noite dessas vem fazer a ronda comigo, se sua bota aguentar lama."
+                    "Você não imagina o alívio de ter vidro inteiro entre a chama e o vento. Me entrega uma lanterna com Presentear em até 3 dias.",
+                    "Trata como empréstimo que eu pago até a primavera. Favor de graça me incomoda na madrugada. Me entrega uma lanterna com Presentear em até 3 dias.",
+                    "Fechado. Qualquer noite dessas vem fazer a ronda comigo, se sua bota aguentar lama. Me entrega uma lanterna com Presentear em até 3 dias."
                   ]
                 }
               }
@@ -522,6 +530,122 @@
                     "Onze portas e dois celeiros, duas vezes antes do sol. O pessoal vê a luz passar e dorme tranquilo.",
                     "Confiro as trancas e encho as lamparinas. Serviço chato, mas serviço chato mantém o gado vivo.",
                     "Converso com quem perde o sono. A dona Marta da padaria vê mais coisa que os meus batedores."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Holding the line.",
+            "pt": "Segurando as pontas."
+          },
+          "lines": {
+            "en": [
+              "Still making do until a lantern gets here. Pass it to me with Gift within 3 days.",
+              "Keeping watch and waiting on a lantern — hold it and use Gift whenever you're ready.",
+              "Saved space in my pack for a lantern. Anytime over the next 3 days with Gift helps."
+            ],
+            "pt": [
+              "Ainda me virando até uma lanterna chegar. Me passa com Presentear em até 3 dias.",
+              "De olho e esperando uma lanterna — segura na mão e usa Presentear quando puder.",
+              "Guardei espaço na bolsa pra uma lanterna. Qualquer hora nos próximos 3 dias com Presentear ajuda."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Just a lantern, given directly with Gift within 3 days.",
+                    "Hold a lantern and use Gift on me — that settles it inside our 3-day window.",
+                    "Bring a lantern and pass it over with Gift anytime within 3 days."
+                  ],
+                  "pt": [
+                    "Só uma lanterna, entregue direto com Presentear em até 3 dias.",
+                    "Segura uma lanterna e usa Presentear comigo — resolve dentro dos 3 dias.",
+                    "Traz uma lanterna e me entrega com Presentear dentro de 3 dias."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Thank you for keeping it in mind. I'll be around whenever you can spare a moment.",
+                    "No hurry beyond our window — knowing it's coming already eases half the worry.",
+                    "Appreciate you stopping by to say so. Hand it over when you have it."
+                  ],
+                  "pt": [
+                    "Obrigado por manter isso em mente. Vou estar por perto quando der.",
+                    "Sem pressa fora do prazo — saber que vem já alivia metade da preocupação.",
+                    "Valeu por passar e avisar. Me entrega quando conseguir."
                   ]
                 }
               }
@@ -597,6 +721,125 @@
                     "Alguém tinha que abrir a boca primeiro, senão tava todo mundo tropeçando em raiz no escuro.",
                     "Só falei porque você tratou sem drama. Fica bem mais fácil admitir quando o material já era.",
                     "Agora a gente confere correia e vidro antes de sair. Quatro minutos e ninguém reclama."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Got through somehow.",
+            "pt": "Dei conta mesmo assim."
+          },
+          "lines": {
+            "en": [
+              "Once 3 days went by without a lantern, I had to borrow around and cover the gap.",
+              "Couldn't pause past 3 days waiting on a lantern, so I improvised till dawn.",
+              "Found another way once our window closed on a lantern. No bitterness — I know you've got your own fights."
+            ],
+            "pt": [
+              "Quando passaram os 3 dias sem uma lanterna, pedi ajuda por perto e cobri o rombo.",
+              "Não dava pra esperar mais de 3 dias por uma lanterna, então improvisei até amanhecer.",
+              "Achei outro jeito quando o prazo de uma lanterna fechou. Sem mágoa — sei que você tem suas batalhas."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "No blame here. Returning to say so is kindness enough.",
+                    "We managed, and you're still welcome at my door.",
+                    "It's behind us now. Keep yourself safe out there first."
+                  ],
+                  "pt": [
+                    "Sem culpa aqui. Voltar pra dizer isso já é gentileza bastante.",
+                    "A gente deu conta, e você continua bem-vindo aqui.",
+                    "Já passou. Cuida de ficar inteiro lá fora primeiro."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Tighter than anyone liked, yet everyone came through intact.",
+                    "Scraped by on borrowed supplies and stubbornness, and it held.",
+                    "Held together through the worst of it, which is all that matters."
+                  ],
+                  "pt": [
+                    "Mais apertado do que queríamos, mas todo mundo saiu inteiro.",
+                    "Deu pra passar com empréstimo e teimosia, e segurou.",
+                    "Aguentou o pior momento, que no fim é o que importa."
                   ]
                 }
               }

@@ -71,6 +71,10 @@
     "fis_a_fouled_anchor": {
       "en": "a fouled anchor",
       "pt": "uma âncora enroscada"
+    },
+    "fis_unraveled_mesh": {
+      "en": "an unraveled net mesh",
+      "pt": "uma malha de rede desfiada"
     }
   },
   "episodes": [
@@ -83,9 +87,9 @@
       "expires_after_days": 22,
       "slots": {
         "damage": [
-          "fis_a_torn_net",
-          "fis_a_rotted_line",
-          "fis_a_split_gunwale"
+          "fis_a_ripped_net",
+          "fis_a_frayed_line",
+          "fis_unraveled_mesh"
         ],
         "water": [
           "fis_the_deep_bend",
@@ -230,14 +234,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Do that and I'll hit %2$s before sunup Thursday. You'll smell fish frying by supper.",
-                    "Drop it by and I'll patch it tonight. Beats staring at the river with empty hands.",
-                    "Deal. You get two trout off the top when I'm back, no arguing. Six dry days is plenty."
+                    "Do that and I'll hit %2$s before sunup the next 3 days. You'll smell fish frying by supper. Just use Gift while holding string.",
+                    "Hand me string with Gift within 3 days and I'll patch it tonight. Beats staring at the river with empty hands.",
+                    "Deal. You get two trout off the top when I'm back, no arguing. Six dry days is plenty. Hand me string with Gift within 3 days."
                   ],
                   "pt": [
-                    "Se trouxer, quinta cedo já remo até %2$s. De noite vai ter peixe frito na panela.",
-                    "Traz aí que eu viro a noite arrumando. Melhor que olhar pro rio de mão vazia.",
-                    "Fechado. Na volta você leva dois peixes dos bons, sem cerimônia. Chega de semana no seco."
+                    "Se trouxer, dentro de 3 dias cedo já remo até %2$s. De noite vai ter peixe frito na panela. Me entrega linha com Presentear em até 3 dias.",
+                    "Traz aí que eu viro a noite arrumando. Melhor que olhar pro rio de mão vazia. Me entrega linha com Presentear em até 3 dias.",
+                    "Fechado. Na volta você leva dois peixes dos bons, sem cerimônia. Chega de semana no seco. Me entrega linha com Presentear em até 3 dias."
                   ]
                 }
               }
@@ -281,6 +285,122 @@
                     "Pegar material alheio é mexer no sustento dos outros. Se enroscar num tronco, devo a semana.",
                     "Só tem mais dois barcos por aqui, saindo de madrugada. Ninguém guarda tralha sobrando.",
                     "Prefiro pedir barbante do que pedir tralha. Barbante é favor. Material alheio é dor de cabeça."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Waiting on stock.",
+            "pt": "Esperando estoque."
+          },
+          "lines": {
+            "en": [
+              "Still holding the prep until string arrives. Hand it over with Gift anytime inside 3 days.",
+              "Keeping the rack clear for string — whenever you've got it ready, use Gift on me.",
+              "Everything's staged except string. Get it to me with Gift within 3 days and we're set."
+            ],
+            "pt": [
+              "Ainda segurando o preparo até chegar linha. Entrega com Presentear dentro de 3 dias.",
+              "Deixando tudo no jeito esperando linha — quando estiver na mão, usa Presentear.",
+              "Tudo separado menos linha. Me traz com Presentear em até 3 dias que resolve."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Just string — hold it and use Gift on me before 3 days are up.",
+                    "Bring string and hand it directly over with Gift within 3 days.",
+                    "All I'm short on is string. Hand it to me with Gift inside 3 days."
+                  ],
+                  "pt": [
+                    "Só linha — segura na mão e usa Presentear comigo antes de fechar 3 dias.",
+                    "Traz linha e me entrega direto com Presentear em até 3 dias.",
+                    "Só tá faltando linha. Entrega com Presentear dentro de 3 dias."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Good — I can stretch the prep a little longer while you're out.",
+                    "Thanks for checking in. Hand it straight to me as soon as you're back.",
+                    "Glad it's on your list. I'll keep things ready here."
+                  ],
+                  "pt": [
+                    "Ótimo — consigo segurar o preparo mais um pouco enquanto você busca.",
+                    "Valeu por dar notícias. Me entrega assim que voltar.",
+                    "Bom saber que tá na lista. Vou manter tudo pronto por aqui."
                   ]
                 }
               }
@@ -354,6 +474,125 @@
                     "Bom o bastante pra jogar dois peixes pros moleques na volta. Manhã assim vale a pena.",
                     "Bem normal, falando sério. Só parece muito depois de duas semanas no zero, então vou com calma.",
                     "Melhor que semana passada, pior que a retrasada. O rio não liga pro tempo que fiquei no seco."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Made do with less.",
+            "pt": "Me virei com menos."
+          },
+          "lines": {
+            "en": [
+              "Had to improvise once 3 days passed without string — couldn't let the stores sit.",
+              "When string didn't make it inside 3 days, I scrambled and worked with what I had.",
+              "Ended up scraping by on my own after the 3-day window closed on string. No grudge."
+            ],
+            "pt": [
+              "Tive que improvisar quando passaram os 3 dias sem linha — estoque não espera.",
+              "Como linha não chegou em 3 dias, me virei com o que tinha na mão.",
+              "Acabei dando um jeito sozinho depois que venceu o prazo de linha. Sem mágoa."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Don't lose sleep over it. Life outside the fence runs on its own clock.",
+                    "We're fine — coming back to say sorry says plenty about you.",
+                    "Water under the bridge. Next busy week we'll try again."
+                  ],
+                  "pt": [
+                    "Não perde o sono por isso. A vida fora da cerca tem seu próprio ritmo.",
+                    "Tá tudo bem — voltar pra se desculpar já diz muito.",
+                    "Águas passadas. Na próxima correria a gente tenta de novo."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Thinner margin than I planned, though nobody went hungry.",
+                    "Rougher finish than usual, still kept the village fed on schedule.",
+                    "Got me through the crunch. Next time I'll lay in extras a week early."
+                  ],
+                  "pt": [
+                    "Margem mais apertada do que eu queria, mas ninguém ficou na mão.",
+                    "Menos caprichado que o normal, ainda deu conta do recado no prazo.",
+                    "Segurei o aperto. Da próxima garanto estoque uma semana antes."
                   ]
                 }
               }
@@ -517,18 +756,21 @@
           "obligations": [
             "acknowledge"
           ],
+          "slots_used": [
+            "water"
+          ],
           "prompt": {
             "en": "Moving deeper.",
             "pt": "Fundo do canal."
           },
           "lines": {
             "en": [
-              "Moved forty paces past the shelf and hit fish right away. Nineteen years of stubbornness cured.",
+              "Shifted forty paces along %2$s and the line went tight before the sun cleared the trees.",
               "Switched spots, filled my baskets in a week, and now I'm mad it was that simple.",
               "Top water really was too warm. Hate when the old timers call it right."
             ],
             "pt": [
-              "Fui quarenta passos além da laje e o peixe bateu na hora. Dezenove anos de teimosia curados.",
+              "Mudei quarenta passos perto de %2$s e a linha esticou antes do sol passar das árvores.",
               "Mudei de ponto, enchi o cesto numa semana, e deu até raiva de ser tão simples.",
               "A água de cima tava quente mesmo. Dá raiva quando os mais velhos acertam."
             ]

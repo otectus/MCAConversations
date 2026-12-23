@@ -653,6 +653,18 @@ public final class MobCompatBridge {
         }
     }
 
+    /**
+     * Defense-in-depth dialogue permission check alongside {@code McaDialogueHook} (priority 1200).
+     * Returns {@code true} whenever MobCompat is absent, unbound, or allows socializing with this
+     * villager/proxy; returns {@code false} only when MobCompat explicitly denies access (XM-001).
+     */
+    public static boolean mayDialogue(Entity entity, Player player) {
+        if (entity == null || player == null || !isLoaded()) {
+            return true;
+        }
+        return maySocialize(entity, player).orElse(true);
+    }
+
     /** Resolves the native actor Entity linked to a hidden proxy entity, when loaded on server. */
     public static Entity resolveNativeActor(Entity entity) {
         if (entity == null || !isLoaded()) {

@@ -108,6 +108,53 @@
       ],
       "category": "topics"
     },
+    "scene.work.enderian.lost_consignment.active.ask_delivery_reminder": {
+      "question": "conversations.scene.work.enderian.lost_consignment.active.respond",
+      "answer": "ask_delivery_reminder",
+      "context": "conversations.scene.work.enderian.lost_consignment.active.respond",
+      "keywords": {
+        "remind": 1.8,
+        "need": 1.8,
+        "when": 1.8,
+        "give": 0.8
+      },
+      "requiresAny": [
+        "remind",
+        "need",
+        "when"
+      ],
+      "phrases": [
+        "remind me what you need and by when",
+        "remind me what you need",
+        "how do i give it to you and when",
+        "me lembra o que precisa e ate quando"
+      ],
+      "category": "topics"
+    },
+    "scene.work.enderian.lost_consignment.active.say_still_working_on_it": {
+      "question": "conversations.scene.work.enderian.lost_consignment.active.respond",
+      "answer": "say_still_working_on_it",
+      "context": "conversations.scene.work.enderian.lost_consignment.active.respond",
+      "keywords": {
+        "working": 1.8,
+        "soon": 1.8,
+        "gathering": 1.8,
+        "still": 0.8,
+        "bringing": 0.8
+      },
+      "requiresAny": [
+        "working",
+        "soon",
+        "gathering"
+      ],
+      "phrases": [
+        "im still working on bringing it soon",
+        "i am still working on bringing it soon",
+        "still gathering what you need",
+        "ainda estou providenciando ja trago"
+      ],
+      "category": "topics"
+    },
     "scene.work.enderian.lost_consignment.blocked.advise_going_for_it": {
       "question": "conversations.scene.work.enderian.lost_consignment.blocked.respond",
       "answer": "advise_going_for_it",
@@ -182,6 +229,58 @@
         "i can bring you pearls",
         "let me fetch pearls for that",
         "posso te trazer umas perolas"
+      ],
+      "category": "topics"
+    },
+    "scene.work.enderian.lost_consignment.failed.apologize_missed_delivery": {
+      "question": "conversations.scene.work.enderian.lost_consignment.failed.respond",
+      "answer": "apologize_missed_delivery",
+      "context": "conversations.scene.work.enderian.lost_consignment.failed.respond",
+      "keywords": {
+        "sorry": 1.8,
+        "missed": 1.8,
+        "held": 1.8,
+        "got": 0.8,
+        "bringing": 0.8,
+        "time": 0.8,
+        "window": 0.8
+      },
+      "requiresAny": [
+        "sorry",
+        "missed",
+        "held"
+      ],
+      "phrases": [
+        "sorry i got held up and missed it",
+        "sorry i missed bringing that in time",
+        "i got held up and missed the window",
+        "desculpa o atraso acabei perdendo o prazo"
+      ],
+      "category": "topics"
+    },
+    "scene.work.enderian.lost_consignment.failed.ask_how_it_turned_out": {
+      "question": "conversations.scene.work.enderian.lost_consignment.failed.respond",
+      "answer": "ask_how_it_turned_out",
+      "context": "conversations.scene.work.enderian.lost_consignment.failed.respond",
+      "keywords": {
+        "workaround": 1.8,
+        "hold": 1.8,
+        "turn": 1.8,
+        "makeshift": 0.8,
+        "fix": 0.8,
+        "out": 0.8,
+        "end": 0.8
+      },
+      "requiresAny": [
+        "workaround",
+        "hold",
+        "turn"
+      ],
+      "phrases": [
+        "did your workaround hold up",
+        "did the makeshift fix hold up",
+        "how did it turn out in the end",
+        "o improviso aguentou bem"
       ],
       "category": "topics"
     },
@@ -520,6 +619,53 @@
       ],
       "category": "topics"
     },
+    "scene.work.engineer.prototype_fault.active.ask_delivery_reminder": {
+      "question": "conversations.scene.work.engineer.prototype_fault.active.respond",
+      "answer": "ask_delivery_reminder",
+      "context": "conversations.scene.work.engineer.prototype_fault.active.respond",
+      "keywords": {
+        "remind": 1.8,
+        "need": 1.8,
+        "when": 1.8,
+        "give": 0.8
+      },
+      "requiresAny": [
+        "remind",
+        "need",
+        "when"
+      ],
+      "phrases": [
+        "remind me what you need and by when",
+        "remind me what you need",
+        "how do i give it to you and when",
+        "me lembra o que precisa e ate quando"
+      ],
+      "category": "topics"
+    },
+    "scene.work.engineer.prototype_fault.active.say_still_working_on_it": {
+      "question": "conversations.scene.work.engineer.prototype_fault.active.respond",
+      "answer": "say_still_working_on_it",
+      "context": "conversations.scene.work.engineer.prototype_fault.active.respond",
+      "keywords": {
+        "working": 1.8,
+        "soon": 1.8,
+        "gathering": 1.8,
+        "still": 0.8,
+        "bringing": 0.8
+      },
+      "requiresAny": [
+        "working",
+        "soon",
+        "gathering"
+      ],
+      "phrases": [
+        "im still working on bringing it soon",
+        "i am still working on bringing it soon",
+        "still gathering what you need",
+        "ainda estou providenciando ja trago"
+      ],
+      "category": "topics"
+    },
     "scene.work.engineer.prototype_fault.blocked.advise_simpler": {
       "question": "conversations.scene.work.engineer.prototype_fault.blocked.respond",
       "answer": "advise_simpler",
@@ -715,6 +861,53 @@
       ],
       "category": "topics"
     },
+    "scene.work.florist.failed_bed.active.ask_delivery_reminder": {
+      "question": "conversations.scene.work.florist.failed_bed.active.respond",
+      "answer": "ask_delivery_reminder",
+      "context": "conversations.scene.work.florist.failed_bed.active.respond",
+      "keywords": {
+        "remind": 1.8,
+        "need": 1.8,
+        "when": 1.8,
+        "give": 0.8
+      },
+      "requiresAny": [
+        "remind",
+        "need",
+        "when"
+      ],
+      "phrases": [
+        "remind me what you need and by when",
+        "remind me what you need",
+        "how do i give it to you and when",
+        "me lembra o que precisa e ate quando"
+      ],
+      "category": "topics"
+    },
+    "scene.work.florist.failed_bed.active.say_still_working_on_it": {
+      "question": "conversations.scene.work.florist.failed_bed.active.respond",
+      "answer": "say_still_working_on_it",
+      "context": "conversations.scene.work.florist.failed_bed.active.respond",
+      "keywords": {
+        "working": 1.8,
+        "soon": 1.8,
+        "gathering": 1.8,
+        "still": 0.8,
+        "bringing": 0.8
+      },
+      "requiresAny": [
+        "working",
+        "soon",
+        "gathering"
+      ],
+      "phrases": [
+        "im still working on bringing it soon",
+        "i am still working on bringing it soon",
+        "still gathering what you need",
+        "ainda estou providenciando ja trago"
+      ],
+      "category": "topics"
+    },
     "scene.work.florist.failed_bed.blocked.advise_telling_the_orders": {
       "question": "conversations.scene.work.florist.failed_bed.blocked.respond",
       "answer": "advise_telling_the_orders",
@@ -790,6 +983,58 @@
         "i can bring you bone meal",
         "let me fetch bone meal for that",
         "posso te trazer farinha de osso"
+      ],
+      "category": "topics"
+    },
+    "scene.work.florist.failed_bed.failed.apologize_missed_delivery": {
+      "question": "conversations.scene.work.florist.failed_bed.failed.respond",
+      "answer": "apologize_missed_delivery",
+      "context": "conversations.scene.work.florist.failed_bed.failed.respond",
+      "keywords": {
+        "sorry": 1.8,
+        "missed": 1.8,
+        "held": 1.8,
+        "got": 0.8,
+        "bringing": 0.8,
+        "time": 0.8,
+        "window": 0.8
+      },
+      "requiresAny": [
+        "sorry",
+        "missed",
+        "held"
+      ],
+      "phrases": [
+        "sorry i got held up and missed it",
+        "sorry i missed bringing that in time",
+        "i got held up and missed the window",
+        "desculpa o atraso acabei perdendo o prazo"
+      ],
+      "category": "topics"
+    },
+    "scene.work.florist.failed_bed.failed.ask_how_it_turned_out": {
+      "question": "conversations.scene.work.florist.failed_bed.failed.respond",
+      "answer": "ask_how_it_turned_out",
+      "context": "conversations.scene.work.florist.failed_bed.failed.respond",
+      "keywords": {
+        "workaround": 1.8,
+        "hold": 1.8,
+        "turn": 1.8,
+        "makeshift": 0.8,
+        "fix": 0.8,
+        "out": 0.8,
+        "end": 0.8
+      },
+      "requiresAny": [
+        "workaround",
+        "hold",
+        "turn"
+      ],
+      "phrases": [
+        "did your workaround hold up",
+        "did the makeshift fix hold up",
+        "how did it turn out in the end",
+        "o improviso aguentou bem"
       ],
       "category": "topics"
     },
@@ -1220,6 +1465,53 @@
       ],
       "category": "topics"
     },
+    "scene.work.hunter.robbed_line.active.ask_delivery_reminder": {
+      "question": "conversations.scene.work.hunter.robbed_line.active.respond",
+      "answer": "ask_delivery_reminder",
+      "context": "conversations.scene.work.hunter.robbed_line.active.respond",
+      "keywords": {
+        "remind": 1.8,
+        "need": 1.8,
+        "when": 1.8,
+        "give": 0.8
+      },
+      "requiresAny": [
+        "remind",
+        "need",
+        "when"
+      ],
+      "phrases": [
+        "remind me what you need and by when",
+        "remind me what you need",
+        "how do i give it to you and when",
+        "me lembra o que precisa e ate quando"
+      ],
+      "category": "topics"
+    },
+    "scene.work.hunter.robbed_line.active.say_still_working_on_it": {
+      "question": "conversations.scene.work.hunter.robbed_line.active.respond",
+      "answer": "say_still_working_on_it",
+      "context": "conversations.scene.work.hunter.robbed_line.active.respond",
+      "keywords": {
+        "working": 1.8,
+        "soon": 1.8,
+        "gathering": 1.8,
+        "still": 0.8,
+        "bringing": 0.8
+      },
+      "requiresAny": [
+        "working",
+        "soon",
+        "gathering"
+      ],
+      "phrases": [
+        "im still working on bringing it soon",
+        "i am still working on bringing it soon",
+        "still gathering what you need",
+        "ainda estou providenciando ja trago"
+      ],
+      "category": "topics"
+    },
     "scene.work.hunter.robbed_line.blocked.advise_watching": {
       "question": "conversations.scene.work.hunter.robbed_line.blocked.respond",
       "answer": "advise_watching",
@@ -1270,6 +1562,58 @@
         "i can bring you string for snares",
         "let me fetch string for that",
         "posso te trazer barbante novo"
+      ],
+      "category": "topics"
+    },
+    "scene.work.hunter.robbed_line.failed.apologize_missed_delivery": {
+      "question": "conversations.scene.work.hunter.robbed_line.failed.respond",
+      "answer": "apologize_missed_delivery",
+      "context": "conversations.scene.work.hunter.robbed_line.failed.respond",
+      "keywords": {
+        "sorry": 1.8,
+        "missed": 1.8,
+        "held": 1.8,
+        "got": 0.8,
+        "bringing": 0.8,
+        "time": 0.8,
+        "window": 0.8
+      },
+      "requiresAny": [
+        "sorry",
+        "missed",
+        "held"
+      ],
+      "phrases": [
+        "sorry i got held up and missed it",
+        "sorry i missed bringing that in time",
+        "i got held up and missed the window",
+        "desculpa o atraso acabei perdendo o prazo"
+      ],
+      "category": "topics"
+    },
+    "scene.work.hunter.robbed_line.failed.ask_how_it_turned_out": {
+      "question": "conversations.scene.work.hunter.robbed_line.failed.respond",
+      "answer": "ask_how_it_turned_out",
+      "context": "conversations.scene.work.hunter.robbed_line.failed.respond",
+      "keywords": {
+        "workaround": 1.8,
+        "hold": 1.8,
+        "turn": 1.8,
+        "makeshift": 0.8,
+        "fix": 0.8,
+        "out": 0.8,
+        "end": 0.8
+      },
+      "requiresAny": [
+        "workaround",
+        "hold",
+        "turn"
+      ],
+      "phrases": [
+        "did your workaround hold up",
+        "did the makeshift fix hold up",
+        "how did it turn out in the end",
+        "o improviso aguentou bem"
       ],
       "category": "topics"
     },
@@ -1410,6 +1754,53 @@
       ],
       "category": "topics"
     },
+    "scene.work.miner.failing_props.active.ask_delivery_reminder": {
+      "question": "conversations.scene.work.miner.failing_props.active.respond",
+      "answer": "ask_delivery_reminder",
+      "context": "conversations.scene.work.miner.failing_props.active.respond",
+      "keywords": {
+        "remind": 1.8,
+        "need": 1.8,
+        "when": 1.8,
+        "give": 0.8
+      },
+      "requiresAny": [
+        "remind",
+        "need",
+        "when"
+      ],
+      "phrases": [
+        "remind me what you need and by when",
+        "remind me what you need",
+        "how do i give it to you and when",
+        "me lembra o que precisa e ate quando"
+      ],
+      "category": "topics"
+    },
+    "scene.work.miner.failing_props.active.say_still_working_on_it": {
+      "question": "conversations.scene.work.miner.failing_props.active.respond",
+      "answer": "say_still_working_on_it",
+      "context": "conversations.scene.work.miner.failing_props.active.respond",
+      "keywords": {
+        "working": 1.8,
+        "soon": 1.8,
+        "gathering": 1.8,
+        "still": 0.8,
+        "bringing": 0.8
+      },
+      "requiresAny": [
+        "working",
+        "soon",
+        "gathering"
+      ],
+      "phrases": [
+        "im still working on bringing it soon",
+        "i am still working on bringing it soon",
+        "still gathering what you need",
+        "ainda estou providenciando ja trago"
+      ],
+      "category": "topics"
+    },
     "scene.work.miner.failing_props.blocked.ask_the_risk": {
       "question": "conversations.scene.work.miner.failing_props.blocked.respond",
       "answer": "ask_the_risk",
@@ -1489,6 +1880,58 @@
         "stay out until it is propped",
         "keep clear of that face until the roof is safe",
         "nao desce la antes de escorar"
+      ],
+      "category": "topics"
+    },
+    "scene.work.miner.failing_props.failed.apologize_missed_delivery": {
+      "question": "conversations.scene.work.miner.failing_props.failed.respond",
+      "answer": "apologize_missed_delivery",
+      "context": "conversations.scene.work.miner.failing_props.failed.respond",
+      "keywords": {
+        "sorry": 1.8,
+        "missed": 1.8,
+        "held": 1.8,
+        "got": 0.8,
+        "bringing": 0.8,
+        "time": 0.8,
+        "window": 0.8
+      },
+      "requiresAny": [
+        "sorry",
+        "missed",
+        "held"
+      ],
+      "phrases": [
+        "sorry i got held up and missed it",
+        "sorry i missed bringing that in time",
+        "i got held up and missed the window",
+        "desculpa o atraso acabei perdendo o prazo"
+      ],
+      "category": "topics"
+    },
+    "scene.work.miner.failing_props.failed.ask_how_it_turned_out": {
+      "question": "conversations.scene.work.miner.failing_props.failed.respond",
+      "answer": "ask_how_it_turned_out",
+      "context": "conversations.scene.work.miner.failing_props.failed.respond",
+      "keywords": {
+        "workaround": 1.8,
+        "hold": 1.8,
+        "turn": 1.8,
+        "makeshift": 0.8,
+        "fix": 0.8,
+        "out": 0.8,
+        "end": 0.8
+      },
+      "requiresAny": [
+        "workaround",
+        "hold",
+        "turn"
+      ],
+      "phrases": [
+        "did your workaround hold up",
+        "did the makeshift fix hold up",
+        "how did it turn out in the end",
+        "o improviso aguentou bem"
       ],
       "category": "topics"
     },
@@ -1619,6 +2062,53 @@
       ],
       "category": "topics"
     },
+    "scene.work.netherian.spoiled_load.active.ask_delivery_reminder": {
+      "question": "conversations.scene.work.netherian.spoiled_load.active.respond",
+      "answer": "ask_delivery_reminder",
+      "context": "conversations.scene.work.netherian.spoiled_load.active.respond",
+      "keywords": {
+        "remind": 1.8,
+        "need": 1.8,
+        "when": 1.8,
+        "give": 0.8
+      },
+      "requiresAny": [
+        "remind",
+        "need",
+        "when"
+      ],
+      "phrases": [
+        "remind me what you need and by when",
+        "remind me what you need",
+        "how do i give it to you and when",
+        "me lembra o que precisa e ate quando"
+      ],
+      "category": "topics"
+    },
+    "scene.work.netherian.spoiled_load.active.say_still_working_on_it": {
+      "question": "conversations.scene.work.netherian.spoiled_load.active.respond",
+      "answer": "say_still_working_on_it",
+      "context": "conversations.scene.work.netherian.spoiled_load.active.respond",
+      "keywords": {
+        "working": 1.8,
+        "soon": 1.8,
+        "gathering": 1.8,
+        "still": 0.8,
+        "bringing": 0.8
+      },
+      "requiresAny": [
+        "working",
+        "soon",
+        "gathering"
+      ],
+      "phrases": [
+        "im still working on bringing it soon",
+        "i am still working on bringing it soon",
+        "still gathering what you need",
+        "ainda estou providenciando ja trago"
+      ],
+      "category": "topics"
+    },
     "scene.work.netherian.spoiled_load.blocked.advise_a_second_carrier": {
       "question": "conversations.scene.work.netherian.spoiled_load.blocked.respond",
       "answer": "advise_a_second_carrier",
@@ -1702,6 +2192,58 @@
         "i can bring you quartz",
         "let me fetch quartz for that",
         "posso trazer quartzo pra completar a carga"
+      ],
+      "category": "topics"
+    },
+    "scene.work.netherian.spoiled_load.failed.apologize_missed_delivery": {
+      "question": "conversations.scene.work.netherian.spoiled_load.failed.respond",
+      "answer": "apologize_missed_delivery",
+      "context": "conversations.scene.work.netherian.spoiled_load.failed.respond",
+      "keywords": {
+        "sorry": 1.8,
+        "missed": 1.8,
+        "held": 1.8,
+        "got": 0.8,
+        "bringing": 0.8,
+        "time": 0.8,
+        "window": 0.8
+      },
+      "requiresAny": [
+        "sorry",
+        "missed",
+        "held"
+      ],
+      "phrases": [
+        "sorry i got held up and missed it",
+        "sorry i missed bringing that in time",
+        "i got held up and missed the window",
+        "desculpa o atraso acabei perdendo o prazo"
+      ],
+      "category": "topics"
+    },
+    "scene.work.netherian.spoiled_load.failed.ask_how_it_turned_out": {
+      "question": "conversations.scene.work.netherian.spoiled_load.failed.respond",
+      "answer": "ask_how_it_turned_out",
+      "context": "conversations.scene.work.netherian.spoiled_load.failed.respond",
+      "keywords": {
+        "workaround": 1.8,
+        "hold": 1.8,
+        "turn": 1.8,
+        "makeshift": 0.8,
+        "fix": 0.8,
+        "out": 0.8,
+        "end": 0.8
+      },
+      "requiresAny": [
+        "workaround",
+        "hold",
+        "turn"
+      ],
+      "phrases": [
+        "did your workaround hold up",
+        "did the makeshift fix hold up",
+        "how did it turn out in the end",
+        "o improviso aguentou bem"
       ],
       "category": "topics"
     },
@@ -1869,6 +2411,53 @@
       ],
       "category": "topics"
     },
+    "scene.work.oceanographer.broken_instrument.active.ask_delivery_reminder": {
+      "question": "conversations.scene.work.oceanographer.broken_instrument.active.respond",
+      "answer": "ask_delivery_reminder",
+      "context": "conversations.scene.work.oceanographer.broken_instrument.active.respond",
+      "keywords": {
+        "remind": 1.8,
+        "need": 1.8,
+        "when": 1.8,
+        "give": 0.8
+      },
+      "requiresAny": [
+        "remind",
+        "need",
+        "when"
+      ],
+      "phrases": [
+        "remind me what you need and by when",
+        "remind me what you need",
+        "how do i give it to you and when",
+        "me lembra o que precisa e ate quando"
+      ],
+      "category": "topics"
+    },
+    "scene.work.oceanographer.broken_instrument.active.say_still_working_on_it": {
+      "question": "conversations.scene.work.oceanographer.broken_instrument.active.respond",
+      "answer": "say_still_working_on_it",
+      "context": "conversations.scene.work.oceanographer.broken_instrument.active.respond",
+      "keywords": {
+        "working": 1.8,
+        "soon": 1.8,
+        "gathering": 1.8,
+        "still": 0.8,
+        "bringing": 0.8
+      },
+      "requiresAny": [
+        "working",
+        "soon",
+        "gathering"
+      ],
+      "phrases": [
+        "im still working on bringing it soon",
+        "i am still working on bringing it soon",
+        "still gathering what you need",
+        "ainda estou providenciando ja trago"
+      ],
+      "category": "topics"
+    },
     "scene.work.oceanographer.broken_instrument.blocked.ask_about_the_gap": {
       "question": "conversations.scene.work.oceanographer.broken_instrument.blocked.respond",
       "answer": "ask_about_the_gap",
@@ -1916,6 +2505,58 @@
         "i can bring you glass",
         "let me fetch glass for that",
         "deixa que eu te trago vidro"
+      ],
+      "category": "topics"
+    },
+    "scene.work.oceanographer.broken_instrument.failed.apologize_missed_delivery": {
+      "question": "conversations.scene.work.oceanographer.broken_instrument.failed.respond",
+      "answer": "apologize_missed_delivery",
+      "context": "conversations.scene.work.oceanographer.broken_instrument.failed.respond",
+      "keywords": {
+        "sorry": 1.8,
+        "missed": 1.8,
+        "held": 1.8,
+        "got": 0.8,
+        "bringing": 0.8,
+        "time": 0.8,
+        "window": 0.8
+      },
+      "requiresAny": [
+        "sorry",
+        "missed",
+        "held"
+      ],
+      "phrases": [
+        "sorry i got held up and missed it",
+        "sorry i missed bringing that in time",
+        "i got held up and missed the window",
+        "desculpa o atraso acabei perdendo o prazo"
+      ],
+      "category": "topics"
+    },
+    "scene.work.oceanographer.broken_instrument.failed.ask_how_it_turned_out": {
+      "question": "conversations.scene.work.oceanographer.broken_instrument.failed.respond",
+      "answer": "ask_how_it_turned_out",
+      "context": "conversations.scene.work.oceanographer.broken_instrument.failed.respond",
+      "keywords": {
+        "workaround": 1.8,
+        "hold": 1.8,
+        "turn": 1.8,
+        "makeshift": 0.8,
+        "fix": 0.8,
+        "out": 0.8,
+        "end": 0.8
+      },
+      "requiresAny": [
+        "workaround",
+        "hold",
+        "turn"
+      ],
+      "phrases": [
+        "did your workaround hold up",
+        "did the makeshift fix hold up",
+        "how did it turn out in the end",
+        "o improviso aguentou bem"
       ],
       "category": "topics"
     },
@@ -2321,6 +2962,53 @@
       ],
       "category": "topics"
     },
+    "scene.work.woodworker.warped_piece.active.ask_delivery_reminder": {
+      "question": "conversations.scene.work.woodworker.warped_piece.active.respond",
+      "answer": "ask_delivery_reminder",
+      "context": "conversations.scene.work.woodworker.warped_piece.active.respond",
+      "keywords": {
+        "remind": 1.8,
+        "need": 1.8,
+        "when": 1.8,
+        "give": 0.8
+      },
+      "requiresAny": [
+        "remind",
+        "need",
+        "when"
+      ],
+      "phrases": [
+        "remind me what you need and by when",
+        "remind me what you need",
+        "how do i give it to you and when",
+        "me lembra o que precisa e ate quando"
+      ],
+      "category": "topics"
+    },
+    "scene.work.woodworker.warped_piece.active.say_still_working_on_it": {
+      "question": "conversations.scene.work.woodworker.warped_piece.active.respond",
+      "answer": "say_still_working_on_it",
+      "context": "conversations.scene.work.woodworker.warped_piece.active.respond",
+      "keywords": {
+        "working": 1.8,
+        "soon": 1.8,
+        "gathering": 1.8,
+        "still": 0.8,
+        "bringing": 0.8
+      },
+      "requiresAny": [
+        "working",
+        "soon",
+        "gathering"
+      ],
+      "phrases": [
+        "im still working on bringing it soon",
+        "i am still working on bringing it soon",
+        "still gathering what you need",
+        "ainda estou providenciando ja trago"
+      ],
+      "category": "topics"
+    },
     "scene.work.woodworker.warped_piece.blocked.advise_telling_them": {
       "question": "conversations.scene.work.woodworker.warped_piece.blocked.respond",
       "answer": "advise_telling_them",
@@ -2400,6 +3088,58 @@
         "i can bring you seasoned planks",
         "let me fetch planks for that",
         "quer que eu traga umas tabuas bem secas"
+      ],
+      "category": "topics"
+    },
+    "scene.work.woodworker.warped_piece.failed.apologize_missed_delivery": {
+      "question": "conversations.scene.work.woodworker.warped_piece.failed.respond",
+      "answer": "apologize_missed_delivery",
+      "context": "conversations.scene.work.woodworker.warped_piece.failed.respond",
+      "keywords": {
+        "sorry": 1.8,
+        "missed": 1.8,
+        "held": 1.8,
+        "got": 0.8,
+        "bringing": 0.8,
+        "time": 0.8,
+        "window": 0.8
+      },
+      "requiresAny": [
+        "sorry",
+        "missed",
+        "held"
+      ],
+      "phrases": [
+        "sorry i got held up and missed it",
+        "sorry i missed bringing that in time",
+        "i got held up and missed the window",
+        "desculpa o atraso acabei perdendo o prazo"
+      ],
+      "category": "topics"
+    },
+    "scene.work.woodworker.warped_piece.failed.ask_how_it_turned_out": {
+      "question": "conversations.scene.work.woodworker.warped_piece.failed.respond",
+      "answer": "ask_how_it_turned_out",
+      "context": "conversations.scene.work.woodworker.warped_piece.failed.respond",
+      "keywords": {
+        "workaround": 1.8,
+        "hold": 1.8,
+        "turn": 1.8,
+        "makeshift": 0.8,
+        "fix": 0.8,
+        "out": 0.8,
+        "end": 0.8
+      },
+      "requiresAny": [
+        "workaround",
+        "hold",
+        "turn"
+      ],
+      "phrases": [
+        "did your workaround hold up",
+        "did the makeshift fix hold up",
+        "how did it turn out in the end",
+        "o improviso aguentou bem"
       ],
       "category": "topics"
     },

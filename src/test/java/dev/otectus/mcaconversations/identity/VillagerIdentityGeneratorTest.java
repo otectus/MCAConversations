@@ -262,6 +262,65 @@ class VillagerIdentityGeneratorTest {
                 "an alias for one token must leave every other family alone");
     }
 
+    @Test
+    void shippedIdentityTokensNeverUseLegacyPersonalityAliases() throws IOException {
+        // MC-010: shipped identity_tokens JSONs must use canonical MCA 7.7+/7.8+ personality ids.
+        List<String> offenders = new ArrayList<>();
+        try (var stream = Files.list(CATALOG)) {
+            for (Path file : stream.filter(p -> p.toString().endsWith(".json")).sorted().toList()) {
+                JsonObject root = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+                if (!root.has("tokens") || !root.get("tokens").isJsonObject()) {
+                    continue;
+                }
+                for (var entry : root.getAsJsonObject("tokens").entrySet()) {
+                    JsonObject obj = entry.getValue().getAsJsonObject();
+                    for (String field : List.of("favour_personalities", "never_with_personalities")) {
+                        if (!obj.has(field) || !obj.get(field).isJsonArray()) {
+                            continue;
+                        }
+                        for (var el : obj.getAsJsonArray(field)) {
+                            String norm = dev.otectus.mcaconversations.personality.Personalities
+                                    .normalize(el.getAsString());
+                            if (dev.otectus.mcaconversations.personality.Personalities.LEGACY_ALIASES.containsKey(norm)) {
+                                offenders.add(file.getFileName() + ":" + entry.getKey() + "." + field
+                                        + " uses legacy alias '" + norm + "' instead of '"
+                                        + dev.otectus.mcaconversations.personality.Personalities.canonical(norm) + "'");
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        assertEquals(List.of(), offenders, "Shipped identity tokens must not reference legacy personality aliases");
+    }
+
+    @Test
+    void identityTokenCanonicalizesLegacyAndNamespacedPersonalitiesForFavoursAndBans() {
+        // MC-010 / XM-005: board_games favours upbeat and must match mca:upbeat, upbeat, witty, and WITTY identically.
+        IdentityToken boardGames = catalog.token(IdentityFamily.HOBBY, "board_games").orElseThrow();
+        int expected = boardGames.weight() + IdentityToken.FAVOUR_BONUS;
+        assertEquals(expected, boardGames.weightFor("craft", "upbeat"));
+        assertEquals(expected, boardGames.weightFor("craft", "mca:upbeat"));
+        assertEquals(expected, boardGames.weightFor("craft", "witty"));
+        assertEquals(expected, boardGames.weightFor("craft", "WITTY"));
+
+        // Custom datapacks using legacy aliases in favour_personalities / never_with_personalities also canonicalize.
+        JsonObject customJson = JsonParser.parseString("""
+                {
+                  "family": "hobby",
+                  "weight": 10,
+                  "favour_personalities": ["witty"],
+                  "never_with_personalities": ["grumpy"]
+                }
+                """).getAsJsonObject();
+        IdentityToken custom = IdentityToken.fromJson("alias_test", customJson);
+        assertEquals(10 + IdentityToken.FAVOUR_BONUS, custom.weightFor("craft", "mca:upbeat"));
+        assertFalse(custom.isEligible("adult", "minecraft:farmer", "cultivation", "crabby"));
+        assertFalse(custom.isEligible("adult", "minecraft:farmer", "cultivation", "mca:crabby"));
+        assertFalse(custom.isEligible("adult", "minecraft:farmer", "cultivation", "GRUMPY"));
+        assertTrue(custom.isEligible("adult", "minecraft:farmer", "cultivation", "friendly"));
+    }
+
     private static VillagerIdentityRecord generate(long seed, String age, String profession,
                                                    String archetype, String personality) {
         Optional<VillagerIdentityRecord> generated =

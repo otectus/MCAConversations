@@ -1,0 +1,86 @@
+{
+  "answers": [
+    {
+      "name": "ask_fault_cause",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.archer.arrow_faults.blocked.salvage_explained"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.archer.supply",
+              "deltas": {
+                "familiarity": 2
+              }
+            },
+            "conversations_thread": {
+              "op": "open",
+              "template": "work.archer.arrow_faults"
+            },
+            "next": "conversations.scene.work.archer.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.archer.arrow_faults.blocked.salvage_explained",
+              "slots": [
+                "fault"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "suggest_bench_rebuild",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.archer.arrow_faults.blocked.decided_rebuild"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.archer.supply",
+              "deltas": {
+                "respect": 2,
+                "warmth": 1
+              }
+            },
+            "conversations_episode": {
+              "op": "advance",
+              "kind": "work.arrow_faults",
+              "state": "succeeded"
+            },
+            "conversations_thread": {
+              "op": "open",
+              "template": "work.archer.arrow_faults"
+            },
+            "next": "conversations.scene.work.archer.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.archer.arrow_faults.blocked.decided_rebuild"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.profession",
+            "conversations_say": {
+              "phrase": "conversations.work.prof.archer.leave"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

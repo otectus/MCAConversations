@@ -200,8 +200,9 @@ public final class TownsteadClientInfoBridge {
 
         // Fatigue / Energy
         boolean fatigueCfg = invokeBool(h.cfgFatigueEnabled, true);
+        boolean fatigueSuppressed = h.clientNeedsSuppresses != null && invokeBool(h.clientNeedsSuppresses, false, id, "fatigue");
         boolean hasFatigue = h.fatigueHas != null && invokeBool(h.fatigueHas, false, id);
-        boolean fatigueShown = fatigueCfg && hasFatigue && h.fatigueGet != null;
+        boolean fatigueShown = fatigueCfg && !fatigueSuppressed && hasFatigue && h.fatigueGet != null;
         int fatigue = fatigueShown ? clamp(invokeInt(h.fatigueGet, 0, id), 0, 20) : 0;
         int energy = Math.max(0, 20 - fatigue);
         boolean collapsed = fatigueShown && invokeBool(h.fatigueCollapsed, false, id);
@@ -209,7 +210,8 @@ public final class TownsteadClientInfoBridge {
 
         // Temperature (0.8.x+)
         boolean tempCfg = h.tempHas != null && invokeBool(h.cfgTempActive, false);
-        boolean tempHasData = tempCfg && invokeBool(h.tempHas, false, id);
+        boolean tempSuppressed = h.clientNeedsSuppresses != null && invokeBool(h.clientNeedsSuppresses, false, id, "temperature");
+        boolean tempHasData = tempCfg && !tempSuppressed && invokeBool(h.tempHas, false, id);
         boolean fahrenheit = invokeBool(h.cfgTempFahrenheit, false);
         int bodyTenths = tempHasData ? invokeInt(h.tempBody, 370, id) : 370;
         int ambientTenths = tempHasData ? invokeInt(h.tempAmbient, 200, id) : 200;

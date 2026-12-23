@@ -241,6 +241,14 @@ public final class DialogueChoiceRenderer {
         graphics.pose().popPose();
     }
 
+    public boolean isRevealComplete() {
+        return revealComplete;
+    }
+
+    public void completeReveal() {
+        revealComplete = true;
+    }
+
     public DialogueHitTarget click(double mouseX, double mouseY) {
         revealComplete = true;
         ClientChoiceState state = ClientChoiceMessages.state();
@@ -294,18 +302,41 @@ public final class DialogueChoiceRenderer {
         syncConfirmationArming();
     }
 
+    /** Captures opening inputs (right-click, Shift, Enter, Space, left-click) held at screen open. */
+    public void captureOpeningHeldInputs() {
+        try {
+            long window = Minecraft.getInstance().getWindow().getWindow();
+            arming.captureOpeningHeld(control -> isControlDown(window, control),
+                    ConfirmationArming.POINTER,
+                    ConfirmationArming.POINTER_RIGHT,
+                    GLFW.GLFW_KEY_LEFT_SHIFT,
+                    GLFW.GLFW_KEY_RIGHT_SHIFT,
+                    GLFW.GLFW_KEY_ENTER,
+                    GLFW.GLFW_KEY_KP_ENTER,
+                    GLFW.GLFW_KEY_SPACE);
+        } catch (Throwable ignored) {
+        }
+    }
+
     /** Reconciles held confirmation controls with the window, including after a focus change. */
     private void syncConfirmationArming() {
         try {
             long window = Minecraft.getInstance().getWindow().getWindow();
-            arming.sync(control -> control == ConfirmationArming.POINTER
-                    ? GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_LEFT)
-                            != GLFW.GLFW_RELEASE
-                    : GLFW.glfwGetKey(window, control) != GLFW.GLFW_RELEASE);
+            arming.sync(control -> isControlDown(window, control));
         } catch (Throwable ignored) {
             // Without a window there is no device to reconcile with; the press/release pairs the
             // screen delivers are still tracked.
         }
+    }
+
+    private static boolean isControlDown(long window, int control) {
+        if (control == ConfirmationArming.POINTER) {
+            return GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_LEFT) != GLFW.GLFW_RELEASE;
+        }
+        if (control == ConfirmationArming.POINTER_RIGHT) {
+            return GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_RIGHT) != GLFW.GLFW_RELEASE;
+        }
+        return GLFW.glfwGetKey(window, control) != GLFW.GLFW_RELEASE;
     }
 
     /**

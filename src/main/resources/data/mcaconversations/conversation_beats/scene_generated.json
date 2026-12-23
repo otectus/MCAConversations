@@ -27589,6 +27589,156 @@
         "shape": "observe"
       }
     },
+    "work.adventurer.unfinished_delve.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.adventurer.unfinished_delve.failed",
+      "response_question": "conversations.scene.work.adventurer.unfinished_delve.failed.respond",
+      "npc_act": "report",
+      "subject": "work.adventurer.ruin_found",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:adventurer"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "mca:adventurer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.adventurer.unfinished_delve.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.adventurer.unfinished_delve.failed.explained_fallback",
+      "response_question": "conversations.scene.work.adventurer.followup",
+      "npc_act": "explain",
+      "subject": "work.adventurer.ruin_found",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:adventurer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "mca:adventurer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.adventurer.unfinished_delve.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.adventurer.unfinished_delve.failed.forgiven",
+      "response_question": "conversations.scene.work.adventurer.followup",
+      "npc_act": "accept",
+      "subject": "work.adventurer.ruin_found",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:adventurer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "mca:adventurer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
     "work.adventurer.unfinished_delve.succeeded": {
       "topic": "work",
       "say": "conversations.scene.work.adventurer.unfinished_delve.succeeded",
@@ -27745,6 +27895,428 @@
         "shape": "reminisce"
       }
     },
+    "work.archer.arrow_faults.blocked": {
+      "topic": "work",
+      "say": "conversations.scene.work.archer.arrow_faults.blocked",
+      "response_question": "conversations.scene.work.archer.arrow_faults.blocked.respond",
+      "npc_act": "report",
+      "subject": "work.archer.supply",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:archer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "mca:archer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "decide"
+        ],
+        "referents": {
+          "fault": "slot:fault",
+          "range": "slot:range"
+        },
+        "slots": [
+          "fault",
+          "range"
+        ],
+        "episode_states": [
+          "blocked"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.archer.arrow_faults.blocked.decided_rebuild": {
+      "topic": "work",
+      "say": "conversations.scene.work.archer.arrow_faults.blocked.decided_rebuild",
+      "response_question": "conversations.scene.work.archer.followup",
+      "npc_act": "accept",
+      "subject": "work.archer.supply",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:archer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "mca:archer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "future",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "blocked",
+          "succeeded"
+        ],
+        "shape": "plan"
+      }
+    },
+    "work.archer.arrow_faults.blocked.salvage_explained": {
+      "topic": "work",
+      "say": "conversations.scene.work.archer.arrow_faults.blocked.salvage_explained",
+      "response_question": "conversations.scene.work.archer.followup",
+      "npc_act": "explain",
+      "subject": "work.archer.supply",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:archer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "mca:archer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "referents": {
+          "fault": "slot:fault"
+        },
+        "slots": [
+          "fault"
+        ],
+        "episode_states": [
+          "blocked"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.archer.arrow_faults.succeeded": {
+      "topic": "work",
+      "say": "conversations.scene.work.archer.arrow_faults.succeeded",
+      "response_question": "conversations.scene.work.archer.arrow_faults.succeeded.respond",
+      "npc_act": "report",
+      "subject": "work.archer.supply",
+      "polarity": "positive",
+      "openness": "invites_followup",
+      "facts": [
+        "work:archer"
+      ],
+      "allowed_stances": [
+        "encouragement",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "curiosity",
+        "candor",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "mca:archer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "status_change",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "referents": {
+          "fault": "slot:fault",
+          "range": "slot:range"
+        },
+        "slots": [
+          "fault",
+          "range"
+        ],
+        "episode_states": [
+          "succeeded"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.archer.arrow_faults.succeeded.glad_rebuilt": {
+      "topic": "work",
+      "say": "conversations.scene.work.archer.arrow_faults.succeeded.glad_rebuilt",
+      "response_question": "conversations.scene.work.archer.followup",
+      "npc_act": "accept",
+      "subject": "work.archer.supply",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:archer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "mca:archer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "succeeded"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.archer.arrow_shortage.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.archer.arrow_shortage.active",
+      "response_question": "conversations.scene.work.archer.arrow_shortage.active.respond",
+      "npc_act": "report",
+      "subject": "work.archer.supply",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:archer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "mca:archer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.archer.arrow_shortage.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.archer.arrow_shortage.active.patient",
+      "response_question": "conversations.scene.work.archer.followup",
+      "npc_act": "accept",
+      "subject": "work.archer.supply",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:archer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "mca:archer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.archer.arrow_shortage.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.archer.arrow_shortage.active.reminded",
+      "response_question": "conversations.scene.work.archer.followup",
+      "npc_act": "explain",
+      "subject": "work.archer.supply",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:archer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "mca:archer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.archer.arrow_shortage.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.archer.arrow_shortage.blocked",
@@ -27760,10 +28332,10 @@
         "curiosity",
         "practical_help",
         "candor",
+        "empathy",
         "exit"
       ],
       "forbidden_stances": [
-        "empathy",
         "encouragement",
         "humor",
         "respectful_disagreement",
@@ -27855,6 +28427,56 @@
         "shape": "plan"
       }
     },
+    "work.archer.arrow_shortage.blocked.acknowledged_wellwish": {
+      "topic": "work",
+      "say": "conversations.scene.work.archer.arrow_shortage.blocked.acknowledged_wellwish",
+      "response_question": "conversations.scene.work.archer.followup",
+      "npc_act": "accept",
+      "subject": "work.archer.supply",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:archer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "mca:archer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "blocked"
+        ],
+        "shape": "observe"
+      }
+    },
     "work.archer.arrow_shortage.blocked.explained": {
       "topic": "work",
       "say": "conversations.scene.work.archer.arrow_shortage.blocked.explained",
@@ -27900,9 +28522,11 @@
           "acknowledge"
         ],
         "referents": {
+          "lack": "slot:lack",
           "range": "slot:range"
         },
         "slots": [
+          "lack",
           "range"
         ],
         "episode_states": [
@@ -27959,6 +28583,156 @@
           "blocked"
         ],
         "shape": "observe"
+      }
+    },
+    "work.archer.arrow_shortage.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.archer.arrow_shortage.failed",
+      "response_question": "conversations.scene.work.archer.arrow_shortage.failed.respond",
+      "npc_act": "report",
+      "subject": "work.archer.supply",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:archer"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "mca:archer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.archer.arrow_shortage.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.archer.arrow_shortage.failed.explained_fallback",
+      "response_question": "conversations.scene.work.archer.followup",
+      "npc_act": "explain",
+      "subject": "work.archer.supply",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:archer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "mca:archer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.archer.arrow_shortage.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.archer.arrow_shortage.failed.forgiven",
+      "response_question": "conversations.scene.work.archer.followup",
+      "npc_act": "accept",
+      "subject": "work.archer.supply",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:archer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "mca:archer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.archer.arrow_shortage.succeeded": {
@@ -29012,6 +29786,156 @@
         "shape": "reminisce"
       }
     },
+    "work.armorer.stalled_commission.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.armorer.stalled_commission.active",
+      "response_question": "conversations.scene.work.armorer.stalled_commission.active.respond",
+      "npc_act": "report",
+      "subject": "work.armorer.materials",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:armorer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:armorer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.armorer.stalled_commission.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.armorer.stalled_commission.active.patient",
+      "response_question": "conversations.scene.work.armorer.followup",
+      "npc_act": "accept",
+      "subject": "work.armorer.materials",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:armorer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:armorer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.armorer.stalled_commission.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.armorer.stalled_commission.active.reminded",
+      "response_question": "conversations.scene.work.armorer.followup",
+      "npc_act": "explain",
+      "subject": "work.armorer.materials",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:armorer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:armorer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.armorer.stalled_commission.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.armorer.stalled_commission.blocked",
@@ -29233,6 +30157,156 @@
           "blocked"
         ],
         "shape": "problem_solve"
+      }
+    },
+    "work.armorer.stalled_commission.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.armorer.stalled_commission.failed",
+      "response_question": "conversations.scene.work.armorer.stalled_commission.failed.respond",
+      "npc_act": "report",
+      "subject": "work.armorer.materials",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:armorer"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:armorer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.armorer.stalled_commission.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.armorer.stalled_commission.failed.explained_fallback",
+      "response_question": "conversations.scene.work.armorer.followup",
+      "npc_act": "explain",
+      "subject": "work.armorer.materials",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:armorer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:armorer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.armorer.stalled_commission.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.armorer.stalled_commission.failed.forgiven",
+      "response_question": "conversations.scene.work.armorer.followup",
+      "npc_act": "accept",
+      "subject": "work.armorer.materials",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:armorer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "minecraft:armorer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.armorer.stalled_commission.succeeded": {
@@ -29660,6 +30734,156 @@
         "shape": "reminisce"
       }
     },
+    "work.butcher.spoiling_store.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.butcher.spoiling_store.active",
+      "response_question": "conversations.scene.work.butcher.spoiling_store.active.respond",
+      "npc_act": "report",
+      "subject": "work.butcher.winter_store",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:butcher"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:butcher",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.butcher.spoiling_store.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.butcher.spoiling_store.active.patient",
+      "response_question": "conversations.scene.work.butcher.followup",
+      "npc_act": "accept",
+      "subject": "work.butcher.winter_store",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:butcher"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:butcher",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.butcher.spoiling_store.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.butcher.spoiling_store.active.reminded",
+      "response_question": "conversations.scene.work.butcher.followup",
+      "npc_act": "explain",
+      "subject": "work.butcher.winter_store",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:butcher"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:butcher",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.butcher.spoiling_store.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.butcher.spoiling_store.blocked",
@@ -30032,6 +31256,162 @@
         "shape": "observe"
       }
     },
+    "work.butcher.spoiling_store.succeeded": {
+      "topic": "work",
+      "say": "conversations.scene.work.butcher.spoiling_store.succeeded",
+      "response_question": "conversations.scene.work.butcher.spoiling_store.succeeded.respond",
+      "npc_act": "report",
+      "subject": "work.butcher.winter_store",
+      "polarity": "positive",
+      "openness": "invites_followup",
+      "facts": [
+        "work:butcher"
+      ],
+      "allowed_stances": [
+        "encouragement",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:butcher",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "status_change",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "referents": {
+          "meat": "slot:meat"
+        },
+        "slots": [
+          "meat"
+        ],
+        "episode_states": [
+          "succeeded"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.butcher.spoiling_store.succeeded.butcher_described_cure": {
+      "topic": "work",
+      "say": "conversations.scene.work.butcher.spoiling_store.succeeded.butcher_described_cure",
+      "response_question": "conversations.scene.work.butcher.followup",
+      "npc_act": "explain",
+      "subject": "work.butcher.winter_store",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:butcher"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:butcher",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "succeeded"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.butcher.spoiling_store.succeeded.butcher_relieved": {
+      "topic": "work",
+      "say": "conversations.scene.work.butcher.spoiling_store.succeeded.butcher_relieved",
+      "response_question": "conversations.scene.work.butcher.followup",
+      "npc_act": "accept",
+      "subject": "work.butcher.winter_store",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:butcher"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "minecraft:butcher",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "succeeded"
+        ],
+        "shape": "reminisce"
+      }
+    },
     "work.butcher.the_hands.active": {
       "topic": "work",
       "say": "conversations.scene.work.butcher.the_hands.active",
@@ -30293,6 +31673,156 @@
         "shape": "reminisce"
       }
     },
+    "work.cartographer.stalled_survey.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.cartographer.stalled_survey.active",
+      "response_question": "conversations.scene.work.cartographer.stalled_survey.active.respond",
+      "npc_act": "report",
+      "subject": "work.cartographer.paper",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:cartographer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:cartographer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.cartographer.stalled_survey.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.cartographer.stalled_survey.active.patient",
+      "response_question": "conversations.scene.work.cartographer.followup",
+      "npc_act": "accept",
+      "subject": "work.cartographer.paper",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:cartographer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:cartographer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.cartographer.stalled_survey.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.cartographer.stalled_survey.active.reminded",
+      "response_question": "conversations.scene.work.cartographer.followup",
+      "npc_act": "explain",
+      "subject": "work.cartographer.paper",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:cartographer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:cartographer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.cartographer.stalled_survey.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.cartographer.stalled_survey.blocked",
@@ -30514,6 +32044,156 @@
           "blocked"
         ],
         "shape": "problem_solve"
+      }
+    },
+    "work.cartographer.stalled_survey.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.cartographer.stalled_survey.failed",
+      "response_question": "conversations.scene.work.cartographer.stalled_survey.failed.respond",
+      "npc_act": "report",
+      "subject": "work.cartographer.paper",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:cartographer"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:cartographer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.cartographer.stalled_survey.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.cartographer.stalled_survey.failed.explained_fallback",
+      "response_question": "conversations.scene.work.cartographer.followup",
+      "npc_act": "explain",
+      "subject": "work.cartographer.paper",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:cartographer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:cartographer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.cartographer.stalled_survey.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.cartographer.stalled_survey.failed.forgiven",
+      "response_question": "conversations.scene.work.cartographer.followup",
+      "npc_act": "accept",
+      "subject": "work.cartographer.paper",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:cartographer"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "minecraft:cartographer",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.cartographer.stalled_survey.succeeded": {
@@ -31924,6 +33604,156 @@
           "active"
         ],
         "shape": "observe"
+      }
+    },
+    "work.cleric.sitting_up.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.cleric.sitting_up.failed",
+      "response_question": "conversations.scene.work.cleric.sitting_up.failed.respond",
+      "npc_act": "report",
+      "subject": "work.cleric.unseen_hours",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:cleric"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:cleric",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.cleric.sitting_up.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.cleric.sitting_up.failed.explained_fallback",
+      "response_question": "conversations.scene.work.cleric.followup",
+      "npc_act": "explain",
+      "subject": "work.cleric.unseen_hours",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:cleric"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:cleric",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.cleric.sitting_up.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.cleric.sitting_up.failed.forgiven",
+      "response_question": "conversations.scene.work.cleric.followup",
+      "npc_act": "accept",
+      "subject": "work.cleric.unseen_hours",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:cleric"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "minecraft:cleric",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.cleric.sitting_up.succeeded": {
@@ -34572,6 +36402,12 @@
         "obligations": [
           "acknowledge"
         ],
+        "referents": {
+          "water": "slot:water"
+        },
+        "slots": [
+          "water"
+        ],
         "episode_states": [
           "succeeded"
         ],
@@ -34626,6 +36462,156 @@
           "succeeded"
         ],
         "shape": "reminisce"
+      }
+    },
+    "work.fisherman.torn_gear.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.fisherman.torn_gear.active",
+      "response_question": "conversations.scene.work.fisherman.torn_gear.active.respond",
+      "npc_act": "report",
+      "subject": "work.fisherman.nets",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:fisherman"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:fisherman",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.fisherman.torn_gear.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.fisherman.torn_gear.active.patient",
+      "response_question": "conversations.scene.work.fisherman.followup",
+      "npc_act": "accept",
+      "subject": "work.fisherman.nets",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:fisherman"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:fisherman",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.fisherman.torn_gear.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.fisherman.torn_gear.active.reminded",
+      "response_question": "conversations.scene.work.fisherman.followup",
+      "npc_act": "explain",
+      "subject": "work.fisherman.nets",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:fisherman"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:fisherman",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
       }
     },
     "work.fisherman.torn_gear.blocked": {
@@ -34848,6 +36834,156 @@
           "blocked"
         ],
         "shape": "observe"
+      }
+    },
+    "work.fisherman.torn_gear.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.fisherman.torn_gear.failed",
+      "response_question": "conversations.scene.work.fisherman.torn_gear.failed.respond",
+      "npc_act": "report",
+      "subject": "work.fisherman.nets",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:fisherman"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:fisherman",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.fisherman.torn_gear.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.fisherman.torn_gear.failed.explained_fallback",
+      "response_question": "conversations.scene.work.fisherman.followup",
+      "npc_act": "explain",
+      "subject": "work.fisherman.nets",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:fisherman"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:fisherman",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.fisherman.torn_gear.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.fisherman.torn_gear.failed.forgiven",
+      "response_question": "conversations.scene.work.fisherman.followup",
+      "npc_act": "accept",
+      "subject": "work.fisherman.nets",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:fisherman"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "minecraft:fisherman",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.fisherman.torn_gear.succeeded": {
@@ -35212,6 +37348,156 @@
         "shape": "reminisce"
       }
     },
+    "work.fletcher.crooked_batch.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.fletcher.crooked_batch.active",
+      "response_question": "conversations.scene.work.fletcher.crooked_batch.active.respond",
+      "npc_act": "report",
+      "subject": "work.fletcher.batch_work",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:fletcher"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:fletcher",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.fletcher.crooked_batch.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.fletcher.crooked_batch.active.patient",
+      "response_question": "conversations.scene.work.fletcher.followup",
+      "npc_act": "accept",
+      "subject": "work.fletcher.batch_work",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:fletcher"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:fletcher",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.fletcher.crooked_batch.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.fletcher.crooked_batch.active.reminded",
+      "response_question": "conversations.scene.work.fletcher.followup",
+      "npc_act": "explain",
+      "subject": "work.fletcher.batch_work",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:fletcher"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:fletcher",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.fletcher.crooked_batch.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.fletcher.crooked_batch.blocked",
@@ -35427,6 +37713,156 @@
           "blocked"
         ],
         "shape": "problem_solve"
+      }
+    },
+    "work.fletcher.crooked_batch.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.fletcher.crooked_batch.failed",
+      "response_question": "conversations.scene.work.fletcher.crooked_batch.failed.respond",
+      "npc_act": "report",
+      "subject": "work.fletcher.batch_work",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:fletcher"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:fletcher",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.fletcher.crooked_batch.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.fletcher.crooked_batch.failed.explained_fallback",
+      "response_question": "conversations.scene.work.fletcher.followup",
+      "npc_act": "explain",
+      "subject": "work.fletcher.batch_work",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:fletcher"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:fletcher",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.fletcher.crooked_batch.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.fletcher.crooked_batch.failed.forgiven",
+      "response_question": "conversations.scene.work.fletcher.followup",
+      "npc_act": "accept",
+      "subject": "work.fletcher.batch_work",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:fletcher"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "minecraft:fletcher",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.fletcher.crooked_batch.succeeded": {
@@ -36452,6 +38888,156 @@
         "shape": "reminisce"
       }
     },
+    "work.guard.weak_point.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.guard.weak_point.active",
+      "response_question": "conversations.scene.work.guard.weak_point.active.respond",
+      "npc_act": "report",
+      "subject": "work.guard.weak_points",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:guard"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "mca:guard",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.guard.weak_point.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.guard.weak_point.active.patient",
+      "response_question": "conversations.scene.work.guard.followup",
+      "npc_act": "accept",
+      "subject": "work.guard.weak_points",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:guard"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "mca:guard",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.guard.weak_point.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.guard.weak_point.active.reminded",
+      "response_question": "conversations.scene.work.guard.followup",
+      "npc_act": "explain",
+      "subject": "work.guard.weak_points",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:guard"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "mca:guard",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.guard.weak_point.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.guard.weak_point.blocked",
@@ -37172,6 +39758,156 @@
         "shape": "reminisce"
       }
     },
+    "work.leatherworker.stubborn_hide.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.leatherworker.stubborn_hide.active",
+      "response_question": "conversations.scene.work.leatherworker.stubborn_hide.active.respond",
+      "npc_act": "report",
+      "subject": "work.leatherworker.hides",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:leatherworker"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:leatherworker",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.leatherworker.stubborn_hide.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.leatherworker.stubborn_hide.active.patient",
+      "response_question": "conversations.scene.work.leatherworker.followup",
+      "npc_act": "accept",
+      "subject": "work.leatherworker.hides",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:leatherworker"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:leatherworker",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.leatherworker.stubborn_hide.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.leatherworker.stubborn_hide.active.reminded",
+      "response_question": "conversations.scene.work.leatherworker.followup",
+      "npc_act": "explain",
+      "subject": "work.leatherworker.hides",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:leatherworker"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:leatherworker",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.leatherworker.stubborn_hide.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.leatherworker.stubborn_hide.blocked",
@@ -37381,6 +40117,156 @@
           "blocked"
         ],
         "shape": "problem_solve"
+      }
+    },
+    "work.leatherworker.stubborn_hide.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.leatherworker.stubborn_hide.failed",
+      "response_question": "conversations.scene.work.leatherworker.stubborn_hide.failed.respond",
+      "npc_act": "report",
+      "subject": "work.leatherworker.hides",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:leatherworker"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:leatherworker",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.leatherworker.stubborn_hide.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.leatherworker.stubborn_hide.failed.explained_fallback",
+      "response_question": "conversations.scene.work.leatherworker.followup",
+      "npc_act": "explain",
+      "subject": "work.leatherworker.hides",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:leatherworker"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:leatherworker",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.leatherworker.stubborn_hide.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.leatherworker.stubborn_hide.failed.forgiven",
+      "response_question": "conversations.scene.work.leatherworker.followup",
+      "npc_act": "accept",
+      "subject": "work.leatherworker.hides",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:leatherworker"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "minecraft:leatherworker",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.leatherworker.stubborn_hide.succeeded": {
@@ -39372,6 +42258,156 @@
         "shape": "plan"
       }
     },
+    "work.mason.bad_stone.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.mason.bad_stone.active",
+      "response_question": "conversations.scene.work.mason.bad_stone.active.respond",
+      "npc_act": "report",
+      "subject": "work.mason.the_quarry",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:mason"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:mason",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.mason.bad_stone.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.mason.bad_stone.active.patient",
+      "response_question": "conversations.scene.work.mason.followup",
+      "npc_act": "accept",
+      "subject": "work.mason.the_quarry",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:mason"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:mason",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.mason.bad_stone.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.mason.bad_stone.active.reminded",
+      "response_question": "conversations.scene.work.mason.followup",
+      "npc_act": "explain",
+      "subject": "work.mason.the_quarry",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:mason"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:mason",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.mason.bad_stone.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.mason.bad_stone.blocked",
@@ -39527,6 +42563,156 @@
           "blocked"
         ],
         "shape": "problem_solve"
+      }
+    },
+    "work.mason.bad_stone.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.mason.bad_stone.failed",
+      "response_question": "conversations.scene.work.mason.bad_stone.failed.respond",
+      "npc_act": "report",
+      "subject": "work.mason.the_quarry",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:mason"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:mason",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.mason.bad_stone.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.mason.bad_stone.failed.explained_fallback",
+      "response_question": "conversations.scene.work.mason.followup",
+      "npc_act": "explain",
+      "subject": "work.mason.the_quarry",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:mason"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:mason",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.mason.bad_stone.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.mason.bad_stone.failed.forgiven",
+      "response_question": "conversations.scene.work.mason.followup",
+      "npc_act": "accept",
+      "subject": "work.mason.the_quarry",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:mason"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "minecraft:mason",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.mason.bad_stone.succeeded": {
@@ -40888,6 +44074,156 @@
         "shape": "reminisce"
       }
     },
+    "work.mercenary.unpaid_contract.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.mercenary.unpaid_contract.active",
+      "response_question": "conversations.scene.work.mercenary.unpaid_contract.active.respond",
+      "npc_act": "report",
+      "subject": "work.mercenary.contract",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:mercenary"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "mca:mercenary",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.mercenary.unpaid_contract.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.mercenary.unpaid_contract.active.patient",
+      "response_question": "conversations.scene.work.mercenary.followup",
+      "npc_act": "accept",
+      "subject": "work.mercenary.contract",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:mercenary"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "mca:mercenary",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.mercenary.unpaid_contract.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.mercenary.unpaid_contract.active.reminded",
+      "response_question": "conversations.scene.work.mercenary.followup",
+      "npc_act": "explain",
+      "subject": "work.mercenary.contract",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:mercenary"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "mca:mercenary",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.mercenary.unpaid_contract.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.mercenary.unpaid_contract.blocked",
@@ -41103,6 +44439,156 @@
           "blocked"
         ],
         "shape": "problem_solve"
+      }
+    },
+    "work.mercenary.unpaid_contract.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.mercenary.unpaid_contract.failed",
+      "response_question": "conversations.scene.work.mercenary.unpaid_contract.failed.respond",
+      "npc_act": "report",
+      "subject": "work.mercenary.contract",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:mercenary"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "mca:mercenary",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.mercenary.unpaid_contract.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.mercenary.unpaid_contract.failed.explained_fallback",
+      "response_question": "conversations.scene.work.mercenary.followup",
+      "npc_act": "explain",
+      "subject": "work.mercenary.contract",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:mercenary"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "mca:mercenary",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.mercenary.unpaid_contract.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.mercenary.unpaid_contract.failed.forgiven",
+      "response_question": "conversations.scene.work.mercenary.followup",
+      "npc_act": "accept",
+      "subject": "work.mercenary.contract",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:mercenary"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "mca:mercenary",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.mercenary.unpaid_contract.succeeded": {
@@ -42723,6 +46209,156 @@
         "shape": "celebrate"
       }
     },
+    "work.none.trade_decision.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.none.trade_decision.active",
+      "response_question": "conversations.scene.work.none.trade_decision.active.respond",
+      "npc_act": "report",
+      "subject": "work.none.between_trades",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:none"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "encouragement",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:none",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.none.trade_decision.active.reassured": {
+      "topic": "work",
+      "say": "conversations.scene.work.none.trade_decision.active.reassured",
+      "response_question": "conversations.scene.work.none.followup",
+      "npc_act": "accept",
+      "subject": "work.none.between_trades",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:none"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "minecraft:none",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.none.trade_decision.active.still_preparing": {
+      "topic": "work",
+      "say": "conversations.scene.work.none.trade_decision.active.still_preparing",
+      "response_question": "conversations.scene.work.none.followup",
+      "npc_act": "explain",
+      "subject": "work.none.between_trades",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:none"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:none",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.none.trade_decision.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.none.trade_decision.blocked",
@@ -43537,6 +47173,156 @@
         "shape": "reminisce"
       }
     },
+    "work.outlaw.old_debt.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.outlaw.old_debt.active",
+      "response_question": "conversations.scene.work.outlaw.old_debt.active.respond",
+      "npc_act": "report",
+      "subject": "work.outlaw.people_owed",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:outlaw"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "mca:outlaw",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.outlaw.old_debt.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.outlaw.old_debt.active.patient",
+      "response_question": "conversations.scene.work.outlaw.followup",
+      "npc_act": "accept",
+      "subject": "work.outlaw.people_owed",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:outlaw"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "mca:outlaw",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.outlaw.old_debt.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.outlaw.old_debt.active.reminded",
+      "response_question": "conversations.scene.work.outlaw.followup",
+      "npc_act": "explain",
+      "subject": "work.outlaw.people_owed",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:outlaw"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "mca:outlaw",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.outlaw.old_debt.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.outlaw.old_debt.blocked",
@@ -43751,6 +47537,156 @@
           "blocked"
         ],
         "shape": "observe"
+      }
+    },
+    "work.outlaw.old_debt.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.outlaw.old_debt.failed",
+      "response_question": "conversations.scene.work.outlaw.old_debt.failed.respond",
+      "npc_act": "report",
+      "subject": "work.outlaw.people_owed",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:outlaw"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "mca:outlaw",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.outlaw.old_debt.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.outlaw.old_debt.failed.explained_fallback",
+      "response_question": "conversations.scene.work.outlaw.followup",
+      "npc_act": "explain",
+      "subject": "work.outlaw.people_owed",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:outlaw"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "mca:outlaw",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.outlaw.old_debt.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.outlaw.old_debt.failed.forgiven",
+      "response_question": "conversations.scene.work.outlaw.followup",
+      "npc_act": "accept",
+      "subject": "work.outlaw.people_owed",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:outlaw"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "mca:outlaw",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.outlaw.old_debt.succeeded": {
@@ -44440,6 +48376,156 @@
         "shape": "reminisce"
       }
     },
+    "work.shepherd.hard_lambing.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.shepherd.hard_lambing.active",
+      "response_question": "conversations.scene.work.shepherd.hard_lambing.active.respond",
+      "npc_act": "report",
+      "subject": "work.shepherd.lambing",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:shepherd"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:shepherd",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.shepherd.hard_lambing.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.shepherd.hard_lambing.active.patient",
+      "response_question": "conversations.scene.work.shepherd.followup",
+      "npc_act": "accept",
+      "subject": "work.shepherd.lambing",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:shepherd"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:shepherd",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.shepherd.hard_lambing.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.shepherd.hard_lambing.active.reminded",
+      "response_question": "conversations.scene.work.shepherd.followup",
+      "npc_act": "explain",
+      "subject": "work.shepherd.lambing",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:shepherd"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:shepherd",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.shepherd.hard_lambing.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.shepherd.hard_lambing.blocked",
@@ -44655,6 +48741,156 @@
           "blocked"
         ],
         "shape": "problem_solve"
+      }
+    },
+    "work.shepherd.hard_lambing.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.shepherd.hard_lambing.failed",
+      "response_question": "conversations.scene.work.shepherd.hard_lambing.failed.respond",
+      "npc_act": "report",
+      "subject": "work.shepherd.lambing",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:shepherd"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:shepherd",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.shepherd.hard_lambing.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.shepherd.hard_lambing.failed.explained_fallback",
+      "response_question": "conversations.scene.work.shepherd.followup",
+      "npc_act": "explain",
+      "subject": "work.shepherd.lambing",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:shepherd"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:shepherd",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.shepherd.hard_lambing.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.shepherd.hard_lambing.failed.forgiven",
+      "response_question": "conversations.scene.work.shepherd.followup",
+      "npc_act": "accept",
+      "subject": "work.shepherd.lambing",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:shepherd"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "minecraft:shepherd",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.shepherd.hard_lambing.succeeded": {
@@ -45331,6 +49567,156 @@
         "shape": "reminisce"
       }
     },
+    "work.toolsmith.failed_tool.active": {
+      "topic": "work",
+      "say": "conversations.scene.work.toolsmith.failed_tool.active",
+      "response_question": "conversations.scene.work.toolsmith.failed_tool.active.respond",
+      "npc_act": "report",
+      "subject": "work.toolsmith.edges",
+      "polarity": "mixed",
+      "openness": "invites_followup",
+      "facts": [
+        "work:toolsmith"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "practical_help",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "candor",
+        "encouragement",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:toolsmith",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "clarify",
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
+    "work.toolsmith.failed_tool.active.patient": {
+      "topic": "work",
+      "say": "conversations.scene.work.toolsmith.failed_tool.active.patient",
+      "response_question": "conversations.scene.work.toolsmith.followup",
+      "npc_act": "accept",
+      "subject": "work.toolsmith.edges",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:toolsmith"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:toolsmith",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "observe"
+      }
+    },
+    "work.toolsmith.failed_tool.active.reminded": {
+      "topic": "work",
+      "say": "conversations.scene.work.toolsmith.failed_tool.active.reminded",
+      "response_question": "conversations.scene.work.toolsmith.followup",
+      "npc_act": "explain",
+      "subject": "work.toolsmith.edges",
+      "polarity": "neutral",
+      "openness": "permits_followup",
+      "facts": [
+        "work:toolsmith"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:toolsmith",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "plan",
+        "temporal": "current",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "active"
+        ],
+        "shape": "problem_solve"
+      }
+    },
     "work.toolsmith.failed_tool.blocked": {
       "topic": "work",
       "say": "conversations.scene.work.toolsmith.failed_tool.blocked",
@@ -45552,6 +49938,156 @@
           "active"
         ],
         "shape": "plan"
+      }
+    },
+    "work.toolsmith.failed_tool.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.toolsmith.failed_tool.failed",
+      "response_question": "conversations.scene.work.toolsmith.failed_tool.failed.respond",
+      "npc_act": "report",
+      "subject": "work.toolsmith.edges",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:toolsmith"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:toolsmith",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.toolsmith.failed_tool.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.toolsmith.failed_tool.failed.explained_fallback",
+      "response_question": "conversations.scene.work.toolsmith.followup",
+      "npc_act": "explain",
+      "subject": "work.toolsmith.edges",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:toolsmith"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:toolsmith",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.toolsmith.failed_tool.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.toolsmith.failed_tool.failed.forgiven",
+      "response_question": "conversations.scene.work.toolsmith.followup",
+      "npc_act": "accept",
+      "subject": "work.toolsmith.edges",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:toolsmith"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "minecraft:toolsmith",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.toolsmith.failed_tool.succeeded": {
@@ -46076,6 +50612,156 @@
           "active"
         ],
         "shape": "problem_solve"
+      }
+    },
+    "work.weaponsmith.returned_blade.failed": {
+      "topic": "work",
+      "say": "conversations.scene.work.weaponsmith.returned_blade.failed",
+      "response_question": "conversations.scene.work.weaponsmith.returned_blade.failed.respond",
+      "npc_act": "report",
+      "subject": "work.weaponsmith.edges",
+      "polarity": "negative",
+      "openness": "invites_followup",
+      "facts": [
+        "work:weaponsmith"
+      ],
+      "allowed_stances": [
+        "empathy",
+        "curiosity",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "candor",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "context": {
+        "profession": "minecraft:weaponsmith",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "work_problem",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge",
+          "clarify"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.weaponsmith.returned_blade.failed.explained_fallback": {
+      "topic": "work",
+      "say": "conversations.scene.work.weaponsmith.returned_blade.failed.explained_fallback",
+      "response_question": "conversations.scene.work.weaponsmith.followup",
+      "npc_act": "explain",
+      "subject": "work.weaponsmith.edges",
+      "polarity": "mixed",
+      "openness": "permits_followup",
+      "facts": [
+        "work:weaponsmith"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "engaged",
+      "context": {
+        "profession": "minecraft:weaponsmith",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "memory",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
+      }
+    },
+    "work.weaponsmith.returned_blade.failed.forgiven": {
+      "topic": "work",
+      "say": "conversations.scene.work.weaponsmith.returned_blade.failed.forgiven",
+      "response_question": "conversations.scene.work.weaponsmith.followup",
+      "npc_act": "accept",
+      "subject": "work.weaponsmith.edges",
+      "polarity": "positive",
+      "openness": "permits_followup",
+      "facts": [
+        "work:weaponsmith"
+      ],
+      "allowed_stances": [
+        "curiosity",
+        "candor",
+        "exit"
+      ],
+      "forbidden_stances": [
+        "empathy",
+        "encouragement",
+        "practical_help",
+        "humor",
+        "respectful_disagreement",
+        "self_disclosure",
+        "restraint",
+        "challenge",
+        "flirtation",
+        "dismissal",
+        "boundary_push"
+      ],
+      "outcome": "appreciated",
+      "context": {
+        "profession": "minecraft:weaponsmith",
+        "ages": [
+          "adult"
+        ]
+      },
+      "frame": {
+        "predicate": "opinion",
+        "temporal": "past",
+        "epistemic": "observed",
+        "privacy": "ordinary",
+        "obligations": [
+          "acknowledge"
+        ],
+        "episode_states": [
+          "failed"
+        ],
+        "shape": "reminisce"
       }
     },
     "work.weaponsmith.returned_blade.succeeded": {
@@ -52869,6 +57555,46 @@
         "obstacle"
       ]
     },
+    "conversations.scene.work.adventurer.unfinished_delve.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.adventurer.unfinished_delve.failed"
+      ],
+      "requires_facts": [
+        "work:adventurer"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.adventurer.unfinished_delve.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.adventurer.unfinished_delve.failed"
+      ],
+      "requires_facts": [
+        "work:adventurer"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.adventurer.unfinished_delve.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.adventurer.unfinished_delve.failed"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
     "conversations.scene.work.adventurer.unfinished_delve.succeeded.respond/ask_worth_it": {
       "stance": "curiosity",
       "responds_to": [
@@ -52914,6 +57640,122 @@
       ],
       "tone": "plain",
       "exit": true
+    },
+    "conversations.scene.work.archer.arrow_faults.blocked.respond/ask_fault_cause": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.archer.arrow_faults.blocked"
+      ],
+      "requires_facts": [
+        "work:archer"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ],
+      "uses_referents": [
+        "fault",
+        "range"
+      ]
+    },
+    "conversations.scene.work.archer.arrow_faults.blocked.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.archer.arrow_faults.blocked"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.archer.arrow_faults.blocked.respond/suggest_bench_rebuild": {
+      "stance": "candor",
+      "responds_to": [
+        "work.archer.arrow_faults.blocked"
+      ],
+      "requires_facts": [
+        "work:archer"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "decide"
+      ],
+      "uses_referents": [
+        "fault",
+        "range"
+      ]
+    },
+    "conversations.scene.work.archer.arrow_faults.succeeded.respond/ack_sorted_quiver": {
+      "stance": "encouragement",
+      "responds_to": [
+        "work.archer.arrow_faults.succeeded"
+      ],
+      "requires_facts": [
+        "work:archer"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ],
+      "uses_referents": [
+        "fault",
+        "range"
+      ]
+    },
+    "conversations.scene.work.archer.arrow_faults.succeeded.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.archer.arrow_faults.succeeded"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.archer.arrow_shortage.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.archer.arrow_shortage.active"
+      ],
+      "requires_facts": [
+        "work:archer"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.archer.arrow_shortage.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.archer.arrow_shortage.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.archer.arrow_shortage.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.archer.arrow_shortage.active"
+      ],
+      "requires_facts": [
+        "work:archer"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
     },
     "conversations.scene.work.archer.arrow_shortage.blocked.respond/ask_how_bad": {
       "stance": "curiosity",
@@ -52983,6 +57825,66 @@
         "lack",
         "range"
       ]
+    },
+    "conversations.scene.work.archer.arrow_shortage.blocked.respond/wish_luck_fixing": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.archer.arrow_shortage.blocked"
+      ],
+      "requires_facts": [
+        "work:archer"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "decide"
+      ],
+      "uses_referents": [
+        "lack",
+        "range"
+      ]
+    },
+    "conversations.scene.work.archer.arrow_shortage.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.archer.arrow_shortage.failed"
+      ],
+      "requires_facts": [
+        "work:archer"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.archer.arrow_shortage.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.archer.arrow_shortage.failed"
+      ],
+      "requires_facts": [
+        "work:archer"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.archer.arrow_shortage.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.archer.arrow_shortage.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.archer.arrow_shortage.succeeded.respond/ask_the_feeling": {
       "stance": "curiosity",
@@ -53319,6 +58221,46 @@
       "tone": "plain",
       "exit": true
     },
+    "conversations.scene.work.armorer.stalled_commission.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.armorer.stalled_commission.active"
+      ],
+      "requires_facts": [
+        "work:armorer"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.armorer.stalled_commission.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.armorer.stalled_commission.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.armorer.stalled_commission.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.armorer.stalled_commission.active"
+      ],
+      "requires_facts": [
+        "work:armorer"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.armorer.stalled_commission.blocked.respond/advise_telling_them": {
       "stance": "candor",
       "responds_to": [
@@ -53387,6 +58329,46 @@
         "lack"
       ],
       "commitment": "work.armorer.bring_iron"
+    },
+    "conversations.scene.work.armorer.stalled_commission.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.armorer.stalled_commission.failed"
+      ],
+      "requires_facts": [
+        "work:armorer"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.armorer.stalled_commission.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.armorer.stalled_commission.failed"
+      ],
+      "requires_facts": [
+        "work:armorer"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.armorer.stalled_commission.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.armorer.stalled_commission.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.armorer.stalled_commission.succeeded.respond/ask_what_makes_it_good": {
       "stance": "curiosity",
@@ -53529,6 +58511,46 @@
         "beast"
       ]
     },
+    "conversations.scene.work.butcher.spoiling_store.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.butcher.spoiling_store.active"
+      ],
+      "requires_facts": [
+        "work:butcher"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.butcher.spoiling_store.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.butcher.spoiling_store.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.butcher.spoiling_store.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.butcher.spoiling_store.active"
+      ],
+      "requires_facts": [
+        "work:butcher"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.butcher.spoiling_store.blocked.respond/ask_the_arithmetic": {
       "stance": "curiosity",
       "responds_to": [
@@ -53644,6 +58666,52 @@
         "meat"
       ]
     },
+    "conversations.scene.work.butcher.spoiling_store.succeeded.respond/ask_curing_result": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.butcher.spoiling_store.succeeded"
+      ],
+      "requires_facts": [
+        "work:butcher"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ],
+      "uses_referents": [
+        "meat"
+      ]
+    },
+    "conversations.scene.work.butcher.spoiling_store.succeeded.respond/glad_meat_saved": {
+      "stance": "encouragement",
+      "responds_to": [
+        "work.butcher.spoiling_store.succeeded"
+      ],
+      "requires_facts": [
+        "work:butcher"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ],
+      "uses_referents": [
+        "meat"
+      ]
+    },
+    "conversations.scene.work.butcher.spoiling_store.succeeded.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.butcher.spoiling_store.succeeded"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
     "conversations.scene.work.butcher.the_hands.active.respond/ask_if_it_wears": {
       "stance": "curiosity",
       "responds_to": [
@@ -53736,6 +58804,46 @@
       "tone": "plain",
       "exit": true
     },
+    "conversations.scene.work.cartographer.stalled_survey.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.cartographer.stalled_survey.active"
+      ],
+      "requires_facts": [
+        "work:cartographer"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.cartographer.stalled_survey.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.cartographer.stalled_survey.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.cartographer.stalled_survey.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.cartographer.stalled_survey.active"
+      ],
+      "requires_facts": [
+        "work:cartographer"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.cartographer.stalled_survey.blocked.respond/advise_rough_copy": {
       "stance": "candor",
       "responds_to": [
@@ -53804,6 +58912,46 @@
         "lack"
       ],
       "commitment": "work.cartographer.bring_paper"
+    },
+    "conversations.scene.work.cartographer.stalled_survey.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.cartographer.stalled_survey.failed"
+      ],
+      "requires_facts": [
+        "work:cartographer"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.cartographer.stalled_survey.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.cartographer.stalled_survey.failed"
+      ],
+      "requires_facts": [
+        "work:cartographer"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.cartographer.stalled_survey.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.cartographer.stalled_survey.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.cartographer.stalled_survey.succeeded.respond/ask_about_the_light_hand": {
       "stance": "curiosity",
@@ -54230,6 +59378,46 @@
         "person",
         "hour"
       ]
+    },
+    "conversations.scene.work.cleric.sitting_up.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.cleric.sitting_up.failed"
+      ],
+      "requires_facts": [
+        "work:cleric"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.cleric.sitting_up.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.cleric.sitting_up.failed"
+      ],
+      "requires_facts": [
+        "work:cleric"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.cleric.sitting_up.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.cleric.sitting_up.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.cleric.sitting_up.succeeded.respond/honour_the_hours": {
       "stance": "encouragement",
@@ -55056,6 +60244,9 @@
       ],
       "answers_obligation": [
         "acknowledge"
+      ],
+      "uses_referents": [
+        "water"
       ]
     },
     "conversations.scene.work.fisherman.followup/ask_more": {
@@ -55079,6 +60270,46 @@
       ],
       "tone": "plain",
       "exit": true
+    },
+    "conversations.scene.work.fisherman.torn_gear.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.fisherman.torn_gear.active"
+      ],
+      "requires_facts": [
+        "work:fisherman"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.fisherman.torn_gear.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.fisherman.torn_gear.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.fisherman.torn_gear.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.fisherman.torn_gear.active"
+      ],
+      "requires_facts": [
+        "work:fisherman"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
     },
     "conversations.scene.work.fisherman.torn_gear.blocked.respond/ask_about_mending": {
       "stance": "curiosity",
@@ -55148,6 +60379,46 @@
         "damage",
         "water"
       ]
+    },
+    "conversations.scene.work.fisherman.torn_gear.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.fisherman.torn_gear.failed"
+      ],
+      "requires_facts": [
+        "work:fisherman"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.fisherman.torn_gear.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.fisherman.torn_gear.failed"
+      ],
+      "requires_facts": [
+        "work:fisherman"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.fisherman.torn_gear.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.fisherman.torn_gear.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.fisherman.torn_gear.succeeded.respond/ask_about_the_haul": {
       "stance": "curiosity",
@@ -55246,6 +60517,46 @@
         "acknowledge"
       ]
     },
+    "conversations.scene.work.fletcher.crooked_batch.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.fletcher.crooked_batch.active"
+      ],
+      "requires_facts": [
+        "work:fletcher"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.fletcher.crooked_batch.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.fletcher.crooked_batch.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.fletcher.crooked_batch.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.fletcher.crooked_batch.active"
+      ],
+      "requires_facts": [
+        "work:fletcher"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.fletcher.crooked_batch.blocked.respond/advise_burning_them": {
       "stance": "candor",
       "responds_to": [
@@ -55314,6 +60625,46 @@
         "fault"
       ],
       "commitment": "work.fletcher.bring_sticks"
+    },
+    "conversations.scene.work.fletcher.crooked_batch.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.fletcher.crooked_batch.failed"
+      ],
+      "requires_facts": [
+        "work:fletcher"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.fletcher.crooked_batch.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.fletcher.crooked_batch.failed"
+      ],
+      "requires_facts": [
+        "work:fletcher"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.fletcher.crooked_batch.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.fletcher.crooked_batch.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.fletcher.crooked_batch.succeeded.respond/ask_about_spinning": {
       "stance": "curiosity",
@@ -55642,6 +60993,46 @@
         "sighting"
       ]
     },
+    "conversations.scene.work.guard.weak_point.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.guard.weak_point.active"
+      ],
+      "requires_facts": [
+        "work:guard"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.guard.weak_point.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.guard.weak_point.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.guard.weak_point.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.guard.weak_point.active"
+      ],
+      "requires_facts": [
+        "work:guard"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.guard.weak_point.blocked.respond/advise_escalate": {
       "stance": "candor",
       "responds_to": [
@@ -55873,6 +61264,46 @@
         "item"
       ]
     },
+    "conversations.scene.work.leatherworker.stubborn_hide.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.leatherworker.stubborn_hide.active"
+      ],
+      "requires_facts": [
+        "work:leatherworker"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.leatherworker.stubborn_hide.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.leatherworker.stubborn_hide.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.leatherworker.stubborn_hide.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.leatherworker.stubborn_hide.active"
+      ],
+      "requires_facts": [
+        "work:leatherworker"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.leatherworker.stubborn_hide.blocked.respond/advise_telling_the_customer": {
       "stance": "candor",
       "responds_to": [
@@ -55941,6 +61372,46 @@
         "fault"
       ],
       "commitment": "work.leatherworker.bring_hide"
+    },
+    "conversations.scene.work.leatherworker.stubborn_hide.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.leatherworker.stubborn_hide.failed"
+      ],
+      "requires_facts": [
+        "work:leatherworker"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.leatherworker.stubborn_hide.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.leatherworker.stubborn_hide.failed"
+      ],
+      "requires_facts": [
+        "work:leatherworker"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.leatherworker.stubborn_hide.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.leatherworker.stubborn_hide.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.leatherworker.stubborn_hide.succeeded.respond/ask_about_writing_it_down": {
       "stance": "curiosity",
@@ -56547,6 +62018,46 @@
       "tone": "plain",
       "exit": true
     },
+    "conversations.scene.work.mason.bad_stone.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.mason.bad_stone.active"
+      ],
+      "requires_facts": [
+        "work:mason"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.mason.bad_stone.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.mason.bad_stone.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.mason.bad_stone.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.mason.bad_stone.active"
+      ],
+      "requires_facts": [
+        "work:mason"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.mason.bad_stone.blocked.respond/ask_about_using_it": {
       "stance": "curiosity",
       "responds_to": [
@@ -56593,6 +62104,46 @@
         "problem"
       ],
       "commitment": "work.mason.bring_stone"
+    },
+    "conversations.scene.work.mason.bad_stone.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.mason.bad_stone.failed"
+      ],
+      "requires_facts": [
+        "work:mason"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.mason.bad_stone.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.mason.bad_stone.failed"
+      ],
+      "requires_facts": [
+        "work:mason"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.mason.bad_stone.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.mason.bad_stone.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.mason.bad_stone.succeeded.respond/admire_the_wall": {
       "stance": "encouragement",
@@ -57033,6 +62584,46 @@
         "place"
       ]
     },
+    "conversations.scene.work.mercenary.unpaid_contract.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.mercenary.unpaid_contract.active"
+      ],
+      "requires_facts": [
+        "work:mercenary"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.mercenary.unpaid_contract.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.mercenary.unpaid_contract.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.mercenary.unpaid_contract.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.mercenary.unpaid_contract.active"
+      ],
+      "requires_facts": [
+        "work:mercenary"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.mercenary.unpaid_contract.blocked.respond/advise_the_headman": {
       "stance": "candor",
       "responds_to": [
@@ -57101,6 +62692,46 @@
         "employer"
       ],
       "commitment": "work.mercenary.bring_wages"
+    },
+    "conversations.scene.work.mercenary.unpaid_contract.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.mercenary.unpaid_contract.failed"
+      ],
+      "requires_facts": [
+        "work:mercenary"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.mercenary.unpaid_contract.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.mercenary.unpaid_contract.failed"
+      ],
+      "requires_facts": [
+        "work:mercenary"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.mercenary.unpaid_contract.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.mercenary.unpaid_contract.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.mercenary.unpaid_contract.succeeded.respond/leave": {
       "stance": "exit",
@@ -57595,6 +63226,46 @@
       "tone": "plain",
       "exit": true
     },
+    "conversations.scene.work.none.trade_decision.active.respond/ask_active_progress": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.none.trade_decision.active"
+      ],
+      "requires_facts": [
+        "work:none"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.none.trade_decision.active.respond/encourage_active": {
+      "stance": "encouragement",
+      "responds_to": [
+        "work.none.trade_decision.active"
+      ],
+      "requires_facts": [
+        "work:none"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.none.trade_decision.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.none.trade_decision.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
     "conversations.scene.work.none.trade_decision.blocked.respond/ask_why_that_one": {
       "stance": "curiosity",
       "responds_to": [
@@ -57853,6 +63524,46 @@
       "tone": "plain",
       "exit": true
     },
+    "conversations.scene.work.outlaw.old_debt.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.outlaw.old_debt.active"
+      ],
+      "requires_facts": [
+        "work:outlaw"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.outlaw.old_debt.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.outlaw.old_debt.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.outlaw.old_debt.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.outlaw.old_debt.active"
+      ],
+      "requires_facts": [
+        "work:outlaw"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.outlaw.old_debt.blocked.respond/advise_going_in_person": {
       "stance": "candor",
       "responds_to": [
@@ -57921,6 +63632,46 @@
         "debt"
       ],
       "commitment": "work.outlaw.bring_repayment"
+    },
+    "conversations.scene.work.outlaw.old_debt.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.outlaw.old_debt.failed"
+      ],
+      "requires_facts": [
+        "work:outlaw"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.outlaw.old_debt.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.outlaw.old_debt.failed"
+      ],
+      "requires_facts": [
+        "work:outlaw"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.outlaw.old_debt.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.outlaw.old_debt.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.outlaw.old_debt.succeeded.respond/ask_what_they_said": {
       "stance": "curiosity",
@@ -58136,6 +63887,46 @@
       "tone": "plain",
       "exit": true
     },
+    "conversations.scene.work.shepherd.hard_lambing.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.shepherd.hard_lambing.active"
+      ],
+      "requires_facts": [
+        "work:shepherd"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.shepherd.hard_lambing.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.shepherd.hard_lambing.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.shepherd.hard_lambing.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.shepherd.hard_lambing.active"
+      ],
+      "requires_facts": [
+        "work:shepherd"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.shepherd.hard_lambing.blocked.respond/advise_asking_for_hands": {
       "stance": "candor",
       "responds_to": [
@@ -58204,6 +63995,46 @@
         "trouble"
       ],
       "commitment": "work.shepherd.bring_wool"
+    },
+    "conversations.scene.work.shepherd.hard_lambing.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.shepherd.hard_lambing.failed"
+      ],
+      "requires_facts": [
+        "work:shepherd"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.shepherd.hard_lambing.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.shepherd.hard_lambing.failed"
+      ],
+      "requires_facts": [
+        "work:shepherd"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.shepherd.hard_lambing.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.shepherd.hard_lambing.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.shepherd.hard_lambing.succeeded.respond/ask_about_the_losses": {
       "stance": "empathy",
@@ -58394,6 +64225,46 @@
         "buyer"
       ]
     },
+    "conversations.scene.work.toolsmith.failed_tool.active.respond/ask_delivery_reminder": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.toolsmith.failed_tool.active"
+      ],
+      "requires_facts": [
+        "work:toolsmith"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.toolsmith.failed_tool.active.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.toolsmith.failed_tool.active"
+      ],
+      "tone": "plain",
+      "exit": true
+    },
+    "conversations.scene.work.toolsmith.failed_tool.active.respond/say_still_working_on_it": {
+      "stance": "practical_help",
+      "responds_to": [
+        "work.toolsmith.failed_tool.active"
+      ],
+      "requires_facts": [
+        "work:toolsmith"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
     "conversations.scene.work.toolsmith.failed_tool.blocked.respond/advise_owning_it": {
       "stance": "candor",
       "responds_to": [
@@ -58462,6 +64333,46 @@
         "cause"
       ],
       "commitment": "work.toolsmith.bring_iron"
+    },
+    "conversations.scene.work.toolsmith.failed_tool.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.toolsmith.failed_tool.failed"
+      ],
+      "requires_facts": [
+        "work:toolsmith"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.toolsmith.failed_tool.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.toolsmith.failed_tool.failed"
+      ],
+      "requires_facts": [
+        "work:toolsmith"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.toolsmith.failed_tool.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.toolsmith.failed_tool.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.toolsmith.failed_tool.succeeded.respond/ask_what_she_changed": {
       "stance": "curiosity",
@@ -58653,6 +64564,46 @@
         "damage"
       ],
       "commitment": "work.weaponsmith.bring_iron"
+    },
+    "conversations.scene.work.weaponsmith.returned_blade.failed.respond/apologize_missed_delivery": {
+      "stance": "empathy",
+      "responds_to": [
+        "work.weaponsmith.returned_blade.failed"
+      ],
+      "requires_facts": [
+        "work:weaponsmith"
+      ],
+      "tone": "gentle",
+      "outcomes": [
+        "appreciated"
+      ],
+      "answers_obligation": [
+        "acknowledge"
+      ]
+    },
+    "conversations.scene.work.weaponsmith.returned_blade.failed.respond/ask_how_it_turned_out": {
+      "stance": "curiosity",
+      "responds_to": [
+        "work.weaponsmith.returned_blade.failed"
+      ],
+      "requires_facts": [
+        "work:weaponsmith"
+      ],
+      "tone": "plain",
+      "outcomes": [
+        "engaged"
+      ],
+      "answers_obligation": [
+        "clarify"
+      ]
+    },
+    "conversations.scene.work.weaponsmith.returned_blade.failed.respond/leave": {
+      "stance": "exit",
+      "responds_to": [
+        "work.weaponsmith.returned_blade.failed"
+      ],
+      "tone": "plain",
+      "exit": true
     },
     "conversations.scene.work.weaponsmith.returned_blade.succeeded.respond/leave": {
       "stance": "exit",

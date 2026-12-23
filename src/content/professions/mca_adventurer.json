@@ -87,6 +87,14 @@
     "adv_a_folded_letter": {
       "en": "a letter in strange script",
       "pt": "uma carta numa escrita estranha"
+    },
+    "adv_spent_torches": {
+      "en": "my last torches burned to stubs",
+      "pt": "minhas últimas tochas queimadas até o toco"
+    },
+    "adv_pitch_dark_drop": {
+      "en": "pitch-dark corridors with nothing to light them",
+      "pt": "corredores escuros sem nada pra iluminar"
     }
   },
   "episodes": [
@@ -106,9 +114,8 @@
         ],
         "obstacle": [
           "adv_no_light_left",
-          "adv_water_to_the_knee",
-          "adv_a_hinge_that_will_not_move",
-          "adv_a_sound_below"
+          "adv_spent_torches",
+          "adv_pitch_dark_drop"
         ]
       },
       "commitment": {
@@ -251,14 +258,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "Deal. Without light, %2$s is a dead end. With a bundle of pitch, I'm back on.",
-                    "You've got a deal. You cover the light, you hear the real story before the tavern does.",
-                    "Best offer all week, and the only smart one. Hand them over and I'll pack my bag."
+                    "Deal. Without light, %2$s is a dead end. With a bundle of pitch, I'm back on. Hand me a torch with Gift within 3 days.",
+                    "You've got a deal. You cover the light, you hear the real story before the tavern does. Hand me a torch with Gift within 3 days.",
+                    "Best offer all week, and the only smart one. Hand them over and I'll pack my bag. Hand me a torch with Gift within 3 days."
                   ],
                   "pt": [
-                    "Fechado. Sem luz, %2$s vira paredão. Com um feixe de tochas, volto pro jogo.",
-                    "Negócio fechado. Você garante a luz, e eu te conto tudo antes da taverna ficar sabendo.",
-                    "Melhor oferta da semana, e a única que faz sentido. Me entrega que eu já arrumo a mala."
+                    "Fechado. Sem luz, %2$s vira paredão. Com um feixe de tochas, volto pro jogo. Me entrega uma tocha com Presentear em até 3 dias.",
+                    "Negócio fechado. Você garante a luz, e eu te conto tudo antes da taverna ficar sabendo. Me entrega uma tocha com Presentear em até 3 dias.",
+                    "Melhor oferta da semana, e a única que faz sentido. Me entrega que eu já arrumo a mala. Me entrega uma tocha com Presentear em até 3 dias."
                   ]
                 }
               }
@@ -546,6 +553,125 @@
                     "Valeu. Muita coisa que começo morre na praia, então fechar uma dessas dá gosto.",
                     "Bom que reparou. Ninguém bate palma pra ponta solta fechada, mas limpa a cabeça.",
                     "Anotei no caderno quando cheguei. Sem registro, até o inverno você duvida que deu conta."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Cobbled it together.",
+            "pt": "Juntei o que tinha."
+          },
+          "lines": {
+            "en": [
+              "Time ran past 3 days without a torch, so I pieced the job together from offcuts.",
+              "Once our window closed on a torch, I had to trim down spare stock and make it work.",
+              "Sorted the order myself after 3 days went by without a torch. Roads get busy — I get it."
+            ],
+            "pt": [
+              "Passaram os 3 dias sem uma tocha, então montei o serviço usando retalhos.",
+              "Quando fechou o prazo de uma tocha, tive que adaptar o resto do estoque.",
+              "Resolvi a encomenda sozinho depois de 3 dias sem uma tocha. Estrada ocupa — entendo."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "All good. Owning a missed mark beats twenty excuses.",
+                    "Don't dwell on it — the job's off my bench and we're even.",
+                    "Fair enough. Plenty of seasons left for another trade."
+                  ],
+                  "pt": [
+                    "Tudo certo. Assumir o atraso vale mais que vinte desculpas.",
+                    "Não esquenta — o serviço saiu da bancada e tá tudo resolvido.",
+                    "Tranquilo. Ainda tem muita temporada pela frente."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "A bit mismatched if you squint, though every seam holds tight.",
+                    "Took twice the patience with offcuts, still got the customer smiling.",
+                    "Held up fine. Reminded me never to run the shelf down to bare wood."
+                  ],
+                  "pt": [
+                    "Meio remendado se olhar de perto, mas firme em cada junta.",
+                    "Deu o dobro de trabalho com sobra, e ainda agradou quem encomendou.",
+                    "Aguentou bem. Serviu pra nunca mais deixar a prateleira zerada."
                   ]
                 }
               }

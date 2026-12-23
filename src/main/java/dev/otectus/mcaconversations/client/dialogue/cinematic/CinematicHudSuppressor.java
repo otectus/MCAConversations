@@ -108,12 +108,16 @@ public final class CinematicHudSuppressor {
     @SubscribeEvent
     public static void onRenderGuiLayerPre(RenderGuiLayerEvent.Pre event) {
         Minecraft mc = Minecraft.getInstance();
+        var hostCtx = dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator
+                .contextFor(mc.screen);
         boolean active = cinematicActive
                 && ClientChoiceController.cinematicDialogueEnabled()
                 && mc.screen != null
+                && (hostCtx == null || hostCtx.allowsConversationsPresentation())
                 && ClientChoiceMessages.isOwnedDialogueScreen(mc.screen);
         if (!active) {
-            if (cinematicActive && mc.screen == null) {
+            if (cinematicActive && (mc.screen == null
+                    || (hostCtx != null && !hostCtx.allowsConversationsPresentation()))) {
                 clear();
             }
             return;
@@ -127,9 +131,12 @@ public final class CinematicHudSuppressor {
     @SubscribeEvent
     public static void onRenderNameTag(RenderNameTagEvent event) {
         Minecraft mc = Minecraft.getInstance();
+        var hostCtx = dev.otectus.mcaconversations.client.townstead.TalkOwnershipCoordinator
+                .contextFor(mc.screen);
         boolean active = cinematicActive
                 && ClientChoiceController.cinematicDialogueEnabled()
                 && mc.screen != null
+                && (hostCtx == null || hostCtx.allowsConversationsPresentation())
                 && ClientChoiceMessages.isOwnedDialogueScreen(mc.screen);
         if (!active) {
             return;

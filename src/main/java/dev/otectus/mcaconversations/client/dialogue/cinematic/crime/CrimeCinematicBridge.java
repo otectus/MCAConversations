@@ -309,6 +309,13 @@ public final class CrimeCinematicBridge {
         publish(null, State.IDLE, List.of());
     }
 
+    @SubscribeEvent
+    public static void onClone(ClientPlayerNetworkEvent.Clone event) {
+        PENDING.clear();
+        captured = null;
+        publish(null, State.IDLE, List.of());
+    }
+
     private static Row toRow(UUID targetId, Object nativeRow, int order) throws ReflectiveOperationException {
         ResourceLocation id = (ResourceLocation) invoke(nativeRow, "actionId");
         String labelKey = String.valueOf(invoke(nativeRow, "labelKey"));

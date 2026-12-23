@@ -1,0 +1,77 @@
+{
+  "answers": [
+    {
+      "name": "ask_delivery_reminder",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.armorer.stalled_commission.active.reminded"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.armorer.materials",
+              "deltas": {
+                "familiarity": 1
+              }
+            },
+            "conversations_thread": {
+              "op": "open",
+              "template": "work.armorer.stalled_commission"
+            },
+            "next": "conversations.scene.work.armorer.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.armorer.stalled_commission.active.reminded"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "say_still_working_on_it",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "turn",
+              "beat": "work.armorer.stalled_commission.active.patient"
+            },
+            "conversations_disposition_apply": {
+              "topic": "work.armorer.materials",
+              "deltas": {
+                "trust": 1
+              }
+            },
+            "conversations_thread": {
+              "op": "open",
+              "template": "work.armorer.stalled_commission"
+            },
+            "next": "conversations.scene.work.armorer.followup",
+            "conversations_say": {
+              "phrase": "conversations.scene.work.armorer.stalled_commission.active.patient"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "leave",
+      "results": [
+        {
+          "baseChance": 1,
+          "actions": {
+            "conversations_session": {
+              "op": "end"
+            },
+            "next": "conversations.cat.profession",
+            "conversations_say": {
+              "phrase": "conversations.work.prof.armorer.leave"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

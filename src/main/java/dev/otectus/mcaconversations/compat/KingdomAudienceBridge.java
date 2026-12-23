@@ -1,7 +1,11 @@
 package dev.otectus.mcaconversations.compat;
 
 import dev.otectus.mcaconversations.McaConversations;
+import dev.otectus.mcaconversations.api.v1.model.CouncilDebateView;
+import dev.otectus.mcaconversations.api.v1.model.WarfareStatusView;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 
@@ -30,6 +34,9 @@ public final class KingdomAudienceBridge {
     private static volatile Method mChoose;
     private static volatile Method mCheck;
     private static volatile Method mClose;
+    private static volatile Method mActiveDebates;
+    private static volatile Method mWarfareStatus;
+    private static volatile Method mAttentionSignal;
     private static volatile boolean reportedFailure;
     private static volatile TestProvider testProvider;
 
@@ -39,6 +46,18 @@ public final class KingdomAudienceBridge {
         Map<String, Object> choose(ServerPlayer viewer, Entity speaker, UUID session, long pageRevision, UUID choice, String input);
         Map<String, Object> check(ServerPlayer viewer, UUID operation);
         void close(ServerPlayer viewer, UUID session);
+        default List<Map<String, Object>> activeDebates(ServerLevel level, String settlementId) { return List.of(); }
+        default Map<String, Object> warfareStatus(ServerLevel level, String settlementId) { return Map.of(); }
+        default Map<String, Object> attentionSignal(ServerPlayer viewer, Entity speaker) { return Map.of(); }
+    }
+
+    public record AttentionSignalView(
+            boolean hasSignal,
+            String sourceKey,
+            long revision,
+            boolean urgent,
+            String category,
+            String labelKey) {
     }
 
     public record Capabilities(
@@ -133,6 +152,9 @@ public final class KingdomAudienceBridge {
         mChoose = null;
         mCheck = null;
         mClose = null;
+        mActiveDebates = null;
+        mWarfareStatus = null;
+        mAttentionSignal = null;
         reportedFailure = false;
     }
 
@@ -157,6 +179,9 @@ public final class KingdomAudienceBridge {
                     mChoose = api.getMethod("choose", ServerPlayer.class, Entity.class, UUID.class, long.class, UUID.class, String.class);
                     mCheck = api.getMethod("check", ServerPlayer.class, UUID.class);
                     mClose = api.getMethod("close", ServerPlayer.class, UUID.class);
+                    mActiveDebates = findOptionalMethod(api, "activeDebates", ServerLevel.class, String.class);
+                    mWarfareStatus = findOptionalMethod(api, "warfareStatus", ServerLevel.class, String.class);
+                    mAttentionSignal = findOptionalMethod(api, "attentionSignal", ServerPlayer.class, Entity.class);
                     ok = true;
                 }
             } catch (Throwable absent) {
@@ -257,6 +282,137 @@ public final class KingdomAudienceBridge {
         } catch (Throwable failure) {
             report(failure);
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    public static List<CouncilDebateView> activeDebates(ServerLevel level, Optional<String> settlementId) {
+        if (!isAvailable()) {
+            return List.of();
+        }
+        String sid = settlementId == null ? "" : settlementId.orElse("");
+        try {
+            List<Map<String, Object>> raw;
+            if (testProvider != null) {
+                raw = testProvider.activeDebates(level, sid);
+            } else if (mActiveDebates != null && level != null) {
+                raw = (List<Map<String, Object>>) mActiveDebates.invoke(null, level, sid);
+            } else {
+                return List.of();
+            }
+            if (raw == null || raw.isEmpty()) return List.of();
+            List<CouncilDebateView> out = new ArrayList<>(Math.min(8, raw.size()));
+            for (Map<String, Object> item : raw) {
+                if (item == null) continue;
+                String debateId = str(item.get("debateId"), "", 128);
+                if (debateId.isBlank()) continue;
+                String itemSid = str(item.get("settlementId"), "", 64);
+                String tagRaw = str(item.get("subjectTag"), "mcakingdoms:civic_concern", 128);
+                ResourceLocation tag = ResourceLocation.tryParse(tagRaw);
+                if (tag == null) {
+                    tag = ResourceLocation.fromNamespaceAndPath("mcakingdoms", "civic_concern");
+                }
+                String motionKey = str(item.get("motionKey"), "", 128);
+                List<String> factions = parseStringList(item.get("activeFactions"), 6);
+                long day = num(item.get("openedBusinessDay"));
+                boolean active = !item.containsKey("activeSession") || bool(item.get("activeSession"));
+                out.add(new CouncilDebateView(
+                        debateId,
+                        itemSid.isBlank() ? Optional.empty() : Optional.of(itemSid),
+                        tag,
+                        motionKey,
+                        factions,
+                        day,
+                        active));
+                if (out.size() >= 8) break;
+            }
+            return List.copyOf(out);
+        } catch (Throwable failure) {
+            report(failure);
+            return List.of();
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public static Optional<WarfareStatusView> warfareStatus(ServerLevel level, Optional<String> settlementId) {
+        if (!isAvailable()) {
+            return Optional.empty();
+        }
+        String sid = settlementId == null ? "" : settlementId.orElse("");
+        try {
+            Map<String, Object> raw;
+            if (testProvider != null) {
+                raw = testProvider.warfareStatus(level, sid);
+            } else if (mWarfareStatus != null && level != null) {
+                raw = (Map<String, Object>) mWarfareStatus.invoke(null, level, sid);
+            } else {
+                return Optional.empty();
+            }
+            if (raw == null || raw.isEmpty()) return Optional.empty();
+            String resolvedSid = str(raw.get("settlementId"), "", 64);
+            boolean activeHostilities = bool(raw.get("activeHostilities"));
+            String alertKey = str(raw.get("alertLevelKey"), "calm", 32);
+            List<String> routes = parseStringList(raw.get("contestedRoutes"), 6);
+            long day = num(raw.get("updatedBusinessDay"));
+            return Optional.of(new WarfareStatusView(
+                    resolvedSid.isBlank() ? Optional.empty() : Optional.of(resolvedSid),
+                    activeHostilities,
+                    alertKey,
+                    routes,
+                    day));
+        } catch (Throwable failure) {
+            report(failure);
+            return Optional.empty();
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public static Optional<AttentionSignalView> attentionSignal(ServerPlayer viewer, Entity speaker) {
+        if (!isAvailable() || viewer == null || speaker == null) {
+            return Optional.empty();
+        }
+        try {
+            Map<String, Object> raw;
+            if (testProvider != null) {
+                raw = testProvider.attentionSignal(viewer, speaker);
+            } else if (mAttentionSignal != null) {
+                raw = (Map<String, Object>) mAttentionSignal.invoke(null, viewer, speaker);
+            } else {
+                return Optional.empty();
+            }
+            if (raw == null || !bool(raw.get("hasSignal"))) return Optional.empty();
+            String sourceKey = str(raw.get("sourceKey"), "", 128);
+            if (sourceKey.isBlank()) return Optional.empty();
+            long rev = Math.max(1L, num(raw.get("revision")));
+            boolean urgent = bool(raw.get("urgent"));
+            String cat = str(raw.get("category"), "mcakingdoms:politics", 64);
+            String labelKey = str(raw.get("labelKey"), "", 128);
+            return Optional.of(new AttentionSignalView(true, sourceKey, rev, urgent, cat, labelKey));
+        } catch (Throwable failure) {
+            report(failure);
+            return Optional.empty();
+        }
+    }
+
+    private static Method findOptionalMethod(Class<?> api, String name, Class<?>... params) {
+        try {
+            return api.getMethod(name, params);
+        } catch (NoSuchMethodException ignored) {
+            return null;
+        }
+    }
+
+    private static List<String> parseStringList(Object raw, int cap) {
+        if (!(raw instanceof Collection<?> col) || col.isEmpty()) return List.of();
+        List<String> out = new ArrayList<>(Math.min(cap, col.size()));
+        for (Object item : col) {
+            if (item == null) continue;
+            String s = clamp(String.valueOf(item).trim(), 128);
+            if (!s.isBlank()) {
+                out.add(s);
+                if (out.size() >= cap) break;
+            }
+        }
+        return List.copyOf(out);
     }
 
     @SuppressWarnings("unchecked")

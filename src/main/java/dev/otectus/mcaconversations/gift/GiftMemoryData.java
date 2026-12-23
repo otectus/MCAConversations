@@ -37,6 +37,11 @@ public final class GiftMemoryData implements INBTSerializable<CompoundTag> {
         return Optional.ofNullable(byVillager.get(villager));
     }
 
+    /** Immutable snapshot of villager UUIDs this player has gifted (used by Journal Recovery v2). */
+    public java.util.Set<UUID> villagerIds() {
+        return java.util.Set.copyOf(byVillager.keySet());
+    }
+
     public int size() {
         return byVillager.size();
     }

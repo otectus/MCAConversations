@@ -1,6 +1,7 @@
 package dev.otectus.mcaconversations.mixin;
 
 import dev.otectus.mcaconversations.McaConversations;
+import dev.otectus.mcaconversations.compat.mobcompat.MobCompatBridge;
 import dev.otectus.mcaconversations.conversation.ChoiceSelectionService;
 import dev.otectus.mcaconversations.conversation.ConversationGuard;
 import dev.otectus.mcaconversations.conversation.ConversationSession;
@@ -41,7 +42,7 @@ import java.util.UUID;
  * {@code ServerPlayer}, so this mixin never had to name an MCA type in the first place.
  */
 @Pseudo
-@Mixin(targets = "net.conczin.mca.network.c2s.InteractionDialogueMessage", remap = false)
+@Mixin(targets = "net.conczin.mca.network.c2s.InteractionDialogueMessage", priority = 950, remap = false)
 public abstract class InteractionDialogueMessageMixin {
 
     @Shadow
@@ -65,17 +66,46 @@ public abstract class InteractionDialogueMessageMixin {
         if (mcaconversations$scoped) {
             mcaconversations$scoped = false;
             dev.otectus.mcaconversations.conversation.DialoguePairScope.closeCurrent();
+            // Passthrough native MCA dialogue (e.g., keepDialogueGuiOpen=false or native MCA screen):
+            // credit contact and organic disclosures after MCA's own selectAnswer completes.
+            if (player != null && villagerUUID != null) {
+                try {
+                    net.minecraft.world.entity.Entity entity = player.serverLevel().getEntity(villagerUUID);
+                    if (entity != null && dev.otectus.mcaconversations.compat.McaCompat.isMcaVillager(entity)) {
+                        boolean chatRedirectsToHub = dev.otectus.mcaconversations.McaConversationsConfig.hubEntryMode()
+                                .replacesMcaChat()
+                                && dev.otectus.mcaconversations.compat.TownsteadStoryPolicy
+                                        .genericAllowed(entity, player);
+                        if (dev.otectus.mcaconversations.conversation.MeaningfulExchange
+                                .countsNativeReply(question, answer, chatRedirectsToHub)) {
+                            dev.otectus.mcaconversations.conversation.Relationships
+                                    .creditNativeSpokenExchange(entity, player, question, answer, chatRedirectsToHub);
+                            dev.otectus.mcaconversations.social.journal.OrganicSocialDirector
+                                    .onSpokenExchange(entity, player, question, answer);
+                        }
+                    }
+                } catch (Throwable t) {
+                    McaConversations.LOGGER.debug("Passthrough native dialogue contact credit failed", t);
+                }
+            }
         }
     }
 
     @Inject(method = "handleServer", at = @At("HEAD"), cancellable = true, require = 0)
     private void mcaconversations$validateSubmission(ServerPlayer player, CallbackInfo ci) {
-        if (!ConversationGuard.isOurQuestion(question) && !TopicGate.isCatalogStarter(question, answer)) {
-            if (NativeGuiIntegration.tryHandleNativeDialogueSubmission(player, villagerUUID, question, answer)) {
+        if (player != null && villagerUUID != null) {
+            net.minecraft.world.entity.Entity entity = player.serverLevel().getEntity(villagerUUID);
+            if (entity != null && !MobCompatBridge.mayDialogue(entity, player)) {
                 ci.cancel();
                 return;
             }
-            // MCA's own handleServer runs next and may resolve "chat": name the pair for the redirect.
+        }
+        if (!ConversationGuard.isOurQuestion(question) && !TopicGate.isCatalogStarter(question, answer)) {
+            if (NativeGuiIntegration.handleNativeDialogueSubmission(player, villagerUUID, question, answer).enteredMca()) {
+                ci.cancel();
+                return;
+            }
+            // MCA's own handleServer runs next ONLY on NOT_DISPATCHED: name the pair for the redirect.
             // Closed at RETURN; a throw leaves a scope that goes stale at the next tick.
             dev.otectus.mcaconversations.conversation.DialoguePairScope.push(player, villagerUUID);
             mcaconversations$scoped = true;

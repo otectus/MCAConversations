@@ -25,7 +25,12 @@ public final class EmotionRecord {
             if (elapsed == 0L) {
                 return Math.min(1.0F, peakIntensity);
             }
-            double halfLifeTicks = Math.max(1200.0D, state.halfLifeTicks());
+            double decayScale = 1.0D;
+            try {
+                decayScale = Math.max(0.1D, dev.otectus.mcaconversations.McaConversationsConfig.emotionDecayMultiplier());
+            } catch (Throwable ignored) {
+            }
+            double halfLifeTicks = Math.max(1200.0D, state.halfLifeTicks() * decayScale);
             double decayed = peakIntensity * Math.pow(0.5D, elapsed / halfLifeTicks);
             return decayed < PRUNE_EPSILON ? 0.0F : (float) Math.min(1.0D, decayed);
         }

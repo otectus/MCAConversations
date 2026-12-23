@@ -9483,6 +9483,45 @@
       },
       "fallback": "work.adventurer.current_task.evergreen"
     },
+    "work.adventurer.unfinished_delve.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "mca:adventurer"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "expedition",
+          "ruin_found",
+          "injury",
+          "route",
+          "gear",
+          "the_one_that_got_away"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.unfinished_delve",
+        "episode_state": [
+          "failed"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.adventurer.unfinished_delve.failed.respond",
+        "opening_beat": "work.adventurer.unfinished_delve.failed"
+      },
+      "episode": {
+        "thread": "work.adventurer.unfinished_delve"
+      },
+      "fallback": "work.adventurer.current_task.evergreen"
+    },
     "work.adventurer.unfinished_delve.succeeded": {
       "purpose": "topic:work",
       "shape": "reminisce",
@@ -9525,6 +9564,135 @@
       },
       "fallback": "work.adventurer.current_task.evergreen"
     },
+    "work.archer.arrow_faults.blocked": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "mca:archer"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "practice",
+          "supply",
+          "missed_shot",
+          "watch",
+          "teaching",
+          "cold_hands"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.arrow_faults",
+        "episode_state": [
+          "blocked"
+        ],
+        "required_slots": {
+          "fault": "localized_token",
+          "range": "localized_token"
+        }
+      },
+      "selection": {
+        "base_priority": 28,
+        "identity_values": [
+          "precision",
+          "independence"
+        ],
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.archer.arrow_faults.blocked.respond",
+        "opening_beat": "work.archer.arrow_faults.blocked"
+      },
+      "episode": {
+        "thread": "work.archer.arrow_faults"
+      },
+      "fallback": "work.archer.current_task.evergreen"
+    },
+    "work.archer.arrow_faults.succeeded": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "mca:archer"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "practice",
+          "supply",
+          "missed_shot",
+          "watch",
+          "teaching",
+          "cold_hands"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.arrow_faults",
+        "episode_state": [
+          "succeeded"
+        ],
+        "required_slots": {
+          "fault": "localized_token",
+          "range": "localized_token"
+        }
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.archer.arrow_faults.succeeded.respond",
+        "opening_beat": "work.archer.arrow_faults.succeeded"
+      },
+      "episode": {
+        "thread": "work.archer.arrow_faults"
+      },
+      "fallback": "work.archer.current_task.evergreen"
+    },
+    "work.archer.arrow_shortage.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "mca:archer"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "practice",
+          "supply",
+          "missed_shot",
+          "watch",
+          "teaching",
+          "cold_hands"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.arrow_shortage",
+        "episode_state": [
+          "active"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.archer.arrow_shortage.active.respond",
+        "opening_beat": "work.archer.arrow_shortage.active"
+      },
+      "episode": {
+        "thread": "work.archer.arrow_shortage"
+      },
+      "fallback": "work.archer.current_task.evergreen"
+    },
     "work.archer.arrow_shortage.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -9566,6 +9734,45 @@
       "route": {
         "question": "conversations.scene.work.archer.arrow_shortage.blocked.respond",
         "opening_beat": "work.archer.arrow_shortage.blocked"
+      },
+      "episode": {
+        "thread": "work.archer.arrow_shortage"
+      },
+      "fallback": "work.archer.current_task.evergreen"
+    },
+    "work.archer.arrow_shortage.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "mca:archer"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "practice",
+          "supply",
+          "missed_shot",
+          "watch",
+          "teaching",
+          "cold_hands"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.arrow_shortage",
+        "episode_state": [
+          "failed"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.archer.arrow_shortage.failed.respond",
+        "opening_beat": "work.archer.arrow_shortage.failed"
       },
       "episode": {
         "thread": "work.archer.arrow_shortage"
@@ -9962,6 +10169,45 @@
         "opening_beat": "work.armorer.task"
       }
     },
+    "work.armorer.stalled_commission.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "minecraft:armorer"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "forge",
+          "fitting",
+          "materials",
+          "customer",
+          "heat",
+          "best_piece"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.stalled_commission",
+        "episode_state": [
+          "active"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.armorer.stalled_commission.active.respond",
+        "opening_beat": "work.armorer.stalled_commission.active"
+      },
+      "episode": {
+        "thread": "work.armorer.stalled_commission"
+      },
+      "fallback": "work.armorer.current_task.evergreen"
+    },
     "work.armorer.stalled_commission.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -10004,6 +10250,45 @@
       "route": {
         "question": "conversations.scene.work.armorer.stalled_commission.blocked.respond",
         "opening_beat": "work.armorer.stalled_commission.blocked"
+      },
+      "episode": {
+        "thread": "work.armorer.stalled_commission"
+      },
+      "fallback": "work.armorer.current_task.evergreen"
+    },
+    "work.armorer.stalled_commission.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "minecraft:armorer"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "forge",
+          "fitting",
+          "materials",
+          "customer",
+          "heat",
+          "best_piece"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.stalled_commission",
+        "episode_state": [
+          "failed"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.armorer.stalled_commission.failed.respond",
+        "opening_beat": "work.armorer.stalled_commission.failed"
       },
       "episode": {
         "thread": "work.armorer.stalled_commission"
@@ -10161,6 +10446,45 @@
       },
       "fallback": "work.butcher.current_task.evergreen"
     },
+    "work.butcher.spoiling_store.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "minecraft:butcher"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_block",
+          "animals",
+          "waste",
+          "winter_store",
+          "price",
+          "squeamish_customers"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.spoiling_store",
+        "episode_state": [
+          "active"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.butcher.spoiling_store.active.respond",
+        "opening_beat": "work.butcher.spoiling_store.active"
+      },
+      "episode": {
+        "thread": "work.butcher.spoiling_store"
+      },
+      "fallback": "work.butcher.current_task.evergreen"
+    },
     "work.butcher.spoiling_store.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -10244,6 +10568,48 @@
       "route": {
         "question": "conversations.scene.work.butcher.spoiling_store.failed.respond",
         "opening_beat": "work.butcher.spoiling_store.failed"
+      },
+      "episode": {
+        "thread": "work.butcher.spoiling_store"
+      },
+      "fallback": "work.butcher.current_task.evergreen"
+    },
+    "work.butcher.spoiling_store.succeeded": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "minecraft:butcher"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_block",
+          "animals",
+          "waste",
+          "winter_store",
+          "price",
+          "squeamish_customers"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.spoiling_store",
+        "episode_state": [
+          "succeeded"
+        ],
+        "required_slots": {
+          "meat": "localized_token"
+        }
+      },
+      "selection": {
+        "base_priority": 34,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.butcher.spoiling_store.succeeded.respond",
+        "opening_beat": "work.butcher.spoiling_store.succeeded"
       },
       "episode": {
         "thread": "work.butcher.spoiling_store"
@@ -10355,6 +10721,45 @@
         "opening_beat": "work.cartographer.task"
       }
     },
+    "work.cartographer.stalled_survey.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "minecraft:cartographer"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "survey",
+          "blank_places",
+          "paper",
+          "a_wrong_map",
+          "accounts",
+          "coastline"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.stalled_survey",
+        "episode_state": [
+          "active"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.cartographer.stalled_survey.active.respond",
+        "opening_beat": "work.cartographer.stalled_survey.active"
+      },
+      "episode": {
+        "thread": "work.cartographer.stalled_survey"
+      },
+      "fallback": "work.cartographer.current_task.evergreen"
+    },
     "work.cartographer.stalled_survey.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -10396,6 +10801,45 @@
       "route": {
         "question": "conversations.scene.work.cartographer.stalled_survey.blocked.respond",
         "opening_beat": "work.cartographer.stalled_survey.blocked"
+      },
+      "episode": {
+        "thread": "work.cartographer.stalled_survey"
+      },
+      "fallback": "work.cartographer.current_task.evergreen"
+    },
+    "work.cartographer.stalled_survey.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "minecraft:cartographer"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "survey",
+          "blank_places",
+          "paper",
+          "a_wrong_map",
+          "accounts",
+          "coastline"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.stalled_survey",
+        "episode_state": [
+          "failed"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.cartographer.stalled_survey.failed.respond",
+        "opening_beat": "work.cartographer.stalled_survey.failed"
       },
       "episode": {
         "thread": "work.cartographer.stalled_survey"
@@ -10859,6 +11303,45 @@
       },
       "fallback": "work.cleric.current_task.evergreen"
     },
+    "work.cleric.sitting_up.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "minecraft:cleric"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "rites",
+          "the_sick",
+          "comfort",
+          "small_kindnesses",
+          "doubt",
+          "unseen_hours"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.sitting_up",
+        "episode_state": [
+          "failed"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.cleric.sitting_up.failed.respond",
+        "opening_beat": "work.cleric.sitting_up.failed"
+      },
+      "episode": {
+        "thread": "work.cleric.sitting_up"
+      },
+      "fallback": "work.cleric.current_task.evergreen"
+    },
     "work.cleric.sitting_up.succeeded": {
       "purpose": "topic:work",
       "shape": "reminisce",
@@ -11253,6 +11736,48 @@
       },
       "fallback": "work.delightchef.current_task.evergreen"
     },
+    "work.delightchef.short_feast.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "chefsdelight:delightchef"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_pot",
+          "the_crowd",
+          "ingredients",
+          "the_feast_day",
+          "waste",
+          "a_dish_that_failed"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.short_feast",
+        "episode_state": [
+          "active"
+        ],
+        "integrations": [
+          "chefsdelight"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.delightchef.short_feast.active.respond",
+        "opening_beat": "work.delightchef.short_feast.active"
+      },
+      "episode": {
+        "thread": "work.delightchef.short_feast"
+      },
+      "fallback": "work.delightchef.current_task.evergreen"
+    },
     "work.delightchef.short_feast.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -11298,6 +11823,48 @@
       "route": {
         "question": "conversations.scene.work.delightchef.short_feast.blocked.respond",
         "opening_beat": "work.delightchef.short_feast.blocked"
+      },
+      "episode": {
+        "thread": "work.delightchef.short_feast"
+      },
+      "fallback": "work.delightchef.current_task.evergreen"
+    },
+    "work.delightchef.short_feast.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "chefsdelight:delightchef"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_pot",
+          "the_crowd",
+          "ingredients",
+          "the_feast_day",
+          "waste",
+          "a_dish_that_failed"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.short_feast",
+        "episode_state": [
+          "failed"
+        ],
+        "integrations": [
+          "chefsdelight"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.delightchef.short_feast.failed.respond",
+        "opening_beat": "work.delightchef.short_feast.failed"
       },
       "episode": {
         "thread": "work.delightchef.short_feast"
@@ -11537,6 +12104,48 @@
       },
       "fallback": "work.delightcook.current_task.evergreen"
     },
+    "work.delightcook.bruised_deliveries.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "chefsdelight:delightcook"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_daily_pot",
+          "the_pass",
+          "who_is_fed",
+          "stores",
+          "the_hours",
+          "a_recipe_not_mine"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.bruised_deliveries",
+        "episode_state": [
+          "active"
+        ],
+        "integrations": [
+          "chefsdelight"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.delightcook.bruised_deliveries.active.respond",
+        "opening_beat": "work.delightcook.bruised_deliveries.active"
+      },
+      "episode": {
+        "thread": "work.delightcook.bruised_deliveries"
+      },
+      "fallback": "work.delightcook.current_task.evergreen"
+    },
     "work.delightcook.bruised_deliveries.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -11580,6 +12189,48 @@
       "route": {
         "question": "conversations.scene.work.delightcook.bruised_deliveries.blocked.respond",
         "opening_beat": "work.delightcook.bruised_deliveries.blocked"
+      },
+      "episode": {
+        "thread": "work.delightcook.bruised_deliveries"
+      },
+      "fallback": "work.delightcook.current_task.evergreen"
+    },
+    "work.delightcook.bruised_deliveries.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "chefsdelight:delightcook"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_daily_pot",
+          "the_pass",
+          "who_is_fed",
+          "stores",
+          "the_hours",
+          "a_recipe_not_mine"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.bruised_deliveries",
+        "episode_state": [
+          "failed"
+        ],
+        "integrations": [
+          "chefsdelight"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.delightcook.bruised_deliveries.failed.respond",
+        "opening_beat": "work.delightcook.bruised_deliveries.failed"
       },
       "episode": {
         "thread": "work.delightcook.bruised_deliveries"
@@ -11857,6 +12508,48 @@
         "opening_beat": "work.enderian.task"
       }
     },
+    "work.enderian.lost_consignment.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "morevillagers:enderian"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "far_places",
+          "pearls",
+          "being_looked_at",
+          "the_dark",
+          "the_walk_out",
+          "the_silence"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.lost_consignment",
+        "episode_state": [
+          "active"
+        ],
+        "integrations": [
+          "morevillagers"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.enderian.lost_consignment.active.respond",
+        "opening_beat": "work.enderian.lost_consignment.active"
+      },
+      "episode": {
+        "thread": "work.enderian.lost_consignment"
+      },
+      "fallback": "work.enderian.current_task.evergreen"
+    },
     "work.enderian.lost_consignment.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -11902,6 +12595,48 @@
       "route": {
         "question": "conversations.scene.work.enderian.lost_consignment.blocked.respond",
         "opening_beat": "work.enderian.lost_consignment.blocked"
+      },
+      "episode": {
+        "thread": "work.enderian.lost_consignment"
+      },
+      "fallback": "work.enderian.current_task.evergreen"
+    },
+    "work.enderian.lost_consignment.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "morevillagers:enderian"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "far_places",
+          "pearls",
+          "being_looked_at",
+          "the_dark",
+          "the_walk_out",
+          "the_silence"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.lost_consignment",
+        "episode_state": [
+          "failed"
+        ],
+        "integrations": [
+          "morevillagers"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.enderian.lost_consignment.failed.respond",
+        "opening_beat": "work.enderian.lost_consignment.failed"
       },
       "episode": {
         "thread": "work.enderian.lost_consignment"
@@ -12208,6 +12943,48 @@
       },
       "episode": {
         "thread": "work.engineer.maintenance_round"
+      },
+      "fallback": "work.engineer.current_task.evergreen"
+    },
+    "work.engineer.prototype_fault.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "morevillagers:engineer"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "prototypes",
+          "failures",
+          "automation",
+          "maintenance",
+          "skepticism",
+          "iteration"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.prototype_fault",
+        "episode_state": [
+          "active"
+        ],
+        "integrations": [
+          "morevillagers"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.engineer.prototype_fault.active.respond",
+        "opening_beat": "work.engineer.prototype_fault.active"
+      },
+      "episode": {
+        "thread": "work.engineer.prototype_fault"
       },
       "fallback": "work.engineer.current_task.evergreen"
     },
@@ -12870,7 +13647,10 @@
         "episode_kind": "work.empty_water",
         "episode_state": [
           "succeeded"
-        ]
+        ],
+        "required_slots": {
+          "water": "localized_token"
+        }
       },
       "selection": {
         "base_priority": 34,
@@ -12883,6 +13663,45 @@
       },
       "episode": {
         "thread": "work.fisherman.empty_water"
+      },
+      "fallback": "work.fisherman.current_task.evergreen"
+    },
+    "work.fisherman.torn_gear.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "minecraft:fisherman"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_water",
+          "the_boat",
+          "nets",
+          "the_season",
+          "weather",
+          "the_one_that_got_away"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.torn_gear",
+        "episode_state": [
+          "active"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.fisherman.torn_gear.active.respond",
+        "opening_beat": "work.fisherman.torn_gear.active"
+      },
+      "episode": {
+        "thread": "work.fisherman.torn_gear"
       },
       "fallback": "work.fisherman.current_task.evergreen"
     },
@@ -12927,6 +13746,45 @@
       "route": {
         "question": "conversations.scene.work.fisherman.torn_gear.blocked.respond",
         "opening_beat": "work.fisherman.torn_gear.blocked"
+      },
+      "episode": {
+        "thread": "work.fisherman.torn_gear"
+      },
+      "fallback": "work.fisherman.current_task.evergreen"
+    },
+    "work.fisherman.torn_gear.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "minecraft:fisherman"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_water",
+          "the_boat",
+          "nets",
+          "the_season",
+          "weather",
+          "the_one_that_got_away"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.torn_gear",
+        "episode_state": [
+          "failed"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.fisherman.torn_gear.failed.respond",
+        "opening_beat": "work.fisherman.torn_gear.failed"
       },
       "episode": {
         "thread": "work.fisherman.torn_gear"
@@ -13060,6 +13918,45 @@
       },
       "fallback": "work.fletcher.current_task.evergreen"
     },
+    "work.fletcher.crooked_batch.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "minecraft:fletcher"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "shafts",
+          "feathers",
+          "glue",
+          "the_bow_trade",
+          "batch_work",
+          "best_arrow"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.crooked_batch",
+        "episode_state": [
+          "active"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.fletcher.crooked_batch.active.respond",
+        "opening_beat": "work.fletcher.crooked_batch.active"
+      },
+      "episode": {
+        "thread": "work.fletcher.crooked_batch"
+      },
+      "fallback": "work.fletcher.current_task.evergreen"
+    },
     "work.fletcher.crooked_batch.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -13101,6 +13998,45 @@
       "route": {
         "question": "conversations.scene.work.fletcher.crooked_batch.blocked.respond",
         "opening_beat": "work.fletcher.crooked_batch.blocked"
+      },
+      "episode": {
+        "thread": "work.fletcher.crooked_batch"
+      },
+      "fallback": "work.fletcher.current_task.evergreen"
+    },
+    "work.fletcher.crooked_batch.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "minecraft:fletcher"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "shafts",
+          "feathers",
+          "glue",
+          "the_bow_trade",
+          "batch_work",
+          "best_arrow"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.crooked_batch",
+        "episode_state": [
+          "failed"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.fletcher.crooked_batch.failed.respond",
+        "opening_beat": "work.fletcher.crooked_batch.failed"
       },
       "episode": {
         "thread": "work.fletcher.crooked_batch"
@@ -13273,6 +14209,48 @@
         "opening_beat": "work.florist.task"
       }
     },
+    "work.florist.failed_bed.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "morevillagers:florist"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_beds",
+          "seed",
+          "the_seasons",
+          "occasions",
+          "a_plant_that_wont_take",
+          "what_people_mean"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.failed_bed",
+        "episode_state": [
+          "active"
+        ],
+        "integrations": [
+          "morevillagers"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.florist.failed_bed.active.respond",
+        "opening_beat": "work.florist.failed_bed.active"
+      },
+      "episode": {
+        "thread": "work.florist.failed_bed"
+      },
+      "fallback": "work.florist.current_task.evergreen"
+    },
     "work.florist.failed_bed.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -13317,6 +14295,48 @@
       "route": {
         "question": "conversations.scene.work.florist.failed_bed.blocked.respond",
         "opening_beat": "work.florist.failed_bed.blocked"
+      },
+      "episode": {
+        "thread": "work.florist.failed_bed"
+      },
+      "fallback": "work.florist.current_task.evergreen"
+    },
+    "work.florist.failed_bed.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "morevillagers:florist"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_beds",
+          "seed",
+          "the_seasons",
+          "occasions",
+          "a_plant_that_wont_take",
+          "what_people_mean"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.failed_bed",
+        "episode_state": [
+          "failed"
+        ],
+        "integrations": [
+          "morevillagers"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.florist.failed_bed.failed.respond",
+        "opening_beat": "work.florist.failed_bed.failed"
       },
       "episode": {
         "thread": "work.florist.failed_bed"
@@ -13754,6 +14774,45 @@
       },
       "fallback": "work.guard.current_task.evergreen"
     },
+    "work.guard.weak_point.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "mca:guard"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "patrol",
+          "shift_fatigue",
+          "recent_threat",
+          "equipment",
+          "weak_points",
+          "protecting_named"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.weak_point",
+        "episode_state": [
+          "active"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.guard.weak_point.active.respond",
+        "opening_beat": "work.guard.weak_point.active"
+      },
+      "episode": {
+        "thread": "work.guard.weak_point"
+      },
+      "fallback": "work.guard.current_task.evergreen"
+    },
     "work.guard.weak_point.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -14094,6 +15153,48 @@
       },
       "fallback": "work.hunter.current_task.evergreen"
     },
+    "work.hunter.robbed_line.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "morevillagers:hunter"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_track",
+          "the_season",
+          "the_kill",
+          "what_the_wood_can_spare",
+          "the_long_walk",
+          "the_one_that_got_away"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.robbed_line",
+        "episode_state": [
+          "active"
+        ],
+        "integrations": [
+          "morevillagers"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.hunter.robbed_line.active.respond",
+        "opening_beat": "work.hunter.robbed_line.active"
+      },
+      "episode": {
+        "thread": "work.hunter.robbed_line"
+      },
+      "fallback": "work.hunter.current_task.evergreen"
+    },
     "work.hunter.robbed_line.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -14137,6 +15238,48 @@
       "route": {
         "question": "conversations.scene.work.hunter.robbed_line.blocked.respond",
         "opening_beat": "work.hunter.robbed_line.blocked"
+      },
+      "episode": {
+        "thread": "work.hunter.robbed_line"
+      },
+      "fallback": "work.hunter.current_task.evergreen"
+    },
+    "work.hunter.robbed_line.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "morevillagers:hunter"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_track",
+          "the_season",
+          "the_kill",
+          "what_the_wood_can_spare",
+          "the_long_walk",
+          "the_one_that_got_away"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.robbed_line",
+        "episode_state": [
+          "failed"
+        ],
+        "integrations": [
+          "morevillagers"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.hunter.robbed_line.failed.respond",
+        "opening_beat": "work.hunter.robbed_line.failed"
       },
       "episode": {
         "thread": "work.hunter.robbed_line"
@@ -14205,6 +15348,48 @@
         "opening_beat": "work.hunter_expert.task"
       }
     },
+    "work.hunter_expert.failing_lantern.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "vampirism:hunter_expert"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_night_watch",
+          "the_kit",
+          "false_alarms",
+          "training_people",
+          "the_one_real_night",
+          "fear"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.failing_lantern",
+        "episode_state": [
+          "active"
+        ],
+        "integrations": [
+          "vampirism"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.hunter_expert.failing_lantern.active.respond",
+        "opening_beat": "work.hunter_expert.failing_lantern.active"
+      },
+      "episode": {
+        "thread": "work.hunter_expert.failing_lantern"
+      },
+      "fallback": "work.hunter_expert.current_task.evergreen"
+    },
     "work.hunter_expert.failing_lantern.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -14248,6 +15433,48 @@
       "route": {
         "question": "conversations.scene.work.hunter_expert.failing_lantern.blocked.respond",
         "opening_beat": "work.hunter_expert.failing_lantern.blocked"
+      },
+      "episode": {
+        "thread": "work.hunter_expert.failing_lantern"
+      },
+      "fallback": "work.hunter_expert.current_task.evergreen"
+    },
+    "work.hunter_expert.failing_lantern.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "vampirism:hunter_expert"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_night_watch",
+          "the_kit",
+          "false_alarms",
+          "training_people",
+          "the_one_real_night",
+          "fear"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.failing_lantern",
+        "episode_state": [
+          "failed"
+        ],
+        "integrations": [
+          "vampirism"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.hunter_expert.failing_lantern.failed.respond",
+        "opening_beat": "work.hunter_expert.failing_lantern.failed"
       },
       "episode": {
         "thread": "work.hunter_expert.failing_lantern"
@@ -14506,6 +15733,45 @@
       },
       "fallback": "work.leatherworker.current_task.evergreen"
     },
+    "work.leatherworker.stubborn_hide.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "minecraft:leatherworker"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_pits",
+          "hides",
+          "the_smell",
+          "commissions",
+          "time",
+          "old_repairs"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.stubborn_hide",
+        "episode_state": [
+          "active"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.leatherworker.stubborn_hide.active.respond",
+        "opening_beat": "work.leatherworker.stubborn_hide.active"
+      },
+      "episode": {
+        "thread": "work.leatherworker.stubborn_hide"
+      },
+      "fallback": "work.leatherworker.current_task.evergreen"
+    },
     "work.leatherworker.stubborn_hide.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -14547,6 +15813,45 @@
       "route": {
         "question": "conversations.scene.work.leatherworker.stubborn_hide.blocked.respond",
         "opening_beat": "work.leatherworker.stubborn_hide.blocked"
+      },
+      "episode": {
+        "thread": "work.leatherworker.stubborn_hide"
+      },
+      "fallback": "work.leatherworker.current_task.evergreen"
+    },
+    "work.leatherworker.stubborn_hide.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "minecraft:leatherworker"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_pits",
+          "hides",
+          "the_smell",
+          "commissions",
+          "time",
+          "old_repairs"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.stubborn_hide",
+        "episode_state": [
+          "failed"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.leatherworker.stubborn_hide.failed.respond",
+        "opening_beat": "work.leatherworker.stubborn_hide.failed"
       },
       "episode": {
         "thread": "work.leatherworker.stubborn_hide"
@@ -15053,6 +16358,45 @@
       },
       "fallback": "work.librarian.current_task.evergreen"
     },
+    "work.mason.bad_stone.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "minecraft:mason"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "stone",
+          "the_quarry",
+          "foundations",
+          "a_wall_that_must_stand",
+          "apprentices",
+          "unfinished_work"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.bad_stone",
+        "episode_state": [
+          "active"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.mason.bad_stone.active.respond",
+        "opening_beat": "work.mason.bad_stone.active"
+      },
+      "episode": {
+        "thread": "work.mason.bad_stone"
+      },
+      "fallback": "work.mason.current_task.evergreen"
+    },
     "work.mason.bad_stone.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -15093,6 +16437,45 @@
       "route": {
         "question": "conversations.scene.work.mason.bad_stone.blocked.respond",
         "opening_beat": "work.mason.bad_stone.blocked"
+      },
+      "episode": {
+        "thread": "work.mason.bad_stone"
+      },
+      "fallback": "work.mason.current_task.evergreen"
+    },
+    "work.mason.bad_stone.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "minecraft:mason"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "stone",
+          "the_quarry",
+          "foundations",
+          "a_wall_that_must_stand",
+          "apprentices",
+          "unfinished_work"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.bad_stone",
+        "episode_state": [
+          "failed"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.mason.bad_stone.failed.respond",
+        "opening_beat": "work.mason.bad_stone.failed"
       },
       "episode": {
         "thread": "work.mason.bad_stone"
@@ -15531,6 +16914,45 @@
       },
       "fallback": "work.mercenary.current_task.evergreen"
     },
+    "work.mercenary.unpaid_contract.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "mca:mercenary"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "contract",
+          "employer",
+          "the_line",
+          "kit",
+          "reputation",
+          "between_jobs"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.unpaid_contract",
+        "episode_state": [
+          "active"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.mercenary.unpaid_contract.active.respond",
+        "opening_beat": "work.mercenary.unpaid_contract.active"
+      },
+      "episode": {
+        "thread": "work.mercenary.unpaid_contract"
+      },
+      "fallback": "work.mercenary.current_task.evergreen"
+    },
     "work.mercenary.unpaid_contract.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -15572,6 +16994,45 @@
       "route": {
         "question": "conversations.scene.work.mercenary.unpaid_contract.blocked.respond",
         "opening_beat": "work.mercenary.unpaid_contract.blocked"
+      },
+      "episode": {
+        "thread": "work.mercenary.unpaid_contract"
+      },
+      "fallback": "work.mercenary.current_task.evergreen"
+    },
+    "work.mercenary.unpaid_contract.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "mca:mercenary"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "contract",
+          "employer",
+          "the_line",
+          "kit",
+          "reputation",
+          "between_jobs"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.unpaid_contract",
+        "episode_state": [
+          "failed"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.mercenary.unpaid_contract.failed.respond",
+        "opening_beat": "work.mercenary.unpaid_contract.failed"
       },
       "episode": {
         "thread": "work.mercenary.unpaid_contract"
@@ -15733,6 +17194,48 @@
       },
       "fallback": "work.miner.current_task.evergreen"
     },
+    "work.miner.failing_props.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "morevillagers:miner"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_seam",
+          "air_and_water",
+          "props",
+          "the_walk_in",
+          "what_the_rock_says",
+          "the_day_it_moved"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.failing_props",
+        "episode_state": [
+          "active"
+        ],
+        "integrations": [
+          "morevillagers"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.miner.failing_props.active.respond",
+        "opening_beat": "work.miner.failing_props.active"
+      },
+      "episode": {
+        "thread": "work.miner.failing_props"
+      },
+      "fallback": "work.miner.current_task.evergreen"
+    },
     "work.miner.failing_props.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -15777,6 +17280,48 @@
       "route": {
         "question": "conversations.scene.work.miner.failing_props.blocked.respond",
         "opening_beat": "work.miner.failing_props.blocked"
+      },
+      "episode": {
+        "thread": "work.miner.failing_props"
+      },
+      "fallback": "work.miner.current_task.evergreen"
+    },
+    "work.miner.failing_props.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "morevillagers:miner"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_seam",
+          "air_and_water",
+          "props",
+          "the_walk_in",
+          "what_the_rock_says",
+          "the_day_it_moved"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.failing_props",
+        "episode_state": [
+          "failed"
+        ],
+        "integrations": [
+          "morevillagers"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.miner.failing_props.failed.respond",
+        "opening_beat": "work.miner.failing_props.failed"
       },
       "episode": {
         "thread": "work.miner.failing_props"
@@ -15897,6 +17442,48 @@
         "opening_beat": "work.netherian.task"
       }
     },
+    "work.netherian.spoiled_load.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "morevillagers:netherian"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_heat",
+          "the_crossing",
+          "what_travels",
+          "buyers",
+          "burns",
+          "the_way_back"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.spoiled_load",
+        "episode_state": [
+          "active"
+        ],
+        "integrations": [
+          "morevillagers"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.netherian.spoiled_load.active.respond",
+        "opening_beat": "work.netherian.spoiled_load.active"
+      },
+      "episode": {
+        "thread": "work.netherian.spoiled_load"
+      },
+      "fallback": "work.netherian.current_task.evergreen"
+    },
     "work.netherian.spoiled_load.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -15942,6 +17529,48 @@
       "route": {
         "question": "conversations.scene.work.netherian.spoiled_load.blocked.respond",
         "opening_beat": "work.netherian.spoiled_load.blocked"
+      },
+      "episode": {
+        "thread": "work.netherian.spoiled_load"
+      },
+      "fallback": "work.netherian.current_task.evergreen"
+    },
+    "work.netherian.spoiled_load.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "morevillagers:netherian"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_heat",
+          "the_crossing",
+          "what_travels",
+          "buyers",
+          "burns",
+          "the_way_back"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.spoiled_load",
+        "episode_state": [
+          "failed"
+        ],
+        "integrations": [
+          "morevillagers"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.netherian.spoiled_load.failed.respond",
+        "opening_beat": "work.netherian.spoiled_load.failed"
       },
       "episode": {
         "thread": "work.netherian.spoiled_load"
@@ -16623,6 +18252,45 @@
       },
       "fallback": "work.none.current_task.evergreen"
     },
+    "work.none.trade_decision.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "minecraft:none"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "between_trades",
+          "apprenticeship",
+          "failed_attempt",
+          "worry",
+          "freedom",
+          "admiration"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.trade_decision",
+        "episode_state": [
+          "active"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.none.trade_decision.active.respond",
+        "opening_beat": "work.none.trade_decision.active"
+      },
+      "episode": {
+        "thread": "work.none.trade_decision"
+      },
+      "fallback": "work.none.current_task.evergreen"
+    },
     "work.none.trade_decision.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -16756,6 +18424,48 @@
       },
       "fallback": "work.none.current_task.evergreen"
     },
+    "work.oceanographer.broken_instrument.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "morevillagers:oceanographer"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_tides",
+          "readings",
+          "instruments",
+          "the_deep",
+          "what_the_fishermen_say",
+          "the_record"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.broken_instrument",
+        "episode_state": [
+          "active"
+        ],
+        "integrations": [
+          "morevillagers"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.oceanographer.broken_instrument.active.respond",
+        "opening_beat": "work.oceanographer.broken_instrument.active"
+      },
+      "episode": {
+        "thread": "work.oceanographer.broken_instrument"
+      },
+      "fallback": "work.oceanographer.current_task.evergreen"
+    },
     "work.oceanographer.broken_instrument.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -16799,6 +18509,48 @@
       "route": {
         "question": "conversations.scene.work.oceanographer.broken_instrument.blocked.respond",
         "opening_beat": "work.oceanographer.broken_instrument.blocked"
+      },
+      "episode": {
+        "thread": "work.oceanographer.broken_instrument"
+      },
+      "fallback": "work.oceanographer.current_task.evergreen"
+    },
+    "work.oceanographer.broken_instrument.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "morevillagers:oceanographer"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_tides",
+          "readings",
+          "instruments",
+          "the_deep",
+          "what_the_fishermen_say",
+          "the_record"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.broken_instrument",
+        "episode_state": [
+          "failed"
+        ],
+        "integrations": [
+          "morevillagers"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.oceanographer.broken_instrument.failed.respond",
+        "opening_beat": "work.oceanographer.broken_instrument.failed"
       },
       "episode": {
         "thread": "work.oceanographer.broken_instrument"
@@ -17162,6 +18914,45 @@
       },
       "fallback": "work.outlaw.current_task.evergreen"
     },
+    "work.outlaw.old_debt.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "mca:outlaw"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "old_business",
+          "the_name",
+          "people_owed",
+          "going_straight",
+          "being_watched",
+          "the_unexplained"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.old_debt",
+        "episode_state": [
+          "active"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.outlaw.old_debt.active.respond",
+        "opening_beat": "work.outlaw.old_debt.active"
+      },
+      "episode": {
+        "thread": "work.outlaw.old_debt"
+      },
+      "fallback": "work.outlaw.current_task.evergreen"
+    },
     "work.outlaw.old_debt.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -17203,6 +18994,45 @@
       "route": {
         "question": "conversations.scene.work.outlaw.old_debt.blocked.respond",
         "opening_beat": "work.outlaw.old_debt.blocked"
+      },
+      "episode": {
+        "thread": "work.outlaw.old_debt"
+      },
+      "fallback": "work.outlaw.current_task.evergreen"
+    },
+    "work.outlaw.old_debt.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "mca:outlaw"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "old_business",
+          "the_name",
+          "people_owed",
+          "going_straight",
+          "being_watched",
+          "the_unexplained"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.old_debt",
+        "episode_state": [
+          "failed"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.outlaw.old_debt.failed.respond",
+        "opening_beat": "work.outlaw.old_debt.failed"
       },
       "episode": {
         "thread": "work.outlaw.old_debt"
@@ -17504,6 +19334,48 @@
       },
       "fallback": "work.priest.current_task.evergreen"
     },
+    "work.priest.frightened_family.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "vampirism:priest"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_rites",
+          "the_frightened",
+          "the_accused",
+          "vigils",
+          "doubt",
+          "the_register"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.frightened_family",
+        "episode_state": [
+          "failed"
+        ],
+        "integrations": [
+          "vampirism"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.priest.frightened_family.failed.respond",
+        "opening_beat": "work.priest.frightened_family.failed"
+      },
+      "episode": {
+        "thread": "work.priest.frightened_family"
+      },
+      "fallback": "work.priest.current_task.evergreen"
+    },
     "work.priest.frightened_family.succeeded": {
       "purpose": "topic:work",
       "shape": "reminisce",
@@ -17751,6 +19623,48 @@
       },
       "fallback": "work.scribe.current_task.evergreen"
     },
+    "work.scribe.inherited_error.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "iceandfire:scribe"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_page",
+          "ink",
+          "errors",
+          "commissions",
+          "the_archive",
+          "a_text_i_doubt"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.inherited_error",
+        "episode_state": [
+          "active"
+        ],
+        "integrations": [
+          "iceandfire"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.scribe.inherited_error.active.respond",
+        "opening_beat": "work.scribe.inherited_error.active"
+      },
+      "episode": {
+        "thread": "work.scribe.inherited_error"
+      },
+      "fallback": "work.scribe.current_task.evergreen"
+    },
     "work.scribe.inherited_error.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -17795,6 +19709,48 @@
       "route": {
         "question": "conversations.scene.work.scribe.inherited_error.blocked.respond",
         "opening_beat": "work.scribe.inherited_error.blocked"
+      },
+      "episode": {
+        "thread": "work.scribe.inherited_error"
+      },
+      "fallback": "work.scribe.current_task.evergreen"
+    },
+    "work.scribe.inherited_error.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "iceandfire:scribe"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_page",
+          "ink",
+          "errors",
+          "commissions",
+          "the_archive",
+          "a_text_i_doubt"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.inherited_error",
+        "episode_state": [
+          "failed"
+        ],
+        "integrations": [
+          "iceandfire"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.scribe.inherited_error.failed.respond",
+        "opening_beat": "work.scribe.inherited_error.failed"
       },
       "episode": {
         "thread": "work.scribe.inherited_error"
@@ -18054,6 +20010,48 @@
       },
       "fallback": "work.shady_wizard.current_task.evergreen"
     },
+    "work.shady_wizard.misfire.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "ars_nouveau:shady_wizard"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_workings",
+          "notes",
+          "a_misfire",
+          "customers",
+          "the_shed",
+          "doubt"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.misfire",
+        "episode_state": [
+          "active"
+        ],
+        "integrations": [
+          "ars_nouveau"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.shady_wizard.misfire.active.respond",
+        "opening_beat": "work.shady_wizard.misfire.active"
+      },
+      "episode": {
+        "thread": "work.shady_wizard.misfire"
+      },
+      "fallback": "work.shady_wizard.current_task.evergreen"
+    },
     "work.shady_wizard.misfire.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -18099,6 +20097,48 @@
       "route": {
         "question": "conversations.scene.work.shady_wizard.misfire.blocked.respond",
         "opening_beat": "work.shady_wizard.misfire.blocked"
+      },
+      "episode": {
+        "thread": "work.shady_wizard.misfire"
+      },
+      "fallback": "work.shady_wizard.current_task.evergreen"
+    },
+    "work.shady_wizard.misfire.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "ars_nouveau:shady_wizard"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_workings",
+          "notes",
+          "a_misfire",
+          "customers",
+          "the_shed",
+          "doubt"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.misfire",
+        "episode_state": [
+          "failed"
+        ],
+        "integrations": [
+          "ars_nouveau"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.shady_wizard.misfire.failed.respond",
+        "opening_beat": "work.shady_wizard.misfire.failed"
       },
       "episode": {
         "thread": "work.shady_wizard.misfire"
@@ -18352,6 +20392,45 @@
         "opening_beat": "work.shepherd.task"
       }
     },
+    "work.shepherd.hard_lambing.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "minecraft:shepherd"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_flock",
+          "lambing",
+          "the_dog",
+          "high_pasture",
+          "shearing",
+          "predators"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.hard_lambing",
+        "episode_state": [
+          "active"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.shepherd.hard_lambing.active.respond",
+        "opening_beat": "work.shepherd.hard_lambing.active"
+      },
+      "episode": {
+        "thread": "work.shepherd.hard_lambing"
+      },
+      "fallback": "work.shepherd.current_task.evergreen"
+    },
     "work.shepherd.hard_lambing.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -18393,6 +20472,45 @@
       "route": {
         "question": "conversations.scene.work.shepherd.hard_lambing.blocked.respond",
         "opening_beat": "work.shepherd.hard_lambing.blocked"
+      },
+      "episode": {
+        "thread": "work.shepherd.hard_lambing"
+      },
+      "fallback": "work.shepherd.current_task.evergreen"
+    },
+    "work.shepherd.hard_lambing.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "minecraft:shepherd"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_flock",
+          "lambing",
+          "the_dog",
+          "high_pasture",
+          "shearing",
+          "predators"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.hard_lambing",
+        "episode_state": [
+          "failed"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.shepherd.hard_lambing.failed.respond",
+        "opening_beat": "work.shepherd.hard_lambing.failed"
       },
       "episode": {
         "thread": "work.shepherd.hard_lambing"
@@ -18634,6 +20752,45 @@
         "opening_beat": "work.toolsmith.task"
       }
     },
+    "work.toolsmith.failed_tool.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "minecraft:toolsmith"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_forge",
+          "edges",
+          "repairs",
+          "the_people_who_use_them",
+          "materials",
+          "best_tool"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.failed_tool",
+        "episode_state": [
+          "active"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.toolsmith.failed_tool.active.respond",
+        "opening_beat": "work.toolsmith.failed_tool.active"
+      },
+      "episode": {
+        "thread": "work.toolsmith.failed_tool"
+      },
+      "fallback": "work.toolsmith.current_task.evergreen"
+    },
     "work.toolsmith.failed_tool.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -18676,6 +20833,45 @@
       "route": {
         "question": "conversations.scene.work.toolsmith.failed_tool.blocked.respond",
         "opening_beat": "work.toolsmith.failed_tool.blocked"
+      },
+      "episode": {
+        "thread": "work.toolsmith.failed_tool"
+      },
+      "fallback": "work.toolsmith.current_task.evergreen"
+    },
+    "work.toolsmith.failed_tool.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "minecraft:toolsmith"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_forge",
+          "edges",
+          "repairs",
+          "the_people_who_use_them",
+          "materials",
+          "best_tool"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.failed_tool",
+        "episode_state": [
+          "failed"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.toolsmith.failed_tool.failed.respond",
+        "opening_beat": "work.toolsmith.failed_tool.failed"
       },
       "episode": {
         "thread": "work.toolsmith.failed_tool"
@@ -18926,6 +21122,48 @@
         "opening_beat": "work.vampire_expert.task"
       }
     },
+    "work.vampire_expert.demand_for_certainty.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "vampirism:vampire_expert"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "symptoms",
+          "the_tests",
+          "misdiagnosis",
+          "families",
+          "the_books",
+          "what_i_wont_say"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.demand_for_certainty",
+        "episode_state": [
+          "active"
+        ],
+        "integrations": [
+          "vampirism"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.vampire_expert.demand_for_certainty.active.respond",
+        "opening_beat": "work.vampire_expert.demand_for_certainty.active"
+      },
+      "episode": {
+        "thread": "work.vampire_expert.demand_for_certainty"
+      },
+      "fallback": "work.vampire_expert.current_task.evergreen"
+    },
     "work.vampire_expert.demand_for_certainty.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -18971,6 +21209,48 @@
       "route": {
         "question": "conversations.scene.work.vampire_expert.demand_for_certainty.blocked.respond",
         "opening_beat": "work.vampire_expert.demand_for_certainty.blocked"
+      },
+      "episode": {
+        "thread": "work.vampire_expert.demand_for_certainty"
+      },
+      "fallback": "work.vampire_expert.current_task.evergreen"
+    },
+    "work.vampire_expert.demand_for_certainty.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "vampirism:vampire_expert"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "symptoms",
+          "the_tests",
+          "misdiagnosis",
+          "families",
+          "the_books",
+          "what_i_wont_say"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.demand_for_certainty",
+        "episode_state": [
+          "failed"
+        ],
+        "integrations": [
+          "vampirism"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.vampire_expert.demand_for_certainty.failed.respond",
+        "opening_beat": "work.vampire_expert.demand_for_certainty.failed"
       },
       "episode": {
         "thread": "work.vampire_expert.demand_for_certainty"
@@ -19173,6 +21453,45 @@
       "route": {
         "question": "conversations.scene.work.weaponsmith.returned_blade.active.respond",
         "opening_beat": "work.weaponsmith.returned_blade.active"
+      },
+      "episode": {
+        "thread": "work.weaponsmith.returned_blade"
+      },
+      "fallback": "work.weaponsmith.current_task.evergreen"
+    },
+    "work.weaponsmith.returned_blade.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "minecraft:weaponsmith"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_forge",
+          "edges",
+          "who_buys",
+          "balance",
+          "materials",
+          "what_i_wont_make"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.returned_blade",
+        "episode_state": [
+          "failed"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.weaponsmith.returned_blade.failed.respond",
+        "opening_beat": "work.weaponsmith.returned_blade.failed"
       },
       "episode": {
         "thread": "work.weaponsmith.returned_blade"
@@ -19602,6 +21921,48 @@
       },
       "fallback": "work.werewolf_expert.current_task.evergreen"
     },
+    "work.werewolf_expert.unfunded_precautions.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "werewolves:werewolf_expert"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_moon",
+          "the_calendar",
+          "precautions",
+          "the_afflicted",
+          "the_village_fear",
+          "confidence"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.unfunded_precautions",
+        "episode_state": [
+          "active"
+        ],
+        "integrations": [
+          "werewolves"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.werewolf_expert.unfunded_precautions.active.respond",
+        "opening_beat": "work.werewolf_expert.unfunded_precautions.active"
+      },
+      "episode": {
+        "thread": "work.werewolf_expert.unfunded_precautions"
+      },
+      "fallback": "work.werewolf_expert.current_task.evergreen"
+    },
     "work.werewolf_expert.unfunded_precautions.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -19646,6 +22007,48 @@
       "route": {
         "question": "conversations.scene.work.werewolf_expert.unfunded_precautions.blocked.respond",
         "opening_beat": "work.werewolf_expert.unfunded_precautions.blocked"
+      },
+      "episode": {
+        "thread": "work.werewolf_expert.unfunded_precautions"
+      },
+      "fallback": "work.werewolf_expert.current_task.evergreen"
+    },
+    "work.werewolf_expert.unfunded_precautions.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "werewolves:werewolf_expert"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_moon",
+          "the_calendar",
+          "precautions",
+          "the_afflicted",
+          "the_village_fear",
+          "confidence"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.unfunded_precautions",
+        "episode_state": [
+          "failed"
+        ],
+        "integrations": [
+          "werewolves"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.werewolf_expert.unfunded_precautions.failed.respond",
+        "opening_beat": "work.werewolf_expert.unfunded_precautions.failed"
       },
       "episode": {
         "thread": "work.werewolf_expert.unfunded_precautions"
@@ -19857,6 +22260,48 @@
       },
       "fallback": "work.woodworker.current_task.evergreen"
     },
+    "work.woodworker.warped_piece.active": {
+      "purpose": "topic:work",
+      "shape": "problem_solve",
+      "profile": {
+        "profession": [
+          "morevillagers:woodworker"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_grain",
+          "seasoning",
+          "joints",
+          "commissions",
+          "the_workshop",
+          "a_piece_that_went_wrong"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.warped_piece",
+        "episode_state": [
+          "active"
+        ],
+        "integrations": [
+          "morevillagers"
+        ]
+      },
+      "selection": {
+        "base_priority": 26,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 2
+      },
+      "route": {
+        "question": "conversations.scene.work.woodworker.warped_piece.active.respond",
+        "opening_beat": "work.woodworker.warped_piece.active"
+      },
+      "episode": {
+        "thread": "work.woodworker.warped_piece"
+      },
+      "fallback": "work.woodworker.current_task.evergreen"
+    },
     "work.woodworker.warped_piece.blocked": {
       "purpose": "topic:work",
       "shape": "problem_solve",
@@ -19901,6 +22346,48 @@
       "route": {
         "question": "conversations.scene.work.woodworker.warped_piece.blocked.respond",
         "opening_beat": "work.woodworker.warped_piece.blocked"
+      },
+      "episode": {
+        "thread": "work.woodworker.warped_piece"
+      },
+      "fallback": "work.woodworker.current_task.evergreen"
+    },
+    "work.woodworker.warped_piece.failed": {
+      "purpose": "topic:work",
+      "shape": "reminisce",
+      "profile": {
+        "profession": [
+          "morevillagers:woodworker"
+        ],
+        "ages": [
+          "adult"
+        ],
+        "subjects_any": [
+          "the_grain",
+          "seasoning",
+          "joints",
+          "commissions",
+          "the_workshop",
+          "a_piece_that_went_wrong"
+        ]
+      },
+      "context": {
+        "episode_kind": "work.warped_piece",
+        "episode_state": [
+          "failed"
+        ],
+        "integrations": [
+          "morevillagers"
+        ]
+      },
+      "selection": {
+        "base_priority": 32,
+        "cooldown_days": 1,
+        "max_mentions_per_7_days": 1
+      },
+      "route": {
+        "question": "conversations.scene.work.woodworker.warped_piece.failed.respond",
+        "opening_beat": "work.woodworker.warped_piece.failed"
       },
       "episode": {
         "thread": "work.woodworker.warped_piece"

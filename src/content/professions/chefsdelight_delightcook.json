@@ -70,6 +70,10 @@
     "cook_the_quiet_hour": {
       "en": "the hour before service",
       "pt": "a hora antes do serviço"
+    },
+    "cook_soft_spuds": {
+      "en": "sprouted, soft potatoes",
+      "pt": "batatas murchas e brotadas"
     }
   },
   "episodes": [
@@ -364,7 +368,7 @@
         "problem": [
           "cook_bruised_vegetables",
           "cook_short_weight",
-          "cook_deliveries_that_come_late"
+          "cook_soft_spuds"
         ]
       },
       "commitment": {
@@ -453,14 +457,14 @@
                 ],
                 "lines": {
                   "en": [
-                    "That gives me breathing room. Now I can turn his cart away without starving my own tables.",
-                    "Backup stock changes everything. No more swallowing rotten goods just to fill the soup pot.",
-                    "Deal. You eat free till those sacks run dry, and don't argue while I'm holding a cleaver."
+                    "That gives me breathing room. Now I can turn his cart away without starving my own tables. Hand me a potato with Gift within 2 days.",
+                    "Backup stock changes everything. No more swallowing rotten goods just to fill the soup pot. Hand me a potato with Gift within 2 days.",
+                    "Deal. You eat free till those sacks run dry, and don't argue while I'm holding a cleaver. Hand me a potato with Gift within 2 days."
                   ],
                   "pt": [
-                    "Que alívio. Assim posso barrar a carroça dele sem deixar minha cozinha vazia.",
-                    "Estoque reserva muda tudo. Não preciso mais engolir mercadoria ruim pra encher a panela.",
-                    "Fechado. Você come de graça até os sacos acabarem, e nem discute comigo de faca na mão."
+                    "Que alívio. Assim posso barrar a carroça dele sem deixar minha cozinha vazia. Me entrega uma batata com Presentear em até 2 dias.",
+                    "Estoque reserva muda tudo. Não preciso mais engolir mercadoria ruim pra encher a panela. Me entrega uma batata com Presentear em até 2 dias.",
+                    "Fechado. Você come de graça até os sacos acabarem, e nem discute comigo de faca na mão. Me entrega uma batata com Presentear em até 2 dias."
                   ]
                 }
               }
@@ -511,6 +515,122 @@
                     "Lá na frente, pra rua inteira ver ele carregar as caixas de volta. É essa briga que eu evitava.",
                     "Ele vai espernear e xingar, mas terça traz coisa boa. Eu compro quase toda a carroça dele.",
                     "Com uma semana de estoque na despensa, bater a porta é fácil. Só não podia ficar sem comida antes."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "active",
+          "shape": "problem_solve",
+          "predicate": "work_problem",
+          "temporal": "current",
+          "obligations": [
+            "clarify",
+            "acknowledge"
+          ],
+          "prompt": {
+            "en": "Waiting on stock.",
+            "pt": "Esperando estoque."
+          },
+          "lines": {
+            "en": [
+              "Still holding the prep until a potato arrives. Hand it over with Gift anytime inside 2 days.",
+              "Keeping the rack clear for a potato — whenever you've got it ready, use Gift on me.",
+              "Everything's staged except a potato. Get it to me with Gift within 2 days and we're set."
+            ],
+            "pt": [
+              "Ainda segurando o preparo até chegar uma batata. Entrega com Presentear dentro de 2 dias.",
+              "Deixando tudo no jeito esperando uma batata — quando estiver na mão, usa Presentear.",
+              "Tudo separado menos uma batata. Me traz com Presentear em até 2 dias que resolve."
+            ]
+          },
+          "replies": [
+            {
+              "name": "ask_delivery_reminder",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Remind me what you need and by when?",
+                "pt": "Me lembra o que precisa e até quando?"
+              },
+              "phrases": [
+                "remind me what you need",
+                "how do i give it to you and when"
+              ],
+              "requires_any": [
+                "remind",
+                "need",
+                "when"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "reminded",
+                "act": "explain",
+                "polarity": "neutral",
+                "predicate": "plan",
+                "shape": "problem_solve",
+                "lines": {
+                  "en": [
+                    "Just a potato — hold it and use Gift on me before 2 days are up.",
+                    "Bring a potato and hand it directly over with Gift within 2 days.",
+                    "All I'm short on is a potato. Hand it to me with Gift inside 2 days."
+                  ],
+                  "pt": [
+                    "Só uma batata — segura na mão e usa Presentear comigo antes de fechar 2 dias.",
+                    "Traz uma batata e me entrega direto com Presentear em até 2 dias.",
+                    "Só tá faltando uma batata. Entrega com Presentear dentro de 2 dias."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "say_still_working_on_it",
+              "stance": "practical_help",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "engaged",
+              "label": {
+                "en": "I'm still working on bringing it soon.",
+                "pt": "Ainda estou providenciando — já trago."
+              },
+              "phrases": [
+                "i am still working on bringing it soon",
+                "still gathering what you need"
+              ],
+              "requires_any": [
+                "working",
+                "soon",
+                "gathering"
+              ],
+              "disposition": {
+                "trust": 1
+              },
+              "reaction": {
+                "id": "patient",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "plan",
+                "shape": "observe",
+                "lines": {
+                  "en": [
+                    "Good — I can stretch the prep a little longer while you're out.",
+                    "Thanks for checking in. Hand it straight to me as soon as you're back.",
+                    "Glad it's on your list. I'll keep things ready here."
+                  ],
+                  "pt": [
+                    "Ótimo — consigo segurar o preparo mais um pouco enquanto você busca.",
+                    "Valeu por dar notícias. Me entrega assim que voltar.",
+                    "Bom saber que tá na lista. Vou manter tudo pronto por aqui."
                   ]
                 }
               }
@@ -584,6 +704,125 @@
                     "Outra cozinheira vinha jogando coisa estragada fora fazia anos. A gente só nunca tinha conversado.",
                     "Bater o pé na porta resolveu. Reclamar baixinho na cozinha não muda preço nenhum.",
                     "Agora a gente toma café junta nas tardes calmas. Dez anos na mesma rua sem nunca comparar nota."
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "state": "failed",
+          "shape": "reminisce",
+          "predicate": "work_problem",
+          "temporal": "past",
+          "obligations": [
+            "acknowledge",
+            "clarify"
+          ],
+          "prompt": {
+            "en": "Made do with less.",
+            "pt": "Me virei com menos."
+          },
+          "lines": {
+            "en": [
+              "Had to improvise once 2 days passed without a potato — couldn't let the stores sit.",
+              "When a potato didn't make it inside 2 days, I scrambled and worked with what I had.",
+              "Ended up scraping by on my own after the 2-day window closed on a potato. No grudge."
+            ],
+            "pt": [
+              "Tive que improvisar quando passaram os 2 dias sem uma batata — estoque não espera.",
+              "Como uma batata não chegou em 2 dias, me virei com o que tinha na mão.",
+              "Acabei dando um jeito sozinho depois que venceu o prazo de uma batata. Sem mágoa."
+            ]
+          },
+          "replies": [
+            {
+              "name": "apologize_missed_delivery",
+              "stance": "empathy",
+              "answers": [
+                "acknowledge"
+              ],
+              "tone": "gentle",
+              "outcome": "appreciated",
+              "label": {
+                "en": "Sorry I got held up and missed it.",
+                "pt": "Desculpa o atraso, acabei perdendo o prazo."
+              },
+              "phrases": [
+                "sorry i missed bringing that in time",
+                "i got held up and missed the window"
+              ],
+              "requires_any": [
+                "sorry",
+                "missed",
+                "held"
+              ],
+              "disposition": {
+                "warmth": 2,
+                "trust": 1
+              },
+              "reaction": {
+                "id": "forgiven",
+                "act": "accept",
+                "polarity": "positive",
+                "predicate": "opinion",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Don't lose sleep over it. Life outside the fence runs on its own clock.",
+                    "We're fine — coming back to say sorry says plenty about you.",
+                    "Water under the bridge. Next busy week we'll try again."
+                  ],
+                  "pt": [
+                    "Não perde o sono por isso. A vida fora da cerca tem seu próprio ritmo.",
+                    "Tá tudo bem — voltar pra se desculpar já diz muito.",
+                    "Águas passadas. Na próxima correria a gente tenta de novo."
+                  ]
+                }
+              }
+            },
+            {
+              "name": "ask_how_it_turned_out",
+              "stance": "curiosity",
+              "answers": [
+                "clarify"
+              ],
+              "tone": "plain",
+              "outcome": "engaged",
+              "label": {
+                "en": "Did your workaround hold up?",
+                "pt": "O improviso aguentou bem?"
+              },
+              "phrases": [
+                "did the makeshift fix hold up",
+                "how did it turn out in the end"
+              ],
+              "requires_any": [
+                "workaround",
+                "hold",
+                "turn"
+              ],
+              "disposition": {
+                "familiarity": 1
+              },
+              "reaction": {
+                "id": "explained_fallback",
+                "act": "explain",
+                "polarity": "mixed",
+                "predicate": "memory",
+                "temporal": "past",
+                "shape": "reminisce",
+                "lines": {
+                  "en": [
+                    "Thinner margin than I planned, though nobody went hungry.",
+                    "Rougher finish than usual, still kept the village fed on schedule.",
+                    "Got me through the crunch. Next time I'll lay in extras a week early."
+                  ],
+                  "pt": [
+                    "Margem mais apertada do que eu queria, mas ninguém ficou na mão.",
+                    "Menos caprichado que o normal, ainda deu conta do recado no prazo.",
+                    "Segurei o aperto. Da próxima garanto estoque uma semana antes."
                   ]
                 }
               }
